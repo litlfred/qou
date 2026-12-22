@@ -256,7 +256,7 @@
       "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
       "location": {
         "item": "Proposition 2.2.5",
-        "anchor": "conj:cohomologous",
+        "anchor": "prop:cohomologous",
         "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
       },
       "nature": "gap",
@@ -380,7 +380,7 @@
       },
       "nature": "gap",
       "status": "corrected",
-      "description": "Gap: the \"only if\" direction is left implicit. It holds because the remainder is the Jacobiator, an element of $\\mathfrak{g}$, and elements of degree $\\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.",
+      "description": "Gap: the \"only if\" direction is left implicit. It is proved in this edition; in terms of S-polynomials, it holds because the remainder is the Jacobiator, an element of $\\mathfrak{g}$, and elements of degree $\\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.",
       "usedIn": [
         "folio/leitner2005-formal-groups/errata/errata-list.md"
       ],

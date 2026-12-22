@@ -2,15 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1844",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open and merge the proof of Theorem 1.0.1 of the Leitner thesis (SPL1 and FGL1 are equivalent), the paragraph on when the weak deformation family is flat, and the remark that PBW…",
-  "decides": "Open and merge the proof of Theorem 1.0.1 of the Leitner thesis (SPL1 and FGL1 are equivalent), the paragraph on when the weak deformation family is flat, and the remark that PBW…",
-  "statement": "Open and merge the proof of Theorem 1.0.1 of the Leitner thesis (SPL1 and FGL1 are equivalent), the paragraph on when the weak deformation family is flat, and the remark that PBW needs a free Lie algebra.",
+  "kind": "change-set",
+  "title": "Add fourteen more proved results to the pull request of the three cited results",
+  "decides": "Add fourteen more proved results to the next pull request?",
+  "statement": "The pull request for issue #17098 carries seventeen results: the three approved earlier and the fourteen listed in the issue comment, with their changed statements and the base-ring exception for the classification of genus-2 curves with a symmetry of order 5. Merging is a separate decision.",
   "topics": [
-    "lean",
-    "merge",
     "decision-cards",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -20,23 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add all fourteen",
+      "chosen": true
+    },
+    {
+      "label": "Open the fourteen separately",
+      "chosen": false
+    },
+    {
+      "label": "Not yet",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1662",
-      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1662",
-      "quote": "Open all, merge when green"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX22b3t9HnuavxTTomCj5GK"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANQZcQ8hiNuteLF2TLAxg3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/issues/17098"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -47,24 +60,16 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1662"
     }
   ],
-  "summary": "Open and merge the proof of Theorem 1.0.1 of the Leitner thesis (SPL1 and FGL1 are equivalent), the paragraph on when the weak deformation family is flat, and the remark that PBW…",
+  "summary": "Add fourteen more proved results to the pull request of the three cited results",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1662",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -78,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
       }
     ],
     "references": [],

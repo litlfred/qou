@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1903",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Restate Theorem 3.7 of Leitner 2006 (`prop:skew-poisson-integration`) with the bracket given on letters, as in Proposition 6.2.13 of the thesis, for one-dimensional subgroups, and…",
+  "decides": "Restate Theorem 3.7 of Leitner 2006 (`prop:skew-poisson-integration`) with the bracket given on letters, as in Proposition 6.2.13 of the thesis, for one-dimensional subgroups, and…",
+  "statement": "Restate Theorem 3.7 of Leitner 2006 (`prop:skew-poisson-integration`) with the bracket given on letters, as in Proposition 6.2.13 of the thesis, for one-dimensional subgroups, and link the Lean proof.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1679",
+      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1679",
+      "quote": "Restate it on letters"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7en3tdMS4ZBUZ2LUDeRk6c"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1679"
+    }
+  ],
+  "summary": "Restate Theorem 3.7 of Leitner 2006 (`prop:skew-poisson-integration`) with the bracket given on letters, as in Proposition 6.2.13 of the thesis, for one-dimensional subgroups, and…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1679",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
