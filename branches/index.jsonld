@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "311f74fd98040f8c9a34d74a531f392d17f84c3c",
+      "builtAt": "2026-12-22T22:46:38Z",
+      "pr": 17711,
+      "title": "Prove twenty-three cited or conjectured results in Lean"
+    },
+    {
       "@id": "./claude-project-thread-e5cdx0/",
       "@type": [
         "prov:Entity",
