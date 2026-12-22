@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-22T11:05:00Z
+updated_at: 2026-12-22T11:40:00Z
 parent: b9cj
 ---
 
@@ -33,3 +33,6 @@ Running the preregistered test in computations/probes/peel_weight_combiner/PRERE
 
 ## 2026-12-22 — preregistered run stopped at step one
 No level-A partition lambda_A is recorded: the pipeline (canonical_tr_m_via_branching.py) sums y_lambda chi^lambda over every lambda of 3A, so cv(A) is undefined and nothing was computed. Record: computations/probes/peel_weight_combiner/RESULT.md (PR #14997). Waiting on the owner card "Define cv(A) in the combiner conjecture" (tr_M, one partition, or retire). Claim released.
+
+## 2026-12-22 — owner chose tr_M for cv(A); structural finding before any new preregistration
+Owner card 11:01:22Z, option "Use the Markov trace tr_M". The pipeline word (canonical_braid_crossings.atom_canonical_crossings) joins nucleon k to k+1 by ONE weighted crossing on generator 3k-1 (ctype averaged_weighted / sigma), not by the double braiding of a whole nucleon around the rest. A single crossing T_{3A-1} does not commute with H_{3A-3} (x) H_3 and does not preserve the components V_xi (x) V_mu of the restriction, so its action is not a function of the LR data (xi, mu, lambda) alone; the old candidate (content-sum eigenvalue) assumed the double braiding. No computation run. Next: owner card on whether to test a full-twist interface variant or keep the recursion open.
