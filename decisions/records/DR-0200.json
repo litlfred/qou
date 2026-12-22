@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L424",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L424",
+      "ref": "docs/coordination/owner-rulings.md#L621",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L621",
       "quote": "It's about roots of unity. We can just use their algebraic definitions and then note the exp as not being analytic or so..."
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 424"
+      "note": "from owner-rulings.md line 621"
     }
   ],
   "summary": "π as an angle is a root of unity, defined algebraically; exp is a formal label",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L424",
+  "targetLabel": "docs/coordination/owner-rulings.md#L621",
   "tags": {
     "roles": [
       "adjudicator",

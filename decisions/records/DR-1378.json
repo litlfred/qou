@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1378",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
+  "decides": "Re-pin sci and cat-harness-tools in qou so #13049 can merge?",
+  "statement": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge.",
+  "topics": [
+    "merge",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, re-pin and merge #13049",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1316",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1316",
+      "quote": "Yes, re-pin and merge #13049 … Yes, all four to main"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13049",
+      "url": "https://github.com/litlfred/qou/pull/13049"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1316"
+    }
+  ],
+  "summary": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1316",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13049",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

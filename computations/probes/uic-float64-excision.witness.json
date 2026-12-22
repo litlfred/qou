@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T14:58:55.652323+00:00",
-  "commitSha": "1b224ff8c658abb37e80d5188de49b0f4884a964",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T18:50:27.732290+00:00",
+  "commitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
   "assertions": [
     {
       "name": "S_REEB_PLANCK (s_*) is mpf",
@@ -77,7 +77,7 @@
       "source": "uic_float64_excision_probe"
     },
     {
-      "name": "the q input carries ~50 digits, so 1e-50 (not 1e-70) is the honest ceiling on anything built from it",
+      "name": "q input Q_MP agrees with q_at(90) past OUTPUT_DPS (<= 1e-65)",
       "computed": "1",
       "expected": "1",
       "passed": true,
@@ -93,7 +93,7 @@
       "source": "uic_float64_excision_probe"
     },
     {
-      "name": "the residual is LARGER than what this excision removes -- so the cone is not clean and the audit must not say it is",
+      "name": "q_int float64 residual is now excised to < 1e-60 (tighter than prior ~1e-15)",
       "computed": "1",
       "expected": "1",
       "passed": true,
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 62,
   "computation": "uic-float64-excision",
   "scriptFile": "uic_float64_excision_probe.py",
-  "scriptHash": "b3ea92cf0a51",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "1369bc185ded",
+  "scriptCommitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -114,14 +114,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -137,8 +135,8 @@
       "q0_source": "q_parameter.Q_MP (Q_50_DIGIT_STR, 50 digits)",
       "q0_ceiling_note": "_Q_MP carries 50 significant digits, BELOW OUTPUT_DPS = 60. A value serialized at 60 digits from it has ~8 padded digits. Recorded as a residual, not fixed here.",
       "s_star_float64": "0.09908171604425853",
-      "s_star_mpf": "0.0990817160442585078391771175189060639852583733894449264766881",
-      "s_star_relative_gap": "0.000000000000000199756839521121439364067083997435319403279952097276770532568"
+      "s_star_mpf": "0.0990817160442585078391771175189060639852583733894458193088818",
+      "s_star_relative_gap": "0.000000000000000199756839521121439364067083997435310392210812610950617530636"
     },
     "surface": {
       "functions_ast_checked": [
@@ -148,7 +146,6 @@
         "partition_spectral_log_rate",
         "_partition_table_exact",
         "conjugate_pair_cross_term",
-        "unified_iterative_correction_jet",
         "atom_markov_trace",
         "atom_frobenius_norm_sq"
       ],
@@ -157,18 +154,18 @@
     },
     "residual_float64": {
       "cause": "q_int is float64; q_hook_product/q_factorial/wedderburn_weight accumulate mp.mpf(1) * q_int(k) over it",
-      "worst_relative_removed_by_this_pr": "0.000000000000000249469757410044337867896993393277271241247580976107967025204",
-      "worst_relative_remaining": "0.00000000000000102124242880688466852043453098073854279953405628877207322255",
-      "worst_remaining_partition": "(2, 2)",
+      "worst_relative_removed_by_this_pr": "0.00000000000000000938030869750415598967879222708305043006495360721367426511449",
+      "worst_relative_remaining": "9.06455678825114180917763930281385961506142652724381470815571e-71",
+      "worst_remaining_partition": "(3, 1, 1)",
       "root_fix_blast_radius": "124 python files, 243 witnesses -- owner call"
     },
     "dps_stability": {
       "dps_low": 70,
       "dps_high": 90,
-      "worst_rho_relative_move": "1.95837560957871671393456340652292607293692737822997000952426e-71",
-      "worst_partition": "(6, 1)",
+      "worst_rho_relative_move": "2.01543039917488190432334022076504203009576647008849546733034e-71",
+      "worst_partition": "(2, 1)",
       "note": "this measures the ARITHMETIC reproducing itself, not the input -- both runs read the same _Q_MP",
-      "q_input_ceiling_vs_q_at_90": "9.91024613034411458937377375651172925896969853136973433512190e-52"
+      "q_input_ceiling_vs_q_at_90": "6.97057015954561334100140253452556973128334458481784698783163e-72"
     }
   },
   "q0Anchor": "proton",

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L841",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L841",
+      "ref": "docs/coordination/owner-rulings.md#L1040",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1040",
       "quote": "A: T is braid inversion … Which map should carry the name time reversal T?"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 841"
+      "note": "from owner-rulings.md line 1040"
     }
   ],
   "summary": "Time reversal `T` is braid inversion `β ↦ β⁻¹`; crossing reversal keeps the name mirror (it equals `T` on every Markov trace and on palindromic words such as the electron); word…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L841",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1040",
   "tags": {
     "roles": [
       "adjudicator",

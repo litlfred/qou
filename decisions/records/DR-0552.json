@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L709",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L709",
+      "ref": "docs/coordination/owner-rulings.md#L906",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L906",
       "quote": "Yes, all 82"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 709"
+      "note": "from owner-rulings.md line 906"
     }
   ],
   "summary": "qou gets a glossary entry for every standard mathematical term it uses, each linked to its Lean declaration",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L709",
+  "targetLabel": "docs/coordination/owner-rulings.md#L906",
   "tags": {
     "roles": [
       "adjudicator",

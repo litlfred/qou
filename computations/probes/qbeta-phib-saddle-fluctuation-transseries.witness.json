@@ -3,12 +3,12 @@
   "description": "C6: exact saddle-fluctuation transseries of the 4_1 Kashaev saddle (potential + Euler-Maclaurin + Stirling layers, Wick engine); derives kappa_1..kappa_7 arithmetically; Stirling control; kappa_6 adjudication.",
   "audit_only": true,
   "tier": "symbolic-exact (derivation, sympy)",
-  "computedAt": "2026-07-12T23:05:12.204381+00:00",
-  "commitSha": "268a574fbb6e87d362b56dc8c5c8bb7371a4239e",
+  "computedAt": "2026-12-22T18:53:44.002209+00:00",
+  "commitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
   "engine": "sympy+mpmath",
   "engineVersion": "sympy 1.14.0, mpmath 1.3.0",
   "scriptFile": "qbeta_phib_saddle_fluctuation_transseries_probe.py",
-  "scriptHash": "b6efc03a16c9",
+  "scriptHash": "cc5fb8a45033",
   "assertions": [
     {
       "name": "wick_engine_stirling_control_exact",
@@ -24,14 +24,14 @@
     },
     {
       "name": "kappa_5_matches_40digit_extraction",
-      "passed": false
+      "passed": true
     },
     {
       "name": "kappa_6_matches_33digit_extraction",
       "passed": true
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "result": {
     "stirling_control": [
       "1",
@@ -100,5 +100,9 @@
     "axis": "C6 state-integral saddle-fluctuation transseries (PR #3683 pickup item 3; audit 2026-07-12 Borel/alien)",
     "ground_truth": "kappa_1..4 #3606/#3628; kappa_5 today (qbeta-ohtsuki-kappa5-exact, 40 digits)",
     "phib_face": "leading finite-b correction i*t*kappa_1 in qbeta_c3_phib_saddle_state_integral_probe.py"
-  }
+  },
+  "scriptCommitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

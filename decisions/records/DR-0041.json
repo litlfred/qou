@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L305",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L305"
+      "ref": "docs/coordination/owner-rulings.md#L502",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L502"
     }
   ],
   "effects": [
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 305"
+      "note": "from owner-rulings.md line 502"
     }
   ],
   "summary": "Measured MeV comparisons stay out of Lean",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L305",
+  "targetLabel": "docs/coordination/owner-rulings.md#L502",
   "tags": {
     "roles": [
       "adjudicator",

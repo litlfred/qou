@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1419",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
+  "decides": "How should we close the helium gap to experiment?",
+  "statement": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but reported apart.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "alpha-em",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Finite mass + alpha^2 terms",
+      "chosen": true
+    },
+    {
+      "label": "Full two-electron Dirac model",
+      "chosen": false
+    },
+    {
+      "label": "More basis terms only",
+      "chosen": false
+    },
+    {
+      "label": "Leave helium as is",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L31",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L31",
+      "quote": "Finite mass + alpha^2 terms"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgA4QxitRijfmEZTw7zcJkWL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`computations/probes/helium_breit_pauli/`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 31"
+    }
+  ],
+  "summary": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L31",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

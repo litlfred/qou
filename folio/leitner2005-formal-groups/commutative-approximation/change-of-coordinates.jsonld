@@ -28,6 +28,7 @@
     "change-of-coordinates",
     "skew-poisson-morphism"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistMorphism.change_of_coordinates",
   "text": "change-of-coordinates.md",
   "provenance": "authored"
 }

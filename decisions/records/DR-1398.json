@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1398",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "decides": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "statement": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, drop it",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1336",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1336",
+      "quote": "Yes, drop it … Yes, headline it as conditional"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1336"
+    }
+  ],
+  "summary": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

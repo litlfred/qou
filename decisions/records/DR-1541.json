@@ -1,0 +1,133 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1541",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "decides": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "statement": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its first-order jet is a connection, canonical on modules free over A (Woronowicz; Beggs–Majid); the Dirac operator and the Lagrangian are then built from it by definition. The twisted Dirac operator on general modules stays out of the abstract until its PRs (#14764, #14768, #14833) merge.",
+  "topics": [
+    "merge",
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1433",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1433",
+      "quote": "also in abstract... accurate version of \"jet of coframeaction of bradiedmonoidal gives twisted Dirac, from which langrangian..."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14764",
+      "url": "https://github.com/litlfred/qou/pull/14764"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14768",
+      "url": "https://github.com/litlfred/qou/pull/14768"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14833",
+      "url": "https://github.com/litlfred/qou/pull/14833"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14882"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1433"
+    }
+  ],
+  "summary": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1433",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14764",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14768",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14833",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

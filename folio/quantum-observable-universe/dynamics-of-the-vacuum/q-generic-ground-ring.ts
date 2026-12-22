@@ -12,7 +12,7 @@ export default remark({
   interprets: "def:quantum-universe",
   title: "The q-generic ground ring",
   lean: {
-    ref: "qou:QOU.Core.AlgebraicSubstrate.IsQGeneric",
+    ref: "qou:QOU.AlgebraicSubstrate.IsQGeneric",
     validation: "not_checked",
   },
   uses: ["def:categorical-trace", "def:quantum-universe", "def:aether-parameter"],

@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1617",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "decides": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "statement": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe). Rank W = 3 is derived; N34 keeps only the volume form, non-self-duality and the gl₃ braiding datum.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "named-choices",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Colour ring Noetherian + Koszul",
+      "chosen": true
+    },
+    {
+      "label": "Extend 3(b), retire rank clause",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1500",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1500",
+      "quote": "Colour ring Noetherian + Koszul … Extend 3(b), retire rank clause"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive colour rank from a Noetherian colour ring\""
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1500"
+    }
+  ],
+  "summary": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1500",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.11",
-  "computedAt": "2026-08-24T10:56:44.432587+00:00",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "computedAt": "2026-12-22T16:36:48.693257+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "assertions": [
     {
       "name": "level7_gives_six_distinct_points_exceeding_degree",
@@ -17,8 +17,8 @@
   "durationMs": 0,
   "computation": "bwsc-level7-wrt-targets",
   "scriptFile": "computations/probes/bwsc_level7_wrt_targets.py",
-  "scriptHash": "5f93ec1f7bf5",
-  "scriptCommitSha": "",
+  "scriptHash": "fd1a04a10a4a",
+  "scriptCommitSha": "unknown",
   "precisionMetadata": {
     "note": "float64 sampling of the value-map polynomials at 2cos(kπ/N)"
   },
@@ -81,5 +81,7 @@
         "t_2=2cos(2pi/5)": 1.0
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

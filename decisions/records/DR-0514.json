@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L687",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L687",
+      "ref": "docs/coordination/owner-rulings.md#L884",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L884",
       "quote": "Record (Rec.),Lean the variation,Register identification"
     }
   ],
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 687"
+      "note": "from owner-rulings.md line 884"
     }
   ],
   "summary": "Einstein −½: record that it is derived given N27; formalise the frame-variation step; register the identification of the categorical gravity term with the Palatini four-form as a…",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L687",
+  "targetLabel": "docs/coordination/owner-rulings.md#L884",
   "tags": {
     "roles": [
       "adjudicator",
