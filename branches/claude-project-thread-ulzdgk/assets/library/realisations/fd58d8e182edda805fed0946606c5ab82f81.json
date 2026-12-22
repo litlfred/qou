@@ -1,0 +1,111 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "fd58d8e182edda805fed0946606c5ab82f81",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#lemma:2.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.2",
+    "pages": "2-2",
+    "block": "lem-page-002-01"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#proposition:2.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.3",
+    "pages": "2-2",
+    "block": "prop-page-002-03"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#theorem:2.6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.6",
+    "pages": "2-2",
+    "block": "thm-page-002-04"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#proposition:2.9",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "3-3",
+    "block": "prop-page-003-01"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#example:3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2",
+    "pages": "4-4",
+    "block": "ex-page-004-01"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#lemma:4.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.1",
+    "pages": "5-5",
+    "block": "lem-page-005-01"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#theorem:4.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.2",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "fd58d8e182edda805fed0946606c5ab82f81#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "6-6",
+    "block": "ex-page-006-02"
+   }
+  ],
+  "tally": {
+   "paper-cited": 6,
+   "none": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/b9d14a27b29ec755a920653fc330546053939d6c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b9d14a27b29ec755a920653fc330546053939d6c/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b9d14a27b29ec755a920653fc330546053939d6c/folio/quantum-observable-universe/mass-endomorphism"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Gröbner-Shirshov bases for Temperley-Lieb algebras",
+  "reference": "kimlee2018",
+  "authors": [
+   "Sungsoon Kim",
+   "Dong-il Lee"
+  ],
+  "issued": "2018",
+  "container": "Palestine Journal of Mathematics"
+ }
+}
