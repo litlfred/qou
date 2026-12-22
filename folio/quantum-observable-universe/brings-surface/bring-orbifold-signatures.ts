@@ -10,6 +10,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body: "Bean `qou-a56g`: the cone-point formula of (i) is proved in Lean for every subgroup $H$ of $S_5$ at once, by counting orbits of $H$ on the cosets that are the cells (`QOU/BringsSurface/BringConePoints.lean`, on `MathlibExt/CosetConeCount.lean` and `MathlibExt/OrbitStabiliserCount.lean`). It is the first part of `orbifold_signatures_statement`, so Burnside's lemma is no longer cited. Still open on the bean: that the 19 listed subgroups represent every conjugacy class, and the table of the reflecting quotients.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): the statement keeps what is derived from the action (cone points and genera of the 19 orientable quotients, their orbifold Euler characteristic, and the fixed-point criterion for $(g,c)$). The table of the 19 reflecting quotients, which the Lean only checks for consistency (`sigRefl` is probe data), moves to `rem:bring-orbifold-reflection-quotients`. lean.ref names the new bundle `orbifold_signatures_statement` (`QOU/BringsSurface/BringOrbifoldSignaturesStatement.lean`).",
     },

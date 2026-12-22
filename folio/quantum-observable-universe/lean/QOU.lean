@@ -401,6 +401,7 @@ import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
 import MathlibExt.Core
+import MathlibExt.CosetConeCount
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
 import MathlibExt.DirectionalWronskian
@@ -763,6 +764,7 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
+import QOU.BringsSurface.BringConePoints
 import QOU.BringsSurface.BringConeReebTwist
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction

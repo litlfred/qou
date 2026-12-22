@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5a74a8d59d6c",
+          "ts": "564a110c42d9",
+          "lean": "03c1bc75903b",
+          "lean_statement": "58c2dc83ec78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:03:14.642Z",
+        "reviewed_sha": "be0299be6c970abaf84bf5eade8bf625c1116b9e",
+        "evidence": "orbifold_signatures_statement: first conjunct is (i) for every subgroup H, proved by counting darts g with g c g^-1 in H, as in the written proof; the table of the 19 classes, their genera and Euler characteristics, and the fixed-cell counts of (g,c) are the other conjuncts. The genus of the quotient is compared with the genus table, not built from the quotient surface."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T14:03:14.642Z"
+}

@@ -1,6 +1,6 @@
 *Let $H$ run over the $19$ conjugacy classes of subgroups of $S_5$, and let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity).*
 
-*(i) The quotient $\mathcal{B}/H$ is a closed orientable orbifold whose cone points are determined by the class distribution of $H$. If $k_{(2)}, k_{(22)}, k_{(4)}, k_{(5)}$ count the transpositions, double transpositions, $4$-cycles and $5$-cycles of $H$, it has*
+*(i) For every subgroup $H$ of $S_5$ the quotient $\mathcal{B}/H$ is a closed orientable orbifold whose cone points are determined by the class distribution of $H$. If $k_{(2)}, k_{(22)}, k_{(4)}, k_{(5)}$ count the transpositions, double transpositions, $4$-cycles and $5$-cycles of $H$, it has*
 
 $$
   \frac{4k_{(22)} - 2k_{(4)} + 12k_{(2)}}{|H|} \text{ cone points of order } 2, \qquad \frac{4k_{(4)}}{|H|} \text{ of order } 4, \qquad \frac{5k_{(5)}}{|H|} \text{ of order } 5 .
