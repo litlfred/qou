@@ -15,8 +15,9 @@ The first column of (18) is constant. Every other entry is a quotient of theta f
 `(q; q)_∞³` (step 2), of weight `1` under inversion and invariant under translation, and inversion
 and translation generate `SL(2, ℤ)`.
 
-The two clauses of `GWTheorem14` that stay cited are the connection formula `V⁻¹U = M` and the
-modularity (Definition 1.1) of the cocycle.
+`GaroufalidisWheelerHypergeometricModular.CocycleEq` draws the consequence for the cocycles. The two
+clauses of `GWTheorem14` that stay cited are the connection formula `V⁻¹U = M` and the modularity
+(Definition 1.1) of the cocycle.
 
 Archimedean step: T3 Mexp_modular
 -/
@@ -133,18 +134,6 @@ theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ :
     have e2 : ((jfac γ τ)⁻¹ • p).2 j = p.2 j / jfac γ τ := by
       simp [div_eq_inv_mul]
     rw [e1, e2, h, mul_comm (jfac γ τ), mul_assoc, mul_inv_cancel₀ hne, mul_one]
-
-/-- **The two cocycles of Theorem 1.4 agree** wherever the connection formula (18) holds at
-`(z, p, τ)` and at its `γ`-image: the modular law is no longer a hypothesis. -/
-theorem cocycles_eq_of_connection {γ : SL(2, ℤ)} {z : ℂ} {p : Param n} {τ : ℂ}
-    (hL : BothLoci γ z p τ)
-    (hmono : ∀ (z' : ℂ) (p' : Param n) (τ' : ℂ), ULocus z' p' τ' → VLocus z' p' τ' →
-      (V z' p' τ')⁻¹ * U z' p' τ' = Mexp z' p' τ') :
-    cocycle kappaU U γ z p τ = cocycle kappaV V γ z p τ := by
-  have hτ : 0 < τ.im := hL.1.1
-  refine cocycles_eq_of_monodromy (fun h => ?_) hL hmono (Mexp_modular γ z p hτ)
-  have h1 := hL.2.2.1.1
-  simp [img, actT, h] at h1
 
 end
 

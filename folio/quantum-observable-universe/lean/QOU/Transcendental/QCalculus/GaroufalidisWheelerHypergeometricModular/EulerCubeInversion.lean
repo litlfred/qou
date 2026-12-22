@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.JacobiTripleProductAnalytic
 import QOU.Transcendental.MathlibExt.QGamma.DifferentiablePochInf
 
 /-!
-# `GaroufalidisWheelerHypergeometricModular`, step 1 of 3: `euler_cube_S`
+# `GaroufalidisWheelerHypergeometricModular`, step 1 of 2: `euler_cube_S`
 
 -- Ref: [garoufalidis-wheeler-modular] §3, eq. (18); §2.1, eq. (46).
 

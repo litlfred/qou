@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.Eul
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 
 /-!
-# `GaroufalidisWheelerHypergeometricModular`, step 2 of 3: `entry_S`
+# `GaroufalidisWheelerHypergeometricModular`, step 2 of 2: `entry_S`
 
 -- Ref: [garoufalidis-wheeler-modular] Theorem 1.4, eq. (18).
 
