@@ -143,3 +143,7 @@ Standing: framework tier, conditional on C-split, C-ν and the Fock-space input.
 ### Conjugation (owner ruling 2026-12-15, photon as a B₃-conjugacy class)
 
 Every readout here is a function of the label counts `(a, b)` of a labelled closure. Conjugating the word, `β ↦ gβg⁻¹`, gives an isotopic closure and carries the labelling along `g`'s permutation, so `(a, b)`, and with them `Y`, `T₃` and chirality, are unchanged. The words in the tables are representatives of their conjugacy classes, as `γ(φ)` is for the photon; tuples of fermions are read up to simultaneous conjugation. The neutrino's framing `±1` is the writhe, also a conjugation invariant.
+
+### Lean (2026-12-22)
+
+`QOU/StandardModel/HalfTwistWeakDoubletNoGo.lean` proves the doublet no-go for every `k`, not only the probed `k ≤ 7`: for a labelling constant on the reversal's cycles, each label count has the parity of its fixed strands (`count_modEq_fixed`, via `Equiv.Perm.card_fixedPoints_modEq` at `p = 2`), at most one label count is odd (`at_most_one_odd`), so the sectors `(1, 1)` and `(3, 1)` never occur (`no_quark_doublet`, `no_lepton_doublet`), with any number of unit strands. Non-vacuity: the electron labelling and the right-handed doublet `(2, 1)` on `Δ₃` are admissible. The half twist inducing the reversal is cited (Garside; Kassel–Turaev §1.3), not formalised. `lean -DautoImplicit=false` exit 0; `#print axioms`: `propext`, `Classical.choice`, `Quot.sound`; negative control (sector `(2, 2)`, which `Δ₄` does carry) fails to prove, as it should.
