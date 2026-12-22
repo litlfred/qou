@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-22T20:41:00Z
-updated_at: 2026-12-22T20:41:00Z
+updated_at: 2026-12-22T20:56:46Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,5 @@ parent: qou-pcit
 The statement carries `A < pi/2` and is a proved theorem, with the failure for `pi/2 < A < pi` recorded (no sorry, no new axioms).
 
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
+
+2026-12-22: proved, `RamanujanMaster.Admissible.hasMellin` and `ramanujanMasterTheorem_holds`, standard axioms; counterexample to the old condition in `RamanujanMaster/GrowthConditionSharp.lean`. Waits for the owner card named in qou-hlr1. Patch: milestone-drain-2026-12-22/round5/ramanujan-master.
