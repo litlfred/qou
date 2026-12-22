@@ -18,3 +18,5 @@ Plan: prove it, not only state it. f(t) = sum a_n t^n converges, so Zhang's p-La
 2026-12-22: proved, `QOU.HahnExtonConnection.connection_formula` and `zInf_equation` (axioms propext, Classical.choice, Quot.sound), local branch claude/hahn-exton-connection-1766442, patch /mnt/project-files/milestone-drain-2026-12-22/round5/hahn-exton-connection/. The library extraction had lost the prefactors and theta quotients; corrected in candidates.json. Waits for the owner card.
 
 2026-12-22, later: the first full ratchet run found four series without a rate (coev-routing). Fixed: `f_convergesTo`, `phi11_convergesTo`, `theta_convergesTo`, `U_convergesTo` give located cuts with rate 2^-n. The rerun of all 14 ratchets is clean.
+
+2026-12-22: owner card 22:28Z "Open it, merge when checks pass". PR #17715 (issue #17714), with the merge steward. Close when it merges.

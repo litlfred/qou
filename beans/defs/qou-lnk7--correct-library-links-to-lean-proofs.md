@@ -1,0 +1,22 @@
+---
+# qou-lnk7
+$schema: bean/1.0.0
+title: 'Check every library candidates.json entry marked proved against its Lean declaration'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+    - library
+parent: qou-pcit
+created_at: 2026-12-22T22:30:00Z
+updated_at: 2026-12-22T22:30:00Z
+---
+
+71 entries of library/*/candidates.json are marked `proved-here` or `formalized`. Many link to an unrelated theorem of a file that merely cites the paper. Read each cited statement against the Lean statement, repair or withdraw the link, and set the status to what is proved.
+
+## Done when
+
+Every such entry on main links to an existing declaration that proves the cited statement, or no longer claims a proof.
+
+Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", session https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc
