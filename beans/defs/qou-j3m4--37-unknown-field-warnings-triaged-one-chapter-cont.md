@@ -175,4 +175,4 @@ Two are real losses: `bar-involution-cosymmetry-folding` and `bar-involution-cos
 
 ## 2026-12-22T16:15Z thread "Drain the exposition backlog lane"
 
-Fixed in PR 17376: both files now use `cites`, and their block nodes list the citations. Close when it merges.
+Fixed in PR 17376: both files now use `cites`, and their block nodes list the citations. Two of the 37 warnings; close this bean only if the others are gone.
