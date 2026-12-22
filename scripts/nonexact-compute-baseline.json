@@ -4187,7 +4187,7 @@
 },
 "computations/probes/photon_weights_forced/exact_elimination_probe.py": {
 "precision": 2,
-"rootfind": 4
+"rootfind": 2
 },
 "computations/probes/photon_weights_forced/six_weight_factorisations_probe.py": {
 "precision": 1,
