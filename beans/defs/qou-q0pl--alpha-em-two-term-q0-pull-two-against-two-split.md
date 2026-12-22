@@ -52,4 +52,4 @@ Still open, owner decisions: canonical α functional (form B vs CS tower, also q
 
 
 ## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
-Blocked on two owner decisions, asked on one card in the Bohr thread: which alpha functional is canonical (form B or the CS tower), and whether the q0 pin is one-term or two-term.
+The first owner decision is already made: Form C is the canonical alpha form (owner-rulings 2026-12-15). The second, whether the proton pin of q0 uses the one-term or the two-term trace, is asked on a card in the Bohr thread (recommended: two-term, the 2026-11-21 scoreboard ruling). After the answer: re-measure Form C at that pin as a labelled comparison.
