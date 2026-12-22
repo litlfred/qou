@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-g0novz/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-g0novz/_build-record.json"
-      },
-      "slug": "claude-project-thread-g0novz",
-      "branch": "claude/project-thread-g0novz",
-      "commit": "fcadd703c70d2548554bb90a70f9548d808e7f05",
-      "builtAt": "2026-12-22T23:10:45Z",
-      "pr": 17695,
-      "title": "Prove eight more cited results in Lean"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
