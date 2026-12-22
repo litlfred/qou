@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T21:30:15Z
+updated_at: 2026-12-22T21:44:41Z
 parent: qou-tnz0
 ---
 
@@ -38,3 +38,6 @@ The algebra of CechPLComplex, CechEdgeSubdiv, CechSubdivMesh and CechGenus4Space
 
 ## 2026-12-22 third batch open
 PR 17663 (issue 17662), stacked on PR 17629; owner tap 21:24Z, merge when checks pass.
+
+## 2026-12-22 second batch merged
+PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
