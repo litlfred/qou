@@ -146,6 +146,22 @@
         "reviewed_at": "2026-12-08T00:43:22.867Z",
         "reviewed_sha": "4a280afb7ec6b4763d0d80a7ebd7b2d9eb411d4e",
         "evidence": "[re-stamp] Diff since the agent:fix-unowned-prs-2026-12-07 pass: one link target changed, kelvin-dispersion-derivation.md:1 '#prop:discrete-vortex-spectrum' -> '#conj:discrete-vortex-spectrum' (label rename when that block became a conjecture). No change to the statement, proof or Lean (QOU/FluidDynamics/kelvin_dispersion_derivation.lean proves the eigenvalue identity zDq_monomial directly, so it does not rest on the conjecture). The earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "f3ba1e688d1e",
+          "ts": "e2fe2bee72c5",
+          "lean": "011703ea02b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt7PMZNBmBucEeLrTrE",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:57:49.569Z",
+        "reviewed_sha": "739b3a812b33549c836f01b778d66790bd79b7a0",
+        "evidence": "Read statement, proof and Lean. Only change since the 2026-12-08 pass: the opening link goes to the proved eigenvalues of the filament q-Laplacian instead of the former conjecture. qLaplacianPoly_X_pow proves Delta_q z^k = -[k]^2 z^k over any commutative ring, which is the eigenvalue step of the proof up to its stated sign convention. The dispersion relation and the decay prefactor are model inputs in both the proof text and the Lean context fields; Lean does not derive them."
       }
     ],
     "proof-statement-integrity": [
