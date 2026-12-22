@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-stm3",
+  "dcterms:title": "Milestone: drained stranglers stay at zero (boundary, MathlibExt namespace, divided powers, AME2020)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-11T14:50:00Z",
+  "dcterms:modified": "2026-12-22T09:31:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-stm0/",
+    "dcterms:identifier": "qou-stm0",
+    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stm3--milestone-drained-stranglers-stay-at-zero.md"
+  },
+  "dcterms:description": "Front of qou-stm0 for the gates that already reached zero. Measured on main 08df7223c55 (2026-12-11):\n- transcendental-boundary-audit: 0 outside the boundary (baseline 0), strict. Closed by #11291 (epic qou-dk7p).\n- mathlibext-namespace-audit: 0 MathlibExt files with a QOU namespace (321 → 0, Dec 5), strict.\n- divided-power-survey: 0 files in baseline scope, strict. Fix pattern #11519.\n- ame2020-single-source: 0 typed AME values (218 names computed from the AME2020 file); lean-qa row is WARN only.\n\nExit criteria:\n1. Each gate stays at 0 on main; a crossing blocks in the merge queue (strangler-ratchet-diff.py).\n2. The authoring rule for each is in a skill (qou-lean-rules, strangler-guard, formalizer) so new work does not cross.\n3. Proposal: promote the ame2020-single-source row from warn to strict once compute agrees; needs the owner's tap.\n\n\n- 2026-12-22 (bean qou-ftqw, thread \"Consolidate the milestone hierarchy\"): owner tapped \"Merge to 7 and re-home epics\" on the card \"Merge the qou milestones down to seven?\".  Milestone demoted to an epic under qou-stm0; children unchanged."
+}

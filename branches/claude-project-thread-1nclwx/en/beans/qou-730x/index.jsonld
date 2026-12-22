@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-730x",
+  "dcterms:title": "Formalise thurston1978 in Lean (prop:thurston-volume-additivity, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-21T22:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-730x--formalise-thurston1978-in-lean-thurston-volume-additivit.md"
+  },
+  "dcterms:description": "`prop:thurston-volume-additivity` (`folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts`) is provedIn **thurston1978**: Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3); triangulation-independence via Gromov simplicial volume in francaviglia2003, §2.\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:QOU.ParticleInteractions.thurstonVolumeAdditivity`\n\n## Done when\n\nLean proves the statement thurston1978 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-21, backlog lane 2 (evening)\n\nBranch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. `QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity`: volume = sum of D over an ideal tiling, equal sums for two tilings, Kummer formula, vanishing on real shapes, strict regular maximum, figure-eight tiling. Standard axioms only. Still cited: existence of a geometric triangulation, Francaviglia signed sums, torus knots, Cao-Meyerhoff.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22: the owner tapped \"Open it, bin the old file\" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Done as the \"out of reach, say which part\" case: the existence of a geometric triangulation, Francaviglia's signed sums, torus knots and Cao-Meyerhoff stay cited, and the block caveat says so."
+}

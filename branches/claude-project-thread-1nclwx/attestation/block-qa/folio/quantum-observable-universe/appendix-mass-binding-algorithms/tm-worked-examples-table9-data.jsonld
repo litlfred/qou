@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-1nclwx",
+    "sha": "ca6a0faba69f5f74c57c425c5e7869bc972e80b4",
+    "pr": "claude/project-thread-1nclwx",
+    "run": "51032900278"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data (folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-worked-examples-table9-data.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "210811825v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "210811825v1#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "11-35",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "210811825v1#theorem:1.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.14",
+    "pages": "11-35",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "210811825v1#theorem:1.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.16",
+    "pages": "11-35",
+    "block": "thm-sec-000-04"
+   },
+   {
+    "claim": "210811825v1#theorem:1.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.21",
+    "pages": "11-35",
+    "block": "thm-sec-000-06"
+   },
+   {
+    "claim": "210811825v1#theorem:1.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.22",
+    "pages": "11-35",
+    "block": "thm-sec-000-07"
+   },
+   {
+    "claim": "210811825v1#theorem:1.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.24",
+    "pages": "11-35",
+    "block": "thm-sec-000-09"
+   },
+   {
+    "claim": "210811825v1#conjecture:1.26",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.26",
+    "pages": "11-35",
+    "block": "conj-sec-000-10"
+   },
+   {
+    "claim": "210811825v1#theorem:1.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.27",
+    "pages": "11-35",
+    "block": "thm-sec-000-11"
+   },
+   {
+    "claim": "210811825v1#theorem:1.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.28",
+    "pages": "11-35",
+    "block": "thm-sec-000-12"
+   },
+   {
+    "claim": "210811825v1#theorem:1.30",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.30",
+    "pages": "11-35",
+    "block": "thm-sec-000-14"
+   },
+   {
+    "claim": "210811825v1#example:2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2",
+    "pages": "35-43",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "210811825v1#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "35-43",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "210811825v1#example:2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "2.9",
+    "pages": "35-43",
+    "block": "ex-sec-002-03"
+   },
+   {
+    "claim": "210811825v1#example:2.11",
+    "kind": "example",
+    "status": "none",
+    "number": "2.11",
+    "pages": "35-43",
+    "block": "ex-sec-002-04"
+   },
+   {
+    "claim": "210811825v1#theorem:2.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.12",
+    "pages": "35-43",
+    "block": "thm-sec-002-05"
+   },
+   {
+    "claim": "210811825v1#theorem:2.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.13",
+    "pages": "35-43",
+    "block": "thm-sec-002-06"
+   },
+   {
+    "claim": "210811825v1#example:2.14",
+    "kind": "example",
+    "status": "none",
+    "number": "2.14",
+    "pages": "35-43",
+    "block": "ex-sec-002-07"
+   },
+   {
+    "claim": "210811825v1#example:2.16",
+    "kind": "example",
+    "status": "none",
+    "number": "2.16",
+    "pages": "35-43",
+    "block": "ex-sec-002-08"
+   },
+   {
+    "claim": "210811825v1#proposition:2.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.20",
+    "pages": "35-43",
+    "block": "prop-sec-002-10"
+   },
+   {
+    "claim": "210811825v1#theorem:2.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.21",
+    "pages": "35-43",
+    "block": "thm-sec-002-11"
+   },
+   {
+    "claim": "210811825v1#example:2.22",
+    "kind": "example",
+    "status": "none",
+    "number": "2.22",
+    "pages": "35-43",
+    "block": "ex-sec-002-12"
+   },
+   {
+    "claim": "210811825v1#theorem:2.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.23",
+    "pages": "35-43",
+    "block": "thm-sec-002-13"
+   },
+   {
+    "claim": "210811825v1#theorem:2.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.24",
+    "pages": "35-43",
+    "block": "thm-sec-002-14"
+   },
+   {
+    "claim": "210811825v1#theorem:2.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.27",
+    "pages": "43-47",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "210811825v1#theorem:2.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.28",
+    "pages": "43-47",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "210811825v1#theorem:2.30",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.30",
+    "pages": "43-47",
+    "block": "thm-sec-003-03"
+   },
+   {
+    "claim": "210811825v1#theorem:2.41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.41",
+    "pages": "52-53",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "210811825v1#lemma:2.42",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.42",
+    "pages": "52-53",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "210811825v1#theorem:2.44",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.44",
+    "pages": "53-60",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "210811825v1#theorem:2.47",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.47",
+    "pages": "53-60",
+    "block": "thm-sec-006-03"
+   },
+   {
+    "claim": "210811825v1#theorem:2.48",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.48",
+    "pages": "53-60",
+    "block": "thm-sec-006-04"
+   },
+   {
+    "claim": "210811825v1#theorem:2.49",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.49",
+    "pages": "53-60",
+    "block": "thm-sec-006-05"
+   },
+   {
+    "claim": "210811825v1#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "61-65",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "210811825v1#proposition:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "61-65",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "210811825v1#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "74-95",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "210811825v1#example:3.10",
+    "kind": "example",
+    "status": "none",
+    "number": "3.10",
+    "pages": "74-95",
+    "block": "ex-sec-011-02"
+   },
+   {
+    "claim": "210811825v1#conjecture:3.12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.12",
+    "pages": "74-95",
+    "block": "conj-sec-011-04"
+   },
+   {
+    "claim": "210811825v1#proposition:3.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.14",
+    "pages": "74-95",
+    "block": "prop-sec-011-06"
+   },
+   {
+    "claim": "210811825v1#lemma:3.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.15",
+    "pages": "74-95",
+    "block": "lem-sec-011-07"
+   },
+   {
+    "claim": "210811825v1#corollary:3.17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.17",
+    "pages": "74-95",
+    "block": "cor-sec-011-08"
+   },
+   {
+    "claim": "210811825v1#corollary:3.18",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.18",
+    "pages": "74-95",
+    "block": "cor-sec-011-09"
+   },
+   {
+    "claim": "210811825v1#lemma:3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.21",
+    "pages": "95-98",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "210811825v1#theorem:3.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.22",
+    "pages": "95-98",
+    "block": "thm-sec-012-02"
+   },
+   {
+    "claim": "210811825v1#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "103-108",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "210811825v1#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "103-108",
+    "block": "lem-sec-016-02"
+   },
+   {
+    "claim": "210811825v1#corollary:4.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.5",
+    "pages": "103-108",
+    "block": "cor-sec-016-03"
+   },
+   {
+    "claim": "210811825v1#conjecture:5.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.1",
+    "pages": "108-111",
+    "block": "conj-sec-017-01"
+   },
+   {
+    "claim": "210811825v1#conjecture:5.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.2",
+    "pages": "108-111",
+    "block": "conj-sec-017-02"
+   },
+   {
+    "claim": "210811825v1#conjecture:5.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.3",
+    "pages": "108-111",
+    "block": "conj-sec-017-03"
+   },
+   {
+    "claim": "210811825v1#conjecture:G",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "G",
+    "pages": "153-163",
+    "block": "conj-sec-024-01"
+   },
+   {
+    "claim": "210811825v1#theorem:G",
+    "kind": "theorem",
+    "status": "none",
+    "number": "G",
+    "pages": "153-163",
+    "block": "thm-sec-024-03"
+   }
+  ],
+  "tally": {
+   "none": 51
+  },
+  "notListed": {
+   "remark": 21
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ca6a0faba69f5f74c57c425c5e7869bc972e80b4/folio/quantum-observable-universe/brings-surface"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Properties of eigenvalues on Riemann surfaces with large symmetry groups",
+  "reference": "cook2021",
+  "authors": [
+   "Joseph Cook"
+  ],
+  "issued": "2021",
+  "url": "https://arxiv.org/abs/2108.11825"
+ }
+}

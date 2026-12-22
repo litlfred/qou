@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1vu3",
+  "dcterms:title": "DEFECT: the only concrete VolumeTowerDecompositions in HyperbolicVolumeTranscendence.lean (volumeTowerDecomp_4_1/5_2/B3) are baselineDecomposition = trivially closed at height 0 (Phi_n=0 for n>=1), which is INCONSISTENT with CSEvaluationFaithful + perpetual obstruction; no CSEvaluationFaithful instance can use them",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T22:14:22Z",
+  "dcterms:modified": "2026-12-22T10:35:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1vu3--defect-the-only-concrete-volumetowerdecompositions.md"
+  },
+  "dcterms:description": "## Round 51 Progress (PR #8206)\n\n- [x] Constructed infinite-support `geometricDecomposition` (`levelContribution n = (vol / 2) * (1 / 2)^n > 0` for all `n`) in `QOU/Archimedean/HyperbolicVolumeTranscendence.lean` (PR #8206, HEAD `aecfe3f528c442bfb5e105f53d801fa139604119`).\n- [x] Upgraded `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`, and `volumeTowerDecomp_B3` from height-0 `baselineDecomposition` to `geometricDecomposition`, proved `volumeTowerDecomp_canonical_levels_ne_zero`, and constructed `CSEvaluationFaithful` instances `csFaithful_4_1`, `csFaithful_5_2`, and `csFaithful_B3`.\n- [x] Verified 80-dps `mpmath` witness `round51-devacuify-6qbv.witness.json` (`allPassed: true`, `0` float64 values) and `0` findings across all 6 vacuity audits.\n- [ ] Awaiting Merge Manager merge of PR #8206.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).\n\n## 2026-12-15 — hyperbolic library map, G3 hand-off (thread \"Build a hyperbolic 3-space library in Lean\", issue #14395)\nFolded into P5 (partly): P5 makes Vol(4_1) and Vol(5_2) unconditional; the baseline tower decompositions themselves stay a separate defect. Revisit at P5 merge.\n\n## 2026-12-15 — P5 delivered (thread \"Build a hyperbolic 3-space library in Lean\", issue #14395)\nP5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decompositions remain a separate defect; revisit after merge.\n\n## 2026-12-15 — second look (thread \"Build a hyperbolic 3-space library in Lean\")\nSecond look after P5 merged (#14934): the unconditional volumes `quotientVolume_figureEight_proved` / `quotientVolume_fiveTwo_proved` do not use `VolumeTowerDecomposition`, so this defect is untouched by the library. Stays open; not hyperbolic-library work.\n\n## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread \"Prove the Wulff stiffness limit\", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)\nRe-measuring on current main."
+}
