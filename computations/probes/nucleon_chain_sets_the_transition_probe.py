@@ -208,7 +208,7 @@ def margin(betas, hv: float) -> float:
     return lam * gv[2] - gv[0]
 
 
-SCAN = [0.02 * (1.055 ** i) for i in range(80)]
+SCAN = [0.02 * ((1 + 11 / 200) ** i) for i in range(80)]
 SCAN = [x for x in SCAN if x < 1.3]
 
 

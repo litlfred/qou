@@ -47,8 +47,8 @@ try:
     del _mp_vol, _prev_dps
 except ImportError:  # pragma: no cover — mpmath is a hard dependency
     # Correctly-rounded f64 of 2·Cl₂(π/3), i.e. float(exact), NOT a truncation.
-    VOL_FIGURE_EIGHT = 2.0298832128193074
     VOL_FIGURE_EIGHT_50_STR = "2.0298832128193072500424051085490405718833786150606"
+    VOL_FIGURE_EIGHT = float(VOL_FIGURE_EIGHT_50_STR)
 
 VOL_FIGURE_EIGHT_ERR = 1e-12               # storage precision (math value is exact)
 
@@ -109,7 +109,7 @@ def _solve_q_proton_f64(mp_me, vol, iters=80):
         if _SHADOW_DERIVED_WE:
             w = w / (3 + 4 * q**2 * (q**2 - 1) / ((q**4 + 1) * (q**2 + 1)))
         return w
-    q = 1.0634 if _SHADOW_DERIVED_WE else 1.11
+    q = 1.06 if _SHADOW_DERIVED_WE else 1.11
     # f64 central difference: dq = q·1e-10 is the right scale for f64
     # (machine ε ≈ 2.2e-16); a dps-scaled dq would underflow here. The
     # arbitrary-precision path is q_at() (mpmath findroot, no manual dq).

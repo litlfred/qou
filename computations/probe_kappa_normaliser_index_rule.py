@@ -145,9 +145,14 @@ def main() -> None:
         "kappa cannot distinguish the index rule -- the same degeneracy the "
         "excess conventions have there",
     )
+    _kappa_pub = float(
+        json.loads(
+            (Path(__file__).resolve().parent / "kappa-shell8-excess-convention.witness.json").read_text(encoding="utf-8")
+        )["data"]["kappa_closed_MeV"]
+    )
     check(
         "A3_value_reproduces_the_published_closed_form",
-        abs(a3["by_rule"]["R2"]["kappa_MeV"] - (-1.0704241)) < 1e-6,
+        abs(a3["by_rule"]["R2"]["kappa_MeV"] - _kappa_pub) < 1e-6,
         "the shared A=3 value is the published kappa_closed, so this probe is "
         "reading the same object the conjecture states",
     )
@@ -164,18 +169,18 @@ def main() -> None:
         "numbers would be a new fit, which is what the demotion was about",
     )
 
-    print(f"E_0*log(1/h) = {quantum:.7f} MeV   [q0 pin: {Q0_PIN}]")
-    print(f"kappa_empirical = {KAPPA_EMPIRICAL:.7f} MeV/excess\n")
+    print(f"E_0*log(1/h) = {float(quantum):.7f} MeV   [q0 pin: {Q0_PIN}]")
+    print(f"kappa_empirical = {float(KAPPA_EMPIRICAL):.7f} MeV/excess\n")
     for r in results:
         print(f"{r['anchor']}   (A_magic={r['A_magic']}, A={r['A']})   -- {r['status']}")
         for rid, desc, _ in RULES:
             v = r["by_rule"][rid]
             i, j = v["indices"]
             print(
-                f"   {rid}  [{i}]_q*[{j}]_q = {v['normaliser']:10.5f}"
-                f"   -> kappa = {v['kappa_MeV']:10.5f} MeV     {desc}"
+                f"   {rid}  [{i}]_q*[{j}]_q = {float(v['normaliser']):10.5f}"
+                f"   -> kappa = {float(v['kappa_MeV']):10.5f} MeV     {desc}"
             )
-        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {r['kappa_spread_MeV']:.5f} MeV"
+        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {float(r['kappa_spread_MeV']):.5f} MeV"
         print(f"   => {verdict}\n")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")

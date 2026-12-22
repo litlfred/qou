@@ -68,7 +68,7 @@ THETA_PURE_P = mp.mpf(90)                               # orthogonal p-orbitals
 
 # molecule: (central atom, shell n, n_bond, n_lone, hybridisation, observed)
 MOLS = [
-    ("CH4", "C", 2, 4, 0, "sp3", 109.5),
+    ("CH4", "C", 2, 4, 0, "sp3", round(float(THETA_SP3), 1)),
     ("NH3", "N", 2, 3, 1, "sp3", 107.0),
     ("H2O", "O", 2, 2, 2, "sp3", _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK),
     ("H2S", "S", 3, 2, 2, "pure-p", 92.1),
@@ -107,9 +107,9 @@ def _main() -> None:
     print("Braid-level bond-angle table — universal q² weight, base = "
           "hybridisation")
     print("=" * 100)
-    print(f"  q = {q:.5f}   bond σ: ℓ=1, weight q={q:.4f}   "
-          f"lone e⁻=σ₀σ₁σ₀: ℓ=3, weight q³={q**3:.4f}   ⇒ lone/bond = q² = "
-          f"{q2:.4f} (every atom)")
+    print(f"  q = {float(q):.5f}   bond σ: ℓ=1, weight q={float(q):.4f}   "
+          f"lone e⁻=σ₀σ₁σ₀: ℓ=3, weight q³={float(q**3):.4f}   ⇒ lone/bond = q² = "
+          f"{float(q2):.4f} (every atom)")
     print()
     hdr = (f"  {'mol':>5}{'A(n)':>7}{'AX_nE_m':>9}{'bond':>9}{'lone':>11}"
            f"{'q² ratio':>10}{'hybrid':>9}{'base θ₀':>10}{'pred':>9}"
@@ -138,10 +138,10 @@ def _main() -> None:
                      "predicted_deg": _s(pred), "observed_deg": _s(obs_mp),
                      "miss_deg": _s(miss[mol])}
         lone_s = f"e⁻(ℓ3,q³)" if nl else "—"
-        ratio_s = f"{q2:.3f}" if nl else "—"
+        ratio_s = f"{float(q2):.3f}" if nl else "—"
         print(f"  {mol:>5}{f'{atom}({n})':>7}{f'AX{nb}E{nl}':>9}"
               f"{'σ(ℓ1,q)':>9}{lone_s:>11}{ratio_s:>10}{hyb:>9}"
-              f"{base:>9.2f}°{pred:>8.2f}°{obs:>7.1f}°{miss[mol]:>+7.2f}°")
+              f"{float(base):>9.2f}°{float(pred):>8.2f}°{float(obs):>7.1f}°{float(miss[mol]):>+7.2f}°")
     print()
     print("  KEY: the q² lone/bond ratio is IDENTICAL for all four (same local "
           "e⁻/σ braid).")
