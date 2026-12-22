@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T12:52:53Z
+updated_at: 2026-12-22T13:26:32Z
 parent: qou-pcit
 ---
 
@@ -35,3 +35,8 @@ Claimed by backlog lane 2 (evening). Plan: the crossing moments expand in q-Herm
 ## 2026-12-22, backlog lane 2 (evening)
 
 Proved in Lean, whole statement, nothing cited any more: BraidKnotOctonion/QGaussianObstruction.lean, q_gaussian_obstruction (no two-mode q-Fock vacuum for q > 1; growth; Hankel determinants = prod [k]^(n-k); an explicit probability measure, 2 sinh(xi)/sqrt(q-1) with xi a symmetric mixture of two Gaussians; no exponential moment for any such measure). Combinatorics over any commutative ring in MathlibExt/CrossingMoments.lean and CrossingMomentHankel.lean. Axioms propext, Classical.choice, Quot.sound. New written proof. Statement corrected: two or more modes, since the one-mode q-Fock form is positive for q > 1. On branch lane2-markov-weights, stays in progress until merged.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Correction: the Lean style check (strangler) had failed on the first version (8 findings: analysis outside QOU/Transcendental, field class). Reorganised at e154687dcb: algebra over any commutative ring in MathlibExt/CrossingMomentAlgebra.lean, one analytic statement per file under QOU/Transcendental/BraidKnotOctonion/QGaussianObstruction/. Same theorem name and statement; axioms propext, Classical.choice, Quot.sound.
