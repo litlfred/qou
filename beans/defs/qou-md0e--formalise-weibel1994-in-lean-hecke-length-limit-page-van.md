@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:35:37Z
+updated_at: 2026-12-22T19:20:36Z
 parent: qou-pcit
 ---
 
@@ -39,3 +39,8 @@ Lean proves the statement weibel1994 gives at the locator above, in the form the
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). `hecke_generic_limit_page` is on main and is the lean.ref. Stays open for q a root of unity.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Now proved in full on local branch lane2-wave3 (commit 78fb2e49a3): `hecke_centre_and_separability` (BraidKnotOctonion/HeckeSeparable.lean) gives separability of H_n(R,q) over any commutative ring in which q and [1]_q..[n]_q are units, q a root of unity or 1 included; `hecke_length_limit_page_vanishing` is the corollary. provedIn removed there. Waits for the owner's card and its pull request.

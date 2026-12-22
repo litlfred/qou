@@ -1,7 +1,6 @@
 ---
 # qou-qek8
-$schema: bean/1.0.0
-title: 'Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)'
+title: Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)
 status: completed
 type: task
 priority: normal
@@ -11,7 +10,7 @@ tags:
     - spectral-sequence
     - hochschild
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T19:20:37Z
 parent: qou-pcit
 ---
 
@@ -32,3 +31,8 @@ Branch `claude/project-thread-7qhxct` (commit 079ceebec5), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Done: `QOU.BraidKnot.gb_spectral_sequence_converges` is the lean.ref; Weibel stays as the literature source.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+The last cited sentence of prop:gb-spectral-sequence (split case) is proved on local branch lane2-wave3: `gb_spectral_sequence_full`. Waits for the owner's card and its pull request.
