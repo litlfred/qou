@@ -10,7 +10,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:04:28Z
 parent: b9cj
 ---
 
@@ -261,3 +261,5 @@ Coordinator assignment (backup qou-r8nu). Session https://claude.ai/code/session
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1"): read again, no change. Open research; missing input is still the region matrices M_R(x;q) for the six certified (-2,3,7) blocks.

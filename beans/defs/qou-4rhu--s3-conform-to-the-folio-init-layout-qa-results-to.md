@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:04:28Z
 parent: qou-n4r9
 ---
 
@@ -62,3 +62,5 @@ Part 1 (QA to qa-reports) landed in #7518. Part 2 had slipped (5 README sections
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1"): re-measured with cat-harness-tools/scripts/check-layout-norms.ts: the same 5 folders declared inside folio/ (four lean/ folders and folio/references). Only this owner call is left.

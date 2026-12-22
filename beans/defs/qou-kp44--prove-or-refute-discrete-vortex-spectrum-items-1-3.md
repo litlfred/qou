@@ -9,7 +9,7 @@ tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:44Z
-updated_at: 2026-12-22T19:45:02Z
+updated_at: 2026-12-22T20:04:28Z
 parent: b9cj
 ---
 
@@ -38,3 +38,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Owner card posted: define the vortex energy as the scaled q-Casimir (q-rotor), which makes items 1-2 provable. Lean being prepared on that basis.
+
+2026-12-22: Lean ready, QOU/FluidDynamics/VortexRotorSpectrum.lean on branch claude/f6a-lean-flip-rotor-2026-12-22 (axioms propext, Quot.sound; commutative ring, q = s^2, q - 1/q regular). apply_string: the q-rotor is c[j][j+1] on the spin-j string. transition: E_{j+1} - E_j = c[2j+2]. The selection rule stays an assumption. Draft text: /mnt/project-files/r5-f6a-work/vortex-rotor/. Waiting for the owner's card; apply after #17502 merges (shared file bec-vortex-data).
