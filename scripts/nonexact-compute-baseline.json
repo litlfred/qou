@@ -3006,9 +3006,6 @@
 "precision": 1
 },
 "computations/probes/gap2_mtau_hyperbolic_census_torsion/gap2_mtau_hyperbolic_census_torsion_probe.py": {
-"rootfind": 2
-},
-"computations/probes/gap3_ngen3_bring_prym_riemann_roch/gap3_ngen3_bring_prym_riemann_roch_probe.py": {
 "rootfind": 1
 },
 "computations/probes/gap3b_t29_composite_decay_threshold/gap3b_t29_composite_decay_threshold_probe.py": {
@@ -4315,8 +4312,7 @@
 "quadrature": 1
 },
 "computations/probes/q_tetra_fcc_deficit/q_tetra_fcc_deficit_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/q_volume_carrier_probe.py": {
 "quadrature": 2

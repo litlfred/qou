@@ -362,6 +362,9 @@
   },
   "computations/standard_model/higgs_self_coupling_words/probe.py": {
    "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/probes/gap3_ngen3_bring_prym_riemann_roch/gap3_ngen3_bring_prym_riemann_roch_probe.py": {
+   "rootfind": "inverts the j-invariant on the line Re tau = -1/2 at j = -121945/32, a non-CM value, so tau0 is transcendental (Schneider); no closed form exists, and the 80-dps root is checked against j(tau0) and j(5 tau0) to 1e-72 (work item qou-k455)"
   }
  },
  "rust": {
