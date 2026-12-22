@@ -92,8 +92,7 @@ HERE = Path(__file__).resolve().parent
 COMPUTE_DIR = HERE.parent
 
 # Vol(𝓑₃) = 8·G (same 50-dps literal as the T2 probe / knot_volumes).
-VOL_BORROMEAN_8G = mp.mpf(
-    "7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 MATCH_TOL = mp.mpf("0.005")   # 0.5 % relative
 NEAR_TOL = mp.mpf("0.05")     # 5 % relative
