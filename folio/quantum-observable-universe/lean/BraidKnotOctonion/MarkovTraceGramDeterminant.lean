@@ -386,11 +386,12 @@ theorem traceForm_bijective_iff_forall (hqi : q * qi = 1) (n : ℕ) :
     omega
 
 /-- **`prop:markov-trace-gram-determinant`.** Let `q` be a unit of the commutative ring `R` and
-`z ∈ R`, and let `T` be the Markov trace on the tower `H_{n+1}(R, q)` with parameter `z`.
+`z ∈ R`. The tower `H_{n+1}(R, q)` has exactly one Markov trace `T` with parameter `z`, and:
 1. `T(x) = τ(x · ∏_k (1 + z L̃_k))`, with `τ` the coefficient of `T_1`.
 2. The determinant of `(T(T_v T_w))` is `ε ∏_λ (∏_{x ∈ λ} (1 + z q^{c(x)} [c(x)]_q))^{(f^λ)²}`.
 3. The form `(x, y) ↦ T(x y)` is perfect exactly when `1 + z q^c [c]_q` is a unit for `|c| ≤ n`. -/
-theorem markov_trace_gram (hqi : q * qi = 1) (T : MarkovTraceFamily R q qi z) (n : ℕ) :
+theorem markov_trace_gram (hqi : q * qi = 1) : ∃ T : MarkovTraceFamily R q qi z,
+    (∀ (S : MarkovTraceFamily R q qi z) n x, S.tr n x = T.tr n x) ∧ ∀ n : ℕ,
     (∀ x, T.tr n x = symTrace q qi n
       (x * ((List.range (n + 1)).map fun k => 1 + z • jm q qi n k).prod)) ∧
     LinearMap.det (LinearMap.pi fun v => ∑ w, T.tr n (stdElt n v * stdElt n w) • LinearMap.proj w :
@@ -401,8 +402,7 @@ theorem markov_trace_gram (hqi : q * qi = 1) (T : MarkovTraceFamily R q qi z) (n
               ^ (Fintype.card (StandardYoungTableau (partitionShape lam)) ^ 2) ∧
     (Function.Bijective ((LinearMap.mul R (Hecke R q qi n)).compr₂ (T.tr n))
       ↔ ∀ c : ℤ, c.natAbs ≤ n → IsUnit (1 + z * num q qi c)) := by
-  have hT : T.tr n = tr q qi z n := LinearMap.ext (eq_ocneanuTrace q qi z T n)
-  rw [hT]
+  refine ⟨ocneanuTraceFamily q qi z, eq_ocneanuTrace q qi z, fun n => ?_⟩
   exact ⟨tr_eq_symTrace_mul_jmFactor z hqi n, det_gram q qi z hqi n,
     traceForm_bijective_iff_forall z hqi n⟩
 

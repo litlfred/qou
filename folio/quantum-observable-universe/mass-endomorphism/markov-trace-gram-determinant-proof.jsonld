@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "cites": [
+    "references/jones1987",
     "references/tolmachov-zhylinskyi2025"
   ],
   "text": "markov-trace-gram-determinant-proof.md",

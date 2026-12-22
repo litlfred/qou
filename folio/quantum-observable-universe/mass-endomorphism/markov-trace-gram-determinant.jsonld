@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/prf-markov-trace-gram-determinant"
   ],
   "cites": [
+    "references/jones1987",
     "references/tolmachov-zhylinskyi2025",
     "references/geckpfeiffer2000"
   ],

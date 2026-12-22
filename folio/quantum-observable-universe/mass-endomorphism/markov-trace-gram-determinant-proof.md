@@ -1,6 +1,12 @@
 The Markov trace differs from $\tau$ by one factor, and that factor is diagonal in the
 splitting of the algebra. So the determinant is the product of its diagonal entries.
 
+**Existence and uniqueness of the trace.** Suppose that $\mathrm{tr}_z$ is a trace function on $H_m$. The algebra
+$H_{m+1}$ is spanned by the elements $a$ and $a \sigma_m b$ with $a, b \in H_m$, and a Markov trace on it must
+take the values $\mathrm{tr}_z(a)$ and $z\, \mathrm{tr}_z(ba)$ there. So there is at most one. There is one: $H_{m+1}$ is the
+direct sum of $H_m$ and $H_m \otimes_{H_{m-1}} H_m$, by $a \otimes b \mapsto a \sigma_m b$, so these values define a linear
+function, and the braid relation and the quadratic relation show that it is a trace function \cite{jones1987}.
+
 **(1) The factor.** Write $H = H_m$, $H' = H_{m+1}$ and $\sigma = \sigma_m$, so that $H'$ is spanned by
 the elements $a$ and $a \sigma b$ with $a, b \in H$. There is a map of $H$-bimodules
 $E \colon H' \to H$ with $E(a) = a$ and $E(a \sigma b) = 0$, and $\tau = \tau \circ E$: this is the

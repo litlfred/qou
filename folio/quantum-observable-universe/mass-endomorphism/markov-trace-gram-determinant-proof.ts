@@ -4,5 +4,5 @@ export default proof({
   label: "prf:markov-trace-gram-determinant",
   title: "Proof of the Gram determinant of the Markov trace on $H_n(R, q)$",
   uses: ["prop:markov-trace-gram-determinant", "prop:hecke-separable-quantum-integers"],
-  cites: ["tolmachov-zhylinskyi2025"],
+  cites: ["jones1987", "tolmachov-zhylinskyi2025"],
 });
