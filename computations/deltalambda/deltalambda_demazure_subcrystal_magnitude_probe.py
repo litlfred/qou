@@ -132,12 +132,12 @@ def q_int(k: int, q: mp.mpf) -> mp.mpf:
     return sum((q ** j for j in range(k)), mp.mpf(0))
 
 
-def demazure_ratio(trunc, q: mp.mpf) -> mp.mpf:
-    """ρ_dem(A) for coset-chain truncation trunc = (t_3, ..., t_A), t_k ∈ {0..k-1}.
+def demazure_ratio(levels, q: mp.mpf) -> mp.mpf:
+    """ρ_dem(A) for coset-chain truncation levels = (t_3, ..., t_A), t_k ∈ {0..k-1}.
     W^dem_A = [2]_q · ∏_{k=3..A} [t_k+1]_q ; reference W^dem_2 = [2]_q ; so
     ρ_dem(A) = ∏_{k=3..A} [t_k+1]_q.  (deuteron A=2 kept FULL = saturated reference)."""
     out = mp.mpf(1)
-    for k, tk in enumerate(trunc, start=3):
+    for k, tk in enumerate(levels, start=3):
         out *= q_int(tk + 1, q)
     return out
 

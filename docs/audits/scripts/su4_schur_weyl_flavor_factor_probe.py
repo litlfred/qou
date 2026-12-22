@@ -89,10 +89,10 @@ def main():
 
     # 2. truncation is Pauli-specific to the antisymmetric channel
     sym_dims = {n: gl_dim((n,)) for n in range(1, 8)}       # symmetric [n]: dim C(n+3,3)
-    truncation_specific = (all(col_dims[n] == 0 for n in (5, 6, 7))
-                           and all(sym_dims[n] > 0 for n in (5, 6, 7)))
+    pauli_antisym_specific = (all(col_dims[n] == 0 for n in (5, 6, 7))
+                              and all(sym_dims[n] > 0 for n in (5, 6, 7)))
     check("truncation_is_pauli_antisymmetric_specific",
-          truncation_specific,
+          pauli_antisym_specific,
           f"antisym ∧^n(C^4)=0 for n>4 (Pauli on 4 flavors) while symmetric [n] dim "
           f"stays >0 (n=5:{sym_dims[5]}, n=6:{sym_dims[6]}) ⇒ the n=4 truncation is the "
           "ANTISYMMETRIC channel closing at the α, a Schur–Weyl fact, not a fit")

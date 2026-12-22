@@ -159,28 +159,63 @@ def ohara_energy(m: int, ell: int, tau):
     if length == 0:
         return None
     vhat = v / length
-
-    def integrand(s):
-        d_arc = min(s, length - s)
-        if d_arc <= 0:
-            return mp.mpf(0)
-        disp = s * vhat
-        best = None
-        for a in range(-LATTICE_R, LATTICE_R + 1):
-            for b in range(-LATTICE_R, LATTICE_R + 1):
-                lam = mp.mpf(a) + mp.mpf(b) * tau
-                # the TRIVIAL translates 0 and v reproduce d_arc exactly, so
-                # keeping them makes the integrand 1e80 - 1e80 at the endpoints.
-                if abs(lam) < TOL or abs(lam - v) < TOL:
+    key_dps = max(15, mp.mp.dps - 5)
+    pts: dict[str, tuple] = {}
+    for r2, u_lam, h_lam, is_triv in (
+        (mp.mpf(0), mp.mpf(0), mp.mpf(0), True),
+        (length * length, length, mp.mpf(0), True),
+    ):
+        pts[mp.nstr(u_lam, key_dps)] = (r2, u_lam, h_lam, is_triv)
+    for a in range(-LATTICE_R, LATTICE_R + 1):
+        for b in range(-LATTICE_R, LATTICE_R + 1):
+            lam = mp.mpf(a) + mp.mpf(b) * tau
+            if abs(lam) < TOL or abs(lam - v) < TOL:
+                continue
+            z = lam * mp.conj(vhat)
+            u_lam = mp.re(z)
+            h_lam = abs(mp.im(z))
+            r2 = abs(lam) ** 2
+            k = mp.nstr(u_lam, key_dps)
+            if k not in pts or r2 < pts[k][0]:
+                pts[k] = (r2, u_lam, h_lam, False)
+    lines = sorted(pts.values(), key=lambda item: item[1])
+    hull = []
+    for r2, u_lam, h_lam, is_triv in lines:
+        while hull:
+            x_prev, r2_p, u_p, h_p, _ = hull[-1]
+            if u_lam == u_p:
+                if r2 < r2_p:
+                    hull.pop()
                     continue
-                d = abs(disp - lam)
-                if best is None or d < best:
-                    best = d
-        if best is None or best >= d_arc:
-            return mp.mpf(0)
-        return 1 / best ** 2 - 1 / d_arc ** 2
-
-    return length * mp.quad(integrand, [mp.mpf(0), length / 2, length])
+                break
+            x_int = (r2 - r2_p) / (2 * (u_lam - u_p))
+            if x_int <= x_prev:
+                hull.pop()
+            else:
+                hull.append((x_int, r2, u_lam, h_lam, is_triv))
+                break
+        if not hull:
+            hull.append((-mp.inf, r2, u_lam, h_lam, is_triv))
+    half_L = length / 2
+    total = mp.mpf(0)
+    for idx, (x0, r2, u_lam, h_lam, is_triv) in enumerate(hull):
+        x1 = hull[idx + 1][0] if idx + 1 < len(hull) else mp.inf
+        s_lo = max(mp.mpf(0), x0)
+        s_hi = min(length, x1)
+        if s_hi <= s_lo or is_triv:
+            continue
+        if h_lam < TOL:
+            return None
+        segs = (
+            [(s_lo, half_L, True), (half_L, s_hi, False)]
+            if s_lo < half_L < s_hi
+            else [(s_lo, s_hi, s_hi <= half_L)]
+        )
+        for seg_a, seg_b, is_left in segs:
+            i_amb = (mp.atan((seg_b - u_lam) / h_lam) - mp.atan((seg_a - u_lam) / h_lam)) / h_lam
+            i_arc = ((-1 / seg_b) - (-1 / seg_a)) if is_left else ((1 / (length - seg_b)) - (1 / (length - seg_a)))
+            total += i_amb - i_arc
+    return length * total
 
 
 def main() -> int:
