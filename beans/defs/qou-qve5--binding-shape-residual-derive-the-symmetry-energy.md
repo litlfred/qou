@@ -2,7 +2,7 @@
 # qou-qve5
 $schema: bean/1.0.0
 title: 'Binding SHAPE residual: derive the symmetry-energy term of the additive log law from the bond graph — isospin coefficient has the wrong sign (κ=+2(q₀−1)=+0.22 vs data ≈ −0.15); formalize-first, no fit (gm4q / qou-brng / 1ppQ reanalysis §5 item 3)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -46,3 +46,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-19 — cup-cap Q readout: corpus isospin terms on ⁶He → ⁶Li (PR https://github.com/litlfred/qou/pull/16029, issue #16028)
 Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(⁶He → ⁶Li) is −0.39 to −0.77 MeV vs 3.505. Added as they stand: continuous −a_kin(N−Z)²/A overshoots (+5.35 at sphere, +7.78 at FCC density); the wired Pauli ladder points the WRONG way (−7.78), because the odd-odd SU(4) label charges the T = 0 daughter ⁶Li a |N−Z| = 2 cost; ladder without label 0; like-pair bonus another −1.28. All cancel on ³H → ³He. Missing object: T = 0 pn pair binding. Same rule hits every T = 1 → odd-odd N = Z β⁻ decay (¹⁴C → ¹⁴N, §3x +1503 %); link untested. Thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy
+
+## 2026-12-22 claimed (thread "Prove the 3D binding network conjectures", session https://claude.ai/code/session_01Qmmkt6Arwjk4z3miAFLHFc)
+Starting: derive the (N-Z)^2/A term from the bond-cut identity under a counted layout.
