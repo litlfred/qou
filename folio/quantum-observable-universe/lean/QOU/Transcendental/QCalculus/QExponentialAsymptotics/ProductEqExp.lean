@@ -49,7 +49,19 @@ theorem tprod_eq_exp_tsum {q x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hx : �
       ring
     rw [e, tsum_mul_right, tsum_geometric_of_norm_lt_one hq2]
     rw [inv_pow, two_mul, pow_add]
-    exact QCalculus.QExponential.coeff_identity _ (pow_ne_zero n hq0)
+    have hu : q ^ n ≠ 0 := pow_ne_zero n hq0
+    have hd : 1 - q ^ n * q ^ n ≠ 0 := by
+      intro h0
+      rw [two_mul, pow_add, ← sub_eq_zero.mp h0, norm_one] at hq2
+      exact lt_irrefl _ hq2
+    have hd' : q ^ n - (q ^ n)⁻¹ ≠ 0 := by
+      intro h0
+      exact hd (by linear_combination (-(q ^ n)) * h0 - mul_inv_cancel₀ hu)
+    have key := QCalculus.QExponential.coeff_identity (mul_inv_cancel₀ hu) (mul_inv_cancel₀ hd)
+      (mul_inv_cancel₀ hd')
+    calc (1 - q ^ n * q ^ n)⁻¹ * (q ^ n * (-x) ^ n / n)
+        = ((1 - q ^ n * q ^ n)⁻¹ * q ^ n) * ((-x) ^ n / n) := by ring
+      _ = _ := by rw [key, div_mul_eq_div_div, div_eq_mul_inv ((-x) ^ n / (n : ℂ))]; ring
   have hsum : ∑' a, Complex.log (1 - z a) =
       ∑' n : ℕ, (-x) ^ n / (n * (q ^ n - (q⁻¹) ^ n)) := by
     have h1 : ∑' a, -Complex.log (1 - z a) = ∑' a, ∑' n, F (a, n) :=
