@@ -1986,6 +1986,7 @@ import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Perturb
 import QOU.MassTheory.FiveTwoOffset.Signs
+import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
 import QOU.MassTheory.FormCTwoLoopChannelShare
 import QOU.MassTheory.FormCTwoLoopHodgeChannels
