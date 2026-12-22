@@ -5671,6 +5671,10 @@ import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal.BindingFormulaS
 import QOU.Transcendental.Nuclear.DeuteronBondDropReal
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
 import QOU.Transcendental.Nuclear.E0ReductionWordCount
+import QOU.Transcendental.Nuclear.E0ReductionWordCount.E0RatioEqTsum
+import QOU.Transcendental.Nuclear.E0ReductionWordCount.E0RatioEqFreeSubNf
+import QOU.Transcendental.Nuclear.E0ReductionWordCount.LeadingIdealPowersSum
+import QOU.Transcendental.Nuclear.E0ReductionWordCount.FreeTwoGenDiverges
 import QOU.Transcendental.Nuclear.E0TowerWordWeights
 import QOU.Transcendental.Nuclear.E0WeightAllWordsReal
 import QOU.Transcendental.Nuclear.E0WeightCandidatesReal
