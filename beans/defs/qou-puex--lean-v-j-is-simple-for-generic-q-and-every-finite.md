@@ -2,7 +2,7 @@
 # qou-puex
 $schema: bean/1.0.0
 title: 'Lean: V_j is simple for generic q and every finite-rank type-1 simple U_q(sl2)-module is some V_j (closes prop:q-casimir-exists)'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
@@ -28,3 +28,7 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BraidsAndKnots/QCasimirExistsRing.l
 
 
 - 2026-12-22 drum thread: done on branch claude/qou-puex-uqsl2-simple (head 1d7731b9ddc), awaiting owner card. (1) V_n plus rep_surjective. (2) The Kassel VI.3 classification is already on main as MathlibExt/UqSl2Classification.lean (QRep.exists_iso_of_isSimple, isSimple_V, field form), so I did not reprove it. I added a ring-form bridge: qrepEquiv (Uq-modules ≃ QRep), stable_iff, toQRep_rep (V_n = V_{1,n}). (3) Uq.casimir_central in ring form, so the block's lean.ref QOU.UqSl2.Uq.casimir_central now resolves. Strangler clean, KG PASS, preflight pass.
+
+## Closed 2026-12-22
+
+Done. The U_q(sl2) Lean results (rep, rep_surjective, Uq.casimir_central, qrepEquiv, stable_iff, toQRep_rep) landed on main via litlfred/qou#17449 (merged 2026-12-22T20:47Z, owner approved on a card at 20:12Z). Checks at the head: strangler clean, KG PASS, paper preflight pass.
