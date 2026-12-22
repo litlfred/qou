@@ -2,13 +2,13 @@
 # qou-018h
 $schema: bean/1.0.0
 title: Star-Gram tr_M(a b*) is POSITIVE -- the Lorentzian reading was a wrong-pairing artifact; metric arc unblocked
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T13:34:15Z
-updated_at: 2026-11-22T21:54:21Z
+updated_at: 2026-12-22T11:37:00Z
 parent: qou-10v9
 ---
 
@@ -103,3 +103,5 @@ real and unanswered question.
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+_2026-12-22T11:37:00Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
