@@ -11,10 +11,12 @@ bean `qou-86jb`). Cut the strands `0, 1, …, N` of `TL_{N+1}(δ)` into consecut
 `r + 1` strands, block `l` starting at strand `(r + 1) l`. The cable crossing of block `j` past
 block `j + 1` is `Sig j = C ((r+1) j) r r` (`TLCableBraiding.C`).
 
-* `sig_braid`, `sig_far`: the cable crossings satisfy the Artin relations. The braid relation is
-  naturality of the crossing of block `j` past the two-block `j + 1, j + 2` (`C_mul_pl_right`)
-  applied to the crossing inside that two-block, rewritten with the second hexagon
-  (`C_hex_right`). Far commutation holds because the two crossings use disjoint generators.
+* `sig_braid`, `sig_far`: the cable crossings satisfy the Artin relations. By the second
+  hexagon (`C_hex_right`), block `j` crossing the merged block `j+1 ∪ j+2` is
+  `Sig (j+1) · Sig j`. Naturality (`C_mul_pl_right`) slides the crossing inside that merged block,
+  `Sig (j+1)`, through it, where it becomes the same crossing on blocks `j, j+1`, that is `Sig j`.
+  Hence `Sig (j+1) Sig j Sig (j+1) = Sig j Sig (j+1) Sig j`. Far commutation holds because the two
+  crossings use disjoint generators.
 * `cableRep`: hence a group homomorphism from the braid group on `n + 1` strands to the units of
   `TL_{N+1}(δ)`, `σ_j ↦ Sig j`, whenever the `n + 1` blocks fit (`(r+1)(n+1) ≤ N + 1`).
 * `cableRep_comm_blockProd`: for **every** `p ∈ TL_{r+1}(δ)`, every braid commutes with
@@ -22,10 +24,13 @@ block `j + 1` is `Sig j = C ((r+1) j) r r` (`TLCableBraiding.C`).
   `j` to `p` on block `j + 1` and back (`C_mul_pl_left`, `C_mul_pl_right`), and `p` placed on
   two different blocks commute, so the product is unchanged.
 
-With `p` the Jones–Wenzl projector on `r + 1` strands, whose image in `(ℂ²)^{⊗(r+1)}` is the
-spin-`(r+1)/2` module `Sym^{r+1} ℂ²`, the braid group acts on the corner `e TL e` and so on
-`e (ℂ²)^{⊗(r+1)(n+1)} = (Sym^{r+1} ℂ²)^{⊗(n+1)}`. This is the cabled R-matrix representation
-that the KZ side must be compared with. Nothing here uses that `p` is an idempotent.
+With `p` the Jones–Wenzl projector on `r + 1` strands (which needs `[2], …, [r+1]`
+invertible), whose image under the tensor representation `TL → End((ℂ²)^{⊗(r+1)})` (not
+formalised here) is the spin-`(r+1)/2` module `V_{r+1}` (the `q`-symmetric power, equal to
+`Sym^{r+1} ℂ²` at `q = 1`), the braid group acts on the corner `e TL e` and so on
+`V_{r+1}^{⊗(n+1)}`. Up to scalar normalisation this is the cabled R-matrix representation that
+the KZ side must be compared with. The ring-generic content is the commutation; nothing here
+uses that `p` is an idempotent.
 
 Base ring: any commutative ring `K`, with `A` a unit and `δ = A² + A⁻²`. No analysis, no measured
 values.
@@ -57,7 +62,7 @@ theorem X_comm_pl {i t M : ℕ} (h : t + M ≤ N) (hi : i + 2 ≤ t ∨ t + M + 
   conj_of_gens (pl δ t M h) (pl δ t M h) (X δ A N i) (fun j => by
     rw [pl_e]; exact (X_comm_E (by have := j.isLt; omega)).eq) x
 
-/-- Elements placed on blocks that are at least one strand apart commute. -/
+/-- Elements placed on disjoint blocks commute. -/
 theorem pl_comm_pl {t M u L : ℕ} (h : t + M ≤ N) (h' : u + L ≤ N) (hb : t + M + 1 ≤ u)
     (x : TLFin K δ M) (y : TLFin K δ L) : Commute (pl δ t M h x) (pl δ u L h' y) :=
   (conj_of_gens (pl δ u L h') (pl δ u L h') (pl δ t M h x) (fun j => by
