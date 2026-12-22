@@ -24,13 +24,14 @@ from __future__ import annotations
 import itertools
 
 import sympy as sp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 # ---------------------------------------------------------------- input table (empirical)
 INPUTS = {
     "q0_production": "1.109978582751380",  # constants.q_at(40), proton pin, convention D
     "m_mu_over_m_e": "206.7682827",  # CODATA 2022
     "m_tau_over_m_e": "3477.23",  # PDG 2024 (m_tau = 1776.93 MeV / m_e)
-    "r_pe": "1836.152673426",  # CODATA 2022
+    "r_pe": _codata_value("proton-electron mass ratio"),  # CODATA 2022
     "vol_4_1": "2.029883212819307250042405108549040571883378",  # 2 v_tet (period)
     "v_tet": "1.014941606409653625021202554274520285941689",
 }

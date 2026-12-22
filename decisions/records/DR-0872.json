@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L937",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L937",
+      "ref": "docs/coordination/owner-rulings.md#L1134",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1134",
       "quote": "Symmetry probe and draft PR"
     },
     {
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 937"
+      "note": "from owner-rulings.md line 1134"
     }
   ],
   "summary": "α-decay follow-up: preregister and run the full symmetry-orbit average of the placement (T_d of the tetrahedral hole on the tie-break order, times the six sublattice…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L937",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1134",
   "tags": {
     "roles": [
       "adjudicator",

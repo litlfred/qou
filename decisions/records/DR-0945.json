@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L979",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L979",
+      "ref": "docs/coordination/owner-rulings.md#L1188",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1188",
       "quote": "Relabel now + preregistered T(T+4) arm (Recommended)"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 979"
+      "note": "from owner-rulings.md line 1188"
     }
   ],
   "summary": "Relabel the ` | N − Z | ( | N − Z | + 4)` term as `4T(T+2)`, not the SU(4) Casimir, and preregister a `T(T+4)` arm",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L979",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1188",
   "tags": {
     "roles": [
       "adjudicator",

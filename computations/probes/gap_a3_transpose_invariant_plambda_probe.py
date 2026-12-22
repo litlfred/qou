@@ -185,7 +185,6 @@ def main() -> int:
         "gap-a3-transpose-invariant-plambda-probe",
         engine="sympy+mpmath",
     )
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only(
         "docs/audits/2026-06-20-gap-a3-transpose-invariant-plambda.md"
     )
@@ -293,6 +292,7 @@ def main() -> int:
                "admissibility constraint the candidates are built to meet).",
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out = w.save()
     try:
         rel = out.relative_to(COMPUTE_DIR.parent)

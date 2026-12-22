@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1183",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
+  "decides": "Which vertical weight should fix the chart, and therefore ν_q?",
+  "statement": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with c_q = 1. Draft wording for `def:q-navier-stokes` and a corrected `rem:planck-reynolds` (single chart: Re(N) = 2N, independent of q) go on PR #13091 for block-by-block review.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "q-connection: Reeb step weight ħ_q",
+      "chosen": true
+    },
+    {
+      "label": "Exterior derivative: weight 1",
+      "chosen": false
+    },
+    {
+      "label": "Record only, change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L189",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L189",
+      "quote": "q-connection: Reeb step weight ħ_q"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13091",
+      "url": "https://github.com/litlfred/qou/pull/13091"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0nqs"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md` §8–§9; PR #13091; bean `qou-0nqs`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 189"
+    }
+  ],
+  "summary": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L189",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

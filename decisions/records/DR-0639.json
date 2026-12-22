@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L776",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L776",
+      "ref": "docs/coordination/owner-rulings.md#L971",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L971",
       "quote": "Keep N23, record SSS as backup"
     },
     {
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 776"
+      "note": "from owner-rulings.md line 971"
     }
   ],
   "summary": "N23 kept; super summit set average recorded as backup",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L776",
+  "targetLabel": "docs/coordination/owner-rulings.md#L971",
   "tags": {
     "roles": [
       "adjudicator",

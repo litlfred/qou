@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a2833a849aa2",
+          "ts": "548818fb49b5",
+          "lean": "1551951cc3eb",
+          "lean_statement": "25d56e69704b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:02.175Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "evidence": "Lean is sorry-free and non-vacuous, but two gaps are not disclosed. (1) Missing hypothesis: statement spin-from-so3-fiber.md:1 claims 'no non-zero SU(2)-equivariant map' for any K, and md:3 says 'phi = 0 because (K^3)^{\\otimes k} has no 2-torsion' without assuming char K != 2. Lean spin-from-so3-fiber.lean:175 takes 'h2 : forall m : M, m + m = 0 -> m = 0' as an explicit hypothesis. Proof md:9 only gives char 0 as an example ('such as a vector space over a field of characteristic 0'). The statement needs char K != 2 (or K = C). (2) Steps 2 and 3 (z acts as identity on tensor powers, z acts as -1 on K^2) are not formalised, and neg_one_conj (lean:165) is never connected to hypothesis hM of equivariant_zero_of_central_sign. The proof md does not say these steps are prose-only. Side note: the .ts caveat dated 2026-06-01 still says 'core conjecture unaffected (spin = SO(3) lift)', which contradicts the negative result.",
+        "notes": "Step1 -> neg_one_conj ((-1)*x*(-1)=x, any Ring; lean:165-166). Step2 -> no Lean (prose only). Step3 -> no Lean, enters as hypothesis hN. Step4 -> equivariant_zero_of_central_sign (lean:171-183): hphi at n, rewrite with hN, hM and map_neg, get phi n + phi n = 0, then h2. Matches the narrative exactly. Hypotheses hM, hN, hphi, h2 are structural and do not restate the conclusion. Axioms: neg_one_conj [propext]; equivariant_zero_of_central_sign [propext, Quot.sound]. verify-lean-direct EXIT 0, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "ebb1f74cd424",
+          "ts": "0f9ced8d41b4",
+          "lean": "1551951cc3eb",
+          "lean_statement": "25d56e69704b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:58.954Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "notes": "Step1 (z=-1 conj trivial) -> neg_one_conj (lean:165); Step4 (equivariant map zero) -> equivariant_zero_of_central_sign (lean:171), char 0 in statement discharges h2 (no 2-torsion); Steps 2-3 disclosed as prose, entering Lean as hypotheses hM/hN (proof.md 'What the Lean covers'). Statement now has char 0. .ts caveat (2026-06-01) prefixed 'Superseded 2026-12-15', no longer contradicts. No measured values. verify-lean-direct EXIT 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:47:58.954Z"
+}

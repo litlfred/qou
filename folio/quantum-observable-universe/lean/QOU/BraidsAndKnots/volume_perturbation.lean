@@ -74,12 +74,13 @@ class VolumePerturbationContext (K : Type*) [CommRing K] where
   /-- Definitional link: the Markov parameter `z = 1 / (t + 1/t) = t / (t² + 1)`,
       `t = √q`, stated as `z · (t² + 1) = t`. -/
   z_def : z * (t ^ 2 + 1) = t
-  /-- Reduction 1 (Markov stabilization peel): going from `H_k` to `H_{k+1}`
-      contributes a factor `z²` times the Markov-reduced strand amplitude. -/
+  /-- Reduction 1 (Markov stabilization peel), **assumed, not derived**: going from
+      `H_k` to `H_{k+1}` contributes a factor `z²` times the Markov-reduced strand
+      amplitude. -/
   markov_peel_factor : ∀ k : ℕ, 4 ≤ k →
     δΦ k = z ^ 2 * strandAmplitude k
-  /-- Reduction 2 (figure-eight strand amplitude): the Markov-reduced strand
-      amplitude equals `Vol(4_1) · [k − 3]_q` for `k ≥ 4`. -/
+  /-- Reduction 2 (figure-eight strand amplitude), **assumed, not derived**: the
+      Markov-reduced strand amplitude equals `Vol(4_1) · [k − 3]_q` for `k ≥ 4`. -/
   strand_amplitude_eq : ∀ k : ℕ, 4 ≤ k →
     strandAmplitude k = Vol_41 * QOU.QInteger.qIntBalZ q ((k : ℤ) - 3)
 
