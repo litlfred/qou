@@ -8,6 +8,7 @@ import Mathlib.Analysis.NormedSpace.Connected
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # `Abstract`, step 16 of 23: `omegaS_growth`

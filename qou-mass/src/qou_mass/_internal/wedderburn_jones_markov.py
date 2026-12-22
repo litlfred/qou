@@ -119,8 +119,16 @@ def y_lambda_at(
     workers: int | None = None,
     *,
     exact: bool = False,
+    max_rows: int | None = None,
 ) -> dict[tuple, sp.Expr]:
     """Jones-Markov y_λ(q) at H_n — registry convention **D** since 2026-08-09.
+
+    `max_rows` (opt-in, default `None` = every partition, unchanged): with
+    `max_rows=2` only the shapes (n − k, k) are enumerated and returned. At D
+    every shape with three or more rows has y_λ = 0 exactly, so the returned
+    values and the normalisation are unchanged; at n = 30 this is 16 shapes
+    instead of 5604 (preregistration `probes/two_row_y_lambda/`). Callers
+    that index a ≥3-row shape must keep the default.
 
     `exact=True` (opt-in, bean `qou-g1gz`): for an exact rational `q_val`
     (`sympy.Rational`/`Integer`, `int`, `fractions.Fraction`) return y_λ as
@@ -195,9 +203,10 @@ def y_lambda_at(
                 f"{type(q_val).__name__}; pass sympy.Rational, int or Fraction"
             )
         from y_lambda_su_n import y_lambda_su_n_symbolic as _y_su_n_sym
-        return {sh: sp.Rational(v) for sh, v in _y_su_n_sym(n, q_exact, 2).items()}
+        return {sh: sp.Rational(v)
+                for sh, v in _y_su_n_sym(n, q_exact, 2, max_rows).items()}
     if q_val is not None and not _symbolic:
-        _y = _y_su_n(n, _mp.mpf(str(q_val)), 2)
+        _y = _y_su_n(n, _mp.mpf(str(q_val)), 2, max_rows)
         # 50, not 30. The `30` here was the binding L1 precision constraint on
         # every tr_M routed through this function (~155 consumers) — and it
         # survived the convention-C excision unchanged, so it still binds on
@@ -231,7 +240,7 @@ def y_lambda_at(
     # It is also far cheaper than the C path it replaces: C needed an ~18 min
     # linear solve at n=4, this is a product formula and returns instantly.
     from y_lambda_su_n import y_lambda_su_n_symbolic as _y_su_n_sym
-    return _y_su_n_sym(n, Q_SYM if q_val is None else q_val, 2)
+    return _y_su_n_sym(n, Q_SYM if q_val is None else q_val, 2, max_rows)
 
 
 def _y_lambda_at_convention_C_HISTORICAL(

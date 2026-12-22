@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import averaged_strong_readout_probe as base  # noqa: E402
 from averaged_strong_readout_probe import mp, fmt, set_compute_dps, mtc, coulomb_energy_mev, ShellTerm  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 BANDS = [(17, 56), (57, 150), (151, 300)]
 
@@ -63,7 +64,7 @@ def main():
            "rows": [{"Z": r["Z"], "N": r["N"], "proved_optimal": r["proved"], "S_best_MeV": fmt(r["S_best"], 15),
                      "B_prod_MeV": fmt(r["B_prod"], 12), "B_swap_MeV": fmt(r["B_swap"], 12),
                      "B_best_MeV": fmt(r["B_best"], 12), "B_AME_MeV": fmt(r["B_AME"], 12)} for r in rows]}
-    (HERE / "ground-state-exact-maximum-rescore.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "ground-state-exact-maximum-rescore.witness.json", out, indent=1)  # fills engine/scriptFile/commitSha (I14)
 
 
 if __name__ == "__main__":

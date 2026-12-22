@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T14:41:17.014381+00:00",
-  "commitSha": "d25e9bccfeb5b1982b370400df5c68a4e33366bc",
+  "computedAt": "2026-12-19T16:42:23.546942+00:00",
+  "commitSha": "3368248bd47d125046d976cbc9b29739048bde9a",
   "assertions": [
     {
       "name": "Q_A_witness_matches_live_single_wrap",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "qbeta-habiro-residual",
   "scriptFile": "qbeta_habiro_residual_probe.py",
-  "scriptHash": "43c98fbee40a",
-  "scriptCommitSha": "9ed1ad9e84090d2eddadaf9e6830d968a7859c47",
+  "scriptHash": "f52638c60469",
+  "scriptCommitSha": "20e31af6c6c6aebb92b02443d7c141047e89b19f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,7 +50,7 @@
     ],
     "reproduce": "python3 -u computations/probes/qbeta_habiro_residual_probe.py"
   },
-  "description": "σ_theory vs σ_CAL decomposition of the production Q_β residual at the canonical (proton-pinned) q₀. Recomputed LIVE — settles the q0-repin staleness question: the ~1248 ppb is the genuine Q_N2 truncation residual, NOT a stale-witness artifact. Anti-flip-flop per ck-dk-canonical-registry.md §8: proposes NO new c_k wiring.",
+  "description": "σ_theory vs σ_CAL decomposition of the production Q_β residual at the canonical (proton-pinned) q₀. Recomputed LIVE — settles the q0-repin staleness question: the 602242.2 ppb is the genuine Q_N2 truncation residual, NOT a stale-witness artifact. Anti-flip-flop per ck-dk-canonical-registry.md §8: proposes NO new c_k wiring.",
   "contentBlock": "rem:beta-decay-energy-scale",
   "data": {
     "q0_anchor": "m_p/m_e (proton; owner ruling 2026-08-21)",
@@ -69,7 +69,7 @@
     "anchor_stability_q0_worstcase_shift_ppb": "29.8626834498994476884405702197027393536559538684770740814929",
     "c3_cross_anchor_swing_pct": "2.37480000000000000000000000000000000000000000000000000000000",
     "c3_dcdq": "3840000.00000000000000000000000000000000000000000000000000000",
-    "verdict": "The 1248 ppb is σ_theory (formula truncation), NOT σ_CAL (σ_CAL ≈ 0.29 ppb, m_e-dominated; q₀ contributes 0.007 ppb). It is theory-improvable IN PRINCIPLE, but the ONLY known route below it is the fitted/near-match c_3 ladder, which FAILS the cross-anchor test (2.98 % swing) and is registry-REFUTED as a real-q derivation. No PROVED higher-order Habiro term exists. Closing 1248 → 7.8 ppb (the L2 100× target, itself BELOW the 779.7 ppb σ_exp floor) is Subgoal-2 / owner-gated q₀ work. NOT improvable by derivation today.",
+    "verdict": "The 602242.2 ppb is σ_theory (formula truncation), NOT σ_CAL (σ_CAL ≈ 0.31 ppb, m_e-dominated; q₀ contributes 0.002 ppb). It is theory-improvable IN PRINCIPLE, but the ONLY known route below it is the fitted/near-match c_3 ladder, which FAILS the cross-anchor test (2.37 % swing) and is registry-REFUTED as a real-q derivation. No PROVED higher-order Habiro term exists. Closing 602242.2 → 4.857 ppb (the L2 100× target, itself BELOW the 485.7 ppb σ_exp floor) is Subgoal-2 / owner-gated q₀ work. NOT improvable by derivation today.",
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",

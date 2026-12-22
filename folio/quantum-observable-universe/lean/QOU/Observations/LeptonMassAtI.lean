@@ -25,14 +25,14 @@ per crossing, the generators become the unipotent `A₀ = [[1, −i], [0, 1]]` a
 **Step 2. The trace.** Every N = 2 ring mass carries the factor `q² + 1 = q·[2]_q`, the quantum
 dimension, which vanishes at `q = i`. So all masses vanish there. Writing `m = (q² + 1)·J`, the
 reduced masses `J` at `q = i` are
-`J_e = −2`, `J_μ = 4`, `J_τ = −8` (`reduced_at_i`). Their absolute values are
+`J_e = −2`, `J_μ = 4`, `J_{C0} = −8` (`reduced_at_i`). Their absolute values are
 `|2 − tr img(β)|`: the traces are 0, 6 and 10 (`LeptonWordsCatMap.traces`), and these values are
 the link determinants of Hopf, T(2,4) and Whitehead (`reduced_eq_two_sub_trace`). Hence
-`m_μ/m_e → −2` and `m_τ/m_μ → −2` at `q = i` (`ratio_at_i`): the ladder doubles.
+`m_μ/m_e → −2` and `m_{C0}/m_μ → −2` at `q = i` (`ratio_at_i`): the ladder doubles.
 
 What this does not do: it gives the ratios at `q = i`, not at `q₀`. It does not derive CAL-2.
 The general statement that `J(i) = ±(2 − tr)` holds for every 3-braid is checked here only on
-the three lepton words.
+the three words `e`, `μ`, `C0`.
 -/
 
 namespace QOU.Observations.LeptonMassAtI
@@ -139,11 +139,11 @@ theorem stdBlock_at_i {i : F} (hi : i * i = -1) :
 /-- Reduced masses `J = m/(q² + 1)` (writhe-framed N = 2 trace, `def:mass-identity`). -/
 noncomputable def Je (q : F) : F := (q ^ 4 + 1) * Ring.inverse (q ^ 6)
 noncomputable def Jmu (q : F) : F := (q ^ 8 + q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 12)
-noncomputable def Jtau (q : F) : F :=
+noncomputable def Jc0 (q : F) : F :=
   (q ^ 10 - q ^ 8 + 2 * q ^ 6 - q ^ 4 + 2 * q ^ 2 - 1) * Ring.inverse (q ^ 8)
 
 theorem reduced_at_i {i : F} (hi : i * i = -1) :
-    Je i = -2 ∧ Jmu i = 4 ∧ Jtau i = -8 := by
+    Je i = -2 ∧ Jmu i = 4 ∧ Jc0 i = -8 := by
   have h2 : i ^ 2 = -1 := by rw [sq]; exact hi
   have h4 : i ^ 4 = 1 := by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2]; norm_num
   have h6 : i ^ 6 = -1 := by rw [show (6 : ℕ) = 4 + 2 from rfl, pow_add, h4, h2]; ring
@@ -152,21 +152,21 @@ theorem reduced_at_i {i : F} (hi : i * i = -1) :
   have h12 : i ^ 12 = 1 := by rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, h4]; norm_num
   have hm : Ring.inverse (-1 : F) = -1 := inverse_eq_of_mul_eq_one (by ring)
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [Je, Jmu, Jtau, h2, h4, h6, h8, h10, h12, hm, Ring.inverse_one] <;> norm_num
+    simp only [Je, Jmu, Jc0, h2, h4, h6, h8, h10, h12, hm, Ring.inverse_one] <;> norm_num
 
-/-- `|J(i)| = |2 − tr img(β)|` on the three lepton words (traces 0, 6, 10). -/
+/-- `|J(i)| = |2 − tr img(β)|` on the words `e`, `μ` and the Whitehead word `C0` (traces 0, 6, 10). -/
 theorem reduced_eq_two_sub_trace {i : F} (hi : i * i = -1) :
     Je i = -(2 - ((Matrix.trace (imgZ wE) : ℤ) : F)) ∧
     Jmu i = -(2 - ((Matrix.trace (imgZ wMu) : ℤ) : F)) ∧
-    Jtau i = (2 - ((Matrix.trace (imgZ wTau) : ℤ) : F)) := by
+    Jc0 i = (2 - ((Matrix.trace (imgZ wC0) : ℤ) : F)) := by
   obtain ⟨h1, h2, h3⟩ := reduced_at_i hi
   obtain ⟨t1, t2, t3, -⟩ := traces
   rw [h1, h2, h3, t1, t2, t3]; norm_num
 
-/-- **The ladder doubles at `q = i`:** `J_μ/J_e = −2` and `J_τ/J_μ = −2`
+/-- **The ladder doubles at `q = i`:** `J_μ/J_e = −2` and `J_{C0}/J_μ = −2`
 (`2` invertible in `F`). -/
 theorem ratio_at_i [Invertible (2 : F)] {i : F} (hi : i * i = -1) :
-    Jmu i * Ring.inverse (Je i) = -2 ∧ Jtau i * Ring.inverse (Jmu i) = -2 := by
+    Jmu i * Ring.inverse (Je i) = -2 ∧ Jc0 i * Ring.inverse (Jmu i) = -2 := by
   obtain ⟨h1, h2, h3⟩ := reduced_at_i hi
   have h2i : (2 : F) * ⅟2 = 1 := mul_invOf_self _
   have hE : Ring.inverse (-2 : F) = -⅟2 := inverse_eq_of_mul_eq_one (by linear_combination h2i)

@@ -81,7 +81,11 @@ theorem w_sq_sub : w ^ 2 - w + 1 = 0 :=
     simp only [Complex.add_im, Complex.one_im, add_zero] at him
     exact absurd him (ne_of_gt w_im_pos)
 
-/-! ### The triangulation -/
+/-! ### The triangulation 
+
+Archimedean step: T3 `regularTet_angle₁`. The remaining 1 statement(s) of this file are one per module in the `FigureEightTriangulation/` chain; import `QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.FigureEightTriangulationVolume` for all of them.
+
+-/
 
 /-- The regular ideal tetrahedron. -/
 noncomputable def regularTet : IdealTetrahedron := .ofIm w w_im_pos
@@ -97,35 +101,5 @@ theorem regularTet_angle₁ : regularTet.angle₁ = π / 3 := by
   exact QOU.Knot.Kummer.arg_exp_mul_I
     ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
 
-/-- **`volume (4₁ triangulation) = VOL_4_1`.**
-
-Direct from `blochWigner_lob_exp`: the shape is on the unit circle, so its volume
-is `Cl₂(π/3)` with no further work, and there are two of them. -/
-theorem figureEightTriangulation_volume :
-    figureEightTriangulation.volume = QOU.Knot.FigureEightVolume.VOL_4_1 := by
-  unfold figureEightTriangulation QOU.Knot.FigureEightVolume.VOL_4_1
-  rw [IdealTriangulation.volume_const]
-  show (2 : ℝ) * IdealTetrahedron.volume regularTet = _
-  unfold IdealTetrahedron.volume regularTet
-  show (2 : ℝ) * BlochWigner_lob w = _
-  unfold w
-  rw [QOU.Knot.Kummer.blochWigner_lob_exp (by positivity) (by linarith [Real.pi_pos])]
-
-/-! ### The gluing equations
-
-SnapPy's two 4₁ **edge** equations are `[2,1,0, 2,1,0]` and `[0,1,2, 0,1,2]`.
-With both shapes `w` and parameters `(w, 1/(1−w), 1 − 1/w)`, they read
-`w⁴/(1−w)² = 1` and `((1−w)/w²)² = 1`, and **both reduce to `w² − w + 1 = 0`** —
-the shape's minimal polynomial, exactly as 5₂'s reduce to its cubic.
-
-They hold for every root of `w² − w + 1` in every commutative ring:
-`QOU.Core.EisensteinShape.edge_zero` and `edge_one`, with inverses by `Ring.inverse`.
-For the complex shape `e^{iπ/3}` they read, with `1/x` for `x⁻¹`: -/
-
-example : w ^ 4 * (1 / (1 - w)) ^ 2 = 1 := by
-  simpa only [Ring.inverse_eq_inv, one_div] using QOU.Core.EisensteinShape.edge_zero w_sq_sub
-
-example : ((1 / (1 - w)) * (1 - 1 / w) ^ 2) ^ 2 = 1 := by
-  simpa only [Ring.inverse_eq_inv, one_div] using QOU.Core.EisensteinShape.edge_one w_sq_sub
 
 end QOU.Knot.FigureEightTri

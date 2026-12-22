@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
     "papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object",
-    "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
+    "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "tags": [
     "electromagnetic",

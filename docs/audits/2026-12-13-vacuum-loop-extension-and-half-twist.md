@@ -319,3 +319,12 @@ The other way to keep relations is to impose them on the event monoid and ask th
 | `deletionStable_loop_forces_trivial` | if a deletion-stable congruence relates a loop event `ℓ` to a distinct event `d`, it also relates the empty multiset to `d` |
 
 Read with `d` the scalar event δ: the relation "loop = δ" can only be deletion-stable if δ = 1. Deleting the loop from a stage that keeps δ leaves "nothing = δ". So the QOU loop relation is not something restriction can respect by deletion. Restriction has to evaluate removed events to scalars, which is §8h. All proofs are sorry-free; axioms are `propext`, `Classical.choice`, `Quot.sound`.
+
+## 8j. Evaluation is the only choice (Lean: `T0EvaluationUnique.lean`)
+
+| Lean | Statement |
+|---|---|
+| `resEval_unique` | over cancellative scalars, any map on sections that keeps the events in `a` and preserves the total scalar is restriction by evaluation; no monoid-hom or presheaf hypothesis is assumed |
+| `deletion_preserves_total_iff` | plain deletion, with the scalar left unchanged, preserves every total over `b` exactly when every event of `b` outside `a` evaluates to `1` |
+
+Together with §8i this answers the question left open in §8h. Once restriction must keep the events in the smaller stage and must not change the total scalar, evaluation is forced; nothing else is available. Dropping an event for free is possible only for events worth `1`, which is the scalar form of "loop = δ forces δ = 1". All proofs are sorry-free; axioms are `propext`, `Classical.choice`, `Quot.sound`.

@@ -715,6 +715,20 @@ def _anchor_keyed(tree: ast.Module) -> set[str]:
                     and c.value.endswith(".json")]
             if len(lits) >= 2:
                 out.update(lits)
+    # A name tested for MEMBERSHIP is not loaded: the guard
+    #     if ext.name in ("...-proton.witness.json", "...witness.json"):
+    #         continue
+    # exists to keep the muon table OUT of a glob. `atomic_mass_via_rho_k.py`
+    # (lines 284, 365) was reported as loading the muon witness for naming it
+    # there (bean qou-qyef, 2026-12-19).
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Compare) and any(
+                isinstance(op, (ast.In, ast.NotIn)) for op in n.ops):
+            for comp in n.comparators:
+                if isinstance(comp, (ast.Tuple, ast.List, ast.Set)):
+                    for c in comp.elts:
+                        if isinstance(c, ast.Constant) and isinstance(c.value, str):
+                            out.add(c.value)
     for n in ast.walk(tree):
         if not isinstance(n, ast.Dict):
             continue

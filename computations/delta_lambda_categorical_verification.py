@@ -253,7 +253,6 @@ K_MAPS = {
 
 def main() -> int:
     builder = WitnessBuilder("delta-lambda-categorical-verification")
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Phase 1b numerical test of conj:delta-lambda-categorical-closure "
         "on the deuteron (n=6, 11 partitions). Computes B(D) under each "
@@ -263,6 +262,7 @@ def main() -> int:
     # 1. Load empirical χ^λ data
     set_compute_dps(85)
     tr_M, partitions = load_chi_deuteron()
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare AFTER the load: the call snapshots the list (bean qou-orb6)
     builder.add_parameter("q0", fmt(Q0))
     builder.add_parameter("n_partitions", str(len(partitions)))
     builder.add_parameter("tr_M_at_q0_empirical", str_at_true_precision(tr_M))
