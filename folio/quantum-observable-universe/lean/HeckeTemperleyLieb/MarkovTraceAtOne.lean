@@ -94,4 +94,178 @@ noncomputable def toPerm (n : ℕ) : Hecke K 1 1 n →ₐ[K] MonoidAlgebra K (Pe
     toPerm (K := K) n (σ K 1 1 n i) = MonoidAlgebra.of K _ (genPerm i) :=
   Hecke.lift_σ K 1 1 n _ _ _ _ i
 
+/-! ## Extension by a fixed point -/
+
+/-- `Fin (n+2) ≃ Option (Fin (n+1))`, the last point to `none`. -/
+abbrev E (n : ℕ) : Fin (n + 2) ≃ Option (Fin (n + 1)) := finSuccEquivLast
+
+/-- Extend a permutation of `n + 1` points by fixing the last of `n + 2`. -/
+def extHom (n : ℕ) : Perm (Fin (n + 1)) →* Perm (Fin (n + 2)) where
+  toFun π := (E n).symm.permCongr (optionCongr π)
+  map_one' := by ext x; simp [Equiv.permCongr_apply]
+  map_mul' π ρ := by
+    ext x
+    simp only [Equiv.permCongr_apply, Perm.mul_apply, Equiv.symm_symm, Equiv.apply_symm_apply,
+      optionCongr_apply]
+    rw [Option.map_map]
+    rfl
+
+theorem permCongr_mul' {α β : Type*} (e : α ≃ β) (p r : Perm α) :
+    e.permCongr (p * r) = e.permCongr p * e.permCongr r := by
+  ext x; simp [Equiv.permCongr_apply]
+
+theorem permCongr_swap' {α β : Type*} [DecidableEq α] [DecidableEq β] (e : α ≃ β) (a b : α) :
+    e.permCongr (swap a b) = swap (e a) (e b) := by
+  rw [Equiv.permCongr_def]
+  exact Equiv.symm_trans_swap_trans a b e
+
+theorem cycleCount_extHom (n : ℕ) (π : Perm (Fin (n + 1))) :
+    cycleCount (extHom n π) = cycleCount π + 1 := by
+  change cycleCount ((E n).symm.permCongr (optionCongr π)) = _
+  rw [cycleCount_permCongr, cycleCount_optionCongr]
+
+theorem extHom_genPerm (n : ℕ) (i : Fin n) :
+    extHom n (genPerm i) = genPerm i.castSucc := by
+  change (E n).symm.permCongr (optionCongr (swap i.castSucc i.succ)) = _
+  rw [optionCongr_swap, permCongr_swap']
+  simp only [E, finSuccEquivLast_symm_some]
+  rw [genPerm, Fin.succ_castSucc]
+
+/-- Multiplying the extension by the top transposition splices the new point into a cycle. -/
+theorem cycleCount_extHom_mul_top (n : ℕ) (π : Perm (Fin (n + 1))) :
+    cycleCount (extHom n π * genPerm (Fin.last n)) = cycleCount π := by
+  set s := genPerm (Fin.last n)
+  have hs : s = (E n).symm.permCongr (swap none (some (Fin.last n))) := by
+    rw [permCongr_swap']
+    simp [s, genPerm, E, finSuccEquivLast_symm_some, swap_comm]
+  have hc : cycleCount (extHom n π * s) = cycleCount (s * extHom n π) := by
+    have := cycleCount_conj (extHom n π * s) s
+    rw [← this, mul_assoc, mul_assoc, mul_inv_cancel, mul_one]
+  rw [hc, hs]
+  change cycleCount ((E n).symm.permCongr _ * (E n).symm.permCongr (optionCongr π)) = _
+  rw [← permCongr_mul', cycleCount_permCongr]
+  exact cycleCount_splice π (Fin.last n)
+
+/-! ## The trace -/
+
+variable (z : K)
+
+/-- The weight of a permutation of `n + 1` points: `z ^ ((n + 1) − cycles)`. -/
+noncomputable def wt (n : ℕ) (π : Perm (Fin (n + 1))) : K := z ^ ((n + 1) - cycleCount π)
+
+/-- The linear functional `∑ x̂(π) z ^ ((n+1) − c(π))` on the group algebra. -/
+noncomputable def tf (n : ℕ) : MonoidAlgebra K (Perm (Fin (n + 1))) →ₗ[K] K :=
+  Finsupp.linearCombination K (wt z n)
+
+theorem tf_single (n : ℕ) (π : Perm (Fin (n + 1))) (r : K) :
+    tf z n (MonoidAlgebra.single π r) = r * wt z n π := by
+  show Finsupp.linearCombination K (wt z n) (Finsupp.single π r) = _
+  rw [Finsupp.linearCombination_single, smul_eq_mul]
+
+theorem tf_mul_comm (n : ℕ) (a b : MonoidAlgebra K (Perm (Fin (n + 1)))) :
+    tf z n (a * b) = tf z n (b * a) := by
+  induction a using Finsupp.induction_linear with
+  | zero => simp
+  | add a a' ha ha' => rw [add_mul, mul_add, map_add, map_add, ha, ha']
+  | single π r =>
+    induction b using Finsupp.induction_linear with
+    | zero => simp
+    | add b b' hb hb' => rw [mul_add, add_mul, map_add, map_add, hb, hb']
+    | single ρ s =>
+      change tf z n (MonoidAlgebra.single π r * MonoidAlgebra.single ρ s)
+        = tf z n (MonoidAlgebra.single ρ s * MonoidAlgebra.single π r)
+      rw [MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single, tf_single, tf_single,
+        mul_comm s r]
+      have h := cycleCount_conj (π * ρ) ρ
+      rw [show ρ * (π * ρ) * ρ⁻¹ = ρ * π by group] at h
+      rw [wt, wt, h]
+
+theorem tf_mapDomain_ext (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
+    tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) f) = tf z n f := by
+  induction f using Finsupp.induction_linear with
+  | zero => simp
+  | add f f' hf hf' => rw [map_add, map_add, map_add, hf, hf']
+  | single π r =>
+    change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r))
+      = tf z n (MonoidAlgebra.single π r)
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single, tf_single, tf_single]
+    congr 1
+    simp only [wt, cycleCount_extHom]
+    congr 1
+    omega
+
+theorem toPerm_heckeIncl (n : ℕ) :
+    (toPerm (K := K) (n + 1)).comp (heckeIncl K 1 1 n)
+      = (MonoidAlgebra.mapDomainAlgHom K K (extHom n)).comp (toPerm n) := by
+  apply Hecke.hom_ext
+  intro i
+  simp only [AlgHom.comp_apply, heckeIncl_σ, toPerm_σ, MonoidAlgebra.mapDomainAlgHom_apply,
+    MonoidAlgebra.of_apply, Finsupp.mapDomain_single]
+  rw [extHom_genPerm]
+
+theorem tf_mul_top (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
+    tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) f
+        * MonoidAlgebra.of K _ (genPerm (Fin.last n)))
+      = z * tf z n f := by
+  induction f using Finsupp.induction_linear with
+  | zero => simp
+  | add f f' hf hf' => rw [map_add, add_mul, map_add, hf, hf', map_add, mul_add]
+  | single π r =>
+    change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r)
+        * MonoidAlgebra.of K _ (genPerm (Fin.last n))) = z * tf z n (MonoidAlgebra.single π r)
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single,
+      MonoidAlgebra.of_apply, MonoidAlgebra.single_mul_single, mul_one, tf_single, tf_single]
+    simp only [wt, cycleCount_extHom_mul_top]
+    have hle : cycleCount π ≤ n + 1 := by
+      simpa using cycleCount_le π
+    rw [show n + 1 + 1 - cycleCount π = (n + 1 - cycleCount π) + 1 by omega, pow_succ]
+    ring
+
+/-- **The Markov trace at `q = 1`**, built from cycle counts. -/
+noncomputable def atOneTrace : MarkovTraceFamily K 1 1 z where
+  tr n := (tf z n).comp (toPerm (K := K) n).toLinearMap
+  tr_one n := by
+    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_one]
+    rw [show (1 : MonoidAlgebra K (Perm (Fin (n + 1)))) = MonoidAlgebra.single 1 1 from rfl,
+      tf_single, one_mul, wt, cycleCount_one]
+    simp
+  tr_cyclic n x y := by
+    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_mul]
+    exact tf_mul_comm z n _ _
+  tr_incl n x := by
+    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply]
+    rw [← AlgHom.comp_apply, toPerm_heckeIncl, AlgHom.comp_apply, tf_mapDomain_ext]
+  tr_markov n x := by
+    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_mul, toPerm_σ]
+    rw [← AlgHom.comp_apply, toPerm_heckeIncl, AlgHom.comp_apply, tf_mul_top]
+
+/-- **Every Markov trace at `q = 1` counts cycles.** -/
+theorem tr_eq_tf (U : MarkovTraceFamily K 1 1 z) (n : ℕ) (x : Hecke K 1 1 n) :
+    U.tr n x = tf z n (toPerm n x) :=
+  markovTrace_unique U (atOneTrace z) n x
+
+/-- **A word in the generators has trace `z ^ (strands − cycles)`.** -/
+theorem tr_word (U : MarkovTraceFamily K 1 1 z) (n : ℕ) (ω : List (Fin n)) :
+    U.tr n (ω.map (σ K 1 1 n)).prod = z ^ ((n + 1) - cycleCount (ω.map genPerm).prod) := by
+  rw [tr_eq_tf, map_list_prod, List.map_map]
+  have : (toPerm (K := K) n ∘ σ K 1 1 n) = (MonoidAlgebra.of K _) ∘ genPerm := by
+    funext i; simp
+  rw [this, ← List.map_map, ← map_list_prod, MonoidAlgebra.of_apply, tf_single, one_mul, wt]
+
+/-- **Jones 1985, Theorem 15, braid-level form.** With Jones's normalisation at `t = 1`, where the
+Markov parameter satisfies `(−2)·z = 1`, the normalised trace `(−2)^{N−1} · tr` of a word on
+`N = n + 1` strands is `(−2)^{c − 1}`, `c` the number of cycles of its permutation. -/
+theorem jones_value_at_one (hz : (-2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 z) (n : ℕ)
+    (ω : List (Fin n)) :
+    (-2 : K) ^ n * U.tr n (ω.map (σ K 1 1 n)).prod
+      = (-2 : K) ^ (cycleCount (ω.map genPerm).prod - 1) := by
+  rw [tr_word]
+  set c := cycleCount (ω.map genPerm).prod
+  have hle : c ≤ n + 1 := by simpa using cycleCount_le (ω.map genPerm).prod
+  have hpos : 0 < c := cycleCount_pos _
+  set m := n + 1 - c
+  have hpow : (-2 : K) ^ n = (-2) ^ (c - 1) * (-2) ^ m := by
+    rw [← pow_add]; congr 1; omega
+  rw [hpow, mul_assoc, ← mul_pow, hz, one_pow, mul_one]
+
 end QOU.SchurWeyl.MarkovTraceAtOne
