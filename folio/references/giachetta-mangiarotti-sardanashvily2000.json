@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "giachetta-mangiarotti-sardanashvily2000",
+  "library": {
+    "docId": "arxiv-math-0006074v1",
+    "dir": "library/arxiv-math-0006074v1",
+    "pdf": "library/arxiv-math-0006074v1/0006074v1.pdf",
+    "stage": "sections",
+    "pages": 18,
+    "sections": 18,
+    "arxiv": "math/0006074"
+  },
   "type": "article",
   "title": "Cohomology of the variational bicomplex on the infinite order jet space",
   "author": [
@@ -25,5 +34,5 @@
       ]
     ]
   },
-  "note": "Owner upload 2026-12-13; held in library/arxiv-math-0006074v1/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+  "note": "Owner upload 2026-12-13; held in library/arxiv-math-0006074v1/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083). PDF library/arxiv-math-0006074v1/."
 }

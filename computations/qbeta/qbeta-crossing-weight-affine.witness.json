@@ -3,12 +3,12 @@
   "description": "Q_beta ladder-factor bar-parity split: the evaluation map is affine in the crossing weight, so the ladder factor is Moebius and its bar-odd part is linear in the crossing-weight departure (w - w0) times a fixed anchor-free bar-odd kernel 2h/(4w0^2 - h^2). Sharpens KC18.",
   "audit_only": true,
   "tier": "structural-exact (symbolic bar-parity; no fit, no anchors)",
-  "computedAt": "2026-07-07T14:51:24.803243+00:00",
-  "commitSha": "191b70dda31b4535f37593e1e0845c796522e2e7",
+  "computedAt": "2026-12-22T16:47:27.562160+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_crossing_weight_affine_probe.py",
-  "scriptHash": "df971018bddf",
+  "scriptHash": "e31f7f1e794a",
   "assertions": [
     {
       "name": "A_eval_affine_dEdw_eq_neg_h",
@@ -92,5 +92,9 @@
     "c3_not_exact": "docs/audits/2026-07-06-c3-not-exact-cross-anchor-verdict.md",
     "z_bar_even": "QOU.QBeta.z_bar_invariant (KC13)",
     "flip_flop_guard": "registry section 8 -- no c_k wired"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kathuria2020",
+  "library": {
+    "docId": "arxiv-2011.13340v1",
+    "dir": "library/arxiv-2011.13340v1",
+    "pdf": "library/arxiv-2011.13340v1/2011.13340v1.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 7,
+    "arxiv": "2011.13340v1"
+  },
+  "type": "article",
+  "title": "A Matrix Bernstein Inequality for Strong Rayleigh Distributions",
+  "author": [
+    {
+      "family": "Kathuria",
+      "given": "Tarun"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "number": "arXiv:2011.13340",
+  "URL": "https://arxiv.org/abs/2011.13340",
+  "note": "PDF library/arxiv-2011.13340v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

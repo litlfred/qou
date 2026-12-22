@@ -13,7 +13,7 @@ $\mathcal{P}_3 / \mathcal{P}_2$ in Goncharov's period filtration.
 **Open question**: which geometric or topological invariant
 realises this number on the archimedean side?
 
-**Three candidate identifications, in order of plausibility**
+**Two candidate identifications, in order of plausibility**
 
 **Candidate 1: hyperbolic 4-manifold volume on a Bring-natural cusped quotient**
 
@@ -32,32 +32,16 @@ via the regulator $K_5^{\mathrm{ind}}(\overline{\mathbb{Q}}) \otimes \mathbb{Q}
 **Discharge target**: identify the specific 4-manifold and its
 $\mathbb{Q}$-coefficient in $\mathrm{Cl}_3(2\pi/5)$.
 
-**Candidate 2: Chern–Simons of an icosahedrally-symmetric knot in $S^3$**
+**Not a candidate: Chern–Simons invariants of knots**
 
-The icosahedral group $A_5 \subset S_5$ acts on $\mathbb{P}^1(\mathbb{C})$
-with three orbits of size 12, 20, 30 (the icosahedral configuration).
-Knots whose holonomy representation lands in this $A_5$-orbit have
-Chern–Simons invariants whose archimedean evaluation involves
-$\mathrm{Li}_3$ at $\zeta_5$ shape parameters.
+For a hyperbolic knot $K$ the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
+Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
+the volume, whatever the shape parameters are; for torus knots it is a rational
+multiple of $\pi^2$. Since periods of different weights are expected to be
+linearly independent, no Chern–Simons invariant is expected to realise the
+weight-3 number $\mathrm{Cl}_3(2\pi/5)$.
 
-Specifically, for a hyperbolic knot $K$ with shape parameters in
-$\mathbb{Q}(\zeta_5)$, the complexified volume
-
-$$
-  \mathrm{CS}(K) + i\,\mathrm{Vol}(K) \;\in\; \mathbb{C} / \pi^2 \mathbb{Z}
-$$
-
-has imaginary part (volume) at depth 2 and real part (CS) at
-depth 3. **For an $A_5$-symmetric knot**, the depth-3 part should
-be expressible via $\mathrm{Cl}_3(2\pi/5)$ and its Galois conjugates.
-
-**Discharge target**: identify a knot $K$ with
-$\mathrm{CS}(K) \stackrel{?}{=} \alpha \cdot \mathrm{Cl}_3(2\pi/5) + \beta \cdot \zeta(3) + \cdots$
-for explicit $\alpha, \beta \in \mathbb{Q}$.
-
-> **Canonical refutation.** A PSLQ canonical experiment on the CS invariants of the seven Bring-natural torus-knot generators $\{T(2, 3), T(2, 5), T(2, 7), T(2, 9), T(3, 4), T(3, 5), T(5, 2)\}$ reveals that their Chern-Simons invariants are exactly rational (e.g., $\mathrm{CS}(T(2,5)) = 1/20, \mathrm{CS}(T(2,3)) = -1/12$). Therefore, their CS invariants cannot be expressed as non-trivial $\mathbb{Q}$-linear combinations of transcendental numbers like $\zeta(3)$ and $\mathrm{Cl}_3(2\pi/5)$. This strictly rules out torus knots as direct geometric realisations for this depth-3 period under Candidate 2.
-
-**Candidate 3: iterated integral on $\overline{\mathcal{M}}_{0, 5}$**
+**Candidate 2: iterated integral on $\overline{\mathcal{M}}_{0, 5}$**
 
 Goncharov's motivic fundamental groupoid of $\mathbb{P}^1 \setminus \{0, 1, \infty\}$
 generalises to $\overline{\mathcal{M}}_{0, 5}$, the moduli of 5
@@ -86,27 +70,23 @@ $\int_\gamma \omega$ on $\overline{\mathcal{M}}_{0, 5}$ whose
 period evaluates to $\mathrm{Cl}_3(2\pi/5)$ for the right contour
 $\gamma$ and form $\omega$.
 
-**Comparison: all three candidates are conjecturally equivalent**
+**Comparison: the two candidates are conjecturally equivalent**
 
-The three candidates above are conjecturally **the same**
-mathematical content viewed through three lenses:
+The two candidates above are conjecturally **the same**
+mathematical content viewed through two lenses:
 
 - **Candidate 1** (hyperbolic 4-mfd volume) is the geometric image
   of the Beilinson regulator on $K_5^{\mathrm{ind}}$.
-- **Candidate 2** (knot CS) is the dual / complementary image at
-  the 3-mfd level — same regulator in a different basis.
-- **Candidate 3** (iterated integral) is the motivic source — both
-  Candidates 1 and 2 are special evaluations of it.
+- **Candidate 2** (iterated integral) is the motivic source, of which
+  Candidate 1 is a special evaluation.
 
 The geometric realisation question is then: *which is the canonical
-representative for the QOU paper's purposes?* Candidate 2 is the
-most directly compatible with the existing knot-theoretic framework;
-Candidate 1 is the cleanest from the period-theoretic side;
-Candidate 3 is most general.
+representative for the QOU paper's purposes?* Candidate 1 is
+the more geometric; Candidate 2 is the more general.
 
 **Consequences of an explicit identification**
 
-Identifying *any one* of the three candidates explicitly would:
+Identifying *either* of the two candidates explicitly would:
 
 1. **Close the depth-3 row of the depth correspondence.** The correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence))
    currently has the figure-8 row at depth 2 verified and the trilog
@@ -115,12 +95,12 @@ Identifying *any one* of the three candidates explicitly would:
    *as concrete as the depth-2 prediction*.
 2. **Test joint-action commutativity at depth 3.** The Galois action
    on $\mathrm{Cl}_3(2\pi/5)$ via $\zeta_5 \mapsto \zeta_5^a$ should
-   match the action on the geometric side (4-mfd cusps, knot CS,
+   match the action on the geometric side (4-mfd cusps
    or marked-point permutations) — a sharp test of
    [Joint motivic-Galois $\times$ braid-group action on the bi-filtration $\mathcal{H}_q^{(n, K)}$](#conj:joint-galois-braid-action).
 3. **Provide the Bring-natural depth-3 witness target.** The witness
    formalism
    (the canonical formalism)
    currently records the algebraic value; geometric identification
-   would let it record a *measurement target* (e.g. SnapPy CS
-   computation on a specific knot) and verify equality at 50 dps.
+   would let it record a *measurement target* (e.g. the volume
+   of a specific 4-manifold) and verify equality at 50 dps.

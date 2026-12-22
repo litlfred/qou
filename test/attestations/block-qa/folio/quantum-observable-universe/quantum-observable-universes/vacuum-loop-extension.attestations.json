@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9814d1f3f351",
+          "ts": "912eea680e80"
+        },
+        "result": "pass",
+        "evidence": "The Lean bundle states all seven items over a nontrivial commutative ring, both bases as existence and uniqueness of coordinates; the proof covers each item.",
+        "notes": "Independent read by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9814d1f3f351",
+          "ts": "912eea680e80"
+        },
+        "result": "pass",
+        "evidence": "The Lean bundle states all seven items over a nontrivial commutative ring, both bases as existence and uniqueness of coordinates; the proof covers each item.",
+        "notes": "Independent read by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

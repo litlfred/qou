@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-03T14:13:46.495696+00:00",
-  "commitSha": "b0a94c9884b74678ed2aa6b7efa461ed10c6f469",
+  "computedAt": "2026-12-22T17:31:09.013879+00:00",
+  "commitSha": "893b683db6ff1d616fe1501437533969290aaf2e",
   "assertions": [
     {
       "name": "untwisted_8x8_schur_weyl_idempotent_rank_4_eq_4_at_q0",
@@ -46,27 +46,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 14,
   "computation": "koide-topological-protection-whitehead-probe",
   "scriptFile": "koide_topological_protection_whitehead_probe.py",
-  "scriptHash": "9e5b5fcf4b87",
-  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
+  "scriptHash": "5ac4ba89148e",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "1c30e8866fefd67e"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -94,7 +94,7 @@
       "koide_Q_ribbon_k_twisted_q0": "0.659538080318647313379561629834694452182830123612348671551266",
       "m_tau_over_m_e_untwisted_proton_pin": "3477.44230641587302254989135891453305268231576034191181569033",
       "pull_vs_codata22_sigma": "0.923071373360967608223299628404576879633740617007894305778732",
-      "pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044093552703576936",
+      "pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044071704958565026",
       "remaining_rule13a_axiom": "UntwistedYukawaProjectorBridge (open-strand Hilbert trace vs closed-braid K-trace)"
     },
     "mechanism_b_whitehead_dehn_surgery_and_habiro_bridge": {
