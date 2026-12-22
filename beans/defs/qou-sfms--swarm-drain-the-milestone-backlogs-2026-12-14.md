@@ -492,3 +492,5 @@ R5-N4 (thread "Clear the stabilization platform chores"): PR #17375 ready at 6cd
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit is proved on main, rebuilt from source). PR #17306 updated to main b8421f26e5.
+
+2026-12-22, thread "Prove cited descent and Bring results in Lean": k6ch, hd2t, vyjx cores proved, bqt0 algebraic core proved (curve facts stay cited), iext waits on branch lane2-markov-weights. Branch claude/project-thread-o8iu95 at 84619ba9cb; owner card posted for opening the PR. Lane has no further claimed items.

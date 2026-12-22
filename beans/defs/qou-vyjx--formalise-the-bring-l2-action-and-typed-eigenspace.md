@@ -18,3 +18,5 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/BringSchurSelection.l
 2026-12-22 (thread "Prove cited descent and Bring results in Lean"): claimed.
 
 2026-12-22: both cited inputs are proved, on branch claude/project-thread-o8iu95 (PR waits for the owner's card). `MathlibExt.InvariantsFromCharacter.invariants_eq_zero_of_sum_trace` (character sum zero gives no invariants, any char-0 domain with |G| a unit) and `QOU.Transcendental.Brings.SunsetIntegral.spectral_sunset_statement_integral` (the integral over a compact metric space with isometric S5 action). Axioms: propext, Classical.choice, Quot.sound. Not formalised: existence of a typed eigenbasis on Bring's surface, the isometric action itself, the full-spectrum expansion (prose proof). Independent review 2026-12-22: warn, fixes applied, confirmation pending.
+
+2026-12-22, later: restructured to one analytic theorem (`spectral_sunset_statement_integral`), algebra in MathlibExt; second independent review recorded as pass after its wording was applied (commit 84619ba9cb). Waits for the owner's card to open the PR; close after merge.
