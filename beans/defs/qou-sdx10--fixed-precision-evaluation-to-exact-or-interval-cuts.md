@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T22:02:12Z
+updated_at: 2026-12-22T22:13:00Z
 parent: qou-sdx0
 ---
 
@@ -30,3 +30,4 @@ _2026-12-22T21:39:49Z_ — Batch 4 READY PR #17672 (Refs #17642, head `328de1f33
 _2026-12-22T21:57:04Z_ — Batch 7 READY PR #17679 (Refs #17642, head `c24b37051254`, 25 pure-`precision` scripts in `computations/qbeta/` / **25 precision sites -> 0**; cumulative **109 scripts, 140 precision sites -> 0** across #17643, #17646, #17647, #17671, #17672, #17679, KG-UPDATE PASS). Rolling into Batch 8 (`qbeta/`).
 
 _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a340817c2`, 20 pure-`precision` scripts [exhausting remaining fast `meson/` + 18 `deltalambda/`] / **20 precision sites -> 0**; cumulative **129 scripts, 160 precision sites -> 0** across 7 PRs, KG-UPDATE PASS). Rolling into Batch 9 (`deltalambda/` + `docs/audits/scripts/` + `computations/` root).
+- **2026-12-22 Batch 8 (`#17698`, head `a9558370ec0d`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_c3_bar_partner_extractor_breakdown.py`..`qbeta_colour_does_not_license_the_asymmetry_probe.py`) `25 -> 0` (20 witnesses restamped, 18 identical + 2 higher-precision; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 154 scripts, 185 `precision` sites drained across 8 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`).
