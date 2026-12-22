@@ -139,4 +139,143 @@ theorem G_three_term (N j : ℕ) :
   linear_combination (G a N j) * k1 + (G a N (j + 1)) * k2 + (G a N (j + 1)) * k3
     + (G a N (j + 1 + 1)) * k4
 
+/-! ## The twist eigenbasis and Habiro's even polynomials -/
+
+open Polynomial
+
+/-- The twist eigenbasis of the skein of the solid torus: `e₀ = 1`, `e₁ = z`,
+`e_{i+2} = z e_{i+1} − e_i`. -/
+noncomputable def e : ℕ → R[X]
+  | 0 => 1
+  | 1 => X
+  | n + 2 => X * e (n + 1) - e n
+
+theorem X_mul_e (m : ℕ) : X * (e (m + 1) : R[X]) = e (m + 2) + e m := by
+  show X * e (m + 1) = (X * e (m + 1) - e m) + e m
+  ring
+
+/-- `λ_i = −(a^{i+1} + a^{−(i+1)})`, the value of `z` at which `e_i` is evaluated by the pairing. -/
+def lam (i : ℕ) : R := -(P a ((i : ℤ) + 1) + P a (-((i : ℤ) + 1)))
+
+/-- `c_n = a^{2n+2} + a^{−(2n+2)}`, so that `λ_n² = c_n + 2`. -/
+def cc (n : ℕ) : R := P a (2 * (n : ℤ) + 2) + P a (-(2 * (n : ℤ) + 2))
+
+theorem lam_sq (n : ℕ) : lam a n ^ 2 = cc a n + 2 := by
+  have h1 : P a ((n : ℤ) + 1) * P a ((n : ℤ) + 1) = P a (2 * (n : ℤ) + 2) := by
+    rw [P_add]; apply P_congr; ring
+  have h2 : P a (-((n : ℤ) + 1)) * P a (-((n : ℤ) + 1)) = P a (-(2 * (n : ℤ) + 2)) := by
+    rw [P_add]; apply P_congr; ring
+  have h3 : P a ((n : ℤ) + 1) * P a (-((n : ℤ) + 1)) = 1 := by
+    rw [P_add, ← P_zero a]; apply P_congr; ring
+  unfold lam cc
+  linear_combination h1 + h2 + 2 * h3
+
+/-- Habiro's even polynomial `S_n = ∏_{i<n} (z² − λ_i²)`. -/
+noncomputable def S (n : ℕ) : R[X] := ∏ i ∈ range n, (X ^ 2 - C (lam a i ^ 2))
+
+/-- The coefficient of `e_{2k}` in `S_n`: `(−1)^{n+k} [2n+1 choose n+1+k]` (balanced). -/
+def x (n k : ℕ) : R := (-1) ^ (n + k) * G a (2 * n + 1) (n + 1 + k)
+
+theorem x_of_lt {n k : ℕ} (h : n < k) : x a n k = 0 := by
+  rw [x, G_of_lt a (by omega), mul_zero]
+
+theorem x_succ_succ (n k : ℕ) :
+    x a (n + 1) (k + 1) = x a n k + x a n (k + 2) - cc a n * x a n (k + 1) := by
+  have h := G_three_term a (2 * n + 1) (n + k + 1)
+  have hc : P a (((2 * n + 1 : ℕ) : ℤ) + 1) + P a (-(((2 * n + 1 : ℕ) : ℤ) + 1)) = cc a n := by
+    unfold cc
+    rw [P_congr a (show ((2 * n + 1 : ℕ) : ℤ) + 1 = 2 * (n : ℤ) + 2 by push_cast; ring),
+      P_congr a (show -(((2 * n + 1 : ℕ) : ℤ) + 1) = -(2 * (n : ℤ) + 2) by push_cast; ring)]
+  rw [hc] at h
+  unfold x
+  rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by ring, show n + 1 + 1 + (k + 1) = n + k + 1 + 2 by ring,
+    show n + 1 + k = n + k + 1 by ring, show n + 1 + (k + 2) = n + k + 1 + 2 by ring,
+    show n + 1 + (k + 1) = n + k + 1 + 1 by ring, h]
+  rw [show n + (k + 2) = n + k + 1 + 1 by ring, show n + (k + 1) = n + k + 1 by ring,
+    pow_succ, pow_succ]
+  ring
+
+theorem x_succ_zero (n : ℕ) : x a (n + 1) 0 = x a n 1 - cc a n * x a n 0 - x a n 0 := by
+  have h := G_three_term a (2 * n + 1) n
+  have hs := G_symm a (2 * n + 1) n (n + 1) (by omega)
+  have hc : P a (((2 * n + 1 : ℕ) : ℤ) + 1) + P a (-(((2 * n + 1 : ℕ) : ℤ) + 1)) = cc a n := by
+    unfold cc
+    rw [P_congr a (show ((2 * n + 1 : ℕ) : ℤ) + 1 = 2 * (n : ℤ) + 2 by push_cast; ring),
+      P_congr a (show -(((2 * n + 1 : ℕ) : ℤ) + 1) = -(2 * (n : ℤ) + 2) by push_cast; ring)]
+  rw [hc, hs] at h
+  unfold x
+  rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by ring, show n + 1 + 1 + 0 = n + 2 by ring,
+    show n + 1 + 1 = n + 2 by ring, show n + 1 + 0 = n + 1 by ring, h, add_zero, pow_succ]
+  ring
+
+/-- `S_n`'s expansion with the `e_{2k}`, as a sum. -/
+noncomputable def U (n : ℕ) : R[X] := ∑ k ∈ range (n + 1), C (x a n k) * e (2 * k)
+
+theorem U_ext (n m : ℕ) : ∑ k ∈ range (n + 1 + m), C (x a n k) * e (2 * k) = U a n := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [← add_assoc, sum_range_succ, ih, x_of_lt a (by omega), map_zero, zero_mul, add_zero]
+
+theorem X2_mul_e_succ (c : R) (k : ℕ) :
+    (X ^ 2 - (C c + 2)) * (e (2 * (k + 1)) : R[X])
+      = e (2 * (k + 2)) + e (2 * k) - C c * e (2 * (k + 1)) := by
+  have h1 : X * (e (2 * k + 2) : R[X]) = e (2 * k + 3) + e (2 * k + 1) := X_mul_e _
+  have h2 : X * (e (2 * k + 3) : R[X]) = e (2 * k + 4) + e (2 * k + 2) := X_mul_e _
+  have h3 : X * (e (2 * k + 1) : R[X]) = e (2 * k + 2) + e (2 * k) := X_mul_e _
+  rw [show 2 * (k + 1) = 2 * k + 2 by ring, show 2 * (k + 2) = 2 * k + 4 by ring]
+  linear_combination X * h1 + h2 + h3
+
+theorem X2_mul_e_zero (c : R) :
+    (X ^ 2 - (C c + 2)) * (e 0 : R[X]) = e (2 * 1) - (C c + 1) * e 0 := by
+  show (X ^ 2 - (C c + 2)) * 1 = (X * X - 1) - (C c + 1) * 1
+  ring
+
+theorem U_succ (n : ℕ) : (X ^ 2 - (C (cc a n) + 2)) * U a n = U a (n + 1) := by
+  set c := cc a n
+  have hL : U a n = ∑ k ∈ range (n + 1 + 1), C (x a n k) * e (2 * k) := (U_ext a n 1).symm
+  have hR : U a (n + 1) = ∑ k ∈ range (n + 1 + 1 + 1), C (x a (n + 1) k) * e (2 * k) :=
+    (U_ext a (n + 1) 1).symm
+  rw [hL, hR, mul_sum, sum_range_succ', sum_range_succ' _ (n + 1 + 1)]
+  have hstep : ∀ k ∈ range (n + 1), (X ^ 2 - (C c + 2)) * (C (x a n (k + 1)) * e (2 * (k + 1)))
+      = C (x a n (k + 1)) * e (2 * (k + 2)) + C (x a n (k + 1)) * e (2 * k)
+        - C (c * x a n (k + 1)) * e (2 * (k + 1)) := by
+    intro k _
+    rw [mul_left_comm, X2_mul_e_succ, map_mul]
+    ring
+  rw [sum_congr rfl hstep, mul_left_comm, X2_mul_e_zero]
+  simp only [sum_sub_distrib, sum_add_distrib]
+  have hy : ∀ k ∈ range (n + 1 + 1), C (x a (n + 1) (k + 1)) * e (2 * (k + 1))
+      = C (x a n k) * e (2 * (k + 1)) + C (x a n (k + 2)) * e (2 * (k + 1))
+        - C (c * x a n (k + 1)) * e (2 * (k + 1)) := by
+    intro k _
+    rw [x_succ_succ, map_sub, map_add, map_mul]
+    ring
+  rw [sum_congr rfl hy, x_succ_zero]
+  simp only [sum_sub_distrib, sum_add_distrib]
+  -- the shifted sums
+  have hA : ∑ k ∈ range (n + 1 + 1), C (x a n k) * (e (2 * (k + 1)) : R[X])
+      = ∑ k ∈ range (n + 1), C (x a n (k + 1)) * e (2 * (k + 2)) + C (x a n 0) * e (2 * 1) := by
+    rw [sum_range_succ']
+  have hB : ∑ k ∈ range (n + 1), C (x a n (k + 1)) * (e (2 * k) : R[X])
+      = ∑ k ∈ range (n + 1 + 1), C (x a n (k + 2)) * e (2 * (k + 1)) + C (x a n 1) * e 0 := by
+    rw [sum_range_succ', sum_range_succ, sum_range_succ, x_of_lt a (show n < n + 2 by omega),
+      x_of_lt a (show n < n + 1 + 2 by omega)]
+    simp
+  have hC : ∑ k ∈ range (n + 1 + 1), C (c * x a n (k + 1)) * (e (2 * (k + 1)) : R[X])
+      = ∑ k ∈ range (n + 1), C (c * x a n (k + 1)) * e (2 * (k + 1)) := by
+    rw [sum_range_succ, x_of_lt a (show n < n + 1 + 1 by omega)]
+    simp
+  rw [hA, hB, hC, map_sub, map_sub, map_mul]
+  ring
+
+/-- **Habiro's even polynomials in the twist eigenbasis.**
+`S_n = ∑_{k ≤ n} (−1)^{n+k} [2n+1 choose n−k] e_{2k}`, with the balanced Gaussian binomial in
+`a = A²`. -/
+theorem S_eq_U (n : ℕ) : S a n = U a n := by
+  induction n with
+  | zero => simp [S, U, x, e]
+  | succ n ih =>
+    rw [S, prod_range_succ, ← S, ih, mul_comm, lam_sq, map_add, map_ofNat C 2, U_succ]
+
 end QOU.Masbaum
