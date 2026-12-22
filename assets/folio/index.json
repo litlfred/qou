@@ -42671,8 +42671,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 374933,
-          "size": "366.1 KB"
+          "bytes": 375096,
+          "size": "366.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -76476,8 +76476,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Information/SingleKnotPressure.lean",
-          "bytes": 2398,
-          "size": "2.3 KB"
+          "bytes": 1798,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Information/SingleKnotPressure/SingleKnotPressure.lean",
+          "bytes": 959,
+          "size": "959 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Information/SingleKnotPressure/SingleKnotPressureIndepWeight.lean",
+          "bytes": 1081,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Information/VacuumZeroPointPressure.lean",
@@ -79276,8 +79286,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FHWExponentWindow.lean",
-          "bytes": 8406,
-          "size": "8.2 KB"
+          "bytes": 7048,
+          "size": "6.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FHWExponentWindow/BfhwWindowMobiusUnique.lean",
+          "bytes": 1713,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FHWExponentWindow/NegTwoSatisfiesBoth.lean",
+          "bytes": 1562,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FactorialSuperExponential.lean",
