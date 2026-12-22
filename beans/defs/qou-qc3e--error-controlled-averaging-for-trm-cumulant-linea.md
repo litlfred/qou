@@ -8,7 +8,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-12-22T16:47:03Z
+updated_at: 2026-12-22T17:55:12Z
 parent: qou-dk7p
 ---
 
@@ -93,3 +93,6 @@ Claimed. Working on item (D): N_k = k·T_{2k−1}/2^{k−1} (tangent numbers), b
 
 ## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** conjecture C2 (odd windows), and FMN Corollary 30 as stated, which is cited.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.

@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T16:47:03Z
+updated_at: 2026-12-22T17:55:11Z
 parent: qou-v2om
 ---
 
@@ -2072,3 +2072,6 @@ Pushed: commit 81793316f7 on claude/project-thread-khtbm3 now has the all-A Lean
 
 ## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** the first non-zero order of the bond term at A = 2, and the q = 1 Markov trace identification, which is cited.
+
+## 2026-12-22T17:55:11Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.

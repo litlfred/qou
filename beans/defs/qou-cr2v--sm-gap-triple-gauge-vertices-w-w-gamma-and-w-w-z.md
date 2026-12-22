@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:41Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-22T17:55:11Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -49,3 +49,6 @@ GaugeSelfCouplingValue.lean (branch claude/project-thread-khtbm3, commit a124211
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** after the PR: a rule that turns the word value into the measured coupling, and the Z word still being the single-pair word.
+
+## 2026-12-22T17:55:11Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.

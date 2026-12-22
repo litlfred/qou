@@ -8,7 +8,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-22T17:51:02Z
+updated_at: 2026-12-22T17:55:12Z
 parent: qou-dk7p
 ---
 
@@ -58,3 +58,6 @@ FigureEightStokesDeterminant.lean (commit dcab23379c): S+ and S- exist over any 
 ## 2026-12-22T17:51:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 The equality is proved for every power of q, on branch claude/project-thread-khtbm3 at 37e49cf3df (owner card open, not on main). `QOU/Nuclear/FourOneIndexStokes.lean`, `rotIndex_eq_stokes`: Ind^rot(0,1;q) of the figure-eight knot, built from the DGG tetrahedron coefficients `tetCoeff`, equals S+_11 = G^0_0 G^1_0; `rotIndex_odd`: no half-integral powers; `stokes_m01`: S+_12 from the same lattice sums. Route: the shifted sums satisfy the recursion of G_m in the shift, and are explicit far out. Correction to the notes above: the DGG index already existed in Lean (`TetIndexDegree.tetCoeff`), as did its triality.
 **Missing before this can close:** the merge, and `stokesDesc` in `StokesConstantQDimCategoricity`, which is still a truncated literal.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.

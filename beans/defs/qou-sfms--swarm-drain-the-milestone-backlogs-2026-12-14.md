@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:49:12Z
+updated_at: 2026-12-22T17:55:12Z
 parent: qou-swrm
 ---
 
@@ -573,3 +573,6 @@ Handed to the merge steward at `40db9f875`. The follow-up set for qou-07pq is lo
 
 ## 2026-12-22 — R5-N1: qou-t3cm, monodromy of the Casimir connection built in Lean (local)
 Numerical and formal representation of B_n; the gap to Toledano Laredo Theorem 7.1 is named on qou-t3cm.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR #17456 opened (issue #17455) with the five approved results. Local commits after 81793316f7 (rat8, wka6, s5qs index) are held off the PR until their own card is answered; patches in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/.
