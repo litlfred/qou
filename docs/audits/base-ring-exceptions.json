@@ -25,6 +25,11 @@
    "field-class": 1,
    "pr": "branch claude/biane-characters-concentrate (bean qou-bia2)",
    "reason": "Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
+   },
+  "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
+   "reason": "Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1))."
   },
   "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
    "field-class": 1,
@@ -87,6 +92,11 @@
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/ObservationTraceEveryN.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-1jrr)",
+   "reason": "Hand-reviewed 2026-12-22: the trace laws of the observation map are stated over any commutative ring; only observation_eq_sum_heckeChar, the expansion in irreducible characters, is over a field, because heckeChar is built from the seminormal representation over a field, where the 1 - q^m are invertible."
   },
   "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
    "field-class": 1,

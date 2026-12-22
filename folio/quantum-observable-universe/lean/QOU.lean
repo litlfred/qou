@@ -258,6 +258,7 @@ import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.Fig8ClassCount
+import HeckeTemperleyLieb.SeminormalSigmaOnePower
 import HeckeTemperleyLieb.Fig8SeminormalTrace
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import HeckeTemperleyLieb.GCTMultiplicityObstruction
@@ -452,6 +453,7 @@ import MathlibExt.HochschildSeparableVanishing
 import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HurwitzBessel
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
+import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LaurentTwoValuation
 import MathlibExt.LieValuedForms
 import MathlibExt.LineRestriction
@@ -781,6 +783,7 @@ import QOU.BraidsAndKnots.TLWallNumberFiltration
 import QOU.BraidsAndKnots.TorusKnotT35CrossingAndBraidIndex
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
+import QOU.BraidsAndKnots.UnknottingByCrossingChanges
 import QOU.BraidsAndKnots.WeakDoubletChannelRankConstant
 import QOU.BraidsAndKnots.WeakDoubletFlatRank
 import QOU.BraidsAndKnots.WeakDoubletRankPolynomial
@@ -1949,6 +1952,7 @@ import QOU.MassTheory.BraidedStrands
 import QOU.MassTheory.BranchConvexityBound
 import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
+import QOU.MassTheory.BreitWheelerProduct
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.BridgeAAssembly
@@ -3292,6 +3296,10 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.LogKashaevLe
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegCl2PiDivThreeLe
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegTwoCl2Le
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegTwoCl2AtFiveSixths
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.KashaevSaddle
+import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.LeadingComplexVolume
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchDataReflectionSum
+import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.SqrtThreeMulZzImGtRe
@@ -4234,6 +4242,7 @@ import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Kappa41Relation
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.KappaTailAnnihilated
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Ohtsuki41GradeZero
 import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
+import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
 import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5Reductions
 import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Reduced
@@ -4366,6 +4375,7 @@ import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
 import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
+import QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics

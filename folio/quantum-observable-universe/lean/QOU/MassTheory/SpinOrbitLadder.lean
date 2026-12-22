@@ -70,4 +70,16 @@ theorem ribbon_inversion_iff {R : Type*} [CommRing R] [LinearOrder R] [IsStrictO
   push_cast
   constructor <;> intro h <;> linarith
 
+/-- **The three parts of `prop:spin-orbit-ladder-ribbon-exclusion` together**: the
+closures and the magic ladder, the sign of the spin-orbit strength, and the
+single-ribbon exclusion, over any ordered commutative ring. -/
+theorem spin_orbit_ladder {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    ((∀ N, 3 * hoClosure N = (N + 1) * (N + 2) * (N + 3)) ∧
+      (∀ N, soClosure N = hoClosure (N - 1) + 2 * (N + 1)) ∧
+      [hoClosure 0, hoClosure 1, hoClosure 2,
+        soClosure 3, soClosure 4, soClosure 5, soClosure 6] = [2, 8, 20, 28, 50, 82, 126]) ∧
+    (∀ C D : R, levelE2 C D 3 3 3 < levelE2 C D 3 3 (-4) ↔ C < 0) ∧
+    (∀ D : R, levelE2 (2 * D) D 6 6 (-7) ≤ levelE2 (2 * D) D 5 1 (-2) ↔ 35 * D + 1 ≤ 0) :=
+  ⟨⟨three_mul_hoClosure, fun _ => rfl, magic_ladder⟩, f_split_iff, ribbon_inversion_iff⟩
+
 end QOU.MassTheory.SpinOrbitLadder

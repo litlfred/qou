@@ -8,7 +8,9 @@ export default conjecture({
   },
   title:
     "Klein icosahedral–quintic bridge: the $(2,3,5)$ force symmetries assemble the Bring ED into the icosahedral $\\mathbb{P}^1$ with quotient $S^2(2,3,5)$",
+  tracking: ["qou-kle6"],
   uses: [
+    "thm:klein-icosahedral-quotient",
     "def:brings-surface",
     "rem:brings-curve",
     "rem:braid-group-action",
@@ -27,6 +29,7 @@ export default conjecture({
     "poincare-sphere",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The part that is Klein's theorem is now thm:klein-icosahedral-quotient, proved in Lean. The former sentence \"The EM involution $z\\mapsto 1/z$ is parity-odd, falling in the coset $S_5\\setminus A_5$\", read as a statement about the action on the projective line, was false: that map is not in the icosahedral group, and no Möbius action of S₅ extends it. It holds for permutations of the five coordinates of Bring's curve, and the text now says so. Open: the spectral identification of $w$ with $\\eta$." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: KNOWN-THEOREM core + FALSE sub-claim + VACUOUS-LEAN. Icosahedral A₅ ⊂ PGL₂(ℂ) with ℙ¹/A₅ = S²(2,3,5) is Klein (1884). Sub-claim \"EM involution z ↦ 1/z lies in the coset S₅∖A₅\" acting on ℙ(V)=ℙ¹ is false: S₅ is not a finite subgroup of PGL₂(ℂ) (only cyclic, dihedral, A₄, S₄, A₅). Lean class has G, P, act, KB, proj all free: satisfied by A₅ acting on itself with KB = Unit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
