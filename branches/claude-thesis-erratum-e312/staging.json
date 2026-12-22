@@ -1,0 +1,22 @@
+{
+  "branch": "claude/thesis-erratum-e312",
+  "sha": "eba3211",
+  "built": "2026-12-22T16:19:52Z (built locally by an agent)",
+  "pr": "17309",
+  "prUrl": "https://github.com/litlfred/qou/pull/17309",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/thesis-erratum-e312",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/eba3211ad360f578704576910322205fe2178d6c",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-0ck4/index.html",
+    "en/beans/qou-3pw7/index.html",
+    "en/beans/qou-nnaw/index.html",
+    "en/beans/qou-tbas/index.html",
+    "en/beans/qou-yrxx/index.html"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0508100v6",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0508100v6#conj-sec-001-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "2-4",
+    "block": "conj-sec-001-01"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#theorem:5.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.3",
+    "pages": "13-14",
+    "block": "thm-sec-020-01"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "25-27",
+    "block": "thm-sec-039-01"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "27-28",
+    "block": "lem-sec-041-01"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "27-28",
+    "block": "lem-sec-041-02"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "27-28",
+    "block": "lem-sec-041-03"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "27-28",
+    "block": "lem-sec-041-04"
+   },
+   {
+    "claim": "arxiv-math-0508100v6#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "28-30",
+    "block": "lem-sec-042-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 7,
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 7,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/eba3211ad360f578704576910322205fe2178d6c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/eba3211ad360f578704576910322205fe2178d6c/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/eba3211ad360f578704576910322205fe2178d6c/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/eba3211ad360f578704576910322205fe2178d6c/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Asymptotics of the colored Jones function of a knot",
+  "reference": "garoufalidis-le-2011",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Thang T. Q. Lê"
+  ],
+  "issued": "2011",
+  "container": "Geometry & Topology",
+  "url": "https://arxiv.org/abs/math/0508100"
+ }
+}
