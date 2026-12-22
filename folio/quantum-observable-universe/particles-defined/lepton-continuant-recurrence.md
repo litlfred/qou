@@ -22,7 +22,7 @@ $$
   b_0 = 0,   b_1 = 1.
 $$
 
-The second relation is the Morgan–Voyce continuant. This three-term recurrence features a positive sign on $b_{n-1}$. It contrasts with the Chebyshev polynomials of the second kind $U_n(\cos\varTheta)$, which follow $b_{n+1} = 2\cos\varTheta \cdot b_n - b_{n-1}$.
+The second relation is the Fibonacci-polynomial (continuant) recurrence. This three-term recurrence features a positive sign on $b_{n-1}$. It contrasts with the Chebyshev polynomials of the second kind $U_n(\cos\varTheta)$, which follow $b_{n+1} = 2\cos\varTheta \cdot b_n - b_{n-1}$.
 
 The two characters of $H_2(q)$, $\chi_{(2)}(\sigma_0) = q$ and $\chi_{(1,1)}(\sigma_0) = -q^{-1}$, read the normal form off as
 
