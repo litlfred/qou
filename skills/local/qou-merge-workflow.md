@@ -300,7 +300,11 @@ ephemeral.
    `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
    goes to the merge steward. The same holds for every other generated file
    (block `.jsonld` nodes: [`kg-update`](kg-update.md); ACCURACY.md:
-   [`accuracy-scorecard`](accuracy-scorecard.md)).
+   [`accuracy-scorecard`](accuracy-scorecard.md); `references.bib`: keep both
+   sides in `folio/references/` and in ORDER in `folio/schema/references.ts`,
+   then `bun run scripts/check-references-bib.ts --write`). Keeping both sides
+   of `references.bib` by hand drops the closing brace between them, which
+   broke the bibliography three times on 2026-12-22.
 
 8a. **Draft → ready: ONE REST CALL, and READ THE STATUS CODE — a 403
    never clears, a 503 does. Never close-and-reopen a PR to get past

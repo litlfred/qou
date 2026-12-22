@@ -1,4 +1,4 @@
-Let [$(\mathbf{C}, \varTheta, G, \mathcal{S})$](#ex:c-quantum-universe) be a QOU, and let
+Let $\mathcal{S}$ be the [state bundle](#ex:c-quantum-universe) of a QOU, and let
 
 $$
   \mathcal{S}_p = \pi^{-1}(p) \cong \mathbb{P}^1(\mathbb{C})

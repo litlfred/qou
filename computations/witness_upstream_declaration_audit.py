@@ -227,6 +227,15 @@ def declaration_reaches_witness(tree: ast.AST) -> tuple[str, int, tuple] | None:
     if not rec and not att:
         return None
     if rec and not att:
+        # A producer that assembles the witness dict itself writes the key the
+        # drift detector walks directly: `"upstream_witness_hashes": <list>`.
+        # An empty literal there declares nothing, so it does not count.
+        if any(isinstance(k, ast.Constant)
+               and k.value == "upstream_witness_hashes"
+               and not (isinstance(v, ast.List) and not v.elts)
+               for n in ast.walk(tree) if isinstance(n, ast.Dict)
+               for k, v in zip(n.keys, n.values)):
+            return None
         # `save(extra={"upstream": ...})` is a real attachment, just off the
         # path the drift detector walks — do not call it "never attached".
         off_path = any(
@@ -387,6 +396,15 @@ REACH_CASES = [
      "def main():\n    r = record_upstream(p, _U)\n"
      "    w = WitnessBuilder('w')\n"
      "    w.save(extra={'upstream': _U})\n", "RECORDED_OFF_PATH"),
+    # Second correction (2026-12-22): a hand-assembled witness dict that
+    # carries the walked key is attached, builder or no builder.
+    ("a hand-assembled witness carries the key itself",
+     "def main():\n    u = []\n    r = record_upstream(p, u)\n"
+     "    out = {'data': {'upstream_witness_hashes': u}}\n", None),
+    ("an empty literal under the key declares nothing",
+     "def main():\n    r = record_upstream(p, _U)\n"
+     "    out = {'data': {'upstream_witness_hashes': []}}\n",
+     "NEVER_ATTACHED"),
     # THE false positive: `main` both populates and attaches, in the right
     # order, and is then called from module level — trivially "after".
     ("the containing function is not a later populator of itself",
