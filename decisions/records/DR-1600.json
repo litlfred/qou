@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1460",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1460",
+      "ref": "docs/coordination/owner-rulings.md#L1475",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1475",
       "quote": "Restate as two-generation, leading order"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1460"
+      "note": "from owner-rulings.md line 1475"
     }
   ],
   "summary": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1460",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1475",
   "tags": {
     "roles": [
       "adjudicator",

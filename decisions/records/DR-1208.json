@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1234",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1234",
+      "ref": "docs/coordination/owner-rulings.md#L1240",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1240",
       "quote": "Draft PR now, then derive"
     },
     {
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1234"
+      "note": "from owner-rulings.md line 1240"
     }
   ],
   "summary": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0)",
   "createdAt": "2026-12-08",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1234",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1240",
   "tags": {
     "roles": [
       "adjudicator",

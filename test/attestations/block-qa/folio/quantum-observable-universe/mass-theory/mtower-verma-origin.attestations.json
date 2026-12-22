@@ -41,6 +41,40 @@
         "reviewed_at": "2026-12-08T00:33:05.736Z",
         "reviewed_sha": "ad4bde0bf6f7be0496701a8ac08f08f269dc275d",
         "evidence": "Lean mtower_verma_origin (compiles, sorry-free) proves the narrative's two steps: levelSeries_closed is the formal identity (1 - t^{2n})S = t^n checked coefficientwise with no limit, mapped through phi(t)=q^{-1} and slot_coeff_eq to c_n(q^n - q^{-n}) = q - q^{-1} with h = q - q^{-1}; slot_coeff_bar_invariant_any_statistic shows any solution c' of the barred equation equals c_n under the unit hypothesis, so s^{n+1}c' = s^{n+1}c_n, matching the narrative's 'same equation times -1, unique solution' argument. Not vacuous (c'=c_n witnesses hc') nor circular. Small honest gaps: the 1/n factor is dropped in Lean (q-free, harmless); item 2 and the log-series expansion to s^{n+1}c_n/n are argued in prose only, not formalised; the bar involution is supplied as hypothesis hc' rather than constructed, and the ring where q^n - q^{-n} is a unit and bar acts (e.g. Q(q)) is left implicit in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "066fb5d4a993",
+          "ts": "66b66169beb5"
+        },
+        "result": "pass",
+        "evidence": "mtower_verma_origin proves the closed form, c_n(q^n - q^-n) = q - q^-1 and bar invariance for any sign, as the proof does; slot additivity is stated as an assumption.",
+        "notes": "Independent read by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "066fb5d4a993",
+          "ts": "66b66169beb5"
+        },
+        "result": "pass",
+        "evidence": "mtower_verma_origin proves the closed form, c_n(q^n - q^-n) = q - q^-1 and bar invariance for any sign, as the proof does; slot additivity is stated as an assumption.",
+        "notes": "Independent read by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

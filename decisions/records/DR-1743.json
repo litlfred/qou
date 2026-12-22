@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1606",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1606"
+      "ref": "docs/coordination/owner-rulings.md#L1621",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1621"
     },
     {
       "kind": "card",
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1606"
+      "note": "from owner-rulings.md line 1621"
     }
   ],
   "summary": "Open the math PRs for the quantum-pressure boundary-flux theorem and the mirror-volume lemma",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1606",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1621",
   "tags": {
     "roles": [
       "adjudicator",

@@ -600,5 +600,12 @@
    "Z2_resid_rel": "37.37",
    "Z2_resid_rel_contact": "37.62"
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: 1/Z + alpha^2 relativistic IP scoring using CODATA 2022 alpha against NIST ASD",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:57:52.659227+00:00",
+ "scriptFile": "score_relativity.py",
+ "scriptHash": "b1f0e8b30bc0",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }

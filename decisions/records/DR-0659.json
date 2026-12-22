@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L991",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L991",
+      "ref": "docs/coordination/owner-rulings.md#L995",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L995",
       "quote": "(if not using divided powers in slot - dispatch agent to fix up, should ne in appropriate strangulation mileston)"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 991"
+      "note": "from owner-rulings.md line 995"
     }
   ],
   "summary": "The mass-tower slot function uses divided powers throughout",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L991",
+  "targetLabel": "docs/coordination/owner-rulings.md#L995",
   "tags": {
     "roles": [
       "adjudicator",

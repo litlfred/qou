@@ -19,7 +19,8 @@ Lean developments
 `QOU.QExponential` (`prop:q-exponential-exists`,
 `prop:q-exponential-unique`),
 `QOU.QDilogarithm` (`prop:q-dilogarithm-exists`,
-`prop:q-dilogarithm-unique`),
+uniqueness only under `pentagon_rigid`, which fails for the five-term
+relation: `prop:five-term-not-rank-one`),
 `QOU.CategoricalFourier`
 (`prop:categorical-fourier-exists`).  Those are `structure`s
 (not typeclasses), so `HabiroFlowSolution` does not extend them

@@ -29,6 +29,7 @@
     "strict-complementarity",
     "cited"
   ],
+  "leanRef": "qou:QOU.Confinement.confinement_phases",
   "text": "confinement-phase-boundaries-semialgebraic.md",
   "provenance": "authored"
 }

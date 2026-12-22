@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1536",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1536",
+      "ref": "docs/coordination/owner-rulings.md#L1551",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1551",
       "quote": "Update to 79.7%"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1536"
+      "note": "from owner-rulings.md line 1551"
     }
   ],
   "summary": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1536",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1551",
   "tags": {
     "roles": [
       "adjudicator",

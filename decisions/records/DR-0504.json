@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L870",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L870",
+      "ref": "docs/coordination/owner-rulings.md#L874",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L874",
       "quote": "Meson = Hopf (Rec.),Seek swap-breaker"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 870"
+      "note": "from owner-rulings.md line 874"
     }
   ],
   "summary": "The meson word is the Hopf class σ₀^{±2}; the gluon colour block stays open, and a block-picking principle is to be sought",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L870",
+  "targetLabel": "docs/coordination/owner-rulings.md#L874",
   "tags": {
     "roles": [
       "adjudicator",

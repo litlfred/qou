@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L376",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L376",
+      "ref": "docs/coordination/owner-rulings.md#L380",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L380",
       "quote": "Keep definition, new words"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 376"
+      "note": "from owner-rulings.md line 380"
     }
   ],
   "summary": "The charged leptons are the least-crossing ladder of non-split prime two-component closures of odd 3-braids: e = Δ = σ₀σ₁σ₀ (Hopf link, lk 1), μ = σ₀⁴σ₁⁻¹ (T(2,4), lk 2), τ =…",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L376",
+  "targetLabel": "docs/coordination/owner-rulings.md#L380",
   "tags": {
     "roles": [
       "adjudicator",
