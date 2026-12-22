@@ -12,8 +12,10 @@ retraction of the inclusion of `A` into `Fun(G, A)` as constant functions, has n
 positive degrees.
 
 * `groupCohomology.cohomologicalFunctor`: group cohomology as a cohomological functor.
-* `groupCohomology.resolutionEquiv`: `H^n` of the invariants of an acyclic resolution of `A` is
+* `groupCohomology.resolutionIso`: `H^n` of the invariants of an acyclic resolution of `A` is
   `H^n(G; A)`.
+* `Rep.exact_iff`: exactness of a short complex of representations, on elements.
+* `groupCohomology.augmentedResolutionIso`: the comparison for an augmented resolution.
 * `Rep.Averaging`: averaging operators.
 * `groupCohomology.isZero_of_averaging`: vanishing of cohomology in positive degrees.
 -/
@@ -91,6 +93,16 @@ end groupCohomology
 
 namespace Rep
 
+theorem exact_iff (S : ShortComplex (Rep k G)) :
+    S.Exact ↔ ∀ x : S.X₂, S.g.hom x = 0 → ∃ y : S.X₁, S.f.hom y = x :=
+  (S.exact_map_iff_of_faithful (forget₂ (Rep k G) (ModuleCat k))).symm.trans
+    (ShortComplex.moduleCat_exact_iff _)
+
+theorem exactAt_iff (C : CochainComplex (Rep k G) ℕ) (n : ℕ) :
+    C.ExactAt (n + 1) ↔
+      ∀ x : C.X (n + 1), (C.d (n + 1) (n + 2)).hom x = 0 → ∃ y : C.X n, (C.d n (n + 1)).hom y = x :=
+  (C.exactAt_iff' n (n + 1) (n + 2) (by simp) (by simp)).trans (exact_iff _)
+
 /-- An averaging operator on a representation `A`: a linear map from all functions `G → A` to `A`
 that sends the constant function at `a` to `a` and commutes with `G`, where `g` sends a function
 `a` to `γ ↦ g a(g⁻¹ γ)`. -/
@@ -101,6 +113,28 @@ structure Averaging (A : Rep k G) where
   avg_smul (g : G) (a : G → A) : A.ρ g (avg a) = avg fun γ => A.ρ g (a (g⁻¹ * γ))
 
 end Rep
+
+namespace groupCohomology
+
+variable {C : CochainComplex (Rep k G) ℕ} {B : Rep k G} (ε : B ⟶ C.X 0)
+
+/-- An injective map onto the kernel of `C⁰ → C¹` identifies its source with that kernel. -/
+noncomputable def cyclesZeroIso (hε : Function.Injective ε.hom) (w : ε ≫ C.d 0 1 = 0)
+    (h : ∀ x : C.X 0, (C.d 0 1).hom x = 0 → ∃ b : B, ε.hom b = x) : B ≅ C.cycles 0 :=
+  haveI : Mono ε := (Rep.mono_iff_injective ε).2 hε
+  have hS : (ShortComplex.mk ε (C.d 0 1) w).Exact := (Rep.exact_iff _).2 h
+  haveI : Mono (ShortComplex.mk ε (C.d 0 1) w).f := this
+  hS.fIsKernel.conePointUniqueUpToIso (C.cyclesIsKernel 0 1 (by simp))
+
+/-- If `0 → B → C⁰ → C¹ → ⋯` is exact and the `Cⁿ` are acyclic, then the cohomology of the
+complex of invariants of `C` is `H^n(G; B)`. -/
+noncomputable def augmentedResolutionIso (hC : ∀ n, C.ExactAt (n + 1))
+    (hG : ∀ i j, IsZero (groupCohomology (C.X j) (i + 1))) (hε : Function.Injective ε.hom)
+    (w : ε ≫ C.d 0 1 = 0) (h : ∀ x : C.X 0, (C.d 0 1).hom x = 0 → ∃ b : B, ε.hom b = x)
+    (n : ℕ) : (invariantsComplex C).homology n ≅ groupCohomology B n :=
+  resolutionIso hC hG n ≪≫ (functor k G n).mapIso (cyclesZeroIso ε hε w h).symm
+
+end groupCohomology
 
 namespace Fin
 
