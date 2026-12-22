@@ -1,4 +1,4 @@
-The two Markov moves that ensure link invariance correspond to the horizontal and vertical directions of the :refterm[brane]{#brane} tower's cosimplicial structure. 
+The two Markov moves that ensure link invariance correspond to the horizontal and vertical directions of the :refterm[brane]{#brane} tower.
 
 Conjugation $\beta \mapsto \gamma\beta\gamma^{-1}$ is the horizontal direction. It represents gauge transformations within a single fibre at a fixed level $n$. The trace property $\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)$ guarantees invariance under these moves.
 
