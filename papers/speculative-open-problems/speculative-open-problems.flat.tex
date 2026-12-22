@@ -305,7 +305,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/e2647ba71c3ee1fd368fda3e077d4b7a31b6e629}{\texttt{e2647ba71}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/e2647ba71c3ee1fd368fda3e077d4b7a31b6e629}{\texttt{e2647ba71}})}
 \end{center}
 
 \vspace{0.8em}
@@ -975,7 +975,7 @@ The source further states that $\mathcal{L}_q$ is the $\mathrm{Aut}^\otimes(\tau
   \label{prf:q-hecke-eigenvalue-sketch}
   \blockannot[drafted]{prf:q-hecke-eigenvalue-sketch}{}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md}
   \uses{conj:q-hecke-eigenvalue}
-By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathbf{Rep}(\check{G}_q)$ recovers the quantum group $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathbf{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
+By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathrm{Rep}(\check{G}_q)$ recovers the quantum group $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathrm{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
 
 The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
 
@@ -1215,7 +1215,7 @@ $\mathbb{L}_q$ uniquely up to natural isomorphism:
 \[
   \mathbb{L}_q(\mathcal{M})(\mathcal{L}_q)
   \simeq
-  \mathrm{Hom}_{\mathbf{Rep}(\check{G}_q)}
+  \mathrm{Hom}_{\mathrm{Rep}(\check{G}_q)}
   \big(\tau(-),
   \mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)\big).
 \]
@@ -1249,10 +1249,10 @@ it governs; the general statement replaces this pair by the full
 tensor categories on either side.
 
 \textbf{Step 1: Tannakian reconstruction of $\check{G}_q$.}
-By fibre-functor rigidity, the fibre functor $\tau \colon \mathbf{Rep}(G_q) \to\allowbreak{} \mathrm{Vect}$ is unique up to unique isomorphism. Tannaka--Krein reconstruction gives $G_q \cong\allowbreak{} \mathrm{Aut}^\otimes(\tau)$. Applying root-system duality and inversion $q \mapsto q^{-1}$ yields $\check{G}_q$ and its canonical fibre functor $\check{\tau}$.
+By fibre-functor rigidity, the fibre functor $\tau \colon \mathrm{Rep}(G_q) \to\allowbreak{} \mathrm{Vect}$ is unique up to unique isomorphism. Tannaka--Krein reconstruction gives $G_q \cong\allowbreak{} \mathrm{Aut}^\otimes(\tau)$. Applying root-system duality and inversion $q \mapsto q^{-1}$ yields $\check{G}_q$ and its canonical fibre functor $\check{\tau}$.
 
 \textbf{Step 2: Hecke data determines $\mathbb{L}_q$.}
-Let $\mathcal{M}$ be a $q$-Hecke eigensheaf with eigenvalue $\mathcal{L}_q$. The collection of isomorphisms $\{\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ defines a tensor functor $\mathbf{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is a point of $\mathrm{LocSys}_{\check{G}_q}(X)$ (\hyperref[conj:q-hecke-eigenvalue]{q-Hecke eigenvalue determination}). Conversely, the Hecke correspondence sends every $q$-local system $\mathcal{L}_q$ to a $q$-$\mathcal{D}$-module $\mathbb{L}_q^{-1}(\mathcal{L}_q)$ on $\mathrm{Bun}_{G_q}$.
+Let $\mathcal{M}$ be a $q$-Hecke eigensheaf with eigenvalue $\mathcal{L}_q$. The collection of isomorphisms $\{\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ defines a tensor functor $\mathrm{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is a point of $\mathrm{LocSys}_{\check{G}_q}(X)$ (\hyperref[conj:q-hecke-eigenvalue]{q-Hecke eigenvalue determination}). Conversely, the Hecke correspondence sends every $q$-local system $\mathcal{L}_q$ to a $q$-$\mathcal{D}$-module $\mathbb{L}_q^{-1}(\mathcal{L}_q)$ on $\mathrm{Bun}_{G_q}$.
 
 \textbf{Step 3: Uniqueness from rigidity.}
 Suppose $\mathbb{L}_q$ and $\mathbb{L}_q'$ both satisfy properties (1)--(3) of the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture}. The composition $\mathbb{L}_q' \circ \mathbb{L}_q^{-1}$ is a tensor auto-equivalence of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$ that preserves the tautological $q$-local system. By the rigidity of $\tau$, this auto-equivalence is uniquely isomorphic to the identity. $\square$
@@ -1402,15 +1402,15 @@ function} over the geometry:
 Tannaka--Krein duality establishes a self-duality between two perspectives on the aether:
 
 \[
-\mathbf{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
+\mathrm{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
 \]
 an equivalence of categories lying over the fibre functor $\tau$.
 
-Here, $\mathbf{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module representations, supported at maximal ideals. The category $\mathbf{Comod}(\mathcal{H}_\xi)$ consists of comodules over the Hopf algebra $\mathcal{H}_\xi$ reconstructed from the Reeb spectrum. The geometric side of localized representations at defects matches the spectral side of global quantum group symmetries of the Reeb flow. The fibre functor $\tau$ underlying this equivalence sends each localized module to its fiber at the unit defect. The reconstruction theorem guarantees that $\mathcal{H}_\xi$ is uniquely determined by the monoidal structure of $\mathbf{Rep}_{\mathrm{loc}}(A)$.
+Here, $\mathrm{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module representations, supported at maximal ideals. The category $\mathbf{Comod}(\mathcal{H}_\xi)$ consists of comodules over the Hopf algebra $\mathcal{H}_\xi$ reconstructed from the Reeb spectrum. The geometric side of localized representations at defects matches the spectral side of global quantum group symmetries of the Reeb flow. The fibre functor $\tau$ underlying this equivalence sends each localized module to its fiber at the unit defect. The reconstruction theorem guarantees that $\mathcal{H}_\xi$ is uniquely determined by the monoidal structure of $\mathrm{Rep}_{\mathrm{loc}}(A)$.
 
-\textbf{Compatibility with $\tau$ is part of the statement, not a decoration.} An equivalence that did not commute with the fibre functors would not be the duality claimed here: many inequivalent Hopf algebras have equivalent comodule categories, and it is precisely $\tau$ that separates them. The statement therefore carries the equivalence and its compatibility as a single condition --- $\tau_{\mathbf{Comod}} \circ e \cong\allowbreak{} \tau_{\mathbf{Rep}}$ for the same $e$ --- rather than as two independent assertions, which would permit an equivalence and an unrelated natural isomorphism.
+\textbf{Compatibility with $\tau$ is part of the statement, not a decoration.} An equivalence that did not commute with the fibre functors would not be the duality claimed here: many inequivalent Hopf algebras have equivalent comodule categories, and it is precisely $\tau$ that separates them. The statement therefore carries the equivalence and its compatibility as a single condition --- $\tau_{\mathbf{Comod}} \circ e \cong\allowbreak{} \tau_{\mathrm{Rep}}$ for the same $e$ --- rather than as two independent assertions, which would permit an equivalence and an unrelated natural isomorphism.
 
-\textbf{What is open.} The two categories above are different categories, and nothing in the framework relates them. The condition, stated over arbitrary parameter categories, is satisfiable --- a category is dual to itself over its own fibre functor --- but that witness is the identity equivalence and establishes only that the condition is satisfiable in principle. No instance is supplied for $\mathbf{Rep}_{\mathrm{loc}}(A)$ and $\mathbf{Comod}(\mathcal{H}_\xi)$; supplying one is the conjecture.
+\textbf{What is open.} The two categories above are different categories, and nothing in the framework relates them. The condition, stated over arbitrary parameter categories, is satisfiable --- a category is dual to itself over its own fibre functor --- but that witness is the identity equivalence and establishes only that the condition is satisfiable in principle. No instance is supplied for $\mathrm{Rep}_{\mathrm{loc}}(A)$ and $\mathbf{Comod}(\mathcal{H}_\xi)$; supplying one is the conjecture.
 \end{conjecture}
 
 \phantomsection\label{ex:tannaka-krein-su2}\begin{conjecture}[{Explicit formula as a spectral--geometric trace identity}]
