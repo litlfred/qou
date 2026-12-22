@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hee2--issue-7425-a-6-is-one-component-of-a-graded-object-locat.md"

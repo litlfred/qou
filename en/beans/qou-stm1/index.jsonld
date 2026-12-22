@@ -7,18 +7,18 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-stm1",
   "dcterms:title": "Milestone: base ring — every algebraic-side Lean file stated over a commutative ring",
-  "schema:additionalType": "milestone",
+  "schema:additionalType": "epic",
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-11T14:50:00Z",
-  "dcterms:modified": "2026-12-11T14:50:00Z",
+  "dcterms:modified": "2026-12-22T09:31:07Z",
   "dcterms:isPartOf": {
     "@id": "../qou-stm0/",
     "dcterms:identifier": "qou-stm0",
-    "dcterms:title": "Milestone: strangulation — every strangler ratchet drains to zero and stays there"
+    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stm1--milestone-base-ring-every-algebraic-lean-file-over-commring.md"
   },
-  "dcterms:description": "Front of qou-stm0. Rule: skills/local/qou-lean-rules.md §7c. Gate: scripts/base-ring-audit.py --check (strict lean-qa row `base-ring`; baseline docs/audits/base-ring-baseline.json; reasoned field-bound exceptions docs/audits/base-ring-exceptions.json). Related milestone qou-ifwe (R/Q statements to CommRing R).\n\nCount history: baseline 1318 at PR #11314 (Dec 4); baseline file now 1238 files, field-class 2553 + field-tactic 2676.\n2026-12-11 on main 08df7223c55: 1593 algebraic-side files; field-class 3418 + field-tactic 3598; 299 exceptions; gate RED (grew 92 in 69 files, 10 stale entries to shrink).\n\nExit criteria:\n1. Gate green on main: the 92 growths fixed forward (restate over CommRing with the Ring.inverse recipe, or move to the analytic side), the 10 stale entries shrunk.\n2. field-class and field-tactic hits reach 0 outside docs/audits/base-ring-exceptions.json.\n3. Every exception carries a reason that a reader can check (ordered field, finrank boundary, Bridges/Realisation).\n\nShards: S-BR6..S-BR9 briefs in project files strangler-guard-2026-12-04/base-ring/; hub thread \"Drain the base-ring regression\"."
+  "dcterms:description": "Front of qou-stm0. Rule: skills/local/qou-lean-rules.md §7c. Gate: scripts/base-ring-audit.py --check (strict lean-qa row `base-ring`; baseline docs/audits/base-ring-baseline.json; reasoned field-bound exceptions docs/audits/base-ring-exceptions.json). Related milestone qou-ifwe (R/Q statements to CommRing R).\n\nCount history: baseline 1318 at PR #11314 (Dec 4); baseline file now 1238 files, field-class 2553 + field-tactic 2676.\n2026-12-11 on main 08df7223c55: 1593 algebraic-side files; field-class 3418 + field-tactic 3598; 299 exceptions; gate RED (grew 92 in 69 files, 10 stale entries to shrink).\n\nExit criteria:\n1. Gate green on main: the 92 growths fixed forward (restate over CommRing with the Ring.inverse recipe, or move to the analytic side), the 10 stale entries shrunk.\n2. field-class and field-tactic hits reach 0 outside docs/audits/base-ring-exceptions.json.\n3. Every exception carries a reason that a reader can check (ordered field, finrank boundary, Bridges/Realisation).\n\nShards: S-BR6..S-BR9 briefs in project files strangler-guard-2026-12-04/base-ring/; hub thread \"Drain the base-ring regression\".\n\n\n- 2026-12-22 (bean qou-ftqw, thread \"Consolidate the milestone hierarchy\"): owner tapped \"Merge to 7 and re-home epics\" on the card \"Merge the qou milestones down to seven?\".  Milestone demoted to an epic under qou-stm0; children unchanged."
 }

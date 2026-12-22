@@ -78,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Definition I.5.41</span> <strong>Jet-stratified Gröbner--Shirshov reduction.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra
 with <a href="../../../../../en/unital-groebner-bases/index.html#def:admissible-system">admissible system</a> <code class="language-math math-inline">(B, &#x3C;)</code>, and
 <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> a jet tower with
-<code class="language-math math-inline">A_{n+1} = A_n \otimes \Omega^1(A_n)</code>.  At each level, the jet
+<code class="language-math math-inline">A_{n+1} = \mathrm{Sym}_{A_n}(\Omega^1_{A_n/R})</code>.  At each level, the jet
 prolongation introduces <code class="language-math math-inline">k</code> new generators (the Kähler
 directions).  Let <code class="language-math math-inline">\Sigma_n</code> be the defining relations of <code class="language-math math-inline">A_n</code>
 and suppose <code class="language-math math-inline">\Sigma_n</code> is a

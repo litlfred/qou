@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-mtw8",
   "dcterms:title": "Strengthen Lean: heisenberg-commutator-prop — commutator values and limits, not rfl",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-08T00:26:58Z",
-  "dcterms:modified": "2026-12-08T00:26:58Z",
+  "dcterms:modified": "2026-12-22T10:16:07Z",
   "dcterms:isPartOf": {
     "@id": "../qou-u3jb/",
     "dcterms:identifier": "qou-u3jb",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mtw8--strengthen-lean-heisenberg-commutator-prop-commuta.md"
   },
-  "dcterms:description": "heisenberg_commutator is rfl from the definition of hbarQ, and the two limits are only the evaluations hbarOfInv 1 = 0 and hbarOfInv 0 = 1. State the commutator values J·ħ at q = 1 and at u = q⁻¹ = 0, and over ℝ prove Tendsto (fun q => J * (1 − q⁻¹)) at q → 1 to 0 and at q → ∞ to J, plus monotonicity of 1 − q⁻¹ on q ≥ 1, so the Lean carries the limit claims of the original statement."
+  "dcterms:description": "heisenberg_commutator is rfl from the definition of hbarQ, and the two limits are only the evaluations hbarOfInv 1 = 0 and hbarOfInv 0 = 1. State the commutator values J·ħ at q = 1 and at u = q⁻¹ = 0, and over ℝ prove Tendsto (fun q => J * (1 − q⁻¹)) at q → 1 to 0 and at q → ∞ to J, plus monotonicity of 1 − q⁻¹ on q ≥ 1, so the Lean carries the limit claims of the original statement.\n\n## 2026-12-22T10:16Z thread \"Drain the exposition backlog lane\"\n\nSettled on main at 11ee557d6c by the restated block. prop:heisenberg-commutator now states an operator identity instead of limits, and the Lean carries it: `qHeisenberg_relation` (P̂X̂ - q⁻¹X̂P̂ = Jħ_q·Id, the lean.ref), `qHeisenberg_classical` (q = 1 gives 0) and `qHeisenberg_maximal` (u = 0 gives J·Id). The Tendsto lemmas asked for here belonged to the old limit wording, which the statement no longer has."
 }

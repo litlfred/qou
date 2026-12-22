@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 103308,
+ "pages": 103314,
  "unresolved": [
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -91,20 +91,8 @@
    "href": "../photon-double-slit/"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-c-from-color-flavor-swap/index.html",
-   "href": "../../../../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
    "href": "../../../../../en/lean/QOU/MassTheory/MuonQuantumVolume.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation/index.html",
-   "href": "../../../../../en/quantum-observable-universe/n-v-bring-action.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation/index.html",
-   "href": "../../../../../en/quantum-observable-universe/n-v-bring-action.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace/index.html",
@@ -164,15 +152,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/information-theory/q-heat-kernel-peter-weyl.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/lean/QOU/MassTheory/CoordinationSaturation.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/observations/crossing-energy-decomposition.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-bloch-wigner-mathlib-filler/index.html",
@@ -180,7 +160,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
-   "href": "../../../../../en/information-theory/q-heat-kernel-peter-weyl.md"
+   "href": "../../../../../en/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
@@ -193,18 +173,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
    "href": "../../../../../en/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-epistemic-status-of-calibrations/index.html",
-   "href": "../../../../../en/braids-and-knots/self-dual-higgs-real-volume.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-h3-markov-wenzl-weights-context/index.html",
-   "href": "../../../../../en/information-theory/q-heat-kernel-peter-weyl.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-phi-n-global-section/index.html",
-   "href": "../../../../../en/quantum-observable-universe/homological-shell-condensation.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-three-substantive-mathlib-fillers/index.html",

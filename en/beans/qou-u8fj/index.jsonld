@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8fj--week-in-review-2026-07-24-workplan-refresh-492-com.md"

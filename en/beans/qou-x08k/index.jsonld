@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-0uga/",
     "dcterms:identifier": "qou-0uga",
-    "dcterms:title": "Physics scope (SM / eightfold way)"
+    "dcterms:title": "Physics: Standard Model and named choices"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x08k--session-2026-11-27-close-the-gaps-in-the-eightfold.md"

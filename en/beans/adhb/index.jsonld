@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/adhb--data-integrity-he3-r5-witness-multi-term-cost-re-r.md"

@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/f273--compute-infra-audit-substrate-probes-for-blockcach.md"

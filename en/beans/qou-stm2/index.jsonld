@@ -7,18 +7,18 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-stm2",
   "dcterms:title": "Milestone: Coev routing — every transcendental quantity routed through a named conjecture or AdelicStep",
-  "schema:additionalType": "milestone",
+  "schema:additionalType": "epic",
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-11T14:50:00Z",
-  "dcterms:modified": "2026-12-11T14:50:00Z",
+  "dcterms:modified": "2026-12-22T09:31:07Z",
   "dcterms:isPartOf": {
     "@id": "../qou-stm0/",
     "dcterms:identifier": "qou-stm0",
-    "dcterms:title": "Milestone: strangulation — every strangler ratchet drains to zero and stays there"
+    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stm2--milestone-coev-routing-every-transcendental-quantity-routed.md"
   },
-  "dcterms:description": "Front of qou-stm0. Only one non-constructive axiom (Coev) is allowed, under the strangler pattern. Gate: scripts/coev-routing-audit.py --check (strict lean-qa row `coev-routing`; baseline docs/audits/coev-routing-baseline.json), built in PR #11316.\n\n2026-12-11 on main 08df7223c55: 80 unrouted transcendental quantities in QOU/Transcendental/ (baseline 75); 0 Coev binders outside a named conjecture. Gate RED, 5 new:\n- BraidKnotOctonion/TwistFillingNZ.lean::fillRoot (classical-choice)\n- MassTheory/FigureEightVolumeCDT.lean::dirichletLChiMinus3Two (limit-existence)\n- MassTheory/FigureEightVolumeCDT.lean::sixTail (limit-existence)\n- MathlibExt/Polylog/Clausen.lean::clausenTwo (limit-existence)\n- MathlibExt/Polylog/ClausenHorn.lean::zetaR (limit-existence)\n\nExit criteria:\n1. Gate green: the 5 new quantities routed (located cut via QOU/Core/ArchimedeanStep AdelicStep, or a Bridges/ naming bridge).\n2. Unrouted count reaches 0; each realised value goes through Transcendental/Realisation/CutRealisation or one Bridges/ file.\n3. Coev binders outside a named conjecture stay 0."
+  "dcterms:description": "Front of qou-stm0. Only one non-constructive axiom (Coev) is allowed, under the strangler pattern. Gate: scripts/coev-routing-audit.py --check (strict lean-qa row `coev-routing`; baseline docs/audits/coev-routing-baseline.json), built in PR #11316.\n\n2026-12-11 on main 08df7223c55: 80 unrouted transcendental quantities in QOU/Transcendental/ (baseline 75); 0 Coev binders outside a named conjecture. Gate RED, 5 new:\n- BraidKnotOctonion/TwistFillingNZ.lean::fillRoot (classical-choice)\n- MassTheory/FigureEightVolumeCDT.lean::dirichletLChiMinus3Two (limit-existence)\n- MassTheory/FigureEightVolumeCDT.lean::sixTail (limit-existence)\n- MathlibExt/Polylog/Clausen.lean::clausenTwo (limit-existence)\n- MathlibExt/Polylog/ClausenHorn.lean::zetaR (limit-existence)\n\nExit criteria:\n1. Gate green: the 5 new quantities routed (located cut via QOU/Core/ArchimedeanStep AdelicStep, or a Bridges/ naming bridge).\n2. Unrouted count reaches 0; each realised value goes through Transcendental/Realisation/CutRealisation or one Bridges/ file.\n3. Coev binders outside a named conjecture stay 0.\n\n\n- 2026-12-22 (bean qou-ftqw, thread \"Consolidate the milestone hierarchy\"): owner tapped \"Merge to 7 and re-home epics\" on the card \"Merge the qou milestones down to seven?\".  Milestone demoted to an epic under qou-stm0; children unchanged."
 }

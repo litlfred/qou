@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-pt00/",
     "dcterms:identifier": "qou-pt00",
-    "dcterms:title": "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Brugui\\u00e8res\\u2013Bressler + T5 Archimedean Boundary Organization)"
+    "dcterms:title": "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Bruguières–Bressler + T5 Archimedean Boundary Organization)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jmwy--drain-the-21-temporary-strangler-admits-from-14117.md"

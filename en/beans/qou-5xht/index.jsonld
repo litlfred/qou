@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5xht--sync-referencests-with-hand-added-referencesbib-en.md"

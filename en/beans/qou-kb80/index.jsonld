@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-kb80",
   "dcterms:title": "Lean: gauge-conformal-invariance should state the α^{±(n-m)} transformation",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-11-29T16:33:48Z",
-  "dcterms:modified": "2026-11-29T16:33:48Z",
+  "dcterms:modified": "2026-12-22T10:12:41Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kb80--lean-gauge-conformal-invariance-should-state-the.md"
   },
-  "dcterms:description": "thm:gauge-conformal-invariance now states λ_+ = q, λ_- = -q^{-1} and λ_±(q')^n/λ_±(q')^m = (q'/q)^{±(n-m)} λ_±(q)^n/λ_±(q)^m. The Lean sibling only cancels α at one q. Restate it as this identity (zpow over a field, q,q' ≠ 0) and prove by field_simp/zpow lemmas.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "thm:gauge-conformal-invariance now states λ_+ = q, λ_- = -q^{-1} and λ_±(q')^n/λ_±(q')^m = (q'/q)^{±(n-m)} λ_±(q)^n/λ_±(q)^m. The Lean sibling only cancels α at one q. Restate it as this identity (zpow over a field, q,q' ≠ 0) and prove by field_simp/zpow lemmas.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n## 2026-12-22T10:12Z thread \"Drain the exposition backlog lane\"\n\nSettled on main. `QOU.Archimedean.GaugeConformal.gauge_conformal_invariance_deformation` states both identities over a field with q, q' ≠ 0 and integer n, m: q'^n/q'^m = (q'/q)^(n-m)·(q^n/q^m), and the same for -q⁻¹ with exponent -(n-m). It is the block's lean.ref.\n\nRead on main at 11ee557d6c; not recompiled here."
 }

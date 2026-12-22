@@ -94,37 +94,37 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/quantum-observable-universe/mass-theory"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9676a20141aec569a9599a3d234b4431b0846ed2/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

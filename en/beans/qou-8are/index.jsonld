@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T15:55:00Z",
-  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-22T09:31:11Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-5vkl/",
-    "dcterms:identifier": "qou-5vkl",
-    "dcterms:title": "Stability"
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8are--epic-lepton-number-and-the-neutrino.md"
   },
-  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S4 Derive electroweak hypercharge and Higgs.\n\nPR #11308: electron σ₀σ₁σ₀ ~ σ₀²σ₁, so no closure invariant is lepton number; under def:neutrino-knot + def:antiparticle the neutrino is self-conjugate. Carl (Dec 4): keep open, research more. Research strand-slot reading, Dirac vs Majorana. No definition change without Carl's tap.\n\n**Related beans:** qou-kl39, qou-qydm.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S4 Derive electroweak hypercharge and Higgs.\n\nPR #11308: electron σ₀σ₁σ₀ ~ σ₀²σ₁, so no closure invariant is lepton number; under def:neutrino-knot + def:antiparticle the neutrino is self-conjugate. Carl (Dec 4): keep open, research more. Research strand-slot reading, Dirac vs Majorana. No definition change without Carl's tap.\n\n**Related beans:** qou-kl39, qou-qydm.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md.\n\n\n- 2026-12-22 (bean qou-ftqw, thread \"Consolidate the milestone hierarchy\"): owner tapped \"Merge to 7 and re-home epics\" on the card \"Merge the qou milestones down to seven?\".  Moved under qou-0uga."
 }
