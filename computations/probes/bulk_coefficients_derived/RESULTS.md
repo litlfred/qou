@@ -500,3 +500,32 @@ E_C changes:
 * **The nuclear part is about 0.9 MeV too large.** With E_C = J, ⁴He still sits +0.895 MeV (3.1 %) above AME. That
   excess is in b_K4^TFCG + (3/4)w_tet, the K4 singlet that production uses too: production's +0.81 is the same excess
   less its larger Yukawa E_C. It is the next ⁴He lead, and it is a light-sector derivation, not a bulk one.
+
+## 20. D6: the volume and surface demand by cell class (addendum 13)
+
+Script `d6.py`, witness `d6.json`. Each class is taken alone, with caps and placement unchanged. v_c is read on the
+(111) mid-plane, σ_f,c on wulff.py's slabs, and s_c with the production Wulff shape held fixed.
+Checks: Σ v_c and Σ σ_f,c match the totals to 10⁻⁹⁴. The total v matches a_vol∞ to 2.7·10⁻¹¹ (the §6 mid-plane
+figure), and the total s matches a_surf^W to 3.4·10⁻¹⁰.
+
+| Class | v_c (MeV) | s_c (MeV) | r_c = s_c / v_c |
+|---|---|---|---|
+| face | 5.5607 | 5.0515 | 0.908 |
+| bond | 6.3176 | 6.2780 | 0.994 |
+| tet | 1.6965 | 2.7365 | 1.613 |
+| oct | 1.2633 | 2.5892 | 2.049 |
+| **hinge** | **0.5406** | **1.7050** | **3.154** |
+| total | 15.3788 | 18.3601 | 1.194 |
+
+D5's demand has a ratio R* = 2.749.
+
+* **P1 failed.** The order is face < bond < tet < oct < hinge. The face loses less at the surface than the bond does,
+  and the hinge loses more than the octahedron.
+* **P2 failed.** The hinge's r = 3.154 lies inside the window [2.34, 3.16], at its upper edge. The octahedron (2.05)
+  lies below it.
+* **By the decision rule, the hinge weight is the lead.** It is w_hinge = w_tet·η_TV, with η_TV = [2]²/([3]²[4]), and
+  the term counts only hinges whose two tetrahedra both hold two protons (binding-term origins audit, row 7). A
+  derivation of the hinge cell, its weight or the isospin patterns it counts, is the next target. No scale for it is
+  computed or used here.
+* Caveat: the window edge is close, and only the ratio matches. Whether a derived hinge change also has the right
+  size is for that derivation to show.
