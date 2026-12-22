@@ -9,11 +9,14 @@ import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
+import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.DistAffineTorsion
 import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
+import Leitner2005.Thesis.DistDvps
 import Leitner2005.Thesis.DistFiltration
 import Leitner2005.Thesis.DistHom
+import Leitner2005.Thesis.DistIntegration
 import Leitner2005.Thesis.DistMorphism
 import Leitner2005.Thesis.DistMultBasis
 import Leitner2005.Thesis.DistPresentation
@@ -81,6 +84,10 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistHom` (imports `QOU`): homomorphisms of formal group laws as bialgebra maps of
   `Dist(G)`, both directions (Prop. 4.2.7);
 * `Thesis.DistMorphism` (imports `QOU`): morphisms of FG1 and of SPL1 (Props. 6.3.1, 6.3.2, 6.3.3);
+* `Thesis.DistDvps`, `Thesis.DistIntegration` (import `QOU`): skew-Poisson data integrate to a
+  1-geometric group (Prop. 6.2.13);
+* `Thesis.BiderivationRigidity`: a bi-derivation of a non-commutative algebra is tied to the
+  commutator (why Prop. 6.2.13 gives the bracket on letters);
 * `Thesis.DistAffineTorsion` (imports `QOU`): `B_λ` has no first order data for the affine group
   (errata E6.18, E2.6).
 
