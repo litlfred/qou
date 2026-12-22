@@ -2,8 +2,9 @@
 Preregistered in PREREGISTRATION.md addendum 4. Diagnostic, nothing wired."""
 import json, os
 from mpmath import mp, mpf
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 with mp.workdps(40):
-    MP_ME = mpf("1836.152673426"); MD_ME = mpf("3670.482967655")   # CODATA 2022
+    MP_ME = mpf(_codata_value("proton-electron mass ratio")); MD_ME = mpf("3670.482967655")   # CODATA 2022
     rmH = 1 / (1 + 1 / MP_ME); rmD = 1 / (1 + 1 / MD_ME)
     # (energy cm^-1, g). Level labels assigned from energies and Aki (see hydrogen_centre_convention.py)
     H = {2: [("2p1/2", "82258.9191133", 2), ("2s1/2", "82258.9543992821", 2), ("2p3/2", "82259.2850014", 4)],

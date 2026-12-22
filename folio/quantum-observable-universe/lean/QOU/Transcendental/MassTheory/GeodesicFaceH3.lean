@@ -61,7 +61,11 @@ namespace QOU.Archimedean
 
 A vertical plane sits over a line `w·n = d` in the base `ℝ²`.  Its (upward-open)
 extrusion is the geodesic face; its Euclidean normal is the horizontal vector
-`(n.1, n.2, 0)`. -/
+`(n.1, n.2, 0)`. 
+
+Archimedean step: T3 `norm_verticalPlaneNormal`. The remaining 1 statement(s) of this file are one per module in the `GeodesicFaceH3/` chain; import `QOU.Transcendental.MassTheory.GeodesicFaceH3.NormHemisphereNormal` for all of them.
+
+-/
 
 /-- The **vertical plane** over the base line `{w : w·n = d}` — the set of points
 of `ℝ³` whose horizontal projection lies on that line, at any height. -/
@@ -105,19 +109,5 @@ radial vector `p / R`. -/
 noncomputable def hemisphereNormal (R : ℝ) (p : Fin 3 → ℝ) : EuclideanSpace ℝ (Fin 3) :=
   ![p 0 / R, p 1 / R, p 2 / R]
 
-/-- **The hemisphere normal is a Euclidean unit vector** at a point on the
-hemisphere (radius `R > 0`): `‖p / R‖ = ‖p‖ / R = R / R = 1`. -/
-theorem norm_hemisphereNormal {R : ℝ} (hR : 0 < R) {p : Fin 3 → ℝ}
-    (hp : (p 0) ^ 2 + (p 1) ^ 2 + (p 2) ^ 2 = R ^ 2) :
-    ‖hemisphereNormal R p‖ = 1 := by
-  have hsum : ‖hemisphereNormal R p‖ ^ 2 = 1 := by
-    rw [EuclideanSpace.norm_sq_eq]
-    have hR2 : R ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt hR)
-    simp only [hemisphereNormal, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
-      Matrix.tail_cons, div_pow]
-    field_simp
-    linarith [hp]
-  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 hsum
 
 end QOU.Archimedean

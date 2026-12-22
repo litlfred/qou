@@ -5,17 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-spin-from-so3-fiber",
+  "@id": "papers/quantum-observable-universe/blocks/prop-spin-not-from-so3-frame",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:spin-from-so3-fiber",
-  "kind": "conjecture",
-  "title": "Spin $\\mathrm{SU}(2)_S$ from full $\\mathrm{SO}(3)$ fiber action on color-sheet rotations",
+  "label": "prop:spin-not-from-so3-frame",
+  "kind": "proposition",
+  "title": "Spin one half is not produced by the $\\mathrm{SO}(3)$ action on the colour sheets",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spin-not-from-so3-frame"
   ],
   "cites": [
     "references/klein1888",
@@ -30,11 +33,9 @@
     "color-tube",
     "spherical-harmonic-h4",
     "bring-surface",
-    "axiom-class",
-    "open-problem",
-    "conditional-on-class"
+    "negative-result"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.SpinFromSo3Fiber",
+  "leanRef": "qou:QOU.BraidsAndKnots.equivariant_zero_of_central_sign",
   "text": "spin-from-so3-fiber.md",
   "leanSource": "spin-from-so3-fiber.lean",
   "provenance": "authored"

@@ -82,6 +82,8 @@ target = 2 * mp.log(Q0)  # release / Lambda required by C9-F (2 ln q)
 #     => p (2 ups of 3) + L (1 up of 6). K-weights cancel (uniform_release); core traces equal.
 F1_release = mp.log(tval[1] / tval[2])
 F1_ratio = F1_release / target
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 ME = +_CODATA_M_E  # CODATA m_e in MeV; used only for the comparison column
 CODATA_QB = mp.mpf("0.78233")

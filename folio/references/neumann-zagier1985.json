@@ -2,14 +2,14 @@
   "$schema": "folio-reference/v1",
   "id": "neumann-zagier1985",
   "library": {
-    "docId": "1-s20-0040938385900047-main",
-    "dir": "library/1-s20-0040938385900047-main",
-    "pdf": "library/1-s20-0040938385900047-main/1-s2.0-0040938385900047-main.pdf",
+    "docId": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds",
+    "dir": "library/neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds",
+    "pdf": "library/neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds/neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds.pdf",
     "stage": "candidates",
     "pages": 26,
-    "sections": 7,
+    "sections": 26,
     "alternates": [
-      "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds",
+      "1-s20-0040938385900047-main",
       "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co"
     ]
   },

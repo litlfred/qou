@@ -63,3 +63,19 @@ def test_resolver_kinds():
     assert idx.resolve("data-ref", "not.a.ref")[0] == "missing"
     verdict, _ = idx.resolve("satisfies", "req:agent-workflow#qa-agent-owned")
     assert verdict in ("resolved", "unchecked")
+
+
+def test_scene_refs_reads_only_scene_files(tmp_path):
+    d = tmp_path / "schemas" / "s"
+    d.mkdir(parents=True)
+    (d / "a.json").write_text(
+        '{"$schema": "qou-scene/v1", "objects": ['
+        '{"id": "x", "kind": "path", "status": "Proved", "lean": "qou:QOU.A"},'
+        '{"id": "y", "kind": "path", "status": "DrawnOnly", "note": "n"}]}',
+        encoding="utf-8",
+    )
+    (d / "b.json").write_text('{"about": "qou-scene/v1", "objects": [{"lean": "qou:QOU.B"}]}', encoding="utf-8")
+    (d / "c.json").write_text("not json, qou-scene/v1", encoding="utf-8")
+    assert list(lrc.scene_refs(tmp_path)) == [
+        {"kind": "scene", "where": "schemas/s/a.json#/objects/0", "ref": "qou:QOU.A"}
+    ]
