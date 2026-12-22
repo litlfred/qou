@@ -5,8 +5,8 @@ import Mathlib.Data.Int.Basic
 /-!
 # QOU.QDilogarithm — categorical q-dilogarithm
 
-The q-dilogarithm is the unique level-2 iterated primitive of H_q
-satisfying the pentagon identity.  It is the categorical avatar
+The q-dilogarithm is a level-2 iterated primitive of H_q
+satisfying the pentagon identity (not unique: `QOU.FiveTermNotRankOne.not_rank_one`).  It is the categorical avatar
 of the Drinfeld associator / logarithm of the universal R-matrix.
 
 LaTeX label: `def:q-dilogarithm`
@@ -63,10 +63,10 @@ field), so `Li2` is free data and two such records can differ in it.
 Refutation: `QOU.QAnalysisCounterexamples.not_qDilogarithm_unique`.
 Live conditional statement, about `Li2_eval`:
 `QOU.QDilogarithm.eval_unique_of_pentagon_rigid`.  Both live under
-`QOU/QuantumObservableUniverses/`; see `prop:q-dilogarithm-unique`.
+`QOU/QuantumObservableUniverses/`; see `prop:five-term-not-rank-one`.
 
 The axiom was declared twice, verbatim, here and in
-`q-dilogarithm-unique.lean`. -/
+the retired sibling of the former uniqueness block. -/
 
 end
 

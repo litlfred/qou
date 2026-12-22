@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L71",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L71",
+      "ref": "docs/coordination/owner-rulings.md#L261",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L261",
       "quote": "Reinstate N32 as the 1/q readout"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 71"
+      "note": "from owner-rulings.md line 261"
     }
   ],
   "summary": "N32 reinstated as a named readout rule: antiparticles (the CP image) are read at q⁻¹",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L71",
+  "targetLabel": "docs/coordination/owner-rulings.md#L261",
   "tags": {
     "roles": [
       "adjudicator",

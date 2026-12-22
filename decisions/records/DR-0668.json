@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L808",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L808",
+      "ref": "docs/coordination/owner-rulings.md#L1003",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1003",
       "quote": "Keep both open, wire neither"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 808"
+      "note": "from owner-rulings.md line 1003"
     }
   ],
   "summary": "Deuteron trefoil factor: keep both readings open, wire neither",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L808",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1003",
   "tags": {
     "roles": [
       "adjudicator",

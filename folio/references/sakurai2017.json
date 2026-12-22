@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sakurai2017",
+  "library": {
+    "docId": "arxiv-1712.04212v4",
+    "dir": "library/arxiv-1712.04212v4",
+    "pdf": "library/arxiv-1712.04212v4/1712.04212v4.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 9,
+    "arxiv": "1712.04212v4"
+  },
+  "type": "article",
+  "title": "Concentration of $1$-Lipschitz functions on manifolds with boundary with Dirichlet boundary condition",
+  "author": [
+    {
+      "family": "Sakurai",
+      "given": "Yohei"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "number": "arXiv:1712.04212",
+  "URL": "https://arxiv.org/abs/1712.04212",
+  "note": "PDF library/arxiv-1712.04212v4/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

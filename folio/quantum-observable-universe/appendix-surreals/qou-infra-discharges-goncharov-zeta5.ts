@@ -9,7 +9,7 @@ export default conjecture({
     "conj:depth-2-identification-bloch-suslin",
     "rem:conway-kt-vol-injectivity-test",
   ],
-  cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021"],
+  cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021", "neumann2004"],
   tags: [
     "tier:famous",
     "goncharov-conjecture",
@@ -22,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a). Avenue A as described below (Jones-coincident pairs) gives weight-2 relations only, so it does not reach K_5." },
     {
       kind: "note",
       date: "2026-08-08",

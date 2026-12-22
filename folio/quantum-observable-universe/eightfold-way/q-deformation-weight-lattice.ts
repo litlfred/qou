@@ -31,7 +31,7 @@ export default remark({
   // q-independence of the root datum under Drinfeld–Jimbo; that is standard
   // (Lusztig/Kashiwara) and cited, per the refined-framing note below.
   lean: {
-    ref: "qou:QOU.EightfoldWay.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",
+    ref: "qou:QOU.Eightfold.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",
   },
   computation: {
     engine: "python+mpmath",

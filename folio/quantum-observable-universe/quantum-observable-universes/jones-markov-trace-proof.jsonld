@@ -16,14 +16,16 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
-    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure"
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
     "references/jones1987",
     "references/jimbo1986",
     "references/temperley-lieb1971"
   ],
-  "leanRef": "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
+  "leanRef": "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
+  "leanVerified": true,
   "text": "jones-markov-trace-proof.md",
   "provenance": "authored"
 }

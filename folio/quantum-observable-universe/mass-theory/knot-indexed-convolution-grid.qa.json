@@ -19,8 +19,26 @@
         "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
         "evidence": "Diff vs origin/main: link target conj: -> prop:knot-indexed-convolution-grid-hoefsmit and the words 'is proved separately as'; both accurate (the target is now a proposition with proof prf:knot-indexed-convolution-grid-hoefsmit and lean.ref SeminormalRationalField.ratData). The sentence still excludes the Hoefsmit item from this proposition. No change to items 1-2. They match MarkovTracePoleStructure.lean:884 knot_indexed_convolution_grid_depth_zero: conjunct 1 is markovTrace_mem_subalgebra (proof Step 2), conjunct 2 is braidWordImage_mem with sigma^-1 = sigma - h (Step 1). The docstring says 'items 1 and 2'.",
         "notes": "Re-review after link relabel; prior pass 2026-12-11 (agent:fill-lean-review-R6). Not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "a07edb88353f",
+          "ts": "da37f7e39663",
+          "lean": "ca85f5a2411e",
+          "lean_statement": "f1695383c6f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:21:37.486Z",
+        "reviewed_sha": "471ec26ab325e961b29199d44241f496ad996078",
+        "evidence": "Diff vs origin/main: one clause of the last paragraph, moving the Chern-Simons invariant from depth 3 to depth 2 in the placement table. The same sentence says those placements are not part of the proposition. Items 1 and 2 are unchanged and match knot_indexed_convolution_grid_depth_zero (markovTrace_mem_subalgebra, braidWordImage_mem) as recorded in the previous review.",
+        "notes": "Review by the author of the change, not an independent reader."
       }
     ]
   },
-  "updated_at": "2026-12-15T18:16:29.665Z"
+  "updated_at": "2026-12-22T15:21:37.486Z"
 }
