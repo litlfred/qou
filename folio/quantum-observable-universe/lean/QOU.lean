@@ -4703,6 +4703,7 @@ import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.Fig8MotivicPeriodMap
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
 import QOU.Transcendental.MassTheory.Fig8RamakrishnanRigidity
+import QOU.Transcendental.MassTheory.RamakrishnanRigidityFails
 import QOU.Transcendental.MassTheory.FigureEightTraceEvaluation
 import QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.ImLi2qCConvergesTo
 import QOU.Transcendental.MassTheory.Fig8Shadow
