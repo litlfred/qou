@@ -1,0 +1,145 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1111.6565v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1111.6565v4#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "10-15"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "10-15"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "10-15"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "15-19"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "15-19"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8",
+    "pages": "15-19"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "10",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12",
+    "pages": "22-23"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "23-26"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "14",
+    "pages": "23-26"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "23-26"
+   },
+   {
+    "claim": "arxiv-1111.6565v4#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "26-27"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {
+   "remark": 9
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/894ece56295e8b3f40818b379b3ab5a4bbd8b241/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/894ece56295e8b3f40818b379b3ab5a4bbd8b241/folio/quantum-observable-universe/lean/QOU/Transcendental"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The (q,t)-Gaussian process",
+  "reference": "blitvic2012",
+  "authors": [
+   "Natasha Blitvić"
+  ],
+  "issued": "2012",
+  "container": "Journal of Functional Analysis",
+  "url": "https://arxiv.org/abs/1111.6565"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "equations-aux-q-differences",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "equations-aux-q-differences#conjecture:5.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.3",
+    "pages": "25-28",
+    "block": "conj-sec-011-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/894ece56295e8b3f40818b379b3ab5a4bbd8b241/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Équations aux q-différences",
+  "reference": "divizio-ramis-sauloy-zhang",
+  "authors": [
+   "Lucia Di Vizio",
+   "Jean-Pierre Ramis",
+   "Jacques Sauloy",
+   "Changgui Zhang"
+  ]
+ }
+}
