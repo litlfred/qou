@@ -2,14 +2,14 @@
 # qou-c45y
 $schema: bean/1.0.0
 title: 'co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T16:40:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-n72n
 ---
 
@@ -28,3 +28,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #13529 is merged; computations/co_bond_order_active_set.py on main imports Q_MP and has no float() or math. call. Its witness has allPassed true.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

@@ -2,11 +2,11 @@
 # qou-ft38
 $schema: bean/1.0.0
 title: 'RECHECK: colour-weighting trace magnitude fails on β_Bor (reference witness on the other word)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-19T14:06:50Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +22,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #15991 is merged and computations/probes/colour-weighting-trace-magnitude.witness.json on main has allPassed true. Not re-run by me. The side finding (canonical_tr_m_via_rust.py looks only in tools/hecke-engine/target) is still true on main; this thread takes it as a separate chore.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

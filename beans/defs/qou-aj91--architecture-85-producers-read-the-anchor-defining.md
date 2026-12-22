@@ -2,13 +2,13 @@
 # qou-aj91
 $schema: bean/1.0.0
 title: 'ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:35:38Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-5vkl
 ---
 
@@ -1007,3 +1007,7 @@ Done when #15829 merges. Then complete this bean, unless the owner wants `_li_2_
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #15829 is merged, which was this bean's stated condition. On main 14 .py files subscript derived_50_digit: audits, guards, the loader and the deliberate direct readers listed above.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

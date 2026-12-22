@@ -2,13 +2,13 @@
 # qou-wzjf
 $schema: bean/1.0.0
 title: Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-uisz
 ---
 
@@ -29,3 +29,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #16282 is merged; rem:spectral-sequence-collapse-centre-projection is on main in mass-theory/.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

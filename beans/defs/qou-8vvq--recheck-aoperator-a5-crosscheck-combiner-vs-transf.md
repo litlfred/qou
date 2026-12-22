@@ -2,10 +2,10 @@
 # qou-8vvq
 $schema: bean/1.0.0
 title: 'RECHECK: aoperator A=5 crosscheck — combiner vs transfer disagree by 28.8 (rel) on β_Bor'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-19T14:06:49Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-5vkl
 ---
 
@@ -19,3 +19,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+The cause named above (checkpoints not keyed by the word) is fixed in merged PR #15964, and computations/probes/aoperator_a5_crosscheck.witness.json on main has allPassed true. Not re-run by me.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

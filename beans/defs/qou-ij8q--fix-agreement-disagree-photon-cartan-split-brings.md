@@ -2,11 +2,11 @@
 # qou-ij8q
 $schema: bean/1.0.0
 title: 'Fix agreement (disagree): photon-cartan-split (Bring''s surface)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T23:44:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-lfe3
 ---
 
@@ -23,3 +23,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+lean.ref names photon_cartan_split_flag_free (restated 2026-12-22 on an owner card) and the block now has prf:photon-cartan-split. PhotonCartanSplitPeirce.lean and PhotonCartanSplit.lean both compile, no sorry. The statement was restated after the 2026-12-08 agreement pass; a new pass is agent QA, not part of this bean's finding.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

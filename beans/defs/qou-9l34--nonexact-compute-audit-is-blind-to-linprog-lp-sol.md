@@ -2,14 +2,14 @@
 # qou-9l34
 $schema: bean/1.0.0
 title: 'nonexact-compute audit is blind to linprog: LP solves never counted'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - strangler
     - exact-solutions
 created_at: 2026-12-11T16:40:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-sdx0
 ---
 
@@ -28,3 +28,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #13529 is merged; scripts/nonexact-compute-audit.py on main lists linprog, milp, cvxpy cp.Problem and clarabel.DefaultSolver.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

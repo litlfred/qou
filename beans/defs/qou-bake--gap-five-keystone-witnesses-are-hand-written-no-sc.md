@@ -2,13 +2,13 @@
 # qou-bake
 $schema: bean/1.0.0
 title: 'GAP: five keystone witnesses are hand-written — no script emits them, and probes read them as inputs'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:36:18Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-5vkl
 ---
 
@@ -106,3 +106,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+PR #15816 is merged; keystone_wrt_schurweyl_plancherel_4count_probe.py on main computes the WRT components with psi_component instead of hardcoding them.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
