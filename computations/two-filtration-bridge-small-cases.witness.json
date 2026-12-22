@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:50:11.149680+00:00",
-  "commitSha": "bbb2b280b1a3bc1ae39ae281d278d0ff83d27309",
+  "computedAt": "2026-12-22T18:52:31.179100+00:00",
+  "commitSha": "c63d723095296750c98a1998c7de027dee73fb6d",
   "assertions": [
     {
       "name": "vol_4_1_equals_2_Cl2_pi3",
@@ -22,7 +22,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "two-filtration-bridge-small-cases",
   "scriptFile": "two_filtration_bridge_small_cases.py",
   "scriptHash": "26f824d32ea1",
@@ -41,7 +41,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
