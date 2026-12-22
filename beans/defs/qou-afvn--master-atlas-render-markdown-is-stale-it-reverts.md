@@ -9,7 +9,7 @@ tags:
     - stability
     - annex-a
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-5vkl
 ---
 
@@ -36,3 +36,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: zero diff again (PR #17401)
+The tau row had drifted after the 2026-12-18 ruling. With #17401 --render-markdown gives no diff under folio/. Complete when it merges.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

@@ -2,13 +2,13 @@
 # qou-h7dz
 $schema: bean/1.0.0
 title: 'Make def:quantum-pressure and the adjoint trace well-formed definitions'
-status: in-progress
+status: completed
 type: task
 priority: medium
 tags:
     - structural-gap-audit-2026-12-07
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-lpep
 ---
 
@@ -31,3 +31,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+The stated condition was that #12983 and the adjoint-trace repair merge. #12983 is merged, and rem:adjoint-trace on main defines tr_Ad as the quantum trace on V_1 with a typed formula and its place inside tr_M. It stays a remark, not a definition block.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

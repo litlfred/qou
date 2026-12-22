@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-n72n
 ---
 
@@ -31,3 +31,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: shapes proved exactly (PR #17401)
+snappy_cusp_seeding: the shapes of m004, m003 and L6a4 are proved exact in Q(sqrt(-3)) and Q(i) from the edge and cusp equations, orientation and angle sums; pairing in mpmath; all old distances agree to 1e-15. Complete when #17401 merges.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

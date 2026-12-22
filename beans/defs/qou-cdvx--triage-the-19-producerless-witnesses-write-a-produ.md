@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:22:21Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +31,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: re-measured
+Two PRODUCER_NOT_FOUND remain. chi-helium-4-h12-at-q0-50dps-binding is written by chi_4he_binding_lossless.py and only lacks a scriptFile field; the stored run took 1253 s. q-beta-predicted has a retired producer and is still named by prop q-beta-chirality-jet-evaluation, so retiring it needs a content edit.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

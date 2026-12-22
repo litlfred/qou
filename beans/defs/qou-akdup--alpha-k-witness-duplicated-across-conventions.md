@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-5vkl
 ---
 
@@ -154,3 +154,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: root h4 copy retired (PR #17401)
+It had the same payload as the alpha/ copy. h4_markov_weights_closed_form.py reads alpha/ now and its stale notes are corrected. Still open: alpha-k-h3-{0..3}.derivation.json.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

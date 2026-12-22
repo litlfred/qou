@@ -9,7 +9,7 @@ tags:
     - precision
     - nonexact-compute
 created_at: 2026-12-11T19:05:00Z
-updated_at: 2026-12-22T16:50:34Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-sdx0
 ---
 
@@ -31,3 +31,7 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 
 ## 2026-12-22 two red tests on main found and fixed locally (session_01Qmmkt8g4fxNdSNvS5gDFek)
 `cargo test -p qou-values` failed on main: n_v_ew_at still used hbar_q^2 and the old loop sign (rulings 2026-12-18, 2026-12-19), and the 100x cross-check compared Form B with the canonical Form C row (card 2026-12-15). Fix passes 4/4; PR follows #17398.
+
+## 2026-12-22 (PR #17401)
+The Rust Jacobian port is on main (PR #13529). The crate's tests were red for two later reasons, fixed in #17401 (4 of 4 pass). Complete when it merges.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
