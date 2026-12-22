@@ -1,4 +1,5 @@
 import QOU.Transcendental.Information.IdealGasFreeEnergy
+import QOU.Transcendental.Information.IdealGasFreeEnergy.FreeGasAnomalyIff
 
 /-!
 # Quantum entropy as the thermodynamic entropy `S_q = −∂F_q/∂T_q`

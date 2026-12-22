@@ -102,8 +102,9 @@ B_AME_4HE = mp.mpf(str(AME_B_HE4_MEV_VALIDATION))  # vendored AME2020, Z=2 A=4
 
 # 3-body sub-link volumes — binding-link-volumes.witness.json (SnapPy-derived,
 # committed; L6a4 = Borromean = 8·Catalan verified there symbolically).
-VOL_8_11 = mp.mpf("8.286316817806593")           # pnn carrier (³H)
-VOL_L6A4 = mp.mpf("7.327724753417752")           # ppn carrier (³He)
+from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+VOL_8_11 = +VOL_8_11_MPF           # pnn carrier (³H)
+VOL_L6A4 = +VOL_BORROMEAN_MPF           # ppn carrier (³He)
 # 2-body sub-links: Hopf, Seifert-fibred, Vol = 0
 # (degree-one-braid-trivial-volume-proof.md, KMM convention).
 

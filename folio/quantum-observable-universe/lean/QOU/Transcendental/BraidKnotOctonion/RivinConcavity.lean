@@ -73,11 +73,14 @@
   --      volume, Ann. of Math. 139 (1994)
   -- Ref: [futer-gueritaud-angled] From angled triangulations to hyperbolic
   --      structures, https://arxiv.org/abs/1004.0440
+
+Archimedean step: T3 `sin_pos_of_sum_pi`. The remaining 9 statement(s) of this file are one per module in the `RivinConcavity/` chain; import `QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine` for all of them.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 namespace QOU.Knot.Rivin
@@ -122,78 +125,6 @@ noncomputable def cotQuadratic (α β γ u v w : ℝ) : ℝ :=
   Real.cos α / Real.sin α * u ^ 2 + Real.cos β / Real.sin β * v ^ 2
     + Real.cos γ / Real.sin γ * w ^ 2
 
-/-- **Rivin concavity for one ideal tetrahedron** — the Hessian of
-`Λ(α)+Λ(β)+Λ(γ)` is negative definite on the tangent space of the constraint.
-
-Given positive angles summing to `π` and a tangent vector `u + v + w = 0` that
-is not zero,
-
-    `cot α·u² + cot β·v² + cot γ·w²  >  0`.
-
-Note the hypothesis is `¬(u = 0 ∧ v = 0)`, which under `u + v + w = 0` is
-exactly `(u, v, w) ≠ 0`.
-
-No case analysis on which angle is obtuse: the sum-of-squares identity absorbs
-it. -/
-theorem cot_quadratic_pos {α β γ u v w : ℝ}
-    (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ) (hsum : α + β + γ = π)
-    (htan : u + v + w = 0) (hne : ¬(u = 0 ∧ v = 0)) :
-    0 < cotQuadratic α β γ u v w := by
-  -- the three sines are positive
-  have hsa : 0 < Real.sin α := sin_pos_of_sum_pi hα hβ hγ hsum
-  have hsb : 0 < Real.sin β := sin_pos_of_sum_pi hβ hα hγ (by linarith)
-  have hsg : 0 < Real.sin γ := sin_pos_of_sum_pi hγ hα hβ (by linarith)
-  -- expand `sin γ` and `cos γ` through `γ = π − (α + β)`
-  have hγeq : γ = π - (α + β) := by linarith
-  have hsgx : Real.sin γ = Real.sin α * Real.cos β + Real.cos α * Real.sin β := by
-    rw [hγeq, Real.sin_pi_sub, Real.sin_add]
-  have hcgx : Real.cos γ = Real.sin α * Real.sin β - Real.cos α * Real.cos β := by
-    rw [hγeq, Real.cos_pi_sub, Real.cos_add]; ring
-  have hw : w = -(u + v) := by linarith
-  -- the identity
-  have hid : cotQuadratic α β γ u v w
-      * (Real.sin α * Real.sin β * Real.sin γ)
-      = (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v) ^ 2
-        + (Real.sin α * Real.sin β) ^ 2 * (u + v) ^ 2 := by
-    unfold cotQuadratic
-    rw [hw, hsgx, hcgx]
-    exact sos_identity _ _ _ _ _ _ hsa.ne' hsb.ne' (by rw [← hsgx]; exact hsg.ne')
-  -- the numerator is strictly positive
-  have hnum : 0 < (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v) ^ 2
-      + (Real.sin α * Real.sin β) ^ 2 * (u + v) ^ 2 := by
-    rcases eq_or_lt_of_le (by positivity :
-        (0:ℝ) ≤ (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v) ^ 2
-          + (Real.sin α * Real.sin β) ^ 2 * (u + v) ^ 2) with h | h
-    · -- if it vanished, both squares vanish and `(u, v) = 0`
-      exfalso
-      have h1 : (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v) ^ 2 = 0 := by
-        nlinarith [sq_nonneg (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v),
-          sq_nonneg (u + v), mul_pos hsa hsb, sq_nonneg (Real.sin α * Real.sin β)]
-      have h2 : (Real.sin α * Real.sin β) ^ 2 * (u + v) ^ 2 = 0 := by
-        nlinarith [sq_nonneg (Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v),
-          sq_nonneg (u + v), sq_nonneg (Real.sin α * Real.sin β)]
-      have huv : u + v = 0 := by
-        have hab : (Real.sin α * Real.sin β) ^ 2 ≠ 0 := by positivity
-        have := mul_eq_zero.mp h2
-        rcases this with h' | h'
-        · exact absurd h' hab
-        · exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h'
-      have hv : v = -u := by linarith
-      have h1' : Real.cos α * Real.sin β * u - Real.sin α * Real.cos β * v = 0 :=
-        pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h1
-      rw [hv] at h1'
-      -- `u · sin γ = 0`
-      have : u * Real.sin γ = 0 := by rw [hsgx]; linarith [h1']
-      have hu : u = 0 := by
-        rcases mul_eq_zero.mp this with h' | h'
-        · exact h'
-        · exact absurd h' hsg.ne'
-      exact hne ⟨hu, by rw [hv, hu]; ring⟩
-    · exact h
-  -- divide
-  have hden : 0 < Real.sin α * Real.sin β * Real.sin γ := by positivity
-  nlinarith [hid, hnum, hden]
-
 /-! ### The analytic half — `Λ′ = −log(2 sin)` and `Λ″ = −cot`
 
 Bean `qou-mlgp` Gap 2.  This is what makes `cot_quadratic_pos` a statement about
@@ -203,68 +134,6 @@ Mathlib has no Clausen and no Lobachevsky function; the corpus supplies both.
 The input is `QOU.Knot.hasDerivAt_Cl_2_series` — `Cl₂′(θ) = −log(2 sin(θ/2))`
 on `(0, 2π)`, sorry-free — and `Λ(t) = Cl₂(2t)/2`, so one chain rule gives `Λ′`
 and one more differentiation gives `Λ″`. -/
-
-/-- **`Λ′(t) = −log(2 sin t)` on `(0, π)`.**
-
-Chain rule on `Λ(t) = Cl₂(2t)/2` through `hasDerivAt_Cl_2_series`: the factor `2`
-from the inner derivative cancels the `/2` in the normalisation, which is exactly
-why this normalisation of the Lobachevsky function is the standard one. -/
-theorem hasDerivAt_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    HasDerivAt BlochWignerLobachevsky.Lob (-Real.log (2 * Real.sin t)) t := by
-  have hinner : HasDerivAt (fun s : ℝ => 2 * s) 2 t := by
-    simpa using (hasDerivAt_id t).const_mul (2 : ℝ)
-  have hout := QOU.Knot.hasDerivAt_Cl_2_series (θ := 2 * t)
-    (by linarith) (by linarith)
-  have hcomp : HasDerivAt (fun s : ℝ => ClausenFunctionMathlibFiller.Cl_2 (2 * s))
-      (-Real.log (2 * Real.sin (2 * t / 2)) * 2) t := hout.comp t hinner
-  rw [show 2 * t / 2 = t by ring] at hcomp
-  have h2 := hcomp.div_const 2
-  rw [show -Real.log (2 * Real.sin t) * 2 / 2 = -Real.log (2 * Real.sin t) by ring] at h2
-  show HasDerivAt (fun s : ℝ => ClausenFunctionMathlibFiller.Cl_2 (2 * s) / 2) _ t
-  exact h2
-
-/-- `d/dt (−log(2 sin t)) = −cot t` on `(0, π)`. -/
-theorem hasDerivAt_neg_log_two_sin {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    HasDerivAt (fun s : ℝ => -Real.log (2 * Real.sin s))
-      (-(Real.cos t / Real.sin t)) t := by
-  have hs : Real.sin t ≠ 0 := (Real.sin_pos_of_pos_of_lt_pi h0 h1).ne'
-  have h2s : 2 * Real.sin t ≠ 0 := by
-    simpa using mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) hs
-  have hsin : HasDerivAt (fun s : ℝ => 2 * Real.sin s) (2 * Real.cos t) t :=
-    (Real.hasDerivAt_sin t).const_mul 2
-  have hlog := (Real.hasDerivAt_log h2s).comp t hsin
-  -- `(2 cos t) / (2 sin t) = cos t / sin t`
-  have hval : (2 * Real.sin t)⁻¹ * (2 * Real.cos t) = Real.cos t / Real.sin t := by
-    field_simp
-  rw [hval] at hlog
-  exact hlog.neg
-
-/-- **`Λ″(t) = −cot t` on `(0, π)`** — bean `qou-mlgp` Gap 2, the analytic input
-`qou-krvm` (iv) was missing.
-
-Together with `cot_quadratic_pos` this says: the Hessian of `Λ(α)+Λ(β)+Λ(γ)` is
-`diag(−cot α, −cot β, −cot γ)`, and it is negative definite on the tangent space
-of `α+β+γ = π`.  That is Rivin concavity for one ideal tetrahedron.
-
-⚠ Read the sign, and do not generalise it: `−cot` is negative on `(0, π/2)` and
-**positive** on `(π/2, π)`, so `Λ` is concave on the first and **convex** on the
-second.  The concavity is a property of the constrained sum, never of `Λ`. -/
-theorem hasDerivAt_deriv_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    HasDerivAt (deriv BlochWignerLobachevsky.Lob) (-Real.cot t) t := by
-  have hev : deriv BlochWignerLobachevsky.Lob
-      =ᶠ[nhds t] fun s : ℝ => -Real.log (2 * Real.sin s) := by
-    filter_upwards [Ioo_mem_nhds h0 h1] with s hs
-    exact (hasDerivAt_Lob hs.1 hs.2).deriv
-  have hcot : -Real.cot t = -(Real.cos t / Real.sin t) := by
-    rw [Real.cot_eq_cos_div_sin]
-  rw [hcot]
-  exact (hasDerivAt_neg_log_two_sin h0 h1).congr_of_eventuallyEq hev
-
-/-- The Hessian entry, in the form `cot_quadratic_pos` consumes: the second
-derivative of `Λ` at an angle is `−cot`, so `−Λ″ = cot`. -/
-theorem deriv_deriv_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    deriv (deriv BlochWignerLobachevsky.Lob) t = -Real.cot t :=
-  (hasDerivAt_deriv_Lob h0 h1).deriv
 
 /-! ### Rivin concavity for one ideal tetrahedron, assembled
 
@@ -321,101 +190,5 @@ theorem convex_tetLineDomain (α β γ u v w : ℝ) :
     have e : γ + (a * x + b * y) * w = a * (γ + x * w) + b * (γ + y * w) := by
       linear_combination (-γ) * hab
     rw [e]; exact h
-
-/-- Along the line, the three angles still sum to `π`. -/
-theorem tetLine_sum (α β γ u v w t : ℝ) (hsum : α + β + γ = π) (htan : u + v + w = 0) :
-    (α + t * u) + (β + t * v) + (γ + t * w) = π := by
-  have : t * u + t * v + t * w = t * (u + v + w) := by ring
-  rw [htan, mul_zero] at this; linarith
-
-/-- First derivative along the line. -/
-theorem hasDerivAt_tetVolLine {α β γ u v w t : ℝ}
-    (hsum : α + β + γ = π) (htan : u + v + w = 0)
-    (ht : t ∈ tetLineDomain α β γ u v w) :
-    HasDerivAt (tetVolLine α β γ u v w)
-      (-Real.log (2 * Real.sin (α + t * u)) * u
-        + -Real.log (2 * Real.sin (β + t * v)) * v
-        + -Real.log (2 * Real.sin (γ + t * w)) * w) t := by
-  obtain ⟨h1, h2, h3⟩ := ht
-  have hs := tetLine_sum α β γ u v w t hsum htan
-  have b1 : α + t * u < π := by linarith
-  have b2 : β + t * v < π := by linarith
-  have b3 : γ + t * w < π := by linarith
-  have i1 : HasDerivAt (fun s : ℝ => α + s * u) u t := by
-    simpa using ((hasDerivAt_id t).mul_const u).const_add α
-  have i2 : HasDerivAt (fun s : ℝ => β + s * v) v t := by
-    simpa using ((hasDerivAt_id t).mul_const v).const_add β
-  have i3 : HasDerivAt (fun s : ℝ => γ + s * w) w t := by
-    simpa using ((hasDerivAt_id t).mul_const w).const_add γ
-  exact (((hasDerivAt_Lob h1 b1).comp t i1).add
-    ((hasDerivAt_Lob h2 b2).comp t i2)).add ((hasDerivAt_Lob h3 b3).comp t i3)
-
-/-- **The second derivative along the line is `−cotQuadratic`, hence negative.**
-This is where `Λ″ = −cot` and `cot_quadratic_pos` meet. -/
-theorem deriv2_tetVolLine_neg {α β γ u v w t : ℝ}
-    (hsum : α + β + γ = π) (htan : u + v + w = 0) (hne : ¬(u = 0 ∧ v = 0))
-    (ht : t ∈ tetLineDomain α β γ u v w) :
-    deriv^[2] (tetVolLine α β γ u v w) t < 0 := by
-  obtain ⟨h1, h2, h3⟩ := ht
-  have hs := tetLine_sum α β γ u v w t hsum htan
-  have b1 : α + t * u < π := by linarith
-  have b2 : β + t * v < π := by linarith
-  have b3 : γ + t * w < π := by linarith
-  -- the domain is open, so `deriv` agrees with the formula near `t`
-  have hopen : IsOpen (tetLineDomain α β γ u v w) := by
-    have : tetLineDomain α β γ u v w
-        = (fun s : ℝ => α + s * u) ⁻¹' (Set.Ioi 0)
-          ∩ ((fun s : ℝ => β + s * v) ⁻¹' (Set.Ioi 0)
-            ∩ (fun s : ℝ => γ + s * w) ⁻¹' (Set.Ioi 0)) := by
-      ext s; simp [tetLineDomain]
-    rw [this]
-    exact ((isOpen_Ioi.preimage (by fun_prop)).inter
-      ((isOpen_Ioi.preimage (by fun_prop)).inter (isOpen_Ioi.preimage (by fun_prop))))
-  have hev : deriv (tetVolLine α β γ u v w)
-      =ᶠ[nhds t] fun s : ℝ => -Real.log (2 * Real.sin (α + s * u)) * u
-        + -Real.log (2 * Real.sin (β + s * v)) * v
-        + -Real.log (2 * Real.sin (γ + s * w)) * w := by
-    filter_upwards [hopen.mem_nhds ⟨h1, h2, h3⟩] with s hs'
-    exact (hasDerivAt_tetVolLine hsum htan hs').deriv
-  -- differentiate the formula
-  have i1 : HasDerivAt (fun s : ℝ => α + s * u) u t := by
-    simpa using ((hasDerivAt_id t).mul_const u).const_add α
-  have i2 : HasDerivAt (fun s : ℝ => β + s * v) v t := by
-    simpa using ((hasDerivAt_id t).mul_const v).const_add β
-  have i3 : HasDerivAt (fun s : ℝ => γ + s * w) w t := by
-    simpa using ((hasDerivAt_id t).mul_const w).const_add γ
-  have d1 := ((hasDerivAt_neg_log_two_sin h1 b1).comp t i1).mul_const u
-  have d2 := ((hasDerivAt_neg_log_two_sin h2 b2).comp t i2).mul_const v
-  have d3 := ((hasDerivAt_neg_log_two_sin h3 b3).comp t i3).mul_const w
-  have hd2 : HasDerivAt (deriv (tetVolLine α β γ u v w))
-      (-(Real.cos (α + t * u) / Real.sin (α + t * u)) * u * u
-        + -(Real.cos (β + t * v) / Real.sin (β + t * v)) * v * v
-        + -(Real.cos (γ + t * w) / Real.sin (γ + t * w)) * w * w) t :=
-    ((d1.add d2).add d3).congr_of_eventuallyEq hev
-  have hq := cot_quadratic_pos (α := α + t * u) (β := β + t * v) (γ := γ + t * w)
-    h1 h2 h3 hs (by linarith : u + v + w = 0) hne
-  unfold cotQuadratic at hq
-  have : deriv^[2] (tetVolLine α β γ u v w) t
-      = -(Real.cos (α + t * u) / Real.sin (α + t * u) * u ^ 2
-        + Real.cos (β + t * v) / Real.sin (β + t * v) * v ^ 2
-        + Real.cos (γ + t * w) / Real.sin (γ + t * w) * w ^ 2) := by
-    rw [Function.iterate_succ, Function.iterate_one, Function.comp_apply, hd2.deriv]; ring
-  rw [this]
-  linarith
-
-/-- **RIVIN CONCAVITY FOR ONE IDEAL TETRAHEDRON.**
-
-`Λ(α)+Λ(β)+Λ(γ)` is *strictly concave* along every line in the angle simplex —
-i.e. along every direction `(u,v,w)` with `u+v+w = 0` that is not zero.
-
-Since strict concavity on a convex set is exactly strict concavity along every
-segment, this is Rivin's theorem for a single tetrahedron. -/
-theorem strictConcaveOn_tetVolLine {α β γ u v w : ℝ}
-    (hsum : α + β + γ = π) (htan : u + v + w = 0) (hne : ¬(u = 0 ∧ v = 0)) :
-    StrictConcaveOn ℝ (tetLineDomain α β γ u v w) (tetVolLine α β γ u v w) := by
-  refine strictConcaveOn_of_deriv2_neg' (convex_tetLineDomain α β γ u v w) ?_
-    (fun t ht => deriv2_tetVolLine_neg hsum htan hne ht)
-  intro t ht
-  exact ((hasDerivAt_tetVolLine hsum htan ht).continuousAt).continuousWithinAt
 
 end QOU.Knot.Rivin

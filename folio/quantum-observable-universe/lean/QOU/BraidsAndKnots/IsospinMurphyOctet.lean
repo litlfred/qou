@@ -27,7 +27,7 @@ No numerical value enters.
 -/
 
 namespace QOU.BraidsAndKnots.IsospinMurphyOctet
-open Matrix QOU.BraidsAndKnots.StrangeStrandOctet
+open QOU.BraidsAndKnots.StrangeStrandOctet
 variable {R : Type*} [Field R]
 
 /-- The second Jucys–Murphy element on two strands, `L₂ = Ř²`. -/

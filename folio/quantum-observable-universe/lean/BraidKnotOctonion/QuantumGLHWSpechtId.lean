@@ -289,7 +289,9 @@ theorem card_erase_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfU
     simp only [F, ne_eq, Nat.cast_eq_zero]
     exact (numStandardYoungTableaux_pos _).ne'
   have key := hPtr (heckeIncl L q q⁻¹ m e)
-  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, trace_seminormalRep_heckeIncl] at key
+  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, ← trace_seminormalRepEnd,
+    trace_seminormalRep_heckeIncl] at key
+  simp only [trace_seminormalRepEnd] at key
   have hl : ∀ x : Fin d, hwTrace q hq m (μ - Pi.single x 1) e
       = if ∃ h : 0 < μ x ∧ IsDom (μ - Pi.single x 1), rowDiagram _ h.2 = partitionShape ν
         then F else 0 := by

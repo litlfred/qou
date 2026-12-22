@@ -58,6 +58,7 @@ Audit: `docs/audits/2026-08-19-volume-conjecture-work-overlap-sweep.md`.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume.TendstoLogWhiteheadKashaevVol
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
 
 /-!

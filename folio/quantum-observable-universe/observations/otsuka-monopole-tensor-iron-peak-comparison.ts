@@ -32,4 +32,10 @@ export default remark({
       body: "85-dps proton-pinned zero-parameter benchmark comparison for prop:otsuka-monopole-tensor-iron-peak, certified in computations/nuclear/otsuka-monopole-tensor-pf.witness.json (0 float64, 0 fitted parameters, selectedArm = 'none') for bean qou-w5n3.",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/nuclear/otsuka_monopole_tensor_pf_probe.py",
+    witness: "computations/nuclear/otsuka-monopole-tensor-pf.witness.json",
+    status: "experimental",
+  },
 });

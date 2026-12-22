@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cell-expansion-connected",
+  "kind": "theorem",
+  "title": "Separable observables are exactly those whose cell terms live on connected clusters",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-cell-term",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive"
+  ],
+  "tags": [
+    "cell-expansion",
+    "connected-cluster",
+    "linked-cluster",
+    "separability"
+  ],
+  "leanRef": "qou:QOU.Core.CellExpansion.separable_iff_cellTerm",
+  "text": "cell-expansion-connected.md",
+  "provenance": "authored"
+}

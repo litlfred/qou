@@ -1,0 +1,100 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Multiple polylogarithms in weight 4",
+    "version": "v1",
+    "document_number": "arXiv:1609.05557v1",
+    "date": "2016-09-18",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1609.05557v1.pdf",
+    "sha256": "1325aa9d300345c0f740250a9e6ed65d3d721e26ccbac02681107e58649a9569",
+    "bytes": 280682,
+    "mtime": "2026-12-19T14:44:30Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "1.1. Background",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "1.2. Our results",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2. Functional equations for general weight.",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "3. Functional equations for weight 2 and 3.",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.1. Weight 2.",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.2. Weight 3.",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "3.3. Weight 4.",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "3.4. A conjecture of Goncharov",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "4. Appendix",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "4.1. The solution to Goncharov's problem for 2-term functional equations.",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "4.2. The 122-term `39`42`\"613A``45`47`\"603ALi4 expression for I3,1(to.V0(x,y))to.",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 20
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1609.05557"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "The arXiv abstract page for 1609.05557 states the arXiv non-exclusive distribution licence (http://arxiv.org/licenses/nonexclusive-distrib/1.0/), which grants arXiv distribution only and no right to republish; the text is withheld and the PDF stays in qou-private (owner ruling 2026-11-25, 'pdfs stay in qou-private, derived KG is fair use')."
+  }
+}

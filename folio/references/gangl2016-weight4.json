@@ -1,6 +1,11 @@
 {
   "$schema": "folio-reference/v1",
   "id": "gangl2016-weight4",
+  "library": {
+    "docId": "arxiv-1609.05557v1",
+    "dir": "library/arxiv-1609.05557v1",
+    "stage": "candidates"
+  },
   "type": "article",
   "title": "Multiple polylogarithms in weight 4",
   "author": [
@@ -17,5 +22,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1609.05557",
-  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. arXiv preprint, read via arxiv.org: §1.1 every multiple polylogarithm of weight 2 and 3 is expressible by the classical Li_2, Li_3; §3.1 Li_{1,1} via Li_2 (Zagier, Goncharov); Prop. 1 Li_{2,1}, Li_{1,1,1} via Li_3 modulo products; §3.3 not every weight-4 iterated integral reduces to Li_4 only, a depth-2 function (I_{3,1}) is needed; Thm 17 (symbol level). Full text not ingested: shell egress to export.arxiv.org refused (HTTP 403)."
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. arXiv preprint, read via arxiv.org: §1.1 every multiple polylogarithm of weight 2 and 3 is expressible by the classical Li_2, Li_3; §3.1 Li_{1,1} via Li_2 (Zagier, Goncharov); Prop. 1 Li_{2,1}, Li_{1,1,1} via Li_3 modulo products; §3.3 not every weight-4 iterated integral reduces to Li_4 only, a depth-2 function (I_{3,1}) is needed; Thm 17 (symbol level). Recorded by reference, held at library/arxiv-1609.05557v1/ (2026-12-19, bean qou-ou7a): arXiv non-exclusive distribution licence, so no text is held; the PDF goes to litlfred/qou-private uploads (owner ruling 2026-11-25)."
 }

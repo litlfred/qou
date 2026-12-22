@@ -80,7 +80,6 @@ lemma subst2_mul {a b : ι → MvPowerSeries τ R} (ha : NoConst a) (hb : NoCons
 lemma constantCoeff_subst2 {a b : ι → MvPowerSeries τ R} (ha : NoConst a) (hb : NoConst b)
     {f : MvPowerSeries (Fin 2 × ι) R} (hf : constantCoeff f = 0) :
     constantCoeff (subst2 a b f) = 0 := by
-  classical
   rw [subst2, constantCoeff_subst (hasSubst2 ha hb)]
   apply finsum_eq_zero_of_forall_eq_zero
   intro d
@@ -269,7 +268,6 @@ theorem affine_not_isComm [Nontrivial R] : ¬ (affine (R := R)).IsComm := by
   have h1 := congrArg (coeff (Finsupp.single (0, 0) 1 + Finsupp.single (1, 1) 1)) (h 1)
   rw [show (affine (R := R)).F 1 = affineF 1 from rfl,
     subst2_affineF (noConst_coords 1) (noConst_coords 0)] at h1
-  classical
   simp [coords] at h1
   rw [show affineF (R := R) 1 = X (0, 1) + X (1, 1) + X (0, 0) * X (1, 1) from rfl,
     map_add, map_add] at h1

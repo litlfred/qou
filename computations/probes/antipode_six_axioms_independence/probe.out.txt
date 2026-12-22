@@ -1,0 +1,56 @@
+Z2: |G|=2, distinct satisfaction patterns 2
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: no
+   A6 lam.S=lam: violated while other five hold: no
+Z3: |G|=3, distinct satisfaction patterns 3
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: no
+   A6 lam.S=lam: violated while other five hold: no
+Z4: |G|=4, distinct satisfaction patterns 5
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: no
+   A6 lam.S=lam: violated while other five hold: no
+Z2xZ2: |G|=4, distinct satisfaction patterns 4
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: YES (2 S)
+   A6 lam.S=lam: violated while other five hold: no
+Z5: |G|=5, distinct satisfaction patterns 6
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: YES (2 S)
+   A6 lam.S=lam: violated while other five hold: no
+Z6: |G|=6, distinct satisfaction patterns 5
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: no
+   A6 lam.S=lam: violated while other five hold: no
+S3: |G|=6, distinct satisfaction patterns 6
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: YES (2 S)
+   A6 lam.S=lam: violated while other five hold: no
+D4: |G|=8, distinct satisfaction patterns 6
+   A1 anti-alg: violated while other five hold: no
+   A2 anti-coalg: violated while other five hold: no
+   A3 S(1)=1: violated while other five hold: no
+   A4 eps.S=eps: violated while other five hold: no
+   A5 S^2=id: violated while other five hold: YES (2 S)
+   A6 lam.S=lam: violated while other five hold: no

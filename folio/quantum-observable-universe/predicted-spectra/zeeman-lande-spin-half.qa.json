@@ -1,0 +1,82 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "922cf1d8a67a",
+          "ts": "3985e741bd66",
+          "lean": "29abf6330cc3",
+          "lean_statement": "651e8c2a9160"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:29.395Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "severity": "minor",
+        "evidence": "Matrices D, M and items 1-2 agree with ZeemanLande.zeeman_lande_statement (Q+Q- = 0, Q+^2 = (2l+1)Q+, Q-^2 = -(2l+1)Q-, Q+MQ+ = (2u+1)(2l gl + gs)Q+, Q-MQ- = -(2u+1)((2l+2)gl - gs)Q-); physics checked (2L.S entries, ladder element, g+ = (2l+2)/(2l+1), g- = 2l/(2l+1) at gl=1, gs=2); lean-verify exit 0. Fails on: (1) wrong coefficient in the proof: 'the difference of the two sides is 2(2l+3) times that relation' and '2(2l-1)'. For Lande's formula as displayed (2j(j+1)g_J = ..., s(s+1) = 3/4) the difference is (2l+3)/2 and (2l-1)/2 times the relation; 2(2l+3) is the factor for the x4-cleared form 2J(J+2)g = ... (J = 2j) that lande_formula_plus/minus actually prove. (2) The statement sets K an arbitrary commutative ring but uses m = u + 1/2, j = l +- 1/2 and s(s+1) = 3/4, which need 2 a unit; the Lean avoids halves by clearing. (3) 'on j = l + 1/2 the moment is g+ m' needs 2l+1 a unit (the projector) and is the projected (weak-field) moment; neither is stated. Minor: lean.ref bundle omits lande_formula_plus/minus and normal_zeeman (items 2b and 3), proved separately in the module; at u = l or u = -l-1 the block is one-dimensional, not spanned by two states.",
+        "notes": "Fix: either display Lande's formula cleared, '2J(J+2) g_J = g_l(J(J+2) + 4l(l+1) - 3) + g_s(J(J+2) - 4l(l+1) + 3) with J = 2j', keeping 2(2l+3), or keep the displayed form and change the factors to (2l+3)/2 and (2l-1)/2 and add '2 a unit'. Add 'when 2l+1 is a unit' before 'the moment is g+ m', 'for -l <= u <= l-1', and 'the projected (weak-field) moment'. Add lande_formula_plus/minus and normal_zeeman to zeeman_lande_statement."
+      },
+      {
+        "field_hash": {
+          "md": "81d0483dc4f6",
+          "ts": "3985e741bd66",
+          "lean": "e9b56cb42767",
+          "lean_statement": "8f46aa79a65b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:18:21.302Z",
+        "reviewed_sha": "b171fca06f00843475d8e5ba417af7a1c326978a",
+        "severity": "major",
+        "evidence": "The algebra agrees: Q+Q- = 0, Q+^2 = (2l+1)Q+, Q-^2 = -(2l+1)Q-, Q+MQ+ = (2u+1)(2l gl+gs)Q+, Q-MQ- = -(2u+1)((2l+2)gl-gs)Q-, the cleared Lande formula for J = 2l+-1 (factors 2(2l+3), 2(2l-1) now correct for the displayed cleared form, checked by hand) and normal_zeeman are the eight conjuncts of ZeemanLande.zeeman_lande_statement. Fails because the italic statement asserts things the Lean neither proves nor can state: (1) 'On the weight block of V_l (x) V_{1/2} with magnetic number m = u + 1/2, for -l <= u <= l - 1, spanned by |m_l = u, up> and |m_l = u+1, down>, twice the spin-orbit operator and twice the magnetic moment ... are ... D = 2 L.S = ..., M = 2 mu_z = ...' -- l, u are elements of an arbitrary commutative ring K, so V_l and '-l <= u <= l-1' are undefined, and the identification of D and M with 2L.S and 2mu_z is asserted, not proved (Lean defines spinOrbit2, moment2 as blk terms). (2) Item 1 'So 2 L.S takes the values l and -(l+1), the two multiplets j = l +- 1/2' is stated before and without 'when 2l+1 is a unit', and is a physical reading. (3) Final italic sentence '... the anomalous Zeeman pattern of hydrogen's fine-structure doublets' is a physical identification inside the statement. Proof defect: '*Split.* ... Since J^2 = L^2 + S^2 + 2L.S, the two values of D are the two values of j(j+1)' is false as written: D = j(j+1) - l(l+1) - 3/4, giving l at j = l+1/2 and -(l+1) at j = l-1/2. Proof otherwise sound (Cayley-Hamilton on the 2x2 coefficient arrays is a valid explanation of the Lean's entrywise blk_mul computation; trace argument for PMP checked).",
+        "notes": "Fix: make the italic statement abstract and move the physics out. Italic: 'Let K be a commutative ring in which 2 is a unit, E a K-algebra with four matrix units e_ij (e_ij e_kl = delta_jk e_il), I = e_00 + e_11, and l, u, beta, g_l, g_s in K with beta^2 = (l-u)(l+u+1). Put m = u + 1/2, D = [[u, beta],[beta, -(u+1)]], M = [[2 g_l u + g_s, 0],[0, 2 g_l (u+1) - g_s]], Q+ = D + (l+1)I, Q- = D - l I. Then: 1. Q+Q- = 0, Q+^2 = (2l+1)Q+, Q-^2 = -(2l+1)Q-; when 2l+1 is a unit, Q+/(2l+1) and -Q-/(2l+1) are complementary orthogonal idempotents on which D acts as l and -(l+1). 2. [as now, keeping the cleared Lande formula, dropping \"(weak-field)\" and \"j = l +- 1/2\" wording into the reading below] 3. [as now].' Then a non-italic paragraph 'Physical reading (not part of the statement): for l in (1/2)N and -l <= u <= l-1, D and M are 2L.S and 2mu_z on the weight block of V_l (x) V_{1/2} spanned by |u, up>, |u+1, down>, with beta the ladder element; the two eigenvalues of D are the multiplets j = l +- 1/2; the multiples g_+- are the projected (weak-field) moments; at g_l = 1, g_s = 2 they are g_+ = (2l+2)/(2l+1), g_- = 2l/(2l+1), the anomalous Zeeman pattern of hydrogen fine-structure doublets.' In the proof replace 'the two values of D are the two values of j(j+1)' by 'the two values of D are j(j+1) - l(l+1) - 3/4 at j = l + 1/2 and j = l - 1/2'."
+      },
+      {
+        "field_hash": {
+          "md": "27d1599a1966",
+          "ts": "3985e741bd66",
+          "lean": "e9b56cb42767",
+          "lean_statement": "8f46aa79a65b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:30:00.029Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "severity": "minor",
+        "evidence": "zeeman-lande-spin-half.md item 1 (italic): 'So, when 2l + 1 is a unit, Q_+/(2l+1) and -Q_-/(2l+1) are complementary orthogonal idempotents, on which D acts as l and as -(l+1).' ZeemanLande.zeeman_lande_statement proves Q_+Q_- = 0 and the two quadratic relations only; it does not prove Q_-Q_+ = 0, Q_+ - Q_- = (2l+1)I, D Q_+ = l Q_+ or D Q_- = -(l+1) Q_-, and the narrative proof does not derive them either. The claims are true (D Q_+ = (Q_- + l I)Q_+ = l Q_+ etc.). All other items, D, M, Lande factors (trace (l+u+1)a + (l-u)d = (2u+1)(2l g_l + g_s)) and the J-identities (difference 2(2l+3), 2(2l-1) times the relation) checked by hand and match the Lean.",
+        "notes": "Fix (a): end item 1's italic at 'Q_-^2 = -(2l+1) Q_-.' and move the 'So, when 2l+1 is a unit ...' sentence to the physical reading or a remark. Fix (b): add Lean conjuncts Qminus*Qplus = 0, Qplus - Qminus = (2l+1)•one2, spinOrbit2*Qplus = l•Qplus, spinOrbit2*Qminus = -(l+1)•Qminus, and one sentence in the Split paragraph: Q_+ and Q_- are polynomials in D so they commute, Q_+ - Q_- = (2l+1)I, and D Q_+ = (Q_- + l I)Q_+ = l Q_+, D Q_- = (Q_+ - (l+1)I)Q_- = -(l+1)Q_-."
+      },
+      {
+        "field_hash": {
+          "md": "8f9cb14705af",
+          "ts": "7291724e9245",
+          "lean": "323266a0b351",
+          "lean_statement": "63b4b1b39171"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:35:31.939Z",
+        "reviewed_sha": "97351e844de5ddb30b7c81b30a9b9f5152ed14f0",
+        "notes": "Fresh review 2026-12-15. Every italic claim of items 1-3 is a conjunct of ZeemanLande.zeeman_lande_statement (Q+Q- = Q-Q+ = 0, Q+ - Q- = (2l+1)I, Q+^2 = (2l+1)Q+, Q-^2 = -(2l+1)Q-, DQ+ = l Q+, DQ- = -(l+1)Q-, both compressions of M, both cleared Lande identities, normal Zeeman); hypotheses match (K commutative, E a K-algebra with matrix units, beta^2 = (l-u)(l+u+1), no unit assumed). The 'So, when 2l+1 is a unit ...' clause is the one-line normalisation of proved conjuncts. Checked by hand: det D = -l(l+1); Q+MQ+ = (a(u+l+1) + d(l-u))Q+ since beta^2 = (u+l+1)(l-u), giving (2u+1)(2l g_l + g_s); Q- gives -(2u+1)((2l+2)g_l - g_s); Lande differences 2(2l+3) and 2(2l-1) times the relations; D-values l, -(l+1) equal j(j+1) - l(l+1) - 3/4 at j = l +- 1/2. Proof explains via array multiplication (blk_mul, the Lean route) and Cayley-Hamilton. No measured value; physics in a labelled 'Physical reading (not part of the statement)' paragraph and a labelled sentence in the proof. Non-blocking nit: the motivating sentence 'A rank-one idempotent P ... satisfies PMP = tr(PM)P' presumes 2l+1 a unit; the general mechanism is det Q+- = 0, so Q MQ = tr(QM)Q for any 2x2 array Q of determinant zero."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:35:31.939Z"
+}

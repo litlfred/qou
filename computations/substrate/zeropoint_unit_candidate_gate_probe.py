@@ -44,7 +44,8 @@ set_compute_dps()
 from q_parameter import Q_50_DIGIT_STR, E_CROSS_MP  # noqa: E402
 
 q = mp.mpf(Q_50_DIGIT_STR)
-M_E = mp.mpf("0.51099895069")      # CODATA m_e, MeV
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E      # CODATA m_e, MeV
 E0 = mp.mpf(E_CROSS_MP)            # canonical crossing energy anchor, 50 dps
 E_UNIT_TARGET = mp.mpf("0.995940")  # SS2f ledger, MeV
 

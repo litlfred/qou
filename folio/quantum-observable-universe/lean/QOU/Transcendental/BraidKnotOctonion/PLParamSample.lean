@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLSubdivide
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 import Mathlib.Data.Finset.Sort
 
 set_option autoImplicit false

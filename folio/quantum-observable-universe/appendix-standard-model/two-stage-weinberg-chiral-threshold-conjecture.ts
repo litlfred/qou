@@ -8,6 +8,7 @@ export default identification({
     ref: "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.TwoStageWeinbergThresholdRGClass",
   },
   uses: [
+    "prop:btest-weinberg-unification-scale-free",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "conj:alpha-em-two-loop-bloch-schwinger",
     "ident:electroweak-vev-fixed-point",

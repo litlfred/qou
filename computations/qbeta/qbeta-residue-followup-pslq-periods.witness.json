@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T08:02:04.710515+00:00",
-  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "computedAt": "2026-12-19T12:39:53.334697+00:00",
+  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
   "assertions": [
     {
       "name": "meaningful_period_relation_found",
@@ -17,8 +17,8 @@
   "durationMs": 6,
   "computation": "qbeta-residue-followup-pslq-periods",
   "scriptFile": "qbeta_residue_followup_pslq_periods.py",
-  "scriptHash": "4749c6b41bb7",
-  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "scriptHash": "c36776f0bcda",
+  "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

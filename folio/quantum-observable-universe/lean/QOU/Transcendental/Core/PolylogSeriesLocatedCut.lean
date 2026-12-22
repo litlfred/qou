@@ -1,4 +1,5 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal
 
 /-!
