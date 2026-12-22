@@ -40,7 +40,8 @@ E0 = 1 / (q * (q - 1))           # units of m_e
 hbar = 1 - 1 / q
 tau_e = q**3 * (q**4 + 1) / (q**2 + 1)**2
 R = tau_e / hbar**2
-M = mpf("1836.152673426")        # model m_p / m_e under the proton pin
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+M = mpf(_codata_value("proton-electron mass ratio"))        # model m_p / m_e under the proton pin
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 me_MeV = +_CODATA_M_E
 lbar_p_fm = mpf("0.21030891")

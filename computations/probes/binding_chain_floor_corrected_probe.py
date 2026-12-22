@@ -145,7 +145,8 @@ from codata_constants import (
 
 _HBAR_ORD_WIT = json.loads((HERE / "hbar-q-order-of-binding-observables-probe.witness.json").read_text(encoding="utf-8"))
 E0_A = mp.mpf(str(_HBAR_ORD_WIT["data"]["the_two_producers_disagree"]["derive_binding_chain_cooperative (convention A)"]["scale_MeV"]))  # convention A, what the chain producer uses
-E0_B = mp.mpf("0.78233340931")      # convention B, what binding_canonical uses
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+E0_B = mp.mpf(_Q_N_STR)      # convention B, what binding_canonical uses
 
 # Chain adjacency, transcribed from derive_binding_chain_cooperative.CHAIN.
 BOND_ZN = {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}

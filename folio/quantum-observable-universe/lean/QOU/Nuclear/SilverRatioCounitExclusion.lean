@@ -1,6 +1,13 @@
 /-
 # QOU.QBeta — the silver-ratio evaluation behind the `epsNPq` exclusion
 
+**Scope (2026-12-22).** `epsNPq` below names the short-model value `h²/2 − h`
+of the earlier nucleon difference. The library constant
+`QOU.Interactions.QBetaEnergyScale.epsNPq` is now the counit of the full-twist
+difference, `(q²−1)P₁₂(q)/(4q⁷)`; the short-model library is in fsh-guts at
+`retired-blocks/delta-short-model-consumers-2026-12-22/`. The theorems in this
+file are unchanged and still hold for the value they state.
+
 Bean `qou-avt6`. Supports the scope-(b) exclusion: **no difference of two
 typed-crossing words has counit `epsNPq`.**
 

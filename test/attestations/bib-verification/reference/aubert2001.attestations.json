@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": null,
-        "note": "PDF verified: Aubert et al. (BaBar Collab.), \"Observation of CP violation in the B0 meson system,\" Phys. Rev. Lett. 87 (2001), arXiv:hep-ex/0107013 (BABAR-PUB-01/18). Verified.",
+        "note": "PDF verified: Aubert et al. (BaBar Collab.), \"Observation of CP violation in the B0 meson system,\" Phys. Rev. Lett. 87 (2001), arXiv:hep-ex/0107013 (BABAR-PUB-01/18). Verified. | UPDATE 2026-12-22: uploads/aubert2001.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:hep-ex/0107013v1); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/aubert2001.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/hep-ex/0107013"
         },
-        "local_pdf": "uploads/aubert2001.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "DOCUMENT ABSENT \u2014 cannot verify the join. Path does not exist, never committed; no substitute under the recorded arXiv id in uploads/. Only 3 corpus hits and 0 fixes recorded by the prior pass \u2014 the thinnest citation in this slice. The registered entry is a collaboration measurement announcement, i.e. an experimental datum rather than a technique the folio consumes; with no claim-bearing citation site anywhere I cannot identify anything the corpus uses from it, and I cannot check the document to see whether anything is usable.",
