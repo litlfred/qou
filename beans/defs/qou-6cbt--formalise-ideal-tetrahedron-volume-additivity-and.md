@@ -2,7 +2,7 @@
 # qou-6cbt
 $schema: bean/1.0.0
 title: 'Formalise ideal-tetrahedron volume additivity and the Bloch–Wigner volume formula in Lean (prop:thurston-volume-additivity, provedIn thurston1978)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -29,3 +29,7 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Done: `QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity` proves the elementary steps and is the block's lean.ref.

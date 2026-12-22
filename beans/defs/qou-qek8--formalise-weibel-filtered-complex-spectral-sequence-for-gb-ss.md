@@ -2,7 +2,7 @@
 # qou-qek8
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,3 +28,7 @@ Branch `claude/project-thread-7qhxct` (commit 079ceebec5), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Done: `QOU.BraidKnot.gb_spectral_sequence_converges` is the lean.ref; Weibel stays as the literature source.

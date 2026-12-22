@@ -39,3 +39,7 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward. The involutive-structure example is left to lane 1 (issue #16996): its S o S = id wording is under question by the owner.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: PR #17002 is merged into main at 2ac0bf9141. All four items are fixed on main. The involutive-structure example stays with lane 1 (issue #16996).

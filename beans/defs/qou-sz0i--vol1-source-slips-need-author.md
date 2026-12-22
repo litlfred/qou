@@ -45,3 +45,7 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Items 2, 3, 7 are on main. Items 1, 4, 5, 6, 8, 10 need the author.
