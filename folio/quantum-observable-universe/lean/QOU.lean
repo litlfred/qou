@@ -4052,6 +4052,8 @@ import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
+import QOU.Transcendental.Bridges.Periods.PeriodTranscendence.PiBorromeanAlgIndepCutIff
+import QOU.Transcendental.Bridges.Periods.PeriodTranscendence.CdtCutIff
 import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Transcendental.Bridges.Periods.Polylog
 import QOU.Transcendental.Bridges.Periods.QuantumDilog
