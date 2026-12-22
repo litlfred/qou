@@ -17,6 +17,11 @@
     "papers/quantum-observable-universe/blocks/def-reeb-bundle",
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/kauffman1987",
+    "references/goodman-delaharpe-jones1989"
+  ],
   "tags": [
     "vertex-operator",
     "exceptional-divisor",

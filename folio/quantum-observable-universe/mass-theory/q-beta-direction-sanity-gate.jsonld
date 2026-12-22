@@ -33,7 +33,7 @@
     "kernel-invariant",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.DirectionSanityGate.qbeta_direction_sanity_magnitude_match",
+  "leanRef": "qou:QOU.QBeta.DirectionSanityGate.qbeta_direction_sanity_magnitude_match",
   "text": "q-beta-direction-sanity-gate.md",
   "leanSource": "q-beta-direction-sanity-gate.lean",
   "provenance": "authored"

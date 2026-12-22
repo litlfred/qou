@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L444",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L444",
+      "ref": "docs/coordination/owner-rulings.md#L637",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L637",
       "quote": "Make sure you are not just building out the lean but putting it into a paper following the new knowledge graph conventions for lean"
     }
   ],
@@ -64,7 +64,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 444"
+      "note": "from owner-rulings.md line 637"
     },
     {
       "at": "2026-12-11",
@@ -77,7 +77,7 @@
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L444",
+  "targetLabel": "docs/coordination/owner-rulings.md#L637",
   "tags": {
     "roles": [
       "adjudicator",

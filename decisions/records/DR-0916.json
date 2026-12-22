@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L22",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L22",
+      "ref": "docs/coordination/owner-rulings.md#L209",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L209",
       "quote": "I'm not sure where the vortex operate her stuff comes in. I guess it comes in after transcription and it emerges after a C2? And then we need to show that it operates on the tower graph. … Move after the C² step … Tower-graph action … Hoist Jones–Markov and R-matrix into QOU too … Re-type via E_n (Recommended) … Join A and B by a conjecture … B: Kron tower with defect … A: Bratteli path action … i thought we already had vertex operators working on q^k-interaction tower od particle exchange. check corpus … i guess there is no natural pullnack of G=Aut(\\tau) to A.... A may be much bigger/more co"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 22"
+      "note": "from owner-rulings.md line 209"
     }
   ],
   "summary": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L22",
+  "targetLabel": "docs/coordination/owner-rulings.md#L209",
   "tags": {
     "roles": [
       "adjudicator",
