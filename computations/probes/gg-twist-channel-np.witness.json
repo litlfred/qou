@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/gg_twist_channel_np_probe.py",
+ "scriptFile": "computations/probes/gg_twist_channel_np_probe.py",
  "bean": "qou-99qc",
  "preregistration": "ε-L1",
  "arithmetic": "exact (sympy over Q(q)); q0 only for display",

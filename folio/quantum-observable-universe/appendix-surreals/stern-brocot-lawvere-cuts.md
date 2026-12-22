@@ -24,7 +24,7 @@ $$
 
 *Consequently the Lawvere cut whose lower probes lie below some $b_N/d_N$ and whose upper probes lie above some $a_N/c_N$ is located.*
 
-## Remarks on the construction
+**Remarks on the construction**
 
 Item 1 is the braid relation of $B_3$ under $\sigma_1 \mapsto \mathsf{R}$, $\sigma_2 \mapsto \mathsf{L}^{-1}$, and item 3 is the same relation in the reduced Burau representation at $t = -q$, which sends $\sigma_1 \mapsto \mathsf{R}_q$ and $\sigma_2 \mapsto \mathsf{L}_q^{\natural}$; with $\mathsf{L}_q^{-1}$ in place of the adjugate the relation holds only up to the scalar $q$. Item 2 says that inversion exchanges the two legs of a cut: it conjugates the mediant step into the translation and reverses the order.
 
@@ -32,6 +32,6 @@ The staged cut of the second part is a [staged rational Lawvere cut](#thm:staged
 
 Stern–Brocot birthdays are not compatible with Conway's genetic arithmetic \cite{conway1976}. In the Stern–Brocot tree $1/3 = \{0 \mid 1/2\}$, so the genetic sum $1/3 + 1/3 = \{1/3 \mid 5/6\}$; the interval $(1/3, 5/6)$ contains no integer and contains $1/2$, while $2/3$ has no representation with denominator at most $2$. The least-denominator filler of the genetic gap is therefore $1/2 \neq 2/3$. Arithmetic on Stern–Brocot words requires a bilinear rather than genetic recursion.
 
-## Scope
+**Scope**
 
 Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices to Morier-Genoud and Ovsienko. What is established here is the division-free matrix package over an arbitrary commutative ring, the counterexample, and the locatedness of every Stern–Brocot cut. That every positive rational is reached by exactly one finite word, and the stabilisation of $q$-deformed limits for irrational arguments, lie outside the results of this section.

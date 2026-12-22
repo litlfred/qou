@@ -1,5 +1,7 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence
+import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence.Cl3DiffEqSqrt5L3Chi5
 
 /-!
 # The cosine Clausen series `∑ cos((n+1)θ)/(n+1)³` as a located cut

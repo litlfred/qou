@@ -1,0 +1,76 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f8f19a12adb",
+          "ts": "8a5cc98c1556",
+          "lean": "3f122931f9ec"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.605Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "The .md statement matches the sibling volume-from-rigidity.lean declaration volume_from_rigidity_conditional (compiles): [CommRing R] [Invertible 2], B skew => B v v = 0 (alternating_of_skew), and [RankNaturality n s 1] => n = 2. The block .ts lean.ref, though, is QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth (FibreRankGrowthDischarge.lean, compiles once its olean is built). That declaration takes (2 regular, B skew, FibreRanks n d, d >= 0, PolyBounded d) and concludes alternating, n = 2 and exteriorSquareDim n = 1, with no RankNaturality hypothesis. So item 2's stated premise (rank-naturality with r = 1) is not the hypothesis of the referenced declaration (Class C hypothesis mismatch between the .md and the lean.ref; it predates this PR). The PR edits (header and last sentence of the proof's rank paragraph) say rank-naturality is implied by condition 3(b) and that 'given it the rank is two by growth alone'. The 3(b) -> growth step is cited, not formalised: VacuumRingNoetherianRank.eq_two_of_noetherian with the named hypotheses CupHilbert and NoetherianSubexp, neither instantiated.",
+        "notes": "Fix: either point lean.ref at QOU.volume_from_rigidity_conditional (exact match to the statement) and cite volume_from_rigidity_of_growth as the growth route, or add a growth version of item 2 to the statement. Lean's 2-regular is weaker than the narrative's 2-invertible, which is fine. In the 3(b) mention, name the cited steps (zhang1998, Stephenson-Zhang)."
+      },
+      {
+        "field_hash": {
+          "md": "2f8f19a12adb",
+          "ts": "f02225f6fcb3",
+          "lean": "3f122931f9ec"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:26:37.348Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref qou:QOU.volume_from_rigidity_conditional (sibling .lean line ~180, compiles clean) matches the statement exactly: CommRing R with Invertible 2, R-module M, bilinear B with B w v = -B v w gives (forall v, B v v = 0) [item 1, alternating_of_skew], and RankNaturality n s 1 (s + r = n^2, s - r = n, r = 1) gives n = 2 [item 2]. The proof's 'What is proved' paragraph gives the same two derivations (2B(v,v)=0; 2r = n(n-1), (n-2)(n+1)=0). The factorisation through Lambda^2 V, epi property of epsilon, and n = rank V are correctly labelled as remark, outside the formal statement.",
+        "notes": "Warn for framing, not the formal match: (1) The statement header says the lemma is 'derived from the Noetherian vacuum ring (3(b)) through the equivalent rank-naturality conjecture'. The formal content is conditional on RankNaturality as a hypothesis. Noetherian -> n = 2 goes through cited steps (named hypotheses CupHilbert/NoetherianSubexp in VacuumRingNoetherianRank.lean with no instances), and no Lean equivalence between 3(b) and rank-naturality exists (rankNaturality_of_polyBounded needs PolyBounded plus s+1=n^2; subexp_of_two gives only subexponential growth, not Noetherian). Suggest 'conditional on rank-naturality, which follows from 3(b) via cited steps'. (2) The .ts 2026-12-08 status authorNote still says lean.ref is volume_from_rigidity_of_growth, which is stale after the re-point. (3) The statement links N46 to conj:fibre-polynomial-growth, but the proof uses refterm #named-choice-n46, which is inconsistent. (4) lean.validation is still not_checked even though the target compiles."
+      },
+      {
+        "field_hash": {
+          "md": "feeda99b644b",
+          "ts": "9cbf6b694f00",
+          "lean": "3f122931f9ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:28:51.337Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.volume_from_rigidity_conditional (sibling volume-from-rigidity.lean, compiles clean with lean-direct): [CommRing R][Module R M][Invertible (2:R)], B : M->M->R bilinear, hskew B w v = -B v w, [RankNaturality n s 1] => (forall v, B v v = 0) and n = 2. Statement items 1 (alternating, 2 invertible) and 2 (s+r=n^2, s-r=n, r=1 => n=2) match hypotheses, generality and conclusion; categorical factorisation through Lambda^2 V, epi-ness of epsilon and n=rank V are correctly labelled remark-only and the proof's 'What is proved' paragraph says so. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -> rank_quantum_plane (a k = k+1, PolyBounded) -> rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks >= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.",
+        "notes": "Nits: (i) .lean module docstring still states the old unconditional claim (epsilon iso forces rank(V)=2) and the legacy SymplecticSelfDualContext/volume_from_rigidity remain; not the ref but stale. (ii) .ts 2026-12-07 status still describes lean.ref as volume_from_rigidity_of_growth (superseded by 2026-12-18 note)."
+      },
+      {
+        "field_hash": {
+          "md": "7686efd9f2a6",
+          "ts": "9cbf6b694f00",
+          "lean": "3f122931f9ec",
+          "lean_statement": "0cb15192b2c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.158Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:46:38.158Z"
+}

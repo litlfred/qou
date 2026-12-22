@@ -1,0 +1,5 @@
+dln nu/dln r      = -2047682827/2077682827 ~ -0.985560837481957
+nu_Mu shift (Hz)  = -929.038474005087
+nu_Mu shift (ppb) = -208.15044887618933
+a_mu shift via Eq.10 (1e-11) = 24.6242455008
+Delta a_mu with qou ratio (1e-11) = 38 + 24.6242455008

@@ -5,7 +5,7 @@ framework
 ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)):
 *it is the depth-2 case.*
 
-### One-line statement
+**One-line statement**
 
 $$
   \text{Volume Conjecture} \;\;\Longleftrightarrow\;\;
@@ -15,7 +15,7 @@ $$
   \;=\; \{\text{hyperbolic 3-manifold volumes}\}.
 $$
 
-### Justification of the reading
+**Justification of the reading**
 
 The Volume Conjecture asserts that the asymptotic growth of the
 coloured Jones polynomial $J_K^{(N)}(q)$ at $q = e^{2\pi i / N}$ as
@@ -44,7 +44,7 @@ Bloch–Wigner regulator lives. Predicted at every depth $n$ is an
 analogous statement: *colored quantum invariants built from
 $\mathrm{Li}_n^q$ asymptote to weight-$n$ Goncharov periods.*
 
-### Implications of accepting the depth correspondence
+**Implications of accepting the depth correspondence**
 
 The depth correspondence does **not** prove the Volume Conjecture.
 What it does is reduce the conjecture to two structurally smaller
@@ -67,7 +67,7 @@ it in its correct depth-graded category, where partial results
 already exist (Murakami–Murakami 2001 for the figure-8;
 Garoufalidis–Lê for torus knots; many others).
 
-### Cross-reference
+**Cross-reference**
 
 For an explicit depth-2 canonical witness on the figure-8 knot
 embedded in Bring's genus-4 surface, see

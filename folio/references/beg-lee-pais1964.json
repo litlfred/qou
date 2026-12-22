@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beg-lee-pais1964",
+  "type": "article-journal",
+  "title": "SU(6) and electromagnetic interactions",
+  "author": [
+    {
+      "family": "Bég",
+      "given": "M. A. B."
+    },
+    {
+      "family": "Lee",
+      "given": "B. W."
+    },
+    {
+      "family": "Pais",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "13",
+  "issue": "16",
+  "page": "514-517",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.13.514",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): authors, journal, volume, issue and DOI from the APS landing page; title and pages from the Scilit record. Source of the SU(6) axial-to-vector ratio 5/3. Light ingest: citation only."
+}

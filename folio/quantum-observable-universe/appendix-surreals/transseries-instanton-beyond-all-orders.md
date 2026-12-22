@@ -9,7 +9,7 @@ $$
 \bigl|\, d\, \hbar^{\,m} \,\bigr| .
 $$
 
-## What the statement does
+**What the statement does**
 
 The inequality holds for every $n$ and $m$. So no truncation of the
 perturbative series, at any order, can see an instanton term: the term sits

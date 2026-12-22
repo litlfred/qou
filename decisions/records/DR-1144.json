@@ -6,7 +6,7 @@
   "milestone": "qou-nt00",
   "title": "N40: Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a Selected row beside the proton constant…",
   "decides": "Can named choice N40 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N40: Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a Selected row beside the proton constant $12$ (accuracy scorecard).",
+  "statement": "N40: Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a Selected row beside the proton constant $12$ (accuracy dashboard).",
   "topics": [
     "named-choices",
     "retired"
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L49",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L49"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L48",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L48"
     }
   ],
   "history": [
@@ -43,11 +43,11 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 44,
+    "order": 43,
     "groupCell": "",
     "group": "Retired",
     "idCell": ":defterm[N40]{#named-choice-n40}",
-    "statementCell": "Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a **Selected** row beside the proton constant $12$ ([accuracy scorecard](https://github.com/litlfred/qou/blob/main/ACCURACY.md)).",
+    "statementCell": "Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a **Selected** row beside the proton constant $12$ ([accuracy dashboard](#prose:accuracy-dashboard)).",
     "restsOnCell": ":refterm[N34]{#named-choice-n34}",
     "ids": [
       "N40"
@@ -63,7 +63,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L49",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L48",
   "tags": {
     "roles": [
       "adjudicator",

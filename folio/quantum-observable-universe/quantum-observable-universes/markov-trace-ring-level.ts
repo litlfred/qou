@@ -2,14 +2,14 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:markov-trace-ring-level",
-  title: "The Markov trace on the Hecke tower over a commutative ring",
+  title: "The Markov trace on the Hecke tower over an aether algebra",
   tags: ["hecke-algebra", "markov-trace", "ring-level", "pre-transcription"],
   cites: ["jones1987", "jimbo1986", "turaev1988"],
   lean: {
     ref: "qou:HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level",
     validation: "leanok",
   },
-  uses: ["def:braid-group"],
+  uses: ["def:aether-parameter", "def:braid-group"],
   proofs: ["prf:markov-trace-ring-level"],
   authorNotes: [
     {

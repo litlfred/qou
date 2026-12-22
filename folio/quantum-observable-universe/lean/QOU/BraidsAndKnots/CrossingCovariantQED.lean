@@ -82,7 +82,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.BraidsAndKnots.BorromeanPairwiseLinking
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## §A. A local, label-dependent first-order insertion is covariant only if it is scalar -/
 
@@ -93,10 +93,10 @@ def G₁ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![q, 
 /-- See `G₁`. -/
 def G₂ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![0, 1, 0; 1, h, 0; 0, 0, q]
 
-theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - q⁻¹) q := by
-  simp only [A₁, Ring.inverse_eq_inv']; rfl
-theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - q⁻¹) q := by
-  simp only [A₂, Ring.inverse_eq_inv']; rfl
+theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - Ring.inverse q) q := by
+  simp only [A₁]; rfl
+theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - Ring.inverse q) q := by
+  simp only [A₂]; rfl
 
 /-- The local insertion over a commutative ring. -/
 def localInsG {S : Type*} [CommRing S] (a b : S) (X : Matrix (Fin 3) (Fin 3) S) :
@@ -148,22 +148,26 @@ theorem mid_diff_00 {S : Type*} [CommRing S] (h q : S) :
     (G₁ h q * G₂ h q * G₂ h q * G₁ h q - G₂ h q * G₁ h q * G₁ h q * G₂ h q) 0 0 = q ^ 2 - 1 := by
   simp [G₁, G₂, Matrix.mul_apply, Fin.sum_univ_three]; ring
 
-/-- The defect on the actual `(2,1)` weight-space generators. -/
-def r3Defect (q aab bab aac bac abc bbc : R) : Matrix (Fin 3) (Fin 3) R :=
-  r3DefectG (q - q⁻¹) q aab bab aac bac abc bbc
+/-- The defect on the actual `(2,1)` weight-space generators (`q⁻¹` read as `Ring.inverse q`). -/
+noncomputable def r3Defect (q aab bab aac bac abc bbc : R) : Matrix (Fin 3) (Fin 3) R :=
+  r3DefectG (q - Ring.inverse q) q aab bab aac bac abc bbc
 
-theorem r3Defect_eq (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) :
+theorem r3Defect_eq (q aab bab aac bac abc bbc : R) (hq : IsUnit q) :
     r3Defect q aab bab aac bac abc bbc
       = bac • (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) := by
-  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ (by field_simp; ring), A₁_eq_G₁, A₂_eq_G₂]
+  have hh : (q - Ring.inverse q) * q - q ^ 2 + 1 = 0 := by
+    linear_combination (-1 : R) * Ring.mul_inverse_cancel q hq
+  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ hh, A₁_eq_G₁, A₂_eq_G₂]
 
 /-- The `(0,0)` entry of `σ₁σ₂²σ₁ − σ₂σ₁²σ₂` on the `(2,1)` weight space. -/
 theorem sq_diff_00 (q : R) :
     (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) 0 0 = q ^ 2 - 1 := by
-  rw [A₁_eq_G₁, A₂_eq_G₂]; exact mid_diff_00 (q - q⁻¹) q
+  rw [A₁_eq_G₁, A₂_eq_G₂]; exact mid_diff_00 (q - Ring.inverse q) q
 
-/-- **Covariance ⇔ the middle pair's `σ`-coefficient vanishes** (for `q² ≠ 1`). -/
-theorem r3Defect_eq_zero_iff (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+/-- **Covariance ⇔ the middle pair's `σ`-coefficient vanishes** (for `q² − 1` a unit; over a
+field, `q² ≠ 1`). -/
+theorem r3Defect_eq_zero_iff (q aab bab aac bac abc bbc : R) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 - 1)) :
     r3Defect q aab bab aac bac abc bbc = 0 ↔ bac = 0 := by
   rw [r3Defect_eq q aab bab aac bac abc bbc hq]
   constructor
@@ -171,16 +175,14 @@ theorem r3Defect_eq_zero_iff (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) (hq2
     have h00 := congrFun (congrFun h 0) 0
     rw [Matrix.smul_apply, sq_diff_00] at h00
     simp only [Matrix.zero_apply, smul_eq_mul] at h00
-    rcases mul_eq_zero.mp h00 with h1 | h1
-    · exact h1
-    · exact absurd (sub_eq_zero.mp h1) hq2
+    exact hq2.mul_left_eq_zero.mp h00
   · intro h; rw [h, zero_smul]
 
 /-- **Every pair is the middle pair of some labelling, so covariance kills every `β`.**
 `α β : Fin 3 → Fin 3 → R` are the label-dependent coefficients (symmetric in the pair).
 Hypothesis: the braid relation holds to first order for **every** labelling `(a, b, c)` of the
 three strands by distinct components. Conclusion: `β x y = 0` for all distinct `x, y`. -/
-theorem beta_eq_zero_of_covariant (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+theorem beta_eq_zero_of_covariant (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
     (α β : Fin 3 → Fin 3 → R)
     (hcov : ∀ a b c : Fin 3, a ≠ b → a ≠ c → b ≠ c →
       r3Defect q (α a b) (β a b) (α a c) (β a c) (α b c) (β b c) = 0)
@@ -191,12 +193,13 @@ theorem beta_eq_zero_of_covariant (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     (hcov x z y (Ne.symm hzx) hxy (hzy))
 
 /-- **Negative control**: the scalar (`β = 0`) insertion is covariant for every `α`. -/
-theorem r3Defect_scalar (q aab aac abc : R) (hq : q ≠ 0) :
+theorem r3Defect_scalar (q aab aac abc : R) (hq : IsUnit q) :
     r3Defect q aab 0 aac 0 abc 0 = 0 := by
   rw [r3Defect_eq q aab 0 aac 0 abc 0 hq, zero_smul]
 
 /-- **And the obstruction is real**: a nonzero middle coefficient breaks covariance. -/
-theorem r3Defect_ne_zero (q aab bab bac abc bbc aac : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+theorem r3Defect_ne_zero (q aab bab bac abc bbc aac : R) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 - 1))
     (hb : bac ≠ 0) : r3Defect q aab bab aac bac abc bbc ≠ 0 := fun h =>
   hb ((r3Defect_eq_zero_iff q aab bab aac bac abc bbc hq hq2).mp h)
 
@@ -208,28 +211,29 @@ def posDefect (q : R) : Matrix (Fin 3) (Fin 3) R :=
   (A₁ q * Q12p * A₂ q * A₁ q + A₁ q * A₂ q * Q23p * A₁ q + A₁ q * A₂ q * A₁ q * Q12p)
   - (A₂ q * Q23p * A₁ q * A₂ q + A₂ q * A₁ q * Q12p * A₂ q + A₂ q * A₁ q * A₂ q * Q23p)
 
-theorem posDefect_22 (q : R) (hq : q ≠ 0) :
-    posDefect q 2 2 = -6 * (q - q⁻¹) * (q ^ 2 + 1) := by
+theorem posDefect_22 (q : R) (hq : IsUnit q) :
+    posDefect q 2 2 = -6 * (q - Ring.inverse q) * (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
   simp only [posDefect, A₁, A₂, Q12p, Q23p, Matrix.sub_apply, Matrix.add_apply,
-    Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
+    Matrix.mul_apply, Fin.sum_univ_three]
   simp
-  field_simp
-  ring
+  · ring
 
-theorem posDefect_ne_zero (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0)
-    (hq2 : q ^ 2 ≠ 1) (hq2' : q ^ 2 + 1 ≠ 0) : posDefect q ≠ 0 := by
+/-- Over a nontrivial commutative ring with `2`, `3`, `q`, `q² − 1`, `q² + 1` units (over a
+field: all nonzero), the fixed-position charge insertion is not covariant. -/
+theorem posDefect_ne_zero [Nontrivial R] (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R))
+    (h3 : IsUnit (3 : R)) (hq2 : IsUnit (q ^ 2 - 1)) (hq2' : IsUnit (q ^ 2 + 1)) :
+    posDefect q ≠ 0 := by
   intro h
   have h22 := congrFun (congrFun h 2) 2
   rw [posDefect_22 q hq, Matrix.zero_apply] at h22
-  have hh : q - q⁻¹ ≠ 0 := by
-    intro h0
-    apply hq2
-    have : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
-    rw [h0, mul_zero] at this
-    linear_combination -this
-  have h6 : (6 : R) ≠ 0 := by
-    rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
-  exact mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr h6) hh) hq2' h22
+  have hh : IsUnit (q - Ring.inverse q) := by
+    have : q - Ring.inverse q = Ring.inverse q * (q ^ 2 - 1) := by
+      linear_combination (-q) * Ring.mul_inverse_cancel q hq
+    rw [this]; exact hq.ringInverse.mul hq2
+  have h6 : IsUnit (-6 : R) := by
+    rw [show (-6 : R) = -(2 * 3) by norm_num]; exact (h2.mul h3).neg
+  exact ((h6.mul hh).mul hq2').ne_zero h22
 
 /-! ## §C. The scalar insertion is a colored writhe, and it vanishes on `V³` -/
 
@@ -443,13 +447,16 @@ theorem borromean_firstOrder_trace_zero (q ε : R) (α : ℕ → ℕ → R)
   obtain ⟨r, hr⟩ := trace_defWord_first_order q ε α borWord [0, 1, 2]
   exact ⟨r, by rw [hr, colWrithe_borromean_zero α hα]; ring⟩
 
-/-- Proton component charges `(u, u, d)` as the label coefficient `Q_a Q_b`. -/
-def protonPair (a b : ℕ) : R :=
-  (if a = 2 then (-1 / 3 : R) else 2 / 3) * (if b = 2 then (-1 / 3 : R) else 2 / 3)
+/-- Proton component charges `(u, u, d)` as the label coefficient `Q_a Q_b` (thirds read with
+`Ring.inverse 3`). -/
+noncomputable def protonPair (a b : ℕ) : R :=
+  (if a = 2 then -Ring.inverse (3 : R) else 2 * Ring.inverse 3) *
+    (if b = 2 then -Ring.inverse (3 : R) else 2 * Ring.inverse 3)
 
 /-- Neutron component charges `(u, d, d)`. -/
-def neutronPair (a b : ℕ) : R :=
-  (if a = 0 then (2 / 3 : R) else -1 / 3) * (if b = 0 then (2 / 3 : R) else -1 / 3)
+noncomputable def neutronPair (a b : ℕ) : R :=
+  (if a = 0 then 2 * Ring.inverse (3 : R) else -Ring.inverse 3) *
+    (if b = 0 then 2 * Ring.inverse (3 : R) else -Ring.inverse 3)
 
 /-- **The `n − p` splitting from this operator is zero at first order, at every `q`.** -/
 theorem np_split_firstOrder_zero :
@@ -461,14 +468,14 @@ theorem np_split_firstOrder_zero :
 /-- **Negative control**: the same colored writhe is nonzero on the Hopf link `σ₁²`, so the
 `V³` zero is a fact about the Borromean word, not about the construction. -/
 theorem colWrithe_hopf_eq : colWrithe (protonPair (R := R)) hopfWord [0, 1, 2]
-    = 2 * ((2 / 3) * (2 / 3)) := by
+    = 2 * ((2 * Ring.inverse 3) * (2 * Ring.inverse 3)) := by
   simp [colWrithe, hopfWord, pairAt, swapAt, protonPair]; ring
 
-theorem colWrithe_hopf_ne_zero (h3 : (3 : R) ≠ 0) (h2 : (2 : R) ≠ 0) :
+theorem colWrithe_hopf_ne_zero [Nontrivial R] (h3 : IsUnit (3 : R)) (h2 : IsUnit (2 : R)) :
     colWrithe (protonPair (R := R)) hopfWord [0, 1, 2] ≠ 0 := by
   rw [colWrithe_hopf_eq]
-  have h23 : (2 / 3 : R) ≠ 0 := div_ne_zero h2 h3
-  exact mul_ne_zero h2 (mul_ne_zero h23 h23)
+  have h23 : IsUnit (2 * Ring.inverse (3 : R)) := h2.mul h3.ringInverse
+  exact (h2.mul (h23.mul h23)).ne_zero
 
 /-! ### Extension: insertions in the global commutant also factor out
 
@@ -555,27 +562,29 @@ theorem borromean_firstOrder_traceZ_zero (q ε : R) (α : ℕ → ℕ → R) (h�
 strands carry equal charge** (`2 ≠ 0`). A relabelling-covariant coupling to the alternating
 invariant `μ̄₁₂₃` needs such a coefficient; both nucleons have a repeated charge. -/
 theorem alternating_coeff_vanishes_on_equal_charges (f : R → R → R → R)
-    (halt : ∀ x y z, f x y z = - f y x z) (h2 : (2 : R) ≠ 0) (x z : R) : f x x z = 0 := by
+    (halt : ∀ x y z, f x y z = - f y x z) (h2 : IsUnit (2 : R)) (x z : R) : f x x z = 0 := by
   have h := halt x x z
   have : (2 : R) * f x x z = 0 := by linear_combination h
-  rcases mul_eq_zero.mp this with h' | h'
-  · exact absurd h' h2
-  · exact h'
+  exact h2.mul_right_eq_zero.mp this
 
 /-- The symmetric charge monomial on the two nucleons. -/
-theorem charge_triple_products (h3 : (3 : R) ≠ 0) :
-    ((2 / 3 : R) * (2 / 3) * (-1 / 3) = -4 / 27) ∧ ((2 / 3 : R) * (-1 / 3) * (-1 / 3) = 2 / 27) := by
-  have h27 : (27 : R) ≠ 0 := by
-    rw [show (27 : R) = 3 * 3 * 3 by norm_num]; exact mul_ne_zero (mul_ne_zero h3 h3) h3
-  constructor <;> field_simp <;> ring
+theorem charge_triple_products :
+    ((2 * Ring.inverse 3 : R) * (2 * Ring.inverse 3) * (-Ring.inverse 3) = -4 * Ring.inverse 27) ∧
+      ((2 * Ring.inverse 3 : R) * (-Ring.inverse 3) * (-Ring.inverse 3) = 2 * Ring.inverse 27) := by
+  have h27 : Ring.inverse (27 : R) = Ring.inverse 3 ^ 3 := by
+    rw [Ring.inverse_pow]; norm_num
+  constructor <;> rw [h27] <;> ring
 
 /-- **The surviving even three-body term**: `E₃ = c₃ · Q₁Q₂Q₃ · μ̄²` splits `n − p` by
 `(2/9) · c₃ · μ̄²`. `c₃` is a free coefficient here — **not derived** (GAP). -/
-theorem evenThreeBody_np_split (h3 : (3 : R) ≠ 0) (c₃ m : R) :
-    c₃ * ((2 / 3) * (-1 / 3) * (-1 / 3)) * m ^ 2 - c₃ * ((2 / 3) * (2 / 3) * (-1 / 3)) * m ^ 2
-      = (2 / 9) * c₃ * m ^ 2 := by
-  have h9 : (9 : R) ≠ 0 := by
-    rw [show (9 : R) = 3 * 3 by norm_num]; exact mul_ne_zero h3 h3
-  field_simp; ring
+theorem evenThreeBody_np_split (h3 : IsUnit (3 : R)) (c₃ m : R) :
+    c₃ * ((2 * Ring.inverse 3) * (-Ring.inverse 3) * (-Ring.inverse 3)) * m ^ 2
+        - c₃ * ((2 * Ring.inverse 3) * (2 * Ring.inverse 3) * (-Ring.inverse 3)) * m ^ 2
+      = 2 * Ring.inverse 9 * c₃ * m ^ 2 := by
+  have e := Ring.mul_inverse_cancel (3 : R) h3
+  have h9 : Ring.inverse (9 : R) = Ring.inverse 3 ^ 2 := by
+    rw [Ring.inverse_pow]; norm_num
+  rw [h9]
+  linear_combination (2 * c₃ * m ^ 2 * Ring.inverse 3 ^ 2) * e
 
 end QOU.BraidsAndKnots.CrossingCovariantQED

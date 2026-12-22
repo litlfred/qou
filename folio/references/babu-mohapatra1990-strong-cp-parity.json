@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "babu-mohapatra1990-strong-cp-parity",
+  "type": "article-journal",
+  "title": "A solution to the strong CP problem without an axion",
+  "author": [
+    {
+      "family": "Babu",
+      "given": "K. S."
+    },
+    {
+      "family": "Mohapatra",
+      "given": "R. N."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "41",
+  "page": "1286",
+  "DOI": "10.1103/PhysRevD.41.1286",
+  "URL": "https://doi.org/10.1103/PhysRevD.41.1286",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). DOI verified there. Verdict: parity with vector-like partners; Hermitian-type mass matrices give a real determinant at tree level. The Hermiticity route that quark-word-mass-determinant says it does without. Not used by QOU; nothing wired."
+}

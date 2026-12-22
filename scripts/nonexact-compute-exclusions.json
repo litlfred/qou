@@ -242,6 +242,117 @@
   },
   "computations/probes/fcc_site_sum_ball_limit/madelung_coefficient.py": {
    "*": "Numerical support for the conjectured A^(-2/3) coefficient (FCC Wigner-lattice Madelung constant, cited) in prop:fcc-site-sum-ball-limit; float64 lattice sums, no paper or Lean use of its numbers beyond the quoted table."
+  },
+  "computations/probes/fcc_wulff_stiffness/continuum_check.py": {
+   "*": "Checks the proved closed form of prop:fcc-missing-bond-quadrupole-stiffness (Lean stiffness_closed_form) by float64 surface quadrature; preregistered C1, no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/lattice_check.py": {
+   "*": "Checks the proved large-A limit of prop:fcc-missing-bond-quadrupole-stiffness by integer missing-bond counts on an offset grid (preregistered C2); no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/probe_window_fit.py": {
+   "*": "Reproduces PR 14459's own quadratic+cubic least-squares window on the proved continuum curve, to compare like with like; diagnostic, no paper or Lean use of its numbers."
+  },
+  "computations/probes/fourone_eps_jet/rich.py": {
+   "precision": "Exploratory probe: reads the exact Q(sqrt3) jet coefficients (jet60.txt from jetfast.py, exact Fractions) and checks their large-order growth against 3/(2pi) numerically; the coefficients themselves are exact (Lean: Core/FourOneEpsJet), and no proof uses the digits"
+  },
+  "computations/probes/fourone_eps_jet/oneovern_budget.py": {
+   "precision": "Diagnostic probe: evaluates the closed-form error of the proved 1/N cut (abs_kashaev_sub_oneOverN_le) at sample N, W to see from which N the 1/N term is resolved; the Lean statement keeps the error as a closed form and no proof uses these digits"
+  },
+  "computations/probes/fourone_eps_jet/trunc3.py": {
+   "precision": "Exploratory probe: evaluates the real Kashaev sum and the exact jets at h = 2pi/N to measure the optimal-truncation remainder; it feeds no proof (KashaevOptimalTruncation41 keeps C as a free parameter) and the jets it uses are exact"
+  },
+  "computations/probes/np_em_own_scale/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_pair_norm_divided_power/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_tait_pair_conductance/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_tower_pair_conductance/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/np_em_gap_length/probe.py": {
+   "precision": "Scope-(a) numerical probe (mpmath 50 dps, preregistered); audit doc only, no paper block or Lean use. Listed for owner review."
+  },
+  "computations/nuclear/deformed_oscillator_dn2.py": {
+   "grid": "Deformed-oscillator library: an angular quadrature mesh for the matrix elements (float64_declared, a-posteriori eigenvalue bound). Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/nuclear/dn2m_stage4_deformed_pairing_probe.py": {
+   "truncation": "Strutinsky smoothing order and oscillator-shell cut-off (N_max), preregistered with a convergence certificate; its witness feeds dn2m_stage8_bin_d_table.py. Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/nuclear/dn2m_stage8_bin_d_table.py": {
+   "*": "Finite-difference radial levels on a fixed energy mesh with a root bracket refinement and the preregistered chamber bounds; reads no AME value. Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/nuclear/dn2m_stage8_species_d_scored_probe.py": {
+   "truncation": "Strutinsky truncation certificate (convergence in keV at the lightest nucleus), not a series cut chosen against data. Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/cell_expansion/bond_rule_readings.py": {
+   "precision": "Comparison probe at the measurement boundary: evaluates the production cell model at the proton pin q_0 to compare three port-cap bond rules against AME2020; nothing is chosen or wired, and the structural claims are exact in Lean (QOU/Core/CellExpansion.lean). Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/cell_expansion/nuclear_cell_terms.py": {
+   "precision": "Comparison probe at the measurement boundary: evaluates the production cell model at the proton pin q_0 to compare the cell catalogue of nuclear binding against AME2020; nothing is chosen or wired, and the structural claims are exact in Lean (QOU/Core/CellExpansion.lean). Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/cell_expansion/octahedron_reading.py": {
+   "precision": "Comparison probe at the measurement boundary: evaluates the production cell model at the proton pin q_0 to compare the octahedron Stokes-average reading against AME2020; nothing is chosen or wired, and the structural claims are exact in Lean (QOU/Core/CellExpansion.lean). Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/cell_expansion/stokes_cap_split.py": {
+   "precision": "Comparison probe at the measurement boundary: evaluates the production cell model at the proton pin q_0 to compare the local/non-local split of the port cap against AME2020; nothing is chosen or wired, and the structural claims are exact in Lean (QOU/Core/CellExpansion.lean). Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/cell_expansion/trace_bond_exchange_sectors.py": {
+   "precision": "Exploratory comparison probe: evaluates one bond's exchange sectors numerically at q_0 (mp.dps 50) to read signs, not to fix any value; nothing is wired. Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/cell_expansion/cell_expansion_qa.py": {
+   "literal": "QA tool: its literals are regression values that check the probes' recorded outputs (e.g. trace A<=4 pair 2.9532388); it computes nothing new. Owner card tap 2026-12-19 11:39Z \"Exclude as comparisons, I review\", PR #13520."
+  },
+  "computations/probes/one_valence_second_order/one_valence_second_order.py": {
+   "truncation": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. The partial-wave sum is cut at Lmax and its tail estimated by a fitted A(L+1/2)^-4 + B(L+1/2)^-5 law, reported with the cut. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783.",
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/sodium_like_second_order/sodium_like_second_order.py": {
+   "truncation": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. The partial-wave sum is cut at Lmax and its tail estimated by a fitted A(L+1/2)^-4 + B(L+1/2)^-5 law, reported with the cut. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783.",
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/brute_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Brute-force cross-check of li_third_order.py. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/he_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/li_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/score_lithium_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer: extrapolates the partial-wave tail with Hurwitz zeta and compares with NIST. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/sodium_like_third_order/score_sodium_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer, same code as score_lithium_third_order.py; seventh file of the same class, added after the card was posted. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/screened_one_valence/screened_mbpt.py": {
+   "precision": "Research probe for atomic ionisation energies on a screened (V^{N-1} Hartree-Fock core) zeroth order; no closed form is known: radial integrals are exact rationals, the Hartree-Fock self-consistency and eigensolves use mpmath at 110 digits and the many-body sums ball arithmetic; the partial-wave tail is the same fitted A(L+1/2)^-4 + B(L+1/2)^-5 law as the 1/Z probes; no paper or Lean use. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card, for the screened-start follow-up the owner asked for (\"Do all\", 2026-12-19 14:12Z)."
+  },
+  "computations/probes/screened_one_valence/score_screened.py": {
+   "precision": "Research probe for atomic ionisation energies on a screened (V^{N-1} Hartree-Fock core) zeroth order; no closed form is known: radial integrals are exact rationals, the Hartree-Fock self-consistency and eigensolves use mpmath at 110 digits and the many-body sums ball arithmetic; the partial-wave tail is the same fitted A(L+1/2)^-4 + B(L+1/2)^-5 law as the 1/Z probes; no paper or Lean use. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card, for the screened-start follow-up the owner asked for (\"Do all\", 2026-12-19 14:12Z)."
+  },
+  "computations/probes/fourth_order_1overz/brute_fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Brute-force cross-check of fourth_order.py. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/probes/fourth_order_1overz/fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Fourth-order term, second-order wavefunction including triples. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/probes/fourth_order_1overz/score_fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer: extrapolates the partial-wave tail with Hurwitz zeta and compares with NIST. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/standard_model/higgs_prefactor_ew_tree/probe.py": {
+   "rootfind": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'.",
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/standard_model/higgs_premise_sources/probe.py": {
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/standard_model/higgs_self_coupling_words/probe.py": {
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
   }
  },
  "rust": {

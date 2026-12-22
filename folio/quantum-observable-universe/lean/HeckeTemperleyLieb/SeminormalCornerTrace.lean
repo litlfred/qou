@@ -91,7 +91,6 @@ theorem trace_heckeIncl_mul_lastGen_corner_of_isUnit {q : K} (qi : K) (hqi : q *
           ∑ S : StandardYoungTableau (eraseCorner μ c.1 c.2),
             (seminormalRepOf q qi hqi hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y) S S
               * seminormalParam q (axialDistance (cellOf S (m + 1)) c.1) := by
-  classical
   have hμ : 0 < μ.cells.card := by omega
   rw [trace_heckeIncl_mul_lastGen_of_isUnit qi hqi hq2 m hN y]
   rw [← Equiv.sum_comp (branchEquiv (μ := μ) hμ)]

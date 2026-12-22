@@ -244,6 +244,8 @@ def main():
                          "nucleon p21 traces; the spectral coordinates lie on an A-dimensional affine space "
                          "(Spec of Q(q)[e_1..e_A]), embedded as the graph of Phi. Checked "
                          "A = 2, 3, 4; Groebner elimination agrees at A = 2.")}
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=wit.get("engine") or "python")
     (HERE / "spectral-variety.witness.json").write_text(json.dumps(wit, indent=1, default=str) + "\n",
                                                         encoding="utf-8")
     return 0 if all(c["pass"] for c in CHECKS) else 1

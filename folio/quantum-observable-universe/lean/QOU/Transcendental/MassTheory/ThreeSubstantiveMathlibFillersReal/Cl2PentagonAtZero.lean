@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.BlochWignerMathlibFiller
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 import QOU.MassTheory.ThreeSubstantiveMathlibFillers
 
 /-!

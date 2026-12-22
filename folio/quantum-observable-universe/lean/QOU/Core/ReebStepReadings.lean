@@ -87,6 +87,49 @@ theorem thermalStep_chargeStep_comm (q ζ : Rˣ) (a : A) :
     thermalStep 𝒜 q (chargeStep 𝒜 ζ a) = chargeStep 𝒜 ζ (thermalStep 𝒜 q a) :=
   step_comm 𝒜 _ _ a
 
+/-! ### Thermal (Wick) step: weight `−1`, iterates, and the chart coordinate
+
+Used by `QOU.Observations.CoulombReebReturn`.  The thermal step multiplies Reeb weight `−1` by
+`q²`; a bar image `ā = q² a` of such an element is its thermal step; the thermal step iterated
+`j` times is the step at `q^{-2j}` and undoes the step up at `q²`; and the chart coordinate
+`Z = y x⁻¹` (doubled weight `−2`) is moved by `q²` by the step at `q⁻¹` per doubled unit. -/
+
+/-- The thermal step multiplies Reeb weight `−1` by `q²`. -/
+theorem thermalStep_weight_neg_one {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a : A} (ha : a ∈ 𝒜 (-1)) :
+    thermalStep 𝒜 qU a = ((qU : R) ^ 2) • a := by
+  rw [thermalStep_of_mem 𝒜 qU ha]
+  congr 1
+  simp [zpow_neg, zpow_one, inv_inv]
+
+/-- **The Wick return is one thermal step of the Reeb return.**  If a Reeb-weight `−1` element
+`a` has bar image `ā = q² a` (as `α` has, `alpha_bar_eq`), then `ā = σ_q a`. -/
+theorem wick_return_eq_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a abar : A} (ha : a ∈ 𝒜 (-1))
+    (hbar : abar = ((qU : R) ^ 2) • a) : abar = thermalStep 𝒜 qU a := by
+  rw [thermalStep_weight_neg_one 𝒜 qU ha, hbar]
+
+theorem thermalStep_iterate {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (j : ℕ) (a : A) :
+    (⇑(thermalStep 𝒜 qU))^[j] a = step 𝒜 ((qU ^ 2)⁻¹ ^ j) a :=
+  step_iterate 𝒜 _ j a
+
+theorem thermalStep_up_cancel {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (a : A) :
+    thermalStep 𝒜 qU (step 𝒜 (qU ^ 2) a) = a := by
+  rw [thermalStep, step_comp, inv_mul_cancel,
+    step_one_unit]
+
+theorem chart_coordinate_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {y xinv : A}
+    (hy : y ∈ 𝒜 (-1)) (hx : xinv ∈ 𝒜 (-1)) :
+    step 𝒜 qU⁻¹ (y * xinv) = ((qU : R) ^ 2) • (y * xinv) := by
+  have hZ : y * xinv ∈ 𝒜 (-2) := by
+    have := SetLike.GradedMul.mul_mem hy hx
+    simpa using this
+  rw [step_apply, stepMap_of_mem 𝒜 _ hZ]
+  congr 1
+
 end Generic
 
 section Ordered

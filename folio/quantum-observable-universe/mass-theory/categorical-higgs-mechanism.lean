@@ -73,11 +73,13 @@ inductive EWBoson
 /-- **Three broken generators, as a linking statement** (`.md` §2–3).
     Given the linking number `lk` of each post-breaking boson's
     closed-braid representative with its eaten Goldstone component,
-    exactly three bosons carry `lk = 1` (the broken-generator
-    multiplicity) and the photon carries `lk = 0` (unbroken, still a
-    1-component knot).  Content-bearing: false for most `lk`. -/
+    exactly three bosons are linked, `lk ≠ 0` (the broken-generator
+    multiplicity), and the photon carries `lk = 0` (unbroken).  On the
+    torus-link triplet the linked carriers have `lk = 2, 3` (`W = T(2,4)`,
+    `Z = T(2,6)`); a two-component torus link with linking number one is
+    only the Hopf link.  Content-bearing: false for most `lk`. -/
 def MassEigenstateCountThree (lk : EWBoson → ℤ) : Prop :=
-  (Finset.univ.filter fun b => lk b = 1).card = 3 ∧ lk EWBoson.photon = 0
+  (Finset.univ.filter fun b => lk b ≠ 0).card = 3 ∧ lk EWBoson.photon = 0
 
 /-- **The categorical mass formula** (`.md` §4): the mass of each
     post-breaking boson `X` is the Markov trace of its new 2-component
@@ -92,28 +94,28 @@ def CategoricalMassFormula {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebr
 
 /-- **The three linked bosons are exactly the non-photons.**  A genuine
     (if small) consequence of `MassEigenstateCountThree`: the filter
-    `{b | lk b = 1}` has three elements and omits the photon, and there
+    `{b | lk b ≠ 0}` has three elements and omits the photon, and there
     are four bosons, so it is `univ \ {photon}`. -/
 theorem linked_iff_ne_photon (lk : EWBoson → ℤ) (h : MassEigenstateCountThree lk) :
-    ∀ b, lk b = 1 ↔ b ≠ EWBoson.photon := by
+    ∀ b, lk b ≠ 0 ↔ b ≠ EWBoson.photon := by
   obtain ⟨hcard, hγ⟩ := h
-  have hsub : (Finset.univ.filter fun b => lk b = 1) ⊆ Finset.univ.erase EWBoson.photon := by
+  have hsub : (Finset.univ.filter fun b => lk b ≠ 0) ⊆ Finset.univ.erase EWBoson.photon := by
     intro b hb
     rw [Finset.mem_filter] at hb
     rw [Finset.mem_erase]
     refine ⟨?_, Finset.mem_univ _⟩
     rintro rfl
     rw [hγ] at hb
-    exact zero_ne_one hb.2
+    exact hb.2 rfl
   have hcard' : (Finset.univ.erase EWBoson.photon).card = 3 := by decide
-  have heq : (Finset.univ.filter fun b => lk b = 1) = Finset.univ.erase EWBoson.photon :=
+  have heq : (Finset.univ.filter fun b => lk b ≠ 0) = Finset.univ.erase EWBoson.photon :=
     Finset.eq_of_subset_of_card_le hsub (by rw [hcard, hcard'])
   intro b
   constructor
   · intro hb
     rintro rfl
     rw [hγ] at hb
-    exact zero_ne_one hb
+    exact hb rfl
   · intro hb
     have hmem : b ∈ Finset.univ.erase EWBoson.photon :=
       Finset.mem_erase.mpr ⟨hb, Finset.mem_univ _⟩
@@ -188,7 +190,7 @@ class WeinbergAngleCategorical
       `uses: ["conj:weinberg-angle-categorical"]`;
     * `q_generic` — the substrate parameter is not a root of unity;
     * `mass_eigenstate_count` — three bosons fuse with a Goldstone into a
-      2-component link with `lk = 1`; the photon does not;
+      2-component link with `lk ≠ 0`; the photon does not;
     * `mass_formula` — each mass is the Hoefsmit-projected Markov trace of
       its post-breaking link;
     * `photon_massless` — the unbroken photon's link is trivial, so its
@@ -212,7 +214,7 @@ class CategoricalHiggsMechanism
     (lk : EWBoson → ℤ) (e β : EWBoson → A) (scale : R) (m : EWBoson → R) : Prop where
   /-- Generic-`q` hypothesis: `q` is NOT a root of unity in `R`. -/
   q_generic : ¬ IsRootOfUnityH q
-  /-- Three broken generators: three `lk = 1` links, photon unlinked. -/
+  /-- Three broken generators: three linked (`lk ≠ 0`) links, photon unlinked. -/
   mass_eigenstate_count : MassEigenstateCountThree lk
   /-- Mass = Hoefsmit-projected Markov trace of the post-breaking link. -/
   mass_formula : CategoricalMassFormula d.trM e β scale m
@@ -243,7 +245,7 @@ theorem linked_iff_ne_photon_of_higgs
     {d : EWHoefsmitData R A} {cotW : R} [WeinbergAngleCategorical R q A d cotW]
     {lk : EWBoson → ℤ} {e β : EWBoson → A} {scale : R} {m : EWBoson → R}
     [inst : CategoricalHiggsMechanism R q A d cotW lk e β scale m] :
-    ∀ b, lk b = 1 ↔ b ≠ EWBoson.photon :=
+    ∀ b, lk b ≠ 0 ↔ b ≠ EWBoson.photon :=
   linked_iff_ne_photon lk inst.mass_eigenstate_count
 
 end QOU.BraidsAndKnots

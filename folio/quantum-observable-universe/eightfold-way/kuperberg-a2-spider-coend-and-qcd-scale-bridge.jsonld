@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "kind": "theorem",
+  "title": "Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\\dim_q(\\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl quantum Plancherel sum $[3]_q^4 + 2$, and Caswell--Jones $\\mathrm{SU}(3)_c$ beta ladders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kuperberg-a2-spider-coend-and-qcd-scale-bridge"
+  ],
+  "cites": [
+    "references/kuperberg1996",
+    "references/woronowicz1988",
+    "references/caswell1974"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "kuperberg-spiders",
+    "coend",
+    "qcd-running",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.eightfold_way_tensor_cube_adjoint_square_and_coend_filtration",
+  "text": "kuperberg-a2-spider-coend-and-qcd-scale-bridge.md",
+  "provenance": "authored"
+}

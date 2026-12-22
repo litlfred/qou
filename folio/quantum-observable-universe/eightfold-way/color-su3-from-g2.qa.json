@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b0d250fc31c1",
+          "ts": "1708838d1181",
+          "lean": "b199e1485ef4",
+          "lean_statement": "ed51a1df5a1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-session_0151ZZJyjnZMK9NuavehPVTU",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:07:00.100Z",
+        "reviewed_sha": "f3320bb83d0db1962eaf504304f8f3537e2347b7",
+        "evidence": "Re-review after PR 15767 exposition edit: two sentences of commentary reworded ('licensed by'->'rests on'; 'load-bearing rather than an attribution'->'the argument needs it, not just cites it'). The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T04:07:00.100Z"
+}

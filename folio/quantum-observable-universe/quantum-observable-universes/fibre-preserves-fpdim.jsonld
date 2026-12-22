@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fibre-preserves-fpdim",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fibre-preserves-fpdim",
+  "kind": "conjecture",
+  "title": "The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
+  "cites": [
+    "references/kyed2008",
+    "references/banicavergnioux2009",
+    "references/egno2015",
+    "references/bichon2003"
+  ],
+  "tags": [
+    "fibre-functor",
+    "growth",
+    "named-choice",
+    "conditional",
+    "coamenability"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreCoamenability.rank_eq_two_of_FPdim",
+  "text": "fibre-preserves-fpdim.md",
+  "provenance": "authored"
+}

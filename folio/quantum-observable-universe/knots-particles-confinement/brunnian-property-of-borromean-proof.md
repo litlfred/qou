@@ -1,4 +1,4 @@
-**Proof.** The braid word makes the property visible. Each strand of
+The braid word makes the property visible. Each strand of
 $(\sigma_0\sigma_1^{-1})^3$ is its own component, so deleting a component is
 deleting a strand. Every strand takes part in four of the six crossings, and
 the two crossings that remain between the other two strands have opposite

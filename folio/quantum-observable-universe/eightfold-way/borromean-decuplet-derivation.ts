@@ -19,6 +19,15 @@ export default proposition({
     "def:borromean-baryon",
   ],
   cites: ["greenberg1964", "han-nambu1965"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_baryon_triality_n6_cocasimir_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-baryon-triality-n6-cocasimir.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the headline said the decuplet 'is realized by the Borromean baryon', which the body itself denies as a selection and no Lean carries; it now states the proved content (symmetric channel of dimension 10 with distinct decuplet weights at $\\dim V = 3$, 4 at $\\dim V = 2$) and calls the Borromean baryon a consistent carrier, not a selector. `lean.ref` repointed from `RowCapObstruction.eightfold_channels_at_three` (binomial arithmetic on definitions encoding the answer) to `HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10` (finrank of degree-3 forms, quantum-dimension identity, Ocneanu normalisation). Added the $[3]_q \\neq 0$ hypothesis for the Ocneanu normalisation and relabelled the $q_0$ numbers as quantum dimensions, not weights. Proof now says the Hecke symmetriser step is not formalised." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: triple since the 2026-12-05 owner ruling, so" },

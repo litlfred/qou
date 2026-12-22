@@ -8,7 +8,6 @@ export default remark({
   uses: [
     "def:arc-space",
     "def:recursive-brane-tower",
-    "def:motivic-mass-measure",
     "def:algebraic-quantum-volume",
   ],
   authorNotes: [

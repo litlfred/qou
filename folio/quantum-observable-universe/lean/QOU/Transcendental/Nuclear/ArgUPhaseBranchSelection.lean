@@ -47,6 +47,8 @@ Base ring: archimedean (`Real.cos`, `Complex.arg`, ordering) ⇒ `ℝ` (§7c).
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
 -- Ref: [leitner2026] docs/audits/2026-07-27-nzImVolume-sincos-convention-bug.md
 -- Ref: [leitner2026] docs/audits/2026-07-25-argu-phase-branch-selection.md
+
+Archimedean step: T3 `nzImVolume_real_ray`. The remaining 8 statement(s) of this file are one per module in the `ArgUPhaseBranchSelection/` chain; import `QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimesFrozenDisplacement` for all of them.
 -/
 
 namespace QOU.QBeta.ArgUPhaseBranchSelection
@@ -63,72 +65,5 @@ noncomputable def nzImVolume (r φ : ℝ) : ℝ := (Real.sqrt 3 / 2) * r ^ 2 * R
 was the sin-quadrature bug. -/
 theorem nzImVolume_real_ray (r : ℝ) : nzImVolume r 0 = Real.sqrt 3 / 2 * r ^ 2 := by
   simp [nzImVolume]
-
-/-- The bar-odd face is even in the phase: `φ = 0` is a stationary point. -/
-theorem nzImVolume_phase_even (r φ : ℝ) : nzImVolume r (-φ) = nzImVolume r φ := by
-  simp [nzImVolume, mul_comm]
-
-/-- **The quarter turn lands on the diagonal zero.** `cos(π/2) = 0`: the
-spin-dominated regime `S < 0` begins only past the finite rotation `φ = π/4`. -/
-theorem nzImVolume_quarter_turn (r : ℝ) : nzImVolume r (Real.pi / 4) = 0 := by
-  unfold nzImVolume
-  rw [show 2 * (Real.pi / 4) = Real.pi / 2 by ring, Real.cos_pi_div_two, mul_zero]
-
-/-- **Phase-sensitivity at `φ = 0` is ZERO (corrected).** The bar-odd face is
-stationary in the phase at the real ray — the old `√3·r²` slope was the
-Re-face's. Infinitesimal phase perturbations cannot move `S` at first order. -/
-theorem nzImVolume_phase_hasDerivAt (r : ℝ) :
-    HasDerivAt (fun φ => nzImVolume r φ) 0 0 := by
-  have hinner : HasDerivAt (fun φ : ℝ => 2 * φ) 2 0 := by
-    simpa using (hasDerivAt_id (0 : ℝ)).const_mul (2 : ℝ)
-  have hcos : HasDerivAt (fun φ : ℝ => Real.cos (2 * φ))
-      (-Real.sin (2 * 0) * 2) 0 := (Real.hasDerivAt_cos (2 * 0)).comp 0 hinner
-  have hfull := hcos.const_mul (Real.sqrt 3 / 2 * r ^ 2)
-  have heq : Real.sqrt 3 / 2 * r ^ 2 * (-Real.sin (2 * 0) * 2) = 0 := by
-    rw [mul_zero, Real.sin_zero]; ring
-  rw [heq] at hfull
-  exact hfull
-
-/-- `∂S/∂φ|₀ = 0`. -/
-theorem nzImVolume_phase_deriv (r : ℝ) :
-    deriv (fun φ => nzImVolume r φ) 0 = 0 :=
-  (nzImVolume_phase_hasDerivAt r).deriv
-
-/-- **The substrate freezes the phase** (unchanged by the correction). The
-substrate meridian coordinate is `u = 2·log q₀`, a nonnegative real for
-`q₀ ≥ 1`, so `arg(u) = 0`. -/
-theorem substrate_meridian_arg_zero {q₀ : ℝ} (hq : 1 ≤ q₀) :
-    Complex.arg ((2 * Real.log q₀ : ℝ) : ℂ) = 0 := by
-  apply Complex.arg_ofReal_of_nonneg
-  have : (0 : ℝ) ≤ Real.log q₀ := Real.log_nonneg hq
-  positivity
-
-/-- **Zero phase displacement between anchors** (unchanged). -/
-theorem anchor_phase_difference_zero {qp qm : ℝ} (hp : 1 ≤ qp) (hm : 1 ≤ qm) :
-    Complex.arg ((2 * Real.log qp : ℝ) : ℂ)
-      - Complex.arg ((2 * Real.log qm : ℝ) : ℂ) = 0 := by
-  rw [substrate_meridian_arg_zero hp, substrate_meridian_arg_zero hm, sub_self]
-
-/-- **The corrected wall: the anchor-swing is pure magnitude.** At two real
-anchors the phase is `0` at both, and the bar-odd swing collapses to the
-magnitude difference `(√3/2)·(rp² − rm²)` — the channel #4288 proved
-anchor-smooth. The phase contributes exactly nothing; and by
-`nzImVolume_phase_deriv` it could not contribute at first order even if
-perturbed. The sign flip is therefore out of reach of both smooth channels. -/
-theorem anchor_swing_is_magnitude_only {qp qm : ℝ} (hp : 1 ≤ qp) (hm : 1 ≤ qm)
-    (rp rm : ℝ) :
-    nzImVolume rp (Complex.arg ((2 * Real.log qp : ℝ) : ℂ))
-      - nzImVolume rm (Complex.arg ((2 * Real.log qm : ℝ) : ℂ))
-      = Real.sqrt 3 / 2 * (rp ^ 2 - rm ^ 2) := by
-  rw [substrate_meridian_arg_zero hp, substrate_meridian_arg_zero hm,
-    nzImVolume_real_ray, nzImVolume_real_ray]
-  ring
-
-/-- **The chain-rule crux (doubly zero after the correction).** The phase-channel
-contribution `(∂S/∂φ)·Δφ` vanishes for two independent reasons: the displacement
-`Δφ = 0` (real anchors), and the sensitivity `∂S/∂φ|₀ = 0` (stationarity). -/
-theorem phase_sensitivity_times_frozen_displacement (r Δφ : ℝ) (hfrozen : Δφ = 0) :
-    (deriv (fun φ => nzImVolume r φ) 0) * Δφ = 0 := by
-  rw [hfrozen, mul_zero]
 
 end QOU.QBeta.ArgUPhaseBranchSelection

@@ -6,6 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.LinkCarrier.AlexanderTheorem", validation: "not_checked" },
   uses: ["def:braid-closure", "def:polygonal-link-type"],
   cites: ["alexander1923", "birman1974"],
+  tracking: ["qou-xkvn"],
   provedIn: { cite: "alexander1923", locator: "the lemma of the paper; modern account in birman1974, Ch. 2" },
   tags: ["alexander-theorem", "braid-closure", "classical", "link-type"],
   authorNotes: [

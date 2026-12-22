@@ -3,12 +3,12 @@
   "description": "Corrects the unification-hypothesis dictionary for the 1/pi correspondence statement: bar FIXES both Hecke channels (naive {bar<->conjugation} refuted); the channel-swapper is the transpose duality q->-q^{-1} ({transpose<->conjugation} corrected dictionary); transpose-fixed locus q^2=-1 == equal-weight locus (F2); S5-equivariance tension recorded (std vs std(x)sign). Derives no clause; nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-conjugation-doubling-dictionary.md",
   "tier": "symbolic-exact (sympy; quotient-ring involution identities + character values)",
-  "computedAt": "2026-07-18T14:22:30.758640+00:00",
-  "commitSha": "b1360b82d9ade6c1181a9fc44b2f7c67c3b740ad",
+  "computedAt": "2026-12-20T21:33:05.384893+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_conjugation_doubling_dictionary_probe.py",
-  "scriptHash": "ed638ee674e8",
+  "scriptHash": "01bec8db26ea",
   "assertions": [
     {
       "name": "naive_bar_conjugation_dictionary_refuted",
@@ -44,5 +44,9 @@
     "attacks": "the correspondence statement (the single remaining 1/pi wall, merged conjecture-statement PR) via its unification hypothesis",
     "builds_on": "merged F1-F3 (channel count derived, weights excluded, classical-limit normalization) + #3920 (Hodge doubling) + ba606720e (GB form)",
     "scope_guard": "exact structural facts + one exclusion; derives NO clause; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

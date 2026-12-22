@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume.TendstoLogWhiteheadKashaevVol
 
 /-!
 # `WhiteheadLevelCut`, step 2 of 5: `whiteheadFunctional_ge_near_saddle`

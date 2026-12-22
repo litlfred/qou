@@ -1,4 +1,4 @@
-## Forced constraints
+**Forced constraints**
 
 This result is a structural exclusion. It proves an impossibility, not a numerical near-miss. It establishes where the missing structure must reside.
 

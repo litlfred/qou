@@ -207,5 +207,10 @@
   "S5_c_eq_falls_A11_39": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-19T12:01:31.975799+00:00",
+ "scriptFile": "lattice_strand_sum_probe.py",
+ "scriptHash": "b1276c30a6f0",
+ "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2"
 }

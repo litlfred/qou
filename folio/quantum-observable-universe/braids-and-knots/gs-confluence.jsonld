@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gs-confluence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gs-confluence",
+  "kind": "proposition",
+  "title": "Confluence of reduction modulo a Gröbner--Shirshov basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/shirshov1962"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "confluence",
+    "rewriting"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.confluence",
+  "text": "gs-confluence.md",
+  "provenance": "authored"
+}

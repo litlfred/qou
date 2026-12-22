@@ -8,8 +8,8 @@ use rug::ops::Pow;
 use rug::Float;
 
 use crate::math::{
-    catalan, f_i64, f_str, pi, polylog3_real, q_int, qhankel_coulomb_shape_factor,
-    trace_poly_two_p, vol_4_1, vol_5_2, PrecisionConfig,
+    catalan, deriv_verified, f_i64, f_str, jacobian_passes, pi, polylog3_real, q_int,
+    qhankel_coulomb_shape_factor, trace_poly_two_p, vol_4_1, vol_5_2, PrecisionConfig,
 };
 
 /// Errors returned by `qou-values`.
@@ -474,7 +474,27 @@ pub fn e0_electron_log_unit_mev_at(m_e: &Float, q: &Float) -> Float {
     Float::with_val(prec, m_e / (-tau_e.ln()))
 }
 
-/// Conditional pivotal `T^3` weight-trace base `Q_\beta^{\mathrm{base}}` on Borromean `V^3`.
+/// Covariant n–p unit `m_e [2]^2 / m_rw / (1 - \hbar_q^2)`, `m_rw = [2] q^{-2} (q - q^{-1})`
+/// (owner rulings 2026-12-07: premise H, "Wire K2, quantum [2]^2"); used only for the n–p cell.
+/// Port of `computations/qbeta/qbeta_e0.py::covariant_np_unit`; Lean `QOU.Nuclear.NPU1UnitCovariance`.
+pub fn covariant_np_unit_mev_at(m_e: &Float, q: &Float) -> Float {
+    let prec = q.prec();
+    let one = f_i64(prec, 1);
+    let q_inv = Float::with_val(prec, &one / q);
+    let hbar = Float::with_val(prec, &one - &q_inv);
+    let two = Float::with_val(prec, q + &q_inv);
+    let q_minus = Float::with_val(prec, q - &q_inv);
+    let m_rw = Float::with_val(prec, &two * &q_minus) / Float::with_val(prec, q * q);
+    let tower = Float::with_val(prec, &one - Float::with_val(prec, &hbar * &hbar));
+    let two_sq = Float::with_val(prec, &two * &two);
+    Float::with_val(prec, m_e * two_sq) / m_rw / tower
+}
+
+/// Conditional pivotal `T^3` weight-trace base `Q_\beta^{\mathrm{base}}` on Borromean `V^3`:
+/// `([2]^3 / 3) |eps_flavour(V^3)| * covariant_np_unit - m_e` (per-state normalisation, owner cards
+/// 2026-12-05; covariant n–p unit and reading R2 "it is m_n - m_p", owner 2026-12-07).
+/// Port of `_qbeta_base_mev_at` in `computations/master_atlas_jacobian_80dps.py` (same as
+/// `derived_masses.q_beta_scored_mev`); conditional on C1–C3 (`QOU.Nuclear.DecayConjectures`).
 pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -489,9 +509,10 @@ pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
         - f_i64(prec, 3) * &q2
         + &one;
     let q2p1 = Float::with_val(prec, &q2 + &one);
-    let denom = Float::with_val(prec, &q4 * q2p1.pow(3));
+    let denom = Float::with_val(prec, &q4 * q2p1.clone().pow(3));
     let eps_flavour = (Float::with_val(prec, &q2 - &one) * poly / denom).abs();
-    eps_flavour * e0_class_unit_mev_at(m_e, q)
+    let per_state = Float::with_val(prec, q2p1.pow(3)) / (f_i64(prec, 3) * q.clone().pow(3));
+    Float::with_val(prec, per_state * eps_flavour * covariant_np_unit_mev_at(m_e, q)) - m_e
 }
 
 /// Exact `H_3(q)` 6x6 Frobenius Gram determinant `\det G_D(q)` at canonical Convention-D Markov
@@ -1104,8 +1125,9 @@ pub fn load_he4_m3a_dimless_eigenvalue(prec: u32) -> Result<Float, QouValueError
     Ok(f_str(prec, eig_str).abs())
 }
 
-/// Cached precomputed MPFR context so single-observable queries finish in `< 5 ms`
-/// and full-registry evaluations (`all`, ~50 observables + Jacobians) finish in `< 20 ms`.
+/// Cached precomputed MPFR context. With the certified two-pass Jacobian, a single-observable
+/// query takes `~40 ms` and the full registry (`all`, ~50 observables + Jacobians) `~2.6 s` at
+/// 80 dps, dominated by `f_coulomb_qhankel` at the elevated passes.
 pub struct SubstrateContext {
     pub cfg: PrecisionConfig,
     pub pin_mode: PinMode,
@@ -1124,6 +1146,7 @@ pub struct SubstrateContext {
     pub q0_muon_opt: Option<Float>,
     f_qhankel_cache: std::sync::OnceLock<Float>,
     he4_m3a_cache: std::sync::OnceLock<Option<Float>>,
+    jacobian_ctx_cache: std::sync::OnceLock<Vec<SubstrateContext>>,
 }
 
 impl SubstrateContext {
@@ -1140,8 +1163,37 @@ impl SubstrateContext {
             .as_ref()
     }
 
+    /// Lazily build and cache one proton-pinned context per elevated-precision Jacobian pass
+    /// (`jacobian_passes(cfg.output_dps)`), so `registry::evaluate_spec` can difference every
+    /// observable at `(200 dps, h = 1e-40|x|)` and `(260 dps, h = 1e-52|x|)` (at 80 output digits).
+    /// These contexts carry no `dq0_drp` / `q0_proton_sigma` (set to NaN): only their anchors
+    /// (`q_0^{(p)}`, `Vol(4_1)`, `Vol(5_2)`, `m_e`, `m_{\pi^\pm}`) are read.
+    pub fn jacobian_pass_contexts(&self) -> &[SubstrateContext] {
+        self.jacobian_ctx_cache.get_or_init(|| {
+            jacobian_passes(self.cfg.output_dps)
+                .iter()
+                .map(|pass| {
+                    Self::build_inner(
+                        PrecisionConfig::exact_work_dps(pass.dps),
+                        PinMode::ProtonDefault,
+                        false,
+                    )
+                    .expect("elevated-precision proton context for the Jacobian passes")
+                })
+                .collect()
+        })
+    }
+
     /// Build the proton-pinned MPFR substrate context at `cfg` precision.
     pub fn build(cfg: PrecisionConfig, pin_mode: PinMode) -> Result<Self, QouValueError> {
+        Self::build_inner(cfg, pin_mode, true)
+    }
+
+    fn build_inner(
+        cfg: PrecisionConfig,
+        pin_mode: PinMode,
+        certify_dq0: bool,
+    ) -> Result<Self, QouValueError> {
         let prec = cfg.prec_bits;
         let dprec = prec + 256;
         let v41_hi = vol_4_1(dprec);
@@ -1158,25 +1210,29 @@ impl SubstrateContext {
         let q_p_hi = solve_q0_proton(&r_p_hi, &v41_hi, dprec);
         let q_p = Float::with_val(prec, &q_p_hi);
 
-        // Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)) evaluated at dprec = prec + 256 bits
-        // with eps1 = 1e-50 so O(eps1^2) = 1e-100 AND >135 digits survive subtraction (>100 true sig figs).
-        let eps1 = f_str(dprec, "1e-50");
-        let h1 = Float::with_val(dprec, &q_p_hi * &eps1);
-        let dphi_1 = (proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi + &h1), &v41_hi)
-            - proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi - &h1), &v41_hi))
-            / (f_i64(dprec, 2) * &h1);
-
-        let eps2 = f_str(dprec, "1e-44");
-        let h2 = Float::with_val(dprec, &q_p_hi * &eps2);
-        let dphi_2 = (proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi + &h2), &v41_hi)
-            - proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi - &h2), &v41_hi))
-            / (f_i64(dprec, 2) * &h2);
-
-        let deriv_agree_hi =
-            Float::with_val(dprec, &dphi_1 - &dphi_2).abs() / dphi_1.clone().abs();
-        let deriv_agree = Float::with_val(prec, deriv_agree_hi);
-        let dq0_drp = Float::with_val(prec, f_i64(dprec, 1) / dphi_1);
-        let sigma_qp = Float::with_val(prec, dq0_drp.clone().abs() * &sigma_rp);
+        // Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)), with Phi_p' from the
+        // same two elevated-precision 4th-order stencils as every Jacobian entry
+        // (`math::deriv_verified`, passes `jacobian_passes(output_dps)`); the passes must agree to
+        // 10^-(output_dps + 10) relative (asserted in the emitted witness), which certifies every
+        // serialized digit of q0_proton_sigma. Port of master_atlas_jacobian_80dps.py (qou-zl0p).
+        let (dq0_drp, sigma_qp, deriv_agree) = if certify_dq0 {
+            let passes = jacobian_passes(cfg.output_dps);
+            let vols: Vec<Float> = passes
+                .iter()
+                .map(|ps| vol_4_1(PrecisionConfig::exact_work_dps(ps.dps).prec_bits))
+                .collect();
+            let (dphi, rel) = deriv_verified(
+                &passes,
+                |i| Float::with_val(PrecisionConfig::exact_work_dps(passes[i].dps).prec_bits, &q_p_hi),
+                |i, x| proton_ratio_phi_at(x, &vols[i]),
+            );
+            let dq0_drp = Float::with_val(prec, Float::with_val(dphi.prec(), dphi.recip_ref()));
+            let sigma_qp = Float::with_val(prec, dq0_drp.clone().abs() * &sigma_rp);
+            (dq0_drp, sigma_qp, Float::with_val(prec, rel))
+        } else {
+            let nan = Float::with_val(prec, rug::float::Special::Nan);
+            (nan.clone(), nan.clone(), nan)
+        };
 
         let q0_muon_opt = if pin_mode == PinMode::AllowOnHoldMuonComparison {
             let r_mu = f_str(prec, codata_pdg::MASS_RATIO_MU_E);
@@ -1203,6 +1259,7 @@ impl SubstrateContext {
             q0_muon_opt,
             f_qhankel_cache: std::sync::OnceLock::new(),
             he4_m3a_cache: std::sync::OnceLock::new(),
+            jacobian_ctx_cache: std::sync::OnceLock::new(),
         })
     }
 }

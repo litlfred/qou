@@ -42,6 +42,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+from fractions import Fraction
 from pathlib import Path
 
 import sympy as sp
@@ -53,20 +54,13 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
-# q0 read BY NAME (bean qou-9ugp, 2026-09-04). This held the RETIRED
-# self-certified pin A -- retired 2026-08-22 for the CODATA-2022 derivation.
-# MIGRATED TO PROTON on the owner ruling of 2026-08-30 (proton is the default;
-# neither the E1 explicit-comparison nor the E2 ideal-CAL exception applies).
-import sys as _sys_qp  # noqa: E402
-from pathlib import Path as _Path_qp  # noqa: E402
-for _p_qp in (_Path_qp(__file__).resolve().parent,
-              _Path_qp(__file__).resolve().parent.parent,
-              _Path_qp(__file__).resolve().parent.parent / 'substrate'):
-    if str(_p_qp) not in _sys_qp.path:
-        _sys_qp.path.insert(0, str(_p_qp))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
+
+Q0_MP = q_at(85)
 
 HERE = Path(__file__).resolve().parent          # computations/qbeta
 ROOT = HERE.parent                               # computations/
@@ -169,56 +163,176 @@ def net(terms):
     return sp.simplify(sum(terms.values(), start=sp.Integer(0)))
 
 
+def _eval_rat_in_q_at_mpf(expr, q_val: mp.mpf) -> mp.mpf:
+    """Evaluate a rational expression in symbolic `q` at 85-dps `mpf` `q_val`."""
+    num, den = sp.fraction(sp.together(expr))
+    p_num = sp.Poly(sp.expand(num), q)
+    p_den = sp.Poly(sp.expand(den), q)
+    v_num = mp.fsum(mp.mpf(str(c)) * (q_val ** deg[0]) for deg, c in p_num.terms())
+    v_den = mp.fsum(mp.mpf(str(c)) * (q_val ** deg[0]) for deg, c in p_den.terms())
+    return v_num / v_den
+
+
+class _Q3:
+    """Exact element a + b*sqrt(3) in Q(sqrt(3)) backed by Python Fractions."""
+
+    __slots__ = ("a", "b")
+
+    def __init__(self, a: int | Fraction = 0, b: int | Fraction = 0) -> None:
+        self.a = a if isinstance(a, Fraction) else Fraction(a)
+        self.b = b if isinstance(b, Fraction) else Fraction(b)
+
+    def __add__(self, o: "_Q3") -> "_Q3":
+        return _Q3(self.a + o.a, self.b + o.b)
+
+    def __sub__(self, o: "_Q3") -> "_Q3":
+        return _Q3(self.a - o.a, self.b - o.b)
+
+    def __neg__(self) -> "_Q3":
+        return _Q3(-self.a, -self.b)
+
+    def __mul__(self, o: "_Q3 | Fraction | int") -> "_Q3":
+        if isinstance(o, (int, Fraction)):
+            return _Q3(self.a * o, self.b * o)
+        return _Q3(self.a * o.a + 3 * self.b * o.b, self.a * o.b + self.b * o.a)
+
+    def inv(self) -> "_Q3":
+        d = self.a * self.a - 3 * self.b * self.b
+        return _Q3(self.a / d, -self.b / d)
+
+    def __truediv__(self, o: "_Q3 | Fraction | int") -> "_Q3":
+        if isinstance(o, (int, Fraction)):
+            return _Q3(self.a / o, self.b / o)
+        return self * o.inv()
+
+    def to_sympy(self):
+        ra = sp.Rational(self.a.numerator, self.a.denominator)
+        rb = sp.Rational(self.b.numerator, self.b.denominator)
+        return ra + rb * sp.sqrt(3)
+
+
 def ladder_cks(dnet, kc=KC, ns=NS, label=""):
-    """Exact s-series triangular solve of the net-route ladder (1jrh machinery)."""
-    dnet_reg = sp.cancel(sp.together(dnet) / (q - 1))
-    hbar = (q - 1) / q
-    b = sp.sqrt(q**4 + q**2 + 1) / (q**2 + 1)
-    u = b * hbar**2
-    z = q**3 / (q**2 + 1)
-    h = q - 1 / q
-    alpha_eff = (z - 1) * h / 2 - u / 2
-    QA_over_me = (2 * q + 1 - q**2) * (q + 1) / (2 * q**3)
-    # sign at the substrate anchor
-    q0n = mp.mpf(Q_50_DIGIT_STR)
-    sgn = int(mp.sign(mp.mpf(str(sp.N(dnet.subs(q, sp.Rational(Q_50_DIGIT_STR)), 30)))))
-    Qb_over_me = sgn * dnet_reg / q
-    Rq = Qb_over_me / (QA_over_me * sp.cos(alpha_eff))
-    R1 = sp.simplify(Rq.subs(q, 1))
+    """Exact algebraic jet solve in Q(sqrt(3))[s]/(s^{ns+1}) (zero sp.series truncation)."""
     t1 = time.monotonic()
-    logR_ser = sp.series(sp.log(Rq.subs(q, 1 + s) / R1), s, 0, ns + 1).removeO()
-    u_ser = sp.series(u.subs(q, 1 + s), s, 0, ns + 1).removeO()
-    logR_c = [sp.simplify(logR_ser.coeff(s, i)) for i in range(ns + 1)]
-    u_c = [sp.simplify(u_ser.coeff(s, i)) for i in range(ns + 1)]
-    print(f"    [{label}] series to O(s^{ns+1}) in {time.monotonic()-t1:.1f}s; R(1)={R1}")
+    sgn = int(mp.sign(_eval_rat_in_q_at_mpf(dnet, Q0_MP)))
 
-    def ser_mul(a, bb):
-        return [sp.expand(sum(a[i] * bb[n - i] for i in range(n + 1))) for n in range(ns + 1)]
+    def _s_mul(a: list[_Q3], b: list[_Q3]) -> list[_Q3]:
+        out = [_Q3() for _ in range(ns + 1)]
+        for i in range(ns + 1):
+            if a[i].a == 0 and a[i].b == 0:
+                continue
+            for j in range(ns + 1 - i):
+                out[i + j] = out[i + j] + a[i] * b[j]
+        return out
 
-    upow = {1: u_c}
-    for k in range(2, kc + 1):
-        upow[k] = ser_mul(upow[k - 1], u_c)
-    c, model = {}, [sp.Integer(0)] * (ns + 1)
-    for k in range(2, kc + 1):
-        order = 2 * k
-        resid = sp.simplify(logR_c[order] - model[order])
-        ck = sp.simplify(resid / upow[k][order])
-        c[k] = ck
-        cku = [sp.expand(ck * t) for t in upow[k]]
-        cur = [sp.Integer(1)] + [sp.Integer(0)] * ns
-        n = 1
-        while n * order <= ns:
-            cur = ser_mul(cur, cku)
-            sign = sp.Integer((-1) ** (n + 1))
+    def _s_inv(b: list[_Q3]) -> list[_Q3]:
+        inv0 = b[0].inv()
+        out = [_Q3() for _ in range(ns + 1)]
+        out[0] = inv0
+        for k_i in range(1, ns + 1):
+            acc = _Q3()
+            for j in range(1, k_i + 1):
+                acc = acc + b[j] * out[k_i - j]
+            out[k_i] = (-acc) * inv0
+        return out
+
+    def _s_from_rat_q(expr) -> list[_Q3]:
+        num, den = sp.fraction(sp.together(expr))
+        num_p = sp.Poly(sp.expand(num.subs(q, 1 + s)), s, domain="QQ")
+        den_p = sp.Poly(sp.expand(den.subs(q, 1 + s)), s, domain="QQ")
+        a_c = [_Q3(Fraction(int(c.p), int(c.q))) for c in (num_p.nth(i) for i in range(ns + 1))]
+        b_c = [_Q3(Fraction(int(c.p), int(c.q))) for c in (den_p.nth(i) for i in range(ns + 1))]
+        return _s_mul(a_c, _s_inv(b_c))
+
+    def _s_sqrt_1plus(f: list[_Q3]) -> list[_Q3]:
+        x = [_Q3()] + f[1:]
+        out = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        cur = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        binom = Fraction(1)
+        for k_i in range(1, ns + 1):
+            cur = _s_mul(cur, x)
+            binom = binom * (Fraction(1, 2) - (k_i - 1)) / k_i
             for i in range(ns + 1):
-                model[i] = sp.expand(model[i] + sign * cur[i] / n)
-            n += 1
+                out[i] = out[i] + cur[i] * binom
+        return out
+
+    def _s_cos(x: list[_Q3]) -> list[_Q3]:
+        out = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        x2 = _s_mul(x, x)
+        cur = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        fact = 1
+        for m in range(1, ns // 2 + 1):
+            cur = _s_mul(cur, x2)
+            fact *= (2 * m - 1) * (2 * m)
+            c_m = Fraction(-1 if m % 2 else 1, fact)
+            for i in range(ns + 1):
+                out[i] = out[i] + cur[i] * c_m
+        return out
+
+    def _s_log_1plus(f: list[_Q3]) -> list[_Q3]:
+        x = [_Q3()] + f[1:]
+        out = [_Q3() for _ in range(ns + 1)]
+        cur = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        for k_i in range(1, ns + 1):
+            cur = _s_mul(cur, x)
+            c_k = Fraction(1 if k_i % 2 else -1, k_i)
+            for i in range(ns + 1):
+                out[i] = out[i] + cur[i] * c_k
+        return out
+
+    # Divide (q - 1) = s out of dnet algebraically on the polynomial ring
+    num_d, den_d = sp.fraction(sp.together(dnet))
+    num_ds = sp.Poly(sp.expand(num_d.subs(q, 1 + s)), s, domain="QQ")
+    den_ds = sp.Poly(sp.expand(den_d.subs(q, 1 + s)), s, domain="QQ")
+    assert num_ds.nth(0) == 0, "Delta(net) must vanish at q = 1"
+    a_dreg = [_Q3(Fraction(int(c.p), int(c.q))) for c in (num_ds.nth(i + 1) for i in range(ns + 1))]
+    b_dreg = [_Q3(Fraction(int(c.p), int(c.q))) for c in (den_ds.nth(i) for i in range(ns + 1))]
+    dnet_reg_ser = _s_mul(a_dreg, _s_inv(b_dreg))
+
+    u_c_q3 = _s_mul(
+        [_Q3(0, 1)] + [_Q3() for _ in range(ns)],
+        _s_mul(
+            _s_sqrt_1plus(_s_from_rat_q((q**4 + q**2 + 1) / 3)),
+            _s_from_rat_q(((q - 1) / q) ** 2 / (q**2 + 1)),
+        ),
+    )
+    zh_half = _s_from_rat_q((q**3 / (q**2 + 1) - 1) * (q - 1 / q) / 2)
+    alpha_ser = [zh_half[i] - (u_c_q3[i] / 2) for i in range(ns + 1)]
+    cos_ser = _s_cos(alpha_ser)
+
+    qa_inv_q = _s_from_rat_q(sp.Integer(sgn) / (q * ((2 * q + 1 - q**2) * (q + 1) / (2 * q**3))))
+    rq_ser = _s_mul(_s_mul(dnet_reg_ser, qa_inv_q), _s_inv(cos_ser))
+    R1 = rq_ser[0].to_sympy()
+    rq_norm = _s_mul(rq_ser, [rq_ser[0].inv()] + [_Q3() for _ in range(ns)])
+    logR_q3 = _s_log_1plus(rq_norm)
+
+    upow = {1: u_c_q3}
+    for k_i in range(2, kc + 1):
+        upow[k_i] = _s_mul(upow[k_i - 1], u_c_q3)
+    c_q3, model_q3 = {}, [_Q3() for _ in range(ns + 1)]
+    for k_i in range(2, kc + 1):
+        order = 2 * k_i
+        resid = logR_q3[order] - model_q3[order]
+        ck_val = resid / upow[k_i][order]
+        c_q3[k_i] = ck_val
+        cku = [ck_val * t for t in upow[k_i]]
+        cur = [_Q3(1)] + [_Q3() for _ in range(ns)]
+        n_idx = 1
+        while n_idx * order <= ns:
+            cur = _s_mul(cur, cku)
+            sgn_n = Fraction((-1) ** (n_idx + 1), n_idx)
+            for i in range(ns + 1):
+                model_q3[i] = model_q3[i] + cur[i] * sgn_n
+            n_idx += 1
+
+    c = {k_i: sp.simplify(v.to_sympy()) for k_i, v in c_q3.items()}
+    print(f"    [{label}] jet in Q(sqrt(3))[s]/(s^{ns+1}) solved in {time.monotonic()-t1:.3f}s; R(1)={R1}")
     return c, R1
 
 
 def main() -> int:
     t0 = time.monotonic()
-    set_compute_dps()
+    set_compute_dps(85)
     print("=" * 78)
     print(" 8we6 Route A: three 4th-strand framings, decoupling-gated (owner-authorized)")
     print("=" * 78)
@@ -232,19 +346,19 @@ def main() -> int:
     dnet3 = sp.simplify(net(elem_n3) - net(elem_p3))
 
     d_wit = json.loads((ROOT / "free-neutron-decay.witness.json").read_text())
-    q0 = mp.mpf(str(d_wit.get("q0", Q_50_DIGIT_STR)))
+    q0 = Q0_MP
     dn_wit = mp.mpf(str(d_wit["transition"]["delta_net"]))
-    dn_mine = mp.mpf(str(sp.N(dnet3.subs(q, sp.nsimplify(str(q0))), 30)))
+    dn_mine = _eval_rat_in_q_at_mpf(dnet3, q0)
     ok_wit = abs(dn_mine - dn_wit) < mp.mpf("1e-6")
     print(f"\n[0] H3 Delta(net) reproduction vs witness: {ok_wit}  ({mp.nstr(dn_mine,10)} vs {mp.nstr(dn_wit,10)})")
 
     print("\n[1] H3 baseline ladder (in-run, same conventions):")
     c3base, _ = ladder_cks(dnet3, label="H3")
-    c2b = mp.mpf(str(sp.N(c3base[2], 40)))
-    c3b = mp.mpf(str(sp.N(c3base[3], 40)))
+    c2b = mp.mpf(str(sp.N(c3base[2], 85)))
+    c3b = mp.mpf(str(sp.N(c3base[3], 85)))
     gate_repro = (abs(c2b - mp.mpf(C2_GATE)) < mp.mpf("1e-9")) and (abs(c3b - mp.mpf(C3_GATE)) < mp.mpf("1e-9"))
     print(f"    c2^even={mp.nstr(c2b,14)} c3^even={mp.nstr(c3b,14)}  (trusted-rung repro: {gate_repro})")
-    print(f"    H3 c4-order coefficient (baseline, s^8): {mp.nstr(mp.mpf(str(sp.N(c3base[4], 30))), 10)}")
+    print(f"    H3 c4-order coefficient (baseline, s^8): {mp.nstr(mp.mpf(str(sp.N(c3base[4], 85))), 10)}")
 
     # ── the three framings ──
     framings = {}
@@ -293,25 +407,24 @@ def main() -> int:
             results[name] = entry
             continue
         cks, _ = ladder_cks(dnet4, label=name)
-        c2n = mp.mpf(str(sp.N(cks[2], 40)))
-        c3n = mp.mpf(str(sp.N(cks[3], 40)))
+        c2n = mp.mpf(str(sp.N(cks[2], 85)))
+        c3n = mp.mpf(str(sp.N(cks[3], 85)))
         d2 = sp.simplify(cks[2] - c3base[2])
         d3 = sp.simplify(cks[3] - c3base[3])
         gate_pass = (d2 == 0) and (d3 == 0)
-        if not gate_pass:  # exact simplify can miss; confirm numerically
+        if not gate_pass:
             gate_pass = (abs(c2n - c2b) < mp.mpf("1e-30")) and (abs(c3n - c3b) < mp.mpf("1e-30"))
-        entry.update({"c2_even": mp.nstr(c2n, 25), "c3_even": mp.nstr(c3n, 25),
-                      "c2_shift": mp.nstr(c2n - c2b, 10), "c3_shift": mp.nstr(c3n - c3b, 10),
+        entry.update({"c2_even": fmt(c2n), "c3_even": fmt(c3n),
+                      "c2_shift": fmt(c2n - c2b), "c3_shift": fmt(c3n - c3b),
                       "gate": "PASS" if gate_pass else "FAIL (lower rungs moved)"})
         print(f"    c2^even={mp.nstr(c2n,14)} (shift {mp.nstr(c2n-c2b,6)})  c3^even={mp.nstr(c3n,14)} (shift {mp.nstr(c3n-c3b,6)})")
         print(f"    GATE: {entry['gate']}")
         if gate_pass:
-            c4n = mp.mpf(str(sp.N(cks[4], 40)))
+            c4n = mp.mpf(str(sp.N(cks[4], 85)))
             entry["c4_even_exact"] = str(cks[4])
-            entry["c4_even"] = mp.nstr(c4n, 25)
-            # conditional W3 (c4^odd CAL-anchored tier; c3^odd -> -2 shadow)
+            entry["c4_even"] = fmt(c4n)
             W3 = c3n * mp.mpf("-0.97157") - c4n * mp.mpf("-2")
-            entry["W3_conditional"] = mp.nstr(W3, 15)
+            entry["W3_conditional"] = fmt(W3)
             print(f"    c4^even = {mp.nstr(c4n,14)}   W3(cond, CAL-anchored c4^odd) = {mp.nstr(W3,10)}")
         results[name] = entry
 
@@ -328,11 +441,11 @@ def main() -> int:
             "c4^odd tier. auditOnly; no production wiring; no fit."
         ),
         "audit_only": True,
-        "parameters": {"q0": str(q0), "series_order": NS, "KC": KC,
+        "parameters": {"q0": fmt(q0), "series_order": NS, "KC": KC,
                        "gate_values": {"c2_even": C2_GATE, "c3_even": C3_GATE}},
         "h3_baseline": {"delta_net": str(dnet3),
-                        "c2_even": mp.nstr(c2b, 25), "c3_even": mp.nstr(c3b, 25),
-                        "c4_order_coeff_baseline": mp.nstr(mp.mpf(str(sp.N(c3base[4], 30))), 20)},
+                        "c2_even": fmt(c2b), "c3_even": fmt(c3b),
+                        "c4_order_coeff_baseline": fmt(mp.mpf(str(sp.N(c3base[4], 85))))},
         "framings": results,
         "assertions": [
             {"label": "H3 Delta(net) matches committed witness at q0 (<1e-6)", "passed": bool(ok_wit)},
@@ -340,15 +453,17 @@ def main() -> int:
         ],
     }
     witness["allPassed"] = all(a["passed"] for a in witness["assertions"])
-    from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
-    import os
-    witness["scriptFile"] = os.path.basename(__file__)
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="sympy",
+        q0_anchor="proton",
+        q0_value=fmt(q0),
+    )
+    witness["scriptFile"] = Path(__file__).name
     witness["durationMs"] = int((time.monotonic() - t0) * 1000)
     out = HERE / "qbeta-h4-route-a-gate.witness.json"
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(witness, f, indent=2, ensure_ascii=False, default=str)
-        f.write("\n")
+    atomic_write_json(out, witness, ensure_ascii=False)
     print(f"\n  Witness: {out.name}   ({time.monotonic() - t0:.1f}s wall)")
     return 0
 

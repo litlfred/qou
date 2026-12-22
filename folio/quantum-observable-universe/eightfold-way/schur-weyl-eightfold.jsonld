@@ -15,7 +15,8 @@
   "title": "Eightfold-way multiplets via quantum Schur--Weyl duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/rem-eightfold-open-problems"
   ],
   "cites": [
     "references/jimbo1986",

@@ -88,7 +88,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 
 | Item | Bean | Cheapest next step |
 |---|---|---|
-| Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | decide whether `Out(SU(3)) = ℤ/2` obstructs every gerbe route |
+| Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | gerbe (fibre-functor) route closed by the fusion-rule invariant (2026-09-03); `Out(SU(3)) = ℤ/2` is the duality `W ↦ W*` and fixes the real form, compact twist class `[−1]` at `q₀` ([2026-12-19 note](2026-12-19-out-su3-and-the-compact-twist.md)). Open: a fundamental object outside `V^{⊗n}` |
 | Flavour `SU(3)` = colour `SU(3)`? | `qou-cb3r` | none cheap; no object-level gate separates them (#5819) |
 | Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ`. Sign front (#11357): at real q₀, `χ` covers ε/GMO, Λ–Σ⁰, Gm orientation and crossing; hypercharge Y and chirality sit on a second bit C (complex structure); on the unit circle `χ` and C coincide |
 | GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |

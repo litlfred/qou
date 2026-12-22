@@ -20,7 +20,6 @@ export default conjecture({
     "rem:chern-simons-as-knot-invariant",
     "def:phi-q-piece",
     "conj:reeb-u1-chart-swap",
-    "speculative-open-problems:rem:yang-mills-surreal-bound",
   ],
   cites: [
     "faddeev1994",

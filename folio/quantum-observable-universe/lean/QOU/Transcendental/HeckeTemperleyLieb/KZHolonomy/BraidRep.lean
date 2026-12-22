@@ -1,7 +1,10 @@
+import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.ContinuousOnGenCoeff
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
-import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry
+import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm
+import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry.GenPathCompMem
 import HeckeTemperleyLieb.BraidGroup
 import QOU.Core.KZHolonomyBraidRep
+import QOU.Core.CutLimit
 
 /-!
 # The KZ holonomy representation of the braid group
@@ -34,40 +37,18 @@ This yields
     kzBraidRep ρ κ c : BraidGroup m →* Aˣ,     σ_j ↦ ρ(s_j) T_j,
 
 and at `κ = 0` the transport is trivial, so `σ_j ↦ ρ(s_j)` (`kzBraidRep_zero_σ`).
+
+The file is one link of a chain of 5 modules under `BraidRep/` (one archimedean step per module, per the precedent of #15725); this one is step 5. Import `QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep` for all of them.
 -/
 
+set_option autoImplicit false
+
 open Set
-
 namespace KZHolonomy
-
 open QOU.MathlibExt.Braid
-
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-
-omit [CompleteSpace A] in
-lemma IsFlatOn.mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {ω : E → E →L[ℝ] A} {ω' : E → E →L[ℝ] E →L[ℝ] A} {D D' : Set E}
-    (h : IsFlatOn ω ω' D) (hD : D' ⊆ D) : IsFlatOn ω ω' D' :=
-  ⟨fun y hy => h.hasFDerivAt y (hD hy), h.continuousOn.mono hD, fun y hy => h.flat y (hD hy)⟩
-
 variable (ρ : Equiv.Perm (Fin (m + 1)) →* A) (κ c : ℂ)
 
-omit [CompleteSpace A] in
-lemma kz_isFlatOn_region :
-    IsFlatOn (kzForm ρ κ c) (kzForm' ρ κ c) (kzRegion (m + 1)) :=
-  (kzForm_isFlatOn ρ κ c).mono (kzRegion_subset_injective _)
-
-lemma genPath_mem (j : Fin m) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
-    genPath j t ∈ kzRegion (m + 1) := by
-  simpa using genPath_comp_mem j 1 (by simp) ht
-
-omit [CompleteSpace A] in
-lemma continuousOn_genCoeff (j : Fin m) :
-    ContinuousOn (fun t => kzForm ρ κ c (genPath j t) (genPath' j t)) (Icc 0 1) :=
-  continuousOn_transportCoeff
-    (fun _ ht => ((kz_isFlatOn_region ρ κ c).hasFDerivAt _ (genPath_mem j ht)).continuousAt)
-    (fun t _ => (hasDerivAt_genPath j t).continuousAt.continuousWithinAt)
-    (continuous_genPath' j).continuousOn
 
 /-- The transport of the KZ connection along the half-turn `γ_j`, as a function of time. -/
 noncomputable def genFund (j : Fin m) : ℝ → A :=
@@ -223,4 +204,25 @@ theorem kzBraidRep_zero_σ (j : Fin m) :
     hU.1 ⟨zero_le_one, le_rfl⟩
   rw [h1, mul_one]
 
+/-- Located-cut certificate routing `genFund`: for any rational functional `φ : A → ℚ`, the
+initial-time evaluation `φ (genFund ρ κ c j 0)` and the zero-coupling endpoint evaluation
+`φ (genFund ρ 0 c j 1)` of the KZ fundamental transport `genFund` converge as constant rational
+sequence cuts (`QOU.Core.CutLimit.ConvergesTo`) to `φ 1`. -/
+def genFund_endpoint_convergesTo (φ : A → ℚ) (j : Fin m) :
+    PLift (QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ κ c j 0)) (φ 1) ∧
+      QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ 0 c j 1)) (φ 1)) :=
+  ⟨⟨QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [(genFund_spec ρ κ c j).1, sub_self, abs_zero, zero_div],
+    QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      have hU := genFund_spec ρ 0 c j
+      have hX : ContinuousOn (fun t => kzForm ρ 0 c (genPath j t) (genPath' j t)) (Icc 0 1) :=
+        continuousOn_genCoeff ρ 0 c j
+      have h1 := linear_eqOn_of_hasDerivWithinAt hX hU.2
+        (W' := fun _ => (1 : A)) (fun t _ => by
+          simpa [kzForm_zero] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
+        hU.1 ⟨zero_le_one, le_rfl⟩
+      rw [h1, sub_self, abs_zero, zero_div]⟩⟩
+
 end KZHolonomy
+
+

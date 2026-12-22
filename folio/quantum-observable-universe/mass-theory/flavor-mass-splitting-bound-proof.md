@@ -1,67 +1,26 @@
-**Proof sketch.** The upper bound is proved below from the closed form, but the strict lower bound is not: it treats the splitting as $M_N$ times the positive aether factor up to a correction of order $(\Delta m/M_N)^2$, and no bound on that correction is given showing it cannot cancel the leading term.
+**Scope.** The theorem is conditional on [the aether flavor split identification](#ident:flavor-split-aether-mass), read, as in the [derivation of the splitting](#prop:flavor-dressed-mass-from-aether-split), at leading order as the exact equality $m_{\mathfrak{n}}-m_{\mathfrak{p}}=M_N(q-1)^2(1-q^{-4})/3$. Under that reading the $O\bigl((\Delta m/M_N)^2\bigr)$ term is absent and the proof below is complete. No value of $q$ and no measured mass is used; only $q>1$.
 
-Two ingredients:
+**Step 1: the closed form.** By the [derivation of the splitting](#prop:flavor-dressed-mass-from-aether-split), under the identification,
+$$
+\mu_{\mathfrak{d}}-\mu_{\mathfrak{u}}=M_N\,s(q),\qquad s(q)=\frac{(q-1)^2(1-q^{-4})}{3}\cdot\frac{1}{\kappa},\qquad \kappa=\frac{q^4+1}{q(q^2+1)} .
+$$
 
-1. **Positivity** (lower bound). By :refterm[aether]{#aether} construction,
- $q > 1$ implies $(q-1)^2 > 0$ and $1 - q^{-4} > 0$. Their
- product is positive; division by $3$ preserves the sign. By
- [Aether-pure derivation of the dressed-quark mass splitting](flavor-dressed-mass-from-substrate-split.md)
- the splitting $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$ is
- $M_N$ times this positive aether factor (modulo
- $O((\Delta m / M_N)^2)$, which is below the leading term), so
- the difference is strictly positive.
+**Step 2: $M_N>0$.** By the [pair Skein mass formula](#lem:pair-skein-mass-formula) a pair mass is $\mathcal{S}_{ab}=\mu_az+\mu_b(z-h)$ with $z=q^3/(q^2+1)$ and $h=q-q^{-1}$. Here $z>0$ and $z-h=\dfrac{q^4-(q^4-1)}{q(q^2+1)}=\dfrac{1}{q(q^2+1)}>0$, and the dressed masses $\mu_a$ are positive, so every pair mass is positive. By the [nucleon map](#prop:terminal-resolution) the nucleon masses are sums of pair masses, so $M_N=(m_{\mathfrak{p}}+m_{\mathfrak{n}})/2>0$.
 
-2. **Upper bound.** The aether factor satisfies
- $$
-     \frac{(q - 1)^2 (1 - q^{-4})}{3}
-     \;<\;
-     \hbar_q^2 \cdot h_q \cdot [2]_q
-     \;=\;
-     \frac{(q-1)^2}{q^2} \cdot (q - q^{-1}) \cdot (q + q^{-1})
-     \;=\;
-     \frac{(q-1)^2 (q^4 - 1)}{q^4}.
-   $$
- Both expressions share the numerator $(q-1)^2$; their ratio is
- $$
-     \frac{(1 - q^{-4}) / 3}{(q^4 - 1)/q^4}
-     \;=\;
-     \frac{(q^4 - 1)/(3 q^4)}{(q^4 - 1)/q^4}
-     \;=\;
-     \frac{1}{3},
-   $$
- The aether factor of the proposition equals $1/3$ of the
- bound expression times the convention-D Skein factor
- $q(q^2+1)/(q^4+1)$. That factor is at most $1$ for $q > 0$,
- because
- $$
-     q^4 + 1 - q(q^2 + 1) = (q - 1)(q^3 - 1) \;\ge\; 0 .
- $$
- So the splitting is at most $\tfrac13 M_N \hbar_q^2 h_q [2]_q$,
- which is strictly below $M_N \hbar_q^2 h_q [2]_q$.
+**Step 3: lower bound.** For $q>1$: $(q-1)^2>0$, $1-q^{-4}>0$ because $q^4>1$, and $\kappa>0$. So $s(q)>0$ and, with Step 2, $\mu_{\mathfrak{d}}-\mu_{\mathfrak{u}}=M_N s(q)>0$.
 
-## Tightness
+**Step 4: the bound factor.** With $\hbar_q=(q-1)/q$, $h_q=q-q^{-1}$ and $[2]_q=q+q^{-1}$,
+$$
+\hbar_q^2\,h_q\,[2]_q=\frac{(q-1)^2}{q^2}\,(q^2-q^{-2})=(q-1)^2(1-q^{-4}),
+$$
+so $s(q)=\tfrac13\,\hbar_q^2h_q[2]_q\cdot\kappa^{-1}$.
 
-The bound is **not** tight: the slack-ratio identity above shows
-that the realised splitting is exactly $(1/3) \cdot
-q(q^2+1)/(q^4+1)$ of the bound (plus a small higher-order
-correction). The sharper bound
-factor $q(q^2+1)/(q^4+1)$ equals $1$ only at $q = 1$. The dominant factor is the explicit $1/3$ baked
-into the aether formula of
-[Aether-pure derivation of the $u$--$d$ flavor split](flavor-split-substrate.md).
-Tightening would require either:
+**Step 5: upper bounds.** For $q>0$,
+$$
+(q^4+1)-q(q^2+1)=(q-1)(q^3-1)=(q-1)^2(q^2+q+1)\ge0,
+$$
+so $\kappa^{-1}=q(q^2+1)/(q^4+1)\le1$. Multiplying by the positive number $\tfrac13M_N\hbar_q^2h_q[2]_q$ (positive by Steps 2 and 3) gives $\mu_{\mathfrak{d}}-\mu_{\mathfrak{u}}\le\tfrac13M_N\hbar_q^2h_q[2]_q$, and $\tfrac13X<X$ for $X>0$ gives the last strict inequality. $\square$
 
-- A finer aether factor that absorbs the $1/3$ directly into
- the categorical derivation (rather than as an artefact of the
- closed-form algebra).
-- A different categorical bound source (e.g.
- [Hecke convergence bound: $\mathrm{MAE}(H_k) \leq C \cdot r^{-(k-3)}$](hecke-convergence-bound.md)
- applied to the splitting word), which would need a separate
- argument.
+**Tightness.** At $q>1$ the middle inequality is strict, since $(q-1)^2(q^2+q+1)>0$: the splitting is exactly $\kappa^{-1}<1$ times the middle bound. The factor $\tfrac13$ separating the middle and right bounds comes from the aether formula of [the aether flavor split](flavor-split-substrate.md); tightening the right bound would need either a finer aether factor that absorbs the $\tfrac13$, or a different categorical bound, for instance [the Hecke convergence bound](hecke-convergence-bound.md) applied to the splitting word.
 
-## Per-flavor bounds (out of scope)
-
-This theorem does not assert per-flavor bounds
-$0 < \mu_q < c \cdot M_N$. Such bounds require additional
-non-aether inputs (the nucleon-baryon sum rule for the average
-$\bar\mu$); see
-[Dressed-quark numerology at $q_0$](../observations/dressed-quark-numerology-at-q0.md). $\square$
+**Lean.** `QOU.FlavorDressing.flavor_mass_splitting_bound_of_split` proves Steps 3 to 5 from the closed form of Step 1 (hypothesis `h_derive`) and $M_N>0$. `flavor_mass_splitting_bound` is the conditional statement: the identification is the instance `FlavorSplitSubstrateMass`, Step 1 is `dressed_mass_from_substrate_split`, and $M_N>0$ is taken from the instance field `M_N_pos` rather than derived as in Step 2.

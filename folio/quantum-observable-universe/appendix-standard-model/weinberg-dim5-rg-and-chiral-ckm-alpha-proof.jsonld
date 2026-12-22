@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
   "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_package",
+  "leanVerified": true,
   "text": "weinberg-dim5-rg-and-chiral-ckm-alpha-proof.md",
   "provenance": "authored"
 }

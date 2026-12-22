@@ -176,7 +176,7 @@ print("median c-free |rho/rho_cmp-1|", {k: s(v, 4) for k, v in med.items()}, " H
 for n, ok in CHECKS:
     print(("PASS " if ok else "FAIL ") + n)
 (HERE / "coulomb-graph-hartree.witness.json").write_text(json.dumps(q0_stamped({
-    "schema": "qou-probe-witness", "producer": "coulomb_graph_hartree_probe.py", "issue": 10973,
+    "schema": "qou-probe-witness", "scriptFile": "coulomb_graph_hartree_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
              "H2a_flat_within_12pct_held": h2a, "H2b_3H_within_20pct_held": h2b,

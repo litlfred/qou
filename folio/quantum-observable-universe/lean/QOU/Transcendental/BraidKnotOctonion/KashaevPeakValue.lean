@@ -36,8 +36,9 @@
 Archimedean step: T2 log_kashaevProd_saddle (the log of the peak term).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegTwoCl2AtFiveSixths
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle.AbsLobTaylorSaddle
 
 namespace QOU.Knot.FigureEightVolume
 

@@ -157,19 +157,24 @@ for _ in range(3):
     bor = bor * g3[0] * g3inv[1]
 tr_bor = sp.factor(mtrace(bor, 3))
 h = q - 1 / q
-ok = True
-try:
-    import mpmath as mp
-    from qou_substrate.constants import Q_50_DIGIT_STR
+def _run_a2c(tr_bor, q_sym) -> bool:
+    try:
+        import mpmath as mp
+        from qou_substrate.constants import Q_MP
 
-    mp.mp.dps = 60
-    val = sp.lambdify(q, tr_bor, "mpmath")(mp.mpf(Q_50_DIGIT_STR))
-    REG = mp.mpf("0.998562163836787265951")  # trace-convention registry, convention D
-    ok = abs(val - REG) < mp.mpf(10) ** -20
-    print("     tr_D(beta_Bor) closed form:", tr_bor)
-    print("     at proton pin:", mp.nstr(val, 30))
-except ImportError as e:  # pragma: no cover
-    print("     skip (", e, ")"); ok = False
+        with mp.workdps(max(80, mp.mp.dps)):
+            val = sp.lambdify(q_sym, tr_bor, "mpmath")(Q_MP)
+            REG = mp.mpf("0.998562163836787265951")  # trace-convention registry, convention D
+            ok_local = abs(val - REG) < mp.mpf(10) ** -20
+            print("     tr_D(beta_Bor) closed form:", tr_bor)
+            print("     at proton pin:", mp.nstr(val, 30))
+            return ok_local
+    except ImportError as e:  # pragma: no cover
+        print("     skip (", e, ")")
+        return False
+
+
+ok = _run_a2c(tr_bor, q)
 report("A2c ASEP grand-canonical trace of beta_Bor = registry convention-D value (1e-20)", ok)
 
 # y_(1^3) = 0: the sign idempotent of H_3 acts as zero on (C^2)^{x3}
@@ -351,21 +356,28 @@ for L in range(1, 7):
         ok &= is_zero(sp.Matrix([w]) * G)  # A3 again: these are the stationary weights
         Xi += sum(wi * Q ** (-N * (L - 1)) * (xs / q) ** N for wi in w)
     ok &= sp.simplify(Xi - sp.prod([1 + xs * q ** (-1 - 2 * y) for y in range(L)])) == 0
-try:
-    import mpmath as mp
-    from qou_substrate.constants import Q_50_DIGIT_STR
+def _run_a9(ok_in: bool) -> bool:
+    try:
+        import mpmath as mp
+        from qou_substrate.constants import Q_MP
 
-    sys.path.insert(0, str(_REPO / "computations"))
-    from _li_2_q_util import li_2_q
+        sys.path.insert(0, str(_REPO / "computations"))
+        from _li_2_q_util import li_2_q
 
-    mp.mp.dps = 60
-    q0 = mp.mpf(Q_50_DIGIT_STR)
-    for xv in (mp.mpf(1) / 2, mp.mpf(1) / 10):
-        lnXi = mp.fsum(mp.log1p(xv * q0 ** (-1 - 2 * k)) for k in range(4000))
-        lhs = -li_2_q(-xv, q0)
-        ok &= abs(lhs - (q0 - 1 / q0) * lnXi) < mp.mpf(10) ** -45
-except ImportError as e:  # pragma: no cover
-    print("     skip (", e, ")"); ok = False
+        with mp.workdps(max(80, mp.mp.dps)):
+            q0 = Q_MP
+            ok_local = ok_in
+            for xv in (mp.mpf(1) / 2, mp.mpf(1) / 10):
+                lnXi = mp.fsum(mp.log1p(xv * q0 ** (-1 - 2 * k)) for k in range(4000))
+                lhs = -li_2_q(-xv, q0)
+                ok_local &= abs(lhs - (q0 - 1 / q0) * lnXi) < mp.mpf(10) ** -45
+            return ok_local
+    except ImportError as e:  # pragma: no cover
+        print("     skip (", e, ")")
+        return False
+
+
+ok = _run_a9(ok)
 report("A9 ASEP blocking grand partition fn (half-integer sites) = prod(1+x q^{-1-2m}); "
        "-Li2^q(-x) = h ln Xi at proton pin (1e-45)", ok)
 

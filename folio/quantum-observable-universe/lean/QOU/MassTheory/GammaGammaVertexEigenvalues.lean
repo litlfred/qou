@@ -32,9 +32,14 @@ a unit too, so it needs no hypothesis of its own.
 The value at `q = 1` is taken from the closed-form trace, which is a polynomial in `q, q⁻¹`;
 the Hoefsmit entries themselves are singular at `q = 1` (`1 − q⁴ = 0`). The phase
 `arccos(−1/2)/2π = 1/3` is in `QOU.Transcendental.MassTheory.GammaGammaVertexEigenvalues`.
+
+Namespace `…GammaGammaVertexEigenvaluesUnits` (units form, `q : Rˣ`): the `IsUnit`-hypothesis
+form of the same facts lives in `QOU.Core.GammaGammaVertexEigenvalues` under
+`QOU.MassTheory.GammaGammaVertexEigenvalues`, and the two modules declared the same
+fully-qualified names, so they could not be imported together.
 -/
 
-namespace QOU.MassTheory.GammaGammaVertexEigenvalues
+namespace QOU.MassTheory.GammaGammaVertexEigenvaluesUnits
 
 open Matrix
 
@@ -141,4 +146,4 @@ theorem vertex_cayley_hamilton (h4 : IsUnit (1 - (q : R) ^ 4)) (hb : b ^ 2 = 1 +
 is `x² + x + 1`. Holds in any commutative ring. -/
 theorem trace_formula_at_one : (-(1 ^ 4 - 1 ^ 2 + 1) * 1 ^ 2 : R) = -1 := by norm_num
 
-end QOU.MassTheory.GammaGammaVertexEigenvalues
+end QOU.MassTheory.GammaGammaVertexEigenvaluesUnits

@@ -1,0 +1,50 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-2104.03174v2",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "ba9cd67e871d0cec90321012e5f6bfa88618888b9bb0e743b01d7bfd420304d2",
+    "file": "arxiv-2104.03174v2.pdf"
+  },
+  "provenance": {
+    "title": "Accurate Born-Oppenheimer potentials for excited Sigma+ states of the hydrogen molecule",
+    "authors": "Michał Siłkowski, Magdalena Zientkiewicz, Krzysztof Pachucki",
+    "document_number": "arXiv:2104.03174v2",
+    "url": "https://arxiv.org/abs/2104.03174"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "excited",
+    "rationale": "BO potentials of all n Sigma+ states of H2 (singlet/triplet, g/u) up to n = 7 to relative 1e-10, 6 orders better than earlier work. These are the upper-state curves for H2 emission and absorption lines (Lyman B-X, EF, GK, HH-bar). The full tables are in the Supplementary Material (S1-S26), which was not uploaded."
+  },
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "result": 1
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "BO energies of n 1,3 Sigma_g,u+ states, n <= 7, at relative accuracy 1e-10 or better for all R.",
+      "section_file": null,
+      "section_title": "Abstract; Sec. 3",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Benchmark data; comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

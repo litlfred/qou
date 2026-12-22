@@ -151,11 +151,12 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "tl_two_row_weight_family_witness.py",
   "scriptHash": "efc378085c3d",
-  "scriptCommitSha": "unknown",
-  "commitSha": "7a5206ed3671eace8972607e3999e929788a468e",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "0b7b1f8e2ea2faff36f3c9ce280bae24823f6fcc",
   "engine": "python+sympy",
-  "computedAt": "2026-09-06T13:29:26.072717+00:00",
+  "computedAt": "2026-12-19T05:13:26.972791+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

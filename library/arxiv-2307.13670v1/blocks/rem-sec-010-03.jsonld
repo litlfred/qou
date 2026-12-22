@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "library/arxiv-2307.13670v1/blocks/rem-sec-010-03",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "kind": "remark",
+  "pageStart": 17,
+  "pageEnd": 23,
+  "text": "rem-sec-010-03.md",
+  "derivedFrom": "library/arxiv-2307.13670v1/sections/sec-010",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "provenance": "ingested",
+  "meta": {
+    "source_number": "6.3",
+    "source_kind": "remark"
+  }
+}

@@ -12,7 +12,7 @@ G3.4c (bean `qou-gl343`), part 1.
 Split a vector on `n + 1` sites by its last letter: `v_x(a) = v(a x)`.  The coproduct
 `Δ(E) = E ⊗ κ + 1 ⊗ E` gives
 
-`(E v)(a x) = κ(x) (E v_x)(a) + [x = i+1] v_i(a)`  (`raiseOp_mulVec_snoc`).
+`(E v)(a x) = κ(x) (E v_x)(a) + [x = i+1] v_i(a)`  (`raiseEnd_snoc`).
 
 So if `v` is a highest-weight vector of weight `λ` and `v_y = 0` for every `y < x`, then `v_x` is
 a highest-weight vector of weight `λ − e_x`.  Filtering by the first nonzero slice gives
@@ -30,7 +30,7 @@ Any field; `q ≠ 0` (no genericity needed for this part).
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.IwahoriHecke.TensorEmbedGL Matrix
+open QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QuantumGLRing
 
 section Slice
 
@@ -48,13 +48,13 @@ theorem sum_snoc {M : Type*} [AddCommMonoid M] (f : (Fin (n + 1) → Fin d) → 
   rw [Fin.snoc_init_self]
 
 /-- **`Δ(E) = E ⊗ κ + 1 ⊗ E` on vectors.** -/
-theorem raiseOp_mulVec_snoc (q qi : R) (i j : Fin d) (v : (Fin (n + 1) → Fin d) → R)
+theorem raiseEnd_snoc (q qi : R) (i j : Fin d) (v : (Fin (n + 1) → Fin d) → R)
     (a : Fin n → Fin d) (x : Fin d) :
-    (raiseOp q qi i j *ᵥ v) (Fin.snoc a x)
-      = kap q qi i j x * (raiseOp q qi i j *ᵥ slice v x) a
+    raiseEnd q qi (n + 1) i j v (Fin.snoc a x)
+      = kap q qi i j x * raiseEnd q qi n i j (slice v x) a
         + (if x = j then slice v i a else 0) := by
   classical
-  simp only [mulVec, dotProduct]
+  simp only [raiseEnd, endOf_apply]
   rw [sum_snoc]
   simp only [raiseOp, siteOp_succ_apply, Fin.init_snoc, Fin.snoc_last, add_mul,
     Finset.sum_add_distrib]
@@ -104,7 +104,7 @@ theorem kap_ne_zero {q : K} (hq : q ≠ 0) (i j x : Fin d) : kap q q⁻¹ i j x 
 /-- Highest-weight vectors whose slices below `x` vanish. -/
 def peelSpace (q : K) (m : ℕ) (μ : Fin d → ℕ) (x : ℕ) :
     Submodule K ((Fin (m + 2) → Fin d) → K) where
-  carrier := {v | v ∈ hwSpace q (m + 1) μ ∧ ∀ y : Fin d, (y : ℕ) < x → slice v y = 0}
+  carrier := {v | v ∈ hwSpaceOf q q⁻¹ (m + 1) μ ∧ ∀ y : Fin d, (y : ℕ) < x → slice v y = 0}
   add_mem' {v w} hv hw := ⟨add_mem hv.1 hw.1, fun y hy => by
     funext a
     have h1 := congrFun (hv.2 y hy) a
@@ -118,7 +118,7 @@ def peelSpace (q : K) (m : ℕ) (μ : Fin d → ℕ) (x : ℕ) :
     simp only [slice, Pi.zero_apply] at h1 ⊢
     simp [h1]⟩
 
-theorem peelSpace_zero (q : K) (m : ℕ) (μ : Fin d → ℕ) : peelSpace q m μ 0 = hwSpace q (m + 1) μ := by
+theorem peelSpace_zero (q : K) (m : ℕ) (μ : Fin d → ℕ) : peelSpace q m μ 0 = hwSpaceOf q q⁻¹ (m + 1) μ := by
   ext v; simp [peelSpace]
 
 theorem peelSpace_d (q : K) (m : ℕ) (μ : Fin d → ℕ) : peelSpace q m μ d = ⊥ := by
@@ -128,23 +128,19 @@ theorem peelSpace_d (q : K) (m : ℕ) (μ : Fin d → ℕ) : peelSpace q m μ d 
   rw [← Fin.snoc_init_self b]
   exact congrFun (hv (b (Fin.last _)) (b (Fin.last _)).isLt) (Fin.init b)
 
-theorem weightProj_mulVec_apply (μ : Fin d → ℕ) {n : ℕ} (v : (Fin n → Fin d) → K) (a : Fin n → Fin d) :
-    (weightProj μ *ᵥ v) a = if content a = μ then v a else 0 := by
-  rw [weightProj, mulVec_diagonal]; split_ifs <;> simp
-
 /-- **The first nonzero slice of a highest-weight vector is a highest-weight vector** of weight
 `λ − e_x`. -/
 theorem slice_mem_hwSpace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) {x : Fin d}
     {v : (Fin (m + 2) → Fin d) → K} (hv : v ∈ peelSpace q m μ x) :
-    slice v x ∈ hwSpace q m (μ - Pi.single x 1) := by
+    slice v x ∈ hwSpaceOf q q⁻¹ m (μ - Pi.single x 1) := by
   obtain ⟨⟨hw, hE⟩, hlow⟩ := hv
   refine ⟨?_, fun i j hij => ?_⟩
   · funext a
-    rw [weightProj_mulVec_apply]
+    rw [weightEnd_apply]
     split_ifs with h
     · rfl
     · have := congrFun hw (Fin.snoc a x)
-      rw [weightProj_mulVec_apply, if_neg] at this
+      rw [weightEnd_apply, if_neg] at this
       · exact this.symm.symm ▸ rfl
       · intro hc
         apply h
@@ -152,7 +148,7 @@ theorem slice_mem_hwSpace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) 
         funext y; simp
   · funext a
     have h := congrFun (hE i j hij) (Fin.snoc a x)
-    rw [raiseOp_mulVec_snoc] at h
+    rw [raiseEnd_snoc] at h
     have h2 : (if x = j then slice v i a else 0) = 0 := by
       split_ifs with hx
       · rw [hlow i (by rw [hx]; omega)]; rfl
@@ -163,8 +159,8 @@ theorem slice_mem_hwSpace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) 
 theorem finrank_peelSpace_le (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (x : Fin d) :
     Module.finrank K (peelSpace q m μ x)
       ≤ Module.finrank K (peelSpace q m μ (x + 1))
-        + Module.finrank K (hwSpace q m (μ - Pi.single x 1)) := by
-  set f : peelSpace q m μ x →ₗ[K] hwSpace q m (μ - Pi.single x 1) :=
+        + Module.finrank K (hwSpaceOf q q⁻¹ m (μ - Pi.single x 1)) := by
+  set f : peelSpace q m μ x →ₗ[K] hwSpaceOf q q⁻¹ m (μ - Pi.single x 1) :=
     { toFun := fun v => ⟨slice v.1 x, slice_mem_hwSpace q hq m μ v.2⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
@@ -190,11 +186,11 @@ theorem finrank_peelSpace_le (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → �
 
 /-- **Branching bound**: `dim HW_λ(n+1) ≤ Σ_x dim HW_{λ − e_x}(n)`. -/
 theorem finrank_hwSpace_succ_le (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
-    Module.finrank K (hwSpace q (m + 1) μ)
-      ≤ ∑ x : Fin d, Module.finrank K (hwSpace q m (μ - Pi.single x 1)) := by
+    Module.finrank K (hwSpaceOf q q⁻¹ (m + 1) μ)
+      ≤ ∑ x : Fin d, Module.finrank K (hwSpaceOf q q⁻¹ m (μ - Pi.single x 1)) := by
   have key : ∀ k, k ≤ d → Module.finrank K (peelSpace q m μ (d - k))
       ≤ ∑ x ∈ Finset.univ.filter (fun y : Fin d => d - k ≤ (y : ℕ)),
-          Module.finrank K (hwSpace q m (μ - Pi.single x 1)) := by
+          Module.finrank K (hwSpaceOf q q⁻¹ m (μ - Pi.single x 1)) := by
     intro k
     induction k with
     | zero =>

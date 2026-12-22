@@ -98,6 +98,26 @@
         "reviewed_sha": "2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5",
         "evidence": "The PR replaces 'to numerical precision' by 'exactly, for every element of H_n(q) and every generic q (q ≠ 0, not a root of unity, q²+1 ≠ 0)'. Lean q_hecke_seminormal_character_closure proves exactly that: for every n and every x, towerTr at z_D equals Σ_λ y_λ tr ρ_λ(x), under q ≠ 0, NotRootOfUnity q, q²+1 ≠ 0 and q² of infinite order (implied by not a root of unity). The q₀ table is now framed as a check, as in the Lean docstring.",
         "notes": "Re-review after the PR #13151 wording fix (2026-12-11)."
+      },
+      {
+        "field_hash": {
+          "md": "37eb4a2256ce",
+          "ts": "12a34d820e0d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:claude-opus-5-5:review at 2026-12-11T19:04:12.257Z (md hash 9d06a055a70a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:claude-opus-5-5:review",
+          "reviewed_at": "2026-12-11T19:04:12.257Z",
+          "md": "9d06a055a70a"
+        }
       }
     ],
     "proof-statement-integrity": [

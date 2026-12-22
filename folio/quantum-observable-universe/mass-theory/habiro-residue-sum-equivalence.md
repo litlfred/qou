@@ -35,7 +35,7 @@ cyclotomic-coefficient expansion on the Habiro side with the Mittag-Leffler pola
 decomposition into entire, origin-polar and cyclotomic parts on the residue-sum side.
 
 **Numerical cross-validation.** Under the level-$2$ Wenzl Markov parameter
-$z_D = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated
+$z_0 = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated
 :refterm[aether parameter]{#aether-parameter} $q_0$ ($u_0 = q_0^{1/2}$),
 three independent evaluations of $\mathrm{tr}_M(T_w, q_0)$ --- the Habiro
 cyclotomic series, the exact $\mathbb{Q}(u)$ Mittag-Leffler polar residue
