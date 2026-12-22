@@ -1,0 +1,26 @@
+---
+# qou-hc2l
+$schema: bean/1.0.0
+title: 'Point Hecke blocks whose cited input is now proved on main at the Lean (seminormal irreducibility, Wedderburn blocks, seminormal σ action)'
+status: in-progress
+type: task
+parent: qou-1oif
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+created_at: 2026-12-22T18:50:00Z
+updated_at: 2026-12-22T18:50:00Z
+related: [qou-ihy2]
+---
+
+Self-serve (round 5) from thread "Restate the three-strand port cap" (session_01Qmmkt85ToaaBtxQ34JPSN2). Corpus-derived fix: several Hecke blocks still say an input is "cited, not formalised" although main now proves it.
+
+Proved on main: BraidKnotOctonion/SeminormalIrreducibles.lean (Ram 1997 Thm 3.23: seminormalRepEndOf_surjective, seminormalRepEndOf_not_equiv_of_isUnit, heckeProductEndOf_bijective, seminormal_irreducibles); BraidKnotOctonion/HeckeWedderburnAnyChar.lean (heckeWedderburnF); HeckeTemperleyLieb/SeminormalRep.lean genMat_diag.
+
+Candidates:
+- mass-theory/knot-indexed-convolution-grid-hoefsmit (irreducibility of the shape-λ representation)
+- mass-theory/wedderburn-mass-formula (block-partition correspondence at generic q)
+- mass-theory/h3-character-sum-of-sigma-power (σ₁ acts by q, −q⁻¹ on the seminormal basis)
+- mass-endomorphism/markov-gram-star-positive (Hoefsmit model existence)
+Each: a Lean bridge lemma in the block's sibling if the statement needs it, then the note/proof text. Math PR: owner card first.
