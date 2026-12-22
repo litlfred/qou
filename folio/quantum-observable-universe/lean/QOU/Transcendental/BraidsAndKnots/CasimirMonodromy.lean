@@ -92,20 +92,31 @@ namespace BraidedResidues
 
 variable [CompleteSpace A] (D : BraidedResidues m A) (κ : ℂ)
 
-/-- Transport along the half-turn `γ_j`, as a function of time. -/
-noncomputable def halfTurn (j : Fin m) : ℝ → A :=
-  Classical.choose (exists_isFundSol (continuousOn_coeffOf κ D.fourT j))
+lemma isUnit_radial (σ : Equiv.Perm (Fin (m + 1))) :
+    IsUnit (radialTransport (kzFormOf D.Ω κ) (kzCenter (m + 1)) (basePt σ)) :=
+  isUnit_radialTransport (starConvex_kzRegion (m + 1)) (kzFormOf_isFlatOn_region κ D.fourT)
+    (basePt_mem σ)
 
-lemma halfTurn_spec (j : Fin m) :
-    IsTransport (kzFormOf D.Ω κ) (genPath j) (genPath' j) (D.halfTurn κ j) :=
-  Classical.choose_spec (exists_isFundSol (continuousOn_coeffOf κ D.fourT j))
+/-- The transport `T_j` along the half-turn `γ_j`: out from `p_1` to the centre of the star-shaped
+region, then to `p_{s_j}`. By flatness it is the transport along `γ_j` itself (`halfTurn_eq`). -/
+noncomputable def halfTurn (j : Fin m) : Aˣ :=
+  (D.isUnit_radial κ (adjSwap j)).unit * (D.isUnit_radial κ 1).unit⁻¹
+
+/-- `T_j` is the end value of the solution of the transport equation along `γ_j`. -/
+theorem halfTurn_eq (j : Fin m) {U : ℝ → A}
+    (hU : IsTransport (kzFormOf D.Ω κ) (genPath j) (genPath' j) U) : U 1 = D.halfTurn κ j := by
+  have key := flat_transport_eq (isOpen_kzRegion (m + 1)) (starConvex_kzRegion (m + 1))
+    (kzFormOf_isFlatOn_region κ D.fourT) (fun t ht => genPath_mem j ht)
+    (fun t _ => (hasDerivAt_genPath j t).hasDerivWithinAt)
+    (continuous_genPath' j).continuousOn hU
+  rw [genPath_zero, genPath_one] at key
+  rw [halfTurn, Units.val_mul, Units.eq_mul_inv_iff_mul_eq]
+  exact key
 
 /-- The image `S_j T_j` of the `j`-th Artin generator. -/
-noncomputable def gen (j : Fin m) : Aˣ :=
-  D.S j * (IsFundSol.isUnit (continuousOn_coeffOf κ D.fourT j) (D.halfTurn_spec κ j) 1
-    ⟨zero_le_one, le_rfl⟩).unit
+noncomputable def gen (j : Fin m) : Aˣ := D.S j * D.halfTurn κ j
 
-lemma gen_val (j : Fin m) : (D.gen κ j : A) = D.S j * D.halfTurn κ j 1 := rfl
+lemma gen_val (j : Fin m) : (D.gen κ j : A) = D.S j * D.halfTurn κ j := rfl
 
 /-- `Ψ(S, σ) = S Φ(p_σ)`, for `Φ` the transport from the centre of the star-shaped region. -/
 noncomputable def psi (S : A) (σ : Equiv.Perm (Fin (m + 1))) : A :=
@@ -116,19 +127,19 @@ noncomputable def psi (S : A) (σ : Equiv.Perm (Fin (m + 1))) : A :=
 theorem gen_mul_psi (j : Fin m) {S : Aˣ} {σ : Equiv.Perm (Fin (m + 1))}
     (hS : Carries D.Ω (S : A) σ) (hσ : σ⁻¹ j.castSucc < σ⁻¹ j.succ) :
     D.gen κ j * D.psi κ S σ = D.psi κ ↑(D.S j * S) (adjSwap j * σ) := by
-  have hV := (D.halfTurn_spec κ j).conj_of_carries κ hS
+  obtain ⟨U, hU⟩ := exists_isFundSol (continuousOn_coeffOf κ D.fourT j)
+  have hV := IsTransport.conj_of_carries κ hS hU
   have key := flat_transport_eq (isOpen_kzRegion (m + 1)) (starConvex_kzRegion (m + 1))
     (kzFormOf_isFlatOn_region κ D.fourT) (fun t ht => genPath_comp_mem j σ hσ ht)
     (fun t _ => (hasDerivAt_genPath_comp j σ t).hasDerivWithinAt)
     (continuous_genPath'_comp j σ).continuousOn hV
   simp only [genPath_zero, genPath_one, basePt_comp, one_mul] at key
-  rw [psi, psi, adjSwap, ← key, gen_val, Units.val_mul]
+  rw [psi, psi, adjSwap, ← key, gen_val, ← D.halfTurn_eq κ j hU, Units.val_mul]
   simp only [mul_assoc, Units.mul_inv_cancel_left]
 
 lemma isUnit_psi_one : IsUnit (D.psi κ 1 1) := by
   rw [psi, one_mul]
-  exact isUnit_radialTransport (starConvex_kzRegion (m + 1)) (kzFormOf_isFlatOn_region κ D.fourT)
-    (basePt_mem 1)
+  exact D.isUnit_radial κ 1
 
 lemma psi_cancel {x y : A} (h : x * D.psi κ 1 1 = y * D.psi κ 1 1) : x = y :=
   (D.isUnit_psi_one κ).mul_right_cancel h
@@ -203,35 +214,32 @@ noncomputable def monodromyRep : BraidGroup m →* Aˣ :=
   PresentedGroup.toGroup (D.lift_gen_relators κ)
 
 @[simp] theorem monodromyRep_σ (j : Fin m) :
-    (D.monodromyRep κ (σ j) : A) = D.S j * D.halfTurn κ j 1 :=
+    (D.monodromyRep κ (σ j) : A) = D.S j * D.halfTurn κ j :=
   congrArg Units.val (PresentedGroup.toGroup.of (D.lift_gen_relators κ) (x := j))
 
 /-- At `κ = 0` the monodromy is the braided lift `σ_j ↦ S_j`. -/
 theorem monodromyRep_zero_σ (j : Fin m) : D.monodromyRep 0 (σ j) = D.S j := by
   ext
-  rw [monodromyRep_σ]
-  have h1 := linear_eqOn_of_hasDerivWithinAt (continuousOn_coeffOf 0 D.fourT j)
-    (D.halfTurn_spec 0 j).2 (W' := fun _ => (1 : A)) (fun t _ => by
-      simpa [kzFormOf_apply] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
-    (D.halfTurn_spec 0 j).1 ⟨zero_le_one, le_rfl⟩
-  rw [h1, mul_one]
+  rw [monodromyRep_σ, ← D.halfTurn_eq 0 j (U := fun _ => 1) ⟨rfl, fun t _ => by
+    simpa [kzFormOf_apply] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A))⟩, mul_one]
 
 /-- What commutes with the residues commutes with the transport. -/
 lemma commute_halfTurn {c : A} (hc : ∀ a b, Commute c (D.Ω a b)) (j : Fin m) :
-    Commute c (D.halfTurn κ j 1) := by
+    Commute c (D.halfTurn κ j : A) := by
   have hform : ∀ z u, Commute c (kzFormOf D.Ω κ z u) := fun z u => by
     rw [kzFormOf_apply]
     exact (Commute.sum_right _ _ _ fun a _ => Commute.sum_right _ _ _ fun b _ =>
       (hc a b).smul_right _).smul_right _
-  have hU := D.halfTurn_spec κ j
+  obtain ⟨U, hU⟩ := exists_isFundSol (continuousOn_coeffOf κ D.fourT j)
   have hX := continuousOn_coeffOf κ D.fourT j
   -- `c U` and `U c` solve the same linear equation with the same initial value
   have h := linear_eqOn_of_hasDerivWithinAt hX
-    (W := fun t => c * D.halfTurn κ j t) (W' := fun t => D.halfTurn κ j t * c)
+    (W := fun t => c * U t) (W' := fun t => U t * c)
     (fun t ht => ((hU.2 t ht).const_mul c).congr_deriv (by
       rw [← mul_assoc, (hform _ _).eq, mul_assoc]))
     (fun t ht => ((hU.2 t ht).mul_const c).congr_deriv (mul_assoc _ _ _))
     (by simp [hU.1])
+  rw [← D.halfTurn_eq κ j hU]
   exact h ⟨zero_le_one, le_rfl⟩
 
 /-- What commutes with the residues and the lifts `S_j` commutes with the monodromy. -/

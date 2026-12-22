@@ -6,7 +6,6 @@ import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Tits lifts of the adjacent transpositions in an integrable `𝔤𝔩_n`-module
@@ -47,11 +46,11 @@ def dpow (y : A) (k : ℕ) : A := (k.factorial : ℚ)⁻¹ • y ^ k
 noncomputable def nexp (y : A) : A := ∑ k ∈ range (nilpotencyClass y), dpow y k
 
 lemma succ_smul_dpow (y : A) (k : ℕ) : ((k : ℚ) + 1) • dpow y (k + 1) = y * dpow y k := by
-  have hk : (k.factorial : ℚ) ≠ 0 := by exact_mod_cast k.factorial_ne_zero
   have hk' : (k : ℚ) + 1 ≠ 0 := by positivity
   rw [dpow, dpow, mul_smul_comm, ← pow_succ', smul_smul]
   congr 1
-  rw [Nat.factorial_succ]; push_cast; field_simp
+  rw [Nat.factorial_succ]; push_cast
+  rw [mul_inv, mul_inv_cancel_left₀ hk']
 
 lemma nexp_eq_sum {y : A} {N : ℕ} (h : y ^ N = 0) : nexp y = ∑ k ∈ range N, dpow y k := by
   refine sum_subset (range_subset_range.2 (Nat.sInf_le h)) fun k _ hk => ?_

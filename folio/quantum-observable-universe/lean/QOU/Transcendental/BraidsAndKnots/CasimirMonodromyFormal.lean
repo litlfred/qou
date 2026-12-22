@@ -154,13 +154,9 @@ theorem gen_trunc (j : Fin m) :
     ((D.trunc N).gen 1 j : Matrix (Fin N) (Fin N) A) = toeplitz N (PowerSeries.C (D.S j : A) *
       dysonSeries (fun t => kzFormOf D.Ω 1 (genPath j t) (genPath' j t)) 1) := by
   have h := isFundSol_toeplitz N (continuousOn_coeffOf 1 D.fourT j)
-  have hU := (D.trunc N).halfTurn_spec 1 j
-  have e := linear_eqOn_of_hasDerivWithinAt (continuousOn_coeffOf 1 (D.trunc N).fourT j) hU.2
-    (W' := fun t => toeplitz N
-      (dysonSeries (fun t => kzFormOf D.Ω 1 (genPath j t) (genPath' j t)) t))
-    (fun t ht => by rw [kzFormOf_trunc]; exact h.2 t ht) (hU.1.trans h.1.symm)
-    ⟨zero_le_one, le_rfl⟩
-  rw [BraidedResidues.gen_val, e, map_mul]
+  simp only [← kzFormOf_trunc] at h
+  have e := (D.trunc N).halfTurn_eq 1 j h
+  rw [BraidedResidues.gen_val, ← e, map_mul]
   rfl
 
 end Truncated
