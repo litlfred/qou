@@ -165,8 +165,6 @@ from pyhecke.wedderburn import (  # noqa: E402
 )
 from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 50
-
 Q = sp.symbols("q", positive=True)
 H = Q - 1 / Q
 
@@ -180,7 +178,8 @@ CHI_ALT = [sp.Integer(1), -1 / Q, -1 / Q, Q ** -2, Q ** -2, -Q ** -3]
 
 # Illustration's hard-coded q_0 (PR #1999 era).
 Q0_STALE_STR = "1.1099785955541805"
-Q0_STALE = mp.mpf(Q0_STALE_STR)
+with mp.workdps(max(50, mp.mp.dps)):
+    Q0_STALE = mp.mpf(Q0_STALE_STR)
 
 
 def delta_n(n: int):
@@ -204,6 +203,11 @@ def plancherel_weights(n: int):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     assertions = []
     print("t7qv — the silver coincidence: which weighting carries it")
 

@@ -37,28 +37,28 @@ arms = {
   "K_quantum": (blk(K3*LN, Wp).trace()/two**3, blk(K3*LN, Wn).trace()/two**3, (K3*Le).trace()/two**3,
                 (blk(K3*QPair*hol_N, Wn).trace() - blk(K3*QPair*hol_N, Wp).trace())/two**3),
 }
-mp.mp.dps = 60
-q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(C.M_E_MEV_STR)
-h = q - 1/q
-res = {"preregistration": "ea8659cff5a", "q0_proton_pin": mp.nstr(q0, 20), "m_e_MeV": mp.nstr(me, 15),
-       "checks": {
-         "QPair on W_p is 0": blk(QPair, Wp) == sp.zeros(3),
-         "QPair on W_n is -1/3": blk(QPair, Wn) == -sp.Rational(1,3)*sp.eye(3),
-         "plain Delta_S = -1 + h^4[3]/3 (Lean delta_static)": sp.simplify(arms["P_plain"][3]
-              - (-1 + h**4*(q**2+1+q**-2)/3)) == 0,
-       }, "arms": {}}
-for name, (Tp, Tn, Te, DS) in arms.items():
-    ratio = sp.simplify((Tn - Tp)/Te)
-    f = sp.lambdify(q, ratio, "mpmath")
-    r0 = f(q0)
-    res["arms"][name] = {
-        "Delta_S": str(sp.factor(sp.simplify(DS))),
-        "T_e_at_q0": mp.nstr(sp.lambdify(q, Te, "mpmath")(q0), 15),
-        "E_n_minus_E_p_over_m_e": str(sp.factor(ratio)),
-        "E_n_minus_E_p_over_m_e_at_q0": mp.nstr(r0, 15),
-        "E_n_minus_E_p_keV_at_q0": mp.nstr(1000*r0*me, 12),
-        "limit_q_to_1": str(sp.limit(ratio, q, 1)),
-    }
-res["comparison_printed_after"] = "CODATA m_n - m_p = 1293.33 keV (context only; nothing selected)"
-s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
-open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(C.M_E_MEV_STR)
+    h = q - 1/q
+    res = {"preregistration": "ea8659cff5a", "q0_proton_pin": mp.nstr(q0, 20), "m_e_MeV": mp.nstr(me, 15),
+           "checks": {
+             "QPair on W_p is 0": blk(QPair, Wp) == sp.zeros(3),
+             "QPair on W_n is -1/3": blk(QPair, Wn) == -sp.Rational(1,3)*sp.eye(3),
+             "plain Delta_S = -1 + h^4[3]/3 (Lean delta_static)": sp.simplify(arms["P_plain"][3]
+                  - (-1 + h**4*(q**2+1+q**-2)/3)) == 0,
+           }, "arms": {}}
+    for name, (Tp, Tn, Te, DS) in arms.items():
+        ratio = sp.simplify((Tn - Tp)/Te)
+        f = sp.lambdify(q, ratio, "mpmath")
+        r0 = f(q0)
+        res["arms"][name] = {
+            "Delta_S": str(sp.factor(sp.simplify(DS))),
+            "T_e_at_q0": mp.nstr(sp.lambdify(q, Te, "mpmath")(q0), 15),
+            "E_n_minus_E_p_over_m_e": str(sp.factor(ratio)),
+            "E_n_minus_E_p_over_m_e_at_q0": mp.nstr(r0, 15),
+            "E_n_minus_E_p_keV_at_q0": mp.nstr(1000*r0*me, 12),
+            "limit_q_to_1": str(sp.limit(ratio, q, 1)),
+        }
+    res["comparison_printed_after"] = "CODATA m_n - m_p = 1293.33 keV (context only; nothing selected)"
+    s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
+    open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")

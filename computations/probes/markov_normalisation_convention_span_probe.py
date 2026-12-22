@@ -114,16 +114,20 @@ if str(HERE) not in sys.path:
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
-
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E_MEV = +_CODATA_M_E   # CODATA
-STRANDS_PER_NUCLEON = 3             # corpus: n_strands = 12 at ⁴He
-B_OVER_A_PLATEAU = mp.mpf("8.5")    # MeV/nucleon, empirical
-SEMF_A_V = mp.mpf("15.8")           # MeV, semi-empirical mass formula
+with mp.workdps(max(40, mp.dps)):
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E_MEV = +_CODATA_M_E   # CODATA
+    STRANDS_PER_NUCLEON = 3             # corpus: n_strands = 12 at ⁴He
+    B_OVER_A_PLATEAU = mp.mpf("8.5")    # MeV/nucleon, empirical
+    SEMF_A_V = mp.mpf("15.8")           # MeV, semi-empirical mass formula
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = mp.mpf(Q_50_DIGIT_STR)
     Q_NUM = q  # local alias used in the scale-qualified assertion source below
     w = WitnessBuilder("markov-normalisation-convention-span-probe")

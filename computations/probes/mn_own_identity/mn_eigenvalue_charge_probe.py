@@ -36,37 +36,37 @@ def tau_np(X):  # tau_n - tau_p : convention-D sector shares (q^{+-1} tr / [2]^3
     return sp.simplify((blk(K3*X, Wn).trace() - blk(K3*X, Wp).trace())/two**3)
 F_norm = two*three/q**3                    # [3]_q!/q^3
 hbar = 1 - 1/q
-mp.mp.dps = 60
-q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(C.M_E_MEV_STR)
-vol = 2*mp.clsin(2, mp.pi/3)
-mmu0 = me*vol/(1 - 1/q0)**2
-ev = lambda e: sp.lambdify(q, e, "mpmath")(q0)
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(C.M_E_MEV_STR)
+    vol = 2*mp.clsin(2, mp.pi/3)
+    mmu0 = me*vol/(1 - 1/q0)**2
+    ev = lambda e: sp.lambdify(q, e, "mpmath")(q0)
 
-tq = lambda qq: mp.acos(-(qq**4 - qq**2 + 1)/(2*qq**2))/(2*mp.pi)
-t0 = tq(q0)
-tsym = sp.acos(-(q**4 - q**2 + 1)/(2*q**2))/(2*sp.pi)
-READ = {"R1_mirror": (tsym, -tsym), "R2_gap1": (1 - tsym, -tsym)}
-res = {"preregistration": "3522c467284", "t_q0": mp.nstr(t0, 20), "readings": {}}
-for rn, (u, d) in READ.items():
-    sub = {cu: u, cd: d}; R = {}
-    X = DD - S
-    dM2 = tau_np(X).subs(sub)
-    f = sp.lambdify(q, F_norm*dM2, "mpmath")
-    R["M2_E_n_minus_E_p_MeV_at_q0"] = mp.nstr(2*mmu0*f(q0), 12)
-    for arm, (Tn, Tp, Te) in {
-        "Epot_P_plain": (blk(X, Wn).trace(), blk(X, Wp).trace(), (D_e*D_e).trace()),
-        "Epot_K_quantum": (blk(K3*X, Wn).trace()/two**3, blk(K3*X, Wp).trace()/two**3,
-                           (K3*D_e*D_e).trace()/two**3)}.items():
-        r = ((Tn - Tp)/Te).subs(sub)
-        g = sp.lambdify(q, r, "mpmath")
-        lim1 = g(1 + mp.mpf('1e-30'))
-        R[arm] = {"E_over_m_e_at_q0": mp.nstr(g(q0), 15),
-                  "E_n_minus_E_p_keV_at_q0": mp.nstr(1000*me*g(q0), 12),
-                  "value_at_q=1+1e-30": mp.nstr(lim1, 12)}
-    uq, dq = (sp.lambdify(q, u, "mpmath")(q0), sp.lambdify(q, d, "mpmath")(q0))
-    R["charges_q0"] = {"u": mp.nstr(uq, 15), "d": mp.nstr(dq, 15),
-                       "proton": mp.nstr(2*uq + dq, 15), "neutron": mp.nstr(uq + 2*dq, 15)}
-    res["readings"][rn] = R
-res["comparison_printed_after"] = "CODATA m_n - m_p = 1.29333 MeV (context only; nothing selected)"
-s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
-open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")
+    tq = lambda qq: mp.acos(-(qq**4 - qq**2 + 1)/(2*qq**2))/(2*mp.pi)
+    t0 = tq(q0)
+    tsym = sp.acos(-(q**4 - q**2 + 1)/(2*q**2))/(2*sp.pi)
+    READ = {"R1_mirror": (tsym, -tsym), "R2_gap1": (1 - tsym, -tsym)}
+    res = {"preregistration": "3522c467284", "t_q0": mp.nstr(t0, 20), "readings": {}}
+    for rn, (u, d) in READ.items():
+        sub = {cu: u, cd: d}; R = {}
+        X = DD - S
+        dM2 = tau_np(X).subs(sub)
+        f = sp.lambdify(q, F_norm*dM2, "mpmath")
+        R["M2_E_n_minus_E_p_MeV_at_q0"] = mp.nstr(2*mmu0*f(q0), 12)
+        for arm, (Tn, Tp, Te) in {
+            "Epot_P_plain": (blk(X, Wn).trace(), blk(X, Wp).trace(), (D_e*D_e).trace()),
+            "Epot_K_quantum": (blk(K3*X, Wn).trace()/two**3, blk(K3*X, Wp).trace()/two**3,
+                               (K3*D_e*D_e).trace()/two**3)}.items():
+            r = ((Tn - Tp)/Te).subs(sub)
+            g = sp.lambdify(q, r, "mpmath")
+            lim1 = g(1 + mp.mpf('1e-30'))
+            R[arm] = {"E_over_m_e_at_q0": mp.nstr(g(q0), 15),
+                      "E_n_minus_E_p_keV_at_q0": mp.nstr(1000*me*g(q0), 12),
+                      "value_at_q=1+1e-30": mp.nstr(lim1, 12)}
+        uq, dq = (sp.lambdify(q, u, "mpmath")(q0), sp.lambdify(q, d, "mpmath")(q0))
+        R["charges_q0"] = {"u": mp.nstr(uq, 15), "d": mp.nstr(dq, 15),
+                           "proton": mp.nstr(2*uq + dq, 15), "neutron": mp.nstr(uq + 2*dq, 15)}
+        res["readings"][rn] = R
+    res["comparison_printed_after"] = "CODATA m_n - m_p = 1.29333 MeV (context only; nothing selected)"
+    s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
+    open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")
