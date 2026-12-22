@@ -309,6 +309,74 @@ theorem isQHolonomic_add {q : K} (hq : q ≠ 0) {J₁ J₂ : ℕ → K}
         exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun k _ => by ring
     _ = 0 := by simp [hx]
 
+/-- **Closure under products.** Over an integral domain with `q ≠ 0`, the termwise product of two
+`q`-holonomic sequences is `q`-holonomic. The shifts of the product are, after a common nonzero
+polynomial factor, `K[Q]`-combinations of the `t₁ t₂` products `J₁(n+i) J₂(n+i')`; so
+`t₁ t₂ + 1` of them are dependent, and the dependence is the operator. -/
+theorem isQHolonomic_mul {q : K} (hq : q ≠ 0) {J₁ J₂ : ℕ → K}
+    (h₁ : IsQHolonomic K q J₁) (h₂ : IsQHolonomic K q J₂) :
+    IsQHolonomic K q (fun n => J₁ n * J₂ n) := by
+  obtain ⟨P₁, hP₁⟩ := h₁
+  obtain ⟨P₂, hP₂⟩ := h₂
+  obtain ⟨t₁, a₁, ha₁, hrec₁⟩ := exists_top_recurrence P₁ hP₁
+  obtain ⟨t₂, a₂, ha₂, hrec₂⟩ := exists_top_recurrence P₂ hP₂
+  have rep₁ := shift_rep hq t₁ a₁ ha₁ hrec₁
+  have rep₂ := shift_rep hq t₂ a₂ ha₂ hrec₂
+  choose E₁ hE₁ r₁ hr₁ using fun k : Fin (t₁ * t₂ + 1 + 1) => rep₁ k
+  choose E₂ hE₂ r₂ hr₂ using fun k : Fin (t₁ * t₂ + 1 + 1) => rep₂ k
+  let F : Fin (t₁ * t₂ + 1 + 1) → K[X] := fun k => E₁ k * E₂ k
+  have hF : ∀ k, F k ≠ 0 := fun k => mul_ne_zero (hE₁ k) (hE₂ k)
+  let G : K[X] := ∏ k, F k
+  let c : Fin (t₁ * t₂ + 1 + 1) → (Fin t₁ × Fin t₂ → K[X]) := fun k x =>
+    r₁ k x.1 * r₂ k x.2 * ∏ k' ∈ Finset.univ.erase k, F k'
+  let v : ℕ → (Fin t₁ × Fin t₂ → K) := fun n x => J₁ (n + x.1) * J₂ (n + x.2)
+  have hrep : ∀ (k : Fin (t₁ * t₂ + 1 + 1)) (n : ℕ), G.eval (q ^ n) * (J₁ (n + k) * J₂ (n + k))
+      = ∑ x, (c k x).eval (q ^ n) * v n x := by
+    intro k n
+    have hG : G = F k * ∏ k' ∈ Finset.univ.erase k, F k' :=
+      (Finset.mul_prod_erase Finset.univ F (Finset.mem_univ k)).symm
+    rw [hG, eval_mul]
+    simp only [F, c, v, eval_mul]
+    calc (E₁ k).eval (q ^ n) * (E₂ k).eval (q ^ n) * (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+          * (J₁ (n + k) * J₂ (n + k))
+        = (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+            * (((E₁ k).eval (q ^ n) * J₁ (n + k)) * ((E₂ k).eval (q ^ n) * J₂ (n + k))) := by ring
+      _ = (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+            * ((∑ i : Fin t₁, (r₁ k i).eval (q ^ n) * J₁ (n + i))
+              * (∑ i' : Fin t₂, (r₂ k i').eval (q ^ n) * J₂ (n + i'))) := by
+          rw [hr₁ k n, hr₂ k n]
+      _ = _ := by
+          rw [Finset.sum_mul_sum, ← Finset.univ_product_univ, Finset.sum_product, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i' _ => ?_
+          simp only [F]
+          ring
+  have hdep : ¬ LinearIndependent K[X] c := by
+    intro hli
+    have hle := LinearIndependent.fintype_card_le_finrank hli
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_prod, Fintype.card_fin,
+      Fintype.card_fin, Fintype.card_fin] at hle
+    omega
+  rw [Fintype.not_linearIndependent_iff] at hdep
+  obtain ⟨g, hg, k₀, hk₀⟩ := hdep
+  have hG0 : G ≠ 0 := Finset.prod_ne_zero_iff.mpr fun k _ => hF k
+  refine ⟨⟨t₁ * t₂ + 1, by omega, fun k => g k * G, ⟨k₀, mul_ne_zero hk₀ hG0⟩⟩, fun n => ?_⟩
+  simp only [QDiffOp.act]
+  have hx : ∀ x, ∑ k, g k * c k x = 0 := by
+    intro x
+    have := congrFun hg x
+    simpa [Finset.sum_apply] using this
+  calc ∑ k : Fin (t₁ * t₂ + 1 + 1), (g k * G).eval (q ^ n) * (J₁ (n + k) * J₂ (n + k))
+      = ∑ k : Fin (t₁ * t₂ + 1 + 1), (g k).eval (q ^ n) * ∑ x, (c k x).eval (q ^ n) * v n x := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [eval_mul, mul_assoc, hrep k n]
+    _ = ∑ x, (∑ k, g k * c k x).eval (q ^ n) * v n x := by
+        simp only [Finset.mul_sum, eval_finset_sum, eval_mul, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun k _ => by ring
+    _ = 0 := by simp [hx]
+
 end SumClosure
 
 end QOU.MassTheory.ColouredJonesQHolonomic
