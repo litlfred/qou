@@ -87,3 +87,6 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py`: rootfind 1
 
 ## 2026-12-22 claimed by the Bohr thread (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), branch claude/sdx8-k455-probes-subfolders. Slice 3 (19tn) was already held by Antigravity.
+
+## 2026-12-22 batch 1 (PR #17470, issue #17469, head c2cf40f2ff9)
+Drained 40 (file, cluster) counts across 22 files with no value moves. The 4 measured-target root finds (light_hadron_error_budget, electron_mass_chart_weight) now carry measured-inverse labels. 18 files are excluded with reasons: 11 diagnostic AME regressions, 3 trivial selections, 4 numerical-identification searches. Left for batch 2, 31 files: polynomial and transcendental root finds (gap2_mtau, gap3_ngen3, gg_four_strand, light_hadron line 183 and polyroots, mn_*, mtower/*, colour_weights_np, oscillator_ladder, photon_jet_spectral, photon_weights_forced/*, proton_*_normaliser, proton_q3_photon_factorisation/*, q_tetra_fcc_deficit, qbeta_lepton_strand, six_strand_pair, sm8w_bring, w10_continuum, weaving_kashaev, energy_scale_bridge/orientation), plus the float LP/MILP probes (light_nuclei_saturation_budget x4, port_cap_channel_weighted x2, sprt_exact_optimal_partition), which need exact certificates or reasoned exclusions.
