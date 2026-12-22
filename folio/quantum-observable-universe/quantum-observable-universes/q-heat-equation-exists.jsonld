@@ -24,7 +24,7 @@
     "q-heat-equation",
     "well-posedness"
   ],
-  "leanRef": "qou:QOU.QHeatEquation.exists_solution",
+  "leanRef": "qou:QOU.QHeatEquation.exists_solution_both",
   "text": "q-heat-equation-exists.md",
   "leanSource": "q-heat-equation-exists.lean",
   "provenance": "authored"

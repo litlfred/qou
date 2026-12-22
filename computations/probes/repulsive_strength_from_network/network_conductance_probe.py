@@ -44,7 +44,11 @@ for lab, v in (("pleat 4/3", mp.mpf(4) / 3), ("pleat 3/4", mp.mpf(3) / 4), ("ple
 for N in range(2, 14):
     cands[f"FCC A={N}"] = cond_pair(N)
 cands["FCC infinite z/2"] = mp.mpf(6)
-targets = {"k'=3,d=3/2": mp.mpf("2.987793"), "k'=3,d*": mp.mpf("2.912916"), "k'=4,d=3/2": mp.mpf("10.04277"), "k'=4,d*": mp.mpf("9.545716")}
+# The needed strengths c, read from their producer instead of pasted to 7 digits
+# (bean qou-q5pf). Keys keep this probe's spelling "d*" for the witness's "d=d*".
+_NEEDED = json.loads((Path(__file__).resolve().parent.parent / "repulsive_partner_bond"
+                      / "repulsive-partner.witness.json").read_text())["needed_c"]
+targets = {k.replace("d=d*", "d*"): mp.mpf(v) for k, v in _NEEDED.items()}
 allc = {}
 for lab, v in cands.items():
     allc[lab] = v
@@ -61,6 +65,6 @@ nh = sum(len(v) for v in hits.values())
 chk = {"N1_hits_within_3x_of_chance": bool(nh <= 3 * chance),
        "N2_no_candidate_hits_both_d_for_one_kp": all(not (set(hits[f"k'={k},d=3/2"]) & set(hits[f"k'={k},d*"])) for k in (3, 4)),
        "N3_pleating_ratios_no_hit": all(not any(l.startswith(("pleat", "1/pleat")) for l in v) for v in hits.values()),
-       "N4_fcc_max_below_10": bool(max(v for l, v in cands.items() if l.startswith("FCC A=")) < mp.mpf("10.04277"))}
+       "N4_fcc_max_below_10": bool(max(v for l, v in cands.items() if l.startswith("FCC A=")) < targets["k'=4,d=3/2"])}
 print(json.dumps(chk, indent=1, default=_mpf_strict_json_default))
 Path(__file__).resolve().parent.joinpath("network-conductance.witness.json").write_text(json.dumps(q0_stamped({"cands": {k: n(v, 10) for k, v in cands.items()}, "hits": hits, "trials": n_trials, "chance": n(chance, 4), "checks": chk}, 'independent', 'pure graph-conductance combinatorics; never reads q0'), indent=1, default=_mpf_strict_json_default) + "\n")

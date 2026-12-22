@@ -190,8 +190,8 @@ def main() -> int:
         "Q_BETA_MEV_codata2022_direct": fmt(q_beta_codata_direct),
         "Q_BETA_MEV_codata2022_err": fmt(q_beta_codata_err),
         "ame_vs_codata_qbeta_z_score": fmt(z_score_ame_vs_codata),
-        "retained_deliberate_determinations": {
-            "ALPHA_EM_INV_cs_recoil_2018": fmt(_ec.ALPHA_EM_INV),
+        "alpha_em_inv": {  # ALPHA_EM_INV moved to CODATA 2022 (owner card 2026-12-22)
+            "ALPHA_EM_INV": fmt(_ec.ALPHA_EM_INV),
             "ALPHA_EM_INV_codata2022_table": table["inverse-fine-structure-constant"]["value"],
         },
     })
