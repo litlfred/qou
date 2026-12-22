@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1641",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "decides": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "statement": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut and to \"no coupling of negative mass dimension\"); N43 clause (c) is stated as \"the Reeb lift is a polynomial in the central well\", whose l·s source is p'(W)[D, W]Γ. Both stay counted.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR plus reword both rows",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1518",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1518",
+      "quote": "PR plus reword both rows"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2AL2ioDL6eJfDUMZAK7zgh"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-n43-n63-ring-pullback.md`; thread \"Pull back N43 and N63's cut\""
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1518"
+    }
+  ],
+  "summary": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1518",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
+import MathlibExt.SymplecticLefschetz
 
 
 /-!
@@ -201,5 +202,26 @@ theorem dq_squared_operator_converse [IsDomain R] {M : Type*} [AddCommGroup M] [
     have : ((q⁻¹ : Rˣ) : R) = 1 := (sub_eq_zero.mp h0).symm
     exact inv_eq_one.mp (Units.val_eq_one.mp this)
   exact (smul_eq_zero.mp h).resolve_left hab
+
+open MathlibExt.SymplecticLefschetz in
+/-- **Converse in low degree.** Suppose the horizontal covectors `V` have a Darboux
+frame `B` of rank `2n` for `dΘ`, the horizontal forms embed in `Ω` by `φ`, and
+wedging with `dΘ` restricts to them as `ω ∧ (−)`. Over a domain containing `ℚ`, if
+`q ≠ 1` and `𝓛_ξ α` is horizontal of degree `k < n`, then `d_q² α = 0` forces
+`𝓛_ξ α = 0`. The injectivity that `dq_squared_operator_converse` assumes is
+supplied by `Darboux.omega_mul_injective_of_rat`. -/
+theorem dq_squared_operator_converse_of_degree [IsDomain R] [Algebra ℚ R]
+    {V ι M : Type*} [AddCommGroup V] [Module R V] [Fintype ι] [DecidableEq ι]
+    [AddCommGroup M] [Module E M] [Module R M] [IsScalarTower R E M] [NoZeroSMulDivisors R M]
+    (B : Darboux R V ι) (c : ContactOperators E) (q : Rˣ) (hq : q ≠ 1)
+    (φ : ExteriorAlgebra R V →ₗ[R] M) (hφ : Function.Injective φ)
+    (hw : ∀ x, c.w • φ x = φ (B.omega * x))
+    (α : M) {k : ℕ} (hk : k < Fintype.card ι) {x : ExteriorAlgebra R V} (hx : x ∈ deg R V k)
+    (hL : c.L • α = φ x)
+    (h : (c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)) • α = 0) :
+    c.L • α = 0 := by
+  refine dq_squared_operator_converse c q hq α (fun h0 => ?_) h
+  rw [hL, hw] at h0
+  rw [hL, B.omega_mul_injective_of_rat hk hx (hφ (h0.trans (map_zero φ).symm)), map_zero]
 
 end QOU

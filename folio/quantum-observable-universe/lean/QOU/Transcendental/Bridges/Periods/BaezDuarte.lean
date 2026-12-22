@@ -26,6 +26,9 @@ natural to the problem", "in growth of coefficients". Family `Bridges/Periods/`.
 Archimedean step: T2 baezDuarteC_eq
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `inv_riemannZeta_two_mul`. The remaining 2 statement(s) of this file are one per module in the `BaezDuarte/` chain; import `QOU.Transcendental.Bridges.Periods.BaezDuarte.RhIffBdTowerDecay` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Periods.BaezDuarte
@@ -58,33 +61,5 @@ theorem inv_riemannZeta_two_mul {m : ℕ} (hm : m ≠ 0) :
 noncomputable def baezDuarteC (k : ℕ) : ℂ :=
   ∑ j ∈ Finset.range (k + 1), (-1) ^ j * (k.choose j : ℂ) / riemannZeta (2 * j + 2)
 
-/-- **The archimedean step.** `c_k = bdPoly k (1/π²)`. -/
-theorem baezDuarteC_eq (k : ℕ) :
-    baezDuarteC k = ((aeval ((π ^ 2)⁻¹ : ℝ) (bdPoly k) : ℝ) : ℂ) := by
-  have h := bdTower_eq_sum ((π ^ 2)⁻¹ : ℝ) k
-  simp only [bdTower] at h
-  rw [h, baezDuarteC]
-  push_cast
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have e : (2 * (j : ℂ) + 2) = 2 * ((j + 1 : ℕ) : ℂ) := by push_cast; ring
-  rw [e, div_eq_mul_one_div, inv_riemannZeta_two_mul (m := j + 1) (Nat.add_one_ne_zero j)]
-  simp only [eq_ratCast]
-  push_cast
-  ring
-
-/-- **Báez-Duarte (2005)**, cited, a named hypothesis: RH iff
-`c_k = O(k^{−3/4+ε})` for every `ε > 0`. -/
-def BaezDuarteCriterion : Prop :=
-  RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ k : ℕ, 1 ≤ k →
-    ‖baezDuarteC k‖ ≤ C * (k : ℝ) ^ (-(3 / 4 : ℝ) + ε)
-
-/-- **RH as decay of a rational polynomial tower at `1/π²`** (given the cited
-criterion). -/
-theorem rh_iff_bdTower_decay (h : BaezDuarteCriterion) :
-    RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ k : ℕ, 1 ≤ k →
-      |aeval ((π ^ 2)⁻¹ : ℝ) (bdPoly k)| ≤ C * (k : ℝ) ^ (-(3 / 4 : ℝ) + ε) := by
-  unfold BaezDuarteCriterion at h
-  rw [h]
-  simp only [baezDuarteC_eq, Complex.norm_real, Real.norm_eq_abs]
 
 end QOU.Transcendental.Bridges.Periods.BaezDuarte

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L567",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L567",
+      "ref": "docs/coordination/owner-rulings.md#L760",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L760",
       "quote": "Park it"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 567"
+      "note": "from owner-rulings.md line 760"
     }
   ],
   "summary": "ν_q B* (iv), KMO route: park it",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L567",
+  "targetLabel": "docs/coordination/owner-rulings.md#L760",
   "tags": {
     "roles": [
       "adjudicator",

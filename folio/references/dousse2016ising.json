@@ -7,8 +7,11 @@
     "pdf": "library/arxiv-1610.05082v3/1610.05082v3.pdf",
     "stage": "candidates",
     "pages": 24,
-    "sections": 15,
-    "arxiv": "1610.05082v3"
+    "sections": 20,
+    "arxiv": "1610.05082v3",
+    "alternates": [
+      "ising"
+    ]
   },
   "type": "article",
   "title": "Weighted dependency graphs and the Ising model",

@@ -22,5 +22,5 @@ export default definition({
   lean: { ref: "qou:QOU.MassTheory.TransferMatrixOperator",
     validation: "leanok",
   },
-  uses: [],
+  uses: ["rem:building-block-knots"],
 });
