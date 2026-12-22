@@ -27,8 +27,11 @@ for _p_qp in (_Path_qp(__file__).resolve().parent.parent,
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 Q0 = Q_MP
-USTAR=mp.findroot(lambda u:-u**6-u**4+u**3+u**2+1, mp.mpf('1.13')); QSTAR=USTAR**2
+# Unique real root of u^6 + u^4 - u^3 - u^2 - 1 = 0 in [1, 2], isolated over Q (exact_algebraic, sdx8).
+USTAR = real_root_in([1, 0, 1, -1, -1, 0, -1], 1, 2).approx()
+QSTAR = USTAR ** 2
 def delta(l):
     c=tuple(sum(1 for p in l if p>i) for i in range(l[0]))
     return math.prod((-1)**(p*(p-1)//2) for p in c)*_f_lambda(tuple(l))

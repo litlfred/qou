@@ -72,7 +72,8 @@ def log_kashaev_4_1(N):
 
 
 def pade_denominator_roots(c, M):
-    """Poles of the [M/M] Padé approximant of Σ c_k ζ^k (needs c_0..c_{2M})."""
+    """Poles of the [M/M] Padé approximant of Σ c_k ζ^k (needs c_0..c_{2M}),
+    computed as eigenvalues of the M×M Frobenius companion matrix at working dps (sdx8)."""
     A = mp.matrix(M, M)
     rhs = mp.matrix(M, 1)
     for i in range(1, M + 1):
@@ -81,8 +82,16 @@ def pade_denominator_roots(c, M):
         rhs[i - 1] = -c[M + i]
     q = mp.lu_solve(A, rhs)               # q_1..q_M
     denom_lowhigh = [mp.mpf(1)] + [q[k] for k in range(M)]
-    roots = mp.polyroots(list(reversed(denom_lowhigh)), maxsteps=500, extraprec=400)
-    return roots
+    lead = denom_lowhigh[M]
+    comp = mp.zeros(M, M)
+    for i in range(M - 1):
+        comp[i + 1, i] = mp.mpf(1)
+    for i in range(M):
+        comp[i, M - 1] = -denom_lowhigh[i] / lead
+    roots, _ = mp.eig(comp)
+    im_tol = mp.mpf(10) ** (-(mp.mp.dps - 20))
+    cleaned = [mp.re(r) if abs(mp.im(r)) < im_tol else r for r in roots]
+    return sorted(cleaned, key=lambda r: (abs(r), -mp.im(r)))
 
 
 def main():

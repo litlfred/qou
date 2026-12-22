@@ -91,6 +91,11 @@ from fractions import Fraction
 
 import mpmath as mp
 
+_COMP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _COMP_DIR not in sys.path:
+    sys.path.insert(0, _COMP_DIR)
+from exact_algebraic import all_roots_mp  # noqa: E402
+
 mp.mp.dps = 60  # 50 target + 10 guard
 
 J_A = Fraction(-121945, 32)   # j(tau0)   — Braden-Disney-Hogg, class 50a
@@ -138,21 +143,44 @@ def j_of(tau):
     return 1728 * mp.kleinj(tau)
 
 
-def invert_j_on_line(j_target: Fraction, guess):
-    """Invert j on the boundary Re = -1/2 (real j < 0 lives there)."""
-    jt = frac_to_mpf(j_target)
-    f = lambda t: mp.re(j_of(mp.mpc(mp.mpf(-1) / 2, t))) - jt
-    t = mp.findroot(f, guess)
-    return mp.mpc(mp.mpf(-1) / 2, t), abs(f(t))
+def invert_j_on_line(j_target: Fraction, lo: Fraction, hi: Fraction):
+    """Invert transcendental j on the boundary Re = -1/2 (strictly decreasing
+    from 0 to -inf on t > sqrt(3)/2) inside the rational bracket [lo, hi] with
+    a proved sign change f(lo) > 0 > f(hi) (sdx8)."""
+    target_dps = mp.mp.dps
+    with mp.workdps(target_dps + 10):
+        jt = frac_to_mpf(j_target)
+        f = lambda t: mp.re(j_of(mp.mpc(mp.mpf(-1) / 2, t))) - jt  # noqa: E731
+        a, b = frac_to_mpf(lo), frac_to_mpf(hi)
+        fa, fb = f(a), f(b)
+        if not (fa > 0 > fb):
+            raise ValueError(f"no proved sign change for j={j_target} on [{lo}, {hi}]")
+        tol = mp.mpf(10) ** (-(target_dps + 4))
+        while b - a > tol:
+            m = (a + b) / 2
+            if m == a or m == b:
+                break
+            fm = f(m)
+            if fm == 0:
+                a = b = m
+                break
+            if fm > 0:
+                a = m
+            else:
+                b = m
+        t_hi = (a + b) / 2
+    t = +t_hi
+    jt_out = frac_to_mpf(j_target)
+    res = abs(mp.re(j_of(mp.mpc(mp.mpf(-1) / 2, t))) - jt_out)
+    return mp.mpc(mp.mpf(-1) / 2, t), res
 
 
 def periods_from_model(c4: Fraction, c6: Fraction, j_target: Fraction):
     """Lattice shape of the Q-model via AGM on the Weierstrass cubic roots;
     self-certified by j round-trip over all basis candidates. Returns
     (tau_fund, j_residual). Twist-independent (period RATIO only)."""
-    g2 = frac_to_mpf(c4) / 12
-    g3 = frac_to_mpf(c6) / 216
-    roots = mp.polyroots([4, 0, -g2, -g3], maxsteps=200, extraprec=200)
+    # Exact algebraic roots of 4x^3 - (c4/12)x - (c6/216) = 0 over Q (exact_algebraic, sdx8).
+    roots = all_roots_mp([Fraction(4), Fraction(0), -c4 / 12, -c6 / 216])
     jt = frac_to_mpf(j_target)
     best = None
     for e1, e2, e3 in itertools.permutations(roots):
@@ -219,9 +247,9 @@ def main() -> int:
         f"for both. Delta<0 = rhombic lattice, consistent with Re tau = -1/2",
         computed="exact Fraction round-trip", expected="c4^3/Delta == j")
 
-    # ---- W4a: j-inversion (independent route) ------------------------------
-    tauA_inv, resA = invert_j_on_line(J_A, mp.mpf("1.34"))
-    tauB_inv, resB = invert_j_on_line(J_B, mp.mpf("0.933"))
+    # ---- W4a: j-inversion (independent route, proved sign-change rational brackets) --
+    tauA_inv, resA = invert_j_on_line(J_A, Fraction(6, 5), Fraction(3, 2))
+    tauB_inv, resB = invert_j_on_line(J_B, Fraction(9, 10), Fraction(1, 1))
     tA = mp.im(tauA_inv)
     tB = mp.im(tauB_inv)
     inv_ok = resA < CERT_TOL and resB < CERT_TOL

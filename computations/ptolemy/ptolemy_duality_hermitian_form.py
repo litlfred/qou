@@ -238,6 +238,34 @@ roots_f = sp.Poly(fe, t).all_roots()
 print(f"\n   {'emb':>4s} {'sigma=conj':>11s} {'sign(D1,D2,D3)':>16s} {'Jacobi (p,q)':>13s} {'chi-roots (p,q)':>16s}")
 import mpmath as mp
 mp.mp.dps = 50
+
+
+def _hermitian_cubic_real_roots(coeffs_mp):
+    """All 3 real roots of a real-rooted Hermitian cubic c0*x^3 + c1*x^2 + c2*x + c3 = 0
+    via Vieta's exact trigonometric closed form (sdx8, zero rootfinding)."""
+    a2 = coeffs_mp[1] / coeffs_mp[0]
+    a1 = coeffs_mp[2] / coeffs_mp[0]
+    a0 = coeffs_mp[3] / coeffs_mp[0]
+    shift = -a2 / 3
+    p = a1 - a2 * a2 / 3
+    q = (2 * a2 ** 3) / 27 - (a2 * a1) / 3 + a0
+    if abs(p) < mp.mpf(10) ** (-40):
+        # Triple root at shift - cbrt(q)
+        r = shift - mp.cbrt(q)
+        return [r, r, r]
+    if p > 0:
+        raise ValueError(f"Hermitian cubic has p={p} > 0 (not 3 real roots)")
+    amp = 2 * mp.sqrt(-p / 3)
+    cos_arg = (3 * q / (2 * p)) * mp.sqrt(-3 / p)
+    cos_arg = max(mp.mpf(-1), min(mp.mpf(1), cos_arg))
+    theta = mp.acos(cos_arg)
+    roots = [shift + amp * mp.cos((theta + 2 * mp.pi * k) / 3) for k in range(3)]
+    for z in roots:
+        res = abs(z ** 3 + a2 * z ** 2 + a1 * z + a0)
+        assert res < mp.mpf(10) ** (-30), f"cubic closed-form residual too large: {res}"
+    return roots
+
+
 for idx, r in enumerate(roots_f):
     rN = sp.N(r, PREC)
     isconj = abs(sp.N(SIG.subs(t, rN), PREC) - sp.conjugate(rN)) < sp.Float(10) ** (-(PREC - 15))
@@ -251,11 +279,10 @@ for idx, r in enumerate(roots_f):
     p_ = sum(1 for a_, b_ in zip(seq, seq[1:]) if a_ * b_ > 0)
     q_ = sum(1 for a_, b_ in zip(seq, seq[1:]) if a_ * b_ < 0)
     cp = sp.Poly(sp.expand(chi.subs(t, rN)), sp.Symbol('x'))
-    cc = [complex(sp.N(c_, 40)) for c_ in cp.all_coeffs()]
-    rr = mp.polyroots([mp.mpc(c_.real, c_.imag) for c_ in cc], maxsteps=300, extraprec=300)
-    imax = max(abs(mp.im(z)) for z in rr)
-    assert imax < mp.mpf(10) ** (-20), f"chi has non-real roots at emb {idx}: {imax}"
-    pe = sum(1 for z in rr if mp.re(z) > 0); qe = sum(1 for z in rr if mp.re(z) < 0)
+    cc_sp = [sp.N(c_, 55) for c_ in cp.all_coeffs()]
+    assert max(abs(sp.im(c_)) for c_ in cc_sp) < sp.Float(10) ** (-25), f"chi non-real coeff at emb {idx}"
+    rr = _hermitian_cubic_real_roots([mp.mpf(str(sp.re(c_))) for c_ in cc_sp])
+    pe = sum(1 for z in rr if z > 0); qe = sum(1 for z in rr if z < 0)
     print(f"   {idx:>4d} {str(bool(isconj)):>11s} {str(tuple(sgn)):>16s} "
           f"{str((p_, q_)):>13s} {str((pe, qe)):>16s}")
     assert (p_, q_) == (pe, qe), "Jacobi and the characteristic polynomial DISAGREE"
