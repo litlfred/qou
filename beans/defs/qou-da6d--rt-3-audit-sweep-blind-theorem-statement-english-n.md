@@ -112,3 +112,5 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-20 pass 16 (illustrations thread): offset 290, 18 blocks, cumulative 325/849. Lean G14 A0 T1 W3. Verified: P03/P15 Φ₁ log tension (τ_arch(Vol_q)=ln|Vol_q0| vs CAL uses Vol(4₁)); P07 truncation bound fails at d=1,k=-2; P13 2α dumb-bell has no contact edge. Doc PR #16584. Next: pass 17 from a fresh draw at offset 310.
 
 - 2026-12-20 pass 17 (illustrations thread): offset 310, 20 blocks, cumulative 345/849. Lean G14 A2 T1 W3. Verified: P06 Burau trace typo (1-t-1/t, not 2-t-1/t; conclusion right); P15 "not the pipeline trace" contradicted (same z on H3); P09 Brunnian proof lacks non-triviality. Doc PR #16596. Next: pass 18 from offset 334.
+
+- 2026-12-22 pass 18 CLAIMED by illustrations thread (offset 334).
