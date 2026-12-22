@@ -1,14 +1,13 @@
 ---
 # qou-sf1t
-$schema: bean/1.0.0
 title: 'QPlancherel: constructed partition function + total mass one (retroactive claim for merged PR #5372)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:05:17Z
-updated_at: 2026-11-29T10:24:31Z
+updated_at: 2026-12-22T15:58:41Z
 parent: qou-rtxm
 ---
 
@@ -120,3 +119,6 @@ Was in-progress with no bean update since 2026-08-29 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22T15:58:39Z — closed: work landed, follow-ups done (verified)
+On origin/main, lean-direct exit 0 on HeckeTemperleyLieb/QPlancherel.lean and HeckeTemperleyLieb/MolienJonesMarkovN3.lean; #print axioms [propext, Classical.choice, Quot.sound] for sum_measureOn_eq_one, qPartitionFunctionOn_pos, exists_lawful_Z_with_total_mass_ne_one and jonesMarkov_weights_are_molien. Both follow-ups were done in PR #5385; the n=3 normaliser landed (MolienJonesMarkovN3, and MolienJonesMarkovN4 beside it). Scope note above still applies: total mass one is by construction, not a canonicity claim.

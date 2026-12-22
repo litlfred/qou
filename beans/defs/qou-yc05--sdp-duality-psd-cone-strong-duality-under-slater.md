@@ -1,8 +1,7 @@
 ---
 # qou-yc05
-$schema: bean/1.0.0
 title: 'SDP duality: PSD cone strong duality under Slater'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - github-issue
     - mathlib
 created_at: 2026-08-24T06:35:58Z
-updated_at: 2026-12-22T11:22:36Z
+updated_at: 2026-12-22T15:58:41Z
 parent: qou-c8p8
 ---
 
@@ -42,3 +41,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/12977 (#12977: SDP strong duality residuals (non-symmetric data, confinement wiring) and LR refutation without conjugation symmetry), linked 2026-12-22 when the owner chose "File all of them".
+
+## 2026-12-22T15:58:39Z — closed: everything in scope is on main (verified)
+Checked on origin/main this session, lean-direct exit 0 on QOU/Core/SDPStrongDuality.lean and QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean; #print axioms [propext, Classical.choice, Quot.sound] for:
+- strong_duality_of_dual_slater, strong_duality_of_primal_slater', exists_optimal_pair' (two-sided Slater);
+- exists_optimal_pair_gen: non-symmetric data, through the symmetric part (was the first residual);
+- confinement_strong_duality: prop:confinement-sdp over ℝ (was the wiring residual). The R_q class HasConfinementSDPStrongDuality was retired to fsh-guts by owner card 2026-12-07; ConfinementSDP.lean records why.
+- The archimedean input is the class SlaterSeparation, discharged by the instance slaterSeparation_real in the Transcendental module (no sorry, no axiom).
+- MathlibExt/SDP.HasStrongDuality is refuted as stated (not_forall_hasStrongDuality); its only instance is the trivial empty-constraint one, which is true.
+Issue #12977 stays open for its other item (qou-k7ra item 6, LR symmetries).
