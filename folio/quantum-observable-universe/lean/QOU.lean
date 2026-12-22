@@ -644,6 +644,8 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
+import QOU.BraidsAndKnots.HeckeWordTransferBraid
+import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
 import QOU.BraidsAndKnots.InterNucleonChannelColorTube
@@ -946,6 +948,7 @@ import QOU.Core.BondRuleGeneralN
 import QOU.Core.BoostCovarianceRigidity
 import QOU.Core.BoostShareIdentity
 import QOU.Core.BorromeanFidelityAlgebra
+import QOU.Core.BorromeanGluing
 import QOU.Core.BoxBallTwoSoliton
 import QOU.Core.Braid.Eigenpair
 import QOU.Core.Braid.StokesBoundary
@@ -1441,6 +1444,7 @@ import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
+import QOU.Core.IdealGluingCyclesMap
 import QOU.PreTranscription.T2CausalChiralitySheaf
 import QOU.PreTranscription.T0ChiralityPullback
 import QOU.Core.QUModelCausalChirality
@@ -4929,6 +4933,7 @@ import QOU.Transcendental.MassTheory.KashaevCarrierBridge
 import QOU.Transcendental.MassTheory.KashaevCarrierFacts
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
 import QOU.Transcendental.MassTheory.KnotComplementPoincare
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.BorromeanOctahedralTiling
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolumeProved
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolumeProved
 import QOU.Transcendental.MassTheory.KnotComplementVolume
