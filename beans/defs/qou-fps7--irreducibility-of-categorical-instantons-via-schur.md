@@ -2,13 +2,13 @@
 # qou-fps7
 $schema: bean/1.0.0
 title: Irreducibility of categorical instantons via Schur's lemma
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - lean
 created_at: 2026-12-08T00:30:10Z
-updated_at: 2026-12-08T00:30:10Z
+updated_at: 2026-12-22T09:45:32Z
 parent: qou-u3jb
 ---
 
@@ -18,3 +18,7 @@ Prove conj:categorical-irreducible (block categorical-irreducible). The current 
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22T09:45Z thread "Drain the exposition backlog lane"
+
+Claimed. Plan: Lean proof, then restate the conjecture as a proved result; math PR goes to an owner card first.
