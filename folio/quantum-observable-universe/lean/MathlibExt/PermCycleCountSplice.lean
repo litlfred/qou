@@ -210,4 +210,52 @@ theorem cycleCount_splice : cycleCount (splice σ a) = cycleCount σ := by
 
 end Splice
 
+/-! ## Transport, the identity, and bounds -/
+
+omit [DecidableEq α] [Fintype α] in
+theorem permCongr_pow_apply {β : Type*} (e : α ≃ β) (f : Perm α) (n : ℕ) (x : α) :
+    (e.permCongr f ^ n) (e x) = e ((f ^ n) x) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ', Perm.mul_apply, ih, pow_succ', Perm.mul_apply,
+      Equiv.permCongr_apply, Equiv.symm_apply_apply]
+
+omit [DecidableEq α] in
+/-- **Transport along an equivalence does not change the number of cycles.** -/
+theorem cycleCount_permCongr {β : Type*} (e : α ≃ β) (f : Perm α) :
+    cycleCount (e.permCongr f) = cycleCount f := by
+  have : Finite β := Finite.of_equiv α e
+  unfold cycleCount
+  symm
+  refine card_quotient_eq_of _ _ e (fun x y => ?_) fun b => ⟨e.symm b, by simp; rfl⟩
+  show SameCycle f x y ↔ SameCycle (e.permCongr f) (e x) (e y)
+  constructor
+  · intro h
+    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+    exact ⟨n, by rw [zpow_natCast, permCongr_pow_apply, hn]⟩
+  · intro h
+    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+    rw [permCongr_pow_apply] at hn
+    exact ⟨n, by rw [zpow_natCast]; exact e.injective hn⟩
+
+omit [DecidableEq α] in
+/-- The identity has one cycle per point. -/
+theorem cycleCount_one : cycleCount (1 : Perm α) = Fintype.card α := by
+  unfold cycleCount
+  rw [card_quotient_eq_card (SameCycle.setoid (1 : Perm α)) id (fun x y => sameCycle_one)
+    Function.surjective_id, Nat.card_eq_fintype_card]
+
+omit [DecidableEq α] in
+theorem cycleCount_le (f : Perm α) : cycleCount f ≤ Fintype.card α := by
+  classical
+  unfold cycleCount
+  rw [Nat.card_eq_fintype_card]
+  exact Fintype.card_quotient_le _
+
+omit [DecidableEq α] in
+theorem cycleCount_pos [Nonempty α] (f : Perm α) : 0 < cycleCount f := by
+  unfold cycleCount
+  have : Nonempty (Quotient (SameCycle.setoid f)) := ⟨⟦Classical.arbitrary α⟧⟩
+  exact Nat.card_pos
+
 end QOU.MathlibExt.PermCycleCount
