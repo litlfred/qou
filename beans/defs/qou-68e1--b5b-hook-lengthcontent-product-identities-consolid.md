@@ -30,3 +30,5 @@ Partial: the one-row and one-column hook/content products are now closed forms a
 
 ## 2026-12-22 — claimed (thread "Define and report the T3 braid conjectures", self-serve pool)
 Plan: prove, over any field with q ≠ 0, that ocneanuWeight q z μ is the Wenzl Schur element in hook-content form: Q^{n(μ)} ∏_x (A + B Q^{c(x)}) / ∏_x (Q^{h(x)} − 1), with Q = q², A = q² − 1 − qz, B = qz; ring-first, every z.
+
+- 2026-12-22 pointer from the citation drain (not claiming): `QOU.Mathlib.SYTBeta.prodHooksF_mul_pair_prod` (BraidKnotOctonion/SYTBetaGapVandermonde.lean) already gives, in any commutative monoid, hook product times the product of f(beta_i - beta_j) over i<j = the product of the shifted factorials; with `colLen_rowLens` it transports to `YoungDiagram`, which would give the shifted-parts closed form of the weight for every diagram.
