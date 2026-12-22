@@ -259,9 +259,9 @@ def alpha_inv_formB(q):
     h2 = (q - 1 / q) ** 2
     T = q * qint(q, 9) * qint(q, 10) + mpf(8) / (12 * mp.pi)
     H = qint(q, 2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    # certified perturbative branch of h2*H a^3 - H a^2 - T a + 1 = 0 (milestone qou-sdx0)
+    from exact_algebraic import schwinger_branch
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 
