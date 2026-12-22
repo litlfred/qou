@@ -2,14 +2,14 @@
 # qou-qb8g
 $schema: bean/1.0.0
 title: c_3's bar-parity is UNDETERMINED — neither named split is derived
-status: todo
+status: in-progress
 pr: 8245
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T11:45:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:34:07Z
 parent: qou-avtq
 ---
 
@@ -390,3 +390,5 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8245, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-29: "chore(beans): avt1 G2 + qb8g alpha_D obstruction now proved-lean (landed)"). The work may be partly or fully done. Read the bean before you close it.
+
+_2026-12-22T11:34:07Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
