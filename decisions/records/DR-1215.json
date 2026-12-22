@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L198",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L198",
+      "ref": "docs/coordination/owner-rulings.md#L202",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L202",
       "quote": "Merge into the conjecture; reduction as remark (Recommended)"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 198"
+      "note": "from owner-rulings.md line 202"
     }
   ],
   "summary": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L198",
+  "targetLabel": "docs/coordination/owner-rulings.md#L202",
   "tags": {
     "roles": [
       "adjudicator",

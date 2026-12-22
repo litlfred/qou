@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1075",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1075"
+      "ref": "docs/coordination/owner-rulings.md#L1081",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1081"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1075"
+      "note": "from owner-rulings.md line 1081"
     }
   ],
   "summary": "Threads post short milestone updates in their own thread (20:33Z)",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1075",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1081",
   "tags": {
     "roles": [
       "adjudicator",

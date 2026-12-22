@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L595",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L595",
+      "ref": "docs/coordination/owner-rulings.md#L599",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L599",
       "quote": "Yes, merge; fix guard later"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 595"
+      "note": "from owner-rulings.md line 599"
     }
   ],
   "summary": "Merge past merge:guard's false `base main` refusal; fix the guard later",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L595",
+  "targetLabel": "docs/coordination/owner-rulings.md#L599",
   "tags": {
     "roles": [
       "adjudicator",

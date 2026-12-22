@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L394",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L394",
+      "ref": "docs/coordination/owner-rulings.md#L398",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L398",
       "quote": "Bring isospectrality --> leave is as an open question in the paper instead"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 394"
+      "note": "from owner-rulings.md line 398"
     }
   ],
   "summary": "Bring isospectrality is left as an open question in the paper",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L394",
+  "targetLabel": "docs/coordination/owner-rulings.md#L398",
   "tags": {
     "roles": [
       "adjudicator",

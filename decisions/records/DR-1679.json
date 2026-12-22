@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1549",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1549",
+      "ref": "docs/coordination/owner-rulings.md#L1564",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1564",
       "quote": "Yes, add the carrier class"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1549"
+      "note": "from owner-rulings.md line 1564"
     }
   ],
   "summary": "Named choice N46 gets a Lean carrier class, like rank-naturality",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1549",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1564",
   "tags": {
     "roles": [
       "adjudicator",

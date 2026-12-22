@@ -80,6 +80,7 @@ def main() -> None:
     basis = [target, v_4_1, v_8G] + snappy_vols
     labels = ["2/(3π)", "2·Cl_2(π/3)", "8G"] + snappy_labels
 
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(basis, tol=mpf("1e-50"), maxcoeff=10**6)
 
     payload = {

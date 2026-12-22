@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L78",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L78",
+      "ref": "docs/coordination/owner-rulings.md#L82",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L82",
       "quote": "Both, in a new PR"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 78"
+      "note": "from owner-rulings.md line 82"
     }
   ],
   "summary": "N28 and N44 narrowed after the sibling follow-ups",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L78",
+  "targetLabel": "docs/coordination/owner-rulings.md#L82",
   "tags": {
     "roles": [
       "adjudicator",

@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L109",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L109",
+      "ref": "docs/coordination/owner-rulings.md#L113",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L113",
       "quote": "Add as part (3) (Rec.)"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 109"
+      "note": "from owner-rulings.md line 113"
     }
   ],
   "summary": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L109",
+  "targetLabel": "docs/coordination/owner-rulings.md#L113",
   "tags": {
     "roles": [
       "adjudicator",

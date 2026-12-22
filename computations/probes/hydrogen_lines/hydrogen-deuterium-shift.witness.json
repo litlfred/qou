@@ -24,5 +24,12 @@
   }
  ],
  "source": "NIST ASD v5.12 H I and D, doi:10.18434/T4W30F, retrieved 2026-12-12; CODATA 2022 m_d/m_e",
- "status": "diagnostic, nothing wired"
+ "status": "diagnostic, nothing wired",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: reduced-mass H/D isotope shift from CODATA 2022 m_p/m_e and m_d/m_e against NIST ASD",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:57:20.696460+00:00",
+ "scriptFile": "hydrogen_deuterium_shift.py",
+ "scriptHash": "ae79a2d6b7a7",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }

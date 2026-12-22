@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L74",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L74",
+      "ref": "docs/coordination/owner-rulings.md#L78",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L78",
       "quote": "Grant 12 hours"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 74"
+      "note": "from owner-rulings.md line 78"
     }
   ],
   "summary": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L74",
+  "targetLabel": "docs/coordination/owner-rulings.md#L78",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L349",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L349",
+      "ref": "docs/coordination/owner-rulings.md#L353",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L353",
       "quote": "A: Section in Bring chapter … A B … y … bean up rest for later epxloration if needed"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 349"
+      "note": "from owner-rulings.md line 353"
     }
   ],
   "summary": "The graph-theory view of the Bring map is a section of the Bring chapter, not a chapter of its own; the four-colour remarks are corrected (A, B, E picked; the rest filed as work…",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L349",
+  "targetLabel": "docs/coordination/owner-rulings.md#L353",
   "tags": {
     "roles": [
       "adjudicator",

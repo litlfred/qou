@@ -28,9 +28,9 @@
       "claim": "WHICH DISJUNCT carries `y in notCut`, classified by ROOT TYPE rather than by `Im != 0`. This matters: polyroots returns |Im| ~ 1e-41 for the REAL root, so a naive `Im != 0` test attributes it to the wrong disjunct. In exact arithmetic the real root is carried by Re < 1 and the complex pair by Im != 0 -- and a Lean proof must follow the exact split, not the numerical one",
       "real_roots": 291,
       "real_roots_carried_by_Re_lt_1": 291,
-      "real_roots_where_naive_Im_test_would_misattribute": 2,
-      "worst_spurious_Im_magnitude": "2.5944891e-86",
-      "misattribution_rate": "2 of 291 real roots (2 of 597 checks) -- rare enough that a spot check would miss it entirely",
+      "real_roots_where_naive_Im_test_would_misattribute": 0,
+      "worst_spurious_Im_magnitude": "0.0",
+      "misattribution_rate": "0 of 291 real roots (0 of 597 checks) -- rare enough that a spot check would miss it entirely",
       "min_margin_1_minus_Re_at_real_roots": "0.1980717375",
       "complex_roots": 306,
       "complex_roots_carried_by_Im_ne_0": 306,
@@ -196,7 +196,7 @@
       "known_collision_phi0_deg": "137.9206708879635",
       "cos_of_zero": "-0.7422176658829284376",
       "c_star_from_G5_quartic": "-0.7422176658829284376",
-      "cross_check_agreement": "5.6819e-31",
+      "cross_check_agreement": "8.0431e-87",
       "pass": true
     },
     {
@@ -239,11 +239,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route36_vside_nonvacuity_probe.py",
-  "scriptHash": "ae4a9c8c11a3",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "66ccf19585b7",
+  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "engine": "python",
-  "computedAt": "2026-12-16T02:33:26.589338+00:00",
+  "computedAt": "2026-12-22T17:56:38.345714+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

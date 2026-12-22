@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L266",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L266",
+      "ref": "docs/coordination/owner-rulings.md#L270",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L270",
       "quote": "All four, draft PR … see if we can lean prove at catevocial level … there was arctan deformation of brings and su2q... use U1/G_m stuff on that .... describe careoficaly"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 266"
+      "note": "from owner-rulings.md line 270"
     }
   ],
   "summary": "Prove the ± torus twists and Bring's ruling swap in Lean on a draft PR (S1–S4), with the semidirect `J² = ε` split (S5) and the arctan tower in torus terms (S6), stated at the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L266",
+  "targetLabel": "docs/coordination/owner-rulings.md#L270",
   "tags": {
     "roles": [
       "adjudicator",

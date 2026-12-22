@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1183",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1183",
+      "ref": "docs/coordination/owner-rulings.md#L1189",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1189",
       "quote": "No, none (Recommended) … Record a_kin link + derive D(D+4) shape from Pauli (Recommended) … Option A: shape theorem, G a labelled reading (Recommended)"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1183"
+      "note": "from owner-rulings.md line 1189"
     }
   ],
   "summary": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1183",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1189",
   "tags": {
     "roles": [
       "adjudicator",
