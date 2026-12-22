@@ -229,6 +229,23 @@
         "reviewed_at": "2026-12-08T00:06:42.164Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, prf:yekutieli-lifting and yekutieli-lifting.lean. lift_iff is the group-level criterion (obstructionClass = 1 iff a lift exists) for a tower of central extensions; perpetual_obstruction and no_lift_of_persistent are the persistence induction with persistence as hypothesis, as the statement says. The gerbe-level form rests on the cited [yekutieli2010, Thm 4.17]; the gerbe hypothesis and the vanishing of H^2(M,O^x) on a closed surface are argued in the narrative and named there as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "59868509890e",
+          "ts": "d9e6eb4e1863",
+          "lean": "d508ce8108d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:47:09.000Z",
+        "reviewed_sha": "a8a9a9fdce783f67a1710472311f263e369dda7d",
+        "evidence": "The statement now puts kappa_n in the Čech group of the fixed covering, which is the obstructionClass of the Lean criterion yekutieli_gerbe_tower_lift_iff; the comparison with H^2(M,B) is stated separately, for acyclic coverings.",
+        "notes": "Text changed after an independent review of PR #17497. Written by the author of that text change."
       }
     ],
     "proof-rater-strategy-clarity": [
