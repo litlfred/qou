@@ -1,6 +1,6 @@
 import QOU.Core.ReebWeightGrading
 import Mathlib.Tactic.Linarith
-import MathlibExt.HopfGroupLikeAntipode
+import QOU.MathlibExt.Antipode
 
 /-!
 # QOU.Core.ReebStepReadings
@@ -397,58 +397,64 @@ section HopfPairing
 
 /-! ### From the Hopf pairing to weight reversal
 
-`U` is the quantum enveloping algebra, acting on the coordinate algebra `A` through a Hopf
-pairing on both sides: `g ▷ x = x₍₁₎ ⟨g, x₍₂₎⟩` (left, grading `𝒜`) and
-`x ◁ g = ⟨g, x₍₁₎⟩ x₍₂₎` (right, grading `ℬ`).  The antipode turns one side into the other:
-`S(g ▷ x) = S(x) ◁ S⁻¹(g)`, from `⟨S g, x⟩ = ⟨g, S x⟩` and `Δ ∘ S = (S ⊗ S) ∘ Δ^op`
-(Klimyk–Schmüdgen, *Quantum Groups and Their Representations*, §1.2.5).  For the group-like
-Cartan element `K`, `S⁻¹(K) = K⁻¹ = S(K)` (`HopfAlgebra.antipode_groupLike`), which is the field
-`pairing_antipode_K`.  Then `S ∘ φ^L_q = φ^R_{q⁻¹} ∘ S` (`HopfPairedTorus.antipode_intertwines`),
-so `S` sends left weight `m` to right weight `−m` (`HopfPairedTorus.antipode_reverses`), and the
-conjugate of a unit left charge has right weight `−1` (`HopfPairedTorus.charge_conjugate_thermal`). -/
+`U` (the quantum enveloping algebra) and `A` (the coordinate algebra) are Hopf algebras in a Hopf
+pairing `P` (`HopfAlgebra.HopfPairing`), so `U` acts on `A` on both sides:
+`g ▷ x = x₍₁₎ ⟨g, x₍₂₎⟩` and `x ◁ g = ⟨g, x₍₁₎⟩ x₍₂₎`.  The Cartan element `K` is group-like, and
+its left and right actions are the q-steps of the left and right weight gradings `𝒜` and `ℬ`.
+Nothing else is assumed: the antipode turns `K ▷` into `◁ K⁻¹`
+(`HopfAlgebra.HopfPairing.antipode_lact_groupLike`, proved from the pairing axioms and
+`Δ ∘ S = (S ⊗ S) ∘ τ ∘ Δ`), so `S ∘ φ^L_q = φ^R_{q⁻¹} ∘ S`
+(`HopfPairedTorus.antipode_intertwines`), so `S` sends left weight `m` to right weight `−m`
+(`HopfPairedTorus.antipode_reverses`), and the conjugate of a unit left charge has right weight
+`−1` (`HopfPairedTorus.charge_conjugate_thermal`). -/
 
 variable {R A U : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A]
-  [Algebra R A] [Ring U] [HopfAlgebra R U]
+  [HopfAlgebra R A] [Ring U] [HopfAlgebra R U]
 variable (𝒜 ℬ : ℤ → Submodule R A) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
+/-- A Hopf pairing whose group-like Cartan element `K` acts on the left by the q-step of the
+left grading `𝒜` and on the right by the q-step of the right grading `ℬ`. -/
 structure HopfPairedTorus (qU : Rˣ) where
-  ract : U → A → A
-  ract_mul : ∀ (g h : U) (x : A), ract (g * h) x = ract h (ract g x)
-  ract_one : ∀ x : A, ract 1 x = x
-  act : U → A → A
+  P : HopfAlgebra.HopfPairing R U A
   K : U
   K_comul : Coalgebra.comul (R := R) K = K ⊗ₜ[R] K
   K_counit : Coalgebra.counit (R := R) K = 1
-  K_step : ∀ x : A, act K x = step 𝒜 qU x
-  K_rstep : ∀ x : A, ract K x = step ℬ qU x
-  S : A → A
-  S_smul : ∀ (r : R) (a : A), S (r • a) = r • S a
-  pairing_antipode_K : ∀ x : A, S (act K x) = ract (HopfAlgebra.antipode R K) (S x)
+  K_step : ∀ x : A, P.lact K x = step 𝒜 qU x
+  K_rstep : ∀ x : A, P.ract K x = step ℬ qU x
 
 namespace HopfPairedTorus
 
-variable {𝒜 ℬ} {qU : Rˣ} (P : HopfPairedTorus (U := U) 𝒜 ℬ qU)
+variable {𝒜 ℬ} {qU : Rˣ} (T : HopfPairedTorus (U := U) 𝒜 ℬ qU)
+include T
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- `◁ S K` is the inverse right step. -/
 theorem antipode_K_acts_inverse (z : A) :
-    P.ract (HopfAlgebra.antipode R P.K) z = step ℬ qU⁻¹ z := by
-  have hKS := (HopfAlgebra.antipode_groupLike (R := R) P.K P.K_comul P.K_counit).2
+    T.P.ract (HopfAlgebra.antipode R T.K) z = step ℬ qU⁻¹ z := by
+  have hKS := (HopfAlgebra.antipode_groupLike (R := R) T.K T.K_comul T.K_counit).2
   have hz : z = step ℬ qU (step ℬ qU⁻¹ z) := by
     rw [step_comp, mul_inv_cancel, step_one_unit]
-  conv_lhs => rw [hz, ← P.K_rstep, ← P.ract_mul, hKS, P.ract_one]
+  conv_lhs => rw [hz, ← T.K_rstep, ← T.P.ract_mul, hKS, T.P.ract_one]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-theorem antipode_intertwines (x : A) : P.S (step 𝒜 qU x) = step ℬ qU⁻¹ (P.S x) := by
-  rw [← P.K_step, P.pairing_antipode_K, P.antipode_K_acts_inverse]
+/-- **`S ∘ φ^L_q = φ^R_{q⁻¹} ∘ S`**, from the pairing. -/
+theorem antipode_intertwines (x : A) :
+    HopfAlgebra.antipode R (step 𝒜 qU x) = step ℬ qU⁻¹ (HopfAlgebra.antipode R x) := by
+  rw [← T.K_step, T.P.antipode_lact_groupLike T.K_comul T.K_counit, T.antipode_K_acts_inverse]
 
+/-- **The antipode sends left weight `m` to right weight `−m`.** -/
 theorem antipode_reverses [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {m : ℤ} {x : A}
-    (hx : x ∈ 𝒜 m) : P.S x ∈ ℬ (-m) :=
-  antipode_reverses_weight₂ 𝒜 ℬ qU hq P.S P.S_smul P.antipode_intertwines hx
+    (hx : x ∈ 𝒜 m) : HopfAlgebra.antipode R x ∈ ℬ (-m) :=
+  antipode_reverses_weight₂ 𝒜 ℬ qU hq (HopfAlgebra.antipode R)
+    (fun r a => (HopfAlgebra.antipode R).map_smul r a) T.antipode_intertwines hx
 
+/-- **The charge conjugate of a unit charge**: `S e` has right weight `−1`, and the right
+thermal step multiplies it by `q²`. -/
 theorem charge_conjugate_thermal [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {e : A}
     (he : e ∈ 𝒜 1) :
-    P.S e ∈ ℬ (-1) ∧ thermalStep ℬ qU (P.S e) = ((qU : R) ^ 2) • P.S e :=
-  ⟨P.antipode_reverses hq he, thermalStep_weight_neg_one ℬ qU (P.antipode_reverses hq he)⟩
+    HopfAlgebra.antipode R e ∈ ℬ (-1) ∧
+      thermalStep ℬ qU (HopfAlgebra.antipode R e) = ((qU : R) ^ 2) • HopfAlgebra.antipode R e :=
+  ⟨T.antipode_reverses hq he, thermalStep_weight_neg_one ℬ qU (T.antipode_reverses hq he)⟩
 
 end HopfPairedTorus
 
