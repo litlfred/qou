@@ -13,6 +13,9 @@
   "label": "conj:orbital-fourier-decomposition",
   "kind": "conjecture",
   "title": "Quantum numbers from Fourier decomposition of normal-bundle sections",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-orbital-space-normal-bundle"
+  ],
   "tags": [
     "orbital",
     "fourier",
