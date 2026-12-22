@@ -3,14 +3,13 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:q-beta-gamma-gamma-canonical-derivation",
   title:
-    "The categorical-chain reading of the $\\mathfrak{Q}_\\beta$ precision ladder, traced through cat-action → Frobenius → Wedderburn → Wenzl bridge on canonical typed-$B_3$ braids; the $c_3 = -2$ Hopf-Jones identification is empirically observable at 112× residual reduction vs CODATA $\\mathfrak{Q}_\\beta$ floor",
+    "The categorical-chain reading of the $\\mathfrak{Q}_\\beta$ precision ladder, traced through cat-action → Frobenius → Wedderburn → Wenzl bridge on canonical typed-$B_3$ braids",
   interprets: "rem:q-beta-categorical-precision-ladder",
-  uses: ["rem:kashiwara-jones-alternation-interpretation"],
+  uses: ["rem:kashiwara-jones-alternation-interpretation", "def:qbeta-d-frame-ck-ladder"],
   cites: [
     "wenzl1988",
     "jones1985",
     "hoefsmit1974",
-    "codata2022",
   ],
   tags: [
     "gamma-gamma",
@@ -21,6 +20,11 @@ export default remark({
     "1ppb-roadmap",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-22",
+      body: "Owner card 2026-12-22, \"State the scope, drop 'validated'\": the claim that $c_3 = -2$ is empirically validated (a 112-fold smaller residual) held only at the auxiliary loop parameter. Evidence: `computations/qbeta/qbeta-c3-ladder-trace-convention-sensitivity.witness.json` (proton pin: $c_3 \\approx -1.76$ at $\\sqrt q/(q+1)$, $\\approx -974$ at $q^3/(q^2+1)$).",
+    },
     {
       kind: "note",
       date: "2026-12-07",

@@ -39,7 +39,7 @@ It remains to read $a$, $b$, $c$ off the seminormal form, where $T_1$ is diagona
 - *Shape $[1^3]$.* Both generators act by $-q^{-1}$, so $(a, b, c) = (1, -q^{-1}, q^{-2})$. Since $hq^{-1} = 1 - q^{-2}$, both formulas give $1$.
 - *Shape $[2{,}1]$.* Here $T_1 = \mathrm{diag}(q, -q^{-1})$, and $T_2$ has diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. So $a = 2$, $b = h$ and $c = q\alpha - q^{-1}\gamma = -\frac{1}{q^2+1} - \frac{q^2}{q^2+1} = -1$.
 
-The first two shapes agree with a direct argument: there $T_1$ and $T_2$ act by the same scalar, so $M$ acts by $1$. For the third, put $t = 2 - [3]_q$; since $[3]_q = q^2 + 1 + q^{-2} = h^2 + 3$, we have $t = -1 - h^2$.
+The first two shapes agree with a direct argument: there $T_1$ and $T_2$ act by the same scalar, so $M$ acts by $1$. For the third, put $t = 2 - [3]_q$, which equals $-1 - h^2$ because $[3]_q = q^2 + 1 + q^{-2} = h^2 + 3$.
 
 *Figure-eight.* $4_1$ is the closure of $M^2$, so its standard character is
 

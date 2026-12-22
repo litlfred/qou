@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE.parent / "one_valence_second_order"))
 sys.path.insert(0, str(HERE.parent / "one_valence_route_z"))
 import one_valence_second_order as so  # noqa: E402
 from one_valence_route_z import C_coeff, CORE_Ne, L_LETTER, LEVELS as LEVELDIR, CODATA  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 mpm.mp.dps = 80
 WITNESS = HERE / "sodium-like-second-order.witness.json"
@@ -185,7 +186,7 @@ def main():
         w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
     print(json.dumps(w, indent=1))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(w, indent=1) + "\n")
+        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
 
 
 if __name__ == "__main__":

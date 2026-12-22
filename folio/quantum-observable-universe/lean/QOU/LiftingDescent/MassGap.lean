@@ -187,6 +187,22 @@ theorem crossingEnergyGap_mono {q₁ q₂ : ℝ} (hq₁ : 1 < q₁) (hq₂ : q�
     crossingEnergyGap q₁ ≤ crossingEnergyGap q₂ :=
   massGapBound_mono hq₁ hq₂
 
+/-- **The three parts of `prop:crossing-energy-gap` together**: the closed form;
+positivity of the crossing weight and of the gap for `q > 1`; vanishing at `q = 1`
+and the zero locus `μ₂ = {1, -1}` of `q² - 1`; monotonicity on `(1, ∞)`. -/
+theorem crossing_energy_gap :
+    (∀ q : ℝ, q ≠ 0 → crossingEnergyGap q = (q ^ 2 - 1) * (q - 1) ^ 2 / (2 * q)) ∧
+    (∀ q : ℝ, 1 < q → 0 < minCrossingEnergy q ∧ 0 < crossingEnergyGap q) ∧
+    (crossingEnergyGap 1 = 0 ∧ ∀ q : ℝ, q ≠ 0 → (q ^ 2 - 1 = 0 ↔ q = 1 ∨ q = -1)) ∧
+    (∀ q₁ q₂ : ℝ, 1 < q₁ → q₁ ≤ q₂ → crossingEnergyGap q₁ ≤ crossingEnergyGap q₂) := by
+  refine ⟨fun q hq => ?_, fun q hq => ⟨minCrossingEnergy_pos hq, crossingEnergyGap_pos hq⟩,
+    ⟨crossingEnergyGap_at_one, fun q _ => ?_⟩, fun _ _ h₁ h₂ => crossingEnergyGap_mono h₁ h₂⟩
+  · unfold crossingEnergyGap massGapBound
+    rw [minCrossingEnergy_eq hq]
+    ring
+  · rw [sub_eq_zero]
+    simp
+
 /-! ## Categorical transfer matrix (spectral data) -/
 
 /-- The **categorical transfer matrix** on the endomorphism algebra

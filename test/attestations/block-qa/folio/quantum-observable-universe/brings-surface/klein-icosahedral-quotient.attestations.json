@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/klein-icosahedral-quotient",
+    "path": "folio/quantum-observable-universe/brings-surface/klein-icosahedral-quotient"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "462d50587af1",
+          "ts": "a18605d775f1",
+          "lean": "a1c080e85f28",
+          "lean_statement": "b5d4e6d81f06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:klein-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:11:34.705Z",
+        "reviewed_sha": "2c7c1bf5c5554e1700e7609e39283c359c0b3403",
+        "notes": "Read the statement and the proof against KleinIcosahedral.klein_icosahedral. (1) S, T, U are act aS, aT, aU; act is an injective homomorphism from A5 whose range is the closure of the three and lies in the Moebius group; the exchange is not in it. (2) quot p = quot q iff some g carries p to q. (3) stabiliser orders 5, 3, 2 over ptV, ptF, ptE and 1 elsewhere. (4) onto when every polynomial of nonzero degree has a root, which is algebraic closure for a field. The Lean is over an integral domain, so it covers the field case and is not weaker anywhere. The proof steps are those of Group, Separation, Quotient, Stabilisers and Theorem."
+      }
+    ]
+  }
+}

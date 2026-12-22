@@ -29,7 +29,7 @@
     "cusp-modulus",
     "deformed-volume"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightComplexVolume.imV₄₁",
+  "leanRef": "qou:QOU.Knot.FigureEightComplexVolume.leading_complex_volume",
   "text": "figure-eight-leading-complex-volume.md",
   "provenance": "authored"
 }

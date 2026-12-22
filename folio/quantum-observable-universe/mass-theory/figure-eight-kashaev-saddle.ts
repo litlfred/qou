@@ -12,7 +12,7 @@ export default lemma({
     "figure-eight",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FigureEightVolume.neg_Cl_2_pi_div_three_le",
+    ref: "qou:QOU.Knot.FigureEightVolume.kashaev_saddle",
     validation: "leanok",
   },
   uses: ["prop:figure-eight-kashaev-habiro-reading"],

@@ -1,4 +1,5 @@
 import QOU.BringsSurface.ReebEpsilon
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # QOU.AlgebraicSubstrate.QFromEpsilon — `q := 1 + ε`
@@ -11,8 +12,8 @@ of Conway's surreal field `𝐍𝐨` under the identification of
 
 Morphisms in a plain category have no additive structure, so the
 identity `q = 1 + ε` cannot be stated at the morphism level.  It is
-stated here at the surreal-valued level, via an abstract carrier
-field that downstream `StandardPart`-based modules will specialise
+stated here at the surreal-valued level, in an abstract
+ordered ring that downstream `StandardPart`-based modules will specialise
 to `𝐍𝐨` or a Hahn completion.
 
 LaTeX label: `def:q-from-epsilon`.
@@ -27,37 +28,27 @@ LaTeX label: `def:q-from-epsilon`.
 
 namespace QOU.AlgebraicSubstrate
 
-universe u v
+universe u
 
-/-- **QFromEpsilon**: an ordered-field carrier `F` together with
-    distinguished elements `oneValue`, `epsilonValue`, and
-    `qSubstrate` satisfying `qSubstrate = oneValue + epsilonValue`.
+/-- **QFromEpsilon**: an ordered commutative ring `F` together with the image
+    `epsilonValue` of the Reeb infinitesimal and the substrate parameter
+    `qSubstrate = 1 + epsilonValue`, where `1` and `+` are those of `F`.
 
-    The field `F` is abstract.  Canonical instantiations are
-    `F = ℝ(ε)` (rational functions of a formal infinitesimal) and
-    `F = 𝐍𝐨` (Conway's surreal field); both are available via
-    `QOU.AppendixSurreals`.  The carrier is left abstract here so
-    the structure stays usable without pulling in the surreal
-    formalism.
+    Canonical instantiations are `F = ℝ(ε)` (rational functions of a formal
+    infinitesimal) and `F = 𝐍𝐨` (Conway's surreal field); both are available via
+    `QOU.AppendixSurreals`. No inverse is used, so the carrier is an ordered ring
+    rather than an ordered field.
 
     LaTeX: `\label{def:q-from-epsilon}` -/
 -- Ref: [conway1976] On Numbers and Games §III
 -- Ref: [gonshor1986] §4 (sum and product)
-structure QFromEpsilon where
-  /-- Ordered-field carrier containing both a standard-real subring
-      and a positive infinitesimal. -/
-  F : Type
-  /-- Addition on `F` (left abstract to avoid committing to a
-      specific algebraic structure here). -/
-  add : F → F → F
-  /-- Image of `1 ∈ ℝ` in `F`. -/
-  oneValue : F
+structure QFromEpsilon (F : Type u) [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] where
   /-- Image of the Reeb infinitesimal `ε ∈ Der(A)` in `F` via the
       surreal embedding. -/
   epsilonValue : F
   /-- The substrate parameter `q`. -/
   qSubstrate : F
   /-- Definitional identity `q = 1 + ε`. -/
-  q_eq_one_plus_epsilon : qSubstrate = add oneValue epsilonValue
+  q_eq_one_plus_epsilon : qSubstrate = 1 + epsilonValue
 
 end QOU.AlgebraicSubstrate

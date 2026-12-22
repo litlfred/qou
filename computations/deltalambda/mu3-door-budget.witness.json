@@ -1,38 +1,40 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:27:57.963028+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T19:02:45.663097+00:00",
+  "commitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
   "assertions": [
     {
-      "name": "ceiling_bounds_measured_N",
+      "name": "ceiling_bounds_measured_N_and_production_tr_M",
       "computed": 1,
       "expected": 1,
       "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 8,
   "computation": "mu3-door-budget",
   "scriptFile": "mu3_door_budget_probe.py",
-  "scriptHash": "25d5df08473d",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "b2aa720efbbd",
+  "scriptCommitSha": "c84500fdca63ae3408051e644305516d673b85df",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -40,18 +42,27 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/mu3_door_budget_probe.py"
   },
-  "description": "Decomposes Delta^2 g into positive- and negative-weight contributions to quantify the mu3 door budget. Establishes scope-(b) that the 're-weight the Wedderburn weights' escape does not exist (tr_M unique => y_lambda fixed). Under the canonical trace convention D the scope-(a) half is moot: the Wenzl level collapses to r=2, so y_lambda = 0 exactly for every partition with three or more rows -- which is every partition that was negative under the excised convention C -- hence N = 0 identically and there is no negative-weight budget. Weights are classified against an explicit noise floor so the ~1e-42 round-off in the zeroed entries is not reported as a supply.",
+  "description": "Decomposes Delta^2 g of the signed cyclic Markov trace tr_M = sum y_lambda chi_lambda (convention D, z = z_D) into positive- and negative-weight contributions to quantify the mu3 door budget. Establishes scope-(b) that the 're-weight the Wedderburn weights' escape does not exist (tr_M unique => y_lambda fixed). Under the canonical trace convention D the scope-(a) half is moot: the Wenzl level collapses to r=2, so y_lambda = 0 exactly for every partition with three or more rows -- which is every partition that was negative under the excised convention C -- hence N = 0 identically and there is no negative-weight budget. Weights are classified against an explicit noise floor so the ~1e-42 round-off in the zeroed entries is not reported as a supply.",
   "parameters": {
     "q0": "1.10997858275138080759166909561",
-    "q0_anchor": "experimental/proton"
+    "q0_anchor": "experimental/proton",
+    "trace_object": "signed cyclic tr_M",
+    "trace_formula": "tr_M(w) = sum_{lambda |- 9} y_lambda(q0) * chi_lambda(w)  (bare chi, no abs)",
+    "trace_convention": "D",
+    "z_D": "0.612688037146465251595829863946",
+    "weight_helper": "schur_principal_mpmath.y_lambda_at_q0_mpmath",
+    "z_helper": "closed_form_tau_M.markov_z",
+    "production_cross_check": "tr_m_wenzl_bridge_mpfr.tr_M_via_wenzl_bridge_mpfr",
+    "ruling": "owner 2026-12-22 18:07Z 'Signed cyclic, rerun under D' (bean qou-8jq2)",
+    "preregistration": "computations/deltalambda/mu3-signed-trace-rerun.prereg.md"
   },
   "data": {
     "ceiling_below_P_both_isotopes": 1,
     "results": {
       "T": {
-        "P_positive_weight": "0.073589402987155901854",
+        "P_positive_weight": "0.041666624687916328323",
         "N_negative_weight": "0",
-        "d2g_total": "0.073589402987155901854",
+        "d2g_total": "0.041666624687916328323",
         "n_positive_blocks": 5,
         "n_negative_blocks": 0,
         "y_noise_floor": "2.212227603e-34",
@@ -63,12 +74,14 @@
         "ceiling_on_N": "0.0",
         "ceiling_over_P": "0.0",
         "ceiling_below_P": true,
-        "bound_sane": true
+        "bound_sane": true,
+        "production_ok": true,
+        "production_max_abs_diff": "2.8699e-41"
       },
       "3He": {
-        "P_positive_weight": "0.069581811491642747609",
+        "P_positive_weight": "0.035842101144852218884",
         "N_negative_weight": "0",
-        "d2g_total": "0.069581811491642747609",
+        "d2g_total": "0.035842101144852218884",
         "n_positive_blocks": 5,
         "n_negative_blocks": 0,
         "y_noise_floor": "2.212227603e-34",
@@ -80,7 +93,9 @@
         "ceiling_on_N": "0.0",
         "ceiling_over_P": "0.0",
         "ceiling_below_P": true,
-        "bound_sane": true
+        "bound_sane": true,
+        "production_ok": true,
+        "production_max_abs_diff": "5.1657e-41"
       }
     }
   },
