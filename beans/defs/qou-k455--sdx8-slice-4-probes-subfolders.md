@@ -2,7 +2,7 @@
 # qou-k455
 $schema: bean/1.0.0
 title: 'sdx8 slice 4/8: exact roots, fits and identifications in probes subfolders (53 files)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -99,3 +99,7 @@ Closed-form Klein scale (q_tetra_fcc_deficit), exact census roots (gap2), reason
 
 ## 2026-12-22 18:5xZ the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR) takes the rest
 The Bohr thread has handed it over. Batch 3 is on branch claude/sdx8-k455-batch3, stacked on PR 17512 (5881a9b05cf). It covers the 49 files still counted there.
+
+## Closed 2026-12-22
+
+Done. Every file in this slice is now exact, certified, labelled measured-inverse, or excluded with a reason. Landed on main via combined PR litlfred/qou#17572 (merged 2026-12-22T19:36Z; head e4fc2e6b511), which also carried #17481 and #17553. Gates at that head: exactness audit green (0 new, 0 grown), strangler clean, KG PASS, paper preflight pass.

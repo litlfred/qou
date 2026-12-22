@@ -2,7 +2,7 @@
 # qou-n4ne
 $schema: bean/1.0.0
 title: 'sdx8 slice 2/8: exact roots, fits and identifications in probes top-level B (54 files)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -106,3 +106,7 @@ All 54 files are at zero for rootfind/fit/identify, or excluded with a reason. `
 - route19 G1/G2 `max_dev_from_(minus_)log_x`: 7.59e-71 / 7.64e-71 → 1.55e-70 / 1.39e-70. This is round-off noise at dps 70, a relative move of about 1.
 
 Not checked, because snappy is not in the container: one_loop_ambiguity_group_probe and nz_gluing fail on main too. In one_loop, plastic is now exact; nz_gluing is excluded and unchanged. proton_twelve fails on main as well (qou_substrate import); its q0 closed form agrees with findroot to 7e-42.
+
+## Closed 2026-12-22
+
+Done. Every file in this slice is now exact, certified, labelled measured-inverse, or excluded with a reason. Landed on main via combined PR litlfred/qou#17572 (merged 2026-12-22T19:36Z; head e4fc2e6b511), which also carried #17481 and #17553. Gates at that head: exactness audit green (0 new, 0 grown), strangler clean, KG PASS, paper preflight pass.

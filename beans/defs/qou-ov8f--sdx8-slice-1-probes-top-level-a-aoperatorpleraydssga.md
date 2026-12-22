@@ -2,7 +2,7 @@
 # qou-ov8f
 $schema: bean/1.0.0
 title: 'sdx8 slice 1/8: exact roots, fits and identifications in probes top-level A (A_operator_p…leray_dss_ga) (54 files)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -108,3 +108,7 @@ Batch 4 is done: PR #17553 (issue #17552), stacked on #17508. The last 36 files 
 - 33 excluded, each with a reason.
 
 No value moved. I reran the three changed probes against #17508's head, and both their output and their witnesses are identical. The audit check is green and the strangler is clean. The item is finished once #17427, #17459, #17508 and #17553 merge.
+
+## Closed 2026-12-22
+
+Done. Every file in this slice is now exact, certified, labelled measured-inverse, or excluded with a reason. Landed on main via combined PR litlfred/qou#17572 (merged 2026-12-22T19:36Z; head e4fc2e6b511), which also carried #17481 and #17553. Gates at that head: exactness audit green (0 new, 0 grown), strangler clean, KG PASS, paper preflight pass.
