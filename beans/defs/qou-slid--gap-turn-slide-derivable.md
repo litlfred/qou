@@ -2,7 +2,7 @@
 # qou-slid
 $schema: bean/1.0.0
 title: 'GAP: is the turn slide derivable from R1/R2/R3 and the join moves on diagram codes'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -121,3 +121,13 @@ Re-checked 2026-12-15 and handed to the Lean foundations work, rank 4 of 6 (owne
 
 ## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
 Unchanged. Research question, no candidate model. Left as is.
+
+## 2026-12-22 claimed, with a proposed derivation (not yet checked in Lean)
+Claimed by thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFepCMM6CW).
+
+Plan, worked out on paper: the slide follows from r1, r2par, r2anti and r3.
+1. First derive the version of `r2anti` whose turn sits on the UNDER strand. Apply `r2anti` to the two ends of the under strand itself; the new crossing plus the loop is a kink that the over strand can pass by the braid relation; then `r2par` removes the bigon and `r1` removes both kinks.
+2. The over-strand and under-strand versions together give the slide for one turn: insert a cancelling pair by one, remove it by the other.
+3. Any number of turns by iteration.
+In a state-sum model this is the known commutation of R with B⊗B for a skew-invertible R-matrix, which would explain why every model search failed.
+Next: check the move sequence by machine, then write it in Lean.
