@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1689",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "decides": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "statement": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change; the bean stays open.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1574",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1574",
+      "quote": "Open the PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuX6BtyXrPsV2xorPJpmxFrC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mlun"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-mlun; thread \"Finish flavour mass PRs\""
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1574"
+    }
+  ],
+  "summary": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1574",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

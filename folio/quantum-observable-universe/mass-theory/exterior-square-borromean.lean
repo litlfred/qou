@@ -1,4 +1,5 @@
 import QOU.MassTheory.ExteriorSquarePermIrreducible
+import HeckeTemperleyLieb.ExteriorSquareSpechtHooks
 import Mathlib.Data.Nat.Choose.Basic
 
 /-!
@@ -11,8 +12,9 @@ Proved in `QOU.MassTheory.ExteriorSquarePerm` (Λ² as alternating 2-tensors, sp
 * `V_std` and `Λ²(V_std)` are irreducible and nonzero;
 * explicit coordinates `Λ²(ℂ¹⁰) ≅ ℂ^45`, `V_std ≅ ℂ^9`, `Λ²(V_std) ≅ ℂ^36`.
 
-Cited, not formalised (Fulton–Harris Ex. 4.6): the partition labels, i.e. that these two
-irreducibles are the Specht modules `V_(9,1)` and `V_(8,1,1)`.
+Proved in `HeckeTemperleyLieb.ExteriorSquareSpechtHooks`: the partition labels, i.e. that these
+two irreducibles are the Specht modules `S^(9,1)` and `S^(8,1,1)`; the whole block is bundled in
+`QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10`.
 
 -- Ref: [leitner2026] prop:exterior-square-borromean
 -/
@@ -31,6 +33,11 @@ theorem exterior_square_C10 : exterior_square_dim 10 = 45 := by
 `QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10`. -/
 alias exterior_square_decomposition :=
   QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10
+
+/-- The block with its partition labels; see
+`QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10`. -/
+alias exterior_square_borromean :=
+  QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10
 
 /-- Arithmetic check: the strand-pair count `(10 choose 2)` is `45`. -/
 theorem borromean_strand_pair_count :

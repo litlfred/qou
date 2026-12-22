@@ -54,6 +54,7 @@ from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 
 set_compute_dps()
 mp.mp.dps = 80
@@ -65,15 +66,11 @@ def qbal(n: int, q: mpf) -> mpf:
 
 
 def solve_unified_fixed_point(s: mpf, T_const: mpf, H_norm: mpf, c_loop: mpf) -> mpf:
-    """Solve 1/alpha = T_const + s * alpha * H_norm * (1 - c_loop * alpha) for alpha > 0."""
-    def cubic(alpha: mpf) -> mpf:
-        return (
-            -s * c_loop * H_norm * (alpha ** 3)
-            + s * H_norm * (alpha ** 2)
-            + T_const * alpha
-            - mpf(1)
-        )
-    return mp.findroot(cubic, mpf(1) / T_const)
+    """Solve 1/alpha = T_const + s * alpha * H_norm * (1 - c_loop * alpha) for alpha > 0.
+
+    Certified perturbative branch isolated via interval arithmetic (exact_algebraic, sdx8).
+    """
+    return schwinger_branch(T_const, H_norm, c_loop, s=int(s))
 
 
 def main() -> int:

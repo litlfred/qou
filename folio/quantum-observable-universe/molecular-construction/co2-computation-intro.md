@@ -4,4 +4,4 @@ Carbon monoxide has one bond and therefore no shape. A third atom introduces geo
 
 The last two remarks interpret the result. [The VSEPR remark](#rem:co2-vsepr-and-per-bond-energy) reads electron-pair repulsion minimisation as $\Phi_1$ minimisation over strand orderings and sets up the per-bond energy comparison, which belongs to Volume III, and [the correspondence table](#rem:co2-double-bond-symmetry) matches the concepts of VSEPR theory with braid quantities. Since the selection is conjectural, so is the resulting account of the geometry.
 
-Standard identifier (InChIKey): `CURLTUGMZLYLDI-UHFFFAOYSA-N`. See [`rem:molecular-identifier-map`](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.
+Standard identifier (InChIKey): `CURLTUGMZLYLDI-UHFFFAOYSA-N`. See [the molecular identifier map](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.

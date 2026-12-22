@@ -3,12 +3,12 @@
   "description": "Decisive first gate of the LR modulus ID: does the SU(2)-colored \u03a3(2,3,5) order-5 fibre carry 4 independent components (needed for \u03bb\u22a25 classes) or collapse to D=2?",
   "audit_only": true,
   "tier": "numerical (structural gate)",
-  "computedAt": "2026-11-20T15:43:47.332525+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "computedAt": "2026-12-22T16:26:01.857209+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "keystone_lr_modulus_d2_collapse_test.py",
-  "scriptHash": "44498ec20404",
+  "scriptHash": "68ecb820d987",
   "assertions": [
     {
       "name": "four_colors_evaluated",
@@ -74,7 +74,7 @@
     "on_survive": "amplitude-level |S_{0\u03bb}| test (separate step, not a closure)",
     "on_collapse": "route refuted; needs \u1e90/F_K knot-complement blocks"
   },
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

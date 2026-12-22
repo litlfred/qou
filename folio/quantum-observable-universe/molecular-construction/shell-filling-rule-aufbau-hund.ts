@@ -7,6 +7,7 @@ export default remark({
   uses: ["prop:shell-filling-exchange", "conj:shell-filling-cost-separation", "conj:shell-filling-pairing-gap"],
   tags: ["aufbau", "hund", "shell-filling", "electron-configuration", "slater-integrals"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: In the Lean formalisation, the scaled energies, the $\\tfrac{9}{5}$ criterion, the kernel step and the conclusion are `QOU.Molecular.HundSecondRule.energyF441_lt_energyP441_iff`, `kernel_step_le` and `hund_second_rule_d`. They are stated over any ordered commutative ring." },
     {
       kind: "note",
       date: "2026-12-19",

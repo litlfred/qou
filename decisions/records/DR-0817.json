@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L276",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L276",
+      "ref": "docs/coordination/owner-rulings.md#L473",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L473",
       "quote": "Three-way check plus agreement ratchet … And we need to start putting in a commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent … It can't be an explicit gate because we might not have approved, but in that case, there should be proper stories and it should be stated as a conjecture or there should be a citation to an external paper … This is for offering, review/post publication QA"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 276"
+      "note": "from owner-rulings.md line 473"
     }
   ],
   "summary": "Every result block is exactly one of three things: a narrative statement with an explanatory narrative proof and a consistent, non-vacuous Lean proof; a conjecture with tracking…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L276",
+  "targetLabel": "docs/coordination/owner-rulings.md#L473",
   "tags": {
     "roles": [
       "adjudicator",

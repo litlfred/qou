@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L307",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L307",
+      "ref": "docs/coordination/owner-rulings.md#L504",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L504",
       "quote": "Fix issuws"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 307"
+      "note": "from owner-rulings.md line 504"
     }
   ],
   "summary": "Retire, do not implement, the `proof-build-green` and `proof-no-axiom-growth` stub checkers",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L307",
+  "targetLabel": "docs/coordination/owner-rulings.md#L504",
   "tags": {
     "roles": [
       "adjudicator",

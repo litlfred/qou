@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L544",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L544",
+      "ref": "docs/coordination/owner-rulings.md#L741",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L741",
       "quote": "epxlore g(1/R)"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 544"
+      "note": "from owner-rulings.md line 741"
     }
   ],
   "summary": "F3c: explore g(1/R) (g = f − f(1)), the dual orientation of the bond term",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L544",
+  "targetLabel": "docs/coordination/owner-rulings.md#L741",
   "tags": {
     "roles": [
       "adjudicator",

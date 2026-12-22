@@ -86,15 +86,29 @@ def bloch_wigner(z):
 # ── Color-tube cubic roots at fixed z (the 3 color sheets c_r,c_g,c_b) ─
 # F(c,z)=c³+(4z+1)c²+(6z²+3z+1)c+(4z³+3z²+2z+1)  (def:color-tube-cubic)
 def color_tube_roots(z):
-    """Three roots (color sheets) of the color-tube cubic at fixed z."""
-    z = mp.mpc(z)
-    coeffs = [
-        mp.mpf(1),
-        4 * z + 1,
-        6 * z ** 2 + 3 * z + 1,
-        4 * z ** 3 + 3 * z ** 2 + 2 * z + 1,
-    ]
-    return mp.polyroots(coeffs, maxsteps=400, extraprec=300)
+    """Three roots (color sheets) of the color-tube cubic at fixed REAL z.
+
+    Closed form, no iteration (bean qou-y3xi; was mp.polyroots): for real z
+    the cubic c^3 + b c^2 + c1 c + d has negative discriminant (one real root,
+    one conjugate pair), so Cardano's formula gives the real root with real
+    cube roots, and the pair is the closed-form root of the deflated quadratic
+    c^2 + (b + r) c + (c1 + b r + r^2). Returned as (real, x + iy, x - iy)."""
+    z = mp.mpf(z)
+    b = 4 * z + 1
+    c1 = 6 * z ** 2 + 3 * z + 1
+    d = 4 * z ** 3 + 3 * z ** 2 + 2 * z + 1
+    # depressed cubic t^3 + P t + Q = 0, c = t - b/3
+    P = c1 - b ** 2 / 3
+    Q = 2 * b ** 3 / 27 - b * c1 / 3 + d
+    disc = (Q / 2) ** 2 + (P / 3) ** 3
+    if not disc > 0:
+        raise ValueError("color-tube cubic: expected one real root at real z")
+    s = mp.sqrt(disc)
+    rcbrt = lambda v: mp.sign(v) * mp.cbrt(abs(v))  # the REAL cube root
+    r = rcbrt(-Q / 2 + s) + rcbrt(-Q / 2 - s) - b / 3
+    B, C = b + r, c1 + b * r + r ** 2
+    x, y = -B / 2, mp.sqrt(C - B ** 2 / 4)
+    return [mp.mpc(r, 0), mp.mpc(x, y), mp.mpc(x, -y)]
 
 
 def _sort_roots(roots):

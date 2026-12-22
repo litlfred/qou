@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuniba-etal2016",
+  "library": {
+    "docId": "arxiv-1604.08304v4",
+    "dir": "library/arxiv-1604.08304v4",
+    "pdf": "library/arxiv-1604.08304v4/arxiv-1604.08304v4.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 18,
+    "arxiv": "1604.08304v4"
+  },
+  "type": "article-journal",
+  "title": "Stochastic $R$ matrix for $U_q(A^{(1)}_n)$",
+  "author": [
+    {
+      "family": "Kuniba",
+      "given": "Atsuo"
+    },
+    {
+      "family": "Mangazeev",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Maruyama",
+      "given": "Shouya"
+    },
+    {
+      "family": "Okado",
+      "given": "Masato"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "913",
+  "page": "248-277",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1604.08304",
+  "DOI": "10.1016/j.nuclphysb.2016.09.016",
+  "URL": "https://arxiv.org/abs/1604.08304",
+  "note": "PDF library/arxiv-1604.08304v4/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}
