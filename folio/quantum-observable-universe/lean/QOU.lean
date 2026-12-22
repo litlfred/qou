@@ -698,6 +698,7 @@ import QOU.BraidsAndKnots.NStatConjugateGeneral
 import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
+import QOU.BraidsAndKnots.NucleonStrandLabelTrace
 import QOU.BraidsAndKnots.NucleonWeightSpaceQTrace
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 import QOU.BraidsAndKnots.OneGeneratorHeckeCollapse
