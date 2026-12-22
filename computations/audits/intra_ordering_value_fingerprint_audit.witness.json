@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T17:34:18.820564+00:00",
-  "commitSha": "f0fa2fbf900d425c60283e06b7b766aa3e0496d6",
+  "computedAt": "2026-12-22T09:45:01.927800+00:00",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "assertions": [
     {
       "name": "scan_completed",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "intra_ordering_value_fingerprint_audit",
   "scriptFile": "intra_ordering_value_fingerprint_audit.py",
-  "scriptHash": "e31a9fc39b75",
-  "scriptCommitSha": "e81e6204c34f35c49818a444ba147161b6444687",
+  "scriptHash": "8fdb68a85ac9",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,13 +32,9 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -49,52 +45,8 @@
   "description": "Scans every committed witness for grouped-era |tr_M| values, matched to 15 significant digits against fingerprints computed live from atom_braid_word_3A under both orderings at both documented pins. Keys on the VALUE rather than on a symptom, because the ordering ruling has escaped three symptom-keyed sweeps.",
   "data": {
     "significant_digits_required": 15,
-    "witness_files_scanned": 3851,
+    "witness_files_scanned": 4911,
     "grouped_candidates": {
-      "computations/alpha-k-jones-markov-h3.witness.json": [
-        [
-          "/z",
-          "z",
-          "proton",
-          "n/a",
-          "n/a",
-          "C"
-        ],
-        [
-          "/verification/tr_M(σ_1)",
-          "z",
-          "proton",
-          "n/a",
-          "n/a",
-          "C"
-        ],
-        [
-          "/verification/expected/σ_1",
-          "z",
-          "proton",
-          "n/a",
-          "n/a",
-          "C"
-        ]
-      ],
-      "computations/atomic-mass-via-rho-k.witness.json": [
-        [
-          "/data/rows[0]/tr_M_at_q0",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/data/rows[4]/tr_M_at_q0",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
-        ]
-      ],
       "computations/atomic-tr-m-helium4.witness.json": [
         [
           "/results[0]/disjoint_product/abs_tr_p_50dps",
@@ -103,34 +55,6 @@
           "grouped",
           "either",
           "D"
-        ]
-      ],
-      "computations/audits/fitted-labelled-canonical-audit.witness.json": [
-        [
-          "/data/rows[6]/issues[0]/literal",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/data/rows[9]/issues[0]/literal",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
-      "computations/b-over-a-v5-unified.witness.json": [
-        [
-          "/rows[2]/tr_M_at_q0_markov_peel",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "C"
         ]
       ],
       "computations/beta-decay-matrix.witness.json": [
@@ -179,16 +103,6 @@
           "D"
         ]
       ],
-      "computations/brane-tower-full-channel-trace-audit.witness.json": [
-        [
-          "/data/nucleons/proton/prod_std_jones_markov",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
       "computations/cal4-disguise-hunt.witness.json": [
         [
           "/data/findings[49]/value",
@@ -205,16 +119,6 @@
           "n/a",
           "n/a",
           "C"
-        ]
-      ],
-      "computations/canonical-tr-m-three-path-comparison.witness.json": [
-        [
-          "/rows[2]/bridge_canonical",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
         ]
       ],
       "computations/chain-binding-closed-form.witness.json": [
@@ -303,56 +207,6 @@
           "D"
         ]
       ],
-      "computations/cross-check-trM-wenzl-lr-1ppb.witness.json": [
-        [
-          "/rows[3]/value_a",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
-        ],
-        [
-          "/rows[3]/value_b",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
-        ],
-        [
-          "/rows[4]/value_a",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
-        ],
-        [
-          "/rows[5]/value_a",
-          "helium-3",
-          "proton",
-          "grouped",
-          "bring_color_weighted",
-          "D"
-        ],
-        [
-          "/rows[8]/value_a",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/rows[8]/value_b",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
       "computations/delta-q-decoration.witness.json": [
         [
           "/parameters/z",
@@ -397,14 +251,30 @@
           "D"
         ]
       ],
-      "computations/h2o-bond-angle-magnitude-vsepr.witness.json": [
+      "computations/entanglement-orders.witness.json": [
         [
-          "/parameters/w_bond_tr_M",
-          "z",
+          "/particles[0]/orders/0/contribution",
           "proton",
-          "n/a",
-          "n/a",
-          "C"
+          "proton",
+          "grouped",
+          "either",
+          "D"
+        ],
+        [
+          "/particles[2]/orders/0/contribution",
+          "deuteron",
+          "proton",
+          "grouped",
+          "bring_color_weighted",
+          "D"
+        ],
+        [
+          "/particles[4]/orders/0/contribution",
+          "helium-3",
+          "proton",
+          "grouped",
+          "bring_color_weighted",
+          "D"
         ]
       ],
       "computations/habiro/habiro-neutron-cross-check.witness.json": [
@@ -420,50 +290,6 @@
       "computations/logratio-exactly-extensive.witness.json": [
         [
           "/data/species/pp/g_free_trace_growth",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
-      "computations/markov-identity-symbolic.witness.json": [
-        [
-          "/results[0]/residual_evaluations/proton_q0/peel",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
-      "computations/markov/markov-pipeline-cross-validation.witness.json": [
-        [
-          "/assertions[2]/computed",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/assertions[2]/expected",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/data/checks[2]/realizer_value",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/data/checks[2]/term6_value",
           "proton",
           "proton",
           "grouped",
@@ -557,16 +383,6 @@
           "D"
         ]
       ],
-      "computations/probes/b-pred-mirror-slope-closed-form.witness.json": [
-        [
-          "/parameters/tau_p",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ]
-      ],
       "computations/probes/casimir-phi-q-markov-probe.witness.json": [
         [
           "/data/markov_parameters/z_M_v1",
@@ -583,6 +399,16 @@
           "n/a",
           "n/a",
           "C"
+        ]
+      ],
+      "computations/probes/classical-floor-and-rstar-d-band-80dps.witness.json": [
+        [
+          "/data/part_a_qou_zrx2_interface_parity_and_floor_shares/floor_shares_convention_D_80dps/3He/grouped/tr_atom",
+          "helium-3",
+          "proton",
+          "grouped",
+          "bring_color_weighted",
+          "D"
         ]
       ],
       "computations/probes/he4-body-order-shortfall-location.witness.json": [
@@ -611,6 +437,16 @@
           "C"
         ]
       ],
+      "computations/probes/hecke-sparse-scaling-and-interleaved-vhat.witness.json": [
+        [
+          "/data/qou_m45w_interleaved_vs_grouped_vhat/nucleon_11letter_comparison_85dps/proton_grouped_V0_V1_D",
+          "proton",
+          "proton",
+          "grouped",
+          "either",
+          "D"
+        ]
+      ],
       "computations/probes/interface-knot-markov-z-convention-d.witness.json": [
         [
           "/results/strict_averaged/3He/full",
@@ -626,6 +462,32 @@
           "proton",
           "borromean",
           "strict_averaged",
+          "D"
+        ]
+      ],
+      "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json": [
+        [
+          "/data/factor_comparison_80dps/grouped_vs_interleaved_convD/V_p0_times_V_p1",
+          "proton",
+          "proton",
+          "grouped",
+          "either",
+          "D"
+        ],
+        [
+          "/data/per_atom_arms/3He/D1a_per_gen_convD_pos_arg/T1_atom",
+          "helium-3",
+          "proton",
+          "grouped",
+          "bring_color_weighted",
+          "D"
+        ],
+        [
+          "/data/per_atom_arms/3He/D1b_per_gen_convD_neg_pentagon/T1_atom",
+          "helium-3",
+          "proton",
+          "grouped",
+          "bring_color_weighted",
           "D"
         ]
       ],
@@ -648,6 +510,16 @@
         ],
         [
           "/results[3]/fpn",
+          "z",
+          "proton",
+          "n/a",
+          "n/a",
+          "C"
+        ]
+      ],
+      "computations/probes/nucleon-crossing-mirror-bar-tworow-closure-scale-probe.witness.json": [
+        [
+          "/data/z_m_reciprocal_sum_param",
           "z",
           "proton",
           "n/a",
@@ -678,6 +550,16 @@
           "proton",
           "grouped",
           "bring_color_weighted",
+          "D"
+        ]
+      ],
+      "computations/probes/qbeta-derived-w-witness-bisect.witness.json": [
+        [
+          "/data/grouped_80dps/tau_p",
+          "proton",
+          "proton",
+          "grouped",
+          "either",
           "D"
         ]
       ],
@@ -785,16 +667,6 @@
           "D"
         ]
       ],
-      "computations/rho-k-h3a-counit-canonical-integral.witness.json": [
-        [
-          "/result/trM_mass_reading_sum_y_chi",
-          "deuteron",
-          "proton",
-          "grouped",
-          "strict_averaged",
-          "D"
-        ]
-      ],
       "computations/tr-m-jones-markov-cross-check.witness.json": [
         [
           "/data/cross_check_table[0]/canonical_abs_tr_M",
@@ -869,7 +741,7 @@
       ],
       "computations/witness-value-copy-audit.witness.json": [
         [
-          "/findings[199]/literal",
+          "/findings[150]/literal",
           "proton",
           "proton",
           "grouped",
@@ -877,36 +749,12 @@
           "D"
         ],
         [
-          "/findings[316]/literal",
+          "/findings[158]/literal",
           "proton",
           "proton",
           "grouped",
           "either",
           "D"
-        ],
-        [
-          "/findings[345]/literal",
-          "proton",
-          "proton",
-          "grouped",
-          "either",
-          "D"
-        ],
-        [
-          "/findings[414]/literal",
-          "z",
-          "proton",
-          "n/a",
-          "n/a",
-          "C"
-        ],
-        [
-          "/findings[424]/literal",
-          "z",
-          "proton",
-          "n/a",
-          "n/a",
-          "C"
         ]
       ]
     },
@@ -916,91 +764,63 @@
       "computations/probes/binding-production-route-c-vs-d-trit-heli.witness.json",
       "computations/probes/binding-sum-c-vs-d-deut.witness.json",
       "computations/probes/binding-sum-c-vs-d-trit-heli.witness.json",
-      "computations/probes/colour-weighting-across-mixed-nuclei.witness.json",
-      "computations/probes/colour-weighting-trace-magnitude.witness.json",
-      "computations/probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe.witness.json"
+      "computations/probes/colour-weighting-across-mixed-nuclei.witness.json"
     ],
     "grouped_actionable": [
-      "computations/alpha-k-jones-markov-h3.witness.json",
       "computations/atomic-tr-m-helium4.witness.json",
+      "computations/beta-decay-matrix.witness.json",
       "computations/binding-combiner-markov-peel-fallback.witness.json",
-      "computations/brane-tower-full-channel-trace-audit.witness.json",
-      "computations/convergence-safe-vhat-tower.witness.json",
       "computations/delta-q-decoration.witness.json",
-      "computations/h2o-bond-angle-magnitude-vsepr.witness.json",
-      "computations/probes/b-pred-mirror-slope-closed-form.witness.json",
+      "computations/entanglement-orders.witness.json",
       "computations/probes/casimir-phi-q-markov-probe.witness.json",
+      "computations/probes/classical-floor-and-rstar-d-band-80dps.witness.json",
       "computations/probes/he4-body-order-shortfall-location.witness.json",
+      "computations/probes/hecke-sparse-scaling-and-interleaved-vhat.witness.json",
       "computations/probes/interface-knot-markov-z-convention-d.witness.json",
+      "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json",
       "computations/probes/mayer-threebody-sign-threshold.witness.json",
+      "computations/probes/nucleon-crossing-mirror-bar-tworow-closure-scale-probe.witness.json",
       "computations/probes/path-b-defect-binding-probe.witness.json",
+      "computations/probes/qbeta-derived-w-witness-bisect.witness.json",
       "computations/probes/ursell-alternation-sign-identity.witness.json",
-      "computations/qbeta/qbeta-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json",
       "computations/qbeta/qbeta-klr-composite4-preflight-run.witness.json",
       "computations/vhat-per-crossing-chain.witness.json",
-      "computations/vhat-std-vs-full-tower-compare.witness.json",
       "computations/vhat-tower-im-cancellation.witness.json"
     ],
     "grouped_downstream_reflections": [
-      "computations/atomic-mass-via-rho-k.witness.json",
-      "computations/audits/fitted-labelled-canonical-audit.witness.json",
       "computations/binding-K-direct.witness.json",
       "computations/cal4-disguise-hunt.witness.json",
-      "computations/canonical-tr-m-three-path-comparison.witness.json",
+      "computations/convergence-safe-vhat-tower.witness.json",
       "computations/cross-check-trM-1ppb.witness.json",
-      "computations/cross-check-trM-wenzl-lr-1ppb.witness.json",
       "computations/derivation-chain-audit.witness.json",
       "computations/habiro/habiro-neutron-cross-check.witness.json",
-      "computations/markov-identity-symbolic.witness.json",
-      "computations/markov/markov-pipeline-cross-validation.witness.json",
       "computations/mass-formula-6term-mpfr-50dps.witness.json",
       "computations/nucleus-real-sdp-proton.witness.json",
       "computations/phase5/phase2-m-e-hecke-diagnostic.witness.json",
       "computations/probes/rho-f-categorical-probe.witness.json",
       "computations/qbeta/qbeta-bond-factors-derived.witness.json",
+      "computations/qbeta/qbeta-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-mixed-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-option-e-order-dof-range.witness.json",
-      "computations/rho-k-h3a-counit-canonical-integral.witness.json",
       "computations/tr-m-jones-markov-cross-check.witness.json",
+      "computations/vhat-std-vs-full-tower-compare.witness.json",
       "computations/witness-value-copy-audit.witness.json"
     ],
     "grouped_unresolved_producer": [
-      "computations/b-over-a-v5-unified.witness.json",
-      "computations/beta-decay-matrix.witness.json",
       "computations/chain-binding-closed-form.witness.json",
       "computations/logratio-exactly-extensive.witness.json"
     ],
     "producer_classification": {
-      "computations/alpha-k-jones-markov-h3.witness.json": {
-        "kind": "computes",
-        "why": "calls build_seminormal_matrices",
-        "scriptFile": "alpha_k_jones_markov_h3.py"
-      },
-      "computations/atomic-mass-via-rho-k.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "atomic_mass_via_rho_k.py"
-      },
       "computations/atomic-tr-m-helium4.witness.json": {
         "kind": "computes",
         "why": "calls atom_braid_word_3A, tr_M_via_wenzl_bridge_mpfr",
         "scriptFile": "atomic_tr_m_helium4.py"
       },
-      "computations/audits/fitted-labelled-canonical-audit.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "fitted_labelled_canonical_audit.py"
-      },
-      "computations/b-over-a-v5-unified.witness.json": {
-        "kind": "unresolved",
-        "why": "witness names no scriptFile",
-        "scriptFile": null
-      },
       "computations/beta-decay-matrix.witness.json": {
-        "kind": "unresolved",
-        "why": "witness names no scriptFile",
-        "scriptFile": null
+        "kind": "neither",
+        "why": "no trace call and no artifact read — hardcodes, or computes inline",
+        "scriptFile": "beta-decay-matrix.py"
       },
       "computations/binding-K-direct.witness.json": {
         "kind": "reflects",
@@ -1012,20 +832,10 @@
         "why": "calls atom_braid_word_3A",
         "scriptFile": "binding_combiner_markov_peel_fallback.py"
       },
-      "computations/brane-tower-full-channel-trace-audit.witness.json": {
-        "kind": "neither",
-        "why": "no trace call and no artifact read — hardcodes, or computes inline",
-        "scriptFile": "brane_tower_full_channel_trace_audit.py"
-      },
       "computations/cal4-disguise-hunt.witness.json": {
         "kind": "reflects",
         "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "cal4_disguise_hunt.py"
-      },
-      "computations/canonical-tr-m-three-path-comparison.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "canonical_tr_m_three_path_comparison.py"
       },
       "computations/chain-binding-closed-form.witness.json": {
         "kind": "unresolved",
@@ -1033,19 +843,14 @@
         "scriptFile": null
       },
       "computations/convergence-safe-vhat-tower.witness.json": {
-        "kind": "neither",
-        "why": "no trace call and no artifact read — hardcodes, or computes inline",
+        "kind": "reflects",
+        "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "convergence_safe_vhat_tower.py"
       },
       "computations/cross-check-trM-1ppb.witness.json": {
         "kind": "reflects",
         "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "cross_check_trM_1ppb.py"
-      },
-      "computations/cross-check-trM-wenzl-lr-1ppb.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "cross_check_trM_wenzl_lr_1ppb.py"
       },
       "computations/delta-q-decoration.witness.json": {
         "kind": "neither",
@@ -1057,10 +862,10 @@
         "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "derivation_chain_validator.py"
       },
-      "computations/h2o-bond-angle-magnitude-vsepr.witness.json": {
+      "computations/entanglement-orders.witness.json": {
         "kind": "neither",
         "why": "no trace call and no artifact read — hardcodes, or computes inline",
-        "scriptFile": "h2o_bond_angle_magnitude_vsepr.py"
+        "scriptFile": "entanglement_orders.py"
       },
       "computations/habiro/habiro-neutron-cross-check.witness.json": {
         "kind": "reflects",
@@ -1071,16 +876,6 @@
         "kind": "unresolved",
         "why": "witness names no scriptFile",
         "scriptFile": null
-      },
-      "computations/markov-identity-symbolic.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "markov/markov_identity_symbolic_probe.py"
-      },
-      "computations/markov/markov-pipeline-cross-validation.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "markov_pipeline_cross_validator.py"
       },
       "computations/mass-formula-6term-mpfr-50dps.witness.json": {
         "kind": "reflects",
@@ -1097,35 +892,55 @@
         "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "phase2_proton_m_e_hecke_diagnostic.py"
       },
-      "computations/probes/b-pred-mirror-slope-closed-form.witness.json": {
-        "kind": "computes",
-        "why": "calls tr_M_via_wenzl_bridge_mpfr",
-        "scriptFile": "b_pred_mirror_slope_closed_form.py"
-      },
       "computations/probes/casimir-phi-q-markov-probe.witness.json": {
         "kind": "neither",
         "why": "no trace call and no artifact read — hardcodes, or computes inline",
         "scriptFile": "casimir_phi_q_markov_probe.py"
+      },
+      "computations/probes/classical-floor-and-rstar-d-band-80dps.witness.json": {
+        "kind": "computes",
+        "why": "calls atom_braid_word_3A",
+        "scriptFile": "classical_floor_and_rstar_d_band_80dps_probe.py"
       },
       "computations/probes/he4-body-order-shortfall-location.witness.json": {
         "kind": "neither",
         "why": "no trace call and no artifact read — hardcodes, or computes inline",
         "scriptFile": "he4_body_order_shortfall_location_probe.py"
       },
+      "computations/probes/hecke-sparse-scaling-and-interleaved-vhat.witness.json": {
+        "kind": "computes",
+        "why": "calls atom_braid_word_3A",
+        "scriptFile": "hecke_sparse_scaling_and_interleaved_vhat_probe.py"
+      },
       "computations/probes/interface-knot-markov-z-convention-d.witness.json": {
         "kind": "computes",
         "why": "calls atom_braid_word_3A",
         "scriptFile": "interface_knot_markov_z_convention_d_probe.py"
+      },
+      "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json": {
+        "kind": "computes",
+        "why": "calls atom_braid_word_3A",
+        "scriptFile": "m45w_t2_t3_convention_d_probe.py"
       },
       "computations/probes/mayer-threebody-sign-threshold.witness.json": {
         "kind": "neither",
         "why": "no trace call and no artifact read — hardcodes, or computes inline",
         "scriptFile": "mayer_threebody_sign_threshold_probe.py"
       },
+      "computations/probes/nucleon-crossing-mirror-bar-tworow-closure-scale-probe.witness.json": {
+        "kind": "neither",
+        "why": "no trace call and no artifact read — hardcodes, or computes inline",
+        "scriptFile": "nucleon_crossing_mirror_bar_tworow_closure_scale_probe.py"
+      },
       "computations/probes/path-b-defect-binding-probe.witness.json": {
         "kind": "neither",
         "why": "no trace call and no artifact read — hardcodes, or computes inline",
         "scriptFile": "path_b_defect_binding_probe.py"
+      },
+      "computations/probes/qbeta-derived-w-witness-bisect.witness.json": {
+        "kind": "computes",
+        "why": "calls atom_braid_word_3A, build_seminormal_matrices_mp",
+        "scriptFile": "qbeta_derived_w_witness_bisect_probe.py"
       },
       "computations/probes/rho-f-categorical-probe.witness.json": {
         "kind": "reflects",
@@ -1143,8 +958,8 @@
         "scriptFile": "qbeta_bond_factors_derived_probe.py"
       },
       "computations/qbeta/qbeta-chain-closed-form.witness.json": {
-        "kind": "neither",
-        "why": "no trace call and no artifact read — hardcodes, or computes inline",
+        "kind": "reflects",
+        "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "qbeta_chain_closed_form_probe.py"
       },
       "computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json": {
@@ -1167,11 +982,6 @@
         "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "qbeta_option_e_order_dof_range_probe.py"
       },
-      "computations/rho-k-h3a-counit-canonical-integral.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
-        "scriptFile": "rho_k_h3a_counit_canonical_integral.py"
-      },
       "computations/tr-m-jones-markov-cross-check.witness.json": {
         "kind": "reflects",
         "why": "reads artifacts; calls no trace machinery",
@@ -1183,8 +993,8 @@
         "scriptFile": "vhat_per_crossing_chain.py"
       },
       "computations/vhat-std-vs-full-tower-compare.witness.json": {
-        "kind": "neither",
-        "why": "no trace call and no artifact read — hardcodes, or computes inline",
+        "kind": "reflects",
+        "why": "reads artifacts; calls no trace machinery",
         "scriptFile": "vhat_std_vs_full_tower_compare.py"
       },
       "computations/vhat-tower-im-cancellation.witness.json": {
@@ -1203,14 +1013,17 @@
       "computations/a-K-via-lp-dual-hecke-basis.witness.json",
       "computations/a-K-via-lp-dual.witness.json",
       "computations/applied-uniqueness-mass-table.witness.json",
+      "computations/atomic-mass-via-rho-k.witness.json",
       "computations/atomic-tr-m-helium4-canonical.witness.json",
       "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
       "computations/atomic-tr-m-mpfr-50dps.witness.json",
       "computations/audits/canonical-a-k-magnitude-audit.witness.json",
       "computations/audits/deuteron-delta-i-audit.witness.json",
+      "computations/binding-block-multiplicative.witness.json",
       "computations/binding-triangle-3body-cluster.witness.json",
       "computations/brng-dominant-summand-ursell.witness.json",
       "computations/brng-two-row-dominant-block-a6.witness.json",
+      "computations/build-six-term-substrate-model-b.witness.json",
       "computations/canonical-mass-table-extended.witness.json",
       "computations/canonical-tr-m-via-chi-cache-muon.witness.json",
       "computations/canonical-tr-m-via-chi-cache.witness.json",
@@ -1221,9 +1034,11 @@
       "computations/chi-tritium-h9-at-q0-50dps-muon.witness.json",
       "computations/cross-check-trM-1ppb.witness.json",
       "computations/cross-check-trM-cw-seminormal.witness.json",
+      "computations/cross-check-trM-wenzl-lr-1ppb.witness.json",
       "computations/d-from-scratch.witness.json",
+      "computations/delta-lambda-2row-stratum.witness.json",
       "computations/delta-lambda-empirical-tabulation.witness.json",
-      "computations/delta-lambda-two-factor-phase2.witness.json",
+      "computations/delta-lambda-q-sweep-2row.witness.json",
       "computations/deltalambda/he4-binding-k-presentation-correction.witness.json",
       "computations/deltalambda/ka-additive-cluster-derivation.witness.json",
       "computations/deltalambda/perknot-pn-bond-mayer-grounding.witness.json",
@@ -1233,11 +1048,14 @@
       "computations/habiro-coefficients-neutron.witness.json",
       "computations/habiro-coefficients-proton.witness.json",
       "computations/habiro/habiro-coefficients-atomic.witness.json",
+      "computations/habiro/habiro-coefficients-interpolate.witness.json",
       "computations/habiro/habiro-exact-qbeta.witness.json",
       "computations/habiro/habiro-interpolate-cross-validation.witness.json",
+      "computations/laurentq-a5-ceiling-measure.witness.json",
       "computations/low-isotope-mass-table.witness.json",
       "computations/markov/markov-peel-atomic-tr-m-muon.witness.json",
       "computations/markov/markov-peel-atomic-tr-m.witness.json",
+      "computations/markov/markov-pipeline-cross-validation.witness.json",
       "computations/markov/markov-substrate-realization.witness.json",
       "computations/markov/markov_weights_symbolic.witness.json",
       "computations/per-knot-density-per-block-wiring.witness.json",
@@ -1245,8 +1063,13 @@
       "computations/phase5/phase2-m-e-hecke-diagnostic.witness.json",
       "computations/probe-9b-laurent-degree-10a5.witness.json",
       "computations/probe-9b-manybody-expansion.witness.json",
+      "computations/probes/b-pred-mirror-slope-closed-form.witness.json",
+      "computations/probes/beta_routes_two_term/beta-routes-two-term.witness.json",
       "computations/probes/binding-closed-form-c-vs-d.witness.json",
       "computations/probes/branching-pushforward-entangled-support.witness.json",
+      "computations/probes/bring-reeb-layered-nastokes-probe.witness.json",
+      "computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json",
+      "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.witness.json",
       "computations/probes/gap-a4-He3-residual-probe-perknot-rerun.witness.json",
       "computations/probes/gap-a4-L1-light-series-probe-perknot-rerun.witness.json",
       "computations/probes/gap-a4-L1-light-series-probe.witness.json",
@@ -1255,16 +1078,21 @@
       "computations/probes/gap-a4-T4-schur-weyl-icosahedral-probe-perknot-rerun.witness.json",
       "computations/probes/graded-hecke-energy-probe.witness.json",
       "computations/probes/gram-norm-binding-probe.witness.json",
+      "computations/probes/he4_closed_form/he4-closed-form.witness.json",
+      "computations/probes/he4_crossing_remainder/he4-crossing-remainder.witness.json",
+      "computations/probes/hecke-sparse-scaling-and-interleaved-vhat.witness.json",
       "computations/probes/interface-knot-markov-z-convention-d.witness.json",
       "computations/probes/lr-a3-three-factor-branching.witness.json",
+      "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json",
       "computations/probes/nastokes-orbit-symmetric-readout.witness.json",
       "computations/probes/nucleon-h3-marshalling-divergence.witness.json",
       "computations/probes/nucleon-sign-block-n3-probe.witness.json",
-      "computations/probes/option-a-vol-per-knot-light-series.witness.json",
       "computations/probes/path-b-habiro-mass-probe.witness.json",
+      "computations/probes/qbeta-derived-w-witness-bisect.witness.json",
       "computations/probes/qbeta-habiro-element-probe.witness.json",
       "computations/probes/rho-k-h3a-co-casimir-perknot-rerun.witness.json",
       "computations/probes/two-nucleon-bond-response-arity-probe.witness.json",
+      "computations/probes/untapped_algebraic_invariants_proton_probe.witness.json",
       "computations/qbeta/qbeta-bar-parity-forces-a-unique-quark-letter.witness.json",
       "computations/qbeta/qbeta-embedding-energy-can-discriminate.witness.json",
       "computations/qbeta/qbeta-habiro-pochhammer-convention.witness.json",
@@ -1286,13 +1114,7 @@
     "source_hardcoded_grouped": {
       "computations/markov/assembly_chain_11_letter_recompute_probe.py": [
         [
-          130,
-          "0.987743757144974407621841",
-          "neutron",
-          "muon-live"
-        ],
-        [
-          132,
+          151,
           "0.9232332299116371",
           "neutron",
           "proton"
@@ -1300,7 +1122,7 @@
       ],
       "computations/probes/colour_weighting_across_mixed_nuclei_probe.py": [
         [
-          89,
+          93,
           "0.575090871629810316751632",
           "deuteron",
           "proton"
@@ -1308,13 +1130,13 @@
       ],
       "computations/probes/path_b_defect_binding_probe.py": [
         [
-          157,
+          159,
           "1.145759692457300869689081",
           "proton",
           "proton"
         ],
         [
-          161,
+          163,
           "0.403767036851428170368670",
           "helium-3",
           "proton"
@@ -1330,19 +1152,19 @@
       ],
       "computations/qbeta/qbeta_chain_closed_form_probe.py": [
         [
-          136,
+          143,
           "1.1457596924573008697",
           "proton",
           "proton"
         ],
         [
-          141,
+          148,
           "1.14575969245730086",
           "proton",
           "proton"
         ],
         [
-          143,
+          150,
           "1.14575969245730086",
           "proton",
           "proton"
@@ -1350,7 +1172,7 @@
       ],
       "computations/qbeta/qbeta_mixed_chain_closed_form_probe.py": [
         [
-          120,
+          122,
           "1.1457596924573008697",
           "proton",
           "proton"
