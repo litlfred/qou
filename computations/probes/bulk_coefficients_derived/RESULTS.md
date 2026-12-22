@@ -549,3 +549,19 @@ bulk, so changing one cell weight to fix ⁴He would move a_vol∞ too (D6's v_c
 through the light sector is the pairing scale (3/4)·w_tet. The fit audit (`docs/audits/2026-12-17-stage-t2-fit-audit.md`,
 row L + U) lists its 3·w_tet/2 as "not derived here", picked from a menu with 4·w_tet. That makes it the first ⁴He lead
 to check against the corpus. No value is proposed here.
+
+## 22. Corpus check on both leads (no new code)
+
+* **Hinge.** The corpus calls w_hinge = b·ρ²·η_TV "a gluing correction, not a cell weight", and leaves it untested
+  (`docs/audits/2026-12-07-octahedral-weight-derivation.md`, caveat). η_TV is cited from Turaev–Viro, but production's
+  additive cell grammar has no Turaev–Viro origin (`2026-12-05-octahedral-cavities-strong-deficit.md`, point 3). The
+  shelling rule, which forces the octahedron's b·ρ⁴, does not cover the hinge either: the hinge is a union of two
+  tetrahedra, not a cell. Applied to it as if it were a six-vertex cell, the rule would give b·ρ⁴ = 5.05 MeV, fourteen
+  times the present 0.36. That is far beyond the change D6 points to, so it is not the reading. **No derivation of the
+  hinge exists in the corpus.**
+* **Pairing scale.** The fit audit (SH4) quotes the producer: "strength G: a labelled reading, NOT derived". The gap
+  (3/2)·w_tet/√A is the textbook 1/√A form, and ⁴He's +(3/4)w_tet is that same law at A = 4. **No derivation exists in
+  the corpus either.**
+
+Both leads are open corpus objects, so either next step means deriving a new weight. That is new mathematics, and it
+waits on the owner.
