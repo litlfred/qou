@@ -2,7 +2,7 @@
 # qou-pin5
 $schema: bean/1.0.0
 title: 436 producers write witnesses with a raw json.dump — 14 pinned witnesses are one rerun away from losing their pin
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -109,3 +109,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-19 re-measure (thread "Move mass producer to mpf end to end")
 Scan over computations/**/*.witness.json carrying q0Anchor whose producer (scriptFile/producer) uses json.dump/write_text and none of WitnessBuilder, stamp_staleness_metadata, atomic_write_json, q0_stamped, .save(): 48. Of those 43 already write q0Anchor in their own source (hand-rolled stamp in the payload), so their pin is produced, not backfilled. Genuinely unstamped producers: 5 witnesses / 4 producers: probes/aomega_m3_pretzel_stokes_x_exact_probe.py (2 witnesses, --write argv path), probes/beta_residual_shell_locus/mirror_probe.py and probes/pairing_strand_scale/count_probe.py (write mirror_result.json / count.witness.json in cwd, not the committed edge_link_closure/ witness names), probes/alpha_placement_disjoint_tets/joint_probe.py (writes joint.json, committed witness is boost_tiering_gap_uses/boost-tiering-joint). For those three the committed witness path is not what the producer writes, so a one-call stamp would not keep that pin alive without also fixing the output path. No change made.
+
+## 2026-12-22T10:00Z drained (thread "Work the backlog, lane 1 of 3 (evening)")
+Re-measured on main 9676a20141, matching each witness to the producer in ITS OWN folder: 0 witnesses with a q0Anchor have a producer that writes with a raw json.dump and no stamp. The five left on 2026-12-19 were: aomega_m3_pretzel (2), now q0_stamped; and three matched by file name alone to the wrong folder (edge_link_closure/mirror_probe.py, count_probe.py and boost_tiering_gap_uses/joint_probe.py are the real producers, and all three stamp). 8 pinned witnesses have no Python producer in computations/ (3 Rust, 1 in scripts/, 4 with none on disk: chi-helium-4-h12-at-q0-50dps-binding, keystone-qdeform-projector-shift, keystone-wrt-schurweyl-plancherel-4count, q-beta-predicted). Those cannot lose a pin by a re-run; the missing producers are the provenance backlog (qou-w3dm).
