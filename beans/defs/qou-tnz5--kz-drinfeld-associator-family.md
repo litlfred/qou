@@ -21,3 +21,7 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 ## 2026-12-22T19:00:00Z claimed (thread "Prove Bragg spacing for crystals")
 
 Slicing: Drinfeld/* layer first (Hexagon 18, Duals 13, Braiding 8, Assoc 8, Twist 7, RibbonDH 7, ...), one chain-split per module, names unchanged. Family debt on baseline: 299 over 44 modules.
+
+## 2026-12-22 split attempt
+
+Branch claude/tnz5-kz-1797965854 (624ff62b15): per-theorem splits of Drinfeld Hexagon/Braiding/Twist and KZHolonomy FlatCocycle build (debt 34 -> 5), but the 28 new chain modules carry Matrix uses (net +56 on the matrix-use ratchet, 28 NEW crossings), so not opened as a PR. KZComplex, KohnoTwoPoint, KZHexagon, LocalMonodromy, KZPentagon, KZShift, Duals, KZIntertwine, KohnoAssemblyGL, KohnoWeighted: splitting breaks existing chains or leaves nothing movable. 185 of the family debt is algebraic and needs the Associator restatement (owner card pending).
