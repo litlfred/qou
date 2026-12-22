@@ -1,0 +1,143 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1210.5756v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1210.5756v1#theorem:2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "1-3",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "1-3",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "1-3",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#theorem:6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6",
+    "pages": "3-6",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#theorem:7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "7",
+    "pages": "3-6",
+    "block": "thm-sec-001-02"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#lemma:2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "3-6",
+    "block": "lem-sec-001-03"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#corollary:1",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "3-6",
+    "block": "cor-sec-001-04"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#corollary:2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "3-6",
+    "block": "cor-sec-001-05"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#lemma:3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "7-8",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#lemma:4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "8-13",
+    "block": "lem-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#lemma:5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "8-13",
+    "block": "lem-sec-006-02"
+   },
+   {
+    "claim": "arxiv-1210.5756v1#lemma:6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "6",
+    "pages": "8-13",
+    "block": "lem-sec-006-03"
+   }
+  ],
+  "tally": {
+   "paper-cited": 12
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Contact graphs of unit sphere packings revisited",
+  "reference": "bezdek-reid2013",
+  "authors": [
+   "Károly Bezdek",
+   "Samuel Reid"
+  ],
+  "issued": "2013",
+  "container": "Journal of Geometry",
+  "url": "https://arxiv.org/abs/1210.5756"
+ }
+}

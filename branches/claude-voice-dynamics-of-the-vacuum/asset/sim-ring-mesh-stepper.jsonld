@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-ring-mesh-stepper.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-dynamics-of-the-vacuum",
+    "sha": "7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925",
+    "pr": "claude/voice-dynamics-of-the-vacuum",
+    "run": "51097325224"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-ring-mesh-stepper",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-ring-mesh-stepper",
+      "path": "simulators/qou_ring_mesh.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

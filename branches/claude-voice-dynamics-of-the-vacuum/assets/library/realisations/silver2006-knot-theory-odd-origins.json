@@ -1,0 +1,82 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "silver2006-knot-theory-odd-origins",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "3-6"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "3-6"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-7"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-7"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-7"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "silver2006-knot-theory-odd-origins#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925/folio/quantum-observable-universe/knots-particles-confinement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Knot Theory's Odd Origins",
+  "reference": "silver2006knotorigins",
+  "authors": [
+   "Daniel S. Silver"
+  ],
+  "issued": "2006",
+  "container": "American Scientist",
+  "url": "https://doi.org/10.1511/2006.58.158"
+ }
+}
