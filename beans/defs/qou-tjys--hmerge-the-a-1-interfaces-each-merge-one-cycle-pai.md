@@ -2,14 +2,14 @@
 # qou-tjys
 $schema: bean/1.0.0
 title: 'hmerge: the A-1 interfaces each merge one cycle pair -- discharge ClassicalTraceFloor''s second stated hypothesis'
-status: in-progress
+status: todo
 pr: 8197
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T22:01:59Z
-updated_at: 2026-12-22T10:59:27Z
+updated_at: 2026-12-22T11:08:25Z
 parent: qou-v2om
 ---
 
@@ -102,3 +102,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8197, closed o
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-05: "beans(qou-tjys): Lean half done — and the block collapsed further than predicted"). The work may be partly or fully done. Read the bean before you close it.
 
 _2026-12-22T10:59:27Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open research, released.** No work on main since its last recorded wall or since its batch PR was closed on 2026-11-20; what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
+Checked against qou `main` at `9f00384e0b`.
