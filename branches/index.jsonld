@@ -22,22 +22,6 @@
       "title": "Prove Theorem 1.0.1 of the Leitner thesis in Lean; flatness, PBW freeness and Theorem 3.7 on letters"
     },
     {
-      "@id": "./claude-project-thread-1nclwx/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-1nclwx/_build-record.json"
-      },
-      "slug": "claude-project-thread-1nclwx",
-      "branch": "claude/project-thread-1nclwx",
-      "commit": "d02a9144ef04fb3a160208c03ce1bfa066c72563",
-      "builtAt": "2026-12-22T20:18:53Z",
-      "pr": 17493,
-      "title": "Blocks for three dilogarithm results the 5\u2082 files already prove"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",

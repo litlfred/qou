@@ -2,13 +2,13 @@
   "$schema": "qou-retired-preview/v1",
   "slug": "claude-project-thread-1nclwx",
   "branch": "claude/project-thread-1nclwx",
-  "pr": 17149,
-  "prClosedAt": "2026-12-22T13:08:31Z",
+  "pr": 17493,
+  "prClosedAt": "2026-12-22T21:11:52Z",
   "prMerged": true,
   "buildRecord": {
-    "builtAt": "2026-12-22T12:55:37Z",
-    "commit": "fff922e50f7d6108d09c52d292e70f49ad2bc608",
-    "base": "7d0e5a2e2f01f47b31ad593f14ad6402766c8a4f",
+    "builtAt": "2026-12-22T20:18:53Z",
+    "commit": "d02a9144ef04fb3a160208c03ce1bfa066c72563",
+    "base": "826917c19cf0a4b8238eb0730a012ce52bf17ef0",
     "builder": "agent"
   }
 }
