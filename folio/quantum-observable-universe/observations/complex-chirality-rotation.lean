@@ -1,65 +1,64 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Nat.Basic
+/-
+  The mirror is complex conjugation on the unit circle.
 
-/-!
-# Chirality as continuous phase rotation (conjectural)
+  Companion: complex-chirality-rotation.md (prop:mirror-conjugation-unit-circle)
+  Path: folio/quantum-observable-universe/observations/
 
-Class-axiomatised stub for `conj:complex-chirality-rotation`: in
-the pre-observable sector (complex substrate `q = |q| · exp(iθ)`),
-the particle/antiparticle distinction is governed by the phase
-`θ`. CPT emerges as the `ℤ/2` quotient of a `U(1)` chirality
-rotation upon projection to the observable sector.
+  Owner card tap 17:28:39Z 2026-12-15, option "Restate on the unit circle"
+  (thread "Define and report the T3 braid conjectures", issue #14939).  The
+  previous file stated the audited-false phase law as three opaque Props; it
+  is in fsh-guts at retired-blocks/t3-braid-pullback-2026-12-15.
 
--- Ref: [leitner2026]
-Per `AGENTS.md §3b-cond`, opaque Props + class fields + sorry
-instance per claim.
-
-## References
-
-- `[leitner2026]` `conj:complex-chirality-rotation`
-- `[leitner2026]` `rem:complex-aether-interpretation`
-- `[leitner2026]` `rem:chirality-trefoil-electron-positron`
+  Ring-first: integer Laurent polynomials, any commutative star ring, no
+  fractions.  The mirror of a braid sends its trace `f(q)` to `f(q⁻¹)`
+  (`LaurentPolynomial.invert`); on a unit `z` with `star z = z⁻¹` that is
+  `star (f z)`, so a word and its mirror have equal modulus there.
 -/
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.Algebra.Star.Basic
 
-namespace QOU.ComplexChiralityRotation
+namespace QOU.Observations.MirrorConjugation
 
-/-- **Sub-claim (1: phase factor on crossing energy)**: for any
-    crossing number `n_c`, the crossing energy at `q = |q|·exp(iθ)`
-    is the real crossing energy times `exp(i·n_c·θ)`. -/
-opaque CrossingEnergyPhaseFactorHolds (n_c : ℤ) : Prop
+open LaurentPolynomial
 
-/-- **Sub-claim (2: chirality interpolation)**: the chirality
-    operator `X_φ : θ ↦ θ + φ` interpolates between identity
-    (φ = 0) and full reversal (φ = π). -/
-opaque ChiralityInterpolationHolds (phi : ℝ) : Prop
+/-- Substituting `T ↦ T⁻¹` and evaluating at `x` is evaluating at `x⁻¹`. -/
+theorem eval₂_invert {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : Sˣ)
+    (p : R[T;T⁻¹]) : eval₂ f x (invert p) = eval₂ f x⁻¹ p := by
+  induction p using LaurentPolynomial.induction_on' with
+  | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
+  | C_mul_T n a =>
+    rw [map_mul, invert_C, invert_T, eval₂_C_mul_T, eval₂_C_mul_T, inv_zpow', zpow_neg]
 
-/-- **Sub-claim (3: CPT as ℤ/2 quotient)**: the observable sector
-    (`θ = 0`) sees the `U(1)` chirality rotation only modulo `ℤ/2`;
-    charge conjugation `C` is the residue of the continuous
-    rotation upon imposing observability. -/
-opaque CPTAsQuotientHolds : Prop
+/-- A ring map commutes with evaluation. -/
+theorem map_eval₂ {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S'] (f : R →+* S)
+    (g : S →+* S') (x : Sˣ) (p : R[T;T⁻¹]) :
+    g (eval₂ f x p) = eval₂ (g.comp f) (Units.map g.toMonoidHom x) p := by
+  induction p using LaurentPolynomial.induction_on' with
+  | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
+  | C_mul_T n a =>
+    rw [eval₂_C_mul_T, eval₂_C_mul_T, map_mul, RingHom.comp_apply, ← map_zpow, Units.coe_map]
+    rfl
 
-/-- **Complex-chirality-rotation conjecture** (class-axiomatised
-    per §3b-cond). Algebraic tier only — the CP-suppression
-    numerical bound `δ_CP = O(θ²)` belongs to a future
-    Archimedean tier per gemini review on #721. -/
-class ComplexChiralityRotation : Prop where
-  crossing_energy_phase : ∀ (n_c : ℤ), CrossingEnergyPhaseFactorHolds n_c
-  chirality_interpolation : ∀ (phi : ℝ), ChiralityInterpolationHolds phi
-  cpt_quotient : CPTAsQuotientHolds
+/-- **The mirror is complex conjugation on the unit circle.** For an integer
+    Laurent polynomial `p`, evaluated in a commutative star ring at a unit `z`
+    whose conjugate is its inverse, the mirror `p(T⁻¹)` takes the conjugate value. -/
+theorem eval_invert_unit_circle {S : Type*} [CommRing S] [StarRing S] (p : ℤ[T;T⁻¹]) (z : Sˣ)
+    (hz : star (z : S) = ((z⁻¹ : Sˣ) : S)) :
+    eval₂ (Int.castRingHom S) z (invert p) = star (eval₂ (Int.castRingHom S) z p) := by
+  have h1 : star (eval₂ (Int.castRingHom S) z p)
+      = eval₂ ((starRingEnd S).comp (Int.castRingHom S))
+          (Units.map (starRingEnd S).toMonoidHom z) p := map_eval₂ _ (starRingEnd S) _ _
+  have h2 : (starRingEnd S).comp (Int.castRingHom S) = Int.castRingHom S := RingHom.ext_int _ _
+  have h3 : Units.map (starRingEnd S).toMonoidHom z = z⁻¹ := by
+    ext; simpa using hz
+  rw [h1, h2, h3, eval₂_invert]
 
--- **No instance is provided — that is the honest open state** (AGENTS.md
--- §3b-tax).  An instance would have to supply the field(s) below, which is
--- exactly the open conjecture; supplying one asserts the conjecture.
---
--- History: this file previously carried
---     instance complex_chirality_rotation_conjecture : ComplexChiralityRotation where
---     axiom complex_chirality_rotation_crossing_energy_phase : ∀ (n_c : ℤ), CrossingEnergyPhaseFactorH
---     axiom complex_chirality_rotation_chirality_interpolation : ∀ (phi : ℝ), ChiralityInterpolationHo
---     axiom complex_chirality_rotation_cpt_quotient : CPTAsQuotientHolds
--- i.e. the conjecture was discharged by `axiom` and installed as a global
--- instance, so every downstream `[ComplexChiralityRotation]` resolved for free and the
--- assumption was invisible outside `#print axioms`.  Removed, not completed.
--- Downstream results must take `[ComplexChiralityRotation]` as an explicit hypothesis.
+/-- **Equal modulus on the unit circle.** A word and its mirror have the
+    same `value * star value` there. -/
+theorem mirror_same_modulus {S : Type*} [CommRing S] [StarRing S] (p : ℤ[T;T⁻¹]) (z : Sˣ)
+    (hz : star (z : S) = ((z⁻¹ : Sˣ) : S)) :
+    eval₂ (Int.castRingHom S) z (invert p) * star (eval₂ (Int.castRingHom S) z (invert p))
+      = eval₂ (Int.castRingHom S) z p * star (eval₂ (Int.castRingHom S) z p) := by
+  rw [eval_invert_unit_circle p z hz, star_star, mul_comm]
 
-end QOU.ComplexChiralityRotation
+end QOU.Observations.MirrorConjugation
