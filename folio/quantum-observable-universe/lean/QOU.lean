@@ -149,7 +149,9 @@ import BraidKnotOctonion.QSchurMoves
 import BraidKnotOctonion.QSchurUpperBound
 import BraidKnotOctonion.QSchurWeightIdempotent
 import BraidKnotOctonion.QuantumGLHighestWeight
+import BraidKnotOctonion.HeckeLittlewoodRichardson
 import BraidKnotOctonion.HeckeParabolicCharacter
+import BraidKnotOctonion.TensorTowerLimit
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
