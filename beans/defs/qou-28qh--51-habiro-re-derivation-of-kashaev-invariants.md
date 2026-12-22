@@ -65,3 +65,11 @@ Steps 1–2 are finite and ring-first; step 3 is the long pole. Shown to the own
 
 ## 2026-12-22 11:00Z — preregistered check (before it runs)
 Claim to be checked by exact integer-polynomial arithmetic, n ≤ 6, p ≤ 4, before any Lean: with M_p(n) = Σ_{k≤n} (−1)^k q^{k(k−1)/2 + p(k²+k)} (1 − q^{2k+1}) [2n+1; n−k]_q (Masbaum (35) cleared of denominators; derivation in the coming audit), (H1) M_0(n) = δ_{n0}(1 − q); (H2) M_p(n) = C_p(n)·(q^{n+1};q)_{n+1} for p ≥ 1, with C_p = chainPos (p−1) of HabiroDoubleTwist. Any mismatch is reported as a mismatch; nothing is adjusted.
+
+## 2026-12-22 11:20Z — check result and proof plan
+Preregistered check: (H1) and (H2) hold for all n ≤ 6, p ≤ 4 (exact Z[q]). Lean proof plan (in Z[X], then mapped to any ring):
+(a) homogeneous Cauchy q-binomial: Σ_j (−1)^j q^{j(j−1)/2}[N;j] x^j y^{N−j} = ∏_{i<N}(y − x q^i); S_{N+1}(x,y) = (y − x) S_N(qx,y) by the Pascal rule [N+1;j] = [N;j−1] + q^j[N;j]. Gives H1 at x = 1, y = q^{n−1} (the exponents differ by a constant in j).
+(b) [n;k](q)_k(q)_{n−k} = (q)_n.
+(c) F(m,c) := Σ_i q^{i²+ci}[m;i](q^{c+i+1};q)_{m−i} = 1, since F(m+1,c) = F(m,c+1) (cross terms cancel).
+(d) Fraction-free Bailey step: M_{p+1}(n) = Σ_j w(n,j) M_p(j), w(n,j) = q^{j²+j}[2n+1;2j+1](q^{n−j+1};q)_{n−j}; the coefficient identity reduces to (c) after multiplying by (q)_{n−r}(q)_{n+r+1}.
+(e) induction on p: M_{p+1}(n) = chainPos p n · (q^{n+1};q)_{n+1}, base from H1.
