@@ -411,6 +411,7 @@ import MathlibExt.GenWronskian
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import MathlibExt.GermStabiliserCyclic
 import MathlibExt.GramNondegenerate
+import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.H4VertexEnergy
 import MathlibExt.HbarQCanonical
