@@ -39,7 +39,6 @@ theorem sum_range_eq_sum_zmod {M : Type*} [AddCommMonoid M] (f : ZMod p → M) :
 
 /-- `Σ_{x ∈ 𝔽_p} x^(p-1) = -1`. -/
 theorem sum_pow_card_sub_one : ∑ x : ZMod p, x ^ (p - 1) = -1 := by
-  classical
   rw [← Finset.sum_erase_add _ _ (mem_univ (0 : ZMod p)), zero_pow (by
     have := hp.out.two_le; omega), add_zero]
   rw [Finset.sum_congr rfl fun x hx => ZMod.pow_card_sub_one_eq_one (ne_of_mem_erase hx)]
@@ -78,24 +77,25 @@ theorem sum_pow_mul_descPochhammer (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p)
 
 /-- The same power sums with binomial coefficients, as natural numbers reduced modulo `p`:
 `Σ_{x<p} x^b · a! C(x, k) ≡ -1` if `k = a`, and `≡ 0` if `k < a`. Here `a! C(x, k)` is
-`(a!/k!)` times the falling factorial `x(x - 1)⋯(x - k + 1)`. -/
+`(k+1)(k+2)⋯a` times the falling factorial `x(x - 1)⋯(x - k + 1)`. -/
 theorem natSum_choose (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p) :
     ((∑ x ∈ range p, x ^ (p - 1 - a) * (a ! * x.choose k) : ℕ) : ZMod p) =
       if k = a then -1 else 0 := by
-  have hfac : ∀ x : ℕ, a ! * x.choose k = a ! / k ! * x.descFactorial k := fun x => by
-    rw [Nat.descFactorial_eq_factorial_mul_choose, ← mul_assoc,
-      Nat.div_mul_cancel (Nat.factorial_dvd_factorial hk)]
+  set c := (k + 1).ascFactorial (a - k) with hc
+  have hfac : ∀ x : ℕ, a ! * x.choose k = c * x.descFactorial k := fun x => by
+    rw [Nat.descFactorial_eq_factorial_mul_choose, ← mul_assoc, mul_comm c,
+      Nat.factorial_mul_ascFactorial, Nat.add_sub_cancel' hk]
   simp_rw [hfac]
   push_cast
   simp_rw [← descPochhammer_eval_eq_descFactorial (ZMod p)]
   rw [sum_range_eq_sum_zmod (fun y : ZMod p =>
-    y ^ (p - 1 - a) * (((a ! / k ! : ℕ) : ZMod p) * (descPochhammer (ZMod p) k).eval y))]
-  simp_rw [show ∀ y : ZMod p, y ^ (p - 1 - a) * (((a ! / k ! : ℕ) : ZMod p) *
-      (descPochhammer (ZMod p) k).eval y) = ((a ! / k ! : ℕ) : ZMod p) *
+    y ^ (p - 1 - a) * ((c : ZMod p) * (descPochhammer (ZMod p) k).eval y))]
+  simp_rw [show ∀ y : ZMod p, y ^ (p - 1 - a) * ((c : ZMod p) *
+      (descPochhammer (ZMod p) k).eval y) = (c : ZMod p) *
       (y ^ (p - 1 - a) * (descPochhammer (ZMod p) k).eval y) from fun y => by ring,
     ← Finset.mul_sum, sum_pow_mul_descPochhammer a k hk ha]
   split_ifs with h
-  · subst h; rw [Nat.div_self (Nat.factorial_pos k), Nat.cast_one, one_mul]
+  · subst h; rw [hc, Nat.sub_self, Nat.ascFactorial_zero, Nat.cast_one, one_mul]
   · rw [mul_zero]
 
 /-- **Stickelberger's congruence for Gauss sums over `𝔽_p`.** Let `I` be an ideal of a
