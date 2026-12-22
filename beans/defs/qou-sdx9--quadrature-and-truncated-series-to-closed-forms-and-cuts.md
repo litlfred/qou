@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T19:01:57Z
+updated_at: 2026-12-22T19:23:21Z
 parent: qou-sdx0
 ---
 
@@ -33,3 +33,5 @@ Head `0df26c0d966c`. Hasse series at real s>0 has a geometric exact cut (`HasseG
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 _2026-12-22T19:01:57Z_ — Claimed by Antigravity swarm (Wave 3, Worker 2 — Batch 1 quadrature & truncated series to closed forms/cuts, branch antigravity/sdx9-quadrature-batch1-2026-12-22).
+
+_2026-12-22T19:23:21Z_ — Batch 1 READY PR #17567 (Refs #17565, head `b5dfdc3a8cda`, 8 probes / 17 quadrature/nsum sites -> 0 via exact analytical closed forms, KG-UPDATE PASS). Dispatched disjoint Batches 2 (`probes/`) and 3 (non-`probes/`).
