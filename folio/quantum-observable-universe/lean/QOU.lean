@@ -579,6 +579,7 @@ import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
 import QCalculus.FigureEightStokesDeterminant
+import QCalculus.GGMFigureEightAllIndices
 import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QCalculus.GaroufalidisWheelerSlash
@@ -594,12 +595,14 @@ import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
 import QCalculus.QDifferenceConfluentObstruction
 import QCalculus.QDifferenceOperator
+import QCalculus.QExponential
 import QCalculus.QHeatKernelHabiroExpansion
 import QCalculus.QuantumDilogarithmInfinite
 import QCalculus.QuantumPlaneRing
 import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersSzegoInhabited
 import QCalculus.ThomaeJacksonCalculus
+import QCalculus.ThreeTermRecurrence
 import QOU.Algebra.BlockDetProd
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
@@ -6559,6 +6562,7 @@ import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
 import QOU.Transcendental.QCalculus.PhiBFibreExtension
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.QCalculus.QDilogCoeffHasSumReal
+import QOU.Transcendental.QCalculus.QExponentialAsymptotics
 import QOU.Transcendental.QCalculus.QuantumDilogarithmReal
 import QOU.Transcendental.QCalculus.RogersDilogInflection
 import QOU.Transcendental.QCalculus.RogersDilogInflection.RogersL2BracketReflect
