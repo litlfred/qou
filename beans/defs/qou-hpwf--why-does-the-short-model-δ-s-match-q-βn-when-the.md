@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T09:59:33Z
+updated_at: 2026-12-22T10:00:47Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -34,3 +34,16 @@ Measured Q_β stays in comparison remarks only, never in a proof.
 ## Done when
 
 A probe or proof shows which reading holds, and a card brings the owner the restatement choice again with that answer.
+
+
+## Finding 2026-12-22: three different 11-crossing words
+
+The corpus has three 11-crossing nucleon words, and they give three different values of ε(Δ):
+
+| source | Borromean | gluon | ε(Δ) |
+|---|---|---|---|
+| `tools/pyhecke/python/pyhecke/atom.py` `build_nucleon_nf` (named in the 2026-12-22 card) | (σ₀σ₁⁻¹)³ | σ₀σ₀ | −0.22716 |
+| `categorical-*-properties.md` recipe (`qbeta_delta_net_four_values_probe`, (3)) | (σ₀(σ₁−h))³ = (σ₀σ₁⁻¹)³ | Hopf link L₋ = σ₁σ₀ | −0.2138 |
+| `hecke_core._PROTON_G0/_G1`, `_NEUTRON_G0/_G1` (Δ_L in the 2026-08-28 audit) | stored words | stored words | −0.2332 |
+
+So "the 11-crossing production word" picks pyhecke, but the D-frame trace baseline still calibrates on hecke_core's words. None of the three comes near Δ_S's −0.18721. Next: diff the three gluon placements exactly, and check whether one functional maps all three to Δ_S's value (reading 2).
