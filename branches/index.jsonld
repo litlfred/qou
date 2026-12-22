@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "5fda5032525135b7b130ed708d75040e85295fab",
+      "builtAt": "2026-12-22T20:21:32Z",
+      "pr": 17623,
+      "title": "Prove Theorem 1.0.1 of the Leitner thesis in Lean; flatness, PBW freeness and Theorem 3.7 on letters"
+    },
+    {
       "@id": "./claude-project-thread-1nclwx/",
       "@type": [
         "prov:Entity",
@@ -16,8 +32,8 @@
       },
       "slug": "claude-project-thread-1nclwx",
       "branch": "claude/project-thread-1nclwx",
-      "commit": "894ece56295e8b3f40818b379b3ab5a4bbd8b241",
-      "builtAt": "2026-12-22T18:53:34Z",
+      "commit": "d02a9144ef04fb3a160208c03ce1bfa066c72563",
+      "builtAt": "2026-12-22T20:18:53Z",
       "pr": 17493,
       "title": "Blocks for three dilogarithm results the 5\u2082 files already prove"
     },
