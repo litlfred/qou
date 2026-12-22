@@ -699,6 +699,8 @@ import QOU.BraidsAndKnots.KLRAlgebraBasic
 import QOU.BraidsAndKnots.AssociatorLaws
 import QOU.BraidsAndKnots.AssociatorLaws.BlockEnd
 import QOU.BraidsAndKnots.AssociatorLaws.BraidedCategory
+import QOU.BraidsAndKnots.AssociatorLaws.Duals
+import QOU.BraidsAndKnots.AssociatorLaws.ExactPairing
 import QOU.BraidsAndKnots.AssociatorLaws.FourStrand
 import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding
@@ -3892,6 +3894,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteCategory
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteClass
+import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteDuals
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteNorm
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FinitePhi
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.MapEPi

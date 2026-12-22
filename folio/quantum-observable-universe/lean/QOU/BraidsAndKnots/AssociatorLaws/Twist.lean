@@ -8,8 +8,8 @@ Bean `qou-tnz5`. Let `t` be an infinitesimal braiding of an additive symmetric m
 `c_{X⊗Y} = c_X ⊗ 1 + 1 ⊗ c_Y + 2 t_{X,Y}`. For modules over a metric Lie algebra it is the action of
 the quadratic Casimir element.
 
-The half-twist rule of an associator turns `c` into a natural automorphism `θ_X = e(−c_X)` (`twist`),
-and `θ` is a twist of the deformed braiding: `θ_{X⊗Y}` is the double braiding followed by
+The half-twist rule of an associator turns `c` into a natural automorphism `θ_X = e(−c_X)`
+(`twist`), and `θ` is a twist of the deformed braiding: `θ_{X⊗Y}` is the double braiding followed by
 `θ_X ⊗ θ_Y` (`twist_tensor`). The four terms of `c_{X⊗Y}` commute, so `e` turns the sum into a
 product, and `e(−t)²` is the double braiding (`braid_braid`).
 
