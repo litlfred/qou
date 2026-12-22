@@ -50,7 +50,7 @@ Ref: [riera-rodriguez-1992]; [edge1978].
 LaTeX label: `thm:descartes`
 -/
 
-namespace QOU.BringsSurface.BringCanonicalUniqueness
+namespace MathlibExt.BringCanonicalUniqueness
 
 open Finset Equiv
 
@@ -579,4 +579,4 @@ theorem powerSum3_not_multiple (h30 : IsUnit (30 : K)) :
 
 end Forms
 
-end QOU.BringsSurface.BringCanonicalUniqueness
+end MathlibExt.BringCanonicalUniqueness

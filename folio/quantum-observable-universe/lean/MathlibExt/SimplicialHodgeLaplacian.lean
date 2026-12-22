@@ -34,7 +34,7 @@ Ref: [eckmann1944]; [horak-jost2013].
 LaTeX label: `rem:equatorial-polar-simplicial-hodge-trace-reading`
 -/
 
-namespace QOU.FluidDynamics.SimplicialHodgeLaplacian
+namespace MathlibExt.SimplicialHodgeLaplacian
 
 open Finset
 
@@ -261,4 +261,4 @@ theorem trace_laplacian_two_hollow (h : K.cells 3 = ∅) :
     LinearMap.trace R _ (laplacian K R 2) = (3 * (K.cells 2).card : ℕ) := by
   rw [trace_laplacian_two, h, card_empty, mul_zero, add_zero]
 
-end QOU.FluidDynamics.SimplicialHodgeLaplacian
+end MathlibExt.SimplicialHodgeLaplacian
