@@ -1,0 +1,41 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1205.1453v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1205.1453v2#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "10-12",
+    "block": "thm-sec-005-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QCalculus"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "An asymptotic formula of the divergent bilateral basic hypergeometric series",
+  "reference": "morita2012b",
+  "authors": [
+   "Takeshi Morita"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1205.1453"
+ }
+}

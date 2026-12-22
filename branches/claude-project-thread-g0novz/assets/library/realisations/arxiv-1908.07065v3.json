@@ -1,0 +1,48 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1908.07065v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1908.07065v3#prop-sec-015-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-37",
+    "block": "prop-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1908.07065v3#prop-sec-015-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-37",
+    "block": "prop-sec-015-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Non-perturbative approaches to the quantum Seiberg–Witten curve",
+  "reference": "grassi-gu-marino2019qsw",
+  "authors": [
+   "Alba Grassi",
+   "Jie Gu",
+   "Marcos Mariño"
+  ],
+  "url": "https://arxiv.org/abs/1908.07065"
+ }
+}

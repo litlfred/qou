@@ -1,0 +1,135 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "pjm-v154-n1-p09-s",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "pjm-v154-n1-p09-s#lemma:1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:1",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "1",
+    "pages": "7-7",
+    "block": "thm-page-007-01",
+    "lean": [
+     {
+      "name": "hauptmodul_sextic_root",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "trace_intMatrix_eq_intCast",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:2",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "2",
+    "pages": "9-9",
+    "block": "thm-page-009-01",
+    "lean": [
+     {
+      "name": "std_S4_fixed_is_one_dimensional",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:3",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "3",
+    "pages": "15-15",
+    "block": "thm-page-015-01",
+    "lean": [
+     {
+      "name": "neg_six_admissible",
+      "status": "unconfirmed"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "ingest-linked": 3,
+   "paper-cited": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 24,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The period matrix of Bring's curve",
+  "reference": "riera-rodriguez-1992",
+  "authors": [
+   "Gonzalo Riera",
+   "Rubí E. Rodríguez"
+  ],
+  "issued": "1992",
+  "container": "Pacific Journal of Mathematics",
+  "url": "https://doi.org/10.2140/pjm.1992.154.179"
+ }
+}

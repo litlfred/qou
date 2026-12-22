@@ -1,0 +1,63 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1905.02045v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1905.02045v3#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "31-34",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "arxiv-1905.02045v3#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "34-35",
+    "block": "thm-sec-010-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 7,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fcadd703c70d2548554bb90a70f9548d808e7f05/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Modularity and value distribution of quantum invariants of hyperbolic knots",
+  "reference": "bettin-drappeau2019",
+  "authors": [
+   "S. Bettin",
+   "S. Drappeau"
+  ],
+  "issued": "2022",
+  "container": "Mathematische Annalen",
+  "url": "https://doi.org/10.1007/s00208-021-02288-2"
+ }
+}
