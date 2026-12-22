@@ -27,6 +27,6 @@ export default conjecture({
   lean: { ref: "qou:QOU.Core.orbital_fourier_decomposition",
     validation: "leanok",
   },
-  uses: ["conj:orbital-space-normal-bundle"],
+  uses: [],
   tracking: ["qou-t3of"],
 });
