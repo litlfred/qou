@@ -2,13 +2,13 @@
 # qou-tmmt
 $schema: bean/1.0.0
 title: 'GAP: adjudicate the 9 projection-shaped §3b-cond item-5 candidates'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T14:12:30Z
-updated_at: 2026-12-22T17:27:24Z
+updated_at: 2026-12-22T18:07:00Z
 parent: qou-5p7n
 ---
 
@@ -389,3 +389,7 @@ markovTrace_disjointProduct proves DisjointProductLaw from the restricted IsMark
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T17:27:24Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+DONE. `scripts/conditional-on-class-hypothesis-audit.ts --projections` now lists no candidate (9 on 2026-09-04). The last one named here, `sigma_shell_from_beta_chain`, was removed when its block became a conjecture. Found on the way: the carrier class of that conjecture quantified over every data tuple, with a free target, so it was false (`not_forall_sigmaShell_identity`). Corrected to one given tuple, and at convention D it holds iff the target is 0 (`sigmaShell_conventionD_iff_target_eq_zero`). Owner approved that fix (card tap 17:55:13Z 2026-12-22); it goes in the third PR of this lane.

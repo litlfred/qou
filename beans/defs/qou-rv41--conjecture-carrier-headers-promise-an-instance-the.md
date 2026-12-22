@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T04:11:52Z
-updated_at: 2026-12-22T16:20:00Z
+updated_at: 2026-12-22T18:07:00Z
 parent: qou-5p7n
 ---
 
@@ -58,3 +58,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Rechecked on main 405be43a81. The three files moved (MassTheory/BorelZagierQouVolumes, MassTheory/SingleVolumeIrrationality, Core/GActionOnSubstrate); their headers are correct, and the b9cj ledger has the DiophantineBirthday correction. One stale comment was left in BorelZagierQouVolumes ("The `sorry` represents the open conjecture", in a file with no sorry); fixed in the same patch as qou-zx5l. Complete this bean when that merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner approved (card tap 17:29:58Z 2026-12-22, DR-1843). PR #17444 is open and with the merge steward; complete this bean when it merges. The paper page itself is unchanged there, because PR #14979 had replaced the conjecture by prop:haploid-aether-q-system; the counterexample proposition follows in its own PR (card tap 17:55:13Z).

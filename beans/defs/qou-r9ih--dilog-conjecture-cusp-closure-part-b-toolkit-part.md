@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-07-18T14:57:00Z
-updated_at: 2026-12-22T16:54:00Z
+updated_at: 2026-12-22T18:07:00Z
 parent: b9cj
 ---
 
@@ -48,3 +48,7 @@ Paper text to update, needs the owner: `mass-theory/dilogarithm-archimedean-limi
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 All regimes of conj:dilogarithm-archimedean-limit are proved in Lean: `dilogarithm_limit` (`QOU/Transcendental/MassTheory/DilogarithmLimitTheorem.lean`) states them together. Owner card posted 2026-12-22 on turning the block into a theorem; draft text in /mnt/project-files/open-conjectures-lane/dilogarithm-limit-block/.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner approved (card tap 17:51:27Z 2026-12-22, "Open it, make it a theorem"). The PR is prepared (patch: /mnt/project-files/open-conjectures-lane/pr2-dilogarithm-theorem.patch) and opens when #17444 merges, because both use the same branch. Complete this bean when it merges.
