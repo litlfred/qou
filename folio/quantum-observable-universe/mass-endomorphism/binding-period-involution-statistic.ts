@@ -2,16 +2,16 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:binding-period-involution-statistic",
-  provedIn: {
-    cite: "stanley1999",
-    locator: "Cor. 7.21.5 (q-analogue of the hook-length formula for the major index over SYT(λ)), §7.13 (symmetry of RSK, so P = Q on involutions) and Lemma 7.23.1 (Des(w) = Des(Q(w))); the balanced rewriting is in prf:binding-period-involution-statistic",
-  },
-  tracking: ["qou-gdvu"],
   cites: ["stanley1999", "sagan2001"],
   title:
     "The balanced dimension sum is the involution generating function for $2\\,\\mathrm{maj} + \\mathrm{content} \\circ \\mathrm{RSK}$",
   proofs: ["prf:binding-period-involution-statistic"],
+  lean: {
+    ref: "qou:QOU.Mass.InvolutionStatistic.binding_period_involution_statistic",
+    validation: "leanok",
+  },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Proved instead of cited (`qou-gdvu`). `QOU.Mass.InvolutionStatistic.binding_period_involution_statistic` (`BraidKnotOctonion/InvolutionStatistic.lean`) is the statement for every $n$, over any commutative ring with $q$ a unit: a Laurent polynomial $D_\\lambda$ with $D_\\lambda \\prod_c [h(c)] = [1]\\cdots[n]$ for each shape, and $q^{0+1+\\cdots+(n-1)} \\sum_\\lambda D_\\lambda = \\sum_w q^{2\\,\\mathrm{maj}(w) + \\mathrm{content}(\\lambda(w))}$ over the permutations with $w^{-1} = w$. `sum_balDim_one` is the count at $q = 1$. New ingredients: `rskPair_inv` ($P(w^{-1}) = Q(w)$, by Viennot's argument, `MathlibExt/SchenstedSymmetry.lean`) and the descent theorem (`MathlibExt/SchenstedDescents.lean`); the $q$-hook-length formula is `fmaj_mul_qHook`. Axioms: propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-12-11", body: "Stanley locator verified (bean qou-gdvu): Cor. 7.21.5 is the q-hook-length formula for maj over SYT(λ) (also cited so in Billey–Konvalinka–Swanson, arXiv:2010.12701); §7.13 is the RSK symmetry P(w⁻¹) = Q(w) (Stanley cites it so in arXiv:math/0512035); Lemma 7.23.1 is Des(w) = Des(Q(w)) (cited so in arXiv:1609.07335). Replaces the chapter-level locator." },
     { kind: "note", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11). The statement for general $n$ is now case (c): provedIn stanley1999 (q-hook-length formula and RSK on involutions; Sagan 2001 for Schützenberger's descent preservation), with the balanced rewriting in the proof block; Lean formalisation of the general identity is bean qou-gdvu. The former lean.ref binding_period_involution_statistic_four covered only $n = 4$ and moved to the new block prop:binding-period-involution-statistic-small-n, whose lean.ref QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic bundles $n = 3, 4, 5$ including the hook-length check of the balanced side (axioms propext, Classical.choice, Quot.sound). The degree $n^2 - H_{\\min}(n)$ and the closed form of $H_{\\min}$ (rule 3) moved to rem:binding-period-involution-statistic-degree. Bean qou-gdvu also covers formalising that remark." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration binding_period_involution_statistic_four proves the identity at $n = 4$, and the same file proves it at $n = 3$ and $n = 5$; the identity for general $n$ is not formalised." },
