@@ -2,11 +2,11 @@
 # qou-4f8t
 $schema: bean/1.0.0
 title: Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-12-22T17:08:35Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-10v9
 ---
 
@@ -85,3 +85,9 @@ Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/s
 ## 2026-12-22: probe rebuilt and run
 The files of the 2026-12-19 run were gone, so the probe was written again from the preregistration, with no amendments. Same answers: H1 no negative in 1276 + 2720 sector values; H2 1276 of 1276 exact; H3 split formula exact, all m = 6 differences nonzero; H4 order 4 in 48 of 48. New: the interface multiplies every sector value at m <= 6 by one scalar that depends on the second nucleon word only. Files until the PR: /mnt/project-files/r5-f6a-work/gg_flavour_sector_tower/. Goes into the next compute PR after #17401 merges.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+## 2026-12-22 closed
+PR #17570 merged. The preregistered gamma-gamma flavour-sector tower probe is on main with its witness and an audit note. H1: no negative value in 1276 + 2720 sectors. H2: 1276 of 1276 exact. H3: the split formula is exact. H4: order 4 in 48 of 48.
+
+## Summary of Changes
+The preregistered gamma-gamma flavour-sector tower probe is on main with its witness and an audit note. H1: no negative value in 1276 + 2720 sectors. H2: 1276 of 1276 exact. H3: the split formula is exact. H4: order 4 in 48 of 48.

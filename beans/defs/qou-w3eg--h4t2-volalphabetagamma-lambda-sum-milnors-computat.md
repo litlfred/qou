@@ -8,7 +8,7 @@ priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:40:00Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T23:10:33Z
 parent: b9cj
 ---
 
@@ -1165,3 +1165,5 @@ P5 (#14934) discharges `IdealPoincarePolyhedron`, so the glued-manifold volume i
 
 ## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
 Second look after P5 merged (#14934): H4-1..5 are met. The only open item is the owner call on the shared cited `geodesicPlaneThrough` identification. The knot-volume route (`hypVolume_placedIdealTet`, `placedIdealTet_eq_halfSpaces`, P4h, P5) does not import `geodesicPlaneThrough`. The citation is load-bearing only for the vertex-defined forms (IdealTetFromVertices, ObtuseTiling, MostowIdealTetVolume). Owner card posted in the library thread.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1"): Milnor's Lemma 1 for every integer n and every real angle is proved in Lean, on a branch waiting for the owner card: LobachevskyMultiplication.milnor_lemma_one.

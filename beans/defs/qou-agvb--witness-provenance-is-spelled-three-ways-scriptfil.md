@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-22T19:16:46Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-5vkl
 ---
 
@@ -206,3 +206,5 @@ Causes of all 51 "Moved values", plus the leftovers from qou-vn63 and phase-b-lr
 - 7 are bugs: multi-level-jet-sum gives nan (cited by sim:multi-level-jet-sum), bpp-a-dependence-bound fails 4 assertions, and others crash or fail on imports.
 - 15 are noise or run settings.
 No committed value has been changed. The owner card on how to refresh them is pending.
+
+2026-12-22: PR #17570 merged: 133 witnesses gained scriptFile and three scripts read the H3/H4 Lean files from their new folder. PR #17625 merged: the compound-shift part is retired. Open: the witnesses listed above and the owner card on the 51 moved values (other thread).
