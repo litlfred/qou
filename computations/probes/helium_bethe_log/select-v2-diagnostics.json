@@ -1,0 +1,216 @@
+{
+ "note": "selection diagnostics, not certified, run before any helium value",
+ "one_electron_schedules": [
+  {
+   "I_per_set": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "n": 50,
+   "gap": "0.013785",
+   "denominator_vector": "32.01914009",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "n": 90,
+   "gap": "-2.9405e-5",
+   "denominator_vector": "31.99996707",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n": 70,
+   "gap": "-2.2503e-5",
+   "denominator_vector": "31.99997633",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "n": 60,
+   "gap": "0.00016382",
+   "denominator_vector": "32.00024567",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    6,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "n": 52,
+   "gap": "8.7792e-5",
+   "denominator_vector": "32.00012678",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    6,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "n": 53,
+   "gap": "-4.3859e-5",
+   "denominator_vector": "31.99995536",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    6,
+    5,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 46,
+   "gap": "-4.9864e-5",
+   "denominator_vector": "31.99994983",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    5,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 43,
+   "gap": "0.00037762",
+   "denominator_vector": "32.00057095",
+   "exact_denominator": 32
+  },
+  {
+   "I_per_set": [
+    5,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 39,
+   "gap": "-0.00021659",
+   "denominator_vector": "31.99973862",
+   "exact_denominator": 32
+  }
+ ],
+ "independent_electrons_alpha_equals_beta": [
+  {
+   "I_J_per_set": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "n": 45,
+   "gap": "-0.56218",
+   "denominator_vector": "55.87256075",
+   "exact_denominator": 64
+  },
+  {
+   "I_J_per_set": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "n": 75,
+   "gap": "-0.18708",
+   "denominator_vector": "58.20373792",
+   "exact_denominator": 64
+  }
+ ]
+}

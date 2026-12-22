@@ -267,6 +267,15 @@
   "computations/probes/helium_bethe_log/certify_pseudostates.py": {
    "precision": "Reads 80-digit mpmath eigenvalue proposals only to place rational intervals; the certificate itself is exact LDL^T over Q."
   },
+  "computations/probes/helium_bethe_log/bethe_v2.py": {
+   "precision": "v2 basis (PREREGISTRATION-v2.md): proposes the generalised eigenvalues and eigenvectors of exact rational 1P Hylleraas matrices (S, H, dipole vector exact in Q, unequal-exponent integrals exact) at 80 digits and repeats the proposal at 120 digits as a safeguard; every pseudostate energy is certified as an exact rational interval by Sylvester inertia in certify_v2.py, recorded in the witness. ln k0 is a variational pseudostate sum and inherently approximate; no proof uses the digits."
+  },
+  "computations/probes/helium_bethe_log/certify_v2.py": {
+   "precision": "Reads 80-digit mpmath eigenvector and eigenvalue proposals only to build a rational congruence and to place rational intervals; the certificate itself (exact X^T (H - E S) X over Q, diagonal dominance, Sylvester inertia) is exact."
+  },
+  "computations/probes/helium_bethe_log/select_v2_diagnostics.py": {
+   "precision": "v2 basis-selection scans at 60 digits on exact rational one-electron and independent-electron matrices (no helium value); uncertified diagnostics recorded as such, no prediction or proof uses the digits."
+  },
   "computations/probes/helium_bethe_log/compare.py": {
    "*": "Comparison with literature values only (hydrogenic and helium Bethe logarithms); never an input to a proof or to bethe.py."
   },
