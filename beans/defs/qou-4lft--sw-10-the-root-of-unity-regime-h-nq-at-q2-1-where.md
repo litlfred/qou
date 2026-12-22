@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-12-22T16:06:47Z
+updated_at: 2026-12-22T16:50:34Z
 parent: qou-59vq
 ---
 
@@ -133,3 +133,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
 Murphy basis and cellular Gram form are on main (MurphyCellular*). Next: the root-of-unity statements for the simple quotient D^lambda.
+
+## 2026-12-22 classification at any q proved (session_01Qmmkt8g4fxNdSNvS5gDFek)
+The steps named above (3.14, spanning, cellular datum, Gram form, sandwich rule) are on main as BraidKnotOctonion/Murphy*. New file MurphyCellularSimple.lean, compiled with standard axioms only: over any field and invertible q, D^λ = S^λ/rad is simple or zero (`isSimpleModule_simpleHead`), nonzero iff the Gram form is nonzero (`radical_ne_top_iff`), pairwise non-isomorphic (`eq_of_simpleHead_equiv`), and every simple module is one of them (`exists_simpleHead_equiv`). Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/patches/. The PR waits on the owner's card. Still open: which λ have a nonzero form (Dipper-James, e-restricted).

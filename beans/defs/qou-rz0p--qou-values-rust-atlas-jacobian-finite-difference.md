@@ -9,7 +9,7 @@ tags:
     - precision
     - nonexact-compute
 created_at: 2026-12-11T19:05:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:50:34Z
 parent: qou-sdx0
 ---
 
@@ -28,3 +28,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 two red tests on main found and fixed locally (session_01Qmmkt8g4fxNdSNvS5gDFek)
+`cargo test -p qou-values` failed on main: n_v_ew_at still used hbar_q^2 and the old loop sign (rulings 2026-12-18, 2026-12-19), and the 100x cross-check compared Form B with the canonical Form C row (card 2026-12-15). Fix passes 4/4; PR follows #17398.

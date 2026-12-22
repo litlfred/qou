@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:50:34Z
 parent: qou-avtq
 ---
 
@@ -52,3 +52,6 @@ What remains open (narrowed scope):
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 re-checked (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Item 1 is done on main: def:beta-decay-skein now says the arrow is a reduction, not an equality of links, and that the lepton needs strand creation (owner card 2026-12-22). Only item 2 is open: the W process morphism (E/F flavour changer with lepton creation) is not written.
