@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-12-22T18:31:52Z
+updated_at: 2026-12-22T22:20:48Z
 parent: qou-59vq
 ---
 
@@ -138,3 +138,5 @@ Murphy basis and cellular Gram form are on main (MurphyCellular*). Next: the roo
 The steps named above (3.14, spanning, cellular datum, Gram form, sandwich rule) are on main as BraidKnotOctonion/Murphy*. New file MurphyCellularSimple.lean, compiled with standard axioms only: over any field and invertible q, D^λ = S^λ/rad is simple or zero (`isSimpleModule_simpleHead`), nonzero iff the Gram form is nonzero (`radical_ne_top_iff`), pairwise non-isomorphic (`eq_of_simpleHead_equiv`), and every simple module is one of them (`exists_simpleHead_equiv`). Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/patches/. The PR waits on the owner's card. Still open: which λ have a nonzero form (Dipper-James, e-restricted).
 
 2026-12-22: MurphyCellularSimple is in PR #17495 (issue #17494), now over a commutative ring whose nonzero Gram entries are units. Waits on the owner's merge card. Which partitions have a nonzero Gram form stays open.
+
+2026-12-22: PR #17495 is on main, so the classification of simple modules at any invertible q is done. Still open: which partitions have a nonzero Gram form (Dipper-James, e-restricted).

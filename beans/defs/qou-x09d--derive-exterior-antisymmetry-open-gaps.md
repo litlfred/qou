@@ -2,13 +2,13 @@
 # qou-x09d
 $schema: bean/1.0.0
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-12-22T18:31:52Z
+updated_at: 2026-12-22T22:20:48Z
 parent: qou-x08k
 ---
 
@@ -49,3 +49,6 @@ Claimed by thread "Clear stalled milestone items, part 2". Working the two open 
 QOU/Core/TwistCharacterSign.lean (no sorry, standard axioms). Multiplying the twist by an invertible tensor character keeps the braiding; parity of the q-faithful witness is −1 on V and turns c = −s⁻¹ into c = +s⁻¹. So the sign is independent of the braiding, balancing, fibre functor, volume form and coform, and stays an axiom. Item 4: isomorphisms of fibre functors preserve scalars, and a ribbon character with ω³ = 1 is trivial, so neither gives a cube root. Item 2 (Hecke relation) stays a hypothesis, by the spin-1 counterexample. PR waits on the owner's card.
 
 2026-12-22: PR #17495 (issue #17494), draft, checks green; waits on the owner's merge card.
+
+## 2026-12-22 done
+PR #17495 is on main (issue #17494 closed). Items 1 and 4 are settled in `QOU/Core/TwistCharacterSign.lean`: the sign is independent of the other structure and stays an axiom, and the multi-fibre route gives no cube root. Item 2 (the Hecke relation) stays a stated hypothesis, because spin 1 is a counterexample to deriving it.

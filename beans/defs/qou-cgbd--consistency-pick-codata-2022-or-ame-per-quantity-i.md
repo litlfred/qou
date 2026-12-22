@@ -2,13 +2,13 @@
 # qou-cgbd
 $schema: bean/1.0.0
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-12-22T16:29:32Z
+updated_at: 2026-12-22T22:20:48Z
 parent: qou-2002
 ---
 
@@ -69,3 +69,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 corpus scan done (session_01Qmmkt8g4fxNdSNvS5gDFek)
 Searched computations/ and tools/ for both m_n literals and for variables named AME or CODATA bound to the other dataset. No m_n mismatch is left: every CODATA-named neutron mass is 939.56542194 and 939.56542179 appears only under AME-derived names or with that comment. Remaining: the choice of default for constants.M_N_MEV, which waits on qou-c1fz.
+
+2026-12-22: the last item (the default for M_N_MEV) is decided: CODATA 2022, owner tap 22:06Z. Branch claude/neutron-mass-codata-2026-12-22.
