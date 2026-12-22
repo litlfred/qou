@@ -207,6 +207,23 @@
           "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f208ffa0bf74",
+          "ts": "b2ead1f4a052",
+          "lean": "21920d1bb944"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The neutron's underlying element (s0 s1^-1)^3 has one normal-form coordinate vector in every algebra with the Hecke and braid relations, with s1-(q-q^-1) a two-sided inverse of s1. As an element it equals the proton. At z=q^3/(q^2+1), for q>1, it is LP-stable exactly for q<=q*, q* in (31/20,311/200) the only root >1 of the degree-14 polynomial. The labelled quantum traces are -q(y^3-3y^2+1) on {u,d,d} and -q^-1(y^3-3y^2+1) on {u,u,d}; they differ over Z[q,q^-1] and over any domain with q^2!=1 and nonzero factor. Lean: CategoricalNeutron.exists_labelled (lean.ref): same coordinate-vector and inverse statement for any commutative R and unit q; both trace formulas; inequality over a domain under the same two hypotheses; inequality over Z[T,T^-1]. The LP part is CategoricalNeutron.lpStable_at_zD in the same file: stable iff sigmaPoly q<=0 for q>1, and over R iff q<=q* with q* in (31/20,311/200). Recomputed with sympy: the 8x8 crossings satisfy the relations; both traces match; the displayed three-state action matches; all six Gram channels match the proof (all positive at 11/10; -1301/400 and -6091/800 at q=2; Gram rank 5; roots 1.55475 and 1.65875; signs at 31/20 and 311/200). The positivity, B-P and monotonicity arguments are correct. The Lean statements were read and match, with no sorry/axiom/native_decide in the supporting files; Lean was not built or axiom-checked in this review. Nothing in the block refers to the deleted 'Archimedean specialisation' paragraph.",
+        "notes": "Independent read after main changed the text and the stock closing paragraph was removed, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T23:22:36.000Z",
+        "reviewed_sha": "c6b047355965f45d4b3ddff9c058a59cc00b514a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-aaae5976",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1047,6 +1064,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f208ffa0bf74",
+          "ts": "b2ead1f4a052",
+          "lean": "21920d1bb944"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The neutron's underlying element (s0 s1^-1)^3 has one normal-form coordinate vector in every algebra with the Hecke and braid relations, with s1-(q-q^-1) a two-sided inverse of s1. As an element it equals the proton. At z=q^3/(q^2+1), for q>1, it is LP-stable exactly for q<=q*, q* in (31/20,311/200) the only root >1 of the degree-14 polynomial. The labelled quantum traces are -q(y^3-3y^2+1) on {u,d,d} and -q^-1(y^3-3y^2+1) on {u,u,d}; they differ over Z[q,q^-1] and over any domain with q^2!=1 and nonzero factor. Lean: CategoricalNeutron.exists_labelled (lean.ref): same coordinate-vector and inverse statement for any commutative R and unit q; both trace formulas; inequality over a domain under the same two hypotheses; inequality over Z[T,T^-1]. The LP part is CategoricalNeutron.lpStable_at_zD in the same file: stable iff sigmaPoly q<=0 for q>1, and over R iff q<=q* with q* in (31/20,311/200). Recomputed with sympy: the 8x8 crossings satisfy the relations; both traces match; the displayed three-state action matches; all six Gram channels match the proof (all positive at 11/10; -1301/400 and -6091/800 at q=2; Gram rank 5; roots 1.55475 and 1.65875; signs at 31/20 and 311/200). The positivity, B-P and monotonicity arguments are correct. The Lean statements were read and match, with no sorry/axiom/native_decide in the supporting files; Lean was not built or axiom-checked in this review. Nothing in the block refers to the deleted 'Archimedean specialisation' paragraph.",
+        "notes": "Independent read after main changed the text and the stock closing paragraph was removed, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T23:22:36.000Z",
+        "reviewed_sha": "c6b047355965f45d4b3ddff9c058a59cc00b514a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-aaae5976",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }
