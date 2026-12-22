@@ -2,7 +2,7 @@
 # qou-9e7p
 $schema: bean/1.0.0
 title: '§7c checker: an inherited archimedean construct reads as gratuitous R'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -285,3 +285,6 @@ Option 1, tightened: https://github.com/litlfred/qou/pull/17461 (issue #17460). 
 PR #17468 (issue in its body): the per-declaration inheritance check. 37 of 213 flagged files read as inherited. Close when it merges.
 
 - 2026-12-22 18:46Z: PR 17461 closed as superseded by PR 17468 (stricter per-declaration rule, with tests). Completes when 17468 merges. (session_01Qmmkt5ZMWZazqDu6gwQaua)
+
+## 2026-12-22 closed with evidence
+PR litlfred/qou#17468 is merged (merge commit 2145f1c488): the checker resolves archimedean constructs inherited through imports per declaration, with tests. The ℝ→K generalisation of the six files was never in this bean's checker scope and needs its own owner decision.
