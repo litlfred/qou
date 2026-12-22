@@ -5991,6 +5991,8 @@ import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdMemIo
 import QOU.Transcendental.Observations.collatz_three_forms.ExpectedHalvingsEqTwo
 import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
+import QOU.Transcendental.Observations.collatz_three_forms_bridge.QIntContactThresholdMemIoo
+import QOU.Transcendental.Observations.collatz_three_forms_bridge.AgreesWithLanded
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
