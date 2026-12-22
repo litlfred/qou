@@ -2,13 +2,13 @@
 # qou-4tqt
 $schema: bean/1.0.0
 title: 'Ito 0805.1447: the atom-word non-hyperbolicity is an instance of Nielsen-Thurston - closures are periodic/reducible, not pseudo-Anosov'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T20:03:18Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:01:44Z
 parent: qou-10v9
 ---
 
@@ -26,3 +26,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Ito 0805.1447: the atom-word non-hyperbolicity is an instance of Nielsen-Thurston - closures are periodic/reducible, not pseudo-Anosov. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T11:01:44Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
