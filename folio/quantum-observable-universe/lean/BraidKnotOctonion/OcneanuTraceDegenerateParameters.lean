@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.OcneanuTraceFaithful
+import HeckeTemperleyLieb.OcneanuWeight
 import BraidKnotOctonion.SchenstedPartitionShape
 import BraidKnotOctonion.CentralIdempotentSignTwist
 
@@ -13,7 +13,8 @@ import BraidKnotOctonion.CentralIdempotentSignTwist
 parameter `z` to the non-vanishing of every weight of size `n + 1`, and
 `ocneanuTrace_faithful_off_finite` says the bad set is finite. This file names the bad set.
 
-**Theorem** (`ocneanuTrace_faithful_iff_params`). Let `K` be a field, `q ≠ 0` with `q` and
+**Theorem** (`ocneanuTrace_faithful_iff_params`, stated in `OcneanuTraceFaithful`, where the
+field hypothesis already lives; this file is the ring-first reduction it uses). Let `K` be a field, `q ≠ 0` with `q` and
 `q²` not roots of unity, and `z ∈ K`. The Ocneanu trace on `H_{n+1}(q)` (the corpus's
 `Hecke K q q⁻¹ n`) has zero radical iff, for every `1 ≤ m ≤ n`,
 
@@ -34,7 +35,7 @@ diagram with `n + 1` cells has `i + j ≤ n` (the hook from `(0,0)` to `(i,j)` l
 diagram `(1^{n+1})` contains `(m, 0)` for every `m ≤ n`. So the contents that occur are exactly
 `−n, …, n`.
 
-Pure algebra over any field; no empirical input; no ordering.
+Ring-first: a commutative ring, a domain for the product lemma; no empirical input; no ordering.
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987), §5; [wenzl1988] H. Wenzl,
 --   Invent. Math. 92 (1988), Thm 3.6 (faithfulness off the Wenzl points)
@@ -42,9 +43,9 @@ Pure algebra over any field; no empirical input; no ordering.
 
 namespace QOU.SchurWeyl.OcneanuDegenerate
 
-open QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The numerator factor of the Ocneanu weight at the cell `(i, j)`. -/
 def cellFactor (q z : K) (i j : ℕ) : K :=
@@ -77,7 +78,6 @@ theorem cellFactor_row_eq_zero_iff (q z : K) (m : ℕ) :
 `{(k,0) : k < i} ∪ {(i,l) : l ≤ j}` lies in `ν`. -/
 theorem add_le_of_mem (ν : YoungDiagram) {i j : ℕ} (h : (i, j) ∈ ν) :
     i + j + 1 ≤ ν.cells.card := by
-  classical
   let A : Finset (ℕ × ℕ) := (Finset.range i).image fun k => (k, 0)
   let B : Finset (ℕ × ℕ) := (Finset.range (j + 1)).image fun l => (i, l)
   have hA : A.card = i := by
@@ -129,7 +129,7 @@ theorem mem_colDiagram {n m : ℕ} (hm : m ≤ n) : (m, 0) ∈ colDiagram n := b
 
 /-- **A weight of size `n + 1` vanishes iff some content `±m`, `1 ≤ m ≤ n`, is a root.** The
 numerator of `ocneanuWeight q z ν` is `∏_{c ∈ ν} cellFactor`. -/
-theorem prod_cellFactor_ne_zero_iff {q : K} (hq0 : q ≠ 0) (hq21 : q ^ 2 ≠ 1) (z : K) (n : ℕ) :
+theorem prod_cellFactor_ne_zero_iff [IsDomain K] {q : K} (hq0 : q ≠ 0) (hq21 : q ^ 2 ≠ 1) (z : K) (n : ℕ) :
     (∀ ν : YoungDiagram, ν.cells.card = n + 1 →
         ∏ c ∈ ν.cells, cellFactor q z c.1 c.2 ≠ 0)
       ↔ ∀ m : ℕ, 1 ≤ m → m ≤ n → cellFactor q z m 0 ≠ 0 ∧ cellFactor q z 0 m ≠ 0 := by
@@ -160,33 +160,5 @@ theorem prod_cellFactor_ne_zero_iff {q : K} (hq0 : q ≠ 0) (hq21 : q ^ 2 ≠ 1)
       rcases Nat.eq_zero_or_pos m with rfl | hm
       · rw [cellFactor_zero_zero]; exact sub_ne_zero.mpr hq21
       · exact (h m hm (by omega)).1
-
-/-- **The Ocneanu trace on `H_{n+1}(q)` is faithful exactly off `2n` explicit parameters.**
-Division-free: for each `1 ≤ m ≤ n`, `z` solves neither `q(q^{2m} − 1)z = q^{2m}(q² − 1)`
-(content `−m`, the level-`m` Wenzl point) nor `q(q^{2m} − 1)z = −(q² − 1)` (content `+m`). -/
-theorem ocneanuTrace_faithful_iff_params (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q)
-    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) (n : ℕ) :
-    (∀ x : Hecke K q q⁻¹ n,
-        (∀ b, (ocneanuMarkovTraceEveryZ q hq0 hq2 hgen z).tr n (x * b) = 0) → x = 0)
-      ↔ ∀ m : ℕ, 1 ≤ m → m ≤ n →
-          q * (q ^ (2 * m) - 1) * z ≠ q ^ (2 * m) * (q ^ 2 - 1) ∧
-          q * (q ^ (2 * m) - 1) * z ≠ -(q ^ 2 - 1) := by
-  rw [ocneanuTrace_faithful_iff q hq0 hq2 hgen z n]
-  have hq21 : (q : K) ^ 2 ≠ 1 := ne_one_of_gen hgen
-  have key : ∀ ν : YoungDiagram, ocneanuWeight q z ν ≠ 0 ↔
-      ∏ c ∈ ν.cells, cellFactor q z c.1 c.2 ≠ 0 := fun ν => by
-    rw [ocneanuWeight_ne_zero_iff hgen, ocneanuNumPoly_eval]; rfl
-  simp only [key]
-  rw [prod_cellFactor_ne_zero_iff hq0 hq21 z n]
-  refine forall_congr' fun m => forall_congr' fun _ => forall_congr' fun _ => ?_
-  rw [Ne, Ne, cellFactor_col_eq_zero_iff, cellFactor_row_eq_zero_iff]
-
-/-- At convention D (`z = q³/(q² + 1)`, the level-2 Wenzl point) the content `−2` equation holds,
-so the trace is degenerate from `H_3(q)` on, recovering `OcneanuTraceNotFaithful`. -/
-theorem conventionD_solves_content_neg_two {q : K} (hq : q ^ 2 + 1 ≠ 0) :
-    q * (q ^ (2 * 2) - 1) * (q ^ 3 / (q ^ 2 + 1)) = q ^ (2 * 2) * (q ^ 2 - 1) := by
-  field_simp
-  ring
 
 end QOU.SchurWeyl.OcneanuDegenerate
