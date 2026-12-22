@@ -235,7 +235,11 @@ def gs_length_histogram(a_strands: int) -> list[int]:
 
 
 def run_probe() -> dict[str, object]:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe()
+
+
+def _run_probe() -> dict[str, object]:
     q0 = q_at(WORK_DPS)
     h = q0 - 1 / q0
     z_conv_d = q0**3 / (q0**2 + 1)

@@ -87,7 +87,9 @@ def check(name: str, ok: bool, detail) -> None:
         failures.append(name)
 
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 _q0 = mp.mpf(Q_50_DIGIT_STR)
 Q_TAGS = {"q0": Q_50_DIGIT_STR,
           "qinv": mp.nstr(1 / _q0, 50, strip_zeros=False)}

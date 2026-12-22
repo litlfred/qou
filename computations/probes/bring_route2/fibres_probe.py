@@ -23,7 +23,6 @@ import option1_ropelength_probe as O1  # noqa: E402
 import bring_route2_qdeformed_probe as QD  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 60
 WORDLEN = 13
 DIG = 40
 
@@ -79,6 +78,11 @@ def s1_key(M):
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     checks = {}
     classes = {}
     for w in itertools.product((0, 1), repeat=WORDLEN):

@@ -168,14 +168,14 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-LQ = float(mp.log(_Q))
-NMAX = 12
-B_DEUT = AME_B_DEUTERON_MEV_VALIDATION
-B_VIRT = mp.mpf("0.066")
-R_NUC = B_DEUT / B_VIRT
-T_NUC = float((R_NUC - 1) / (R_NUC + 1))
+with mp.workdps(max(40, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    LQ = float(mp.log(_Q))
+    NMAX = 12
+    B_DEUT = AME_B_DEUTERON_MEV_VALIDATION
+    B_VIRT = mp.mpf("0.066")
+    R_NUC = B_DEUT / B_VIRT
+    T_NUC = float((R_NUC - 1) / (R_NUC + 1))
 
 
 def partitions(n):
@@ -211,6 +211,11 @@ def coxeter_spectrum(n, lam):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — can the substrate carry a fractional twist at all?")
 

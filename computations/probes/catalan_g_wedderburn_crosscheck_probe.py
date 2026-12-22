@@ -2,7 +2,7 @@
 """100-dps Witnessed Cross-Check for `WedderburnMassFormula.catalan_G` (`qou-zsw6`)
 and Integral Okounkov-Vershik Seminormal Vectors (`8ed2`).
 
-Discharges two linked bean obligations with zero `float64` entry points (`mp.dps = 105`):
+Discharges two linked bean obligations with zero `float64` entry points (105 dps):
 
 1. **`qou-zsw6` (`QOU.Interactions.catalan_G` vs `[oeis-A006752]` without external `.txt`):**
    - Computes Catalan's constant `G = sum_{k>=0} (-1)^k / (2k+1)^2` at 105 dps via three
@@ -51,7 +51,7 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 DPS = 105
 OUT_DPS = 60
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 
 
 def catalan_euler_rational_mpf(n_terms: int = 360) -> mp.mpf:
@@ -63,16 +63,15 @@ def catalan_euler_rational_mpf(n_terms: int = 360) -> mp.mpf:
     Because a_k is completely monotone on [0, infty), (-1)^n Delta^n a_0 > 0 and
     0 < (-1)^n Delta^n a_0 <= a_0 = 1, giving strict truncation error < 2^{-(n_terms+1)}.
     """
-    mp.mp.dps = DPS + 15
-    row = [mp.mpf(1) / mp.mpf((2 * k + 1) ** 2) for k in range(n_terms + 1)]
-    total = mp.mpf(0)
-    inv_pow2 = mp.mpf(1) / mp.mpf(2)
-    half = mp.mpf(1) / mp.mpf(2)
-    for _ in range(n_terms + 1):
-        total += row[0] * inv_pow2
-        inv_pow2 *= half
-        row = [row[i] - row[i + 1] for i in range(len(row) - 1)]
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS + 15, mp.mp.dps)):
+        row = [mp.mpf(1) / mp.mpf((2 * k + 1) ** 2) for k in range(n_terms + 1)]
+        total = mp.mpf(0)
+        inv_pow2 = mp.mpf(1) / mp.mpf(2)
+        half = mp.mpf(1) / mp.mpf(2)
+        for _ in range(n_terms + 1):
+            total += row[0] * inv_pow2
+            inv_pow2 *= half
+            row = [row[i] - row[i + 1] for i in range(len(row) - 1)]
     return +total
 
 
@@ -80,15 +79,14 @@ def catalan_ramanujan_bradley_mpf(n_terms: int = 180) -> mp.mpf:
     """Ramanujan-Bradley hypergeometric identity:
       G = (3/8) sum_{k=0}^infty 1 / ((2k+1)^2 * C(2k, k)) + (pi / 8) * ln(2 + sqrt(3)).
     """
-    mp.mp.dps = DPS + 15
-    s = mp.mpf(0)
-    binom = 1
-    for k in range(n_terms + 1):
-        if k > 0:
-            binom = (binom * (2 * k - 1) * (2 * k)) // (k * k)
-        s += mp.mpf(1) / (mp.mpf((2 * k + 1) ** 2) * mp.mpf(binom))
-    val = (mp.mpf(3) / mp.mpf(8)) * s + (mp.pi / mp.mpf(8)) * mp.log(mp.mpf(2) + mp.sqrt(mp.mpf(3)))
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS + 15, mp.mp.dps)):
+        s = mp.mpf(0)
+        binom = 1
+        for k in range(n_terms + 1):
+            if k > 0:
+                binom = (binom * (2 * k - 1) * (2 * k)) // (k * k)
+            s += mp.mpf(1) / (mp.mpf((2 * k + 1) ** 2) * mp.mpf(binom))
+        val = (mp.mpf(3) / mp.mpf(8)) * s + (mp.pi / mp.mpf(8)) * mp.log(mp.mpf(2) + mp.sqrt(mp.mpf(3)))
     return +val
 
 
@@ -368,7 +366,7 @@ def main() -> int:
         )
 
         wb.add_caveat(
-            "1. Discharges qou-zsw6 at mp.dps = 105 (>= 60 dps required) without any external .txt file: "
+            "1. Discharges qou-zsw6 at 105 dps (>= 60 dps required) without any external .txt file: "
             "pure rational Euler-accelerated alternating series (N = 360, zero library constants) agrees with "
             "Ramanujan-Bradley hypergeometric series (N = 180) and mpmath.catalan to < 1e-98, certifying all 50 "
             "rounded decimal digits of QOU.Interactions.catalan_G in QOU/Confinement/WedderburnMassFormula.lean:80. "

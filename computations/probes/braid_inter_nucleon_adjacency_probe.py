@@ -228,7 +228,11 @@ def k_complete_edges(A: int) -> int:
 
 
 def main() -> int:
-    mp.mp.dps = 65
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # N = Z self-conjugate, plus the two A = 3 mirror nuclei the block uses.
     cases = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "12C", "16O")]
 

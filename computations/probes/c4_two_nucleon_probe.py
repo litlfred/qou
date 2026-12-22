@@ -62,12 +62,16 @@ CASES = [("pp", 2, 0), ("pn", 1, 1), ("nn", 0, 2)]
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
 
     def log(m):
         print(f"  [{time.time()-t0:7.1f}s] {m}", flush=True)
 
-    mp.mp.dps = 30
     h = mp.mpf(HBAR_Q)
     P = 6
     failures, rows = [], []

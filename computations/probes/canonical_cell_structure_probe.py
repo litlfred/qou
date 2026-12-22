@@ -91,7 +91,11 @@ def derived_layered_fig8() -> tuple[int, mp.mpf]:
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
 
     # Closed forms for the two regular ideal cells.

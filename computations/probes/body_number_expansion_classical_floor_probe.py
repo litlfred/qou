@@ -43,8 +43,6 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 70
-
 
 # ---------------------------------------------------------------- exact part
 def zD_series(order: int = 2) -> list[Fr]:
@@ -106,6 +104,11 @@ def valuation(series: list[Fr]) -> int | None:
 
 
 def main() -> None:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     zs = zD_series(2)
     assert zs == [Fr(1, 2), Fr(1), Fr(1, 4)], zs
     checks = []

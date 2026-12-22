@@ -54,7 +54,6 @@ sys.path.insert(0, str(REPO / "computations"))
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 C = REPO / "computations"
 
 # Littlewood–Richardson coefficients c^λ_{μν} for μ, ν ⊢ 3 (Pieri for (3) = h₃ and (1³) = e₃;
@@ -103,6 +102,11 @@ def load_atom(tag: str) -> tuple[dict, dict, dict]:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool, str]] = []
     def check(name, ok, src):
         checks.append((name, bool(ok), src)); print(f"  [{'ok' if ok else 'FAIL'}] {name}")
