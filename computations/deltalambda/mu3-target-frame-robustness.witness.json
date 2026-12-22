@@ -5,7 +5,7 @@
   "description": "Frame-robustness of the μ₃ (A=3 magnitude) target. μ₃ = ρ_strong(3) − ρ_grad(3) is a small residual (≈0.47) that is a difference of two O(3.5) numbers, so — like g₂=1+r — it inherits an ≈7× amplified sensitivity to the subtracted baseline. Measured across three legitimate deuteron-normalized A-scaling baselines (graded coinvariant dimension = CORPUS #4300, balanced quantum dimension, classical q→1) the SIGNS (μ₃>0, μ₄<0) are robust and μ₃'s MAGNITUDE swings by 1.727×. The cluster c₃ = 0.19153 MeV is now computed live on the signed cyclic Markov trace tr_M = Σ y_λ χ_λ, convention D (z = z_D), replacing the legacy |χ| literal 0.297; the corpus gap factor is 2.458× (legacy 1.585×), which now EXCEEDS the baseline spread, so by the preregistered rule the gap is not explained away by the baseline choice (scope-(a); closure attempts must still state their baseline). Anti-fit STRICT; nothing wired; exact (mpmath).",
   "audit_only": true,
   "tier": "scope-(a) frame-robustness measurement (baseline-class spread of the μ₃ target); no fit; nothing wired",
-  "scriptHash": "8f6fcef5ba7d",
+  "scriptHash": "65bf5a92f802",
   "result": {
     "substrate": {
       "q0": "1.109978582751380807591669095610768879874",
@@ -186,9 +186,9 @@
   "trace_convention": "D",
   "scriptCommitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
   "scriptFile": "mu3_target_frame_robustness_probe.py",
-  "commitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
+  "commitSha": "9f3a35ac9ede45ab56f31ed225fb966a7cca8d9c",
   "engine": "python",
-  "computedAt": "2026-12-22T19:02:00.549576+00:00",
+  "computedAt": "2026-12-22T20:26:43.740317+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

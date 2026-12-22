@@ -117,9 +117,7 @@ rho_grad3_canonical = rho_grad3(Q0_MUON, qint_unbalanced)    # unbalanced [3]_q
 mu3_canonical = rho_strong3_canonical - rho_grad3_canonical
 C3_LEGACY = mp.mpf("0.297")      # #4364 literal: |χ| sum, convention-C era, float64 -- LEGACY
 _E0_MUON = mp.mpf(str(M_E_MEV)) / (Q0_MUON * (Q0_MUON - 1))
-_dps_keep = mp.mp.dps
 _BORR = ST.borromean_c3(Q0_MUON, _E0_MUON, ST.chis_at(Q0_MUON))  # signed cyclic tr_M, conv. D
-mp.mp.dps = _dps_keep
 assert _BORR["prod_ok"], "signed-D c₃ must match the production tr_M on every word"
 C3_borromean = _BORR["mean_signed"]                          # canonical c₃ (MeV), live, 0-fit
 r_star_canonical = mu3_canonical / C3_borromean

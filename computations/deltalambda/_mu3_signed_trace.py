@@ -96,9 +96,8 @@ def borromean_c3(q, E0, chis_at_q):
     """
     from schur_principal_mpmath import y_lambda_at_q0_mpmath
     from mass_at_3A_proper import atom_braid_word_3A
-    dps = mp.mp.dps
-    import borromean_h9_magnitude_lift_probe as _borr   # sets a global dps on import
-    mp.mp.dps = dps
+    with mp.workdps(mp.mp.dps):   # the import sets a global dps; workdps restores ours
+        import borromean_h9_magnitude_lift_probe as _borr
     # The Borromean producer writes σ⁻¹ as (1.0, float(−h), g): a float64 h. Re-express
     # each crossing exactly at q (σ → d = 0, σ⁻¹ → d = −h), so no float64 enters χ.
     h = mp.mpf(q) - 1 / mp.mpf(q)

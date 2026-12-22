@@ -86,10 +86,10 @@ mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "substrate")]
-import _path_bridge  # noqa: F401,E402
-import _mu3_signed_trace as ST  # noqa: E402
-from codata_constants import M_E_MEV  # noqa: E402
-mp.mp.dps = 60   # the bridge import chain may move the global precision; restate it
+with mp.workdps(60):   # the bridge import chain may move the global precision; keep 60
+    import _path_bridge  # noqa: F401,E402
+    import _mu3_signed_trace as ST  # noqa: E402
+    from codata_constants import M_E_MEV  # noqa: E402
 
 # --- substrate q0 sourced from the jet-filtration witness, which now RESOLVES its
 # --- own pin (proton) rather than freezing the superseded muon literal (qou-1c4y) ----
@@ -101,7 +101,6 @@ Q0 = mp.mpf(str(_jw["parameters"]["q0"]))          # whatever the upstream resol
 C3_LEGACY = mp.mpf("0.297")      # #4364 literal: |χ| sum, convention-C era, float64 -- LEGACY
 E0 = mp.mpf(str(M_E_MEV)) / (Q0 * (Q0 - 1))
 _BORR = ST.borromean_c3(Q0, E0, ST.chis_at(Q0))     # signed cyclic tr_M, convention D, live
-mp.mp.dps = 60
 C3_CLUSTER = _BORR["mean_signed"]                   # canonical c₃ (MeV), 0-fit
 RHO_STRONG_CORR = {2: mp.mpf(1), 3: mp.mpf("3.8128"), 4: mp.mpf("13.0316")}   # #3986/#3990
 RHO_STRONG_RAW = {2: mp.mpf(1),                                               # raw AME ratios
