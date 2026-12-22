@@ -37,6 +37,7 @@ import _path_bridge  # noqa: E402,F401
 
 import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 mp.mp.dps = 80
 OUT = {}
@@ -46,7 +47,7 @@ OUT = {}
 # ---------------------------------------------------------------------------
 REF = dict(
     m_e=("0.51099895069", "0.00000000016"),
-    mp_over_me=("1836.152673426", "0.000000032"),
+    mp_over_me=(_codata_value("proton-electron mass ratio"), "0.000000032"),
     m_p=("938.27208943", "0.00000029"),
     m_n=("939.56542194", "0.00000048"),
     m_mu=("105.6583755", "0.0000023"),
