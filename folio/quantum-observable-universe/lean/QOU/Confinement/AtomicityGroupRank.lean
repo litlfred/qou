@@ -142,7 +142,7 @@ itself — `LieAlgebra.rank K 𝔤 ≤ 1` — is discharged sorry-free by
 as an explicit hypothesis to keep this file decoupled from that in-flight branch. The
 **group-rank premise** `RankGroupEqRankLie K 𝔤 G` is **OPEN** — no instance exists; this
 is a conditional result, not a closure of atomicity on the group side. -/
-theorem atomicity_group_rank_le_one {K G : Type*} [Field K]
+theorem atomicity_group_rank_le_one {K G : Type*} [CommRing K] [IsDomain K]
     [AlgebraicGroupRank G] (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra K 𝔤]
     [Module.Finite K 𝔤] [Module.Free K 𝔤]
     [RankGroupEqRankLie K 𝔤 G]
@@ -167,7 +167,7 @@ theorem groupRank_eq_of_lieRank_eq {R L G : Type*} [CommRing R] [Nontrivial R] [
 value `LieAlgebra.rank K 𝔤 = 1` (discharged sorry-free by
 `QOU.Atomicity.sl2_rank_eq_one`, PR #4285, threaded here as a hypothesis). The
 group-rank premise `RankGroupEqRankLie K 𝔤 G` is **OPEN**; only this implication is proved. -/
-theorem atomicity_group_rank_eq_one {K G : Type*} [Field K]
+theorem atomicity_group_rank_eq_one {K G : Type*} [CommRing K] [IsDomain K]
     [AlgebraicGroupRank G] (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra K 𝔤]
     [Module.Finite K 𝔤] [Module.Free K 𝔤]
     [RankGroupEqRankLie K 𝔤 G]

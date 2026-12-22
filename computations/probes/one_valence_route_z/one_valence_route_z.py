@@ -12,7 +12,7 @@ with Slater integrals of Z = 1 hydrogenic orbitals computed as exact rationals
 computations/p_shell_term_ratio.py (prop:p-shell-term-ratio), extended to one
 valence electron over any closed core.
 
-Comparison (boundary only): NIST ASD levels in library/nist-asd-2026-12/levels,
+Comparison (boundary only): NIST ASD levels in library/nist-asd-2026-12/source/levels,
 cm^-1 -> hartree with the CODATA 2022 hartree in library/codata-2022.
 Comparison arithmetic is exact too: NIST and CODATA decimals are read as
 Fractions, and the one irrational step (the square root in the quantum defect)
@@ -29,7 +29,7 @@ from sympy.physics.wigner import wigner_3j
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-LEVELS = ROOT / "library" / "nist-asd-2026-12" / "levels"
+LEVELS = ROOT / "library" / "nist-asd-2026-12" / "source" / "levels"
 CODATA = ROOT / "library" / "codata-2022" / "values.json"
 WITNESS = HERE / "one-valence-route-z.witness.json"
 L_LETTER = "spdfghi"

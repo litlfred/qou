@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
 import QOU.Transcendental.MassTheory.IdealTetVolumeChimneyBridge
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
+import QOU.Transcendental.MassTheory.HyperbolicQuotient.HypVolumeEqSlabOfIsAddFundamentalDomain
 
 /-!
 # `HyperbolicManifoldVolume`, step 1 of 11: `hypVolume_preimage_smul`

@@ -6,6 +6,7 @@ Archimedean step: T2 abs_sum_Icc_tilted_sub_le (the tilted Gaussian window sum).
 -/
 import MathlibExt.GaussianWindowSum
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum.TsumTiltedGaussianPos
 import QOU.Transcendental.MathlibExt.GaussianTailBound
 
 /-!

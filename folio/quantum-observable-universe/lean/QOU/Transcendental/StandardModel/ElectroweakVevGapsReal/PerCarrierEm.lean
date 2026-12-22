@@ -1,7 +1,7 @@
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
-import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal.EwVevUniqueInWindow
 
 /-!
 # `ElectroweakVevGapsReal`, step 1 of 3: `perCarrier_em`

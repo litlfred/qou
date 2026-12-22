@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T13:15:50.250277+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T21:54:24.858001+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "full_theta_does_not_close_A3plus_absolute_one_param",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "probe-full-theta-binding",
   "scriptFile": "probe_full_theta_binding.py",
-  "scriptHash": "522e471ecd76",
-  "scriptCommitSha": "72c3b6022b5c0023982f2aa4eb95ca487b791649",
+  "scriptHash": "6c9789436091",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,8 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

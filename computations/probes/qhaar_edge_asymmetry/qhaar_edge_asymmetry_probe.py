@@ -42,6 +42,7 @@ import tetrahedral_3d_simplicial_binding as tb  # noqa: E402
 from exact_print import ball, ball_lt, frac, interval, nstr  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 DPS = 40
 
@@ -119,8 +120,8 @@ def main() -> None:
         res["P2_pass"] = bool(spread <= frac("1.3"))
         res["P3_pass"] = not ball_lt(best / base, ball(5))     # best/base >= 5
         res["attack3_pass"] = res["P2_pass"] and res["P3_pass"]
-    (HERE / "result.json").write_text(json.dumps(res, indent=2) + "\n")
-    print(json.dumps(res, indent=2))
+    (HERE / "result.json").write_text(json.dumps(res, indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(res, indent=2, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

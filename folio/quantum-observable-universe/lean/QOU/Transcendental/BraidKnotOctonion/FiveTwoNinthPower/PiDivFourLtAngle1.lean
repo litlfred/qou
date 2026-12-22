@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.FiveTwoShapeImGtRe
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.FiveTwoShapeNormSqGtOne
 
 /-!
 # `FiveTwoNinthPower`, step 12 of 15: `pi_div_four_lt_angle₁`

@@ -189,6 +189,7 @@ class WitnessBuilder:
         self.description: Optional[str] = None
         self.content_block: Optional[str] = None
         self.audit_only: Optional[str] = None
+        self.fit_target: Optional[str] = None
         self.assertions: list[Assertion] = []
         self.parameters: dict[str, Any] = {}
         self.data: dict[str, Any] = {}
@@ -262,6 +263,25 @@ class WitnessBuilder:
             w.save()
         """
         self.audit_only = report_path
+        return self
+
+    def set_fit_target(self, inverted: str) -> "WitnessBuilder":
+        """Mark this witness as built from a FITTED target: its values were
+        obtained by inverting a measured value (e.g. solving for a coefficient
+        from CODATA masses), so they are targets, not predictions.
+
+        Distinct from :meth:`set_audit_only`, which only removes the witness
+        from the wiring orphan tally. ``scripts/check-fit-target-consumers.py``
+        refuses any production script that reads a ``fitTarget`` witness, or a
+        witness whose producer reads one (bean qou-cuur item c).
+
+        Parameters
+        ----------
+        inverted : str
+            What was inverted, in a sentence, e.g.
+            ``"Delta_lambda solved from CODATA nucleus masses"``.
+        """
+        self.fit_target = inverted
         return self
 
     def add_assertion(
@@ -351,6 +371,7 @@ class WitnessBuilder:
         "description",
         "contentBlock",
         "auditOnly",
+        "fitTarget",
         "engine",
         "engineVersion",
         "computedAt",
@@ -463,6 +484,8 @@ class WitnessBuilder:
                 builder.set_content_block(value)
             elif key == "auditOnly" and isinstance(value, str):
                 builder.set_audit_only(value)
+            elif key == "fitTarget" and isinstance(value, str):
+                builder.set_fit_target(value)
             elif key == "computation":
                 # ADOPT a value that is not simply the name; skip only the
                 # redundant case.
@@ -934,6 +957,8 @@ class WitnessBuilder:
             witness["contentBlock"] = self.content_block
         if self.audit_only:
             witness["auditOnly"] = self.audit_only
+        if self.fit_target:
+            witness["fitTarget"] = self.fit_target
         if self.parameters:
             witness["parameters"] = self.parameters
         # Surface accumulated upstream hashes in ``data`` so the drift

@@ -1,7 +1,7 @@
 {
  "computation": "yekutieli-trefoil-surface2form-discretization",
  "scriptFile": "yekutieli_trefoil_surface2form_discretization_probe.py",
- "computedAt": "2026-08-29T04:42:38.327978+00:00",
+ "computedAt": "2026-12-20T21:49:38.390685+00:00",
  "engine": "mpmath mpf (pure 2x2 matrices; 0 free params; structural validation)",
  "free_parameters": 0,
  "inputs": {
@@ -40,8 +40,9 @@
  "notes": "Grounds \u00bdP\u222e\u222e[F_q,F_q] in the corpus germ F_q (germ-commutator-q-curvature); remaining gap = the non-abelian interface handle holonomies (qou-jqof/qou-dp32).",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "ed141570f38c",
- "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
- "commitSha": "26dacd1a638b363a7eb2bcc2f6d011cf4ebabdae",
- "durationMs": 0
+ "scriptHash": "a245c1b5ef82",
+ "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+ "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+ "durationMs": 0,
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

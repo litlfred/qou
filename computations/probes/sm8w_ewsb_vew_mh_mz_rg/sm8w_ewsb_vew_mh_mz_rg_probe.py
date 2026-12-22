@@ -136,13 +136,13 @@ def solve_ew_vev_cubic(q_val: mp.mpf) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
         a = one / t_ew
         for _ in range(40):
             fa = (
-                (hbar_q ** 2) * h_hab * (a ** 3)
+                (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (a ** 3)
                 - h_hab * (a ** 2)
                 + t_ew * a
                 - one
             )
             dfa = (
-                mp.mpf(3) * (hbar_q ** 2) * h_hab * (a ** 2)
+                mp.mpf(3) * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (a ** 2)
                 - mp.mpf(2) * h_hab * a
                 + t_ew
             )
@@ -407,7 +407,7 @@ def main() -> int:
 
         # Non-self-consistent loop test: `N(kappa) = T_EW - kappa * H * (1 - hbar_q^2 * kappa)`
         def ew_loop_eval(kappa: mp.mpf) -> mp.mpf:
-            return t_ew_bs - kappa * h_hab_bs * (one - (hbar_q0 ** 2) * kappa)
+            return t_ew_bs - kappa * h_hab_bs * (one - (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * kappa)
 
         kappa_s1_bare = sweedler_amp4  # (q_0^2 - 1)^4 = 0.00289962... < 1/30
         kappa_s1_fermi = two_quarter * sweedler_amp4  # 2^{1/4} * (q_0^2 - 1)^4 = 0.00344825... < 1/30
@@ -422,7 +422,7 @@ def main() -> int:
         shift_rhs = (
             -h_hab_bs
             * (kappa_s1_bare - alpha_v_bs)
-            * (one - (hbar_q0 ** 2) * (kappa_s1_bare + alpha_v_bs))
+            * (one - (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * (kappa_s1_bare + alpha_v_bs))
         )
         loop_shift_identity_err = abs(shift_lhs - shift_rhs)
 

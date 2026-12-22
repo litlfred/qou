@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormCpowHalfSq
 import QOU.Transcendental.MathlibExt.GaussianTailBound
 import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
@@ -27,6 +28,13 @@ factor on the dual side).  For `R` large the bracket is close to `1`, so a
 chirped Gaussian of width `√N` keeps `≈ |a|^{-1/2}` of mass: no cancellation.
 
 Pure complex analysis; no knots.  Upstreamable.  Archimedean (ℂ).
+
+This file is split into a chain under `ComplexGaussianSumNonCancellation/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 norm_cgaussTerm
 -/
 
 namespace MathlibExt
@@ -186,30 +194,4 @@ theorem norm_tsum_cgaussTerm_ge {a : ℂ} (ha : 0 < a.re) (c ξ : ℝ)
     linarith
   rw [tsum_cgaussTerm_eq ha c ξ, norm_mul, norm_div, norm_one, one_div (‖a ^ (1 / 2 : ℂ)‖)]
   exact mul_le_mul_of_nonneg_left hlow (inv_nonneg.mpr (norm_nonneg _))
-
-/-- **Finite windows.**  If outside a finite set `s` the terms of a summable
-`f` are dominated by a summable `g` with sum `B`, then the window sum is within `B`
-of the full sum. -/
-theorem norm_tsum_sub_finset_sum_le {f : ℤ → ℂ} (hf : Summable f) (s : Finset ℤ)
-    {g : ℤ → ℝ} {B : ℝ} (hg : HasSum g B) (hg0 : ∀ n, 0 ≤ g n)
-    (h : ∀ n, n ∉ s → ‖f n‖ ≤ g n) :
-    ‖(∑' n, f n) - ∑ n ∈ s, f n‖ ≤ B := by
-  have hF : HasSum (fun n => if n ∈ s then f n else 0) (∑ n ∈ s, f n) := by
-    have hsum : (∑ n ∈ s, if n ∈ s then f n else 0) = ∑ n ∈ s, f n :=
-      Finset.sum_congr rfl fun b hb => by simp [hb]
-    rw [← hsum]
-    exact hasSum_sum_of_ne_finset_zero fun b hb => by simp [hb]
-  have hdiff := hf.hasSum.sub hF
-  rw [hdiff.tsum_eq.symm]
-  refine tsum_of_norm_bounded hg (fun n => ?_)
-  by_cases hn : n ∈ s
-  · simp [hn, hg0 n]
-  · simp [hn, h n hn]
-
-/-- `‖a^{1/2}‖² = ‖a‖`. -/
-theorem norm_cpow_half_sq (a : ℂ) : ‖a ^ (1 / 2 : ℂ)‖ ^ 2 = ‖a‖ := by
-  have h : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by push_cast; rfl
-  rw [h, Complex.norm_cpow_real, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _)]
-  norm_num
-
 end MathlibExt

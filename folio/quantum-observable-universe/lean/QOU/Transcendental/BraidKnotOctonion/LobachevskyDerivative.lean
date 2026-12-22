@@ -48,6 +48,8 @@
   -- Ref: [milnor1982] https://doi.org/10.1090/S0273-0979-1982-14958-8
 
 Archimedean step: T1 `hasDerivAt_Lob` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+
+Archimedean step: T3 `hasDerivAt_Lob`. The remaining 7 statement(s) of this file are one per module in the `LobachevskyDerivative/` chain; import `QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos` for all of them.
 -/
 
 import Mathlib.Tactic
@@ -85,87 +87,5 @@ theorem hasDerivAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
     ring
   rw [hval] at hdiv
   exact hdiv
-
-/-- `Λ` is differentiable on `(0, π)`. -/
-theorem differentiableAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    DifferentiableAt ℝ Lob t :=
-  (hasDerivAt_Lob h0 hπ).differentiableAt
-
-/-- `deriv Λ t = −log(2 sin t)` on `(0, π)`, the `deriv`-form of
-`hasDerivAt_Lob`. -/
-theorem deriv_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    deriv Lob t = -Real.log (2 * Real.sin t) :=
-  (hasDerivAt_Lob h0 hπ).deriv
-
-/-- **`(−log(2 sin ·))' = −cot`.**  The derivative of `Λ'`, stated on its own so
-the second-derivative fact is available without unfolding `Λ`.
-
-`d/dt −log(2 sin t) = −(2 cos t)/(2 sin t) = −cos t / sin t`. -/
-theorem hasDerivAt_neg_log_two_sin {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    HasDerivAt (fun s : ℝ => -Real.log (2 * Real.sin s))
-      (-(Real.cos t / Real.sin t)) t := by
-  have hs : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi h0 hπ
-  have hne : 2 * Real.sin t ≠ 0 := by positivity
-  have hbase : HasDerivAt (fun s : ℝ => 2 * Real.sin s) (2 * Real.cos t) t := by
-    simpa using (Real.hasDerivAt_sin t).const_mul (2 : ℝ)
-  have hlog := (hbase.log hne).neg
-  have hval : -(2 * Real.cos t / (2 * Real.sin t)) = -(Real.cos t / Real.sin t) := by
-    field_simp
-  rw [hval] at hlog
-  exact hlog
-
-/-- **`Λ''(t) = −cot t` on `(0, π)`.**
-
-This is the identity `IdealTetrahedronConcavity` states in prose and uses to
-write the ideal-tetrahedron Hessian
-
-    f_αα = −(cot α + cot γ),  f_αβ = −cot γ,  f_ββ = −(cot β + cot γ)
-
-for `f(α,β) = Λ(α) + Λ(β) + Λ(π−α−β)`.  Proving it here is what makes that
-Hessian the Hessian **of the Lobachevsky volume sum**, rather than of an
-unnamed function with the right second derivatives.
-
-Stated via `EqOn` on the open interval so that `deriv (deriv Lob)` may be
-rewritten along it: `deriv Λ` agrees with `−log(2 sin ·)` throughout `(0, π)`,
-and differentiating that gives `−cot`. -/
-theorem hasDerivAt_deriv_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    HasDerivAt (deriv Lob) (-(Real.cos t / Real.sin t)) t := by
-  have hEq : Set.EqOn (deriv Lob) (fun s : ℝ => -Real.log (2 * Real.sin s))
-      (Set.Ioo 0 π) := fun s hs => deriv_Lob hs.1 hs.2
-  exact (hasDerivAt_neg_log_two_sin h0 hπ).congr_of_eventuallyEq
-    (Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds ⟨h0, hπ⟩) hEq)
-
-/-- `Λ''(t) = −cot t`, in `deriv`-of-`deriv` form. -/
-theorem deriv_deriv_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    deriv (deriv Lob) t = -(Real.cos t / Real.sin t) :=
-  (hasDerivAt_deriv_Lob h0 hπ).deriv
-
-/-- **`Λ` is strictly concave-ish pointwise: `Λ'' < 0` on `(0, π/2)`.**
-
-`−cot t < 0` exactly when `cos t > 0`, i.e. on `(0, π/2)`.  Recorded because it
-is the sign that drives the diagonal entries `f_αα = −(cot α + cot γ) < 0`; note
-`Λ''` is *positive* on `(π/2, π)`, so `Λ` alone is NOT concave on `(0, π)` —
-concavity of the tetrahedron volume comes from the SUM, via
-`cot_add_cot_pos`, not from `Λ` termwise.  Stating this guards against the
-plausible-but-false reading that `Λ` is concave. -/
-theorem deriv_deriv_Lob_neg {t : ℝ} (h0 : 0 < t) (hπ : t < π / 2) :
-    deriv (deriv Lob) t < 0 := by
-  have hπ' : t < π := by linarith [Real.pi_pos]
-  rw [deriv_deriv_Lob h0 hπ']
-  have hs : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi h0 hπ'
-  have hc : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hπ⟩
-  have : 0 < Real.cos t / Real.sin t := div_pos hc hs
-  linarith
-
-/-- **`Λ'' > 0` on `(π/2, π)`** — the companion to `deriv_deriv_Lob_neg`, making
-the non-concavity of `Λ` on `(0, π)` explicit rather than implied. -/
-theorem deriv_deriv_Lob_pos {t : ℝ} (h0 : π / 2 < t) (hπ : t < π) :
-    0 < deriv (deriv Lob) t := by
-  have h0' : 0 < t := by linarith [Real.pi_pos]
-  rw [deriv_deriv_Lob h0' hπ]
-  have hs : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi h0' hπ
-  have hc : Real.cos t < 0 := Real.cos_neg_of_pi_div_two_lt_of_lt h0 (by linarith)
-  have : Real.cos t / Real.sin t < 0 := div_neg_of_neg_of_pos hc hs
-  linarith
 
 end QOU.Archimedean

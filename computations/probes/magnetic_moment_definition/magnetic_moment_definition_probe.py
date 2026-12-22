@@ -14,6 +14,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
 from q_parameter import Q_MP  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (qou-rlqb)
 
 mp.dps = 50
 
@@ -35,8 +36,8 @@ def G_from_ratio(r):
 
 
 # --- comparison values (measured; comparison boundary only) ---
-MU_P = mpf("2.79284734463")   # CODATA 2022, nuclear magnetons
-MU_N = mpf("-1.91304276")     # CODATA 2022
+MU_P = mpf(_codata_value("proton mag. mom. to nuclear magneton ratio"))   # CODATA 2022, nuclear magnetons
+MU_N = mpf(_codata_value("neutron mag. mom. to nuclear magneton ratio"))     # CODATA 2022
 R_EXP = MU_P / MU_N
 GA_EXP = mpf("1.2754")        # PDG 2024
 

@@ -269,7 +269,7 @@ def main() -> int:
     t_ew = n_v_tree + one / pi
     h_hab = q2 / (eight * pi)
     alpha_v = mp.findroot(
-        lambda a: -EW_LOOP_SIGN * (hbar_q ** 2) * h_hab * (a ** 3) + EW_LOOP_SIGN * h_hab * (a ** 2)
+        lambda a: -EW_LOOP_SIGN * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (a ** 3) + EW_LOOP_SIGN * h_hab * (a ** 2)
         + t_ew * a - one,
         one / t_ew,
     )
@@ -283,7 +283,7 @@ def main() -> int:
     wb.add_assertion(
         name="ew_fixed_point_cubic_residual_zero",
         computed=fmt_mp(
-            -EW_LOOP_SIGN * (hbar_q ** 2) * h_hab * (alpha_v ** 3)
+            -EW_LOOP_SIGN * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (alpha_v ** 3)
             + EW_LOOP_SIGN * h_hab * (alpha_v ** 2) + t_ew * alpha_v - one
         ),
         expected="0",

@@ -78,5 +78,7 @@
  "B1_60_distinct": true,
  "B4_singular_locus_affine_dim": "0",
  "B4_smooth": true,
- "pass": true
+ "pass": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
 }

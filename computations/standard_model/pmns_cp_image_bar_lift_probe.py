@@ -18,6 +18,8 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma  # noqa: E402
 from pmns_theta13_qhyperbolic_lift_probe import t  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -38,7 +40,7 @@ def run():
                 "sigma_bar_minus_sigma": mp.nstr(mp.mnorm(sigma(i, 1 / q) - sigma(i, q), 1), 12),
                 "h": mp.nstr(abs(h), 12)})
     with open(_HERE / "pmns-cp-image-bar-lift.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     for r in out["rows"]:
         print(r)

@@ -1,0 +1,15 @@
+N=2 n=1: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=2 n=2: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=2 n=3: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=2 n=4: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=2 n=5: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=2 n=6: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=1: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=2: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=3: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=4: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=5: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+N=3 n=6: ratio constant over lambda: True (1 distinct); zero-pattern mismatches: 0
+P1: True
+P2: True
+P3: True singlet (2,2,2): 0.0012577189920199158

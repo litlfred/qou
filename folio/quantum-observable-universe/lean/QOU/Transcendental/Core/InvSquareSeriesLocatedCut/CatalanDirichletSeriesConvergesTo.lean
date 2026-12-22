@@ -1,6 +1,7 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.CatalanGConvergesTo
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge.WedderburnCatalanAndAlphaBindErrorBounds
 
 /-!
 # `InvSquareSeriesLocatedCut`, step 9 of 11: `catalanDirichletSeries_convergesTo`

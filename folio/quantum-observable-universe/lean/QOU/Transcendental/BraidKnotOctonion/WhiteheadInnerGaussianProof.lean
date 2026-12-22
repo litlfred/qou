@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMasterErrRate
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadMasterErrRate.NatMulMasterErrLe
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!

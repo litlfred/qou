@@ -47,6 +47,7 @@ The remaining 14 archimedean statement(s) of this file are one per module in the
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.FiveTwoShapeNormSqGtOne
 
 namespace QOU.Knot.FiveTwoNinthPower
 

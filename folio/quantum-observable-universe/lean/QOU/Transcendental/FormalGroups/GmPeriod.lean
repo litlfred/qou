@@ -17,6 +17,9 @@ main). Integrating over the unit circle turns residues into periods:
   (from the heat-kernel `a₀` and the period map `Φ`) is open and is not claimed here.
 
 This file is analytic, so it lives in `QOU/Transcendental/`. No measured values.
+
+Archimedean step: T3 `gm_period`. The remaining 3 statement(s) of this file are one per module in the `GmPeriod/` chain; import `QOU.Transcendental.FormalGroups.GmPeriod.InvEightPiEq` for all of them.
+
 -/
 
 namespace QOU.Transcendental.FormalGroups.GmPeriod
@@ -29,35 +32,5 @@ theorem gm_period : (∮ z in C(0, 1), z⁻¹) = 2 * π * I := by
     (by simp)
   simpa using h
 
-/-- **Pullback along `q ↦ qᵏ` multiplies the period by `k`.** -/
-theorem gm_period_pullback_zpow (k : ℤ) :
-    (∮ z in C(0, 1), ((k : ℂ) * z ^ (k - 1)) / z ^ k) = 2 * π * I * k := by
-  have hcongr : (∮ z in C(0, 1), ((k : ℂ) * z ^ (k - 1)) / z ^ k) =
-      ∮ z in C(0, 1), (k : ℂ) * z⁻¹ := by
-    apply circleIntegral.integral_congr zero_le_one
-    intro z hz
-    have hz0 : z ≠ 0 := by
-      rintro rfl
-      simp at hz
-    simp only
-    rw [zpow_sub₀ hz0, zpow_one]
-    field_simp
-  rw [hcongr, circleIntegral.integral_const_mul, gm_period]
-  ring
-
-/-- **The inversion flips the sign of the period** (`k = −1`). -/
-theorem gm_period_inversion :
-    (∮ z in C(0, 1), (((-1 : ℤ) : ℂ) * z ^ ((-1 : ℤ) - 1)) / z ^ (-1 : ℤ)) = -(2 * π * I) := by
-  rw [gm_period_pullback_zpow]
-  push_cast
-  ring
-
-/-- `1/(8π) = (1/4) · |2πi|⁻¹` (arithmetic only). -/
-theorem inv_eight_pi_eq : (1 : ℝ) / (8 * Real.pi) = (1 / 4) * ‖2 * (π : ℂ) * I‖⁻¹ := by
-  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
-  rw [norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_two,
-    Real.norm_eq_abs, abs_of_pos hpi]
-  field_simp
-  ring
 
 end QOU.Transcendental.FormalGroups.GmPeriod

@@ -1,5 +1,5 @@
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # Berry–Esseen for the Temperley–Lieb generator sum at `δ = 2cos(π/k)`
