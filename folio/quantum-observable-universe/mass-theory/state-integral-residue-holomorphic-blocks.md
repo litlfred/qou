@@ -14,7 +14,7 @@ $$
   (-1)^m \,(q;q)_m \,(q;q)_{M-m}.
 $$
 
-2. *Across the two ideal tetrahedra of $4_1$, squaring the single-tetrahedron residue factor $\bigl((-1)^m q^{m(m+1)/2},\, (q;q)_m\bigr)$ cancels the alternating sign and doubles the triangular exponent $2\binom{m+1}{2} = m(m+1)$, giving the Hahn–Exton $q$-Bessel ($\nu = 0$) block summand $q^{m(m+1)}/(q;q)_m^2$; twisting by one Chern–Simons quadratic framing factor $(-1)^m q^{-m(m+1)/2}$ recovers the Garoufalidis–Kashaev series summand $(-1)^m q^{m(m+1)/2}/(q;q)_m^2$ \cite{garoufalidis-kashaev2015,garoufalidis-kashaev2017}.*
+2. *Across the two ideal tetrahedra of $4_1$, squaring the single-tetrahedron residue factor $\bigl((-1)^m q^{m(m+1)/2},\, (q;q)_m\bigr)$ cancels the alternating sign and doubles the triangular exponent $2\binom{m+1}{2} = m(m+1)$, giving the two-tetrahedron summand $q^{m(m+1)}/(q;q)_m^2$; twisting by one Chern–Simons quadratic framing factor $(-1)^m q^{-m(m+1)/2}$ gives $(-1)^m q^{m(m+1)/2}/(q;q)_m^2$, the Hahn–Exton $q$-Bessel ($\nu = 0$, $x = 1$) summand, which is also the Garoufalidis–Kashaev series summand \cite{garoufalidis-kashaev2015,garoufalidis-kashaev2017}.*
 
 3. *In the formal power-series ring $R[[q]]$, for every pair of two-component block vectors $B, \widetilde{B} \in R[[q]]^2$ and every unimodular Stokes matrix $S \in \mathrm{SL}_2(R[[q]])$, the bilinear pairing*
 
@@ -36,7 +36,7 @@ $$
   \bigl((q;q)_m\bigr)^2 \;=\; (q;q)_m^2.
 $$
 
-The resulting summand $q^{m(m+1)}/(q;q)_m^2$ is the $m$-th coefficient of the Hahn–Exton $q$-Bessel function at order $\nu = 0$, which forms the building block of the Dimofte–Gaiotto–Gukov three-dimensional index \cite{beem-dimofte-pasquetti2014}. Multiplying by a single framing unit $(-1)^m q^{-m(m+1)/2}$ restores the alternating sign and single triangular exponent of the Garoufalidis–Kashaev series $g_0(q) = \sum_{m=0}^\infty (-1)^m q^{m(m+1)/2}/(q;q)_m^2$ associated with the geometric conjugate flat connections of $4_1$.
+The resulting summand $q^{m(m+1)}/(q;q)_m^2$ is the two-tetrahedron building block of the Dimofte–Gaiotto–Gukov three-dimensional index \cite{beem-dimofte-pasquetti2014}. Multiplying by a single framing unit $(-1)^m q^{-m(m+1)/2}$ restores the alternating sign and single triangular exponent of the Garoufalidis–Kashaev series $g_0(q) = \sum_{m=0}^\infty (-1)^m q^{m(m+1)/2}/(q;q)_m^2$ associated with the geometric conjugate flat connections of $4_1$.
 
 **Unimodular Stokes invariance across sector walls**
 

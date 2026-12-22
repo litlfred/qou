@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 27856,
+  "type": 27814,
   "literal": 1866
  },
  "files": {
@@ -519,7 +519,7 @@
    "type": 12
   },
   "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
-   "type": 15
+   "type": 13
   },
   "lean/BraidKnotOctonion/spectral_sequence_h3_explicit.lean": {
    "type": 10,
@@ -2355,7 +2355,7 @@
    "type": 3
   },
   "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
-   "type": 99,
+   "type": 52,
    "literal": 10
   },
   "lean/QOU/MassTheory/PhotonTraceLemmas.lean": {
