@@ -14,6 +14,7 @@ export default proposition({
   cites: ["wenzl1988"],
   tags: ["confinement", "ilp", "full-twist", "ribbon", "markov-trace", "wedderburn-blocks", "ring-first"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The twist scalar of every block, for every number of strands, is proved in `QOU.SchurWeyl.JucysMurphySpectrum.fullTwist_scalar`." },
     {
       kind: "note",
       date: "2026-12-14",

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7f6be058a488",
+          "ts": "5e38f426fcdf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:38:35.487Z",
+        "reviewed_sha": "eb8b172ac84336ab35ba13d15a89c64f32d38943",
+        "evidence": "Weight formula at every z matches eq_ocneanuWtrace_of_markov; the interpolation argument is the one in OcneanuMarkovTraceEveryZ."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:38:35.487Z"
+}

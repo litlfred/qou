@@ -75,17 +75,14 @@ tried does not work.
 Everything below is conditional on `DisjointBlockMultiplicative` and **nothing
 else** — no new hypothesis is introduced anywhere in this file. Composing with
 `DisjointBlockTrace.disjointBlock_of_towerSpan`, the whole bond product reduces
-to **`TowerSpan` plus the quadratic relation**, i.e. to the single algebraic gap
-the corpus had already isolated. `chainFactorizes_of_towerSpan` records that
+to **`TowerSpan` plus the quadratic relation**, which
+`HeckeSandwichReduces` proves for every braided tower. `chainFactorizes_of_towerSpan` records that
 composition so the reduction is machine-checked rather than asserted.
 
-`TowerSpan` itself is not proved here or anywhere in the corpus, and it is not
-provable from `MarkovTrace`: the structure carries no hypothesis constraining how
+`TowerSpan` is not provable from `MarkovTrace` alone: the structure carries no hypothesis constraining how
 `H (m+1)` is generated, so `H` may be any monotone family of subalgebras
-containing the generators. Per AGENTS.md §"Axiomatization is NOT a Proof", the
-bond product is therefore **still not unconditionally derived** — but the
-condition is now one classical, citable structure theorem rather than two
-independent unknowns.
+containing the generators. The quadratic, far and braid relations
+of a braided tower are what supply it.
 
 ## Measured evidence (not re-measured here)
 
@@ -318,8 +315,8 @@ Composing with `DisjointBlockTrace.disjointBlock_of_towerSpan`: `TowerSpan` plus
 the quadratic relation give the chain factorisation. No second hypothesis is
 introduced anywhere in this file.
 
-`TowerSpan` remains unproved and has no Hecke instance — see its own docstring
-and AGENTS.md §"Axiomatization is NOT a Proof". -/
+`HeckeSandwichReduces` proves `TowerSpan` on any braided tower, and
+`QOU.SchurWeyl.HeckeColimitMarkovTrace.towerSpan_heckeColimit` is the Iwahori–Hecke instance. -/
 theorem chainFactorizes_of_towerSpan [TowerSpan T]
     (hquad : ∀ m : ℕ, ∃ h : R, T.g m * T.g m = h • T.g m + 1)
     (last : A) (L : List (A × ℕ × R)) (hL : Layered T last L) :

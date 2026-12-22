@@ -26,7 +26,7 @@ By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \
 
 | Limit | Categorical content | Pairing via bar |
 |-------|---------------------|-----------------|
-| **$q = 1$** (classical) | Lusztig canonical basis / KL polynomials | self-paired (bar fixes $q = 1$) |
+| **$q = 1$** (classical) | group algebra of $S_n$, with the Kazhdan--Lusztig basis at $q = 1$ | self-paired (bar fixes $q = 1$) |
 | **$q = q_0$** (aether) | full Hecke at the framework's calibration point | bar-paired with $q = q_0^{-1}$ |
 | **$q \to 0$** (Kashiwara) | crystal basis, 0-Hecke quotient | bar-paired with $q \to \infty$ (this proposition) |
 | **$q \to \infty$** (reverse limit) | reverse crystal | bar-paired with $q \to 0$ |
@@ -37,6 +37,5 @@ If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), anti
 
 **Diagnostics**
 
-- **GB filtration level**: same as the Kashiwara crystal at $q \to 0$.
 - **Jet order**: $h^0$.
 - **Bar-symmetry status**: bar-paired by construction.

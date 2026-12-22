@@ -92,6 +92,23 @@
           "id": "agent:independent-review-a0b76a6c",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8f12eef25594",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "the q = 1 row is correct; no other sentence depended on the removed line; the prose-only parts are as in the earlier review.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -698,6 +715,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8f12eef25594",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "the q = 1 row is correct; no other sentence depended on the removed line; the prose-only parts are as in the earlier review.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }

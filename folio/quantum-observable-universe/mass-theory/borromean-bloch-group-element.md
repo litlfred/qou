@@ -77,7 +77,7 @@ $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$.
 
 The Beilinson regulator extends to higher orders via the formal
 $q$-expansion of $\Phi_q$ around $q = 1$ (the archimedean limit per
-[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)):
+[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)):
 
 $$
   \log \Phi_q(z)
@@ -163,6 +163,6 @@ also closes the loop:
   [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
   [Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)
 - The archimedean dilog limit:
-  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)
+  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
 - The Kashaev–Murakami–Murakami volume conjecture (upstream):
   [Kashaev–Murakami–Murakami volume conjecture](kashaev-volume-conjecture.md)

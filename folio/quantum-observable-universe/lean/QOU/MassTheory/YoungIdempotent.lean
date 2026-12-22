@@ -161,23 +161,44 @@ noncomputable def youngSymIdempotent2 (ρ : HeckeRep 2 d) :
 -- Ref: [mathas1999] Lemma 3.2 (m_μ T_w = q^ℓ(w) m_μ; proved general-n as `xComp_mul_Tw` in HeckeTemperleyLieb/MathasYoungEigen.lean)
 -- Ref: [leitner2026] https://doi.org/10.xxxx/qou
 
-/-- **Young-symmetric eigenvalue — typeclass (Pattern 4).**
+/-- In any algebra, if `A² = h A + 1`, `q h = q² − 1` and `S = (1 + q A) X`, then `A S = q S`. -/
+theorem mul_eq_smul_of_factor {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {q h : R}
+    (hq : q * h = q * q - 1) {a x s : A} (ha : a * a = h • a + 1) (hs : s = (1 + q • a) * x) :
+    a * s = q • s := by
+  have h1 : a * (1 + q • a) = q • (1 + q • a) := by
+    rw [mul_add, mul_one, mul_smul_comm, ha, smul_add, smul_smul, hq, sub_smul, one_smul,
+      smul_add, smul_smul]
+    abel
+  rw [hs, ← mul_assoc, h1, smul_mul_assoc]
 
-    Witnesses the symmetric-rep eigenvalue property `σ_i · e_{(3)} = q · e_{(3)}`
-    for a *specific* representation `ρ`. The universal claim
-    requires expanding σ_i · T_w via Hecke/braid relations across
-    the full S_3 sum; until that is mechanised, callers supply a
-    per-`ρ` witness. -/
-class YoungSym3Eigenvalue (ρ : HeckeRep 3 d) : Prop where
-  /-- For every generator `i`, the symmetric idempotent acts as
-      multiplication by `q`. -/
-  eigenvalue : ∀ i : Fin 2,
-    ρ.gen i * youngSymIdempotent3 ρ = q_from_t • youngSymIdempotent3 ρ
+/-- The rank-3 symmetriser is an eigenvector of `a`: `S = (1 + q a)(1 + q b + q² b a)`. -/
+theorem symmetriser3_eigen {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {q h : R}
+    (hq : q * h = q * q - 1) {a b : A} (ha : a * a = h • a + 1) :
+    a * (1 + q • a + q • b + (q * q) • (a * b) + (q * q) • (b * a) + (q * q * q) • (a * b * a)) =
+      q • (1 + q • a + q • b + (q * q) • (a * b) + (q * q) • (b * a) +
+        (q * q * q) • (a * b * a)) := by
+  refine mul_eq_smul_of_factor hq ha (x := 1 + q • b + (q * q) • (b * a)) ?_
+  simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul,
+    mul_assoc]
+  abel
 
-/-- Per-instance form. -/
-theorem youngSym3_eigenvalue (ρ : HeckeRep 3 d) (i : Fin 2)
-    [hi : YoungSym3Eigenvalue ρ] :
-    ρ.gen i * youngSymIdempotent3 ρ = q_from_t • youngSymIdempotent3 ρ :=
-  hi.eigenvalue i
+theorem q_mul_HA : q_from_t * HA_t = q_from_t * q_from_t - 1 := by
+  unfold HA_t
+  rw [mul_sub, q_from_t_mul_q_inv_from_t]
+
+/-- **Young-symmetric eigenvalue**: `σ_i · e_{(3)} = q · e_{(3)}` in every representation of
+`H₃(q)`. -/
+theorem youngSym3_eigenvalue (ρ : HeckeRep 3 d) (i : Fin 2) :
+    ρ.gen i * youngSymIdempotent3 ρ = q_from_t • youngSymIdempotent3 ρ := by
+  have hb : ρ.gen 0 * ρ.gen 1 * ρ.gen 0 = ρ.gen 1 * ρ.gen 0 * ρ.gen 1 :=
+    ρ.braid_adj 0 (by norm_num) (by norm_num)
+  fin_cases i
+  · exact symmetriser3_eigen q_mul_HA (ρ.hecke_rel 0)
+  · have h := symmetriser3_eigen q_mul_HA (b := ρ.gen 0) (ρ.hecke_rel 1)
+    have hs : youngSymIdempotent3 ρ = 1 + q_from_t • ρ.gen 1 + q_from_t • ρ.gen 0 +
+        (q_from_t * q_from_t) • (ρ.gen 1 * ρ.gen 0) + (q_from_t * q_from_t) • (ρ.gen 0 * ρ.gen 1) +
+        (q_from_t * q_from_t * q_from_t) • (ρ.gen 1 * ρ.gen 0 * ρ.gen 1) := by
+      rw [← hb]; unfold youngSymIdempotent3; abel_nf
+    rw [hs]; exact h
 
 end QOU.YoungIdempotent

@@ -24,6 +24,23 @@
           "id": "agent:independent-review-a0b76a6c",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "6431b115ad5d"
+        },
+        "result": "pass",
+        "evidence": "the theorem now uses the bound C n^k + C of the statement for level 0 and for the budget; recompiled by the reviewer, axioms propext, Classical.choice, Quot.sound; items 1 to 4 match.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -41,6 +58,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "6431b115ad5d"
+        },
+        "result": "pass",
+        "evidence": "the theorem now uses the bound C n^k + C of the statement for level 0 and for the budget; recompiled by the reviewer, axioms propext, Classical.choice, Quot.sound; items 1 to 4 match.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }
