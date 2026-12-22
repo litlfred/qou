@@ -1,7 +1,7 @@
 {
   "description": "Door-iii sinh/cosh (bar-even/odd) NON-module bridge C1^2 -> GGM eq-49: does a fixed m-independent linear combination of the C1 symmetric-square sequences {f+^2,f+f-,f-^2} and their bar-conjugates (q->1/q) reproduce the GGM solutions?",
   "computation": "mpmath dps=60; C1 [m+2]_q b_{m+2}=b_{m+1}+b_m and GGM y_{m+1}=(2-q^m)y_m-y_{m-1}, m=0..50; two independent C1 solutions squared into a rank-3 sym^2 basis + bar (1/q) copy -> 6-col basis; column-scaled least-squares fit on m=0..14, extrapolation residual on m=34..50; TEST B extracts GGM's minimal (forward-decaying) solution by Miller backward recursion from m=140 and tests it against the 3-col unbarred sym^2 basis (slope-matched)",
-  "generated": "2026-07-20T04:04:27+00:00",
+  "generated": "2026-12-22T19:00:18+00:00",
   "parameters": {
     "dps": 60,
     "m_max": 50,
@@ -274,5 +274,14 @@
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf p.14 (eq 49)",
     "hypothesis": "GGM solutions are the bar-even (cosh) / bar-odd (sinh) combinations of the SQUARES of C1 solutions (slope-1/2 products -> slope-1); 2*(1/2)=1",
     "discipline": "scope-(a) vocabulary per AGENTS.md refuted-discipline; pre-stated kill criterion; NON-module correspondence by design (Door-i excludes module maps); the only 'fit' is the m-independent linear coefficient solve whose sole purpose is the extrapolation kill-test; no AME data"
-  }
+  },
+  "scriptFile": "qlift_doorIII_sinhcosh_bridge_probe.py",
+  "scriptHash": "15a79007f104",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:18.835108+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

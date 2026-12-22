@@ -7,8 +7,8 @@
   "data": {
     "corpus_assertion": "Q_beta = hbar/D_beta, D_beta = 'the neutron beta-decay width'",
     "corpus_sites": [
-      "content/quantum-observable-universe/observations/epistemic-status-of-calibrations.md:3",
-      "content/quantum-observable-universe/observations/three-calibration-discipline-discussion.md:7",
+      "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md:3",
+      "folio/quantum-observable-universe/observations/three-calibration-discipline-discussion.md:7",
       "docs/canonical-derivation-cheat-sheet.md:134",
       "docs/canonical-derivation-cheat-sheet.md:490"
     ],
@@ -57,9 +57,10 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "d5f720d40d41",
-  "scriptCommitSha": "96ce754cf64c979120cd37c20981d306ea383c32",
-  "commitSha": "63e0861ea45ec158843d550724018fece30d0f8b",
-  "computedAt": "2026-09-05T11:52:07.976515+00:00",
+  "scriptFile": "frakd_beta_is_not_a_decay_width_probe.py",
+  "scriptHash": "30cd7f517e98",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "computedAt": "2026-12-22T19:00:52.443454+00:00",
   "durationMs": 0
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3db27bd4bb8e",
+          "ts": "f5bfcad6bfd7",
+          "lean": "732997b1514a",
+          "lean_statement": "7ffb0497940b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.870Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Term only: Fibonacci-polynomial recurrence; Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:13:45.870Z"
+}

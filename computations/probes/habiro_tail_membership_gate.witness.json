@@ -39,5 +39,14 @@
    "zeta8": "24"
   }
  },
- "scope": "scope-(a): gate exercised on the corpus binding Habiro tails; classical-ring membership automatic for Z[q,1/q]; twisted test queued (qou-9p9y)"
+ "scope": "scope-(a): gate exercised on the corpus binding Habiro tails; classical-ring membership automatic for Z[q,1/q]; twisted test queued (qou-9p9y)",
+ "scriptFile": "habiro_tail_membership_gate_probe.py",
+ "scriptHash": "9d5cde5e4bbc",
+ "scriptCommitSha": "unknown",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:41.127052+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

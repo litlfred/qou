@@ -268,5 +268,10 @@
   "A_mean8_word_independent": false,
   "ok": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:59:56.704335+00:00",
+  "scriptFile": "qbeta_gb_ordering_reversal_probe.py",
+  "scriptHash": "39b08a466358",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

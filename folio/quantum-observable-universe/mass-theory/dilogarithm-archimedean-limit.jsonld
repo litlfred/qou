@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit",
+  "@id": "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Theorem",
     "doco:Section"
   ],
-  "label": "conj:dilogarithm-archimedean-limit",
-  "kind": "conjecture",
-  "title": "$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$",
+  "label": "thm:dilogarithm-archimedean-limit",
+  "kind": "theorem",
+  "title": "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
-    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
+    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dilogarithm-archimedean-limit"
   ],
   "cites": [
     "references/faddeev1994",
@@ -30,10 +30,9 @@
     "dilogarithm",
     "bloch-wigner",
     "archimedean",
-    "saddle-point",
-    "open-problem"
+    "saddle-point"
   ],
-  "leanRef": "qou:QPochhammer.ArchimedeanLimit",
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit",
   "text": "dilogarithm-archimedean-limit.md",
   "leanSource": "dilogarithm-archimedean-limit.lean",
   "provenance": "authored"

@@ -1,4 +1,4 @@
-Parts (a) and (c) hold in the [$q$-Fourier model](#def:q-fourier-model), where the eigenforms of $\Delta_q$ are indexed by $k \in \mathbb{Z}$ with eigenvalue $[k]_q^2$: this is [Discrete spectrum and Sobolev embedding in the $q$-Fourier model](#prop:q-fourier-model-spectral-sobolev). What stays open is that $\overline{\Omega^1(A)}$, with $\Delta_q$ and the Tanaka--Webster inner product, is unitarily equivalent to that model. The completeness in the [quantum Peter--Weyl theorem](#prop:quantum-peter-weyl) holds at generic $q$, but it does not by itself give this equivalence. In the model each non-zero eigenvalue $[k]_q^2$ has multiplicity two, so $\mu_k^{(q)}$ below indexes distinct eigenvalues. The bounds in (b) on $[k]_q^2$ are elementary and hold for every $q > 1$.
+Parts (a) and (c) hold in the [$q$-Fourier model](#def:q-fourier-model), where the eigenforms of $\Delta_q$ are indexed by $k \in \mathbb{Z}$ with eigenvalue $[k]_q^2$: this is [Discrete spectrum and Sobolev embedding in the $q$-Fourier model](#prop:q-fourier-model-spectral-sobolev). What stays open is that $\overline{\Omega^1(A)}$, with $\Delta_q$ and the Tanaka--Webster inner product, is unitarily equivalent to that model. The completeness in the [quantum Peter--Weyl theorem](#prop:quantum-peter-weyl) holds at generic $q$, but it does not by itself give this equivalence. In the model each non-zero eigenvalue $[k]_q^2$ has multiplicity two, so $\mu_k^{(q)}$ below indexes distinct eigenvalues. The bounds in (b) are proved for every $q > 1$ in [the bounds on the square of a $q$-integer](#prop:q-integer-square-bounds); what (b) leaves open is only that $[k]_q^2$ are the eigenvalues.
 
 Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) carrying [aether parameter](#def:aether-parameter) $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ be the [$q$-Laplacian](#rem:q-laplacian-interpretation) operating on $\Omega^1(A)$, and let $\langle \cdot, \cdot \rangle_\varTheta$ supply the [Tanaka–Webster inner product](#rem:hodge-laplacian-relation).
 
@@ -14,18 +14,7 @@ $$
   [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}},
 $$
 
-bounded by
-
-$$
-  q^{2k-2}
-   \leq 
-  \mu_k^{(q)}
-   \leq 
-  \frac{q^{2k}}{(q - q^{-1})^2}
-  \left(1 + q^{-4k}\right)
-$$
-
-for all $k \geq 1$. In particular, $\mu_k^{(q)} = \Theta(q^{2k})$, establishing strictly exponential growth in $k$.
+so by [the bounds on the square of a $q$-integer](#prop:q-integer-square-bounds) $\mu_k^{(q)} = \Theta(q^{2k})$: the spectrum grows exponentially in $k$.
 
 *(c) Categorical Sobolev embedding.* Write $H^1_q(A) = \{v \in \Omega^1(A) : \lVert v \rVert_A^2 + \lVert d_q v \rVert_A^2 < \infty\}$ for the $q$-Sobolev space. $H^1_q(A)$ embeds continuously into the space of bounded 1-forms:
 

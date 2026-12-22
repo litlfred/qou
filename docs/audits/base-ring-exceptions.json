@@ -582,10 +582,40 @@
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
+  "MathlibExt/QuantumClassification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, the field K of the modules. The statement classifies simple modules over a field. The proof cancels quantum integers [m] with m not 0, which vanish in some rings with q a unit. The identity of quantum integers used is over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumFieldExtension.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for the field K and its extension L. The statement passes simplicity from K to L, and simplicity fails over a ring: over k[t] the trivial module has the stable submodule t k[t]. The proof uses linear forms on L as a vector space over K."
+  },
+  "MathlibExt/QuantumFundamentalModules.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, for the last theorem only. It takes tensor products of nonzero vectors, and v ⊗ w = 0 with v, w not zero happens over a ring: 2 ⊗ 1 = 0 in Z/4 ⊗ Z/2. The Fock module and the tensor product of vectors killed by all E_i are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumGenericTypeA.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the instantiation at a transcendental number q in a field L of characteristic 0, compared with a field k of characteristic 0; two binders in each of its two sections. It only collects results from the other files of this stack. Transcendence is needed over a field: it makes the nonzero polynomials in q invertible."
+  },
   "MathlibExt/QuantumSimplicity.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
    "reason": "Hand-reviewed 2026-12-22: two section binders, the field of fractions K of a principal ideal domain A and the residue field k where q becomes 1. The conclusion, simplicity over K, is a statement over a field; over A the submodule cL of the lattice L is stable for every non-unit c. The lattice, its specialisation and the reduction lemma are over commutative rings (QuantumWeightModule, exists_reduction)."
+  },
+  "MathlibExt/QuantumTensorRule.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for each of the two fields compared, K for q and k for 1. The proof removes direct summands one at a time, which needs complete reducibility, false over k[t] (see QuantumWeightReducibility), and it reads dimensions from traces of projections in characteristic 0. The tensor product of weight modules is over any commutative ring (QuantumWeightTensor)."
+  },
+  "MathlibExt/QuantumWeightReducibility.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field K of the modules, and the residue field k of the last theorem, where q becomes 1. The conclusion fails over a ring: over k[t] the stable submodule t k[t] of the trivial module has no complement. The symmetry of the quantum binomials, the dual module and the lattice of stable submodules are over commutative rings in the same file."
   },
   "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
    "field-class": 2,
@@ -1327,6 +1357,57 @@
    "field-class": 1,
    "pr": "#11587",
    "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: one binder. The forms live in F[X] over the base field of an elliptic curve; the proof uses maximal ideals of F[X] and that a polynomial unit is a nonzero constant, which hold over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
+   "field-class": 3,
+   "field-tactic": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/HasseBound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Hasse's bound is a statement about a finite field F_q and the function field of the curve; it uses the Frobenius x -> x^q of F_q and an algebraic closure of F_q."
+  },
+  "QOU/MathlibExt/HasseWeil/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of a curve over a finite field F_q, through the factorisation X^q - X = prod (X - a) over F_q."
+  },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound counts roots of a polynomial over a finite field F_q (multiplicity count of (X - x)^L | R)."
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's coefficient choice is a dimension count of F-vector spaces (ker_ne_bot_of_finrank_lt on degreeLT F n), which needs F a field."
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound with the parameters chosen, a corollary of the finite-field statement in LevelSet."
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of y^d = g(x) over a finite field F_q, split by the level sets g(x)^c = zeta; inverts the d-th root eta."
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the number of d-th roots of an element of a finite field F_q with d | q - 1 (cyclic unit group)."
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's vanishing to order L at the points of a finite field F_q (x^q = x), the Frobenius step of the method."
   },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,

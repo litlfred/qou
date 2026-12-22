@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body: "Bean `qou-iicg`: the tableau expansion of $D_{w_0}(\\lambda)$ is proved in Lean, no longer cited. `Demazure.fiber_trace` (`HeckeTemperleyLieb/DemazureFiberTrace.lean`) builds $D_w(\\lambda)$ from the Demazure operators on $\\mathbb{Z}[x_0, \\dots, x_{n}]$ (`MathlibExt/DemazureOperator.lean`, `HeckeTemperleyLieb/DemazureCharacter.lean`), over any ordered commutative ring, with the ratio stated without dividing. The statement now defines $D_w(\\lambda)$ by the operators; that it is the character of the Demazure module is cited (kashiwara1990-duke) and not used.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "Fix round 3 after independent review (the round 2 lean.ref still worked under the class DemazureModel, which has no instance). New lean.ref demazure_trace_at_w0_eq_y_of_ssyt_sum takes the Demazure character D, the longest word w0 and y_lambda as explicit arguments, with no class, so the tableau expansion hD is its only hypothesis on D; the bridge demazureFiberMarkovTrace_eq_traceOf (rfl) relates it to the class-based functional. The proof says that mu is the shape of lambda and that the Lean allows any exponents e. Locators: macdonald1995 I (5.12) kept; fulton-harris1991 Thm. 6.3 kept for the character of S_lambda C^n only; the highest-weight identification of S_lambda C^n is cited to fulton-harris1991 without a theorem number, because no locator could be checked (the book is not in library/ and its reference record lists no contents).",
     },
@@ -55,8 +60,8 @@ export default proposition({
   title:
     "Demazure-fiber Markov-trace functional $T^{\\mathrm{Dem}}(\\lambda; w) = y_\\lambda \\cdot D_w(\\lambda) / D_{w_0}(\\lambda)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
-    validation: "not_checked",
+    ref: "qou:Demazure.fiber_trace",
+    validation: "leanok",
   },
   computation: {
     engine: "sympy",
@@ -67,7 +72,7 @@ export default proposition({
   },
   uses: ["prop:macdonald-hook-telescope"],
   proofs: ["prf:demazure-fiber-markov-trace"],
-  cites: ["fulton-harris1991", "lecouvey2007", "macdonald1995"],
+  cites: ["kashiwara1990-duke", "lecouvey2007", "macdonald1995"],
   tags: [
     "demazure",
     "markov-trace",
