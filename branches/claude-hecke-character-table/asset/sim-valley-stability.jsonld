@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/hecke-character-table",
+    "sha": "434bbef8d16dbab097b2b2776c75e67656f2c882",
+    "pr": "claude/hecke-character-table",
+    "run": "51162070916"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-valley-stability",
+      "path": "simulators/valley_stability.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

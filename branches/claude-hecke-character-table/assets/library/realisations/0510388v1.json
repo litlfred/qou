@@ -1,0 +1,161 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "0510388v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "0510388v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "3-7",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "0510388v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "8-12",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "0510388v1#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "12-15",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "0510388v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "17-21",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "0510388v1#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "21-22",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "0510388v1#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "22-24",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "0510388v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "24-27",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "0510388v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "27-30",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "0510388v1#proposition:18.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18.1",
+    "pages": "43-46",
+    "block": "prop-sec-021-01"
+   },
+   {
+    "claim": "0510388v1#proposition:18.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18.2",
+    "pages": "43-46",
+    "block": "prop-sec-021-02"
+   },
+   {
+    "claim": "0510388v1#proposition:18.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18.1",
+    "pages": "43-46",
+    "block": "prop-sec-021-03"
+   },
+   {
+    "claim": "0510388v1#proposition:39.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "39.1",
+    "pages": "80-82",
+    "block": "prop-sec-043-01"
+   },
+   {
+    "claim": "0510388v1#proposition:39.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "39.2",
+    "pages": "80-82",
+    "block": "prop-sec-043-02"
+   },
+   {
+    "claim": "0510388v1#proposition:39.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "39.1",
+    "pages": "80-82",
+    "block": "prop-sec-043-03"
+   },
+   {
+    "claim": "0510388v1#lem-sec-059-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "101-104",
+    "block": "lem-sec-059-01"
+   },
+   {
+    "claim": "0510388v1#lem-sec-059-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "101-104",
+    "block": "lem-sec-059-02"
+   }
+  ],
+  "tally": {
+   "none": 16
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/fluid-dynamics"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Electrodynamics and the Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
+  "reference": "deturck-gluck-electrodynamics2008",
+  "authors": [
+   "Dennis DeTurck",
+   "Herman Gluck"
+  ],
+  "issued": "2008",
+  "container": "Journal of Mathematical Physics",
+  "url": "https://doi.org/10.1063/1.2827467"
+ }
+}

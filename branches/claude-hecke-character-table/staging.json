@@ -1,0 +1,22 @@
+{
+  "branch": "claude/hecke-character-table",
+  "sha": "434bbef",
+  "built": "2026-12-22T22:07:22Z (built locally by an agent)",
+  "pr": "17483",
+  "prUrl": "https://github.com/litlfred/qou/pull/17483",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/hecke-character-table",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/434bbef8d16dbab097b2b2776c75e67656f2c882",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-gws5/index.html",
+    "en/beans/qou-joh9/index.html",
+    "en/beans/qou-rmt1/index.html",
+    "en/beans/qou-skm3/index.html",
+    "en/beans/qou-yse3/index.html"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1205.4003v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1205.4003v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "15-16"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 7,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/lean/QOU/Transcendental"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Two-parameter non-commutative Central Limit Theorem",
+  "reference": "blitvic2012-clt",
+  "authors": [
+   "Natasha Blitvić"
+  ],
+  "issued": "2014",
+  "container": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+  "url": "https://arxiv.org/abs/1205.4003"
+ }
+}

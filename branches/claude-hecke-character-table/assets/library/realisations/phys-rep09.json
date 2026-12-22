@@ -1,0 +1,162 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "phys-rep09",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "phys-rep09#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "9-9",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "phys-rep09#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "9-11",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "phys-rep09#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "9-11",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "phys-rep09#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "9-11",
+    "block": "thm-sec-005-03"
+   },
+   {
+    "claim": "phys-rep09#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "16-17",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "phys-rep09#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "18-19",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "phys-rep09#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "18-19",
+    "block": "lem-sec-014-02"
+   },
+   {
+    "claim": "phys-rep09#lemma:8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8",
+    "pages": "18-19",
+    "block": "lem-sec-014-03"
+   },
+   {
+    "claim": "phys-rep09#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "18-19",
+    "block": "thm-sec-014-04"
+   },
+   {
+    "claim": "phys-rep09#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "19-21",
+    "block": "ex-sec-015-01"
+   },
+   {
+    "claim": "phys-rep09#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "19-21",
+    "block": "ex-sec-015-02"
+   },
+   {
+    "claim": "phys-rep09#ex-sec-017-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "22-23",
+    "block": "ex-sec-017-01"
+   },
+   {
+    "claim": "phys-rep09#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "27-29",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "phys-rep09#ex-sec-026-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "30-32",
+    "block": "ex-sec-026-01"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/434bbef8d16dbab097b2b2776c75e67656f2c882/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The Magnus expansion and some of its applications",
+  "reference": "blanes-casas-oteo-ros2009",
+  "authors": [
+   "S. Blanes",
+   "F. Casas",
+   "J. A. Oteo",
+   "J. Ros"
+  ],
+  "issued": "2009",
+  "container": "Physics Reports",
+  "url": "https://arxiv.org/abs/0810.5488"
+ }
+}
