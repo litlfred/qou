@@ -108,8 +108,7 @@ theorem kkt_kernel (H : IsPositiveTrace R τ) {a b c α β : E} (ha : star a = a
   have hU : IsUnit (a + b) := hs ▸ hu.mul hu
   have ha1 : a * β * a = 0 := anti _ (by
     have := congrArg (fun x => a * x * a) h
-    simp only [mul_add, add_mul, mul_assoc, hab, hba, hab', hba', mul_zero, zero_mul, add_zero,
-      zero_add] at this ⊢
+    simp only [mul_add, add_mul, mul_assoc, hab, hba, hab', hba', mul_zero, zero_mul, add_zero] at this ⊢
     exact this)
   have hb1 : b * α * b = 0 := anti _ (by
     have := congrArg (fun x => b * x * b) h
@@ -226,14 +225,12 @@ theorem kkt_kernel (H : IsPositiveTrace R τ) {a b c α β : E} (ha : star a = a
       hba]; simp
   · have hF : a * α * a = 0 := anti _ (by
       have := congrArg (fun x => a * x * a) hD
-      simp only [mul_add, add_mul, mul_assoc, hab, hba, hab', hba', mul_zero, zero_mul, add_zero,
-        zero_add] at this ⊢
+      simp only [mul_add, add_mul, mul_assoc, hab, hba', mul_zero, zero_mul, add_zero] at this ⊢
       exact this)
     rw [mul_add, add_mul, add_mul, add_mul, hF, hGs0, hb1, ← hG, hG0]; simp
   · have hF : b * β * b = 0 := anti _ (by
       have := congrArg (fun x => b * x * b) hE
-      simp only [mul_add, add_mul, mul_assoc, hab, hba, hab', hba', mul_zero, zero_mul, add_zero,
-        zero_add] at this ⊢
+      simp only [mul_add, add_mul, mul_assoc, hba, hab', mul_zero, zero_mul, zero_add] at this ⊢
       exact this)
     rw [mul_add, add_mul, add_mul, add_mul, hF, hKs0, ha1, ← hK, hK0]; simp
 
