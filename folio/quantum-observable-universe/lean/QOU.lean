@@ -5680,6 +5680,8 @@ import QOU.Transcendental.Nuclear.BetaVertexBudget.VertexNeededB
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
+import QOU.Transcendental.Nuclear.BondScaleUniversality.TraceOnlyOfScalesEqual
+import QOU.Transcendental.Nuclear.BondScaleUniversality.NoTraceFunctionOfDistinctScales
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
 import QOU.Transcendental.Nuclear.BondWordOptionsReal.LogDropCupcap
 import QOU.Transcendental.Nuclear.BondWordOptionsReal.LogDropTz
