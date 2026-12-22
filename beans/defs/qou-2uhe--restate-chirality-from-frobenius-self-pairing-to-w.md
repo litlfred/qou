@@ -34,3 +34,6 @@ No honest definition makes this provable (see litlfred/qou#13017 body). Handed t
 ## 2026-12-22T09:45Z thread "Drain the exposition backlog lane"
 
 Re-measured on main 2ac0bf9141. The block is now `conj:chirality-from-frobenius-self-pairing` (a conjecture that says what is open), so the "or reclassified" branch of Done-when is met: `grep 'export default' mass-endomorphism/chirality-from-frobenius-self-pairing.ts` gives `conjecture({`. The open mathematics is tracked by qou-kmnk (todo), the bean its `tracking` field names. Nothing is claimed proved here.
+
+## 2026-12-22 (thread "Work the backlog, lane 1 of 3 (evening)")
+Covered by qou-kmnk / qou-s8r4: the exact trefoil, figure-eight and Borromean values in `ChiralitySelfPairingValues.lean` (branch claude/chirality-self-pairing) contradict both items as worded; the owner card on replacing the two conjectures is out. Close with it.
