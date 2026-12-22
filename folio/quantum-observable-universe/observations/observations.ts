@@ -622,7 +622,6 @@ export default chapter({
         "derived-mass-formula-light-isotopes-comparison",
         "derived-mass-formula-light-isotopes-table1-data",
         "unified-iterative-correction-comparison",
-        "unified-iterative-correction-table-data",
         "atomic-q-reeb-mirror-comparison",
         "type-b-muon-equipartition-discharge-comparison",
         "muon-n5-connector-and-frechet-comparison",
