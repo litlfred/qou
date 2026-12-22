@@ -1,8 +1,7 @@
 ---
 # qou-1eiy
-$schema: bean/1.0.0
-title: 'Formalise bozejko-speicher1991 in Lean (prop:q-gaussian-obstruction-at-q0, provedIn)'
-status: todo
+title: Formalise bozejko-speicher1991 in Lean (prop:q-gaussian-obstruction-at-q0, provedIn)
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T12:46:09Z
 parent: qou-pcit
 ---
 
@@ -26,3 +25,8 @@ Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then ne
 ## Done when
 
 Lean proves the statement bozejko-speicher1991 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed by backlog lane 2 (evening). Plan: the crossing moments expand in q-Hermite polynomials over any commutative ring; for q > 1 an explicit measure (hyperbolic sine of a Gaussian) has these moments, so no Hamburger theorem is needed; no such measure has a finite moment-generating function; no two-mode q-Fock representation exists.
