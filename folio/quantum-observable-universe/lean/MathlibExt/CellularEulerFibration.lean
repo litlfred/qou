@@ -40,9 +40,8 @@ variable {E B F : Type*} [Fintype E] [Fintype B] [Fintype F]
   {p : E → B} {dE : E → ℕ} {dB : B → ℕ} {dF : F → ℕ}
 
 /-- **Multiplicativity.** `χ(E) = χ(F) χ(B)` for a cellular fibration. -/
-theorem cellEuler_eq_mul (h : IsCellularFibration p dE dB dF) :
+theorem cellEuler_eq_mul [DecidableEq B] (h : IsCellularFibration p dE dB dF) :
     cellEuler dE = cellEuler dF * cellEuler dB := by
-  classical
   choose σ hσ using h
   have h1 : ∀ b, ∑ e : {e // p e = b}, (-1 : ℤ) ^ dE e.1 = (-1) ^ dB b * cellEuler dF := by
     intro b
@@ -57,7 +56,7 @@ theorem cellEuler_eq_mul (h : IsCellularFibration p dE dB dF) :
 def sphereDim : Fin 2 → ℕ := ![0, 2]
 
 /-- An `S²`-bundle doubles the Euler characteristic. -/
-theorem cellEuler_sphere_bundle (h : IsCellularFibration p dE dB sphereDim) :
+theorem cellEuler_sphere_bundle [DecidableEq B] (h : IsCellularFibration p dE dB sphereDim) :
     cellEuler dE = 2 * cellEuler dB := by
   rw [cellEuler_eq_mul h]
   congr 1

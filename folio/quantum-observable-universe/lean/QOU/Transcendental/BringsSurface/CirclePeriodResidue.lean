@@ -45,15 +45,14 @@ theorem circleIntegral_principal_parts {ι : Type*} (s : Finset ι) (c w : ι �
   have hsum : ∀ t ⊆ s, CircleIntegrable (fun z => ∑ i ∈ t, c i * (z - w i) ^ n i) z₀ r ∧
       (∮ z in C(z₀, r), ∑ i ∈ t, c i * (z - w i) ^ n i) =
         ∑ i ∈ t, if n i = -1 then 2 * Real.pi * I * c i else 0 := by
-    classical
     intro t
-    induction t using Finset.induction_on with
+    induction t using Finset.cons_induction with
     | empty => intro _; simp [circleIntegral]
-    | insert i t hi ih =>
+    | cons i t hi ih =>
       intro hsub
-      obtain ⟨h1, h2⟩ := ih ((Finset.subset_insert i t).trans hsub)
-      have his : i ∈ s := hsub (Finset.mem_insert_self i t)
-      simp only [Finset.sum_insert hi]
+      obtain ⟨h1, h2⟩ := ih ((Finset.subset_cons hi).trans hsub)
+      have his : i ∈ s := hsub (Finset.mem_cons_self i t)
+      simp only [Finset.sum_cons]
       refine ⟨(hti i his).add h1, ?_⟩
       rw [circleIntegral.integral_add (hti i his) h1, h2, circleIntegral.integral_const_mul]
       congr 1

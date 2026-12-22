@@ -1,4 +1,5 @@
 import QOU.Transcendental.BringsSurface.CartanOrderedProductLimit
+import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit.IntegralCirclePullback
 import QOU.Transcendental.BringsSurface.CirclePeriodResidue
 
 /-!
@@ -11,7 +12,7 @@ For a connection `f(z) dz · H` in one fixed direction `H`, with
 multiplicative integral read as the path-ordered one along `γ`. The Cartan hypothesis, and the
 reduction of the surface-ordered integral to the path-ordered one, are not derived here.
 
-Archimedean step: the circle integral as an integral over `[0, 1]`.
+Archimedean step: the limit of the ordered products around the circle.
 
 ## References
 - [yekutieli2015] multiplicative integration as a limit of ordered products
@@ -26,18 +27,6 @@ open QOU.Transcendental.LiftingDescent.AnalyticChenKZODE
 namespace QOU.Transcendental.BringsSurface
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [NormOneClass A]
-
-/-- The pull-back of `f(z) dz` to `[0, 1]` along the circle, `t ↦ z₀ + r e^{2πit}`. -/
-noncomputable def circlePullback (f : ℂ → ℂ) (z₀ : ℂ) (r : ℝ) (t : ℝ) : ℂ :=
-  (2 * Real.pi : ℝ) • (deriv (circleMap z₀ r) (2 * Real.pi * t) •
-    f (circleMap z₀ r (2 * Real.pi * t)))
-
-lemma integral_circlePullback (f : ℂ → ℂ) (z₀ : ℂ) (r : ℝ) :
-    ∫ t in (0 : ℝ)..1, circlePullback f z₀ r t = ∮ z in C(z₀, r), f z := by
-  have h := intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := 1)
-    (fun θ => deriv (circleMap z₀ r) θ • f (circleMap z₀ r θ)) (2 * Real.pi)
-  rw [mul_zero, mul_one] at h
-  exact (intervalIntegral.integral_smul _ _).trans h
 
 /-- **The abelianised multiplicative integral around a circle.** -/
 -- Ref: [leitner2026] brings-surface/mi-sw-abelianisation

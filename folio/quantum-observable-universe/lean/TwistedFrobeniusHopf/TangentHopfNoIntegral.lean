@@ -10,8 +10,8 @@ import TwistedFrobeniusHopf.TangentHopf
 
 Let `A` be a commutative Hopf algebra over a `ℚ`-algebra `R`, and let `v : A → R` be a tangent
 vector at the unit: `v (x y) = ε(x) v(y) + ε(y) v(x)`. If `v` takes the value `1`, every left
-integral on the Hopf algebra `T(A)` is zero (`tangent_no_integral`). Over a field of characteristic
-zero it is enough that `v ≠ 0` (`tangent_no_integral_field`), that is, `Lie(G) ≠ 0`.
+integral on the Hopf algebra `T(A)` is zero (`tangent_no_integral`). A unit value is enough
+(`tangent_no_integral_of_isUnit`); over a field of characteristic zero this is `Lie(G) ≠ 0`.
 
 The tangent vector `v` is a vertical tangent vector of `TG` at the unit, and gives a left-invariant
 derivation `D` of `T(A)`, with `D (ℓ a) = 0` and `D (da) = ℓ (v ⇀ a)`. A left integral kills every
@@ -354,19 +354,18 @@ theorem tangent_no_integral [Algebra ℚ R] (b : A) (hb : v b = 1)
 
 end NoIntegral
 
-/-- Over a field of characteristic zero, if `Lie(G) ≠ 0` then `𝒪(TG)` has no nonzero left
-integral. -/
+/-- Over a `ℚ`-algebra `R`, if a tangent vector at the unit takes a unit value, then `𝒪(TG)` has no
+nonzero left integral. Over a field of characteristic zero the hypothesis says `Lie(G) ≠ 0`. -/
 -- Ref: [leitner2026] lifting-and-descent/jet-prolongation
-theorem tangent_no_integral_field {k A : Type*} [Field k] [CharZero k] [CommRing A]
-    [HopfAlgebra k A] (v : A →ₗ[k] k)
+theorem tangent_no_integral_of_isUnit {R A : Type*} [CommRing R] [Algebra ℚ R] [CommRing A]
+    [HopfAlgebra R A] (v : A →ₗ[R] R)
     (hv : ∀ x y, v (x * y) =
-      Coalgebra.counit (R := k) x * v y + Coalgebra.counit (R := k) y * v x)
-    (hne : v ≠ 0) (lam : tangentAlgebra k A →ₗ[k] k)
-    (hint : ∀ t, LinearMap.lTensor _ lam (tangentComul k A t) = 1 ⊗ₜ[k] lam t) : lam = 0 := by
-  obtain ⟨b, hb⟩ : ∃ b, v b ≠ 0 := by
-    by_contra h; push_neg at h; exact hne (LinearMap.ext h)
-  refine tangent_no_integral ((v b)⁻¹ • v) (fun x y => ?_) b ?_ lam hint
+      Coalgebra.counit (R := R) x * v y + Coalgebra.counit (R := R) y * v x)
+    (b : A) (hb : IsUnit (v b)) (lam : tangentAlgebra R A →ₗ[R] R)
+    (hint : ∀ t, LinearMap.lTensor _ lam (tangentComul R A t) = 1 ⊗ₜ[R] lam t) : lam = 0 := by
+  obtain ⟨u, hu⟩ := hb
+  refine tangent_no_integral ((↑u⁻¹ : R) • v) (fun x y => ?_) b ?_ lam hint
   · simp only [LinearMap.smul_apply, smul_eq_mul, hv]; ring
-  · simp [hb]
+  · simp [← hu]
 
 end QOU.LiftingDescent
