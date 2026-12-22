@@ -128,6 +128,23 @@
         "reviewed_at": "2026-12-22T12:04:19.846Z",
         "reviewed_sha": "55df631023aca2d8fde9ab7e687141db23c9229e",
         "notes": "Re-review after the Lean was moved: lean.ref PhotonCartanSplit.photon_cartan_split_flag_free = photon_cartan_split (the matrices: items 1, 2, 4, 5 and the block part of item 3) ∧ the flag-free item 3 in any R-algebra with σ₀² = hσ₀+1 under q·u = 1, (q+u)·b = 1 ([𝔨,𝔭] ⊆ 𝔭, [𝔭,𝔭] ⊆ 𝔨, the Peirce splitting for e = b(σ₀+u), 𝔨 ∩ 𝔭 = 0, from PhotonCartanSplitPeirce) ∧ J = b(2σ₀ − h) = diag(1,−1) on the block, with 𝔨 and 𝔭 there the diagonal and off-diagonal matrices. The hypotheses match the statement. The narrative proof's step (3) follows the Lean argument. Non-vacuous: no sorry, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c7a10ea822fa",
+          "ts": "4e338e4ec439",
+          "lean": "c0ce9f6f546b",
+          "lean_statement": "047dd1fbd24b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt8aUZmDYSYiHEg3MwY",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:13:13.000Z",
+        "reviewed_sha": "cb821fe4570a217c6766f3858f051d0c86971959",
+        "notes": "Re-review after the Lean cleanup (59 unused Matrix simp arguments removed; J on the block stated entrywise as Jblk): same verdict. lean.ref photon_cartan_split_flag_free bundles the matrix theorem, the flag-free item 3 in any R-algebra, and J = diag(1,−1) with 𝔨/𝔭 = diagonal/off-diagonal on the block. The hypotheses match the statement, and the narrative proof follows the Lean. No sorry; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
