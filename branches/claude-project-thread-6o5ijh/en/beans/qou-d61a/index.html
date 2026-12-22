@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic: formalise-literature-result process (litlfred/folio-assistant-sci) (qou-d61a)</title>
+<meta name="description" content="epic, in progress. Owner 2026-11-25: 'make sure process is fomalized in bpmn : ingest paper, extract thms/results to KG, if desired formalize results in lean ... ensure semnatic roundtrip…">
+<meta name="folio-navbar" content="linked">
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d61a",
+  "dcterms:title": "Epic: formalise-literature-result process (litlfred/folio-assistant-sci)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress"
+}
+</script>
+<link rel="stylesheet" href="../assets/bean-page.css">
+<script src="../assets/bean-page.js" defer></script>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-d61a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-d61a</span>
+    <span class="bb-pill is-type is-epic">epic</span>
+    <span data-bb-field="status" class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Epic: formalise-literature-result process (litlfred/folio-assistant-sci)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-11-25T16:33:19Z">2026-11-25 16:33 UTC</time></span>
+      <span>Updated <span data-bb-field="updated_at"><time datetime="2026-12-14T23:38:44Z">2026-12-14 23:38 UTC</time></span></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d61a--epic-formalise-literature-result-process-litlfredf.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-d61a--epic-formalise-literature-result-process-litlfredf.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-d61a</code></td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Type</th><td>epic</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-11-25T16:33:19Z">2026-11-25 16:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-14T23:38:44Z">2026-12-14 23:38 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 12 work items</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>4 of 12 closed · 1 in progress · 7 open</span><strong>33%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:33%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-z1z1/">FLR 7: staged-conjecture log stages (conjectured/attempted/proved/refuted-scope-a/refuted-structural-b)</a> <a href="../qou-z1z1/"><code>qou-z1z1</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-awow/">FLR 9: worked example on an unclaimed qou/library main paper (needs qou push)</a> <a href="../qou-awow/"><code>qou-awow</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-j5xf/">FLR 10: mechanical gates check:* script (lean-direct, no sorryAx, fresh verdicts, provenance)</a> <a href="../qou-j5xf/"><code>qou-j5xf</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-jje1/">FLR 6: provenance-edge checker (general-&gt;paper prov:wasDerivedFrom + specialisation theorem)</a> <a href="../qou-jje1/"><code>qou-jje1</code></a></li></ul><details class="bb-more"><summary class="fa-workplan-action bb-more-btn"><span class="bb-more-closed">Show all 12 (+8 more)</span><span class="bb-more-open">Show less</span></summary><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-q06e/">FLR 5: round-trip verdict node zod schema + checker (statement + result; sha256 staleness)</a> <a href="../qou-q06e/"><code>qou-q06e</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-trbh/">FLR 8: QA criterion cite-formalisation-status in cat-harness-tools qa-criteria-registry (proposal)</a> <a href="../qou-trbh/"><code>qou-trbh</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-vlt7/">FLR 12: BPMN edits for handoff envelope, ledger, pre-merge gen-block-jsonld --check, literature gateway (cat-harness, core)</a> <a href="../qou-vlt7/"><code>qou-vlt7</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-wm8a/">FLR 11: cat-harness proposal: common handover ledger rules in agent-handoff</a> <a href="../qou-wm8a/"><code>qou-wm8a</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-7jl2/">FLR 1: BPMN processes/content/formalise-literature-result.bpmn + DI layout</a> <a href="../qou-7jl2/"><code>qou-7jl2</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-9ym0/">FLR 2: checklist + svg + .pot + kg-bpmn-activities glossary regen</a> <a href="../qou-9ym0/"><code>qou-9ym0</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-nwaf/">FLR 4: gateway: desired = owner request OR needed by folio conjecture (needed-by edge) OR external formalisation reuse</a> <a href="../qou-nwaf/"><code>qou-nwaf</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-remt/">FLR 3: skill formalise-literature-result + role skill wiring</a> <a href="../qou-remt/"><code>qou-remt</code></a></li></ul></details>
+</section>
+<div class="fa-workplan-panel">
+<section class="bb-body" aria-live="polite" data-bb-id="qou-d61a" data-bb-src="https://raw.githubusercontent.com/litlfred/qou/refs/heads/cat/cat-harness/beans/beans/defs/qou-d61a--epic-formalise-literature-result-process-litlfredf.md" data-bb-refs="../refs.json" data-bb-repo-web="https://github.com/litlfred/qou">
+<p class="fa-workplan-empty bb-loading">Loading the bean's text from <a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d61a--epic-formalise-literature-result-process-litlfredf.md">its file on GitHub</a>.</p>
+<noscript><p>This page loads the bean's text with JavaScript. Read it in <a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d61a--epic-formalise-literature-result-process-litlfredf.md">its file on GitHub</a>, or as <a href="index.jsonld">JSON-LD</a>.</p></noscript>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

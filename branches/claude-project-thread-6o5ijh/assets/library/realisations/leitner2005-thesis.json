@@ -381,72 +381,77 @@
    "remark": 24
   },
   "citedBy": {
-   "files": 61,
+   "files": 64,
    "places": [
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis",
-     "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
+     "files": 23,
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
     },
     {
      "path": "folio/leitner2005-formal-groups/formal-groups",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/formal-groups"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/formal-groups"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/leitner2005-formal-groups/commutative-approximation",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/commutative-approximation"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/commutative-approximation"
     },
     {
      "path": "folio/leitner2005-formal-groups/deformation-theory",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/deformation-theory"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/deformation-theory"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup"
     },
     {
      "path": "folio/leitner2005-formal-groups/groebner-shirshov-bases",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/groebner-shirshov-bases"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/groebner-shirshov-bases"
     },
     {
      "path": "folio/leitner2005-formal-groups/deformations-and-ga",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/deformations-and-ga"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/deformations-and-ga"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/leitner2005-formal-groups/lean"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/leitner2005-formal-groups/lean"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/models-of-qous",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/models-of-qous"
     }
    ]
   }

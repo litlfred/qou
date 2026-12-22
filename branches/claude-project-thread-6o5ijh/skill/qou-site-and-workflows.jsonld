@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-6o5ijh",
-    "sha": "5fda5032525135b7b130ed708d75040e85295fab",
+    "sha": "163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6",
     "pr": "claude/project-thread-6o5ijh",
-    "run": "51141955630"
+    "run": "51164814870"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "QOU site and GitHub workflows",
       "description": "\"The gh-pages site and how it is published, what each GitHub workflow on qou actually does, what is on the gh-pages branch, and where the retired workflows went.\"",
       "instructionsPath": "skills/local/qou-site-and-workflows.md",
-      "instructionLines": 137,
+      "instructionLines": 138,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

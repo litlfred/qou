@@ -46560,7 +46560,7 @@
     "publisher": "University of Arizona",
     "URL": "http://hdl.handle.net/10150/193802",
     "genre": "PhD thesis",
-    "note": "Dissertation, Department of Mathematics, University of Arizona, 2005. Uploaded by the author on 2026-11-28 and ingested as library/leitner2005-thesis/ (the PDF is held in qou-private). The cover page says copyright is held by the author and reproduction needs the author's permission; the author's request to ingest and render it is that permission for this repository. Over a field of characteristic p, one-dimensional-factor (1-geometric) formal groups correspond to commutative products of one-dimensional formal groups with a skewed-Poisson structure (Theorem 1.0.1; Ch. 6); Dist(G) is a weak deformation of its commutative approximation and has a Gröbner-Shirshov presentation (Prop. 5.2.2). The folio leitner2005-formal-groups follows this text and its numbering. Until 2026-11-28 this entry carried the title 'Integration of Skewed-Poisson Structures on Non-commutative Formal Groups' and was identified with arXiv:math/0602138; that preprint is leitner2006, a separate work with its own numbering. ERRATA (82 recorded, 16 settled by the author's delegated ruling of 2026-11-29): each deviation of qou from the printed text, with its nature and reason, is listed in folio/leitner2005-formal-groups/errata/errata-list.md and in the errata field of this entry.",
+    "note": "Dissertation, Department of Mathematics, University of Arizona, 2005. Uploaded by the author on 2026-11-28 and ingested as library/leitner2005-thesis/ (the PDF is held in qou-private). The cover page says copyright is held by the author and reproduction needs the author's permission; the author's request to ingest and render it is that permission for this repository. Over a field of characteristic p, one-dimensional-factor (1-geometric) formal groups correspond to commutative products of one-dimensional formal groups with a skewed-Poisson structure (Theorem 1.0.1; Ch. 6); Dist(G) is a weak deformation of its commutative approximation and has a Gröbner-Shirshov presentation (Prop. 5.2.2). The folio leitner2005-formal-groups follows this text and its numbering. Until 2026-11-28 this entry carried the title 'Integration of Skewed-Poisson Structures on Non-commutative Formal Groups' and was identified with arXiv:math/0602138; that preprint is leitner2006, a separate work with its own numbering. ERRATA (83 recorded, 16 settled by the author's delegated ruling of 2026-11-29): each deviation of qou from the printed text, with its nature and reason, is listed in folio/leitner2005-formal-groups/errata/errata-list.md and in the errata field of this entry.",
     "errata": [
       {
         "id": "E1.1",
@@ -46602,12 +46602,12 @@
         "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
         "location": {
           "item": "Theorem 1.0.1",
-          "anchor": "conj:main-equivalence",
+          "anchor": "thm:main-equivalence",
           "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
         },
         "nature": "mathematical",
         "status": "settled",
-        "description": "The thesis gives no separate proof of its Theorem 1.0.1. [Commutative Approximation](#chap:commutative-approximation) constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\\pi_<$ in [Proposition 6.2.13](#prop:integration) is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\\mathrm{Dist}(G)$ has the presentation of [Proposition 5.2.2](#prop:dist-presentation), but neither is written. **Settled:** the statement is kept as the thesis states it and recorded as a conjecture until the two natural isomorphisms are written.",
+        "description": "The thesis gives no separate proof of its Theorem 1.0.1. [Commutative Approximation](#chap:commutative-approximation) constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\\pi_<$ in [Proposition 6.2.13](#prop:integration) is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\\mathrm{Dist}(G)$ has the presentation of [Proposition 5.2.2](#prop:dist-presentation), but neither is written. **Closed 2026-12-22:** the equivalence is proved [below](#prf:main-equivalence) by showing that the functor FGL1 → SPL1 is full, faithful and essentially surjective, which gives the two natural isomorphisms, and it is checked in Lean.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -46913,7 +46913,7 @@
         },
         "nature": "gap",
         "status": "corrected",
-        "description": "Gap: the \"only if\" direction is left implicit. It holds because the remainder is the Jacobiator, an element of $\\mathfrak{g}$, and elements of degree $\\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.",
+        "description": "Gap: the \"only if\" direction is left implicit. It is proved in this edition; in terms of S-polynomials, it holds because the remainder is the Jacobiator, an element of $\\mathfrak{g}$, and elements of degree $\\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -46986,6 +46986,23 @@
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
         "reportedToAuthors": true
+      },
+      {
+        "id": "E3.12",
+        "found": "2026-11-28",
+        "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+        "location": {
+          "item": "Theorem 3.1.3 (Buchberger)",
+          "anchor": "thm:buchberger-criterion",
+          "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+        },
+        "nature": "mathematical",
+        "status": "corrected",
+        "description": "As printed, the \"if\" direction fails when a product of basis monomials can vanish. By 3.1.1.9 an S-polynomial is formed from $\\mathrm{LT}(u\\cdot\\mathrm{LT}(g)\\cdot v)$, which can be zero although $u\\cdot g\\cdot v$ is not; the leading monomial of such a product is then never compared with the others. Example: over any commutative ring $k \\ne 0$ let $A = k[x,y,z]/(xy, xz, yz, x^2, z^2, y^3)$, with basis $1 < z < y < x < y^2$, and $G = \\{x + y,\\ y^2 + z\\}$. Then $(\\mathcal{B},<)$ is an admissible system and $G$ is unital. The constructible S-polynomials are $0$ and the multiples of $y^2 = y\\cdot(x+y)$, and all of them have a division with remainder $0$. But $z = (y^2 + z) - y\\cdot(x+y)$ lies in $(G)$, while every non-zero $u\\cdot g\\cdot v$ has leading monomial $x$ or $y^2$, so $z$ has no representation as in 3.1.1.7. The theorem holds when $\\mathrm{LT}(u\\cdot\\mathrm{LT}(g)\\cdot v) = \\mathrm{LT}(u\\cdot g\\cdot v)$ for all $g\\in G$ and $u, v\\in\\mathcal{B}$ with $u\\cdot g\\cdot v \\ne 0$, and in particular when no product of basis monomials vanishes. That is the case in the free algebra $TX$, where the thesis applies it.",
+        "usedIn": [
+          "folio/leitner2005-formal-groups/errata/errata-list.md"
+        ],
+        "reportedToAuthors": false
       },
       {
         "id": "E4.1",
@@ -47474,7 +47491,7 @@
         },
         "nature": "mathematical",
         "status": "corrected",
-        "description": "The cross-references are truncated: in item 1 \"(Def. 1)\" is [Definition 6.2.4](#def:skew-poisson), 6.2.4.1; in item 2 \"(Def. 1)\" is [Definition 3.2.4](#def:first-order-conditions), 3.2.4.1; in item 3 \"(Def. 2)\" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 \"(Def. 3)\" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in [Remark 6.2.7](#rem:strong-multiplicativity-descends), which is an identity on $X\\times X$ only. The index sets are $\\{1,\\dots,n\\}$ and $\\{1,\\dots,n'\\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of [Proposition 6.2.13](#prop:integration), which is how it is used in [Proposition 6.3.2](#prop:spl1-to-fg1).",
+        "description": "The cross-references are truncated: in item 1 \"(Def. 1)\" is [Definition 6.2.4](#def:skew-poisson), 6.2.4.1; in item 2 \"(Def. 1)\" is [Definition 3.2.4](#def:first-order-conditions), 3.2.4.1; in item 3 \"(Def. 2)\" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 \"(Def. 3)\" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in [Remark 6.2.7](#rem:strong-multiplicativity-descends), which is an identity on $X\\times X$ only. The index sets are $\\{1,\\dots,n\\}$ and $\\{1,\\dots,n'\\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of [Proposition 6.2.13](#prop:integration), which is how it is used in [Proposition 6.3.2](#prop:spl1-to-fg1). **Added 2026-12-22:** it is to hold for letters $\\eta,\\zeta\\in X$, not for all of $TX\\otimes TX$: on the free algebra $TX$ the extension of $\\star_1$ depends on the order in which the two Leibniz rules are applied. The letters are all that Proposition 6.3.2 uses. Also, $\\star_1$ is to be skewed ([Definition 3.2.4](#def:first-order-conditions), 3.2.4.5): $\\star_1(\\eta,\\zeta) = 0$ for letters $\\eta < \\zeta$. The definition does not say this, but the bracket $\\pi_<$ of a group has the property ([Proposition 6.2.5](#prop:skew-poisson-from-group)), and only the values on $\\eta > \\zeta$ enter the ideal $I$ and hence the integrated group. The Lean version of SPL1 keeps only these values, as elements of $TX$. This gives an equivalent category: morphisms see only the values on letters modulo $I$, and every object of the Lean version is isomorphic to the bracket $\\pi_<$ of a group that integrates it ([Propositions 6.2.13](#prop:integration) and [6.2.5](#prop:skew-poisson-from-group)).",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47576,7 +47593,7 @@
         },
         "nature": "mathematical",
         "status": "settled",
-        "description": "(6.2.4.1.1) is a law in the *left* slot, $\\star_1(\\delta^I\\cdot\\delta^J, \\delta^K)$, but the computation splits the *right* argument, $S = S' + \\epsilon_kp^t$, and proves $\\pi_<(\\delta^R, \\delta^{S'}\\cdot\\delta_{x_k^{p^t}}) = \\pi_<(\\delta^R,\\delta^{S'})\\,\\delta_{x_k^{p^t}} + \\delta^{S'}\\,\\pi_<(\\delta^R,\\delta_{x_k^{p^t}})$, the right-slot law. The left-slot law follows by the same computation with the roles of the two arguments exchanged, but that is not written. Also: the induction hypothesis is on $\\mathrm{len}(I)+\\mathrm{len}(J)$ while the step is about $\\mathrm{len}(R)+\\mathrm{len}(S)$; the step proves the law only for products $\\delta^{S'}\\cdot\\delta_{x_k^{p^t}}$ with $x_k^{p^t}$ at least every letter of $S'$, and the general case with $\\binom{I+J}{I}\\ne 0$ needs a further induction over such factorizations (no carries occur, so $\\delta^I\\cdot\\delta^J = \\delta^{I+J}$ factors this way). The editor believes the statement is true. **Settled 2026-11-29 (delegated by the author):** The proposition is kept. The left-slot law is taken to follow by the same computation with the arguments exchanged, together with the induction over factorizations described above.",
+        "description": "(6.2.4.1.1) is a law in the *left* slot, $\\star_1(\\delta^I\\cdot\\delta^J, \\delta^K)$, but the computation splits the *right* argument, $S = S' + \\epsilon_kp^t$, and proves $\\pi_<(\\delta^R, \\delta^{S'}\\cdot\\delta_{x_k^{p^t}}) = \\pi_<(\\delta^R,\\delta^{S'})\\,\\delta_{x_k^{p^t}} + \\delta^{S'}\\,\\pi_<(\\delta^R,\\delta_{x_k^{p^t}})$, the right-slot law. The left-slot law follows by the same computation with the roles of the two arguments exchanged, but that is not written. Also: the induction hypothesis is on $\\mathrm{len}(I)+\\mathrm{len}(J)$ while the step is about $\\mathrm{len}(R)+\\mathrm{len}(S)$; the step proves the law only for products $\\delta^{S'}\\cdot\\delta_{x_k^{p^t}}$ with $x_k^{p^t}$ at least every letter of $S'$, and the general case with $\\binom{I+J}{I}\\ne 0$ needs a further induction over such factorizations (no carries occur, so $\\delta^I\\cdot\\delta^J = \\delta^{I+J}$ factors this way). The editor believes the statement is true. **Settled 2026-11-29 (delegated by the author):** The proposition is kept. The left-slot law is taken to follow by the same computation with the arguments exchanged, together with the induction over factorizations described above. **Closed 2026-12-22:** a proof of both laws without induction is written after the proof and checked in Lean.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47661,7 +47678,7 @@
         },
         "nature": "mathematical",
         "status": "settled",
-        "description": "Several notations slip in this proof. \"$\\star_1$ is assumed to be filtered\" refers to $\\pi_<$ (filtered by Proposition 6.2.5), \"$F_{\\eta,\\lambda}$\" is $F_\\eta$ (no $\\lambda$ enters the $p$-power relation), and $B_\\lambda$, $B_{\\lambda,<}$ are the same algebra. In the relation $G_{\\eta,\\zeta,\\lambda}$, $\\pi_<(\\eta,\\zeta)$ is the element $\\iota_<\\pi(\\eta,\\zeta)$ of $TX$ while in (2) $\\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: [Definition 2.1.4](#def:weak-deformation) asks for a $k[[\\lambda]]$-algebra and $B_\\lambda$ is a $k[\\lambda]$-algebra (one should complete), and since the proof cannot show that the $\\delta^I_<$ form a basis, $B_\\lambda$ may have $\\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to [Definition 2.1.5](#def:weak-deformation-data)). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. **Settled 2026-11-29 (delegated by the author):** The notational readings above are adopted, $B_\\lambda$ is completed to a $k[[\\lambda]]$-algebra, and the proposition is read under the no-$\\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8.",
+        "description": "Several notations slip in this proof. \"$\\star_1$ is assumed to be filtered\" refers to $\\pi_<$ (filtered by Proposition 6.2.5), \"$F_{\\eta,\\lambda}$\" is $F_\\eta$ (no $\\lambda$ enters the $p$-power relation), and $B_\\lambda$, $B_{\\lambda,<}$ are the same algebra. In the relation $G_{\\eta,\\zeta,\\lambda}$, $\\pi_<(\\eta,\\zeta)$ is the element $\\iota_<\\pi(\\eta,\\zeta)$ of $TX$ while in (2) $\\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: [Definition 2.1.4](#def:weak-deformation) asks for a $k[[\\lambda]]$-algebra and $B_\\lambda$ is a $k[\\lambda]$-algebra (one should complete), and since the proof cannot show that the $\\delta^I_<$ form a basis, $B_\\lambda$ may have $\\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to [Definition 2.1.5](#def:weak-deformation-data)). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. **Settled 2026-11-29 (delegated by the author):** The notational readings above are adopted, $B_\\lambda$ is completed to a $k[[\\lambda]]$-algebra, and the proposition is read under the no-$\\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8. **Revised 2026-12-22:** two points of this settlement are corrected. $B_\\lambda$ is the quotient of $k[[\\lambda]]\\langle X\\rangle$ and is *not* completed, because in the completion the infinitely many $\\delta^I_<$ no longer span. The first order data, being a commutator, is the antisymmetric bracket $\\pi_<(a,b) - \\pi_<(b,a)$, which agrees with $\\pi_<$ on letters $\\eta > \\zeta$. The $\\lambda$-torsion hypothesis is a real restriction: it fails for the affine group, see [Erratum E6.18, formalised](#rem:erratum-e6-18-lean).",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47712,7 +47729,7 @@
         },
         "nature": "mathematical",
         "status": "corrected",
-        "description": "\"(Rmk. 2)\" is [Remark 6.2.10](#rem:bialgebra-on-cx), 6.2.10.2. \"The first part … is clear by the discussion above\" uses condition 6.2.4.1(a) of [Definition 6.2.4](#def:skew-poisson) (the Gröbner–Shirshov property), which is what gives the $k$-module isomorphism; the filtered property only identifies the leading monomials. The last step, from a DVPS-bialgebra to a formal group, is [Proposition 4.2.7](#prop:cartier-duality) (Cartier duality), not named in the proof. Typographical: \"we will engender\", \"the we have\", \"follows are\". The congruences are modulo $I\\otimes TX + TX\\otimes I$.",
+        "description": "\"(Rmk. 2)\" is [Remark 6.2.10](#rem:bialgebra-on-cx), 6.2.10.2. \"The first part … is clear by the discussion above\" uses condition 6.2.4.1(a) of [Definition 6.2.4](#def:skew-poisson) (the Gröbner–Shirshov property), which is what gives the $k$-module isomorphism; the filtered property only identifies the leading monomials. The last step, from a DVPS-bialgebra to a formal group, is [Proposition 4.2.7](#prop:cartier-duality) (Cartier duality), not named in the proof. Typographical: \"we will engender\", \"the we have\", \"follows are\". The congruences are modulo $I\\otimes TX + TX\\otimes I$. **Added 2026-12-22:** \"weakly integrates\" is defined ([Definition 2.1.5](#def:weak-deformation-data)) for a family over $\\lambda$, and $D$ has no $\\lambda$. What is meant, and proved, is that $\\eta\\zeta - \\zeta\\eta = \\star_1(\\eta,\\zeta)$ in $D$ for letters $\\eta > \\zeta$.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47729,7 +47746,7 @@
         },
         "nature": "mathematical",
         "status": "settled",
-        "description": "For [Theorem 1.0.1](#conj:main-equivalence) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\\mathrm{Dist}(H_i)\\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. **Settled 2026-11-29 (delegated by the author):** Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.",
+        "description": "For [Theorem 1.0.1](#thm:main-equivalence) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\\mathrm{Dist}(H_i)\\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. **Settled 2026-11-29 (delegated by the author):** Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47780,7 +47797,7 @@
         },
         "nature": "mathematical",
         "status": "settled",
-        "description": "The coefficient formula reads $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i^m)\\rangle$. The transpose of the coordinate change pairs with powers of the new coordinate, $y_i^m = \\varphi_i(x_i)^m$, so the formula should presumably read $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$. Also, $f$ is defined on $\\mathrm{Dist}(H_{x_<})$ but applied to products $\\eta\\star\\zeta$ in $\\mathrm{Dist}(G)$; the proof treats $f$ as the identity of $\\mathrm{Dist}(G)$ rewritten in the $y$-basis, which should be said. **Settled 2026-11-29 (delegated by the author):** The formula is corrected to $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$, and $f$ is read as the identity of $\\mathrm{Dist}(G)$ written in the $y$-basis.",
+        "description": "The coefficient formula reads $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i^m)\\rangle$. The transpose of the coordinate change pairs with powers of the new coordinate, $y_i^m = \\varphi_i(x_i)^m$, so the formula should presumably read $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$. Also, $f$ is defined on $\\mathrm{Dist}(H_{x_<})$ but applied to products $\\eta\\star\\zeta$ in $\\mathrm{Dist}(G)$; the proof treats $f$ as the identity of $\\mathrm{Dist}(G)$ rewritten in the $y$-basis, which should be said. **Settled 2026-11-29 (delegated by the author):** The formula is corrected to $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$, and $f$ is read as the identity of $\\mathrm{Dist}(G)$ written in the $y$-basis. **Added 2026-12-22:** these pairings are the coefficients in the divided-power basis, so $\\delta^{\\epsilon_i m}_{y_<}$ in the formula should be $\\delta_{y_i^m}$. For $p = 3$, $H = \\mathbb{G}_a$ and $y = x + x^2$, the coefficient of $\\delta_{x^3}$ at $m = 2$ is $2$, while $\\delta_y^2 = 2\\delta_{y^2} + \\cdots$. The proof uses only that $f(\\delta_{x_i^{p^r}})$ lies in $\\mathrm{Dist}(H_i)$. Also, Lemma 6.2.6 applies when $\\eta$ and $\\zeta$ belong to different $H_i$. When they belong to the same $H_i$, all terms vanish: $\\mathrm{Dist}(H_i)$ is commutative, and $\\tilde\\pi_{y_<}$ is zero on words in the letters of one $H_i$ by internal symmetry.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47797,7 +47814,7 @@
         },
         "nature": "mathematical",
         "status": "corrected",
-        "description": "\"$\\tilde F\\colon X_i\\to X'_{j_i}$\" should be $\\tilde F\\colon TX_i\\to TX'_{j_i}$: $\\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\\tilde F$ descends to an algebra map $D\\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps.",
+        "description": "\"$\\tilde F\\colon X_i\\to X'_{j_i}$\" should be $\\tilde F\\colon TX_i\\to TX'_{j_i}$: $\\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\\tilde F$ descends to an algebra map $D\\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps. Also, Lemma 6.2.6 applies to $\\eta > \\zeta$ only when they belong to different $X_i$. **Closed 2026-12-22:** the missing steps are written out after the proof and checked in Lean.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47814,7 +47831,7 @@
         },
         "nature": "typographical",
         "status": "corrected",
-        "description": "Typographical: a comma is missing in \"$(G'\\{H'_j\\})$\"; in $X_i$ the index is $s\\ge 0$, and in $Y$ the range is $1\\le j\\le n'$.",
+        "description": "Typographical: a comma is missing in \"$(G'\\{H'_j\\})$\"; in $X_i$ the index is $s\\ge 0$, and in $Y$ the range is $1\\le j\\le n'$. Gap: the proof shows that $F$ descends to the commutative models, but the skew-Poisson condition needs the descent $\\mathrm{Dist}(G)\\to\\mathrm{Dist}(G')$, which uses the homomorphism $G\\to G'$. **Closed 2026-12-22:** the step is written in the proof of this edition and checked in Lean.",
         "usedIn": [
           "folio/leitner2005-formal-groups/errata/errata-list.md"
         ],
@@ -47961,7 +47978,7 @@
       "rule": "owner ruling 2026-11-28, docs/coordination/owner-rulings.md",
       "source": "folio/leitner2005-formal-groups/errata/errata-list.md",
       "generatedBy": "scripts/sync-reference-errata.py",
-      "count": 82,
+      "count": 83,
       "suspected": 0,
       "settled": 16
     }
@@ -53290,6 +53307,38 @@
     "page": "117-129",
     "DOI": "10.1017/S0022112069000991",
     "URL": "https://doi.org/10.1017/S0022112069000991"
+  },
+  {
+    "id": "mohamed-hirani-samtaney2016",
+    "type": "article",
+    "title": "Discrete exterior calculus discretization of incompressible Navier--Stokes equations over surface simplicial meshes",
+    "author": [
+      {
+        "family": "Mohamed",
+        "given": "M. S."
+      },
+      {
+        "family": "Hirani",
+        "given": "A. N."
+      },
+      {
+        "family": "Samtaney",
+        "given": "R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "container-title": "Journal of Computational Physics",
+    "volume": "312",
+    "page": "175-191",
+    "DOI": "10.1016/j.jcp.2016.02.028",
+    "URL": "https://arxiv.org/abs/1508.01166",
+    "note": "Bibliographic fields checked against the arXiv record 2026-12-22."
   },
   {
     "id": "mohamed2016",

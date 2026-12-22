@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ghum",
+  "dcterms:title": "[CONTENT C3] (platform, cat-harness): computation.consumers, and nested unknown-field reporting",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:55Z",
+  "dcterms:modified": "2026-12-22T20:58:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lsb/",
+    "dcterms:identifier": "qou-5lsb",
+    "dcterms:title": "Migration: content data, QA sidecars and library"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ghum--content-c3-3-c3-platform-cat-harness-computationco.md"
+  },
+  "dcterms:description": "From the CONTENT migration analysis (2026-10-04), story C3. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n3. C3 (platform, cat-harness): `computation.consumers`, and nested unknown-field reporting (S; none). - Done when: `tsc` over qou shows 0 TS2353; a test shows a nested unknown field is warned about; P-C holds with 0 qou edits.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.\n\n## 2026-12-20 fix up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)\ncat-harness-tools PR 2705 (issue 2704) declares `computation.consumers` and makes the validator report nested unknown fields with their paths. Across qou the nested check adds 0 warnings. P-C holds: no qou edits. Close when it merges and qou re-pins.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 status\ncat-harness-tools PR 2705 is still open and waits for the owner's merge. After it merges, qou needs its cat-harness-tools pin moved (qou main and PR 17315 both pin 7349210)."
+}
