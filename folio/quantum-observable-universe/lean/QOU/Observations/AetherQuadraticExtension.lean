@@ -8,11 +8,15 @@ import Mathlib.Algebra.BigOperators.Intervals
 
 Stage `T2` style: a commutative ring, no ground field, no ordering, no measured value.
 
-Let `k` be a commutative ring (the vacuum ring `End 𝟙`) and `δ ∈ k` (the loop value
-`δ = s + s⁻¹`).  The aether ring is the quadratic extension `k_s = k[s]/(s² − δ s + 1)`,
+**Convention (owner ruling 2026-12-22).**  The canonical presentation takes `q` itself as the
+root of `x² − δx + 1` (`QOU.Observations.CoulombVacuumRing`).  This file is the half-step
+presentation: its base ring must contain the half-step loop value, written `δ` here, which is
+the `ε = s + s⁻¹` of `CoulombVacuumRing` (with `ε² = δ_q + 2`).
+
+Let `k` be a commutative ring containing that loop value `δ = s + s⁻¹`.  The aether ring is the quadratic extension `k_s = k[s]/(s² − δ s + 1)`,
 modelled here as `AdjoinRoot (X² − C δ X + 1)`.  The bar involution sends `s` to `s̄ = δ − s`.
 
-Every assertion of the paragraph "Where `α_EM` lives" of `em-coupling-projection`:
+The assertions of the earlier (2026-12-21) half-step reading of "Where `α_EM` lives":
 
 1. `s_mul_sbar`, `s_add_sbar`: a step followed by its bar image returns to `k`
    (product `1`, sum `δ`); so `s̄ = s⁻¹`.
