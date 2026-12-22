@@ -2,13 +2,13 @@
 # qou-nfn4
 $schema: bean/1.0.0
 title: 'GAP: lem:descent has no Lean proof'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
 created_at: 2026-11-22T09:20:31Z
-updated_at: 2026-11-29T10:23:25Z
+updated_at: 2026-12-22T22:15:00Z
 parent: qou-uwyf
 ---
 
@@ -34,3 +34,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-22: done on a branch, waiting for the owner card (not merged). `MathlibExt/TangentHopfAlgebra.lean`: `TangentAlgebra.instHopfAlgebra` (T(A) = Sym_A(Omega^1) of a commutative Hopf algebra over any commutative ring), `retrHom_comp_inclHom` (l, r bialgebra maps, r l = id), `tower`, `towerRetr_towerIncl`, antipode compatibility. `MathlibExt/TangentHopfIntegral.lean`: `integral_eq_zero` (over a domain of characteristic zero, no nonzero left integral on T(A) once A has a nonzero tangent vector at the identity), which replaces the Sullivan citation. `descent-lemma.lean`: `tower_descentHom_surjective`, `tower_descent_intertwines`, `adEnd_of_comm` (adjoint action on a commutative Hopf algebra is the counit, so equivariance on the tower is automatic; now said in the lemma). Axioms propext, Classical.choice, Quot.sound; no sorry. Independent review: jet-prolongation pass, recursive-brane-tower pass, descent-lemma warn on one note, corrected after. Patch: /mnt/project-files/tangent-hopf-2026-12-22/tangent-hopf.patch. Remaining and not planned here: the identification of the section algebras with operator algebras (functor tau), stated as an assumption in the lemma. Follow-up content defects: qou-tj1x.
 
 2026-12-22: draft PR #17438 (issue #17437) opened after the owner card "Open PR, correct the metric". Merging needs its own card.
+
+2026-12-22: closed. PR #17438 merged 21:45Z (d2e1eaf5480d); lem:descent is proved by `tower_descentHom_surjective` and `tower_descent_intertwines` in descent-lemma.lean, standard axioms only.

@@ -5,7 +5,7 @@ title: 'GAP: state Morita 2011 Thm 1 (Hahn-Exton connection formula) in Lean'
 status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T21:55:00Z
+updated_at: 2026-12-22T22:15:00Z
 parent: qou-5tog
 ---
 
@@ -14,3 +14,5 @@ Cited result arxiv-1105.1998v3#theorem:1 (eq. (4), p. 3). STATE-ONLY, low priori
 ## 2026-12-22: claimed by thread "Prove cited descent and Bring results in Lean" (https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc)
 
 Plan: prove it, not only state it. f(t) = sum a_n t^n converges, so Zhang's p-Laplace integral returns f itself and no contour integral is needed. Both sides are Laurent series in t. The coefficients agree by the partial fractions of 1/((A tau;p)_N (B tau;p)_N) at its 2N simple poles, with N -> infinity.
+
+2026-12-22: proved, `QOU.HahnExtonConnection.connection_formula` and `zInf_equation` (axioms propext, Classical.choice, Quot.sound), local branch claude/hahn-exton-connection-1766442, patch /mnt/project-files/milestone-drain-2026-12-22/round5/hahn-exton-connection/. The library extraction had lost the prefactors and theta quotients; corrected in candidates.json. Waits for the owner card.

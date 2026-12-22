@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T20:56:29Z
-updated_at: 2026-12-22T15:30:00Z
+updated_at: 2026-12-22T22:15:00Z
 parent: qou-rtxm
 ---
 
@@ -29,3 +29,5 @@ The locator is verified and recorded as provedIn on the block, and a Lean theore
 2026-12-22 (same thread): Lean done on branch claude/project-thread-o8iu95 (c5ee325e2a), sorry-free, standard axioms. `MathlibExt/MetricConnectionFrames.lean`: `metricConnectionEquiv` (covariant derivatives preserving g = connections on orthonormal frames, as skew-valued local forms with the gauge rule), `jet_prolongation_frameConnection` (applied to the prolonged connection; new lean.ref of cor:jet-prolongation-C), `jetSplitting` (J1 E = E + Omega (x) E from a connection). About 450 lines; works over an open set with an orthonormal frame, over any commutative ring with derivations. Metric compatibility of nabla^A and Levi-Civita stay hypotheses, argued in prose. Locator in Kobayashi-Nomizu not verified (book not available). Waits for the owner card to open the PR.
 
 2026-12-22: draft PR #17438 (issue #17437) opened after the owner card "Open PR, correct the metric". Merging needs its own card.
+
+2026-12-22: Lean part merged in PR #17438 at 21:45Z (d2e1eaf5480d): `metricConnectionEquiv`, `jet_prolongation_frameConnection`, `jetSplitting`. Still open: the locator in Kobayashi-Nomizu, not verified because the book is not available.

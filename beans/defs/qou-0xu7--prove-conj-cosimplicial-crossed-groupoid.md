@@ -10,7 +10,7 @@ tags:
     - tracking
     - lifting-and-descent
 created_at: 2026-12-11T19:35:46Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T22:15:00Z
 parent: b9cj
 ---
 
@@ -44,3 +44,5 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 2026-12-22, evening: the commutative case is proved, on a local branch (patch `/mnt/project-files/twisted-cocycle-lift-2026-12-22/twisted-cocycle-lift.patch`; owner card pending). `MathlibExt/CosimplicialTwistedCocycle.lean`: `TangentAlgebra.exists_cosimplicial_lift` (a twisted cocycle for G, pushed along the zero sections with the same twist, is carried strictly by every coface and codegeneracy) and `TangentAlgebra.existsUnique_const` (strictly compatible points come from exactly one point of G). Independently reviewed, wording applied. Still open: q != 1 (noncommutative coordinate algebra, no tangent tower), the identification of Aut_C(A_n) with points of a structure group, and how the 2-morphisms a_ij^(n) on double overlaps correspond to twists on triple overlaps.
 
 2026-12-22: owner card "Merge both, with both additions": the lift is in PR #17438 (head 3f742049de), with the merge steward. The bean stays open for q != 1.
+
+2026-12-22: PR #17438 merged 21:45Z (d2e1eaf5480d), so the commutative case and the twisted cocycle lift are on main. Open: q != 1.
