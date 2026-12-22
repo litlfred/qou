@@ -113,3 +113,5 @@ Left to do here: the copies of the structures in `quantum-universes/quantum-univ
 
 ### 2026-12-22 change ready, waiting for the owner's card
 Branch `claude/universe-definition-lean-sync`, head 6dfa601e2a: the two definition files now carry all fields of the library structures; the comments in `quantum-universe-exists.lean`, `TrivialWitness`, `WitnessObstruction` and `Z2Witness` name the proofs. Six files compile; KG check passes. Card: "Open and merge the completed Lean for the two universe definitions?". Not changed: one line in `CategoricalFoundations.lean` ("of which this tree still has none") is also out of date; editing that file rebuilds everything that imports it, so fix it with the next real change there.
+
+- 2026-12-22T21:58Z owner tapped "Open it, merge when checks pass". PR litlfred/qou#17681, head 6dfa601e2a, with the merge steward. Complete when it merges.
