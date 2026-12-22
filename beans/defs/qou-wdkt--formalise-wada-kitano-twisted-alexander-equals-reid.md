@@ -1,6 +1,5 @@
 ---
 # qou-wdkt
-$schema: bean/1.0.0
 title: 'Formalise Wada–Kitano: the Wada quotient is the Reidemeister torsion (4₁ exterior, Fig8ExactTorsion)'
 status: in-progress
 type: task
@@ -10,7 +9,7 @@ tags:
     - cited-result
     - muon
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-22T15:39:23Z
+updated_at: 2026-12-22T15:44:48Z
 parent: qou-sd9s
 ---
 
@@ -27,3 +26,6 @@ Done when: a Lean statement over a commutative ring (Kern operators, no Matrix, 
 ## Design (2026-12-22, proton-mass thread)
 Basis-free layer, no Matrix: M free finite over a commutative ring, d1 : M -> M x M, m |-> ((X-1)m, (Z-1)m); d2 : M x M -> M, (u,v) |-> A u + B v with A = Phi(dr/dx), B = Phi(dr/dz); d2 d1 = 0 is the Fox fundamental formula. For any section S (d2 S = id) the Milnor torsion is tau_S = det(d1.coprod S). Key identity, no invertibility or exactness needed: [[A,B],[0,1]] * [[X-1,S1],[Z-1,S2]] = [[0,1],[Z-1,S2]], so det A * tau_S = (-1)^n det(Z-1). Hence tau is independent of S when det A is a nonzerodivisor, and the Wada quotient det A / det(Z-1) = (-1)^n / tau (Kitano).
 Blocker found: Mathlib has no basis-free block-triangular det on M x M (only det_prodMap, det_comp). Proving det[[A,B],[0,1]] = det A and det[[0,1],[C,D]] = (-1)^n det C needs a Matrix bridge (fromBlocks), and a new file using the identifier Matrix fails matrix-use --check (NEW). Options: a MathlibExt helper allowed by the matrix-to-end skill item 4 (needs a baseline decision), or prove the two block lemmas on Kern directly (needs Kern det multiplicativity, not yet in Fig8ExactTorsion). Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg5x8tiph2wjuNimWC284ju3 pending.
+
+
+2026-12-22: kitano and torsion_indep proved on branch claude/two-term-torsion-2026-12-22 (523d9a84195), QOU/Algebra/TwoTermTorsion.lean, on top of qou-i7ip. Remaining for Done-when: Fig8ExactTorsion uses it, which needs a bridge Kern.det K = LinearMap.det (Kern.toEnd K); the obvious proof names Matrix.det_apply (matrix-use ratchet).
