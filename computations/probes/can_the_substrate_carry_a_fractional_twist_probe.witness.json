@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-09-05T18:00:44.312157+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-22T23:13:52.836277+00:00",
+  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "assertions": [
     {
       "name": "A1_coxeter_is_an_nth_root_of_the_full_twist",
@@ -54,26 +54,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 25,
   "computation": "can_the_substrate_carry_a_fractional_twist_probe",
   "scriptFile": "can_the_substrate_carry_a_fractional_twist_probe.py",
-  "scriptHash": "419e232b513d",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "6a51ffa8073a",
+  "scriptCommitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
