@@ -215,6 +215,7 @@ import BraidKnotOctonion.Topology.PL.TriangleParam
 import BraidKnotOctonion.Topology.PL.Unknot
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.TwistedQuantumDimension
+import BraidKnotOctonion.TwoRowYoungRule
 import BraidKnotOctonion.Vassiliev.BraidSingularSetup
 import BraidKnotOctonion.Vassiliev.DrinfeldKohnoBraidToChordJet
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
