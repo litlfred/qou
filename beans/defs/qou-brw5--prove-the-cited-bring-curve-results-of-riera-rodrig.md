@@ -1,0 +1,30 @@
+---
+# qou-brw5
+$schema: bean/1.0.0
+title: 'Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+    - library
+parent: qou-pcit
+created_at: 2026-12-22T23:50:00Z
+updated_at: 2026-12-22T23:50:00Z
+---
+
+The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.
+
+## Done when
+
+Each is proved in Lean on main with its library entry linked, or its `Cited result:` line says which part is missing and why.
+
+Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", session https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc
+
+2026-12-22: written and compiling (axioms propext, Classical.choice, Quot.sound), branch claude/bring-curve-results-1766444, not yet pushed; PR waits for the owner's card.
+- Full: Theorem 2.12 (A5 acts on the plane sextic by collineations); also Proposition 2.9 (the sextic is birational to the power-sum curve).
+- Theorem 1: the half-plane, the stabilizer S5 x Gamma_0(5) and its action. Missing: that Bring's own period satisfies no integral quadratic equation (last sentence of the theorem).
+- Proposition 4.6: the splitting of the period torus. Missing: that the Jacobian is that torus.
+- Proposition 3.9 (and 3.8 in the canonical model): all fixed points of permutations of order 4 and 5. Missing: Aut = S5, and the identification with the vertices and face centres of the tessellation.
+- Proposition 3.3: the points where a plane has contact of order 4 are exactly 60, one S5-orbit. Missing: that the differentials are the linear forms, and Aut = S5.
+- Open: Theorems 2 and 3 of Riera-Rodriguez, Theorem 3.4.

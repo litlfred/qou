@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-22T21:44:54Z
+updated_at: 2026-12-22T23:38:42Z
 parent: qou-trd0
 ---
 
@@ -140,3 +140,6 @@ Baseline on main is 68. Re-running each producer that writes its witness; those 
 
 ## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
 14 witnesses drained on main. Left as in the note above.
+
+## 2026-12-22 — PR #17795 (issue #17794)
+one-valence-second-order drained: its producer crashed on Fraction / mpf in the comparison step; fixed, full 20 min re-run gives the same payload. Baseline 68 -> 49. Left: 49 baseline entries, ground-state-exact-maximum (about 95 min) and sodium-like-second-order (over 2 h; it saves each part in /tmp and resumes).
