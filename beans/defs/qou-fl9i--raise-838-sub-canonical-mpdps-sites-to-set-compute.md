@@ -360,3 +360,6 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-22 — batch 4 (PR #17088, issue #17087); stale-witness recheck
 7 scripts 50 → 70. Recheck of the 34 stale witnesses on main 9676a20141 at their own dps: 9 now fresh, 22 still stale, 2 fail, 1 gone (/mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses-recheck-2026-12-22.txt). 21 of the 22 are probe witnesses no block cites; refresh asked on an owner card.
+
+## 2026-12-22 — 21 stale uncited witnesses regenerated (PR #17121, issue #17120)
+Owner tap "A. Regenerate, old copies to the bin". Old copies: fsh-guts retired-witnesses/2026-12-22-stale-refresh (7c419b13a9). Still open: ew-interface-knot-probe (block-cited), 2 failing scripts, the remaining sub-60 dps sites outside the witness-writing set.
