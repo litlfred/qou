@@ -23,7 +23,7 @@
     "symmetric-group",
     "specht-module"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.jones_trace_generator_at_one",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.jones_trace_generator_at_one",
   "text": "feynman-classical-limit-interpretation.md",
   "provenance": "authored"
 }

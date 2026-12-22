@@ -29,7 +29,7 @@
     "jet-truncation",
     "precision-ladder"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.decayLadder_zC_threeRow_ne_zero",
+  "leanRef": "qou:QOU.QBeta.decayLadder_zC_threeRow_ne_zero",
   "text": "q-beta-chirality-jet-evaluation.md",
   "provenance": "authored"
 }
