@@ -24,3 +24,6 @@ Once the decomposition of bean qou-vaxh (lane 2, branch lane2-markov-weights) is
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)", built on lane 2's branch.
+
+## 2026-12-22 proved
+`QOU.SchurWeyl.TensorTower.tensor_tower_spans` (`BraidKnotOctonion/TensorTowerLimit.lean`), any field, q ≠ 0 not a root of unity, standard axioms, no sorry. Patch on top of lane 2's `lane2-next`: `/mnt/project-files/milestone-drain-2026-12-22/lane1-tensor-tower-span.patch` (Lean, statement as a proposition, narrative proof, intro sentence, base-ring exception entry). Next: owner card, then a PR once lane 2's Schur–Weyl files are on main.
