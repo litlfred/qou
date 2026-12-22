@@ -303,7 +303,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3}{\texttt{599fcbdcc}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3}{\texttt{599fcbdcc}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
 \end{center}
 
 \vspace{0.8em}
@@ -470,7 +470,7 @@ so that, for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$, and 
 \pi_<(x^I, x^J) = \sum_{i>j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j].
 \]
 
-We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac{12}{\{}x^I, x^J\} =\allowbreak{} \frac{12}{\sum}_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[conj:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
+We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac{12}{\{}x^I, x^J\} =\allowbreak{} \frac{12}{\sum}_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[prop:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
 
 \begin{quote}
 \textbf{Erratum E1.4.} Typographical: the thesis writes the tensor algebra as "$TG$" in the symmetrization map; it is $T\mathfrak{g}$.
@@ -701,22 +701,55 @@ so $\pi_<$ and $\frac12\{\ ,\ \}$ are cohomologous.
 which is the map displayed above (it vanishes when $\vert I\vert \le1$, in particular at $I=\epsilon_i$). This is the argument of the Lean proof \texttt{Poisson\allowbreak{}Algebra.\allowbreak{}skewed\allowbreak{}Bracket\_\allowbreak{}cohomologous}: \texttt{skewed\allowbreak{}Defect} is $d$, \texttt{skewed\allowbreak{}Cochain} is $\varphi$, and \texttt{skewed\allowbreak{}Bracket\_\allowbreak{}sub\_\allowbreak{}half\_\allowbreak{}kks\allowbreak{}Bracket} is Step 1. $\square$
 \end{proof}
 
-\begin{conjecture}[{Conjecture 2.2.5}]
-  \label{conj:cohomologous}
-  \blockannot[stubbed]{conj:cohomologous}{Leitner2005.Thesis.prop_2_2_5}{leitner2005-formal-groups/deformation-theory/cohomologous.md}
+\begin{proposition}[{Proposition 2.2.5}]
+  \label{prop:cohomologous}
+  \blockannot[compiled]{prop:cohomologous}{Leitner2005.Thesis.prop_2_2_5}{leitner2005-formal-groups/deformation-theory/cohomologous.md}
   \uses{lem:skewed-cohomologous, def:deformation}
 In particular we have the following.
 
-\textbf{Conjecture 2.2.5.} Let $\mathfrak{g}$ be a finite dimensional Lie algebra over a $\mathbb{Q}$-algebra $k$. Then the KKS-bracket $\frac12\{\ ,\ \}$ on $S\mathfrak{g}$ can be integrated if and only if we can integrate $\pi_<$.
+\textbf{Proposition 2.2.5.} Let $\mathfrak{g}$ be a finite dimensional Lie algebra over a $\mathbb{Q}$-algebra $k$. Then the KKS-bracket $\frac12\{\ ,\ \}$ on $S\mathfrak{g}$ can be integrated if and only if we can integrate $\pi_<$.
 
 We will obtain the integration of $\pi_<$ in the following chapter using Gröbner–Shirshov basis techniques (\hyperref[cor:pbw]{Corollary 3.2.2}).
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 2.2.5}]
+  \label{prf:cohomologous}
+  \blockannot[drafted]{prf:cohomologous}{}{leitner2005-formal-groups/deformation-theory/cohomologous-proof.md}
+  \uses{prop:cohomologous, lem:skewed-cohomologous, def:deformation}
+The thesis gives no proof (erratum E2.9). The idea is that the two brackets differ by a coboundary, and a coboundary is what a change of variable $a \mapsto a - \lambda\varphi(a)$ does to the first coefficient of a product. So a deformation with one infinitesimal is carried to a deformation with the other. The argument works to every order $n \le \infty$, and it uses only that $2$ is invertible in $k$ and that the bracket is alternating.
+
+\textbf{The map $\varphi$.} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with
+
+\[
+\pi_<(a,b) - \tfrac12\{a,b\} = \varphi(ab) - a\varphi(b) - \varphi(a)b .
+\]
+
+At $a = b = 1$ both brackets vanish, so $\varphi(1) = 0$.
+
+\textbf{Transport.} Let $\star_\lambda$ be a deformation of order $n$ with $\star_1 = \frac12\{\ ,\ \}$. Extend $f := \mathrm{id} - \lambda\varphi$ to power series in $\lambda$. It is invertible, because a series $u$ can be recovered from $w = u - \lambda\varphi(u)$ one coefficient at a time: $u_0 = w_0$ and $u_{N+1} = w_{N+1} + \varphi(u_N)$. In particular, if $f(u)$ and $f(v)$ agree modulo $\lambda^{n+1}$, then so do $u$ and $v$. Define
+
+\[
+a\,\hat\star_\lambda\,b := f^{-1}\big(f(a)\star_\lambda f(b)\big).
+\]
+
+\emph{Associativity.} Applying $f$ to $(a\,\hat\star_\lambda\,b)\,\hat\star_\lambda\,c$ gives $(f(a)\star_\lambda f(b))\star_\lambda f(c)$, and applying it to $a\,\hat\star_\lambda\,(b\,\hat\star_\lambda\,c)$ gives $f(a)\star_\lambda(f(b)\star_\lambda f(c))$. These agree modulo $\lambda^{n+1}$ because $\star_\lambda$ is associative modulo $\lambda^{n+1}$ on power series, and hence so do the two triple products.
+
+\emph{Unit.} Since $\varphi(1) = 0$ we have $f(1) = 1$, so $1\,\hat\star_\lambda\,a =\allowbreak{} f^{-1}(f(a)) =\allowbreak{} a$, and likewise on the right.
+
+\emph{Infinitesimal.} Modulo $\lambda^2$ we have $f^{-1} =\allowbreak{} \mathrm{id} +\allowbreak{} \lambda\varphi$, so the coefficient of $\lambda$ in $a\,\hat\star_\lambda\,b$ is
+
+\[
+\tfrac12\{a,b\} + \varphi(ab) - \varphi(a)b - a\varphi(b) = \pi_<(a,b).
+\]
+
+For finite $n$, drop the coefficients of $\hat\star_\lambda$ above $\lambda^n$. This does not change the products modulo $\lambda^{n+1}$. So $\pi_<$ integrates to order $n$.
+
+\textbf{The converse.} Exchanging the two brackets replaces $\varphi$ by $-\varphi$, and the same argument carries a deformation with infinitesimal $\pi_<$ to one with infinitesimal $\frac12\{\ ,\ \}$. $\square$
 
 \begin{quote}
-\textbf{Erratum E2.9.} Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
+\textbf{Erratum E2.9.} The thesis prints no proof. The erratum transports along $\mathrm{id} + \lambda\varphi$, which is the inverse of $f$ to first order and gives the same argument read in the other direction.
 \end{quote}
-
-\textbf{Proof sketch (this edition, erratum E2.9).} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$. Put $f := \mathrm{id} - \lambda\varphi$; it is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$. If $\star_\lambda$ is a deformation (of order $n$) with $\star_1 = \pi_<$, then $a\,\hat\star_\lambda\,b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$ is associative modulo $\lambda^{n+1}$ with unit $1$, and, with $f^{-1}\equiv\allowbreak{}\mathrm{id} +\allowbreak{} \lambda\varphi$, its $\lambda$-coefficient is $\pi_<\allowbreak{}(a,b) +\allowbreak{} a\varphi(b) -\allowbreak{} \varphi(ab) +\allowbreak{} \varphi(a)b =\allowbreak{} \pi_<\allowbreak{} + \delta_\cdot\varphi =\allowbreak{} \frac{12}{\{}\ ,\ \}$ (2.1.3.4). With the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3} the map is $\mathrm{id} - \lambda\varphi$; erratum E2.9 writes $\mathrm{id} + \lambda\varphi$, which is the inverse to first order and gives the same argument read in the other direction. Transporting along $f^{-1}$ gives the converse. $\square$ (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}prop\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}5} states the proposition; its proof is not yet written in Lean.)
-\end{conjecture}
+\end{proof}
  \clearpage
 \chapter{Gröbner–Shirshov Bases}
 \label{chap:groebner-shirshov-bases}
@@ -773,7 +806,7 @@ for $J$ an index set, $\gamma_j\in\Gamma$, $\lambda_j\in k_0$ and $u_j, v_j\in\m
 
 \begin{theorem}[{Theorem 3.1.2}]
   \label{thm:division}
-  \blockannot[compiled]{thm:division}{UGB.UnitalGroebner.MainTheorem.theorem2_free}{leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.md}
+  \blockannot[compiled]{thm:division}{UGB.UnitalGroebner.NormalFormsRing.isCompl_of_isUnital_of_isGroebnerBasis}{leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.md}
   \uses{def:admissible-system}
 We remark that there is a "division algorithm" \cite{leitnerpawloski2004} that holds in this setting from which we obtain the following two results.
 
@@ -830,9 +863,9 @@ We now illustrate the connection between Gröbner–Shirshov bases and the Jacob
 
 \begin{proposition}[{Proposition 3.2.1}]
   \label{prop:jacobi-gs}
-  \blockannot[compiled]{prop:jacobi-gs}{Leitner2005.Thesis.prop_3_2_1_of_jacobi}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs.md}
+  \blockannot[compiled]{prop:jacobi-gs}{Leitner2005.Thesis.prop_3_2_1}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs.md}
   \uses{thm:buchberger-criterion, rem:free-algebras}
-\textbf{Proposition 3.2.1.} Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\allowbreak{}\mathfrak{g}$. Choose a basis $\mathfrak{g} =\allowbreak{} k\langle x_\alpha\rangle_{\alpha\in A}$ and suppose that $A$ is finite with at least two elements and is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
+\textbf{Proposition 3.2.1.} Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing ($[x,x] = 0$) $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\allowbreak{}\mathfrak{g}$. Choose a basis $\mathfrak{g} =\allowbreak{} k\langle x_\alpha\rangle_{\alpha\in A}$, finite or infinite, and suppose that $A$ is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
 
 \[
 J := (xy - yx - [x, y] \mid x, y\in\mathfrak{g})
@@ -842,9 +875,7 @@ and impose a graded lexicographic ordering on $T\mathfrak{g}$ via $<$ with $\deg
 \[
 G := \{g_{\alpha,\beta} := x_\alpha x_\beta - x_\beta x_\alpha - [x_\alpha, x_\beta] \mid \alpha, \beta\in A,\ \alpha > \beta\}
 \]
-is a Gröbner–Shirshov basis for $J$ whenever $[\ ,\ ]$ satisfies the Jacobi identity.
-
-The converse (a Gröbner–Shirshov basis forces the Jacobi identity) and the case of an infinite basis are stated in the source but are not proved here.
+is a Gröbner–Shirshov basis for $J$ if and only if $[\ ,\ ]$ satisfies the Jacobi identity.
 
 \begin{quote}
 \textbf{Erratum E3.5.} The section assumes "$k$ is a field of zero characteristic", while the proposition (and its proof, "if $k$ is not a field") is over a commutative ring with unity. The proposition holds as stated over any commutative ring, so the section's assumption should be read as not applying to it.
@@ -855,7 +886,33 @@ The converse (a Gröbner–Shirshov basis forces the Jacobi identity) and the ca
   \label{prf:jacobi-gs}
   \blockannot[drafted]{prf:jacobi-gs}{}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs-proof.md}
   \uses{prop:jacobi-gs, thm:buchberger-criterion}
-We note that by \hyperref[rem:free-algebras]{Remark 3.1.4} if $k$ is not a field then $g_{\alpha,\beta}$ is unital Gröbner–Shirshov as $\mathrm{LC}(g_{\alpha,\beta}) = 1$. By \hyperref[thm:buchberger-criterion]{Buchberger's Theorem}, $G$ is a Gröbner–Shirshov basis if and only if the S-polynomials vanish. We see that we only need to ensure the vanishing of the following S polynomial, for $k > j > i$:
+Call a pair of adjacent letters $x_\alpha x_\beta$ with $\alpha > \beta$ in a word a \emph{descent}. It is the leading word of $g_{\alpha,\beta}$, whose leading coefficient is $1$. The elements $xy - yx - [x,y]$ are bilinear in $x, y$ and vanish for $x = y$, so $G$ generates $J$. Hence $G$ is a Gröbner–Shirshov basis for $J$ exactly when the leading word of every nonzero element of $J$ contains a descent. The argument below treats finite and infinite bases together.
+
+\textbf{A Gröbner–Shirshov basis forces the Jacobi identity.} In any associative algebra the commutator satisfies the Jacobi identity. Modulo $J$ the bracket of $\mathfrak{g}$ is the commutator, so the Jacobi sum
+
+\[
+j = [[x_\alpha,x_\beta],x_\gamma] + [[x_\beta,x_\gamma],x_\alpha] + [[x_\gamma,x_\alpha],x_\beta]
+\]
+lies in $J$. It also lies in $\mathfrak{g}$, so its words have one letter and none contains a descent. Hence $j = 0$. The Jacobi sum is trilinear, so it vanishes on all of $\mathfrak{g}$.
+
+\textbf{The Jacobi identity gives a normal form.} Rewrite a word at a descent by
+
+\[
+u\,x_\alpha x_\beta\,v \;\longrightarrow\; u\,x_\beta x_\alpha\,v + u\,[x_\alpha,x_\beta]\,v .
+\]
+
+The words of the last term are shorter, and the first word has the same length and one inversion fewer. So rewriting stops, at a combination of non-decreasing words. Let $\mathrm{nf}(w)$ be the result of always rewriting the first descent, extended linearly to $T\mathfrak{g}$.
+
+\emph{Claim: any descent may be used}, that is $\mathrm{nf}(u\,g_{\alpha,\beta}\,v) =\allowbreak{} 0$ for all words $u, v$ and all $\alpha > \beta$. We use induction on the length of $u x_\alpha x_\beta v$, and for a given length on the number of inversions. For shorter words the claim also holds with $\alpha\le\beta$, because $g_{\beta,\alpha} =\allowbreak{} -g_{\alpha,\beta}$ and $g_{\alpha,\alpha} = 0$ by skew-symmetry. Compare the given descent with the first one.
+
+\begin{itemize}
+  \item \emph{They do not overlap.} Rewriting one leaves the other in place. The words produced are shorter or have fewer inversions, so by induction the other descent may be rewritten in them. Both orders then give the same sum of four terms.
+  \item \emph{They overlap}, in $u\,x_kx_jx_i\,v$ with $k > j > i$. Rewriting $x_kx_j$ first leads through $x_jx_kx_i$ and $x_jx_ix_k$ to $x_ix_jx_k$; rewriting $x_jx_i$ first leads through $x_kx_ix_j$ and $x_ix_kx_j$ to the same word. By induction every step is allowed. The bracket terms collected on the way differ by commutators of the form $yx - xy$ with $y\in\mathfrak{g}$, which by induction may be replaced by $[y,x]$. The difference is the Jacobi sum of $x_k, x_j, x_i$ placed between $u$ and $v$, which is zero. The computation is displayed below.
+\end{itemize}
+
+\textbf{The normal form gives a Gröbner–Shirshov basis.} By the claim $\mathrm{nf}$ vanishes on $J$. Let $f\in J$ be nonzero with leading word $w$, and suppose $w$ contains no descent. Then $\mathrm{nf}(w) = w$. Every other word $w'$ of $f$ is smaller than $w$, and $\mathrm{nf}(w')$ involves only words at most $w'$, because each rewriting step lowers the word in the graded lexicographic order. So the coefficient of $w$ in $\mathrm{nf}(f)$ is its coefficient in $f$, which is not zero, contradicting $\mathrm{nf}(f) = 0$. Hence $w$ contains a descent. $\square$
+
+\textbf{The thesis's computation.} We note that by \hyperref[rem:free-algebras]{Remark 3.1.4} if $k$ is not a field then $g_{\alpha,\beta}$ is unital Gröbner–Shirshov as $\mathrm{LC}(g_{\alpha,\beta}) = 1$. By \hyperref[thm:buchberger-criterion]{Buchberger's Theorem}, $G$ is a Gröbner–Shirshov basis if and only if the S-polynomials vanish. We see that we only need to ensure the vanishing of the following S polynomial, for $k > j > i$:
 
 \[
 \begin{aligned}
@@ -867,33 +924,37 @@ S &= x_k g_{j,i} - g_{k,j} x_i\\
 &= [[x_k,x_j],x_i] + [[x_i,x_k],x_j] + [[x_j,x_i],x_k] \overset{\mathrm{REQ}}{=} 0
 \end{aligned}
 \]
-which is the Jacobi identity. $\square$
+which is the Jacobi identity.
 
 \begin{quote}
 \textbf{Erratum E3.6.} In the third line the first term is printed $-(x_ix_k + [x_k,x_i])x_k$; it is $-(x_ix_k + [x_k,x_i])x_j$, from $-x_kx_ix_j$ by one reduction. "the S-polynomials vanish" means "have zero remainder" (Theorem 3.1.3); the equalities are modulo reductions by $G$, the last step using that for $y\in\mathfrak{g}$, $yx_i - x_iy$ reduces to $[y, x_i]\in\mathfrak{g}$. The editor checked the remaining lines.
 \end{quote}
 
 \begin{quote}
-\textbf{Erratum E3.7.} Gap: the "only if" direction is left implicit. It holds because the remainder is the Jacobiator, an element of $\mathfrak{g}$, and elements of degree $\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.
+\textbf{Erratum E3.7.} Gap: the "only if" direction is left implicit. It is proved above; in terms of S-polynomials, it holds because the remainder is the Jacobiator, an element of $\mathfrak{g}$, and elements of degree $\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.
 \end{quote}
 \end{proof}
 
 \begin{corollary}[{Corollary 3.2.2 (PBW)}]
   \label{cor:pbw}
-  \blockannot[compiled]{cor:pbw}{Leitner2005.Thesis.cor_3_2_2_pbw}{leitner2005-formal-groups/groebner-shirshov-bases/pbw.md}
+  \blockannot[compiled]{cor:pbw}{Leitner2005.Thesis.cor_3_2_2}{leitner2005-formal-groups/groebner-shirshov-bases/pbw.md}
   \uses{prop:jacobi-gs, thm:division}
-\textbf{Corollary 3.2.2} [PBW]. Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$ with a finite basis of at least two elements, equipped with a $k$-linear Lie bracket $[\ ,\ ]$. Let $\{x_\alpha\}_{\alpha\in A}$ be an ordered $k$-basis for $\mathfrak{g}$. Then the universal enveloping algebra $U\mathfrak{g}$ has a $k$-basis of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$ and $w_i\in\{x_\alpha\}_{\alpha\in A}$. In particular, $U\mathfrak{g}$ is isomorphic as a $k$-module to $S\mathfrak{g}$.
-
-The case of an infinite basis is stated in the source but is not proved here.
+\textbf{Corollary 3.2.2} [PBW]. Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$, equipped with a $k$-linear Lie bracket $[\ ,\ ]$. Let $\{x_\alpha\}_{\alpha\in A}$ be an ordered $k$-basis, finite or infinite, for $\mathfrak{g}$. Then the universal enveloping algebra $U\mathfrak{g}$ has a $k$-basis of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$ and $w_i\in\{x_\alpha\}_{\alpha\in A}$. In particular, $U\mathfrak{g}$ is isomorphic as a $k$-module to $S\mathfrak{g}$.
 \end{corollary}
 
 \begin{proof}[{Proof (Lean verified): Proof of Corollary 3.2.2}]
   \label{prf:pbw}
   \blockannot[drafted]{prf:pbw}{}{leitner2005-formal-groups/groebner-shirshov-bases/pbw-proof.md}
   \uses{prop:jacobi-gs, thm:division}
-Apply \hyperref[prop:jacobi-gs]{Proposition 3.2.1} and \hyperref[thm:division]{Theorem 3.1.2}. $\square$
+The universal enveloping algebra is $U\mathfrak{g} = T\mathfrak{g}/J$, with $J$ as in \hyperref[prop:jacobi-gs]{Proposition 3.2.1}: a linear map $f$ from $\mathfrak{g}$ to an associative algebra extends uniquely to $T\mathfrak{g}$, and the extension kills $J$ exactly when $f([x,y]) = f(x)f(y) - f(y)f(x)$.
 
-\emph{Editor's note.} The leading word of $g_{\alpha,\beta}$ ($\alpha > \beta$) in the graded lexicographic order is $x_\alpha x_\beta$, so the words containing no such subword are exactly the non-decreasing ones.
+\textbf{The non-decreasing words span.} Modulo $J$ a word with a descent $x_\alpha x_\beta$, $\alpha > \beta$, equals the word with these letters exchanged plus the shorter words from $[x_\alpha,x_\beta]$. Repeating this stops at non-decreasing words, because the length or the number of inversions drops at each step.
+
+\textbf{They are independent.} Let $f$ be a combination of non-decreasing words that lies in $J$. If $f\ne 0$, its leading word contains a descent by \hyperref[prop:jacobi-gs]{Proposition 3.2.1}, since the bracket satisfies the Jacobi identity. A non-decreasing word has no descent, so $f = 0$.
+
+\textbf{The symmetric algebra.} Apply the result to the module $\mathfrak{g}$ with the zero bracket, whose enveloping algebra is $S\mathfrak{g}$. The same words form a basis of $S\mathfrak{g}$, and matching the two bases gives the isomorphism of $k$-modules $U\mathfrak{g}\cong S\mathfrak{g}$. $\square$
+
+\emph{Editor's note.} The thesis derives the corollary from \hyperref[prop:jacobi-gs]{Proposition 3.2.1} and \hyperref[thm:division]{Theorem 3.1.2}.
 \end{proof}
 
 \phantomsection\label{ug-lambda}
@@ -999,7 +1060,7 @@ In this section we briefly recall the notion and language of smooth connected fo
 
 \begin{definition}[{Definition 4.1.1 (Formal group laws)}]
   \label{def:formal-group-law}
-  \blockannot[compiled]{def:formal-group-law}{QOU.FormalGroups.FormalGroupLaw}{leitner2005-formal-groups/formal-groups/formal-group-law.md}
+  \blockannot[compiled]{def:formal-group-law}{FormalGroups.FormalGroupLaw}{leitner2005-formal-groups/formal-groups/formal-group-law.md}
 \textbf{Definition 4.1.1.}
 
 \textbf{4.1.1.1} An \emph{$n$-dimensional formal group law} is a system of power series $F = \{F_i\}_{i=1}^n$ in $k[[x_1,\dots,x_n,y_1,\dots,y_n]] =\allowbreak{} k[[x, y]]$ of the form
@@ -1032,7 +1093,7 @@ We remark that \cite{hazewinkel1978} deals extensively with such notions, especi
 
 \begin{definition}[{Definition 4.1.2 (Formal group)}]
   \label{def:formal-group}
-  \blockannot[compiled]{def:formal-group}{QOU.FormalGroups.FormalGroupLaw}{leitner2005-formal-groups/formal-groups/formal-group.md}
+  \blockannot[compiled]{def:formal-group}{FormalGroups.FormalGroupLaw}{leitner2005-formal-groups/formal-groups/formal-group.md}
   \uses{def:formal-group-law}
 \textbf{Definition 4.1.2.} A (finite-dimensional smooth connected) \emph{formal group} $G$ over $k$ is an isomorphism class $G$ of formal group laws over $k$.
 \end{definition}
@@ -1218,7 +1279,7 @@ where for the multi-index $I = (I_1,\dots,I_n)$ we obtain the $I_i^r$'s from the
 
 \begin{proposition}[{Proposition 5.1.3 (Change of basis)}]
   \label{prop:change-of-basis}
-  \blockannot[compiled]{prop:change-of-basis}{Leitner2005.Thesis.DistMultBasis.multiplicativeBasis}{leitner2005-formal-groups/deformations-and-ga/change-of-basis.md}
+  \blockannot[compiled]{prop:change-of-basis}{Leitner2005.Thesis.ChangeOfBasis.change_of_basis}{leitner2005-formal-groups/deformations-and-ga/change-of-basis.md}
   \uses{def:multiplicative-basis, def:additive-basis}
 The fact that this is a basis is contained in the following (c.f. \cite{dieudonne1973} II.2).
 
@@ -1898,7 +1959,7 @@ E2.7. \hyperref[rem:kks-natural]{Remark 2.2.1 (Why a Poisson bracket)}: In 2.2.1
 
 E2.8. \hyperref[prf:skewed-cohomologous]{Proof of Lemma 2.2.4}: Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac{12}{[}x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac{12}{\sum}_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac{12}{\{}\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
 
-E2.9. \hyperref[conj:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
+E2.9. \hyperref[prop:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
 
 \textbf{Gröbner–Shirshov Bases}
 
@@ -1914,7 +1975,7 @@ E3.5. \hyperref[prop:jacobi-gs]{Proposition 3.2.1}: The section assumes "$k$ is 
 
 E3.6. \hyperref[prf:jacobi-gs]{Proof of Proposition 3.2.1}: In the third line the first term is printed $-(x_ix_k + [x_k,x_i])x_k$; it is $-(x_ix_k + [x_k,x_i])x_j$, from $-x_kx_ix_j$ by one reduction. "the S-polynomials vanish" means "have zero remainder" (Theorem 3.1.3); the equalities are modulo reductions by $G$, the last step using that for $y\in\mathfrak{g}$, $yx_i - x_iy$ reduces to $[y, x_i]\in\mathfrak{g}$. The editor checked the remaining lines.
 
-E3.7. \hyperref[prf:jacobi-gs]{Proof of Proposition 3.2.1}: Gap: the "only if" direction is left implicit. It holds because the remainder is the Jacobiator, an element of $\mathfrak{g}$, and elements of degree $\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.
+E3.7. \hyperref[prf:jacobi-gs]{Proof of Proposition 3.2.1}: Gap: the "only if" direction is left implicit. It is proved in this edition; in terms of S-polynomials, it holds because the remainder is the Jacobiator, an element of $\mathfrak{g}$, and elements of degree $\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.
 
 E3.8 \emph{(settled)}. \hyperref[prf:ug-first-order]{Proof of Proposition 3.2.3}: Gap in the induction: the step from the first to the second line expands $(x^R\cdot x^{S'})\star_\lambda x^{\epsilon_\alpha} =\allowbreak{} x^{R+S'}\star_\lambda x^{\epsilon_\alpha}$, a product with $\mathrm{len}(R+S') + 1 = m+1$, which the induction hypothesis (lengths $\le m$) does not cover, and it is not one of the two cases ($\mathrm{len}(R) = m+1$ or $\mathrm{len}(S) = m+1$) said to be immediate. What is missing is the case $\mathrm{len}(J) = 1$: $x^I\star_\lambda x_\alpha \equiv\allowbreak{} x^{I+\epsilon_\alpha} +\allowbreak{} \lambda\sum_{\beta>\alpha} I_\beta\, x^{I-\epsilon_\beta}\cdot[x_\beta, x_\alpha] \pmod{\lambda^2}$, whose right side is $x^I\cdot x_\alpha +\allowbreak{} \lambda\pi_<\allowbreak{}(x^I, x_\alpha)$ by (2.2.2). It follows by moving $x_\alpha$ leftward past the letters $x_\beta$, $\beta > \alpha$, of $x^I$, each move producing $\lambda[x_\beta, x_\alpha]$ times a word that is already non-decreasing modulo $\lambda$; with it the displayed induction goes through. The editor believes the proposition is true; the proof needs this case written out. \textbf{Settled 2026-11-29 (delegated by the author):} The proposition is kept. The case $\mathrm{len}(J) = 1$ given above is taken as the missing step of the induction, and with it the proof is complete.
 
@@ -2187,8 +2248,8 @@ Every definition in the text, alphabetically (21 entries). Each term links to it
 \hangindent=1em\hyperref[def:weak-deformation-data]{Definition 2.1.5 (First order data)}\dotfill\ref{def:weak-deformation-data}, p.\,\pageref{def:weak-deformation-data}\,\folioleanhref{Leitner2005.Thesis.IsWeakDeformationData}{$\forall$}\par
 \hangindent=1em\hyperref[def:admissible-system]{Definition 3.1.1 (Monomials, admissible systems, Gröbner–Shirshov bases)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
 \hangindent=1em\hyperref[def:first-order-conditions]{Definition 3.2.4 (Filtered, strictly non-commutative, internal symmetry, strongly multiplicative, skewed)}\dotfill\ref{def:first-order-conditions}, p.\,\pageref{def:first-order-conditions}\,\folioleanhref{Leitner2005.Thesis.IsFiltered}{$\forall$}\par
-\hangindent=1em\hyperref[def:formal-group-law]{Definition 4.1.1 (Formal group laws)}\dotfill\ref{def:formal-group-law}, p.\,\pageref{def:formal-group-law}\,\folioleanhref{QOU.FormalGroups.FormalGroupLaw}{$\forall$}\par
-\hangindent=1em\hyperref[def:formal-group]{Definition 4.1.2 (Formal group)}\dotfill\ref{def:formal-group}, p.\,\pageref{def:formal-group}\,\folioleanhref{QOU.FormalGroups.FormalGroupLaw}{$\forall$}\par
+\hangindent=1em\hyperref[def:formal-group-law]{Definition 4.1.1 (Formal group laws)}\dotfill\ref{def:formal-group-law}, p.\,\pageref{def:formal-group-law}\,\folioleanhref{FormalGroups.FormalGroupLaw}{$\forall$}\par
+\hangindent=1em\hyperref[def:formal-group]{Definition 4.1.2 (Formal group)}\dotfill\ref{def:formal-group}, p.\,\pageref{def:formal-group}\,\folioleanhref{FormalGroups.FormalGroupLaw}{$\forall$}\par
 \hangindent=1em\hyperref[def:group-object]{Definition 4.1.4 (Formal varieties and group objects)}\dotfill\ref{def:group-object}, p.\,\pageref{def:group-object}\,\folioleanhref{Leitner2005.Thesis.IsFormalVariety}{$\forall$}\par
 \hangindent=1em\hyperref[def:infinitesimal]{Definition 4.1.5 (Infinitesimal)}\dotfill\ref{def:infinitesimal}, p.\,\pageref{def:infinitesimal}\,\folioleanhref{Leitner2005.Thesis.IsInfinitesimal}{$\forall$}\par
 \hangindent=1em\hyperref[def:co-group-object]{Definition 4.1.7 (Co-group objects)}\dotfill\ref{def:co-group-object}, p.\,\pageref{def:co-group-object}\,\folioleanhref{Leitner2005.Thesis.IsInfinitesimal}{$\forall$}\par
