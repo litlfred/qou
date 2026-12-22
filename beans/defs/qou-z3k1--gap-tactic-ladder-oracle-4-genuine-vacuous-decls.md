@@ -2,7 +2,7 @@
 # qou-z3k1
 $schema: bean/1.0.0
 title: 'GAP: tactic-ladder oracle finds 3 vacuous decls the vacuity audit misses (+2 definitional restatements)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-08T00:05:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-6qbv
 ---
 
@@ -315,3 +315,6 @@ Still open, so stays in-progress: item 1 `LevelSufficiency` (needs a real Markov
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+The 2026-12-19 fix for items 4 and 5 (commit 8b47cab3e1) is NOT on main and its patch file is gone from project files; `strangelet_double_beta` is still `:= rfl`. Redoing it, then an owner card (Lean).

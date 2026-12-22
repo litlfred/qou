@@ -2,13 +2,13 @@
 # qou-4lft
 $schema: bean/1.0.0
 title: 'SW-10: the root-of-unity regime — H_n(q) at q^2 = 1, where seminormal form fails'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-59vq
 ---
 
@@ -130,3 +130,6 @@ dominating-shape span (3.9 + lex induction), then discharge basisOfSpanning.
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+Murphy basis and cellular Gram form are on main (MurphyCellular*). Next: the root-of-unity statements for the simple quotient D^lambda.

@@ -2,7 +2,7 @@
 # qou-zb3v
 $schema: bean/1.0.0
 title: 'Gist §1.2: Formalize crystal Box-Ball soliton cellular automaton deterministic two-soliton phase delay'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - crystals
     - lean
 created_at: 2026-12-08T14:04:37Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-o9iw
 ---
 
@@ -43,3 +43,6 @@ The interpretive bridge to QOU collision linger steps is prose, not part of this
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 completed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+The general phase-shift theorem is on main 8e2a805994: `QOU.Core.BoxBallTwoSoliton.two_soliton_phase_shift_general`. Re-checked with lean-direct today: exit 0, axioms propext and Quot.sound only. Not claimed: equal lengths (they never collide) and the prose reading as collision linger steps.

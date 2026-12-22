@@ -2,13 +2,13 @@
 # qou-bimg
 $schema: bean/1.0.0
 title: Dense triton Magnus probe is 87x slower than the sparse route that already reproduces it
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T09:03:15Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-trd0
 ---
 
@@ -82,3 +82,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 completed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+PR #15791 merged 2026-12-21T16:23Z. On main 8e2a805994, `triton_magnus_omega2_sign_probe.py:297` imports `pairing_for_word` from the sparse probe, so the dense route is gone (about 31 s instead of about 40 min, rows byte-identical per the 2026-12-19 note).

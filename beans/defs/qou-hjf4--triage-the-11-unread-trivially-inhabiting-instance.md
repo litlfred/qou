@@ -2,13 +2,13 @@
 # qou-hjf4
 $schema: bean/1.0.0
 title: Triage the 11 unread trivially-inhabiting-instance candidates
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:36:01Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-6qbv
 ---
 
@@ -262,3 +262,6 @@ Census 7 actionable: 2 demoted to defs (lifted-crossing-locality canonical -> tr
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 completed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+Census on main 8e2a805994: 11 instances with a constant field, 10 unguarded, 5 actionable, and those 5 are exactly the ones kept with reasons in PR #14715 (merged): HasHoefsmitData, HasHe4ChannelActiveSet, HasFiniteLPDuality, CanonicalMarkovWeightsH3, MostowRigidity. Nothing is left to triage.

@@ -2,14 +2,14 @@
 # qou-tnz1
 $schema: bean/1.0.0
 title: 'Bridges sub-KG: one naming bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:06:47Z
 parent: qou-tnz0
 ---
 
@@ -23,3 +23,6 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+The quantum-dilogarithm bridge is on main (Bridges/Periods/QuantumDilog). Re-checking the Lean before closing.
