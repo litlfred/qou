@@ -70,6 +70,7 @@ for _p in (_ROOT / "computations", _ROOT / "tools" / "qou-substrate" / "python",
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
 
@@ -148,7 +149,9 @@ def main() -> int:
 
     # delta(q) = 2  -- solve on the substrate branch q > 1
     f = sp.lambdify(qs, dsym, "mpmath")
-    q_edge = mp.findroot(lambda t: f(t) - 2, mp.mpf("3"))
+    # delta(q) = 2 is the polynomial numer(delta - 2) = 0: its root in [3, 4], exact
+    edge_poly = sp.Poly(sp.numer(sp.together(dsym - 2)), qs).all_coeffs()
+    q_edge = real_root_in(edge_poly, 3, 4).approx()
     print(f"  delta(q) = 2  at  q = {mp.nstr(q_edge, 20)}")
     print(f"  substrate q0        = {mp.nstr(Q0, 20)}")
     print(f"  ratio q_edge / q0   = {mp.nstr(q_edge / Q0, 12)}")

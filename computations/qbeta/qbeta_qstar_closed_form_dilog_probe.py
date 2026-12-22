@@ -96,11 +96,11 @@ def main() -> int:
 
     # ── q* to full precision, two independent ways ──
     q0 = mp.mpf("1.10997859303152328840")
-    qstar = mp.findroot(S, q0)
+    qstar = mp.findroot(S, q0)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     print(f"\n[q*] root of S(q)=c₃+Vol41 : {mp.nstr(qstar, 40)}")
 
     R = QCOD / ME
-    qstar_phi = mp.findroot(lambda q: Phi(q) - R, q0)
+    qstar_phi = mp.findroot(lambda q: Phi(q) - R, q0)  # measured-inverse: R = Q_beta(CODATA)/m_e
     print(f"[q*] root of Φ(q)=Q/m_e     : {mp.nstr(qstar_phi, 40)}")
     recast_diff = abs(qstar - qstar_phi)
     print(f"[P1] closed-form recast reproduces q* : |Δ| = {mp.nstr(recast_diff, 5)}")

@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring. Write the three terms of one $p^2$ configuration as $E(^3P) = F_0 - 5F_2$, $E(^1D) = F_0 + F_2$ and $E(^1S) = F_0 + 10F_2$, where $F_2 = F^2/25$ is the Condon–Shortley Slater parameter \cite{condon-shortley1935}. The term ratio is $\mathcal{R} = (E(^1S) - E(^1D)) / (E(^1D) - E(^3P))$, and we state it with the denominators cleared.
+Let $R$ be a commutative ring. Write the three terms of one $p^2$ configuration as $E(^3P) = F_0 - 5F_2$, $E(^1D) = F_0 + F_2$ and $E(^1S) = F_0 + 10F_2$, where $F_2 = F^2/25$ is the Condon–Shortley Slater parameter \cite{condon-shortley1935}. The term ratio is $\mathcal{R} = (E(^1S) - E(^1D)) / (E(^1D) - E(^3P))$, stated here with the denominators cleared.
 
 1. **One configuration.** For all $F_0, F_2, c \in R$, $2\bigl((F_0 + 10F_2 + c) - (F_0 + F_2 + c)\bigr) = 3\bigl((F_0 + F_2 + c) - (F_0 - 5F_2 + c)\bigr)$. So $\mathcal{R} = 3/2$ for every pair of radial integrals. The common shift $c$ covers the hole shell $p^4$, whose terms are those of $p^2$ plus a constant.
 

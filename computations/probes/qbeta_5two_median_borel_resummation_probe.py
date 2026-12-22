@@ -52,6 +52,7 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
@@ -106,8 +107,7 @@ def main() -> int:
     # ---- 1. Borel–Padé pole map vs predicted Stokes points ----
     b = [P[k] / mp.factorial(k) for k in range(OMAX + 1)]
     p_num, p_den = mp.pade(b, 11, 12)
-    poles = mp.polyroots([p_den[i] for i in range(len(p_den) - 1, -1, -1)],
-                         maxsteps=200, extraprec=80)
+    poles = certified_poly_roots([p_den[i] for i in range(len(p_den) - 1, -1, -1)])
     # ζ = V_i − V_j, with NO explicit i (corrected 2026-08-01). The Borel-Padé
     # pole is convention-free data; it sits at 0.0753 + 5.7566j. Testing both
     # forms against it in the published GGM convention:

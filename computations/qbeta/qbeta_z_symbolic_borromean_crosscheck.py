@@ -147,7 +147,7 @@ def main() -> int:
 
     b2, b3 = q0 + 1 / q0, q0 ** 2 + 1 + 1 / q0 ** 2
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
-    z_mass = mp.findroot(lambda zz: f(zz) - trM_req, zD)
+    z_mass = mp.findroot(lambda zz: f(zz) - trM_req, zD)  # measured-inverse: trM_req is read back from the measured m_p
 
     _req_wit = json.loads((_COMP / "qbeta" / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
     z_decay = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["z_required"]))
