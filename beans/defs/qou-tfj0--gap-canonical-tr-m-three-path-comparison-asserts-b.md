@@ -2,13 +2,13 @@
 # qou-tfj0
 $schema: bean/1.0.0
 title: 'GAP: canonical_tr_m_three_path_comparison asserts bridge = markov_peel while its own numbers disagree by 32-55%, and He-4 bridge is 0.0'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:23:36Z
-updated_at: 2026-12-22T11:32:57Z
+updated_at: 2026-12-22T13:43:51Z
 parent: qou-9nnz
 ---
 
@@ -122,3 +122,7 @@ _2026-12-22T11:12:12Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 fix (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Fixed in PR #17223** (issue #17222), on the owner's card "Fix the three defects, keep rest". Close when it merges.
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-22 — fixed and merged (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR #17223 merged (issue #17222). **Completed.**
+Checked against qou `main` at `fdee86f009`.
