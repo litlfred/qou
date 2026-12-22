@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "82c13e308cec",
+          "ts": "d4d6caec707b",
+          "lean": "4ca8d1e5dfe2",
+          "lean_statement": "2738f97839eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:31:30.023Z",
+        "reviewed_sha": "73ac4ff7d1bf3022c5ec2264841901e972d45159",
+        "evidence": "Two independent read-only reviews 2026-12-22: the first found the missing sign (-1)^(n+1) in item 4; after the fix the second passed items 1-4, sole hypothesis q > 1."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T16:31:30.023Z"
+}

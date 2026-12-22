@@ -21,6 +21,7 @@ export default conjecture({
     "rem:q-laplacian-interpretation",
     "def:q-fourier-model",
     "prop:q-fourier-model-spectral-sobolev",
+    "prop:q-integer-square-bounds",
     "prop:quantum-peter-weyl",
   ],
   tags: [

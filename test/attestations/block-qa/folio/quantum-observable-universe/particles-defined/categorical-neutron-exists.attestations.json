@@ -173,6 +173,23 @@
         "reviewed_at": "2026-12-15T15:20:39.176Z",
         "reviewed_sha": "8b350aedbeb0c62d3f58ca2a25557af06540b8d3",
         "evidence": "r3 review of 8b350aedb. Every claim of categorical-neutron-exists.md maps to Lean: well-definedness and two-sided inverse (md:7) to CategoricalNeutron.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, not stable at q=2 and for q>=311/200 (conjuncts 4,5), stable iff sigmaPoly<=0 (1), real root q* in (31/20,311/200) with stability exactly q<=q* (6), only root >1 (3) to CategoricalNeutron.lpStable_at_zD; LP-stable matches def:lp-stable (Gx>=0, G=tr_M(b_i b_j)) via BorromeanLPStableAt on borromeanPow h 3, the witness of borromean_word_well_defined. 1.5548 labelled numerically (sympy root 1.554751). Compiled with LEAN_NUM_THREADS=1: BorromeanLPStability.lean, BorromeanLPStabilityReal.lean and the sibling, rc=0; axioms of lpStable_at_zD propext, Classical.choice, Quot.sound; exists_in_hecke propext, Quot.sound. Proof narrative correct and explanatory: q=2 channels -1301/400, -6091/800, channel-0 root 1.6588, rank 5 at z_D (det 0), cleared channels, B-P identity and s=q^2-1 monotonicity all check against channel*_zD, borromean_lpStable_zD_iff, sigmaPoly_neg_of_lt and the IVT step. All five r2 fixes confirmed. Nits, not blocking: sibling .lean body comment of CategoricalNeutron.exists still says the Borromean witness needs the Hecke NF infrastructure, which exists_in_hecke now supplies; md:9 'it is not LP-stable for every q > 1:' reads ambiguously (intended: not for all q>1)."
+      },
+      {
+        "field_hash": {
+          "md": "8fa56022a849",
+          "ts": "92cfd62d10b3",
+          "lean": "a9d7c7f06d10"
+        },
+        "result": "pass",
+        "evidence": "exists_in_hecke matches the existence claim and lpStable_at_zD the stability claim for q > 1; rank 5, the q = 2 values and the root near 1.5548 agree with an exact recomputation.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the LP-stability range is stated among q > 1.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -979,6 +996,25 @@
         "reviewed_at": "2026-08-22T01:44:22.373Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of the proposition (one display plus the archimedean banner). All ten categories judged; nothing found in the ten categories."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8fa56022a849",
+          "ts": "92cfd62d10b3",
+          "lean": "a9d7c7f06d10"
+        },
+        "result": "pass",
+        "evidence": "exists_in_hecke matches the existence claim and lpStable_at_zD the stability claim for q > 1; rank 5, the q = 2 values and the root near 1.5548 agree with an exact recomputation.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the LP-stability range is stated among q > 1.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
