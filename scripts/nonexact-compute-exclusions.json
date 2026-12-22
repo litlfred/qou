@@ -643,6 +643,112 @@
   },
   "computations/probes/gap3_ngen3_bring_prym_riemann_roch/gap3_ngen3_bring_prym_riemann_roch_probe.py": {
    "rootfind": "inverts the j-invariant on the line Re tau = -1/2 at j = -121945/32, a non-CM value, so tau0 is transcendental (Schneider); no closed form exists, and the 80-dps root is checked against j(tau0) and j(5 tau0) to 1e-72 (work item qou-k455)"
+  },
+  "computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py": {
+   "rootfind": "Self-consistent M_Z: the fixed point z = a0 r_ZW / (sqrt(s2_W) sqrt(1 - dr(z))) with the logarithmic running dr(z) (log(z/m)^2 terms) is transcendental, with no polynomial form to isolate over Q. It is solved by an mpmath secant from the 91 GeV tree seed and labelled numerical; the alpha cubics in the same file are certified roots (exact_algebraic). qou-ov8f."
+  },
+  "computations/probes/higgs_algebraic_invariants_audit_probe.py": {
+   "rootfind": "Self-consistent M_Z: the fixed point z = a0 r_ZW / (sqrt(s2_W) sqrt(1 - dr(z))) with the logarithmic running dr(z) (log(z/m)^2 terms) is transcendental, with no polynomial form to isolate over Q. It is solved by an mpmath secant from the 91 GeV tree seed and labelled numerical; the alpha cubics in the same file are certified roots (exact_algebraic). qou-ov8f."
+  },
+  "computations/probes/A_operator_per_interface_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): np.linalg.lstsq solves an overdetermined linear system to test whether each interface character table is in the span of the A-operator basis; the residual is the reported diagnostic, not a fitted value"
+  },
+  "computations/probes/aomega_m3_pretzel_level2_stokes_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): false positive: newton() computes a Newton POLYGON (convex hull of exponents), not Newton iteration"
+  },
+  "computations/probes/aomega_m3_pretzel_remainder_from_ptolemy_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): false positive: SnapPy Manifold.identify() looks up the census name, not a PSLQ identification"
+  },
+  "computations/probes/fivetwo_chirality_frame_vs_snappy_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): false positive: SnapPy Manifold.identify() looks up the census name, not a PSLQ identification"
+  },
+  "computations/probes/arrow_a_stateintegral_saddle.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): least-squares fit of the asymptotic form A sqrt(n) + B log n + C to computed terms is the object of study (an extrapolation diagnostic); no fitted value enters a derivation"
+  },
+  "computations/probes/b3_dense_sdp_wedderburn_projector.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): argmax picks the largest component of an eigenvector to name it (a selection, not an optimisation); the fitted row is labelled \"FITTED to the answer\" in the output"
+  },
+  "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP is the object of study (does adding bond rows change the binding LP optimum); exploratory, no value cited"
+  },
+  "computations/probes/binding_window_is_a_dual_vertex_hysteresis_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP and its argmin sweep are the object of study (hysteresis of the dual vertex); the margins are exact linear algebra (docstring)",
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): bisect() bisects a boolean LP-vertex predicate in h for the window edges; the probe reports them against the exact margins"
+  },
+  "computations/probes/block_transposition_lift_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): characteristic-polynomial roots by Faddeev-LeVerrier + mp.polyroots on a numeric matrix; the docstring measures the resulting deviation as polyroots resolution, so the numeric solve is the object of study"
+  },
+  "computations/probes/bn_minus_bp_brane_tower_parity_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): J_3(x)/J_1(x) = R31 is transcendental (Bessel functions); the root locates a mode for a parity diagnostic"
+  },
+  "computations/probes/bn_minus_bp_winding_iterate_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): J_3(x)/J_1(x) = R31 is transcendental (Bessel functions); the root locates a mode for a parity diagnostic"
+  },
+  "computations/probes/chi_content_single_mode_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): J_3(x)/J_1(x) = R31 is transcendental (Bessel functions); the root locates a single mode for a diagnostic"
+  },
+  "computations/probes/borromean_jones_1loop_torsion.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): least-squares fit of the one-loop correction against computed Jones values is the object of study (a torsion diagnostic); no fitted value enters a derivation"
+  },
+  "computations/probes/jones_1loop_c0_calibration_fig8.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): least-squares fit of the one-loop c0 against computed figure-eight Jones values is the object of study (a diagnostic, labelled calibration in its name); no fitted value enters a derivation"
+  },
+  "computations/probes/bring_residue_energy_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): mu'(t) = 0 is transcendental in t (q^t, cos(pi t), sin(pi t)); located by a bracketed illinois solve on (1e-4, 1/2)"
+  },
+  "computations/probes/c1_residue_tower_sw_seed_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): seed of a Puiseux expansion: the branch point (z_c, X_0) of a numeric-coefficient curve, solved from P = P_X = 0; the seed is refined numerically and only the expansion is reported"
+  },
+  "computations/probes/coordination_surface_deficit_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): least-squares fit of a surface-deficit law against AME 2020 (measured data) is the object of study: a residual-shape diagnostic, not a derivation"
+  },
+  "computations/probes/cyclotomic_depth3_dimension_synthesis_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): PSLQ is run as a NO-further-relation check (step 3 of the docstring); a null result is numerical evidence only and is not cited as proved"
+  },
+  "computations/probes/frobenius_gram_delta_lambda_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): false positive: \"bisect\" names a git-style root-cause bisection of bean qou-a71h (which commit changed a value), not a numeric root find"
+  },
+  "computations/probes/frobenius_repose_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): np.linalg.lstsq tests whether a vector lies in the column space of a Gram matrix (relative residual reported); a membership diagnostic, not a fitted value"
+  },
+  "computations/probes/gamma_gamma_shell_region_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): false positive: argmin is a variable naming the block with the smallest interval margin (arb), a selection, not an optimiser"
+  },
+  "computations/probes/graded_binding_sign_convention_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): false positive: argmax is a list naming the Z of the largest binding per A, a selection over a finite table, not an optimiser"
+  },
+  "computations/probes/gt_matrix_pslq_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): PSLQ against the measured PDG g_A by design; its docstring states a relation is only a candidate closed form and cannot succeed at the input's 1e-4 experimental precision; nothing is cited as identified"
+  },
+  "computations/probes/he4_9_3_trace_dominant_correction_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): PSLQ attempt on a correction term, printed with its residual and flagged \"likely junk\" when not clean; nothing is cited as identified"
+  },
+  "computations/probes/h3a_frobenius_gram_offdiagonal_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP is the object of study (effect of off-diagonal Gram terms on the LP optimum); exploratory, no value cited"
+  },
+  "computations/probes/he_nu_sdp_barfold_h9_test.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP is the test itself (LP support at H_9); exploratory, no value cited"
+  },
+  "computations/probes/he_nu_sdp_saturation_obstruction.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP is the test itself (LP support size; float64-ok annotations in the file); exploratory, no value cited"
+  },
+  "computations/probes/k_versus_selected_operator_probe.py": {
+   "fit": "Slice qou-ov8f batch 4 (sdx8): the float LP is the object of study (k versus the selected operator); exploratory, no value cited"
+  },
+  "computations/probes/hyperbolic_surface_law_probe.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): pi (sinh 2R - 2R) = target is transcendental in R; seeded from the large-R asymptote"
+  },
+  "computations/probes/keystone_qbessel_tricomi_c0q_nodes.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): zeros of the q-Bessel/Tricomi function C0q(t, q), a transcendental q-series; each zero is seeded at the midpoint of a sign-change bracket found by a scan"
+  },
+  "computations/probes/keystone_qhankel_eq2_vacuum_row.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): zeros of the Hahn-Exton q-Bessel function, a transcendental q-series; each zero is seeded at the midpoint of a sign-change bracket found by a scan"
+  },
+  "computations/probes/lambda_scale_homflypt_skein_recursion_probe.py": {
+   "identify": "Slice qou-ov8f batch 4 (sdx8): a PSLQ search by design (tol 1e-12, max coefficient recorded in its witness); its hits are search output and nothing is cited as proved"
+  },
+  "computations/probes/leray_dss_galerkin_search.py": {
+   "rootfind": "Slice qou-ov8f batch 4 (sdx8): Newton on a Galerkin truncation of the backward self-similar Navier-Stokes profile system; transcendental numerical exploration (phase 1 of the leray_dss search), no value enters the paper"
   }
  },
  "rust": {
