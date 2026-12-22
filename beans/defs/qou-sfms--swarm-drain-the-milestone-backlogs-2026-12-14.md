@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T15:20:00Z
+updated_at: 2026-12-22T15:26:23Z
 parent: qou-swrm
 ---
 
@@ -467,3 +467,7 @@ Measured on main 0145027731. Of the 21 blocks with provedIn, a lean.ref and vali
 - Partial lean.ref, open bean already covers it (14): alexander (1js9), feynman-eigenbasis (4r7w/gmi3/qy9v), knot-eigenbasis-complete (vaxh), markov (37dd), descartes (bqt0), bn-mtc-action (d6of), rj-canonical-inner-product (rxun), universal-braid-branching (urho), jucys-murphy (x1ex), lr-tensor (dk0e), macdonald-hook-telescope (vs34), nucleon-borromean (xx66), schur-weyl-mass (m9sh/p48p), skew-poisson (n7c8).
 - Partial, and the owner already accepted the citation for the rest (2): degree-one-braid (xes2 scrapped, owner card 2026-12-15 "Scrap 5 cited, keep 8 gaps"), thurston-volume-additivity (730x closed as out of reach, PR #17002).
 - Partial, no bean: filed qou-g7f9 (Borel rank), qou-8e6n (Weil bound), qou-ib8r (HH^k vanishing for separable algebras). These are math; they go on an owner card.
+
+## 2026-12-22, lane R5-N7 ("Prove cited information and knot results in Lean")
+
+Claimed qou-oudp, qou-t3wz and qou-t3cf. qou-xa8x was already closed as a duplicate of qou-12h1.

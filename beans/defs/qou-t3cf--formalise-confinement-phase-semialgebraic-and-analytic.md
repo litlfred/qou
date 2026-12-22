@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T15:26:23Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,7 @@ Issue #14939; owner card tap 17:28:42Z 2026-12-15.
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-22 rule (orphans get a topical epic): formalise a cited result; epic for results proved by citation. Old parent: none.
+
+## 2026-12-22, claimed (round 5, lane N7)
+
+Claimed by thread "Prove cited information and knot results in Lean" (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
