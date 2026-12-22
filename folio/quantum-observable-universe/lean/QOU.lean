@@ -2698,6 +2698,7 @@ import QOU.Observations.SubstrateParameterLocality
 import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.TorusLinkT2nConway
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
+import QOU.Observations.TransseriesDerivation
 import QOU.Observations.VolumeOrderRule
 import QOU.Observations.benzene_threading_emergence
 import QOU.Observations.centered_hecke_variance_positive
