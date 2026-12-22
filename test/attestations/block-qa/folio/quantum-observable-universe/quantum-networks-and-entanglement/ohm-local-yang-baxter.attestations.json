@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "139093012e6a",
+          "ts": "705918befe84"
+        },
+        "result": "pass",
+        "evidence": "phi12, phi13, phi23 and ohm_local_yang_baxter are the statement's matrices, order and parameters over any CommRing; the unit hypothesis is satisfiable; entry-by-entry proof agrees.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The Ohm's-law paragraph is a cited interpretation, not in the Lean.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "139093012e6a",
+          "ts": "705918befe84"
+        },
+        "result": "pass",
+        "evidence": "phi12, phi13, phi23 and ohm_local_yang_baxter are the statement's matrices, order and parameters over any CommRing; the unit hypothesis is satisfiable; entry-by-entry proof agrees.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The Ohm's-law paragraph is a cited interpretation, not in the Lean.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

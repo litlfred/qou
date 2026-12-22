@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L161",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L161",
+      "ref": "docs/coordination/owner-rulings.md#L165",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L165",
       "quote": "merge and continue"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 161"
+      "note": "from owner-rulings.md line 165"
     }
   ],
   "summary": "Merge PR #14271 and continue the Hom-space proof (PR #14354)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L161",
+  "targetLabel": "docs/coordination/owner-rulings.md#L165",
   "tags": {
     "roles": [
       "adjudicator",

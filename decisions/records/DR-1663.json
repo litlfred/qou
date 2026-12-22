@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1529",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1529",
+      "ref": "docs/coordination/owner-rulings.md#L1544",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1544",
       "quote": "PR: one premise, reword both"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1529"
+      "note": "from owner-rulings.md line 1544"
     }
   ],
   "summary": "N18 slot clause and the log-determinant premise are one premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1544",
   "tags": {
     "roles": [
       "adjudicator",

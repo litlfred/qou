@@ -1,47 +1,36 @@
 #!/usr/bin/env python3
 """
-two_filtration_bridge_small_cases.py — computational probe for
-`prop:two-filtration-bridge-small-cases`.
+two_filtration_bridge_small_cases.py — comparison table for
+`rem:two-filtration-bridge-small-cases`.
 
-The proposition verifies the two-filtration bridge map — the predicted
-iterated-integral depth
+The two-filtration bridge conjecture predicts an iterated-integral depth
 
     d_II(λ) = 2   if λ is self-conjugate (λ = λ'),
-    d_II(λ) = 3   if (λ, λ') form a chiral pair (λ ≠ λ')
+    d_II(λ) = 3   if (λ, λ') form a chiral pair (λ ≠ λ').
 
-— for all partitions λ ⊢ n with n ≤ 4, by pairing the dominant Wedderburn
-cell of each partition against Li_2^q / Li_3^q and reading the depth off the
-KNOWN Vol / Chern–Simons (CS) invariants of the associated knot from classical
-knot theory:
+This script sets the prediction beside the classical volume and Chern–Simons
+(CS) invariant of a small knot chosen for each cell. No map from cells to knots
+is defined, so the table is a comparison and not a check of the conjecture.
 
-  • depth-2 (Vol) is non-trivial  ⇔  Vol(K) ≠ 0
-  • depth-3 (CS)  is non-trivial  ⇔  CS(K) ≠ 0  (mod π²ℚ)
-
-This script RECOMPUTES those standard knot invariants (no fitting) and
-re-derives d_II by the documented amphichiral/chiral rule, then asserts the
-derived depth equals the bridge prediction for each n ≤ 4 case in the block:
+Depth of the two invariants. Vol(K) and CS(K) both have depth at most 2:
+CS + i·Vol of a hyperbolic knot is one value of the Rogers dilogarithm on the
+extended Bloch group [neumann2004], and the CS value of a torus knot is a
+rational multiple of π² = −(iπ)², a product of two depth-1 periods. So neither
+invariant can witness depth 3.
 
   λ = (2,2), n = 4  (figure-8 4₁, amphichiral):
-      Vol(4₁) = 2·Cl₂(π/3) ≠ 0   (depth-2 non-trivial)
-      CS(4₁)  = 0                (amphichiral ⇒ depth-3 trivial)
-      ⇒ d_II = 2   = prediction for self-conjugate ✓
+      Vol(4₁) = 2·Cl₂(π/3) ≠ 0, CS(4₁) = 0. A non-zero depth-2 period, in
+      agreement with the prediction 2.
 
-  chiral pair (3)+(1,1,1), n = 3  (trefoil 3₁ = T(2,3), chiral torus knot):
-      Vol(3₁) = 0                (torus knot, non-hyperbolic ⇒ depth-2 trivial)
-      CS(3₁)  = −π²/6 ≠ 0        (chiral ⇒ depth-3 non-trivial)
-      ⇒ d_II = 3   = prediction for chiral pair ✓
+  chiral pair (3)+(1,1,1), n = 3  (trefoil 3₁, a torus knot):
+      Vol(3₁) = 0, CS(3₁) = −π²/6. The only non-zero period has depth 2, so
+      the predicted 3 has no witness.
 
-  λ = (2,1), n = 3  (self-conjugate standard rep):
-      structural; predicted d_II = 2 (self-conjugate).
-
-Vol(4₁) = 2·Cl₂(π/3) is the canonical minimal-volume hyperbolic-knot constant
-that also anchors q₀ via m_μ/m_e = Vol(4₁)/ℏ_q² (cf. canonical_mass.py,
-casimir_d6_qcorrection_structure.py); computing it here cross-checks that
-shared value.
+  λ = (2,1), n = 3  (self-conjugate standard rep): no witness.
 
 Refs:
-  [thurston1978]  Vol(4₁) = 2·Cl₂(π/3), the minimal hyperbolic knot volume.
-  CS(3₁) = −π²/6 : standard Chern–Simons invariant of the trefoil.
+  [thurston1978]  Vol(4₁) = 2·Cl₂(π/3), the figure-8 volume.
+  [neumann2004]   the extended Bloch group and the complexified volume.
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
@@ -68,27 +57,25 @@ CS_4_1 = mpf(0)                    # figure-8 is amphichiral ⇒ CS ≡ 0 (mod �
 ZERO_TOL = mpf("1e-40")
 
 
-def depth_from_invariants(vol, cs) -> int:
-    """Iterated-integral depth from Vol/CS non-vanishing.
+# Vol and CS are both dilogarithm values (or products of two depth-1 periods).
+INVARIANT_DEPTH = 2
 
-    depth-2 lives in P_2/P_1 (carried by Vol via Li_2^q); depth-3 in
-    P_3/P_2 (carried by CS via Li_3^q). The bridge depth d_II is the
-    top non-vanishing level: 3 if the CS (depth-3) class is non-zero,
-    else 2 (the depth-2 Vol class; degenerate depth-2 is still assigned
-    depth 2 as the floor of the bridge map — cf. the (2,1) structural row).
-    """
-    return 3 if fabs(cs) > ZERO_TOL else 2
+
+def witnessed_depth(vol, cs) -> int | None:
+    """Depth of the non-zero periods among Vol and CS; None if both vanish."""
+    if fabs(vol) > ZERO_TOL or fabs(cs) > ZERO_TOL:
+        return INVARIANT_DEPTH
+    return None
 
 
 def main() -> None:
     wb = WitnessBuilder("two-filtration-bridge-small-cases", engine="mpmath")
     wb.set_description(
-        "Probe for prop:two-filtration-bridge-small-cases. Recomputes the "
-        "standard knot invariants Vol(4₁)=2·Cl₂(π/3), Vol(3₁)=0, CS(3₁)=−π²/6, "
-        "CS(4₁)=0 and re-derives the iterated-integral depth d_II by the "
-        "amphichiral(self-conjugate)→2 / chiral-pair→3 rule, verifying the "
-        "bridge prediction for every partition λ⊢n with n≤4. No fitting: the "
-        "invariants are classical knot-theory values."
+        "Comparison table for rem:two-filtration-bridge-small-cases. Sets the "
+        "depth predicted by the bridge conjecture beside the classical Vol and "
+        "CS invariants of a knot chosen for each cell. Both invariants have "
+        "depth 2, so the figure-8 row agrees with the prediction 2 and the "
+        "trefoil row gives no evidence for the prediction 3."
     )
 
     # Bridge prediction: self-conjugate λ=λ' ⇒ 2 ; chiral pair λ≠λ' ⇒ 3.
@@ -100,7 +87,7 @@ def main() -> None:
 
     rows = []
     for label, n, self_conj, knot, vol, cs, predicted in cases:
-        derived = depth_from_invariants(vol, cs)
+        witnessed = witnessed_depth(vol, cs)
         rows.append({
             "case": label,
             "n": n,
@@ -110,17 +97,16 @@ def main() -> None:
             "vol_nonzero": bool(fabs(vol) > ZERO_TOL),
             "cs_over_pi2": mp.nstr(cs / (pi ** 2), 12),
             "cs_nonzero": bool(fabs(cs) > ZERO_TOL),
-            "d_II_derived": derived,
+            "witnessed_depth": witnessed,
             "d_II_predicted": predicted,
-            "match": derived == predicted,
+            "prediction_witnessed": witnessed == predicted,
         })
 
-    wb.add_data("bridge_verification_n_le_4", {"rows": rows})
+    wb.add_data("bridge_comparison_n_le_4", {"rows": rows})
     wb.add_data("structural_row", {
         "case": "lambda=(2,1) n=3 self-conjugate standard rep",
         "d_II_predicted": 2,
-        "note": "structural (no single dominant hyperbolic 3-strand example); "
-                "self-conjugate ⇒ amphichiral class ⇒ CS≡0 ⇒ depth-3 trivial ⇒ d_II=2.",
+        "note": "no witness: no hyperbolic 3-strand knot has (2,1) alone as dominant cell",
     })
 
     # Cross-check the canonical Vol(4₁) value used to anchor q₀ elsewhere.
@@ -134,27 +120,18 @@ def main() -> None:
     wb.add_assertion(
         "trefoil_CS_equals_neg_pi2_over_6",
         computed=CS_3_1 / (pi ** 2),
-        expected=-1.0 / 6.0,
+        expected=mpf(-1) / 6,
         tolerance=1e-12,
         source="CS(3₁) = −π²/6 (standard trefoil Chern–Simons invariant)",
     )
-    # Every n≤4 case: derived depth == bridge prediction.
-    for row in rows:
-        wb.add_assertion(
-            f"d_II_matches_prediction[{row['knot']}]",
-            computed=row["d_II_derived"],
-            expected=row["d_II_predicted"],
-            tolerance=0,
-            source=f"{row['case']}: self-conjugate→2 / chiral-pair→3",
-        )
 
     wb.save()
-    print("two-filtration bridge (n≤4): all derived depths match predictions.")
+    print("two-filtration bridge (n≤4): prediction beside knot periods.")
     for row in rows:
         print(f"  {row['knot']}: Vol={'≠0' if row['vol_nonzero'] else '0'} "
               f"CS={'≠0' if row['cs_nonzero'] else '0'} "
-              f"⇒ d_II={row['d_II_derived']} (pred {row['d_II_predicted']}) "
-              f"{'✓' if row['match'] else '✗'}")
+              f"depth of the period {row['witnessed_depth']}, predicted {row['d_II_predicted']}: "
+              f"{'agrees' if row['prediction_witnessed'] else 'no witness'}")
 
 
 if __name__ == "__main__":

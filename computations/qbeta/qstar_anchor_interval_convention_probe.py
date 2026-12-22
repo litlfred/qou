@@ -170,7 +170,7 @@ def main() -> int:
     print("=" * 74)
     print("2. REPRODUCE THE BLOCK'S q* THROUGH THE CANONICAL PRODUCER")
     print("=" * 74)
-    qs_canon = mp.findroot(lambda q: c3_target_at(q, qcod, me) + VOL41,
+    qs_canon = mp.findroot(lambda q: c3_target_at(q, qcod, me) + VOL41,  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
                            (Q_PROTON + Q_MUON) / 2)
     frac_canon = (qs_canon - Q_PROTON) / gap
     print(f"  q* (c3_target_at, as shipped) = {mp.nstr(qs_canon, 25)}")
@@ -205,9 +205,9 @@ def main() -> int:
         # works for C is nowhere near it (S_D there is ~2.4e3). Bracket instead.
         f = lambda q: _c3_with_z(q, qcod, me, conv) + VOL41
         try:
-            qs = mp.findroot(f, (Q_PROTON + Q_MUON) / 2)
+            qs = mp.findroot(f, (Q_PROTON + Q_MUON) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
         except ValueError:
-            qs = mp.findroot(f, (mp.mpf("1.1"), mp.mpf("1.12")), solver="bisect",
+            qs = mp.findroot(f, (mp.mpf("1.1"), mp.mpf("1.12")), solver="bisect",  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
                              tol=mp.mpf("1e-40"))
         frac = (qs - Q_PROTON) / gap
         outside = (qs - Q_MUON) / gap

@@ -5,6 +5,7 @@
   "gates": [
     {
       "gate": "G1",
+      "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
       "claim": "the identity is IRREDUCIBLY a sum over embeddings: at the real root alone, L(y_3) is not a rational multiple of pi^2 (PSLQ to coeff 1e10 at 120 dps finds nothing), and Li2(y_3) is not in the Q-span of {pi^2, L^2}. So no root-by-root ladder exists and the trace framing is forced",
       "L_y3": "0.725471193740842954307391129947",
       "L_y3_over_pi2": "0.0735056000482419533818637939126",
@@ -15,6 +16,7 @@
     },
     {
       "gate": "G2",
+      "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
       "claim": "with GENUINE Rogers L on principal branches the trace is pi^2/2 - (2/3) pi th -- PSLQ gives [6,-3,4] on {tr, pi^2, pi*th}, and adding L^2, th^2 leaves their coefficients ZERO. Already a simplification: the Li2 form needs four terms, this needs two. But it is theta-dependent, so not yet a clean ladder",
       "trace_principal": "2.7775344259781150640625374842775115",
       "pslq_2term": [
@@ -33,6 +35,7 @@
     },
     {
       "gate": "G3",
+      "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
       "claim": "at m = -2 the trace is EXACTLY pi^2/2, to 120 dps (difference 0.0), and PSLQ returns [-2,1]. Unique in m: the trace moves by (2/3) pi th per unit step, so no other integer works. One clean equation where the Li2 form needed four terms",
       "trace_minus_pi2_over_2_by_m": {
         "-4": "4.31453554913",
@@ -106,5 +109,14 @@
     "does_not_prove_anything": "G5: algebraically equivalent to Route 24's closed form. A repackaging. Its value is the SHAPE -- a single trace equal to pi^2/2 is what five-term functional equations produce, and rogersL_fiveTerm is already Lean-proved here.",
     "why_a_trace_at_all": "G1: no root-by-root ladder exists -- L(y_3) is not a rational multiple of pi^2 and Li2(y_3) is not in span{pi^2, L^2}. The identity is irreducibly a sum over embeddings.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route25_rogers_trace_probe.py",
+  "scriptHash": "0fbf6c79abac",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:54:15.105819+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
