@@ -106,7 +106,7 @@ def main() -> int:
              and abs(S(qm) - _sw["muon"]) < mp.mpf("1e-6"))
 
     # ---- q* root-found ----
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
     print("\n[1] q* (S=0, CS→0 / ε=0 point):")
     print(f"    q* = {mp.nstr(qstar,25)}   ({mp.nstr(frac*100,5)}% muon-ward)")

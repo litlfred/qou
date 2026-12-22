@@ -48,8 +48,8 @@ numerical equivalence at q₀ before/after.
    - Cite the matching pattern (P-id) from the catalogue below.
    - Cite a prior successful instance from `docs/audits/`.
    - Provide a numerical-equivalence cross-check at q₀.
-6. Update `proof-objects.json` only if a content block's witness
-   changes — pure perf changes do not change formalization status.
+6. Pure perf changes do not change formalization status. (The legacy
+   `proof-objects.json` index was retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`).)
 
 ## The 30 Patterns (extracted from 50-commit review, 2026-04 → 2026-05)
 

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L650",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L650",
+      "ref": "docs/coordination/owner-rulings.md#L847",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L847",
       "quote": "Restore all 33 (Rec.) … Open platform PR (Rec.)"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 650"
+      "note": "from owner-rulings.md line 847"
     }
   ],
   "summary": "Restore the 33 intros' forward refs; exempt opening intros on the platform",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L650",
+  "targetLabel": "docs/coordination/owner-rulings.md#L847",
   "tags": {
     "roles": [
       "adjudicator",

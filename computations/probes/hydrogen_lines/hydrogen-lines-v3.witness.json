@@ -131,5 +131,12 @@
    "L_over_B": "-7.085e-6"
   }
  ],
- "status": "diagnostic, scope (a), Conditional on Form C Rydberg row, nothing wired; arms D and L out-of-model"
+ "status": "diagnostic, scope (a), Conditional on Form C Rydberg row, nothing wired; arms D and L out-of-model",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:27.844721+00:00",
+ "scriptFile": "hydrogen_lines_v3.py",
+ "scriptHash": "87c93a5695d1",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }

@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L86",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L86",
+      "ref": "docs/coordination/owner-rulings.md#L280",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L280",
       "quote": "Do all of these, row first"
     },
     {
@@ -83,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 86"
+      "note": "from owner-rulings.md line 280"
     }
   ],
   "summary": "Strong shortfall, next: add the site-sum + Pauli-ladder Conditional row first, then probe the bulk cell weights, then flag the surface geometric-mean finding to the port-cap work",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L86",
+  "targetLabel": "docs/coordination/owner-rulings.md#L280",
   "tags": {
     "roles": [
       "adjudicator",

@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L964",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L964",
+      "ref": "docs/coordination/owner-rulings.md#L1170",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1170",
       "quote": "Yes, open PR for the steward … Try. Exact form. Not inequality"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 964"
+      "note": "from owner-rulings.md line 1170"
     }
   ],
   "summary": "The block and ladder theorems for the Markov expectation under Kron reduction go to one PR and the merge steward",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L964",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1170",
   "tags": {
     "roles": [
       "adjudicator",

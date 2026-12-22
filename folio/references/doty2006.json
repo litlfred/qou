@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "doty2006",
+  "library": {
+    "docId": "arxiv-math-0610591v3",
+    "dir": "library/arxiv-math-0610591v3",
+    "pdf": "library/arxiv-math-0610591v3/arxiv-math-0610591v3.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 5,
+    "arxiv": "math/0610591v3"
+  },
   "type": "article",
   "title": "Schur-Weyl duality in positive characteristic",
   "author": [
@@ -17,5 +26,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/0610591v3",
-  "note": "arXiv:math/0610591v3. Held: library/arxiv-math-0610591v3. Journal fields deliberately omitted — the arXiv record carries no journal_ref (read 2026-11-15) and none is entered from recall."
+  "note": "arXiv:math/0610591v3. Held: library/arxiv-math-0610591v3. Journal fields deliberately omitted — the arXiv record carries no journal_ref (read 2026-11-15) and none is entered from recall. PDF library/arxiv-math-0610591v3/."
 }

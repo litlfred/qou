@@ -192,28 +192,32 @@ def markov_trace_numerical(Z, N, q_val, include_inter=True, dps=None):
 def recover_polynomial_from_samples(u_samples, p_samples, deg_min, deg_max,
                                      rounding_tol=1e-10):
     """Given p(u_k) = sum_{j=deg_min}^{deg_max} c_j u_k^j at many u_k,
-    solve for integer coefficients c_j via least-squares + rounding.
+    solve for integer coefficients c_j via exact-precision normal equations
+    (V^H V) c = V^H p in mpmath + rounding (sdx8, replaces float64 lstsq).
 
     Returns (coeffs_dict, max_residual) where coeffs_dict maps j → int.
     """
-    u = np.array([complex(mp.mpc(uk)) for uk in u_samples], dtype=complex)
-    pv = np.array([complex(mp.mpc(pk)) for pk in p_samples], dtype=complex)
+    u_mp = [mp.mpc(uk) for uk in u_samples]
+    p_mp = [mp.mpc(pk) for pk in p_samples]
     exponents = list(range(deg_min, deg_max + 1))
+    n_rows = len(u_mp)
     n_exp = len(exponents)
-    V = np.column_stack([u ** j for j in exponents])
-    coeffs, residuals, rank, _ = np.linalg.lstsq(V, pv, rcond=None)
+    V = mp.matrix([[u_mp[r] ** j for j in exponents] for r in range(n_rows)])
+    VH = mp.matrix([[mp.conj(V[r, c]) for r in range(n_rows)] for c in range(n_exp)])
+    pv = mp.matrix(p_mp)
+    coeffs = mp.lu_solve(VH * V, VH * pv)
     # Round to nearest integer
     c_int = {}
     max_round_err = 0.0
     for idx, j in enumerate(exponents):
         c = coeffs[idx]
         # Real coefficient expected
-        c_real = c.real
-        rounded = round(c_real)
+        c_real = mp.re(c)
+        rounded = int(mp.nint(c_real))
         err = abs(c - rounded)
-        if err > max_round_err:
+        if float(err) > max_round_err:
             max_round_err = float(err)
-        c_int[j] = int(rounded)
+        c_int[j] = rounded
     return c_int, max_round_err
 
 

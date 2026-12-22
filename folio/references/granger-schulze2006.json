@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "granger-schulze2006",
+  "library": {
+    "docId": "arxiv-math-0603444v2",
+    "dir": "library/arxiv-math-0603444v2",
+    "pdf": "library/arxiv-math-0603444v2/0603444v2.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5,
+    "arxiv": "math/0603444v2"
+  },
+  "type": "article-journal",
+  "title": "Quasihomogeneity of isolated singularities and logarithmic cohomology",
+  "author": [
+    {
+      "family": "Granger",
+      "given": "Michel"
+    },
+    {
+      "family": "Schulze",
+      "given": "Mathias"
+    }
+  ],
+  "container-title": "Manuscripta Mathematica",
+  "volume": "212",
+  "issue": "4",
+  "page": "411-416",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "number": "arXiv:math/0603444",
+  "DOI": "10.1007/s00229-006-0037-3",
+  "URL": "https://arxiv.org/abs/math/0603444",
+  "note": "PDF library/arxiv-math-0603444v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

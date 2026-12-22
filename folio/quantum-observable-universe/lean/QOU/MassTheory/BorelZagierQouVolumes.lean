@@ -47,8 +47,7 @@ The three QOU hyperbolic volumes are $\mathbb{Q}$-linearly independent.
       (a : ℝ) * vol41 + (b : ℝ) * vol52 + (c : ℝ) * volBorromean = 0 →
       a = 0 ∧ b = 0 ∧ c = 0
 
--- The conjecture itself.  The `sorry` represents the **open
--- conjecture** per §3b — not a missing proof.
+-- The conjecture itself is the class above. This file has no `sorry` and no instance.
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/borel-zagier-qou-volumes.ts
 -- **No instance is provided — that is the honest open state** (AGENTS.md §3b-tax).
 -- History: this file previously carried
