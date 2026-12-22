@@ -2,13 +2,13 @@
 # qou-g7f9
 $schema: bean/1.0.0
 title: Formalise Borel's rank theorem in Lean (prop:borel-partial-resolution, provedIn borel1974)
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T15:18:38Z
+updated_at: 2026-12-22T17:59:51Z
 parent: qou-pcit
 ---
 
@@ -27,3 +27,6 @@ Milestones in order of reach:
 - M1 (now): restate borelRankPredicted from Mathlib's place counts (NumberField.InfinitePlace.nrRealPlaces / nrComplexPlaces) instead of an ad hoc definition, so the signature half of the table is a theorem about the fields, not rfl.
 - M2 (now): the K_1 analogue the formula extends, rank O_F^× = r1 + r2 - 1, is in Mathlib (NumberField.Units.rank, Dirichlet). Wire it as the n = 1 sanity row, labelled as Dirichlet, not Borel.
 - M3 (long): K-groups of rings in Lean (plus construction), the rational Hurewicz step, stable real cohomology of SL(O_F). Until then the block keeps the citation, as now.
+
+## 2026-12-22T17:59:51Z — claimed
+Session https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD, project thread "Prove Borel's rank theorem in Lean". Doing M1 and M2 now; M3 is scoped here before any work on it. Owner is asked on a card before a PR opens and before it merges.
