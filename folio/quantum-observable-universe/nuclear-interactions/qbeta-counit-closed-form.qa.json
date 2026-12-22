@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6804ac872a91",
+          "ts": "9d78921913ee",
+          "lean": "d887d505373a",
+          "lean_statement": "ce81da5548da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:34:14.901Z",
+        "reviewed_sha": "bb9a69eb5f1d885bce054ca0ebc2f1cae8143076",
+        "evidence": "Read statement, narrative proof and Lean in full. Statement hypotheses (2, q, q-1 invertible; h = q - q^-1) match the Lean ([Invertible 2], q d : R units, hd : d = q - 1). The 15-crossing nucleon element is nucleon in H3A R h, with the same order: core (s0(s1-h))^3, quark shifts proton (0,-h/2,-h/2) / neutron (-h/2,-h/2,-h), gluon (s0 s1)^3. Narrative steps map one-to-one: one-crossing reduction = mul_cross/stepV0/stepV1; shared core = core_step0..5; carrying coordinates = proton/neutron_step6..14 + nucleon_v; eps(Delta) = eps_delta; tr_M(Delta) quadratic in z = trace_delta; substitution h = q - q^-1 = eps_in_Q; product with E0 cancelling q-1 = qbeta_counit_closed_form; gluon identity = pairGluons_eq_fullTwist. Lean elaborates with no sorry; #print axioms gives propext, Classical.choice, Quot.sound only. Not vacuous: the conclusions are explicit polynomial identities on a concrete ring element.",
+        "notes": "Restatement 2026-12-22 (PR 17216). Reviewer is the authoring session."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:34:14.901Z"
+}

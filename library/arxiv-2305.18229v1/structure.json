@@ -1,0 +1,2054 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2305.18229v1",
+ "source": {
+  "file": "2305.18229v1.pdf",
+  "sha256": "5436037262882357708d5035ea25ab26eb2992714409dbd805e72288516de76f",
+  "bytes": 3561762,
+  "pages": 68,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-19T03:38:32Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2305.18229",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "24 May 2023"
+  },
+  "doi": "10.3390/sym00000000",
+  "title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+  "authors_raw": "Dynamical Symmetries of the H Atom, One of the",
+  "title_lines": [
+   "symmetryS S",
+   "Review"
+  ],
+  "abstract": "Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.",
+  "docinfo": {
+   "Author": "G. Jordan Maclay",
+   "CreationDate": "D:20230530012300Z",
+   "Creator": "LaTeX with hyperref",
+   "Producer": "pdfTeX-1.40.25",
+   "Title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts"
+  },
+  "title_raw": "symmetryS S Review",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+   "outline": "Introduction",
+   "text": "symmetryS S Review",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Objective of this paper",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Outline of this Paper",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger Hydrogen Atom",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "The Dirac Hydrogen Atom",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Background",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "The Relationship between Symmetry and Conserved Quantities",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Non-Invariance Groups and Spectrum Generating Group",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Basic Idea of Eigenstates of Z alpha-1",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Degeneracy Groups for Schrodinger, Dirac and Klein-Gordon Equations",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "Classical Theory of the H Atom",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Orbit in Configuration Space",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "The Period",
+   "page": 17,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Group Structure SO(4)",
+   "page": 18,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "The Classical Hydrogen Atom in Momentum Space",
+   "page": 19,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 2,
+   "title": "Four-dimensional Stereographic Projection in Momentum Space",
+   "page": 21,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Orbit in U space",
+   "page": 23,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "Classical Time Dependence of Orbital Motion",
+   "page": 24,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "24"
+  },
+  {
+   "level": 3,
+   "title": "Remark on Harmonic Oscillator",
+   "page": 26,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 1,
+   "title": "The Hydrogenlike Atom in Quantum Mechanics; Eigenstates of the Inverse of the Coupling Constant",
+   "page": 26,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 2,
+   "title": "The Degeneracy Group SO(4)",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 2,
+   "title": "Derivation of the Energy Levels",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 2,
+   "title": "Relativistic and Semi-relativistic Spinless Particles in the Coulomb Potential and Klein-Gordon Equation",
+   "page": 29,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Eigenstates of the Inverse Coupling Constant Z alpha -1",
+   "page": 29,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Another set of Eigenstates of Z alpha -1",
+   "page": 32,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "Transformation of A and L to the New Basis States",
+   "page": 32,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "The <U'| Representation",
+   "page": 33,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "33"
+  },
+  {
+   "level": 3,
+   "title": "Action of A and L on <U'|",
+   "page": 34,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 1,
+   "title": "Wave Functions for the Hydrogenlike Atom",
+   "page": 35,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "Transformation Properties of the Wave Functions under the Symmetry Operations",
+   "page": 35,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "Differential equation for the Four Dimensional Spherical Harmonics Ynlm(U')",
+   "page": 36,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Energy Eigenfunctions in Momentum Space",
+   "page": 36,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Explicit Form for the Spherical Harmonics",
+   "page": 37,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 2,
+   "title": "Wave Functions in the Classical Limit",
+   "page": 37,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 3,
+   "title": "Rydberg Atoms",
+   "page": 37,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 3,
+   "title": "Wave functions in the Semi-classical Limit",
+   "page": 39,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Quantized Semiclassical Orbits",
+   "page": 42,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Four-dimensional Vector Model of the Atom",
+   "page": 44,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 1,
+   "title": "The Spectrum Generating Group SO(4,1) for the Hydrogenlike Atom",
+   "page": 44,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 2,
+   "title": "Motivation for Introducing the Spectrum Generating Group Group SO(4,1)",
+   "page": 44,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 2,
+   "title": "Casimir Operators",
+   "page": 46,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "46"
+  },
+  {
+   "level": 2,
+   "title": "Relationship of the Dynamical Group SO(4,1) to the Conformal Group in Momentum Space",
+   "page": 47,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 1,
+   "title": "The Group SO(4,2)",
+   "page": 49,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "Motivation for Introducing SO(4,2)",
+   "page": 49,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "Casimir Operators",
+   "page": 50,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 2,
+   "title": "Some Group Theoretical Results",
+   "page": 53,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "53"
+  },
+  {
+   "level": 2,
+   "title": "Subgroups of SO(4,2)",
+   "page": 55,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Time Dependence of SO(4,2) Generators",
+   "page": 56,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 2,
+   "title": "Expressing the Schrodinger Equation in Terms of the Generators of SO(4,2)",
+   "page": 57,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 1,
+   "title": "SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+   "page": 57,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 2,
+   "title": "Generating Function for the Shifts",
+   "page": 60,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "The Shift Between Degenerate Levels",
+   "page": 61,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 1,
+   "title": "Conclusion and Future Research",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "In the table L=rxp is the orbital angular momentum; A is the Runge-Lenz vector; J=L+\u03c3/2 is the total angular momentum; K is the generalized parity operator; \u039b is the conserved pseudoscalar operator",
+   "page": 14,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "14"
+  },
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Classical Kepler orbit in configuration space. The orbit is in the 1-2 plane (plane of the paper). One focus, where the proton charge is located, is the origin. The semi-minor axis is b = rc sin \u03bd. The semi-major axis is rc",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Kepler bound state orbits in configuration space for a fixed energy and different values of the eccentricity e = sin \u03bd. The bold hypotenuse is the semi-major axis rc which makes an angle \u03bd with the vertical 2-axis",
+   "page": 19,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Kepler orbit in momentum space of radius a/ cos \u03bd, with its center at p2 = a tan \u03bd, corresponding to the orbit in configuration space shown in Fig. 1. A circular orbit in configuration space corresponds to a circular orbit in momentum space centered on the origin with radius a",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Kepler orbits in momentum space for a fixed energy and RMS momentum a with different values of the eccentricity e = sin \u03bd corresponding to the orbits in configuration space shown in Fig. 2",
+   "page": 21,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "21"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Stereographic projection in momentum space for a fixed energy, mapping p/a into \u02c6U. The unit vector in the 4 direction is \u02c6n and \u02c6n \u00b7 \u02c6U = cos \u0398",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Shows the hyperplane which contains the orbit and makes an angle \u03bd with the U2 plane. Notice tan \u03bd = A/L as required by Eq. 30",
+   "page": 23,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "23"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Model illustrating the stereographic projection from the 1-2 plane to a 4-d hypersphere. The pin represents the unit vector \u02c6n along the 4-axis, normal to the 1-2 plane",
+   "page": 25,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "25"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Wave function probability distribution |Y\u2032",
+   "page": 42,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "42"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 7654,
+   "n_words": 2030,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-objective-of-this-paper",
+   "number": null,
+   "title": "Objective of this paper",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 5285,
+   "n_words": 833,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-outline-of-this-paper",
+   "number": null,
+   "title": "Outline of this Paper",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 2535,
+   "n_words": 401,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-brief-history-of-symmetry-in-quantum-mechanics-a",
+   "number": null,
+   "title": "Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger Hydrogen Atom",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 9,
+   "n_chars": 21023,
+   "n_words": 3312,
+   "label_start": "5",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-004-the-dirac-hydrogen-atom",
+   "number": null,
+   "title": "The Dirac Hydrogen Atom",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2696,
+   "n_words": 435,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-background",
+   "number": null,
+   "title": "Background",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-006-the-relationship-between-symmetry-and-conserved",
+   "number": null,
+   "title": "The Relationship between Symmetry and Conserved Quantities",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 3754,
+   "n_words": 677,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-007-non-invariance-groups-and-spectrum-generating-gr",
+   "number": null,
+   "title": "Non-Invariance Groups and Spectrum Generating Group",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 6232,
+   "n_words": 1043,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-008-basic-idea-of-eigenstates-of-z-alpha-1",
+   "number": null,
+   "title": "Basic Idea of Eigenstates of Z alpha-1",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 1596,
+   "n_words": 283,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-009-degeneracy-groups-for-schrodinger-dirac-and-klei",
+   "number": null,
+   "title": "Degeneracy Groups for Schrodinger, Dirac and Klein-Gordon Equations",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 3355,
+   "n_words": 555,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-010-classical-theory-of-the-h-atom",
+   "number": null,
+   "title": "Classical Theory of the H Atom",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 2096,
+   "n_words": 394,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-011-orbit-in-configuration-space",
+   "number": null,
+   "title": "Orbit in Configuration Space",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 17,
+   "n_chars": 1924,
+   "n_words": 413,
+   "label_start": "15",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-012-the-period",
+   "number": null,
+   "title": "The Period",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 626,
+   "n_words": 133,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-013-group-structure-so4",
+   "number": null,
+   "title": "Group Structure SO(4)",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 3935,
+   "n_words": 706,
+   "label_start": "18",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-014-the-classical-hydrogen-atom-in-momentum-space",
+   "number": null,
+   "title": "The Classical Hydrogen Atom in Momentum Space",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 21,
+   "n_chars": 2483,
+   "n_words": 511,
+   "label_start": "19",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-015-four-dimensional-stereographic-projection-in-mom",
+   "number": null,
+   "title": "Four-dimensional Stereographic Projection in Momentum Space",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 23,
+   "n_chars": 1802,
+   "n_words": 352,
+   "label_start": "21",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-016-orbit-in-u-space",
+   "number": null,
+   "title": "Orbit in U space",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 24,
+   "n_chars": 4547,
+   "n_words": 914,
+   "label_start": "23",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-017-classical-time-dependence-of-orbital-motion",
+   "number": null,
+   "title": "Classical Time Dependence of Orbital Motion",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 26,
+   "n_chars": 2239,
+   "n_words": 484,
+   "label_start": "24",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-018-remark-on-harmonic-oscillator",
+   "number": null,
+   "title": "Remark on Harmonic Oscillator",
+   "level": 3,
+   "page_start": 26,
+   "page_end": 26,
+   "n_chars": 1566,
+   "n_words": 252,
+   "label_start": "26",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-019-the-hydrogenlike-atom-in-quantum-mechanics-eigen",
+   "number": null,
+   "title": "The Hydrogenlike Atom in Quantum Mechanics; Eigenstates of the Inverse of the Coupling Constant",
+   "level": 1,
+   "page_start": 26,
+   "page_end": 27,
+   "n_chars": 527,
+   "n_words": 89,
+   "label_start": "26",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-020-the-degeneracy-group-so4",
+   "number": null,
+   "title": "The Degeneracy Group SO(4)",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 27,
+   "n_chars": 834,
+   "n_words": 165,
+   "label_start": "27",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-021-derivation-of-the-energy-levels",
+   "number": null,
+   "title": "Derivation of the Energy Levels",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 3998,
+   "n_words": 792,
+   "label_start": "27",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-022-relativistic-and-semi-relativistic-spinless-part",
+   "number": null,
+   "title": "Relativistic and Semi-relativistic Spinless Particles in the Coulomb Potential and Klein-Gordon Equation",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 1112,
+   "n_words": 200,
+   "label_start": "29",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-023-eigenstates-of-the-inverse-coupling-constant-z-a",
+   "number": null,
+   "title": "Eigenstates of the Inverse Coupling Constant Z alpha -1",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 32,
+   "n_chars": 5516,
+   "n_words": 1016,
+   "label_start": "29",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-024-another-set-of-eigenstates-of-z-alpha--1",
+   "number": null,
+   "title": "Another set of Eigenstates of Z alpha -1",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 32,
+   "n_chars": 1402,
+   "n_words": 242,
+   "label_start": "32",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-025-transformation-of-a-and-l-to-the-new-basis-state",
+   "number": null,
+   "title": "Transformation of A and L to the New Basis States",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 33,
+   "n_chars": 1990,
+   "n_words": 367,
+   "label_start": "32",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-026-the-u-representation",
+   "number": null,
+   "title": "The <U'| Representation",
+   "level": 2,
+   "page_start": 33,
+   "page_end": 34,
+   "n_chars": 1664,
+   "n_words": 300,
+   "label_start": "33",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-027-action-of-a-and-l-on-u",
+   "number": null,
+   "title": "Action of A and L on <U'|",
+   "level": 3,
+   "page_start": 34,
+   "page_end": 35,
+   "n_chars": 1880,
+   "n_words": 365,
+   "label_start": "34",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-028-wave-functions-for-the-hydrogenlike-atom",
+   "number": null,
+   "title": "Wave Functions for the Hydrogenlike Atom",
+   "level": 1,
+   "page_start": 35,
+   "page_end": 35,
+   "n_chars": 469,
+   "n_words": 70,
+   "label_start": "35",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-029-transformation-properties-of-the-wave-functions",
+   "number": null,
+   "title": "Transformation Properties of the Wave Functions under the Symmetry Operations",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 36,
+   "n_chars": 2235,
+   "n_words": 366,
+   "label_start": "35",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-030-differential-equation-for-the-four-dimensional-s",
+   "number": null,
+   "title": "Differential equation for the Four Dimensional Spherical Harmonics Ynlm(U')",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 36,
+   "n_chars": 643,
+   "n_words": 117,
+   "label_start": "36",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-031-energy-eigenfunctions-in-momentum-space",
+   "number": null,
+   "title": "Energy Eigenfunctions in Momentum Space",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 37,
+   "n_chars": 1386,
+   "n_words": 229,
+   "label_start": "36",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-032-explicit-form-for-the-spherical-harmonics",
+   "number": null,
+   "title": "Explicit Form for the Spherical Harmonics",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 37,
+   "n_chars": 842,
+   "n_words": 172,
+   "label_start": "37",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-033-wave-functions-in-the-classical-limit",
+   "number": null,
+   "title": "Wave Functions in the Classical Limit",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 37,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "37",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-034-rydberg-atoms",
+   "number": null,
+   "title": "Rydberg Atoms",
+   "level": 3,
+   "page_start": 37,
+   "page_end": 39,
+   "n_chars": 6705,
+   "n_words": 1047,
+   "label_start": "37",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-035-wave-functions-in-the-semi-classical-limit",
+   "number": null,
+   "title": "Wave functions in the Semi-classical Limit",
+   "level": 3,
+   "page_start": 39,
+   "page_end": 42,
+   "n_chars": 9553,
+   "n_words": 1789,
+   "label_start": "39",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-036-quantized-semiclassical-orbits",
+   "number": null,
+   "title": "Quantized Semiclassical Orbits",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 44,
+   "n_chars": 3784,
+   "n_words": 682,
+   "label_start": "42",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-037-four-dimensional-vector-model-of-the-atom",
+   "number": null,
+   "title": "Four-dimensional Vector Model of the Atom",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 44,
+   "n_chars": 1792,
+   "n_words": 320,
+   "label_start": "44",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-038-the-spectrum-generating-group-so41-for-the-hydro",
+   "number": null,
+   "title": "The Spectrum Generating Group SO(4,1) for the Hydrogenlike Atom",
+   "level": 1,
+   "page_start": 44,
+   "page_end": 44,
+   "n_chars": 1825,
+   "n_words": 285,
+   "label_start": "44",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-039-motivation-for-introducing-the-spectrum-generati",
+   "number": null,
+   "title": "Motivation for Introducing the Spectrum Generating Group Group SO(4,1)",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 46,
+   "n_chars": 3635,
+   "n_words": 691,
+   "label_start": "44",
+   "label_end": "46"
+  },
+  {
+   "id": "sec-040-casimir-operators",
+   "number": null,
+   "title": "Casimir Operators",
+   "level": 2,
+   "page_start": 46,
+   "page_end": 47,
+   "n_chars": 3084,
+   "n_words": 595,
+   "label_start": "46",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-041-relationship-of-the-dynamical-group-so41-to-the",
+   "number": null,
+   "title": "Relationship of the Dynamical Group SO(4,1) to the Conformal Group in Momentum Space",
+   "level": 2,
+   "page_start": 47,
+   "page_end": 49,
+   "n_chars": 5560,
+   "n_words": 1002,
+   "label_start": "47",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-042-the-group-so42",
+   "number": null,
+   "title": "The Group SO(4,2)",
+   "level": 1,
+   "page_start": 49,
+   "page_end": 49,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "49",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-043-motivation-for-introducing-so42",
+   "number": null,
+   "title": "Motivation for Introducing SO(4,2)",
+   "level": 2,
+   "page_start": 49,
+   "page_end": 50,
+   "n_chars": 2533,
+   "n_words": 504,
+   "label_start": "49",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-044-casimir-operators",
+   "number": null,
+   "title": "Casimir Operators",
+   "level": 2,
+   "page_start": 50,
+   "page_end": 53,
+   "n_chars": 4351,
+   "n_words": 860,
+   "label_start": "50",
+   "label_end": "53"
+  },
+  {
+   "id": "sec-045-some-group-theoretical-results",
+   "number": null,
+   "title": "Some Group Theoretical Results",
+   "level": 2,
+   "page_start": 53,
+   "page_end": 55,
+   "n_chars": 4596,
+   "n_words": 904,
+   "label_start": "53",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-046-subgroups-of-so42",
+   "number": null,
+   "title": "Subgroups of SO(4,2)",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 56,
+   "n_chars": 2523,
+   "n_words": 556,
+   "label_start": "55",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-047-time-dependence-of-so42-generators",
+   "number": null,
+   "title": "Time Dependence of SO(4,2) Generators",
+   "level": 2,
+   "page_start": 56,
+   "page_end": 57,
+   "n_chars": 1229,
+   "n_words": 208,
+   "label_start": "56",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-048-expressing-the-schrodinger-equation-in-terms-of",
+   "number": null,
+   "title": "Expressing the Schrodinger Equation in Terms of the Generators of SO(4,2)",
+   "level": 2,
+   "page_start": 57,
+   "page_end": 57,
+   "n_chars": 1028,
+   "n_words": 189,
+   "label_start": "57",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-049-so42-calculation-of-the-radiative-shift-for-the",
+   "number": null,
+   "title": "SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+   "level": 1,
+   "page_start": 57,
+   "page_end": 60,
+   "n_chars": 5609,
+   "n_words": 1097,
+   "label_start": "57",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-050-generating-function-for-the-shifts",
+   "number": null,
+   "title": "Generating Function for the Shifts",
+   "level": 2,
+   "page_start": 60,
+   "page_end": 61,
+   "n_chars": 1563,
+   "n_words": 370,
+   "label_start": "60",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-051-the-shift-between-degenerate-levels",
+   "number": null,
+   "title": "The Shift Between Degenerate Levels",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 63,
+   "n_chars": 3750,
+   "n_words": 836,
+   "label_start": "61",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-052-conclusion-and-future-research",
+   "number": null,
+   "title": "Conclusion and Future Research",
+   "level": 1,
+   "page_start": 63,
+   "page_end": 63,
+   "n_chars": 1994,
+   "n_words": 308,
+   "label_start": "63",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-053-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 63,
+   "page_end": 68,
+   "n_chars": 22217,
+   "n_words": 3482,
+   "label_start": "63",
+   "label_end": "68"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 54,
+  "toc_inferred_entries": 0,
+  "figure_entries": 9,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 16,
+    "items": [
+     "1 Introduction",
+     "2 Background",
+     "8 SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+     "9 Conclusion and Future Research",
+     "1 Introduction",
+     "1.1 Objective of this paper",
+     "1.2 Outline of this Paper",
+     "1.3 Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger",
+     "1.4 The Dirac Hydrogen Atom",
+     "2 Background",
+     "2.1 The Relationship between Symmetry and Conserved Quantities",
+     "2.2 Non-Invariance Groups and Spectrum Generating Group",
+     "8 SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+     "8.1 Generating Function for the Shifts",
+     "8.2 The Shift Between Degenerate Levels",
+     "9 Conclusion and Future Research"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 55,
+  "chars_total": 187177,
+  "furniture_lines_stripped": 0
+ }
+}
