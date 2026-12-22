@@ -20,10 +20,10 @@ namespace CentralExtension.Cech.Genus4
 
 /-- The genus-4 model surface. -/
 def genus4 : TriSurface 19 75 50 :=
-  ⟨fA, fB, fC, eA, eB, paths, vertDeg, linkRank, oppPos, isAdj, faceChernInt⟩
+  ⟨fA, fB, fC, eA, eB, paths, vertDeg, linkRank, oppPos, isAdj, faceChernInt, 90⟩
 
 instance genus4_valid : genus4.Valid :=
-  ⟨cert, colD, edge_ne, side_sq, face_distinct, face0_unique, isAdj_ne, isAdj_symm,
+  ⟨by decide, cert, colD, edge_ne, side_sq, face_distinct, face0_unique, isAdj_ne, isAdj_symm,
     edgeBase90_self, edgeBase90_antisymm, face_opp_props, face_unique_of_subset,
     face_gauss_bonnet_90⟩
 
