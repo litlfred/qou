@@ -22,3 +22,10 @@ A Lean statement over a site derives H²(M, O^×) = 0 from the exponential seque
 2026-12-22: claimed by thread "Complete the lifting and climax-volume results".
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): the exact-sequence step is proved over any site: `MathlibExt.sheaf_H_subsingleton_of_shortExact` (H^n of the middle and H^(n+1) of the left sheaf zero give H^n of the quotient zero). File `SheafCohomologyVanishing.lean` in /mnt/project-files/milestone-drain-2026-12-22/round5/R5-F2-followon-lean/, waiting for the owner card. Open: exactness of the exponential sequence, H^2(M, O) = 0 and H^3(M, Z) = 0 on a closed surface, or a citation with a locator for each.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): proved in Lean in the Čech form the tower uses, for the band of nowhere-zero continuous functions. On branch `claude/project-thread-r08moh`, waiting for the owner card; axioms propext, Classical.choice, Quot.sound only.
+
+- `CentralExtension.Cech.class_eq_one` (MathlibExt/CechH2ContinuousBand.lean): on a cover with no four distinct members meeting, with continuous logarithms on triple intersections, the Čech H^2 with this band is trivial. No H^3(M, Z) input is needed.
+- `QOU.Transcendental.LiftingDescent.star_band_unobstructed`: for the open-star cover of any finite complex of dimension at most two (so any triangulated closed surface) both hypotheses hold, the class is trivial, and every level of the gerbe tower lifts.
+
+Open: the bands of smooth and of holomorphic functions; Radó's theorem (every closed surface can be triangulated); the comparison of this Čech group with derived-functor cohomology.

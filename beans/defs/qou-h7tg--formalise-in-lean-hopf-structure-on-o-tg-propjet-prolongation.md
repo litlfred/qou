@@ -28,3 +28,5 @@ Both in Lean without sorry or new axioms, or the owner rules the citation suffic
 
 - Item 1: `TangentHopf.lean`: `QOU.LiftingDescent.tangentHopfAlgebra`, `tangentSection_hopf`, `tangentRetract_hopf`, over any commutative ring. Target `lean/TwistedFrobeniusHopf/TangentHopf.lean`.
 - Item 2: `TangentHopfNoIntegral.lean`: `QOU.LiftingDescent.tangent_no_integral_field`. Over a field of characteristic zero, if some tangent vector at the unit is nonzero (Lie(G) nonzero), every left integral on T(A) is zero. For G of finite type in characteristic zero, Lie(G) nonzero is the same as dim G >= 1; that equivalence (smoothness, Cartier) is not in Lean.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): the two files are now on branch `claude/project-thread-r08moh`. The last theorem is restated over a commutative Q-algebra as `QOU.LiftingDescent.tangent_no_integral_of_isUnit` (it replaces `tangent_no_integral_field`; over a field of characteristic zero the unit hypothesis is Lie(G) nonzero).

@@ -25,3 +25,5 @@ No sorry or new axioms, or the owner rules the citation sufficient.
 2026-12-22: claimed by thread "Complete the lifting and climax-volume results".
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): item 1 proved on branch `claude/project-thread-r08moh`: `QOU.LiftingDescent.trace_id_tower_pivotal`. Item 2 proved for the finite cellular model: `MathlibExt.cellEuler_eq_mul`, `cellEuler_sphere_bundle`, file `CellularEulerFibration.lean` in /mnt/project-files/milestone-drain-2026-12-22/round5/R5-F2-followon-lean/. That a bundle of finite CW complexes has such a cell structure stays cited. Both wait for the owner card.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): `CellularEulerFibration.lean` is now on branch `claude/project-thread-r08moh`.

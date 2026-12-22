@@ -23,3 +23,5 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/MISWAbelianisationCar
 - Residues: `circleIntegral_principal_parts`, and the two combined, `tendsto_orderedProd_circle`: around a circle the limit is exp((2 pi i times the sum of enclosed residues) H). Circles only, not a general cycle.
 - Open: the jet prolongation step, the Killing-norm identity, and the reduction of the surface-ordered integral to the path-ordered one. The Cartan hypothesis stays an assumption. mi-sw-abelianisation stays a conjecture.
 - MISWAbelianisationCartan.lean, named above, was not found in this thread's checkout or in the fetched history of main.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): the Cartan limit files are now on branch `claude/project-thread-r08moh`.
