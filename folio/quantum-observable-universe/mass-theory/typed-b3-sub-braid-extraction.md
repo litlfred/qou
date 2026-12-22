@@ -32,7 +32,7 @@ The single open hypothesis is:
 
 This is **categorically verified** via two canonical evaluation runs:
 - the canonical formalism — F_3's ε^6 leading coefficient is **exactly** $-3\sqrt{3}/4 = -2 \cdot b(1)^3$.
-- the canonical formalism — categorical residual after N=3 is $-0.0066$ ppm (112$\times$ tightening), validating the magnitude.
+- At the auxiliary loop parameter $z_{\mathrm{aux}} > 0$ with $z_{\mathrm{aux}}^2 = q/(q+1)^2$, the extracted $c_3$ is close to $-2$. At the canonical $z = q^3/(q^2+1)$ it is not, so this run does not establish the magnitude there.
 
 A proof of this hypothesis requires:
 

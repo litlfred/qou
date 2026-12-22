@@ -68,7 +68,11 @@ export default chapter({
         "quantum-bloch-group-framework-connection",
         "phi-q-piece",
         "rogers-dilogarithm-reflection",
+        "rogers-dilogarithm-real-line",
+        "rogers-dilogarithm-real-line-proof",
         "rogers-abel-five-term",
+        "rogers-five-term-one-complex-argument",
+        "rogers-five-term-one-complex-argument-proof",
       ],
     }),
     section({

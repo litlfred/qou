@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-10T01:59:05.909456+00:00",
-  "commitSha": "389c49b89251dc5d5206dbd482bd9b0ab6581d5b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:12:58.326174+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "delta_net_matches_md",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 230,
+  "durationMs": 463,
   "computation": "probe-path-a-net-vs-trm-leading-order",
   "scriptFile": "probe_path_a_net_vs_trm_leading_order.py",
   "scriptHash": "a1dadcf371f0",
-  "scriptCommitSha": "70d1ade3832f9523c0f49d2a17fe66a4d8e3c3b9",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,13 +25,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/probe_path_a_net_vs_trm_leading_order.py"
+    ],
+    "reproduce": "python3 -u computations/probes/probe_path_a_net_vs_trm_leading_order.py"
   },
   "description": "Path A test for the borromean-quark energy-scale ansatz: compares the counit net difference ε(ΔNF)=h²/2−h against the Markov-trace difference tr_M(ΔNF) of the nucleon single-wrap NF, symbolically exact. Determines whether the per-braid mass tower reproduces the unweighted net at leading order (ansatz derivable) or differs by the Markov weight z (ansatz is a counit structural choice). Derive-or-refute; nothing wired.",
   "auditOnly": "docs/audits/2026-07-04-deuteron-dressing-is-proton-net.md",
