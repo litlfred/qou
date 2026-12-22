@@ -2,7 +2,7 @@
 # qou-93to
 $schema: bean/1.0.0
 title: 'Formalise madlenerreinert1993 in Lean (lem:generator-choice, provedIn)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T11:40:00Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,7 @@ Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then ne
 ## Done when
 
 Lean proves the statement madlenerreinert1993 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## Claimed 2026-12-22 (Bragg/FCC thread, A2 drain)
+
+Lean proof drafted on branch claude/ugb-generator-choice-1797936982: `UGB.UnitalGroebner.GeneratorChoice.generator_choice` (applies the Gröbner property to u·h·v itself; no S-polynomial minimisation needed), with a non-vacuity witness over ℤ. Awaiting the owner card before a PR.
