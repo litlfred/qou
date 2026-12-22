@@ -10,14 +10,14 @@ The categorical helicity `ℋ_q` of a vortex configuration is conserved
 under the quantum Euler equation (`dℋ_q/dt = 0`) and decomposes into
 writhe, twist, and linking contributions, with the writhe and twist of
 each filament obeying the Călugăreanu–White–Fuller relation
-`Wr_q + Tw_q = Lk_q`.
+`Wr + Tw = Lk`.
 
 LaTeX label: `prop:helicity-conservation`
 
 ## What the load-bearing claim is
 
 The md states (1) conservation `dℋ_q/dt = 0`, (2) the three-way topological
-decomposition `ℋ_q = writhe + twist + linking` with `Wr_q + Tw_q = Lk_q`,
+decomposition `ℋ_q = writhe + twist + linking` with `Wr + Tw = Lk`,
 (3) a Jones-polynomial refinement, and (4) the classical `q → 1` limit.
 
 ## 2026-08-31 — the decomposition is DERIVED; it used to be a class field
@@ -33,10 +33,10 @@ asserted nothing (AGENTS.md §3b-cond item 5; bean `qou-z9ws`).
 
 The repair is not a demotion.  Reading the `.md`, the decomposition is a
 **consequence**, not an axiom: `ℋ_q` is *defined* there as
-`Σ_i ∮_{ϱ_i} v·ω ds + 2 Σ_{i<j} lk_q(ϱ_i,ϱ_j) Γ_i Γ_j`, and part (2) claims
+`Σ_i ∮_{ϱ_i} v·ω ds + 2 Σ_{i<j} lk(ϱ_i,ϱ_j) Γ_i Γ_j`, and part (2) claims
 the self-helicity term splits as writhe + twist.  Given the two standard
-per-filament identities — Călugăreanu–White–Fuller `Wr_q + Tw_q = Lk_q` and
-the Moffatt–Ricca self-helicity `∮ v·ω ds = Lk_q · Γ²` — the split follows
+per-filament identities — Călugăreanu–White–Fuller `Wr + Tw = Lk` and
+the Moffatt–Ricca self-helicity `∮ v·ω ds = Lk · Γ²` — the split follows
 by summation, and *time-independence follows from the decomposition* rather
 than being assumed alongside it.  So `helicity_conservation` below derives
 **both** of its conjuncts from hypotheses about caller-supplied data, and
@@ -66,29 +66,28 @@ neither is a field of anything.
 
 namespace QOU.FluidDynamics
 
-/-- Helicity data of a single vortex filament `ϱ`: its `q`-deformed writhe,
+/-- Helicity data of a single vortex filament `ϱ`: its classical writhe,
 twist and self-linking, its quantised circulation `Γ^{(q)} = [j]_q [j+1]_q`,
 and its self-helicity `∮_ϱ v·ω ds`. -/
 structure FilamentHelicity where
-  /-- `q`-deformed writhe `Wr_q(ϱ)`. -/
+  /-- classical writhe `Wr(ϱ)`. -/
   Wr : ℝ
-  /-- `q`-deformed twist `Tw_q(ϱ)`. -/
+  /-- classical twist `Tw(ϱ)`. -/
   Tw : ℝ
-  /-- `q`-deformed self-linking `Lk_q(ϱ)`. -/
+  /-- classical self-linking `Lk(ϱ)`. -/
   Lk : ℝ
   /-- Quantised circulation `Γ^{(q)} = [j]_q [j+1]_q` at intensity level `j`. -/
   Gamma : ℝ
   /-- Self-helicity `∮_ϱ v·ω ds` of this filament. -/
   selfHelicity : ℝ
 
-/-- **Călugăreanu–White–Fuller relation** `Wr_q + Tw_q = Lk_q`, as a
-proposition about one caller-supplied filament.  Classical for the
-undeformed invariants; its `q`-deformation is asserted by the manuscript and
-is **not** proved here. -/
+/-- **Călugăreanu–White–Fuller relation** `Wr + Tw = Lk`, as a
+proposition about one caller-supplied filament, for the classical integer
+writhe, twist and self-linking (the classical theorem; not proved here). -/
 -- Ref: [leitner2026] prop:helicity-conservation
 def CWFHolds (f : FilamentHelicity) : Prop := f.Wr + f.Tw = f.Lk
 
-/-- **Moffatt–Ricca self-helicity identity** `∮_ϱ v·ω ds = Lk_q(ϱ)·(Γ^{(q)})²`,
+/-- **Moffatt–Ricca self-helicity identity** `∮_ϱ v·ω ds = Lk(ϱ)·(Γ^{(q)})²`,
 as a proposition about one caller-supplied filament.  Not proved here. -/
 -- Ref: [leitner2026] prop:helicity-conservation
 def SelfHelicityIsLinking (f : FilamentHelicity) : Prop :=
@@ -99,11 +98,11 @@ def SelfHelicityIsLinking (f : FilamentHelicity) : Prop :=
 def selfHelicitySum (fs : List FilamentHelicity) : ℝ :=
   (fs.map (fun f => f.selfHelicity)).sum
 
-/-- The writhe term `Σ_i Wr_q(ϱ_i)·(Γ_i^{(q)})²` of md part (2). -/
+/-- The writhe term `Σ_i Wr(ϱ_i)·(Γ_i^{(q)})²` of md part (2). -/
 def writheTerm (fs : List FilamentHelicity) : ℝ :=
   (fs.map (fun f => f.Wr * f.Gamma ^ 2)).sum
 
-/-- The twist term `Σ_i Tw_q(ϱ_i)·(Γ_i^{(q)})²` of md part (2). -/
+/-- The twist term `Σ_i Tw(ϱ_i)·(Γ_i^{(q)})²` of md part (2). -/
 def twistTerm (fs : List FilamentHelicity) : ℝ :=
   (fs.map (fun f => f.Tw * f.Gamma ^ 2)).sum
 

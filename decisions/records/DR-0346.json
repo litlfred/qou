@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L519",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L519",
+      "ref": "docs/coordination/owner-rulings.md#L712",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L712",
       "quote": "no approbal given yet -- changes to selection rule"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 519"
+      "note": "from owner-rulings.md line 712"
     }
   ],
   "summary": "Clarification: no approval has been given for any change to the selection rule",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L519",
+  "targetLabel": "docs/coordination/owner-rulings.md#L712",
   "tags": {
     "roles": [
       "adjudicator",

@@ -10,6 +10,8 @@ from qou_substrate.constants import q_at
 
 mp.mp.dps = 40
 q = mp.mpf(str(q_at()))
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 me = +_CODATA_M_E
 Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))

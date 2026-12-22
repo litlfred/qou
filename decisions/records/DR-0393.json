@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L566",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L566",
+      "ref": "docs/coordination/owner-rulings.md#L759",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L759",
       "quote": "Kuniba–Maruyama–Okado models"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 566"
+      "note": "from owner-rulings.md line 759"
     }
   ],
   "summary": "ν_q route B* item (iv): after the multi-species lift came back negative, pursue the Kuniba–Maruyama–Okado (tetrahedron-equation, 3-D R) models for a genuinely d-dimensional…",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L566",
+  "targetLabel": "docs/coordination/owner-rulings.md#L759",
   "tags": {
     "roles": [
       "adjudicator",

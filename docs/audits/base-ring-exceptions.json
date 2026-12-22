@@ -707,11 +707,6 @@
    "pr": "#11409",
    "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
   },
-  "QOU/Confinement/QBetaChiralitySymmetricPoint.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: Application type mismatch: The argument IsUnit.mk0 ?m.159 ?m.164 has type @IsUnit ?m.157 (@MonoidWithZero.toMo). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",

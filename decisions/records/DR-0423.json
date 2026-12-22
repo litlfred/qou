@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L596",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L596",
+      "ref": "docs/coordination/owner-rulings.md#L789",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L789",
       "quote": "Do we have siblings working on all derivation gaps for the mass Tower? … Reuse idle + F9 (Recommended)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 596"
+      "note": "from owner-rulings.md line 789"
     }
   ],
   "summary": "Staff the three unowned mass-tower derivation gaps with existing siblings",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L596",
+  "targetLabel": "docs/coordination/owner-rulings.md#L789",
   "tags": {
     "roles": [
       "adjudicator",
