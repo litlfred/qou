@@ -86,3 +86,6 @@ separately because `hecke_core.G` has no exact counterpart to compare against.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 — re-measured (thread "Probe lattice stiffness and anisotropy")
+Still deferred: computations/substrate/hecke_core.py still exports z, h, q0, qi as Python float and G as a float64 ndarray, so the condition this bean names for draining (hecke_core made exact) has not happened. Nothing to do here until it does.

@@ -115,3 +115,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 — re-measured (thread "Probe lattice stiffness and anisotropy")
+On main: 17 of the 25 computations/qns_*.py files use math and no mpmath; 4 use mpmath. Read qns_amplitude_step_probe: it is an RK2 time-stepping simulation (thousands of steps, T = 50 eddy), and its header declares the float64 exploratory tier on purpose. For these, the step-size error dominates float64 rounding, so an mpmath port costs a lot and buys little. Whether the q-NS simulation probes are exempt from the no-float64 rule is an owner call, not a mechanical drain. Not claimed.
