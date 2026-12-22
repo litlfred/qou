@@ -2,14 +2,14 @@
 # qou-rlqb
 $schema: bean/1.0.0
 title: 'Issue #8010: Precision gates: 11 red ratchets on main'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-19T06:00:00Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-5vkl
 ---
 
@@ -56,3 +56,6 @@ Ratchets now green: mixed mpf/f64 serializer (22 to 0), reference-literal (0 NEW
 2026-12-19: Owner card "Use h² everywhere" implemented on PR 15798 (commit 364642bd5a, merged main at e2ed2583bf). EM Form-B α cubic uses h² in all 18 former ħ_q² producers; witnesses regenerated; 1/α = 137.03599912695. EW α_v cubic left on ħ_q²; separate owner card.
 
 2026-12-19: EW α_v cubic switched to h² too (owner card 11:53Z), PR 15798 commit 8dc7705f57.
+
+## 2026-12-22 re-measure (thread "Explore q phase transitions for BAO and little red dots")
+`bash scripts/precision-gates.sh` on main 11ee557d6c (qou_substrate installed): exit 1, 14 red: q0-anchor flip, q0-anchor refill, import-time dps, never-raises-dps, float64-padding, reference-literal, witness-value copy, integer-field typing, mpf json encoder, truncating-open import, c_3 superseded-literal guard (self-test), short-decimal padding (self-test), mixed mpf/f64 -> serializer, witness provenance completeness. PR 17199 fixes c_3 and short-decimal (self-test and one --strict growth) at the source. The other 12 remain. A full run takes ~20 min.
