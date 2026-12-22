@@ -2,7 +2,7 @@
 # qou-yax5
 $schema: bean/1.0.0
 title: y_lambda / H4 block projectors are pinned to R for no reason — lift to LinearOrderedField, then generic Field + poincare-nonzero
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -137,3 +137,5 @@ already carry.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain), re-measured on main 9676a20141: `HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean:857` `def H4.poincare {K : Type u} [CommRing K] (q : K) : K`, with `H4.poincare_pos`/`_ne_zero` over `[LinearOrder K] [IsStrictOrderedRing K]` and the `blockSym4` etc. over `[CommRing K]`; the file carries a "not tied to ℝ (bean qou-yax5)" section. Done.

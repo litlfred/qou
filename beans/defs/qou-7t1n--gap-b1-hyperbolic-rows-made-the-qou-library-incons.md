@@ -2,7 +2,7 @@
 # qou-7t1n
 $schema: bean/1.0.0
 title: 'GAP: b1_hyperbolic_rows made the QOU library inconsistent (FIXED); audit the same shape elsewhere'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -192,3 +192,5 @@ this session's cases fall to a two-line witness.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain), audit run on main 9676a20141: there are **no live `axiom` declarations** left under `folio/quantum-observable-universe/lean/` (comment-stripped scan of all .lean files, excluding .lake: 0 matches of `axiom <name>`; the 38 textual hits are all inside docstrings recording removed axioms, e.g. b1_hyperbolic_rows, schrijver_*, JonesMarkovCoefficient_sum_eq_one). So the inconsistent shape cannot recur from an axiom; it can only enter as a new axiom, which the axiom ratchet blocks.
