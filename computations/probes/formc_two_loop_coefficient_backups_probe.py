@@ -100,7 +100,8 @@ def main() -> int:
         "illustrates the Lean theorem no_second_order_germ.")
     wb.add_data("slots", rows)
     wb.add_data("germ_table", germ)
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR  # q0 stamp (qou-3f7a)
+    wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     return 0
 
 
