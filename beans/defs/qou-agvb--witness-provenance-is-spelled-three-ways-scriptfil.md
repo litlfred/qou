@@ -198,3 +198,11 @@ Moved values:
 - rev-bounded-excess-lower-bound.witness.json
 - rev-sqrt-n-upper-bound.witness.json
 - whitehead-c0-tower.witness.json
+
+## 2026-12-22 moved values traced (thread "Update the shape-of-a-drum work for the vacuum ring")
+Causes of all 51 "Moved values", plus the leftovers from qou-vn63 and phase-b-lr-branching-constraint, are in /mnt/project-files/moved-results-2026-12-22/README.md. Each producer was re-run at its own commit and on main, and 17 moves were bisected to their commits. In summary:
+- 26 moved with the binding rulings: site-sum Coulomb (#12889, 2026-12-07), the shell-term Richardson extrapolation (9aa0b994832, 2026-12-11) and the mass-table refresh ec9ff86bc18.
+- 10 moved with constants: CODATA parse precision (69786ab2195) and CODATA 2022 inputs.
+- 7 are bugs: multi-level-jet-sum gives nan (cited by sim:multi-level-jet-sum), bpp-a-dependence-bound fails 4 assertions, and others crash or fail on imports.
+- 15 are noise or run settings.
+No committed value has been changed. The owner card on how to refresh them is pending.
