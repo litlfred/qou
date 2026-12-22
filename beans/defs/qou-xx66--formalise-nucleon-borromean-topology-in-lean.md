@@ -2,7 +2,7 @@
 # qou-xx66
 $schema: bean/1.0.0
 title: Formalise in Lean the cited result lem:nucleon-borromean-topology (provedIn thurston1978)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -24,3 +24,6 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 
 ## Plan (owner card 2026-12-22 17:26Z 'Torsion PR, then Thurston')
 Layers, each its own module: (a) S³ ∖ Hopf ≃ₜ Circle × Circle × Ioo 0 1, (z,w) ↦ (z/|z|, w/|w|, |z|²); (b) z ↦ z^d on Circle is a d-sheeted IsCoveringMap. Mathlib (pinned 2025-10-14) has no covering-map constructions at all, so (b) needs the general fact that the quotient by a free action of a finite group on a Hausdorff space is a covering, plus Circle/μ_d ≃ Circle; (c) hypothesis class CoverMultiplicativeVolume (Gromov–Thurston, cited) and Vol(S³∖Hopf) = 0 from V = d·V for d = 2.
+
+## Closed 2026-12-22
+Evidence: PR #17506 merged into litlfred/qou (owner card taps in docs/coordination/owner-rulings.md).
