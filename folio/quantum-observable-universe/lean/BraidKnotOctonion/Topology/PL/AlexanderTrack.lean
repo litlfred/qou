@@ -126,7 +126,6 @@ lemma isPolyhedron_outSet (ψ : E →ₗ[ℝ] ℝ) : IsPolyhedron ℝ (outSet R 
 theorem isPL_alexTrack (hc : ∀ y, (∀ k, c k y = 0) → y = 0) {f : E → E} (hf : IsPL ℝ f)
     (hR : ∀ y, (∃ k, R ≤ |c k y|) → f y = y) :
     IsPL ℝ fun p : ℝ × E => alexFun f (clamp01 p.1 : ℝ) p.2 := by
-  classical
   obtain ⟨ι, _, K, A, hK, hKu, hfA⟩ := hf
   choose κ hκ φ r hKeq using hK
   haveI : ∀ j, Fintype (κ j) := hκ
