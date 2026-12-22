@@ -24,6 +24,9 @@ block's own narrative proof already asserts**:
 * `prf:q-dilogarithm-unique` -- *"The solution space of the level-2
   shuffle recursion is one-dimensional modulo lower-level primitives"*
   -> `pentagon_rigid`.
+  That block is retired: for the five-term relation the rigidity fails
+  (`QOU.FiveTermNotRankOne.not_rank_one`).  The implication from
+  `pentagon_rigid` proved below is unaffected.
 
 Each is a **kernel-triviality** statement about a single element, from
 which two-element uniqueness is *derived* by subtraction.  That is what
