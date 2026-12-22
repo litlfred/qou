@@ -106,6 +106,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-22 — done (thread "Clear the stabilization platform chores", lane R5-N4)
 Both classes this bean calls real were re-run at f34646c47b in disposable worktrees and compared by value.
-- `canonical_trm_reference.py`: 27 other scripts name it today, not 136. 25 were re-run without error; `tr_m_algebraic_q.py` times out at 60 s; two audits have no witness of their own and were not run. The values agree to 15 digits or are unchanged, except for path-b-defect-binding-probe, rho-f-categorical-probe and proton-mass-codata-50dps.
+- `canonical_trm_reference.py`: 28 scripts name it today, not 136. 25 were re-run without error; `tr_m_algebraic_q.py` times out at 60 s; two audits have no witness of their own and were not run. The values agree to 15 digits or are unchanged, except for path-b-defect-binding-probe, rho-f-categorical-probe and proton-mass-codata-50dps.
 - `E_HARTREE`: of the scripts that name it, the 8 with a witness of their own were re-run. 6 are unchanged, atom-electron-mass differs by 4e-12 keV in one leaf, and coupled-qou-beyond-sm-predictive moves by about 7e-10 relative.
 The four that moved go to qou-5glq (witness-sweep/7tr2-moved.txt). The other five module questions were already settled as false flags above.
