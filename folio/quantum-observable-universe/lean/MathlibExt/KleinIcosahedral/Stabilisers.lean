@@ -17,29 +17,29 @@ import Mathlib.GroupTheory.PGroup
 
 namespace KleinIcosahedral
 
-variable {K : Type*} [Field K] {z : K}
+variable {K : Type*} [CommRing K] [IsDomain K] {z : K}
 
 /-- The point `[1 : 0]`, under the vertices. -/
-def ptV (K : Type*) [Field K] : Line K := pt 1 0 (by simp)
+def ptV (K : Type*) [CommRing K] [IsDomain K] : Line K := pt 1 0 (by simp)
 /-- The point `[0 : 1]`, under the face centres. -/
-def ptF (K : Type*) [Field K] : Line K := pt 0 1 (by simp)
+def ptF (K : Type*) [CommRing K] [IsDomain K] : Line K := pt 0 1 (by simp)
 /-- The point `[1 : 1]`, under the edge midpoints. -/
-def ptE (K : Type*) [Field K] : Line K := pt 1 1 (by simp)
+def ptE (K : Type*) [CommRing K] [IsDomain K] : Line K := pt 1 1 (by simp)
 
 variable (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
 
-theorem quot_eq_ptV (h5 : (5 : K) ≠ 0) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
-    quot h2 h3 h5 (pt x y hv) = ptV K ↔ vtx x y = 0 := by
+theorem quot_eq_ptV (hz : IsPrimitiveRoot z 5) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
+    quot h2 h3 hz (pt x y hv) = ptV K ↔ vtx x y = 0 := by
   rw [quot_pt, ptV, pt_eq_iff, mul_zero, mul_one, eq_comm]
   simp [c1728 h2 h3]
 
-theorem quot_eq_ptF (h5 : (5 : K) ≠ 0) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
-    quot h2 h3 h5 (pt x y hv) = ptF K ↔ face x y = 0 := by
+theorem quot_eq_ptF (hz : IsPrimitiveRoot z 5) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
+    quot h2 h3 hz (pt x y hv) = ptF K ↔ face x y = 0 := by
   rw [quot_pt, ptF, pt_eq_iff]
   simp
 
-theorem quot_eq_ptE (h5 : (5 : K) ≠ 0) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
-    quot h2 h3 h5 (pt x y hv) = ptE K ↔ edge x y = 0 := by
+theorem quot_eq_ptE (hz : IsPrimitiveRoot z 5) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
+    quot h2 h3 hz (pt x y hv) = ptE K ↔ edge x y = 0 := by
   rw [quot_pt, ptE, pt_eq_iff, mul_one, mul_one, ← edge_sq_add_face_cube]
   simp
 
@@ -57,7 +57,7 @@ theorem five_eq_zero {Q : K → K → K} {x y : K} (h : five z Q x y = 0) :
   · exact ⟨4, h⟩
 
 theorem fixS (hz : IsPrimitiveRoot z 5) {n : ℕ} (hn : z ^ n ≠ 1) (p : Line K)
-    (h : act hz (aS ^ n) p = p) : quot h2 h3 (five_ne hz) p = ptV K := by
+    (h : act hz (aS ^ n) p = p) : quot h2 h3 hz p = ptV K := by
   induction p using Line.ind with | h x y hv => ?_
   obtain ⟨h1, e1⟩ := rS_pow_pt hz n x y hv
   rw [(act_word hz n).1, e1, pt_eq_iff] at h
@@ -121,9 +121,9 @@ theorem orderOf_conj (c g : A5) : orderOf (c * g * c⁻¹) = orderOf g :=
 the point in the quotient tells which. -/
 theorem fixed_cases (hz : IsPrimitiveRoot z 5) {g : A5} (hg : g ≠ 1) {p : Line K}
     (h : act hz g p = p) :
-    (orderOf g = 5 ∧ quot h2 h3 (five_ne hz) p = ptV K) ∨
-    (orderOf g = 3 ∧ quot h2 h3 (five_ne hz) p = ptF K) ∨
-    (orderOf g = 2 ∧ quot h2 h3 (five_ne hz) p = ptE K) := by
+    (orderOf g = 5 ∧ quot h2 h3 hz p = ptV K) ∨
+    (orderOf g = 3 ∧ quot h2 h3 hz p = ptF K) ∨
+    (orderOf g = 2 ∧ quot h2 h3 hz p = ptE K) := by
   obtain ⟨c, hc⟩ := (conj_class g).resolve_left hg
   have h' := (act_conj hz c g p).mpr h
   rw [← quot_act h2 h3 hz c p, ← orderOf_conj c g]
@@ -162,10 +162,10 @@ theorem fix_rotate (hz : IsPrimitiveRoot z 5) {x y : K} (hv : (x, y) ≠ (0 : K 
   exact h h1
 
 theorem exists_fix5 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptV K) : ∃ g : A5, orderOf g = 5 ∧ act hz g p = p := by
-  have e : quot h2 h3 (five_ne hz) (ptV K) = ptV K := by
+    (h : quot h2 h3 hz p = ptV K) : ∃ g : A5, orderOf g = 5 ∧ act hz g p = p := by
+  have e : quot h2 h3 hz (ptV K) = ptV K := by
     rw [show ptV K = pt 1 0 (by simp) from rfl]
-    exact (quot_eq_ptV h2 h3 (five_ne hz) _).mpr (by simp [vtx])
+    exact (quot_eq_ptV h2 h3 hz _).mpr (by simp [vtx])
   obtain ⟨c, hc⟩ := (quot_eq_iff h2 h3 hz p (ptV K)).mp (h.trans e.symm)
   refine ⟨c⁻¹ * aS * c⁻¹⁻¹, (orderOf_conj _ _).trans orderOf_aS, ?_⟩
   rw [← act_conj hz c, hc, show c * (c⁻¹ * aS * c⁻¹⁻¹) * c⁻¹ = aS ^ 1 by group,
@@ -174,7 +174,7 @@ theorem exists_fix5 (hz : IsPrimitiveRoot z 5) (p : Line K)
   exact e1.trans (pt_congr (by ring))
 
 theorem exists_fix3 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptF K) : ∃ g : A5, orderOf g = 3 ∧ act hz g p = p := by
+    (h : quot h2 h3 hz p = ptF K) : ∃ g : A5, orderOf g = 3 ∧ act hz g p = p := by
   induction p using Line.ind with | h x y hv => ?_
   rw [quot_eq_ptF] at h
   have e := face_eq_prod (cyclo hz) x y
@@ -188,7 +188,7 @@ theorem exists_fix3 (hz : IsPrimitiveRoot z 5) (p : Line K)
     exact fix_rotate hz hv k fun hw => (fixR'_iff hz hw).mpr hk
 
 theorem exists_fix2 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptE K) : ∃ g : A5, orderOf g = 2 ∧ act hz g p = p := by
+    (h : quot h2 h3 hz p = ptE K) : ∃ g : A5, orderOf g = 2 ∧ act hz g p = p := by
   induction p using Line.ind with | h x y hv => ?_
   rw [quot_eq_ptE] at h
   have e := edge_eq_prod (cyclo hz) x y
@@ -269,7 +269,7 @@ theorem ptV_ne_ptE : ptV K ≠ ptE K := by simp [ptV, ptE, pt_eq_iff]
 theorem ptF_ne_ptE : ptF K ≠ ptE K := by simp [ptF, ptE, pt_eq_iff]
 
 theorem card_stab5 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptV K) : Nat.card (stab hz p) = 5 := by
+    (h : quot h2 h3 hz p = ptV K) : Nat.card (stab hz p) = 5 := by
   obtain ⟨g, ho, hg⟩ := exists_fix5 h2 h3 hz p h
   haveI : Fact (Nat.Prime 5) := ⟨by decide⟩
   refine (card_of_orders (stab hz p) 5 (fun a ha h1 => ?_) hg ho).resolve_right fun hd => ?_
@@ -282,7 +282,7 @@ theorem card_stab5 (hz : IsPrimitiveRoot z 5) (p : Line K)
     exact absurd this (by decide)
 
 theorem card_stab3 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptF K) : Nat.card (stab hz p) = 3 := by
+    (h : quot h2 h3 hz p = ptF K) : Nat.card (stab hz p) = 3 := by
   obtain ⟨g, ho, hg⟩ := exists_fix3 h2 h3 hz p h
   haveI : Fact (Nat.Prime 3) := ⟨by decide⟩
   refine (card_of_orders (stab hz p) 3 (fun a ha h1 => ?_) hg ho).resolve_right fun hd => ?_
@@ -295,7 +295,7 @@ theorem card_stab3 (hz : IsPrimitiveRoot z 5) (p : Line K)
     exact absurd this (by decide)
 
 theorem card_stab2 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (h : quot h2 h3 (five_ne hz) p = ptE K) : Nat.card (stab hz p) = 2 := by
+    (h : quot h2 h3 hz p = ptE K) : Nat.card (stab hz p) = 2 := by
   obtain ⟨g, ho, hg⟩ := exists_fix2 h2 h3 hz p h
   haveI : Fact (Nat.Prime 2) := ⟨by decide⟩
   have hall : ∀ a ∈ stab hz p, a ≠ 1 → orderOf a = 2 := fun a ha h1 => by
@@ -355,8 +355,8 @@ theorem card_stab2 (hz : IsPrimitiveRoot z 5) (p : Line K)
   rw [hz', Nat.card_zpowers, ho]
 
 theorem card_stab1 (hz : IsPrimitiveRoot z 5) (p : Line K)
-    (hV : quot h2 h3 (five_ne hz) p ≠ ptV K) (hF : quot h2 h3 (five_ne hz) p ≠ ptF K)
-    (hE : quot h2 h3 (five_ne hz) p ≠ ptE K) : Nat.card (stab hz p) = 1 := by
+    (hV : quot h2 h3 hz p ≠ ptV K) (hF : quot h2 h3 hz p ≠ ptF K)
+    (hE : quot h2 h3 hz p ≠ ptE K) : Nat.card (stab hz p) = 1 := by
   have : stab hz p = ⊥ := (Subgroup.eq_bot_iff_forall _).mpr fun a ha => by
     by_contra h1
     rcases fixed_cases h2 h3 hz h1 ha with e | e | e

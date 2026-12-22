@@ -4,7 +4,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 
 # A₅ acts on the projective line
 
-Let `K` be a field with a primitive fifth root of unity `z`, and `t = z + z⁴`. The Möbius maps
+Let `K` be an integral domain with a primitive fifth root of unity `z`, and `t = z + z⁴`. The Möbius maps
 
 * `S : [x : y] ↦ [zx : y]`,
 * `T : [x : y] ↦ [tx + y : x - ty]`,
@@ -22,7 +22,7 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 namespace KleinIcosahedral
 
-variable {K : Type*} [Field K] {z : K}
+variable {K : Type*} [CommRing K] [IsDomain K] {z : K}
 
 theorem cyclo (hz : IsPrimitiveRoot z 5) : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 := by
   have h1 : z - 1 ≠ 0 := sub_ne_zero.mpr (hz.ne_one (by decide))
@@ -53,11 +53,7 @@ def rT (hz : IsPrimitiveRoot z 5) : Equiv.Perm (Line K) :=
   mob (z + z ^ 4) 1 1 (-(z + z ^ 4))
     (by intro e; apply golden_ne hz; linear_combination -e)
 /-- The half-turn `U`. -/
-def rU (K : Type*) [Field K] : Equiv.Perm (Line K) := mob 0 (-1) 1 0 (by simp)
-
-/-- Two points with proportional coordinates are equal. -/
-theorem pt_congr {x y X Y : K} {h : (x, y) ≠ (0 : K × K)} {H : (X, Y) ≠ (0 : K × K)}
-    (e : x * Y = y * X) : pt x y h = pt X Y H := (pt_eq_iff h H).mpr e
+def rU (K : Type*) [CommRing K] [IsDomain K] : Equiv.Perm (Line K) := mob 0 (-1) 1 0 (by simp)
 
 theorem rS_pow_pt (hz : IsPrimitiveRoot z 5) (n : ℕ) (x y : K) (hv : (x, y) ≠ (0 : K × K)) :
     ∃ h, (rS hz ^ n) (pt x y hv) = pt (z ^ n * x) y h := by

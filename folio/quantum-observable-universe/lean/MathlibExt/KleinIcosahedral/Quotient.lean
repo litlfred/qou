@@ -7,7 +7,8 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 `quot : [x : y] ↦ [face³ : 1728 vtx⁵]` is a map of degree 60 from the projective line to itself.
 
 * `quot_eq_iff`: it takes the same value at two points exactly when `A₅` carries one to the other.
-* `quot_surjective`: over an algebraically closed field it is onto.
+* `quot_surjective`: it is onto when every polynomial over `K` of degree other than zero has a root,
+  that is, when `K` is an algebraically closed field.
 
 So the projective line is its own quotient by the icosahedral action.
 
@@ -15,12 +16,12 @@ Source: F. Klein, *Lectures on the Icosahedron* (1884), [klein1888].
 -/
 import MathlibExt.KleinIcosahedral.Action
 import MathlibExt.KleinIcosahedral.Separation
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Tactic.ComputeDegree
 
 namespace KleinIcosahedral
 
-variable {K : Type*} [Field K] {z : K}
+variable {K : Type*} [CommRing K] [IsDomain K] {z : K}
 
 /-- The face form and the vertex form have no common zero. -/
 theorem forms_ne (h5 : (5 : K) ≠ 0) {x y : K} (hv : (x, y) ≠ (0 : K × K)) (hf : face x y = 0)
@@ -55,32 +56,31 @@ theorem c1728 (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) : (1728 : K) ≠ 0 := by
   rw [this]
   exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
 
-theorem quot_ne (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) {x y : K}
+theorem quot_ne (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hz : IsPrimitiveRoot z 5) {x y : K}
     (hv : (x, y) ≠ (0 : K × K)) : (face x y ^ 3, 1728 * vtx x y ^ 5) ≠ (0 : K × K) := by
   intro e
   simp only [Prod.mk_eq_zero, mul_eq_zero, c1728 h2 h3, false_or] at e
-  exact forms_ne h5 hv (by simpa using e.1) (by simpa using e.2)
+  exact forms_ne (five_ne hz) hv (by simpa using e.1) (by simpa using e.2)
 
 /-- Klein's quotient map `[x : y] ↦ [face³ : 1728 vtx⁵]`. -/
-def quot (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) : Line K → Line K :=
-  Projectivization.lift
-    (fun v => pt (face v.1.1 v.1.2 ^ 3) (1728 * vtx v.1.1 v.1.2 ^ 5) (quot_ne h2 h3 h5 v.2))
-    (by
-      rintro ⟨⟨a, b⟩, ha⟩ ⟨⟨c, d⟩, hc⟩ r e
-      simp only [Prod.smul_mk, smul_eq_mul, Prod.mk.injEq] at e
-      obtain ⟨rfl, rfl⟩ := e
-      refine pt_congr ?_
-      simp only [face, vtx]
-      ring)
+def quot (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hz : IsPrimitiveRoot z 5) : Line K → Line K :=
+  Quotient.lift
+    (fun v => pt (face v.1.1 v.1.2 ^ 3) (1728 * vtx v.1.1 v.1.2 ^ 5) (quot_ne h2 h3 hz v.2))
+    fun v w (e : v.1.1 * w.1.2 = v.1.2 * w.1.1) => pt_congr <| by
+      have h := separation (cyclo hz) v.1.1 v.1.2 w.1.1 w.1.2
+      have e5 : v.1.1 ^ 5 * w.1.2 ^ 5 - v.1.2 ^ 5 * w.1.1 ^ 5 = 0 := by
+        rw [← mul_pow, ← mul_pow, e, sub_self]
+      rw [dihedral_factor, e5, mul_zero, zero_mul] at h
+      linear_combination 1728 * h
 
 variable (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
 
-theorem quot_pt (h5 : (5 : K) ≠ 0) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
-    quot h2 h3 h5 (pt x y hv)
-      = pt (face x y ^ 3) (1728 * vtx x y ^ 5) (quot_ne h2 h3 h5 hv) := rfl
+theorem quot_pt (hz : IsPrimitiveRoot z 5) {x y : K} (hv : (x, y) ≠ (0 : K × K)) :
+    quot h2 h3 hz (pt x y hv)
+      = pt (face x y ^ 3) (1728 * vtx x y ^ 5) (quot_ne h2 h3 hz hv) := rfl
 
-theorem quot_pt_eq_iff (h5 : (5 : K) ≠ 0) {x y X Y : K} (hv : (x, y) ≠ (0 : K × K))
-    (hw : (X, Y) ≠ (0 : K × K)) : quot h2 h3 h5 (pt x y hv) = quot h2 h3 h5 (pt X Y hw)
+theorem quot_pt_eq_iff (hz : IsPrimitiveRoot z 5) {x y X Y : K} (hv : (x, y) ≠ (0 : K × K))
+    (hw : (X, Y) ≠ (0 : K × K)) : quot h2 h3 hz (pt x y hv) = quot h2 h3 hz (pt X Y hw)
       ↔ face x y ^ 3 * vtx X Y ^ 5 - face X Y ^ 3 * vtx x y ^ 5 = 0 := by
   rw [quot_pt, quot_pt, pt_eq_iff]
   constructor
@@ -90,8 +90,8 @@ theorem quot_pt_eq_iff (h5 : (5 : K) ≠ 0) {x y X Y : K} (hv : (x, y) ≠ (0 : 
   · intro e; linear_combination 1728 * e
 
 /-- The permutations of the line that preserve the quotient map. -/
-def quotSub (h5 : (5 : K) ≠ 0) : Subgroup (Equiv.Perm (Line K)) where
-  carrier := {f | ∀ p, quot h2 h3 h5 (f p) = quot h2 h3 h5 p}
+def quotSub (hz : IsPrimitiveRoot z 5) : Subgroup (Equiv.Perm (Line K)) where
+  carrier := {f | ∀ p, quot h2 h3 hz (f p) = quot h2 h3 hz p}
   one_mem' := fun _ => rfl
   mul_mem' := fun {f g} hf hg p => (hf (g p)).trans (hg p)
   inv_mem' := fun {f} hf p => by
@@ -106,8 +106,8 @@ theorem unit_ne (hz : IsPrimitiveRoot z 5) : 5 * (z + z ^ 4) - 3 ≠ 0 := by
   exact one_ne_zero (α := K) (by linear_combination (5 * t + 8) * e - 25 * ht)
 
 theorem quot_act (hz : IsPrimitiveRoot z 5) (g : A5) (p : Line K) :
-    quot h2 h3 (five_ne hz) (act hz g p) = quot h2 h3 (five_ne hz) p := by
-  refine homOfRel_mem (rel hz) (quotSub h2 h3 (five_ne hz)) ?_ ?_ ?_ g p
+    quot h2 h3 hz (act hz g p) = quot h2 h3 hz p := by
+  refine homOfRel_mem (rel hz) (quotSub h2 h3 hz) ?_ ?_ ?_ g p
   · refine Line.ind fun x y hv => ?_
     obtain ⟨h1, e1⟩ := rS_pow_pt hz 1 x y hv
     rw [pow_one] at e1
@@ -149,14 +149,17 @@ theorem act_word (hz : IsPrimitiveRoot z 5) (n : ℕ) :
 
 theorem exists_pow (hz : IsPrimitiveRoot z 5) {P R : K} (h : P ^ 5 = R ^ 5) :
     ∃ k : ℕ, z ^ k * P = R := by
-  by_cases hP : P = 0
-  · refine ⟨0, ?_⟩
-    rw [hP, zero_pow (by decide)] at h
-    have : R = 0 := by simpa using h.symm
-    rw [hP, this, mul_zero]
-  · obtain ⟨k, -, hk⟩ := hz.eq_pow_of_pow_eq_one (ξ := R / P)
-      (by rw [div_pow, ← h, div_self (pow_ne_zero _ hP)])
-    exact ⟨k, by rw [hk, div_mul_cancel₀ _ hP]⟩
+  have hp : (R - P) * (R - z * P) * (R - z ^ 2 * P) * (R - z ^ 3 * P) * (R - z ^ 4 * P) = 0 := by
+    linear_combination (P^5 - P*R^4 + z^6*(-P^5 + P^4*R) + z^5*(P^5 - P^3*R^2) + z^3*(-P^3*R^2 + P^2*R^3) + z*(-P^5 + P^2*R^3)) * cyclo hz - h
+  rcases mul_eq_zero.mp hp with hp | hp
+  · rcases mul_eq_zero.mp hp with hp | hp
+    · rcases mul_eq_zero.mp hp with hp | hp
+      · rcases mul_eq_zero.mp hp with hp | hp
+        · exact ⟨0, by linear_combination -hp⟩
+        · exact ⟨1, by linear_combination -hp⟩
+      · exact ⟨2, by linear_combination -hp⟩
+    · exact ⟨3, by linear_combination -hp⟩
+  · exact ⟨4, by linear_combination -hp⟩
 
 /-- Two points with the same dihedral invariant lie in one orbit. -/
 theorem dihedral_orbit (hz : IsPrimitiveRoot z 5) {x y X Y : K} (hv : (x, y) ≠ (0 : K × K))
@@ -180,7 +183,7 @@ theorem dihedral_orbit (hz : IsPrimitiveRoot z 5) {x y X Y : K} (hv : (x, y) ≠
 /-- **Klein's separation theorem.** The quotient map takes the same value at two points exactly
 when the icosahedral group carries one to the other. -/
 theorem quot_eq_iff (hz : IsPrimitiveRoot z 5) (p q : Line K) :
-    quot h2 h3 (five_ne hz) p = quot h2 h3 (five_ne hz) q ↔ ∃ g : A5, act hz g p = q := by
+    quot h2 h3 hz p = quot h2 h3 hz q ↔ ∃ g : A5, act hz g p = q := by
   constructor
   swap
   · rintro ⟨g, rfl⟩; exact (quot_act h2 h3 hz g p).symm
@@ -214,9 +217,10 @@ theorem quot_eq_iff (hz : IsPrimitiveRoot z 5) (p q : Line K) :
   · exact turn 4 h
 
 open Polynomial in
-/-- Over an algebraically closed field the quotient map is onto. -/
-theorem quot_surjective [IsAlgClosed K] (h5 : (5 : K) ≠ 0) :
-    Function.Surjective (quot h2 h3 h5) := by
+/-- When every polynomial of degree other than zero has a root, the quotient map is onto. -/
+theorem quot_surjective (hK : ∀ p : K[X], p.degree ≠ 0 → ∃ x, p.IsRoot x)
+    (hz : IsPrimitiveRoot z 5) :
+    Function.Surjective (quot h2 h3 hz) := by
   refine Line.ind fun a b hv => ?_
   by_cases hb : b = 0
   · refine ⟨pt 1 0 (by simp), ?_⟩
@@ -246,7 +250,7 @@ theorem quot_surjective [IsAlgClosed K] (h5 : (5 : K) ≠ 0) :
       have e' := natDegree_eq_of_degree_eq_some (n := 0) e
       rw [natDegree_sub_eq_left_of_natDegree_lt d2, d1] at e'
       exact absurd e' (by decide)
-    obtain ⟨x, hx⟩ := IsAlgClosed.exists_root _ hd
+    obtain ⟨x, hx⟩ := hK _ hd
     refine ⟨pt x 1 (by simp), ?_⟩
     rw [quot_pt]
     refine pt_congr ?_

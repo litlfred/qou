@@ -20,7 +20,6 @@ The identities below hold over any commutative ring with an element `z` for whic
 Source: F. Klein, *Lectures on the Icosahedron* (1884), [klein1888].
 -/
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Field.Basic
 
 namespace KleinIcosahedral
 
