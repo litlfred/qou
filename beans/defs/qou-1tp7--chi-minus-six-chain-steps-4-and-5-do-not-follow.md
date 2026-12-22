@@ -22,3 +22,5 @@ folio/quantum-observable-universe/brings-surface/chi-minus-six-chain.md. Found w
 The block states which steps are assumptions, or gives an argument for them. Content change: needs the owner's approval.
 
 - 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)": drafting the corrected steps for an owner card.
+
+- 2026-12-22 (lane 3): corrected text drafted on a local branch (`chain-local`, patch /mnt/project-files/backlog-lanes-2026-12-22-lane3/chi-chain.patch): Step 4 says the obstructions exclude only g = 1; Step 5 takes the genus from the S5 base symmetry (owner ruling 2026-12-03) plus least genus, with the Lean bound g >= 4. Owner card out.
