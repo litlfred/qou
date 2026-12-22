@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T18:04:50.082801+00:00",
-  "commitSha": "43bf8b4d8c8819f5ee3c4b8b020096bad65b58b6",
+  "computedAt": "2026-12-22T18:19:31.014985+00:00",
+  "commitSha": "96aca4eb695f50455fa1d9618169d645603693f9",
   "assertions": [
     {
       "name": "weights_sum_to_one_qp",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 133,
+  "durationMs": 95,
   "computation": "qbeta-multiblock-ck-lambda-probe",
   "scriptFile": "qbeta_multiblock_ck_lambda_probe.py",
-  "scriptHash": "9885dd969bb3",
-  "scriptCommitSha": "43bf8b4d8c8819f5ee3c4b8b020096bad65b58b6",
+  "scriptHash": "cd618c1cd48a",
+  "scriptCommitSha": "96aca4eb695f50455fa1d9618169d645603693f9",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
