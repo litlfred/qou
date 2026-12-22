@@ -1,0 +1,113 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1108.5286v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1108.5286v3#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "5-7",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "24-29",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "24-29",
+    "block": "lem-sec-011-02"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#corollary:3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.2",
+    "pages": "24-29",
+    "block": "cor-sec-011-03"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "29-32",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "29-32",
+    "block": "thm-sec-012-02"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "29-32",
+    "block": "cor-sec-012-03"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "29-32",
+    "block": "cor-sec-012-04"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "32-34",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "arxiv-1108.5286v3#corollary:3.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.7",
+    "pages": "32-34",
+    "block": "cor-sec-013-02"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5fda5032525135b7b130ed708d75040e85295fab/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Hochschild homology of affine Hecke algebras",
+  "reference": "solleveld2022",
+  "authors": [
+   "Maarten Solleveld"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/1108.5286"
+ }
+}
