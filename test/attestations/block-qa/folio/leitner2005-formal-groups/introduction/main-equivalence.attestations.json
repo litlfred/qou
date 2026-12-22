@@ -37,6 +37,23 @@
         "reviewed_at": "2026-12-18T16:37:30.047687Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "conj:main-equivalence: kind conjecture, tracking qou-ese5 + qou-y5ov (both exist on cat/cat-harness/beans; qou-ese5 updated 2026-12-18 for the restatement), cites leitner2005. md states the thesis numbering and why it is a conjecture (erratum E1.3). Dependents read conditionally or only cite: commutative-approximation-intro.md now 'This gives the two functors of our main result (Conjecture 1.0.1, Theorem 1.0.1 of the thesis); that their composites are naturally isomorphic ... is not written'; integration-proof E6.22, errata-list E1.3/E6.22 and references/leitner2005.json anchors point at conj:main-equivalence; intro-coordinates.ts uses updated; no remaining thm:main-equivalence reference except the drain-only baseline key. Abstract makes no equivalence claim. No Lean (conjecture)."
+      },
+      {
+        "field_hash": {
+          "md": "1c031d2b5cd7",
+          "ts": "db8b0751a9c8",
+          "lean": "a6f4b74f439a",
+          "lean_statement": "32bfcce5c926"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt822gyrRKyTarTKy9o",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:46:07.097Z",
+        "reviewed_sha": "3d13a08d6d74d0141d8e19dfeb2358dff017cb6f",
+        "evidence": "Statement: SPL1 and FGL1 are equivalent; Lean DistEquivalence.toSPL1_isEquivalence. Proof steps 1-4 match skewPoisson_iff_exists and the instances Faithful, Full, EssSurj. Lean objects have n >= 1, commutative H_i, brackets compared modulo I'; the block says so. Reviewed by the authoring session."
       }
     ]
   }

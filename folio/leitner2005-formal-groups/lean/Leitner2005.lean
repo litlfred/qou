@@ -14,6 +14,7 @@ import Leitner2005.Thesis.DistAffineTorsion
 import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
 import Leitner2005.Thesis.DistDvps
+import Leitner2005.Thesis.DistEquivalence
 import Leitner2005.Thesis.DistFiltration
 import Leitner2005.Thesis.DistFlatness
 import Leitner2005.Thesis.DistHom
@@ -92,7 +93,9 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistAffineTorsion` (imports `QOU`): `B_λ` has no first order data for the affine group
   (errata E6.18, E2.6);
 * `Thesis.DistFlatness` (imports `QOU`): `Dist(G)` commutes with change of base ring, and `B_λ` is
-  flat exactly when its relations form a Gröbner–Shirshov basis.
+  flat exactly when its relations form a Gröbner–Shirshov basis;
+* `Thesis.DistEquivalence` (imports `QOU`): FGL1 and SPL1 are equivalent categories
+  (Theorem 1.0.1).
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.
