@@ -5726,6 +5726,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoLogbConst
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
+import QOU.Transcendental.MathlibExt.FaddeevIntegral
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
