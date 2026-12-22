@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L881",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L881"
+      "ref": "docs/coordination/owner-rulings.md#L1076",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1076"
     }
   ],
   "effects": [
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 881"
+      "note": "from owner-rulings.md line 1076"
     }
   ],
   "summary": "The coordinator keeps a handoff bean up to date (bean `qou-cohd`); siblings add status, PR, branches, beans to their section; always give the bean link (15:04Z)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L881",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1076",
   "tags": {
     "roles": [
       "adjudicator",

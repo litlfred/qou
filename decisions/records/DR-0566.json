@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L723",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L723",
+      "ref": "docs/coordination/owner-rulings.md#L916",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L916",
       "quote": "Switch to 2, 4, 6 (Rec.) … Retire it as a record (Rec.)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 723"
+      "note": "from owner-rulings.md line 916"
     }
   ],
   "summary": "Lean quark map uses partner counts 2, 4, 6; the one-marker weak-isospin class is retired",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L723",
+  "targetLabel": "docs/coordination/owner-rulings.md#L916",
   "tags": {
     "roles": [
       "adjudicator",

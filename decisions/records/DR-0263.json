@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L443",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L443"
+      "ref": "docs/coordination/owner-rulings.md#L636",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L636"
     }
   ],
   "decidedAt": "2026-11-29",
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 443"
+      "note": "from owner-rulings.md line 636"
     }
   ],
   "summary": "Extracted figures are shown under the licence the library entry records (arXiv non-exclusive), unless CC BY is confirmed",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L443",
+  "targetLabel": "docs/coordination/owner-rulings.md#L636",
   "tags": {
     "roles": [
       "adjudicator",

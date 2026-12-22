@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L874",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L874",
+      "ref": "docs/coordination/owner-rulings.md#L1069",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1069",
       "quote": "No project memory. We're swarming across multiple agents. When you put it in project memory, it is hiding it from other agents which is not good. I think the processes already say that you shouldn't be using project memory as a tool, but you should be using the knowledge, graph and work items as a way to store project memory. There's also a memory.md that can be used."
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 874"
+      "note": "from owner-rulings.md line 1069"
     }
   ],
   "summary": "No project memory, again",
   "createdAt": "2026-12-06",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L874",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1069",
   "tags": {
     "roles": [
       "adjudicator",

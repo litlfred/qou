@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L267",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L267",
+      "ref": "docs/coordination/owner-rulings.md#L457",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L457",
       "quote": "Dolbeault–Dirac reading … prove all in lean"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 267"
+      "note": "from owner-rulings.md line 457"
     }
   ],
   "summary": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L267",
+  "targetLabel": "docs/coordination/owner-rulings.md#L457",
   "tags": {
     "roles": [
       "adjudicator",

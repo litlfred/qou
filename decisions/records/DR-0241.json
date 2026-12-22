@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L451",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L451",
+      "ref": "docs/coordination/owner-rulings.md#L644",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L644",
       "quote": "When quoting the paper with a mistake, make sure that it is indicated somewhere with the nature of the mistake and the deviation reason for that from what was in the paper to what is in qou. May be added to the bibliographic data/ provenance data"
     }
   ],
@@ -55,7 +55,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 451"
+      "note": "from owner-rulings.md line 644"
     }
   ],
   "duplicateOf": "DR-0204",
@@ -63,7 +63,7 @@
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L451",
+  "targetLabel": "docs/coordination/owner-rulings.md#L644",
   "tags": {
     "roles": [
       "adjudicator",
