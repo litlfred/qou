@@ -18,4 +18,4 @@ When the fibre is identified with $A$, so that $\mathrm{Ad}(A)$ sits inside $A$,
 \end{equation}
 ```
 
-That the self-duality carries the image of $\sigma$ to a coadjoint orbit, and that observability holds for every gauge group acting irreducibly and non-trivially on $\mathrm{Ad}(A)$, is proved in [the orbit and observability proposition](#prop:fiber-adjoint-orbit-observability).
+For $G = \mathrm{SU}(2)$ and self-adjoint projectors on $\mathbb{C}^2$ the trace form carries the image of $\sigma$ to a coadjoint orbit, and in general observability holds for every group acting irreducibly and non-trivially on $\mathrm{Ad}(A)$; the first follows from [the orbit and observability proposition](#prop:fiber-adjoint-orbit-observability) together with the [projector orbit theorem](#thm:fai-projector-coadjoint-orbit-full), the second from the proposition alone.

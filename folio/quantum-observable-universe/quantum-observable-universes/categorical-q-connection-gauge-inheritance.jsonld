@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "When the categorical $q$-connection inherits the gauge freedom of its base connection",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
     "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
     "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique",
     "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique"

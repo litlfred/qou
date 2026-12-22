@@ -12,7 +12,7 @@
   ],
   "label": "prf:categorical-irreducible",
   "kind": "proof",
-  "title": "Proof of irreducibility from observability",
+  "title": "Proof of irreducibility from Schur's lemma",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-categorical-irreducible"
   ],

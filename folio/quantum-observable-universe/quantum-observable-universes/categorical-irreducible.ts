@@ -3,7 +3,7 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:categorical-irreducible",
   renamedFrom: ["conj:categorical-irreducible"],
-  title: "Irreducibility from observability",
+  title: "Irreducibility from Schur's lemma",
   lean: { ref: "qou:QOU.CategoricalIrreducible.hom_unit_adjoint_eq_zero", validation: "not_checked" },
   uses: ["def:categorical-instanton", "thm:su2-emergence"],
   proofs: ["prf:categorical-irreducible"],

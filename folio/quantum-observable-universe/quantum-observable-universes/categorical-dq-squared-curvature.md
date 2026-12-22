@@ -21,4 +21,4 @@ $$
   d_q^2 f = (1 - q^{-1})\bigl(q^{-1}\,x\,dx \wedge dy - dz \wedge dx\bigr),
 $$
 
-whose last term is not a multiple of $\omega_V = dx \wedge dy$. The [single-term formula for the operator $q^{-1} d + (1 - q^{-1})\,\varTheta \wedge \mathcal{L}_\xi$](#prop:dq-squared) concerns a different deformation, in which the Lie derivative replaces $\iota_\xi d$.
+whose last term, for $q \neq 1$, is not a multiple of $\omega_V = dx \wedge dy$. The [single-term formula for the operator $q^{-1} d + (1 - q^{-1})\,\varTheta \wedge \mathcal{L}_\xi$](#prop:dq-squared) concerns a different deformation, in which the Lie derivative replaces $\iota_\xi d$.

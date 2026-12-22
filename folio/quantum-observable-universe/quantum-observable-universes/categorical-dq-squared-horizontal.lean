@@ -8,8 +8,7 @@ Block: `prop:categorical-dq-squared-horizontal`.
 
 `M` is the module of forms over a commutative ring `R`, `d` the exterior derivative,
 `ι` the contraction with the Reeb generator `ξ` and `θ` the wedge with the contact form.
-The inputs are `d² = 0` and the Cartan relation `ι ∘ θ + θ ∘ ι = 1`, which is the graded
-Leibniz rule of `ι` together with the normalisation `Θ(ξ) = 1`. The Lie derivative along
+The only input is `d² = 0`; no relation between `ι` and `θ` is used. The Lie derivative along
 `ξ` is `L = ι ∘ d + d ∘ ι`.
 -/
 

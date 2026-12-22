@@ -2,7 +2,7 @@ import Mathlib.CategoryTheory.Preadditive.Schur
 import Mathlib.CategoryTheory.Monoidal.Category
 
 /-!
-# Irreducibility from observability, by Schur's lemma
+# Irreducibility from Schur's lemma
 
 Block: `lem:categorical-irreducible`.
 -/

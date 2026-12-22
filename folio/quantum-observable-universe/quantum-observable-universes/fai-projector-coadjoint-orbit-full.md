@@ -2,6 +2,8 @@ Let $V \in \mathbf{C}$ be the standard representation with the positive-definite
 
 1. *Bijection.* $\sigma$ is a bijection from the rank-1 projectors onto $\mathcal{O}$, and $\sigma(u\rho u^{\dagger}) = u\,\sigma(\rho)\,u^{\dagger}$ for $u \in G$.
 2. *One closed orbit.* $\mathcal{O}$ is the single $G$-orbit of $\sigma_0$ under conjugation. It is closed, and it is a sphere: its elements are the matrices $\begin{pmatrix} a & b \\ \bar b & -a \end{pmatrix}$ with $a \in \mathbb{R}$, $b \in \mathbb{C}$ and $a^2 + |b|^2 = \tfrac14$.
-3. *Coadjoint.* The trace form $(X, Y) \mapsto \operatorname{tr}(XY)$ is invariant under conjugation by $G$ and non-degenerate on the traceless self-adjoint matrices, so it identifies $\mathcal{O}$ with a coadjoint orbit.
+3. *Trace form.* The trace form $(X, Y) \mapsto \operatorname{tr}(XY)$ is invariant under conjugation by $G$ and non-degenerate on the real vector space of traceless self-adjoint matrices.
 4. *Lines.* Each rank-1 projector fixes exactly the vectors of one line in $V$, and each line is fixed by exactly one rank-1 projector. So the rank-1 projectors are the points of $\mathbb{P}(V)$.
 5. *Homogeneous space.* The stabiliser of $\mathrm{diag}(1, 0)$ in $G$ is the diagonal maximal torus $T$, and $uT \mapsto u\,\mathrm{diag}(1, 0)\,u^{\dagger}$ is a $G$-equivariant bijection from $G/T$ onto the rank-1 projectors.
+
+As a consequence of item 3 and [the orbit and observability proposition](#prop:fiber-adjoint-orbit-observability), $X \mapsto \operatorname{tr}(X\,\cdot)$ carries $\mathcal{O}$ bijectively onto the coadjoint orbit of $\operatorname{tr}(\sigma_0\,\cdot)$.

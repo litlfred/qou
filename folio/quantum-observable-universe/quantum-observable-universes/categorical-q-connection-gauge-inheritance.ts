@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:categorical-q-connection-gauge-inheritance"],
   title: "When the categorical $q$-connection inherits the gauge freedom of its base connection",
   lean: { ref: "qou:QOU.QConnectionGauge.FormBimodule.gauge_inheritance", validation: "not_checked" },
-  uses: ["def:categorical-q-connection", "prop:categorical-q-connection-unique", "prop:categorical-connection-unique"],
+  uses: ["def:categorical-connection", "def:categorical-q-connection", "prop:categorical-q-connection-unique", "prop:categorical-connection-unique"],
   proofs: ["prf:categorical-q-connection-gauge-inheritance"],
   tags: ["q-connection", "gauge"],
   authorNotes: [

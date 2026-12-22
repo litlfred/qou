@@ -12,7 +12,7 @@
   ],
   "label": "lem:categorical-irreducible",
   "kind": "lemma",
-  "title": "Irreducibility from observability",
+  "title": "Irreducibility from Schur's lemma",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"

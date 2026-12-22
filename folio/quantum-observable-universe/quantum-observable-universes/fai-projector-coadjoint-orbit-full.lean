@@ -322,7 +322,7 @@ theorem isClosed_orb : IsClosed {X : M2 | IsOrb X} := by
       (isClosed_eq continuous_id.matrix_trace continuous_const))
 
 /-- The trace form is conjugation invariant, and non-degenerate on the self-adjoint
-matrices, so it identifies adjoint and coadjoint orbits. -/
+matrices. -/
 theorem traceForm_invariant_nondegenerate :
     (∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ X Y : M2,
       ((u * X * uᴴ) * (u * Y * uᴴ)).trace = (X * Y).trace) ∧
@@ -408,7 +408,7 @@ theorem proj_equiv_quotient :
 2. That set is the single `G`-orbit of `σ₀ = σ(diag(1,0))`, it is closed, and in the
    coordinates `[[a, b], [b̄, -a]]` it is the sphere `a² + |b|² = ¼`.
 3. Conjugation preserves the trace form, which is non-degenerate on the traceless
-   self-adjoint matrices, so the orbit is a coadjoint orbit.
+   self-adjoint matrices.
 4. Rank-one projectors correspond to lines: each fixes exactly one line, and each line
    is fixed by exactly one.
 5. `G` acts transitively on them with the diagonal torus `T` as the stabiliser of

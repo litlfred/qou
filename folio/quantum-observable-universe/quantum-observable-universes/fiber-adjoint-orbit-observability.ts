@@ -9,6 +9,6 @@ export default proposition({
   proofs: ["prf:fiber-adjoint-orbit-observability"],
   tags: ["involution", "adjoint", "coadjoint-orbit"],
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-3e6u). The orbit is that of the functional of $\\sigma_0 = \\tfrac12\\mathrm{diag}(1,-1)$, which spans the weight-zero line of $\\mathrm{Ad}(A)$; the conjecture called it a highest-weight vector. Lean: `QOU.FiberAdjointOrbit.orbit_observability`." },
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-3e6u). The orbit is that of the functional of $\\sigma_0 = \\tfrac12\\mathrm{diag}(1,-1)$, which spans the weight-zero line of $\\mathrm{Ad}(A)$; the conjecture called it a highest-weight vector. Lean: `QOU.FiberAdjointOrbit.orbit_observability` for the two items; the consequence for $\\mathbb{P}(V)$ combines it with `QOU.ProjectorOrbit.projector_coadjoint_orbit` and is not formalised as one theorem." },
   ],
 });
