@@ -1,14 +1,14 @@
 ---
 # qou-bjov
 title: 'Formalise RSK: C_n(1) = sum f^lambda = I(n) (prop:content-genfun-palindromic)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:23:03Z
-updated_at: 2026-12-22T13:01:19Z
+updated_at: 2026-12-22T13:01:45Z
 parent: qou-1oif
 ---
 
@@ -18,3 +18,8 @@ Owner ruling 2026-12-11. prop:content-genfun-palindromic: palindromy, first mome
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (evening). Route without RSK: the up and down operators on the Young lattice satisfy DU - UD = 1 and D P = (U + 1) P for P the sum of all shapes, which gives a(n+1) = a(n) + n a(n-1), the recurrence of the involution numbers.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Already proved on main (2026-12-14), found while starting it. mass-endomorphism/content-genfun-palindromic.lean: `theorem C_one (n : ℕ) : C (R := R) n 1 = (numInvolutions n : R)`, no sorry, for every n and every commutative ring R, without RSK (branching rule and up-down relation on Young diagrams). The block's lean.ref content_genfun_palindromic includes it, and its note says no citation is left.
