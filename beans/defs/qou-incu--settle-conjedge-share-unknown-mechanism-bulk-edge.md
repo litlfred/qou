@@ -1,14 +1,15 @@
 ---
 # qou-incu
-$schema: bean/1.0.0
 title: 'Settle conj:edge-share-unknown-mechanism: Bulk edge share as a Markov power (unknown mechanism)'
 status: todo
 type: task
+priority: normal
 tags:
-    - result-completeness
     - observations
+    - github-issue
+    - result-completeness
 created_at: 2026-12-07T23:35:58Z
-updated_at: 2026-12-07T23:35:58Z
+updated_at: 2026-12-22T11:22:31Z
 parent: qou-dtrs
 ---
 
@@ -18,3 +19,11 @@ Tracking bean for the conjecture block `folio/quantum-observable-universe/observ
 Either (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.
 
 Created by the observations result-completeness drain (epic qou-dtrs).
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/14141 (#14141: Bulk edge share 1/2: derive as tr(q - sigma) = 1/[2] and list attack options), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/13140 (#13140: Derive the bulk strong edge share (1/2 vs 1/4)), linked 2026-12-22 when the owner chose "File all of them".

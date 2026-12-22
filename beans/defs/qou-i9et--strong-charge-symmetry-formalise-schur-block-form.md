@@ -4,8 +4,10 @@ title: 'Strong charge symmetry: formalise Schur block form for Jimbo rep; produc
 status: in-progress
 type: task
 priority: normal
+tags:
+    - github-issue
 created_at: 2026-12-13T21:33:02Z
-updated_at: 2026-12-22T11:20:28Z
+updated_at: 2026-12-22T11:22:32Z
 parent: qou-rtxm
 ---
 
@@ -24,3 +26,7 @@ conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every re
 2026-12-14 01:20Z: the three n-strand tower files (HeckeCommutesCoproductEveryN, LoweringBijectiveEveryN, LoweringIntertwinerChargeSymmetry; proved, lean-direct exit 0) were taken off PR 14202 at 7d3fa81e6 because they are new T4/matrix-use crossings. They are kept in history at ccca703cf. TODO after 14202 merges: open a follow-up PR that restates them over Module.End (basis-free); if that is not tractable, raise an owner card asking for an admit.
 
 2026-12-14: owner chose 'Rewrite tower without matrices'. PR #14232 (issue #14231) restores H1/H2/intertwiner over a ring-level Doubling abstraction (QOU/Core/TwoBlockUnits.lean); no Matrix token in the three files; ratchets clean. Identification with the production readout still owner-pending.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/14114 (#14114: G4 production binding: identification vs choice; charge symmetry from the weight mirror), linked 2026-12-22 when the owner chose "File all of them".

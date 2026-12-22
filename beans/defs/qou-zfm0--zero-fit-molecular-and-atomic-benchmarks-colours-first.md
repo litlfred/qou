@@ -1,14 +1,14 @@
 ---
 # qou-zfm0
-$schema: bean/1.0.0
 title: Zero-fit molecular and atomic benchmarks (colours first)
 status: todo
 type: epic
 priority: high
 tags:
     - zero-fit-benchmarks
+    - github-issue
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-22T09:31:13Z
+updated_at: 2026-12-22T11:22:39Z
 parent: qou-10v9
 ---
 
@@ -40,3 +40,7 @@ dataset licence field on download.
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-10v9; children unchanged.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/13849 (#13849: Molecular colours: electronic transition energies (polyene, carbonyl family, diatomic bands), preregistered), linked 2026-12-22 when the owner chose "File all of them".

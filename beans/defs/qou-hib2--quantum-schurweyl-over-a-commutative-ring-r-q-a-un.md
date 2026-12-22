@@ -1,14 +1,15 @@
 ---
 # qou-hib2
-$schema: bean/1.0.0
 title: 'Quantum Schur–Weyl over a commutative ring R (q a unit): End_H free = U_R image; H image = U commutant'
 status: in-progress
 type: feature
+priority: normal
 tags:
     - schur-weyl
     - constructive
+    - github-issue
 created_at: 2026-12-07T08:50:52Z
-updated_at: 2026-12-07T08:50:52Z
+updated_at: 2026-12-22T11:22:36Z
 parent: qou-ifwe
 ---
 
@@ -24,3 +25,7 @@ Done (Lean, sorry-free, axioms propext/choice/Quot.sound):
 Open:
 - M3: construct the TriangularFamily for all d,n (BLM 3.9 / Du 1995 Lemma 3.2). Numerically: Y_A = (upper chain divided powers)(lower chain divided powers) 1_mu, order lower: rows i=d-1..1, j=i-1..0, steps h=j..i-1; upper: rows i=0..d-2, j=i+1..d-1, steps h=j-1..i. Unitriangular in the BLM partial-sum order with q-power diagonal for (d,n) in {(2,2),(2,3),(3,2),(3,3),(3,4),(4,2)} and d=4,n=3 at q=2.
 - M5: image of H = End_U for d >= n (DJ 6.6); d < n needs Du-Parshall-Scott 1998 (CMP 185, 321-352), not held.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12846 (#12846: Schur–Weyl duality over a commutative ring (divided powers)), linked 2026-12-22 when the owner chose "File all of them".

@@ -4,8 +4,10 @@ title: 'GAP: thesis statements that need Dist(G) of a formal group in Lean'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - github-issue
 created_at: 2026-12-04T07:07:21Z
-updated_at: 2026-12-22T11:20:27Z
+updated_at: 2026-12-22T11:22:38Z
 parent: qou-rtxm
 ---
 
@@ -31,3 +33,7 @@ From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread)
 
 
 2026-12-04: Prop 3.2.3 done (e58465d21, PoissonAlgebra.ordSym_mul, sorry-free; abstract algebra with ε central killing commutators, U𝔤_λ/PBW not constructed). Still open: 6.2.5, 6.2.9, 6.3.x, 1.0.1.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12088 (#12088: Formalise affine group schemes and formal-group infrastructure in Lean (layered)), linked 2026-12-22 when the owner chose "File all of them".

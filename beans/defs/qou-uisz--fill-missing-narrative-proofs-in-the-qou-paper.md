@@ -1,14 +1,14 @@
 ---
 # qou-uisz
-$schema: bean/1.0.0
 title: Fill missing narrative proofs in the QOU paper
 status: in-progress
 type: epic
 priority: high
 tags:
     - narrative-proof
+    - github-issue
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-12-19T14:51:36Z
+updated_at: 2026-12-22T11:22:36Z
 parent: qou-lpep
 ---
 
@@ -56,3 +56,27 @@ Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9Nuav
 
 ## Re-measure 2026-12-19T15:20Z
 Missing-proof gap drained: of 1022 provables, 1021 have a proof block (linked by of:, by uses[], or <name>-proof.ts) or an inline Proof; the 1 left, prop:coend-ribbon-functional, is a cited result (provedIn majid1995), which the three-forms rule allows. Remaining work in this epic is in its open children (skf0 sketches, being worked; GAP/Lean beans).
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/13080 (#13080: Back the QOU chapter's narrative proofs with Lean), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/13064 (#13064: Back group-1 chapters' narrative proofs with non-vacuous Lean), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12907 (#12907: Narrative proofs: nuclear-interactions, predicted-spectra, mass-binding appendix, molecular-construction), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12899 (#12899: Narrative proofs: fill missing and fix failed-QA proofs in the foundations chapters (group D)), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12896 (#12896: Narrative proofs: fill missing and fix failed-QA proofs in the physics chapters (group E)), linked 2026-12-22 when the owner chose "File all of them".
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12894 (#12894: Write the missing narrative proofs in braids-and-knots (19 results)), linked 2026-12-22 when the owner chose "File all of them".

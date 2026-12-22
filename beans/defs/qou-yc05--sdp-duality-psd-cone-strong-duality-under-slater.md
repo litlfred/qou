@@ -1,15 +1,15 @@
 ---
 # qou-yc05
-$schema: bean/1.0.0
 title: 'SDP duality: PSD cone strong duality under Slater'
 status: todo
 type: task
 priority: normal
 tags:
-    - mathlib
     - reorg-2026-10-04
+    - github-issue
+    - mathlib
 created_at: 2026-08-24T06:35:58Z
-updated_at: 2026-11-29T10:25:48Z
+updated_at: 2026-12-22T11:22:36Z
 parent: qou-c8p8
 ---
 
@@ -37,3 +37,7 @@ Primed versions `strong_duality_of_primal_slater'`, `exists_optimal_pair'`, `has
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12977 (#12977: SDP strong duality residuals (non-symmetric data, confinement wiring) and LR refutation without conjugation symmetry), linked 2026-12-22 when the owner chose "File all of them".

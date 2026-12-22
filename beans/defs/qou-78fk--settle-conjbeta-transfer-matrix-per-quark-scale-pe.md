@@ -1,0 +1,14 @@
+---
+# qou-78fk
+title: 'Settle conj:beta-transfer-matrix-per-quark-scale: Per-quark Habiro step scale $3c = \hbar_q m_e$ of the bare monotone transfer-matrix beta shift'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:39Z
+updated_at: 2026-12-22T11:24:39Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:beta-transfer-matrix-per-quark-scale in the observations chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.

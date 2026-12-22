@@ -1,0 +1,14 @@
+---
+# qou-fje3
+title: 'Settle conj:surface-symmetry-skin-and-alpha-quartet-hypothesis: Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:42Z
+updated_at: 2026-12-22T11:24:42Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:surface-symmetry-skin-and-alpha-quartet-hypothesis in the observations chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.

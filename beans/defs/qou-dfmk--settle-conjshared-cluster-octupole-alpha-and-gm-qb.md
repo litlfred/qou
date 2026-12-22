@@ -1,0 +1,14 @@
+---
+# qou-dfmk
+title: 'Settle conj:shared-cluster-octupole-alpha-and-gm-qbeta: Conditional identification of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\''e--Nordheim Gallagher--Moszkowski spin-exchange scale'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:38Z
+updated_at: 2026-12-22T11:24:38Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:shared-cluster-octupole-alpha-and-gm-qbeta in the nuclear-interactions chapter of the QOU paper (block status on main 2026-12-22: verified). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.

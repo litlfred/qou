@@ -1,0 +1,14 @@
+---
+# qou-4hrz
+title: 'Settle conj:unified-2548-nuclide-topological-atlas-weld: Conditional scale realization of the unified $A = 2\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\mathrm{Be}$ touching-$2\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ splitting'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:39Z
+updated_at: 2026-12-22T11:24:39Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:unified-2548-nuclide-topological-atlas-weld in the nuclear-interactions chapter of the QOU paper (block status on main 2026-12-22: verified). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.

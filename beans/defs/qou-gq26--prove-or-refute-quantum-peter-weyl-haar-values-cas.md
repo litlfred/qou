@@ -1,14 +1,14 @@
 ---
 # qou-gq26
-$schema: bean/1.0.0
 title: 'Prove or refute: quantum Peter-Weyl (Haar values, Casimir eigenvalue) for SU_q(2) on the fluid state space'
 status: todo
 type: task
+priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T11:24:34Z
 parent: b9cj
 ---
 
@@ -24,3 +24,7 @@ Scope (a), exact, fixed q, nothing wired. SU(3) census of 28 irreps (a+b<=6): di
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: PR #14010 (merged 2026-12-13) has the Haar values h(α^k δ^k) in Lean; the Casimir eigenvalue and the restatement are still open.
 Theme: q-fluid conjectures (card G2).
+
+
+
+Also tracks the paper block conj:quantum-peter-weyl-casimir (The $SU_q(2)$ matrix coefficients are $\Delta_q$-eigenfunctions with the $q$-Casimir eigenvalue), linked 2026-12-22 when the owner chose "File all of them".

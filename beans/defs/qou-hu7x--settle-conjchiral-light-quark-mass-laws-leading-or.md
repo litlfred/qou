@@ -1,0 +1,14 @@
+---
+# qou-hu7x
+title: 'Settle conj:chiral-light-quark-mass-laws: Leading-order chiral mass laws for the model''s pions and kaons'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:40Z
+updated_at: 2026-12-22T11:24:40Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:chiral-light-quark-mass-laws in the observations chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.
