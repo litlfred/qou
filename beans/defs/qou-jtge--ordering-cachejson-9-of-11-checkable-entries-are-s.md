@@ -56,3 +56,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 ## 2026-12-22T09:25Z claimed (thread "Work the backlog, lane 1 of 3 (evening)")
+
+## 2026-12-22T09:55Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Explained and fixed in the lane 1 maintenance PR. The committed cache is not stale. `hecke_rust_bridge` finds no binary here, so a fresh run used the unoptimized pp...nn fallback and wrote it as if searched: of the 11 warm entries exactly the 9 that are not pp...nn "differ". The fallback is now returned but never cached, so a re-run can no longer truncate the file or overwrite search results. Consumers of the file: hecke_core_legacy._phi1_nuclear and probes/ground_state_ordering_a3_probe. Not done: re-deriving the 270 entries, which needs the Rust binary. Close when the PR merges.
