@@ -2,11 +2,11 @@
 # qou-gd5s
 $schema: bean/1.0.0
 title: 'Lit-formalise: viscosity fixed by regularity (BKLS §4 / BHMR §4.5) — paper stmt + QOU nu_q conjecture carrier'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:36Z
-updated_at: 2026-11-29T10:26:51Z
+updated_at: 2026-12-22T21:44:33Z
 parent: qou-i6e2
 ---
 
@@ -20,3 +20,5 @@ RESUME STATE 2026-11-25T16:30Z: not started. Route (coordinator, owner question 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T21:44:33Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
