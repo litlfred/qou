@@ -42,8 +42,14 @@ def _save_silent_witness(_wb, extra=None):
 
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
+import sys as _sys
+from pathlib import Path as _Path
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+
 import mpmath as mp
 import sympy as sp
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. This was
@@ -128,8 +134,13 @@ print(f"    z(q₀) = √q₀−1/√q₀ = {mp.nstr(z_q0,16)}")
 print("\n(E) principled holonomy candidates vs τ=2cosh θ target (report ALL, no tuning):")
 print(f"    TARGET: τ={mp.nstr(tau0,16)}  θ={mp.nstr(theta0,16)}  λ=e^θ={mp.nstr(lam0,16)}")
 # period ratio of E_q (modular parameter) at q₀ via roots of x³+p x+r:
+# Since p0 > 0, f'(x) = 3x^2 + p0 > 0 everywhere; unique real root in [-2, 0]
+# certified via interval arithmetic, and the deflated quadratic x^2 + e0*x + (e0^2 + p0) = 0
+# yields the exact complex-conjugate pair (exact_algebraic, sdx8).
 ecubic = [1, 0, p0, r0]
-er = mp.polyroots(ecubic, maxsteps=300, extraprec=300)
+_e0 = certified_real_root(ecubic, -2, 0)
+_edisc = mp.sqrt(3 * _e0**2 + 4 * p0)
+er = [_e0, mp.mpc(-_e0 / 2, -_edisc / 2), mp.mpc(-_e0 / 2, _edisc / 2)]
 per = lambda ei,ej,ek: 2*mp.ellipk((ej-ek)/(ei-ek))/mp.sqrt(ei-ek)
 w1 = per(er[0],er[1],er[2]); w2 = per(er[1],er[0],er[2])
 tau_mod = w2/w1

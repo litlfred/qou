@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1634",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1634",
+      "ref": "docs/coordination/owner-rulings.md#L1653",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1653",
       "quote": "9-crossing canonical word … 11-crossing production word"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1634"
+      "note": "from owner-rulings.md line 1653"
     }
   ],
   "summary": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1634",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1653",
   "tags": {
     "roles": [
       "adjudicator",

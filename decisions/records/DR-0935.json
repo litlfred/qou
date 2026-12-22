@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1173",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1173",
+      "ref": "docs/coordination/owner-rulings.md#L1179",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1179",
       "quote": "Proposition + Lean core (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1173"
+      "note": "from owner-rulings.md line 1179"
     }
   ],
   "summary": "The cited remark on trace monoids becomes a proposition with a Lean core: the prefix order of a trace monoid M(Σ, I), its finite distributive prefix lattices ↓w, the finite-join…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1173",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1179",
   "tags": {
     "roles": [
       "adjudicator",

@@ -10,10 +10,10 @@ $$
 
 with pairing scalar $t$. When the trace is the pivotal trace, $t = \dim_q A^{(H)} = [2]_q$.
 
-The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts, both checked in Lean (`QOU.Gravity.HiggsBidoublet`).
+The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts.
 
-1. If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma, `no_vacuum_point_on_simple`). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$.
-2. The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity, `coevaluation_ne_zero`). So $X_H$ does carry one.
+1. If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$.
+2. The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity). So $X_H$ does carry one.
 
 The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of [the vacuum-idempotent proposition](#prop:higgs-vacuum-residual-idempotent). Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$.
 

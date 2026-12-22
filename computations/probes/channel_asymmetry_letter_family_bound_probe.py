@@ -389,12 +389,15 @@ def main() -> int:
     print()
     # H_3 two-dim irrep, built from the relations and VERIFIED, not imported
     s1 = mp.matrix([[q, 1], [0, -1 / q]])
-    # solve the braid relation for the single free entry t in s2
-    tt = mp.findroot(
-        lambda t: (s1 * mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   - mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   * mp.matrix([[-1 / q, 0], [t, q]]))[0, 0],
-        mp.mpf("1.0"))
+    # solve the braid relation for the single free entry t in s2, exactly:
+    # its (0,0) entry is (q^2 + 1)(t - 1)/q, so t = 1 for every q > 0.
+    import sympy as sp
+    qs, ts = sp.symbols("q t", positive=True)
+    S1 = sp.Matrix([[qs, 1], [0, -1 / qs]])
+    S2 = sp.Matrix([[-1 / qs, 0], [ts, qs]])
+    t_sol = sp.solve(sp.factor((S1 * S2 * S1 - S2 * S1 * S2)[0, 0]), ts)
+    assert t_sol == [1], "the braid relation fixes t = 1 exactly"
+    tt = mp.mpf(1)
     s2 = mp.matrix([[-1 / q, 0], [tt, q]])
     braid = s1 * s2 * s1 - s2 * s1 * s2
     quad1 = s1 * s1 - h * s1 - mp.eye(2)

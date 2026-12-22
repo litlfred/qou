@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1568",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1568",
+      "ref": "docs/coordination/owner-rulings.md#L1583",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1583",
       "quote": "Switch to σ=+1 … Switch for consistency but note issues and potential fallback if conflict resolved. See where increased error came from.... All terms exact and fully derived?"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1568"
+      "note": "from owner-rulings.md line 1583"
     }
   ],
   "summary": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1568",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1583",
   "tags": {
     "roles": [
       "adjudicator",

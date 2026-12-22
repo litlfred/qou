@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1328",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1328"
+      "ref": "docs/coordination/owner-rulings.md#L1334",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1334"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1328"
+      "note": "from owner-rulings.md line 1334"
     }
   ],
   "summary": "Apply the whole-paper jargon and one-voice fixes (1,354 drafted hits outside the Introduction) in five chapter-group PRs, with the stated defaults: \"cited; Lean statement pending\"…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1328",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1334",
   "tags": {
     "roles": [
       "adjudicator",

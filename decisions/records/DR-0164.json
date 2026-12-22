@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L380",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L380",
+      "ref": "docs/coordination/owner-rulings.md#L384",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L384",
       "quote": "Wait for Rep(SU_q(2)) … Keep it for qou-aawz only … Pin τ_Ad to the antipode … Weaken to: A faithful over R"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 380"
+      "note": "from owner-rulings.md line 384"
     }
   ],
   "summary": "QOU existence and the fibre–adjoint involution",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L380",
+  "targetLabel": "docs/coordination/owner-rulings.md#L384",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1350",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1350"
+      "ref": "docs/coordination/owner-rulings.md#L1356",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1356"
     }
   ],
   "effects": [
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1350"
+      "note": "from owner-rulings.md line 1356"
     }
   ],
   "summary": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1350",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1356",
   "tags": {
     "roles": [
       "adjudicator",

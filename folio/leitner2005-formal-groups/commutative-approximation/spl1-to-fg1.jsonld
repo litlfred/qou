@@ -29,6 +29,7 @@
     "morphisms",
     "functor"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistMorphism.spl1_to_fg1",
   "text": "spl1-to-fg1.md",
   "provenance": "authored"
 }

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L295",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L295",
+      "ref": "docs/coordination/owner-rulings.md#L299",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L299",
       "quote": "A: unknot, framing ±1 (σ1^±1)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 295"
+      "note": "from owner-rulings.md line 299"
     }
   ],
   "summary": "The neutrino is the unknot with framing ±1: ν is the closure of σ₁ ∈ B₂ and ν̄ of σ₁⁻¹",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L295",
+  "targetLabel": "docs/coordination/owner-rulings.md#L299",
   "tags": {
     "roles": [
       "adjudicator",
