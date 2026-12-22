@@ -89,12 +89,10 @@ def alpha_continuum():
 
         A ~ 8 theta^{5/2} Int_{-1}^{1} u^4 rho(u)(1-rho(u)) du  =:  alpha theta^{5/2}.
 
-    Substituting u = cos(phi) gives the (numerically better behaved) form used here.
+    Substituting u = cos(phi) and integrating by parts twice gives the exact closed form:
+        8 * int_0^pi cos^4(phi) sin(phi) (phi/pi)(1 - phi/pi) dphi = 959 / (225 * pi^2).
     """
-    def integrand(phi):
-        r = phi / mp.pi
-        return mp.cos(phi) ** 4 * mp.sin(phi) * r * (1 - r)
-    return 8 * mp.quad(integrand, [0, mp.pi / 2, mp.pi])
+    return mp.mpf(959) / (225 * mp.pi ** 2)
 
 
 def exponent(f_hi, f_lo, ratio=2):

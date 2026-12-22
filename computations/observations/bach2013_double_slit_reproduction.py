@@ -129,16 +129,18 @@ def mask_scan(kin: dict) -> list[dict]:
     centres = {"slit_plus": mp.mpf("140e-9"), "slit_minus": mp.mpf("-140e-9")}
     k = mp.pi * a / lam  # sinc argument per radian
 
+    def _sinc2_antideriv(x: mp.mpf) -> mp.mpf:
+        if x == 0:
+            return mp.mpf(0)
+        return mp.si(2 * x) - (mp.sin(x) ** 2) / x
+
     def passed_fraction(theta_lo: mp.mpf, theta_hi: mp.mpf) -> mp.mpf:
         # fraction of a single slit's far-field power inside [theta_lo, theta_hi];
         # int_{-inf}^{inf} sinc^2(k theta) d theta = pi / k.
         if theta_hi <= theta_lo:
             return mp.mpf(0)
-        f = lambda t: sinc(k * t) ** 2  # noqa: E731
-        zeros_lo = int(mp.floor(theta_lo * k / mp.pi))
-        zeros_hi = int(mp.ceil(theta_hi * k / mp.pi))
-        pts = [theta_lo] + [mp.pi * n / k for n in range(zeros_lo + 1, zeros_hi)] + [theta_hi]
-        return mp.quad(f, pts) / (mp.pi / k)
+        integral = (_sinc2_antideriv(k * theta_hi) - _sinc2_antideriv(k * theta_lo)) / k
+        return integral / (mp.pi / k)
 
     out = []
     for row in read_csv_rows(TABLE_MASK):
@@ -285,8 +287,30 @@ def buildup(kin: dict, prof: dict, vis: mp.mpf, rng: random.Random) -> dict:
                 return u
 
     # analytic mean resultant length at the fringe frequency
-    norm = mp.quad(dens, mp.linspace(lo, hi, 13))
-    rbar = abs(mp.quad(lambda u: dens(u) * mp.cos(2 * mp.pi * u), mp.linspace(lo, hi, 13)) / norm)
+    # Exact antiderivative of cos(omega u) * (sin(alpha u)/(alpha u))^2:
+    #   [-cos(omega u) sin^2(alpha u) / u
+    #    + ((omega + 2 alpha)/4) Si((omega + 2 alpha) u)
+    #    + ((omega - 2 alpha)/4) Si((omega - 2 alpha) u)
+    #    - (omega/2) Si(omega u)] / alpha^2.
+    alpha = mp.pi / ratio
+
+    def _F_cos_sinc2(u: mp.mpf, omega: mp.mpf) -> mp.mpf:
+        if u == 0:
+            return mp.mpf(0)
+        t0 = -mp.cos(omega * u) * (mp.sin(alpha * u) ** 2) / u
+        t1 = (omega + 2 * alpha) / 4 * mp.si((omega + 2 * alpha) * u)
+        t2 = (omega - 2 * alpha) / 4 * mp.si((omega - 2 * alpha) * u)
+        t3 = -(omega / 2) * mp.si(omega * u)
+        return (t0 + t1 + t2 + t3) / (alpha * alpha)
+
+    def _I_cos_sinc2(omega: mp.mpf) -> mp.mpf:
+        return _F_cos_sinc2(hi, omega) - _F_cos_sinc2(lo, omega)
+
+    I0 = _I_cos_sinc2(mp.mpf(0))
+    I1 = _I_cos_sinc2(2 * mp.pi)
+    I2 = _I_cos_sinc2(4 * mp.pi)
+    norm = I0 + vis * I1
+    rbar = abs((I1 + (vis / 2) * (I0 + I2)) / norm)
     n_detect = mp.log(1 / P_3SIGMA) / rbar**2
     counts = [int(r[1]) for r in read_csv_rows(TABLE_BUILDUP)]
     res = {"visibility": vis, "mean_resultant": rbar, "N_for_expected_3sigma": n_detect, "panels": []}

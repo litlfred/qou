@@ -81,12 +81,92 @@ for N in list(range(1, 9)) + ["inf"]:
 
 alpha = 1/mp.mpf("137.035999177")
 W0 = 1 + Qc/me
-def F(W):
-    p = mp.sqrt(W**2 - 1)
-    x = 2*mp.pi*alpha*W/p
-    return x/(1 - mp.e**(-x))
-f = lambda W: mp.sqrt(W**2 - 1)*W*(W0 - W)**2
-Fbar = mp.quad(lambda W: f(W)*F(W), [1, W0])/mp.quad(f, [1, W0])
+import math as _math
+
+
+def _fermi_spectrum_average(W0, alpha_em):
+    """Exact analytic spectrum average int_1^{W0} f(W) F(W) dW / int_1^{W0} f(W) dW."""
+    a = 2 * mp.pi * alpha_em
+    I_den = mp.sqrt(W0**2 - 1) * (2 * W0**4 - 9 * W0**2 - 8) / 60 + W0 * mp.acosh(W0) / 4
+    tc = a / mp.sqrt(mp.pi**2 - a**2)
+    t_hi = mp.sqrt(W0**2 - 1)
+    K = 55
+
+    def _p_int(n, lo, hi):
+        return mp.log(hi / lo) if n == -1 else (hi**(n + 1) - lo**(n + 1)) / (n + 1)
+
+    B = {}
+    s_hi, s_lo = mp.sqrt(1 + t_hi**2), mp.sqrt(1 + tc**2)
+    B[0] = ((t_hi * s_hi + mp.asinh(t_hi)) - (tc * s_lo + mp.asinh(tc))) / 2
+    B[1] = (s_hi**3 - s_lo**3) / 3
+    for n in range(2, 6):
+        bd = t_hi**(n - 1) * s_hi**3 - tc**(n - 1) * s_lo**3
+        B[n] = (bd - (n - 1) * B[n - 2]) / (n + 2)
+    B[-1] = (s_hi - mp.asinh(1 / t_hi)) - (s_lo - mp.asinh(1 / tc))
+    B[-2] = (-s_hi / t_hi + mp.asinh(t_hi)) - (-s_lo / tc + mp.asinh(tc))
+    for m in range(3, 2 * K + 3):
+        bd = t_hi**(-(m - 1)) * s_hi**3 - tc**(-(m - 1)) * s_lo**3
+        B[-m] = (-bd - (m - 4) * B[-(m - 2)]) / (m - 1)
+
+    def _int_even(p, k):
+        return mp.fsum(_math.comb(k, j) * _p_int(p + 2 * j, tc, t_hi) for j in range(k + 1))
+
+    def _int_odd(p, k):
+        return mp.fsum(_math.comb(k, j) * B[p + 2 * j] for j in range(k + 1))
+
+    I_hi = (W0**2 + 1) * _p_int(2, tc, t_hi) + _p_int(4, tc, t_hi) - 2 * W0 * B[2]
+    I_hi += (a / 2) * ((W0**2 + 1) * B[1] + B[3] - 2 * W0 * _int_even(1, 1))
+    for k in range(1, K + 1):
+        coeff = mp.bernoulli(2 * k) / mp.factorial(2 * k) * (a ** (2 * k))
+        I_hi += coeff * ((W0**2 + 1) * _int_even(2 - 2 * k, k)
+                         + _int_even(4 - 2 * k, k) - 2 * W0 * _int_odd(2 - 2 * k, k))
+
+    I_lo = a * ((W0**2 + 1) * (s_lo**3 - 1) / 3
+                + ((s_lo**5 - 1) / 5 - (s_lo**3 - 1) / 3)
+                - 2 * W0 * (tc**2 / 2 + tc**4 / 4))
+    R = 16
+
+    def _pmul(p, q):
+        out = [mp.mpf(0)] * (R + 1)
+        for i, ai in enumerate(p):
+            if ai == 0:
+                continue
+            for j, bj in enumerate(q):
+                if i + j <= R:
+                    out[i + j] += ai * bj
+        return out
+
+    s_ser = [mp.mpf(0)] * (R + 1)
+    for j in range(R // 2 + 1):
+        s_ser[2 * j] = mp.binomial(mp.mpf("0.5"), j)
+    w_sq = [mp.mpf(0)] * (R + 1)
+    w_sq[0] = W0**2 + 1
+    w_sq[2] = mp.mpf(1)
+    for i in range(R + 1):
+        w_sq[i] -= 2 * W0 * s_ser[i]
+    P_ser = [mp.mpf(0)] + _pmul(s_ser, w_sq)[:R]
+    h_ser = [mp.mpf(0)] * (R + 1)
+    for j in range(1, R // 2 + 1):
+        if 2 * j - 1 <= R:
+            h_ser[2 * j - 1] = mp.binomial(mp.mpf("0.5"), j)
+
+    for m in range(1, 28):
+        u_ser = [-m * a * c for c in h_ser]
+        Q_m = [mp.mpf(0)] * (R + 1)
+        Q_m[0] = mp.mpf(1)
+        for n in range(1, R + 1):
+            Q_m[n] = mp.fsum(k * u_ser[k] * Q_m[n - k] for k in range(1, n + 1)) / n
+        PQ = _pmul(P_ser, Q_m)
+        z = m * a / tc
+        ez = mp.exp(-z)
+        E = [None, mp.e1(z)]
+        for n in range(1, R + 2):
+            E.append((ez - z * E[n]) / n)
+        I_lo += a * mp.fsum(PQ[r] * (tc ** (r + 1)) * E[r + 2] for r in range(R + 1) if PQ[r] != 0)
+    return (I_hi + I_lo) / I_den
+
+
+Fbar = _fermi_spectrum_average(W0, alpha)
 print("\nReading: spectrum-averaged non-relativistic Fermi function (Z = 1):", mp.nstr(Fbar, 10))
 print("Reading: needed / y_D =", mp.nstr(need0/yD, 10), "(order-zero)", mp.nstr(needt/yD, 10), "(tower)")
 g = lambda x: x/(1 - mp.e**(-x))
