@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.CasimirConnectionFlatness
 import QOU.Core.KZHolonomyBraidRep
+import HeckeTemperleyLieb.BraidGroup
 import MathlibExt.KZHolonomy.FlatnessGeneral
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Data.Int.Order.Units
@@ -20,8 +21,14 @@ braided lift of it acts (the Tits lifts `exp(e_j) exp(−f_j) exp(e_j)`, whose s
 commutation relations alone. `casimirResidues` gives both for units `S_j` that satisfy the braid
 relations and send `x_ab` to `± x_{s_j a, s_j b}`; the sign drops out of `Ω_ab`.
 
-Everything here is over an arbitrary ring; the connection and its monodromy are in
-`QOU.Transcendental.BraidsAndKnots.CasimirMonodromy`.
+`Cocycle` is what flatness adds: units `Φ(σ)`, the transports from a fixed point to the
+configuration `p_σ`, such that `T_j = Φ(s_j) Φ(1)⁻¹` satisfies `T_j S Φ(σ) = S Φ(s_j σ)` whenever
+`S` carries the residues by `σ` and strand `j` comes before strand `j+1`. This alone gives the
+braid group representation `σ_j ↦ S_j T_j` (`Cocycle.rep`): applied to `Φ(1)`, the two sides of a
+braid relation end at the same `S Φ(σ)`.
+
+Everything here is over an arbitrary ring; the connection that supplies the cocycle is in
+`QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HalfTurnEq`.
 
 -- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §2–§3.
 -/
@@ -171,5 +178,141 @@ theorem casimirResidues_weights {x : Fin (m + 1) → Fin (m + 1) → A} (hx : GL
   carries j a := by
     show (S j : A) * x a a = x (adjSwap j a) (adjSwap j a) * S j
     rw [h, Int.units_mul_self, Units.val_one, one_smul]
+
+/-! ### The braid group representation of a cocycle -/
+
+open QOU.MathlibExt.Braid
+
+/-- Units `Φ(σ)` with the exchange rule of the transport of a flat connection. -/
+structure BraidedResidues.Cocycle (D : BraidedResidues m A) where
+  /-- The transport from the centre to the configuration `p_σ`. -/
+  Φ : Equiv.Perm (Fin (m + 1)) → Aˣ
+  exchange : ∀ (j : Fin m) (S : Aˣ) (σ : Equiv.Perm (Fin (m + 1))), Carries D.Ω (S : A) σ →
+    σ⁻¹ j.castSucc < σ⁻¹ j.succ →
+      Φ (adjSwap j) * (Φ 1)⁻¹ * (S * Φ σ) = S * Φ (adjSwap j * σ)
+
+namespace BraidedResidues.Cocycle
+
+variable {D : BraidedResidues m A} (C : D.Cocycle)
+
+/-- The transport `T_j` along the half-turn. -/
+def halfTurn (j : Fin m) : Aˣ := C.Φ (adjSwap j) * (C.Φ 1)⁻¹
+
+/-- The image `S_j T_j` of the `j`-th Artin generator. -/
+def gen (j : Fin m) : Aˣ := D.S j * C.halfTurn j
+
+lemma gen_mul (j : Fin m) {S : Aˣ} {σ : Equiv.Perm (Fin (m + 1))} (hS : Carries D.Ω (S : A) σ)
+    (hσ : σ⁻¹ j.castSucc < σ⁻¹ j.succ) :
+    C.gen j * (S * C.Φ σ) = D.S j * S * C.Φ (adjSwap j * σ) := by
+  rw [gen, halfTurn, mul_assoc, C.exchange j S σ hS hσ, mul_assoc]
+
+lemma gen_braid (i k : Fin m) (hk : (k : ℕ) = i + 1) :
+    C.gen i * C.gen k * C.gen i = C.gen k * C.gen i * C.gen k := by
+  refine mul_right_cancel (b := 1 * C.Φ 1) ?_
+  have hci : ((i.castSucc : Fin (m + 1)) : ℕ) = i := rfl
+  have hsi : ((i.succ : Fin (m + 1)) : ℕ) = i + 1 := rfl
+  have hck : ((k.castSucc : Fin (m + 1)) : ℕ) = k := rfl
+  have hsk : ((k.succ : Fin (m + 1)) : ℕ) = k + 1 := rfl
+  have h1 : Carries D.Ω ((1 : Aˣ) : A) 1 := Carries.one _
+  have hi : Carries D.Ω ((D.S i * 1 : Aˣ) : A) (adjSwap i * 1) := (D.carries i).mul h1
+  have hk' : Carries D.Ω ((D.S k * 1 : Aˣ) : A) (adjSwap k * 1) := (D.carries k).mul h1
+  have L1 := C.gen_mul i h1 (by simp)
+  have L2 := C.gen_mul k hi (by
+    apply order_of_val
+    simp only [mul_one, adjSwap_inv, adjSwap_val, hck, hsk]
+    split_ifs <;> omega)
+  have L3 := C.gen_mul i (S := D.S k * (D.S i * 1)) ((D.carries k).mul hi) (by
+    apply order_of_val
+    simp only [mul_one, mul_inv_rev, adjSwap_inv, Equiv.Perm.coe_mul, Function.comp_apply,
+      adjSwap_val, hci, hsi]
+    split_ifs <;> omega)
+  have R1 := C.gen_mul k h1 (by simp)
+  have R2 := C.gen_mul i hk' (by
+    apply order_of_val
+    simp only [mul_one, adjSwap_inv, adjSwap_val, hci, hsi]
+    split_ifs <;> omega)
+  have R3 := C.gen_mul k (S := D.S i * (D.S k * 1)) ((D.carries i).mul hk') (by
+    apply order_of_val
+    simp only [mul_one, mul_inv_rev, adjSwap_inv, Equiv.Perm.coe_mul, Function.comp_apply,
+      adjSwap_val, hck, hsk]
+    split_ifs <;> omega)
+  rw [mul_assoc (C.gen i * C.gen k), mul_assoc (C.gen i), L1, L2, L3,
+    mul_assoc (C.gen k * C.gen i), mul_assoc (C.gen k), R1, R2, R3]
+  simp only [mul_one, ← mul_assoc, adjSwap_braid i k hk, D.braid i k hk]
+
+lemma gen_comm (i j : Fin m) (h : (i : ℕ) + 2 ≤ j) : C.gen i * C.gen j = C.gen j * C.gen i := by
+  refine mul_right_cancel (b := 1 * C.Φ 1) ?_
+  have hci : ((i.castSucc : Fin (m + 1)) : ℕ) = i := rfl
+  have hsi : ((i.succ : Fin (m + 1)) : ℕ) = i + 1 := rfl
+  have hcj : ((j.castSucc : Fin (m + 1)) : ℕ) = j := rfl
+  have hsj : ((j.succ : Fin (m + 1)) : ℕ) = j + 1 := rfl
+  have h1 : Carries D.Ω ((1 : Aˣ) : A) 1 := Carries.one _
+  have L1 := C.gen_mul j h1 (by simp)
+  have L2 := C.gen_mul i (S := D.S j * 1) ((D.carries j).mul h1) (by
+    apply order_of_val
+    simp only [mul_one, adjSwap_inv, adjSwap_val, hci, hsi]
+    split_ifs <;> omega)
+  have R1 := C.gen_mul i h1 (by simp)
+  have R2 := C.gen_mul j (S := D.S i * 1) ((D.carries i).mul h1) (by
+    apply order_of_val
+    simp only [mul_one, adjSwap_inv, adjSwap_val, hcj, hsj]
+    split_ifs <;> omega)
+  rw [mul_assoc (C.gen i), L1, L2, mul_assoc (C.gen j), R1, R2]
+  simp only [mul_one, adjSwap_comm i j h, D.comm i j h]
+
+lemma lift_gen_relators : ∀ r ∈ braidRelators m, FreeGroup.lift C.gen r = 1 := by
+  rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
+  · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
+    rw [C.gen_comm i j hij]; group
+  · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
+    rw [C.gen_braid i ⟨(i : ℕ) + 1, h⟩ rfl, mul_inv_cancel]
+
+/-- **The representation of a cocycle**, `B_{m+1} → Aˣ`, `σ_j ↦ S_j T_j`. -/
+def rep : BraidGroup m →* Aˣ := PresentedGroup.toGroup C.lift_gen_relators
+
+@[simp] theorem rep_σ (j : Fin m) : C.rep (σ j) = D.S j * C.halfTurn j :=
+  PresentedGroup.toGroup.of C.lift_gen_relators (x := j)
+
+/-- What commutes with the lifts and the transports `T_j` commutes with the representation. -/
+theorem commute_rep {c : A} (hS : ∀ j, Commute c (D.S j : A))
+    (hT : ∀ j, Commute c (C.halfTurn j : A)) (b : BraidGroup m) : Commute c (C.rep b : A) := by
+  induction b using PresentedGroup.induction_on with
+  | _ w =>
+    induction w using FreeGroup.induction_on with
+    | C1 => simp
+    | of j =>
+      show Commute c (C.rep (σ j) : A)
+      rw [rep_σ, Units.val_mul]
+      exact (hS j).mul_right (hT j)
+    | inv_of j ih =>
+      rw [map_inv, map_inv]
+      exact ih.units_inv_right
+    | mul x y hx hy =>
+      rw [map_mul, map_mul, Units.val_mul]
+      exact hx.mul_right hy
+
+/-- A family of units whose images under jointly injective ring homomorphisms are cocycles is a
+cocycle. -/
+def ofImages {I : Type*} {B : I → Type*} [∀ N, Ring (B N)] (f : ∀ N, A →+* B N)
+    (hinj : ∀ a b, (∀ N, f N a = f N b) → a = b) {D' : ∀ N, BraidedResidues m (B N)}
+    (hΩ : ∀ N a b, (D' N).Ω a b = f N (D.Ω a b)) (C' : ∀ N, (D' N).Cocycle)
+    (Φ : Equiv.Perm (Fin (m + 1)) → Aˣ) (hΦ : ∀ N σ, Units.map (f N : A →* B N) (Φ σ) = (C' N).Φ σ) :
+    D.Cocycle where
+  Φ := Φ
+  exchange j S σ hS hσ := by
+    refine Units.ext (hinj _ _ fun N => ?_)
+    have h := (C' N).exchange j (Units.map (f N : A →* B N) S) σ (fun a b => by
+      rw [hΩ, hΩ]
+      show f N S * f N _ = f N _ * f N S
+      rw [← map_mul, ← map_mul, hS]) hσ
+    rw [← hΦ, ← hΦ, ← hΦ, ← hΦ, ← map_inv, ← map_mul, ← map_mul, ← map_mul, ← map_mul] at h
+    exact congrArg Units.val h
+
+lemma map_halfTurn {B : Type*} [Ring B] (f : A →+* B) {D' : BraidedResidues m B} (C' : D'.Cocycle)
+    (h : ∀ σ, Units.map (f : A →* B) (C.Φ σ) = C'.Φ σ) (j : Fin m) :
+    Units.map (f : A →* B) (C.halfTurn j) = C'.halfTurn j := by
+  rw [halfTurn, halfTurn, map_mul, map_inv, h, h]
+
+end BraidedResidues.Cocycle
 
 end KZHolonomy

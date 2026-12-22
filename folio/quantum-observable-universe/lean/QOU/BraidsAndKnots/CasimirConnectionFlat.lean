@@ -31,8 +31,8 @@ its derivations `Conf.der`; `Conf.nabla_commute_defining` is the connection on `
 on it, so the hypotheses above are met for every `n`.
 
 Parallel transport and the monodromy representation of the braid group, numerical and over formal
-power series in `h`, are in `QOU.Transcendental.BraidsAndKnots.CasimirMonodromy` and
-`CasimirMonodromyFormal`. Not proved: Toledano Laredo's theorem comparing that representation with
+power series in `h`, are in `QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.RepZero` and
+`FormalHalfTurn`. Not proved: Toledano Laredo's theorem comparing that representation with
 the quantum Weyl group. Bean `qou-t3cm`.
 
 -- Ref: [kohno1987] Kohno, "Monodromy representations of braid groups and Yang–Baxter equations"
