@@ -1731,6 +1731,7 @@ import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.InformationTheory.AntisymmetricInvolutionForcesZero
 import QOU.InformationTheory.BeltramiReeb
 import QOU.InformationTheory.BlockRigidity
+import QOU.InformationTheory.BoundedObservationalCompleteness
 import QOU.InformationTheory.CMBFunctor
 import QOU.InformationTheory.ChiMinusSix
 import QOU.InformationTheory.CocenterTraceFactor
