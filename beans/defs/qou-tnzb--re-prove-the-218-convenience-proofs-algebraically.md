@@ -20,3 +20,7 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 
 ## 2026-12-22T18:44Z — claimed (thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFepCMM6CW)
 Re-measuring the convenience list on main, then re-proving algebraically, quickest first.
+
+## 2026-12-22 19:00Z — first slice done, list re-measured
+Convenience list on main today: 60 (was 73). Branch `claude/algebraic-reproofs-tnzb` (0b14d020d1) drains five rows: `nOfQ_mul_pow_le`, `nOfQ_mul_pow_gt`, `realisable_inverse_square_of_le_four`, `detGate_no_endpoint_hits`, `tri_curve_exists_unique`. PR waits on an owner card.
+Read and left, because the analysis is real there: the KZ lens memberships (the lens is a metric ball), `FiveTwoVolumeChord.hne`, `LiouvilleThird.divisor_sum_eq_zero`, `ΔE_gap_pos`, `carleman_minorant`, `majorant_inv`, `not_periodic_hasReebSpectralCoords_weilZetaExample`. Rows whose only token is `ContinuousMap` or `ContinuousLinearMap` are statements about those objects, not analytic steps.
