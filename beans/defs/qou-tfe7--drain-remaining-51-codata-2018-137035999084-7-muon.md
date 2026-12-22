@@ -2,13 +2,13 @@
 # qou-tfe7
 $schema: bean/1.0.0
 title: Drain Remaining 51 CODATA-2018 137.035999084, 7 Muon 137.035944, and 17 pyhecke Float64 Constants Across Compute Scripts
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-22T13:44:23Z
+updated_at: 2026-12-22T14:39:11Z
 parent: qou-3l2l
 ---
 
@@ -47,3 +47,7 @@ _2026-12-22T13:44:07Z_ — Claimed by claude/project-thread-y44opg (drain round 
 
 ## 2026-12-22 — owner chose CODATA 2022 (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 Owner card 12:40Z "Move to CODATA 2022". PR #17291 (issue #17290) moves ALPHA_EM_INV and re-runs its 63 producers. Close when it merges.
+
+## 2026-12-22 — merged (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR #17291 merged: ALPHA_EM_INV is CODATA 2022 on main. **Completed.**
+Checked against qou `main` at `694c1af3fe`.
