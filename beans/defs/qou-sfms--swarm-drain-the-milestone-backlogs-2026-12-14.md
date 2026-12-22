@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:32:06Z
+updated_at: 2026-12-22T17:49:12Z
 parent: qou-swrm
 ---
 
@@ -570,3 +570,6 @@ PR 17305 (warn on new Lean names, ids and first person; rulings DR-1176 and DR-1
 Handed to the merge steward at `40db9f875`. The follow-up set for qou-07pq is local (bundle); qou-t3cm (monodromy) is next.
 
 2026-12-22, descent/Bring thread: draft PR #17438 opened (owner card). qou-6w0j Lean and wording ready, card out. Pool checked again: w8es, khmu, gu23, q4yr, tmeq need an owner choice, open research, or another PR first; left todo.
+
+## 2026-12-22 — R5-N1: qou-t3cm, monodromy of the Casimir connection built in Lean (local)
+Numerical and formal representation of B_n; the gap to Toledano Laredo Theorem 7.1 is named on qou-t3cm.

@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T17:49:12Z
 parent: qou-pcit
 ---
 
@@ -50,3 +50,18 @@ Queued after qou-saiv and qou-07pq.
 ## 2026-12-22 — flatness proved for every number of strands (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388)
 `QOU.BraidsAndKnots.CasimirFlatness.nabla_commute` (QOU/BraidsAndKnots/CasimirConnectionFlat.lean): [∇_i, ∇_j] = 0 for the type-A Casimir connection in any ring of operators over functions on configuration space; `Conf.nabla_commute_defining` is the case of functions with values in R^n, for every n. Includes dω = 0 and the assembly for n > 3. The holonomy relations were brought over from claude/project-thread-jd15qb; `CasimirConnectionFlatnessUgl.lean` (U(gl_n) witness) stays there because it crosses the pre-transcription ratchet.
 Not proved: parallel transport and the monodromy representation over C[[h]], and Toledano Laredo's Theorem 7.1.
+
+## 2026-12-22 — monodromy over C[[h]] built (thread "Prove cited quantum-group results in Lean"; local, not pushed)
+Done-when (1) is met in Lean. The commits sit in the bundle /mnt/project-files/quantum-group-lane/weight-multiplicities.bundle (on top of `40db9f875`) and go up after PR #17416 merges, for a second pull request with its own card. Standard axioms only (propext, Classical.choice, Quot.sound).
+- `QOU/BraidsAndKnots/TitsLift.lean`: `T_j = exp(e_j) exp(-f_j) exp(e_j)` in any integrable gl_n-module over a Q-algebra; `tits_mul` (acts on generators by s_j up to sign), `tits_braid`, `tits_comm`.
+- `QOU/BraidsAndKnots/CasimirMonodromyData.lean`: `casimirK_fourT`, the Casimir coefficients satisfy the infinitesimal braid relations (any ring).
+- `QOU/Transcendental/BraidsAndKnots/CasimirMonodromy.lean`: `monodromyRep`, B_{m+1} -> units, for every complex coupling; `halfTurn_eq`, `commute_monodromyRep`.
+- `QOU/Transcendental/BraidsAndKnots/CasimirMonodromyFormal.lean`: `formalRep`, `casimirFormalRep`, the representation over A[[h]], sigma_j -> T_j times the series of iterated integrals.
+- `MathlibExt/PowerSeriesToeplitz.lean`: A[X]/(X^N) as Toeplitz matrices (used to reduce the formal case to the numerical one).
+- `QOU/BraidsAndKnots/CasimirKZDuality.lean`: Toledano Laredo Prop. 3.3, `K_ij = 2 Omega_ij + x_ii + x_jj` (any ring), so the Casimir connection of gl_n is the KZ connection of gl_k plus commuting weights.
+Layer size: about 1,250 lines; reuses the KZ transport files (`MathlibExt/KZHolonomy`, `KZHolonomy/BraidRep`).
+
+Gap left for done-when (2), read from the proof in arXiv math/0009181 section 7:
+1. Compare the two monodromies, not only the two connections (Cor. 3.6: scalar factor on each weight space). Next here.
+2. Kohno-Drinfeld for gl_k on tensor products of symmetric powers of C^k over C[[h]]. This is bean qou-86jb's subject; the higher-spin plan calls its cluster-collision step research-scale.
+3. The quantum dual pair: on quantum k x n matrices the R-matrix of U_q(gl_k) equals the quantum Weyl operator of U_q(gl_n) up to a weight factor (Theorem 6.5). Algebraic, ring-first.
