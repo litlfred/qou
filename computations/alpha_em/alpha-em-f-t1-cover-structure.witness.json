@@ -3,12 +3,12 @@
   "description": "F-construction T1 (qou-bi1u): Bring -> Bring/<U> = E as a degree-4 cyclic cover. RH closure selects total branching at exactly the two #3942 carrier vertices; the branch-cycle sum rule derives the multiplier pair (i,-i); Chevalley-Weil derives the (3,1) isotypic split with zero adjustable input (consistency-1 upgraded to a structural derivation); the chi=i eigenline is 1-dim (geometric home of the forced B2 shadow). Lit-grounded route (Deligne-Mostow; McMullen 2013; Chevalley-Weil). T2-T5 open. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-f-t1-cover-structure.md",
   "tier": "exact integer/rational arithmetic (RH + branch-cycle + Chevalley-Weil); structural derivation",
-  "computedAt": "2026-07-19T00:02:08.135337+00:00",
-  "commitSha": "d5368d7388c2a138a926f36bc190195c6ed003e7",
+  "computedAt": "2026-12-20T21:33:09.623693+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_f_t1_cover_structure_probe.py",
-  "scriptHash": "7814d7e77543",
+  "scriptHash": "1b698f7800d2",
   "assertions": [
     {
       "name": "riemann_hurwitz_closure_and_selection",
@@ -43,5 +43,9 @@
     "bean": "qou-bi1u (T1) of milestone qou-a46k (F-construction)",
     "literature": "Deligne-Mostow 1986; McMullen, Braid groups and Hodge theory, 2013; Chevalley-Weil 1934",
     "scope_guard": "cover side only; F not constructed; weight VALUES not derived (T4); F = framework-tau not identified (T5); no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

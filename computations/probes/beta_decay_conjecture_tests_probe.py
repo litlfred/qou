@@ -6,8 +6,11 @@ Lean audit QOU/Nuclear/BetaDecayConjectureAudit.lean. Nothing here is a proof in
 values are not used at all (no comparison column), so no choice is made by miss.
 
 1. Electroweak fixed-point cubic  hbar^2 H a^3 - H a^2 + T a - 1 : uniqueness margin
-   3 hbar^2 T - H (> 0 => unique real root, Lean `ew_fixed_point_unique`), the threshold
-   q* below which the margin fails, and the root count at q -> 1.
+   3 hbar^2 T - H (> 0 => unique real root), the threshold q* below which the margin fails,
+   and the root count at q -> 1. This is the sigma = -1 cubic. Since the owner ruling of
+   2026-12-19 (sigma = +1) the Lean statement is `ew_fixed_point_unique_in_window`: the
+   sigma = +1 cubic has a second positive root, so uniqueness holds only on [0, 2/T]
+   (docs/audits/2026-12-19-vev-loop-sign-plus.md). This probe is kept as the sigma = -1 record.
 2. g_A^(0)(q) = (5/3)(1 - [2]^-2) and the Cabibbo Cayley weights; classical limits.
 """
 import json

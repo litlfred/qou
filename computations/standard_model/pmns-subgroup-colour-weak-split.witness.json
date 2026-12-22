@@ -236,6 +236,8 @@
   }
  ],
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy over the S5 / Bring split; reads no q0",
  "verdict": {
   "V_strand_forces_klein": false,
   "W_strand_forces_klein": true,

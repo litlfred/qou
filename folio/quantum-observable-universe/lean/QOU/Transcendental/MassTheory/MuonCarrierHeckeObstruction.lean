@@ -46,6 +46,8 @@ in the formal derivative, `N'(1)D(1) − N(1)D'(1) = 3·N(1)D(1)`
 
 Archimedean step: T2 rational_chart_leading_coeff (a limit `q → 1` of a rational function
 read on `ℝ`; the other analytic statements are the derivative and limit readings of §2–3).
+
+Archimedean step: T3 `rational_chart_leading_coeff`. The remaining 5 statement(s) of this file are one per module in the `MuonCarrierHeckeObstruction/` chain; import `QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.EnergyReadingNeCarrier` for all of them.
 -/
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.FieldDivision
@@ -63,13 +65,13 @@ open Filter Topology Polynomial
 /-! ### 1. The rationality obstruction -/
 
 /-- `X − 1` divides a polynomial exactly when `1` is a root. -/
-private lemma eval_one_ne_zero_of_not_dvd {K : Type*} [Field K] {P : K[X]}
+lemma eval_one_ne_zero_of_not_dvd {K : Type*} [Field K] {P : K[X]}
     (h : ¬ (X - C 1) ∣ P) : P.eval 1 ≠ 0 := by
   intro h0
   exact h (dvd_iff_isRoot.mpr h0)
 
 /-- Factor out the root at `1`: `P = (X − 1)^a · P₁` with `P₁(1) ≠ 0`. -/
-private lemma factor_at_one {K : Type*} [Field K] {P : K[X]} (hP : P ≠ 0) :
+lemma factor_at_one {K : Type*} [Field K] {P : K[X]} (hP : P ≠ 0) :
     ∃ (a : ℕ) (P₁ : K[X]), P = (X - C 1) ^ a * P₁ ∧ P₁.eval 1 ≠ 0 := by
   obtain ⟨P₁, hP₁, hn⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd P hP 1
   exact ⟨_, P₁, hP₁, eval_one_ne_zero_of_not_dvd hn⟩
@@ -164,111 +166,12 @@ theorem rational_chart_leading_coeff {K : Type*} [Field K] [Algebra K ℝ]
     rw [zero_mul] at hz
     exact hV (tendsto_nhds_unique hlim (hz.congr' (h1.mono fun q h => h.symm)))
 
-/-- **The same with the corpus's `ℏ_q = 1 − q⁻¹`.** If `ℏ_q² · P(q)/Q(q) → V ≠ 0` as `q → 1`,
-then `V ∈ K`. So a finite Hecke chart with `w_μ/w_e ~ Vol(4₁)/ℏ_q²` forces `Vol(4₁) ∈ K`. -/
-theorem rational_chart_leading_coeff_hbar {K : Type*} [Field K] [Algebra K ℝ]
-    (P Q : K[X]) (hQ : Q ≠ 0) (V : ℝ) (hV : V ≠ 0)
-    (hlim : Tendsto (fun q : ℝ => (1 - q⁻¹) ^ 2 * (aeval q P / aeval q Q)) (𝓝[≠] 1)
-      (𝓝 V)) :
-    ∃ r : K, algebraMap K ℝ r = V := by
-  refine rational_chart_leading_coeff P Q hQ V hV ?_
-  have hq2 : Tendsto (fun q : ℝ => q ^ 2) (𝓝[≠] 1) (𝓝 1) := by
-    have : Tendsto (fun q : ℝ => q ^ 2) (𝓝 1) (𝓝 ((1 : ℝ) ^ 2)) :=
-      (continuous_pow 2).tendsto 1
-    simpa using this.mono_left nhdsWithin_le_nhds
-  have hprod := hq2.mul hlim
-  rw [one_mul] at hprod
-  refine hprod.congr' ?_
-  have hnz : ∀ᶠ q in 𝓝[≠] (1 : ℝ), q ≠ 0 := by
-    have : ∀ᶠ q in 𝓝 (1 : ℝ), q ≠ 0 := eventually_ne_nhds one_ne_zero
-    exact nhdsWithin_le_nhds this
-  filter_upwards [hnz] with q hq
-  field_simp
-
 /-! ### 2. The q-volume is the q-log-derivative of the quantum dilogarithm (termwise) -/
-
-/-- **Termwise `G = q ∂_q log P`.** For `q ≠ 0` with `q⁻ⁿ ≠ 1`, the map
-`t ↦ −wⁿ/(n(1 − t⁻ⁿ))` (one term of `log ∏ₖ(1 − w t⁻ᵏ)`) has derivative
-`wⁿ t⁻ⁿ⁻¹/(1 − t⁻ⁿ)²` at `t = q`; at `w = zq`, `q` times it is `zⁿ/(1 − q⁻ⁿ)²`,
-the summand of the q-volume `G(z; q)`. -/
-theorem qvolume_term_log_deriv (z q : ℝ) (n : ℕ) (hn : n ≠ 0) (hq : q ≠ 0)
-    (hd : 1 - q⁻¹ ^ n ≠ 0) :
-    HasDerivAt (fun t : ℝ => -((z * q) ^ n / (n * (1 - t⁻¹ ^ n))))
-      ((z * q) ^ n * q⁻¹ ^ (n + 1) / (1 - q⁻¹ ^ n) ^ 2) q ∧
-    q * ((z * q) ^ n * q⁻¹ ^ (n + 1) / (1 - q⁻¹ ^ n) ^ 2) =
-      z ^ n / (1 - q⁻¹ ^ n) ^ 2 := by
-  have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
-  constructor
-  · -- d/dt (t⁻¹)^n = n (t⁻¹)^(n-1) · (−t⁻²) = −n t⁻¹^(n+1)
-    have hinv : HasDerivAt (fun t : ℝ => t⁻¹) (-(q ^ 2)⁻¹) q := hasDerivAt_inv hq
-    have hpow : HasDerivAt (fun t : ℝ => t⁻¹ ^ n) (n * q⁻¹ ^ (n - 1) * -(q ^ 2)⁻¹) q :=
-      hinv.pow n
-    have hden : HasDerivAt (fun t : ℝ => n * (1 - t⁻¹ ^ n))
-        (n * (0 - n * q⁻¹ ^ (n - 1) * -(q ^ 2)⁻¹)) q :=
-      ((hasDerivAt_const q (1 : ℝ)).sub hpow).const_mul (n : ℝ)
-    have hden0 : (n : ℝ) * (1 - q⁻¹ ^ n) ≠ 0 := mul_ne_zero hnR hd
-    have hfrac := (hasDerivAt_const q ((z * q) ^ n)).div hden hden0
-    have := hfrac.neg
-    convert this using 1
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]
-    set x := q⁻¹ with hx
-    have hq2 : (q ^ 2)⁻¹ = x ^ 2 := by rw [hx, inv_pow]
-    rw [hq2]
-    field_simp
-    ring
-  · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    rw [mul_pow, inv_pow]
-    field_simp
-    ring
 
 /-! ### 3. The energy reading fixes the electron at its writhe -/
 
 /-- The convention-D electron trace `τ_e = q³(q⁴+1)/(q²+1)²` (`E0WeightCandidates.tau_electron`). -/
 noncomputable def tauE (q : ℝ) : ℝ := q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
-
-/-- **`τ_e(1) = 1/2`, `τ_e'(1) = 3/2`**, so `q ∂_q log τ_e = 3` at `q = 1`: the writhe of
-`σ₀σ₁σ₀`. -/
-theorem tau_electron_log_deriv_at_one :
-    tauE 1 = 1 / 2 ∧ HasDerivAt tauE (3 / 2) 1 ∧ 1 * (3 / 2) / tauE 1 = (3 : ℝ) := by
-  have hv : tauE 1 = 1 / 2 := by norm_num [tauE]
-  refine ⟨hv, ?_, by rw [hv]; norm_num⟩
-  have hnum : HasDerivAt (fun q : ℝ => q ^ 3 * (q ^ 4 + 1))
-      (3 * 1 ^ 2 * (1 ^ 4 + 1) + 1 ^ 3 * (4 * 1 ^ 3 + 0)) 1 := by
-    have h3 : HasDerivAt (fun q : ℝ => q ^ 3) (3 * 1 ^ 2) 1 := by
-      simpa using hasDerivAt_pow 3 (1 : ℝ)
-    have h4 : HasDerivAt (fun q : ℝ => q ^ 4 + 1) (4 * 1 ^ 3 + 0) 1 := by
-      simpa using (hasDerivAt_pow 4 (1 : ℝ)).add_const 1
-    exact h3.mul h4
-  have hden : HasDerivAt (fun q : ℝ => (q ^ 2 + 1) ^ 2) (2 * (1 ^ 2 + 1) * (2 * 1 + 0)) 1 := by
-    have h2 : HasDerivAt (fun q : ℝ => q ^ 2 + 1) (2 * 1 + 0) 1 := by
-      simpa using (hasDerivAt_pow 2 (1 : ℝ)).add_const 1
-    have := h2.pow 2
-    simpa [mul_comm, mul_assoc, mul_left_comm] using this
-  have := hnum.div hden (by norm_num)
-  unfold tauE
-  convert this using 1
-  norm_num
-
-/-- **The energy reading's carrier is `V/w_e(1)`.** If the electron's weight tends to `we ≠ 0`
-and `ℏ² w_μ → V`, then `ℏ² w_μ/w_e → V/we`. With the energy reading `we = 3` (writhe). -/
-theorem energy_reading_carrier {α : Type*} {l : Filter α} (h wmu we : α → ℝ) (V e : ℝ)
-    (he : e ≠ 0) (hwe : Tendsto we l (𝓝 e))
-    (hmu : Tendsto (fun x => h x ^ 2 * wmu x) l (𝓝 V)) :
-    Tendsto (fun x => h x ^ 2 * wmu x / we x) l (𝓝 (V / e)) :=
-  hmu.div hwe he
-
-/-- **The energy reading misses the carrier by the writhe.** With `w_e → 3` and `V ≠ 0`, the
-carrier `ℏ² w_μ/w_e` tends to `V/3 ≠ V`. -/
-theorem energy_reading_ne_carrier {α : Type*} {l : Filter α} [l.NeBot] (h wmu we : α → ℝ)
-    (V : ℝ) (hV : V ≠ 0) (hwe : Tendsto we l (𝓝 3))
-    (hmu : Tendsto (fun x => h x ^ 2 * wmu x) l (𝓝 V)) :
-    ¬ Tendsto (fun x => h x ^ 2 * wmu x / we x) l (𝓝 V) := by
-  intro hc
-  have h1 := energy_reading_carrier h wmu we V 3 (by norm_num) hwe hmu
-  have := tendsto_nhds_unique h1 hc
-  apply hV
-  linarith
 
 end QOU.Transcendental.MuonCarrierHeckeObstruction
 

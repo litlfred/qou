@@ -11,6 +11,7 @@ export default proposition({
   uses: ["prop:y-lambda-cyclotomic-factorization"],
   proofs: ["prf:y-lambda-recipe-from-partition"],
   cites: ["wenzl1988", "macdonald1995"],
+  tracking: ["qou-lby1"],
   provedIn: {
     cite: "wenzl1988",
     locator:

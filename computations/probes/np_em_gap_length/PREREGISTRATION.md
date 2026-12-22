@@ -1,0 +1,5 @@
+# Preregistration: length scales from channel spectral gaps (qou-tcl1, owner msg 15:25Z)
+Written before probe.py. Scope (a). Idea: a length is l = hbar*v/Delta (E = p*v calibration), so each channel's spectral gap Delta gives a length; consistency = ratios of gaps across channels.
+Operators on the nucleon 3-strand block, two-row irrep [2,1] (dim 2) and trivial [3], exact over Z[q,1/q], evaluated at proton pin: s0, s1 (bond), c = s0 s1 (Coxeter / rotation of the 3 strands), s0 s1 s0 (half twist, electron word).
+Gap of operator M: Delta(M) = ln|lambda_max| - ln|lambda_min| over eigenvalues in the irrep.
+Predictions: P1 bond gap = 2 ln q = 0.2085; P2 the gaps of c and s0s1s0 are rational multiples (3/2, 3/2... ) of the bond gap or fail to be (Coxeter eigenvalues are cube roots of the central twist, so gap(c)=0 in [2,1] because eigenvalues have equal modulus); P3 therefore the 3-strand rotation gives no length, only bonds do: the gap ratio between EM and flavour channels is 1 (channels share one Delta), so gap consistency fixes no relative length. Result expected negative for fixing the factor (1.27-2.85 needed); absolute length still needs the unit (CAL-1/E0).

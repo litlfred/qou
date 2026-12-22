@@ -15,9 +15,15 @@ in `tr_M = Σ_λ y_λ χ^λ` — and adds the proton↔muon cross-anchor gate.
 Per-block bar-odd `sinh(kη)`-order coefficients at n=3 (rational, q-independent;
 reproduced from the committed witness / `sinh_order_coeffs`):
     (3)     : {3: -1/4, 5: -1/4}
-    (2,1)   : {1:  1/2, 3: -1/2}
+    (2,1)   : {1: 10, 3: -17/2, 5: 6, 7: -7/2, 9: 1}   (canonical alternating-core words)
     (1,1,1) : {3: -1/4, 5: -1/4}
 The PHYSICAL bar-odd tower coefficients are W_k(q₀) = Σ_λ y_λ(q₀)·coeff_{λ,k}.
+
+On the canonical alternating-core words (word ruling 2026-09-05) the over-determination
+residual is 255.57% at both anchors: the single-x reading is refuted. The preregistered
+re-test over orders 1..9, for the classical and the Hahn–Exton q-Bessel, is
+`computations/probes/qbeta_21_current_word_retest_probe.py` (PR #16634). The grouped word
+the earlier runs used gave 6.84%.
 
 Discipline: derive-or-refute; TIERED; no fit; nothing wired; c_3 stays cal-anchored.
 A clean single-x at BOTH anchors (small over-determination residual, no refit) would be
@@ -55,7 +61,8 @@ set_compute_dps()
 # Per-block bar-odd sinh-order coefficients at n=3 (rational, anchor-independent).
 BAR_ODD_COEFFS = {
     (3,):      {3: Fr(-1, 4), 5: Fr(-1, 4)},
-    (2, 1):    {1: Fr(1, 2), 3: Fr(-1, 2)},
+    # Canonical alternating-core words (word ruling 2026-09-05; paper restated in PR #16461).
+    (2, 1):    {1: Fr(10), 3: Fr(-17, 2), 5: Fr(6), 7: Fr(-7, 2), 9: Fr(1)},
     (1, 1, 1): {3: Fr(-1, 4), 5: Fr(-1, 4)},
 }
 
@@ -63,7 +70,7 @@ BAR_ODD_COEFFS = {
 def physical_W(q) -> dict[int, "mpf"]:
     """Physical Wenzl-weighted bar-odd tower coefficients W_k = Σ_λ y_λ·coeff_{λ,k}."""
     y = {tuple(k): mpf(str(v)) for k, v in y_lambda_at(3, q).items()}
-    W: dict[int, "mpf"] = {1: mpf(0), 3: mpf(0), 5: mpf(0)}
+    W: dict[int, "mpf"] = {1: mpf(0), 3: mpf(0), 5: mpf(0), 7: mpf(0), 9: mpf(0)}
     for lam, coeffs in BAR_ODD_COEFFS.items():
         yl = y[lam]
         for k, c in coeffs.items():
@@ -132,7 +139,7 @@ def main() -> int:
     out["verdict"] = (
         "PASS (physical single-x q-Bessel identification: over-det residual <1% at both anchors)"
         if clean else
-        "FAIL/near (physical weights do NOT collapse to a single-x q-Bessel at <1% — refutation, quantified)")
+        "FAIL (physical weights do NOT collapse to a single-x q-Bessel at <1% — refutation, quantified)")
     print(f"  VERDICT: {out['verdict']}")
     import json
     print(json.dumps(out, indent=2, default=_mpf_strict_json_default))

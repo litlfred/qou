@@ -4,6 +4,7 @@ from mpmath import mpf, log, exp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 q = q_at(); hq = 1 - 1 / q
 lamC = mpf("386.15926796"); lpi = mpf("197.3269804") / mpf("139.57039")
 units = {"lamC": lamC, "hbarc/eps": lamC * q * (q - 1), "lpi": lpi}
@@ -21,4 +22,4 @@ random.seed(0)
 c = [len(hits(exp(mpf(random.random()) * log(1000)), mpf("0.01"))) for _ in range(2000)]
 res["null_mean_hits"] = sum(c) / len(c)
 print(res["hits_1pct"], res["null_mean_hits"])
-json.dump(res, open("docs/audits/length-dimensional/2026-12-12-area-unit-cal2-output.json", "w"), indent=1)
+json.dump(res, open("docs/audits/length-dimensional/2026-12-12-area-unit-cal2-output.json", "w"), indent=1, default=_mpf_strict_json_default)

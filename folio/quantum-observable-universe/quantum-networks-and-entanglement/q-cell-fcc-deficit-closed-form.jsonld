@@ -13,9 +13,6 @@
   "label": "prop:q-cell-fcc-deficit-closed-form",
   "kind": "proposition",
   "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-cell-fcc-deficit-closed-form"
   ],

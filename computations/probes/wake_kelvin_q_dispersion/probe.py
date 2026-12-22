@@ -3,8 +3,9 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from mpmath import mp, mpf, sinh, cosh, acos, atan2, sin, cos, log, pi, nstr
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 set_compute_dps()
-q0 = mpf("1.1099785827513808"); lam = log(q0)   # proton pin, only for the k* unit conversion
+q0 = q_at(); lam = log(q0)   # proton pin, only for the k* unit conversion
 forms = {
  "D1": (lambda u: sinh(u) / u,       lambda u: cosh(u)),
  "D2": (lambda u: sinh(u) ** 2 / u,  lambda u: sinh(2 * u)),

@@ -1,0 +1,105 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-physics-0508177v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "ed8bf19ce23e32c788cfa0fb4720df69146d50ac945287a0a018fc25d051d799",
+    "file": "arxiv-physics-0508177v1.pdf"
+  },
+  "provenance": {
+    "title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+    "authors": "Goong Chen, Siu A. Chin, Yusheng Dou, Kishore T. Kapale, Moochan Kim, Anatoly A. Svidzinsky, Kerim Urtekin, Han Xiong, Marlan O. Scully",
+    "document_number": "arXiv:physics/0508177v1",
+    "url": "https://arxiv.org/abs/physics/0508177"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "ground",
+    "rationale": "Review of analytic models of the H2 bond: Bohr's 1913 two-electron orbit model with its corrected dissociation limit, the D-scaling (D to infinity) reading of that model, and correlated two-centre orbitals. Gives the classical-extremum potential curves the anharmonic-ladder thread can compare its braid-derived Morse shape against, with no fitted parameter."
+  },
+  "summary": {
+    "candidates": 4,
+    "by_kind": {
+      "result": 2,
+      "theorem": 2
+    },
+    "formalization_candidates": 3
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Bohr model of H2: electrons on circles about the axis with T = n^2/(2 rho^2); the energy extrema in (rho, z) give four configurations; configuration 2 (asymmetric, phi = pi) exists for R > 1.20 a0 and dissociates to two H atoms.",
+      "section_file": null,
+      "section_title": "Sec. I.B, eqs. (I.1)-(I.4), pp. 3-5",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "Algebraic extremum equations: a Lean target only as a named hypothesis; no Lean in qou yet.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "Virial theorem and Hellmann-Feynman theorem for the clamped-nuclei Hamiltonian (classical results restated).",
+      "section_file": null,
+      "section_title": "Sec. III.B, pp. 15-17",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Classical theorems cited, not new here; Mathlib has neither.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "Kato cusp conditions for electron-nucleus and electron-electron coalescence (restated and derived).",
+      "section_file": null,
+      "section_title": "Sec. V.A and App. F, pp. 37-38, 77-80",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Cited classical result (Kato 1957).",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Dimensional scaling: the D to infinity limit of H2 is Bohr's extremum model; 1/D corrections interpolate to D = 3.",
+      "section_file": null,
+      "section_title": "Sec. VII.B, pp. 65-68",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Exposition only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

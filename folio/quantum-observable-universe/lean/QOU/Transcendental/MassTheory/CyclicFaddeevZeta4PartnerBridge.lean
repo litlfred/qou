@@ -38,6 +38,9 @@ and **zero custom axioms**:
      on the cyclic factor (without asserting a non-existent `ℂ`-`FaddeevPhi` instance).
 
 -- Ref: [faddeev1995] Faddeev, Discrete Heisenberg-Weyl group and modular group, Lett. Math. Phys. 34 (1995) 249
+
+Archimedean step: T3 `isZeta4Faithful_iff_map`. The remaining 6 statement(s) of this file are one per module in the `CyclicFaddeevZeta4PartnerBridge/` chain; import `QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.SingleFrakVAssemblyMulCyclicFaddeevPhi` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -104,82 +107,5 @@ theorem isZeta4Faithful_iff_map (A : ℂ → ℂ) :
     IsZeta4Faithful A ↔ IsZeta4FaithfulMap zeta4Rot A :=
   Iff.rfl
 
-/-- **Falsifier on Bare `CyclicFaddeevPhi` Pullbacks (`qou-ztod`):**
-For any `D : ℂ → ℂ` satisfying `[CyclicFaddeevPhi Complex.I 4 D]`, the pullback `z ↦ D(exp z)`
-is `IsZeta4Faithful` if and only if `D(exp z) = 0` for all `z : ℂ`. -/
-theorem cyclicFaddeevPhi_comp_exp_isZeta4Faithful_iff
-    {D : ℂ → ℂ} [CyclicFaddeevPhi Complex.I 4 D] :
-    IsZeta4Faithful (fun z => D (Complex.exp z)) ↔ ∀ z : ℂ, D (Complex.exp z) = 0 := by
-  letI : CyclicFaddeevPhiRing Complex.I 4 D := cyclicFaddeevPhi_I_to_ring
-  have hreg : IsLeftRegular (4 : ℂ) := mul_right_injective₀ (by norm_num : (4 : ℂ) ≠ 0)
-  rw [isZeta4Faithful_iff_map]
-  exact (cyclicFaddeevPhiFour_orbit_and_falsifier (D := D) exp_zeta4_eigen).2.2.2 hreg
-
-/-- **Concrete Non-Faithfulness of Bare `cyclicDenom Complex.I (exp z) 4` (`1 - exp(4z)`):** -/
-theorem cyclicDenom_I_four_comp_exp_not_isZeta4Faithful :
-    ¬ IsZeta4Faithful (fun z => cyclicDenom Complex.I (Complex.exp z) 4) := by
-  letI : CyclicFaddeevPhi Complex.I 4 (fun w => cyclicDenom Complex.I w 4) := cyclicFaddeevPhi_I_four
-  rw [cyclicFaddeevPhi_comp_exp_isZeta4Faithful_iff (D := fun w => cyclicDenom Complex.I w 4)]
-  intro hall
-  have h1 := hall (1 : ℂ)
-  rw [cyclicDenom_I_four_eq, ← Complex.exp_nat_mul] at h1
-  have hexp : Complex.exp ((4 : ℕ) * (1 : ℂ)) = ((Real.exp 4 : ℝ) : ℂ) := by
-    push_cast
-    rw [mul_one]
-  rw [hexp] at h1
-  have hre := congr_arg Complex.re h1
-  simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re, Complex.zero_re] at hre
-  have hgt : (1 : ℝ) < Real.exp 4 := Real.one_lt_exp_iff.mpr (by norm_num)
-  linarith
-
-/-- **Coupled Fibre-A Assembly (`vModel z * D(exp z)` Is `IsZeta4Faithful`):**
-For any `D : ℂ → ℂ` satisfying `[CyclicFaddeevPhi Complex.I 4 D]`, the product
-`z ↦ vModel z * D(exp z)` is `IsZeta4Faithful`. -/
-theorem vModel_mul_cyclicFaddeevPhi_isZeta4Faithful
-    {D : ℂ → ℂ} [CyclicFaddeevPhi Complex.I 4 D] :
-    IsZeta4Faithful (fun z => vModel z * D (Complex.exp z)) := by
-  letI : CyclicFaddeevPhiRing Complex.I 4 D := cyclicFaddeevPhi_I_to_ring
-  rw [isZeta4Faithful_iff_map]
-  exact zeta4Faithful_mul_cyclicFaddeevPhiFour exp_zeta4_eigen vModel_isZeta4Faithful
-
-/-- Concrete `IsZeta4Faithful` witness for `vModel z * cyclicDenom Complex.I (exp z) 4`. -/
-theorem vModel_mul_cyclicDenom_I_four_isZeta4Faithful :
-    IsZeta4Faithful (fun z => vModel z * cyclicDenom Complex.I (Complex.exp z) 4) :=
-  @vModel_mul_cyclicFaddeevPhi_isZeta4Faithful
-    (fun w => cyclicDenom Complex.I w 4) cyclicFaddeevPhi_I_four
-
-/-- Concrete `IsZeta4Faithful` witness for `vModel z * cyclicDilog Complex.I (exp z) 4`
-(coupling the reciprocal cyclic dilogarithm `(e^z; i)₄⁻¹` to `vModel`). -/
-theorem vModel_mul_cyclicDilog_I_four_isZeta4Faithful :
-    IsZeta4Faithful (fun z => vModel z * cyclicDilog Complex.I (Complex.exp z) 4) := by
-  have hper : ∀ z : ℂ,
-      cyclicDilog Complex.I (Complex.exp (zeta4Rot z)) 4 =
-        cyclicDilog Complex.I (Complex.exp z) 4 := fun z => by
-    rw [exp_zeta4_eigen z]
-    exact cyclicDilog_shift (by decide) isPrimitiveRoot_I_four (Complex.exp z)
-  have hper2 : ∀ z : ℂ,
-      cyclicDilog Complex.I (Complex.exp (zeta4Rot (zeta4Rot z))) 4 =
-        cyclicDilog Complex.I (Complex.exp z) 4 := fun z => by rw [hper, hper]
-  have hper3 : ∀ z : ℂ,
-      cyclicDilog Complex.I (Complex.exp (zeta4Rot (zeta4Rot (zeta4Rot z)))) 4 =
-        cyclicDilog Complex.I (Complex.exp z) 4 := fun z => by rw [hper, hper2]
-  obtain ⟨horb, hsign⟩ := vModel_isZeta4Faithful
-  refine ⟨fun z => ?_, fun z => ?_⟩
-  · dsimp only
-    rw [hper z, hper2 z, hper3 z]
-    linear_combination cyclicDilog Complex.I (Complex.exp z) 4 * horb z
-  · dsimp only
-    rw [hper z, hper2 z, hper3 z]
-    linear_combination cyclicDilog Complex.I (Complex.exp z) 4 * hsign z
-
-/-- **Twisting `SingleFrakVAssembly` by Any `N = 4` `CyclicFaddeevPhi` Carrier:** -/
-theorem singleFrakVAssembly_mul_cyclicFaddeevPhi
-    {K : Type*} {frakV : K → ℂ → ℂ} [A : SingleFrakVAssembly K frakV]
-    {D : ℂ → ℂ} [CyclicFaddeevPhi Complex.I 4 D] :
-    SingleFrakVAssembly K (fun k z => frakV k z * D (Complex.exp z)) where
-  faithful k := by
-    letI : CyclicFaddeevPhiRing Complex.I 4 D := cyclicFaddeevPhi_I_to_ring
-    rw [isZeta4Faithful_iff_map]
-    exact zeta4Faithful_mul_cyclicFaddeevPhiFour exp_zeta4_eigen (A.faithful k)
 
 end QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge

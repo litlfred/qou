@@ -1,7 +1,8 @@
 import QOU.Transcendental.HeckeTemperleyLieb.KZTwoStrandHecke
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
 import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
-import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
+import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence.KzSummable
+import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.HalfMonodromy
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Normed.Ring.Units
 import QOU.Core.KZLocalMonodromyAlgebra

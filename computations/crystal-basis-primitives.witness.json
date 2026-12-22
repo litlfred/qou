@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-05-09T05:35:18.469466+00:00",
-  "commitSha": "229063add4c04b5aafbcde5ebf7b7f6f1b76e032",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:47:40.300501+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "weyl_dim_lambda=(1,)_n=2",
@@ -94,11 +94,36 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "crystal-basis-primitives",
   "scriptFile": "crystal_basis.py",
-  "scriptHash": "93542dce7262",
-  "scriptCommitSha": "229063add4c04b5aafbcde5ebf7b7f6f1b76e032",
+  "scriptHash": "aaf8c574d7dd",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/crystal_basis.py"
+    ],
+    "reproduce": "python3 -u computations/crystal_basis.py"
+  },
   "description": "Phase 0 of the S-poly → crystal-basis migration: validates Kashiwara f_i / e_i operators (signature rule), B(λ) BFS, and Demazure sub-crystal enumeration against the Weyl dimension formula s_λ(1,…,1) = #SSYT(λ,n).",
   "data": {
     "validation_cases": [

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T16:18:43.785041+00:00",
-  "commitSha": "34df18fb90d2fa1dca856dc3d8c62b44af8f4d1b",
+  "computedAt": "2026-12-19T05:01:24.635120+00:00",
+  "commitSha": "34d04afcb487711c00fbe934b573a2d6d6d33369",
   "assertions": [
     {
       "name": "canonical_word_misses_measured_slopes",
@@ -15,7 +15,7 @@
     },
     {
       "name": "plateau_equals_pn_trace_ratio_canonical",
-      "computed": "2.69364988451215229423600980805411830997121476060422275157244",
+      "computed": "2.69364988451215229423600980805411830997121476060491889349165",
       "expected": "2.693649885",
       "passed": true,
       "tolerance": "1e-08",
@@ -27,8 +27,8 @@
   "durationMs": 6,
   "computation": "b-pred-mirror-slope-closed-form",
   "scriptFile": "b_pred_mirror_slope_closed_form.py",
-  "scriptHash": "031ea15d0075",
-  "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
+  "scriptHash": "1efa6f463e82",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -40,10 +40,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -53,52 +51,52 @@
   },
   "description": "NEGATIVE since 2026-12-15 (canonical word; qou-u8ji): the closed form gives plateau 2.69365 against measured ~1.37. Original description (grouped-word numbers): DERIVATION (trace-level algebra on the Phase 5q closed form): the framework side of the writhe coefficient. b_pred(A) = log_q0(tau_p/tau_n) + geometrically-vanishing interface correction; plateau 1.37181 = the p/n trace ratio; matches the measured mirror slopes (A=6..12) to their rounding. Framework component of kappa DERIVED: kappa_FW = -log_q0(tau_p/tau_n)/4 = -0.34295; the AME-side remainder (~-0.094, Coulomb) is not framework-derivable. The interface-only candidate log_q0(z/(z-h))/4 = 1.2998 is refuted as the asymptote (scope (a)). Discriminant: the Borromean pipeline (tau_p = tau_n, GAP-A-4) must show a different b_pred (interfaces only). Not wired; kappa overall stays near-match (AME piece open).",
   "parameters": {
-    "tau_p": "0.629328402202921918165345746778485927600219400634359762811677",
-    "tau_n": "0.475133517155682212506090232675005799558407634708751231268857",
-    "plateau_log_q0_taup_over_taun": "2.69364988451215229423600980805411830997121476060422275157244",
-    "kappa_FW": "-0.673412471128038073559002452013529577492803690151055687893110"
+    "tau_p": "0.629328402202921918165345746778485927600219400634379808547003",
+    "tau_n": "0.475133517155682212506090232675005799558407634708731853724709",
+    "plateau_log_q0_taup_over_taun": "2.69364988451215229423600980805411830997121476060491889349165",
+    "kappa_FW": "-0.673412471128038073559002452013529577492803690151229723372913"
   },
   "data": {
     "rows": [
       {
         "A": 6,
         "pair": "(2,4)<->(4,2)",
-        "b_pred_closed_form": "2.56119434112517821333518204414020657417576019401093508754297",
+        "b_pred_closed_form": "2.56119434112517821333518204414020657417576019401163122946218",
         "eps_correction": "-0.132455543386974080900827763913911735795454566593287664029471",
         "b_pred_measured": "1.326",
-        "abs_dev": "1.23519434112517821333518204414020657417576019401093508754297"
+        "abs_dev": "1.23519434112517821333518204414020657417576019401163122946218"
       },
       {
         "A": 8,
         "pair": "(3,5)<->(5,3)",
-        "b_pred_closed_form": "2.66173690492957965221042684976197016977330708228619874486816",
+        "b_pred_closed_form": "2.66173690492957965221042684976197016977330708228689488678737",
         "eps_correction": "-0.0319129795825726420255829582921481401979076783180240067042803",
         "b_pred_measured": "1.365",
-        "abs_dev": "1.29673690492957965221042684976197016977330708228619874486816"
+        "abs_dev": "1.29673690492957965221042684976197016977330708228689488678737"
       },
       {
         "A": 9,
         "pair": "(4,5)<->(5,4)",
-        "b_pred_closed_form": "2.67818884140621059509929171066054493454663122132449938703383",
+        "b_pred_closed_form": "2.67818884140621059509929171066054493454663122132519552895304",
         "eps_correction": "-0.0154610431059416991367180973935733754245835392797233645386106",
         "b_pred_measured": "1.369",
-        "abs_dev": "1.30918884140621059509929171066054493454663122132449938703383"
+        "abs_dev": "1.30918884140621059509929171066054493454663122132519552895304"
       },
       {
         "A": 10,
         "pair": "(4,6)<->(6,4)",
-        "b_pred_closed_form": "2.68580769679652143290739556850986609975545394547810625348130",
+        "b_pred_closed_form": "2.68580769679652143290739556850986609975545394547880239540051",
         "eps_correction": "-0.00784218771563086132861423954425221021576081512611649809114490",
         "b_pred_measured": "1.371",
-        "abs_dev": "1.31480769679652143290739556850986609975545394547810625348130"
+        "abs_dev": "1.31480769679652143290739556850986609975545394547880239540051"
       },
       {
         "A": 12,
         "pair": "(5,7)<->(7,5)",
-        "b_pred_closed_form": "2.69171354995266166269463417515691668416897677648422649842632",
+        "b_pred_closed_form": "2.69171354995266166269463417515691668416897677648492264034553",
         "eps_correction": "-0.00193633455949063154137563289720162580223798411999625314612493",
         "b_pred_measured": "1.372",
-        "abs_dev": "1.31971354995266166269463417515691668416897677648422649842632"
+        "abs_dev": "1.31971354995266166269463417515691668416897677648492264034553"
       }
     ],
     "interface_only_candidate_log_q0_z_ratio_over_4": "1.00000000000000000000000000000000000000000000000000000000000",

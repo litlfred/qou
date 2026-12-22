@@ -445,7 +445,6 @@ def predict_binding(Z: int, N: int, factors: dict, q: mp.mpf,
 def main() -> int:
     set_compute_dps(85)
     builder = WitnessBuilder("binding-block-multiplicative")
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Closed-form B(K) via block-multiplicativity (T1_free = "
         "v_p^Z · v_n^N) + structural interface arrangement, derived "
@@ -461,6 +460,7 @@ def main() -> int:
     builder.add_parameter("z_markov_50dps", fmt(z))
 
     factors = load_block_factors_from_witness()
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare AFTER the load: the call snapshots the list, so an earlier call recorded no edge (bean qou-orb6)
     builder.add_data("block_factors", {
         "v_p": fmt(factors["v_p"]),
         "v_n": fmt(factors["v_n"]),

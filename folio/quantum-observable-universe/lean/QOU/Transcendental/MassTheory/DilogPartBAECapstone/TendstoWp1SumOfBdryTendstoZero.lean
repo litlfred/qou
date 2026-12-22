@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.DilogPartBAEFinal
+import QOU.Transcendental.MassTheory.DilogPartBAEFinal.AeBdryTendstoZero
 import QOU.Transcendental.MassTheory.DilogPartBJointAssembly
 
 /-!

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
+import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneyNonempty
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Integral.Prod
 

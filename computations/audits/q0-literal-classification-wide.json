@@ -1,0 +1,68 @@
+{
+ "schema": "q0-literal-classification-wide/v1",
+ "beans": [
+  "qou-2whe"
+ ],
+ "produced_for": "computations/audits/hardcoded_q0_literal_families_audit.py (scan_wide)",
+ "why": [
+  "Rows for sites only the WIDE pass sees (bare literals, C-family or other muon-shaped values, roots outside computations/ legacy scope).",
+  "Kept apart from q0-literal-classification.json because that ledger is checked against the legacy scan() and would report these as orphans.",
+  "Classes as in the main ledger (a computes, b deliberate classifier, c documentation, d test fixture), plus e = not a q0: a different constant sharing the 1.10997859 prefix."
+ ],
+ "entries": [
+  {
+   "file": "computations/alpha/alpha_em_pslq_uniqueness.py",
+   "literal": "1.1099785955573347",
+   "class": "c",
+   "reason": "Inside a print() label only ('q_0 (q_parameter.py) = …'); computes nothing. The label is stale (A, not C), a display defect only. Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/markov/markov_trace_for_knot.py",
+   "literal": "1.10997859561220225731080831999100762523924148",
+   "class": "d",
+   "reason": "_self_test() input for the mpf vs f64 cross-check; matches no registered pin, and the test does not depend on which q it is. Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/probes/published_figures_carry_a_retired_q0_probe.py",
+   "literal": "1.10997859555418",
+   "class": "b",
+   "reason": "Short form of the retired value the probe exists to detect in published figures. Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.py",
+   "literal": "1.10997859303152",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/probes/qbeta_5two_higher_cable_qstar_probe.py",
+   "literal": "1.10997859303152",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/probes/qbeta_5two_n5_cable_qstar_probe.py",
+   "literal": "1.10997859303152",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/probes/qbeta_5two_n6_cable_qstar_probe.py",
+   "literal": "1.10997859303152",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
+   "literal": "1.109978593031523288402328",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  },
+  {
+   "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
+   "literal": "1.10997859303152328840",
+   "class": "e",
+   "reason": "Not a q0: q* = 1.1099785930315…, the Q_beta zero (a different constant that shares the 1.10997859 prefix). (Bound to a local named q0, but it is q*.) Triaged 2026-12-21 (bean qou-2whe follow-on)."
+  }
+ ]
+}

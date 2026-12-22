@@ -12,7 +12,7 @@
   ],
   "label": "def:electrical-network",
   "kind": "definition",
-  "title": "Finite electrical networks, Kirchhoff's laws and effective resistance",
+  "title": "Finite electrical networks over a commutative ring, Kirchhoff's laws and effective resistance",
   "cites": [
     "references/weyl1923",
     "references/lyons-peres2016"
@@ -27,7 +27,7 @@
     "electrical-network",
     "effective-resistance"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Network.effRes",
+  "leanRef": "qou:MathlibExt.Electrical.ConstructiveStrata.RingNet",
   "text": "electrical-network.md",
   "provenance": "authored"
 }

@@ -36,6 +36,14 @@ namespace QOU.Core.FiveTwoSaddleCubic
 
 variable {R : Type*} [CommRing R]
 
+/-- The `5₂` saddle cubic `y³ − 2y² + 3y − 1`. -/
+def fiveTwoSaddleCubic (y : R) : R :=
+  y ^ 3 - 2 * y ^ 2 + 3 * y - 1
+
+/-- The `5₂` shape cubic `z³ − z² + 1`, the Landen image of the saddle cubic. -/
+def fiveTwoShapeCubic (z : R) : R :=
+  z ^ 3 - z ^ 2 + 1
+
 /-- **Vieta for the saddle cubic.** If `a + b + c = 2`, `ab + ac + bc = 3` and
 `abc = 1`, then `a` is a root of `X³ − 2X² + 3X − 1`. -/
 theorem cubic_of_vieta {a b c : R} (hsum : a + b + c = 2)
