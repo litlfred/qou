@@ -27,8 +27,7 @@ appears on both sides.
 
 This is an inequality between two defined real numbers. For each knot, an explicit ideal
 triangulation in Riley's coordinates, with its face pairings, edge cycles and cusp condition, is
-proved for Riley's holonomy group $\Gamma$ \cite{riley1972}, and the identification of each number
-with the volume of $\mathbb{H}^3/\Gamma$ is conditional only on Poincaré's polyhedron theorem
-\cite{ratcliffe}. That they are
+proved for Riley's holonomy group $\Gamma$ \cite{riley1972}, and Poincaré's polyhedron theorem
+\cite{ratcliffe} then identifies each number with the volume of $\mathbb{H}^3/\Gamma$. That they are
 the hyperbolic volumes of $S^3 \setminus 4_1$ and $S^3 \setminus 5_2$ is cited \cite{thurston1978}; with that identification the
 proposition recovers the classical fact that the figure-eight complement has the smaller volume.
