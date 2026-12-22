@@ -167,5 +167,14 @@
       "consequence_if_pass": "The Log^2 half of the sum rule is elementary and now Lean-proved, so the entire remaining content sits in the dilogarithm half. Route 5's restatement is EQUIVALENT to the sum rule given the one open link sum_j Re Li2(y_j) = -int_0^1 log P(z)/z dz (gate G2)."
     }
   ],
-  "scope": "Numerical verification only. Nothing here proves the sum rule, which remains verified-to-80-dps and unproved. Scope-(a) throughout: no ingredient is structurally excluded by any gate below."
+  "scope": "Numerical verification only. Nothing here proves the sum rule, which remains verified-to-80-dps and unproved. Scope-(a) throughout: no ingredient is structurally excluded by any gate below.",
+  "scriptFile": "qbeta_5two_route5_branch_data_probe.py",
+  "scriptHash": "9b55252f891a",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:37:42.448379+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
