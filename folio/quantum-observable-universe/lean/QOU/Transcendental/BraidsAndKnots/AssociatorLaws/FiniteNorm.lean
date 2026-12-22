@@ -27,15 +27,11 @@ noncomputable def regRep : R →ₐ[ℂ]
   ((Module.End.toContinuousLinearMap (Fin (Module.finrank ℂ R) → ℂ)).toAlgHom.comp
     ((Module.finBasis ℂ R).equivFun.algConj ℂ).toAlgHom).comp (Algebra.lmul ℂ R)
 
-theorem regRep_injective : Function.Injective (regRep R) := by
-  intro x y h
-  have h' := ((Module.finBasis ℂ R).equivFun.algConj ℂ).injective
-    ((Module.End.toContinuousLinearMap (Fin (Module.finrank ℂ R) → ℂ)).injective h)
-  simpa using LinearMap.congr_fun h' 1
-
 /-- The norm of `R` through its left regular representation. -/
 noncomputable abbrev finNormedRing : NormedRing R :=
-  NormedRing.induced R _ (regRep R) (regRep_injective R)
+  NormedRing.induced R _ (regRep R) <|
+    ((Module.End.toContinuousLinearMap (Fin (Module.finrank ℂ R) → ℂ)).injective.comp
+      ((Module.finBasis ℂ R).equivFun.algConj ℂ).injective).comp Algebra.lmul_injective
 
 /-- The norm is a `ℂ`-algebra norm for the given algebra structure. -/
 noncomputable abbrev finNormedAlgebra :
