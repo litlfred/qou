@@ -1,0 +1,27 @@
+---
+# qou-pv2m
+$schema: bean/1.0.0
+title: Full-site previews are refused over 200 MB; most of a preview is data its branch did not change
+status: in-progress
+type: bug
+priority: high
+tags:
+    - site
+    - previews
+created_at: 2026-12-22T20:25:00Z
+updated_at: 2026-12-22T20:25:00Z
+parent: qou-ufju
+---
+
+Issue #17614. Every full-site preview fails after more than an hour of runner time: `stage-local.ts` (cat-harness-tools) refuses a preview over 200 MB and they store 224 to 244 MB (runs 51132758757, 51137690795, 51137667719, 51134495764). Two slim previews on gh-pages already measure 189 MB and 195 MB.
+
+## qou side (thread "Clear the stabilization platform chores", in PR #17535)
+`scripts/site-preview-trim.py` with `scripts/site-preview-borrow.txt`, called from the final step `site:deploy-exclude`: a preview leaves out the work plan, bibliography, glossary, API docs, realisations and Word/PDF exports unless the branch changes their sources and the live site has the file. The main site is untouched.
+
+## Platform side (cat-harness-tools, with the cross-repository items; needs the owner to add that repository)
+1. `staging-share.ts`: do not count `_build-record.json` (30 MB) against the cap, or compress it.
+2. `staging-share.ts`: compare .json/.jsonld with the `staging` stamp set aside, as `normalisePreviewHtml` does for pages (about 5,500 files, 12 to 15 MB).
+3. `stage-local.ts`: check the size before the slow steps where it can.
+
+## Done when
+A full-site preview of a qou content PR publishes again, well under 200 MB.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:19:17Z
 parent: qou-n4r9
 ---
 
@@ -65,3 +65,6 @@ litlfred/folio-assistant-sci#293 takes the generic hunks of qou's build-pdf and 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 — left with the cross-repository items
+P2 and P5 change folio-assistant-sci and the platform; Q2 waits on P5; Q4 needs the owner (D4). Nothing here can be done from qou alone.
