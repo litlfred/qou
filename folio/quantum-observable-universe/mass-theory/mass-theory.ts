@@ -856,6 +856,7 @@ export default chapter({
         "degree-one-braid-trivial-volume-proof",
         "phi-q-tower-jsj-bridge",
         "dilogarithm-archimedean-limit",
+        "dilogarithm-archimedean-limit-proof",
         "algebraic-geometric-dilog-equivalence",
         "phi-q-wkb-greens-function",
         "shared-denominator-cusp-holonomy",
