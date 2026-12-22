@@ -2,14 +2,14 @@
 # qou-6t49
 $schema: bean/1.0.0
 title: Cite queue (P4.SM)
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - 8f-lit
     - reorg-2026-10-04
 created_at: 2026-10-04T15:17:05Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-8lxd
 ---
 
@@ -29,3 +29,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Cite queue (P4.SM). Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-22 — claimed (drain round 4, thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
