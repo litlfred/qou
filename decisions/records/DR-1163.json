@@ -3,12 +3,12 @@
   "id": "DR-1163",
   "status": "decided",
   "kind": "change-set",
-  "title": "Open one pull request for the seven proved QOU-chapter conjectures",
-  "decides": "Open a draft PR turning seven conjectures into proved results?",
-  "statement": "Open one draft pull request that restates seven conjectures as proved results, two of them with corrected statements; the old wording is kept in the Recycle Bin.",
+  "title": "Restate the nuclear shell conjecture with the correct crossing and strand counts",
+  "decides": "Restate the nuclear shell conjecture around what is true?",
+  "statement": "conj:shell-transition-knot says six crossings and three strands, proves the closure numbers given the threshold N = 3, names the threshold as an assumption, and keeps as the conjecture that the strand count sets it.",
   "topics": [
     "decision-cards",
-    "lean"
+    "shell-transition"
   ],
   "participants": [
     {
@@ -18,23 +18,27 @@
       "role": "decider"
     },
     {
-      "id": "agent:exposition-backlog-lane",
-      "name": "Exposition backlog lane thread agent",
+      "id": "agent:backlog-lane-3-thread",
+      "name": "Backlog lane 3 thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open one PR with all seven",
+      "label": "Restate it honestly",
       "chosen": true
     },
     {
-      "label": "Open only the five unchanged",
+      "label": "Fix the count only",
       "chosen": false
     },
     {
-      "label": "Do not open a PR yet",
+      "label": "Move it to fsh-guts",
+      "chosen": false
+    },
+    {
+      "label": "Leave it",
       "chosen": false
     }
   ],
@@ -42,16 +46,10 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFVsa6Z6S9rej7aUcVf7zn2"
     }
   ],
-  "effects": [
-    {
-      "kind": "issue",
-      "ref": "#17141",
-      "url": "https://github.com/litlfred/qou/issues/17141"
-    }
-  ],
+  "effects": [],
   "decidedAt": "2026-12-22",
   "raisedAt": "2026-12-22",
   "history": [
@@ -62,9 +60,9 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open one pull request for the seven proved QOU-chapter conjectures",
+  "summary": "Restate the nuclear shell conjecture with the correct crossing and strand counts",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
   "tags": {
     "roles": [
@@ -83,8 +81,8 @@
       },
       {
         "provider": "agent",
-        "id": "exposition-backlog-lane",
-        "displayName": "Exposition backlog lane thread agent"
+        "id": "backlog-lane-3-thread",
+        "displayName": "Backlog lane 3 thread agent"
       }
     ],
     "references": [],
