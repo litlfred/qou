@@ -1,14 +1,13 @@
 ---
 # qdzu
-$schema: bean/1.0.0
 title: 'rho_k_h3a probes: Schur-Weyl self-check tolerance floor (~1e-8) + crystal WRONG_SIGN'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T11:51:01Z
-updated_at: 2026-12-22T16:54:18Z
+updated_at: 2026-12-22T17:40:24Z
 parent: qou-59vq
 ---
 
@@ -105,3 +104,9 @@ _2026-12-22T16:52:14Z_ — Claimed by claude/project-thread-y44opg (drain round 
 
 ## 2026-12-22 — resolved, PR open (self-serve; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 All three items checked on main: (1) Schur-Weyl residual is 5.9e-51 PASS in crystal, lp_dual and refinement (the straddle fix of #5260 reached all three through refinement's proton-table loader). (2) crystal WRONG_SIGN, now sum/target = -64.04: the probe's honest outcome for the crystal-weight Delta_lambda candidate, same refuted class as PROBE 4 (docs/audits/2026-05-25-option-e-crystal-weight-delta-lambda.md); not a regression. (3) Deprecated M_P/M_N/M_D_MEV imports replaced by the *_VALIDATION names in PR litlfred/qou#17406 (issue #17405); witness values unchanged. Complete when #17406 merges.
+
+## 2026-12-22T17:40:24Z — closed with evidence (session_01Qmmkt5ZMWZazqDu6gwQaua)
+Re-ran all three producers on origin/main (mpmath 1.4.1): rc 0, and the regenerated witnesses differ from main's only in scriptCommitSha. So the committed witnesses are current.
+1. Tolerance floor: resolved on main. rho_k_h3a_refinement reads the proton tr_M table (_TR_M_WITNESS = atomic-tr-m-mpfr-50dps-proton, with a guard refusing a muon table); crystal and lp_dual import load_deuteron_tr_M from it. The Schur–Weyl |residual| is 5.92509e-51 in all three (PASS), against the 1e-40 tolerance. Nothing to relax.
+2. Crystal WRONG_SIGN: structural, not a regression. Every crystal weight c_λ(q₀) is positive (4.78 to 6044), and Σ y_λχ^λ c_λ(q₀) is dominated by [6] (0.1799 × 2598 ≈ +467) against [5,1] (−0.0539 × 5718 ≈ −308). The sum is about +279, while the target Δρ·|tr_M| is −4.3534, so sum/target = −64.04 (it was −412.7 against the old muon pin). Same mechanism as the KL-positivity prune: crystal weights carry magnitude, not the chirality sign. The probe reports this honestly and applies no α_E.
+3. Deprecated M_P/M_N/M_D warnings: the imports now use the *_VALIDATION aliases, and the logs show no deprecation warning.
