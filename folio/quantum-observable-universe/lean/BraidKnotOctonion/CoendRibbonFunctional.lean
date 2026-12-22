@@ -57,6 +57,7 @@ theorem coend_ribbon_functional :
       (∀ (φ φ' : Dual R (Coef T)) (X : C) (x : T.obj X),
         act (F := ofFunctor T) (conv φ φ') X x = act φ X (act φ' X x)) ∧
       (∀ φ : Dual R (Coef T), Cocentral φ ↔ ∀ X, IsComoduleMap (act φ X)) ∧
+      (∀ θ : IdEnd C, Cocentral (twistFunctional (ofFunctor T) θ)) ∧
       (FullyFaithfulToComodules (ofFunctor T) →
         ∀ φ : Dual R (Coef T), Cocentral φ → ∃! θ : IdEnd C, twistFunctional (ofFunctor T) θ = φ)) ∧
     -- (2) a natural automorphism of the identity is a convolution-invertible cocentral functional
@@ -76,7 +77,7 @@ theorem coend_ribbon_functional :
       (twistFunctional (ofFunctor T) θ ∘ₗ HopfAlgebra.antipode R (A := Coef T)
           = twistFunctional (ofFunctor T) θ ↔
         ∀ X : C, T.map (θ.app Xᘁ) = T.map ((θ.app X)ᘁ))) := by
-  refine ⟨⟨natEndEquiv.bijective, act_conv, cocentral_iff, fun hF φ hφ => ?_⟩, ?_, fun θ => ⟨?_, ?_⟩⟩
+  refine ⟨⟨natEndEquiv.bijective, act_conv, cocentral_iff, twistFunctional_cocentral, fun hF φ hφ => ?_⟩, ?_, fun θ => ⟨?_, ?_⟩⟩
   · refine ⟨(idEndEquiv hF).symm ⟨φ, hφ⟩,
       congrArg Subtype.val ((idEndEquiv hF).apply_symm_apply ⟨φ, hφ⟩), fun θ h => ?_⟩
     rw [Equiv.eq_symm_apply]
@@ -89,6 +90,18 @@ theorem coend_ribbon_functional :
     exact ⟨fun h => ModuleCat.hom_ext h, fun h => congrArg ModuleCat.Hom.hom h⟩
   · refine (twist_duality_iff θ).trans (forall_congr' fun X => ?_)
     exact ⟨fun h => ModuleCat.hom_ext h, fun h => congrArg ModuleCat.Hom.hom h⟩
+
+/-- For a faithful functor the two identities of the functional are the balancing and duality axioms
+in `C` itself. -/
+theorem axioms_of_faithful [T.Faithful] (θ : IdEnd C) :
+    (twistFunctional (ofFunctor T) θ ∘ₗ LinearMap.mul' R (Coef T)
+        = balForm (twistFunctional (ofFunctor T) θ) ↔
+      ∀ X Y : C, θ.app (X ⊗ Y) = (θ.app X ⊗ₘ θ.app Y) ≫ (β_ X Y).hom ≫ (β_ Y X).hom) ∧
+    (twistFunctional (ofFunctor T) θ ∘ₗ HopfAlgebra.antipode R (A := Coef T)
+        = twistFunctional (ofFunctor T) θ ↔ ∀ X : C, θ.app Xᘁ = (θ.app X)ᘁ) :=
+  ⟨((coend_ribbon_functional T).2.2 θ).1.trans
+      (forall₂_congr fun _ _ => T.map_injective.eq_iff),
+    ((coend_ribbon_functional T).2.2 θ).2.trans (forall_congr' fun _ => T.map_injective.eq_iff)⟩
 
 /-- **After transcription.** Let the coend be paired with a Hopf algebra `U`, let the braiding act
 through `ℛ ∈ U ⊗ U` and the twist through `w ∈ U`. Then `τ_θ(a) = ⟨a, w⟩`, and under the pairing
