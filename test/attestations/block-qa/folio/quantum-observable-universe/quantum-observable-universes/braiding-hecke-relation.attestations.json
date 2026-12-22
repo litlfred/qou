@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "82e024b1531e",
+          "ts": "4ea814d8660b",
+          "lean": "5b31a9abe621"
+        },
+        "result": "pass",
+        "evidence": "All three items match braiding_hecke with the same two-by-two argument; scalars, unit and relation are derived; neg_one_occurs gives q = -1.",
+        "notes": "Independent read by a reviewer agent that did not write the block; second reading, no change requested.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "82e024b1531e",
+          "ts": "4ea814d8660b",
+          "lean": "5b31a9abe621"
+        },
+        "result": "pass",
+        "evidence": "All three items match braiding_hecke with the same two-by-two argument; scalars, unit and relation are derived; neg_one_occurs gives q = -1.",
+        "notes": "Independent read by a reviewer agent that did not write the block; second reading, no change requested.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

@@ -168,7 +168,6 @@ def main() -> int:
         "gap-a3-plambda-bar-even-admissibility-probe",
         engine="sympy+mpmath",
     )
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only(
         "docs/audits/2026-06-20-gap-a3-plambda-bar-even-admissibility.md"
     )
@@ -358,6 +357,7 @@ def main() -> int:
         source="n=6 has exactly one self-conjugate partition, (3,2,1).",
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out = w.save()
     try:
         rel = out.relative_to(COMPUTE_DIR.parent)

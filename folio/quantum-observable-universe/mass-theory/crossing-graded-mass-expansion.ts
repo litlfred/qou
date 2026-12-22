@@ -19,6 +19,7 @@ export default conjecture({
   uses: [
     "def:crossing-energy",
     "prop:descartes-elliptic-curve",
+    "prop:thurston-volume-additivity",
   ],
   cites: ["thurston1978"],
 });
