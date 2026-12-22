@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-04T20:40:00Z
+updated_at: 2026-12-22T18:56:46Z
 parent: qou-tnz0
 ---
 
@@ -23,3 +23,7 @@ Kernel bounds, convention D and the C/D separation moved to QOU/Core/MarkovConve
 - 2026-12-20: KZHolonomy/BraidRep.lean checked: its "algebraic" rows (gen_braid, gen_comm, isUnit_genImage) are about genImage, which is defined from the analytic fundamental solution; moving them needs the braid relations abstracted over any family of units satisfying the KZ flatness consequences (QOU.Core.KZHolonomyBraidRep), not a mechanical move. Left for a dedicated slice.
 
 - 2026-12-22: KZTwoStrandHecke split into a 9-step chain (debt 8 -> 0), branch claude/tnz3-slice-1797954898, strangler clean; PR waits on an owner card (thread 'Prove Bragg spacing for crystals').
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17477 (issue #17475): KZTwoStrandHecke split into one-step Transcendental modules, debt 8 -> 0. Owner card 2026-12-22 "Open it and merge". Handed to merge steward.

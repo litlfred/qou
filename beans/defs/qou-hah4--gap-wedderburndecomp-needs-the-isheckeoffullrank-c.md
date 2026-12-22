@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:32:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T18:56:46Z
 parent: qou-59vq
 ---
 
@@ -105,3 +105,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed o
 
 ## 2026-12-22 status (thread 'Prove Bragg spacing for crystals')
 Half 2 (block_scaling, rho as AlgHom) is on main in BraidKnotOctonion/Wedderburn.lean. Half 1 (pair the class with IsHeckeOfFullRank) is still open: WedderburnRankDegeneracy still proves the rank-one instance. Owner card posted to add the predicate as a class hypothesis. Claimed.
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17521 (issue #17520): half 1 done. WedderburnDecomp gains field full_rank : IsHeckeOfFullRank R n A; wedderburnDecomp_rankOne_isEmpty (n >= 2) and _nonempty_iff (n <= 1). Half 2 was already on main. Item 3 (build an honest instance) remains: needs Mathas Thm 3.43. Owner card 2026-12-22 "Add full rank to the class".

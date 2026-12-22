@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:31:38Z
-updated_at: 2026-11-22T21:30:51Z
+updated_at: 2026-12-22T18:56:46Z
 parent: qou-59vq
 ---
 
@@ -41,3 +41,7 @@ Checked, not closed. kz_jimbo_intertwiner (qou-dgsw, now completed) gives one we
 
 ## 2026-12-22 re-measure (thread 'Prove Bragg spacing for crystals')
 Two of the three open items are now on main: V != C^2 by KohnoAssemblyGL.kz_conj_jimboN_complex / _σ (gl_d, every N, kappa with q not a root of unity); an explicit analytic U on a disc around kappa = 0, roots of unity included, by KohnoThm128.kohnoTypeA_two (two strands, every d; U = 1 + P'P). What remains is exactly KohnoThm128.KohnoTypeA d N for N >= 2 (one conjugator analytic in the coupling on a disc, roots of unity included), i.e. Kohno 1987 Thm 1.2.8 in full: a formalisation project, not a drain item. Left todo.
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17554: Kohno T(q) and coordinate lemmas moved to QOU/Core/KohnoThm128Tq.lean, KohnoThm128 debt 5 -> 0 (matrix-use exception, owner card 2026-12-22). Remaining: Kohno Thm 1.2.8 for N >= 2.

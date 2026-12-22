@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T07:55:37Z
-updated_at: 2026-12-15T12:45:03Z
+updated_at: 2026-12-22T18:56:46Z
 parent: qou-6qbv
 ---
 
@@ -855,3 +855,7 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22 re-measure and owner card (thread 'Prove Bragg spacing for crystals')
 scripts/mirror-drift-audit.py on main: 117 shared FQNs, 80 faithful, 57 drifted, 9 live, of which 5 live DRIFT: QOU.Information.speedOfLight, gravitationalConstant, operationalEntropy (Core/MathConstants.lean), QOU.qReebVectorField (Core/Particles.lean), QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime (Confinement/AlgebraicPrimality.lean). In all 5 the block sibling is the ring-first (§7c) form and the library is ℝ. Owner card posted: library adopts the sibling form, ℝ versions renamed behind the wall. Claimed.
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17501 (issue #17500): one ring-first definition, real form as theorem, for IsAlgebraicallyPrime, speedOfLight, operationalEntropy, gravitationalConstant, qReebVectorField. Live mirror drift 0. Owner card 2026-12-22 "One definition, R as theorem". Handed to merge steward.
