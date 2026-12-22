@@ -205,8 +205,8 @@ def KohnoUqTypeA (d N : ℕ) : Prop :=
 
 /-! ## The conjugacy clause, type A -/
 
-/-- The `ℓ^∞` operator norm on the matrices of this file and of its `KohnoThm128/` chain:
-scoped to the namespace, so the chain modules see it and importers do not. -/
+-- The `ℓ^∞` operator norm on the matrices of this file and of its `KohnoThm128/` chain:
+-- scoped to the namespace, so the chain modules see it and importers do not.
 attribute [scoped instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 /-- `q = e^{−2πiκ}`. -/

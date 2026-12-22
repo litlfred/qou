@@ -28,8 +28,12 @@ lemma analyticAt_U2 {κ : ℂ} (hκ : 1 + qK κ ^ 2 ≠ 0) : AnalyticAt ℂ (U2 
     (analyticAt_const.add (hq.pow 2)).inv hκ
   have hP' : AnalyticAt ℂ (fun κ => invol (qK κ) (Tsite (d := d) 1 0 (qK κ))) κ := by
     unfold invol
-    exact hinv.smul ((analyticAt_const.smul hT).sub
-      ((analyticAt_const.sub (hq.pow 2)).smul analyticAt_const))
+    -- `invol` is stated over any `ℂ`-algebra (`QOU.Core.KohnoThm128Algebra`); the analytic
+    -- lemmas use the normed structure, whose operations agree with it by definition.
+    have h2 := ((analyticAt_const (v := (2 : ℂ))).smul hT).sub
+      (((analyticAt_const (v := (1 : ℂ))).sub (hq.pow 2)).smul
+        (analyticAt_const (v := (1 : MatN d 1))))
+    convert hinv.smul h2 using 1
   exact analyticAt_const.add (hP'.mul analyticAt_const)
 
 end QOU.Mass.KohnoThm128
