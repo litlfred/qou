@@ -2,7 +2,7 @@
 # 60iz
 $schema: bean/1.0.0
 title: 'T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -50,3 +50,4 @@ Was in-progress with no bean update since 2026-06-26 and no main commit naming i
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 - 2026-12-22 claimed by "Build knot-theory Lean layer", re-measured on main 25651c4f38: `opaque jonesAt` is gone. Branch claude/project-thread-c0sy35-mfw has HOMFLY as an invariant of braid closures over any ring (`QOU/BraidsAndKnots/LinkCarrierHomfly.lean`, `homflyClosure`), whose Jones specialisation is the knot-invariant layer this bean asked for; the PR waits on the owner card in that thread. Then wire the value side of `BraidKnotOctonion/jet_filtered_knot_factor.lean`.
+- 2026-12-22: HOMFLY on closures merged (#17421, e924f18331); the Jones specialisation and the value side of jet_filtered_knot_factor are still to wire. Claim released.

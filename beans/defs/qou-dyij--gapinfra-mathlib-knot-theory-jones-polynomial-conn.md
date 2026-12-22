@@ -2,7 +2,7 @@
 # qou-dyij
 $schema: bean/1.0.0
 title: 'GAP/INFRA: Mathlib knot theory — Jones polynomial, connected sum, Markov-trace multiplicativity'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -173,3 +173,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 — route B inventory on main 9676a20141 (lane A drain, thread "Build knot-theory Lean layer")
 On main, sorry-free: matrix-level juxtaposition `HeckeTemperleyLieb/MarkovTraceMultiplicative.lean:85` `markovTrace_juxtapose` (Kronecker trace); skein-level `QOU/BraidsAndKnots/CitedBorromeanConnectedSumAndCoendRibbon.lean:1041` `jones_connected_sum_multiplicative` (via `homfly_connected_sum_multiplicative`, for any skein-reducible L₁) and `ClosedBraidMarkovTower`; ribbon-level `MathlibExt/RibbonTrace.lean:210` `trR_tensor`; Markov moves `HeckeTemperleyLieb/MarkovMoves.lean`; HOMFLY on braid classes (`homflyTot`, PR #14656). Still absent: a single Jones polynomial *defined* as the normalised Ocneanu trace of a braid closure over the Laurent ring and shown equal to the skein invariant (needs the non-unit unlink factor, see qou-e6db step 4). The consumer qou-301d stays open for a different reason: its hypothesis is that the assembly amplitude IS the trace (a modelling identification), not the multiplicativity. Kept todo.
 - 2026-12-22 claimed by "Build knot-theory Lean layer": route B is complete on branch claude/project-thread-c0sy35-mfw: Markov trace over any ring (merged, #17203), trace polynomial and its cyclicity, HOMFLY on braid closures (`homflyClosure`), MFW. Close when that PR merges.
+- 2026-12-22 closed: route B on main e924f18331 via #17203 and #17421: Ocneanu trace over any ring, HOMFLY of braid closures invariant under all three Markov moves (`homflyClosure`), MFW bound, skein module free on the unknot (`skein_module_free_on_unknot`).
