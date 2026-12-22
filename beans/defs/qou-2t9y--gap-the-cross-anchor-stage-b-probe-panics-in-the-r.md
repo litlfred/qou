@@ -116,3 +116,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - The fallback now raises on an out-of-range generator, as the Rust kernel does.
 - The gate cannot fail for a Laurent polynomial in q, so it is not evidence that Stage C is unblocked. The probe says so now.
 - Local commits on lane 1's second batch; patch lane1-r5full.patch in the project files.
+
+## 2026-12-22: PR #17241 opened (issue #17240)
+Carries the fix described above; handed to the merge steward.

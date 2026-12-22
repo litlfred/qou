@@ -41,3 +41,6 @@ solve_gram_cover_lp (mpmath two-phase simplex, 50 dps, backend mpmath-simplex) +
 
 ## 2026-12-22T09:55Z (thread "Work the backlog, lane 1 of 3 (evening)")
 collision_lagrangian_height solved exactly: certified primal = dual to better than 1e-50, multipliers unique, all landscape conclusions unchanged. `python3 lp_dual_witness_validator.py`: all 25 flagged witnesses include LP dual. The gram-cover solver now works at 2 dps + 10 digits (at dps + 10 it lost 38 digits on nearly equal rows and could report "unbounded"). Close when the lane 1 maintenance PR merges.
+
+## 2026-12-22: PR #17241 opened (issue #17240)
+Carries the fix described above; handed to the merge steward.

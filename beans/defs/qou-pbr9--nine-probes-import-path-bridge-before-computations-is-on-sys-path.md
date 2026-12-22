@@ -28,3 +28,6 @@ Measured: the current ratio's denominator factors as 192·q^18·(q²+1)³·(q⁶
 
 ## 2026-12-21T23:55Z (thread "Work the backlog, lane 1 of 3 (evening)")
 r5full_anchor_gate_divisibility_probe repaired on a local branch (patch: /mnt/project-files/backlog-lanes-2026-12-20/lane1-r5full.patch); its PR waits until PR #16971 merges. The conclusion holds: J(6_2), read at t = q^±1 or q^±2, does not divide the trace, and is irreducible and coprime to q, q±1, q²+1. The "(q+1)^(n−1) is the omitted normalisation" reading is withdrawn: the trace's denominator is 192·q^23·(q²+1)³. Two assertions were replaced, since the old ones pinned the superseded trace. Still open: forward_vs_average_step/tables does not start.
+
+## 2026-12-22: PR #17241 opened (issue #17240)
+Carries the fix described above; handed to the merge steward.
