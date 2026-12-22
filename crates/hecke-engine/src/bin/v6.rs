@@ -384,7 +384,7 @@ impl Engine {
         let mut patterns: Vec<(Vec<u8>, usize, f64)> = suffix_counts.into_iter()
             .map(|(pat, (count, weight))| (pat, count, weight)).collect();
         patterns.sort_by(|a, b| b.1.cmp(&a.1));
-        patterns.truncate(top_n);
+        patterns.drain(top_n.min(patterns.len())..);
         patterns
     }
 
@@ -437,7 +437,7 @@ impl Engine {
                 elem.terms = terms;
             }
 
-            let mem_mb = elem.memory_bytes() as f64 / 1_048_576.0;
+            let mem_mb = (elem.memory_bytes() + 524_288) / 1_048_576;
             let elapsed = t_start.elapsed().as_secs_f64();
             // For running estimate: accum has data from all STRIPPED strands.
             // Add current elem (not yet stripped) for the running total.
@@ -451,10 +451,10 @@ impl Engine {
             let f_running = if running.net.abs() > 1e-30 { running.tr_alt.abs() / running.net.abs() } else { 0.0 };
 
             if n_before != elem.n_terms() {
-                eprintln!("  strand {}/{}: {} → {} terms, {:.0}MB, {:.1}s total  F≈{:.4}",
+                eprintln!("  strand {}/{}: {} → {} terms, {}MB, {:.1}s total  F≈{:.4}",
                     k, a-1, n_before, elem.n_terms(), mem_mb, elapsed, f_running);
             } else {
-                eprintln!("  strand {}/{}: {} terms, {:.0}MB, {:.1}s total  F≈{:.4}",
+                eprintln!("  strand {}/{}: {} terms, {}MB, {:.1}s total  F≈{:.4}",
                     k, a-1, elem.n_terms(), mem_mb, elapsed, f_running);
             }
         }
@@ -539,12 +539,20 @@ fn main() {
                 let f = if net.abs() > 1e-30 { tr_alt.abs() / net.abs() } else { 0.0 };
                 let _pal = is_palindromic(&elem.histogram());
                 let ms = t0.elapsed().as_millis();
-                let mem = elem.memory_bytes() as f64 / 1_048_576.0;
+                let mem_tenths = (elem.memory_bytes() * 10 + 524_288) / 1_048_576;
+                let sec_tenths = (ms + 50) / 100;
 
                 println!();
                 println!("════════════════════════════════════════════════════════");
                 println!("  RESULT: {}{}  (Z={}, N={}, A={})", a, sym, z, n, a);
-                println!("  Terms: {}, {:.1}MB, {:.1}s", elem.n_terms(), mem, ms as f64 / 1000.0);
+                println!(
+                    "  Terms: {}, {}.{}MB, {}.{}s",
+                    elem.n_terms(),
+                    mem_tenths / 10,
+                    mem_tenths % 10,
+                    sec_tenths / 10,
+                    sec_tenths % 10
+                );
                 println!("  tr_alt = {:+.10}", tr_alt);
                 println!("  net    = {:+.10}", net);
                 println!("  F_Pauli^({}) = {:.6}", a, f);
@@ -558,7 +566,14 @@ fn main() {
                 println!("-- LEAN WITNESS (QOU/Descartes/PauliWitness.lean)");
                 println!("-- NUMERICAL witness at q₀ = {:.5} (f64, not symbolic in q).", engine.q);
                 println!("-- For symbolic (exact in q): use pauli-witness.py (A ≤ 7).");
-                println!("-- {} terms, {:.1}MB, {:.1}s", elem.n_terms(), mem, ms as f64 / 1000.0);
+                println!(
+                    "-- {} terms, {}.{}MB, {}.{}s",
+                    elem.n_terms(),
+                    mem_tenths / 10,
+                    mem_tenths % 10,
+                    sec_tenths / 10,
+                    sec_tenths % 10
+                );
                 println!();
                 println!("/-- F_Pauli for {}{} (Z={}, N={}) evaluated at q₀ = {:.5}.", a, sym, z, n, engine.q);
                 if doubly_magic { println!("    Doubly magic nucleus (Z and N both magic)."); }

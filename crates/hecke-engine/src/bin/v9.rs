@@ -642,7 +642,7 @@ impl Eng {
             }
 
             let mc = elem.max_coeff_log10();
-            let mb = elem.mem_bytes() as f64 / 1_048_576.0;
+            let mb = (elem.mem_bytes() + 524_288) / 1_048_576;
             let elapsed = t0.elapsed().as_secs_f64();
 
             // Always strip at strand boundary for A > 9
@@ -661,10 +661,10 @@ impl Eng {
                     }
                 }
                 let mc2 = elem.max_coeff_log10();
-                eprintln!("  strand {}/{}: {} → {} words, coeff~10^{:.0}→{:.0}, {:.0}MB, {:.1}s [{}s]",
+                eprintln!("  strand {}/{}: {} → {} words, coeff~10^{:.0}→{:.0}, {}MB, {:.1}s [{}s]",
                     k, a - 1, n_pre, elem.n_terms(), mc, mc2, mb, elapsed, total_mid_strips);
             } else {
-                eprintln!("  strand {}/{}: {} words, coeff~10^{:.0}, {:.0}MB, {:.1}s",
+                eprintln!("  strand {}/{}: {} words, coeff~10^{:.0}, {}MB, {:.1}s",
                     k, a - 1, elem.n_terms(), mc, mb, elapsed);
             }
         }

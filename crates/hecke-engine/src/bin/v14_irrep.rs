@@ -21,8 +21,18 @@ use rayon::prelude::*;
 // CODATA (same as v13)
 // ════════════════════════════════════════════════════════════════
 
-const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
 use std::sync::LazyLock;
+
+fn vol_figure_eight() -> f64 {
+    #[cfg(feature = "mpfr")]
+    {
+        qou_constants::q0::compute_vol_figure_eight(128).to_f64()
+    }
+    #[cfg(not(feature = "mpfr"))]
+    {
+        "2.029883212819307".parse().unwrap()
+    }
+}
 
 /// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
 static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
@@ -30,7 +40,7 @@ static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value
 static M_E_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV));
 
 fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
+    let hbar_q = (vol_figure_eight() / *MASS_RATIO_MU_E).sqrt();
     1.0 / (1.0 - hbar_q)
 }
 
