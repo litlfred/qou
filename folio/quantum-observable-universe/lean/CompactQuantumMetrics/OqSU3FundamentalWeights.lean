@@ -13,8 +13,10 @@ exact fixed-`q` data, bean `qou-7l5v`) of the claim
 
 `h (u i j * S (u k l)) = δ_il δ_jk w_j`,  `w_{j+1} = q² w_j`,  `Σ_j w_j = 1`,
 
-so that `w_j = q^{2(j-1)}/(1+q²+q⁴)`.  Nothing is asserted about the existence of an
-instance (open, Conditional); the ratio `q²` is *not* derived here.  The theorems below
+so that `w_j = q^{2(j-1)}/(1+q²+q⁴)`.  The ratio `q²` is a hypothesis
+here. For the Hopf algebra `O_q(SL₃)` it is derived in
+`CompactQuantumMetrics.OqSL3HaarWeights` (`fundamentalWeights`): every normalised, left and right
+invariant functional gives an instance. The existence of such a functional is still open there.  The theorems below
 only consequences-from-hypotheses: the closed form of `w` from the ratio and the sum.
 No measured value enters.
 -/
