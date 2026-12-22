@@ -2,7 +2,7 @@
 # qou-u87j
 $schema: bean/1.0.0
 title: 46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -852,3 +852,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. scripts/check-mirror-drift.ts is no longer on main, so the 46-mirror count can't be re-run with its tool; needs a fresh measure.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 re-measure and owner card (thread 'Prove Bragg spacing for crystals')
+scripts/mirror-drift-audit.py on main: 117 shared FQNs, 80 faithful, 57 drifted, 9 live, of which 5 live DRIFT: QOU.Information.speedOfLight, gravitationalConstant, operationalEntropy (Core/MathConstants.lean), QOU.qReebVectorField (Core/Particles.lean), QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime (Confinement/AlgebraicPrimality.lean). In all 5 the block sibling is the ring-first (§7c) form and the library is ℝ. Owner card posted: library adopts the sibling form, ℝ versions renamed behind the wall. Claimed.
