@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-knot-periodic-table.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/text-slips",
+    "sha": "fb145db1a9f030c59bb533e68831b604dc48042f",
+    "pr": "claude/text-slips",
+    "run": "51178082995"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-periodic-table",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-periodic-table",
+      "path": "simulators/knot_periodic_table.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mth3--mathas-3-7-to-3-14-composition-general",
+  "dcterms:title": "Mathas 3.7 (compositions), 3.8, 3.9, 3.14 (with dominance clause): full Lean, relink library",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-22T22:55:00Z",
+  "dcterms:modified": "2026-12-22T22:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ltwg/",
+    "dcterms:identifier": "qou-ltwg",
+    "dcterms:title": "M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mth3--mathas-3-7-to-3-14-composition-general.md"
+  },
+  "dcterms:description": "Library check (round5/library-links/results-needing-proof.md) found hecke-alg Prop 3.7 proved only for partitions, and Cor 3.8, Lemmas 3.9, 3.14 linked to wrong declarations.\n\nOwner direction 2026-12-22 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Findings (22:55Z)\n- 3.7: DominanceIsBruhat.dominance_iff_bruhatLe, partition shapes only. Needs composition shapes.\n- 3.8: HeckeCellularCorollary38.corollary_3_8 proves it (partition shapes); library links point at refTab_dOf_bruhatLe. Generalise with 3.7.\n- 3.9: source statement (m^mu_st for a composition mu is a combination of m^lambda_uv, lambda its sort) has no Lean; CompositionDoubleCoset.mul_xComp_mul_mem is a different statement.\n- 3.14: MurphySpanning.mul_xComp_mul_mem_spanMurphy gives the lex-span only; clause (ii) (mu = lambda, u dominates s, v dominates t) missing.\n\nClaim: thread \"Restate the three-strand port cap\", session_01Qmmkt85ToaaBtxQ34JPSN2."
+}
