@@ -22,3 +22,6 @@ State per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md
 
 
 ## Claimed 2026-12-22T18:16Z (backlog lane 3 thread): the limit n→∞ (Euler series), then T1
+
+## 2026-12-22 (lane 3): all remaining places proved in Lean, waiting for the owner card on a PR
+Euler series and Jackson sum (`MathlibExt.QEulerSeries`), q-Wielandt (`MathlibExt.QGamma.q_wielandt`), q→1⁻ for real x > 0 (`MathlibExt.QGammaClassicalLimit.tendsto_qGammaReal`), and the analytic Jacobi triple product. Local branch, patch at /mnt/project-files/backlog-lanes-2026-12-22-lane3/q-gamma-jtp.patch. Not done: the q→1⁻ limit for complex argument.
