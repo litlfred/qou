@@ -6,7 +6,7 @@ framework after the initial derivation:
 - **Step 1 (the polynomial form `χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶`)**
   shares its Wedderburn partition-indexed framework with the
   [q-heat-kernel Peter–Weyl
-  decomposition](../information-theory/q-heat-kernel-peter-weyl.md)
+  decomposition](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md)
   and the [Habiro residue-sum equivalence](habiro-residue-sum-equivalence.md).
   Note the q-heat-kernel proposition supplies the
   $q$-Laplacian eigenvalues $\mu_\lambda(q)$ — heat-flow decay rates,

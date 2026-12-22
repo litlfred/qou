@@ -118,7 +118,6 @@ kills every simple; semisimplicity (Maschke) then makes it kill `k[S_n]` itself,
 `-- Ref: [sagan2001] §1.10; [james1984representation]`. -/
 theorem spechtProduct_injective (n : ℕ) :
     Function.Injective (spechtProduct (k := k) n) := by
-  classical
   rw [injective_iff_map_eq_zero]
   intro x hx
   haveI : IsSemisimpleRing (MonoidAlgebra k (Perm (Fin n))) :=
