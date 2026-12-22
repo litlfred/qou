@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L627",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L627",
+      "ref": "docs/coordination/owner-rulings.md#L820",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L820",
       "quote": "927 go, 1B, 2 … 2b"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 627"
+      "note": "from owner-rulings.md line 820"
     }
   ],
   "summary": "Site IRI fixes: merge core#927, re-pin, 1B, 2B",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L627",
+  "targetLabel": "docs/coordination/owner-rulings.md#L820",
   "tags": {
     "roles": [
       "adjudicator",

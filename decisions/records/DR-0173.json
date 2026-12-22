@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L199",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L199",
+      "ref": "docs/coordination/owner-rulings.md#L389",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L389",
       "quote": "A B C"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 199"
+      "note": "from owner-rulings.md line 389"
     }
   ],
   "summary": "The flavour fundamental `W` is adopted as an axiom datum (option A of `qou-j3w6`), superseding owner decision 4d of 2026-10-10",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L389",
   "tags": {
     "roles": [
       "adjudicator",

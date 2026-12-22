@@ -1,7 +1,8 @@
 **The mass is a sum over the centre.** By
 [the limit-page proposition](#prop:spectral-sequence-collapse), the GB
 spectral sequence of a semisimple, separable $A = H_n(R, q)$ ends on the
-centre, $E_\infty^{0,0} = \mathrm{HH}^0(A, A) = Z(A)$. The centre has the
+centre: its limit page is the associated graded module of
+$\mathrm{HH}^0(A, A) = Z(A)$, in total degree $0$. The centre has the
 central primitive idempotents $e_\lambda$, $\lambda \vdash n$, as a basis,
 and the mass is read off this basis one idempotent at a time.
 
@@ -31,7 +32,7 @@ and both are conjectures: that the idempotents carry such a depth is not
 established.
 
 **In practice.** Computing the mass needs no page of the spectral sequence,
-because the limit page is known in advance to be the centre. One lists the
+because the limit page is known in advance to come from the centre. One lists the
 partitions $\lambda \vdash n$ with at most two rows, evaluates
 $\chi_\lambda(\rho(\beta_\mathcal{K}))$ from the Hoefsmit seminormal
 matrices, and sums with the weights $y_\lambda$;

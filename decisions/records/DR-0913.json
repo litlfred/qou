@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L19",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L19",
+      "ref": "docs/coordination/owner-rulings.md#L206",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L206",
       "quote": "A1 coend remark (Recommended) … C1 Bring S₅ action (statement only) … Preregister now (Recommended) … J fixed by the construction; matched against the full-strand trace before any AME comparison … Yes, open an item (Recommended) … there is no natural pullback of G = Aut(τ) to A … A may be much bigger"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 19"
+      "note": "from owner-rulings.md line 206"
     }
   ],
   "summary": "Ben-Zvi–Brochier–Jordan note (factorization homology, braided module categories, reflection equation algebra): four card answers",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L19",
+  "targetLabel": "docs/coordination/owner-rulings.md#L206",
   "tags": {
     "roles": [
       "adjudicator",

@@ -19,6 +19,15 @@
     "encoding": { "type": "object" }
   },
   "$defs": {
+    "subdivision": {
+      "type": "object",
+      "required": ["rule", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": { "enum": ["q-barycentric"] },
+        "depth": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    },
     "object": {
       "type": "object",
       "required": ["id", "kind", "status"],
@@ -30,9 +39,22 @@
         "conditionalOn": { "type": "array", "items": { "type": "string" } },
         "note": { "type": "string", "minLength": 1 },
         "source": { "type": "string" },
-        "steps": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+        "steps": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+        "chirality": { "enum": ["+", "-"] },
+        "subdivision": { "$ref": "#/$defs/subdivision" },
+        "letters": { "type": "array", "items": { "type": "integer", "not": { "const": 0 } }, "description": "Signed braid letters: i+1 is sigma_i, -(i+1) its inverse." },
+        "k": { "type": "integer", "minimum": 1 },
+        "levels": { "type": "integer", "minimum": 1 },
+        "strands": { "type": "integer", "minimum": 0 },
+        "builder": { "enum": ["grid", "slit", "complete", "bring", "ribbon"], "description": "Mesh builder in qou-mesh; its arguments are the fields beside it." }
       },
       "allOf": [
+        { "if": { "properties": { "kind": { "const": "qTetrahedron" } } }, "then": { "required": ["chirality"] } },
+        { "if": { "properties": { "kind": { "const": "subdivision" } } }, "then": { "required": ["subdivision"] } },
+        { "if": { "properties": { "kind": { "const": "foldingWord" } } }, "then": { "oneOf": [{ "required": ["letters"] }, { "required": ["source"] }] } },
+        { "if": { "properties": { "kind": { "const": "towerGraph" } } }, "then": { "required": ["k", "levels"] } },
+        { "if": { "properties": { "kind": { "const": "knotOperator" } } }, "then": { "required": ["strands", "letters"] } },
+        { "if": { "properties": { "kind": { "const": "mesh" } } }, "then": { "required": ["builder"] } },
         { "if": { "properties": { "status": { "const": "Proved" } } }, "then": { "required": ["lean"] } },
         { "if": { "properties": { "status": { "const": "Conditional" } } }, "then": { "required": ["conditionalOn"], "properties": { "conditionalOn": { "minItems": 1 } } } },
         { "if": { "properties": { "status": { "const": "DrawnOnly" } } }, "then": { "required": ["note"] } },

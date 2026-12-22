@@ -1,11 +1,17 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
-//! # `qou-scene` (skeleton)
+//! # `qou-scene`
 //!
 //! Types and validator for `qou-scene/v1` (issue #11112, design note §3.1).
 //! The JSON schema twin is `schemas/qou-scene/qou-scene.schema.json`.
 
 use serde::{Deserialize, Serialize};
+
+pub mod frame;
+pub mod payload;
+
+pub use frame::Frame;
+pub use payload::Payload;
 
 /// The schema tag every scene must carry.
 pub const SCHEMA_TAG: &str = "qou-scene/v1";
@@ -94,7 +100,7 @@ pub struct SceneObject {
     /// Step range `[first, last]`. Required when `byStep`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub steps: Option<[u32; 2]>,
-    /// Kind-specific parameters (subdivision rule and depth, chirality, ...).
+    /// Kind-specific fields as written; [`Payload::of`] reads them.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -116,6 +122,10 @@ pub enum SceneError {
     DrawnOnlyWithoutNote(String),
     /// `byStep` without a step range.
     ByStepWithoutSteps(String),
+    /// A step range whose first step comes after its last.
+    EmptyStepRange(String),
+    /// The kind-specific fields do not fit the kind; the second string says why.
+    BadPayload(String, String),
 }
 
 impl Scene {
@@ -157,6 +167,12 @@ impl Scene {
                     errs.push(SceneError::ByStepWithoutSteps(o.id.clone()))
                 }
                 _ => {}
+            }
+            if o.steps.is_some_and(|[first, last]| first > last) {
+                errs.push(SceneError::EmptyStepRange(o.id.clone()));
+            }
+            if let Err(why) = Payload::of(o) {
+                errs.push(SceneError::BadPayload(o.id.clone(), why));
             }
         }
         errs
@@ -204,10 +220,60 @@ mod tests {
             steps: None,
             extra: Default::default(),
         });
+        s.objects[0].steps = Some([5, 4]);
         let e = s.validate();
+        assert!(e.contains(&SceneError::EmptyStepRange("beta".into())));
         assert!(e.contains(&SceneError::ProvedWithoutLean("t0".into())));
         assert!(e.contains(&SceneError::DrawnOnlyWithoutNote("spiral".into())));
         assert!(e.contains(&SceneError::ConditionalWithoutConjecture("c".into())));
         assert!(e.contains(&SceneError::LeanNotPackageQualified("c".into())));
+    }
+
+    fn object(json: &str) -> SceneObject {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn each_kind_reads_its_fields_and_maps_to_the_library() {
+        use qou_mesh::ZMod;
+        type F = ZMod<101>;
+        let vertices = |json: &str| {
+            let p = Payload::of(&object(json)).unwrap_or_else(|e| panic!("{json}: {e}"));
+            p.mesh::<F>().map(|m| m.len())
+        };
+        let head = |kind: &str, rest: &str| {
+            format!(r#"{{"id":"x","status":"DrawnOnly","note":"test","kind":"{kind}"{rest}}}"#)
+        };
+        assert_eq!(vertices(&head("qTetrahedron", r#","chirality":"-""#)), Some(4));
+        assert_eq!(vertices(&head("foldingWord", r#","letters":[1,-2,1]"#)), Some(6));
+        assert_eq!(vertices(&head("towerGraph", r#","k":1,"levels":5"#)), Some(5));
+        assert_eq!(vertices(&head("knotOperator", r#","strands":3,"letters":[1,2,1]"#)), None);
+        assert_eq!(vertices(&head("mesh", r#","builder":"grid","cols":3,"rows":4"#)), Some(12));
+        assert_eq!(vertices(&head("mesh", r#","builder":"ribbon","tetrahedra":2"#)), Some(5));
+        assert_eq!(
+            vertices(&head("mesh", r#","builder":"slit","cols":5,"rows":3,"wall_row":1,"openings":[[1,2],[3,4]]"#)),
+            Some(15)
+        );
+        assert!(vertices(&head("mesh", r#","builder":"bring""#)).is_some());
+        assert_eq!(vertices(&head("path", "")), None);
+    }
+
+    #[test]
+    fn misplaced_or_impossible_fields_are_reported() {
+        for (kind, rest) in [
+            ("qTetrahedron", r#","chirality":"left""#),
+            ("qTetrahedron", r#","chirality":"+","depth":3"#),
+            ("subdivision", r#","subdivision":{"rule":"q-barycentric","depth":11}"#),
+            ("foldingWord", ""),
+            ("foldingWord", r#","letters":[1],"source":"a.json""#),
+            ("towerGraph", r#","k":0,"levels":3"#),
+            ("knotOperator", r#","strands":3,"letters":[3]"#),
+            ("knotOperator", r#","strands":3,"letters":[0]"#),
+            ("mesh", r#","builder":"torus""#),
+            ("path", r#","k":1"#),
+        ] {
+            let json = format!(r#"{{"id":"x","status":"DrawnOnly","note":"t","kind":"{kind}"{rest}}}"#);
+            assert!(Payload::of(&object(&json)).is_err(), "{json}");
+        }
     }
 }

@@ -5,16 +5,16 @@ the braid relations $\sigma_i \sigma_{i+1} \sigma_i =
 and $\sigma_i \sigma_j = \sigma_j \sigma_i$ for $|i - j| \geq 2$ by
 the interchange law.
 
-Non-factorisation through $S_n$: $S_n$ is $B_n$ modulo the relations $\sigma_i^{\,2} = e$, so $\rho_n$ factors through $S_n$ exactly when every $\rho_n(\sigma_i^{\,2})$ is the identity. The relation $\sigma_i^{\,2} = e$ would force
-$\rho_n(\sigma_i^{\,2}) = c_{\mathbf{V}, \mathbf{V}}^{\,2}
-= \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$
-on the $i$-th factor, contradicting the hypothesis
-$c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}$.  Such $\mathbf{V}$ exist by the
+Non-factorisation through $S_n$: $S_n$ is $B_n$ modulo the relations $\sigma_i^{\,2} = e$, so $\rho_n$ factors through $S_n$ exactly when every $c_i^{\,2}$ is the identity. Suppose some $c_i^{\,2}$ is the identity of $\mathbf{V}^{\otimes n}$. It is $c_{\mathbf{V},\mathbf{V}}^{\,2}$ on the factors $i$ and $i+1$, tensored with the identity of $\mathbf{V}$ on both sides, so the point is that these outer factors can be cancelled.
+
+Tensoring with $\mathbf{V}$ is faithful. The quantum dimension of a simple object of a fusion category is non-zero, so the coevaluation $\mathbf{1} \to \mathbf{V} \otimes \mathbf{V}^*$, followed by the evaluation divided by the quantum dimension, is the identity of $\mathbf{1}$. A morphism $f$ is therefore recovered from $\mathrm{id}_{\mathbf{V}} \otimes f$: tensor with $\mathbf{V}^*$, then close the loop formed by $\mathbf{V}$ and $\mathbf{V}^*$ with these two maps. The braiding exchanges the two sides, so the same holds for $f \otimes \mathrm{id}_{\mathbf{V}}$.
+
+Cancelling the outer factors one at a time gives $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$, contradicting the hypothesis. Such $\mathbf{V}$ exist by the
 non-symmetric braiding clause of
 [the observable modular tensor category](#def:observable-mtc).  Conversely, if
 $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}$, the operators $c_i$ satisfy the
 braid relations and $c_i^{\,2} = \mathrm{id}$, which are the Coxeter relations
-of $S_n$, so $\rho_n$ factors through $S_n$.
+of $S_n$, so $\rho_n$ factors through $S_n$. This direction needs no hypothesis on $\mathbf{V}$.
 
 **Corollary.**  The tensor powers $\mathbf{V}^{\otimes n}$ carry
 *fractional statistics*: particle exchange acts by a $B_n$-representation
@@ -22,4 +22,4 @@ that distinguishes the braid $\sigma_i$ from its inverse
 $\sigma_i^{-1}$, in contrast with the symmetric-group action seen by
 $q = 1$ observables ([the $\mathrm{U}(1)$ phase-tube remark](#rem:u1-phase-tube)). $\square$
 
-**The group-theoretic core.** If a quotient $\pi$ sends $\sigma$ to an involution and a representation $\rho$ sends $\sigma$ to the braiding $c_{\mathbf{V},\mathbf{V}}$ with $c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}$, then $\rho$ does not factor through $\pi$; this lemma holds for arbitrary groups. For $n = 2$, $\rho_2(\sigma_1)$ is the bare braiding and the lemma applies directly. For general $n$ it applies once $\rho_n(\sigma_i)^2 \neq 1$ is known for the identity-tensored braiding on the $i$-th pair of factors, and that tensor-power step rests on the argument on the $i$-th factor above.
+**What the argument uses.** The category enters only through its braiding and through the splitting of the unit from $\mathbf{V} \otimes \mathbf{V}^*$. So in any braided monoidal category, and for any object $\mathbf{V}$ such that $\mathbf{1}$ is a retract of $\mathbf{V} \otimes \mathbf{W}$ for some $\mathbf{W}$, the representation $\rho_n$ with $n \geq 2$ factors through $S_n$ if and only if $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}$.

@@ -77,9 +77,9 @@ The depth correspondence predicts analogous canonical witnesses at every depth:
 $\ldots$) are depth-2 periods — one $\mathrm{Li}_2$ factor in their
 Bloch–Wigner formula. Different knots correspond to different shape
 parameters at the same depth. A genuine depth-3 witness therefore
-requires either (a) a trilog $\mathrm{Li}_3$ at an algebraic argument,
-(b) a Chern–Simons invariant (the depth-3 part of the complexified
-volume $\mathrm{CS} + i\,\mathrm{Vol} \in \mathbb{C}/\pi^2\mathbb{Z}$),
-or (c) a multiple zeta value such as $\zeta(3)$. The Bring-natural
+requires either (a) a trilog $\mathrm{Li}_3$ at an algebraic argument
+or (b) a multiple zeta value such as $\zeta(3)$. A Chern–Simons invariant
+does not qualify: it is the other part of the same dilogarithm value as the
+volume \cite{neumann2004}, so it has depth 2. The Bring-natural
 choice is (a) at the primitive 5th root of unity $\zeta_5$ — see
 [Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness).
