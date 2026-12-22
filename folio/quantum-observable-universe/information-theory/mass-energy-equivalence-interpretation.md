@@ -7,7 +7,7 @@ The relation $\mathfrak{E} = \mathfrak{m} \cdot c_q^2$ ([rest energy of a braid 
 | --------------- | -------------- | --------------- | ---------------------------------------------------------------- |
 | Deep-quantum    | $q \to \infty$ | $\to 0$         | Energy $\to 0$ for any mass                                      |
 | Golden threshold | $\varphi^2$    | $\approx 0.382$ | Sub-relativistic: mass dominates energy                          |
-| The observed universe | $q_0$     | $\approx 83.2$  | $\mathfrak{E} \approx 83\mathfrak{m}$: large amplification       |
+| The observed universe | $q_0$     | $\approx 82.7$  | $\mathfrak{E} \approx 83\mathfrak{m}$: large amplification       |
 | Near-classical  | $1.01$         | $10{,}000$      | Extreme amplification: tiny mass $\to$ large energy              |
 | :refterm[Classical limit]{#classical-limit-functor} | $q \to 1^+$    | $\to \infty$    | $\mathfrak{E}/\mathfrak{m} \to \infty$: classical $E = mc^2$ with $c$ large |
 

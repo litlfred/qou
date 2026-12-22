@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MathlibExt.KZHolonomy.GaudinCommute
+import MathlibExt.KZHolonomy.FlatnessGeneral
 import Mathlib.Algebra.Ring.Invertible
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
@@ -92,6 +93,33 @@ theorem kzOp_comp_perm (ρ : Equiv.Perm (Fin n) →* R) (c : k) (π : Equiv.Perm
   have h1 : ρ π⁻¹ * ρ π = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
   rw [mul_assoc, ← kzOp_equivariant_field, ← mul_assoc, h1, one_mul]
 
+/-- The weights `d log(z_a − z_b)` on two tangent vectors satisfy the identities of
+`General.Arnold`, for pairwise distinct points. -/
+theorem dlogPair_arnold {z : Fin n → k} (hz : Function.Injective z) (u v : Fin n → k) :
+    General.Arnold (dlogPair z u) (dlogPair z v) where
+  symm_x := dlogPair_comm z u
+  symm_y := dlogPair_comm z v
+  diag_x := dlogPair_self z u
+  diag_y := dlogPair_self z v
+  triple _ _ _ hab hbd had := arnold_triple hz u v hab hbd had
+
+/-- On the permutation residues the general operator `General.kzOpOf` is `kzOp`. -/
+theorem kzOpOf_dlog_eq_kzOp (ρ : Equiv.Perm (Fin n) →* R) (c : k) (z u : Fin n → k) :
+    General.kzOpOf (fun a b => ρ (Equiv.swap a b) - algebraMap k R c) (dlogPair z u) =
+      kzOp ρ c z u := rfl
+
+/-- **4T implies flatness of the KZ form** (sufficiency in Kohno's criterion): over a field of characteristic zero, for
+pairwise distinct points and any residues `Ω` with the 4T relations, the KZ operators
+`Σ w_ab(u) Ω_ab` and `Σ w_ab(v) Ω_ab` commute. -/
+theorem kzOpOf_dlog_commute [CharZero k] {Ω : Fin n → Fin n → R} (hΩ : General.FourT Ω)
+    {z : Fin n → k} (hz : Function.Injective z) (u v : Fin n → k) :
+    General.kzOpOf Ω (dlogPair z u) * General.kzOpOf Ω (dlogPair z v) =
+      General.kzOpOf Ω (dlogPair z v) * General.kzOpOf Ω (dlogPair z u) := by
+  refine General.kzOpOf_commute hΩ (dlogPair_arnold hz u v) fun a b h => ?_
+  have h6 : (6 : k) ≠ 0 := by norm_num
+  have := congrArg ((6 : k)⁻¹ • ·) h
+  simpa only [smul_smul, inv_mul_cancel₀ h6, one_smul] using this
+
 end Equivariance
 
 /-! ## 2. Infinitesimal-braid `4T` and disjoint-commutation relations over `[CommRing k]` -/
@@ -160,6 +188,13 @@ theorem kzResidue_fourTerm_left (ρ : Equiv.Perm (Fin n) →* R) (c : k)
   have h := kzResidue_fourTerm_right ρ c hbd hab.symm had.symm
   rw [kzResidue_symm ρ c b a, kzResidue_symm ρ c d a] at h
   exact h.symm
+
+/-- The permutation residues satisfy the hypotheses of `General.kzOpOf_commute`. -/
+theorem kzResidue_fourT (ρ : Equiv.Perm (Fin n) →* R) (c : k) :
+    General.FourT (kzResidue ρ c) where
+  symm := kzResidue_symm ρ c
+  disj _ _ _ _ h1 h2 h3 h4 := kzResidue_disjoint_comm ρ c h1 h2 h3 h4
+  tri _ _ _ hab hbd had := kzResidue_fourTerm_right ρ c hab had hbd
 
 end InfinitesimalBraid
 
