@@ -2,7 +2,7 @@
 # qou-vwu9
 $schema: bean/1.0.0
 title: Eightfold Way 3-Chapter Architecture
-status: in-progress
+status: scrapped
 type: feature
 priority: normal
 tags:
@@ -24,3 +24,5 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8247, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 ## 2026-12-22 — claimed (drain round 4, thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+Scrapped as superseded: the 2026-08 eightfold-way three-chapter plan (#5023 §10) is replaced by the three-volume structure. Evidence: owner ruling 2026-12-18 (docs/coordination/owner-rulings.md): "The paper is three volumes after front matter ... This replaces the seven-volume MEQOU split of 2026-11-28, and the planned Standard Model volume of 2026-12-10 becomes the Standard Model part of Volume II. ... Bring's surface is in Volume I, with its particle-named sections moving to Volume II"; bean qou-hd19 records "All six steps of the owner-approved reorg plan were already on main" (2026-12-19). Any further block move goes one PR at a time after its own owner tap, under that ruling, not under this plan.

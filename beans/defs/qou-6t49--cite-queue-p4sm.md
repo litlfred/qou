@@ -2,7 +2,7 @@
 # qou-6t49
 $schema: bean/1.0.0
 title: Cite queue (P4.SM)
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -31,3 +31,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 Scope: Cite queue (P4.SM). Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
 
 ## 2026-12-22 — claimed (drain round 4, thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+Completed: both child queue items are completed (grep parent: qou-6t49 → 2 completed, 0 open), so the grouping bean has nothing left to group.
