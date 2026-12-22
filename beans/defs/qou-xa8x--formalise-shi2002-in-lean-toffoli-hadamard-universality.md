@@ -2,7 +2,7 @@
 # qou-xa8x
 $schema: bean/1.0.0
 title: Formalise shi2002 in Lean (prop:toffoli-hadamard-universality, provedIn)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -33,3 +33,6 @@ Lean proves the statement shi2002 gives at the locator above, in the form the bl
 ## 2026-12-22, backlog lane 2 (evening)
 
 Checked, still open: the Solovay-Kitaev compiler for each gate is packed in the hypothesis `THUniversalGateCompiler`; the theorem derives the statement from it.
+
+## 2026-12-22 — closed as a duplicate (thread "Probe lattice stiffness and anisotropy")
+Same block `prop:toffoli-hadamard-universality` and same source as qou-12h1, which is completed. On main 25651c4f38 the block's lean.ref is ref: "qou:QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_computational_universality" with validation "leanok". Nothing left for this twin.

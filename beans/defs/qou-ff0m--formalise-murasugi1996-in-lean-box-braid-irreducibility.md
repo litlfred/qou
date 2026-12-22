@@ -2,7 +2,7 @@
 # qou-ff0m
 $schema: bean/1.0.0
 title: Formalise murasugi1996 in Lean (prop:box-braid-irreducibility, provedIn)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -33,3 +33,6 @@ Lean proves the statement murasugi1996 gives at the locator above, in the form t
 ## 2026-12-22, backlog lane 2 (evening)
 
 Checked, still open: the lower bounds are proved for `MortonSkeinTree`, a type of skein trees, not for link diagrams; that every diagram gives such a tree is not formalised.
+
+## 2026-12-22 — closed as a duplicate (thread "Probe lattice stiffness and anisotropy")
+Same block `prop:box-braid-irreducibility` and same source as qou-i2nx, which is completed. On main 25651c4f38 the block's lean.ref is ref: "qou:QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three" with validation "leanok". Nothing left for this twin.

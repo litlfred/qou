@@ -2,7 +2,7 @@
 # qou-7vxl
 $schema: bean/1.0.0
 title: 'Formalise lickorish1997 in Lean (prop:connected-sum-multiplicativity, provedIn)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,3 +28,6 @@ The block's caveat already says "Tracked in bean 7vxl", but no such bean existed
 ## Done when
 
 Lean proves the statement lickorish1997 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-22 — closed as a duplicate (thread "Probe lattice stiffness and anisotropy")
+Same block `prop:connected-sum-multiplicativity` and same source as qou-4r3o, which is completed. On main 25651c4f38 the block's lean.ref is ref: "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.connected_sum_multiplicativity_homfly_and_jones" with validation "leanok". Nothing left for this twin.

@@ -2,7 +2,7 @@
 # qou-yhwl
 $schema: bean/1.0.0
 title: Formalise birman1974 in Lean (prop:closed-braid-connected-sum, provedIn)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -33,3 +33,6 @@ Lean proves the statement birman1974 gives at the locator above, in the form the
 ## 2026-12-22, backlog lane 2 (evening)
 
 Checked, still open: the closure is the class of a braid under Markov moves; the connected sum of links in the 3-sphere is not defined.
+
+## 2026-12-22 — closed as a duplicate (thread "Probe lattice stiffness and anisotropy")
+Same block `prop:closed-braid-connected-sum` and same source as qou-dme6, which is completed. On main 25651c4f38 the block's lean.ref is ref: "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.closed_braid_connected_sum_complete" with validation "leanok". Nothing left for this twin.
