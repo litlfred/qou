@@ -169,25 +169,38 @@ def main() -> int:
     print()
     print("  NON-VACUITY: the coefficients a_{2n-2} that the chain factor kills")
     print("  are themselves NON-ZERO, so the vanishing is caused by the operator")
-    print("  parity and not by the absence of a term.  (mpmath, 60 dps.)")
+    print("  parity and not by the absence of a term.  (Exact, in Q[z]/(Delta).)")
+    # At a branch point the monic cubic X^3 + b X^2 + c X + d has a double root
+    # X_k = N/M with N = 9d - bc, M = 2(b^2 - 3c). Delta(z) is irreducible, so a
+    # polynomial identity modulo Delta holds at all six branch points at once.
+    bb, cc, dd = (sp.Poly(e, z) for e in (z + 1, z**2 + z + 1, z**3 + z**2 + z + 1))
+    Dp = sp.Poly(D, z)
+    N = 9 * dd - bb * cc
+    M = 2 * (bb**2 - 3 * cc)
+    ok(Dp.is_irreducible, "Delta(z) is irreducible over Q")
+    ok(sp.gcd(M, Dp).degree() == 0, "M = 2(b^2 - 3c) is a unit mod Delta: no triple root")
+    f_at = N**3 + bb * N**2 * M + cc * N * M**2 + dd * M**3
+    df_at = 3 * N**2 + 2 * bb * N * M + cc * M**2
+    ok(f_at.rem(Dp).is_zero and df_at.rem(Dp).is_zero,
+       "f(N/M) = f'(N/M) = 0 mod Delta: X_k = N/M is a double root at every branch point")
+    ok(sp.gcd(N, Dp).degree() == 0,
+       "N = 9d - bc is a unit mod Delta: a_0 = X_k is non-zero at every branch point")
     try:
-        from mpmath import mp, mpc, mpf, polyroots
+        from pathlib import Path
 
-        mp.dps = 60
-        bps = polyroots([mpf(int(c)) for c in coeffs], maxsteps=200, extraprec=300)
-        zk = bps[0]
-        rts = polyroots(
-            [mpf(1), zk + 1, zk**2 + zk + 1, zk**3 + zk**2 + zk + 1],
-            maxsteps=200, extraprec=300,
-        )
-        d = sorted([(abs(rts[i] - rts[j]), i, j) for i in range(3) for j in range(i + 1, 3)])
-        gap = d[0][0]
-        print(f"    at z_0 = {mp.nstr(zk, 12)}: two roots collide to |X_i - X_j| = {mp.nstr(gap, 4)}")
-        ok(gap < mpf(10) ** (-25), "the branch point is a genuine simple (square-root) collision")
-        Xk = (rts[d[0][1]] + rts[d[0][2]]) / 2
-        ok(abs(Xk) > mpf(10) ** (-6), f"a_0 = X_k = {mp.nstr(Xk, 10)} is non-zero (the n=1 term the chain kills)")
+        from mpmath import mp
+
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from exact_algebraic import all_roots_mp
+
+        mp.dps = 30
+        for zk in all_roots_mp([int(c) for c in coeffs]):
+            Xk = (
+                sum(int(c) * zk**i for i, c in enumerate(reversed(N.all_coeffs())))
+                / sum(int(c) * zk**i for i, c in enumerate(reversed(M.all_coeffs()))))
+            print(f"    z_k = {mp.nstr(zk, 12)}:  a_0 = X_k = {mp.nstr(Xk, 10)}")
     except ImportError:
-        print("    [SKIP] mpmath unavailable; the exact Part-2 conclusion is unaffected.")
+        print("    [SKIP] mpmath unavailable; the exact conclusion above is unaffected.")
 
     print()
     print("=" * 78)

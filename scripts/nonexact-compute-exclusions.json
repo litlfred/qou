@@ -374,6 +374,12 @@
   },
   "computations/probes/colour_cubic_branch_monodromy_probe.py": {
    "rootfind": "Numerical continuation of the three roots of the colour cubic X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) along a sampled loop of complex points z, to read off the monodromy permutation (a discrete output). The coefficients are not rational, so the roots cannot be isolated over Q; the branch points the loop encircles are exact (exact_algebraic). Labelled numerical. qou-ov8f."
+  },
+  "computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py": {
+   "rootfind": "Self-consistent M_Z: the fixed point z = a0 r_ZW / (sqrt(s2_W) sqrt(1 - dr(z))) with the logarithmic running dr(z) (log(z/m)^2 terms) is transcendental, with no polynomial form to isolate over Q. It is solved by an mpmath secant from the 91 GeV tree seed and labelled numerical; the alpha cubics in the same file are certified roots (exact_algebraic). qou-ov8f."
+  },
+  "computations/probes/higgs_algebraic_invariants_audit_probe.py": {
+   "rootfind": "Self-consistent M_Z: the fixed point z = a0 r_ZW / (sqrt(s2_W) sqrt(1 - dr(z))) with the logarithmic running dr(z) (log(z/m)^2 terms) is transcendental, with no polynomial form to isolate over Q. It is solved by an mpmath secant from the 91 GeV tree seed and labelled numerical; the alpha cubics in the same file are certified roots (exact_algebraic). qou-ov8f."
   }
  },
  "rust": {

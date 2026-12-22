@@ -2127,8 +2127,7 @@
 "precision": 1
 },
 "computations/probes/accuracy_conditional_discharge_probe.py": {
-"precision": 1,
-"rootfind": 3
+"precision": 1
 },
 "computations/probes/adding_crossings_cannot_break_the_degeneracy_probe.py": {
 "precision": 1
@@ -2554,8 +2553,7 @@
 "precision": 1
 },
 "computations/probes/channel_asymmetry_letter_family_bound_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/chi_cache_guard_reads_a_field_that_exists_probe.py": {
 "precision": 1
@@ -2609,8 +2607,7 @@
 "precision": 1
 },
 "computations/probes/colour_cubic_branch_locus_and_residue_vanishing_probe.py": {
-"precision": 1,
-"rootfind": 3
+"precision": 1
 },
 "computations/probes/colour_cubic_branch_monodromy_probe.py": {
 "precision": 1
@@ -2787,8 +2784,7 @@
 "precision": 1
 },
 "computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py": {
-"precision": 1,
-"rootfind": 3
+"precision": 1
 },
 "computations/probes/em_selfenergy_coupling_target_probe.py": {
 "precision": 1
@@ -3145,8 +3141,7 @@
 "precision": 1
 },
 "computations/probes/ground_state_ordering_convention_independence_probe.py": {
-"precision": 1,
-"rootfind": 2
+"precision": 1
 },
 "computations/probes/gt_matrix_pslq_probe.py": {
 "identify": 1,
@@ -3278,8 +3273,7 @@
 "precision": 2
 },
 "computations/probes/higgs_algebraic_invariants_audit_probe.py": {
-"precision": 1,
-"rootfind": 3
+"precision": 1
 },
 "computations/probes/higher_n_wedderburn_h2_drift_probe.py": {
 "precision": 1
