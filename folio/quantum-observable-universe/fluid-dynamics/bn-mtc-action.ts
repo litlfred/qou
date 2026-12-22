@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bn-mtc-action",
-  lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff", validation: "not_checked" },
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff", validation: "leanok" },
   title: "Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   tags: ["braid-group", "mtc", "anyons", "fractional-statistics"],
   uses: ["def:observable-mtc"],

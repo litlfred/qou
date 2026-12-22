@@ -21,6 +21,7 @@
     "references/jimbo1986"
   ],
   "leanRef": "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality",
+  "leanVerified": true,
   "text": "quantum-schur-weyl-duality-proof.md",
   "provenance": "authored"
 }

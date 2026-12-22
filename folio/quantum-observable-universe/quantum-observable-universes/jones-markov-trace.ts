@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:jones-markov-trace",
   proofs: ["prf:jones-markov-trace"],
   lean: { ref: "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
-    validation: "external",
+    validation: "leanok",
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
   provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },

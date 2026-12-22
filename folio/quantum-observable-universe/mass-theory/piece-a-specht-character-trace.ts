@@ -15,7 +15,7 @@ export default lemma({
     "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   lean: {
     ref: "qou:QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:jucys-murphy-central-elements-qou"],
   cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],

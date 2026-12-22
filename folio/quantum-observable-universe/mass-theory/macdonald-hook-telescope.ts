@@ -6,7 +6,7 @@ export default proposition({
     "Macdonald hook-content telescope for $Z_n$ and clean $y_\\lambda$ closed form",
   lean: {
     ref: "qou:QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent",
-    validation: "not_checked",
+    validation: "leanok",
   },
   computation: {
     engine: "sympy",

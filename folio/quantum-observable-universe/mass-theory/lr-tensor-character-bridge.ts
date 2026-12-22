@@ -4,7 +4,7 @@ export default corollary({
   label: "cor:lr-tensor-character-bridge",
   lean: {
     ref: "qou:QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",

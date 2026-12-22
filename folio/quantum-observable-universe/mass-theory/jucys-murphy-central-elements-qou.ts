@@ -46,7 +46,7 @@ export default proposition({
     "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   lean: {
     ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["rem:hecke-algebra-from-braiding"],
   cites: ["murphy1992", "jucys1974", "kassel1995", "mathas1999"],

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-schur-weyl-duality",
   title: "Quantum Schur--Weyl duality between $\\mathcal{U}_q(\\mathfrak{gl}_N)$ and $H_n(q)$",
-  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality", validation: "not_checked" },
+  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality", validation: "leanok" },
   cites: ["jimbo1986"],
   proofs: ["prf:quantum-schur-weyl-duality"],
   tags: ["schur-weyl", "jimbo", "hecke-algebra", "quantum-group", "classical"],

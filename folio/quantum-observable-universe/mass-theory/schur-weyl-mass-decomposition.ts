@@ -6,7 +6,7 @@ export default proposition({
     "Schur–Weyl decomposition of the atomic mass trace",
   lean: {
     ref: "qou:QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:markov-pair-z2",
