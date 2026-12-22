@@ -2,13 +2,13 @@
 # qou-lgm5
 $schema: bean/1.0.0
 title: 'RC drain: categorical-q-ext-deriv-unique (agreement stale)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:42:02Z
-updated_at: 2026-12-22T16:01:01Z
+updated_at: 2026-12-22T16:51:51Z
 parent: qou-u3jb
 ---
 
@@ -22,3 +22,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 
 - 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR). Re-measured on main 8e2a805994a: agreement:stale (the block now lives in dynamics-of-the-vacuum/). Running the independent agreement review.
+
+- 2026-12-22 drum thread: closed. PR #17393 (merged) records an independent proof-narrative-lean-equiv pass on the live statement, and result-completeness-ratchet now shows no finding for this block.
