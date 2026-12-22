@@ -53,3 +53,6 @@ Still open, owner decisions: canonical α functional (form B vs CS tower, also q
 
 ## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
 The first owner decision is already made: Form C is the canonical alpha form (owner-rulings 2026-12-15). The second, whether the proton pin of q0 uses the one-term or the two-term trace, is asked on a card in the Bohr thread (recommended: two-term, the 2026-11-21 scoreboard ruling). After the answer: re-measure Form C at that pin as a labelled comparison.
+
+## 2026-12-22 owner chose the two-term pin; Form C re-measured (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
+Prereg 832909ddb7b before the run; result commit 9654861e195, PR #17440, computations/probes/q0pl_formc_two_term_pin/. Form C 1/alpha residual vs CODATA 2022: -0.024 ppb at the one-term pin, +76.31 ppb at the two-term pin (about 500 sigma), all from the pin shift (slope 6.8334). Labelled tension, nothing wired. Both owner decisions are made, so this work item is now a recorded tension, no longer blocked on the owner.
