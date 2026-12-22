@@ -87,6 +87,61 @@ action=0
 echo "check-sidecars: ${#files[@]} changed file(s)"
 echo
 
+# §7c inherited ℝ (bean qou-9e7p, 2026-12-22). The base-ring-minimal verdict
+# looks for an archimedean construct IN the file, so a file whose ℝ is forced by
+# an IMPORTED archimedean construction read as "ℝ in type but NO archimedean
+# construct -> generalize to {R}/[Field R]", an edit that cannot be made.
+# Worked case: BraidKnotOctonion/HeckeProductSurjective.lean, whose every ℝ
+# comes from `seminormalRep`, ℝ-only because `sq_geom_lt` is an inequality in an
+# ordered field. Rule: follow the file's imports ONE hop inside the same Lake
+# root (`folio/<paper>/lean/`), and when a directly imported module passes the
+# same justified-ℝ test this checker applies to the file itself (a STRONG
+# marker, or ℝ as a type with an ordered-field tactic or LinearOrdered) AND the
+# file uses one of that module's declarations, print the module and the
+# declaration and downgrade the flag to informational.
+#
+# Deliberately NOT a path rule: an import under QOU/Transcendental/ proves
+# nothing by itself, because the transcendental-per-theorem audit exists
+# precisely because algebraic lemmas live there too. Measured 2026-12-22 over
+# the 11,307 .lean files of main's QOU paper: a path rule cleared 865 of the
+# 918 base-ring-minimal flags inside Transcendental/, nearly all on that basis
+# alone, so it was dropped. With the rule as written (archimedean import AND a
+# declaration of it used in the file), the same 13,413-file run takes the
+# base-ring-minimal flags from 1,068 to 813: 255 downgrade, each naming the
+# module and the declaration; a sample of 8 read by hand were all genuine
+# (Cl_2, metallic = (n + √(n²+4))/2, PL ball pushes, ideal-polyhedron data).
+# One hop and no further, so a file that is ℝ only
+# through a long chain is still flagged; the printed module name lets a
+# reviewer check the inheritance is real.
+inherited_archimedean() {
+  local f="$1" root m p b
+  case "$f" in */lean/*) root="${f%%/lean/*}/lean" ;; *) return 1 ;; esac
+  for m in $(sed -nE 's/^import[[:space:]]+//p' "$f" | tr ' ' '\n' | grep -E '^[A-Z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)*$'); do
+    case "$m" in Mathlib*|Init*|Std*|Lean*|Batteries*|Aesop*|Qq*) continue ;; esac
+    p="$root/${m//.//}.lean"
+    [ -f "$p" ] || continue
+    b=$(sed -E 's@/-([^-]|-+[^-/])*-+/@@g' "$p" | sed '\#/-#,\#-/#d' | sed 's|--.*||')
+    # The import must be archimedean: a STRONG marker, or ℝ as a type with an
+    # ordered-field tactic or `LinearOrdered` (bare `0 <` / `≤` do not count:
+    # they hold over ℕ and are what made the first draft over-forgive).
+    if ! printf '%s\n' "$b" | grep -qE '(Real\.(sqrt|rpow|log|exp|cos|sin|pi|tan|arctan)|CODATA|MeV)' \
+       && ! { printf '%s\n' "$b" | grep -qE '(:\s*ℝ|\(ℝ\)|→\s*ℝ|ℝ\s*\))' \
+              && printf '%s\n' "$b" | grep -qE '(\blinarith\b|\bpositivity\b|\bnlinarith\b|LinearOrdered)'; }; then
+      continue
+    fi
+    # ... and the file must USE it: some declaration the import makes (last
+    # name component, 4+ characters) occurs as a word in the file's code.
+    # Importing an archimedean module for an unrelated algebraic lemma does
+    # not justify ℝ, so this is the check the bean's option 1 lacked.
+    for d in $(printf '%s\n' "$b" \
+        | grep -oE '^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?(noncomputable[[:space:]]+)?(theorem|lemma|def|abbrev|structure|class|instance)[[:space:]]+[A-Za-z_][A-Za-z0-9_'"'"'.]*' \
+        | awk '{print $NF}' | sed 's/.*\.//' | grep -E '^.{4,}$' | sort -u); do
+      if printf '%s\n' "$body" | grep -qwF -- "$d"; then echo "$m ($d)"; return 0; fi
+    done
+  done
+  return 1
+}
+
 for f in "${files[@]}"; do
   [ -f "$f" ] || continue
   case "$f" in
@@ -307,6 +362,9 @@ for f in "${files[@]}"; do
           echo "▸ $f  [⚠ §7c MIXED generic + archimedean → split into two files per §7c]"
           printf '%s\n' "$body" | grep -nE "$RTYPE|$STRONG" | head -6 | sed 's/^/         /'
           action=1
+        elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ] \
+             && inh=$(inherited_archimedean "$f") && [ -n "$inh" ]; then
+          echo "▸ $f  [§7c ℝ inherited from \`$inh\` (an imported archimedean construction) — informational]"
         elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ]; then
           echo "▸ $f  [⚠ §7c base-ring-minimal: ℝ in type but NO archimedean construct → likely gratuitous; generalize to {R}/[Field R]]"
           printf '%s\n' "$body" | grep -nE "$RTYPE" | head -6 | sed 's/^/         ℝ: /'
