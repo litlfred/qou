@@ -2,8 +2,8 @@
   "witness_schema": "qou-probe/v1",
   "name": "sigma1cubed-seifert-surface-term",
   "description": "\u03c3\u2081\u00b3 deuteron NA-Stokes surface term: EMPIRICAL tessellation-independence check + value vs C_knot=5.853. Verdict: the surface state-sum is tessellation-INDEPENDENT (topological invariant, no per-cell DOF, not a fit) but at archimedean q\u2080 it is DEGENERATE (torus-knot Vol=0) and does NOT reproduce 5.853; the character-channel surface-ordering correction is identically 0 by trace cyclicity. The 5.853 content is fibre-level (root-of-unity WRT); the open wall is the fibre\u2192archimedean \u03c4-transfer, NOT a missing discretization. Honest negative.",
-  "computed_at": "2026-12-15T18:21:55Z",
-  "elapsed_sec": "0.000",
+  "computed_at": "2026-12-22T21:16:41Z",
+  "elapsed_sec": "0.001",
   "data": {
     "conventions": {
       "q0": "1.1099785827513808076",
@@ -54,12 +54,12 @@
     "audit_only": true,
     "nothing_wired": true
   },
-  "scriptHash": "32b26d4af93b",
+  "scriptHash": "f288a2265954",
   "scriptFile": "sigma1cubed_seifert_surface_term_probe.py",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "12c35f258c58df6e43d438b43284356551a66c72",
+  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
+  "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "engine": "python",
-  "computedAt": "2026-12-15T18:21:56.100728+00:00",
+  "computedAt": "2026-12-22T21:16:41.599732+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

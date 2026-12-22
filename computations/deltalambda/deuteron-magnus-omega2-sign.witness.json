@@ -2,7 +2,7 @@
  "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Emitted directly by the producer per qou-uir6; no number changed.",
  "computation": "deuteron-magnus-omega2-sign",
  "scriptFile": "deuteron_magnus_omega2_sign_probe.py",
- "computedAt": "2026-12-20T21:47:53.566864+00:00",
+ "computedAt": "2026-12-22T21:16:36.090589+00:00",
  "engine": "mpmath mpf at 140 dps (H\u2086 Hoefsmit seminormal; finite-diff germ; 0 free params)",
  "free_parameters": 0,
  "inputs": {
@@ -208,9 +208,9 @@
  "lean": "QOU.QBeta.YekutieliTrefoilDiscretization",
  "wired": false,
  "notes": "Magnus continuation (qou-dp32) of deuteron_interface_handle_curvature_probe.py (qou-jqof). The prior probe established F_q traceless \u21d2 quadrature \u2016F_q\u2016\u00b2\u22650, excluded from the negative-at-A=2 term. This tests whether the LINEAR Magnus pairing escapes that non-negativity.",
- "scriptHash": "1274077f8605",
- "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
- "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+ "scriptHash": "b95baa39c5dc",
+ "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
+ "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
