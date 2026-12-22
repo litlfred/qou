@@ -1,7 +1,7 @@
 ---
 # qou-ib8r
 title: Formalise vanishing of Hochschild cohomology for separable algebras in Lean (prop:gb-spectral-sequence, provedIn weibel1994)
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
@@ -16,3 +16,5 @@ prop:gb-spectral-sequence (folio/quantum-observable-universe/mass-endomorphism/g
 ## Done when
 
 A ring-first Lean theorem proves that the Hochschild cohomology of an algebra with a separability idempotent vanishes in degrees k >= 1, in the complex the block uses, the block's lean.ref covers it, and validation is leanok.
+
+## 2026-12-22 — claimed by "Reconcile the compute and accuracy backlog"; owner card posted (recommended: prove it now).
