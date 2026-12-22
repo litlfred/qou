@@ -8,7 +8,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-22T15:29:49Z
+updated_at: 2026-12-22T16:56:56Z
 parent: qou-zfe3
 ---
 
@@ -35,3 +35,6 @@ _2026-12-22T15:17:15Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — published tables in, fetch ready (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 Owner tapped "Use published line tables". PR litlfred/qou#17345 (issue #17344), head 24024eb40f: CO2 and CH4 NIST WebBook fundamentals join the existing H2O/H2/D2/CO/O2 files; scripts/hitran-fetch.sh (HITRAN API v2, key from HITRAN_API_KEY or a hidden prompt, private store ~/space_cats/hitran-data, manifest with hashes); computations/benchmarks/hitran/README.md (plan, owner steps, citation HITRAN2024 + per-line sources + HAPI). D2 is not in HITRAN. **Stays open:** the owner's free account and one run of the script; then build cited comparison tables from the manifest's files.
 Checked against qou `main` at `b8421f26e5`.
+
+## 2026-12-22 — prep merged; stays open (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR litlfred/qou#17345 merged 16:22Z: published NIST/Shimanouchi line constants for CO2 and CH4, scripts/hitran-fetch.{py,sh}, and computations/benchmarks/hitran/README.md. Remaining: the owner makes a free HITRAN account and runs ./scripts/hitran-fetch.sh with HITRAN_API_KEY set; then compare against the fetched lines.
