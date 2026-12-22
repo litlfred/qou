@@ -215,7 +215,7 @@
   "QOU/Transcendental/Core/QBetaEnergyDictionaryReal.lean": 0,
   "QOU/Transcendental/Core/ReebHamiltonianChartBridgeReal.lean": 1,
   "QOU/Transcendental/EightEighteenHabiroSign.lean": 0,
-  "QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean": 5,
+  "QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean": 4,
   "QOU/Transcendental/EightfoldWay/MesonTwoGateConditionalBridgeReal.lean": 1,
   "QOU/Transcendental/FieldWithOneElement/ProjectiveLineZeta.lean": 2,
   "QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": 3,
