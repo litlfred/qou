@@ -58,20 +58,28 @@ def cubic_roots(z):
 
 
 def branch_points():
-    b = lambda z: z + 1
-    c = lambda z: z ** 2 + z + 1
-    d = lambda z: z ** 3 + z ** 2 + z + 1
-    disc = lambda z: (18 * b(z) * c(z) * d(z) - 4 * b(z) ** 3 * d(z)
-                      + b(z) ** 2 * c(z) ** 2 - 4 * c(z) ** 3 - 27 * d(z) ** 2)
-    nodes = [mp.mpf(k) - 3 for k in range(7)]
-    V = mp.matrix(7, 7)
-    rhs = mp.matrix(7, 1)
-    for i, zn in enumerate(nodes):
-        for j in range(7):
-            V[i, j] = zn ** j
-        rhs[i, 0] = disc(zn)
-    coef = mp.lu_solve(V, rhs)
-    return mp.polyroots([coef[6 - k, 0] for k in range(7)], maxsteps=200, extraprec=80)
+    """The six branch points: roots of the discriminant of the cubic in X.
+
+    The discriminant 18bcd - 4b^3 d + b^2 c^2 - 4c^3 - 27d^2 (b, c, d the
+    coefficients of PXZ) is an explicit Z-polynomial in z, expanded exactly here
+    (was a 7-node float interpolation); its roots are exact CRootOf cuts with
+    rational isolating rectangles (exact_algebraic, bean qou-y3xi; was
+    mp.polyroots). Listed as reciprocal pairs (z, 1/z): z the root inside the
+    unit circle (on it, the one with Im > 0), pairs by (Re z, Im z)."""
+    from exact_algebraic import all_roots_mp
+    b, c, d = zs + 1, zs ** 2 + zs + 1, zs ** 3 + zs ** 2 + zs + 1
+    disc = sp.Poly(sp.expand(18 * b * c * d - 4 * b ** 3 * d + b ** 2 * c ** 2
+                             - 4 * c ** 3 - 27 * d ** 2), zs)
+    rs = all_roots_mp([int(v) for v in disc.all_coeffs()])
+    tiny = mp.mpf(10) ** (-(mp.mp.dps // 2))
+    first = sorted((z for z in rs if abs(z) < 1 - tiny
+                    or (abs(abs(z) - 1) <= tiny and mp.im(z) > 0)),
+                   key=lambda z: (mp.re(z), mp.im(z)))
+    out = []
+    for z in first:
+        out += [z, min((r for r in rs if r is not z), key=lambda r: abs(z * r - 1))]
+    assert len(out) == len(rs) == 6
+    return out
 
 
 def track(za, zb, T):

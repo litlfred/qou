@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L264",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L264",
+      "ref": "docs/coordination/owner-rulings.md#L268",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L268",
       "quote": "Both remarks (recommended) … A short Kirby remark goes in the braids/knots chapter, and the Vol(4_1)/Vol(5_2) text says proved conditional on the named fundamental-domain hypothesis."
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 264"
+      "note": "from owner-rulings.md line 268"
     }
   ],
   "summary": "Add two short reader-facing remarks for the new Kirby and volume results: a Kirby remark in the braids/knots chapter (`rem:kirby-moves-chain-surgery`: linking-matrix moves…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L264",
+  "targetLabel": "docs/coordination/owner-rulings.md#L268",
   "tags": {
     "roles": [
       "adjudicator",

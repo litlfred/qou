@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L370",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L370",
+      "ref": "docs/coordination/owner-rulings.md#L374",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L374",
       "quote": "updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 370"
+      "note": "from owner-rulings.md line 374"
     }
   ],
   "summary": "Persistent niche-specialist research agents and selective cross-fertilization",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L370",
+  "targetLabel": "docs/coordination/owner-rulings.md#L374",
   "tags": {
     "roles": [
       "adjudicator",

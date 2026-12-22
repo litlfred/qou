@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1366",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1366",
+      "ref": "docs/coordination/owner-rulings.md#L1372",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1372",
       "quote": "there is lots of content blocks that use text formatting that makes fonts bigger that things like section and chapter titles. makes document hard to read. need QA audit and fix against stuff like taht … also checked for centered content \"titles\" in content blocks. also confusing to read. content blocks should not try to handle their own layout and fomatting. focused on structured content presentation."
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1366"
+      "note": "from owner-rulings.md line 1372"
     }
   ],
   "summary": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1366",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1372",
   "tags": {
     "roles": [
       "adjudicator",

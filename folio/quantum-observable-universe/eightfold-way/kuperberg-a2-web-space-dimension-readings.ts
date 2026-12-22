@@ -9,6 +9,7 @@ export default remark({
   cites: ["kuperberg1996", "woronowicz1988", "jimbo1986", "temperley-lieb1971"],
   tags: ["eightfold-way", "color-algebra", "kuperberg-spiders", "coend"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: the cited basis and duality theorems; the paper's Lean sibling checks only the integer sums." },
     {
       kind: "status",
       date: "2026-12-18",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L980",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L980",
+      "ref": "docs/coordination/owner-rulings.md#L984",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L984",
       "quote": "Generalize MassInRing"
     },
     {
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 980"
+      "note": "from owner-rulings.md line 984"
     }
   ],
   "summary": "Core `MassInRing` is restated over a commutative ring (`Ring.inverse`), and ProtonMuonCarrier is drained with it",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L980",
+  "targetLabel": "docs/coordination/owner-rulings.md#L984",
   "tags": {
     "roles": [
       "adjudicator",

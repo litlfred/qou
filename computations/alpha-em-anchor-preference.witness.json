@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T11:57:12.052796+00:00",
-  "commitSha": "8febf18dd152d0dfff3ecde325a5113d8ccf962e",
+  "computedAt": "2026-12-22T17:55:16.112780+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "alpha_em_prefers_proton_anchor",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 10,
   "computation": "alpha-em-anchor-preference",
   "scriptFile": "alpha_em_anchor_preference_probe.py",
-  "scriptHash": "0ff460197953",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "1fbcc60af4bb",
+  "scriptCommitSha": "d0ee80896d10ac131f5c449451e64e6e4f01c88c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

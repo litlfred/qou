@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L559",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L559",
+      "ref": "docs/coordination/owner-rulings.md#L563",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L563",
       "quote": "C1 migrate"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 559"
+      "note": "from owner-rulings.md line 563"
     }
   ],
   "summary": "`library/` is migrated to the platform's entry layout, and qou's block kinds are registered in folio-assistant-sci",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L559",
+  "targetLabel": "docs/coordination/owner-rulings.md#L563",
   "tags": {
     "roles": [
       "adjudicator",

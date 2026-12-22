@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1521",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1521",
+      "ref": "docs/coordination/owner-rulings.md#L1536",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1536",
       "quote": "Yes, mark it conditional"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1521"
+      "note": "from owner-rulings.md line 1536"
     }
   ],
   "summary": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1536",
   "tags": {
     "roles": [
       "adjudicator",

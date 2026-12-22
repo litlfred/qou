@@ -7,6 +7,7 @@ export default remark({
   uses: ["rem:borromean-gluon-content"],
   interprets: "rem:knot-particle-dictionary",
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: The molecule table `computations/probes/inchi_braid_map/molecule_table.json` holds the full strings." },
     {
       kind: "status",
       date: "2026-12-12",

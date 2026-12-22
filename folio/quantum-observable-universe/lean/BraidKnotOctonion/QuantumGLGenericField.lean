@@ -52,8 +52,8 @@ so both inclusions are equalities at `q`. The proof is exact: no real numbers, n
 ## Scope
 
 Generic here means transcendental over `ℚ`: this covers `ℚ(q)` and `ℂ` with `q` transcendental.
-An algebraic `q` that is not a root of unity (for example `q = (3 + 4i)/5`) is not covered; that
-case needs the Dipper–James route (bean `qou-aycj`).
+An algebraic `q` that is not a root of unity (for example `q = (3 + 4i)/5`) is not covered here;
+`BraidKnotOctonion.QuantumGLNotRootOfUnity` covers it, over any field, by a different argument.
 
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247–252 (the statement; the proof
 -- here is independent of it).

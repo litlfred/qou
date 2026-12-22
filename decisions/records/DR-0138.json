@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L448",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L448",
+      "ref": "docs/coordination/owner-rulings.md#L452",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L452",
       "quote": "A: 'non-degenerate'"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 448"
+      "note": "from owner-rulings.md line 452"
     }
   ],
   "summary": "§1 of `categorical-mass-markov-proof`: the pairing on `H_n(q)/rad` is non-degenerate, not positive definite",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L448",
+  "targetLabel": "docs/coordination/owner-rulings.md#L452",
   "tags": {
     "roles": [
       "adjudicator",
