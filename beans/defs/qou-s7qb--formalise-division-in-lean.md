@@ -28,3 +28,7 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): correction to the note above: the general theorem is already on main, `UGB.UnitalGroebner.NormalFormsRing.isCompl_of_isUnital_of_isGroebnerBasis` with `quotientBasis`. Only the lean.ref was too narrow; it is repointed on the same branch. Local branch lane2-cited-results, patch in /mnt/project-files/cited-results-2026-12-22/; waiting for the owner's card before a PR.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): the owner tapped "Open it" (DR-1163), issue #17098. The PR opens after #17092 merges.

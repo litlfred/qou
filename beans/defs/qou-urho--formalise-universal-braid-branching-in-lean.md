@@ -24,3 +24,7 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed. Iterated branching is now proved with no branching hypothesis, for any element of H_{j+1} and any commutative ring with generic q (`QOU.SchurWeyl.SeminormalRestriction.trace_restrict`, local, compiles). The table of base characters is next.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character` (standard axioms only), local branch lane2-braid-characters, patch in /mnt/project-files/braid-characters-2026-12-22/; needs an owner card before a PR.

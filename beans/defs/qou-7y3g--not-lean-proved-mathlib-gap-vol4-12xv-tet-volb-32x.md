@@ -137,3 +137,7 @@ First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 02:20Z (lane 2): the owner chose "Open it with the proposition" (DR-1162, issue #17029). Branch lane2-borromean at 2bc6a80e73 (local; patch and PR body in /mnt/project-files/borromean-2026-12-22/) passes the Lean cone, KG-UPDATE, strangler and paper-preflight against main 9676a20141. The PR opens once #17002 merges; that merge waits on the owner's card.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): PR #17092 (issue #17029) is open and ready; the merge card is with the owner.
