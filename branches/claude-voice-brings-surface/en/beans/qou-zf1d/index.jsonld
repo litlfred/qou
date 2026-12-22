@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf1d",
+  "dcterms:title": "O2 singlet bands: A band, B band, blue liquid oxygen",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-19T04:09:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfe1/",
+    "dcterms:identifier": "qou-zfe1",
+    "dcterms:title": "Epic: colours of H, H2O, O/O2 and C from zero-fit spectra"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf1d--o2-singlet-bands-a-band-b-band-blue-liquid-oxygen.md"
+  },
+  "dcterms:description": "Blocked: O2 is not built in molecular-construction. Observables: T(b 1Sigma_g+)/T(a 1Delta_g) (one-configuration pi*^2\ngives 2; measured about 1.67); A band 762 nm (b <- X, 0-0), B band 688 nm (1-0). Liquid O2 is blue from collision-induced\nabsorption at about 630 nm = twice the a-state energy. Sign bit: triplet ground state (paramagnetism).\n\nPreregistration rule: see milestone qou-zfm0.\n\n\n## Note 2026-12-19 (zfm0 drain), not run\nObservable, pass bar and the missing input are fixed in computations/benchmarks/PREREGISTRATION_blocked_zfm0.md (commit 5789165b6, branch claude/project-thread-847z3v). Not run: the QOU input named there does not exist yet.\n\n## Narrowed 2026-12-19\nSee docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.\n\n## Run 2026-12-19 (commits feafea1da prereg, then run; branch claude/project-thread-847z3v)\nSign bit: O2 triplet predicted, pass (not blind for O2). Widened count over 16 homonuclear diatomics Li2..Ar2 vs NIST WebBook (Huber-Herzberg): 15/16, miss Si2 (sigma_g' and pi_u near-degenerate). Paired-first control 11/16. RESULT_diatomic_multiplicity_zf1d.md. Open: singlet ratio T(b)/T(a) needs a pi_g exchange integral.\n\n\n## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run\nStill blocked: O2 is not built in molecular-construction, so T(b)/T(a) has no QOU input beyond one-configuration 2."
+}

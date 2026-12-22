@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/delivery-summary.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-brings-surface",
+    "sha": "2a449607b7d214d56b5b4917a83d22fb76b709b5",
+    "pr": "claude/voice-brings-surface",
+    "run": "51097315654"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/delivery-summary",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "delivery-summary",
+      "title": "Delivery Summary",
+      "description": "Post-delivery summary with server restart command and viewer links",
+      "instructionsPath": "skills/local/delivery-summary.md",
+      "instructionLines": 182,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

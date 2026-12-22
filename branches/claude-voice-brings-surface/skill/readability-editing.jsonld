@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/readability-editing.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-brings-surface",
+    "sha": "2a449607b7d214d56b5b4917a83d22fb76b709b5",
+    "pr": "claude/voice-brings-surface",
+    "run": "51097315654"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/readability-editing",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "readability-editing",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/readability-editing.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

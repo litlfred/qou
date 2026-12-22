@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wsik",
+  "dcterms:title": "n–p break: test the type-B boundary generator and Jucys–Murphy pair kernel",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-22T11:22:25Z",
+  "dcterms:modified": "2026-12-22T11:22:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wsik--np-break-test-the-type-b-boundary-generator-and-ju.md"
+  },
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/10910 (#10910). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## 2026-12-22 — landed (thread \"Probe lattice stiffness and anisotropy\", landed sweep)\nThe issue asked to test an external proposal for the n-p break; merged PR #10923 reports the negative (\"type-B boundary + JM pair kernel is a negative\"). Issue #10910 closed with this evidence."
+}
