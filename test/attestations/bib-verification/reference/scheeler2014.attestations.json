@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": null,
-        "note": "PDF verified: 'Helicity conservation by flow across scales in reconnecting vortex links and knots' by Scheeler et al., arXiv:1404.6513. Strongly QOU-relevant (vortex knots, helicity).",
+        "note": "PDF verified: 'Helicity conservation by flow across scales in reconnecting vortex links and knots' by Scheeler et al., arXiv:1404.6513. Strongly QOU-relevant (vortex knots, helicity). | UPDATE 2026-12-22: uploads/scheeler2014.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1404.6513v3); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/scheeler2014.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1404.6513"
         },
-        "local_pdf": "uploads/scheeler2014.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "DOCUMENT ABSENT \u2014 cannot verify the join. Path does not exist, never committed; no substitute under the recorded arXiv id in uploads/. Only 4 corpus hits. The prior ledger row calls the source 'Strongly QOU-relevant (vortex knots, helicity)' yet records 0 fixes and names no citing block, and my grep finds no `\\cite{}` or `-- Ref:` site carrying a claim. So on the corpus evidence this is a low-load citation whose asserted relevance was never converted into a use. Context worth pairing with it at merge time: the corpus's helicity / third-order-invariant line (see the `komendarczyk2008` and `hornig-mayer2002` rows in this same slice) is the natural home for such a source, and it is likewise uncited there.",

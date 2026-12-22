@@ -12,7 +12,7 @@ This function evaluates the imaginary part of the dilogarithm on the unit circle
 $$
   \mathrm{Vol}(4_1)\;=\;2\,\mathrm{Cl}_2(\pi/3)\;\approx\;{{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }},
   \qquad
-  \mathrm{Vol}(\mathcal{B}_3)\;=\;8\,\mathrm{Cl}_2(\pi/4)\;=\;8G\;\approx\;7.327724.
+  \mathrm{Vol}(\mathcal{B}_3)\;=\;8\,\mathrm{Cl}_2(\pi/2)\;=\;8G\;\approx\;7.327724.
 $$
 
 The Lean library file [`MathlibExt/ClausenFunctionMathlibFiller.lean`](../lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean) provides the `Cl_2` series definition and the boundary/volume carriers; the integral-side definition, the derivative `Cl_2'(\theta) = -\log(2\sin(\theta/2))`, and the series–integral bridge (the classical Zagier identity) are machine-proved in [`QOU/Transcendental/BraidKnotOctonion/Clausen.lean`](../lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean) (fundamental theorem of calculus plus an Abel-regularised assembly). Building on this infrastructure, the figure-eight case of the Kashaev–Murakami–Murakami volume conjecture — the limit $(2\pi/N)\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1)$ — is itself machine-proved, in [`QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean`](../lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean) by a Riemann-sum squeeze of the Kashaev log-sum against the Clausen primitive, with the exact transcendental target $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$.
