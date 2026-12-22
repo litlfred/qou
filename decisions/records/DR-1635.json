@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1635",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The proton identity is recorded as a second mass functional (pole order two in ħ) with the constant 12 Selected; the tetrahedron-vacuum reading (one m_e per regular ideal…",
+  "decides": "The proton identity is recorded as a second mass functional (pole order two in ħ) with the constant 12 Selected; the tetrahedron-vacuum reading (one m_e per regular ideal…",
+  "statement": "The proton identity is recorded as a second mass functional (pole order two in ħ) with the constant 12 Selected; the tetrahedron-vacuum reading (one m_e per regular ideal tetrahedron of M_{β_Bor}, 12 = 4·3) is a named Lean hypothesis class with no instance.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Option B now + R2 as hypothesis",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1511",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1511",
+      "quote": "Option B now + R2 as hypothesis"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-694w"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-kpja, qou-694w; `prop:proton-identity-second-mass-functional`; `QOU/MassTheory/HadronTetrahedronVacuum.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1511"
+    }
+  ],
+  "summary": "The proton identity is recorded as a second mass functional (pole order two in ħ) with the constant 12 Selected; the tetrahedron-vacuum reading (one m_e per regular ideal…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1511",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

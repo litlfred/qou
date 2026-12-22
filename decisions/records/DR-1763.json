@@ -1,0 +1,124 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1763",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
+  "decides": "How should the last two scale premises of the Bohr radius be treated?",
+  "statement": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ = αħc stays conjectural and is attacked next, preregistered and literature first.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Mass is Cal_e; research κ",
+      "chosen": true
+    },
+    {
+      "label": "Both as definitions",
+      "chosen": false
+    },
+    {
+      "label": "Keep both; do shape next",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L57",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L57",
+      "quote": "Mass is Cal_e; research κ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5cni"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-okca"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #16848; `cor:bohr-kinetic-scale-from-dirac`; beans qou-5cni, qou-okca"
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 57"
+    }
+  ],
+  "summary": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
+  "createdAt": "2026-12-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L57",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

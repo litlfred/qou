@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L511",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L511",
+      "ref": "docs/coordination/owner-rulings.md#L704",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L704",
       "quote": "work the nucleus bond graph (recommended to try first)."
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 511"
+      "note": "from owner-rulings.md line 704"
     }
   ],
   "summary": "F8: work the nucleus bond graph first",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L511",
+  "targetLabel": "docs/coordination/owner-rulings.md#L704",
   "tags": {
     "roles": [
       "adjudicator",

@@ -12,7 +12,7 @@
   ],
   "label": "prop:quantum-universe-exists",
   "kind": "proposition",
-  "title": "Existence of quantum universes",
+  "title": "Existence of quantum universes (trivial witness)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",

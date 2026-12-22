@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d0a9fff39b9c",
+          "ts": "4bc99ead6d6a",
+          "lean": "cdd6facb5329",
+          "lean_statement": "5bd8da06edd0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:43:51.535Z",
+        "reviewed_sha": "d98c5e1e87db575dd1a71724b1d77ca073cbe89d",
+        "evidence": "Operator formula, vanishing cases and conditional converse unchanged since the 2026-12-08 review: dq_squared_operator, _classical, _reeb_invariant, _converse. New clause: Q in R = [Algebra Q R]; frame with dTheta = sum e_i^f_i = Darboux B and hw (w restricts to omega^ on horizontal forms, embedded by the injective phi); horizontal of degree k < n = hx : x in deg R V k, hk : k < card iota. Injectivity = Darboux.omega_mul_injective_of_rat; the resulting converse = dq_squared_operator_converse_of_degree. Narrative proof follows the Lean: number operator counts the degree (number_eq), first commutator (lower_omega_mul), j-fold commutator (lower_omega_pow_mul), induction on k then j (omega_pow_mul_injective). #print axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Review by the author of the change, not an independent reader. The narrative leaves the embedding of horizontal forms implicit; Lean states it as phi, hphi, hw."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T12:43:51.535Z"
+}

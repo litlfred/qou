@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "forrester-nagao-honner1999",
+  "library": {
+    "docId": "arxiv-cond-mat-9811142v1",
+    "dir": "library/arxiv-cond-mat-9811142v1",
+    "pdf": "library/arxiv-cond-mat-9811142v1/9811142v1.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 15,
+    "arxiv": "cond-mat/9811142v1"
+  },
+  "type": "article-journal",
+  "title": "Correlations for the orthogonal-unitary and symplectic-unitary transitions at the hard and soft edges",
+  "author": [
+    {
+      "family": "Forrester",
+      "given": "P. J."
+    },
+    {
+      "family": "Nagao",
+      "given": "T."
+    },
+    {
+      "family": "Honner",
+      "given": "G."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "553",
+  "page": "601-643",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "number": "arXiv:cond-mat/9811142",
+  "DOI": "10.1016/S0550-3213(99)00272-2",
+  "URL": "https://arxiv.org/abs/cond-mat/9811142",
+  "note": "PDF library/arxiv-cond-mat-9811142v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, pages and year from the INSPIRE record."
+}

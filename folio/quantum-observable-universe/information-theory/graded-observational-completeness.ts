@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:graded-observational-completeness-and-inner-outer-ca",
   title:
-    "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders",
+    "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded completeness over finite admissible sets across accuracy orders",
   lean: {
     ref: "qou:QOU.Information.graded_observational_completeness",
     validation: "not_checked",

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lazag2019",
+  "library": {
+    "docId": "arxiv-1907.03683v4",
+    "dir": "library/arxiv-1907.03683v4",
+    "pdf": "library/arxiv-1907.03683v4/1907.03683v4.pdf",
+    "stage": "candidates",
+    "pages": 31,
+    "sections": 26,
+    "arxiv": "1907.03683v4"
+  },
+  "type": "article",
+  "title": "Explicit description of Christoffel deformations and Palm measures of the Plancherel measure, the $z$-measures and the Gamma process",
+  "author": [
+    {
+      "family": "Lazag",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "number": "arXiv:1907.03683",
+  "URL": "https://arxiv.org/abs/1907.03683",
+  "note": "PDF library/arxiv-1907.03683v4/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

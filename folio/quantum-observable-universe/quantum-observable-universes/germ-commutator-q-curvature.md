@@ -1,4 +1,4 @@
-*Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
+*Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#speculative-open-problems:def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
 
 $$
   K = \sigma_2(A_1)\,A_2 - \sigma_1(A_2)\,A_1 \in S .

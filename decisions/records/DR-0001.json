@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L223",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L223"
+      "ref": "docs/coordination/owner-rulings.md#L413",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L413"
     }
   ],
   "decidedAt": "2026-11-16",
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 223"
+      "note": "from owner-rulings.md line 413"
     }
   ],
   "summary": "Virtual photons do not exist in QOU",
   "createdAt": "2026-11-16",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L223",
+  "targetLabel": "docs/coordination/owner-rulings.md#L413",
   "tags": {
     "roles": [
       "adjudicator",

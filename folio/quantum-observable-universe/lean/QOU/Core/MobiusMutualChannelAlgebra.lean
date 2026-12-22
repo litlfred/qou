@@ -667,5 +667,97 @@ of `b3_asym`; it is a statement about where any such prediction would have to
 come from. -/
 end MobiusMutualChannel
 
-end QOU
 
+/-! ## Möbius-invariant kernels: the algebraic steps
+
+Moved unchanged from `QOU.Transcendental.MassTheory.MobiusMutualChannel` (per-theorem
+strangler, issue #13964): these three statements and proofs use only field arithmetic. -/
+
+namespace MobiusMutualChannel
+
+/-- **The isosceles step.** With the inversion centre equidistant from both
+    curve points (`da = db = t`), only `c ≤ 2t` binds, and invariance becomes a
+    clean scaling law. This is the two-parameter freedom §7's single-witness
+    search missed. -/
+theorem isoscelesStep {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
+    {c t : ℝ} (hc : 0 < c) (ht : 0 < t) (hle : c ≤ 2 * t) :
+    f (c / t ^ 2) = t ^ 4 * f c := by
+  have hr : Realisable c t t :=
+    ⟨hc, ht, ht, by linarith, by linarith, by linarith⟩
+  have key := h c t t hr
+  rw [show t * t = t ^ 2 by ring] at key
+  have ht2 : (t : ℝ) ^ 2 ≠ 0 := by positivity
+  have e : t ^ 4 * ((1 / t ^ 2) * (1 / t ^ 2)) = 1 := by
+    rw [show t ^ 4 = t ^ 2 * t ^ 2 by ring, mul_mul_mul_comm, mul_one_div_cancel ht2, one_mul]
+  rw [← key, mul_assoc (f _), mul_left_comm, e, mul_one]
+
+
+/-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
+
+    No ansatz, no fitted exponent, no appeal to the measured numbers: the
+    hypothesis is the symmetry alone, and the conclusion is the kernel. Any
+    orientation-blind functional of separation that is Möbius invariant against
+    the arclength density *is* `f(1)/d²` — so the mutual channel's `1 / sep ^ 2`
+    is the unique such kernel up to the overall constant.
+
+    This is what §§1-6 could not supply. Those sections admit a whole class of
+    candidates; this one cuts the class to a single ray.
+
+    **🛑 SCOPE — the hypothesis is stronger than the geometry supplies, and the
+    gap is at small chord.** `MobiusInvariantKernel` quantifies over
+    *unconstrained* positive triples `(d, da, db)`. A geometrically realisable
+    triple is three distances among three points of `ℝ³`, so it must satisfy the
+    triangle inequalities; the witness this proof uses, `(1, 1/d, 1)`, needs
+    `1/d ≤ 2`, i.e. **`d ≥ 1/2`**. For `d < 1/2` that triple is not realisable by
+    any configuration, so the conclusion at small `d` rests on invariance over
+    triples the geometry never presents.
+
+    Taking `da = db = 1/√d` instead is realisable for `d ≤ 4` and fails past it,
+    so neither single *witness family* covers `(0, ∞)`.
+
+    **🟩 RESOLVED in §8 of `QOU.Transcendental.MassTheory.MobiusMutualChannel` — this caveat is retained as the record of the gap,
+    not as a live one.** The restricted hypothesis gives the same conclusion:
+    `realisable_forces_inverse_square` proves `f x = f 1 / x ^ 2` on all of
+    `(0, ∞)` from `MobiusInvariantOnRealisable` alone. The gap was in the search,
+    not in the mathematics — looking for ONE witness family missed that the
+    realisable hypothesis is a two-parameter family, and the isosceles
+    configuration `da = db = t` bootstraps from `(0, 4]` to everything.
+
+    So this theorem MAY now be cited as forced by invariance over geometrically
+    realisable triples; cite `realisable_forces_inverse_square` when that is the
+    hypothesis you have. Bean `qou-zfs6`. -/
+theorem mobiusInvariant_forces_inverse_square
+    {f : ℝ → ℝ} (hf : MobiusInvariantKernel f) {d : ℝ} (hd : 0 < d) :
+    f d = f 1 / d ^ 2 := by
+  have hd' : d ≠ 0 := ne_of_gt hd
+  -- Evaluate the invariance law at chord `1`, with the inversion centre placed
+  -- so that `da * db = 1 / d`; the transformed chord is then exactly `d`.
+  have h := hf 1 (1 / d) 1 one_pos (by positivity) one_pos
+  have hrw : (1 : ℝ) / (1 / d * 1) = d := by rw [mul_one, one_div_one_div]
+  rw [hrw] at h
+  -- `h : f d * (1 / (1 / d) ^ 2) * (1 / 1 ^ 2) = f 1`, i.e. `f d * d ^ 2 = f 1`.
+  simp only [one_div_pow, one_div_one_div, one_pow, div_one, mul_one] at h
+  rw [← h, mul_div_assoc, div_self (pow_ne_zero 2 hd'), mul_one]
+
+
+/-- The converse: the inverse-square kernel really is Möbius invariant, so the
+    characterisation above is not vacuous. Together with it, `1/d²` is the
+    unique Möbius-invariant separation kernel up to scale. -/
+theorem inverse_square_mobiusInvariant :
+    MobiusInvariantKernel (fun d => 1 / d ^ 2) := by
+  intro d da db hd hda hdb
+  have hd' : d ≠ 0 := ne_of_gt hd
+  have hda' : da ≠ 0 := ne_of_gt hda
+  have hdb' : db ≠ 0 := ne_of_gt hdb
+  show 1 / (d / (da * db)) ^ 2 * (1 / da ^ 2) * (1 / db ^ 2) = 1 / d ^ 2
+  rw [div_pow, one_div_div, mul_pow]
+  calc (da ^ 2 * db ^ 2) / d ^ 2 * (1 / da ^ 2) * (1 / db ^ 2)
+      = 1 / d ^ 2 * ((da ^ 2 * (1 / da ^ 2)) * (db ^ 2 * (1 / db ^ 2))) := by ring
+    _ = 1 / d ^ 2 := by
+      rw [mul_one_div_cancel (pow_ne_zero 2 hda'), mul_one_div_cancel (pow_ne_zero 2 hdb'),
+        mul_one, mul_one]
+
+
+end MobiusMutualChannel
+
+end QOU

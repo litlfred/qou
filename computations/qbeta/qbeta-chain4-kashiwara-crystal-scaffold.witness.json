@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-03T20:59:01.180667+00:00",
-  "commitSha": "0cc2c4a58b3ce571d1cf368291e52c1174f39ae9",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:47:06.334750+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "step1_enumeration_complete",
@@ -20,25 +20,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 5,
   "computation": "qbeta-chain4-kashiwara-crystal-scaffold",
   "scriptFile": "qbeta_chain4_kashiwara_crystal_scaffold.py",
-  "scriptHash": "c07d7ac49404",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "136d4e5debcc",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_chain4_kashiwara_crystal_scaffold.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_chain4_kashiwara_crystal_scaffold.py"
   },
   "description": "Step 1 of PR #1772 Chain 4 — Kashiwara crystal diagnostic for Q_β residue A. Enumerates basic crystal invariants for partitions of n=3 (f^λ, cocharge sums, hook products) and reports numerical proximity to A / ℏ_q^15 ≈ 6.47. ALL candidates MISS by orders of magnitude as expected — this is scaffold + enumeration, not closure. Step 2 will extend to n=4 + Demazure characters.",
   "data": {
