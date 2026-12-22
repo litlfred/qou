@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
-    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
+    "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/def-up-quark"
   ],
   "tags": [
     "crossing",

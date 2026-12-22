@@ -5,9 +5,9 @@
     "docId": "arxiv-0812.2426v1",
     "dir": "library/arxiv-0812.2426v1",
     "pdf": "library/arxiv-0812.2426v1/0812.2426v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 19,
-    "sections": 44,
+    "sections": 31,
     "arxiv": "0812.2426v1"
   },
   "type": "article",

@@ -4,9 +4,10 @@ from mpmath import mpf, sqrt, exp, log
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 q = q_at(); hq = 1 - 1 / q; P = q + 1 / q - 2
 hc = mpf("197.3269804"); me = mpf("0.51099895"); mpi = mpf("139.57039")
-Mr = mpf("1836.152673426"); M = Mr * me
+Mr = mpf(_codata_value("proton-electron mass ratio")); M = Mr * me
 qi = lambda n: (q**n - q**-n) / (q - 1 / q)
 tau = q**3 * (q**4 + 1) / (q**2 + 1)**2
 us = {"E0": 1 / (q * (q - 1)), "me": mpf(1), "log_unit": 1 / (-log(tau)), "E0*hq2": hq**2 / (q * (q - 1))}

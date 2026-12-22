@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L551",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L551",
+      "ref": "docs/coordination/owner-rulings.md#L744",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L744",
       "quote": "show imoact of compute for low hadrons … Keep S; Σf(R) research only (Recommended) … Open derivation front: role/sign"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 551"
+      "note": "from owner-rulings.md line 744"
     }
   ],
   "summary": "Σf(R_k) stays a research column; production and the dashboard stay on S",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L551",
+  "targetLabel": "docs/coordination/owner-rulings.md#L744",
   "tags": {
     "roles": [
       "adjudicator",

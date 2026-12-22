@@ -53,7 +53,7 @@ M_E_MEV = +_CODATA_M_E
 M_P_MEV = mp.mpf(M_P_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_N_MEV = mp.mpf(M_N_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_HE3_MEV = mp.mpf(M_HE3_MEV_VALIDATION)  # CODATA 2022 helion (codata_constants registry)
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
 
