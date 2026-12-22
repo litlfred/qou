@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:vacuum-loop-extension</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-vacuum-loop-extension",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-loop-extension",
+  "kind": "proof",
+  "title": "Proof: The vacuum extension of a loop value",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-loop-extension"
+  ],
+  "text": "vacuum-loop-extension-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-vacuum-loop-extension/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:vacuum-loop-extension</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-vacuum-loop-extension</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:vacuum-loop-extension">en/quantum-observable-universe/#prf:vacuum-loop-extension</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: The vacuum extension of a loop value.</strong> Everything follows from the single relation <code class="language-math math-inline">q^2 + \delta q + 1 = 0</code>. Rewriting it as <code class="language-math math-inline">q(-q - \delta) = 1</code> shows that <code class="language-math math-inline">q</code> is a unit with the stated inverse, and <code class="language-math math-inline">\delta = -(q + q^{-1})</code> is the same equation divided by <code class="language-math math-inline">q</code>. The polynomial <code class="language-math math-inline">X^2 + \delta X + 1</code> is monic of degree <code class="language-math math-inline">2</code>, so the quotient is free on <code class="language-math math-inline">1, q</code>: dividing any polynomial by it leaves a remainder <code class="language-math math-inline">c_0 + c_1 X</code>, which gives every element of <code class="language-math math-inline">S</code> as <code class="language-math math-inline">c_0 + c_1 q</code>, and the pair <code class="language-math math-inline">c_0, c_1</code> is unique because a non-zero polynomial of degree at most <code class="language-math math-inline">1</code> is never a multiple of a monic polynomial of degree <code class="language-math math-inline">2</code>.</p>
+<p>The mirror exists because <code class="language-math math-inline">q^{-1}</code> is another root of the same polynomial: <code class="language-math math-inline">(q^{-1})^2 + \delta q^{-1} + 1 = q^{-2}(1 + \delta q + q^2) = 0</code>. So <code class="language-math math-inline">X \mapsto q^{-1}</code> defines an algebra map <code class="language-math math-inline">S \to S</code>; applied twice it sends <code class="language-math math-inline">q</code> to <code class="language-math math-inline">(q^{-1})^{-1} = q</code>, so it is an involution.</p>
+<p>For <code class="language-math math-inline">h = 2q + \delta</code>, expanding <code class="language-math math-inline">h^2 = 4q^2 + 4\delta q + \delta^2</code> and substituting <code class="language-math math-inline">q^2 = -\delta q - 1</code> leaves <code class="language-math math-inline">\delta^2 - 4</code>. The mirror sends <code class="language-math math-inline">h</code> to <code class="language-math math-inline">2q^{-1} + \delta = -2q - \delta = -h</code>. Since <code class="language-math math-inline">h = 2q + \delta</code>, the element <code class="language-math math-inline">q</code> is an <code class="language-math math-inline">R</code>-combination of <code class="language-math math-inline">1</code> and <code class="language-math math-inline">h</code> exactly when <code class="language-math math-inline">2</code> can be divided out; conversely, comparing coefficients in the basis <code class="language-math math-inline">1, q</code> shows that <code class="language-math math-inline">q = a + bh</code> forces <code class="language-math math-inline">2b = 1</code>.</p>
+<p>The identity <code class="language-math math-inline">h = (q+1)(1 - q^{-1})</code> expands to <code class="language-math math-inline">q - q^{-1} + 1 - 1</code>. The mirror sends <code class="language-math math-inline">1 - q^{-1}</code> to <code class="language-math math-inline">1 - q</code>, and <code class="language-math math-inline">1 - q = -q\,(1 - q^{-1})</code>.</p>
+<p>For the idempotent, <code class="language-math math-inline">e^2 = (r^2 + 2rh + h^2)/(4r^2)</code>, and <code class="language-math math-inline">h^2 = \delta^2 - 4 = r^2</code> turns the numerator into <code class="language-math math-inline">2r(r + h)</code>, so <code class="language-math math-inline">e^2 = e</code>. The mirror sends <code class="language-math math-inline">r + h</code> to <code class="language-math math-inline">r - h</code>, and <code class="language-math math-inline">(r - h)/(2r) = 1 - e</code>.</p>
+<p>Finally, with <code class="language-math math-inline">A^2 = -q</code>, the element <code class="language-math math-inline">-A q^{-1}</code> is an inverse of <code class="language-math math-inline">A</code> because <code class="language-math math-inline">A \cdot (-A q^{-1}) = q q^{-1} = 1</code>. Then <code class="language-math math-inline">A^{-2} = A^2 q^{-2} = -q^{-1}</code>, so <code class="language-math math-inline">-A^2 - A^{-2} = q + q^{-1} = -\delta</code>. The polynomial <code class="language-math math-inline">X^2 + q</code> is again monic of degree <code class="language-math math-inline">2</code>, now over <code class="language-math math-inline">S</code>, so the same division argument makes <code class="language-math math-inline">S[A]/(A^2 + q)</code> free over <code class="language-math math-inline">S</code> on <code class="language-math math-inline">1, A</code>: this is the one quadratic step. It needs <code class="language-math math-inline">S</code> nontrivial, which holds because <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code> have different coordinates <code class="language-math math-inline">(1, 0)</code> and <code class="language-math math-inline">(0, 0)</code> over the nontrivial ring <code class="language-math math-inline">R</code>.</p>
+<p>The identities are ring identities, most of them multiples of the defining relation, and the basis comes from division with remainder by a monic quadratic, which gives existence and uniqueness of the coordinates. No step uses an ordering, a square root in <code class="language-math math-inline">\mathbb{R}</code>, or a measured value.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:vacuum-loop-extension</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The vacuum extension of a loop value</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-vacuum-loop-extension</dd>
+<dt>text</dt><dd>vacuum-loop-extension-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:tl-braiding-quadratic</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tl-braiding-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tl-braiding-quadratic",
+  "kind": "proof",
+  "title": "Proof: Braidings on Temperley–Lieb as roots of the loop quadratic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-braiding-quadratic"
+  ],
+  "text": "tl-braiding-quadratic-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-tl-braiding-quadratic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:tl-braiding-quadratic</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-tl-braiding-quadratic</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:tl-braiding-quadratic">en/quantum-observable-universe/#prf:tl-braiding-quadratic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: Braidings on Temperley–Lieb as roots of the loop quadratic.</strong> Expand both triple products using <code class="language-math math-inline">e_i^2 = \delta e_i</code> and <code class="language-math math-inline">e_i e_j e_i = e_i</code>. Terms with at most one <code class="language-math math-inline">e</code>, and the terms <code class="language-math math-inline">e_1e_2</code>, <code class="language-math math-inline">e_2e_1</code>, appear symmetrically and cancel. What remains on the left is <code class="language-math math-inline">(\alpha^2\beta + \delta\alpha\beta^2 + \beta^3)e_1</code> and on the right the same coefficient times <code class="language-math math-inline">e_2</code>, which is item 1.</p>
+<p>For item 2, the braid relation says the scalar <code class="language-math math-inline">\beta(\alpha^2 + \delta\alpha\beta + \beta^2)</code> kills <code class="language-math math-inline">e_1 - e_2</code>. Under the no-torsion hypothesis that scalar is <code class="language-math math-inline">0</code>, and since <code class="language-math math-inline">\beta</code> is a unit, <code class="language-math math-inline">\alpha^2 + \delta\alpha\beta + \beta^2 = 0</code>; dividing by <code class="language-math math-inline">\beta^2</code> gives the quadratic in <code class="language-math math-inline">u</code>. Conversely, a root <code class="language-math math-inline">u = \alpha/\beta</code> gives <code class="language-math math-inline">\alpha^2 + \delta\alpha\beta + \beta^2 = \beta^2(u^2 + \delta u + 1) = 0</code>, and substituting this into item 1 gives the braid relation. In the standard representation <code class="language-math math-inline">e_1 - e_2</code> has an entry equal to <code class="language-math math-inline">1</code>, so a scalar killing it is zero. The <code class="language-math math-inline">2 \times 2</code> matrices can also be written without entries, as the algebra with basis <code class="language-math math-inline">1, i, j, k</code> and <code class="language-math math-inline">i^2 = i</code>, <code class="language-math math-inline">j^2 = 1</code>, <code class="language-math math-inline">ij = k</code>, <code class="language-math math-inline">ji = j - k</code>, through <code class="language-math math-inline">E_{11} = i</code>, <code class="language-math math-inline">E_{12} = k</code>, <code class="language-math math-inline">E_{21} = j - k</code>, <code class="language-math math-inline">E_{22} = 1 - i</code>, and there <code class="language-math math-inline">e_1 - e_2</code> has <code class="language-math math-inline">j</code>-coordinate <code class="language-math math-inline">-1</code>, which plays the same role.</p>
+<p>For item 3, <code class="language-math math-inline">(u + e)(u^{-1} + e) = 1 + (u + u^{-1} + \delta)e</code>, and <code class="language-math math-inline">u + u^{-1} = -\delta</code> because <code class="language-math math-inline">u</code> is a root. Then <code class="language-math math-inline">\sigma - \sigma^{-1} = u - u^{-1}</code>, and <code class="language-math math-inline">(u - u^{-1})^2 = (u + u^{-1})^2 - 4 = \delta^2 - 4</code>.</p>
+<p>Item 4: <code class="language-math math-inline">\sigma = \sigma^{-1}</code> means <code class="language-math math-inline">(u - u^{-1}) \cdot 1 = 0</code> in the algebra; since the map from <code class="language-math math-inline">R</code> is injective, <code class="language-math math-inline">u - u^{-1} = 0</code> in <code class="language-math math-inline">R</code>, so <code class="language-math math-inline">\delta^2 - 4 = (u - u^{-1})^2 = 0</code>. Conversely, if <code class="language-math math-inline">\delta^2 = 4</code> then <code class="language-math math-inline">(u - u^{-1})^2 = 0</code>, and in a reduced ring a square-zero element is zero. Over a domain, <code class="language-math math-inline">\delta^2 - 4 = (\delta - 2)(\delta + 2) = 0</code> gives <code class="language-math math-inline">\delta = \pm 2</code>.</p>
+<p>Item 5 is <code class="language-math math-inline">(q + q^{-1})^2 - 4 = (q - q^{-1})^2</code>, positive because <code class="language-math math-inline">q \neq q^{-1}</code> for <code class="language-math math-inline">q > 1</code>.</p>
+<p>The inverse <code class="language-math math-inline">u^{-1}</code> of item 3 is any <code class="language-math math-inline">v</code> with <code class="language-math math-inline">uv = 1</code>; it equals <code class="language-math math-inline">-u - \delta</code>, since an inverse in a commutative ring is unique.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/tl-braiding-quadratic-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/tl-braiding-quadratic-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:tl-braiding-quadratic</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Braidings on Temperley–Lieb as roots of the loop quadratic</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-tl-braiding-quadratic</dd>
+<dt>text</dt><dd>tl-braiding-quadratic-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

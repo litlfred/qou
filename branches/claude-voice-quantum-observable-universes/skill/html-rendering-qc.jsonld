@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-quantum-observable-universes",
+    "sha": "eab7e12a9378bd8b96c266964c8da00a5fe02cb1",
+    "pr": "claude/voice-quantum-observable-universes",
+    "run": "51098966195"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "html-rendering-qc",
+      "title": "HTML Rendering QC",
+      "instructionsPath": "skills/local/html-rendering-qc.md",
+      "instructionLines": 103,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
