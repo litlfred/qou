@@ -139,6 +139,24 @@
         "reviewed_at": "2026-12-08T00:18:25.930Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "q-beta-cos-resummation.lean:513 q_beta_cos_resummation (formA*(tr M/2) = formA*cos alpha under class TransferMatrixEigenphase: tr=2cos alpha, det=1) matches the conditional trace identity; contraction :526 and bar defect markovZD_bar_ne :167, eigenphase_bar_even_sum :183, eigenphase_not_bar_odd :195 match the proof. Note: the class has no instance (only a circular rotation witness), and the narrative proof correctly states the posit as an open input; the ref decl itself is a one-line restatement of the class field."
+      },
+      {
+        "field_hash": {
+          "md": "73aa46827756",
+          "ts": "fd9a74c9aeda",
+          "lean": "673cff044639",
+          "lean_statement": "e72f590d0c46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:07:18.618Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "evidence": "The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| <= |Q|; half the trace is cos a when the characteristic polynomial over C has roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), nonzero for q > 0, q != 1. The spectrum is assumed in both. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer also wrote the change."
       }
     ],
     "milnor-amalgamated-flow": [

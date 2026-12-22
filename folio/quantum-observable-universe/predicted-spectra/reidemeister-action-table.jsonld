@@ -27,7 +27,7 @@
     "mass",
     "invariant"
   ],
-  "leanRef": "qou:QOU.MassTheory.reidemeister_action_table",
+  "leanRef": "qou:QOU.MassTheory.Backing.BraidMoveTraces.reidemeister_trace_column",
   "text": "reidemeister-action-table.md",
   "leanSource": "reidemeister-action-table.lean",
   "provenance": "authored"
