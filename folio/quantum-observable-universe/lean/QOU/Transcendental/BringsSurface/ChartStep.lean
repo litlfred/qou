@@ -1,3 +1,4 @@
+import QOU.Transcendental.BringsSurface.ChartStep.SymmZero
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Topology.OpenPartialHomeomorph
@@ -33,6 +34,13 @@ the definition of a holomorphic action read in one chart; analyticity is derived
   axiom.
 * The chart `φ` is supplied; Mathlib's `ChartedSpace ℂ M` provides one at every point, but the
   holomorphy of the action is stated in that chart rather than via `MDifferentiable`.
+
+This file is split into a chain under `ChartStep/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 eventually_smul_symm_mem
 -/
 
 namespace QOU.RiemannSurface.ChartStep
@@ -46,9 +54,6 @@ variable {M : Type*} [TopologicalSpace M] {G : Type*} [Group G] [MulAction G M]
 
 /-- The coordinate expression of `g` in the chart `φ`. -/
 def coord (g : G) (z : ℂ) : ℂ := φ (g • φ.symm z)
-
-include hp hφp in
-theorem symm_zero : φ.symm 0 = p := by rw [← hφp, φ.left_inv hp]
 
 include hp hφp in
 theorem zero_mem_target : (0 : ℂ) ∈ φ.target := hφp ▸ φ.map_source hp
@@ -109,18 +114,4 @@ theorem isCyclic_of_chart [Fintype G] (hfix : ∀ g : G, g • p = p)
     (hloc : ∀ g : G, (∀ᶠ y in 𝓝 p, g • y = y) → g = 1) : IsCyclic G :=
   (germAction φ p hp hφp hfix hhol).isCyclic
     (germ_effective_of_local φ p hp hφp hfix hloc)
-
-include hp hφp in
-/-- **Point stabilisers of a finite holomorphic action are cyclic.** -/
-theorem isCyclic_stabilizer_of_chart [Finite G]
-    (hhol : ∀ g ∈ MulAction.stabilizer G p, ∀ᶠ z in 𝓝 (0 : ℂ),
-      DifferentiableAt ℂ (fun z => φ (g • φ.symm z)) z)
-    (hloc : ∀ g ∈ MulAction.stabilizer G p, (∀ᶠ y in 𝓝 p, g • y = y) → g = 1) :
-    IsCyclic (MulAction.stabilizer G p) := by
-  haveI : Fintype (MulAction.stabilizer G p) := Fintype.ofFinite _
-  haveI : ContinuousConstSMul (MulAction.stabilizer G p) M :=
-    ⟨fun g => continuous_const_smul (g : G)⟩
-  exact isCyclic_of_chart (G := MulAction.stabilizer G p) φ p hp hφp
-    (fun g => g.2) (fun g => hhol g.1 g.2) (fun g hg => Subtype.ext (hloc g.1 g.2 hg))
-
 end QOU.RiemannSurface.ChartStep

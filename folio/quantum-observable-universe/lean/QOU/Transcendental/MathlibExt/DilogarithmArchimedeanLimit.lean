@@ -23,7 +23,7 @@ the Faddeev–Kashaev / Archimedean-limit construction:
 These were previously defined only in the content-block sibling
 `mass-theory/dilogarithm-archimedean-limit.lean`, which — being a content
 sibling, not a Lake module — is not importable.  Downstream blocks that
-need the concrete primitives (`predicted-spectra/cl2-pentagon-and-faddeev-partial`,
+need the concrete primitives (`mass-theory/cl2-pentagon-and-faddeev-partial`,
 and the `dilogarithm-archimedean-limit` block itself) now import this
 module, giving the definitions a single source of truth.  The conjecture
 class `ArchimedeanLimit` and its boundary instance were promoted here too

@@ -1,0 +1,20 @@
+import { proposition } from "../../schema/builders";
+
+/**
+ * The square of the Hodge Dirac operator d + δ without flatness: Hodge Laplacian plus
+ * curvature blocks. Owner card 2026-12-15 (step C), bean qou-ktne.
+ */
+export default proposition({
+  label: "prop:curved-hodge-dirac-square",
+  title: "The square of a curved Hodge Dirac operator",
+  lean: {
+    ref: "qou:MathlibExt.OddDirac.oddDirac_hodge_sq_curved",
+    validation: "not_checked",
+  },
+  uses: ["thm:odd-dirac-square-laplacian", "def:odd-dirac-operator", "prop:cellular-dirac-bridge"],
+  cites: ["eckmann1944", "lichnerowicz1963"],
+  tags: ["dirac", "curvature", "weitzenbock", "lichnerowicz", "hodge", "twist"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Lean `MathlibExt.CategoryTheory.OddDiracCurvature` (sorry-free, generic preadditive category): `hodgePlus_comp_hodgeMinus_curved`, `oddDirac_hodge_sq_curved`, `curvature_of_sq`, `cocurvature_of_sq`, `sq_diagonal_iff_flat`. Drops the flatness hypotheses of `MathlibExt.OddDirac.oddDirac_hodge_sq`." },
+  ],
+});

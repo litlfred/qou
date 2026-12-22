@@ -22,6 +22,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 namespace QOU.Transcendental.FluidDynamics.LogMean
 
+/-! Archimedean step: T3 `logMean_mul_log_sub`. The remaining 2 statement(s) of this file are one per module in the `LogMeanChainRule/` chain; import `QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleDiv` for all of them. -/
+
 /-- The logarithmic mean of two reals, with `L(a, a) = a`. -/
 noncomputable def logMean (a b : ℝ) : ℝ :=
   if a = b then a else (b - a) / (Real.log b - Real.log a)
@@ -66,21 +68,5 @@ def incidenceAdj [Fintype E] [DecidableEq V] (src tgt : E → V) : (E → ℝ) �
 noncomputable def edgeWeight (src tgt : E → V) (ρ : V → ℝ) (e : E) : ℝ :=
   logMean (ρ (src e)) (ρ (tgt e))
 
-/-- **Exact discrete chain rule on every edge:** `L · d₀ log ρ = d₀ ρ`. -/
-theorem chain_rule_edge (src tgt : E → V) (ρ : V → ℝ) (hρ : ∀ v, 0 < ρ v) (e : E) :
-    edgeWeight src tgt ρ e * incidence src tgt (fun v => Real.log (ρ v)) e =
-      incidence src tgt ρ e :=
-  logMean_mul_log_sub (hρ _) (hρ _)
-
-/-- **Exact discrete Nelson/Fokker–Planck identity:** `d₀ᵀ (L ⊙ d₀ log ρ) = (d₀ᵀ ∘ d₀) ρ`. -/
-theorem chain_rule_div [Fintype E] [DecidableEq V]
-    (src tgt : E → V) (ρ : V → ℝ) (hρ : ∀ v, 0 < ρ v) :
-    incidenceAdj src tgt
-        (fun e => edgeWeight src tgt ρ e * incidence src tgt (fun v => Real.log (ρ v)) e) =
-      (incidenceAdj src tgt ∘ₗ incidence src tgt) ρ := by
-  rw [LinearMap.comp_apply]
-  congr 1
-  funext e
-  exact chain_rule_edge src tgt ρ hρ e
 
 end QOU.Transcendental.FluidDynamics.LogMean

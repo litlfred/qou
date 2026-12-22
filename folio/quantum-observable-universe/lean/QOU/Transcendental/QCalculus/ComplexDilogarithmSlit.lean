@@ -66,6 +66,9 @@ This file is taken for the Mathlib gap, as that bean instructs.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 Archimedean step: T1 `hasDerivAt_cLiTwoExt_radial` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+
+Archimedean step: T3 `intervalIntegrable_log_one_sub_div_of_notCut`. The remaining 3 statement(s) of this file are one per module in the `ComplexDilogarithmSlit/` chain; import `QOU.Transcendental.QCalculus.ComplexDilogarithmSlit.HasDerivAtCLiTwoExtRadial` for all of them.
+
 -/
 
 namespace QOU.MathlibExt
@@ -117,82 +120,5 @@ theorem intervalIntegrable_log_one_sub_div_of_notCut {y : ℂ}
 noncomputable def liTwoKernel (y : ℂ) (u : ℝ) : ℂ :=
   Complex.log (1 - y * (u : ℂ)) / (u : ℂ)
 
-/-- **The substitution `u = t·z`.**
-
-`cLiTwoExt (t·y) = −∫₀ᵗ log(1 − y·u)/u du` for real `t ≠ 0`. This is the whole
-point of the file: on the left the parameter sits *inside* the integrand, on the
-right it is a **limit of integration**, where the fundamental theorem of calculus
-reaches it. -/
-theorem cLiTwoExt_ofReal_mul {y : ℂ} {t : ℝ} (ht : t ≠ 0) :
-    cLiTwoExt ((t : ℂ) * y) = -∫ u in (0 : ℝ)..t, liTwoKernel y u := by
-  have hpt : ∀ z : ℝ, Complex.log (1 - (t : ℂ) * y * (z : ℂ)) / (z : ℂ)
-      = (t : ℝ) • liTwoKernel y (t * z) := by
-    intro z
-    rcases eq_or_ne z 0 with rfl | hz
-    · simp [liTwoKernel]
-    · have hz' : ((z : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hz
-      have ht' : ((t : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht
-      simp only [liTwoKernel, Complex.ofReal_mul, Complex.real_smul]
-      rw [show (1 : ℂ) - y * ((t : ℂ) * (z : ℂ)) = 1 - (t : ℂ) * y * (z : ℂ) by ring]
-      field_simp
-  unfold cLiTwoExt
-  rw [intervalIntegral.integral_congr (g := fun z : ℝ => (t : ℝ) • liTwoKernel y (t * z))
-      (fun z _ => hpt z)]
-  rw [intervalIntegral.integral_smul, intervalIntegral.integral_comp_mul_left _ ht]
-  rw [smul_smul, mul_inv_cancel₀ ht, one_smul, mul_zero, mul_one]
-
-/-! ### The derivative along a ray, by the fundamental theorem of calculus -/
-
-/-- The kernel is continuous at every `t ≠ 0` off the cut. -/
-theorem continuousAt_liTwoKernel {y : ℂ} {t : ℝ} (ht : t ≠ 0)
-    (hslit : 1 - y * (t : ℂ) ∈ slitPlane) : ContinuousAt (liTwoKernel y) t := by
-  have hbase : ContinuousAt (fun u : ℝ => 1 - y * (u : ℂ)) t :=
-    (continuous_const.sub (continuous_const.mul Complex.continuous_ofReal)).continuousAt
-  exact (hbase.clog hslit).div
-    Complex.continuous_ofReal.continuousAt (Complex.ofReal_ne_zero.mpr ht)
-
-/-- **`d/dt cLiTwoExt (t·y) = −log(1 − y·t)/t`.**
-
-The radial derivative of the dilogarithm, by the fundamental theorem of calculus
-rather than by differentiating under an integral sign. Reading it through the
-chain rule, `cLiTwoExt'(ty)·y = −log(1−ty)/t`, i.e. `d/dw Li₂(w) = −log(1−w)/w`
-along the ray through `y`.
-
-Hypotheses: `t ∈ (0,1]` and `y` off the cut. The interval `[0,t]` is inside
-`[0,1]`, where `mem_slitPlane_one_sub_mul` keeps the path off the branch cut. -/
-theorem hasDerivAt_cLiTwoExt_radial {y : ℂ} {t : ℝ}
-    (hy : y.im ≠ 0 ∨ y.re < 1) (ht0 : 0 < t) (ht1 : t ≤ 1) :
-    HasDerivAt (fun s : ℝ => cLiTwoExt ((s : ℂ) * y))
-      (-(Complex.log (1 - y * (t : ℂ)) / (t : ℂ))) t := by
-  have htne : t ≠ 0 := ne_of_gt ht0
-  -- the kernel is integrable on `[0,t]` …
-  have hint : IntervalIntegrable (liTwoKernel y) MeasureTheory.volume 0 t := by
-    have h1 : IntervalIntegrable (liTwoKernel y) MeasureTheory.volume 0 1 :=
-      intervalIntegrable_log_one_sub_div_of_notCut hy
-    exact h1.mono_set (by
-      rw [Set.uIcc_of_le ht0.le, Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-      exact Set.Icc_subset_Icc le_rfl ht1)
-  -- … and continuous at `t`
-  have hcont : ContinuousAt (liTwoKernel y) t :=
-    continuousAt_liTwoKernel htne (mem_slitPlane_one_sub_mul hy ht0.le ht1)
-  -- measurability near `t`: the kernel is continuous on the open set where it is
-  -- defined at all — off `0` and off the branch cut
-  have hUopen : IsOpen ({u : ℝ | u ≠ 0} ∩ (fun u : ℝ => 1 - y * (u : ℂ)) ⁻¹' slitPlane) :=
-    isOpen_ne.inter (Complex.isOpen_slitPlane.preimage
-      (continuous_const.sub (continuous_const.mul Complex.continuous_ofReal)))
-  have htU : t ∈ ({u : ℝ | u ≠ 0} ∩ (fun u : ℝ => 1 - y * (u : ℂ)) ⁻¹' slitPlane) :=
-    ⟨htne, mem_slitPlane_one_sub_mul hy ht0.le ht1⟩
-  have hUcont : ContinuousOn (liTwoKernel y)
-      ({u : ℝ | u ≠ 0} ∩ (fun u : ℝ => 1 - y * (u : ℂ)) ⁻¹' slitPlane) :=
-    fun u hu => (continuousAt_liTwoKernel hu.1 hu.2).continuousWithinAt
-  have hmeas : StronglyMeasurableAtFilter (liTwoKernel y) (nhds t) :=
-    hUcont.stronglyMeasurableAtFilter hUopen t htU
-  -- FTC-1 on the primitive, then transport across the substitution
-  have hftc : HasDerivAt (fun u : ℝ => ∫ x in (0 : ℝ)..u, liTwoKernel y x)
-      (liTwoKernel y t) t := intervalIntegral.integral_hasDerivAt_right hint hmeas hcont
-  have := hftc.neg
-  refine this.congr_of_eventuallyEq ?_
-  filter_upwards [eventually_ne_nhds htne] with s hs
-  exact (cLiTwoExt_ofReal_mul (y := y) hs)
 
 end QOU.MathlibExt

@@ -1,6 +1,7 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv.IsOpenNotCut
 import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
+import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit.HasDerivAtCLiTwoExtRadial
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
 /-!

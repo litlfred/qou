@@ -26,6 +26,7 @@ import averaged_strong_readout_probe as base  # noqa: E402
 from averaged_strong_readout_probe import (  # noqa: E402
     mp, fmt, set_compute_dps, mtc, TetrahedralSimplicialEvaluator, coulomb_energy_mev, ShellTerm, BANDS, band_of)
 from ground_state_check import Cells  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 TIME_LIMIT = 300.0
 
@@ -165,7 +166,7 @@ def main():
         "rows": out_rows,
         "wall_seconds": int(time.time() - t0),
     }
-    (HERE / "ground-state-exact-maximum.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "ground-state-exact-maximum.witness.json", out, indent=1)  # fills engine/scriptFile/commitSha (I14)
     print(f"done: {out['n_swap_optimal']}/{len(out_rows)} swap-search optimal, {time.time()-t0:.0f}s", flush=True)
 
 

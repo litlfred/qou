@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.KZIntertwine

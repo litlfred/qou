@@ -23,9 +23,9 @@ Markov trace is a one-dimensional character, $\sigma_i \mapsto z$. Item 2 is thi
 proved from the uniqueness of the Markov trace: the function $w \mapsto z^{|w|}$ satisfies the
 Markov axioms precisely when $z^2 = hz + 1$.
 
-**Application to the light-nuclei product rule**
+**Application to the product rule for chain bonds**
 
-In the light-nuclei bond traces, $Y$ is the free atom word and each $g_i$ is a $\gamma\gamma$
+In the $\gamma\gamma$ chain bond traces, $Y$ is the free atom word and each $g_i$ is a $\gamma\gamma$
 bond. The product-rule defect
 
 $$

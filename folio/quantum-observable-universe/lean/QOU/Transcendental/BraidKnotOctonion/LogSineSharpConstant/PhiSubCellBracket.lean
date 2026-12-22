@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.LogSineSharpConstant.HasDerivAtPhiPrime
 import QOU.Transcendental.BraidKnotOctonion.LogSineSharpConstant.PhiInteriorBracket
 import QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst
+import QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst.CellDefectSubMidpointLe
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart.SmoothDefectSqueeze
 import QOU.Core.KashaevLevelProduct
