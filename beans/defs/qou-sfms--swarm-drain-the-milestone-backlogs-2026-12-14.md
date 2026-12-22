@@ -356,3 +356,5 @@ Merged #16129 and #16141. qou-pz4m completed.
 
 ## 2026-12-22 09:40Z — resurgence lane resumed
 Cards R1-R4 still unanswered (owner-gated). Ungated follow-up done: qou-fh47 re-status of docs/picard-lefschetz-plan.md, PR #17089 (issue #17086), handed to the steward.
+
+- 2026-12-22 lane A (thread "Build knot-theory Lean layer"): PR #17095 (qou-csgy) to steward; closed with evidence svnb, bwrt, yax5, vvcw, 7t1n, n226; progress notes on f1qs, dyij, hkmt.
