@@ -9,7 +9,7 @@
       "y_e_SM_tree": "2.93502831352195e-6",
       "rel_ppb": "-2294.1486",
       "N_v_rel_ppb": "2294.1538",
-      "held": false
+      "held": true
     },
     "P2": {
       "m_P_alg": "0.01034294795",
@@ -42,6 +42,6 @@
       "tau_e_required": "3.32443685513966"
     },
     "q0": "1.1099785827513808076",
-    "allHeld": false
+    "allHeld": true
   }
 }

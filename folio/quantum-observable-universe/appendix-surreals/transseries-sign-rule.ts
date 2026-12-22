@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:transseries-sign-rule",
   lean: {
     ref: "qou:QOU.Observations.TransseriesDepthOne.transseries_sign_rule",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it",
