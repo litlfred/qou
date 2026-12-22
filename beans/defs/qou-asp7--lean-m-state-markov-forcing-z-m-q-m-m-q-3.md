@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-30T13:20:00Z
-updated_at: 2026-12-22T10:49:51Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-asep
 ---
 
@@ -20,3 +20,7 @@ _2026-12-22T10:28:22Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 All three asked statements are proved, the first two for any number of states: `QOU/BraidsAndKnots/HeckeASEPMultiState.lean` (branch claude/project-thread-b1d7sm, commit f81747e27f). `cross_braid`, `weights_forced`, `markov_value` (s·[m]_q = q^m Σt), `blocking_stationary`. Over a commutative ring, not a field. No sorry; standard axioms. Close when the PR merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

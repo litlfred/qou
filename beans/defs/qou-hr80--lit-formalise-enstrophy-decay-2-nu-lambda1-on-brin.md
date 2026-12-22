@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T11:35:00Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-i6e2
 ---
 
@@ -23,3 +23,7 @@ The gap is proved in Lean: `QOU/BringsSurface/BringEnstrophyGap.lean` (branch cl
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Restated with explicit sums over `K` (no `Matrix`, no `LinearMap`), branch `claude/project-thread-b1d7sm`, commit 444b8e376a. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges. The planned paper block can follow `prop:discrete-energy-circulation`, drafted in thread "lane 3" (session_01Qmmkt8HDzHDC9BvCbvJ2tW).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

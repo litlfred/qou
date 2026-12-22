@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T15:10:00Z
-updated_at: 2026-12-22T11:35:00Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-adgd
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T11:03:49Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Proved on branch `claude/project-thread-b1d7sm`, commit 444b8e376a: `rescaled_log_factor_small` in `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceFirstFactor.lean`: for `c > 0`, `(1 - q) log t → 0` uniformly for `c(1 - q) ≤ t ≤ 1`. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T15:10:00Z
-updated_at: 2026-12-22T11:35:00Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-adgd
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T11:04:20Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Proved on branch `claude/project-thread-b1d7sm`, commit 444b8e376a: `offResonanceArchimedeanLimit : 1 < x → 0 < η → OffResonanceArchimedeanLimit x η` in `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceLimit.lean`. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges. The paper block `conj:dilogarithm-archimedean-limit` still calls the limit open; that text needs the owner.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

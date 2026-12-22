@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T15:10:00Z
-updated_at: 2026-12-22T11:35:00Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-adgd
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T11:04:03Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Settled on branch `claude/project-thread-b1d7sm`, commit 444b8e376a by a different route: the truncated product is a quotient of two full-length products, because `w q^(K+1) = q/x` exactly (`lower_complete`, `QOU/Core/QPochhammerResonanceSplit.lean`; log form `log_partialProductLocal_split`, `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceLogSplit.lean`). So no truncated limit is stated on its own; its value `π²/6 − Li₂(1/x)` is B1 minus the proved limit at `1/x`. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

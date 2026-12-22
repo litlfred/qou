@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-12T20:57:49Z
-updated_at: 2026-12-22T10:49:51Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-vo9t
 ---
 
@@ -45,3 +45,7 @@ _2026-12-22T10:27:37Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 The last open item, Markov II, is proved: `HeckeTemperleyLieb/VortexLinkMarkovII.lean` (branch claude/project-thread-b1d7sm, commit f81747e27f). `markovII`: crossing sums between two different components are unchanged by stabilisation. `markovII_self`: the self-sum of the component met moves by 2·sgn e. `stab_component`, `stab_component_extend`: component assignments correspond. No sorry; axioms propext, Classical.choice, Quot.sound. Close when the PR merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).

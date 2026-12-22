@@ -2,13 +2,13 @@
 # qou-ylma
 $schema: bean/1.0.0
 title: 'dilog Part-B joint-route conditional closure: tendsto_partB_total_joint_of_no_resonance (W-P1 capstone + W-P2 tail → Li2 x - pi^2/3), sorry-free'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T20:13:13Z
-updated_at: 2026-11-29T10:25:28Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-r9ih
 ---
 
@@ -32,3 +32,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: the theorem in the title is on main, conditional as the title says. `tendsto_partB_total_joint_of_no_resonance` in `QOU/Transcendental/MassTheory/DilogPartBJointAssembly.lean`. Recompiled from source on 2026-12-22; `#print axioms`: `propext, Classical.choice, Quot.sound`. Earlier notes on this bean judged PR #8220 only and did not look at this file.
