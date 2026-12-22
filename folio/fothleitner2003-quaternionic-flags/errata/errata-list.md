@@ -16,7 +16,7 @@ E3.1 *(settled)*. [Lemma 3.6](#rem:rank-divisible-by-four-withdrawn): false. $\x
 
 E4.1. [The commutator relations of $\mathfrak{sp}_2$](#sp2-commutator-table): $[S_x,E]=-2H_x$ (printed $2H_x$) and $[S_x,H_x]=2E$ (printed $-2E$). Proposition 4.1 is unaffected.
 
-E4.2 *(settled)*. [The radial factor](#hp1-radial-factor): the sentence before Proposition 4.2 gives $g(\rho)=\frac{1+3\rho^4}{(1+\rho^2)^3}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. **Settled 2026-12-04 by the author:** Proposition 4.2 is right; the sentence before it is corrected.
+E4.2 *(settled)*. [The radial factor](#hp1-radial-factor): the sentence before Proposition 4.2 gives $g(\rho)=\frac{1+3\rho^4}{(1+\rho^2)^3}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. **Settled 2026-12-04 by the author:** Proposition 4.2 is right; the sentence before it is corrected. The ratio $\aleph/\chi$ in Proposition 4.2 is proved in this edition (`FothLeitner2003.HP1.prop_4_2`); the paper found it by a computer calculation.
 
 E4.3 *(settled)*. [Proposition 4.1](#prf:fl-bruhat-quatrisson-hp1): the proof takes $[\kappa,\kappa]=0$ from $\bigwedge^7\chi(\mathrm{Sp}(2))=0$, but $\dim\mathrm{Sp}(2)=10$. The proposition holds: every term of $[\Lambda,\Lambda]$ has six factors taken from four vectors. A proof is supplied. Lean proves the statement translated to the identity: $\mathrm{Ad}_g[\Lambda,\Lambda]-[\Lambda,\Lambda]=0$, and the invariance of $\kappa$ under $\Sigma$ on both sides (`FothLeitner2003.BruhatQuatrisson.prop_4_1`). **Settled 2026-12-22 by the author.**
 
