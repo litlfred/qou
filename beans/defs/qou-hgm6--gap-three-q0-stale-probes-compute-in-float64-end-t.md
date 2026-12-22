@@ -2,7 +2,7 @@
 # qou-hgm6
 $schema: bean/1.0.0
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -96,3 +96,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 drain lane D3 (thread "Prove the 3D binding network conjectures"): re-measured, fix prepared
 
 On main 34df18fb90d two of the three float64 producers are already fixed: `probes/rho_binding_constancy_probe.py` and `probes/saddle_offset_zero_location_probe.py` import mpmath and read `Q_MP` (their comments record the retired literal). The third, `a3_magnitude_berezinian_crossterm_probe.py`, still computes in float64 (`Q0 = float(Q_50_DIGIT_STR)`, `math.log2`). Converted to mpmath at dps 50 with string serialisation; re-run gives the same verdict (0/13 natural readings land r*, fit witness exact). Patch at `/mnt/project-files/drain-d3-2026-12-22/qou-hgm6-a3-mpmath.patch`; PR follows once PR 14961 frees the thread branch.
+
+## 2026-12-22 one of three done (thread "Prove the 3D binding network conjectures")
+
+`computations/a3_magnitude_berezinian_crossterm_probe.py` now uses exact rational arithmetic (PR #17247, issue #17246); same verdict. The other two probes are untouched; claim released.
