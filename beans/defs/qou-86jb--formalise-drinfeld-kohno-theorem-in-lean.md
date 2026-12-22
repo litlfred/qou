@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T22:17:46Z
+updated_at: 2026-12-22T23:55:30Z
 ---
 
 Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-86jb"]`.
@@ -31,3 +31,10 @@ Known: `KohnoTypeA d N` (lane 2, branch lane2-wave8): the theorem for V = C^d. F
 2. In e the flat section is Fuchsian: F = H(e) e^D, D = sum over clusters of the Casimir, H(0) = 1 (`FuchsianAnalytic`). D commutes with the limit holonomy. The conjugate of the N-point holonomy is e^D K e^-D, analytic in e and so constant when no two eigenvalues of D differ by a nonzero integer. So the cabled N-point holonomy is conjugate to the n-point holonomy on W, exactly.
 3. The cluster path and the product of half-turns of the block permutation are homotopic by a straight line: each inverted pair passes through the upper half plane.
 4. Cluster-internal half-turns converge in the same way, so the q-symmetriser goes to an equivariant idempotent, conjugate to the classical one; restrict to V.
+
+## 2026-12-22 - step 2 done: Kohno-Drinfeld for (C^d)^{tensor (k+1)} at every point
+`KZHolonomy.Cabling.kzBlock_conj_cabledJimbo` (QOU/Transcendental/MassTheory/KZHolonomy/Cabling/CabledJimbo.lean, branch claude/project-thread-ulzdgk at de54469, waiting for the owner's card). For every d, m, k, c and every kappa with q = e^{2 pi i kappa} not a root of unity, one unit conjugates the KZ monodromy of the modules to Jimbo's R-matrix on the cabled braids, and the monodromy inside each block to R there. Axioms: propext, Classical.choice, Quot.sound.
+General form: `exists_conj_cable`, any 4T residues with a permutation action, non-resonant collision residue. `nonResonant_clusterSum` gives non-resonance over any commutative ring when k - n kappa is a unit (k >= 1, n integer).
+Size: about 45 files, 3,000 lines. One archimedean step per file, no strangler admit.
+Left: the corner. The same unit must carry each block symmetriser to the q-symmetriser, then restrict to Sym^k. Taken by the thread on branch claude/dk-cluster-scalar-2026-12-22.
+Seen on main, not from this branch: `QOU.Transcendental.BraidsAndKnots.KZShift` and `KZHexagonCentral.EPiAdd` do not compile with lean-direct from freshly rebuilt oleans ("environment already contains kzM0.eq_1" from FuchsianConvergence.KzSummable and KZShiftFormal).
