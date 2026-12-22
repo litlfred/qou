@@ -59,19 +59,19 @@ theorem mapEndFun_mapVec (φ : StableEnd R) (v : ℕ →₀ R) :
     rw [mapVec_single, mapEndFun, Finsupp.linearCombination_single, this, map_smul, mapVec_smul]
 
 /-- Endomorphisms over `S` agree if they agree on the basis, which comes from `R`. -/
-theorem stableEnd_ext {φ ψ : StableEnd S}
+theorem mapEnd_ext {φ ψ : StableEnd S}
     (h : ∀ j, φ (mapVec f (Finsupp.single j 1)) = ψ (mapVec f (Finsupp.single j 1))) : φ = ψ :=
   Finsupp.lhom_ext' fun j => LinearMap.ext_ring (by simpa [mapVec_single] using h j)
 
 /-- Applying `f` to the coefficients of an endomorphism of the free module on `ℕ`. -/
 noncomputable def mapEnd : StableEnd R →+* StableEnd S where
   toFun := mapEndFun f
-  map_one' := stableEnd_ext f fun j => by rw [mapEndFun_mapVec]; rfl
-  map_mul' φ ψ := stableEnd_ext f fun j => by
+  map_one' := mapEnd_ext f fun j => by rw [mapEndFun_mapVec]; rfl
+  map_mul' φ ψ := mapEnd_ext f fun j => by
     rw [Module.End.mul_apply, mapEndFun_mapVec, mapEndFun_mapVec, mapEndFun_mapVec]; rfl
-  map_zero' := stableEnd_ext f fun j => by
+  map_zero' := mapEnd_ext f fun j => by
     rw [mapEndFun_mapVec, LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
-  map_add' φ ψ := stableEnd_ext f fun j => by
+  map_add' φ ψ := mapEnd_ext f fun j => by
     rw [LinearMap.add_apply, mapEndFun_mapVec, mapEndFun_mapVec, mapEndFun_mapVec,
       LinearMap.add_apply, map_add]
 
@@ -83,7 +83,7 @@ theorem mapEnd_single (φ : StableEnd R) (j k : ℕ) :
   rw [← mapVec_apply, ← mapEnd_mapVec, mapVec_single, map_one]
 
 theorem mapEnd_matUnit (i j : ℕ) (c : R) : mapEnd f (matUnit i j c) = matUnit i j (f c) :=
-  stableEnd_ext f fun k => by
+  mapEnd_ext f fun k => by
     rw [mapEnd_mapVec, matUnit_apply, matUnit_apply, mapVec_single, mapVec_apply, map_mul]
 
 theorem mapEnd_proj (A : Finset ℕ) : mapEnd f (proj A) = proj A := by
