@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "ferrante1981tm",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 559,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/nasa-tm-82706/nasa-tm-82706.pdf"
+        },
+        "id": "ferrante1981tm",
+        "status": "unreviewed",
+        "note": "Examined: library/nasa-tm-82706. Source: https://ntrs.nasa.gov/citations/19820003310. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/nasa-tm-82706/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "First statement of the universal binding-energy relation (UBER): adhesive energies of Al, Zn, Mg, Na contacts collapse, after scaling energy by its maximum and length by a Thomas-Fermi screening length, onto E*(a*) = -(1 + beta a*) e^(-beta a*). That is the Rydberg function the ladder thread tested in R14.",
+          "keyResults": [
+            {
+              "locator": "Abstract and scaling section",
+              "statement": "Scaled adhesive energy E*(a*) = -(1 + beta a*) exp(-beta a*), with E* = E/|E_min| and a* = (a - a_m)/l a scaled separation; beta is fitted."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Original UBER statement behind R14 (Rydberg form E* = -(1+a*)e^(-a*)), beside ferrante1983 and rose1983."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

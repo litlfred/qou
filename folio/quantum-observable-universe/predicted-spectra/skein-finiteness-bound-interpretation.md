@@ -1,6 +1,6 @@
 The number of stable nuclear configurations at a given :refterm[aether parameter]{#aether-parameter} $q$ is finite. The stability boundary precisely traces the zero locus of the Skein polynomial $P_{\mathcal{N}(p,n)}(q)$.
 
-## The nuclear chart lattice
+**The nuclear chart lattice**
 
 The set of stable configurations forms a finite lattice in the $(p, n)$ plane:
 
@@ -20,7 +20,7 @@ Three boundaries constrain this lattice:
 
 The lattice $\mathcal{L}(q)$ at $q = q_0$ reproduces the experimental nuclear chart. Stable isotopes cluster tightly along the valley of stability. They are anchored by magic-number shell closures at $N, Z \in \{2, 8, 20, 28, 50, 82, 126\}$.
 
-## Particle finiteness
+**Particle finiteness**
 
 The identical argument restricts elementary particles. A knot $K$ on the Bring surface ($\chi = -6$, genus $4$) must satisfy two conditions:
 

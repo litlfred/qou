@@ -1,0 +1,9 @@
+symmetric-limit ratio 0.8117
+R7 min: ratio 0.7336 -> no positive x (compress side not steeper) FAIL
+R7 mean: ratio 1.2138 -> x=1.928 pred 3.719 vs 1.994 miss -46.4 %
+R8b min: ratio 2.2543 -> x=4.908 pred 24.089 vs 1.994 miss -91.7 %
+R8b mean: ratio 5.4053 -> x=9.144 pred 83.617 vs 1.994 miss -97.6 %
+R9 R7min: ratio 0.7186 -> no positive x (compress side not steeper) FAIL
+R9 R7mean: ratio 1.1306 -> x=1.588 pred 2.520 vs 1.994 miss -20.9 %
+R9 R8bmin: ratio 4.9849 -> x=8.751 pred 76.575 vs 1.994 miss -97.4 %
+R9 R8bmean: ratio 9.1918 -> x=11.731 pred 137.616 vs 1.994 miss -98.6 %

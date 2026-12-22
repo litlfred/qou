@@ -50,7 +50,7 @@
       "self_hedged": false
     },
     {
-      "file": "content/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.md",
+      "file": "content/quantum-observable-universe/information-theory/schwinger-measure-unit.md",
       "sentence": "It is conditionally forced by the computational-time identification [`conj:schwinger-measure-computational-time`](#conj:schwinger-measure-computational-time), through the moment identity $n \\cdot N(n) = n!$ for the binding normalizer $N(n)$, and, separately, by the framework premises P1 (substrate scale-freedom) and P2 (proper time as computational time) stated there.",
       "conflicts_with": [
         "conj:schwinger-measure-computational-time: conjecture (open by declaration)"

@@ -65,9 +65,19 @@ REPO = Path(__file__).resolve().parents[2]
 BIN = REPO / "tools" / "hecke-engine" / "target" / "release" / "tl-cable-mpfr"
 T0 = time.monotonic()
 
-# committed reference values (string-limited to 12 digits)
-REF_B4 = mp.mpf("-10.3376891441")   # qbeta-5two-higher-cable-qstar.witness.json
-REF_B5 = mp.mpf("593.607693594")    # qbeta-5two-n5-cable-qstar.witness.json
+# Reference values, READ from the producers' witnesses rather than typed in
+# (qou-g158: a typed copy goes stale silently when its producer is re-run).
+def _witness_value(rel: str, *path: str) -> mp.mpf:
+    node = json.loads((REPO / rel).read_text())
+    for key in path:
+        node = node[key]
+    return mp.mpf(str(node))
+
+
+REF_B4 = _witness_value("computations/probes/qbeta-5two-higher-cable-qstar.witness.json",
+                        "data", "qstar_test_N4", "B_qstar")
+REF_B5 = _witness_value("computations/probes/qbeta-5two-n5-cable-qstar.witness.json",
+                        "data", "qstar_test_N5", "B_qstar")
 
 
 def log(msg):
@@ -85,7 +95,7 @@ def ensure_binary():
 
 def run_batch(jobs, prec=192):
     """One tl-cable-mpfr subprocess per batch (engines cached inside)."""
-    payload = json.dumps({"prec": prec, "jobs": jobs})
+    payload = json.dumps({"prec": prec, "jobs": jobs}, default=str)
     proc = subprocess.Popen([str(BIN)], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True)

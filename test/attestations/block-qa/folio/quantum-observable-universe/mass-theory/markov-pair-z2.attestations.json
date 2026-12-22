@@ -50,6 +50,26 @@
         "reviewed_at": "2026-12-07T23:38:59.008Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "markov_pair_z2_of_lt: for i < j, tr(g_i g_j) = z*z for every Markov trace, via g_i in H_j and the Markov axiom twice; covers adjacent and non-adjacent pairs uniformly as the statement says. The operator-interpretation section is outside the boxed statement."
+      },
+      {
+        "field_hash": {
+          "md": "67d5985c35cc",
+          "ts": "4bfb6fd1c98e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:rc-drain-i-p-2026-12-07 at 2026-12-07T23:38:59.008Z (md hash 79f457f021be) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:rc-drain-i-p-2026-12-07",
+          "reviewed_at": "2026-12-07T23:38:59.008Z",
+          "md": "79f457f021be"
+        }
       }
     ],
     "proof-statement-integrity": [

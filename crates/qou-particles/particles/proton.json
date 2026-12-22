@@ -1,0 +1,61 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "proton",
+ "label": "def:categorical-proton",
+ "symbol": "p",
+ "kind": "baryon",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.protonContent",
+  "qou:QOU.BraidKnot.borromeanBraidWord3"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   -2,
+   1,
+   -2,
+   1,
+   -2
+  ]
+ },
+ "content": [
+  "up-quark",
+  "up-quark",
+  "down-quark"
+ ],
+ "isospinWeight": 1,
+ "charge": null,
+ "antiparticle": "antiproton",
+ "generation": null,
+ "comparison": [
+  "qou.library.codata-2022.proton-mass-energy-equivalent-in-mev"
+ ],
+ "dictionary": {
+  "tex": "p",
+  "name": "proton",
+  "family": "hadron",
+  "rowKind": "word",
+  "closure": "Borromean",
+  "components": 3,
+  "lk": 0,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-05",
+   "key": "Borromean proton stays"
+  },
+  "weights": [
+   "u",
+   "u",
+   "d"
+  ],
+  "block": "def:categorical-proton",
+  "lean": [
+   "QOU.StandardModel.Particles.components_borromean"
+  ],
+  "order": 14
+ },
+ "labels": [
+  "baryon"
+ ]
+}

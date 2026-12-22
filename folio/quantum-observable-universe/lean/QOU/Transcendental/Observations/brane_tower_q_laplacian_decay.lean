@@ -4,7 +4,7 @@ import QOU.Core.ArchimedeanEval
 /-!
 # QOU.Observations.brane_tower_q_laplacian_decay
 
-**Proposition** ([`prop:brane-tower-q-laplacian-decay`](../../../quantum-observable-universe/observations/brane-tower-q-laplacian-decay.md)).
+**Proposition** ([`prop:brane-tower-q-laplacian-decay`](../../../quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.md)).
 
 Dropping the locality assumption for composite physical observables
 requires summing over the brane tower — an infinite jet prolongation
@@ -36,7 +36,7 @@ not a hypothesis.
 
 ## Cross-references
 
-  - [folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.md]
+  - [folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.md]
 -/
 
 namespace QOU.Observations
@@ -89,7 +89,7 @@ class BraneTowerQLaplacianDecayContext extends QOU.Shared.ArchimedeanEval where
     the manuscript's geometric-series tail. Not a restatement of a class
     field. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01393695
--- Ref: [leitner2026] quantum-observable-universe/observations/brane-tower-q-laplacian-decay.md
+-- Ref: [leitner2026] quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.md
 theorem brane_tower_q_laplacian_decay [ctx : BraneTowerQLaplacianDecayContext] :
     |ctx.T_rho - ctx.hbar_q ^ 2 * ctx.delta1_rho|
       ≤ ctx.hbar_q ^ 4 * ctx.rho_L2 *

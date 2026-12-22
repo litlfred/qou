@@ -10,4 +10,13 @@ export default remark({
     "def:electron-knot",
     "def:categorical-proton",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_qdiff_branch_chiral_words_furey_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-qdiff-branch-chiral-words-furey.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

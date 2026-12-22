@@ -307,23 +307,22 @@ def verify_lawvere_cuts_rational(q0: mp.mpf) -> dict[str, object]:
     h_hab_true_lo = q2_lo / (8 * pi_hi)
     h_hab_true_hi = q2_hi / (8 * pi_lo)
 
-    hbar_lo = Fraction(1) - Fraction(1) / q_lo
-    hbar_hi = Fraction(1) - Fraction(1) / q_hi
-    ch_true_lo = (hbar_lo**2) * h_hab_true_lo
-    ch_true_hi = (hbar_hi**2) * h_hab_true_hi
-
     h_skein_lo = q_lo - Fraction(1) / q_lo
     h_skein_hi = q_hi - Fraction(1) / q_hi
     h2h_true_lo = (h_skein_lo**2) * h_hab_true_lo
     h2h_true_hi = (h_skein_hi**2) * h_hab_true_hi
+
+    # EW loop contraction c = h^2 (owner ruling 2026-12-18; formerly hbar_q^2), so cH = h^2 H
+    ch_true_lo = h2h_true_lo
+    ch_true_hi = h2h_true_hi
 
     # Certified parameter boxes from Lean 4 theorems
     lean_t_ew_lo = Fraction(262418473706849, 1000000000000)
     lean_t_ew_hi = Fraction(262418473706851, 1000000000000)
     lean_h_lo = Fraction(312543141, 3906250000)
     lean_h_hi = Fraction(80011044097, 1000000000000)
-    lean_ch_lo = Fraction(392741669, 500000000000)
-    lean_ch_hi = Fraction(785483339, 1000000000000)
+    lean_ch_lo = Fraction(1748489689, 500000000000)
+    lean_ch_hi = Fraction(3496979379, 1000000000000)
 
     lean_t0_em_lo = Fraction(137035415444371, 1000000000000)
     lean_t0_em_hi = Fraction(34258853861093, 250000000000)
@@ -342,8 +341,8 @@ def verify_lawvere_cuts_rational(q0: mp.mpf) -> dict[str, object]:
     )
 
     # Exact rational sign-change checks matching Lean `norm_num` obligations
-    ew_nv_lo = Fraction(2624181688191, 10000000000)
-    ew_nv_hi = Fraction(2624181688194, 10000000000)
+    ew_nv_lo = Fraction(2624181688584, 10000000000)
+    ew_nv_hi = Fraction(2624181688587, 10000000000)
 
     def ew_cubic_q(t_v: Fraction, h_v: Fraction, ch_v: Fraction, n_v: Fraction) -> Fraction:
         return n_v**3 - t_v * (n_v**2) + h_v * n_v - ch_v
@@ -433,11 +432,11 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
     # --- (A) Electroweak VEV v_weak & N_v ---
     t_ew = q0 * (qbal_mp(2, q0) / mp.mpf(2)) * qbal_mp(4, q0) * qbal_mp(6, q0) * qbal_mp(8, q0) + mp.mpf(1) / mp.pi
     nv_ew = mp.findroot(
-        lambda n: n**3 - t_ew * (n**2) + hab_norm * n - (hbar_q**2) * hab_norm,
+        lambda n: n**3 - t_ew * (n**2) + hab_norm * n - (h**2) * hab_norm,
         mp.mpf("262.4181688"),
     )
     alpha_v = mp.mpf(1) / nv_ew
-    ew_fp_resid = (mp.mpf(1) / alpha_v) - (t_ew - alpha_v * hab_norm * (mp.mpf(1) - (hbar_q**2) * alpha_v))
+    ew_fp_resid = (mp.mpf(1) / alpha_v) - (t_ew - alpha_v * hab_norm * (mp.mpf(1) - (h**2) * alpha_v))
 
     mp_cal_gev = (me_mev * rpe_from_q0) / mp.mpf(1000)
     v_ew_pred_gev = nv_ew * mp_cal_gev
@@ -499,8 +498,8 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
     tl3_departure_q0 = (h**2) / (mp.mpf(3) * (q0**2 + q0 ** (-2)))
 
     # Rational LawvereCut membership checks on 80-dps roots
-    nv_lo_mp = mp.mpf(2624181688191) / mp.mpf(10000000000)
-    nv_hi_mp = mp.mpf(2624181688194) / mp.mpf(10000000000)
+    nv_lo_mp = mp.mpf(2624181688584) / mp.mpf(10000000000)
+    nv_hi_mp = mp.mpf(2624181688587) / mp.mpf(10000000000)
     a_lo_mp = mp.mpf(1370359991268) / mp.mpf(10000000000)
     a_hi_mp = mp.mpf(1370359991271) / mp.mpf(10000000000)
     ryd_lo_mp = mp.mpf(1) / (mp.mpf(2) * a_hi_mp**2)

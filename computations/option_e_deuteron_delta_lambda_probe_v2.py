@@ -80,7 +80,8 @@ def main() -> int:
         })
 
     B_D_MeV = AME_B_DEUTERON_MEV_VALIDATION
-    m_e_MeV = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_MeV = +_CODATA_M_E
     closure_threshold = mpf("0.10") * B_D_MeV
 
     # Richer Δ_λ candidate rules

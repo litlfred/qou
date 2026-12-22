@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-heavy-quark-yukawa-boundary-locks",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:heavy-quark-yukawa-boundary-locks",
+  "kind": "conjecture",
+  "title": "Heavy-quark Yukawa boundary locks at the chiral thresholds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+    "papers/quantum-observable-universe/blocks/rem-heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "standard-model",
+    "quarks",
+    "yukawa-couplings",
+    "georgi-jarlskog"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks",
+  "text": "heavy-quark-yukawa-boundary-locks.md",
+  "provenance": "authored"
+}

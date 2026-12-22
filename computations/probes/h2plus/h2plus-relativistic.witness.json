@@ -1,0 +1,65 @@
+{
+  "computation": "h2plus-relativistic",
+  "issue": 14736,
+  "alpha": "CODATA 2022 7.2973525643e-3 (measured input, labelled)",
+  "at_2": {
+    "R": "2/1",
+    "E_el": "-1.10263421448818237",
+    "V": "-1.7046924715508901",
+    "V2": "4.13755955499881546",
+    "rho_nuc_each": "0.209669719934070416",
+    "Erel_over_alpha2": "-0.138331786841854283"
+  },
+  "at_10": {
+    "R": "10/1",
+    "E_el": "-0.600578375564733166",
+    "V": "-1.09712204677332556",
+    "V2": "2.19975592947470628",
+    "rho_nuc_each": "0.15815144704474594",
+    "Erel_over_alpha2": "-0.124469956497591855"
+  },
+  "before_rel_cm": {
+    "D0": "21379.3011414",
+    "dG12": "2191.09990909",
+    "G2mG0": "4254.9903504",
+    "N1": "58.2319507322",
+    "N2": "174.231598981"
+  },
+  "after_rel_cm": {
+    "D0": "21379.4390463",
+    "dG12": "2191.13622119",
+    "G2mG0": "4255.05923122",
+    "N1": "58.2340893386",
+    "N2": "174.237979458"
+  },
+  "rel_shift_cm": {
+    "D0": "0.137905",
+    "dG12": "0.0363121",
+    "G2mG0": "0.0688808",
+    "N1": "0.00213861",
+    "N2": "0.00638048"
+  },
+  "dG_measured_cm": "2191.126614(17)",
+  "dG_residual_vs_measured_cm": "0.0096072",
+  "neglected": "QED (alpha^3), relativistic recoil (alpha^2 m_e/M), second-order nonadiabatic potential",
+  "assertions": [
+    {
+      "name": "R0_Erel10_within_5pct_of_minus_alpha2_over_8",
+      "passed": true
+    },
+    {
+      "name": "R1_Erel_negative_on_1_5",
+      "passed": true
+    },
+    {
+      "name": "R2_rel_shift_dG_below_0.1",
+      "passed": true
+    },
+    {
+      "name": "R3_dG_vs_measured_below_0.02",
+      "passed": true
+    }
+  ],
+  "durationMs": 293315,
+  "allPassed": true
+}

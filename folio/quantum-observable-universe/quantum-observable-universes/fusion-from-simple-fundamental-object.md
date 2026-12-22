@@ -1,4 +1,4 @@
-Let $V_0 \in \mathbf{C}$ be the distinguished fundamental object of a model of a quantum observable universe, simple in the sense of [named choice N68](#conj:fundamental-object-simple), and let $H$ be the coend Hopf algebra of the transcription functor, at a substrate parameter that is not a root of unity.
+Let $V_0 \in \mathbf{C}$ be the distinguished fundamental object of a model of a quantum observable universe, simple in the sense of [named choice N68](#conj:fundamental-object-simple), and let $H$ be the coend Hopf algebra of the transcription functor, at an aether parameter that is not a root of unity.
 
 **Conjecture.** Every endomorphism of $V_0 \otimes V_0$ transcribes to a map that commutes with the full coaction of $H$. By the [fusion rule with semisimplicity](#prop:fusion-rule-semisimple), it follows that $\operatorname{End}(V_0 \otimes V_0) \cong R \times R$.
 

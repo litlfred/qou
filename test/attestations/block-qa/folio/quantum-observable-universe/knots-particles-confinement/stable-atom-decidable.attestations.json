@@ -268,6 +268,24 @@
         "reviewed_at": "2026-12-14T17:04:18.683Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1e31ec4b0ad5",
+          "ts": "a6e16034d4a0",
+          "lean": "93abc800d554",
+          "lean_statement": "fbc4e29b1ed5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15034",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T22:39:20.576Z",
+        "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+        "evidence": "Changes in #15034: one word atom-knot -> atom-word in the statement, and in the Lean the import and field type AtomKnot -> AtomWord plus docstrings; QOU.Confinement.AtomWord is a pure rename of AtomKnot (same fields). Statement and StabilityDatum decision procedure unchanged; prior pass stands.",
+        "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -76,7 +76,7 @@ trace on `H₃(q)` has Frobenius weights `y_(3) = [4]/[2]³`, `y_(2,1) = 1/[2]²
 `trM z h x = y_(3) χ^(3)(x) + y_(2,1) χ^(2,1)(x) + y_(1³) χ^(1³)(x)` for every
 `x ∈ H₃(q)`. If `[3]_q` is invertible these are the only such weights, and at
 `q = 1` they are `(1/2, 1/4, 0)`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/h3-markov-wenzl-weights.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights.md
 theorem h3_markov_wenzl_weights (q qi u : R) (hq : q * qi = 1) (hu : (q + qi) * u = 1) :
     let y3 := (q ^ 3 + q + qi + qi ^ 3) * u ^ 3
     let y21 := u ^ 2

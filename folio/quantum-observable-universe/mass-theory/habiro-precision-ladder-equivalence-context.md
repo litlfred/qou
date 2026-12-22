@@ -1,5 +1,6 @@
 While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the strictly finite nature of this algebraic ladder to eliminate arbitrary truncation choices in evaluating physical mass differences, anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.
-## Proton Habiro coefficients (verified integral)
+
+**Proton Habiro coefficients (verified integral)**
 
 The denominator-cleared numerator of the proton's Markov trace has
 $M = 8$ (series terminates). At the Markov parameter $z = q^3/(q^2+1)$ the proton trace is
@@ -22,7 +23,7 @@ $p_p$ is:
 The neutron has the same structure with $M = 8$ and different integer
 coefficients. The deuteron has $M = 13$ at $z = q^3/(q^2+1)$.
 
-## Uniqueness of the archimedean evaluation
+**Uniqueness of the archimedean evaluation**
 
 The archimedean realisation is not an arbitrary map — it is the unique
 evaluation $\widehat{\mathbb{Z}[q]} \to \mathbb{R}$ that:
@@ -35,7 +36,7 @@ The integrality and finiteness of the $a_m$ require no fitting and no
 free parameters beyond $(m_e, q_0)$ — the Habiro evaluation of
 $\mathrm{tr}_M$ at $q_0$ is determined.
 
-## Scope of the exact evaluation
+**Scope of the exact evaluation**
 
 Since the Habiro expansion is **finite** ($M = 8$ for proton), the
 evaluation $\mathrm{tr}_M(\beta_K, q_0)$ is **exact** — a

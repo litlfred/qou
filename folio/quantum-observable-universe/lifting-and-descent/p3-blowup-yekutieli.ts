@@ -33,7 +33,6 @@ export default definition({
     "def:quantum-characteristic-classes",
     "prop:descent-condition",
     "def:local-cohomology-group",
-    "rem:vortex-reconnection",
   ],
   tags: [
     "blowup",

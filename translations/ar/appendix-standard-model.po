@@ -8,8 +8,8 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Standard Model Parameter and Categorical Gauge Ledger"
-msgstr "وسائط النموذج القياسي والسجل المعياري الفئوي"
+msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
+msgstr "واجهة النموذج المعياري، وشذوذات المعايرة، ودفتر الوسطاء الـ 26"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
@@ -23,15 +23,47 @@ msgstr "تحقيق هيكه ولا متغير الشحنة الفائقة"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Archimedean truncation and colour--orbital gates"
-msgstr "البتر الأرخميدي وبوابات اللون–المدار"
+msgid "Archimedean truncation, Fermi sign channel, and five-strand Bring count"
+msgstr "البتر الأرخميدي، وقناة إشارة فيرمي، وعدّ برينغ خماسي الخيوط"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "The 26 parameters of the Standard Model"
-msgstr "وسائط النموذج القياسي الستة والعشرون"
+msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
+msgstr "لصق فيت للشحنة الفائقة، وخوارج القسمة الإهليلجية لبرينغ، وتبئير بندلتون–روس للكواركات الثقيلة"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates"
+msgstr "محاذاة الكيرالية–الشحنة الفائقة، ومزج PMNS لآلية الأرجوحة من النمط الأول لبرينغ-$A_4$، والبوابات المدارية لـ $A_5$"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
+msgstr "وسطاء النموذج المعياري الـ 26: كتل الفرميونات ومزج CKM المتخالف لكايلي"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running"
+msgstr "اقترانات المعايرة الكهروضعيفة، والعتبات الكيرالية اليسرى–اليمنى، والجريان أحادي الحلقة"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock"
+msgstr "التفكيك المتخالف لكايلي لخرق CP القوي، ونيوترينوات مؤثر فاينبرغ، وقفل بلانشيريل لهيغز"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
 msgid "Results surface, gating objects, and open problems"
 msgstr "سطح النتائج، وكائنات البوّابات، والمسائل المفتوحة"
+
+#~ msgctxt "title"
+#~ msgid "Standard Model Parameter and Categorical Gauge Ledger"
+#~ msgstr "وسائط النموذج القياسي والسجل المعياري الفئوي"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean truncation and colour--orbital gates"
+#~ msgstr "البتر الأرخميدي وبوابات اللون–المدار"
+
+#~ msgctxt "title"
+#~ msgid "The 26 parameters of the Standard Model"
+#~ msgstr "وسائط النموذج القياسي الستة والعشرون"

@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "jelassi2025",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 563,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/jelassi2025-scirep-s41598-025-20295-0/jelassi2025-scirep-s41598-025-20295-0.pdf"
+        },
+        "id": "jelassi2025",
+        "status": "unreviewed",
+        "note": "Examined: library/jelassi2025-scirep-s41598-025-20295-0. Source: https://doi.org/10.1038/s41598-025-20295-0. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/jelassi2025-scirep-s41598-025-20295-0/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Vibrational quantum defect (VQD) test: from measured RKR levels, compute delta(v) by inverting each model's closed-form level formula, and plot delta against energy; a good potential gives a flat delta. Applied to Morse, improved Manning-Rosen, improved Poschl-Teller and Tietz-Hua for Li2, Na2, K2, Cs2 and CO. A cheap, parameter-free diagnostic of a ladder's shape that the anharmonic-ladder thread can run on its braid-derived Morse ladder against H2 levels; the potentials it compares are all fitted.",
+          "keyResults": [
+            {
+              "locator": "Method section",
+              "statement": "Vibrational quantum defect: write the model's level formula as E(v + delta) and solve for the non-integer shift delta(v) that reproduces each measured level."
+            },
+            {
+              "locator": "Results and Conclusion",
+              "statement": "For the dimers studied, models with more adjustable parameters (Tietz-Hua) give the flattest VQD; Morse and improved Poschl-Teller agree closely for ground states."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "Run the vibrational-quantum-defect test on the ladder thread's braid-derived Morse ladder against measured H2 levels: a flat delta(v) is a shape test with no fitted parameter."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

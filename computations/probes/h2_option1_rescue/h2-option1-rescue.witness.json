@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T13:43:14.283667+00:00",
-  "commitSha": "595351ba20a6224d564f162db6fc42f98fcc6b41",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T22:19:46.758044+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [
     {
       "name": "A0_control_a0_matches_derivation",
@@ -20,23 +20,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "h2-option1-rescue",
   "scriptFile": "h2_option1_rescue_probe.py",
-  "scriptHash": "dea8123c01ea",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d69dc9875594",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -45,6 +51,7 @@
     "reproduce": "python3 -u computations/probes/h2_option1_rescue/h2_option1_rescue_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "q0 enters through cf.Q (committed y-lambda-at-q0 witness, proton pin)",
   "description": "PROBE (bean qou-a1hh, owner card 'Measure option 1 first'): nucleon V^3, trefoil electron s0^3 s1, p-e letter sigma_2^a, a in -3..3; stage 1 hydrogen atom levels 1..6, stage 2 full H2 levels 1..12 with bonds V^k at s=4,5. Pre-registered. Nothing fitted or wired.",
   "weight_family": "markov_y_lambda_convention_D",

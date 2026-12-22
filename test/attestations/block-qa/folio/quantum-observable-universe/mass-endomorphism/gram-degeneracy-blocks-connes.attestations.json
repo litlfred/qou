@@ -215,6 +215,26 @@
         "reviewed_at": "2026-12-07T20:15:42.148Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "connes_sup_unbounded: for a module over a commutative ring R with absolute value abv into an ordered ring K whose positive elements are units and abv unbounded (R or C with the norm), a seminorm L with L k = 0 and phi k != psi k gives, for every M, an admissible b with abv(phi b - psi b) > M; the R/C seminorm case is an instance."
+      },
+      {
+        "field_hash": {
+          "md": "3a08b9163ae0",
+          "ts": "4fef058d3a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T20:15:42.148Z (md hash 91a9836423ca) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T20:15:42.148Z",
+          "md": "91a9836423ca"
+        }
       }
     ]
   }

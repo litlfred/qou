@@ -100,7 +100,7 @@ asymptotic states.
 
 The proton and neutron rest masses in the FULL form require the
 multi-term unified knot mass formula
-([`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
+([`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
 
     M(𝔥) = ρ · [|tr_M(T_w)| + tower(T_w) + tr_M(C_dim_q)]
     m_𝔥 = m_e · M(𝔥)|_{q = q_0}
@@ -134,6 +134,13 @@ _deprecated/ and is recorded in docs/audits/2026-10-11-retired-label-records.md 
 with the statement it carried and the command to recover its content.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 from fractions import Fraction  # noqa: E402 (exact-rational pass-through, qou-sdx10)
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
@@ -149,7 +156,6 @@ import mpmath as mp
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: F401  (re-export)
 
 _HERE = Path(__file__).resolve().parent
-_Q_PINNING_WITNESS = _pb.witness_path("q-pinning-50-digit.witness.json", _HERE)
 _FREE_NEUTRON_WITNESS = _pb.witness_path("free-neutron-decay.witness.json", _HERE)
 
 #: dps for the net-coefficient accessors. The witness stores them as JSON
@@ -181,9 +187,10 @@ def _q_0_muon() -> mp.mpf:
     Explicit opt-in only (comparison / CAL-2 producers). It differs from `_q_0()` by
     −11.54 ppb in q at the 9th digit, which IS the μ–p substrate tension.
     """
-    with _Q_PINNING_WITNESS.open() as fh:
-        d = json.load(fh)
-    return mp.mpf(d["derived_50_digit"]["q"])
+    # Through the q_parameter API rather than a direct witness read (qou-aj91);
+    # q_muon_at(70) is the same 70-digit string as the witness field.
+    from qou_substrate.constants import q_muon_at
+    return mp.mpf(mp.nstr(q_muon_at(70), 70, strip_zeros=False))
 
 
 
@@ -283,7 +290,7 @@ def li2q_symmetric(z, q, terms: int | None = None):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n / (n · [n]_q).
 
     With symmetric q-integer [n]_q = (q^n − q^{-n})/(q − q^{-1}).
-    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183 (the bounded Kashaev specialisation, distinct from
     the divergent compact q-dilog Φ_q). Series converges for |z| < 1.
 
@@ -384,7 +391,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
 
     E_0^{full,Li2q} := E_0^{(N=0)} · (1 + (−Li_2^q(−ℏ_q²)))
 
-    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183, the **bounded** Kashaev specialisation of the
     brane-tower integral is $-\\mathrm{Li}_2^q(-V)$, not the
     divergent $\\Phi_q(V)$ — the 2026-05-03 audit verified the
@@ -406,7 +413,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
     calibrated 4.155 MeV by ≈ +1.74% (Li_2^q) vs +1.75% (geometric).
     The bounded substrate form **does not** close CAL-3 in the
     correct direction at this level. The per-atom Li_2^q evaluation
-    from `conj:mass-endomorphism-tower` (summing
+    from `ident:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
     [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)
@@ -863,7 +870,7 @@ def _full_chain_stub(observable: str, blocker: str) -> mp.mpf:
         f"24-46 of that file). Neither is the FULL framework "
         f"prediction. Per owner directive 2026-05-10: do not consume "
         f"either as a substitute. Wire the FULL multi-term unified "
-        f"knot mass formula (prop:atom-knot-mass-derivation) once the "
+        f"knot mass formula (prop:atom-word-mass-derivation) once the "
         f"LP-dual shadow-price closure (prop:operator-selection-lp) "
         f"or Phase 2 m_e_Hecke 50-dps lift lands."
     )
@@ -1013,4 +1020,4 @@ __all__ = [
 
 
 if __name__ == "__main__":
-    print(json.dumps(derivation_summary(), indent=2))
+    print(json.dumps(derivation_summary(), indent=2, default=_mpf_strict_json_default))

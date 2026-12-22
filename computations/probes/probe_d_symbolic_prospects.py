@@ -78,8 +78,9 @@ warnings.filterwarnings("ignore")
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 DPS = 50
-mp.mp.dps = DPS + 10
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP, CATALAN_G  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -231,6 +232,7 @@ def p3_per_lambda_underdetermination(q: mp.mpf) -> dict:
         "solution_space_dim": n_unknowns - 1,
         "required_scalar": mp.nstr(B_AME / E0, 20),
         "scalar_from_trace_Delta": mp.nstr(mp.mpf(tf) - mp.mpf(ta), 20),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_lambda_atom_vector": vec,
         "conclusion": (
             "UNDER-DETERMINED at D: one scalar equation, 11 per-λ "

@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv
+import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv.HomeoSymmApply
 import QOU.Transcendental.BraidKnotOctonion.CechSameNerve
 
 /-!
@@ -35,6 +35,9 @@ The identification of the genus-4 model with Bring's curve is a citation, and
 `hχ` (Poincaré–Hopf) stays a hypothesis. Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+Archimedean step: T3 `mem_tr`. The remaining 5 statement(s) of this file are one per module in the `CechSubdivCover/` chain; import `QOU.Transcendental.BraidKnotOctonion.CechSubdivCover.ReachSubdiv` for all of them.
+
 -/
 open CategoryTheory Opposite TopologicalSpace
 open CentralExtension.CechGerbe
@@ -229,135 +232,6 @@ theorem connFamily_ostar (hab : a ≠ b) : ConnFamily (ostar F a b) := by
     rw [this, ostar_inter F a b hab]
     exact piece_isPreconnected F (by simp) (admissible_LS a b hab _)
 
-/-- A point of the shrunk cover over any vertex set lying in a face. -/
-theorem ostar_nonempty (hab : a ≠ b) {S : Finset V} (hS : S.Nonempty) {f : Finset V}
-    (hf : f ∈ F) (hSf : S ⊆ f) : ∃ x : PSpace F, ∀ w ∈ S, x ∈ ostar F a b w := by
-  by_cases hb : b ∈ S
-  · let c : V → ℝ := fun w => 1 / 2 * unif S w + if w = b then 1 / 2 else 0
-    have hc0 : ∀ w, 0 ≤ c w := fun w => by
-      have := unif_nonneg S w; simp only [c]; split_ifs <;> linarith
-    have hc1 : ∑ w, c w = 1 := by
-      simp only [c, Finset.sum_add_distrib, ← Finset.mul_sum, unif_sum hS, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true]
-      norm_num
-    have hcS : ∀ w, 0 < c w → w ∈ S := by
-      intro w hw
-      by_cases hwb : w = b
-      · exact hwb ▸ hb
-      · simp only [c, if_neg hwb, add_zero] at hw
-        exact unif_pos_mem (by linarith)
-    have hua : unif S a ≤ 1 := by
-      unfold unif; split_ifs
-      · exact inv_le_one_of_one_le₀ (by exact_mod_cast hS.card_pos)
-      · norm_num
-    refine ⟨⟨c, hc0, hc1, f, hf, fun w hw => hSf (hcS w hw)⟩, fun w hw => ⟨?_, fun e => ?_⟩⟩
-    · have := unif_pos hw; simp only [c]; split_ifs <;> linarith
-    · subst e
-      simp only [c, if_neg hab, if_pos, add_zero]
-      have := unif_pos hw
-      linarith
-  · refine ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun w hw => ⟨unif_pos hw, fun e => ?_⟩⟩
-    exact (hb (e ▸ hw)).elim
 
 end Step
-
-section StepCover
-
-variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G] [DiscreteTopology G]
-  {ι₀ : Type} {U₀ : ι₀ → Opens X}
-
-namespace Tri
-
-variable (T : Tri X) {a b : T.V} (hab : a ≠ b)
-
-/-- New star, in old coordinates. -/
-def nstar (x : Option T.V) : Opens (PSpace T.F) :=
-  ⟨{p | 0 < bwd a b p.1 x}, isOpen_lt continuous_const
-    ((continuous_apply x).comp (continuous_bwd.comp continuous_subtype_val))⟩
-
-theorem fam_subdiv (x : Option T.V) : (T.subdiv hab).fam x = tr T.H (T.nstar (a := a) (b := b) x) :=
-  rfl
-
-include hab in
-theorem nstar_some_ne {w : T.V} (hwa : w ≠ a) :
-    T.nstar (a := a) (b := b) (some w) = ostar T.F a b w := by
-  ext x
-  change 0 < bwd a b x.1 (some w) ↔ 0 < x.1 w ∧ (w = b → x.1 a < x.1 b)
-  by_cases hwb : w = b
-  · subst hwb
-    rw [bwd_b_pos hab]
-    have := x.2.1 a
-    constructor
-    · intro h; exact ⟨by linarith, fun _ => h⟩
-    · intro h; exact h.2 rfl
-  · rw [bwd_some_pos hwa hwb]; simp [hwb]
-
-include hab in
-/-- The new star cover is the split of the shrunk one at `a`. -/
-theorem fam_subdiv_eq_split :
-    (T.subdiv hab).fam = splitFam (fun w => tr T.H (ostar T.F a b w)) a
-      (tr T.H (T.nstar (a := a) (b := b) none)) (tr T.H (T.nstar (a := a) (b := b) (some a))) := by
-  funext x
-  rw [fam_subdiv]
-  cases x with
-  | none => rfl
-  | some w =>
-    by_cases hw : w = a
-    · subst hw; simp
-    · rw [splitFam_some_ne hw, T.nstar_some_ne hab hw]
-
-include hab in
-theorem reach_subdiv (h : Reach G U₀ T.fam) : Reach G U₀ (T.subdiv hab).fam := by
-  -- step 1: shrink to `ostar`
-  have hO : ConnFamily (fun w => tr T.H (ostar T.F a b w)) :=
-    connFamily_tr T.H (connFamily_ostar T.F a b hab)
-  have hle : ∀ w, tr T.H (ostar T.F a b w) ≤ T.fam (Equiv.refl T.V w) :=
-    fun w => tr_mono T.H (ostar_le T.F a b w)
-  have h1 : Reach G U₀ (fun w => tr T.H (ostar T.F a b w)) := by
-    refine reach_of_pull h (Equiv.refl T.V) hle ?_
-    refine sameNerve_pull_bijective (Equiv.refl T.V) hle T.connFamily_fam hO
-      (fun i j k hn => ?_) (fun i j k l hn => ?_)
-    · obtain ⟨y, hy⟩ := hn
-      have hy' : T.H.symm y ∈ piece T.F {i, j, k} ∅ := by
-        rw [← star_inter3]; exact hy
-      obtain ⟨f, hf, hSf⟩ := (inter_nonempty_iff T.F (by simp)).1 ⟨_, hy'⟩
-      obtain ⟨x, hx⟩ := ostar_nonempty T.F a b hab (S := {i, j, k}) (by simp) hf hSf
-      exact ⟨T.H x, by simpa [tr, and_assoc] using hx⟩
-    · obtain ⟨y, hy⟩ := hn
-      have hy' : T.H.symm y ∈ piece T.F {i, j, k, l} ∅ := by
-        rw [← star_inter4]; exact hy
-      obtain ⟨f, hf, hSf⟩ := (inter_nonempty_iff T.F (by simp)).1 ⟨_, hy'⟩
-      obtain ⟨x, hx⟩ := ostar_nonempty T.F a b hab (S := {i, j, k, l}) (by simp) hf hSf
-      exact ⟨T.H x, by simpa [tr, and_assoc] using hx⟩
-  -- step 2: split `ostar a = star a`
-  have hA : tr T.H (T.nstar (a := a) (b := b) none) ≤ tr T.H (ostar T.F a b a) := by
-    refine tr_mono T.H fun x hx => ?_
-    have := (bwd_none_pos (a := a) (b := b)).1 hx
-    exact ⟨this.1, fun e => (hab e).elim⟩
-  have hB : tr T.H (T.nstar (a := a) (b := b) (some a)) ≤ tr T.H (ostar T.F a b a) := by
-    refine tr_mono T.H fun x hx => ?_
-    have h1 := (bwd_a_pos hab).1 hx
-    have := x.2.1 b
-    exact ⟨by linarith, fun e => (hab e).elim⟩
-  have hcov : tr T.H (ostar T.F a b a) ≤
-      tr T.H (T.nstar (a := a) (b := b) none) ⊔ tr T.H (T.nstar (a := a) (b := b) (some a)) := by
-    rw [← tr_sup]
-    refine tr_mono T.H fun x hx => ?_
-    have hxa : 0 < x.1 a := hx.1
-    by_cases hb : 0 < x.1 b
-    · exact Or.inl ((bwd_none_pos (a := a) (b := b)).2 ⟨hxa, hb⟩)
-    · have : x.1 b = 0 := le_antisymm (not_lt.1 hb) (x.2.1 b)
-      exact Or.inr ((bwd_a_pos hab).2 (by linarith))
-  have hS : ConnFamily (splitFam (fun w => tr T.H (ostar T.F a b w)) a
-      (tr T.H (T.nstar (a := a) (b := b) none)) (tr T.H (T.nstar (a := a) (b := b) (some a)))) := by
-    rw [← T.fam_subdiv_eq_split hab]; exact (T.subdiv hab).connFamily_fam
-  have h2 := reach_of_pull h1 (splitR a)
-    (fun x => splitFam_le (U := fun w => tr T.H (ostar T.F a b w)) hA hB x)
-    (split_pull_bijective (U := fun w => tr T.H (ostar T.F a b w)) hA hB hcov hO hS)
-  exact reach_congr (T.fam_subdiv_eq_split hab).symm h2
-
-end Tri
-
-end StepCover
-
 end CentralExtension.Cech.PL

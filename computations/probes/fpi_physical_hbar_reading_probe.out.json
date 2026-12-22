@@ -1,0 +1,67 @@
+{
+ "rows": [
+  {
+   "c": "hbar_q",
+   "F_pi_MeV": "92.96561",
+   "F_MeV_l4bar_4.1_4.4_4.7": [
+    "87.1631",
+    "86.7056",
+    "86.2429"
+   ],
+   "F_gap_vs_FLAG_pct": "0.5866",
+   "Fpi_over_F": "1.0722",
+   "verdict": "near-match (reading)"
+  },
+  {
+   "c": "o",
+   "F_pi_MeV": "97.54625",
+   "F_MeV_l4bar_4.1_4.4_4.7": [
+    "92.0519",
+    "91.6222",
+    "91.1882"
+   ],
+   "F_gap_vs_FLAG_pct": "6.29",
+   "Fpi_over_F": "1.0647",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "ln_q",
+   "F_pi_MeV": "97.89999",
+   "F_MeV_l4bar_4.1_4.4_4.7": [
+    "92.428",
+    "92.0003",
+    "91.5683"
+   ],
+   "F_gap_vs_FLAG_pct": "6.729",
+   "Fpi_over_F": "1.0641",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "s",
+   "F_pi_MeV": "176.72",
+   "F_MeV_l4bar_4.1_4.4_4.7": [
+    "173.81",
+    "173.593",
+    "173.376"
+   ],
+   "F_gap_vs_FLAG_pct": "101.4",
+   "Fpi_over_F": "1.018",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "h",
+   "F_pi_MeV": "196.1554",
+   "F_MeV_l4bar_4.1_4.4_4.7": [
+    "193.542",
+    "193.348",
+    "193.154"
+   ],
+   "F_gap_vs_FLAG_pct": "124.3",
+   "Fpi_over_F": "1.0145",
+   "verdict": "scope-(a) negative"
+  }
+ ],
+ "look_elsewhere": "best of 5 rows",
+ "selected": null,
+ "wired": false
+}

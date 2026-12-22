@@ -24,7 +24,7 @@ $$\mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\n
 
 An interactive simulation provides real-time parameter sweeps against the classical baseline.
 
-## Color content and polarisation-dependent interference
+**Color content and polarisation-dependent interference**
 
 The color content modifies interference via:
 

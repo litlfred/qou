@@ -1,0 +1,4 @@
+QOU D 4.50243 eV R14a UBER: Delta=2.0370 pred 2.3510 vs 1.994 miss -15.2 % FAIL
+QOU D 4.50243 eV R14b Rydberg: Delta=2.0370 pred 1.8673 vs 1.994 miss +6.8 % PASS
+Wang D_e (info) R14a UBER: Delta=2.4230 pred 2.7966 vs 1.994 miss -28.7 % FAIL
+Wang D_e (info) R14b Rydberg: Delta=2.4230 pred 2.2211 vs 1.994 miss -10.2 % FAIL

@@ -120,55 +120,76 @@ theorem no_hom_to_axis_pair {K A B : Type*} [CommRing K] [Ring A] [Ring B] [Alge
 A faithful model of the `(2,1)` block with rational entries: `σ₀ = diag(q, −q⁻¹)` and
 `σ₁` the conjugate (by a diagonal matrix) of the symmetric seminormal form. -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `σ₀ = diag(q, −q⁻¹)`. -/
-def s0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -q⁻¹]
+/-- `σ₀ = diag(q, −q⁻¹)`, with `q⁻¹` read as `Ring.inverse q`. -/
+noncomputable def s0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -Ring.inverse q]
 
-/-- `σ₁`, with off-diagonal product `(q⁴ + q² + 1)/(q² + 1)²`. -/
-def s1 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  !![-1 / (q ^ 3 + q), 1; (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]
+/-- `σ₁`, with off-diagonal product `(q⁴ + q² + 1)/(q² + 1)²` (quotients read with
+`Ring.inverse`). -/
+noncomputable def s1 (q : K) : Matrix (Fin 2) (Fin 2) K :=
+  !![-Ring.inverse (q ^ 3 + q), 1;
+    (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2), q ^ 3 * Ring.inverse (q ^ 2 + 1)]
 
 /-- The Hecke quadratic `(x − q)(x + q⁻¹) = 0`, in any `K`-algebra. -/
-def hecke {A : Type*} [Ring A] [Algebra K A] (q : K) (x : A) : Prop :=
-  (x - q • 1) * (x + q⁻¹ • 1) = 0
+noncomputable def hecke {A : Type*} [Ring A] [Algebra K A] (q : K) (x : A) : Prop :=
+  (x - q • 1) * (x + Ring.inverse q • 1) = 0
 
 theorem s0_hecke (q : K) : hecke q (s0 q) := by
   unfold hecke s0
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem s1_hecke (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : hecke q (s1 q) := by
-  have hq3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq2
+/-- `Ring.inverse` of the two denominators of `s1`, in the atoms `q⁻¹` and `(q² + 1)⁻¹`. -/
+private theorem s1_inverses (q : K) :
+    Ring.inverse (q ^ 3 + q) = Ring.inverse (q ^ 2 + 1) * Ring.inverse q ∧
+      Ring.inverse ((q ^ 2 + 1) ^ 2) = Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  refine ⟨?_, (Ring.inverse_pow _ _).symm⟩
+  rw [show q ^ 3 + q = q * (q ^ 2 + 1) by ring, Ring.mul_inverse_rev]
+
+theorem s1_hecke (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : hecke q (s1 q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have f := Ring.mul_inverse_cancel _ hq2
   unfold hecke s1
+  rw [(s1_inverses q).1, (s1_inverses q).2]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first | ring1 |
+      (linear_combination (norm := ring1) (-(Ring.inverse q)*q*(Ring.inverse (q ^ 2 + 1)) ^ 2 - (Ring.inverse (q ^ 2 + 1)) ^ 2 + (Ring.inverse (q ^ 2 + 1)) - 1) * e + ((Ring.inverse q) ^ 2*(Ring.inverse (q ^ 2 + 1)) + q ^ 2*(Ring.inverse (q ^ 2 + 1)) + 1) * f) |
+      (linear_combination (norm := ring1) (q*(Ring.inverse (q ^ 2 + 1))) * e + (-(Ring.inverse q) + q) * f) |
+      (linear_combination (norm := ring1) (-q*(Ring.inverse (q ^ 2 + 1)) ^ 2*(q ^ 2*(Ring.inverse (q ^ 2 + 1)) - q ^ 2 - 1)) * e + (-(Ring.inverse (q ^ 2 + 1)) ^ 2*((Ring.inverse q) - q ^ 5)) * f) |
+      (linear_combination (norm := ring1) (q ^ 2*(Ring.inverse (q ^ 2 + 1)) - 1) * e + (q ^ 4*(Ring.inverse (q ^ 2 + 1)) + (Ring.inverse (q ^ 2 + 1)) + 1) * f)
 
-theorem braid_s (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem braid_s (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     s0 q * s1 q * s0 q = s1 q * s0 q * s1 q := by
-  have hq3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq2
+  have e := Ring.mul_inverse_cancel q hq
+  have f := Ring.mul_inverse_cancel _ hq2
   unfold s0 s1
+  rw [(s1_inverses q).1, (s1_inverses q).2]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first | ring1 |
+      (linear_combination (norm := ring1) (-(Ring.inverse q)*(Ring.inverse (q ^ 2 + 1)) ^ 2) * e + ((Ring.inverse q)*q ^ 2*(Ring.inverse (q ^ 2 + 1))) * f) |
+      (linear_combination (norm := ring1) (0) * e + ((Ring.inverse q)*q) * f) |
+      (linear_combination (norm := ring1) ((Ring.inverse (q ^ 2 + 1)) ^ 2*(q ^ 2 + 1)*(q ^ 2*(Ring.inverse (q ^ 2 + 1)) + (Ring.inverse (q ^ 2 + 1)) - 1)) * e + ((Ring.inverse (q ^ 2 + 1)) ^ 2*((Ring.inverse q)*q ^ 5 + q ^ 2 + 1)) * f) |
+      (linear_combination (norm := ring1) (q*(Ring.inverse (q ^ 2 + 1))*((Ring.inverse q)*q - q ^ 2*(Ring.inverse (q ^ 2 + 1)) + q ^ 2 + 1)) * e + (q*(Ring.inverse (q ^ 2 + 1))*((Ring.inverse q)*q ^ 3 - q ^ 2 - 1)) * f)
 
-/-- **The letters do not commute** unless `q² = −1`. -/
-theorem s_noncomm (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+/-- **The letters do not commute** unless `q² = −1` (here: whenever `q² + 1` is a unit of a
+nontrivial ring, which over a field is `q² + 1 ≠ 0`). -/
+theorem s_noncomm [Nontrivial K] (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     s0 q * s1 q ≠ s1 q * s0 q := by
+  have e := Ring.mul_inverse_cancel q hq
   intro h
   have h01 := congrFun (congrFun h 0) 1
   simp [s0, s1, Matrix.mul_apply, Fin.sum_univ_two] at h01
-  apply hq2
-  field_simp at h01
-  linear_combination h01
+  apply hq2.ne_zero
+  linear_combination q * h01 - e
 
 /-- **No algebra automorphism carries `(σ₀, σ₁)` to the generators of an orthogonal
 pair.** Here an automorphism of the block is any injective ring endomorphism, and "the
 generators of `(v, v⊥)`" are two elements diagonal in the projector `P` onto `v`. -/
-theorem no_automorphism_to_orthogonal_pair (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem no_automorphism_to_orthogonal_pair [Nontrivial K] (q : K) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1))
     (f : Matrix (Fin 2) (Fin 2) K →+* Matrix (Fin 2) (Fin 2) K)
     (hf : Function.Injective f) (P : Matrix (Fin 2) (Fin 2) K) (hP : P * P = P)
     (a b c d : K) :
@@ -190,9 +211,9 @@ theorem conj_hecke {A : Type*} [Ring A] [Algebra K A] (q : K) {x u v : A}
   have hs : ∀ y : A, y - q • (1 : A) = y + (-q) • 1 := by
     intro y; rw [neg_smul, sub_eq_add_neg]
   rw [hs x] at hx
-  rw [hs, conj_add_smul huv x (-q), conj_add_smul huv x q⁻¹]
-  calc u * (x + (-q) • 1) * v * (u * (x + q⁻¹ • 1) * v)
-      = u * ((x + (-q) • 1) * (v * u) * (x + q⁻¹ • 1)) * v := by simp only [mul_assoc]
+  rw [hs, conj_add_smul huv x (-q), conj_add_smul huv x (Ring.inverse q)]
+  calc u * (x + (-q) • 1) * v * (u * (x + Ring.inverse q • 1) * v)
+      = u * ((x + (-q) • 1) * (v * u) * (x + Ring.inverse q • 1)) * v := by simp only [mul_assoc]
     _ = 0 := by rw [hvu, mul_one, hx, mul_zero, zero_mul]
 
 theorem conj_braid {A : Type*} [Ring A] {x y u v : A} (hvu : v * u = 1)

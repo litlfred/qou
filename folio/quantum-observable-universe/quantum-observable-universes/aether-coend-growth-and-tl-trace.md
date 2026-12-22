@@ -17,7 +17,7 @@ $$
 $$
 Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\mathrm{coendRank}(d, J)$ grows at most polynomially in $J$, then:
 
-1. **Unconditional categorical Convention-D trace from $d_L = 1$ (independent of classical fibre rank):** Without invoking $n = 2$ or [polynomial growth N46](#conj:fibre-polynomial-growth), the categorical exterior-unit hypothesis $d_L = 1$ alone forces
+1. **Unconditional categorical two-row Markov trace from $d_L = 1$ (independent of classical fibre rank):** Without invoking $n = 2$ or [polynomial growth N46](#conj:fibre-polynomial-growth), the categorical exterior-unit hypothesis $d_L = 1$ alone forces
    $$
    b_N = q + q_i, \qquad
    z (q + q_i) = q^2, \qquad
@@ -25,7 +25,7 @@ Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\ma
    (q + q_i)^2 y_{2,1} = 1.
    $$
 
-2. **Aether coend polynomial growth forces $n = 2$, [rank naturality](#conj:fibre-rank-naturality), and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth N46](#conj:fibre-polynomial-growth) on $d_k$ and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
+2. **Aether coend polynomial growth forces $n = 2$, [rank naturality](#conj:fibre-rank-naturality), and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth](#conj:fibre-polynomial-growth) on $d_k$, which the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}) implies, and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
    $$
    n = 2, \qquad
    \binom{n}{2} = 1, \qquad
@@ -34,7 +34,7 @@ Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\ma
    6\,\mathrm{coendRank}(d, J) = (J + 1)(J + 2)(2J + 3) \quad (\forall J \in \mathbb{N}).
    $$
 
-3. **Cleared scale-chart separation of Convention U-1, backup $E_0$, and proton-anchored nuclear scales:** For $1 < q$ with $q\, q_i = 1$,
+3. **Cleared scale-chart separation of Convention U-1, backup $E_0$, and $q_0$-anchored nuclear scales:** For $1 < q$ with $q\, q_i = 1$,
    $$
    q(q + 1) < q^4 + 1, \qquad
    q^2 \bigl(1 - (1 - q_i)^2\bigr) = 2q - 1, \qquad

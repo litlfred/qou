@@ -90,6 +90,26 @@
         "reviewed_sha": "9806a6c5c4a13af76b6c01acbf53655c8cf989b3",
         "evidence": "QOU.BraidKnot.A8Partition.a_8_eq_card_partition_sum: a_8_poly = sum_{n in Icc 1 5} (Fintype.card (Nat.Partition n)) * X^(5-n) in Z[X], via Finset.sym enumeration + decide +kernel; compiles, axioms propext/Classical.choice/Quot.sound only",
         "notes": "Statement, coefficient-match narrative and Lean agree; Lean uses Mathlib's genuine partition count, not a value table."
+      },
+      {
+        "field_hash": {
+          "md": "e2187cf86ff5",
+          "ts": "b682eb3c1865"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:ah-b2-indep-review-2026-12-08 at 2026-12-08T01:16:39.560Z (md hash a18120d1d350) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:ah-b2-indep-review-2026-12-08",
+          "reviewed_at": "2026-12-08T01:16:39.560Z",
+          "md": "a18120d1d350"
+        }
       }
     ],
     "proof-statement-integrity": [

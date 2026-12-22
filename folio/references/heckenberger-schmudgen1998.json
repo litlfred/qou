@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heckenberger-schmudgen1998",
+  "type": "article-journal",
+  "title": "Classification of bicovariant differential calculi on the quantum groups $SL_q(n+1)$ and $Sp_q(2n)$",
+  "author": [
+    {
+      "family": "Heckenberger",
+      "given": "István"
+    },
+    {
+      "family": "Schmüdgen",
+      "given": "Konrad"
+    }
+  ],
+  "container-title": "J. Reine Angew. Math.",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/q-alg/9707032",
+  "note": "arXiv:q-alg/9707032. Main theorem (label t-main) and irreducibility corollary read from the arXiv TeX source 2026-12-18; venue from the arXiv comment (to appear in J. reine angew. Math.). UNVERIFIED: volume, year of print and pages."
+}

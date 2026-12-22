@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaGlueRows
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -29,7 +30,7 @@ noncomputable section
 
 /-- Scalar equations for `β_{a-1}`, `β_a`, and `β_{a-1} + β_a` in terms of `α` on `RᵃL`. -/
 theorem ra_beta_border_formulas {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
-    (hg : Glue (raA a) (raB a) α β) :
+    (hg : Glue (raAE a) (raBE a) α β) :
     (((a : ℝ) - 2) * β ⟨a, Nat.lt_succ_self a⟩ =
         ∑ j : Fin (a + 1), (vLast a j : ℝ) * α j) ∧
     (((a : ℝ) - 2) * β ⟨a - 1, by omega⟩ =

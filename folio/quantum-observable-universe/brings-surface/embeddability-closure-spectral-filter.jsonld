@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
+  "cites": [
+    "references/scharlemann-thompson1989"
+  ],
   "tags": [
     "embeddability",
     "genus",

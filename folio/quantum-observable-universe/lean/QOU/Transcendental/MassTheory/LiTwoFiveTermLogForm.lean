@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
 # The Rogers–Abel five-term relation for `Li₂`, in log-product form

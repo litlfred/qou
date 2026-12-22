@@ -1,0 +1,243 @@
+{
+ "Q2_per_extra_Higgs_leg": {
+  "HHHH/HHH": "4",
+  "HHWW/HWW": "4",
+  "HHZZ/HZZ": "4"
+ },
+ "Q2_universal": true,
+ "Q3_comparison": {
+  "inputs": "PDG 2024 mW 80.3692, mZ 91.1880 GeV (comparison only)",
+  "mW2_over_mZ2_onshell": "0.776790507157",
+  "readings": {
+   "leading coefficient (4/9)": {
+    "rel_dev": "-0.42784517",
+    "value": "4/9",
+    "within_1pct": false
+   },
+   "sqrt of leading (2/3)": {
+    "rel_dev": "-0.14176775",
+    "value": "2/3",
+    "within_1pct": false
+   }
+  }
+ },
+ "preregistration": "PREREGISTRATION.md",
+ "vertices": {
+  "HHH": {
+   "chain": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1230": 512
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1302": 512
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 512,
+   "leading_coefficient_chain": 512,
+   "orderings_agree_on_orders": true
+  },
+  "HHHH": {
+   "chain": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "12340": 4096
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "13042": 4096
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 4096,
+   "leading_coefficient_chain": 4096,
+   "orderings_agree_on_orders": true
+  },
+  "HHWW": {
+   "chain": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "12340": 1024
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "13042": 1024
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 1024,
+   "leading_coefficient_chain": 1024,
+   "orderings_agree_on_orders": true
+  },
+  "HHZZ": {
+   "chain": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "12340": 2304
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "01234": 1
+    },
+    "connected_leading_(q-1)": {
+     "13042": 2304
+    },
+    "connected_order": 4,
+    "factor_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 2304,
+   "leading_coefficient_chain": 2304,
+   "orderings_agree_on_orders": true
+  },
+  "HWW": {
+   "chain": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1230": 128
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1302": 128
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 128,
+   "leading_coefficient_chain": 128,
+   "orderings_agree_on_orders": true
+  },
+  "HZZ": {
+   "chain": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1230": 288
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "even_first": {
+    "classical_image": {
+     "0123": 1
+    },
+    "connected_leading_(q-1)": {
+     "1302": 288
+    },
+    "connected_order": 3,
+    "factor_orders": [
+     1,
+     1,
+     1
+    ],
+    "plain_departure_order": 1
+   },
+   "expected_8^k_prod_k": 288,
+   "leading_coefficient_chain": 288,
+   "orderings_agree_on_orders": true
+  }
+ }
+}

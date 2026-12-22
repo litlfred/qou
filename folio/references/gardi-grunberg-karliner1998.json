@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gardi-grunberg-karliner1998",
+  "type": "article-journal",
+  "title": "Can the QCD running coupling have a causal analyticity structure?",
+  "author": [
+    {
+      "family": "Gardi",
+      "given": "Einan"
+    },
+    {
+      "family": "Grunberg",
+      "given": "Georges"
+    },
+    {
+      "family": "Karliner",
+      "given": "Marek"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "volume": "1998",
+  "page": "007",
+  "DOI": "10.1088/1126-6708/1998/07/007",
+  "URL": "https://doi.org/10.1088/1126-6708/1998/07/007",
+  "note": "arXiv:hep-ph/9806462"
+}

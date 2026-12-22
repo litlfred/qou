@@ -76,6 +76,6 @@ for name, w in words.items():
 neg = sum(1 for v in out.values() if mm.mpf(v["allowed"]) < 0)
 print(f"allowed sum negative for {neg} of {len(out)} words")
 (HERE / "a3_pauli_allowed_sign_scan.witness.json").write_text(json.dumps(
-    {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_pauli_allowed_sign_scan.py",
+    {"schema": "witness/v1", "scriptFile": "computations/probes/a3_connected_channel/a3_pauli_allowed_sign_scan.py",
      "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D", "A": A,
      "reads_measured_values": False, "negative_count": neg, "n_words": len(out), "result": out}, indent=1, default=_mpf_json_default) + "\n")

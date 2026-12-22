@@ -13,7 +13,7 @@ Let $R$ be a commutative ring, let $K$ be a field of characteristic $0$, and let
      \frac{G_{[1,2,2]}(c)}{G_{K_4}(c)} = \frac{4}{3} = \frac{F(4)}{\beta_1(K_4)}.
      $$
 
-2. *Non-abelian surface holonomy factorization and quadratic hinge frustration bound.* Let $U_{ba} \in M_n(R)$ ($0 \le a \ne b \le 3$) be invertible parallel-transport matrices along the directed edges $a \to b$ of $K_4$ with $U_{ba} U_{ab} = I_n$. At basepoint $v_1$, define the two hinged facet holonomies $H_1 = U_{10} U_{02} U_{21}$ and $H_2 = U_{13} U_{32} U_{21}$ ($H_2^{-1} = U_{12} U_{23} U_{31}$), the left cheek holonomy $K_L = U_{13} U_{30} U_{01}$ ($K_L^{-1} = U_{10} U_{03} U_{31}$), and the whiskered right cheek holonomy $K_R^{(v_1)} = U_{13}(U_{30} U_{02} U_{23})U_{31}$ \cite{yekutieli2015}.
+2. *Non-abelian surface holonomy factorization and quadratic hinge frustration bound.* Let $U_{ba} \in M_n(R)$ ($0 \le a \ne b \le 3$) be invertible parallel-transport matrices along the directed edges $a \to b$ of $K_4$ with $U_{ba} U_{ab} = I_n$. At basepoint $v_1$, define the two hinged facet holonomies $H_1 = U_{10} U_{02} U_{21}$ and $H_2 = U_{13} U_{32} U_{21}$ ($H_2^{-1} = U_{12} U_{23} U_{31}$), the left cheek holonomy $K_L = U_{13} U_{30} U_{01}$ ($K_L^{-1} = U_{10} U_{03} U_{31}$), and the spoke-conjugated right cheek holonomy $K_R^{(v_1)} = U_{13}(U_{30} U_{02} U_{23})U_{31}$ \cite{yekutieli2015}.
    - Over every commutative ring $R$, $H_2 H_2^{-1} = I_n$, $K_L K_L^{-1} = I_n$, and the hinged facet holonomies satisfy the exact non-abelian Stokes factorization
      $$
      H_1 = K_L^{-1}\,K_R^{(v_1)}\,H_2, \qquad H_1 H_2^{-1} = K_L^{-1}\,K_R^{(v_1)}.

@@ -1,0 +1,247 @@
+{
+ "cases": [
+  {
+   "generation_strand": 0,
+   "patterns": [
+    {
+     "G_e_orders": [
+      3
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/3",
+       "2/3"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ]
+     ]
+    }
+   ],
+   "split_stabiliser_is_klein": true,
+   "split_stabiliser_order": 4,
+   "strand_block": "W"
+  },
+  {
+   "generation_strand": 1,
+   "patterns": [
+    {
+     "G_e_orders": [
+      3
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/3",
+       "2/3"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ]
+     ]
+    }
+   ],
+   "split_stabiliser_is_klein": true,
+   "split_stabiliser_order": 4,
+   "strand_block": "W"
+  },
+  {
+   "generation_strand": 2,
+   "patterns": [
+    {
+     "G_e_orders": [
+      3
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/3",
+       "2/3"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ],
+      [
+       "1/2",
+       "1/3",
+       "1/6"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ],
+      [
+       "1/2",
+       "1/4",
+       "1/4"
+      ]
+     ]
+    },
+    {
+     "G_e_orders": [
+      4
+     ],
+     "moduli_sq_rows_sorted": [
+      [
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ],
+      [
+       "0",
+       "1/2",
+       "1/2"
+      ]
+     ]
+    }
+   ],
+   "split_stabiliser_is_klein": true,
+   "split_stabiliser_order": 4,
+   "strand_block": "W"
+  },
+  {
+   "generation_strand": 3,
+   "split_stabiliser_is_klein": false,
+   "split_stabiliser_order": 6,
+   "strand_block": "V"
+  },
+  {
+   "generation_strand": 4,
+   "split_stabiliser_is_klein": false,
+   "split_stabiliser_order": 6,
+   "strand_block": "V"
+  }
+ ],
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy over the S5 / Bring split; reads no q0",
+ "verdict": {
+  "V_strand_forces_klein": false,
+  "W_strand_forces_klein": true,
+  "every_Z3_gives_TBM_when_i_in_W": true,
+  "remaining_choice": "order of G_e (3 gives TBM; 4 gives bimaximal or one-angle-zero)"
+ }
+}

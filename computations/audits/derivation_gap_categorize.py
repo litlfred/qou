@@ -66,7 +66,12 @@ REPO = ROOT.parent
 #: `tools/hecke-engine/src/bin/`, `.lean` under `content/**`.
 PRODUCER_SUFFIXES = (".py", ".sage", ".lean", ".rs", ".sh")
 AUDIT_WITNESS = "derivation-chain-audit.witness.json"
-SCRIPT_RE = re.compile(r"script:\s*([^\s,;]+)")
+# Use the validator's own regex, so "is this producer backed by a chain?" has
+# one answer. This module used to keep its own pattern, `script:\s*([^\s,;]+)`,
+# which was case-sensitive and kept trailing punctuation: a note reading
+# "Script: foo.py" or "script: foo.py." passed the validator and was still
+# reported here as an unbacked gap (4 chains on main, 2026-12-19).
+from derivation_chain_validator import SCRIPT_REGEX as SCRIPT_RE  # noqa: E402
 FAMILY_MIN = 2  # a producer emitting >= this many witnesses is a "family"
 
 

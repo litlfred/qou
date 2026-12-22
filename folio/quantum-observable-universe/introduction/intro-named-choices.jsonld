@@ -13,6 +13,11 @@
   "label": "sec:introduction-named-choices",
   "kind": "prose",
   "title": "Named choices",
+  "cites": [
+    "references/heckenberger-schmudgen1998",
+    "references/heckenberger-schmudgen1997",
+    "references/bhowmick-mukhopadhyay2019"
+  ],
   "defines": [
     "named-choice-n1",
     "named-choice-n2",
@@ -68,10 +73,13 @@
     "named-choice-n52",
     "named-choice-n53",
     "named-choice-n54",
+    "named-choice-n63",
     "named-choice-n64",
     "named-choice-n65",
     "named-choice-n66",
-    "named-choice-n67"
+    "named-choice-n67",
+    "named-choice-n68",
+    "named-choice-n69"
   ],
   "text": "intro-named-choices.md",
   "meta": {

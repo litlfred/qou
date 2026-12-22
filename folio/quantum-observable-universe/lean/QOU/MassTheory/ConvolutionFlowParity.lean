@@ -26,9 +26,11 @@ fails on (5,1)" was measured for `|m| ≤ 3` only. With `a_S = χ_(5,1)(W P_S) =
 `m ≥ 17` is feasible. The parity is the `cos(π t)` of the convolution flow, and it wins only until
 the Sym channel's growth `q^{2m}` overtakes the Alt/Sym weight ratio.
 
-§7c: generic ordered field for the sign lemmas; generic field for the interpolation.
+§7c: generic strict ordered commutative ring (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`)
+with invertible parameter `q : Rˣ` for the sign lemmas; generic `[CommRing R]` with units `q, qsum : Rˣ`
+(`(qsum : R) = q + q⁻¹`) for the interpolation.
 
--- Ref: [manuscript] bean qou-jfx8, qou-8r6b; composition_feasibility_a2_probe.py (the |m| ≤ 3 scan).
+-- Ref: [leitner2026] bean qou-jfx8, qou-8r6b; composition_feasibility_a2_probe.py (the |m| ≤ 3 scan).
 -/
 import Mathlib.Tactic
 
@@ -36,53 +38,59 @@ namespace QOU.MassTheory.ConvolutionFlow
 
 section Interp
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- `p_S(x) = (x + q⁻¹)/(q + q⁻¹)`. -/
-def pS (q x : K) : K := (x + q⁻¹) / (q + q⁻¹)
-/-- `p_A(x) = (q − x)/(q + q⁻¹)`. -/
-def pA (q x : K) : K := (q - x) / (q + q⁻¹)
+/-- `p_S(x) = (x + q⁻¹) · (q + q⁻¹)⁻¹`, with `qsum : Rˣ` witnessing `q + q⁻¹`. -/
+def pS (q qsum : Rˣ) (x : R) : R := (x + (↑q⁻¹ : R)) * (↑qsum⁻¹ : R)
+/-- `p_A(x) = (q − x) · (q + q⁻¹)⁻¹`, with `qsum : Rˣ` witnessing `q + q⁻¹`. -/
+def pA (q qsum : Rˣ) (x : R) : R := ((q : R) - x) * (↑qsum⁻¹ : R)
 
-theorem pow_interp_at_q (q : K) (hq2 : q + q⁻¹ ≠ 0) (m : ℕ) :
-    q ^ m = q ^ m * pS q q + (-q⁻¹) ^ m * pA q q := by
-  unfold pS pA; rw [div_self hq2]; simp
-
-theorem pow_interp_at_neg_inv (q : K) (hq2 : q + q⁻¹ ≠ 0) (m : ℕ) :
-    (-q⁻¹) ^ m = q ^ m * pS q (-q⁻¹) + (-q⁻¹) ^ m * pA q (-q⁻¹) := by
+theorem pow_interp_at_q (q qsum : Rˣ) (hq2 : (qsum : R) = (q : R) + (↑q⁻¹ : R)) (m : ℕ) :
+    (q : R) ^ m = (q : R) ^ m * pS q qsum (q : R) + (-(↑q⁻¹ : R)) ^ m * pA q qsum (q : R) := by
   unfold pS pA
-  rw [show q - -q⁻¹ = q + q⁻¹ by ring, div_self hq2]; simp
+  rw [← hq2, Units.mul_inv, sub_self, zero_mul, mul_zero, add_zero, mul_one]
+
+theorem pow_interp_at_neg_inv (q qsum : Rˣ) (hq2 : (qsum : R) = (q : R) + (↑q⁻¹ : R)) (m : ℕ) :
+    (-(↑q⁻¹ : R)) ^ m
+      = (q : R) ^ m * pS q qsum (-(↑q⁻¹ : R)) + (-(↑q⁻¹ : R)) ^ m * pA q qsum (-(↑q⁻¹ : R)) := by
+  unfold pS pA
+  rw [neg_add_cancel, zero_mul, mul_zero, zero_add,
+    show (q : R) - -(↑q⁻¹ : R) = (q : R) + (↑q⁻¹ : R) by ring, ← hq2, Units.mul_inv, mul_one]
 
 end Interp
 
 section Signs
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Odd powers**: the character is negative iff the Sym growth has not yet overtaken the
 Alt/Sym ratio. -/
-theorem odd_power_negative_iff (q aS aA : K) (hq : 0 < q) (k : ℕ) :
-    q ^ (2 * k + 1) * aS + (-q⁻¹) ^ (2 * k + 1) * aA < 0 ↔
-      q ^ (2 * (2 * k + 1)) * aS < aA := by
-  have hp : 0 < q ^ (2 * k + 1) := pow_pos hq _
-  have hneg : (-q⁻¹) ^ (2 * k + 1) = -(q ^ (2 * k + 1))⁻¹ := by
-    rw [Odd.neg_pow ⟨k, rfl⟩, inv_pow]
-  rw [hneg, show q ^ (2 * (2 * k + 1)) = q ^ (2 * k + 1) * q ^ (2 * k + 1) by ring]
-  set p := q ^ (2 * k + 1) with hpdef
-  have key : p * (p * aS + -p⁻¹ * aA) = p * p * aS - aA := by
-    field_simp
-    ring
+theorem odd_power_negative_iff (q : Rˣ) (aS aA : R) (hq : (0 : R) < (q : R)) (k : ℕ) :
+    (q : R) ^ (2 * k + 1) * aS + (-(↑q⁻¹ : R)) ^ (2 * k + 1) * aA < 0 ↔
+      (q : R) ^ (2 * (2 * k + 1)) * aS < aA := by
+  have hp : (0 : R) < (q : R) ^ (2 * k + 1) := pow_pos hq _
+  have hneg : (-(↑q⁻¹ : R)) ^ (2 * k + 1) = -((↑q⁻¹ : R) ^ (2 * k + 1)) :=
+    Odd.neg_pow ⟨k, rfl⟩ _
+  rw [hneg, show (q : R) ^ (2 * (2 * k + 1)) = (q : R) ^ (2 * k + 1) * (q : R) ^ (2 * k + 1) by ring]
+  set p := (q : R) ^ (2 * k + 1)
+  set pi := (↑q⁻¹ : R) ^ (2 * k + 1)
+  have hppi : p * pi = 1 := by
+    dsimp only [p, pi]
+    rw [← mul_pow, Units.mul_inv, one_pow]
+  have key : p * (p * aS + -pi * aA) = p * p * aS - aA := by
+    linear_combination -aA * hppi
   constructor
   · intro h
     have := mul_neg_of_pos_of_neg hp h
     rw [key] at this
     linarith
   · intro h
-    have h2 : p * (p * aS + -p⁻¹ * aA) < 0 := by rw [key]; linarith
+    have h2 : p * (p * aS + -pi * aA) < 0 := by rw [key]; linarith
     exact neg_of_mul_neg_right h2 hp.le
 
 /-- **Even powers** are nonnegative when both channel weights are. -/
-theorem even_power_nonneg (q aS aA : K) (haS : 0 ≤ aS) (haA : 0 ≤ aA) (k : ℕ) :
-    0 ≤ q ^ (2 * k) * aS + (-q⁻¹) ^ (2 * k) * aA := by
+theorem even_power_nonneg (q : Rˣ) (aS aA : R) (haS : 0 ≤ aS) (haA : 0 ≤ aA) (k : ℕ) :
+    0 ≤ (q : R) ^ (2 * k) * aS + (-(↑q⁻¹ : R)) ^ (2 * k) * aA := by
   rw [pow_mul, pow_mul, neg_sq]
   exact add_nonneg (mul_nonneg (pow_nonneg (sq_nonneg _) _) haS)
     (mul_nonneg (pow_nonneg (sq_nonneg _) _) haA)

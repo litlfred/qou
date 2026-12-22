@@ -4,8 +4,8 @@ export default proposition({
   label: "prop:colour-tube-monodromy-quantum-weyl",
   title: "The colour tube's branch-point monodromy is a quantum Weyl operator, up to equivalence",
   uses: ["def:colour-tube-casimir-monodromy", "prop:quantum-weyl-colour-swap"],
-  cites: ["toledanolaredo2002", "lusztig1993"],
-  provedIn: { cite: "toledanolaredo2002", locator: "Theorem 7.1" },
+  cites: ["toledano-laredo2000", "lusztig1993"],
+  provedIn: { cite: "toledano-laredo2000", locator: "Theorem 7.1" },
   tracking: ["qou-t3cm"],
   tags: ["colour", "monodromy", "casimir-connection", "quantum-weyl-group", "cited"],
   authorNotes: [

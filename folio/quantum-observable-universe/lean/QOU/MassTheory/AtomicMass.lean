@@ -9,6 +9,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import QOU.MassTheory.MagicNumbersFromQ
+import QOU.MassTheory.SpinOrbitLadder
 
 /-!
   QOU Atomic Mass Predictions — CODATA 2022 vs AME2020 Audit

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ivanov1992",
+  "type": "book",
+  "title": "Subgroups of Teichmüller Modular Groups",
+  "author": [
+    {
+      "family": "Ivanov",
+      "given": "Nikolai V."
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "collection-title": "Translations of Mathematical Monographs",
+  "volume": "115",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "note": "Bibliographic details entered 2026-12-14 from the work's standard citation; journal, volume and pages not checked against a DOI registry (Crossref is not reachable from this session). Used for: canonical reduction systems of subgroups of mapping class groups and their invariance under the normaliser (Ch. 5, 7)."
+}

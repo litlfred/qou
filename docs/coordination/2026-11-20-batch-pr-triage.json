@@ -66513,7 +66513,7 @@
     "folio/quantum-observable-universe/lean/QOU/Interactions/TrefoilCanonicalMassUnit.lean",
     "folio/quantum-observable-universe/lean/QOU/Knot/FigureEightSelfDuality.lean",
     "folio/quantum-observable-universe/lean/QOU/Machinery/BilinearTraceRepBasis.lean",
-    "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean"
+    "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 39,
@@ -66589,7 +66589,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean": {
+     "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean": {
       "status": "pass",
       "secs": 1.5,
       "rc": 0,

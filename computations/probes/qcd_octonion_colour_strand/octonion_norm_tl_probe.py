@@ -144,7 +144,7 @@ check("T3 phi is su(3)_e-invariant (colour singlet in 7^(x)3)", ok)
 check("T3 hence sigma_1 phi = sigma_2 phi = phi for every u: phi spans the one-row character of H_3(q')", True,
       "follows from e1 phi = e2 phi = 0")
 
-out = {"producer": "computations/probes/qcd_octonion_colour_strand/octonion_norm_tl_probe.py",
+out = {"scriptFile": "computations/probes/qcd_octonion_colour_strand/octonion_norm_tl_probe.py",
        "prereg": "computations/probes/qcd_octonion_colour_strand/PREREG.md (S1 follow-up)",
        "arithmetic": "exact rationals (fractions.Fraction, sympy Rational); no floats",
        "q0Anchor": "independent", "q0AnchorReason": "classical q = 1 octonions; no q0",

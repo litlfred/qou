@@ -1,0 +1,6 @@
+Let $L$ be the causal prefix site: a distributive lattice of causal prefixes with least element $\bot$, covered by finite joins (the Grothendieck topology of \cite{johnstone2002}, C2.1, on a lattice of downsets as in \cite{birkhoff1937}; event-structure and causal-set precedents are \cite{nielsen-plotkin-winskel1981}, \cite{diekert1990} and \cite{bombelli-lee-meyer-sorkin1987}). Let $a \mapsto V_a$ be a presheaf of commutative rings on $L$ with restriction ring maps, carrying a loop value $\delta_a \in V_a$ compatible with restriction. Then:
+
+1. $a \mapsto \mathrm{Root}(\delta_a) = \{u \in V_a : u^2 + \delta_a u + 1 = 0\}$ is a presheaf of sets on $L$;
+2. if $V$ glues along binary joins (a pair of sections agreeing on $a \wedge b$ comes from a unique section on $a \vee b$) and $V_\bot$ is the zero ring, then the presheaf of roots is a sheaf for the finite-join coverage.
+
+So a choice of chirality on each causal prefix that agrees on overlaps determines a unique chirality on their join. This is the compatibility requirement of [the gluing obstruction](#prop:component-chirality-gluing) stated as a sheaf condition: the sheaf property is exactly unique gluing along the join of two prefixes, and the obstruction says when two opposite local choices cannot be glued.

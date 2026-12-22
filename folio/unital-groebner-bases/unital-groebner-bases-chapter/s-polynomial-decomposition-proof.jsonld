@@ -16,6 +16,7 @@
   "uses": [
     "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
   ],
+  "leanVerified": true,
   "text": "s-polynomial-decomposition-proof.md",
   "provenance": "authored"
 }

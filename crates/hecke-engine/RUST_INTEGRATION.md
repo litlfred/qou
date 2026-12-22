@@ -311,7 +311,7 @@ Once Phase R5 lands and successfully solves the SDP for ⁶Li / ⁷Li:
 
 - [`prop:joint-tower-sdp-confinement`](../../folio/quantum-observable-universe/braids-and-knots/joint-tower-sdp-confinement.md)
   — design spec.
-- [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)
+- [`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)
   — consumer of the certificate.
 - [`gb-filtration-jet-order.witness.json`](../../computations/gb-filtration-jet-order.witness.json)
   — Python PoC of the certificate format.

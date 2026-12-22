@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "acharya-narayanaswamy-1997",
+  "type": "article-journal",
+  "title": "No eigenvalue in finite quantum electrodynamics",
+  "author": [
+    {
+      "family": "Acharya",
+      "given": "R."
+    },
+    {
+      "family": "Narayana Swamy",
+      "given": "P."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-th/9910008",
+  "note": "arXiv:hep-th/9910008; authors and title VERIFIED from the PDF front matter (preprint SIUE/3-96, rev. Nov 1996). UNVERIFIED: journal (possibly Int. J. Mod. Phys. A 12 (1997)). NB literature.md row 1.21 misattributes this to Baker--Johnson.",
+  "annotation": "[unreviewed]"
+}

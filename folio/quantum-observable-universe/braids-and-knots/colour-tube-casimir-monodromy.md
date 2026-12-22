@@ -17,7 +17,7 @@ $$
   \kappa_\alpha = \tfrac{\langle \alpha, \alpha \rangle}{2}\,(e_\alpha f_\alpha + f_\alpha e_\alpha),
 $$
 
-where $\kappa_\alpha$ is the Casimir operator of the $\mathfrak{sl}_2$ spanned by the root vectors $e_\alpha, f_\alpha$ and the coroot $h_\alpha$. It is flat and $W$-equivariant, so it descends to $\mathfrak{h}_{\mathrm{reg}}/W$ \cite{toledanolaredo2002}.
+where $\kappa_\alpha$ is the Casimir operator of the $\mathfrak{sl}_2$ spanned by the root vectors $e_\alpha, f_\alpha$ and the coroot $h_\alpha$. It is flat and $W$-equivariant, so it descends to $\mathfrak{h}_{\mathrm{reg}}/W$ \cite{toledano-laredo2000}.
 
 The **colour-tube connection** on $V$ is the pull-back $\varphi^*\nabla_\kappa^h$, with $V = (\mathbb{C}^3)^{\otimes 3}$ under the diagonal action. Its **branch-point monodromy** at $p \in \Delta$ is the monodromy of $\varphi^*\nabla_\kappa^h$ along a small loop around $p$, joined to a base point $z_0 \in U$ by a path. Choosing another path conjugates the monodromy.
 

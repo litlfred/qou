@@ -19,7 +19,7 @@ namespace BBorWeightTrace
 
 open Matrix H4VertexEnergy
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 def s2i (q h : R) : Matrix (Fin 6) (Fin 6) R :=
   !![-h, 1, 0, 0, 0, 0;
