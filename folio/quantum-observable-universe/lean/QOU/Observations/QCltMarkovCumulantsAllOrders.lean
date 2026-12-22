@@ -1,3 +1,7 @@
+import HeckeTemperleyLieb.MarkovColimitState
+import QOU.Core.CumulantGaussianLimit
+import QOU.Core.CutLimit
+import QOU.Observations.QCltCut
 import QOU.Observations.QCltMarkovGapFactor
 import QOU.Observations.QCltMarkovCumulantsGeneral
 
@@ -17,6 +21,10 @@ which needs no division, so `K` is any field. The theorems are
   `κ_r(S_{n+1}) − κ_r(S_n) = κ_r(S_r) − κ_r(S_{r−1})`**;
 * `kap_affine`: hence **for every `r` there are `c, d` with `κ_r(S_n) = n·c + d` for all
   `n ≥ r − 1`**.
+
+* `mom_convergesTo_gaussian`: **the central limit theorem.** For every `k`,
+  `τ_n(S_n^{2k}) / n^k → v^k (2k−1)!!` with `v = δε − ε²`, over any Archimedean ordered
+  field; `markovClassicalClt` packages it as the class `ClassicalClt`.
 
 No case split on the two branches of `ε(δε − 1) = 0` is used.
 
@@ -740,6 +748,65 @@ theorem kap_mom_five (n : ℕ) : kap (mom T n) 5 = kappa5 T n := by
 /-- Cross-check: `kap` reproduces `kappa6` of `QCltMarkovCumulantsGeneral`. -/
 theorem kap_mom_six (n : ℕ) : kap (mom T n) 6 = kappa6 T n := by
   rw [kap_six, kappa6]
+
+/-! ## The central limit theorem
+
+Linear cumulants force Gaussian moments (`CumulantGaussianLimit.grows_error`), so the
+normalised moments of `S_n` tend to those of a Gaussian of variance `δε − ε²`. -/
+
+open AlgebraTowerColimit QOU.Core.CutLimit QOU.Core.QGaussianMoments
+open QOU.Core.CumulantGaussianLimit QOU.Observations.QCltCut
+
+/-- The moment–cumulant recursion with every term on one side. -/
+theorem mom_rec (n r : ℕ) : mom T n (r + 1)
+    = ∑ j ∈ Finset.range (r + 1),
+      (r.choose j : K) * kap (mom T n) (j + 1) * mom T n (r - j) := by
+  rw [Finset.sum_range_succ, Nat.sub_self, mom_zero, Nat.choose_self, kap_succ (mom T n) r,
+    ← Fin.sum_univ_eq_sum_range
+      (fun j => (r.choose j : K) * kap (mom T n) (j + 1) * mom T n (r - j)) r]
+  push_cast
+  ring
+
+section Clt
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Central limit theorem for the Markov trace.** The normalised even moments of
+the centred generator sum converge to the moments of a Gaussian of variance
+`δε − ε²`. -/
+theorem mom_convergesTo_gaussian [Archimedean K] (k : ℕ) :
+    ConvergesTo (fun n => mom T n (2 * k) / (n : K) ^ k)
+      ((δ * ε - ε ^ 2) ^ k * (((qGaussMoment (2 * k)).eval 1 : ℤ) : K)) := by
+  obtain ⟨C, -, h⟩ := grows_error (κ := fun n => kap (mom T n)) (v := δ * ε - ε ^ 2)
+    (mom_zero T) (mom_rec T)
+    (fun n => (kap_one _).trans (mom_one T n))
+    (fun n => (kap_two _).trans (by rw [mom_two, mom_one]; ring))
+    (fun r => by
+      obtain ⟨c, d, h⟩ := kap_affine T r
+      exact grows_of_eventually_affine r c d fun n hn => h n (by omega)) k
+  refine convergesTo_div_of_rate (C := C)
+    (fun n hn => pow_pos (Nat.cast_pos.mpr hn) k) fun n hn => ?_
+  have := h n hn
+  rwa [abs_mul, Nat.abs_cast] at this
+
+/-- **The Markov trace satisfies the classical central limit class.** The algebra is
+the colimit of the Temperley–Lieb tower, with its Markov state. -/
+noncomputable def markovClassicalClt [Archimedean K] (hv : δ * ε - ε ^ 2 ≠ 0) :
+    ClassicalClt K (Lim (TLFin K δ) (incl δ)) where
+  state := T.markovState
+  state_one := T.markovState_one
+  state_comm := T.markovState_comm
+  sum n := ofₐ (TLFin K δ) (incl δ) n (S (δ := δ) ε n)
+  variance := δ * ε - ε ^ 2
+  variance_ne_zero := hv
+  evenMomentConverges k := by
+    have e : evalAt (1 : K) (qGaussMoment (2 * k))
+        = (((qGaussMoment (2 * k)).eval 1 : ℤ) : K) := by
+      simp [evalAt]
+    rw [e]
+    exact mom_convergesTo_gaussian T k
+
+end Clt
 
 end Tower
 

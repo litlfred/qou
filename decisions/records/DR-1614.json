@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1482",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1482",
+      "ref": "docs/coordination/owner-rulings.md#L1497",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1497",
       "quote": "Orientation-odd flip premise"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1482"
+      "note": "from owner-rulings.md line 1497"
     }
   ],
   "summary": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1482",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1497",
   "tags": {
     "roles": [
       "adjudicator",

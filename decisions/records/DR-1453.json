@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L135",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L135",
+      "ref": "docs/coordination/owner-rulings.md#L139",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L139",
       "quote": "Keep going on P4"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 135"
+      "note": "from owner-rulings.md line 139"
     }
   ],
   "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L135",
+  "targetLabel": "docs/coordination/owner-rulings.md#L139",
   "tags": {
     "roles": [
       "adjudicator",

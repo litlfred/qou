@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L695",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L695",
+      "ref": "docs/coordination/owner-rulings.md#L699",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L699",
       "quote": "Q1 read downward (Recommended)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 695"
+      "note": "from owner-rulings.md line 699"
     }
   ],
   "summary": "M_tower orientation: read the conditional expectation downward",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L695",
+  "targetLabel": "docs/coordination/owner-rulings.md#L699",
   "tags": {
     "roles": [
       "adjudicator",

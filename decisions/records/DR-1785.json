@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L31",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L31",
+      "ref": "docs/coordination/owner-rulings.md#L35",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L35",
       "quote": "Signed network, class level"
     },
     {
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 31"
+      "note": "from owner-rulings.md line 35"
     }
   ],
   "summary": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L31",
+  "targetLabel": "docs/coordination/owner-rulings.md#L35",
   "tags": {
     "roles": [
       "adjudicator",

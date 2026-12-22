@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L418",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L418",
+      "ref": "docs/coordination/owner-rulings.md#L422",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L422",
       "quote": "I think it is hopf link so take. That as ruling for now, but keep trefoil as backup in case need to recisit"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 418"
+      "note": "from owner-rulings.md line 422"
     }
   ],
   "summary": "The electron is σ₀σ₁σ₀ ∈ B₃, whose closure is the Hopf link",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L418",
+  "targetLabel": "docs/coordination/owner-rulings.md#L422",
   "tags": {
     "roles": [
       "adjudicator",

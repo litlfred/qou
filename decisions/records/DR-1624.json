@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1495",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1495",
+      "ref": "docs/coordination/owner-rulings.md#L1510",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1510",
       "quote": "Sweep all, re-derive results"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1495"
+      "note": "from owner-rulings.md line 1510"
     }
   ],
   "summary": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1495",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1510",
   "tags": {
     "roles": [
       "adjudicator",

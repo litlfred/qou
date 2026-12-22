@@ -52,8 +52,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L288",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L288",
+      "ref": "docs/coordination/owner-rulings.md#L292",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L292",
       "quote": "A. Both: retire N3, relabel N40"
     }
   ],
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 288"
+      "note": "from owner-rulings.md line 292"
     }
   ],
   "summary": "N3 retired as derived from N1 and N2 (the Borromean word V³ is the least product of two neutral photons); N40 (the (3,4) kaon pair) relabelled a fit, a Selected row beside the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L288",
+  "targetLabel": "docs/coordination/owner-rulings.md#L292",
   "tags": {
     "roles": [
       "adjudicator",

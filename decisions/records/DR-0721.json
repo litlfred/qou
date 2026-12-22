@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1044",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1044",
+      "ref": "docs/coordination/owner-rulings.md#L1048",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1048",
       "quote": "why stnadalone? … keep the results inside the main volume with honest label"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1044"
+      "note": "from owner-rulings.md line 1048"
     }
   ],
   "summary": "No standalone α / lepton paper: keep the results inside the main volume with honest labels",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1044",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1048",
   "tags": {
     "roles": [
       "adjudicator",
