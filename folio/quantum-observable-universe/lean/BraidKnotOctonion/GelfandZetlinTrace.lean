@@ -18,6 +18,10 @@ Jucys–Murphy element acts diagonally, by the content of the cell with the corr
 (Okounkov–Vershik). If `z` acts on these bases, for all `μ ⊢ n`, by a function `φ` of the content
 vector, then `tr z = Σ_T φ(c(T))` on `S^μ`, and
 `n! · z(1) = Σ_{μ ⊢ n} dim S^μ · Σ_{T ∈ SYT(μ)} φ(c(T))`.
+
+The simplest case is `z = Σ_{i<j} (i j) = Σ_s J_s`. Every cell of `μ` carries one label, so `z` acts
+on `S^μ` by the content sum (`sum_jucysMurphy_acts`; Frobenius, Jucys, Murphy), and so it does on
+the image of any equivariant map out of `S^μ` (`sum_swap_of_shape`).
 -/
 
 set_option autoImplicit false
@@ -213,5 +217,53 @@ theorem exists_separating (q : ℕ) (t : ℕ → ℤ) (S : List (ℕ → ℤ)) :
       rcases List.mem_cons.1 hr with rfl | hr
       · exact absurd hrt hs
       · exact h5 r hr hrt
+
+/-! ### The sum of all transpositions acts by the content sum -/
+
+/-- The labels of a standard tableau run over the cells once, so its contents add up to the content
+sum of the shape. -/
+theorem sum_contentVec {μ : YoungDiagram} (T : SYT μ) {n : ℕ} (h : nOf μ = n) :
+    ∑ s : Fin n, contentVec T s = ∑ c ∈ μ.cells, cellContent c := by
+  subst h
+  rw [← sum_coe_sort μ.cells]
+  refine (sum_congr rfl fun s _ => ?_).trans
+    (Equiv.sum_comp (JucysMurphy.tableauCellEquiv μ T.toBraidKnot) fun c => cellContent c.1)
+  rw [contentVec, QOU.SchurWeyl.cellOf_eq_tableauCellEquiv]
+
+/-- **The sum of all transpositions acts on `S^μ` by the content sum.** -/
+theorem sum_jucysMurphy_acts {n : ℕ} {μ : YoungDiagram} (h : nOf μ = n)
+    (v : SpechtSubmodule (k := k) μ) :
+    (spechtRepAt (k := k) h).asAlgebraHom (∑ s, jucysMurphy n s) v =
+      ((∑ c ∈ μ.cells, cellContent c : ℤ) : k) • v := by
+  have hb : ∀ T : SYT μ, (spechtRepAt (k := k) h).asAlgebraHom (∑ s, jucysMurphy n s)
+      ((exists_basis (k := k) μ).choose T) =
+      ((∑ c ∈ μ.cells, cellContent c : ℤ) : k) • (exists_basis (k := k) μ).choose T := by
+    intro T
+    rw [map_sum, LinearMap.sum_apply, ← sum_contentVec T h, Int.cast_sum, sum_smul]
+    exact sum_congr rfl fun s _ => actsBy_jucysMurphy s ⟨μ, h⟩ T
+  exact congrArg (fun f : End k (SpechtSubmodule (k := k) μ) => f v)
+    ((exists_basis (k := k) μ).choose.ext (f₂ := ((∑ c ∈ μ.cells, cellContent c : ℤ) : k) • 1) hb)
+
+/-- **States of a given shape.** Let the symmetric group act on `V`, and let `φ : S^μ → V` be
+equivariant. Then `Σ_{i<j} (i j)` acts on the image of `φ` by the content sum of `μ`. -/
+theorem sum_swap_of_shape {n : ℕ} {μ : YoungDiagram} (h : nOf μ = n) {V : Type*} [AddCommGroup V]
+    [Module k V] (act : Perm (Fin n) → V → V) (φ : SpechtSubmodule (k := k) μ → V)
+    (hφ : IsLinearMap k φ) (hact : ∀ g v, φ (spechtRepAt (k := k) h g v) = act g (φ v))
+    (v : SpechtSubmodule (k := k) μ) :
+    ∑ p ∈ univ.filter (fun p : Fin n × Fin n => p.1 < p.2), act (swap p.1 p.2) (φ v) =
+      ((∑ c ∈ μ.cells, cellContent c : ℤ) : k) • φ v := by
+  rw [← hφ.map_smul, ← sum_jucysMurphy_acts h v, map_sum, LinearMap.sum_apply]
+  have e : ∀ s : Fin n, (spechtRepAt (k := k) h).asAlgebraHom (jucysMurphy n s) v =
+      ∑ j ∈ univ.filter (fun j : Fin n => j < s), spechtRepAt (k := k) h (swap j s) v := by
+    intro s
+    rw [jucysMurphy, map_sum, LinearMap.sum_apply]
+    refine sum_congr rfl fun j _ => ?_
+    rw [Representation.asAlgebraHom_single, one_smul]
+  rw [sum_congr rfl fun s _ => e s]
+  change _ = (hφ.mk' φ) _
+  rw [map_sum, sum_congr rfl fun s _ => map_sum (hφ.mk' φ) _ _]
+  simp_rw [sum_filter]
+  rw [sum_comm, ← Fintype.sum_prod_type']
+  exact sum_congr rfl fun p _ => by split_ifs <;> simp [← hact]
 
 end QOU.BraidKnot.GelfandZetlinTrace

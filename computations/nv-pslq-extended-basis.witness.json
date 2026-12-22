@@ -1,19 +1,16 @@
 {
-  "scriptFile": "nv_pslq_extended_basis.py",
-  "engine": "python",
-  "auditOnly": "docs/audits/2026-05-02-4-parallel-followup-synthesis.md",
   "computation": "nv-pslq-extended-basis",
   "description": "PSLQ on the EXTENDED basis for N_v that adds the Plancherel-weighted Hecke factors [2k]_q^2/[2]_q (k=2,3,4) and the conjectured product [4]_q[6]_q[8]_q/[2]_q^3 from conj:weak-spectral-completeness.  log-basis form: integer coefficients encode multiplicative product structure.",
-  "timestamp_utc": "2026-08-23T21:09:17.873927+00:00",
+  "timestamp_utc": "2026-12-22T22:11:54.214979+00:00",
   "precision_dps": 1100,
   "inputs": {
     "q_50dp": "1.1099785827513808075916690956107688798744991218736",
     "hbar_q_50dp": "0.099081716044258507839177117518906063985258373389446",
-    "G_F_MeV_minus2": "1.1663788e-11",
+    "G_F_MeV_minus2": "1.1663787e-11",
     "G_F_relative_err": "5.14413e-7",
     "m_e_MeV": "0.51099895000",
-    "N_v_25dp": "1445519.447193341144468823",
-    "log_N_v_25dp": "14.18397929395809839826522",
+    "N_v_25dp": "1445519.509159468278403892",
+    "log_N_v_25dp": "14.18397933682582039680131",
     "N_v_codata_dps_floor": 6
   },
   "conjectured_product_structure": {
@@ -21,8 +18,8 @@
     "form_struct_value_25dp": "28.88174966114198328561785",
     "form_conj": "prod_{k=2,3,4} [2k]_q^2 / [2]_q",
     "form_conj_value_25dp": "6782.915252266050263433575",
-    "N_sym_required_struct": "50049.58024195357423440539",
-    "N_sym_required_conj": "213.1118248470551121265069",
+    "N_sym_required_struct": "50049.58238746511217649179",
+    "N_sym_required_conj": "213.1118339826737700823613",
     "interpretation": "If the conjectured product structure is exact, the categorical normalization N_sym(q) must equal N_v/P.  Authoring N_sym from first principles and matching one of these values discharges conj:weak-spectral-completeness."
   },
   "basis_labels": [
@@ -49,17 +46,17 @@
     {
       "tol_dps": 100,
       "relation": null,
-      "walltime_s": 0.8047194480895996
+      "walltime_s": 0.8434360027313232
     },
     {
       "tol_dps": 50,
       "relation": null,
-      "walltime_s": 0.7777283191680908
+      "walltime_s": 0.6940455436706543
     },
     {
       "tol_dps": 12,
       "relation": null,
-      "walltime_s": 0.8423442840576172
+      "walltime_s": 0.7905862331390381
     },
     {
       "tol_dps": 7,
@@ -114,7 +111,7 @@
       ],
       "max_abs_coef": 6,
       "residual": "7.36004209951e-7",
-      "walltime_s": 0.48928260803222656
+      "walltime_s": 0.5287344455718994
     }
   ],
   "summary": {
@@ -123,5 +120,14 @@
     "n_deep_genuine_relations": 0,
     "conclusion": "INCONCLUSIVE",
     "verdict": "Extended basis does NOT close NV-1: no log(N_v) relation at any tested tolerance.  Consistent with the conjectured form iff N_sym(q) is transcendental in the basis \u2014 N_sym must be authored explicitly before PSLQ can verify."
-  }
+  },
+  "scriptFile": "nv_pslq_extended_basis.py",
+  "scriptHash": "ba804cca80cc",
+  "scriptCommitSha": "ae47d76d377cef4eb1e2cd6abcaa9d1355a1a285",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:11:54.426130+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

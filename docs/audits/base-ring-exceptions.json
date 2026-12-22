@@ -36,6 +36,11 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/HeckeLittlewoodRichardson.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-littlewood-richardson",
+   "reason": "Hand-reviewed 2026-12-22: the Littlewood-Richardson identity for characters of words, and the uniqueness of its coefficients, are over any commutative ring in which q and the 1 - q^m are units, in the same file. Only the identification with the restriction multiplicity is over a field: the multiplicity is the finrank of a subspace (lrMult), and heckeWedderburnF is proved only over fields."
+  },
   "BraidKnotOctonion/HeckeMixedBlockWeight.lean": {
    "field-class": 1,
    "field-tactic": 10,
@@ -182,11 +187,21 @@
    "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field. It is the two-dimensional case of quantum_schur_weyl_duality, plus Lagrange interpolation at the points q^(n-2k), which divides by their differences. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
   },
+  "BraidKnotOctonion/TensorTowerLimit.lean": {
+   "field-class": 1,
+   "pr": "bean qou-lxvm",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, any field. Only the span statement uses it, through isotypicDecomp and quantum_schur_weyl_duality_sl2, which are over a field (already excepted under qou-gl34); the intertwining, injectivity and non-equivariance lemmas are over a commutative ring."
+  },
   "BraidKnotOctonion/QuantumWeylColourSwap.lean": {
    "field-class": 1,
    "field-tactic": 3,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/RossoJonesForm.lean": {
+   "field-class": 1,
+   "pr": "qou-q425",
+   "reason": "Hand-reviewed: a minimal idempotent is defined by the rank (finrank of the range) of its image in a block, and the radical and the vanishing of d_lambda cancel nonzero elements; both need a field. The quantities d_lambda = prod [2+c]/[h] and the Wedderburn isomorphism used here are over a field as well."
   },
   "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
    "field-class": 1,
