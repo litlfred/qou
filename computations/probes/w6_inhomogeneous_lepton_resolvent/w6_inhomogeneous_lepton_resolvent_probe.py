@@ -91,11 +91,42 @@ def tau_t27_h2(qv: mpf) -> mpf:
 def q_volume_rearranged(zv: mpc, qv: mpf) -> mpc:
     """Convergent Lambert rearrangement of G(z; q) = sum_{n>=1} z^n / (1 - q^-n)^2:
     G(z; q) = sum_{m>=0} (m + 1) z q^-m / (1 - z q^-m).
+
+    Evaluated via exact head m < M (with r = |z| q^{-M} <= 1/4) plus exact rearranged
+    tail sum_{k>=1} z^k q^{-kM} (M + 1 - M q^{-k}) / (1 - q^{-k})^2, stopped when the
+    proved remainder bound (M + 1) / ((1 - q^{-1})^2 (1 - r)) * r^{K+1} < tol.
     """
-    return mp.nsum(
-        lambda m: (m + mpf(1)) * zv * (qv ** (-m)) / (mpf(1) - zv * (qv ** (-m))),
-        [0, mp.inf],
-    )
+    qi = mpf(1) / qv
+    tol = mpf(10) ** (-(mp.dps + 5))
+    az = abs(zv)
+    if az == 0:
+        return mpc(0)
+    M = 0
+    r = az
+    while r > mpf(1) / 4:
+        M += 1
+        r *= qi
+    head = mpc(0)
+    qm = mpf(1)
+    for m in range(M):
+        w = zv * qm
+        head += (m + mpf(1)) * w / (mpf(1) - w)
+        qm *= qi
+    pref = (M + 1) / ((mpf(1) - qi) ** 2 * (mpf(1) - r))
+    tail = mpc(0)
+    zk = zv
+    qkm = qm
+    qk = qi
+    r_pow = r
+    while True:
+        tail += zk * qkm * (M + 1 - M * qk) / ((mpf(1) - qk) ** 2)
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        zk *= zv
+        qkm *= qm
+        qk *= qi
+    return head + tail
 
 
 def bloch_wigner(zv: mpc) -> mpf:

@@ -68,8 +68,9 @@ def main():
         m = k * k
         Kk = mp.ellipk(m); Ek = mp.ellipe(m); kp = mp.sqrt(1 - m)
         u = Kk / 2
-        dc2 = lambda v: (mp.ellipfun('dn', v, m=m) / mp.ellipfun('cn', v, m=m)) ** 2
-        Dc = mp.quad(dc2, [0, u])
+        # Exact antiderivative: int_0^u dc^2(v) dv = dn(u) sn(u)/cn(u) - E(am(u), m) + u.
+        # At u = K(m)/2, dn*sn/cn = 1 and E(am(K/2), m) = (E(m) + 1 - k')/2, so Dc = (K - E + 1 + k')/2.
+        Dc = (Kk - Ek + 1 + kp) / 2
         A = (Dc + (Ek - Kk) / Kk * u) / kp
         rho = mp.ellipfun('sn', u, m=m) / mp.ellipfun('cn', u, m=m)
         return rho, 4 * (A - rho), Kk, kp

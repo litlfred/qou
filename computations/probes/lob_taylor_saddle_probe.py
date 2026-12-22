@@ -18,7 +18,7 @@ with M any bound on 1/sin^2 between the two points. Three things are checked:
 Run:  python3 computations/probes/lob_taylor_saddle_probe.py
 """
 
-from mpmath import mp, mpf, sin, cos, log, pi, sqrt, clsin, quad
+from mpmath import mp, mpf, sin, cos, log, pi, sqrt, clsin
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
