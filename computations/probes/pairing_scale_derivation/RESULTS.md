@@ -39,3 +39,28 @@ not in this repo.)
 That bears on the "odd-even from the cell count" route. It suggests the discrete light-sector count already carries
 its own staggering with exponent 0, separate from the 1/√A reading. That is a double-count question for the light
 sector, like the Coulomb one in bulk_coefficients_derived §16. It is not scored here.
+
+## Addendum 1: does the light-sector cell count already stagger? (preregistered)
+
+Script `light_k0.py`, witness `light_k0.json`. The test covers 57 non-bulk nuclides with both neutron neighbours in
+the model and in AME. The values are three-point neutron gaps Δ⁽³⁾ in MeV, medians:
+
+| Centres | K0 (light pairing off) | P (production) | AME (label) | n |
+|---|---|---|---|---|
+| odd N | **−0.196** | 1.484 | 1.279 | 28 |
+| even N | 1.066 | 2.609 | 3.703 | 29 |
+
+⁴He: P 29.103, K0 26.558, AME 28.296 MeV.
+
+* **P1 failed.** At odd-N centres, the light-sector cell count without the added term has no pairing staggering:
+  −0.20 against AME's +1.28.
+* **P2 failed, so this is not a double count.** The light (3/2)w_tet/√A term supplies essentially all of the
+  odd-centre staggering. With it, production's 1.48 is within 16 % of AME.
+* Removing it puts ⁴He 1.74 MeV below AME, and the arm_4 Q_α median goes from 17.9 % to 68.0 % (from the producer's
+  own printout).
+
+**What it means.** The light pairing reading is doing real work, and the corpus cell count does not already carry it.
+Production's light map is a smooth polynomial in Z for most light nuclides, so it does not show the exponent-0
+staggering that qou-hkab finds in exact traces. Feeding those exact traces into the light map would be a separate
+construction, and the owner's call. The pairing scale stays a reading. Both derivation routes tried here (on-shell
+BCS, and a double count) fail. Nothing is wired.
