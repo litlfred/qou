@@ -1,11 +1,11 @@
 ---
 # qou-tnjl
-$schema: bean/1.0.0
 title: 'GAP: state Ram 1991 Thm 4.14 (Hecke Frobenius formula) in Lean; exponent illegible in OCR'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-11-29T10:14:01Z
+updated_at: 2026-12-22T16:18:33Z
 parent: qou-5tog
 ---
 
@@ -16,3 +16,8 @@ Done on branch claude/cited-results-lean-2026-11-28 (commit 34813a2a0fe): DeltaL
 ## 2026-12-13 — exponent confirmed from the PDF (thread "Test Hahn-Exton Morita connection")
 Read Ram 1991 p. 475 from `qou-private/library/ram1991-frobenius-formula/ram1991-frobenius-formula.pdf` (rendered page 15). The OCR was the problem, not the paper: Ram defines
 `q~_r(x;q) = Σ_{ν ⊢ r} q^{r - ℓ(ν)} (q - 1)^{ℓ(ν) - 1} m_ν(x)`, `q~_μ = Π_i q~_{μ_i}`, and Theorem 4.14 reads `q~_μ(x;q) = Σ_{λ ⊢ f} χ^λ(T_{γ_μ}) s_λ(x)` with `T_{γ_r} = g_{r-1} g_{r-2} ⋯ g_1`, `T_{γ_μ} = T_{γ_{μ1}} × ⋯ × T_{γ_{μk}}`. So the guess q^{r-ℓ(λ)} in this bean is right (the OCR "ℓ(v)" is ℓ(ν), the length of the summation partition ν, not of λ). Still open: the normalisation (g_i - q)(g_i + 1) = 0 versus the corpus σ² = (q - q⁻¹)σ + 1, and a Lean statement. Bean stays todo.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA). Plan: the torus-weighted trace on tensor space now exists in general n (PR #17382), so compute it on the cycle word and compare.
