@@ -2,7 +2,7 @@
 # qou-3xjy
 $schema: bean/1.0.0
 title: 'F1: full first-principles S(n)=Σ_λ dim_q(λ) Lean formalization — HLF-unlocked (606c6749bb); upgrade CyclotomicBoundaryKeystone from hardcoded D(n) to genuine q-involution tail. MINE, foreground, non-dup.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -23,3 +23,4 @@ Was in-progress with no bean update since 2026-07-19 and no main commit naming i
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8414, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 - 2026-12-22: depends on qou-anpu (Stanley q-hook/maj + RSK involution symmetry), which is being built in stages. Left unclaimed until it lands.
+- 2026-12-22: claimed by thread "Fix the unit behind the linear spectral measure" (self-serve). qou-anpu is now proved (branch claude/rsk-symmetry-growth-1797957470). Part taken now: the first-principles S(n) = Σ_λ dim_bal(λ) for every n, its involution-statistic form, S(n)|_{q=1} = I(n), and the Habiro tail D(n) defined in general with D(n)|_{q=1} = 0. Not taken yet: recomputing the hardcoded D4/D5 of CyclotomicBoundaryKeystone from the general definition.
