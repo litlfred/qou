@@ -68,7 +68,6 @@ theorem Win.sub {a b : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win a b r
 
 theorem Win.mul {a b c d : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win c d r) :
     Win (a + c) (b + d) (p * r) := by
-  classical
   intro i hi
   obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_add.mp (AddMonoidAlgebra.support_mul p r hi)
   exact ⟨add_le_add (hp x hx).1 (hr y hy).1, add_le_add (hp x hx).2 (hr y hy).2⟩
@@ -85,14 +84,8 @@ theorem Win.C (c : K) : Win 0 0 (C c : K[T;T⁻¹]) := by
   simp at this; omega
 
 theorem Win.sum {ι : Type*} (s : Finset ι) {a b : ℤ} (f : ι → K[T;T⁻¹])
-    (h : ∀ i ∈ s, Win a b (f i)) : Win a b (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using Win.zero a b
-  | insert j s hj ih =>
-      rw [Finset.sum_insert hj]
-      exact (h j (Finset.mem_insert_self j s)).add
-        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+    (h : ∀ i ∈ s, Win a b (f i)) : Win a b (∑ i ∈ s, f i) :=
+  Finset.sum_induction f (Win a b) (fun _ _ hp hr => hp.add hr) (Win.zero a b) h
 
 theorem Win.pow {a b : ℤ} {p : K[T;T⁻¹]} (hp : Win a b p) :
     ∀ m : ℕ, Win (m * a) (m * b) (p ^ m)
