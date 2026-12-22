@@ -26,7 +26,7 @@ inductive InWeight (G : ℕ → Set A) : ℕ → A → Prop
   /-- The filtration is increasing. -/
   | mono {m n : ℕ} {x : A} (h : m ≤ n) (hx : InWeight G m x) : InWeight G n x
 
-variable {K} {G H : ℕ → Set A} {m n : ℕ} {x y : A}
+variable {K} {G : ℕ → Set A} {m n : ℕ} {x y : A}
 
 /-- Zero lies in every step. -/
 theorem InWeight.zero (n : ℕ) : InWeight K G n (0 : A) :=
@@ -37,39 +37,22 @@ theorem InWeight.smul (c : K) (hx : InWeight K G n x) : InWeight K G n (c • x)
   rw [Algebra.smul_def]
   simpa using (InWeight.scalar (G := G) c).mul hx
 
-variable (K G) in
-/-- Step `n` of the weight filtration, as a submodule. -/
-def step (n : ℕ) : Submodule K A where
-  carrier := {x | InWeight K G n x}
-  zero_mem' := .zero n
-  add_mem' := .add
-  smul_mem' c _ hx := hx.smul c
-
-@[simp] theorem mem_step : x ∈ step K G n ↔ InWeight K G n x := Iff.rfl
-
-/-- The filtration is increasing. -/
-theorem step_mono (h : m ≤ n) : step K G m ≤ step K G n := fun _ hx => .mono h hx
-
-/-- The filtration is multiplicative. -/
-theorem mul_mem_step (hx : x ∈ step K G m) (hy : y ∈ step K G n) : x * y ∈ step K G (m + n) :=
-  .mul hx hy
-
-/-- **The filtration is the smallest one.** Every increasing multiplicative filtration `P` that
-contains the scalars in step `0` and the generators in their steps contains `step K G`. So a
-membership proved for few generators holds for every larger choice of generators. -/
-theorem step_le (P : ℕ → Submodule K A) (hP : Monotone P) (h1 : ∀ c : K, algebraMap K A c ∈ P 0)
-    (hmul : ∀ m n x y, x ∈ P m → y ∈ P n → x * y ∈ P (m + n)) (hG : ∀ n, G n ⊆ P n) (n : ℕ) :
-    step K G n ≤ P n := by
-  intro x hx
+/-- **The filtration is the smallest one.** Every increasing multiplicative filtration `P`, closed
+under addition, that contains the scalars in step `0` and the generators in their steps contains it.
+So a membership proved for few generators holds for every larger choice of generators. -/
+theorem InWeight.mem_of_filtration (P : ℕ → Set A) (hP : Monotone P)
+    (h1 : ∀ c : K, algebraMap K A c ∈ P 0) (hadd : ∀ n x y, x ∈ P n → y ∈ P n → x + y ∈ P n)
+    (hmul : ∀ m n x y, x ∈ P m → y ∈ P n → x * y ∈ P (m + n)) (hG : ∀ n, G n ⊆ P n)
+    (hx : InWeight K G n x) : x ∈ P n := by
   induction hx with
   | scalar c => exact h1 c
   | gen hx => exact hG _ hx
-  | add _ _ hx hy => exact (P _).add_mem hx hy
+  | add _ _ hx hy => exact hadd _ _ _ hx hy
   | mul _ _ hx hy => exact hmul _ _ _ _ hx hy
   | mono h _ hx => exact hP h hx
 
 /-- When the generators of weight `0` form a subalgebra, step `0` is that subalgebra. -/
-theorem mem_step_zero (S : Subalgebra K A) (hS : G 0 = S) : x ∈ step K G 0 ↔ x ∈ S := by
+theorem inWeight_zero_iff (S : Subalgebra K A) (hS : G 0 = S) : InWeight K G 0 x ↔ x ∈ S := by
   refine ⟨fun hx => ?_, fun hx => .gen (hS ▸ hx)⟩
   have key : ∀ n x, InWeight K G n x → n = 0 → x ∈ S := by
     intro n x hx

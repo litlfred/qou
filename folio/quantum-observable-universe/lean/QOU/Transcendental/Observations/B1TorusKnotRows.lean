@@ -38,15 +38,15 @@ theorem b1_torus_knot_rows (vol : ℕ → ℕ → ℝ) (cs : ℕ → ℕ → ℕ
       (nhds (vol p q)) := by
   have hv := vol_eq_zero p q hpq hp hq
   refine ⟨fun n => ?_, fun k hk hpk hqk m => ?_, fun m h => ?_, ?_⟩
-  · rw [hv, ofReal_zero]; exact (periodStep n).zero_mem
+  · rw [hv, ofReal_zero]; exact InWeight.zero n
   · obtain ⟨l, hl⟩ := cs_eq p q k hpq hp hq hk hpk hqk
-    have hu := (periodStep 1).smul_mem (-(csCoeff p q k + l + m)) pi_I_mem_periodStep_one
+    have hu := InWeight.smul (-(csCoeff p q k + l + m)) pi_I_mem_periodStep_one
     have h : ((cs p q k + m * Real.pi ^ 2 : ℝ) : ℂ) =
         (-(csCoeff p q k + l + m)) • ((Real.pi : ℂ) * I) * ((Real.pi : ℂ) * I) := by
       rw [hl, Algebra.smul_def, eq_ratCast]
       push_cast
       linear_combination ((csCoeff p q k + l + m) * (Real.pi : ℂ) ^ 2) * I_sq
-    exact ⟨⟨_, hu, _, pi_I_mem_periodStep_one, h⟩, h ▸ mul_mem_step hu pi_I_mem_periodStep_one⟩
+    exact ⟨⟨_, hu, _, pi_I_mem_periodStep_one, h⟩, h ▸ InWeight.mul hu pi_I_mem_periodStep_one⟩
   · obtain ⟨l, hl⟩ := cs_eq p q 1 hpq hp hq (by nlinarith) (by simp; omega) (by simp; omega)
     rw [hl] at h
     have h' := mul_right_cancel₀ (pow_ne_zero 2 Real.pi_ne_zero) h

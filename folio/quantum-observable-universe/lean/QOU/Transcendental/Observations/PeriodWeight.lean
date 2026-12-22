@@ -9,7 +9,7 @@ Weight `0`: algebraic numbers. Weight `1`: logarithms of algebraic numbers, ever
 `k ≥ 2`: the values `Li_k(z) = Σ_{m ≥ 1} z^m / m^k` at algebraic `z` in the closed unit disc. The
 filtration `periodStep` is the smallest multiplicative one containing these. A filtration with more
 generators, such as Goncharov's with all multiple polylogarithms, contains it
-(`QOU.WeightFiltration.step_le`).
+(`QOU.WeightFiltration.InWeight.mem_of_filtration`).
 
 Archimedean step: T1 pi_I_mem_periodStep_one
 -/
@@ -26,11 +26,7 @@ def periodGen : ℕ → Set ℂ
       HasSum (fun m : ℕ => z ^ (m + 1) / ((m : ℂ) + 1) ^ (k + 2)) x}
 
 /-- Step `n` of the weight filtration on periods. -/
-def periodStep (n : ℕ) : Submodule ℚ ℂ := step ℚ periodGen n
-
-/-- Step `0` consists of the algebraic numbers, so the filtration is not the trivial one. -/
-theorem mem_periodStep_zero {x : ℂ} : x ∈ periodStep 0 ↔ IsAlgebraic ℚ x :=
-  (mem_step_zero (integralClosure ℚ ℂ) rfl).trans isAlgebraic_iff_isIntegral.symm
+def periodStep (n : ℕ) : Set ℂ := {x | InWeight ℚ periodGen n x}
 
 /-- `iπ = log(-1)` has weight `1`. -/
 theorem pi_I_mem_periodStep_one : (Real.pi : ℂ) * I ∈ periodStep 1 :=

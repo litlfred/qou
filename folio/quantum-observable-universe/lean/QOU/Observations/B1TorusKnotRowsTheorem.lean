@@ -2,7 +2,6 @@ import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -33,10 +32,11 @@ theorem csCoeff_reflect {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (hk : k ≤ 
     csCoeff p q (p * q - k) = csCoeff p q k + ((2 * k - p * q : ℤ) : ℚ) := by
   have hp' : (p : ℚ) ≠ 0 := by exact_mod_cast hp
   have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast hq
+  have h : ((p : ℚ) * q)⁻¹ * (p * q) = 1 := inv_mul_cancel₀ (mul_ne_zero hp' hq')
   unfold csCoeff
   push_cast [Nat.cast_sub hk]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv]
+  linear_combination (2 * (k : ℚ) - p * q) * h
 
 /-- The two integers `j, k` of one component satisfy `j ≡ ±k` modulo `p` and modulo `q`; they give
 the same value modulo `ℤ`. -/
@@ -52,11 +52,12 @@ theorem csCoeff_component {p q j k : ℕ} (hpq : p.Coprime q) (hp : p ≠ 0) (hq
   have hp' : (p : ℚ) ≠ 0 := by exact_mod_cast hp
   have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast hq
   have hl' : (j : ℚ) ^ 2 - k ^ 2 = p * q * l := by exact_mod_cast hl
+  have h : ((p : ℚ) * q)⁻¹ * (p * q) = 1 := inv_mul_cancel₀ (mul_ne_zero hp' hq')
   refine ⟨-l, ?_⟩
   unfold csCoeff
   push_cast
-  field_simp
-  linear_combination -hl'
+  simp only [div_eq_mul_inv]
+  linear_combination -((p : ℚ) * q)⁻¹ * hl' - l * h
 
 /-- An integral coefficient forces `pq ∣ k²`. -/
 theorem dvd_sq_of_csCoeff_eq_int {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) {l : ℤ}
@@ -64,9 +65,9 @@ theorem dvd_sq_of_csCoeff_eq_int {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) {l 
   have hpq : ((p : ℚ) * q) ≠ 0 := by exact_mod_cast mul_ne_zero hp hq
   have h' : ((k : ℚ) ^ 2) = p * q * (-l : ℤ) := by
     unfold csCoeff at h
-    field_simp at h
+    have h2 := (div_eq_iff hpq).mp (neg_eq_iff_eq_neg.mp h)
     push_cast
-    linear_combination -h
+    linear_combination h2
   have : ((p * q : ℕ) : ℤ) ∣ ((k ^ 2 : ℕ) : ℤ) := ⟨-l, by exact_mod_cast h'⟩
   exact_mod_cast this
 
