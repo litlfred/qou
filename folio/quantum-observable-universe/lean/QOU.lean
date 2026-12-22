@@ -6034,6 +6034,16 @@ import QOU.Transcendental.MathlibExt.RothSiegelBound.NormAuxMatrixIntLeHouse
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLeBase
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLePow
 import QOU.Transcendental.MathlibExt.RpowAlgebra
+import QOU.Transcendental.MathlibExt.SaddleExpansion
+import QOU.Transcendental.MathlibExt.SaddleExpansion.Coordinate
+import QOU.Transcendental.MathlibExt.SaddleExpansion.ExpLeInvPow
+import QOU.Transcendental.MathlibExt.SaddleExpansion.Moment
+import QOU.Transcendental.MathlibExt.SaddleExpansion.MomentOdd
+import QOU.Transcendental.MathlibExt.SaddleExpansion.MomentZero
+import QOU.Transcendental.MathlibExt.SaddleExpansion.PrimitiveExpansion
+import QOU.Transcendental.MathlibExt.SaddleExpansion.SegmentExpansion
+import QOU.Transcendental.MathlibExt.SaddleExpansion.TaylorBound
+import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.SphereMapExtension
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
@@ -6069,6 +6079,7 @@ import QOU.Transcendental.MathlibExt.TrapezoidRule.AbsTrapezoidSubIntegralLogTwo
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules.Prop13PartTwo
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules.Prop13PartThree
+import QOU.Transcendental.MathlibExt.WatsonLemma
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.WeierstrassFactorOne
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.HasDerivAtExpSumR
