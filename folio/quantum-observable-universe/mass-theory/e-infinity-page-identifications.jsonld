@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "$E_\\infty$-page identifications with the six mass-formula terms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-jet-prefix-gb-filtration",
+    "papers/quantum-observable-universe/blocks/def-jet-prefix-block-idempotent",
     "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],

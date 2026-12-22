@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bn-mtc-action",
-  lean: { ref: "qou:QOU.bnAction", validation: "not_checked" },
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff", validation: "leanok" },
   title: "Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   tags: ["braid-group", "mtc", "anyons", "fractional-statistics"],
   uses: ["def:observable-mtc"],
@@ -14,6 +14,11 @@ export default proposition({
       "Ch. XIII, §XIII.2, Prop. XIII.2.2 (braid-group representation on V^{⊗n} in a braided monoidal category; factors through S_n iff c_{V,V}² = id)",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` now points at `braidAut_factors_iff` (`HeckeTemperleyLieb/BraidedTensorPowerAction.lean`), which covers every $n$. In any braided monoidal category, `braidAut` is the homomorphism $B_{n} \\to \\mathrm{Aut}(\\mathbf{V}^{\\otimes n})$ with $\\sigma_i \\mapsto \\mathrm{id} \\otimes c_{\\mathbf{V},\\mathbf{V}} \\otimes \\mathrm{id}$, and for $n \\geq 2$ it factors through $S_n$ if and only if $c_{\\mathbf{V},\\mathbf{V}}^2 = \\mathrm{id}$, provided $\\mathbf{1}$ is a retract of $\\mathbf{V} \\otimes \\mathbf{W}$ for some $\\mathbf{W}$. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. The Lean tensor power is right-nested and ends in the unit object. Not formalised: that a simple object of $\\mathbf{C}_{\\mathrm{any}}(N)$ satisfies the retract hypothesis (its quantum dimension is non-zero). Bean qou-d6of. This supersedes the $n = 2$ scope in the older notes below.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

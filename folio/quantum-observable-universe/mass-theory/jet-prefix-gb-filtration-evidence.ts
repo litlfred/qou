@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:jet-prefix-gb-filtration",
+  interprets: "def:jet-prefix-block-idempotent",
   label: "rem:jet-prefix-gb-filtration-evidence",
   title:
     "Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix",
-  uses: ["conj:jet-prefix-gb-filtration"],
+  uses: ["def:jet-prefix-block-idempotent"],
   tags: [
     "jet-level",
     "prefix-formula",

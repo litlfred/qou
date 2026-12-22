@@ -30,7 +30,7 @@
     "lean-formalised",
     "draft"
   ],
-  "leanRef": "qou:QOU.MassTheory.TorusInflection.inflection_iff",
+  "leanRef": "qou:QOU.Mass.TorusInflection.inflection_iff",
   "sorryFree": true,
   "text": "frenet-framing-is-not-an-invariant.md",
   "provenance": "authored"
