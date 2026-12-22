@@ -1,0 +1,67 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1611.03697v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1611.03697v5#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "26-27",
+    "block": "thm-sec-032-01"
+   },
+   {
+    "claim": "arxiv-1611.03697v5#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "27-29",
+    "block": "lem-sec-033-01"
+   },
+   {
+    "claim": "arxiv-1611.03697v5#theorem:5.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.5",
+    "pages": "27-29",
+    "block": "thm-sec-033-02"
+   },
+   {
+    "claim": "arxiv-1611.03697v5#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "45-47",
+    "block": "prop-sec-051-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "RIEMANN-HILBERT PROBLEMS FROM DONALDSON-THOMAS THEORY",
+  "reference": "bridgeland2016",
+  "authors": [
+   "TOM BRIDGELAND"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1611.03697"
+ }
+}

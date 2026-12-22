@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hjht",
+  "dcterms:title": "Formalise fulton-harris1991 in Lean (prop:exterior-square-borromean, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-21T22:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hjht--formalise-fulton-harris1991-in-lean-exterior-square-borr.md"
+  },
+  "dcterms:description": "`prop:exterior-square-borromean` (`folio/quantum-observable-universe/mass-theory/exterior-square-borromean.ts`) is provedIn **fulton-harris1991**: Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6 (exterior powers Λ^k V_{(n-1,1)} of the standard representation of S_n are the hook Specht modules V_{(n-k,1^k)}, giving Λ²(1 ⊕ V_{(9,1)}) ≅ V_{(9,1)} ⊕ V_{(8,1,1)} of dimension 9 + 36 = 45).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:QOU.MassTheory.exterior_square_borromean`\n- Block caveat: The Lean declaration exterior_square_borromean takes the dimensions 45, 9 and 36 from fields of ExteriorSquareBorromeanContext and checks 45 = 9 + 36; the S_10-decomposition Λ²V_nat ≅ V_(9,1) ⊕ V_(8,1,1) is not formalised.\n\n## Done when\n\nLean proves the statement fulton-harris1991 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"), measured on main 9676a20141: duplicate of qou-oarv, which is the bean the block tracks. The decomposition, dimensions and irreducibility are proved (`ExteriorSquarePerm.exterior_square_nat_decomposition_S10`); only the partition labels (9,1) and (8,1,1) stay cited, because Mathlib has no Specht modules, and the block note says so. Closing here; the labels stay open in qou-oarv."
+}

@@ -1,0 +1,221 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ram1991-frobenius-formula",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ram1991-frobenius-formula#theorem:2.7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.7",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#proposition:3.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "7-7",
+    "block": "prop-page-007-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:3.5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.5",
+    "pages": "8-8",
+    "block": "lem-page-008-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:3.6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.6",
+    "pages": "8-8",
+    "block": "lem-page-008-02"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:3.7",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.7",
+    "pages": "8-8",
+    "block": "lem-page-008-03"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:3.8",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.8",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:4.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.1",
+    "pages": "10-10",
+    "block": "thm-page-010-02"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#proposition:4.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.2",
+    "pages": "11-11",
+    "block": "prop-page-011-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:4.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.12",
+    "pages": "13-13",
+    "block": "lem-page-013-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:4.13",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.13",
+    "pages": "14-14",
+    "block": "thm-page-014-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:4.14",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.14",
+    "pages": "15-15",
+    "block": "thm-page-015-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:5.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "16-16",
+    "block": "thm-page-016-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#corollary:5.2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "17-17",
+    "block": "cor-page-017-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:5.4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.4",
+    "pages": "17-17",
+    "block": "thm-page-017-02"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:5.5",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "18-18",
+    "block": "thm-page-018-02"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:6.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "6.2",
+    "pages": "19-19",
+    "block": "lem-page-019-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:6.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.3",
+    "pages": "19-19",
+    "block": "thm-page-019-02"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:6.7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.7",
+    "pages": "22-22",
+    "block": "thm-page-022-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#theorem:7.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "7.1",
+    "pages": "23-23",
+    "block": "thm-page-023-01"
+   },
+   {
+    "claim": "ram1991-frobenius-formula#lemma:7.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "7.3",
+    "pages": "23-23",
+    "block": "lem-page-023-02"
+   }
+  ],
+  "tally": {
+   "paper-cited": 20
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 11,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a12b3092c74b42a7c63bd6a802ab240a91139401/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A Frobenius formula for the characters of the Hecke algebras",
+  "reference": "ram1991",
+  "authors": [
+   "Arun Ram"
+  ],
+  "issued": "1991",
+  "container": "Inventiones Mathematicae",
+  "url": "https://doi.org/10.1007/BF01243921"
+ }
+}

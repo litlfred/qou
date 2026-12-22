@@ -1,0 +1,1 @@
+import{I,we,Pe,Te,Ue}from"./entry-ptyg64hr.js";import"./entry-tjbe6a3f.js";import"./entry-6m524052.js";export{Ue as javascript,I as javascriptLanguage,Pe as jsxLanguage,Te as tsxLanguage,we as typescriptLanguage};
