@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5m3s",
+  "dcterms:title": "Discharge FccBallSurfaceEnergySmall: surface-layer self-energy E(h,h) = o(A) for FCC ball fillings",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-15T20:30:00Z",
+  "dcterms:modified": "2026-12-22T11:20:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5m3s--discharge-fcc-ball-surface-energy-premise.md"
+  },
+  "dcterms:description": "Tracks the one premise of fccBall_madelung (QOU/Transcendental/FccMadelung/MadelungAssembly.lean,\nbranch claude/5m3-radial-1797351098). Owner card 2026-12-15 18:11Z \"Premise first, then discharge\";\nowner 19:47Z: \"The only assumption is that the surface layer's self-energy is o(A). can we prove explicitly?\"\n\nPremise: h = fP - gB rho (cube-cross smeared filling minus uniform ball), |E(h,h)| <= eps * A for N large.\nNote E(h,h) = E(fP,fP) - E(u,u) - 2E(h,u), so it carries the whole surface term; no shortcut.\n\nPlan (real space, no cusp forms):\n1. Weighted cap lemma: for fixed smooth psi on S^2, sum_{a in P} psi(a/|a|) = (rho^3/6) int psi + o(R^2),\n   generalising radial_little_o / count_little_o (rows, EM2, van der Corput) with smooth angular weights.\n2. Near/far split of the kernel at D = eps R: near part <= C D ||h||_2^2; far kernel smooth.\n3. Smooth angular partition at scale theta; patch multipoles: charges o(R^2) from step 1, dipoles O(R^2 L log R).\nExpected true size O(R^2 log R) (Jarnik-type); the explicit rate follows the rate of step 1.\n\nProgress 2026-12-15 (PR #15066, owner card 21:09Z \"PR now, discharge as follow-up\"):\n- Proved and in the PR: near_energy (SurfaceNearField), far_field (SurfaceFarField).\n- Remaining: patch charges Q_j = o(R^2), i.e. a weighted FCC ball count. Scratch (compiles, not in the PR):\n  row_P2_bv, full_row_w, stepA_w in project files fcc-5M3-2026-12-15/lean/discharge/ (SAw.lean, built by mkSA.py).\n  Design notes and the obstacle (weighted Steps B/C) in fcc-5M3-2026-12-15/plan.md.\n\n## Done when\nFccBallSurfaceEnergySmall is an instance proved in Lean, sorry-free, standard axioms, so fccBall_madelung is unconditional.\n\n\n\nFiling note 2026-12-22: its old parent qou-5m3c was a task, which beans does not accept as a parent, so it is now filed under milestone qou-rtxm. It still belongs with qou-5m3c (Madelung coefficient 5M/3)."
+}

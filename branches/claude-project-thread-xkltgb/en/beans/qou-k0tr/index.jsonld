@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k0tr",
+  "dcterms:title": "OPEN: is the 1S Bethe-log constant k0 transcendental? (each truncation is, given Baker)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-19T15:30:00Z",
+  "dcterms:modified": "2026-12-22T11:20:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k0tr--is-the-1s-bethe-log-constant-k0-transcendental.md"
+  },
+  "dcterms:description": "Open conjecture. Do not complete this bean until the mathematics closes (AGENTS.md 13a).\n\n## Question\nIs `ln k0(1S)`, equivalently the series limit `S = Σ_{k≥2} (2/k − I_k)`, transcendental?\n`S = −1.788460166474283626909151395818908302326819971…` (agrees to 1e−62 across two precisions).\n\n## What is known (PR litlfred/qou#14119)\n- `I1S_log_form`: `I_{n+2} = aRat n + bLog n · ln((2n+4)/(n+1))`, rational coefficients. Proved.\n- `truncation_log_part_pos`: `bLog n = (n+2)α^(2n+2)(1−α)^4 > 0`, α=(n+1)/(n+3), so the log\n  part of every truncation is > 0. Proved, no hypothesis.\n- `truncation_transcendental`: every finite truncation is transcendental, conditional on the\n  class `BakerRationalLogs` (Baker 1966; Hermite–Lindemann suffices). No instance.\n- Exact probe `bethe_log_truncation_log_part_probe.py`: Λ_N ≠ 0 for N ≤ 200 (now subsumed).\n\n## Shape of the limit (scope a)\n`Σ_k g_k(y) = 16/(1−y²)³ · [geometric in q + y(1−y²)·q·Φ(q,1,1−y)]`, Φ the Lerch\ntranscendent. With `Φ(q,1,1−y) = ∫₀¹ t^(−y)/(1−qt) dt`, S is a double integral of an algebraic\nfunction times `t^(−y)`: NOT shown to be an exponential period (CORRECTED 2026-12-19 17:30Z: the t-exponent\ndepends on s, so the integrand is exp(-y(s) ln t)·algebraic, not KZ form). S is a convergent\nseries of exponential periods; whether S is itself a period/exponential period is open.\n\n## Negatives\nPSLQ at 60 digits: no relation with bases 1, ln2, ln3, π², ζ(3), Li₂(1/2), Li₂(1/3) and\nproducts to weight 3. Scope (a): absence of a small relation, not a proof of irreducibility.\n\n## Next honest steps\n1. Literature: transcendence of Lerch values Φ(q,1,a) at rational a and of integrals of t^(−y);\n   Nesterenko/Shidlovskii (E- and G-functions) may apply to the y-integral.\n2. Check whether the inner sum is a G-function in q; if so Siegel–Shidlovskii type results may\n   apply after integration in y.\n3. Extend PSLQ with Lerch/Hurwitz-zeta derivative bases ψ'(a), Catalan-type constants.\n\nAudit: docs/audits/hydrogen-spectral-algebra/2026-12-19-k0-transcendence-preregistration.md\n\n## 2026-12-19 17:35Z (claimed by thread E8a3oG)\n- Literature search: only numerical evaluations of ln k0 (e.g. quant-ph/0504001); no closed form or\n  transcendence statement found (search, not full reading).\n- Extended PSLQ at 80 digits on L = ln k0 with bases incl. gamma, ln pi, Catalan, psi'(1/3), psi'(1/4),\n  pi*ln2, e^-1,e^-2,e^-4: negative. One returned relation (coeffs ~3.5e5) had residual 1.6e-60 at 85\n  digits, so rejected as spurious.\n- S to 85 digits: -1.788460166474283626909151395818908302326819971271001011666793898732916825572023533737\n- Remaining next steps: G-function / Siegel-Shidlovskii route for the inner sum in q at fixed s;\n  check whether the s-integral of Lerch(s^2,1,-y(s)) reduces (e.g. to Hurwitz-zeta derivatives).\n- 17:45Z assessment of the G-function route: at fixed s the inner sum Σ_k s^(2k)/(k − y(s)) is a\n  Lerch series whose parameter y(s) = (1−s)/(1+s) moves with the integration variable. The\n  Siegel–Shidlovskii (E-functions) and Chudnovsky/André (G-function values) results need fixed\n  algebraic parameters evaluated at algebraic points, so neither applies to the s-integral directly.\n  No near-term route is left in this thread. The bean goes back to todo and stays open."
+}

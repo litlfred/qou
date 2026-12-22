@@ -1,0 +1,158 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0506456v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0506456v1#lemma:4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "16-19",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#theorem:7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "7",
+    "pages": "39-70",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#corollary:3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "39-70",
+    "block": "cor-sec-010-02"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#theorem:8",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "8",
+    "pages": "39-70",
+    "block": "thm-sec-010-03"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#corollary:4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "39-70",
+    "block": "cor-sec-010-05"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#lemma:5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "39-70",
+    "block": "lem-sec-010-06"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#lemma:6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "6",
+    "pages": "39-70",
+    "block": "lem-sec-010-07"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#corollary:5",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "39-70",
+    "block": "cor-sec-010-08"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#corollary:5",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "39-70",
+    "block": "cor-sec-010-10"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#lemma:7",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "7",
+    "pages": "39-70",
+    "block": "lem-sec-010-11"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#lemma:8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "8",
+    "pages": "39-70",
+    "block": "lem-sec-010-12"
+   },
+   {
+    "claim": "arxiv-math-0506456v1#lemma:9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "9",
+    "pages": "39-70",
+    "block": "lem-sec-010-13"
+   }
+  ],
+  "tally": {
+   "paper-cited": 12
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 16,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/quantum-observable-universe/lean/QOU/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/speculative-open-problems/vol41-transcendence-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9fc17955615912ed2a9dd72fbd0fafaf7d65cbaf/folio/speculative-open-problems/vol41-transcendence-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Asymptotics of the quantum invariants for surgeries on the figure 8 knot",
+  "reference": "andersen-hansen2006",
+  "authors": [
+   "Jørgen Ellegaard Andersen",
+   "Søren Kold Hansen"
+  ],
+  "issued": "2006",
+  "container": "Journal of Knot Theory and Its Ramifications",
+  "url": "https://doi.org/10.1142/S0218216506004555"
+ }
+}

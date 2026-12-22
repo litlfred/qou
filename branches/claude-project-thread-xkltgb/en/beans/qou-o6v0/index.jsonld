@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o6v0",
+  "dcterms:title": "α preformation: derive the radial-overlap constant κ (quasi-spin ratios only so far)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-20T11:05:53Z",
+  "dcterms:modified": "2026-12-22T11:56:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o6v0--%CE%B1-preformation-derive-the-radial-overlap-constant.md"
+  },
+  "dcterms:description": "Split from qou-q0gw (2026-12-20). Quasi-spin W = N(Ω−N+1) fixes S(212Po)/S(210Po)=5 and S(214Po)/S(210Po)=8 (−0.21, −0.22 dex vs empirical 8.09, 13.14); the absolute radial-overlap constant κ is not derived. Witness computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json (P1); Lean QOU/Nuclear/AlphaSeniorityPreformation.lean. Derive, no fit.\n\n_2026-12-22T11:53:56Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).\n\n## 2026-12-22 — duplicate merge (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)\n**Duplicate `qou-s3mt` merged in and scrapped.** Its body is the same as this bean's up to wording (quoted on `qou-s3mt`), and it had no notes beyond its claim. This is the one bean for the question, as `qou-q0gw` line 67 names it. Released to `todo`."
+}

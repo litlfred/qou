@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4sey",
+  "dcterms:title": "Drum step 6: the reading-3 (γγ) ILP through the ribbon twist",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-22T11:22:14Z",
+  "dcterms:modified": "2026-12-22T11:22:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4sey--drum-step-6-the-reading-3-%CE%B3%CE%B3-ilp-through-the-rib.md"
+  },
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/14300 (#14300). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence."
+}

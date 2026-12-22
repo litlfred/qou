@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison",
+  "kind": "remark",
+  "title": "Diagnostic Cottingham versus lattice $\\Delta E_{\\mathrm{EM}}(\\mathfrak{n} - \\mathfrak{p})$ sign comparison and heavy-meson spin-hyperfine origin-density ratio $|\\psi_{b\\bar{b}}(0)|^2 / |\\psi_{c\\bar{c}}(0)|^2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+  "cites": [
+    "references/cottingham1963",
+    "references/borsanyi-et-al-2015",
+    "references/de-rujula-georgi-glashow1975",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "eightfold-way",
+    "nucleon-mass-splitting",
+    "cottingham-formula",
+    "hyperfine-splitting",
+    "quarkonium",
+    "benchmarks"
+  ],
+  "text": "cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison">en/quantum-observable-universe/#rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark III.2.172</span> <strong>Diagnostic Cottingham versus lattice <code class="language-math math-inline">\Delta E_{\mathrm{EM}}(\mathfrak{n} - \mathfrak{p})</code> sign comparison and heavy-meson spin-hyperfine origin-density ratio <code class="language-math math-inline">|\psi_{b\bar{b}}(0)|^2 / |\psi_{c\bar{c}}(0)|^2</code>.</strong> <em>Empirical Cottingham and heavy-meson hyperfine comparison boundaries.</em> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:cottingham-charge-sq-and-jucys-murphy-hyperfine">the Cottingham charge-square polarization and Jucys--Murphy hyperfine theorem</a> at the local ambient patch benchmark <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">q_0^2 - q_0^{-2} = 0.42039870\dots</code>) under <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code> with zero fitted parameters separates what is unconditionally proved from two remaining spatial wavefunction premises:</p>
+<ol>
+<li>
+<p><em>Intra-nucleon electromagnetic sign opposition versus absolute dispersive scale.</em> The cleared-<code class="language-math math-inline">9</code> <code class="language-math math-inline">-\tfrac{1}{3}</code> one-body and <code class="language-math math-inline">-\tfrac{1}{3}</code> two-body charge-square differences match the negative sign of lattice QCD+QED <code class="language-math math-inline">\Delta m_{\mathfrak{n}\mathfrak{p}}^{\mathrm{QED}} = -1.00 \pm 0.16\;\mathrm{MeV}</code> <span class="cite" data-keys="cottingham1963 borsanyi-et-al-2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cottingham1963/">Cottingham 1963</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/">Borsanyi et al. 2015</a>]</span> opposite to strong-isospin <code class="language-math math-inline">\Delta m_{\mathfrak{n}\mathfrak{p}}^{\mathrm{QCD}} = +2.52 \pm 0.17\;\mathrm{MeV}</code> (<code class="language-math math-inline">\Delta m_{\mathfrak{n}\mathfrak{p}} = +1.29333251\;\mathrm{MeV}</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>). At <code class="language-math math-inline">q_0</code>, the unselected diagnostic scale <code class="language-math math-inline">-\tfrac{2}{3}\alpha_{\mathrm{EM}}(q_0)\,m_{\pi^\pm} = -0.6801\;\mathrm{MeV}</code> implies <code class="language-math math-inline">\Delta_{\mathrm{strong}}^{\mathrm{diag}} = +1.9734\;\mathrm{MeV}</code> against <code class="language-math math-inline">(m_d - m_u)(2\;\mathrm{GeV}) = +2.54\;\mathrm{MeV}</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>; deriving both the dispersive Cottingham loop integral and the nucleon scalar isospin matrix element <code class="language-math math-inline">Z_N = \Delta_{\mathrm{strong}} / (m_d - m_u)</code> from <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code> remains an explicit conditional premise.</p>
+</li>
+<li>
+<p><em>Heavy-meson vector-minus-pseudoscalar hyperfine splittings and origin-density scaling.</em> Across the heavy-meson spin-<code class="language-math math-inline">1</code> minus spin-<code class="language-math math-inline">0</code> doublets <span class="cite" data-keys="de-rujula-georgi-glashow1975 pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/de-rujula-georgi-glashow1975/">De Rújula et al. 1975</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Heavy-meson doublet</th>
+<th align="right">Spin-<code class="language-math math-inline">1</code> mass (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Spin-<code class="language-math math-inline">0</code> mass (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Observed <code class="language-math math-inline">\Delta M_{\mathrm{hyp}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Ratio vs <code class="language-math math-inline">J/\psi - \eta_c</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">J/\psi(1S) - \eta_c(1S)</code> (<code class="language-math math-inline">c\bar{c}</code>)</td>
+<td align="right"><code class="language-math math-inline">3096.900</code></td>
+<td align="right"><code class="language-math math-inline">2984.1</code></td>
+<td align="right"><code class="language-math math-inline">112.80</code></td>
+<td align="right"><code class="language-math math-inline">1.0000</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">D^{*}(2007)^0 - D^0</code> (<code class="language-math math-inline">c\bar{u}</code>)</td>
+<td align="right"><code class="language-math math-inline">2006.85</code></td>
+<td align="right"><code class="language-math math-inline">1864.84</code></td>
+<td align="right"><code class="language-math math-inline">142.01</code></td>
+<td align="right"><code class="language-math math-inline">1.2590</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Upsilon(1S) - \eta_b(1S)</code> (<code class="language-math math-inline">b\bar{b}</code>)</td>
+<td align="right"><code class="language-math math-inline">9460.40</code></td>
+<td align="right"><code class="language-math math-inline">9398.7</code></td>
+<td align="right"><code class="language-math math-inline">61.70</code></td>
+<td align="right"><code class="language-math math-inline">0.5470</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cancelling the universal Jucys--Murphy spin gap <code class="language-math math-inline">q_0^2 - q_0^{-2}</code> in the contact cross-ratio between charmonium (<code class="language-math math-inline">m_c = 1.2730\;\mathrm{GeV}</code>) and bottomonium (<code class="language-math math-inline">m_b = 4.183\;\mathrm{GeV}</code>, <code class="language-math math-inline">(m_b / m_c)^2 = 10.7974</code>) against <code class="language-math math-inline">(J/\psi - \eta_c) / (\Upsilon(1S) - \eta_b(1S)) = 1.8282</code> gives <code class="language-math math-inline">|\psi_{b\bar{b}}(0)|^2 / |\psi_{c\bar{c}}(0)|^2 = (m_b / m_c)^2 / 1.8282 \approx 5.906 \neq 1</code>, refuting constant origin-wavefunction scaling (<code class="language-math math-inline">|\psi(0)|^2 = \text{const}</code>) without free parameters and leaving the spatial origin-density ratio <code class="language-math math-inline">|\psi_{Q\bar{q}}(0)|^2</code> conditional on a zero-fit linear-plus-Coulomb string-tension derivation.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Diagnostic Cottingham versus lattice $\Delta E_{\mathrm{EM}}(\mathfrak{n} - \mathfrak{p})$ sign comparison and heavy-meson spin-hyperfine origin-density ratio $|\psi_{b\bar{b}}(0)|^2 / |\psi_{c\bar{c}}(0)|^2$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine</li><li>papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition</li><li>papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine</dd>
+<dt>cites</dt><dd><ul><li>references/cottingham1963</li><li>references/borsanyi-et-al-2015</li><li>references/de-rujula-georgi-glashow1975</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>nucleon-mass-splitting</li><li>cottingham-formula</li><li>hyperfine-splitting</li><li>quarkonium</li><li>benchmarks</li></ul></dd>
+<dt>text</dt><dd>cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

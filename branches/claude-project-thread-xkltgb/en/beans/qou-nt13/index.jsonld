@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt13",
+  "dcterms:title": "N-table: Nuclear length and conventions (N45, N47)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-22T11:22:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt13--n-table-nuclear-length-and-conventions-n45-n47.md"
+  },
+  "dcterms:description": "Epic for the register group \"Nuclear length and conventions\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice).\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/16130 (#16130: N-table: N44 and N47 rows state their proved freedom), linked 2026-12-22 when the owner chose \"File all of them\"."
+}
