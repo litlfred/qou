@@ -8,7 +8,7 @@ priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-22T16:25:27Z
-updated_at: 2026-12-22T16:25:27Z
+updated_at: 2026-12-22T17:46:00Z
 parent: qou-u3jb
 ---
 
@@ -26,3 +26,6 @@ Each block has a current independent narrative–Lean agreement verdict, or its 
 
 ## 2026-12-22 progress
 Nine of the eleven reviewed, all pass: PR #17402 (with qou-122b's block). The other two are on an owner card: categorical-action-jet-sequence (the categorical Lean proof is written; it needs an independent review, since the reviewer here wrote it) and categorical-jet-prolongation (the text needs ⊗ right exact for (A⊗A)/I² to be an algebra). Patch: /mnt/project-files/universe-chapter-am-2026-12-22/jet-changes.patch. Tracking issue #17400.
+
+## 2026-12-22 17:46Z
+PR #17402 merged (0601d0de96): nine of the eleven done. categorical-action-jet-sequence and categorical-jet-prolongation still wait for the owner card.

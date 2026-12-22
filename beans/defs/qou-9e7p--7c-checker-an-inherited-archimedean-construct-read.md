@@ -2,13 +2,13 @@
 # qou-9e7p
 $schema: bean/1.0.0
 title: '§7c checker: an inherited archimedean construct reads as gratuitous R'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:45:03Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T17:46:00Z
 parent: qou-rtxm
 ---
 
@@ -274,3 +274,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: check-sidecars.sh still classifies per file; no inheritance-aware change found on main.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 claimed
+Thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFepCMM6CW). Scope: the checker only (tooling). The ℝ→K generalisation of the six files is not started; it needs an owner decision.
