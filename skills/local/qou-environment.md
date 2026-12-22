@@ -524,15 +524,21 @@ To extract the deploy infrastructure for another repo, copy `deploy/`,
 ### Session-start hook
 
 `SessionStart` hooks in `.claude/settings.json` run, in order:
-`setup-lean-toolchain.sh` (Lean toolchain setup —
-output redirected to `${TMPDIR:-/tmp}/qou-setup-lean.log`), `lean-build-bg.sh`
-(background build; output to `${TMPDIR:-/tmp}/qou-lean-build-bg.log`, status to
-`/tmp/qou-lean-build-status.json`), `mount-fsh-guts.sh` (platform and beans
-mount), the platform's `cat-harness-tools/scripts/setup-elan-symlinks.sh` (puts
-elan/lake/lean on every shell's PATH; it runs after the mount because qou no
-longer keeps its own copy, T11 / bean qou-aq9i), and `session-start-coord-sweep.sh` (surfaces
-the active bean work-plan + sibling-PR coordination). The Lean scripts source
-`scripts/lib/lean-env.sh` for shared environment detection and exit quietly when
+`mount-fsh-guts.sh` (platform and beans mount; first, because the Lean
+scripts load the platform's `lean-env.sh`), `setup-lean-toolchain.sh` (Lean
+toolchain setup and olean cache restore — output redirected to
+`${TMPDIR:-/tmp}/qou-setup-lean.log`), the background `build-pyhecke-native.sh`
+and `fix-python-pdf-deps.sh`, the platform's
+`cat-harness-tools/scripts/setup-elan-symlinks.sh` (puts elan/lake/lean on
+every shell's PATH), `lean-build-bg.sh` (background build; output to
+`${TMPDIR:-/tmp}/qou-lean-build-bg.log`, status to
+`/tmp/qou-lean-build-status.json`), and `session-start-coord-sweep.sh`
+(surfaces the active bean work-plan + sibling-PR coordination). qou keeps no
+copy of the platform's scripts (T11 / bean qou-aq9i). The Lean scripts source
+`scripts/lib/lean-env.sh`, which sets qou's paths and loads
+`cat-harness-tools/scripts/lib/lean-env.sh` (it stops with a message when the
+platform is not mounted; a CI job runs `.github/mount-from-lock.sh` first).
+They exit quietly when
 `release.lean-lang.org` is firewalled, so a sandbox without Lean does not flood
 the session transcript. If Lean is unavailable and the request requires it, the
 editor skill suggests the `lean_setup` MCP tool rather than silently failing.
