@@ -133,9 +133,11 @@ def pairEquiv : (Π i j, n i → p j → M E F b c i j) ≃ₗ[R] V where
     simp only [← map_sum]
     rw [hF.sum_apply]
 
+omit [DecidableEq ι] [DecidableEq κ] in
 @[simp] theorem pairEquiv_apply (f : Π i j, n i → p j → M E F b c i j) :
     pairEquiv b c hE hF hEF f = ∑ i, ∑ j, ∑ k, ∑ l, E i k (b i) (F j l (c j) (f i j k l)) := rfl
 
+omit [DecidableEq ι] [DecidableEq κ] in
 include hE hF hEF in
 /-- **The first factor acts on the first index.** If `T ∘ E i k' m = ∑ k, a i k k' • E i k m`
 then `T (Φ f) = Φ (fun i j k l ↦ ∑ k', a i k k' • f i j k' l)`:
@@ -156,6 +158,7 @@ theorem pairEquiv_left (T : Module.End R V) (a : ∀ i, n i → n i → R)
   refine Finset.sum_congr rfl fun k _ => ?_
   exact Finset.sum_comm
 
+omit [DecidableEq ι] [DecidableEq κ] in
 include hE hF hEF in
 /-- **The second factor acts on the second index**: the block `1 ⊗ ρ_ν(b)`. -/
 theorem pairEquiv_right (T : Module.End R V) (a : ∀ j, p j → p j → R)
