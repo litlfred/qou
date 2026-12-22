@@ -430,7 +430,7 @@
   "QOU/Transcendental/Nuclear/TowerGeometricSumTsum.lean": 1,
   "QOU/Transcendental/Nuclear/TransferMatrixNoSurfaceTermReal.lean": 4,
   "QOU/Transcendental/Nuclear/UnitaryLineNoEnergy.lean": 1,
-  "QOU/Transcendental/Observations/BraneTowerResolvent.lean": 2,
+  "QOU/Transcendental/Observations/BraneTowerResolvent.lean": 1,
   "QOU/Transcendental/Observations/CasimirEpsilonVacuumReal.lean": 2,
   "QOU/Transcendental/Observations/ConnectorVol41ChainReal.lean": 11,
   "QOU/Transcendental/Observations/CrossingDiscriminantThetaFree.lean": 1,
