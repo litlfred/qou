@@ -3,6 +3,21 @@
 # degree-2 Magnus coefficients; no q enters anywhere.
 """The cyclic square DOES reopen Milnor -- and the all-positive case I already merged does it.
 
+RESTATED ON beta_Bor, 2026-12-22 (bean qou-5788). The nucleon core is now the
+Borromean word (sigma_0 sigma_1^-1)^3 (owner rulings 2026-12-15, 2026-12-19; the
+default since 2026-09-05), and the counts quoted below were taken on the older
+grouped word. On beta_Bor, over the same 11104 insertions:
+
+    spanning triples (16 patterns x 189)                     3024
+      Delta = 0  (all three linking numbers vanish)              9   ->   9 nonzero
+      Delta = 1                                               2646   ->   0 nonzero
+      Delta = 2                                                369   -> 369 nonzero
+
+So "Delta = 0 is never reached" is FALSE on beta_Bor. It is reached in 9 cases, all
+in the all-positive arm, and mubar = 1 in each: a genuine integer invariant, not a
+residue. The probe's title therefore holds on beta_Bor in a stronger form. The rest
+of this docstring is the grouped-word record.
+
 Beans qou-768r (route 3), qou-2g9j. This CORRECTS THE FRAMING of my own merged
 probe `cyclic_square_does_not_reopen_milnor_probe.py` (#6634, 046296ff06).
 
@@ -214,37 +229,32 @@ def main() -> int:
     )
     b.set_audit_only("docs/audits/2026-09-04-carrier-derivation-held-literature-ledger.md")
     b.set_description(
-        "EXPLORATORY. CORRECTS THE FRAMING of my own merged probe "
-        "cyclic_square_does_not_reopen_milnor_probe.py (#6634). That probe measured that "
-        "the cyclic-square insertion never drives all three pairwise linking numbers to "
-        "zero -- confirmed here, 0 of 3008 spanning cases across all 16 inserted-sign "
-        "patterns -- and inferred from it that route 3's conclusion survives, on the "
-        "grounds that Delta != 0 makes mubar 'not a genuine integer'. That conflates "
-        "'not an integer' with 'no obstruction': mubar lives in Z/Delta and a NONZERO "
-        "RESIDUE is still a nonvanishing invariant. It never computed mubar. Computing "
-        "it: 563 of 3008 spanning triples carry nonzero mubar (Delta=2: 5, Delta=3: 187, "
-        "Delta=4: 371) -- and 2 of those are in that probe's OWN all-positive arm, at "
-        "Delta = 2 with mubar = 1, which is precisely the one bit route 3's stated "
-        "Delta = 2 residual is about. The probe's title therefore over-claims against its "
-        "own scope note, which says plainly that the Delta = 2 triples are untouched. "
-        "STRUCTURAL HALF: the join is sign-independent -- span3 is 188 for every one of "
-        "the 16 patterns, identically, because the insertion's permutation is a 3-cycle "
-        "whatever the signs; signs move only the linking VALUES. This does NOT refute "
-        "route 3 or its Lean, both of which concern the UNPERTURBED carrier at Delta = 0 "
-        "(control A re-measures that null: 294 triples, 0 nonzero). Scope (a): one "
-        "insertion shape, one base branch, sampled positions, 4 isotopes. Nothing wired."
+        "EXPLORATORY. On the current nucleon core beta_Bor = (sigma_0 sigma_1^-1)^3, "
+        "inserting the cyclic square (g_m g_{m+1})^2 into the canonical atom word does "
+        "reopen Milnor's triple invariant: "
+        f"{res['nonzero_mubar_total']} of {res['spanning_three_components']} spanning "
+        f"triples carry nonzero mubar (by Delta: {res['nonzero_mubar_by_delta']}). "
+        f"{res['with_all_three_linking_zero']} of them have all three pairwise linking "
+        "numbers zero, so mubar is a genuine integer there; all of those lie in the "
+        "all-positive arm. This replaces the reading on the older grouped word, where "
+        "Delta = 0 was never reached (0 of 3008) and the nonzero values were residues "
+        "mod Delta. The join is sign-independent: every one of the 16 sign patterns gives "
+        "the same spanning count, because the insertion's permutation is a 3-cycle. This "
+        "does NOT refute route 3 or its Lean, both of which concern the UNPERTURBED "
+        "carrier (control A). Scope (a): one insertion shape, one base branch, sampled "
+        "positions, 4 isotopes. Nothing wired."
     )
 
     b.add_data("what_is_being_corrected", {
         "target": "computations/probes/cyclic_square_does_not_reopen_milnor_probe.py (#6634, 046296ff06)",
-        "its_measurement_CONFIRMED": ("the insertion spans 3 components in 188 of 694 "
-                                      "all-positive insertions and never drives all three "
-                                      "pairwise linking numbers to zero -- reproduced here "
-                                      "through a second, independently written analyse()"),
+        "its_measurement_on_beta_Bor": (f"the insertion spans 3 components in {ap['span3']} "
+                                        "all-positive insertions; all three pairwise linking "
+                                        f"numbers vanish in {res['with_all_three_linking_zero']} "
+                                        "(0 of 188 on the older grouped word)"),
         "its_inference_REFUTED": ("'Delta != 0, so mubar is not a genuine integer there "
                                   "anyway' does not give 'no obstruction'. mubar lives in "
                                   "Z/Delta; a nonzero residue is a nonvanishing invariant, "
-                                  "and Delta = 2 with mubar = 1 IS route 3's one bit"),
+                                  "and on beta_Bor Delta = 0 is reached as well"),
         "it_never_computed_mubar": True,
         "its_own_scope_note_was_right": ("that probe's witness already says 'the Delta = 2 "
                                          "one-bit triples are untouched'. The scope note is "
@@ -263,9 +273,9 @@ def main() -> int:
         "reason": ("the insertion's permutation s_m s_{m+1} s_m s_{m+1} is a 3-cycle on "
                    "{m, m+1, m+2} for every sign choice, so WHICH components are joined "
                    "cannot depend on the signs -- only the linking VALUES can move"),
-        "consequence": ("Delta = 0 is unreachable in every pattern (the merged probe's "
-                        "measured claim, extended 16-fold) while mubar is nonzero in 563 "
-                        "cases (its inferred claim, which fails)"),
+        "consequence": (f"Delta = 0 is reached {res['with_all_three_linking_zero']} times and "
+                        f"mubar is nonzero in {res['nonzero_mubar_total']} cases, by sign "
+                        "pattern as tabulated in `measured`"),
     })
     b.add_data("control_A_unperturbed_reproduces_the_merged_null", ctl_a)
     b.add_data("control_B_borromean", dict(ctl_b, note=(
@@ -294,17 +304,25 @@ def main() -> int:
     b.add_assertion(
         name="the_all_positive_arm_DOES_carry_nonzero_mubar",
         computed="1" if ap["nonzero"] > 0 else "0", expected="1", tolerance="0", unit="bool",
-        source=(f"{ap['nonzero']} of {ap['span3']} spanning insertions, at Delta = 2 with "
-                "mubar = 1. This is the merged probe's own arm, which is what makes it a "
-                "correction rather than a new measurement."),
+        source=(f"{ap['nonzero']} of {ap['span3']} spanning insertions. This is the "
+                "merged probe's own arm, which is what makes it a correction rather than a "
+                "new measurement."),
     )
     b.add_assertion(
-        name="Delta_zero_is_never_reached_in_ANY_sign_pattern",
-        computed=str(res["with_all_three_linking_zero"]), expected="0", tolerance="0",
-        unit="insertions",
-        source=(f"over {res['spanning_three_components']} spanning insertions. Confirms and "
-                "extends 16-fold the merged probe's MEASURED claim -- it is the inference "
-                "drawn from it, not the measurement, that fails."),
+        name="Delta_zero_is_reached_only_in_the_all_positive_arm_and_mubar_is_nonzero_there",
+        computed=str(res["with_all_three_linking_zero"]),
+        expected=str(sum(1 for c in res["all_positive_nonzero_cases"] if c["Delta"] == 0)),
+        tolerance="0", unit="insertions",
+        source=(f"over {res['spanning_three_components']} spanning insertions on beta_Bor. "
+                "Left: triples with all three linking numbers zero, over all 16 sign "
+                "patterns. Right: all-positive triples with Delta = 0 and mubar nonzero. "
+                "Equality says every Delta = 0 triple is all-positive and obstructed."),
+    )
+    b.add_assertion(
+        name="Delta_zero_is_reached_on_beta_Bor",
+        computed="1" if res["with_all_three_linking_zero"] > 0 else "0", expected="1",
+        tolerance="0", unit="bool",
+        source="without this the equality above would pass vacuously at 0 = 0.",
     )
     b.add_assertion(
         name="the_join_is_sign_independent",

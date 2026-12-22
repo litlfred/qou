@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L288",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L288",
+      "ref": "docs/coordination/owner-rulings.md#L481",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L481",
       "quote": "Keep it. Ruled"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 288"
+      "note": "from owner-rulings.md line 481"
     }
   ],
   "summary": "Generated JSON-LD keeps `@base` inline in each node's context; `@id`s and links stay relative",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L288",
+  "targetLabel": "docs/coordination/owner-rulings.md#L481",
   "tags": {
     "roles": [
       "adjudicator",

@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": null,
-        "note": "PDF verified: 'MC Elements in Pronilpotent DG Lie Algebras' by Amnon Yekutieli, arXiv:1103.1035 (published JPAA 2012, DOI 10.1016/j.jpaa.2012.03.009). The references.ts entry's `note` field cites an EARLIER arxiv id (0905.0488), but the URL I added (1103.1035) and the title verbatim match \u2014 same paper, later revision. No fix needed.",
+        "note": "PDF verified: 'MC Elements in Pronilpotent DG Lie Algebras' by Amnon Yekutieli, arXiv:1103.1035 (published JPAA 2012, DOI 10.1016/j.jpaa.2012.03.009). The references.ts entry's `note` field cites an EARLIER arxiv id (0905.0488), but the URL I added (1103.1035) and the title verbatim match \u2014 same paper, later revision. No fix needed. | UPDATE 2026-12-22: uploads/yekutieli2009.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1103.1035v4); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/yekutieli2009.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1103.1035"
         },
-        "local_pdf": "uploads/yekutieli2009.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "FILE ABSENT from uploads/ and git; identity unverifiable from front matter. CORPUS-SIDE AUDIT: four sites \u2014 fibre-functor-rigidity.ts:11, global-gluing-proof.ts:9 and .md:1, yekutieli-mapping-table.ts:5 and .md:38 and .md:45. The one prose anchor (global-gluing-proof.md:1) uses the key for 'a connection and a Maurer-Cartan element in a pronilpotent DG Lie algebra', which matches the subject the registered entry's title names, so that site is topically load-bearing. fibre-functor-rigidity.ts:11 is a bare cites[] entry with no prose anchor. Latent join hazard already flagged in the registered entry's note: two arXiv revisions share the title, so a re-upload could land on either and the join would look identical either way.",

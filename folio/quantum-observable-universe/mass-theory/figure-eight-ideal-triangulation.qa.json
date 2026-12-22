@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3668450421d4",
+          "ts": "7f174c93c493",
+          "lean": "21c7f0fdec75",
+          "lean_statement": "47f06e6632e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T00:46:02.125Z",
+        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
+        "evidence": "Statement and proof unchanged and in agreement with figureEightTriangulation_volume. The edit is in the closing context paragraph: the volume of H^3/Gamma no longer depends on an assumed polyhedron theorem, by QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved.",
+        "notes": "Reviewed by the session that made the edit; not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T00:46:02.125Z"
+}

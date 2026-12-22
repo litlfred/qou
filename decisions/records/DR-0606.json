@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L743",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L743",
+      "ref": "docs/coordination/owner-rulings.md#L937",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L937",
       "quote": "Switch, multi-start search"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 743"
+      "note": "from owner-rulings.md line 937"
     }
   ],
   "summary": "The Watson FCC mirror probe uses the exact lattice Green table over Q and a multi-start Thomson search; its scored ACCURACY.md row moves (median 6.07 % -> 5.69 %, 39K/39Ca split…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L743",
+  "targetLabel": "docs/coordination/owner-rulings.md#L937",
   "tags": {
     "roles": [
       "adjudicator",

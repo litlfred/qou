@@ -37,7 +37,8 @@ U = qbeta_e0.electron_log_unit_scaled(1, q)   # derived per-nat unit, units of m
 E0 = qbeta_e0.order_zero_scaled(1, q)          # comparison only
 ratio = qint(4) / qint(2)              # y_(3) / y_(2,1) = q^2 + q^-2
 assert abs(qint(2)**3 - qint(4) - 2 * qint(2)) < mpf(10)**-40
-M = mpf("1836.152673426")              # model m_p / m_e under the proton pin
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+M = mpf(_codata_value("proton-electron mass ratio"))              # model m_p / m_e under the proton pin
 gap_d = U * log(ratio)                 # |E_(2,1) - E_(3)| in the derived unit
 eps_d = gap_d / M
 D_d = sqrt(q / 2) / sqrt(eps_d)

@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1553",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
+  "decides": "Which conventions for the photon threading product?",
+  "statement": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's braid algebra; the weight is the plain sum of its normal-form coefficients.",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Photon first, plain coefficient sum",
+      "chosen": true
+    },
+    {
+      "label": "Symmetrised product",
+      "chosen": false
+    },
+    {
+      "label": "Hand it to the definitions list",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1430",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1430",
+      "quote": "Photon first, plain coefficient sum"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon2.json`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1430"
+    }
+  ],
+  "summary": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1430",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

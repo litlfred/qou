@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L20",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L20",
+      "ref": "docs/coordination/owner-rulings.md#L207",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L207",
       "quote": "Read arm_4 only (Recommended) … Add Qα 18.44% column … Recompute on arm_4 (Recommended) … These are generally for the auto log/documentts, unless it is the negation of an external result … Witnesses for paper-only numbers … Fix failing/stale citations … Colour-tube rest mass row + Kenyon witnesses … Production arm only (Recommended) … One β⁻ row at 9.63%, with its conditions; legacy arms leave the dashboard … arm_4 only, others in §3 (Recommended) … have agent check if derived or not … Reinstall all four (Recommended) … Yes, draft + trace cause (Recommended)"
     }
   ],
@@ -87,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 20"
+      "note": "from owner-rulings.md line 207"
     }
   ],
   "summary": "Compute ↔ paper parity follow-up (compute audit §0): (a) the accuracy dashboard's nuclear aggregate rows show the production arm #13354 `arm_4` only (its Lipkin–Nogami row had…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L20",
+  "targetLabel": "docs/coordination/owner-rulings.md#L207",
   "tags": {
     "roles": [
       "adjudicator",

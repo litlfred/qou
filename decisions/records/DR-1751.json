@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1751",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM",
+  "decides": "Restate the Coulomb premise as κ = α₀ · ħ_q c_q?",
+  "statement": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM.",
+  "topics": [
+    "decision-cards",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate item 4",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L43",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L43",
+      "quote": "Restate item 4"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16963",
+      "url": "https://github.com/litlfred/qou/pull/16963"
+    },
+    {
+      "kind": "file",
+      "ref": "`predicted-spectra/bohr-model-closure.md`; `CoulombReebReturn.lean`; PR #16963"
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 43"
+    }
+  ],
+  "summary": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM",
+  "createdAt": "2026-12-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L43",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16963",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

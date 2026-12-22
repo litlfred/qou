@@ -31,7 +31,7 @@ Riley's parabolic representation of the figure-eight knot group \cite{riley1972}
 coordinates the regular ideal tetrahedra $T_1 = (\infty, -\omega, 0, 1)$ and
 $T_2 = (\infty, -1, 0, \omega)$, given by their ideal vertices with $\omega = w^2 = e^{2\pi i/3}$, form an
 explicit ideal triangulation, and its face pairings, which generate $\Gamma$, its two edge cycles and
-its cusp condition are proved. The identification of the volume of $\mathbb{H}^3/\Gamma$ with
-$2\,\mathrm{Cl}_2(\pi/3)$ is conditional only on Poincaré's polyhedron theorem \cite{ratcliffe}. That $\Gamma$ is the holonomy of the complete
+its cusp condition are proved. By Poincaré's polyhedron theorem \cite{ratcliffe}, the volume of
+$\mathbb{H}^3/\Gamma$ is then $2\,\mathrm{Cl}_2(\pi/3)$. That $\Gamma$ is the holonomy of the complete
 hyperbolic structure on $S^3 \setminus 4_1$, so that this is the volume of the complement, is
 Thurston's hyperbolisation together with Riley's theorem and Mostow rigidity; it is cited.

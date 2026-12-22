@@ -288,6 +288,23 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "Compared .md items 1-3 (q unit with inverse q-a, spectrum = {q,-q^-1}, Hecke relation) and the ring-generality paragraph with BraidingHecke.braiding_hecke_extraction (braiding-eigenvalue-extraction.lean L337-368: Field R, finrank A = 2, non-scalar beta, Hecke normalisation, q in spectrum R beta => exists qinv, q*qinv=1, beta^2=(q-qinv)•beta+1, spectrum = {q,-qinv}, (beta-q)(beta+qinv)=0), built on the proved exists_quadratic_of_finrank_eq_two (Core/BraidingQuadraticOfFinrankTwo.lean) and the CommRing-layer lemmas root_mul_sub, hecke_of_quadratic, root_mem_spectrum, spectrum_not_isUnit. Substantive, no sorry/axiom. Minor: .md asserts the coefficients a,b are unique, which Lean does not prove (hnorm quantifies over all a,b instead); beta is an abstract element of a 2-dim algebra, the identification with c_{V,V} is deferred to the conjecture as the .md says; the .ts authorNote 'archimedean specialisation over R' is stale (Lean is over a generic field). Proof .md explains the argument."
+      },
+      {
+        "field_hash": {
+          "md": "6af7a27fd636",
+          "ts": "76bb3a2fddd8",
+          "lean": "7becf31803bb"
+        },
+        "result": "pass",
+        "evidence": "Statement and proof match braiding_hecke_extraction; closing sentence tested on explicit examples and over the prime fields 2, 3, 5, 7, 13.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer failed three older sentences (example of a two-dimensional algebra, coinciding eigenvalues, a sign in the proof opening); its replacement wording was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1144,6 +1161,25 @@
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Short declaratives throughout.",
         "notes": "CONVENTION VIOLATION to report (not a trap category, not edited): the block writes the Hecke relation as '(T - q)(T + q^{-1}) = 0 for T = tau(c_{V,V})'. AGENTS.md 7a is explicit that the Hecke generator is sigma_i and never T. Proposed: '(sigma - q)(sigma + q^{-1}) = 0 for sigma = tau(c_{V,V})'. Arithmetic checked and correct: q*(-q^{-1}) = -1 for the determinant constraint, and c^2 = id forces eigenvalues +-1, i.e. q = 1, consistent with lambda_- = -q^{-1}."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6af7a27fd636",
+          "ts": "76bb3a2fddd8",
+          "lean": "7becf31803bb"
+        },
+        "result": "pass",
+        "evidence": "Statement and proof match braiding_hecke_extraction; closing sentence tested on explicit examples and over the prime fields 2, 3, 5, 7, 13.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer failed three older sentences (example of a two-dimensional algebra, coinciding eigenvalues, a sign in the proof opening); its replacement wording was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

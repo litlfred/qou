@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L41",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L41",
+      "ref": "docs/coordination/owner-rulings.md#L228",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L228",
       "quote": "yes... fix the issues. get PRs green and ready for merge."
     }
   ],
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 41"
+      "note": "from owner-rulings.md line 228"
     }
   ],
   "summary": "Fix the open issues on today's PRs and get them green and ready for merge",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L41",
+  "targetLabel": "docs/coordination/owner-rulings.md#L228",
   "tags": {
     "roles": [
       "adjudicator",
