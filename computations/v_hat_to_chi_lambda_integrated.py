@@ -84,7 +84,6 @@ def main() -> int:
     print()
 
     w = WitnessBuilder("v-hat-to-chi-lambda-integrated", engine="mpmath")
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_description(
         "Unified V̂_i → χ^λ predictor combining the 1-dim product formula "
         "(this PR) with the multi-dim operator-valued A^λ_{μν}(I) "
@@ -202,6 +201,7 @@ def main() -> int:
     print("    All 11 partitions of 6 (deuteron) covered by some closure.")
     print("=" * 88)
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     w.save()
     return 0
 
