@@ -44,6 +44,7 @@ export default theorem({
     "kron-reduction",
     "quantum-pressure",
     "tellegen-gyrator",
+    "key-result",
   ],
   authorNotes: [
     {

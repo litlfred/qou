@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Lepton relation for the muon mass",
   "tags": [
-    "muon-mass"
+    "muon-mass",
+    "key-result"
   ],
   "leanRef": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
   "text": "muon-lepton-relation.md",

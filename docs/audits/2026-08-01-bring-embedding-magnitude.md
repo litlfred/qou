@@ -1,5 +1,19 @@
 # Bring-embedding magnitude — honest negative (2026-08-01)
 
+> **Note, 2026-12-22 (re-run on current main).** The saved result was refreshed. The two values of `q₀` are
+> almost the same as before, but the measured `Q_β` that enters `S` is now the CODATA 2022 value, 0.19 ppm
+> higher than the CODATA 2018 one. `S` moves by 1.6 for each ppm of `Q_β`, so four facts below changed:
+>
+> - The ratio `|S_proton/S_muon|` is now **0.8448**, not 4.075.
+> - `S` no longer changes sign between the two values: `S(muon) = +0.3189`, `S(proton) = +0.2694`. The sign
+>   flip that this audit starts from depended on the older `Q_β`.
+> - The zero of `S` is now `q* = 1.109978512558624`, below both values.
+> - The nearest entry of the candidate list is the X5 phase ratio 1, at 18.37 % (it was `φ³`).
+>
+> The verdict stands and is stronger: the ratio is still exactly the ratio of the two offsets from the zero
+> of `S` (residual `6.2e-7`), so it records where the inputs fall and is not a Bring period. The numbers
+> in the text below are those of 2026-08-01.
+
 **Question (owner method redirect, sharpened).** The S-channel sign flip
 `S(muon) > 0 > S(proton)` is derived (disc-5 golden parity `N(φⁿ)=(−1)ⁿ`;
 muon = 4₁ = w², proton = Borromean L6a4 = w³; 2/2 anchors,

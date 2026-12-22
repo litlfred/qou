@@ -1,6 +1,8 @@
-**Scope.** That the [Jones–Markov weights](#thm:jones-markov-trace) are the normalised principal specialisations $s_{\lambda,r}(Q)/Z_n$ on Wenzl's lattice is Wenzl's theorem \cite{wenzl1988}. It is cited here and not proved. Everything else in the recipe is proved below: the level $r = 2$, the meaning of the product in step 3, the closed form of $Z_n$, the vanishing beyond two rows, the cyclotomic denominator and the worked example. The proof is therefore conditional on that one cited identification.
+**Scope.** That the [Jones–Markov weights](#thm:jones-markov-trace) are the normalised principal specialisations $s_{\lambda,r}(Q)/Z_n$ on Wenzl's lattice is proved with that theorem, and goes back to Wenzl \cite{wenzl1988}. The paragraph after the next writes them in the variable $Q = q^2$. The rest of the recipe is proved below: the level $r = 2$, the meaning of the product in step 3, the closed form of $Z_n$, the vanishing beyond two rows, the cyclotomic denominator and the worked example.
 
 The idea is that at level $r = 2$, the product in step 3 is the Schur polynomial $s_\lambda$ evaluated at the two points $1$ and $Q$. Each of the recipe's simplifications is then a standard property of Schur polynomials in two variables. They vanish on partitions with more than two rows. They are polynomials, so no square roots or extra denominators appear. Weighted by $f^\mu$, they sum to $(x_1 + x_2)^n$.
+
+**The weights are the recipe.** Take $q$ to be an indeterminate, or any unit that is not a root of unity. By the theorem on the [Jones–Markov trace](#thm:jones-markov-trace), the weight of the Markov trace on the block of $\lambda \vdash n$ is $s_\lambda(q, q^{-1})/[2]_q^{\,n}$. The Schur polynomial $s_\lambda$ is symmetric and homogeneous of degree $n$, so multiplying both letters by $q$ gives $q^n s_\lambda(q, q^{-1}) = s_\lambda(q^2, 1) = s_\lambda(1, Q)$. In the same way $q^n [2]_q^{\,n} = (q^2 + 1)^n$. So the weight is $s_\lambda(1, Q)/(1 + Q)^n$. Steps 2 to 4 identify this fraction with the recipe.
 
 **Step 2: the level.** Put $z_W = qz = q^4/(q^2+1)$ and $Q = q^2$. Then
 $$
@@ -16,7 +18,7 @@ With $X = Q^r$, the right-hand side is exactly the boxed $s_{\lambda,r}(Q)$. At 
 
 **More than two rows give zero.** If $\lambda$ has a third row, the cell $(3,1)$ has content $-2$, and its factor is $1 - XQ^{-2} = 1 - Q^{2}Q^{-2} = 0$. In terms of polynomials, a Schur polynomial in two variables vanishes on any partition with more than two parts. So only one- and two-row partitions contribute.
 
-**Step 4: the normaliser.** Frobenius' identity $p_1^{\,n} = \sum_{\mu\vdash n} f^\mu s_\mu$ expresses the power sum $p_1 = x_1 + x_2 + \cdots$ in the Schur basis. Restricting to two variables gives $\sum_\mu f^\mu s_\mu(x_1, x_2) = (x_1 + x_2)^n$, and at $(x_1, x_2) = (1, Q)$,
+**Step 4: the normaliser.** Adding one cell to a diagram in all possible ways multiplies its Schur polynomial by $x_1 + x_2$, so $\sum_{\mu\vdash n} f^\mu s_\mu(x_1, x_2) = (x_1 + x_2)^n$; the proof is in the [trace identity](#prop:wedderburn-trace-identity). At $(x_1, x_2) = (1, Q)$,
 $$
   Z_n = \sum_{\mu\vdash n} f^\mu\, s_{\mu,2}(Q) = (1 + Q)^n = (1 + q^2)^n = [2]_Q^{\,n} .
 $$
