@@ -2,7 +2,7 @@
 # qou-slid
 $schema: bean/1.0.0
 title: 'GAP: is the turn slide derivable from R1/R2/R3 and the join moves on diagram codes'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -138,3 +138,6 @@ Files: /mnt/project-files/universe-chapter-am-2026-12-22/LinkDiagramTurnSlide.le
 
 ## 2026-12-22 18:02Z
 Owner approved opening the PR (card, 17:52Z). Draft PR #17462, head 42c483dfec. A second owner card is due before merge.
+
+## 2026-12-22 closed
+PR #17462 merged as 139436cbe41b9ea6b5b3a6e18d3b29a023992863, approved by the owner (tap "Merge it", 18:09Z). The turn slide is proved in Lean on main.
