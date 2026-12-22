@@ -1128,7 +1128,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             ),
             (
                 "$\\tau^-$ (tau lepton, $\\mathcal{L}_1$)",
-                "$\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1} \\in B_3$, Whitehead closure $5^2_1$ (alt. $T(2,7)$)",
+                "$\\sigma_0^6\\sigma_1^{-1} \\in B_3$, closure the torus link $T(2,6) = 6^2_1$ ($\\mathrm{lk} = 3$; alt. $T(2,7)$)",
                 # Koide row: static text ported from the hand-edited table
                 # (prop:koide-fibre-generation-weight); not produced by this compute.
                 "Koide $Q = 2/3$ resolvent $m_\\tau/m_e$; *[Derived (post-$\\tau$ module trace $\\operatorname{tr}_R$, $\\dim\\tau(V) = 2$)](#prop:koide-fibre-generation-weight)*",

@@ -7,5 +7,3 @@ $$
 $$
 
 *where $\lambda$ ranges over partitions of $n$ with at most $N$ rows, $V_\lambda^{\mathfrak{gl}_N}$ is the irreducible $\mathcal{U}_q(\mathfrak{gl}_N)$-module labelled by $\lambda$, and $S^\lambda_{H_n(q)}$ is the irreducible Hecke module (Specht module) labelled by the same partition.*
-
-**Proof.** This is Jimbo's theorem \cite{jimbo1986}. For $q$ not a root of unity both algebras are semisimple with the representation theory of the case $q = 1$, where the statement is classical Schur--Weyl duality, and the double-commutant theorem gives the decomposition. $\square$

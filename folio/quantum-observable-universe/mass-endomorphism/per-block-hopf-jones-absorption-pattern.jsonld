@@ -29,7 +29,7 @@
     "leading-order",
     "kashiwara-jones-alternation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.dimension_scaled_absorption_pattern",
+  "leanRef": "qou:QOU.BraidKnot.dimension_scaled_absorption_pattern",
   "text": "per-block-hopf-jones-absorption-pattern.md",
   "leanSource": "per-block-hopf-jones-absorption-pattern.lean",
   "provenance": "authored"

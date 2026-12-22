@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-atom-braid-exterior-algebra"
+    "papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative"
   ],
   "tags": [
     "tier:S",

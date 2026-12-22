@@ -14,6 +14,8 @@
   "kind": "corollary",
   "title": "LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
     "papers/quantum-observable-universe/blocks/prop-hecke-branching-trace-decomposition",
     "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
@@ -32,7 +34,7 @@
     "compute-bridge",
     "atomic-physics-specialisation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.lr_tensor_character_bridge",
+  "leanRef": "qou:QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic",
   "text": "lr-tensor-character-bridge.md",
   "leanSource": "lr-tensor-character-bridge.lean",
   "provenance": "authored"
