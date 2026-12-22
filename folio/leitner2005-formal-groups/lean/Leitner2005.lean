@@ -13,6 +13,8 @@ import Leitner2005.Thesis.DistAffineTorsion
 import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
 import Leitner2005.Thesis.DistFiltration
+import Leitner2005.Thesis.DistHom
+import Leitner2005.Thesis.DistMorphism
 import Leitner2005.Thesis.DistMultBasis
 import Leitner2005.Thesis.DistPresentation
 import Leitner2005.Thesis.DistPresentationFull
@@ -76,6 +78,9 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistSkewPoisson` (imports `QOU`): the skew bracket `π_<` on `C_x` (Prop. 6.2.5);
 * `Thesis.DistWeakFamily` (imports `QOU`): the family `B_λ` between `C_x` and `Dist(G)`
   (Prop. 6.2.9);
+* `Thesis.DistHom` (imports `QOU`): homomorphisms of formal group laws as bialgebra maps of
+  `Dist(G)`, both directions (Prop. 4.2.7);
+* `Thesis.DistMorphism` (imports `QOU`): morphisms of FG1 and of SPL1 (Props. 6.3.1, 6.3.2, 6.3.3);
 * `Thesis.DistAffineTorsion` (imports `QOU`): `B_λ` has no first order data for the affine group
   (errata E6.18, E2.6).
 
