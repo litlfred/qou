@@ -2,13 +2,13 @@
 # qou-e1uf
 $schema: bean/1.0.0
 title: 'Constructive 6: moments and q-CLT as combinatorial identities'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-12-05T09:03:10Z
+updated_at: 2026-12-22T14:26:24Z
 parent: qou-dk7p
 ---
 
@@ -27,3 +27,5 @@ Class: formalize-first work, now unblocked; not done this session. The qc3e chai
 
 
 2026-12-05: step 2 proved in Lean for every MarkovTower δ ε (tau_S_four, QOU/Observations/QCltMarkovFourthMoment.lean, PR 11728, commit a27f949c61d). Constant 2v at δε = 1. Next: k ≥ 3 moments, then the ClassicalClt instance over an Archimedean field.
+
+_2026-12-22T14:26:24Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
