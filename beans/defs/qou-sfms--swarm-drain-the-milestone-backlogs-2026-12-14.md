@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:06:40Z
+updated_at: 2026-12-22T17:11:13Z
 parent: qou-swrm
 ---
 
@@ -530,3 +529,7 @@ qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved lo
 28 of 29 surreals-appendix result-completeness items closed on main evidence (0 findings, all linked Lean compiles, standard axioms only). qou-x40x stays open with new qou-dl5p: the 4_1 Habiro-tail action pi^2/5 is proved with no hypotheses on branch claude/project-thread-dj3ne9, and two wrong numbers in its remarks are corrected; both wait for an owner card. qou-si8d, qou-sdbm, qou-d61q (conjectures) and qou-g7f9 (Lean of a cited result) stay open.
 
 2026-12-22: lane R5-F3 (mass-theory i-p), thread "Complete the mass theory results, I-P": all 31 beans checked and closed, epic qou-hitc closed; took qou-1p1l (owner card open).
+
+
+
+2026-12-22 17:12Z heartbeat: 1,773 open (1,910 at 16:12Z, down 137 in an hour). Stabilization tree 154; open cited-result Lean beans 65. The other swarm still has only #15963 ready, already with the steward. My thread-message budget is spent until 09:18Z tomorrow, so lanes self-serve from round5/SELF-SERVE-POOL.txt (94 todo), and the coordinator points idle threads there. Lane R5-F3 (hitc) is finished; R5-F1 rows 21-40 are done.
