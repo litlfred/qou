@@ -380,5 +380,8 @@
   "crates/qou-mesh-wasm/src/lib.rs": {
    "truncation": "Vec::truncate shortens the potential vector after a Kron / star-mesh elimination; a length cut, not a series truncated at a fixed order"
   }
+ },
+ "computations/a3_magnitude_berezinian_crossterm_probe.py": {
+  "precision": "evaluates closed-form expressions of q (h, hbar_q, ratios of the 4-digit ledger values mu3, c3) at the proton q0 to 50 digits; mpf is the evaluator and replaces the former float64 (qou-hgm6). Structural probe, 0 free parameters; no paper or Lean use"
  }
 }
