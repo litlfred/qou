@@ -42,12 +42,11 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/kenyon-wilson2011/blocks/thm-cited-01",
    "claim_id": "kenyon-wilson2011#theorem:1.1",
-   "lean_status": "formalized",
-   "lean_decls": [
-    "ToricConicOpt.ElectricalCollisionSaddle",
-    "QOU.MassTheory.MTower.KenyonChainKron"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link named a whole module, not a declaration: `ToricConicOpt.ElectricalCollisionSaddle`, `QOU.MassTheory.MTower.KenyonChainKron`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }
