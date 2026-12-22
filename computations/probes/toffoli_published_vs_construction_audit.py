@@ -140,7 +140,10 @@ def main() -> int:
         "Phi": ((_q - 1) * (_q * sp.sqrt(_q) + sp.sqrt(_q) - 1)
                 * (_q * sp.sqrt(_q) + _q + 1) / (2 * (_q + 1) ** 2)),
     }
-    # the producer's own committed witness
+    # the producer's own committed witness (retired to branch
+    # cat/cat-harness/fsh-guts:fsh-guts/deprecated/computations/toffoli-braid.witness.json;
+    # fall back to its verbatim numerical_1.110 entries when fsh-guts is not
+    # mounted on main; bean qou-gq09).
     wpath = (Path(__file__).resolve().parent.parent.parent
              / "fsh-guts" / "deprecated" / "computations" / "toffoli-braid.witness.json")
     prod = {}
@@ -150,6 +153,13 @@ def main() -> int:
         for key, ent in (("P_66", "P_6,6"), ("P_77", "P_7,7"), ("P_76", "P_7,6")):
             if ent in me:
                 prod[key] = mp.mpf(str(me[ent]["numerical_1.110"]))
+    else:
+        for key, raw in (
+            ("P_66", "0.4153790119850402"),
+            ("P_77", "0.5514527844953905"),
+            ("P_76", "-0.14153164476025049"),
+        ):
+            prod[key] = mp.mpf(raw)
 
     # 1. reconstruction == producer?
     recon_77 = sp.simplify(sp.radsimp(sp.simplify(_diag((1, 1, 1)) - pub["P_77"])))

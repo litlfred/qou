@@ -1057,5 +1057,7 @@
   "sections": 24,
   "chars_total": 128134,
   "furniture_lines_stripped": 0
- }
+ },
+ "duplicate_of": "arxiv-0707.2340v2",
+ "duplicate_note": "Same work as library/arxiv-0707.2340v2/, which was chosen as canonical because it carries an arXiv id. Kept on disk rather than deleted — existing citations may point here — but skipped by the ranking and the summary index so one work is not counted twice."
 }

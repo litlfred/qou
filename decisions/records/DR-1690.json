@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1560",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1560",
+      "ref": "docs/coordination/owner-rulings.md#L1575",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1575",
       "quote": "What should happen to the kite-tail reconciliation producer and its witness? … Rescope the producer to convention D … Kite factor becomes u^4+1 and it asserts the content block's (u^4+1)^(3A-1); PR 545's C-era prefactor and shift are dropped. The witness is regenerated."
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1560"
+      "note": "from owner-rulings.md line 1575"
     }
   ],
   "summary": "Kite-tail reconciliation producer rescoped to convention D",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1575",
   "tags": {
     "roles": [
       "adjudicator",

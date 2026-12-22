@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L259",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L259",
+      "ref": "docs/coordination/owner-rulings.md#L263",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L263",
       "quote": "Definition, mass paragraph to bin"
     },
     {
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 259"
+      "note": "from owner-rulings.md line 263"
     }
   ],
   "summary": "`conj:borromean-quark` is restated as `def:borromean-quark` (the colour-tube realisation of `def:borromean-baryon`; up/down as strand weight); the mass paragraph ($m =…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L259",
+  "targetLabel": "docs/coordination/owner-rulings.md#L263",
   "tags": {
     "roles": [
       "adjudicator",

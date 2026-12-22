@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L95",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L95",
+      "ref": "docs/coordination/owner-rulings.md#L99",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L99",
       "quote": "Admit as transcription (Recommended) … The Lean file showing Riera–Rodríguez's H1 action has character 2ψ crosses the matrix-use and pre-transcription ratchets. What should I do with it?"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 95"
+      "note": "from owner-rulings.md line 99"
     }
   ],
   "summary": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L95",
+  "targetLabel": "docs/coordination/owner-rulings.md#L99",
   "tags": {
     "roles": [
       "adjudicator",

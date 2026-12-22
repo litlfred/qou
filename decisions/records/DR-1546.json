@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1423",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1423",
+      "ref": "docs/coordination/owner-rulings.md#L1438",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1438",
       "quote": "Accept the crossing"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1423"
+      "note": "from owner-rulings.md line 1438"
     }
   ],
   "summary": "Accept the matrix-ratchet crossing for `HeckeCharacterTableDet.lean`",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1423",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1438",
   "tags": {
     "roles": [
       "adjudicator",

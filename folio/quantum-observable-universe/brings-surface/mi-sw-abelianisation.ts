@@ -8,6 +8,7 @@ export default conjecture({
   },
   title: "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Restated by owner card 2026-12-22 (\"Compare the group elements\" on \"Restate the conjecture on the exceptional sphere?\"): the multiplicative integral equals exp(a_D^(n) H). The former display equated a Killing-form norm of the integral with |a_D^(n)|, which no function of the integral can satisfy: residue sums 0 and 1 give the same group element (`QOU.Transcendental.BringsSurface.no_period_norm_of_holonomy`). For the path-ordered integral around a circle the new identity is proved, granted the Cartan hypothesis (`QOU.Transcendental.BringsSurface.tendsto_orderedProd_circle`). The surface-ordered integral and the Cartan hypothesis stay open; the class `MISWAbelianisation` states the new identity with no instance." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-mgbh. The proof sketch reduces the claim to the commuting case of the multiplicative integral and a Killing-form norm identity, neither of which is proved; the Lean projects a class field equal to the conclusion." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
     {
@@ -96,9 +97,6 @@ export default conjecture({
     "def:mass-identity",
     "rem:weight-space-decomposition",
     "rem:color-tube-cubic",
-  ],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/mi-sw-abelianisation-0.svg", blockIndex: 0, hash: "9307999f0934" },
   ],
 
 });

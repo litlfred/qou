@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1385",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1385",
+      "ref": "docs/coordination/owner-rulings.md#L1391",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1391",
       "quote": "PR: probe and results"
     }
   ],
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1385"
+      "note": "from owner-rulings.md line 1391"
     }
   ],
   "summary": "The result that c₂ = 0 for every nucleus (every A, Z, N) on the ruled γγ bonds, whenever the bond's 3-cycle meets two or more nucleons, goes in as a PR with the preregistered…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1385",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1391",
   "tags": {
     "roles": [
       "adjudicator",

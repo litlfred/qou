@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L333",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L333",
+      "ref": "docs/coordination/owner-rulings.md#L337",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L337",
       "quote": "Keep it a named hypothesis"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 333"
+      "note": "from owner-rulings.md line 337"
     }
   ],
   "summary": "Colour's three-dimensional object `W` with `Λ³W ≅ 𝟙` stays a named hypothesis: no colour axiom datum, no reuse of the flavour `W`, and K0 is not counted as the colour action",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L333",
+  "targetLabel": "docs/coordination/owner-rulings.md#L337",
   "tags": {
     "roles": [
       "adjudicator",

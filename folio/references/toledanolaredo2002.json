@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "toledanolaredo2002",
+  "library": {
+    "docId": "arxiv-math-0205185v1",
+    "dir": "library/arxiv-math-0205185v1",
+    "pdf": "library/arxiv-math-0205185v1/math-0205185v1.pdf",
+    "stage": "candidates",
+    "pages": 20,
+    "sections": 20,
+    "arxiv": "math/0205185v1"
+  },
+  "type": "article-journal",
+  "title": "Flat Connections and Quantum Groups",
+  "author": [
+    {
+      "family": "Toledano-Laredo",
+      "given": "Valerio"
+    }
+  ],
+  "container-title": "Acta Applicandae Mathematicae",
+  "volume": "73",
+  "page": "155-173",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "number": "arXiv:math/0205185",
+  "URL": "https://arxiv.org/abs/math/0205185",
+  "note": "PDF library/arxiv-math-0205185v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

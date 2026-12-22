@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1137",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1137",
+      "ref": "docs/coordination/owner-rulings.md#L1143",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1143",
       "quote": "Approve all as drafted"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1137"
+      "note": "from owner-rulings.md line 1143"
     }
   ],
   "summary": "Mass theory: approve the restated `prop:gb-residue-spectral-sum` (with new `def:cyclotomic-principal-part`) and `prop:knot-operator-transition` (unknot at A=3, Hopf link at A=4)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1137",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1143",
   "tags": {
     "roles": [
       "adjudicator",

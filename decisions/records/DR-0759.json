@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L257",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L257",
+      "ref": "docs/coordination/owner-rulings.md#L261",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L261",
       "quote": "Use tr_M, and repair tr_Ad"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 257"
+      "note": "from owner-rulings.md line 261"
     }
   ],
   "summary": "The quantum pressure uses tr_M; tr_Ad is repaired as the quantum trace on the adjoint object V_1, the spin-1 channel of tr_M (`[2]^n tr_M = tr_Ad + Σ_{j≠1}[2j+1]χ_j`, zero for odd…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L257",
+  "targetLabel": "docs/coordination/owner-rulings.md#L261",
   "tags": {
     "roles": [
       "adjudicator",

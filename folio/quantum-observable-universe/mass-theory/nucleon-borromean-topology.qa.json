@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "516fcf5db4d0",
+          "ts": "ec47fe1b4910",
+          "lean": "f2dd89c14d51",
+          "lean_statement": "f93c3a2f8b4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:45:45.989Z",
+        "reviewed_sha": "5db56327c47692e03b3cc4ce9b67871a3ce661c0",
+        "evidence": "Narrative: complement = S1 x S1 x (0,1) (hopfComplementHomeo), 2-sheeted self-cover (u,v,t) -> (u^2,v,t) (CirclePowCovering.powMap_isCoveringMap, prodMap_id), cover multiplicativity cited gromov1982 (CoverMultiplicativeVolume field), V = 2V so V = 0 (hopf_volume_zero), then the decomposition step (nucleon_borromean_topology_of_volume). Reviewed 2026-12-22."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:45:45.989Z"
+}

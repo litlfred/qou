@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c6a4cc3aed34",
+          "ts": "97354a4e201c",
+          "lean": "cb18a37dcc1d",
+          "lean_statement": "a79ebcfcffbd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:26:39.021Z",
+        "reviewed_sha": "c6d3c193ccc39eddccdfc47215048886a5d32805",
+        "evidence": "Read statement against Lean: parts 1 and 3 are decomposition_proved_part (any commutative ring; words, extended to the image by linearity as the proof says); part 2 is quantum_schur_weyl_duality_sl2 with isotypicDecomp, and mult_spin gives spin (l1-l2)/2 in characteristic 0, matching the restriction in the text. Reviewed by the agent that wrote the proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:26:39.021Z"
+}
