@@ -1,4 +1,4 @@
-**Conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit) and on the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`].**
+**Conditional on the pentagon coherence (C1) and on the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`].**
 *Let $\tau_{\text{arch}} = \pi_\infty \circ \tau$ be the archimedean
 realization functor of the QOU :refterm[aether]{#aether}
 ([archimedean realization functor](#def:archimedean-realization-functor)),
@@ -23,8 +23,7 @@ $z \in \mathbb{C} \setminus \{0,1\}$, where:*
    functional on $B(\mathbb{C})$ — the structural content provided by
    the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple} machinery
    ([Cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid))
-   together with the archimedean limit assumed in the opening
-   banner.*
+   together with the [archimedean limit](#thm:dilogarithm-archimedean-limit).*
 - *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,
    `bloch2000`]: any continuous antisymmetric pentagon-coherent
    real-valued function on $\mathbb{C} \setminus \{0,1\}$ is a
@@ -42,10 +41,10 @@ $$
   + D\!\left(\tfrac{1-y}{1-x}\right) \;=\; 0.
 $$
 
-> **Conjecture (conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).**
-> The upstream archimedean-limit conjecture is taken as a hypothesis, and
+> **Conjecture (conditional on (C1)).**
+> The archimedean limit is a theorem. Pentagon coherence (C1) is taken as a hypothesis, and
 > the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,
 > `bloch2000`] is likewise taken as a hypothesis (cited, not re-proved).
 > The uniqueness statement is derived from these two hypotheses alone;
-> because the first is an open conjecture, the statement is recorded
+> because (C1) rests on an open conjecture, the statement is recorded
 > as a conjecture.

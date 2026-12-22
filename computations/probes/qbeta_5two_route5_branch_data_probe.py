@@ -74,6 +74,9 @@ from pathlib import Path
 
 import mpmath as mp
 
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
+
 mp.mp.dps = 60
 
 TWO_PI_I = 2j * mp.pi
@@ -82,7 +85,7 @@ B_CORPUS = (-1, +1, +1)
 
 def roots():
     """Roots of y³ - 2y² + 3y - 1, ordered (y₁ upper-half, y₂ = conj, y₃ real)."""
-    rs = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=200)
+    rs = all_roots_mp([1, -2, 3, -1])
     real = [r for r in rs if abs(mp.im(r)) < mp.mpf(10) ** -40]
     cplx = [r for r in rs if abs(mp.im(r)) >= mp.mpf(10) ** -40]
     cplx.sort(key=lambda r: -mp.im(r))

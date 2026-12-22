@@ -15,12 +15,9 @@
   "title": "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
-    "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit",
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
     "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-archimedean-functor-uniqueness-sketch"

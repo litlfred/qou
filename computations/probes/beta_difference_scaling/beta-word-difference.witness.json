@@ -8,10 +8,15 @@
  "data": {
   "n": 43,
   "E1_exact_cell_identity": true,
-  "E1_max_abs_local_minus_absolute_MeV": "2.0599e-94",
+  "E1_max_abs_local_minus_absolute_MeV": "2.3907e-69",
   "slope_local": "1.3429",
   "r2_local": "0.05257",
   "slope_ame": "10.95",
   "r2_ame": "0.5956"
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:10.161900+00:00",
+ "scriptFile": "word_difference_probe.py",
+ "scriptHash": "88ab08890800",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }
