@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T11:52:07Z
+updated_at: 2026-12-22T11:52:54Z
 parent: qou-swrm
 ---
 
@@ -410,3 +410,11 @@ Lane B1: PR #17226 opened (owner tap 11:28Z, DR-1171), going to the merge stewar
 
 
 - 2026-12-22 drum thread: qou-uffu closed (already done: fullTwist_eq_smul plus the RibbonTwistRemainder lean.ref; provedIn now ram1997/qou-jyax). qou-ai99 and qou-1eiy handed back. What remains of ai99 is the general-n braid action on V^{⊗n} beside MathlibExt/QuasitriangularYangBaxter.lean, and 1eiy's lean.ref is QOU.MassTheory; both are folders this thread is excluded from.
+
+## 2026-12-22 — lane D2-10v9-part1 progress (claude/project-thread-y44opg; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Lane file: `milestone-drain-2026-12-22/D2-10v9-part1.tsv` (184 beans). Triage: `D2-triage/triage.md`.
+- Re-checked one by one, beans 1–91 (through `qou-fi1p`): **completed with evidence** qou-jgg0, qou-wkgp, qou-o0pa, qou-d5e8, qou-xy5f (gm4q was already done); **released, blocked on qou-cds1**: avt3, dtd3, dbau, avra, 4kgh; **released as open research** with a dated note: the rest.
+- Owner card 2026-12-22 ("Fix the three defects, keep rest"): **PR #17223** (issue #17222) fixes qou-b7vr (vhat bar image), qou-tfj0 (three-path loader + stale literals) and the red assertion left after qou-xy5f. With the merge steward.
+- Beans 92–184: screened through the triage for chores. Only **qou-4c5a** was one, and it was already done on main (closed with evidence; issue #11247 can be closed). The other 92 are derivations, re-scopes or probes that need an owner pick, or are blocked on qou-cds1 (qmnb, fgte); not claimed, left `todo` under the owner's "keep rest".
+- Lane has no chores left.
+Checked against qou `main` at `6395eb2455`.
