@@ -3835,7 +3835,7 @@ import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal.Conf
 import QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braided
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding.ΒmatNatural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.BraidingVV
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
@@ -3846,7 +3846,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.BraidStrand
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.FarStrand
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.HeckeMonodromyOfDH
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.HeckeMonodromyShadowTrivial
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon.HexagonRevMat
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
@@ -4936,7 +4936,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionCentreDiff
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionCentreMem
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionSubsetConf
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.StarConvexRegion
-import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle.FlatCocycleP
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.IsUnitFlatGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.FlatGaugeLocal

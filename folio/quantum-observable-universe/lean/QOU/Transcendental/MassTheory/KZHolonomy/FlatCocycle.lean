@@ -19,6 +19,11 @@ The earlier steps of this file are a chain of modules under `FlatCocycle/`, one
 archimedean step each (issue #12834).
 
 Archimedean step: T1 flatCocycle_P
+This file is split into a chain under `FlatCocycle/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import `QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle.FlatCocycleP` for the whole file.
+
+Archimedean step: T2 radialUnit_val
 -/
 
 set_option autoImplicit false
@@ -55,8 +60,5 @@ noncomputable def flatCocycle (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) : LocalC
       radialUnit_val (isUnit_radialTransport_of_convex hc hB hx hy),
       radialUnit_val (isUnit_radialTransport_of_convex hc hB hx hz)]
     exact radialTransport_comp isOpen_ball hc hB hx hy hz
-
-theorem flatCocycle_P (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) (x y : D) :
-    (flatCocycle hD hfl).P x y = radialUnit ω x.1 y.1 := rfl
 
 end KZHolonomy

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle.FlatCocycleP
 
 /-!
 # `FlatGauge`, step 1 of 3: `radialTransport_self_of_mem`

@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding.ΒmatNatural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 

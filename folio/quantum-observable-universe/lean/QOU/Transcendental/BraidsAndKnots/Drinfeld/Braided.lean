@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon.HexagonRevMat
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
