@@ -139,6 +139,7 @@ import BraidKnotOctonion.PentagonTwistAssociator
 import BraidKnotOctonion.PivotalTraceBridge
 import BraidKnotOctonion.PlancherelSnDataGeneral
 import BraidKnotOctonion.PlancherelWeightHecke
+import BraidKnotOctonion.PlumbingFlattening
 import BraidKnotOctonion.QHookProduct
 import BraidKnotOctonion.QPlancherelPartitionInstance
 import BraidKnotOctonion.QRogersPentagonArchimedean
@@ -428,6 +429,7 @@ import MathlibExt.CechAveragedCochain
 import MathlibExt.CellularEulerFibration
 import MathlibExt.ColourCubicDiscriminant
 import MathlibExt.CombinatorialMapEuler
+import MathlibExt.BranchedCoverRiemannHurwitz
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
@@ -591,6 +593,7 @@ import QCalculus.QDifferenceConfluentObstruction
 import QCalculus.QDifferenceOperator
 import QCalculus.QHeatKernelHabiroExpansion
 import QCalculus.QuantumDilogarithmInfinite
+import QCalculus.QuantumPlaneRing
 import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersSzegoInhabited
 import QCalculus.ThomaeJacksonCalculus
@@ -776,6 +779,7 @@ import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.SeminormalFullTwist
 import QOU.BraidsAndKnots.SeminormalGeneral
 import QOU.BraidsAndKnots.SeminormalRationalField
+import QOU.BraidsAndKnots.ShapedPachnerMove
 import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
 import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
@@ -1055,6 +1059,11 @@ import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.Cech.TriSurface
+import QOU.Core.Cech.OrientedTriangulation
+import QOU.Core.Cech.Contraction
+import QOU.Core.Cech.TwistedGluing
+import QOU.LiftingDescent.TwistedDeformation
+import QOU.LiftingDescent.GluedDeformation
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
@@ -3261,6 +3270,10 @@ import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.MuIncreasingAtZer
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginarySineSeries
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
+import QOU.Transcendental.BraidKnotOctonion.SurfaceKummer.CechMuEquivTangent
+import QOU.Transcendental.BraidKnotOctonion.SurfaceKummer.EulerNumberTangent
+import QOU.Transcendental.BraidKnotOctonion.SurfaceKummer.TangentNthRootExistsIff
+import QOU.Transcendental.BraidKnotOctonion.QuToQouSurface.QuToQou
 import QOU.Transcendental.BraidKnotOctonion.Genus4KappaZeroIsEuler
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf.OneSubCoordNeZero
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf.CoordZeroOutsideFace
@@ -4541,6 +4554,7 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints.ArchimedeanLimitS
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints.NotArchimedeanLimitOne
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative.ArchimedeanLimitNegIoo
+import QOU.Transcendental.MassTheory.ArchimedeanTraceBridge.HeckeConnectedSum
 import QOU.Transcendental.MassTheory.B3AggSecantExponent
 import QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound
 import QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda
@@ -5161,6 +5175,7 @@ import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
 import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal
 import QOU.Transcendental.MassTheory.MTower.TriangularStripReal
 import QOU.Transcendental.MassTheory.MTower.TriangularStripReal.TriFamily
+import QOU.Transcendental.MassTheory.MTower.TraceLogSeries
 import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
@@ -5389,6 +5404,9 @@ import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernOf
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernOfStep
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernClassHom
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernClassOneIff
+import QOU.Transcendental.MathlibExt.CechRealContraction
+import QOU.Transcendental.MathlibExt.CechCircleClassesH2.ExistsUniqueIsChernClass
+import QOU.Transcendental.LiftingDescent.SmoothGluing
 import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
@@ -5715,6 +5733,10 @@ import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
+import QOU.Transcendental.MathlibExt.PrincipalBundle
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
 import QOU.Transcendental.MathlibExt.QGevreyOrder
 import QOU.Transcendental.MathlibExt.QGevreyOrder.BarNegates
 import QOU.Transcendental.MathlibExt.QGevreyOrder.C1InfCoeffOrderTwo
@@ -5783,6 +5805,7 @@ import QOU.Transcendental.MathlibExt.RothSiegelBound.NormAuxMatrixIntLeHouse
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLeBase
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLePow
 import QOU.Transcendental.MathlibExt.RpowAlgebra
+import QOU.Transcendental.MathlibExt.SphereMapExtension
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.SinCubeBounds.CosLtOneSubSqDivTwoAddPowFourDiv24
