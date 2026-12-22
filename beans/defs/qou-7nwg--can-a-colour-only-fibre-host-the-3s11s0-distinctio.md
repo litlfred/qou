@@ -2,14 +2,14 @@
 # qou-7nwg
 $schema: bean/1.0.0
 title: can a colour-only fibre host the 3S1/1S0 distinction at all? the two-nucleon bound/unbound split is spin-tensor, and Schur-Weyl kills spinor C^2
-status: todo
+status: in-progress
 pr: 8215
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T02:09:31Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T10:56:27Z
 parent: qou-v2om
 ---
 
@@ -66,3 +66,5 @@ Neither alone suffices. Superseding audit:
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+_2026-12-22T10:56:27Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
