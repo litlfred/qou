@@ -124,6 +124,7 @@ def main() -> None:
         tolerance=1e-12,
         source="CS(3₁) = −π²/6 (standard trefoil Chern–Simons invariant)",
     )
+
     wb.save()
     print("two-filtration bridge (n≤4): prediction beside knot periods.")
     for row in rows:
