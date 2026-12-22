@@ -687,6 +687,7 @@ import QOU.BraidsAndKnots.IsospinClassSingleton
 import QOU.BraidsAndKnots.IsospinMurphyOctet
 import QOU.BraidsAndKnots.IsotopeWord
 import QOU.BraidsAndKnots.KLRAlgebraBasic
+import QOU.BraidsAndKnots.FiniteAssociator
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.BraidsAndKnots.KashiwaraCrystalBasicInstances
@@ -3895,6 +3896,11 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhi
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhiN
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator
+import QOU.Transcendental.BraidsAndKnots.FiniteAssociator.Kz
+import QOU.Transcendental.BraidsAndKnots.FiniteAssociator.KzHalfTwist
+import QOU.Transcendental.BraidsAndKnots.FiniteAssociator.KzPhi
+import QOU.Transcendental.BraidsAndKnots.FiniteAssociator.MapEPi
+import QOU.Transcendental.BraidsAndKnots.FiniteAssociator.Norm
 import QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal
 import QOU.Transcendental.BraidsAndKnots.Flat2D
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
