@@ -2,13 +2,13 @@
 # qou-7zob
 $schema: bean/1.0.0
 title: 'NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:11:32Z
-updated_at: 2026-11-22T21:54:14Z
+updated_at: 2026-12-22T11:36:06Z
 parent: qou-10v9
 ---
 
@@ -102,3 +102,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate. Status todo; last recorded section before today: "Claim reset 2026-11-22". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T11:36:06Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
