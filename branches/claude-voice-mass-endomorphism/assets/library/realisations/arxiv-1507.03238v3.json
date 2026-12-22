@@ -1,0 +1,41 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1507.03238v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1507.03238v3#theorem:4.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.11",
+    "pages": "13-13",
+    "block": "thm-sec-017-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fe1adfefc25b6ce76d957a95f1397e93684759f7/folio/speculative-open-problems/q-geometric-langlands"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "TRIANGULATION INDEPENDENT PTOLEMY VARIETIES",
+  "reference": "goerner2015",
+  "authors": [
+   "MATTHIAS GOERNER",
+   "CHRISTIAN K. ZICKERT"
+  ],
+  "url": "https://arxiv.org/abs/1507.03238"
+ }
+}

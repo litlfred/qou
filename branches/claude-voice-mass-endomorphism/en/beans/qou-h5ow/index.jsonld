@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h5ow",
+  "dcterms:title": "Option 3: does the response/Schur route apply to the K4 colour tower?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-22T11:22:24Z",
+  "dcterms:modified": "2026-12-22T11:22:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h5ow--option-3-does-the-responseschur-route-apply-to-the.md"
+  },
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/12024 (#12024). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## 2026-12-22 — landed (thread \"Probe lattice stiffness and anisotropy\", landed sweep)\nThe issue asked one applicability question; merged PR #12025 answered it (\"K4 colour tower is not a Schur target\", scope-a negative). Issue #12024 closed with this evidence."
+}

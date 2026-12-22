@@ -1,0 +1,90 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1210.6243v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1210.6243v1#prop-sec-front-matter-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2",
+    "block": "prop-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1210.6243v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-8"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/fe1adfefc25b6ce76d957a95f1397e93684759f7/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/measurement-observation",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fe1adfefc25b6ce76d957a95f1397e93684759f7/folio/quantum-observable-universe/measurement-observation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fe1adfefc25b6ce76d957a95f1397e93684759f7/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Controlled double-slit electron diffraction",
+  "reference": "bach2013",
+  "authors": [
+   "Roger Bach",
+   "Damian Pope",
+   "Sy-Hwang Liou",
+   "Herman Batelaan"
+  ],
+  "issued": "2013",
+  "container": "New Journal of Physics",
+  "url": "https://doi.org/10.1088/1367-2630/15/3/033018"
+ }
+}

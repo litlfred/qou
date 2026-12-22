@@ -1,0 +1,27 @@
+{
+  "branch": "claude/voice-mass-endomorphism",
+  "sha": "fe1adfe",
+  "built": "2026-12-22T16:43:44Z (built locally by an agent)",
+  "pr": "17362",
+  "prUrl": "https://github.com/litlfred/qou/pull/17362",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/voice-mass-endomorphism",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/fe1adfefc25b6ce76d957a95f1397e93684759f7",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-0ck4/index.html",
+    "en/beans/qou-3pw7/index.html",
+    "en/beans/qou-5glq/index.html",
+    "en/beans/qou-8e6n/index.html",
+    "en/beans/qou-g7f9/index.html",
+    "en/beans/qou-i7ip/index.html",
+    "en/beans/qou-ib8r/index.html",
+    "en/beans/qou-nnaw/index.html",
+    "en/beans/qou-tbas/index.html",
+    "en/beans/qou-yrxx/index.html"
+  ]
+}
