@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T19:40:29Z
+updated_at: 2026-12-22T19:50:00Z
 parent: qou-swrm
 ---
 
@@ -607,3 +607,7 @@ PRs #17375 and #17409 merged; #17535 (batch 3: s12u, 7aum, zymu, h0v1, w3dm, c3 
 
 ## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner card for both, issue #17575. PR 17444 re-merged with main at d91241fc3b.
