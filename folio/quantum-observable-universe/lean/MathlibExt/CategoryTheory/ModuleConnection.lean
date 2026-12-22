@@ -215,23 +215,6 @@ theorem reeb_twist (E : LeftModule A) (nabla : E.obj ⟶ E.obj ⊗ Ω) (a : 𝟙
       = reeb (A := A) nabla iota r + (ρ_ E.obj).inv ≫ E.obj ◁ (a ≫ iota) ≫ r := by
   simp [reeb, twist, twistOn, Preadditive.add_comp, MonoidalCategory.whiskerLeft_comp]
 
-/-- **Twists live on modules, not on the algebra** (`prop:module-connection-twist`): the four
-items of the proposition in one statement. -/
-theorem module_connection_twist :
-    (∀ d : A.obj ⟶ A.obj ⊗ Ω, IsDerivation d → A.one ≫ d = 0) ∧
-    (∀ (d : A.obj ⟶ A.obj ⊗ Ω) (E : LeftModule A) (nabla : E.obj ⟶ E.obj ⊗ Ω),
-      IsModuleConnection d E nabla → ∀ a : 𝟙_ C ⟶ Ω, IsModuleConnection d E (nabla + twist E a)) ∧
-    (∀ (d : A.obj ⟶ A.obj ⊗ Ω) (a : 𝟙_ C ⟶ Ω) (ε : A.obj ⟶ 𝟙_ C), A.one ≫ ε = 𝟙 _ →
-      IsDerivation d → IsDerivation (d + twistOn A.obj a) → a = 0) ∧
-    (∀ (E : LeftModule A) (nabla : E.obj ⟶ E.obj ⊗ Ω) (a : 𝟙_ C ⟶ Ω) (iota : Ω ⟶ A.obj)
-      (r : E.obj ⊗ A.obj ⟶ E.obj),
-      reeb (A := A) (nabla + twist E a) iota r
-        = reeb (A := A) nabla iota r + (ρ_ E.obj).inv ≫ E.obj ◁ (a ≫ iota) ≫ r) :=
-  ⟨fun _ h => unit_comp_eq_zero_of_isDerivation h,
-   fun _ _ _ h a => isModuleConnection_twist h a,
-   fun _ a ε hε hd h => twist_eq_zero_of_isDerivation a ε hε hd h,
-   fun E nabla a iota r => reeb_twist E nabla a iota r⟩
-
 section Dirac
 
 variable (R : Type*) [CommRing R] [Linear R C]
@@ -252,6 +235,34 @@ theorem moduleDirac_twist (E : LeftModule A) (qinv : R) (N : E.obj ⟶ E.obj)
       = moduleDirac (A := A) R qinv N nabla iota r
         + (1 - qinv) • ((ρ_ E.obj).inv ≫ E.obj ◁ (a ≫ iota) ≫ r) := by
   simp only [moduleDirac, reeb_twist, smul_add, add_assoc]
+
+/-- **Twists live on modules, not on the algebra** (`prop:module-connection-twist`): every
+claim of the proposition in one statement, in the order of its items. Item 3 has two parts
+(`η ⊗ a = 0` with no counit; `a = 0` with one), and item 4 has two parts (the Reeb term and the
+Dirac operator). -/
+theorem module_connection_twist :
+    (∀ d : A.obj ⟶ A.obj ⊗ Ω, IsDerivation d → A.one ≫ d = 0) ∧
+    (∀ (d : A.obj ⟶ A.obj ⊗ Ω) (E : LeftModule A) (nabla : E.obj ⟶ E.obj ⊗ Ω),
+      IsModuleConnection d E nabla → ∀ a : 𝟙_ C ⟶ Ω, IsModuleConnection d E (nabla + twist E a)) ∧
+    (∀ (d : A.obj ⟶ A.obj ⊗ Ω) (a : 𝟙_ C ⟶ Ω),
+      IsDerivation d → IsDerivation (d + twistOn A.obj a) → (λ_ (𝟙_ C)).inv ≫ (A.one ⊗ₘ a) = 0) ∧
+    (∀ (d : A.obj ⟶ A.obj ⊗ Ω) (a : 𝟙_ C ⟶ Ω) (ε : A.obj ⟶ 𝟙_ C), A.one ≫ ε = 𝟙 _ →
+      IsDerivation d → IsDerivation (d + twistOn A.obj a) → a = 0) ∧
+    (∀ (E : LeftModule A) (nabla : E.obj ⟶ E.obj ⊗ Ω) (a : 𝟙_ C ⟶ Ω) (iota : Ω ⟶ A.obj)
+      (r : E.obj ⊗ A.obj ⟶ E.obj),
+      reeb (A := A) (nabla + twist E a) iota r
+        = reeb (A := A) nabla iota r + (ρ_ E.obj).inv ≫ E.obj ◁ (a ≫ iota) ≫ r) ∧
+    (∀ (E : LeftModule A) (qinv : R) (N : E.obj ⟶ E.obj) (nabla : E.obj ⟶ E.obj ⊗ Ω)
+      (a : 𝟙_ C ⟶ Ω) (iota : Ω ⟶ A.obj) (r : E.obj ⊗ A.obj ⟶ E.obj),
+      moduleDirac (A := A) R qinv N (nabla + twist E a) iota r
+        = moduleDirac (A := A) R qinv N nabla iota r
+          + (1 - qinv) • ((ρ_ E.obj).inv ≫ E.obj ◁ (a ≫ iota) ≫ r)) :=
+  ⟨fun _ h => unit_comp_eq_zero_of_isDerivation h,
+   fun _ _ _ h a => isModuleConnection_twist h a,
+   fun _ a hd h => unit_tensor_twist_eq_zero_of_isDerivation a hd h,
+   fun _ a ε hε hd h => twist_eq_zero_of_isDerivation a ε hε hd h,
+   fun E nabla a iota r => reeb_twist E nabla a iota r,
+   fun E qinv N nabla a iota r => moduleDirac_twist R E qinv N nabla a iota r⟩
 
 end Dirac
 
