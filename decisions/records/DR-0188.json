@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L412",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L412",
+      "ref": "docs/coordination/owner-rulings.md#L605",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L605",
       "quote": "1. Tail-matching + degree route … Take every recommended option … If there are alternatives to the recommended options that should be considered, raise them here as well."
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 412"
+      "note": "from owner-rulings.md line 605"
     }
   ],
   "summary": "Part B of `conj:regularity-breakdown` follows the tail-matching + degree route (R4)",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L412",
+  "targetLabel": "docs/coordination/owner-rulings.md#L605",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L37",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L37",
+      "ref": "docs/coordination/owner-rulings.md#L224",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L224",
       "quote": "The end appendices are in volume four. They should be separate from volume four under 'Apendices' and that should contain computational tables and things that are not well geared for the exposition. Things that are labeled that appendices right now are not necessarily appendices and vice versa. … review the open PR's end see what's close to ready to merge and take care of those … I do want to follow the braided mono/transcription functions/pre-Archimedean split. … I want each section and each chapter to each be telling a cohesive story. It shouldn't just be a random list of results"
     }
   ],
@@ -57,7 +57,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 37"
+      "note": "from owner-rulings.md line 224"
     }
   ],
   "duplicateOf": "DR-0924",
@@ -65,7 +65,7 @@
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L37",
+  "targetLabel": "docs/coordination/owner-rulings.md#L224",
   "tags": {
     "roles": [
       "adjudicator",

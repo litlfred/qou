@@ -540,17 +540,29 @@ def _col(hdr: list[str], *starts: str) -> int | None:
     return next((k for k, h in enumerate(hdr) if any(h.startswith(s) for s in starts)), None)
 
 
+_GLOSSARY_ES = "folio/quantum-observable-universe/notation/glossary-estimate-status.md"
+
+
+def _agree_link(slug: str, word: str) -> str:
+    """The agreement status word, linked to its glossary definition (second axis of the
+    two-axis estimate status; owner cards "Two axes" 2026-11-29 and "Do the full change
+    now" 2026-12-22, bean qou-avva)."""
+    return f"[{word}]({_GLOSSARY_ES}#estimate-status-{slug})"
+
+
 def _within(pull_cell: str, rel_cell: str) -> str:
     m = re.search(r"([+\-−]?\d+(?:\.\d+)?)σ", pull_cell)
     if not m:
-        return "exact" if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell else "no σ recorded"
+        if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell:
+            return "exact"
+        return f"{_agree_link('not-compared', 'not compared')}: no σ recorded"
     p = abs(Decimal(m.group(1).replace("−", "-")))
     v = m.group(1)
     if p <= 1:
-        return f"**yes**, within 1σ ({v}σ)"
+        return f"**yes**: {_agree_link('within-1-sigma', 'within 1σ')} ({v}σ)"
     if p <= 3:
-        return f"within 3σ ({v}σ)"
-    return f"no ({v}σ)"
+        return f"no: {_agree_link('within-3-sigma', 'within 3σ')} ({v}σ)"
+    return f"no: {_agree_link('discrepant', 'discrepant')} ({v}σ)"
 
 
 _KEY_ROWS = [  # (table, first-cell prefix, label)
@@ -1136,6 +1148,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     Both come from one pass over the same witnesses, so the dashboard can never
     quote a number the scorecard does not.
     """
+    _ES_AXES.clear()
     loaded, hashes, errors = load_and_validate_upstream(root)
     tmpl_path = root / TEMPLATE_REL
     if not tmpl_path.is_file():
@@ -1332,7 +1345,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
-        return f"[{_AGREE_WORD[a]}]({gl_rel})"
+        if rid is not None:
+            # Both axes go into the headlines witness too (bean qou-avva): how the value
+            # was made, from the epistemic-status witness, and how well it agrees, from
+            # the pull this table scores it by.
+            _ES_AXES[rid] = {
+                "derivation_status": es_rows.get(rid, {}).get("derivation_status"),
+                "agreement": a,
+                "pull_sigma": None if pull is None else _fmt_fixed(
+                    abs(_m(pull)) if not isinstance(pull, mpf) else abs(pull), 4),
+            }
+        return _agree_link(a, _AGREE_WORD[a])
 
     anc = ma["anchors"]
     obs = ma["observables"]
@@ -5276,6 +5299,9 @@ def dashboard_manifest() -> str:
 
 
 _HEADLINES: dict[str, Any] = {}
+# Two-axis estimate status per scored row id (derivation status, agreement), filled while
+# the tables render; written beside the headline values (bean qou-avva).
+_ES_AXES: dict[str, dict[str, Any]] = {}
 
 # qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
 # the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
@@ -5323,6 +5349,17 @@ def headlines_json() -> str:
         ),
         "allPassed": True,
         "data": dict(sorted(_HEADLINES.items())),
+        "estimateStatus": {
+            "description": (
+                "The two axes of the estimate status for each scored row id: how the value "
+                "was made (derivation_status, from computations/scorecard-epistemic-status."
+                "witness.json) and how well it agrees with the measurement (agreement, read "
+                "off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, "
+                "within-3-sigma, discrepant, not-compared). Terms: "
+                + _GLOSSARY_ES
+            ),
+            "rows": dict(sorted(_ES_AXES.items())),
+        },
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 

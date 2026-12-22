@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L810",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L810",
+      "ref": "docs/coordination/owner-rulings.md#L1005",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1005",
       "quote": "Keep wired, add tension note"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 810"
+      "note": "from owner-rulings.md line 1005"
     }
   ],
   "summary": "Deuteron skein row stays wired beside convention D, with the tension stated",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L810",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1005",
   "tags": {
     "roles": [
       "adjudicator",

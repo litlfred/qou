@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:51:04.750397+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-22T15:41:17.933985+00:00",
+  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
   "assertions": [
     {
       "name": "phase4_amplitude_A_D_matches_table",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 49,
+  "durationMs": 85,
   "computation": "gap-a3-deuteron-p-lambda-channels-probe",
   "scriptFile": "gap_a3_deuteron_p_lambda_channels_probe.py",
-  "scriptHash": "0e9c6f7342ea",
-  "scriptCommitSha": "a744956372e5e83ca675f59e7d05a5c8135a368a",
+  "scriptHash": "a66be9314547",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -38,11 +38,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -632,7 +632,25 @@
         ]
       }
     ],
-    "synthesis_verdict": "All four target-match channels (C1-C4) REFUTED and the C5 zero-control passes (|S| ≈ 0 as required) — none of the natural brane-tower content projections (sl_2 / sl_3 Schur-Weyl mult, sl_2 q-dim, ≤2-row indicator) reproduces the deuteron P_λ(D) target. The remaining direction is GAP-A-4 — the ρ general rule / per-atom λ(K) substrate-derivation in Path B, which bypasses the Δ_λ gate entirely by re-opening the per-atom λ(K) question."
+    "synthesis_verdict": "All four target-match channels (C1-C4) REFUTED and the C5 zero-control passes (|S| ≈ 0 as required) — none of the natural brane-tower content projections (sl_2 / sl_3 Schur-Weyl mult, sl_2 q-dim, ≤2-row indicator) reproduces the deuteron P_λ(D) target. The remaining direction is GAP-A-4 — the ρ general rule / per-atom λ(K) substrate-derivation in Path B, which bypasses the Δ_λ gate entirely by re-opening the per-atom λ(K) question.",
+    "upstream_witness_hashes": [
+      {
+        "path": "y-lambda-at-q0.witness.json",
+        "sha256": "0bef1ba9a702fb5d7f1ed92bc20209ccf98b139e5b3181fbf27b616220901564",
+        "size_bytes": 48464,
+        "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
+        "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
+        "computedAt": "2026-09-06T06:52:46.418345+00:00"
+      },
+      {
+        "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
+        "sha256": "5ddd21cea17da333e39700c19e1989ff7b787be217114cd3bfaa2502ab8130df",
+        "size_bytes": 5274,
+        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "computedAt": "2026-11-24T15:45:51.005177+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

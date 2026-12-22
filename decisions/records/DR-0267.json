@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L450",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L450",
+      "ref": "docs/coordination/owner-rulings.md#L643",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L643",
       "quote": "Yes, qou-private (rec.)"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 450"
+      "note": "from owner-rulings.md line 643"
     }
   ],
   "summary": "The 8 agentic-SE / MCDM PDFs go to qou-private",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L450",
+  "targetLabel": "docs/coordination/owner-rulings.md#L643",
   "tags": {
     "roles": [
       "adjudicator",

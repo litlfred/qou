@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1797",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
+  "decides": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
+  "statement": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics: Standard Model and named choices (`qou-0uga`), Compute & accuracy (`qou-10v9`), and Stability, platform & swarm (`qou-5vkl`). No milestone sits inside another; a new subject is an epic under one of these. Stability holds tooling, migration and process only. EGA/SGA (Éléments / Séminaire style) exposition is the epic `qou-eg00` under Exposition.",
+  "topics": [
+    "lean",
+    "merge",
+    "beans",
+    "decision-cards",
+    "paper",
+    "named-choices",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L463",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L463",
+      "quote": "thre is milestone for expostion. put EGA/SGA as epic under there. see if we can consolidate milestone hierarchy a bit … aim for 7 milestones … Merge to 7 and re-home epics"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-lpep"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rtxm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-stm0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0uga"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-10v9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5vkl"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-eg00"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ftqw"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 463"
+    }
+  ],
+  "summary": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L463",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

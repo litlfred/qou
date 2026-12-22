@@ -1,5 +1,14 @@
 # Φ_8² pair-dependent boundary — IDENTIFIED (2026-06-01)
 
+> **Update 2026-12-22.** The table below was computed from the convention-C
+> Habiro coefficients. Re-run on the committed convention-D coefficients
+> (`computations/habiro-coefficients-*.witness.json`), no partial sum $S_M$ is
+> divisible by $\Phi_8$ in the available range for any of the ten pairs, and
+> $\Delta a_7(\zeta_8)$ no longer cancels $S_6$. The boundaries 7, 12 and 15
+> are therefore statements about convention C only. The number-theoretic part
+> (`[4]_q = [8]_q = 0` at $\zeta_8$, the $\Phi_8$ content of $(u;u)_M$) is
+> unchanged. Witnesses: `computations/qbeta/qbeta-habiro-*.witness.json`.
+
 > Track 3 of [PR #1625](https://github.com/litlfred/qou/pull/1625):
 > identify the categorical mechanism behind the pair-dependent
 > `M_first_Φ_8²` boundary. Track 1

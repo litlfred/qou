@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L814",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L814",
+      "ref": "docs/coordination/owner-rulings.md#L1009",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1009",
       "quote": "Restate as conditional prop"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 814"
+      "note": "from owner-rulings.md line 1009"
     }
   ],
   "summary": "conj:mtower-verma-origin becomes prop:mtower-verma-origin: premise P_f and the Verma log-det form hold conditional on assumed principles 2 (slot additivity) and 5 (P+); P_f needs…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L814",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1009",
   "tags": {
     "roles": [
       "adjudicator",
