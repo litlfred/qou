@@ -1,4 +1,5 @@
 import QOU.InformationTheory.SkeinSurrealGrade
+import QOU.InformationTheory.PolyGrowthAlgebra
 import QOU.InformationTheory.PNeqNpWallUnification
 import QOU.InformationTheory.CountingDecisionBarrier
 import QOU.InformationTheory.OptionBCountingTransfer
@@ -20,6 +21,16 @@ namespace QOU.Information
 
 open SkeinObservationSystem
 
+/-- A cost bounded by `C * n ^ k + C` has polynomial growth. The additive constant matters
+    at `n = 0`: `n ↦ n + 1` has such a bound, and none of the form `C * n ^ k`. -/
+theorem polyGrowth_of_le_pow_add {g : ℕ → ℕ} (h : ∃ C k : ℕ, ∀ n, g n ≤ C * n ^ k + C) :
+    PolyGrowth g := by
+  obtain ⟨C, k, hb⟩ := h
+  refine ⟨2 * C, k, fun n => (hb n).trans ?_⟩
+  have h1 : n ^ k ≤ (n + 1) ^ k := Nat.pow_le_pow_left (Nat.le_succ n) k
+  have h2 : 1 ≤ (n + 1) ^ k := Nat.one_le_pow _ _ (Nat.succ_pos n)
+  nlinarith [Nat.mul_le_mul_left C h1, Nat.mul_le_mul_left C h2]
+
 /-- **Transseries grade separation on length-filtered skein systems, logical
     independence of the Toda counting-to-decision transfer, JVW-vs-Kummer
     locus mismatch + Zariski genericity, and refutation of single-verdict
@@ -31,10 +42,12 @@ theorem skein_transseries_grade_and_counting_decision_barrier
     {D : Type*} [CommRing D] [IsDomain D] [Infinite D] :
     ((∀ P : S, sys.birthdayShadow P < Ordinal.omega0) ∧
       (∀ {lenFamily : ℕ → ℕ}, (∀ n, n ≤ lenFamily n) →
-        LevelGeOne (horizonCostOfLen lenFamily) ∧ ¬ LevelZero (horizonCostOfLen lenFamily)) ∧
+        LevelGeOne (horizonCostOfLen lenFamily) ∧
+          ¬ ∃ C k : ℕ, ∀ n, horizonCostOfLen lenFamily n ≤ C * n ^ k + C) ∧
       (∀ (P : ℕ → S), (∀ n, sys.len (P n) = n) →
         (∀ n k, sys.obs (sys.step^[k] (P n)) = sys.obs sys.normalForm → physicalCost n ≤ k) →
-        ∀ (poly : ℕ → ℕ), PolyBounded poly → ∃ n, ¬ sys.PolyObservable poly (P n))) ∧
+        ∀ (poly : ℕ → ℕ), (∃ C k : ℕ, ∀ n, poly n ≤ C * n ^ k + C) →
+          ∃ n, ¬ sys.PolyObservable poly (P n))) ∧
     ((∀ (W : CountingDecisionWorld), ¬ W.pEqNp → ¬ W.fpEqSharpP) ∧
       (∃ W : CountingDecisionWorld, ¬ W.Transfer) ∧
       (∃ W : CountingDecisionWorld, W.Transfer ∧ ¬ W.pEqNp ∧ ¬ W.fpEqSharpP) ∧
@@ -53,9 +66,17 @@ theorem skein_transseries_grade_and_counting_decision_barrier
     ⟨chiResidual_ne_zero (R := R), ?_, fun hf => obstruction_nonvanishing_locus_infinite hf⟩,
     fun hC hR => legs_independent_of_counter_model hC hR⟩
   · intro lenFamily hlin
-    exact ⟨horizonCostOfLen_levelGeOne hlin, not_levelZero_horizonCostOfLen hlin⟩
+    exact ⟨horizonCostOfLen_levelGeOne hlin, fun h =>
+      not_polyGrowth_of_superPolynomial (horizonCostOfLen_levelGeOne hlin)
+        (polyGrowth_of_le_pow_add h)⟩
   · intro P hlen hcost poly hpoly
-    exact not_polyObservable_family_of_physicalCost sys P hlen hcost poly hpoly
+    by_contra hall
+    simp only [not_exists, not_not] at hall
+    refine not_polyGrowth_of_superPolynomial physicalCost_superPoly
+      ((polyGrowth_of_le_pow_add hpoly).mono fun n => ?_)
+    obtain ⟨k, hk, hobs⟩ := hall n
+    rw [hlen] at hk
+    exact (hcost n k hobs).trans hk
   · obtain ⟨h1, h2, h3, h4, h5, _, _, h8⟩ := jvw_orders_mismatch_kummer_six
     exact ⟨h1, h2, h3, h4, h5, h8⟩
 

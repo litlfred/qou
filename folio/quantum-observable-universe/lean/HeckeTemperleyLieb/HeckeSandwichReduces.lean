@@ -5,8 +5,8 @@ import HeckeTemperleyLieb.TowerSpanReduction
 
 Bean `qou-301d`. `DisjointBlockTraceLaw` derives the disjoint-block trace law
 from `TowerSpan`; `TowerSpanReduction` replaces `TowerSpan` by the local
-rewriting rule `SandwichReduces`. Both files close with the same 🛑: the local
-rule is **not proved for any tower with a growing filtration**.
+rewriting rule `SandwichReduces`. Both take that rule as a
+hypothesis.
 
 This file proves it, from the defining relations of a braid tower.
 
