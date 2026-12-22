@@ -1,0 +1,30 @@
+---
+# qou-dndr
+$schema: bean/1.0.0
+title: 'Witness sweep: wlambda_cumulant_specification.py fails on main (ValueError: determinant for 3H non-positive)'
+status: todo
+type: bug
+priority: normal
+tags:
+    - stabilization
+    - witness-sweep
+created_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:20:00Z
+parent: qou-5glq
+---
+
+Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/wlambda_cumulant_specification.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: ValueError: determinant for 3H non-positive.
+
+Last lines of the run:
+
+```
+                     ~~~~^^
+  File "/tmp/ws02/computations/probes/wlambda_cumulant_specification.py", line 92, in main
+    raise ValueError(f"Determinant for {name} is non-positive (det ≤ 0); "
+                     "cannot compute a collective binding — the magnitude "
+                     "exceeds the physicality ceiling for this isotope.")
+ValueError: Determinant for 3H is non-positive (det ≤ 0); cannot compute a collective binding — the magnitude exceeds the physicality ceiling for this isotope.
+```
+
+Related: qou-dchz (convention D breaks exploratory constructions valid under C).
+Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).

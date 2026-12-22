@@ -1,0 +1,30 @@
+---
+# qou-sitn
+$schema: bean/1.0.0
+title: 'Witness sweep: spectrahedral_phase_collapse_frame_probe.py fails on main (reads a Lean file that no longer exists)'
+status: todo
+type: bug
+priority: normal
+tags:
+    - stabilization
+    - witness-sweep
+created_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:20:00Z
+parent: qou-5glq
+---
+
+Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/spectrahedral_phase_collapse_frame_probe.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: reads a Lean file that no longer exists (QOU/Interactions/GramMatrixH3Symbolic.lean).
+
+Last lines of the run:
+
+```
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ws02/folio/quantum-observable-universe/lean/QOU/Interactions/GramMatrixH3Symbolic.lean'
+```
+
+Related: qou-zf9n (convention-D migration of the H_3 Gram Lean file).
+Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).

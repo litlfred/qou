@@ -1,0 +1,26 @@
+---
+# qou-gq09
+$schema: bean/1.0.0
+title: 'Witness sweep shard-02: 9 producers write a witness but fail their own assertions'
+status: todo
+type: task
+priority: normal
+tags:
+    - stabilization
+    - witness-sweep
+created_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:20:00Z
+parent: qou-5glq
+---
+
+Witness sweep shard-02, main 8e2a805994. Each exits 1 after writing a witness with failing assertions. Their value diffs are in the shard-02 moved list (/mnt/project-files/milestone-drain-2026-12-22/witness-sweep/shard-02-result.md); none of these witnesses was committed unless identical. Done when each failing assertion is read: fix the producer, or record that the assertion is now correctly false and update the block that cites it.
+
+- `computations/probes/qbeta_modular_resurgence_stokes_probe.py`: ` assertions: 3/4 passed`
+- `computations/probes/qbeta_phib_saddle_fluctuation_transseries_probe.py`: `witness -> /tmp/ws02/computations/probes/qbeta-phib-saddle-fluctuation-transseries.witness.json`
+- `computations/probes/toffoli_published_vs_construction_audit.py`: `✓ Witness: toffoli-published-vs-construction.witness.json  (6 assertions, FAILURES)`
+- `computations/probes/uic_float64_excision_probe.py`: `  10/12 checks passed`
+- `computations/probes/z_resolved_b3_mirror_split_probe.py`: `✓ Witness: z-resolved-b3-mirror-split-probe.witness.json  (4 assertions, FAILURES)`
+- `computations/qbeta/qbeta_bond_factors_derived_probe.py`: `  witness -> computations/qbeta/qbeta-bond-factors-derived.witness.json`
+- `computations/qbeta/qbeta_c3_measurement_proposal_budget.py`: `witness -> /tmp/ws02/computations/qbeta/qbeta-c3-measurement-proposal-budget.witness.json`
+- `computations/qbeta/qbeta_c4qz_fourone_operator_q1_shadow_probe.py`: `witness -> /tmp/ws02/computations/qbeta/qbeta-c4qz-fourone-operator-q1-shadow.witness.json`
+- `computations/qbeta/qbeta_chain_closed_form_probe.py`: `  witness -> computations/qbeta/qbeta-chain-closed-form.witness.json`
