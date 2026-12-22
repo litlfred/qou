@@ -23,3 +23,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 Proved: `skeinPolynomialSym_eq_of_count` (standard axioms); class removed. Patch in round5/skein-ordering; card follows once PR 17613 is merged.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

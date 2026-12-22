@@ -24,3 +24,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 2026-12-22 20:35Z: proved, `DepthOneHexagon.depthOne_eq_bernoulli` and `isDepthOneHexagon`, standard axioms. Only inversion, the hexagon and the commuting case of the pentagon are used; group-likeness is not assumed. Waits for the owner card named in qou-hlr1. Patch: milestone-drain-2026-12-22/round5/hexagon.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

@@ -17,3 +17,5 @@ library ids arxiv-1404.0331v1#lemma:3.1 and #proposition:3.2. Plan: Morton's for
 Claimed by thread "Prove cited information and knot results in Lean".
 
 2026-12-22: Proved: QOU/BraidsAndKnots/TranCables.lean (lemma_3_1, prop_3_2), over any commutative ring with a unit t, from Morton's formula. Standard axioms. Waits for the owner's card.
+
+2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ.

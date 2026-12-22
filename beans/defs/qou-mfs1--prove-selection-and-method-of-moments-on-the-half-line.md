@@ -24,3 +24,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 2026-12-22 20:35Z: proved. Helly selection, Prokhorov on the line, moment passage, Frechet-Shohat on [0, oo) and determinacy of k! hold with the standard axioms; the four classes are removed and the balanced kernels converge to the Schwinger measure with nothing assumed. One sentence of conj:schwinger-measure-computational-time changes. General Carleman is not proved and not used. Waits for the owner card named in qou-hlr1. Patch: milestone-drain-2026-12-22/round5/moment-problem.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

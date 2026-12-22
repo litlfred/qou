@@ -24,3 +24,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 2026-12-22 20:35Z: proved, `kontsevichZagier_polyGrowth`: the value at exp(2 pi i/N) is at most 4 N^2 in absolute value. `innerF_boundary_poly` now assumes only the growth of the square-strange sum. Waits for the owner card named in qou-hlr1.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

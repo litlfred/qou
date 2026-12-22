@@ -28,3 +28,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 Proved, standard axioms: `Complex.Faddeev.phiB_eq_extension_inv` (the real integral is the contour integral, every real b > 0), `fibrePhi_faddeevPhi` (both shift equations, Re b > 0), `phiBFibreExtensionOfPos` and `isEmpty_phiBFibreExtension` (the class PhiBFibreExtension is inhabited exactly when b^2 is not a ratio of two odd positive integers). On branch claude/project-thread-g0novz; card next.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

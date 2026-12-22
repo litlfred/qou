@@ -25,3 +25,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 Proved with standard axioms: `Complex.Faddeev.exists_analytic_extension`, and `OmegaSModular` in the form of PR 17597 follows by one line (compiled against that branch). Patch in round5/omega-s-modular; card follows once PR 17613 is merged. With `JacobiTripleProduct` (PR 17615) this makes Garoufalidis-Wheeler Theorem 1.5 unconditional.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

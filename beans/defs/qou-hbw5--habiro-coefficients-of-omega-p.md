@@ -17,3 +17,5 @@ library ids agt-v3-n1-p17-p#theorem:4.5 and its duplicate 0306345v1#theorem:4.5.
 Claimed by thread "Prove cited information and knot results in Lean".
 
 2026-12-22: Proved: QCalculus/MasbaumHabiroFormula.lean (habiro_theorem_4_5), over any commutative ring in which a and the brackets are units. Standard axioms. Waits for the owner's card.
+
+2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ.

@@ -24,3 +24,5 @@ Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" 
 2026-12-22 20:35Z: proved. `Complex.transcendental_exp`, `Real.transcendental_pi`, and Baker's theorem for rational coefficients (`Real.transcendental_rat_add_sum_log`). The assumptions HermiteLindemannRat, PiTranscendental and BakerRationalLogs are gone from their users. Waits for an owner card, together with qou-kzs1, qou-mfs1 and qou-hxg1. Patch: milestone-drain-2026-12-22/round5/hermite-lindemann.
 
 Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

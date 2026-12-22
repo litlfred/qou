@@ -19,3 +19,5 @@ Plan: prove `[m]_q / m <= 1 / (1 - h^2 (m^2 - 1) / 24)` by comparing recurrences
 Claimed by thread "Prove cited information and knot results in Lean".
 
 Proved with standard axioms: `qFact_ratio_bound_of_small` (every k with h^2 k(k+1)(2k+1) <= 108) and `wedderburn_weight_perturbation` (h^2 k <= 4); both classes removed. Patch in round5/q-factorial-bound; goes on the next card.
+
+2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ.
