@@ -3,6 +3,7 @@ import QOU.MassTheory.KohnoComparison
 import QOU.Core.KohnoAssembly
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy
+import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.HeckeOfKZSigma
 import HeckeTemperleyLieb.BraidHeckeFactor
 import BraidKnotOctonion.JMProjectorContinuity
 import BraidKnotOctonion.TensorEmbedding
@@ -36,6 +37,7 @@ open Hecke
 variable {X : Type*} [TopologicalSpace X] {S : Set X} {q : X → ℂ} {n : ℕ}
   {m : Type*} [Fintype m] [DecidableEq m]
 
+open Matrix in
 theorem conj_of_isPreconnected_hecke (hS : IsPreconnected S)
     (hq : ContinuousOn q S) (hq0 : ∀ x ∈ S, q x ≠ 0)
     (hsep : ∀ x ∈ S, Set.InjOn (qInt2 (q x)) {d | d ∈ contentRange n})
@@ -50,20 +52,24 @@ theorem conj_of_isPreconnected_hecke (hS : IsPreconnected S)
     {x : X} (hx : x ∈ S) (hgen : GenericParameter.NotRootOfUnity (q x)) :
     ∃ U : (Matrix m m ℂ)ˣ, ∀ h, (U : Matrix m m ℂ) * ρ x h = ρ' x h * U := by
   set W := heckeWedderburn (q x) (hq0 x hx) hgen n
+  -- rank rigidity of a continuous idempotent family, read through `Module.End` (`toLin'`)
+  have hr : ∀ P : X → Matrix m m ℂ, ContinuousOn P S → (∀ z ∈ S, IsIdempotentElem (P z)) →
+      (P x).rank = (P x₀).rank := fun P hc hi =>
+    IdempotentTraceRigidity.rank_const_of_isPreconnected (P := fun z => toLin' (P z)) hS
+      ((continuous_id.matrix_trace.comp_continuousOn hc).congr fun z _ => trace_toLin'_eq (P z))
+      (fun z hz => (hi z hz).map toLinAlgEquiv') hx hx₀
   have hrank : ∀ lam, ((ρ x).comp W.symm.toAlgHom
       (KohnoComparison.unit lam (o lam) (o lam))).rank
       = ((ρ' x).comp W.symm.toAlgHom (KohnoComparison.unit lam (o lam) (o lam))).rank := by
     intro lam
-    show (ρ x (W.symm (Pi.single lam (Matrix.single (o lam) (o lam) 1)))).rank
-      = (ρ' x (W.symm (Pi.single lam (Matrix.single (o lam) (o lam) 1)))).rank
+    show (ρ x (W.symm (Pi.single lam (single (o lam) (o lam) 1)))).rank
+      = (ρ' x (W.symm (Pi.single lam (single (o lam) (o lam) 1)))).rank
     rw [projFamily_eq_wedderburn ρ (o lam) x (hq0 x hx) hgen,
       projFamily_eq_wedderburn ρ' (o lam) x (hq0 x hx) hgen,
-      IdempotentTraceRigidity.rank_const_of_isPreconnected hS
-        (continuousOn_projFamily ρ hq hq0 hsep hρ (o lam))
-        (isIdempotentElem_projFamily ρ hq hq0 hsep hρ hdense (o lam)) hx hx₀,
-      IdempotentTraceRigidity.rank_const_of_isPreconnected hS
-        (continuousOn_projFamily ρ' hq hq0 hsep hρ' (o lam))
-        (isIdempotentElem_projFamily ρ' hq hq0 hsep hρ' hdense (o lam)) hx hx₀]
+      hr _ (continuousOn_projFamily ρ hq hq0 hsep hρ (o lam))
+        (isIdempotentElem_projFamily ρ hq hq0 hsep hρ hdense (o lam)),
+      hr _ (continuousOn_projFamily ρ' hq hq0 hsep hρ' (o lam))
+        (isIdempotentElem_projFamily ρ' hq hq0 hsep hρ' hdense (o lam))]
     exact rank_eq_of_intertwine U₀ (projFamily_conj ρ U₀ hU₀ (o lam))
   obtain ⟨U, hU⟩ := KohnoComparison.exists_conj_of_rank_eq o ((ρ x).comp W.symm.toAlgHom)
     ((ρ' x).comp W.symm.toAlgHom) hrank
@@ -82,7 +88,6 @@ The framework's real pin `q₀` corresponds to `L = ln q₀`. -/
 section Assembly
 
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 
 /-- The KZ coupling along the segment: `κ(t) = t / (2πi)`, purely imaginary. -/

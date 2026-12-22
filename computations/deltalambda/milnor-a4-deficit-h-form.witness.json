@@ -36,5 +36,8 @@
   "convention_D_tau4_at_q0_display30": "1.00012843133597481807828585681",
   "producer_absval_convention_tauL4_at_q0": "1.000145898",
   "note_convention_difference": "The committed producer a4_brunnian_deficit_closed_form.py uses the PRODUCTION mass convention g=\u03a3 y_\u03bb^Wenzl\u00b7|\u03c7_\u03bb| (half-integer q-powers, deficit rational in s=\u221aq). This script uses convention D (the Lean tauBorromean frame: signed \u03c7, Temperley-Lieb weights, 2-row diagrams only), which is rational in h. The two conventions AGREE at leading Milnor order/coefficient (topological \u03bc\u0304-invariant) but DIFFER at subleading order and at q0."
- }
+ },
+ "scriptFile": "milnor_a4_deficit_h_form.py",
+ "scriptHash": "49225174b496",
+ "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

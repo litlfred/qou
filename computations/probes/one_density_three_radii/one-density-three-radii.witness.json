@@ -16,7 +16,7 @@
   "mirror_T_half": 36
  },
  "variants": {
-  "V0_production": {
+  "Vf_production": {
    "E_C_208Pb_MeV": "556.02199",
    "shell_change_rms_MeV": "2.88571e-7",
    "binding_production_row_mean_abs_pct": "5.8433",

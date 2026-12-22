@@ -5,24 +5,27 @@ real-closed field containing every ordered-field extension of
 $\mathbb{R}$, including the hyperreals $^{*}\mathbb{R}$, the ordinals
 $\mathrm{Ord}$, and all Hahn series $\mathbb{R}((t^{G}))$ \cite{conway1976,ehrlich2012}.
 
-**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. The claims here are either **remarks** interpreting existing blocks, **conjectures** pending further development, or **definitions** of new auxiliary structures.
+**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. Each block states its status. The proved results are mostly algebraic statements over a commutative ring or an ordered field (limit transfer at the hyperreals, rational cuts, divided-power identities, sign rules for transseries); beside them stand conjectures, which say so in their titles or statements, and remarks that interpret blocks of the main text.
 
-## Motivation for the surreal lift
+**Motivation for the surreal lift**
 
 Four distinct uses motivate the lift:
 
 1. **An explicit ambient for $q \to 1$ limits.** Setting
    $q = 1 + \varepsilon$ for an infinitesimal $\varepsilon \in
-   \mathbf{No}$ replaces the (classically broken) classical-limit
-   functor ([classical limit functor](#def:classical-limit-functor))
-   with the evaluation at a specific surreal, composed with
-   Robinson's standard-part map \cite{robinson1966}. The classical
-   regime becomes a quotient, not a limit.
+   \mathbf{No}$ offers a replacement for the classical-limit
+   functor ([classical limit functor](#def:classical-limit-functor)),
+   which carries an obstruction: the evaluation at a specific surreal,
+   composed with Robinson's standard-part map \cite{robinson1966}.
+   The classical regime becomes a quotient, not a limit. For
+   sequences this is proved at the hyperreals
+   ([limit transfer](#thm:hyperreal-limit-transfer)); for the functor
+   it is a [conjecture](#conj:classical-limit-stpart).
 
 2. **A grading source aligned with braid combinatorics.** Gonshor's
    sign-sequence presentation of $\mathbf{No}$ \cite{gonshor1986} assigns
    every surreal a function $\alpha \to \{+,-\}$ for some ordinal
-   $\alpha$. The Hecke generator $\sigma$ has two eigenvalues
+   $\alpha$. The :refterm[Hecke]{#hecke-algebra} generator $\sigma$ has two eigenvalues
    ($q$ and $-q^{-1}$), so a braid word decorated with eigenspace
    choices produces a sign sequence and therefore a surreal number.
    The Hoefsmit seminormal form ([Hoefsmit seminormal
@@ -38,19 +41,19 @@ Four distinct uses motivate the lift:
    surreals.
 
 4. **Infinitesimal axioms.** Strict equalities in the QOU axioms
-   (Frobenius pairing $= \mathrm{id}$; observability cohomology
+   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom 3)
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
-   standard-parts; the surreal theory is strictly stronger
-   (carries information about the infinitesimal deviation).
+   standard parts, and the surreal theory would carry, in addition,
+   the size of the infinitesimal deviation. These relaxations are
+   stated as conjectures.
 
-## Lossiness of the lift
+**Lossiness of the lift**
 
-A first-pass survey suggests that replacing $\mathbb{R}$ with
-$\mathbf{No}$ must give up Lebesgue measure, Hilbert-space
-completions, and hyperbolic geometry. But
-an honest survey of the QOU development shows most of these
-are *never actually used* in a load-bearing way (see
+Replacing $\mathbb{R}$ with $\mathbf{No}$ appears to give up Lebesgue
+measure, Hilbert-space completions, and hyperbolic geometry. A survey
+of the QOU development shows that most of these are never used in an
+essential way (see
 [analytic obstructions](#rem:analytic-obstructions)):
 
 - **Lebesgue measure** enters only the Möbius energy integral
@@ -58,7 +61,7 @@ are *never actually used* in a load-bearing way (see
   (Frobenius counit) or reduce to rational/algebraic formulas.
 - **Hilbert completion** appears in exactly one proof
   passage, where the only step invoking completion is the word
-  "dense" — which can be replaced by "spans the algebraic
+  "dense", which can be replaced by "spans the algebraic
   direct limit" without loss.
 - **Hausdorff dimension** is given by the rational formula
   $d_H(q) = (2q-1)^2/q^3$, so it transfers to $\mathbf{No}$
@@ -68,35 +71,24 @@ are *never actually used* in a load-bearing way (see
   $\mathbb{Q}(q^{1/2})$.
 
 The only obstructions that genuinely bite are the Möbius
-energy integral and the hyperbolic-volume side of the Kashaev
-comparison. This paper's mass-formula pipeline — Hoefsmit $\to$ Markov trace $\to$ Jones polynomial $\to$ categorical mass — transfers to $\mathbf{No}$ unchanged.
+energy integral and the hyperbolic-volume side of the :refterm[Kashaev]{#kashaev-invariant}
+comparison. The paper's mass formula, which passes from the Hoefsmit seminormal form through the :refterm[Markov trace]{#markov-trace} and the Jones polynomial to the categorical mass, transfers to $\mathbf{No}$ unchanged.
 
-## Non-goals
+**Non-goals**
 
 This appendix does **not**:
 
 - claim a physical interpretation of non-archimedean values (the
   work is purely mathematical);
-- replace any main-text proof (this paper's results stand on their own over $\mathbb{R}$);
+- replace any main-text proof (the paper's results stand without it);
 - solve the Kashaev–Murakami–Murakami volume conjecture (though it offers a
   reformulation that separates the algebraic from the
-  transcendental parts — see [Kashaev surreal
+  transcendental parts; see the [Kashaev surreal
   reformulation](#conj:kashaev-surreal));
 - construct a canonical Lebesgue-like measure on $\mathbf{No}$
   (it has none; the appendix sidesteps this rather than
   solving it).
 
-## Structure of the appendix
+**Structure of the appendix**
 
-The [Archimedean specialisation](#sec:surreals-archimedean-algebraic) states the
-algebraic core that survives unchanged and lists the analytic
-obstructions; the [depth-correspondence status](#sec:surreal-b1-status)
-shows what survives of calculus up to infinitesimals. The
-[construction and grading](#sec:surreal-construction-grading) and
-[standard-part](#sec:standard-part-classical-limits) sections construct
-the birthday and sign-sequence gradings and the standard-part
-functor. [Relaxing strict equalities](#sec:relaxing-strict-equalities)
-relaxes the strict QOU axioms. The
-[speculative reformulations](#sec:surreal-speculative) give two:
-the aether as a Hahn series, and Kashaev's conjecture as a
-standard-part identity.
+The next block, the thread of this appendix, walks the sections in order and says why each is needed for the next.

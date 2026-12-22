@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "susskind2010-sm-lectures",
+  "type": "motion_picture",
+  "title": "New Revolutions in Particle Physics: The Standard Model (video lectures)",
+  "author": [
+    {
+      "family": "Susskind",
+      "given": "Leonard"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "publisher": "Stanford University, Continuing Studies",
+  "URL": "https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures",
+  "note": "Ten recorded lectures, 2010. Free; little mathematics beyond algebra. Cited in Volume II as further reading."
+}

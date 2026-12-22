@@ -4,22 +4,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "36d694d451be",
-          "ts": "7b66180d8b80",
+          "md": "f7411c86e967",
+          "ts": "1b922f357d91",
           "lean": "e3c21a8d2752",
-          "lean_statement": "34f7aaa6dad3"
+          "lean_statement": "098a0e064827"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:slot13-w6s6",
+          "id": "agent:pmns-s2-2026-12-18",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T07:50:00.000Z",
-        "reviewed_sha": "7f7b1363081dff71abbe6411274cb7d8d89c9ac1",
-        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:bring-a4-seesaw-pmns-weinberg-lock (and prf:bring-a4-seesaw-pmns-weinberg-lock) and the four conjuncts of QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R/C)."
+        "reviewed_at": "2026-12-18T19:00:53.369Z",
+        "reviewed_sha": "cd928ee2283a6448acfbaa18eac04db1799fe5fd",
+        "evidence": "Read the .md statement, the narrative proof prf:bring-a4-seesaw-pmns-weinberg-lock and the block Lean thm_bring_a4_seesaw_pmns_weinberg_lock (= bring_a4_seesaw_pmns_package). Items 1-4 match the four conjunct groups exactly: binomial 1+10+5 = 16 and -1-1+2 = 0 with the cleared seesaw implication; P1+P2+P3 = 6I, P3^2 = 6P3, P2P3 = 0 and the magic decomposition with a4MagicMajorana = [[a,b,b],[b,c,a+b-c],[b,a+b-c,c]]; column-3 norm 2D^2, |u_e3|^2 = 4|z|^2, tau-mu split; |u_e2(0,t2)|^2 = D^2 and the cleared Jarlskog. The 2026-12-18 sentence in Item 2 (A4 singles out only P2; full TBM frame is S4) is interpretive, cites Lam 2008, and is backed by BringA4SeesawPMNSAudit.magic_mu_tau_eigen_iff / magic_not_mu_tau_witness; it adds no unformalised claim to the theorem. Lean has no sorry.",
+        "notes": "Re-review after the 2026-12-18 TM2 restatement (cites + Item 2 sentence), PR #15465."
       }
     ]
   },
-  "updated_at": "2026-12-09T07:50:00.000Z"
+  "updated_at": "2026-12-18T19:00:53.369Z"
 }

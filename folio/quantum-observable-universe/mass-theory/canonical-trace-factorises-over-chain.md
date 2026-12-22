@@ -36,7 +36,7 @@ $$
   L_{pn} = -\log(z + d_{pn}).
 $$
 
-## Measured
+**Measured**
 
 At 200 bits, with $q$ from the fifty-digit aether value, the full
 $H_{3A}$ Markov trace of the canonical word against the product of two-strand
@@ -47,7 +47,7 @@ classical branches for $A \le 4$. The three constants $-\log(z+d)$ reproduce
 the binding arc's bond constants -- measured there in $H_6$ -- to all sixty
 digits.
 
-## What it means for the binding gap
+**What it means for the binding gap**
 
 The [linear-chain closed form](#thm:markov-trace-factorization)
 $B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]$, which the proof
@@ -79,7 +79,7 @@ that exists. No interface offset can close the gap.
 The quantity $L$ itself is a free-energy difference over the Markov state
 sum; that it is the binding energy is a separate and open claim.
 
-## The stated form assumes the grouped intra ordering; the conclusion does not
+**The stated form assumes the grouped intra ordering; the conclusion does not**
 
 Writing the word as $\prod_i p_i(\sigma_i)$ — one polynomial per generator —
 requires each generator's letters to be **contiguous**. That is a property of
@@ -103,7 +103,7 @@ name. One proton: $1.145759692457300870$ grouped, $0.629328402202921918$
 alternating, against $0.998562163836787266$ for the bare six-letter
 $\beta_{\mathrm{Bor}}$ — three distinct objects.
 
-**The factorisation survives this.** The load-bearing step is connected-sum
+**The factorisation survives this.** The key step is connected-sum
 multiplicativity, which is blind to letter order inside a summand, and it is
 measured to survive the reordering exactly:
 $\mathrm{tr}_M(\text{chain}) = \prod_k \mathrm{tr}_M(\text{intra}_k)\prod_i(z+d_i)$.
@@ -154,7 +154,7 @@ taken as input. The effect of the reordering on the
 absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
 measurements.
 
-## What is proved, what is checked, what is cited
+**What is proved, what is checked, what is cited**
 
 The factor algebra is proved: the
 affine law $\mathrm{tr}_2(\sigma + d) = z + d$ from the level-2 Wenzl weights;

@@ -1,0 +1,3 @@
+probe irreducible over Q: True
+snap irreducible over Q: True
+snap(s(z)) mod probe(z) = Poly(0, z, domain='ZZ')

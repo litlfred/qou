@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:59:53.137610+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-21T11:38:54.844668+00:00",
+  "commitSha": "290d0e9f32eb517efd4fccbf993796fd87c02a9a",
   "assertions": [
     {
       "name": "A1_plancherel_is_not_a_markov_trace",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "W_alt = q^2/D != 0 while y_alt = 0; Markov Gram rank 5/6, det -1.60e-16"
+      "source": "W_alt = q^2/D != 0 while y_alt = 0; Markov Gram rank 5/6, det 8.00e-17"
     },
     {
       "name": "A3_plancherel_not_multiplicative_on_blocks",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "multiplicative gap max 2.22e-16 at full 6^A (1296 vars at 4He); additive zero already shown"
+      "source": "multiplicative gap max 2.78e-16 at full 6^A (1296 vars at 4He); additive zero already shown"
     },
     {
       "name": "A5_rank_one_shared_dual_makes_phi_linear",
@@ -42,7 +42,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "y*_p = y*_n = 0.54312042 e_2; linearity residual 0.00e+00"
+      "source": "y*_p = y*_n = 0.54312042 e_2; linearity residual 4.44e-16"
     },
     {
       "name": "A6_critical_not_geometric",
@@ -54,26 +54,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 43,
+  "durationMs": 19,
   "computation": "which_functional_the_substrate_extremises_probe",
   "scriptFile": "which_functional_the_substrate_extremises_probe.py",
-  "scriptHash": "96f06b3ebe25",
-  "scriptCommitSha": "e284e262f79ba2fc079f5a32d70b7c092087cd98",
+  "scriptHash": "5e848b4da52d",
+  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -83,6 +86,109 @@
   },
   "description": "Settles which functional the substrate extremises. Three independent properties the corpus already demands each reject the q-Plancherel weighting and select the convention-D Markov trace: Plancherel is not a Markov trace (tr(x.T_n)/tr(x) is h/2 on gamma but -2q^3/(q^6+2q^4-2q^2-1) on s0, not constant); it does not annihilate the q-antisymmetriser (W_alt = q^2/D != 0 against y_alt = 0), so its Gram is nonsingular and its cone is not the corpus's; and it is not multiplicative on disjoint strand blocks at H_6 (36/36 pairs fail, worst rel err 10.9, with a sign flip on s0xs0 ruling out a normalisation fix), which is the property that gives t^(A) = t^(x)A. So the metallic ladder is a property of a functional the substrate cannot use. The additive/multiplicative question is a non-issue: both give exactly zero binding at q_0, the multiplicative verified at full 6^A (1296 vars at 4He), because the dual optimum is rank one and shared by both nucleons (y* = 0.54312042 e_2), making phi(v) = lam (Gv)_2 exactly linear and hence exactly additive. The zero is critical rather than geometric: 86 of 300 random nonnegative costs open a positive gap, and where a gap opens it grows exactly linearly in the perturbation (gap/eps constant over six decades), so the Markov cost lies on the boundary of the no-gap region.",
   "data": {
+    "lp_duals": {
+      "proton": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "0.94905729244970356847634131873166297780265283252643",
+          "0.21394091627692659850292494040391692022877336463609",
+          "0.085964290063933466935094865231457469491000312162838",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.5431204241182971077900570702494590271896767595064",
+          "8.3391383817002306484591328200319417737475362289848e-17",
+          "8.3391383817002306484591328200319417737475362494041e-17",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          3,
+          4
+        ],
+        "primal_obj": "0.69405645463693252906609086178100234642719268997724",
+        "dual_obj": "0.69405645463693252906609086178100234642719268997724",
+        "duality_gap": "7.7788e-62",
+        "primal_infeasibility": "7.7788e-62",
+        "dual_infeasibility": "0.0",
+        "complementary_slackness": "6.4868e-78"
+      },
+      "neutron": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "0.89112413734407643797623477262198136289675368192844",
+          "0.19553574988508365127669290866128410148683218583334",
+          "0.0",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.54312042411829715308162081675146581308232382582237",
+          "0.0",
+          "9.286005166676776391375902492217767047503236074163e-17",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          4
+        ],
+        "primal_obj": "0.61938260492569146296958958221030233062430053360838",
+        "dual_obj": "0.61938260492569146296958958221030233062430053360838",
+        "duality_gap": "0.0",
+        "primal_infeasibility": "7.7788e-62",
+        "dual_infeasibility": "3.8894e-62",
+        "complementary_slackness": "7.2234e-78"
+      },
+      "atom_pn": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "1.8616048196266663676169418514337962305283997283253",
+          "0.41395544644168906913684575353027668598250887903774",
+          "0.046519281403716869765935631484918640422202949742204",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.5431204241182971077900570702494590271896767595064",
+          "8.3391383817002306484591328200319417737475362425976e-17",
+          "8.3391383817002306484591328200319417737475362460008e-17",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          3,
+          4
+        ],
+        "primal_obj": "1.313439059562623772030464162512861226142919016715",
+        "dual_obj": "1.313439059562623772030464162512861226142919016715",
+        "duality_gap": "3.1115e-61",
+        "primal_infeasibility": "4.6673e-61",
+        "dual_infeasibility": "0.0",
+        "complementary_slackness": "1.6899e-61"
+      }
+    },
     "verdict": "Markov trace, on three independent grounds",
     "plancherel_markov_ratio": {
       "gamma": "h/2",
@@ -111,8 +217,8 @@
       "row": 2,
       "lambda": "0.543120424"
     },
-    "phi_linearity_residual": "0.000e+00",
-    "multiplicative_gap_max": "2.220e-16",
+    "phi_linearity_residual": "4.441e-16",
+    "multiplicative_gap_max": "2.776e-16",
     "random_costs_that_bind": "86/300",
     "gap_slopes": [
       "0.030875",

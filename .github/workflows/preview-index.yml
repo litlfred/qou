@@ -1,0 +1,79 @@
+# Staging preview housekeeping (qou-uipv, UI milestone qou-ufju; owner card
+# 2026-12-11 "Previews (qou-uipv)").
+#
+# After every Site publish run, and when a pull request closes:
+#   1. a preview build that FAILED is reported on its pull request, once per run;
+#   2. gh-pages branches/index.jsonld + index.html list the live previews (the
+#      review page /en/review/ reads the .jsonld first; the pinned publisher
+#      never wrote it);
+#   3. a preview whose pull request is closed is removed from gh-pages, with a
+#      record left at branches/_retired/<slug>.json.
+# Previews are still built only for PRs labelled `preview` (preview-on-label.yml):
+# this workflow builds nothing, so it costs seconds of Actions time.
+name: Preview index
+
+on:
+  workflow_run:
+    workflows: ["Site publish"]
+    types: [completed]
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+
+      - name: Report a failed preview build on its pull request
+        if: >-
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.conclusion == 'failure' &&
+          github.event.workflow_run.head_branch != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          owner=${REPO%%/*}
+          pr=$(gh api "repos/$REPO/pulls?state=open&head=$owner:$BRANCH" --jq '.[0].number // empty')
+          [ -n "$pr" ] || { echo "no open PR for $BRANCH: nothing to report"; exit 0; }
+          marker="<!-- preview-index:failed-run:$RUN_ID -->"
+          if gh api "repos/$REPO/issues/$pr/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then
+            echo "already reported on #$pr"; exit 0
+          fi
+          body=$(printf '%s\n**The staging preview did not build** for `%s` (commit `%s`).\n\nBuild log: %s\n\nThe previous preview, if any, is still the one on the review page. Push a fix, or re-run the failed job, to rebuild it.\n\n---\n_Posted by the `preview-index.yml` workflow (qou-uipv)._\n' "$marker" "$BRANCH" "${SHA:0:12}" "$RUN_URL")
+          gh api "repos/$REPO/issues/$pr/comments" -f body="$body" --jq .html_url
+
+      - name: Write the preview index and retire closed previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          OUT=$(mktemp -d); RETIRED=$(mktemp); EMPTY=$(mktemp -d)
+          python3 -I scripts/preview-index.py --repo "$GITHUB_REPOSITORY" --out "$OUT" --retired "$RETIRED"
+          args=()
+          while IFS= read -r rel; do args+=("$rel=$OUT/$rel"); done < <(cd "$OUT" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
+          while IFS= read -r slug; do
+            [ -n "$slug" ] && args+=(--tree "branches/$slug=$EMPTY")
+          done < "$RETIRED"
+          bash scripts/lib/gh-pages-put.sh -m "preview index: $(wc -l < "$RETIRED") retired
+
+          Written by preview-index.yml (run $GITHUB_RUN_ID)." "${args[@]}"

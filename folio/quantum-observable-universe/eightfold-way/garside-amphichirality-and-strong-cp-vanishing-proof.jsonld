@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garside-amphichirality-and-strong-cp-vanishing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garside-amphichirality-and-strong-cp-vanishing",
+  "kind": "proof",
+  "title": "Garside half-twist generator flip in $B_3$, explicit $6$-basis multiplication and mirror equivariance in $H_3(R, q)$, three-step Chebyshev induction, and ordered-ring binomial positivity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.ocneanuTraceLevelNCleared_gluonZPow_bar_even",
+  "leanVerified": true,
+  "text": "garside-amphichirality-and-strong-cp-vanishing-proof.md",
+  "provenance": "authored"
+}

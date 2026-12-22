@@ -358,6 +358,8 @@ WITNESS["assertions"].append({
 # ──────────────────────────────────────────────────────────────────────
 # §7 — Save witness
 # ──────────────────────────────────────────────────────────────────────
+from qou_substrate.precision import f64_repr_strings  # float64 by construction
+
 def _stringify_keys(obj):
     if isinstance(obj, dict):
         return {(str(k) if isinstance(k, tuple) else k): _stringify_keys(v)
@@ -369,7 +371,7 @@ def _stringify_keys(obj):
 WITNESS["allPassed"] = all(a["passed"] for a in WITNESS["assertions"])
 out_path = (WitnessBuilder
 
-    .wrap_legacy("delta-q-decoration", _stringify_keys(WITNESS), script_path=__file__, engine="sympy")
+    .wrap_legacy("delta-q-decoration", f64_repr_strings(_stringify_keys(WITNESS)), script_path=__file__, engine="sympy")
 
     .save())
 

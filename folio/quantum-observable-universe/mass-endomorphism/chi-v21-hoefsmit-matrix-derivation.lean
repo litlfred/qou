@@ -31,7 +31,11 @@ the character is `tr(matrix product)`. The probe
 `probe_per_wedderburn_block_ck.py` symbolically evaluates these to
 the closed form
 
-  χ_(2,1)(β_n) − χ_(2,1)(β_p) = -(q⁴+1)(q²-1) / (4q³)
+  χ_(2,1)(β_n) − χ_(2,1)(β_p)
+    = (q⁴+1)(q²-1)(2q¹²-5q¹⁰+5q⁸-5q⁶+5q⁴-5q²+2) / (4q⁹)
+
+on the canonical words, whose confinement core is the alternating
+(σ₀σ₁⁻¹)³ fixed by the 2026-09-05 word ruling.
 
 via `q_character_on_braid_word` + `sympy.cancel + sympy.factor`.
 
@@ -126,18 +130,22 @@ specific rational below) is verified empirically via
 probe `probe_per_wedderburn_block_ck.py`; here we record the
 rational identities that follow from the closed form. -/
 
-/-- **V_(2,1) closed form** (factored): `-(q⁴+1)(q²-1) / (4q³)`.
+/-- **V_(2,1) closed form** (factored):
+    `(q⁴+1)(q²-1)(2q¹²-5q¹⁰+5q⁸-5q⁶+5q⁴-5q²+2) / (4q⁹)`.
 
     DUPLICATION TRACKING: also defined as `chi_V21_diff_closed`
     in `rem:chi-per-irrep-cyclotomic-closed-forms`. Local copy
     here for self-containment; centralisation deferred per the
     chapter-block file-isolation convention. -/
 noncomputable def chi_V21_difference_factored (q : ℝ) : ℝ :=
-  -(q^4 + 1) * (q^2 - 1) / (4 * q^3)
+  (q^4 + 1) * (q^2 - 1)
+    * (2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2) / (4 * q^9)
 
-/-- V_(2,1) polynomial form: `(-q⁶ + q⁴ - q² + 1) / (4q³)`. -/
+/-- V_(2,1) polynomial form:
+    `(2q¹⁸ - 7q¹⁶ + 12q¹⁴ - 17q¹² + 20q¹⁰ - 20q⁸ + 17q⁶ - 12q⁴ + 7q² - 2) / (4q⁹)`. -/
 noncomputable def chi_V21_difference_polynomial (q : ℝ) : ℝ :=
-  (-q^6 + q^4 - q^2 + 1) / (4 * q^3)
+  (2*q^18 - 7*q^16 + 12*q^14 - 17*q^12 + 20*q^10 - 20*q^8 + 17*q^6 - 12*q^4
+    + 7*q^2 - 2) / (4 * q^9)
 
 -- Ref: [leitner2026] rem:chi-v21-hoefsmit-matrix-derivation
 -- Ref: [hoefsmit1974] Hoefsmit's PhD thesis, seminormal form
@@ -151,7 +159,7 @@ theorem chi_V21_difference_factored_eq_polynomial (q : ℝ) (hq : q ≠ 0) :
 
 /-! ## Decomposition into polynomial + inverse-Laurent parts
 
-The closed form `-(q⁴+1)(q²-1)/(4q³)` decomposes at `q = 1 + ε`
+The closed form decomposes at `q = 1 + ε`
 into a polynomial component (degree ≤ 6 in q, contributes to all
 ε^k) and an inverse-Laurent component (q⁻³ times polynomial in q).
 
@@ -160,12 +168,15 @@ the geometric q⁻¹ tail dominates), giving the polynomial growth
 observed in the probe. -/
 
 /-- The Laurent decomposition of the V_(2,1) closed form:
-    `(−q⁶ + q⁴ − q² + 1)/(4q³) = -q³/4 + q/4 - q⁻¹/4 + q⁻³/4`. -/
+    a bar-odd Laurent polynomial, `f(q⁻¹) = -f(q)`:
+    `q⁹/2 - 7q⁷/4 + 3q⁵ - 17q³/4 + 5q - 5q⁻¹ + 17q⁻³/4 - 3q⁻⁵ + 7q⁻⁷/4 - q⁻⁹/2`. -/
 theorem chi_V21_laurent_decomposition (q : ℝ) (hq : q ≠ 0) :
     chi_V21_difference_polynomial q
-      = -q^3/4 + q/4 - q⁻¹/4 + q⁻¹^3/4 := by
+      = q^9/2 - 7*q^7/4 + 3*q^5 - 17*q^3/4 + 5*q - 5*q⁻¹ + 17*q⁻¹^3/4
+        - 3*q⁻¹^5 + 7*q⁻¹^7/4 - q⁻¹^9/2 := by
   unfold chi_V21_difference_polynomial
   field_simp
+  ring
 
 /-! ## Cross-checks against the probe -/
 
@@ -175,9 +186,9 @@ theorem chi_V21_difference_at_one :
   unfold chi_V21_difference_factored
   norm_num
 
-/-- At q = 2 (ε = 1): closed form = -(17)(3)/(4·8) = -51/32. -/
+/-- At q = 2 (ε = 1): closed form = 17·3·4094/(4·2⁹) = 104397/1024. -/
 theorem chi_V21_difference_at_two :
-    chi_V21_difference_factored 2 = -51 / 32 := by
+    chi_V21_difference_factored 2 = 104397 / 1024 := by
   unfold chi_V21_difference_factored
   norm_num
 
@@ -257,16 +268,14 @@ abbrev TypedB3Word : Type := List (Fin 2 × TypedCrossingV21)
 /-- Canonical proton typed-B_3 word (11 crossings, per
     `atom_canonical_crossings(Z=1, N=0)`). -/
 def beta_p_word_v21 : TypedB3Word :=
-  [ (0, .sig), (0, .sig), (0, .sig), (0, .sig), (0, .avg),
-    (0, .sig), (0, .sig),
-    (1, .siginv), (1, .siginv), (1, .siginv), (1, .avg) ]
+  [ (0, .sig), (1, .siginv), (0, .sig), (1, .siginv), (0, .sig), (1, .siginv),
+    (0, .sig), (0, .avg), (1, .avg), (0, .sig), (0, .sig) ]
 
 /-- Canonical neutron typed-B_3 word (11 crossings, per
     `atom_canonical_crossings(Z=0, N=1)`). -/
 def beta_n_word_v21 : TypedB3Word :=
-  [ (0, .sig), (0, .sig), (0, .sig), (0, .avg), (0, .avg),
-    (0, .sig), (0, .sig),
-    (1, .siginv), (1, .siginv), (1, .siginv), (1, .siginv) ]
+  [ (0, .sig), (1, .siginv), (0, .sig), (1, .siginv), (0, .sig), (1, .siginv),
+    (0, .avg), (0, .avg), (1, .siginv), (0, .sig), (0, .sig) ]
 
 open Matrix in
 /-- Convert a typed crossing into its 2×2 matrix on V_(2,1).
@@ -296,7 +305,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Full V_(2,1) Hoefsmit matrix-product trace identity.**
     The trace of the matrix product on the canonical typed-B_3
     word for β_n minus β_p equals the closed form
-    `-(q⁴+1)(q²-1) / (4q³)`.
+    `(q⁴+1)(q²-1)(2q¹²-5q¹⁰+5q⁸-5q⁶+5q⁴-5q²+2) / (4q⁹)`.
 
     Substantively verified via sympy's `q_character_on_braid_word`
     + `sympy.cancel` + `sympy.factor` in the probe; the bit-exact
@@ -348,7 +357,12 @@ set_option maxHeartbeats 4000000 in
     default-budget timeout.
 
     The statement is unchanged from when it carried the `sorry`; only the
-    matrices it is about were corrected. Bean `qou-18b6`. -/
+    matrices it is about were corrected. Bean `qou-18b6`.
+
+    **2026-12-20.** The two words now carry the canonical alternating
+    confinement core `(σ₀σ₁⁻¹)³` fixed by the 2026-09-05 word ruling, and
+    the right-hand side is restated for them; the same proof closes it.
+    The grouped-word statement is in the fsh-guts bin. -/
 -- Ref: [leitner2026] rem:chi-v21-hoefsmit-matrix-derivation §"matrix-product trace"
 -- Ref: [leitner2026] empirical sympy verification in
 --   computations/probe_per_wedderburn_block_ck.py
@@ -434,7 +448,8 @@ theorem sigma1_v21_param_sq_trace (q : ℝ) (b_arg : ℝ) :
 -- holds for every `q`; `hq` was never consumed.
 theorem chi_v21_closed_form_u_coord (q : ℝ) :
     chi_V21_difference_factored q
-      = -(q^4 + 1) * (q^2 - 1) / (4 * q^3) := by
+      = (q^4 + 1) * (q^2 - 1)
+        * (2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2) / (4 * q^9) := by
   unfold chi_V21_difference_factored
   rfl
 

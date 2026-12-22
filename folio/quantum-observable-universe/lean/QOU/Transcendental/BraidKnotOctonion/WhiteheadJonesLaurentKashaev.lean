@@ -1,6 +1,8 @@
 import BraidKnotOctonion.WhiteheadJonesLaurent
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture.WhiteheadBraidVolumeConjecture
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead-braid Laurent polynomial at the Kashaev point
@@ -11,13 +13,14 @@ generic-point data `BraidGeneric` of `WhiteheadBraidVolumeConjecture`; the Kasha
 and the volume limit use the exponential.
 
 -- Ref: [vanderveen2008] van der Veen, AGT 8 (2008) 603–624, Lemma 1
+
+Archimedean step: T3 `laurent_at_kashaev_point`. The remaining 1 statement(s) of this file are one per module in the `WhiteheadJonesLaurentKashaev/` chain; import `QOU.Transcendental.BraidKnotOctonion.WhiteheadJonesLaurentKashaev.WhiteheadLaurentVolumeConjecture` for all of them.
+
 -/
 
 namespace QOU.Knot.FigureEightVolume
 
 open Polynomial Finset
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves
@@ -48,7 +51,7 @@ theorem braidJonesRT_eq_laurent {m : ℕ} {p : Tot BraidGroupN}
     (hp : QOU.MathlibExt.MarkovMoves.MarkovEquiv
       QOU.Torsion.MassTraceMarkovClass.artinTower ⟨2, whiteheadWord⟩ p)
     {σ : ℂ} (h : BraidGeneric m σ) :
-    braidJonesRT m p σ = evalL (σ ^ 2) (pow_ne_zero 2 h.1) (whiteheadLaurent (m + 1)) := by
+    braidJonesRT m p σ h = evalL (σ ^ 2) (pow_ne_zero 2 h.1) (whiteheadLaurent (m + 1)) := by
   rw [braidJonesRT_eq_vdv hp h, vdvWhiteheadLinkJones_eq_laurent _ (braidGeneric_root h)]
 
 /-- **At the Kashaev point the Laurent polynomial takes the Kashaev value.** -/
@@ -58,17 +61,5 @@ theorem laurent_at_kashaev_point {N : ℕ} (hN : 1 ≤ N) :
   rw [← vdvWhiteheadLinkJones_eq_laurent _ fun i h1 h2 => kashaev_pow_ne_one h1 h2,
     vdvWhiteheadLinkJones_at_kashaev_point hN]
 
-/-- **The volume conjecture for the Markov class of `whiteheadWord`, with the Kashaev value as an
-evaluation.** `(2π/N) log ‖P_N(e^{πi/N})‖ → Vol_Borromean / 2`, where
-`P_N ∈ ℤ[q, q⁻¹]` is the Laurent polynomial that equals `[N]⁻¹ J_N` of that braid class at every generic `q`. -/
-theorem whiteheadLaurent_volume_conjecture :
-    Filter.Tendsto
-      (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖evalL
-        (Complex.exp (((Real.pi / N : ℝ) : ℂ) * Complex.I)) (Complex.exp_ne_zero _)
-        (whiteheadLaurent N)‖)
-      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
-  refine whiteheadLink_volume_conjecture.congr' ?_
-  filter_upwards [Filter.eventually_ge_atTop 1] with N hN
-  rw [laurent_at_kashaev_point hN]
 
 end QOU.Knot.FigureEightVolume

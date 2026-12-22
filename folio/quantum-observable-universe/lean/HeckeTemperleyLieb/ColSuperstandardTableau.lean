@@ -162,7 +162,6 @@ theorem sameColumn_count (μ : YoungDiagram) (s : Fin (Specht.nOf μ)) :
     (Finset.univ.filter (fun j : Fin (Specht.nOf μ) =>
         j.val < s.val ∧ Equiv.swap j s ∈ Specht.colStab (colSuperstandard μ))).card
       = (colSuperstandard μ s : ℕ × ℕ).1 := by
-  classical
   rw [sameColumn_filter_eq]
   refine Eq.trans ?_ (Finset.card_range ((colSuperstandard μ s : ℕ × ℕ).1))
   refine Finset.card_bij (fun j _ => (colSuperstandard μ j : ℕ × ℕ).1) ?_ ?_ ?_

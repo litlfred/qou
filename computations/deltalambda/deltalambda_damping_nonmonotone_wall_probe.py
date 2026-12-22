@@ -32,6 +32,13 @@ STRICT anti-fit: ρ_strong(3), ρ_strong(4) are DERIVED-ELSEWHERE targets (jet-f
 witness / #3986/#3990), consumed ONLY as comparison bounds. No q, no damping d is solved
 from the anchors; nothing is wired; no AME point is inverted.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import subprocess
 import sys
@@ -154,7 +161,7 @@ ctx = {
     "rho_strong3_raw_ame": mp.nstr(RHO3_RAW, 8),
     "rho_strong4_raw_ame": mp.nstr(RHO4_RAW, 8),
 }
-print("\ncontext:", json.dumps(ctx, indent=1))
+print("\ncontext:", json.dumps(ctx, indent=1, default=_mpf_strict_json_default))
 
 all_passed = all(a["passed"] for a in assertions)
 
@@ -217,6 +224,6 @@ witness.setdefault("scriptFile", _os.path.basename(__file__))
 # Q0_ANCHOR_MISSING (bean qou-1c4y).
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None)
-OUT.write_text(json.dumps(witness, indent=1, ensure_ascii=False))
+atomic_write_json(OUT, witness, indent=1, ensure_ascii=False)
 print(f"\nwrote {OUT.relative_to(ROOT)}  allPassed={all_passed}")
 sys.exit(0 if all_passed else 1)

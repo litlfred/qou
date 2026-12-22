@@ -3,11 +3,11 @@ import QOU.MassTheory.KohnoComparison
 import QOU.Core.KohnoAssembly
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy
+import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.HeckeOfKZSigma
 import HeckeTemperleyLieb.BraidHeckeFactor
 import BraidKnotOctonion.JMProjectorContinuity
 import BraidKnotOctonion.TensorEmbedding
 import BraidKnotOctonion.JimboActionKernel
-import Mathlib.Analysis.Matrix
 import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -31,7 +31,6 @@ open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
 open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 section Assembly
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 variable {m : ℕ}
 
 theorem qC_ne_zero (κ : ℂ) : qC κ ≠ 0 := Complex.exp_ne_zero _

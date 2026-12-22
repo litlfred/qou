@@ -57,7 +57,6 @@ theorem swap_lt_of_ne {a b : Fin n} (hb : (b : ℕ) = (a : ℕ) + 1) {i j : Fin 
 theorem invCount_mul_swap_lt (π : Equiv.Perm (Fin n)) {a b : Fin n}
     (hb : (b : ℕ) = (a : ℕ) + 1) (hdesc : π b < π a) :
     invCount (π * Equiv.swap a b) < invCount π := by
-  classical
   have hab : a < b := by rw [Fin.lt_def, hb]; omega
   unfold invCount
   set S : Finset (Fin n × Fin n) :=

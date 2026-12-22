@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:cyclotomic-depth3-dimension-synthesis",
+  proofs: ["prf:cyclotomic-depth3-dimension-synthesis-sketch"],
   title:
     "Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \\geq 5$",
   computation: {
@@ -11,8 +12,9 @@ export default conjecture({
       "computations/cyclotomic-depth3-dimension-pslq.witness.json",
     status: "verified",
   },
-  uses: ["conj:two-filtration-bridge-general"],
+  uses: ["conj:two-filtration-bridge-general", "prop:cyclotomic-dimension-upper-bound"],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Split (bean qou-skf0): the upper bound, for the real realisation (span of Re and Im of Li_n at the K-th roots modulo Q pi^n + Q zeta(n)), is now `prop:cyclotomic-dimension-upper-bound` with Lean. Missing step: Q-linear independence of the surviving right-parity values modulo that line, which is open." },
     {
       kind: "status",
       date: "2026-11-21",

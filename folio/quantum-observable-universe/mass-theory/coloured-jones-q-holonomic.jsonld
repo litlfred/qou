@@ -23,6 +23,7 @@
     "classical",
     "knot-invariant"
   ],
+  "leanRef": "qou:QOU.MassTheory.ColouredJonesQHolonomic.garoufalidis_le_coloured_jones_q_holonomic",
   "text": "coloured-jones-q-holonomic.md",
   "provenance": "authored"
 }

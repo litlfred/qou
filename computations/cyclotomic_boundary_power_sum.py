@@ -164,6 +164,8 @@ def main() -> int:
            "closed_form_scan": {"j_max": J, "c_divides_a1_nontriangular": s1_integral,
                                 "c_divides_a1_and_2a2": both}}
     path = Path(__file__).with_name("cyclotomic-boundary-power-sum.witness.json")
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     path.write_text(json.dumps(out, indent=1) + "\n")
     print("not settled by the test:", open_n)
     return 0

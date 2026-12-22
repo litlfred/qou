@@ -1,0 +1,28 @@
+{
+ "m004": [
+  {
+   "dropped": [
+    0
+   ],
+   "relabel": [
+    0,
+    0
+   ],
+   "S2": "-1/8 + (11/216)*sqrt(-3)",
+   "S2_matches_diagram_sum": true,
+   "S3": "-1/54 + (0)*sqrt(-3)"
+  },
+  {
+   "dropped": [
+    0
+   ],
+   "relabel": [
+    0,
+    2
+   ],
+   "S2": "-1/24 + (11/216)*sqrt(-3)",
+   "S2_matches_diagram_sum": true,
+   "S3": "-1/54 + (0)*sqrt(-3)"
+  }
+ ]
+}

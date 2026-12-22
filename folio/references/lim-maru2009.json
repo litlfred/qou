@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lim-maru2009",
+  "type": "article",
+  "title": "Calculable violation of gauge-Yukawa universality and top quark mass in the gauge-Higgs unification",
+  "author": [
+    {
+      "family": "Lim",
+      "given": "C. S."
+    },
+    {
+      "family": "Maru",
+      "given": "Nobuhito"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0904.0304",
+  "note": "arXiv:0904.0304. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

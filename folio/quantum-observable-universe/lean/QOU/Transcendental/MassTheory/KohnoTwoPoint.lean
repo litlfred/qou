@@ -36,6 +36,8 @@ conjugation, trace and Hecke identities for the classical exchange) lives in
 `QOU.Core.KohnoTwoPoint`, same namespace, same names, over a commutative ring in which `2` and
 `q` are units. What stays here is the KZ transport along the half-turn and its consequences at
 `q = e^c`.
+
+Archimedean step: T3 kzExchange_quad
 -/
 
 open Matrix Set
@@ -45,19 +47,6 @@ namespace QOU.Mass.KohnoTwoPoint
 /-! ## Analytic part, over ℂ: the KZ transport along the half-turn -/
 
 section Analysis
-
-/-- Along the half-turn `w(t) = w₀ e^{iπt}`, the logarithmic derivative is `iπ`,
-so `λ Ω dlog w` pulls back to `(iπλ) Ω dt`. -/
-lemma halfTurn_logDeriv (w₀ : ℂ) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => w₀ * Complex.exp (Complex.I * Real.pi * s))
-      ((Complex.I * Real.pi) * (w₀ * Complex.exp (Complex.I * Real.pi * t))) t := by
-  have h : HasDerivAt (fun z : ℂ => w₀ * Complex.exp (Complex.I * Real.pi * z))
-      (w₀ * (Complex.exp (Complex.I * Real.pi * t) * (Complex.I * Real.pi))) (t : ℂ) := by
-    have := ((hasDerivAt_id (t : ℂ)).const_mul (Complex.I * Real.pi)).cexp
-    simpa using this.const_mul w₀
-  have := h.comp_ofReal
-  convert this using 1
-  ring
 
 /-- The explicit KZ transport: `F(t)x = e^{ct/2} x + (e^{-3ct/2} − e^{ct/2}) P_anti x`,
 i.e. `exp(ctΩ)` written through `Ω = ½ − 2 P_anti`. -/
@@ -159,13 +148,6 @@ theorem exchange_eq_classical (c : ℂ) :
   rw [← e1, ← e2]
   ring
 
-theorem exchange_eq_conj_rCheck (c : ℂ) (hq : Complex.exp c ^ 2 + 1 ≠ 0) :
-    flip * halfMonodromy c =
-      Complex.exp (-c / 2) •
-        (conjInv (Complex.exp c) * rCheck (Complex.exp c) * conj (Complex.exp c)) := by
-  rw [exchange_eq_classical,
-    classicalExchange_eq_conj (Complex.exp_ne_zero c).isUnit (Ne.isUnit hq)]
-
 /-- **Weighted trace.** For every two-strand braid `σ^k`, the weighted trace of
 the KZ monodromy equals that of the Jimbo R-matrix, times the writhe scalar
 `e^{-kc/2}`. -/
@@ -175,16 +157,6 @@ theorem trace_weight_exchange_pow (c : ℂ) (hq : Complex.exp c ^ 2 + 1 ≠ 0) (
         trace (weightKK (Complex.exp c) * rCheck (Complex.exp c) ^ k) := by
   rw [exchange_eq_classical, smul_pow, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
     trace_weight_classicalExchange_pow (Complex.exp_ne_zero c).isUnit (Ne.isUnit hq)]
-
-/-- At a real `q > 1` the hypothesis `q² + 1 ≠ 0` holds, so the theorem applies
-at the purely imaginary coupling `λ = ln q / (iπ)` (`c = iπλ = ln q`). -/
-lemma real_q_admissible (q : ℝ) (hq : 1 < q) :
-    Complex.exp (Real.log q : ℂ) ^ 2 + 1 ≠ 0 := by
-  have hpos : (0 : ℝ) < q := by linarith
-  rw [← Complex.ofReal_exp, Real.exp_log hpos]
-  have : ((q : ℂ) ^ 2 + 1) = ((q ^ 2 + 1 : ℝ) : ℂ) := by push_cast; ring
-  rw [this, Complex.ofReal_ne_zero]
-  positivity
 
 /-- **The KZ exchange satisfies the Hecke quadratic** — derived from the flat connection,
 not assumed. With `q = e^c` (`c = iπλ`), `β = e^{c/2} · P · Hol` obeys
@@ -199,7 +171,6 @@ theorem exchange_hecke (c : ℂ) :
   rw [hβ]
   have h := classicalExchange_hecke (Complex.exp_ne_zero c).isUnit
   rwa [Ring.inverse_eq_inv'] at h
-
 
 /-- The normalised KZ exchange `β = e^{c/2} · P · Hol` on `V ⊗ V`. -/
 noncomputable def kzExchange (c : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
@@ -224,17 +195,6 @@ theorem kzExchange_quad (c : ℂ) :
   rw [e, hq, one_smul, sub_eq_zero] at h
   rw [← h]
   abel
-
-/-- **The classical shadow is the flip, an involution.** At `c = 0` (`q = 1`, no deformation)
-the KZ exchange is the transposition of the two points: the shadow involution
-`QOU.Mass.HeckeMonodromy.shadow_involution`, here at the specialisation `c = 0`. -/
-theorem kzExchange_zero : kzExchange 0 = flip := by
-  simp [kzExchange, halfMonodromy]
-
-/-- The shadow involution of `QOU.Mass.HeckeMonodromy` for the two-point KZ exchange:
-at `q = 1` the exchange squares to the identity. -/
-theorem kzExchange_shadow_involution : kzExchange 0 * kzExchange 0 = 1 := by
-  rw [kzExchange_zero, flip_mul_flip]
 
 end Analysis
 

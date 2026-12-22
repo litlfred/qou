@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.MobiusMutualChannel
+import QOU.Transcendental.MassTheory.MobiusMutualChannel.MobiusB3DiffersForcesSepDiffer
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QOU.Core.FHWExponentWindowAlgebra
@@ -103,6 +104,9 @@ a statement about the kernel and is shared by both channels.
 - [bryson-freedman-he-wang1993] Bull. AMS 28(1), 1993, 99–103 —
   `library/arxiv-math-9301212v1/`
 - [ohara1991] https://doi.org/10.1016/0040-9383(91)90010-2
+
+Archimedean step: T3 `mobiusInvariant_rpow_exponent_eq_neg_two`. The remaining 2 statement(s) of this file are one per module in the `FHWExponentWindow/` chain; import `QOU.Transcendental.MassTheory.FHWExponentWindow.NegTwoSatisfiesBoth` for all of them.
+
 -/
 
 namespace QOU.FHWExponentWindow
@@ -137,39 +141,5 @@ theorem mobiusInvariant_rpow_exponent_eq_neg_two
       Real.log_rpow (by norm_num : (0:ℝ) < 2)] at hlog
   exact mul_right_cancel₀ (ne_of_gt (Real.log_pos (by norm_num))) hlog
 
-/-- **THE RESULT: the two criteria intersect in exactly one exponent.**
-
-    An exponent that is admissible to BFHW *and* Möbius invariant is `−2`, and
-    `−2` is admissible — so the conformal criterion selects precisely the
-    endpoint of the topological window.
-
-    Two things make this more than a restatement. The window is a genuine
-    interval (`bfhwWindow_not_singleton`), so the endpoint is not the only
-    candidate on offer. And the two criteria are independent in origin: BFHW's
-    comes from finiteness and an energy barrier to changing knot type, §7's from
-    invariance under inversions. Neither was derived from the other, and the
-    corpus holds the paper that states the first. -/
-theorem bfhw_window_mobius_unique
-    {e : ℝ} (_hw : BFHWWindow e) (hm : MobiusInvariantKernel (fun d => d ^ e)) :
-    e = -2 :=
-  mobiusInvariant_rpow_exponent_eq_neg_two hm
-
-/-- The converse half: `−2` really does satisfy both criteria, so the
-    intersection is the nonempty set `{−2}` rather than empty. -/
-theorem neg_two_satisfies_both :
-    BFHWWindow (-2) ∧ MobiusInvariantKernel (fun d => d ^ (-2 : ℝ)) := by
-  refine ⟨neg_two_mem_bfhwWindow, ?_⟩
-  have hrpow : ∀ x : ℝ, 0 < x → x ^ (-2 : ℝ) = 1 / x ^ 2 := by
-    intro x hx
-    rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
-    simp
-    norm_cast
-  intro d da db hd hda hdb
-  have hq : (0:ℝ) < d / (da * db) := by positivity
-  simp only [hrpow _ hq, hrpow _ hd]
-  have hd' : d ≠ 0 := ne_of_gt hd
-  have hda' : da ≠ 0 := ne_of_gt hda
-  have hdb' : db ≠ 0 := ne_of_gt hdb
-  field_simp
 
 end QOU.FHWExponentWindow

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLeInv
 import ToricConicOpt.EDMultiplier
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -18,7 +19,7 @@ set_option linter.dupNamespace false
 
 namespace QOU.Optimization.EDMultiplier
 
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-! ### The overlap and the kernel on the divisor -/

@@ -1,0 +1,48 @@
+{
+ "bonded e1": {
+  "lambda": "(q**2 + 1)**3/q**3",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "1"
+ },
+ "planar contact (2,3)": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (2,4) over: R3 E2 R3^-1": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (2,4) under: R3^-1 E2 R3": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (1,3) over: R1 E2 R1^-1": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (1,3) under: R1^-1 E2 R1": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (1,4) over-over": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (1,4) under-under": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "contact (1,4) over-under": {
+  "lambda": "(q**2 + 1)/q",
+  "is_multiple_of_P": true,
+  "ratio_to_bond": "q**2/(q**2 + 1)**2"
+ },
+ "one_over_q2_sq": "q**2/(q**2 + 1)**2"
+}

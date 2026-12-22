@@ -21,12 +21,12 @@ from mpmath import mp, mpf, log, sqrt
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
 import qbeta_e0  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 
 
 def qint(n):
@@ -75,7 +75,8 @@ print("  eps                    ", mp.nstr(eps_t, 15))
 print("  D                      ", mp.nstr(D_t, 15))
 print()
 print("-- comparison boundary --")
-me_MeV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me_MeV = +_CODATA_M_E
 lbar_p_fm = mpf("0.21030891")
 print("derived: |gap| MeV       ", mp.nstr(gap_d * me_MeV, 8), " (Delta - N measured ~293)")
 print("derived: r_rms fm        ", mp.nstr(D_d * lbar_p_fm, 8), " (r_p measured 0.8409)")

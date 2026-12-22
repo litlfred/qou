@@ -11,41 +11,54 @@ dimension.
 
 Strategy: rather than rebuild the column-length duality in that file's `foldl` / `get?` model, we
 **bridge** to the merged `colLen`-based model and reuse the generic `cell_fubini_prod`.  The
-reusable core below is `qHookProd_conj` — the `qBracket`-weighted hook product is
+reusable core below is `hookProd_conj_map` (any hook weight; `qHookProd_conj` is its
 transpose-invariant — proved exactly as the merged `prodHooks_conj` with `qBracket q (·)` wrapping
 the hook.  The remaining bridges (`Partition.conjugate = conj`, `Partition.hookLength = ` the
 `colLen`-hook, `qDim`'s `foldl` ↔ `Finset.prod`) compose this into `qDim_conj`.
 
-Base ring: `ℝ` only via `qBracket`/`qDim` (the q-dimension is genuinely archimedean); the transpose
-combinatorics stays in `ℕ`.  No fit.
+Base ring (§7c): the transpose-invariance is proved ring-free, for any hook weight `f : ℕ → M`
+into a commutative monoid (`hookProd_conj_map`); the transpose combinatorics stays in `ℕ`.  The
+q-statements specialise it at `f = qBracket q`.  They stay at `q : ℝ` only because `qBracket` and
+`qDim` are defined by division in `QPartitionCombinatorics`, a field-bound stack; nothing here is
+archimedean.  No fit.
 -/
 
 namespace QOU.BraidKnot.IdentityI
 
 open Finset QOU.MathlibExt.QPartitionCombinatorics
 
-/-- **The `qBracket`-weighted hook product is transpose-invariant** (reusable core, ℝ).
-`∏_c [h_c]_q (λ') = ∏_c [h_c]_q (λ)`, with the hook in the merged `colLen` model.  Proof: identical
-to `prodHooks_conj` with `qBracket q (·)` wrapping the hook — the conjugate's hook at `(r,c)` equals
-`λ`'s hook at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` (at `M = ℝˣ`-style
-multiplicative `ℝ`) matches the cell sets. -/
-theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+/-- **Any hook-weighted product is transpose-invariant** (ring-free core).
+For any function `f : ℕ → M` into a commutative monoid, `∏_c f(h_c)(λ') = ∏_c f(h_c)(λ)`, with
+the hook in the merged `colLen` model.  Proof: the conjugate's hook at `(r,c)` equals `λ`'s hook
+at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` matches the cell sets.
+Nothing about `f` is used, so no ring, field or ordering enters. -/
+theorem hookProd_conj_map {M : Type*} [CommMonoid M] (f : ℕ → M) (l : List ℕ)
+    (hl : l.Sorted (· ≥ ·)) :
     (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
-        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+        f ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
       = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
-          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) := by
+          f (l.getD i 0 - j + (colLen l j - i) - 1) := by
   rw [conj_length]
   have hL : ∀ r ∈ Finset.range (l.headD 0),
       (∏ c ∈ Finset.range ((conj l).getD r 0),
-        qBracket q ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
+        f ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
         = ∏ c ∈ Finset.range (colLen l r),
-            qBracket q (l.getD c 0 - r + (colLen l r - c) - 1) := by
+            f (l.getD c 0 - r + (colLen l r - c) - 1) := by
     intro r hr
     rw [conj_getD l r (Finset.mem_range.mp hr)]
     apply Finset.prod_congr rfl; intro c _
     rw [colLen_conj l hl c, Nat.add_comm (colLen l r - c) (l.getD c 0 - r)]
   rw [Finset.prod_congr rfl hL,
-    cell_fubini_prod l hl (fun i j => qBracket q (l.getD i 0 - j + (colLen l j - i) - 1))]
+    cell_fubini_prod l hl (fun i j => f (l.getD i 0 - j + (colLen l j - i) - 1))]
+
+/-- **The `qBracket`-weighted hook product is transpose-invariant**: `hookProd_conj_map` at
+`f = qBracket q`. -/
+theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+    (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
+        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+      = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
+          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) :=
+  hookProd_conj_map (qBracket q) l hl
 
 /-! ## Bridge 1 — `Partition.conjugate = conj` (the two models' transpose agree on sorted partitions) -/
 

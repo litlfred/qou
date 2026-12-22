@@ -15,8 +15,11 @@ The trefoil $3_1 = T_{2,3}$ has crossing number $3$. Its braid word requires thr
 **Step 4: the Higgs mass mechanism, the primary muon link, and the first hadrons.**
 At crossing number $4$, the amphichiral figure-eight knot $4_1$ emerges as the first hyperbolic knot and the **Higgs** period-coupling mechanism ($H = H^{\sigma}$), while the odd three-braid $\sigma_0^4\sigma_1^{-1} \in B_3$ closes to the four-crossing Solomon torus link $4^2_1 = T(2,4)$, the primary **muon** closure $\mu^-$. The **:refterm[Borromean baryon]{#borromean-baryon}** $\mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ also emerges at the quartic jet, resolving the three-component inter-quark holonomy for the :refterm[proton]{#categorical-proton} $p$, :refterm[neutron]{#categorical-neutron} $n$, and their antiparticles.
 
-**Step 5: the Whitehead tau closure, two-strand cinquefoil backup, and second-generation quark partners.**
-At crossing number $5$, the odd three-braid $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ closes to the hyperbolic **Whitehead link** $5^2_1 = L5a1$ ($\mathrm{Vol} = 4G \approx 3.6639$), the primary **tau** closure $\tau^-$. On two strands, the chiral cinquefoil $5_1 = T_{2,5}$ ($c = 5$, genus $2$) supplies the two-strand torus-knot model for $\mu^- / \mu^+$ and the winding-partner labels for the **charm quark** $c$ and **strange quark** $s$ (while $7_1 = T_{2,7}$ at step $7$ supplies the two-strand backup for $\tau^-$ and the third-generation quark-partner labels).
+**Step 5: the two-strand cinquefoil backup and second-generation quark partners.**
+At crossing number $5$, on two strands, the chiral cinquefoil $5_1 = T_{2,5}$ ($c = 5$, genus $2$) supplies the two-strand torus-knot model for $\mu^- / \mu^+$ and the winding-partner labels for the **charm quark** $c$ and **strange quark** $s$ (while $7_1 = T_{2,7}$ at step $7$ supplies the two-strand backup for $\tau^-$ and the third-generation quark-partner labels).
+
+**Step 6: the primary tau link.**
+At crossing number $6$, the odd three-braid $\sigma_0^6\sigma_1^{-1} \in B_3$ closes to the torus link $6^2_1 = T(2,6)$ (linking number $3$, $\mathrm{Vol} = 0$), the primary **tau** closure $\tau^-$; it is the Markov stabilisation of $\sigma_0^6 \in B_2$, so it shares its link class with the $Z$ boson.
 
 **Summary: the unfolding.**
 See [Table 2](#tbl:jet-planck-steps-table2-data).

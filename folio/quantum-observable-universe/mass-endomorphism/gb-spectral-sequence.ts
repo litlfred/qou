@@ -5,17 +5,17 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_filtration",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_converges",
     validation: "not_checked",
   },
   provedIn: {
     cite: "weibel1994",
     locator:
-      "Thm 5.4.1 (spectral sequence of a filtered complex, E_0 = F^p/F^{p+1}, E_1 = H(E_0)) and Classical Convergence Thm 5.5.1 (bounded filtration converges to H), stated for chain complexes and applied to cochains by reindexing; §9.1 (Hochschild complex, d o d = 0, HH^0 = centre) and §9.2 (separable algebras have HH^k = 0 for k >= 1). Part (1)'s filtration statements and part (2)'s weight window and page bound are proved in Lean.",
+      "§9.2 (a separable algebra has HH^k = 0 for k >= 1), used for the last sentence of part (3) and not formalised. Also the source of Thm 5.4.1 (spectral sequence of a filtered complex), the Classical Convergence Thm 5.5.1 and §9.1 (d o d = 0, HH^0 = centre), all of which are proved in Lean here.",
   },
   tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],
-  cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
+  cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
     "cohomology",
@@ -26,6 +26,16 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-21",
+      body: "lean.ref is QOU.BraidKnot.gb_spectral_sequence_converges (GBSpectralSequenceConvergence.lean): the former gb_spectral_sequence_length, plus the pages E_{r+1} = Z_{r+1}/(B_r + Z_r) of any filtered cochain complex with E_{r+2} = H(E_{r+1}), d o d = 0 for H_{n+1}(R, q), convergence E_{r+1}^{p,k} = F^p HH^k / F^{p+1} HH^k for r >= (k+2)N, and HH^0 = centre. Quotient-free, like the first page. Only the vanishing of HH^k (k >= 1) for a separable algebra stays cited. Bean qou-qek8.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-20",
+      body: "Owner card 2026-12-20 (cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyAm2tS1knoN5csJWGWa6T, \"Promote the first-page remark back into the proposition?\"), option verbatim \"Promote it, cite Weibel\"; owner verbatim \"Formalize\". Part (2) is the first page, E_1^{p,k} = HH^k(gr_L H_n)_p with gr_L H_n the nil-Coxeter algebra; former part (2) is now part (3). lean.ref is QOU.BraidKnot.gb_spectral_sequence_length (GBSpectralSequenceDSquared.lean), the conjunction of gb_spectral_sequence_filtration (part (1) and part (3)'s window and page bound) and FirstPage.PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full (part (2), every n; Lean indexes H_{n+1} with S_{n+1}). Supporting files: GBSpectralSequenceFirstPage (proj_coordDiff, d_0 = d_NC), GBSpectralSequenceHecke (top-length part of the Hecke table is nil-Coxeter), GBSpectralSequenceHeckeExists (Hecke constants exist and are unique), GBSpectralSequencePerm (S_{n+1} via inversions), GBSpectralSequenceE1 (E_1 = H(E_0), Weibel 5.4), GBSpectralSequenceDSquared (d o d = 0, associativity). The superseded remark rem:gb-spectral-sequence-first-page and this block's previous wording are in fsh-guts. Bean qou-6ks0.",
+    },
     {
       kind: "status",
       date: "2026-12-11",
@@ -43,5 +53,11 @@ export default proposition({
       date: "2026-11-20",
       body: "**Rewritten on the Coxeter length filtration (owner, 2026-11-20, bean `qou-6qbv`).** The previous statement used the confinement filtration $J^\\bullet$ and a rewriting map $d_H + d_F + d_{YB}$, and claimed $E_\\infty \\Rightarrow \\mathrm{gr}\\,H_n$. Three defects, all measured: the rewriting map is not a differential (`QOU.BraidKnot.GBRewriteDifferential`, sorry-free); the confinement filtration is not preserved by the Hochschild differential ($J^1 J^1 = J^1 \\neq 0 = J^2$ at $n = 3$, 1020 violating entries); and the abutment of the Hochschild complex is $HH^*(H_n, H_n)$, of rank 3 at $n = 3$, not $\\mathrm{gr}\\,H_n$ of rank 6 (`computations/probes/gb_spectral_sequence_h3_probe.py`). Also dropped, not replaced: the claim that $\\mathrm{tr}_M$ is a $d$-closed $0$-cochain of $C^\\bullet(H_n, H_n)$ (it lies in $\\mathrm{Hom}_R(H_n, R)$, a $0$-cocycle with coefficients in the dual bimodule) and the pairing with the six-term mass, which this proposition does not establish. Downstream readings that need $E_2$ collapse are contradicted at $n = 3$ ($d_4 \\neq 0$). The Lean carrier `GBSpectralSequence` is an abstract class and does not formalise this statement.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): n = 2 = QOU.BraidKnot.LengthSpectralSequence.hecke2_lengthDerivation_no_lift; n = 3 degree-one row = ...H3.h3_degree_one_row; every n = lengthClass_dies_any_n" },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/gb-spectral-sequence-0.svg", blockIndex: 0, hash: "b5be1802e092" },
+    { mime: "image/svg+xml", url: "rendered/gb-spectral-sequence-1.svg", blockIndex: 1, hash: "c1785a6bc12f" },
+  ],
+
 });

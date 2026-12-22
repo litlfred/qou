@@ -1,7 +1,7 @@
 Let $R$ be a commutative ring with unity, $A$ an $R$-algebra
 with [admissible system](#unital-groebner-bases:def:admissible-system) $(B, <)$, and
 $\{A_n\}_{n \geq 0}$ a jet tower with
-$A_{n+1} = A_n \otimes \Omega^1(A_n)$.  At each level, the jet
+$A_{n+1} = \mathrm{Sym}_{A_n}(\Omega^1_{A_n/R})$.  At each level, the jet
 prolongation introduces $k$ new generators (the Kähler
 directions).  Let $\Sigma_n$ be the defining relations of $A_n$
 and suppose $\Sigma_n$ is a
@@ -23,7 +23,7 @@ verifying and applying the GS basis at level $n+1$:
 
 ---
 
-## Algorithm 1: Jet-Stratified GS Verification
+**Algorithm 1: Jet-Stratified GS Verification**
 
 **Input:** Rewriting system $\Sigma_{n+1}$ at level $n+1$,
 partitioned as $\Sigma_{n+1} = \Sigma_n^{\mathrm{desc}} \cup
@@ -58,7 +58,7 @@ pairs.
 
 ---
 
-## Algorithm 2: Degree-Bucketed Division
+**Algorithm 2: Degree-Bucketed Division**
 
 **Input:** Element $f \in A_{n+1}$, GS basis $\Sigma_{n+1}$
 partitioned into degree buckets $B_0, B_1, B_2, \ldots$ where
@@ -93,7 +93,7 @@ rules instead of $O(n^2)$.
 
 ---
 
-## Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction
+**Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction**
 
 **Input:** Element $f \in A_{n+1}$; jet-stratified system
 $(\Sigma_n^{\mathrm{desc}}, \Sigma_{n+1}^{\mathrm{trans}})$;
@@ -141,7 +141,7 @@ monomials).
 
 ---
 
-## Complexity summary
+**Complexity summary**
 
 | | Naive Buchberger | Jet-stratified |
 |---|---|---|

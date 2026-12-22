@@ -67,12 +67,31 @@ theorem sq_sum_le_three_normSq {K : Type*} [CommRing K] [LinearOrder K]
   have : 0 ≤ (u 0 - u 1) ^ 2 + (u 1 - u 2) ^ 2 + (u 2 - u 0) ^ 2 := by positivity
   linarith
 
+/-- **The Koide quotient from a dimension weight at rank two.** Let `c` be any scalar (the
+normalisation of a cyclic weight). If the fibre rank `n` satisfies the exterior-rank condition
+`choose n 2 = 1`, then `n = 2`; and if the sector weights are the dimension weights
+`w_s = c(n³ − 2n)`, `w_m = c · 2n` and `u` satisfies the sector balance, then `3‖u‖² = 2S²`,
+i.e. `Q(u) = 2/3`, provided `12c` is a unit. No matrix algebra is used. -/
+theorem koide_dimension_weight (c : R) (n : ℕ) (hrank : n.choose 2 = 1)
+    (u : Fin 3 → R) (ws wm : R)
+    (hws : ws = c * ((n : R) ^ 3 - 2 * n)) (hwm : wm = c * (2 * n))
+    (hunit : IsUnit (12 * c))
+    (hbal : doubletSq u * ws = singletSq u * wm) :
+    n = 2 ∧ 3 * nsq u = 2 * tot u ^ 2 := by
+  have hn : n = 2 := (QOU.StandardModel.KoideQVersion.classical_flip_exterior_rank_two n).mp hrank
+  refine ⟨hn, ?_⟩
+  have h9 := balance_expand u ws wm hbal
+  subst hn
+  rw [hws, hwm] at h9
+  push_cast at h9
+  have key : (12 * c) * (3 * nsq u) = (12 * c) * (2 * tot u ^ 2) := by
+    linear_combination h9
+  exact hunit.mul_left_cancel key
+
 /-- **The Koide quotient from a cyclic weight at rank two.** Let `f` be a cyclic linear
 functional on the full matrix algebra `Matrix ι ι R` (the post-transcription
-endomorphisms). Then `f = c · trace` with `c = f (E_{i₀ i₀})`. If the fibre rank `n`
-satisfies the exterior-rank condition `choose n 2 = 1`, then `n = 2`; and if the sector
-weights are the dimension weights `w_s = c(n³ − 2n)`, `w_m = c · 2n` and `u` satisfies the
-sector balance, then `3‖u‖² = 2S²`, i.e. `Q(u) = 2/3`, provided `12c` is a unit. -/
+endomorphisms). Then `f = c · trace` with `c = f (E_{i₀ i₀})`, and the conclusions of
+`koide_dimension_weight` hold for that `c`. -/
 theorem koide_fibre_generation_weight {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : Matrix ι ι R →ₗ[R] R) (hf : ∀ A B, f (A * B) = f (B * A)) (i₀ : ι)
     (n : ℕ) (hrank : n.choose 2 = 1)
@@ -81,17 +100,8 @@ theorem koide_fibre_generation_weight {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hwm : wm = f (single i₀ i₀ 1) * (2 * n))
     (hunit : IsUnit (12 * f (single i₀ i₀ 1)))
     (hbal : doubletSq u * ws = singletSq u * wm) :
-    (∀ A, f A = f (single i₀ i₀ 1) * A.trace) ∧ n = 2 ∧ 3 * nsq u = 2 * tot u ^ 2 := by
-  have htr := QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace f hf i₀
-  have hn : n = 2 := (QOU.StandardModel.KoideQVersion.classical_flip_exterior_rank_two n).mp hrank
-  refine ⟨htr, hn, ?_⟩
-  have h9 := balance_expand u ws wm hbal
-  subst hn
-  rw [hws, hwm] at h9
-  push_cast at h9
-  have key : (12 * f (single i₀ i₀ 1)) * (3 * nsq u) =
-      (12 * f (single i₀ i₀ 1)) * (2 * tot u ^ 2) := by
-    linear_combination h9
-  exact hunit.mul_left_cancel key
+    (∀ A, f A = f (single i₀ i₀ 1) * A.trace) ∧ n = 2 ∧ 3 * nsq u = 2 * tot u ^ 2 :=
+  ⟨QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace f hf i₀,
+    koide_dimension_weight _ n hrank u ws wm hws hwm hunit hbal⟩
 
 end QOU.MassTheory.Backing.KoideFibreGenerationWeight

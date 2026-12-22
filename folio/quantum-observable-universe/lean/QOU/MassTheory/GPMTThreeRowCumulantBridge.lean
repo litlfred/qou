@@ -365,7 +365,7 @@ theorem pairChargeA3_helium3 :
 1. Any strong binding functional `F_strong` of the isospin-signed exchange determinant
    `(isospinExchange mag s).det` and the `A = 3` GPMT 3-body core `B3_core`, and
 2. The repulsive inter-nucleon pairwise electromagnetic interaction `-c_EM * pairChargeA3 qN`. -/
-def bindingTwoTermA3 (F_strong : R → R → R) (mag : Fin 3 → Fin 3 → R) (B3_core c_EM : R)
+noncomputable def bindingTwoTermA3 (F_strong : R → R → R) (mag : Fin 3 → Fin 3 → R) (B3_core c_EM : R)
     (s qN : Fin 3 → R) : R :=
   F_strong (isospinExchange mag s).det B3_core - c_EM * pairChargeA3 qN
 

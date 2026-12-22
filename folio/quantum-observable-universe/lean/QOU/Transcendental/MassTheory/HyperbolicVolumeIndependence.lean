@@ -1,4 +1,6 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 
 /-!
 # QOU.Archimedean.HyperbolicVolumeIndependence — conjectural witness (§3b)

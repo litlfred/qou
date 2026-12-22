@@ -68,6 +68,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys  # noqa: E402
 from collections import defaultdict  # noqa: E402
 from functools import lru_cache  # noqa: E402
@@ -77,6 +78,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
+from _dps_floor import dps_floor
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -305,6 +307,7 @@ def _alpha_beta(ds, q, qi):
 
 
 # ── the transfer-matrix sweep ──────────────────────────────────────────────
+@dps_floor
 def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
                    max_rows: int | None = None):
     """`{λ ⊢ n: χ^λ(word)}` (mpf) for a MONOTONE (c,d,gen0) braid `word`,
@@ -319,8 +322,6 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
 
     `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
     with at most that many rows; see `_addable`."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     if q is None:
         q = mp.mpf(Q_50_DIGIT_STR)
     qi = 1 / q
@@ -419,7 +420,7 @@ def _self_test() -> int:
               "T": "chi-tritium-h9-at-q0-50dps.witness.json",
               "3He": "chi-helium-3-h9-at-q0-50dps.witness.json",
               "4He": "chi-helium-4-h12-at-q0-50dps.witness.json"}
-    zn = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    zn = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
     for atom, fn in oracle.items():
         f = HERE / fn
         if not f.exists():

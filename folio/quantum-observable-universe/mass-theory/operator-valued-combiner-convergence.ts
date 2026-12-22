@@ -59,6 +59,7 @@ export default conjecture({
     "section-3b-cond",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"which is not proved; the Lean class that states it has no instance.\"" },
     {
       kind: "status",
       date: "2026-12-11",

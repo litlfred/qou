@@ -34,7 +34,7 @@ tower is **topological**: a $\zeta_3$ (color/triality) rotation that does
 not flow with the :refterm[aether]{#aether} modulus, in contrast to the modulus-carrying
 hyperbolic winding pair $q^{\pm 2k}$ of the $1$-dimensional channels. The
 level-lattice and vortex readings — winding pair $(k,\ k \bmod 3)$ for the
-three-strand (Borromean/nucleon) carrier, and the alternating-word
+three-strand (Borromean) carrier, and the alternating-word
 deformation of the same rotation — are developed in the channel-
 interpolation cross-check and its witnesses
 (`toroidal-level-selection-three-strand-probe`,

@@ -1,23 +1,23 @@
 {
   "schema": "witness/v1",
-  "producer": "computations/deltalambda/c_knot_not_universal_probe.py",
+  "scriptFile": "computations/deltalambda/c_knot_not_universal_probe.py",
   "computation": "c-knot-not-universal",
   "description": "Formalize-first prune of the C_knot attack: the deuteron binding deficit C_knot is NOT a single universal derivable factor. The SAME deuteron gives C_knot=5.85 (interface-inclusive per-\u03bb sum) vs 240 (signed dim_q sum) \u2014 a 41\u00d7 convention spread. Across isotopes the signed dim_q convention gives 240/40717/31475 (D/T/\u00b3He), but the triton naive sum NEARLY CANCELS (0.0002 MeV) so that 170\u00d7 is a convention-specific pathology, not clean A-dependence (honest caveat). ROBUST claim: no single constant fits even the deuteron across conventions, so 'derive C_knot = 5.85' as a one-number shortcut to improve binding is REFUTED \u2014 C_knot \u2261 the full convention-pinned per-partition \u0394_\u03bb, ill-posed until the weighting is pinned. scope-(a) refutation of the SHORTCUT (not a structural exclusion of a \u0394_\u03bb derivation, open, bean qou-3q7t). Connects to the convention-fragility thread of PR #4491. No fit; nothing wired; values read from two committed witnesses; exact (mpmath).",
   "audit_only": true,
   "tier": "scope-(a) formalize-first prune (single-universal-C_knot shortcut refuted); no fit",
-  "scriptHash": "2e916f0fe2485adf",
+  "scriptHash": "5fd1c3310ee3",
   "result": {
     "deuteron_C_knot_two_conventions": {
       "interface_inclusive": "5.85209",
-      "signed_dim_q": "240.222",
-      "convention_spread_factor": "41.049 (ROBUST \u2014 same deuteron)"
+      "signed_dim_q": "223.471",
+      "convention_spread_factor": "38.187 (ROBUST \u2014 same deuteron)"
     },
     "signed_dim_q_across_isotopes": {
-      "C_knot_D": "240.222",
-      "C_knot_T": "40717.0",
-      "C_knot_3He": "31475.3",
-      "a_spread_T_over_D": "169.5",
-      "triton_naive_MeV": "0.0002083",
+      "C_knot_D": "223.471",
+      "C_knot_T": "712331.0",
+      "C_knot_3He": "276137.0",
+      "a_spread_T_over_D": "3187.6",
+      "triton_naive_MeV": "1.191e-5",
       "triton_near_cancellation": true,
       "caveat": "the signed dim_q sum NEARLY CANCELS for T (B_naive=0.0002 MeV \u226a scale) \u2014 a bar-even/bar-odd cancellation pathology; the 170\u00d7 is convention-specific, NOT clean A-dependence of a well-behaved deficit."
     },
@@ -34,5 +34,11 @@
     "bean": "qou-3q7t",
     "no_fit": true
   },
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2"
+  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "engine": "python",
+  "computedAt": "2026-12-19T10:45:19.101259+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -11,6 +11,13 @@ model; the ratio is therefore the strong count against the whole measured bindin
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -21,6 +28,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from nucleus_bond_valence_probe import PREMISES, bound  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp.mp.dps = 40
 
@@ -46,9 +57,7 @@ def main():
                                     "mean_ratio_A_ge_16": mp.nstr(mean16, 6), "sd_ratio_A_ge_16": mp.nstr(sd16, 6),
                                     "min_ratio": mp.nstr(min(r_all), 6), "max_ratio": mp.nstr(max(r_all), 6)}
 
-    named = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 3, "6Li"), (3, 4, "7Li"),
-             (6, 6, "12C"), (8, 8, "16O"), (20, 20, "40Ca"), (26, 30, "56Fe"), (50, 70, "120Sn"),
-             (82, 126, "208Pb")]
+    named = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "12C", "16O", "40Ca", "56Fe", "120Sn", "208Pb")]
     idx = {(int(e["Z"]), int(e["N"])): e for e in rows}
     light = []
     for Z, N, name in named:
@@ -70,12 +79,12 @@ def main():
     for k, v in stats.items():
         print(k, v)
 
-    out = {"producer": "computations/probes/nucleus_bond_valence/compare_ame.py",
+    out = {"scriptFile": "computations/probes/nucleus_bond_valence/compare_ame.py",
            "comparison_only": True, "q0Anchor": "proton", "reads_AME": True,
            "preregistration": "computations/probes/nucleus_bond_valence/PREREGISTRATION.md",
            "ame_source": "computations/data/ame2020.json (experimental entries, A >= 2)",
            "named": light, "stats": stats}
-    (HERE / "nucleus-bond-valence-ame-comparison.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "nucleus-bond-valence-ame-comparison.witness.json", out, indent=1, ensure_ascii=True)
     return 0
 
 

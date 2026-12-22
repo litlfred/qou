@@ -30,6 +30,7 @@ wired; L2 unchanged.
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
 -/
 import QOU.Transcendental.BraidKnotOctonion.KeystoneHabiroRootFamily
+import QOU.Transcendental.BraidKnotOctonion.KeystoneHabiroRootFamily.EqOfRootFamilyAgreement
 import Mathlib.Tactic.ComputeDegree
 
 namespace QOU.BraidKnot.KeystoneN5ValueMapRigidity

@@ -3,6 +3,7 @@ import QOU.MassTheory.KohnoComparison
 import QOU.Core.KohnoAssembly
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy
+import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.HeckeOfKZSigma
 import HeckeTemperleyLieb.BraidHeckeFactor
 import BraidKnotOctonion.JMProjectorContinuity
 import BraidKnotOctonion.TensorEmbedding
@@ -31,7 +32,6 @@ open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
 open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 section Assembly
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 variable {m : ℕ}
 
 /-- **Kohno comparison, unconditional, for all real couplings `κ = t/(2πi)`, `t ≥ 0`.**

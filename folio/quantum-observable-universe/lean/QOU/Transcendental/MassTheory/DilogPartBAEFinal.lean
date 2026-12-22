@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant
 import QOU.Transcendental.MassTheory.DilogPartBWindowMeasure
 
 /-!
@@ -23,7 +24,8 @@ Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits, Lebesgue `volume`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-a0li
 
-Archimedean step: T3 `ae_bdry_tendsto_zero` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+Archimedean step: T3 `bdry_tendsto_of_eventually_no_resonance`. The remaining 3 statement(s) of this file are one per module in the `DilogPartBAEFinal/` chain; import `QOU.Transcendental.MassTheory.DilogPartBAEFinal.AeBdryTendstoZero` for all of them.
+
 -/
 
 namespace QOU.Archimedean
@@ -71,60 +73,5 @@ theorem bdry_tendsto_of_eventually_no_resonance {x : ℝ} (hx0 : 0 < x)
 def resWindow (m : ℕ) : Set ℝ :=
   {x : ℝ | x ∈ Set.Ioo (0 : ℝ) 1 ∧ brS x (qSeqBC m) - (Nat.floor (brS x (qSeqBC m)) : ℝ) < epsBC m}
 
-/-- **Window measure bound** `volume(W_m) ≤ 2·ε_m`.  From `volume_window_le_geom`
-    (`≤ (1−q^{−ε})q/(q−1)`) and `(1−q^{−ε})q/(q−1) ≤ ε·log q·q/(q−1) ≤ ε·q ≤ 2ε` (using
-    `1−q^{−ε} ≤ ε log q`, `log q ≤ q−1`, `q ≤ 2`). -/
-theorem volume_resWindow_le (m : ℕ) :
-    volume (resWindow m) ≤ ENNReal.ofReal (2 * epsBC m) := by
-  refine le_trans (volume_window_le_geom (one_lt_qSeqBC m) (epsBC_pos m).le) ?_
-  apply ENNReal.ofReal_le_ofReal
-  have hq1 := one_lt_qSeqBC m
-  have hq2 := qSeqBC_le_two m
-  have hqpos : (0 : ℝ) < qSeqBC m := by linarith
-  have hq1pos : (0 : ℝ) < qSeqBC m - 1 := by linarith
-  have h1 : 1 - qSeqBC m ^ (-epsBC m) ≤ epsBC m * Real.log (qSeqBC m) := by
-    have hrpow : qSeqBC m ^ (-epsBC m) = Real.exp (-(epsBC m * Real.log (qSeqBC m))) := by
-      rw [Real.rpow_def_of_pos hqpos]; congr 1; ring
-    have hexp := Real.add_one_le_exp (-(epsBC m * Real.log (qSeqBC m)))
-    rw [hrpow]; linarith [hexp]
-  have h2 : Real.log (qSeqBC m) ≤ qSeqBC m - 1 := Real.log_le_sub_one_of_pos hqpos
-  have hcdiv : (0 : ℝ) ≤ qSeqBC m / (qSeqBC m - 1) := by positivity
-  calc (1 - qSeqBC m ^ (-epsBC m)) * (qSeqBC m / (qSeqBC m - 1))
-      ≤ epsBC m * Real.log (qSeqBC m) * (qSeqBC m / (qSeqBC m - 1)) :=
-        mul_le_mul_of_nonneg_right h1 hcdiv
-    _ ≤ epsBC m * (qSeqBC m - 1) * (qSeqBC m / (qSeqBC m - 1)) :=
-        mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left h2 (epsBC_pos m).le) hcdiv
-    _ = epsBC m * qSeqBC m := by field_simp
-    _ ≤ 2 * epsBC m := by nlinarith [epsBC_pos m, hq2]
-
-/-- **Summable window measure** `Σ_m volume(W_m) ≠ ∞`.  From `volume_resWindow_le` +
-    `epsBC_summable` (the p-series). -/
-theorem tsum_volume_resWindow_ne_top : (∑' m : ℕ, volume (resWindow m)) ≠ ∞ := by
-  have hbound : (∑' m : ℕ, volume (resWindow m)) ≤ ∑' m : ℕ, ENNReal.ofReal (2 * epsBC m) :=
-    ENNReal.tsum_le_tsum (fun m => volume_resWindow_le m)
-  have hfin : (∑' m : ℕ, ENNReal.ofReal (2 * epsBC m)) ≠ ∞ := by
-    rw [← ENNReal.ofReal_tsum_of_nonneg (fun m => by
-          have := (epsBC_pos m).le; positivity) (epsBC_summable.mul_left 2)]
-    exact ENNReal.ofReal_ne_top
-  exact ne_top_of_le_ne_top hfin hbound
-
-/-- **A.e. Borel–Cantelli assembly — the dilog Part-B W-P1 a.e. positive.**  For a.e.
-    `x ∈ (0,1)`, along the Faddeev schedule `q_m = 1 + 1/(m+1)` the branch-index boundary term
-    `(q_m − 1)·(−log(1 − x·q_m^{⌊s_m⌋})) → 0`.  Borel–Cantelli (`ae_eventually_notMem` +
-    `tsum_volume_resWindow_ne_top`) gives a.e. eventual no-resonance
-    (`ε_m ≤ frac(s_m)`), which the squeeze `bdry_tendsto_of_eventually_no_resonance` turns into
-    convergence.  This is the measure-theoretic positive complementing the proved-false
-    unconditional pointwise limit (`not_tendsto_boundary_zero`, #4434). -/
-theorem ae_bdry_tendsto_zero :
-    ∀ᵐ x ∂volume, x ∈ Set.Ioo (0 : ℝ) 1 →
-      Tendsto (fun m : ℕ => (qSeqBC m - 1) *
-        (-Real.log (1 - x * qSeqBC m ^ Nat.floor (brS x (qSeqBC m))))) atTop (𝓝 0) := by
-  filter_upwards [ae_eventually_notMem tsum_volume_resWindow_ne_top] with x hx hxmem
-  refine bdry_tendsto_of_eventually_no_resonance hxmem.1 ?_
-  filter_upwards [hx] with m hm
-  by_contra hlt
-  push_neg at hlt
-  exact hm ⟨hxmem, hlt⟩
 
 end QOU.Archimedean

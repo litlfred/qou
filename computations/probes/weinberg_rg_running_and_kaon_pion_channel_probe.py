@@ -224,10 +224,10 @@ def _evaluate_at_anchor(qv: mp.mpf, me_gev: mp.mpf, mpi_gev: mp.mpf) -> dict:
     )
 
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / mp.pi
-    nv_ew = _viete_largest_cubic_root(t_ew, -h_norm, h_norm * (hb ** 2))
+    nv_ew = _viete_largest_cubic_root(t_ew, -h_norm, h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2))
     av_ew = one / nv_ew
     cubic_ew_resid = mp.fabs(
-        h_norm * (hb ** 2) * (av_ew ** 3) - h_norm * (av_ew ** 2) + t_ew * av_ew - one
+        h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2) * (av_ew ** 3) - h_norm * (av_ew ** 2) + t_ew * av_ew - one
     )
     v_ew_gev = nv_ew * mp_gev
 

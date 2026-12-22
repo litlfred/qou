@@ -39,6 +39,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -56,7 +57,7 @@ from _precision import set_compute_dps  # noqa: E402
 # never computing at 15, not about whether this particular file got lucky.
 set_compute_dps()
 
-ISOTOPES = [("2H", 1, 1), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3He", "4He")]
 
 
 def _is_averaged_family(ctype: str) -> bool:
@@ -167,7 +168,10 @@ def main() -> None:
         tolerance=0, unit="letters",
         source=("The sigma^-1 letters the 'd == 0' rule dropped. Non-zero is "
                 "the correction; the value is the size of it on 2H."))
-    out = wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    out = wb.save(_Q0_STAMP)
 
     print(f"{'iso':>5} {'letters':>8} {'sigma':>6} {'s^-1':>6} {'avg':>5} "
           f"{'2A+1':>6} {'braid':>6} {'closures':>9}")

@@ -6,7 +6,7 @@ $$
   f(x_{\mathfrak n} - x_{\mathfrak p}) = f(x_{\mathfrak n}) + f(-x_{\mathfrak p}) = f(x_{\mathfrak n}) - f(x_{\mathfrak p}).
 $$
 
-The fold may be applied before or after forming the difference $\Delta(\mathrm{net})$, with the same result.
+The fold may be applied before or after forming the difference $x_{\mathfrak n} - x_{\mathfrak p}$, with the same result.
 
 **A non-additive realisation does not.** Suppose a map $\tau$ satisfied $\tau(a - b) = \tau(a) - \tau(b)$ for all $a, b$. With $a = b$ this gives $\tau(0) = 0$; with $a = 0$ it gives $\tau(-b) = -\tau(b)$; and then $\tau(a + b) = \tau(a - (-b)) = \tau(a) - \tau(-b) = \tau(a) + \tau(b)$. So commuting with every subtraction is equivalent to additivity. The [archimedean realisation](#def:archimedean-realization-functor) is a nonlinear tower and is not additive, so there are fibre quantities on which $\tau(x_{\mathfrak n}) - \tau(x_{\mathfrak p}) \neq \tau(x_{\mathfrak n} - x_{\mathfrak p})$. Squaring is a simple example of the phenomenon: $2^2 - 1^2 = 3$ while $(2 - 1)^2 = 1$.
 

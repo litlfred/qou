@@ -15,7 +15,7 @@ in the power of `q` that `τ` reads. Nothing here selects `m = 1`.
 
 namespace QOU.AlphaEM.TorusFamily
 
-open Matrix QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
+open QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
 
 variable {K : Type*} [Field K]
 

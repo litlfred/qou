@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68009dfca2e3",
+          "ts": "1f8b58fe4f47",
+          "lean": "ad793529f2a6",
+          "lean_statement": "4b1410345992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-2026-12-12-b2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T12:13:12.537Z",
+        "reviewed_sha": "d08a6e61ffeb349ead0c5e30f17635a1eaf5b5b0",
+        "evidence": "New narrative proof (change-of-basis-proof.md) follows the Lean: Step 1 = mulBasis_hasLead (leading coefficient I!_p via conv_single_single_leading and Lucas), Step 2 = isUnit_pFactorialMulti, Step 3 = triangularBasis/span_eq_top_of_hasLead, giving multiplicativeBasis. Step 4 (algorithm termination) is not in the Lean, as the block's note says. Read-only check; not compiled."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T12:13:12.537Z"
+}

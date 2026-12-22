@@ -10,6 +10,7 @@ export default chapter({
       label: "sec:surreal-survives-breaks",
       blocks: [
         "surreal-appendix-intro",
+        "appendix-surreals-chapter-thread",
         "surreal-survives-breaks-intro",
       ],
       subsections: [
@@ -148,7 +149,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Speculative reformulations",
+      title: "Conjectural reformulations",
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
@@ -237,16 +238,18 @@ export default chapter({
       ],
     }),
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
       label: "sec:surreals-zadachi",
       blocks: [
+        "surreals-zadachi-intro",
         "birthday-grading-substrate",
       ],
     }),
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: birthday grading and the surreal blow-up",
       label: "sec:surreals-complements",
       blocks: [
+        "surreals-complements-intro",
         "birthday-grading-remark",
         "birthday-grading-archimedean",
         "sign-sequence-of-braid-remark",

@@ -1,0 +1,7 @@
+braid defect (2-dim block): Matrix([[epsilon*(-epsilon**2*q**2 - epsilon**2 + epsilon*q**4 + 2*epsilon*q**2 + epsilon - q**4 - q**2)/q, epsilon*(epsilon**2 - epsilon*(q**2 + 1) + q**2)], [epsilon*(-epsilon**2 + epsilon*q**2 + epsilon - q**2), epsilon*(q**2 + 1)*(epsilon**2 - epsilon*(q**2 + 1) + q**2)/q]])
+s0 s0^-1 on eps-line: Matrix([[(epsilon*(q**2 + 1) - 1)*(epsilon*(q**2 + 1) - q**2)/q**2, epsilon*(-epsilon*(q**2 + 1) + q**2 + 1)/q], [0, 1]])
+mu   = s0^4 s1^-1                        rho1=-1  rho2(q->1)=4
+mu   = s0^4 s1^-1 s1 s1^-1               rho1=-1  rho2(q->1)=11/2
+e    = s0 s1 s0                          rho1=-1  rho2(q->1)=5/2
+e    = s1 s0 s1                          rho1=-1  rho2(q->1)=5/2
+e    = s0 s1 s0 s0 s0^-1                 rho1=-1  rho2(q->1)=4

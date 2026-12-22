@@ -1,0 +1,214 @@
+{
+ "T5_face_sum_is_pm5": true,
+ "T5_left_sign_equivariant": true,
+ "T5_nonzero_on_H1_witness": {
+  "mod5": 2,
+  "moves": [
+   "geo",
+   "geo",
+   "turnL",
+   "geo",
+   "geo",
+   "turnL"
+  ],
+  "signed_count": 2
+ },
+ "T5_reverse_dart_rule": true,
+ "T7_all_choice_free_match_minus_writhe": false,
+ "T7_all_choice_free_match_plus_writhe": false,
+ "T7_choice_free_count": 13,
+ "T7_darts_with_choice_dependent_label": 24,
+ "T7_words": {
+  "electron": {
+   "choice_free": true,
+   "equals_minus_writhe": true,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 3,
+   "writhe_mod5": 3
+  },
+  "empty": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 0,
+   "writhe_mod5": 0
+  },
+  "fullTwist": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 6,
+   "writhe_mod5": 1
+  },
+  "nuc11PosA": {
+   "choice_free": false,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 0,
+   "labels_mod5_all_choices": [
+    0,
+    3
+   ],
+   "writhe": 11,
+   "writhe_mod5": 1
+  },
+  "nuc11PosB": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": true,
+   "label_with_lean_table": 1,
+   "labels_mod5_all_choices": [
+    1
+   ],
+   "writhe": 11,
+   "writhe_mod5": 1
+  },
+  "nuc9Pos": {
+   "choice_free": false,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 0,
+   "labels_mod5_all_choices": [
+    0,
+    2
+   ],
+   "writhe": 9,
+   "writhe_mod5": 4
+  },
+  "photonV": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 3,
+   "labels_mod5_all_choices": [
+    3
+   ],
+   "writhe": 0,
+   "writhe_mod5": 0
+  },
+  "photonV3": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 1,
+   "labels_mod5_all_choices": [
+    1
+   ],
+   "writhe": 0,
+   "writhe_mod5": 0
+  },
+  "sigma0": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 1,
+   "writhe_mod5": 1
+  },
+  "sigma1": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 0,
+   "labels_mod5_all_choices": [
+    0
+   ],
+   "writhe": 1,
+   "writhe_mod5": 1
+  },
+  "signedCore6": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 1,
+   "labels_mod5_all_choices": [
+    1
+   ],
+   "writhe": 0,
+   "writhe_mod5": 0
+  },
+  "signedCore8A": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 1,
+   "labels_mod5_all_choices": [
+    1
+   ],
+   "writhe": 2,
+   "writhe_mod5": 2
+  },
+  "signedCore8B": {
+   "choice_free": false,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 3,
+   "labels_mod5_all_choices": [
+    0,
+    3
+   ],
+   "writhe": 2,
+   "writhe_mod5": 2
+  },
+  "wDoubleHopf": {
+   "choice_free": false,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 1,
+   "labels_mod5_all_choices": [
+    1,
+    4
+   ],
+   "writhe": 4,
+   "writhe_mod5": 4
+  },
+  "wOpenA": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": true,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 2,
+   "writhe_mod5": 2
+  },
+  "wOpenB": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 0,
+   "labels_mod5_all_choices": [
+    0
+   ],
+   "writhe": 2,
+   "writhe_mod5": 2
+  },
+  "wTrefoil4": {
+   "choice_free": true,
+   "equals_minus_writhe": false,
+   "equals_plus_writhe": false,
+   "label_with_lean_table": 2,
+   "labels_mod5_all_choices": [
+    2
+   ],
+   "writhe": 4,
+   "writhe_mod5": 4
+  }
+ }
+}

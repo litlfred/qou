@@ -76,17 +76,17 @@ The following are proved:
   $27 = 10 + 16 + 1$ at $N = 3$), so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
-**Pending.**
+**Pending** (see [the open problems of this chapter](#rem:eightfold-open-problems)).
 The same caveat applies here as to the
-[$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and it is load-bearing in this one
-place because $N = 3$ is the chapter's central open problem.  What is
+[$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and here it matters
+because $N = 3$ is the chapter's central open problem.  What is
 proved is the *arithmetic* of the row cap on the channel
 dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
 an elementary binomial identity, a finite check, or linear integer
 arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited;
-its Lean statement is pending, and Worpitzky's identity with it; the
+formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited,
+as is Worpitzky's identity; the
 Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
 [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
 proved arithmetic instance* --- not *proved* in the sense the other
@@ -94,7 +94,7 @@ proved rows of this chapter use.
 
 The conclusion is nonetheless correct, because the two cited inputs are
 textbook.  The eightfold-way classification is not "approximately available"
-at $N = 2$ --- it is structurally unavailable.  This is a scope-(b)
+at $N = 2$ --- it is structurally unavailable.  This is a structural
 exclusion, and the invariant justifying it is the Schur--Weyl row cap.
 
 **The $N = 2$ half of the duality is proved.**
@@ -118,7 +118,7 @@ QOU, this $N = 3$ cannot arise from a single fibre.  The remaining
 construction directions are:
 
 1. **Multi-fibre groupoid:** inequivalent fibre objects
-   whose interaction space is three-dimensional (T3b).
+   whose interaction space is three-dimensional.
 2. **Octonionic $G_2$ stabilizer:** the Günaydin--Gürsey
    $\mathbf{7} = \mathbf{1} \oplus \mathbf{3} \oplus \bar{\mathbf{3}}$
    provides a non-self-dual triple from $\mathrm{SU}(3)_{\mathrm{c}} \subset G_2$.

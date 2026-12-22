@@ -1,0 +1,7 @@
+The statements of this section use only integer rows, integer points and a cost. Three ingredients of the ILP as it is used later need more.
+
+- **The rows.** The constraint rows of the confinement ILP that selects normal forms are the Frobenius positivity data $G(q)$. They are read from traces on the Hecke algebra, so they come with the transcription functor. Proposition [prop:confinement-ilp-cone](#prop:confinement-ilp-cone) holds for any rows and so applies to them once they are given.
+- **The level.** The [unwrap-depth count](#rem:ilp-solution-count-unwrap) $N_\ell$ counts feasible points inside the confinement filtration $J^\ell(q)$, which is defined from a normal-form basis. A finer level adds rows, and part 2 of [prop:confinement-ilp-cone](#prop:confinement-ilp-cone) gives the monotonicity of $N_\ell$. Whether $J^\ell$ itself has a basis-free description, as a filtration by tensor ideals of the Karoubi envelope, is open.
+- **The weights.** Weighting the points of $Z$ by Markov-trace ratios in place of $1$ also needs traces. The [crystal limit](#prop:q-ilp-crystal-limit) is stated for unit weights, where it needs nothing beyond $\mathbb{Z}[X]$.
+
+The selections made later in the paper all read their configuration as the ground state of such a problem: [photon-pair polygons](#rem:photon-pair-polygon), the [covalent bond](#rem:ilp-covalent-bond) and [shell filling](#rem:shell-filling-electronegativity-ilp). Their rows differ; the cone, the effect of a finer level and the crystal limit do not.

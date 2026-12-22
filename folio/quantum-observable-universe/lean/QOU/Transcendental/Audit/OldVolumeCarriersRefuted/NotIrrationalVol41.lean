@@ -1,5 +1,7 @@
 import QOU.Transcendental.Audit.OldVolumeCarriersRefuted
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 
 /-!
 # `OldVolumeCarriersRefuted`, step 2 of 4: `not_irrational_vol_4_1`

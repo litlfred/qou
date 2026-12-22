@@ -42,5 +42,9 @@
   "checked_against_dense_engine": "J12,J22,J13,J14,J23 over J11 to 11 digits"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "junction_transfer_markov_probe.py",
+ "scriptHash": "43d3ed548ac5",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

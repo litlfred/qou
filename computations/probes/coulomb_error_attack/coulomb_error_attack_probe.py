@@ -94,7 +94,7 @@ alpha_mpi = alpha_hc / lam_pi
 f_s = ce.qhankel_shape_factor()
 f_ball = ce.uniform_ball_shape_factor()
 geo3 = mp.sqrt(mpf(3) / 5) * mpf(3) ** (mpf(1) / 3)
-dEC_main = mpf(str(ce.mirror_displacement_mev(2, 1, 3)))
+dEC_main = mpf(str(ce.mirror_displacement_mev(2, 1, 3, cell="one")))
 dEC_rebuilt = 2 * alpha_mpi * f_s / geo3
 check("E1 rebuilt C_Q*alpha*m_pi*f/(sqrt(3/5)*3^(1/3)) equals main", abs(dEC_rebuilt - dEC_main) < mpf(10) ** -30)
 dEC_ball = 2 * alpha_mpi * f_ball / geo3
@@ -284,7 +284,7 @@ for tag, fn in (("fcc_thomson_continuum_1_over_r", pair_cont), ("fcc_thomson_wat
     rho[tag] = d14 / d3
 # shape-factor models (c cancels)
 g14 = mp.sqrt(mpf(3) / 5) * mpf(14) ** (mpf(1) / 3)
-dEC14_main = mpf(str(ce.mirror_displacement_mev(7, 6, 14)))
+dEC14_main = mpf(str(ce.mirror_displacement_mev(7, 6, 14, cell="one")))
 rho["main_qhankel3_ball14"] = dEC14_main / dEC_main
 rho["all_ball"] = (12 * f_ball / g14) / (2 * f_ball / geo3)
 _ps_path = COMP / "probes" / "coulomb_pshell_shape" / "coulomb_pshell_shape_probe.py"
@@ -326,7 +326,7 @@ for lbl, zlo, zhi, A in wf.MIRROR_PAIRS[1:]:
     gA = mp.sqrt(mpf(3) / 5) * mpf(A) ** (mpf(1) / 3)
     pair_ct = zhi * (zhi - 1) - zlo * (zlo - 1)
     vals = {
-        "main": mpf(str(ce.mirror_displacement_mev(zhi, zlo, A))),
+        "main": mpf(str(ce.mirror_displacement_mev(zhi, zlo, A, cell="one"))),
         "ball": alpha_mpi * pair_ct * f_ball / gA,
         "pshell": (alpha_mpi * (zhi * (zhi - 1) * fp[zhi] - zlo * (zlo - 1) * fp[zlo]) / gA
                    if zhi <= 8 and zlo >= 3 else None),
@@ -591,6 +591,6 @@ for name, ok in CHECKS:
 print(f"{npass}/{len(CHECKS)} checks")
 out["checks"] = [{"name": n, "pass": ok} for n, ok in CHECKS]
 (HERE / "coulomb-error-attack.witness.json").write_text(json.dumps(
-    q0_stamped({"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
+    q0_stamped({"schema": "qou-probe-witness", "scriptFile": "coulomb_error_attack_probe.py", "issue": 10973,
      "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if npass == len(CHECKS) else 1)

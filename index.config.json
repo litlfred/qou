@@ -60,6 +60,9 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "finalSteps": [
+            "site:deploy-exclude"
+          ],
           "links": "report",
           "coverage": "report",
           "keep": [
@@ -74,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
+          "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -98,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
-              "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
+              "on": "2026-12-18",
+              "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus) and at 18:35Z wrote \"merge all green and ready\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMEteeavqr8U2EHdzn38x6X6): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -111,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
+          "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) and \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings folio-assistant-core #968 and #970 (feedback kinds, block-suggestion)."
+              "on": "2026-12-20",
+              "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
+              "evidence": "litlfred tapped \"Yes, re-pin core to b89835a\" at 2026-12-20 15:41Z on the decision card \"Approve re-pinning qou to folio-assistant-core b89835a, recording your consent?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgGvgRyX1ocGYe6gitpHFiKF) in the QOU project thread \"Catch unresolved value tokens in rendering\": re-pin qou to folio-assistant-core b89835a (core PR 1000, the site stale-proof fix)."
             }
           }
         }
@@ -145,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
+          "ref": "000d2be12299f447a124a26727910e942a8e2db3",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +163,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness #1500 (regenerated feedback-panel script) and #1502 (lint fix, tapped \"Merge and add to the re-pin\")."
+              "on": "2026-12-18",
+              "ref": "000d2be12299f447a124a26727910e942a8e2db3",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -173,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
+          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness-tools #2657 (the suggest editor files through the block-suggestion form) and #2659 (lint fix, tapped \"Merge and add to the re-pin\")."
+              "on": "2026-12-21",
+              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
             }
           }
         }

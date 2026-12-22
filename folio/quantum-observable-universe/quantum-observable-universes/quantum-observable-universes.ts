@@ -22,7 +22,9 @@ export default chapter({
       label: "sec:qou-definition",
       blocks: [
         "qou-definition-intro",
+        "quantum-observable-universes-chapter-thread",
         "quantum-observable-universe",
+        "observability-duality-degree-one-remark",
         "braiding-induced-ordering",
         "braiding-induced-ordering-proof",
         "crossing-application-chains",
@@ -48,6 +50,9 @@ export default chapter({
           label: "sec:emergence-volume-rigidity",
           blocks: [
             "emergence-volume-rigidity-intro",
+        "fibre-rank-naturality",
+        "fibre-polynomial-growth",
+        "fibre-preserves-fpdim",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
@@ -59,6 +64,18 @@ export default chapter({
           ],
         }),
         section({
+          title: "The aether parameter",
+          label: "sec:aether-parameter",
+          renamedFrom: ["sec:substrate-parameter"],
+          blocks: [
+        "aether-parameter-intro",
+            "q-integers-over-vacuum-ring",
+            "aether-horizontal-vertical-operator",
+            "aether-horizontal-vertical-operator-proof",
+            "vacuum-ring-sqrt-q",
+          ],
+        }),
+        section({
           title: "Spin labels",
           label: "sec:emergence-spin-labels",
           blocks: [
@@ -67,7 +84,6 @@ export default chapter({
             "spin-labels-proof",
             "spin-labels-su2",
             "su2-clebsch-gordan",
-            "sym2-adjoint-traceless-spin-two",
             "spin-half-representation",
           ],
         }),
@@ -89,9 +105,9 @@ export default chapter({
       ],
     }),
 
-    // ── Vectors, hadrons, PawLei basis ────────────────────────────────
+    // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
-      title: "Vectors, hadrons, and the PawLei basis",
+      title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
         "vectors-hadrons-intro",
@@ -141,26 +157,30 @@ export default chapter({
     // ── Substrate parameter ───────────────────────────────────────────
     section({
       title: "Braiding eigenvalues and the aether parameter",
-      label: "sec:aether-parameter",
-      renamedFrom: ["sec:substrate-parameter"],
+      // The label sec:aether-parameter moved with def:aether-parameter to
+      // Chapter 1 (reading-order drain, owner card 2026-12-14).
+      label: "sec:aether-braiding-eigenvalues",
       blocks: [
         "substrate-parameter-intro",
-        "braiding-eigenvalue-extraction",
-        "braiding-eigenvalue-extraction-proof",
         "braiding-eigenvalue-extraction-conjecture",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
+        "quantum-su2",
         "tannaka-krein-reconstruction",
         "tannaka-krein-reconstruction-proof",
-        "substrate-parameter",
-        "aether-parameter-formal-group",
-        "hyperbolic-coordinate-o",
         "hilbert-series-vertex-weight",
-        "fibre-rank-naturality",
-        "fibre-polynomial-growth",
-        "q-generic-ground-ring",
-        "loop-parameter-lift",
-        "loop-parameter-lift-proof",
+        "fundamental-object-simple",
+        "q-chiral-root-of-vacuum-loop",
+        "vacuum-loop-extension",
+        "vacuum-loop-extension-proof",
+        "tl-braiding-quadratic",
+        "tl-braiding-quadratic-proof",
+        "component-chirality-gluing",
+        "component-chirality-gluing-proof",
+        "causal-chirality-sheaf",
+        "causal-chirality-sheaf-proof",
+        "chirality-pullback",
+        "chirality-pullback-proof",
         "q-gaussian-obstruction-at-q0",
         "q-gaussian-obstruction-at-q0-proof",
         "substrate-line-bundle",
@@ -189,10 +209,15 @@ export default chapter({
       blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "quantum-gauge-group-maximal-torus",
+        "quantum-gauge-group-maximal-torus-proof",
+        "haar-modular-automorphism-pivotal",
+        "haar-modular-automorphism-pivotal-proof",
         "transcription-fibre-rank-two",
         "transcription-fibre-rank-two-proof",
-        "q-step",
-        "quantum-planck-constant",
+        "fusion-rule-semisimple",
+        "fusion-rule-semisimple-proof",
+        "fusion-from-simple-fundamental-object",
         "first-step-causal-glide-and-spiroid-opening",
         "first-step-causal-glide-and-spiroid-opening-proof",
         "q-hodge-star",
@@ -227,12 +252,12 @@ export default chapter({
         "su2-basis",
         "su2-generators",
         "braid-twist-flip",
-        "quantum-su2",
         "r-matrix-braiding-structure",
         "r-matrix-braiding-structure-proof",
         "r-matrix-braiding",
         "markov-trace-ring-level",
         "markov-trace-ring-level-proof",
+        "markov-axioms-primitive",
         "jones-markov-trace",
         "jones-markov-trace-proof",
         "vertex-operator",
@@ -242,13 +267,13 @@ export default chapter({
     // ── Existence of a quantum observable universe ───────────────────
     // Moved here from sec:qou-definition (reading-order drain L4,
     // 2026-11-21): the existence proof exhibits Rep(U_q(g)) with O_q(G),
-    // so it follows sec:aether-parameter, where q is introduced.
+    // so it follows sec:aether-braiding-eigenvalues, where q is extracted
+    // from the braiding (q itself is defined in Chapter 1, sec:aether-parameter).
     section({
       title: "Existence of a quantum observable universe",
       label: "sec:qou-existence",
       blocks: [
         "qou-existence-intro",
-        "quantum-observable-universe-exists",
         "qou-exists-axiom-1",
         "qou-exists-axiom-1-proof",
         "qou-exists-axiom-2",
@@ -257,6 +282,7 @@ export default chapter({
         "qou-exists-axiom-3-proof",
         "qou-exists-axiom-4",
         "qou-exists-axiom-4-proof",
+        "quantum-observable-universe-exists",
         "quantum-observable-universe-exists-proof",
       ],
     }),
@@ -320,33 +346,20 @@ export default chapter({
 
     // ── Categorical action ────────────────────────────────────────────
     section({
-      title: "Categorical Dirac operator",
+      title: "Uniqueness of the Dirac operator",
       label: "sec:categorical-dirac-operator",
       blocks: [
         "categorical-dirac-operator-intro",
-        "odd-dirac-operator",
-        "odd-dirac-square-laplacian",
-        "odd-dirac-square-laplacian-proof",
-        "braiding-dirac-twist-defect",
-        "braiding-dirac-twist-defect-proof",
-        "categorical-dirac-operator",
-        "categorical-dirac-operator-exists",
-        "categorical-dirac-operator-exists-proof",
-        "dirac-square-varying-parameter",
-        "dirac-square-varying-parameter-proof",
         "categorical-dirac-operator-unique",
         "rieffel-metric-quotient-faithfulness",
       ],
     }),
 
     section({
-      title: "Categorical Lagrangian",
+      title: "Uniqueness of the Lagrangian",
       label: "sec:categorical-lagrangian",
       blocks: [
         "categorical-lagrangian-intro",
-        "categorical-lagrangian",
-        "categorical-lagrangian-exists",
-        "categorical-lagrangian-exists-proof",
         "categorical-lagrangian-unique",
         "categorical-lagrangian-unique-proof",
       ],
@@ -363,11 +376,11 @@ export default chapter({
         "categorical-action-unique",
         "categorical-action-unique-proof",
         "categorical-action-notation",
+        "dirac-power-expansion",
+        "dirac-power-expansion-proof",
         "qou-canonical-action",
         "qou-canonical-action-proof",
         "qou-canonical-action-unique",
-        "dirac-power-expansion",
-        "dirac-power-expansion-proof",
         "categorical-hamiltonian",
         "gauge-action-groupoid",
         "woronowicz-3d-kostant-quillen-bismut-spinor",
@@ -394,11 +407,6 @@ export default chapter({
       label: "sec:particles",
       blocks: [
         "particles-intro",
-        "categorical-q-ext-deriv",
-        "categorical-q-ext-deriv-exists",
-        "categorical-q-ext-deriv-exists-proof",
-        "categorical-q-ext-deriv-unique",
-        "categorical-q-ext-deriv-unique-proof",
         "q-harmonic-form",
         "fermion-boson-decomposition",
         "categorical-point",
@@ -427,6 +435,9 @@ export default chapter({
         "internal-coend-reflection-equation-algebra",
         "aether-coend-growth-and-tl-trace",
         "aether-coend-growth-and-tl-trace-proof",
+        "vacuum-restriction-braided",
+        "vacuum-restriction-braided-proof",
+        "transparency-does-not-give-restriction",
       ],
     }),
 
@@ -443,6 +454,8 @@ export default chapter({
         "q-laplacian-spectral-tower",
         "q-laplacian-spectral-tower-proof",
         "hodge-laplacian-relation",
+        "podles-spinor-curvature-trace",
+        "podles-spinor-curvature-trace-proof",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-proof",
@@ -467,19 +480,12 @@ export default chapter({
 
     // ── Non-vanishing of d_q^2 ────────────────────────────────────────
     section({
-      title: "Non-vanishing of $d_q^2$ and jet prolongation",
+      title: "Non-vanishing of $d_q^2$",
       label: "sec:dq-squared",
       blocks: [
         "dq-squared-intro",
-        "categorical-dq-squared",
-        "categorical-dq-squared-proof",
         "categorical-dq-squared-horizontal",
         "categorical-dq-squared-curvature",
-        "categorical-q-connection",
-        "categorical-q-connection-exists",
-        "categorical-q-connection-exists-proof",
-        "categorical-q-connection-unique",
-        "categorical-q-connection-unique-proof",
         "categorical-q-connection-gauge-inheritance",
       ],
     }),
@@ -547,18 +553,10 @@ export default chapter({
     // Detangler P2 split (2026-05-23): the 19-block
     // sec:q-special-functions was split into exp+log + dilog.
     section({
-      title: "$q$-Exponential and $q$-logarithm",
+      title: "Jackson $q$-Bessel contiguity",
       label: "sec:q-special-functions-exp-log",
       blocks: [
         "intro-q-special-functions",
-        "q-exponential",
-        "q-exponential-exists",
-        "q-exponential-exists-proof",
-        "q-exponential-unique",
-        "q-exponential-unique-proof",
-        "q-logarithm",
-        "q-logarithm-exists",
-        "q-logarithm-unique",
         "jackson-q-bessel-contiguity-recurrence",
         "jackson-q-bessel-contiguity",
       ],
@@ -577,7 +575,9 @@ export default chapter({
         "dilog-pentagon-is-associator",
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",
-        "archimedean-realisation-volume-compatibility",
+        "pre-archimedean-five-two-bloch-class",
+        "five-two-triangulation-classes-agree",
+        "pre-archimedean-pretzel-237-bloch-class",
       ],
     }),
 
@@ -643,9 +643,10 @@ export default chapter({
     // Reidemeister invariance (braids-and-knots) and shell/skein content
     // (archimedean-universe). They belong in the Descartes chapter.
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs",
       label: "sec:qou-zadachi",
       blocks: [
+        "qou-zadachi-intro",
         "frobenius-su2",
         "dagger-su2",
         "su2-volume-from-rigidity",
@@ -664,6 +665,7 @@ export default chapter({
         "truncated-jet-observer-coend-example",
         "q-ext-deriv",
         "q-connection",
+        "q-parallel-transport-figure",
         "q-torsion-leaf",
       ],
     }),
@@ -671,6 +673,7 @@ export default chapter({
       title: "Compléments sur le flot de Reeb: Complements on the Reeb Flow",
       label: "sec:qou-complements-axioms",
       blocks: [
+        "qou-complements-axioms-intro",
         "quantum-observable-universe-remark",
         "qou-axioms-physical-reading",
         "braiding-induced-ordering-interpretation",
@@ -693,6 +696,8 @@ export default chapter({
         "commutative-qou-remark",
         "heisenberg-commutator",
         "frobenius-hopf-substrate-remark",
+        "hecke-action-bring-cone",
+        "hecke-action-bring-cone-proof",
         "brings-coordinate-ring-remark",
         "substrate-parameter-planck-remark",
         "substrate-line-bundle-base-not-fibre",
@@ -703,6 +708,7 @@ export default chapter({
       title: "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
       label: "sec:qou-complements-calculus",
       blocks: [
+        "qou-complements-calculus-intro",
         "categorical-reeb-derivation-remark",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
@@ -710,9 +716,13 @@ export default chapter({
         "archimedean-realisations",
         "categorical-dirac-operator-remark",
         "braiding-dirac-transcription-remark",
-        "dirac-operator-origin-remark",
+        "twist-casimir-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
+        "degree-max-plus-homomorphism",
+        "degree-max-plus-homomorphism-proof",
+        "dequantised-action",
+        "least-action-principle",
         "dirac-power-expansion-action-terms",
         "canonical-action-obstruction",
         "wavefront-propagation",
@@ -732,6 +742,7 @@ export default chapter({
       title: "Compléments sur les transformations: Complements on Integral Transforms",
       label: "sec:qou-complements-transforms",
       blocks: [
+        "qou-complements-transforms-intro",
         "brings-geometric-connection",
         "complex-substrate-interpretation",
         "categorical-instanton-remark",
@@ -764,9 +775,8 @@ export default chapter({
       title: "Compléments sur le dilogarithme: Complements on the q-Dilogarithm",
       label: "sec:qou-complements-dilogarithm",
       blocks: [
+        "qou-complements-dilogarithm-intro",
         "q-logarithm-properties",
-        "q-logarithm-exists-proof",
-        "q-logarithm-unique-proof",
         "q-dilogarithm-properties",
         "q-dilog-three-contexts",
         "q-dilog-archimedean",
@@ -786,6 +796,9 @@ export default chapter({
         "q-torsion-leaf-minimum",
         "q-harmonic-physical",
         "schrodinger-jet-coaction",
+        "braiding-naturality-simplicity-and-euler-divided-powers",
+        "braiding-naturality-simplicity-and-euler-divided-powers-proof",
+        "braiding-naturality-simplicity-and-euler-divided-powers-comparison",
       ],
     }),
   ],

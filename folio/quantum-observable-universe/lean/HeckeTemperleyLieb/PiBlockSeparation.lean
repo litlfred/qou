@@ -56,7 +56,6 @@ theorem piSingle_one_mem_of_separating_of_isUnit (A : Subalgebra R (∀ i, B i))
     (hz : ∀ v : V, piScalarHom (B := B) (fun i => c i v) ∈ A)
     (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, IsUnit (c i v - c j v)) (i : ι) :
     Pi.single i (1 : B i) ∈ A := by
-  classical
   have htot : ∀ j : ι, ∃ v : V, j ≠ i → IsUnit (c i v - c j v) := by
     intro j
     by_cases h : j = i
@@ -117,7 +116,6 @@ its blocks, and each block is `(Pi.single i 1) · aᵢ` for a preimage `aᵢ`. -
 theorem eq_top_of_piSingle_of_blockSurj (A : Subalgebra R (∀ i, B i))
     (hidem : ∀ i : ι, Pi.single i (1 : B i) ∈ A)
     (hsurj : ∀ (i : ι) (x : B i), ∃ a ∈ A, a i = x) : A = ⊤ := by
-  classical
   refine eq_top_iff.mpr (fun x _ => ?_)
   have hsplit : x = ∑ i : ι, Pi.single i (x i) := (Finset.univ_sum_single x).symm
   rw [hsplit]

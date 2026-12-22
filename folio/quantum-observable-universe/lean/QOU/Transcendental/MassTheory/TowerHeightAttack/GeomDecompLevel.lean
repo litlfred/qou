@@ -1,4 +1,6 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Core.GradedVolumeTowerFiltration
 import Mathlib.Analysis.SpecificLimits.Basic
 import QOU.Core.TowerHeightAttack

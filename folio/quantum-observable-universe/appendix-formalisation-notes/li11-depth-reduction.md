@@ -19,4 +19,4 @@ $$
   \mathrm{Li}_{1,1}(x, y) \;=\; \mathrm{Li}_2\Bigl(\frac{y(x-1)}{1-y}\Bigr) - \mathrm{Li}_2\Bigl(\frac{y}{y-1}\Bigr) - \mathrm{Li}_2(xy), \qquad |x|, |y| < 1,
 $$
 
-which expresses the depth-$2$ function through the classical dilogarithm \cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited, not formalised. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis.
+which expresses the depth-$2$ function through the classical dilogarithm \cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\mathrm{Li}_{1,1}$, of the classical $q = 1$ counterpart of the generation step in [the depth-2 identification](#conj:depth-2-identification-bloch-suslin).

@@ -45,25 +45,31 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 from q_parameter import Q_MP  # noqa: E402 — experimental (proton) pin
-from codata_constants import (
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 # ── Substrate constants (q0, m_e → E_0; derived f_bond) ──────────────
 # Proton pin per the standing 2026-08-07 directive: any probe that is
 # WRITTEN OR MODIFIED defaults to the experimental layer.  This was a
 # hardcoded MUON literal (…9555573347…), i.e. the ideal/CAL-2 layer.
 Q0 = Q_MP
-M_E_MEV = mp.mpf("0.51099895069")          # CAL-1
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E          # CAL-1
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E_MEV, Q0)             # ≈ 4.186 MeV (calibration-fixed)
 
@@ -88,12 +94,12 @@ L = {"pp": mp.log(1 / f_pp), "pn": mp.log(1 / f_pn), "nn": mp.log(1 / f_nn)}
 
 # ── AME 2020 binding targets [MeV] ───────────────────────────────────
 AME = {
-    "D":   AME_B_DEUTERON_MEV_VALIDATION,
-    "T":   AME_B_TRITIUM_MEV_VALIDATION,
-    "3He": AME_B_HE3_MEV_VALIDATION,
-    "4He": AME_B_HE4_MEV_VALIDATION,
+    "D":   mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "T":   mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
 }
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def canonical_graph(Z, N):
@@ -150,13 +156,13 @@ def main() -> int:
         rows.append({
             "atom": atom, "Z": Z, "N": N,
             "graph": counts,
-            "B_AME_MeV": str(AME[atom]),
-            "target_over_E0": str(target),
-            "best_signed_B_MeV": str(B_pred),
-            "best_signed_miss_pct": str(rel),
+            "B_AME_MeV": fmt_datum(AME[atom], AME_SIG[atom]),
+            "target_over_E0": fmt(target),
+            "best_signed_B_MeV": fmt(B_pred),
+            "best_signed_miss_pct": fmt(rel),
             "closes_within_5pct_pure_chirality": bool(closes_pure),
-            "best_signed_with_absence_B_MeV": str(B_pred_abs),
-            "best_signed_with_absence_miss_pct": str(rel_abs),
+            "best_signed_with_absence_B_MeV": fmt(B_pred_abs),
+            "best_signed_with_absence_miss_pct": fmt(rel_abs),
             "closes_within_5pct_with_absence": bool(closes_absence),
             "best_signs": [int(s) for s in signs],
         })
@@ -187,14 +193,14 @@ def main() -> int:
         "engine": "mpmath-exact",
         "hypothesis": "ILP-with-chirality: signed integer crossing assignment of the canonical complete-graph bonds",
         "constants": {
-            "q0": str(Q0), "E0_MeV": str(E0),
-            "f_pp": str(f_pp), "f_pn": str(f_pn), "f_nn": str(f_nn),
-            "L_pp": str(L["pp"]), "L_pn": str(L["pn"]), "L_nn": str(L["nn"]),
+            "q0": fmt(Q0), "E0_MeV": fmt(E0),
+            "f_pp": fmt(f_pp), "f_pn": fmt(f_pn), "f_nn": fmt(f_nn),
+            "L_pp": fmt(L["pp"]), "L_pn": fmt(L["pn"]), "L_nn": fmt(L["nn"]),
         },
         "result": {
             "n_close_pure_chirality_of_4": n_close_pure,
             "n_close_with_edge_absence_of_4": n_close_absence,
-            "deuteron_pn_bond_count_needed": str(d_ratio),
+            "deuteron_pn_bond_count_needed": fmt(d_ratio),
             "verdict": ("signed-ILP-pure-chirality-refuted"
                         if n_close_pure == 0
                         else "signed-ILP-pure-chirality-partial"),
@@ -232,7 +238,7 @@ def main() -> int:
     w.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(w, indent=2))
+    atomic_write_json(out, w, indent=2)
     print(f"\n  Witness: {out}")
     return 0
 

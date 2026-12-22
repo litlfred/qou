@@ -3,12 +3,12 @@
   "description": "R2-core fuller context (owner-directed; info-theory corpus + E=mc_q^2). Shape rigidity Lean-proved (SchwingerMeasureShape); unit = nat-count per proper-time e-fold (k_B=1) \u2014 same species as discrete-planck-step's unit convention; E=mc_q^2 yields the open half-adjudication (rho-split vs E-Jacobian, mutually exclusive, each giving 1/(8pi) \u2014 new reading of the 2). R2 remains unproven per the ruling. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-r2core-schwinger.md",
   "tier": "sorry-free Lean shell + symbolic-exact context; residue = unit convention + one adjudication (open)",
-  "computedAt": "2026-07-25T03:04:29.956451+00:00",
-  "commitSha": "20dcb5355ccc2eabb057ba09e9f7614051ba4ca3",
+  "computedAt": "2026-12-20T21:33:30.722144+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy+lean",
   "engineVersion": "1.14.0",
   "scriptFile": "alpha_em_r2core_schwinger_probe.py",
-  "scriptHash": "b6aadcd88cae",
+  "scriptHash": "e92e5d3eaf1b",
   "assertions": [
     {
       "name": "corpus_inputs_recorded",
@@ -42,5 +42,9 @@
     "corpus_blocks": "mass-energy-equivalence, boltzmann-constant, fibre-channel-capacity, horizon-conformal-invariance, discrete-planck-step",
     "ruling": "2026-07-19: R2 not lean/derived-proved \u2014 respected; nothing asserted",
     "scope_guard": "no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:categorical-lichnerowicz",
   title:
-    "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
+    "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 - c(R^q_\\nabla)$",
   uses: [
     "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
@@ -11,10 +11,18 @@ export default conjecture({
     "def:categorical-instanton",
     "ex:categorical-reeb-brings",
     "conj:categorical-dq-squared-curvature",
+    "prop:podles-spinor-curvature-trace",
   ],
-  cites: ["lichnerowicz1963"],
+  cites: ["lichnerowicz1963", "mesland-rennie2024"],
+  tracking: ["qou-vr0o"],
   tags: ["lichnerowicz", "weitzenbock", "q-laplacian", "categorical-dirac", "spin-geometry"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body:
+        "Restated in curvature-endomorphism form, owner card 2026-12-14 (\"Curvature endomorphism form\"): the scalar term ¼Sc_q is replaced by the Clifford image c(R^q) of the spinor curvature, with c(R^q) → ¼R as q → 1. Reason: on the Podleś sphere the curvature term is diag(q², q⁻²)/(q²+q⁻²), not scalar for q ≠ 1 (Mesland–Rennie 2024, Prop 5.6). The old wording is in fsh-guts superseded-wording/2026-12-14-lichnerowicz-curvature-endomorphism.",
+    },
     {
       kind: "caveat",
       date: "2026-12-07",
