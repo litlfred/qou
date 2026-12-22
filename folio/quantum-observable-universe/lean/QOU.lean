@@ -375,6 +375,8 @@ import HeckeTemperleyLieb.YoungLatticeExchange
 import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
+import HeckeTemperleyLieb.SkeinModuleFree
+import HeckeTemperleyLieb.SkeinModuleSpanning
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
