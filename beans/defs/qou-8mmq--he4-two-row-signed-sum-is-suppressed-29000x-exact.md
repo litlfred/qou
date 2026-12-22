@@ -2,13 +2,13 @@
 # qou-8mmq
 $schema: bean/1.0.0
 title: He4 two-row signed sum is suppressed 29,000x — exact identity at some q, or coincidence?
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T09:56:22Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T10:59:12Z
 parent: qou-v2om
 ---
 
@@ -25,3 +25,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: He4 two-row signed sum is suppressed 29,000x — exact identity at some q, or coincidence?. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T10:59:12Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
