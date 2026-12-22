@@ -28,7 +28,7 @@ than letters: nucleons act on **disjoint strand triples**, which is insensitive
 to how the letters inside a nucleon are ordered. **Disjointness is not
 monotonicity.** That is the statement this file names — and, as of 2026-09-07,
 *derives* from a single structural hypothesis about the algebra (`TowerSpan`),
-which is the only thing left unproved.
+which `HeckeSandwichReduces` proves for every braided tower.
 
 ## The gap, stated exactly
 
@@ -71,9 +71,8 @@ alone.
 Consequently the route is *not* "assume a stronger stabilisation" — the
 stabilisation is free. It is a statement about the **algebra**, and the section
 "Reducing the gap to a tower structure hypothesis" below supplies it as
-`TowerSpan` and derives the law from it. So the gap *is* now narrowed, by that
-section rather than by this correction: what remains unproved is one classical
-structure theorem about the tower, not a trace identity.
+`TowerSpan` and derives the law from it. That structure theorem is proved in
+`HeckeSandwichReduces` for every braided tower.
 
 ## What is proved here, and what is not
 
@@ -101,18 +100,11 @@ plus the quadratic relation. The argument is a filtration by level:
 `tr_mul_step` (the content) shows one step preserves the law, the base is
 `tr_mul_adjoin_gen`, and `shifted n` is the directed union of the stages.
 
-🛑 **NOT proved: `TowerSpan` itself, and it is now the only gap.** It has no
-Hecke instance here. It is the classical structure theorem
-`H (m+1) = H m + H m · g m · H m` in the form the induction needs, and it is
-exactly what rewrites a repeated top-level generator `g M * x * g M` back down.
-Per AGENTS.md §"Axiomatization is NOT a Proof", stating it is not proving it.
-
-**What has changed is the SHAPE of the remaining work, not its size.** An
-unproved statement about the **trace** has become an unproved statement about the
-**algebra** — classical, citable, and about an object the corpus already has. The
-file previously named `E_n` as the route; `E_n` is the standard packaging, but
-its content is the independence fact `E_n b = tr b • 1` on `shifted n`, and
-`TowerSpan` is that content in the form this proof consumes.
+**Where `TowerSpan` is proved.** Not here. It is the classical structure theorem
+`H (m+1) = H m + H m · g m · H m` in the form the induction needs, and it rewrites a repeated
+top-level generator `g M * x * g M` back down. `HeckeSandwichReduces` proves it for every tower
+whose generators satisfy the quadratic, far and braid relations, and
+`QOU.SchurWeyl.HeckeColimitMarkovTrace.towerSpan_heckeColimit` is the Iwahori–Hecke instance.
 
 **Nothing here derives the bond product.** The atom word's bond-product reading
 remains **measured, not derived** — 9 words at `A = 2…5` at orders 0-2, plus one
@@ -472,12 +464,12 @@ Measured, not assumed: one nucleon's generator sequence under owner ruling
 **four times** (level `0`, seven). So the two theorems below, and the rotation
 argument generally, do **not** cover the atom word.
 
-**But the `TowerSpan` route further down does** — conditionally. `TowerSpan` is
+**But the `TowerSpan` route further down does.** `TowerSpan` is
 exactly the hypothesis that lets a repeated top-level generator be rewritten, so
 `disjointBlock_of_towerSpan` covers *every* `b ∈ shifted n`, repetitions
-included. Read the two together: rotation is unconditional and misses the atom
-word; the structure hypothesis reaches it and is unproved. The bond product
-remains measured, not derived, either way. -/
+included. Read the two together: rotation misses the atom word; the structure
+hypothesis reaches it, and holds on every braided tower (`HeckeSandwichReduces`). That the atom
+word is the bond product is a separate, measured claim. -/
 
 /-- Ascending pair: `m < k`, so `g m ∈ H k` and T3 at level `k` peels directly. -/
 theorem tr_mul_gen_gen_lt (n m k : ℕ) (hnm : n ≤ m) (hmk : m < k)
@@ -530,15 +522,11 @@ filtration is spanned by the previous one together with single sandwiches
 Induction over `M`, base case `tr_mul_adjoin_gen`, then `shifted n` is the
 directed union.
 
-🛑 **`TowerSpan` is NOT proved here and has no Hecke instance.** It is the
-algebraic structure theorem `H (m+1) = H m + H m · g m · H m` in the form this
+`TowerSpan` is a hypothesis here. `HeckeSandwichReduces` proves it for every braided
+tower, the Iwahori–Hecke tower included. It is the algebraic structure theorem `H (m+1) = H m + H m · g m · H m` in the form this
 argument needs, and it is what rewrites a repeated top-level generator
-`g M * x * g M` back down — the exact obstruction identified above. Per
-AGENTS.md §"Axiomatization is NOT a Proof", stating it is not proving it, and
-nothing here derives the bond product for the atom word. What *has* changed is
-the shape of the remaining work: an unproved **trace** law has become an
-unproved **algebra** structure theorem, which is classical, citable, and about
-an object the corpus already has.
+`g M * x * g M` back down — the exact obstruction identified above.
+Nothing here derives the bond product for the atom word.
 
 Per §3b-cond the class is non-degenerate: its field constrains submodules of
 `A`, and the theorem *derives* a statement about `tr` from it via `markov₂` and

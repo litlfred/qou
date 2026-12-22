@@ -83,5 +83,14 @@
       "C6_samples_smooth": true,
       "C7_genus_3": true
     }
-  }
+  },
+  "scriptFile": "s4_genus3_pencil_infinite_family.py",
+  "scriptHash": "abf61fbd6e9d",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:02:36.838402+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

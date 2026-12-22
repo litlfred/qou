@@ -26,7 +26,8 @@
     "tau",
     "punctured-torus-bundle",
     "braid-group",
-    "ring-first"
+    "ring-first",
+    "key-result"
   ],
   "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.rho_tauR_einv_isConj_R3L",
   "text": "lepton-connector-monodromy.md",

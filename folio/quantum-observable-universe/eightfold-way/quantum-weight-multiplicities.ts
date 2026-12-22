@@ -5,7 +5,7 @@ export default proposition({
   title: "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   lean: {
     ref: "qou:QOU.EightfoldWay.quantum_weight_multiplicities_and_uq_casimir",
-    validation: "leanok",
+    validation: "stub",
   },
   cites: ["rosso1988", "chari1994guide"],
   provedIn: { cite: "chari1994guide", locator: "Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2)" },
@@ -20,6 +20,11 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Marked as cited, not proved in Lean (owner card, 2026-12-22): `quantum_weight_multiplicities_and_uq_casimir` takes the equality of weight multiplicities as its hypothesis `h_int_form`, so clause (iii) of the note below assumes the claim; the source is `provedIn`. Proved without that hypothesis for $\\mathfrak{sl}_{n+1}$ and $q$ transcendental over $\\mathbb{Q}$, in `MathlibExt/QuantumGenericTypeA.lean`: classification (`classification_transcendental`), complete reducibility (`isCompl_transcendental`), weight multiplicities (`finrank_transcendental`) and the tensor product rule (`tensor_rule_transcendental`). Open in Lean: $q$ algebraic and not a root of unity, and the other types (bean `qou-07pq`).",
+    },
     {
       kind: "status",
       date: "2026-12-16",

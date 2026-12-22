@@ -14,7 +14,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.StandardModel.OddExterior.evenExterior_cubic",
   },
-  tags: ["appendix", "standard-model", "hypercharge", "fermi-statistics", "anomaly"],
+  tags: ["appendix", "standard-model", "hypercharge", "fermi-statistics", "anomaly", "key-result"],
   computation: {
     engine: "python+mpmath",
     script:

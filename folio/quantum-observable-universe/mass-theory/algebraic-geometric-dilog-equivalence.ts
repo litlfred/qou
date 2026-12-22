@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:dilogarithm-archimedean-limit",
+    "thm:dilogarithm-archimedean-limit",
     "conj:binding-qbeta-complex-volume",
     "prop:phi-b-unitary-bar-odd",
   ],
@@ -30,6 +30,11 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-22",
+      body: "The definition-to-contour identity for real $b$ is proved in Lean (bean `qou-phx1`): `Complex.Faddeev.phiB_eq_extension_inv` (identity on the axis), `Complex.Faddeev.fibrePhi_faddeevPhi` (both shift equations). The total-function class `QOU.MathlibExt.PhiBFibreExtension` is inhabited exactly when $b^2$ is not a ratio of two odd positive integers (`phiBFibreExtensionOfPos`, `isEmpty_phiBFibreExtension`): at such a ratio the class's unguarded `shift_b` forces the value $0$ at the origin. The prose sentence that called the identity a numerical pin was replaced. Previous wording: \"The **definition-to-contour identity** — that the real-integral definition equals the Faddeev contour integral — remains a numerical pin ($8 \\times 10^{-29}$ against the validated contour evaluator) and is assumed nowhere above; the statement that the constructed integral extends to a full Faddeev $\\Phi_b$ is open.\"",
+    },
     {
       kind: "status",
       date: "2026-12-07",

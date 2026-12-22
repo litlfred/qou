@@ -17,8 +17,9 @@ origin of the two standard relations among values of `Γ`:
   `z (2k) = −B_{2k} μ^{2k} / (2 (2k)!)` for `k ≥ 1`, and leave the odd ones free. This is the
   hypothesis `IsDepthOneHexagon μ z` below, stated in the factorial-multiplied (divided-power)
   form `2 · (2k)! · z (2k) = −B_{2k} μ^{2k}`, which is the same condition because `(2k)!` is a
-  unit in any `ℚ`-algebra. It is cited (Enriquez 2006): here it is *not*
-  derived in Lean from the hexagon equation in `ℚ⟨⟨A, B⟩⟩`. The probe
+  unit in any `ℚ`-algebra. For associators over `ℚ` with `μ = 1` it is derived from the
+  hexagon in `QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon` (Drinfeld 1991; Enriquez 2006),
+  for every `k`. The probe
   `computations/probes/associator_depth_one_hexagon_probe.py` solves the 2-cycle and hexagon
   equations (no pentagon) for a general group-like `Φ` in exact arithmetic and finds the
   forced values `μ²/24`, `−μ⁴/1440` and `μ⁶/60480` for the words `AB`, `A³B` and `A⁵B` (degrees
@@ -63,8 +64,8 @@ theorem isUnit_natCast {n : ℕ} (hn : n ≠ 0) : IsUnit (n : K) := by
 
 /-! ### Depth one and the hexagon -/
 
-/-- **Depth-one hexagon condition** (cited: Enriquez 2006; checked through degree 6 by the
-probe): the even depth-one values of an associator with hexagon parameter `μ` are Drinfeld's
+/-- **Depth-one hexagon condition** (Drinfeld 1991; Enriquez 2006; proved for associators over `ℚ`
+in `DepthOneHexagon.isDepthOneHexagon`): the even depth-one values of an associator with hexagon parameter `μ` are Drinfeld's
 `z (2k) = −B_{2k} μ^{2k} / (2 (2k)!)`, written without division as
 `2 · (2k)! · z (2k) = −B_{2k} μ^{2k}`. For `μ = 2πi` this is Euler's `ζ(2k)`. The odd values
 are free. -/
