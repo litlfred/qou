@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/q-dilogarithm-refutation",
-    "sha": "3fbd31cbe086249de17f51b2cf7ad9724d189b3e",
+    "sha": "7eb1a2d51e2204683ab26b9e7372e804e7b9cab9",
     "pr": "claude/q-dilogarithm-refutation",
-    "run": "51092683837"
+    "run": "51096989809"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 36069,
+      "fileCount": 36109,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     }
   ]

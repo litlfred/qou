@@ -47,25 +47,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 179
-     },
-     "package": "qou",
-     "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
-     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen",
-     "description": {
-      "layer": "L2",
-      "text": "The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the"
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Electrical.Cited.kksR",
      "keyword": "def",
      "status": "stated",
@@ -98,6 +79,25 @@
      "description": {
       "layer": "L2",
       "text": "**KKS eq. (7): `R² = 1`.** Needs `D ≠ 0` and `x₂ ≠ 0` (the middle output of `R(R x)`'s `D`"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
+      "line": 179
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+     "description": {
+      "layer": "L2",
+      "text": "The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the"
      },
      "usedBy": []
     }
@@ -138,11 +138,6 @@
     "block": "equ-f12-7",
     "lean": [
      {
-      "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen"
-     },
-     {
       "name": "MathlibExt.Electrical.Cited.kksR",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR"
@@ -151,6 +146,11 @@
       "name": "MathlibExt.Electrical.Cited.kksR_involutive",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive"
+     },
+     {
+      "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen"
      }
     ]
    }
@@ -167,7 +167,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     }
    ]
   }

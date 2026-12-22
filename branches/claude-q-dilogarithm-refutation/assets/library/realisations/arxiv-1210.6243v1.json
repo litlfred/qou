@@ -59,17 +59,17 @@
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/measurement-observation",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/measurement-observation"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/measurement-observation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     }
    ]
   }

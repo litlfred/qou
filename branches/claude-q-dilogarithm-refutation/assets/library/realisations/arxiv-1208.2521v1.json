@@ -74,22 +74,22 @@
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/SpecialFunctions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3fbd31cbe086249de17f51b2cf7ad9724d189b3e/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/7eb1a2d51e2204683ab26b9e7372e804e7b9cab9/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     }
    ]
   }
