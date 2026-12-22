@@ -73,5 +73,10 @@
  ],
  "passed": 3,
  "total": 3,
- "ms": 0
+ "ms": 0,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:38:16.257329+00:00",
+ "scriptFile": "wlambda_binding_wn_tower_domain.py",
+ "scriptHash": "e426f5059a7c",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

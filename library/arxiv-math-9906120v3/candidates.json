@@ -42,9 +42,9 @@
   },
   "by_lean_status": {
    "doc-cited-in-lean-unlinked-claim": 16,
-   "stated": 1
+   "proved-here": 1
   },
-  "needs_lean_proof": 17
+  "needs_lean_proof": 16
  },
  "candidates": [
   {
@@ -389,13 +389,14 @@
    "block_id": "lem-sec-003-08",
    "block_iri": "library/arxiv-math-9906120v3/blocks/lem-sec-003-08",
    "claim_id": "arxiv-math-9906120v3#lemma:3.9",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean:JohanssonLemma39"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean:JohanssonLemma39",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonLemma39/JohanssonLemma39.lean:johanssonLemma39"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Stated as a named hypothesis, not proved. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved by steepest descent on Schl\u00e4fli's integral, which is derived from the power series of the Bessel function of real order (QOU/Transcendental/MathlibExt/SchlafliBessel.lean).",
+   "lean_updated": "2026-12-22"
   },
   {
    "kind": "lemma",

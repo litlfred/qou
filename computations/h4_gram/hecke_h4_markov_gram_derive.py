@@ -15,6 +15,8 @@ with y_lambda the Ocneanu weights solved from the 5-class character system
 
 Progress lines every major step; run with  python3 -u gram_h4.py 2>&1 | tee gram_h4.log
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json
 import sys
 import time
@@ -28,7 +30,7 @@ def log(msg):
     print(f"[{time.time()-T0:7.1f}s] {msg}", flush=True)
 
 HERE = Path(__file__).resolve().parent
-REPO = Path("/home/user/qou")
+REPO = Path(_REPO)
 
 z, h, q = sp.symbols("z h q")
 

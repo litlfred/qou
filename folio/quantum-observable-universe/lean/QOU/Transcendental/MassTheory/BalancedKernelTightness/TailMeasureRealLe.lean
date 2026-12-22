@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.MeasureTheory.Measure.TightNormed
 import QOU.Transcendental.FrechetShohat
-import QOU.Transcendental.MassTheory.BalancedKernelConfluence
 
 /-!
 # `BalancedKernelTightness`, step 1 of 7: `tail_measureReal_le`
@@ -16,7 +15,6 @@ namespace QOU.Archimedean.BalancedKernelTightness
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-open QOU.Archimedean.BalancedKernelConfluence
 
 /-! ## The Markov second-moment tail bound (PROVED) -/
 

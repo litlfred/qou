@@ -31,13 +31,15 @@ show no move -- and so will a broken harness. Controls are producers KNOWN to
 read q0 (cone trace says so); if they do not move, the null result on the
 subjects means nothing and the run is void.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, os, re, subprocess, sys, pathlib, shutil
 
-ROOT = pathlib.Path("/home/user/qou")
+ROOT = pathlib.Path(_REPO)
 MAN = ROOT / "computations/q0_anchor_manifest.json"
-ENV = {**os.environ, "PYTHONPATH":
-       "/home/user/qou/computations/substrate:/home/user/qou/computations:"
-       "/home/user/qou/tools/qou-substrate/python"}
+ENV = {**os.environ, "PYTHONPATH": os.pathsep.join(
+       _os_rr.path.join(_REPO, d) for d in
+       ("computations/substrate", "computations", "tools/qou-substrate/python"))}
 
 VOL = {"computedAt","commitSha","scriptHash","scriptCommitSha","durationMs","ms",
        "wall","seconds","elapsed_seconds","build_s","build_seconds","measured_at",

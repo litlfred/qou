@@ -16,9 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-trace-identity"
+  ],
   "cites": [
     "references/wenzl1988",
-    "references/jones1987"
+    "references/jones1987",
+    "references/geckpfeiffer2000"
   ],
   "tags": [
     "wedderburn",
@@ -28,7 +32,7 @@
     "hecke-algebra",
     "partition"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring",
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity",
   "text": "wedderburn-trace-identity.md",
   "provenance": "authored"
 }
