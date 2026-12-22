@@ -1,7 +1,7 @@
 {
-  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "pentagon_multipair_borromean_h4_probe",
-  "computedAt": "2026-12-11T18:25:25.780258+00:00",
+  "computedAt": "2026-12-22T16:26:45.161506+00:00",
   "description": "T2b: multi-pair Pentagon-sum for the Borromean braid h\u2074 coefficient. Single-pair (T2, commit 49839f96) was NEGATIVE; this probe tests 6 weighting schemes \u00d7 4 (u,v) lifts (24 configurations). Matches indicate candidate Pentagon \u2192 -3/4 lifting; none indicates the categorical chain requires deeper machinery.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -408,9 +408,9 @@
       }
     }
   ],
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "pentagon_multipair_borromean_h4_probe.py",
-  "scriptHash": "c08277771d39",
+  "scriptHash": "91e85e064e59",
   "status": "exploratory",
   "summary": {
     "verdict": "NEGATIVE: no multi-pair sum matches -3/4 within 5%. The categorical Pentagon \u2192 -3/4 chain requires more structure than 3-pair Pentagon residual summation. Candidate next steps: (a) Pachner-coherent state-sum via 8 ideal octahedra; (b) Ding-Iohara-Miki master Pentagon; (c) Habiro cyclotomic expansion of colored Jones J_N(B_3) (see docs/audits/2026-05-24-pentagon-identity-broad-context.md \u00a74 for the four candidate routes)."
