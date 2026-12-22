@@ -1,5 +1,5 @@
 ---
-# qou-lnk7
+# qou-ld71
 $schema: bean/1.0.0
 title: 'Check every library candidates.json entry marked proved against its Lean declaration'
 status: in-progress
