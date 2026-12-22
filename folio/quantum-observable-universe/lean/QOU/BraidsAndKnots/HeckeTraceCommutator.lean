@@ -22,8 +22,9 @@ Brunnian braid.
 * `trace_brunnian4_leading`: if `τ` reduces modulo `h` to the Markov trace of `S₄`,
   `w ↦ z^{4 - #cycles(w)}` (the Ocneanu trace does: modulo `h` a Hecke word is its permutation),
   then `s ≡ 2(1 - z²) (mod h)`.
-* `trace_brunnian4_exact`: so when `z² ≠ 1` modulo `h` and `h` is not a zero divisor,
-  `τ(β₄) - 1` is divisible by `h⁶` and not by `h⁷`.
+* `trace_brunnian4_exact`: so when `2(1 - z²) ≢ 0` modulo `h` and `h` is not a zero divisor,
+  `τ(β₄) - τ(1)` is divisible by `h⁶` and not by `h⁷` (this is `τ(β₄) - 1` for a normalised trace,
+  `τ(1) = 1`).
 -/
 
 namespace QOU.BraidsAndKnots.HeckeTraceCommutator
@@ -253,7 +254,8 @@ theorem trace_brunnian4_leading (h : R) (T : TraceData A R hA h)
   ring
 
 include q₁ q₂ q₃ hc in
-/-- **`τ(β₄) - 1` has `h`-adic order exactly 6** when `z² ≢ 1` and `h` is not a zero divisor. -/
+/-- **`τ(β₄) - τ(1)` has `h`-adic order exactly 6** when `2(1 - z²) ≢ 0` modulo `h` and `h` is not a
+zero divisor. -/
 theorem trace_brunnian4_exact (h : R) (T : TraceData A R hA h)
     (br : s₂ * s₁ * s₂ = s₁ * s₂ * s₁) (π : R →+* R₀) (hπ : π h = 0) (z₀ : R₀)
     (hw : ∀ l : List (Fin 3), π (T.τ (wordProd s₁ s₂ s₃ l)) = z₀ ^ (4 - ncyc (permOf l)))

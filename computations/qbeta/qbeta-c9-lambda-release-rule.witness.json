@@ -502,5 +502,10 @@
    "2": "-1.11307592040481957285810180032"
   },
   "note": "R2 central step u=1->2 is the one-unit charge step of the electron; all-sector trace constancy makes it 0."
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-22T19:00:54.370230+00:00",
+ "scriptFile": "qbeta_c9_lambda_release_rule_probe.py",
+ "scriptHash": "fe1880fdba5f",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

@@ -71,11 +71,12 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "qbeta_tl_truncation_cost_by_atom_probe.py",
   "scriptHash": "16bcde4bb415",
-  "scriptCommitSha": "unknown",
-  "commitSha": "56dda855b9c0a1da0351d1abd18464dffcde518a",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
   "engine": "python",
-  "computedAt": "2026-09-06T09:09:28.557845+00:00",
+  "computedAt": "2026-12-22T19:01:21.129133+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

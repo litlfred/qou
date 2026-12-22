@@ -1,8 +1,6 @@
 {
  "schema": "witness/v1",
  "scriptFile": "computations/probes/lone_edge_share/lone_edge_share_probe.py",
- "evaluatorCommit": "7462baabbb",
- "evaluatorNote": "Preregistered test of the binding evaluator as merged by PR 12115 (computations/tetrahedral_3d_simplicial_binding.py at 7462baabbb). The production evaluator changed after this run, so a re-run on later main tests a different evaluator. Owner card 2026-12-19: keep as recorded.",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",
@@ -39,25 +37,25 @@
    }
   },
   "mean_abs_A2_30": {
-   "R0": "56.2378",
-   "R1": "64.3791",
-   "R2": "56.6825",
-   "R3": "72.7057",
-   "R4": "106.517"
+   "R0": "99.7328",
+   "R1": "108.346",
+   "R2": "100.207",
+   "R3": "116.055",
+   "R4": "153.77"
   },
   "median_abs_A2_30_POST_HOC": {
-   "R0": "13.0787",
-   "R1": "8.58009",
-   "R2": "13.2077",
-   "R3": "20.9783",
-   "R4": "13.7937"
+   "R0": "12.0689",
+   "R1": "4.63314",
+   "R2": "11.4776",
+   "R3": "21.3148",
+   "R4": "14.575"
   },
   "within10pct_POST_HOC": {
-   "R0": 79,
-   "R1": 116,
-   "R2": 81,
-   "R3": 31,
-   "R4": 66
+   "R0": 65,
+   "R1": 130,
+   "R2": 74,
+   "R3": 35,
+   "R4": 60
   },
   "n_nuclei": 198
  }

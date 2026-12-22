@@ -5,6 +5,7 @@ reading, N66 root sign), plus the quantum-pressure identity.
 Ring-first: `R` is any commutative ring, `q : Rˣ`; Hecke generators live in any
 `R`-algebra `A`. No division and no order.
 -/
+import MathlibExt.QuantumSixJ.QInt
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -125,20 +126,23 @@ theorem jones_param_deck (q : Rˣ) (z : R) (hz : z * dq q = (q : R) ^ 2) :
   rw [dq_inv]; simp only [hq, dq] at hz ⊢
   linear_combination hz
 
-/-- Quantum integer `[n]` by the loop recursion `[n+2] = δ [n+1] − [n]`. -/
-def qnum (q : Rˣ) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | (n + 2) => dq q * qnum q (n + 1) - qnum q n
+/-- Quantum integer `[n]`: the canonical `qInt` at the loop value `δ = q + q⁻¹`, so
+`[n+2] = δ [n+1] − [n]`. -/
+def qnum (q : Rˣ) (n : ℕ) : R := MathlibExt.QuantumSixJ.qInt (dq q) n
+
+@[simp] theorem qnum_zero (q : Rˣ) : qnum q 0 = 0 := rfl
+@[simp] theorem qnum_one (q : Rˣ) : qnum q 1 = 1 := rfl
+theorem qnum_add_two (q : Rˣ) (n : ℕ) :
+    qnum q (n + 2) = dq q * qnum q (n + 1) - qnum q n := rfl
 
 theorem qnum_mul_hq (q : Rˣ) : ∀ n, qnum q n * hq q = (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n
-  | 0 => by simp [qnum]
-  | 1 => by simp [qnum, hq]
+  | 0 => by simp
+  | 1 => by simp [hq]
   | (n + 2) => by
     have h1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
     have e1 := qnum_mul_hq q (n + 1)
     have e0 := qnum_mul_hq q n
-    simp only [qnum]
+    rw [qnum_add_two]
     simp only [dq, hq] at e1 e0 ⊢
     linear_combination ((q : R) + ((q⁻¹ : Rˣ) : R)) * e1 - e0 +
       (((q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n)) * h1
@@ -147,7 +151,8 @@ theorem qnum_mul_hq (q : Rˣ) : ∀ n, qnum q n * hq q = (q : R) ^ n - ((q⁻¹ 
 theorem qnum_inv (q : Rˣ) : ∀ n, qnum q⁻¹ n = qnum q n
   | 0 => rfl
   | 1 => rfl
-  | (n + 2) => by simp only [qnum, dq_inv, qnum_inv q (n + 1), qnum_inv q n]
+  | (n + 2) => by
+    rw [qnum_add_two, qnum_add_two, dq_inv, qnum_inv q (n + 1), qnum_inv q n]
 
 /-- **The `sl_N` Markov trace is mirror-compatible, for every `N`.** Its parameter is
 `z = q^N / [N]`. The mirror shifts it to `z − h`, which is `q^{−N} / [N]`, its value at `q⁻¹`.

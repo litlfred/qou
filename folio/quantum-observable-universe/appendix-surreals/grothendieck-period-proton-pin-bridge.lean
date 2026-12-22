@@ -9,8 +9,8 @@ import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.GpcDischargesPr
 # Content-Block Formalisation: `thm:grothendieck-period-proton-pin-bridge`
 
 Bundles parts 1–3 of the block from `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge`
-and `QOU.Core.GrothendieckPeriodConjecture`. Parts 1–2 are unconditional (Lindemann's
-`Transcendental ℚ π` is an explicit hypothesis of the transcendence-degree clause); part 3 takes
+and `QOU.Core.GrothendieckPeriodConjecture`. Parts 1–2 are unconditional (the
+transcendence-degree clause uses Lindemann's theorem `Real.transcendental_pi`); part 3 takes
 the uninstantiated conjecture classes `GrothendieckPeriodConjecture` and `SchanuelConjecture`
 as instance hypotheses. `0 sorry`, no `axiom`.
 -/
@@ -32,8 +32,8 @@ open QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence in
   for every root of unity `ζ`, and (in `ℝ`) every rational-angle cosine.
 * Part 2 (no conjecture): weight-0 algebraicity of the `4₁` gluing root and torsion,
   `ℚ`-linear independence of prime logarithms with `½ ln 3 − ln 2 ≠ 0`, the pure-Tate
-  relations and `ℚ[π, π²/5, π²/6, 4π³/125] = ℚ[π]` with transcendence degree `1` (given
-  Lindemann's `Transcendental ℚ π` as a hypothesis), and the formal-jet algebraic
+  relations and `ℚ[π, π²/5, π²/6, 4π³/125] = ℚ[π]` with transcendence degree `1` (by
+  Lindemann's theorem that `π` is transcendental), and the formal-jet algebraic
   independence of `(X, −ln(1−X), Li₂(X))` in `ℚ[[X]]`.
 * Part 3 (conditional, hypotheses are uninstantiated conjecture classes): under
   `GrothendieckPeriodConjecture` for the four-period Kummer–Bloch witness the four periods
@@ -73,9 +73,8 @@ theorem grothendieck_period_proton_pin_bridge :
       125 * (4 * Real.pi ^ 3 / 125) - 4 * Real.pi ^ 3 = 0 ∧
       Algebra.adjoin ℚ ({Real.pi, Real.pi ^ 2 / 5, Real.pi ^ 2 / 6, 4 * Real.pi ^ 3 / 125} :
         Set ℝ) = Algebra.adjoin ℚ ({Real.pi} : Set ℝ)) ∧
-    (Transcendental ℚ Real.pi →
-      Algebra.trdeg ℚ ↥(Algebra.adjoin ℚ
-        ({Real.pi, Real.pi ^ 2 / 5, Real.pi ^ 2 / 6, 4 * Real.pi ^ 3 / 125} : Set ℝ)) = 1) ∧
+    Algebra.trdeg ℚ ↥(Algebra.adjoin ℚ
+      ({Real.pi, Real.pi ^ 2 / 5, Real.pi ^ 2 / 6, 4 * Real.pi ^ 3 / 125} : Set ℝ)) = 1 ∧
     -- Part 2, formal jets
     AlgebraicIndependent ℚ ![(PowerSeries.X : PowerSeries ℚ), logSeries, dilogSeries] ∧
     -- Part 3, conditional on the Grothendieck period conjecture
@@ -93,7 +92,7 @@ theorem grothendieck_period_proton_pin_bridge :
       ¬ (IsAlgebraic ℚ z₀ ∧ IsAlgebraic ℚ (Complex.exp z₀))) := by
   obtain ⟨h1, h2, h3, -, -, -, h7⟩ := unconditional_tate_triple_dependencies
   refine ⟨?_, ?_, ?_, ?_, (fourOne_torsion_log_nonzero_and_prime_triple_independent).2,
-    ⟨h1, h2, h3, h7⟩, fun hpi => (unconditional_tate_collapses_and_trdeg_one hpi).2.2.2.2,
+    ⟨h1, h2, h3, h7⟩, unconditional_tate_collapses_and_trdeg_one.2.2.2.2,
     formalJet_X_log_dilog_algIndependent, ?_, ?_⟩
   · intro K _ _ r_p P Q q₀ V h0 h1' hP hQ hnd hpin
     obtain ⟨ha, ht⟩ := unconditional_cds1_transcendental_iff h0 h1' hP hQ hnd hpin

@@ -391,9 +391,12 @@
    "claim_id": "arxiv-math-9906120v3#lemma:3.9",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/M1DescentDPPConvergence.lean:cs_margin_eventually"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean:JohanssonLemma39",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonLemma39/JohanssonLemma39.lean:johanssonLemma39"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Proved by steepest descent on Schl\u00e4fli's integral, which is derived from the power series of the Bessel function of real order (QOU/Transcendental/MathlibExt/SchlafliBessel.lean).",
+   "lean_updated": "2026-12-22"
   },
   {
    "kind": "lemma",
