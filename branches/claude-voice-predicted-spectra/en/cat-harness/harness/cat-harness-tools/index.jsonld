@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-voice-predicted-spectra/en/cat-harness/harness/cat-harness-tools/",
+  "url": "https://litlfred.github.io/qou/branches/claude-voice-predicted-spectra/en/cat-harness/harness/cat-harness-tools/",
+  "@type": "WebPage",
+  "name": "C@T Harness Tools on Quantum Observable Universe",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "identifier": "cat-harness-tools",
+    "name": "C@T Harness Tools",
+    "description": "What implements the harness's Tool definitions: the MCP servers, their tool registrars and routes. Definitions stay in cat-harness; this layer runs them.",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/cat-harness-tools",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/cat-harness/"
+      },
+      {
+        "identifier": "bootstrap-tools"
+      }
+    ],
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "pinnedCommit",
+      "value": "7349210e5535e6f441baa2c9bf8ccff2af0d2b92"
+    },
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness Tools knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-voice-predicted-spectra/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
+    "https://litlfred.github.io/folio-assistant/cat-harness-tools/",
+    "https://github.com/litlfred/cat-harness-tools/tree/7349210e5535e6f441baa2c9bf8ccff2af0d2b92",
+    "https://github.com/litlfred/cat-harness-tools/blob/7349210e5535e6f441baa2c9bf8ccff2af0d2b92/README.md",
+    "https://github.com/litlfred/cat-harness-tools/blob/7349210e5535e6f441baa2c9bf8ccff2af0d2b92/AGENTS.md"
+  ]
+}

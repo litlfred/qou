@@ -1,0 +1,862 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0311245v7",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0311245v7#equation:51",
+   "kind": "equation",
+   "number": "51",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MTowerF10.towerSum_symm_qdiff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.MTower.SuqHaarReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.SuqHaarReal/QOU.MTowerF10.towerSum_symm_qdiff",
+     "usedBy": [
+      {
+       "label": "prop:mtower-radial-trace-log",
+       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedClusterDilog.psiTrunc_shift",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+      "line": 144
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedClusterDilog",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.psiTrunc_shift",
+     "description": {
+      "layer": "L2",
+      "text": "**FG (52), finite form:** `(1+qx)·D_N(q²x) = D_N(x)·(1 + q^{2N+1}x)`. As `N → ∞` (`|q| < 1`) the\nlast factor tends to `1` and this is `Ψ_q(q²x) = (1+qx)Ψ_q(x)`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:mtower-radial-trace-log",
+       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
+      }
+     ]
+    }
+   ],
+   "pages": "33-34",
+   "sectionFile": "sections/sec-018-the-quantum-dilogarithm.md",
+   "block": "equ-f12-51",
+   "excerpt": {
+    "text": "Ψ_q(x) := 1/(−qx;q²)_∞ = Π_{a≥1}(1+q^{2a−1}x)⁻¹ (51); difference relation Ψ_q(q²x) = (1+qx)Ψ_q(x) (52); Ψ_{q⁻¹}(x) = Ψ_q(x)⁻¹ (53). Dilogarithm link (p. 34): with the printed series L2(x;q) := Σ_{n≥1} xⁿ/(n(qⁿ−q⁻ⁿ)), what holds is log Ψ_q(x) = −L2(−x;q); the printed \"log Ψ_q(x) = L2(x;q)\" holds only with the corrected series Σ (−1)^{n+1}xⁿ/(n(qⁿ−q⁻ⁿ)). As q → 1⁻, Ψ_q(x) ~ exp(L2(x)/log q²) (54), L",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0311245v7#lemma:3.9",
+   "kind": "lemma",
+   "number": "3.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedClusterDilog.a2_period_five",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+      "line": 92
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedClusterDilog",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.a2_period_five",
+     "description": {
+      "layer": "L2",
+      "text": "**FG Lemma 3.9 (classical `A₂`, `b = c = 1`, `h = 3`): the recursion\n`x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from units `x₁, x₂`:\n`x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`, when\n`1 + x₁`, `1 + x₂`, `1 + x₁ + x₂` are units (over a field: non-zero). Division is"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "34-37",
+   "section": "The quantum space Xq",
+   "sectionFile": "sections/sec-019-the-quantum-space-xq.md",
+   "block": "lem-sec-019-02",
+   "excerpt": {
+    "text": "For ε = [[0,−1],[c,0]], c ∈ {0,1,2,3}, with Coxeter number h ∈ {2,3,4,6}, the quantum recursion (60) X_{m−1}X_{m+1} = (1+q^c X_m) (m even), Π_{j=1..c}(1+q^{2j−1}X_m) (m odd) is periodic: X_{m+h+2} = X_m. Type A_2 (c = 1): X_3 = X_1⁻¹(1+qX_2), X_4 = (X_1X_2)⁻¹(X_1+q(1+qX_2)), X_5 = X_2⁻¹(1+q⁻¹X_1), X_6 = X_1.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0311245v7#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "2-5",
+    "block": "ex-sec-001-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "2-5",
+    "block": "ex-sec-001-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "2-5",
+    "block": "ex-sec-001-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:1.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.5",
+    "pages": "5-11",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "5-11",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:1.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.8",
+    "pages": "5-11",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:1.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.11",
+    "pages": "5-11",
+    "block": "lem-sec-002-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "11-12",
+    "block": "ex-sec-003-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "11-12",
+    "block": "ex-sec-003-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "16-19",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "16-19",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:2.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "16-19",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.5",
+    "pages": "16-19",
+    "block": "cor-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "16-19",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.7",
+    "pages": "19-20",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.8",
+    "pages": "19-20",
+    "block": "cor-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "19-20",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.10",
+    "pages": "20-21",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.11",
+    "pages": "20-21",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.12",
+    "pages": "20-21",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.13",
+    "pages": "21-23",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "21-23",
+    "block": "lem-sec-011-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.16",
+    "pages": "21-23",
+    "block": "lem-sec-011-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.17",
+    "pages": "23-25",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.18",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.18",
+    "pages": "23-25",
+    "block": "cor-sec-012-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.19",
+    "pages": "23-25",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.21",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.21",
+    "pages": "23-25",
+    "block": "cor-sec-012-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.5",
+    "pages": "23-25",
+    "block": "cor-sec-012-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:2.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.23",
+    "pages": "25-27",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:2.25",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.25",
+    "pages": "25-27",
+    "block": "conj-sec-013-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:1.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.8",
+    "pages": "25-27",
+    "block": "prop-sec-013-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:2.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.28",
+    "pages": "25-27",
+    "block": "thm-sec-013-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.29",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.29",
+    "pages": "25-27",
+    "block": "cor-sec-013-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:2.30",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.30",
+    "pages": "25-27",
+    "block": "cor-sec-013-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.32",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.32",
+    "pages": "27-29",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:2.35",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.35",
+    "pages": "29-32",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:2.36",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.36",
+    "pages": "29-32",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "34-37",
+    "block": "lem-sec-019-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:3.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.6",
+    "pages": "34-37",
+    "block": "cor-sec-019-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "34-37",
+    "block": "prop-sec-019-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:1.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.8",
+    "pages": "34-37",
+    "block": "prop-sec-019-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "34-37",
+    "block": "ex-sec-019-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:3.9",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "3.9",
+    "pages": "34-37",
+    "block": "lem-sec-019-02",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedClusterDilog.a2_period_five",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.a2_period_five"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.10",
+    "pages": "37-39",
+    "block": "lem-sec-020-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:3.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.11",
+    "pages": "37-39",
+    "block": "thm-sec-020-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "37-39",
+    "block": "ex-sec-020-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.3",
+    "pages": "39-39",
+    "block": "conj-sec-021-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.1",
+    "pages": "39-42",
+    "block": "conj-sec-022-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.2",
+    "pages": "39-42",
+    "block": "conj-sec-022-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.3",
+    "pages": "39-42",
+    "block": "conj-sec-022-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.1",
+    "pages": "42-43",
+    "block": "conj-sec-023-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.5",
+    "pages": "42-43",
+    "block": "conj-sec-023-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "42-43",
+    "block": "thm-sec-023-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "42-43",
+    "block": "lem-sec-023-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:4.8",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.8",
+    "pages": "43-45",
+    "block": "conj-sec-024-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:3.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.11",
+    "pages": "43-45",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "46-48",
+    "block": "lem-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "46-48",
+    "block": "lem-sec-027-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "46-48",
+    "block": "thm-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "46-48",
+    "block": "prop-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "46-48",
+    "block": "lem-sec-027-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:5.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.5",
+    "pages": "46-48",
+    "block": "cor-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:5.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.5",
+    "pages": "46-48",
+    "block": "cor-sec-027-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:5.7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.7",
+    "pages": "46-48",
+    "block": "conj-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "46-48",
+    "block": "ex-sec-027-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:5.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.8",
+    "pages": "48-49",
+    "block": "thm-sec-028-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:5.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.9",
+    "pages": "48-49",
+    "block": "lem-sec-028-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:5.10",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.10",
+    "pages": "48-49",
+    "block": "conj-sec-028-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "48-49",
+    "block": "thm-sec-028-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:5.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.11",
+    "pages": "48-49",
+    "block": "prop-sec-028-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#conjecture:5.12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.12",
+    "pages": "48-49",
+    "block": "conj-sec-028-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "48-49",
+    "block": "thm-sec-028-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "49-50",
+    "block": "lem-sec-029-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "49-50",
+    "block": "prop-sec-029-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "50-51",
+    "block": "lem-sec-030-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "52-54",
+    "block": "lem-sec-032-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-54",
+    "block": "lem-sec-032-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "52-54",
+    "block": "prop-sec-032-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.6",
+    "pages": "52-54",
+    "block": "lem-sec-032-03"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "52-54",
+    "block": "lem-sec-032-04"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "52-54",
+    "block": "lem-sec-032-05"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:6.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.9",
+    "pages": "52-54",
+    "block": "cor-sec-032-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.10",
+    "pages": "52-54",
+    "block": "lem-sec-032-06"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#lemma:6.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.13",
+    "pages": "54-56",
+    "block": "lem-sec-033-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:6.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.14",
+    "pages": "54-56",
+    "block": "cor-sec-033-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#corollary:6.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.15",
+    "pages": "54-56",
+    "block": "cor-sec-033-02"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#proposition:6.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.16",
+    "pages": "56-58",
+    "block": "prop-sec-034-01"
+   },
+   {
+    "claim": "arxiv-math-0311245v7#equation:51",
+    "kind": "equation",
+    "status": "proved",
+    "number": "51",
+    "pages": "33-34",
+    "block": "equ-f12-51",
+    "lean": [
+     {
+      "name": "QOU.MTowerF10.towerSum_symm_qdiff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.SuqHaarReal/QOU.MTowerF10.towerSum_symm_qdiff"
+     },
+     {
+      "name": "MathlibExt.CitedClusterDilog.psiTrunc_shift",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.psiTrunc_shift"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "none": 86
+  },
+  "notListed": {
+   "remark": 16
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/00ec231df2f3034e32db0dc8989690fd0e3ed279/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/00ec231df2f3034e32db0dc8989690fd0e3ed279/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Cluster ensembles, quantization and the dilogarithm",
+  "reference": "fock-goncharov2009",
+  "authors": [
+   "Vladimir V. Fock",
+   "Alexander B. Goncharov"
+  ],
+  "issued": "2009",
+  "container": "Annales scientifiques de l'École normale supérieure",
+  "url": "https://arxiv.org/abs/math/0311245"
+ }
+}

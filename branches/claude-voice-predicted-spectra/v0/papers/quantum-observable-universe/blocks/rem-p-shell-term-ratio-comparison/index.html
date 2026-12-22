@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:p-shell-term-ratio-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-p-shell-term-ratio-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:p-shell-term-ratio-comparison",
+  "kind": "remark",
+  "title": "Carbon and oxygen term ratios at first order in 1/Z, against NIST",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-p-shell-term-ratio",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-p-shell-term-ratio",
+  "cites": [
+    "references/condon-shortley1935",
+    "references/fock1935",
+    "references/layzer1959",
+    "references/sansonetti-martin2005"
+  ],
+  "tags": [
+    "atomic-spectra",
+    "term-energies",
+    "carbon",
+    "oxygen",
+    "comparison",
+    "zero-fit",
+    "preregistered"
+  ],
+  "text": "p-shell-term-ratio-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-p-shell-term-ratio-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:p-shell-term-ratio-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-p-shell-term-ratio-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:p-shell-term-ratio-comparison">en/quantum-observable-universe/#rem:p-shell-term-ratio-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark III.1.63</span> <strong>Carbon and oxygen term ratios at first order in 1/Z, against NIST.</strong> The observable is <code class="language-math math-inline">\mathcal{R} = (E(^1S) - E(^1D)) / (E(^1D) - E(^3P))</code> for the ground configurations of carbon (<code class="language-math math-inline">2p^2</code>) and oxygen (<code class="language-math math-inline">2p^4</code>), with <code class="language-math math-inline">E(^3P)</code> the <code class="language-math math-inline">(2J+1)</code>-weighted centroid of the <code class="language-math math-inline">^3P_J</code> levels. It is dimensionless, so every scale (<code class="language-math math-inline">\alpha_{EM}</code>, <code class="language-math math-inline">m_e</code>, the Rydberg energy) drops out. The routes below were preregistered before any comparison, and none was chosen or dropped by its miss.</p>
+<p><strong>Routes.</strong> One configuration gives <code class="language-math math-inline">3/2</code> for both atoms (<a href="../../../../../en/quantum-observable-universe/#prop:p-shell-term-ratio">the p-shell term ratio</a>, part 1). Route Z is the first order of the <code class="language-math math-inline">1/Z</code> expansion <span class="cite" data-keys="layzer1959">[<a href="../../../../../en/folio-assistant-core/bibliography/references/layzer1959/">Layzer 1959</a>]</span>. It diagonalises the electron–electron interaction on the even-parity <code class="language-math math-inline">n = 2</code> complex over a <code class="language-math math-inline">1s^2</code> core. For carbon the complex is <code class="language-math math-inline">\{2s^2 2p^2, 2p^4\}</code>, which mixes in all three terms. For oxygen it is <code class="language-math math-inline">\{2s^2 2p^4, 2p^6\}</code>, which mixes only in <code class="language-math math-inline">^1S</code>. The orbitals are Fock's: the blocks <code class="language-math math-inline">\mathrm{End}(V_j)</code> of <code class="language-math math-inline">L^2(S^3)</code> under his stereographic reading <span class="cite" data-keys="fock1935">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fock1935/">Fock 1935</a>]</span>. Every matrix element is <code class="language-math math-inline">Z</code> times a rational, so <code class="language-math math-inline">\mathcal{R}</code> is an algebraic number independent of <code class="language-math math-inline">Z</code>:</p>
+<pre><code class="language-math math-display">\mathcal{R}_{\mathrm{C}} = \tfrac{3}{2} + \frac{5\sqrt{221876564389} - 10\sqrt{62733275266}}{2 \cdot 3^{11}}, \qquad
+\mathcal{R}_{\mathrm{O}} = \frac{1696168 - 5\sqrt{89111336179}}{3^{11}}.</code></pre>
+<p>Route Q keeps one configuration and replaces the <code class="language-math math-inline">6j</code> symbol <code class="language-math math-inline">\{1\,1\,L;\,1\,1\,2\}</code> by its <code class="language-math math-inline">q</code>-analogue at <code class="language-math math-inline">q_0</code>. It is reported, not promoted.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>C (<code class="language-math math-inline">2p^2</code>)</th>
+<th>O (<code class="language-math math-inline">2p^4</code>)</th>
+<th>Rests on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One configuration</td>
+<td>1.5</td>
+<td>1.5</td>
+<td>angular coefficients only</td>
+</tr>
+<tr>
+<td>Z, first order in <code class="language-math math-inline">1/Z</code></td>
+<td>1.078112</td>
+<td>1.149282</td>
+<td>Fock orbitals, <code class="language-math math-inline">1/r_{12}</code>, Pauli</td>
+</tr>
+<tr>
+<td>Q, <code class="language-math math-inline">q</code>-<code class="language-math math-inline">6j</code> at <code class="language-math math-inline">q_0</code></td>
+<td>1.554399</td>
+<td>1.554399</td>
+<td><code class="language-math math-inline">q</code>-deformed recoupling</td>
+</tr>
+<tr>
+<td>Q, <code class="language-math math-inline">q</code>-<code class="language-math math-inline">6j</code> at <code class="language-math math-inline">s</code>, <code class="language-math math-inline">s^2 = q_0</code></td>
+<td>1.513606</td>
+<td>1.513606</td>
+<td>same</td>
+</tr>
+<tr>
+<td>NIST <span class="cite" data-keys="sansonetti-martin2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/sansonetti-martin2005/">Sansonetti and Martin 2005</a>]</span></td>
+<td>1.127156</td>
+<td>1.135203</td>
+<td>measured</td>
+</tr>
+</tbody>
+</table>
+<p>Route Z moves both atoms from <code class="language-math math-inline">3/2</code> most of the way to the measured values. It misses carbon by <code class="language-math math-inline">-0.049</code> (<code class="language-math math-inline">-4.4\%</code>) and oxygen by <code class="language-math math-inline">+0.014</code> (<code class="language-math math-inline">+1.2\%</code>). Route Q moves the ratio the wrong way. In both atoms only <code class="language-math math-inline">^1S</code> moves under route Z. For carbon this is part 2 of the proposition. For oxygen, <code class="language-math math-inline">^3P</code> and <code class="language-math math-inline">^1D</code> have no partner in the complex.</p>
+<p><strong>The electron–electron kernel.</strong> Every Slater integral of one shell is a finite sum <code class="language-math math-inline">2\pi^2 \sum_n c_n</code>. Here the <code class="language-math math-inline">c_n</code> are the coefficients, in the zonal harmonics <code class="language-math math-inline">U_{n-1}(u_4)</code>, of a polynomial on the <code class="language-math math-inline">S^3</code> of scale <code class="language-math math-inline">2p_0</code>. This is Fock's operator <code class="language-math math-inline">\omega = 1/n</code> applied against the pole (part 3). The sum stops because the pair density of two <code class="language-math math-inline">n</code>-shell states is a polynomial times <code class="language-math math-inline">e^{-2\kappa r}</code>. Exact agreement is checked for <code class="language-math math-inline">F^0(1s,1s) = 5/8</code>, <code class="language-math math-inline">F^2(2p,2p) = 45/512</code>, <code class="language-math math-inline">F^0(2s,2p) = 83/512</code> and <code class="language-math math-inline">G^1(2s,2p) = 45/512</code>. So the electron–electron repulsion needs no kernel beyond Fock's, only the like-charge sign.</p>
+<p><strong>Fine structure.</strong> Spin–orbit coupling is a one-body operator, so it changes sign under the particle–hole duality <code class="language-math math-inline">\Lambda^n V \cong \Lambda^{6-n} V</code> of the <code class="language-math math-inline">p</code> shell, while the two-body terms keep their form <span class="cite" data-keys="condon-shortley1935">[<a href="../../../../../en/folio-assistant-core/bibliography/references/condon-shortley1935/">Condon and Shortley 1935</a>]</span>. So <code class="language-math math-inline">^3P</code> is normal in <code class="language-math math-inline">p^2</code> and inverted in <code class="language-math math-inline">p^4</code>. Carbon is normal and oxygen inverted. The first-order Landé interval ratio is <code class="language-math math-inline">2</code>; the measured ratios are <code class="language-math math-inline">1.65</code> (C) and <code class="language-math math-inline">2.30</code> (O). Their departure from <code class="language-math math-inline">2</code> is second order and is not derived here.</p>
+<p><strong>What is open.</strong> The second order of the <code class="language-math math-inline">1/Z</code> expansion, which separates carbon from oxygen further and is <code class="language-math math-inline">Z</code>-dependent. Also open is a derivation inside the Hecke setting of Fock's reading itself.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/p-shell-term-ratio-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/p-shell-term-ratio-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:p-shell-term-ratio-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Carbon and oxygen term ratios at first order in 1/Z, against NIST</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-p-shell-term-ratio</li><li>papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-p-shell-term-ratio</dd>
+<dt>cites</dt><dd><ul><li>references/condon-shortley1935</li><li>references/fock1935</li><li>references/layzer1959</li><li>references/sansonetti-martin2005</li></ul></dd>
+<dt>tags</dt><dd><ul><li>atomic-spectra</li><li>term-energies</li><li>carbon</li><li>oxygen</li><li>comparison</li><li>zero-fit</li><li>preregistered</li></ul></dd>
+<dt>text</dt><dd>p-shell-term-ratio-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

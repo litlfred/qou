@@ -1,0 +1,83 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "kirbycal",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "kirbycal#ex-page-002-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "2-2",
+    "block": "ex-page-002-01"
+   },
+   {
+    "claim": "kirbycal#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-2",
+    "block": "thm-page-002-02"
+   },
+   {
+    "claim": "kirbycal#prop-page-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-7",
+    "block": "prop-page-007-01"
+   },
+   {
+    "claim": "kirbycal#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "14-14",
+    "block": "prop-page-014-01"
+   },
+   {
+    "claim": "kirbycal#cor-page-014-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "14-14",
+    "block": "cor-page-014-02"
+   },
+   {
+    "claim": "kirbycal#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "14-14",
+    "block": "prop-page-014-03"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 6
+  },
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/00ec231df2f3034e32db0dc8989690fd0e3ed279/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/00ec231df2f3034e32db0dc8989690fd0e3ed279/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A Calculus for Framed Links in $S^3$",
+  "reference": "kirby1978",
+  "authors": [
+   "Robion Kirby"
+  ]
+ }
+}
