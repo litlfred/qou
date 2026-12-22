@@ -18,3 +18,5 @@ Owner ruling 2026-12-11 (formalise now). lem:mi-sw-abelianisation-cartan items 2
 - 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)": Lean for item 1. Plan: a principal bundle over a square has a section (cell by cell), a map from the circle to SU(2) = S^3 extends over the disc, so the two hemisphere sections glue to a global section over S^2. No PR before an owner card.
 
 - 2026-12-22 (lane 3): item 1 proved, sorry-free, standard axioms: `PrincipalBundle.trivial_of_group_sphere` (`lean/QOU/Transcendental/MathlibExt/PrincipalBundle/`): over P^1(C) = OnePoint C every principal G-bundle has a global section and is trivial, for G homeomorphic to a unit sphere in dimension > 2 (SU(2) = S^3). New block `prop:su2-bundle-sphere-trivial`. A^0 purely imaginary is `mi_sw_cartan_weight_split`. Continuous category only; smoothing a continuous section is not formalised. The SU(2) matrix version also compiled (copy SU2BundleOverSphere.lean in the project files) but the matrix ratchet keeps it out. Waits for the owner card; close after the merge.
+
+- 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.

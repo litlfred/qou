@@ -21,3 +21,5 @@ Claimed. Proved locally: `QOU.MTowerF10.hasSum_traceLog` (absolute convergence, 
 
 - 2026-12-22: on the grouped owner card in thread "Work the backlog, lane 3 of 3 (evening)" (with dm62, tx5g, n0wz). Strangler diff and paper preflight pass on the local branch; no PR until the owner taps.
 - 2026-12-22: independent review found that item 4 of the statement had lost the sign (-1)^(n+1) and the domain |x| q^lambda < 1; corrected on the branch, second review passed.
+
+- 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.

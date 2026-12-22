@@ -26,3 +26,5 @@ Claimed (round 5, lane R5-N2).
 ## 2026-12-22T15:58:04Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Done on a local branch for triangulated surfaces: OrientedTriangulation.euler_number_tangent (degree V − E + F). Not in Lean: existence of triangulations of smooth surfaces and the comparison with the smooth tangent bundle; the smooth statement stays cited. Waiting for the owner's card to open the PR (not on main yet).
+
+- 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.

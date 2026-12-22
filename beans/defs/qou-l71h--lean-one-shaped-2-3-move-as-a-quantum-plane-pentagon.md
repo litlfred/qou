@@ -29,3 +29,5 @@ Claimed by lane 3 of the citation drain (thread "Prove cited results in Lean"). 
 - No -3/4 identification, no volume, no new block. Files: /mnt/project-files/backlog-lanes-2026-12-22-lane3/l71h/. Goes on the next grouped owner card of this thread.
 
 - 2026-12-22: on the grouped owner card in thread "Work the backlog, lane 3 of 3 (evening)" (with dm62, tx5g, n0wz). Strangler diff and paper preflight pass on the local branch; no PR until the owner taps.
+
+- 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.

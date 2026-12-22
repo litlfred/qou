@@ -26,3 +26,5 @@ Claimed (round 5, lane R5-N2).
 ## 2026-12-22T15:58:04Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Done on a local branch: QU-to-QOU items 1, 2, 3 and 5 as one theorem, QOU.LiftingDescent.QuToQou.qu_to_qou (exponential sequence on paracompact Hausdorff spaces; Ȟ²(S; μₙ) ≅ ℤ/n and obstruction e mod n on closed oriented triangulated surfaces). Item 3 was false as stated (Hopf bundle: e = ±1, χ = 2, n = 2); the corrected criterion is n ∣ e. Waiting for the owner's card to open the PR (not on main yet).
+
+- 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
