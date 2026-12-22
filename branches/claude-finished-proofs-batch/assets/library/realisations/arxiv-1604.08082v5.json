@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1604.08082v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1604.08082v5#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "29-29"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/715a9760c8e17c6619596b361ad796c094ff6423/folio/quantum-observable-universe/appendix-standard-model"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The QCD Running Coupling",
+  "reference": "deur-brodsky-deteramond2016",
+  "authors": [
+   "A. Deur",
+   "S. J. Brodsky",
+   "G. F. de Teramond"
+  ],
+  "issued": "2016",
+  "container": "Progress in Particle and Nuclear Physics",
+  "url": "https://doi.org/10.1016/j.ppnp.2016.04.003"
+ }
+}

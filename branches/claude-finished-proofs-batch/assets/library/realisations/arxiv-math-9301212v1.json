@@ -1,0 +1,107 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9301212v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9301212v1#theorem:A",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "A",
+    "pages": "1-1",
+    "block": "thm-page-001-01",
+    "lean": [
+     {
+      "name": "neg_two_mem_bfhwWindow",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "integral_inv_sq_of_pos",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:B",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:C",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "C",
+    "pages": "2-2",
+    "block": "thm-page-002-02"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:D",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "D",
+    "pages": "2-2",
+    "block": "thm-page-002-03",
+    "lean": [
+     {
+      "name": "neg_two_mem_bfhwWindow",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-9301212v1#cor-page-002-04",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "2-2",
+    "block": "cor-page-002-04"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:E",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "E",
+    "pages": "2-2",
+    "block": "thm-page-002-05",
+    "lean": [
+     {
+      "name": "neg_two_mem_bfhwWindow",
+      "status": "unconfirmed"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "ingest-linked": 3,
+   "paper-cited": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/715a9760c8e17c6619596b361ad796c094ff6423/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Möbius invariance of knot energy",
+  "reference": "bryson-freedman-he-wang1993",
+  "authors": [
+   "Steve Bryson",
+   "Michael H. Freedman",
+   "Zheng-Xu He",
+   "Zhenghan Wang"
+  ],
+  "issued": "1993",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math/9301212"
+ }
+}

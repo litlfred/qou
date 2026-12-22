@@ -1,0 +1,502 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1004.2461v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1004.2461v2#proposition:1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:1.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.4",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.9",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:1.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.10",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:1.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.14",
+    "pages": "3-16"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.9",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:1.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.14",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:2.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.5",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.6",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.7",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.10",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.6",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:3.7",
+    "kind": "example",
+    "status": "none",
+    "number": "3.7",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "3.11",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:3.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.12",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:3.13",
+    "kind": "example",
+    "status": "none",
+    "number": "3.13",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:3.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.14",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.15",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:3.16",
+    "kind": "example",
+    "status": "none",
+    "number": "3.16",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:3.17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.17",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:3.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.18",
+    "pages": "22-30"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:4.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "30-38"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:5.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.4",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:5.5",
+    "kind": "example",
+    "status": "none",
+    "number": "5.5",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:5.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.7",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:5.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.8",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:5.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.9",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:5.10",
+    "kind": "example",
+    "status": "none",
+    "number": "5.10",
+    "pages": "38-45"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:6.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.4",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#corollary:6.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.5",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#proposition:6.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.6",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#example:6.7",
+    "kind": "example",
+    "status": "none",
+    "number": "6.7",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:6.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.8",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#conjecture:6.9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "6.9",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:6.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.10",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:6.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.11",
+    "pages": "45-52"
+   },
+   {
+    "claim": "arxiv-1004.2461v2#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "52-54"
+   }
+  ],
+  "tally": {
+   "none": 67
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/715a9760c8e17c6619596b361ad796c094ff6423/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Sasaki-Einstein Manifolds",
+  "reference": "sparks2011",
+  "authors": [
+   "James Sparks"
+  ],
+  "issued": "2011",
+  "container": "Surveys in Differential Geometry",
+  "url": "https://arxiv.org/abs/1004.2461"
+ }
+}

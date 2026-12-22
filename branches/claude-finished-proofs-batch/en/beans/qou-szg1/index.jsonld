@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-szg1",
+  "dcterms:title": "Prove Stephenson–Zhang (Noetherian graded algebras have subexponential growth) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:00:00Z",
+  "dcterms:modified": "2026-12-22T23:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fpjy/",
+    "dcterms:identifier": "qou-fpjy",
+    "dcterms:title": "Class-carried external inputs are invisible to #print axioms and the vacuity audit"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-szg1.md"
+  },
+  "dcterms:description": "`NoetherianSubexp` in `QOU/BraidsAndKnots/VacuumRingNoetherianRank.lean` was a named hypothesis with no instance.\n\nProved by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/stephenson-zhang-growth`: `MathlibExt/StephensonZhang.lean` (`eventually_finrank_lt`, `finrank_growth`), for graded algebras with free pieces of finite rank over any nontrivial commutative ring. Needs an owner card."
+}
