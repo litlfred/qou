@@ -2,11 +2,11 @@
 # qou-3pw7
 $schema: bean/1.0.0
 title: 'Strengthen the Lean of prop:categorical-neutron-exists to distinguish the neutron'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-22T15:08:24Z
-updated_at: 2026-12-22T15:08:24Z
+updated_at: 2026-12-22T23:20:24Z
 parent: qou-da6d
 ---
 
@@ -20,3 +20,7 @@ The Lean statement proves what the original title claimed, or the owner accepts 
 Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)": read the weights through the weight spaces (2,1) and (1,2) of V^{x3}.
 
 2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU.CategoricalNeutron.exists_labelled`); waits for an owner card.
+
+## Completed 2026-12-22T23:20:24Z
+
+Merged in PR #17611 (thread "Work the backlog, lane 1 of 3 (evening)").

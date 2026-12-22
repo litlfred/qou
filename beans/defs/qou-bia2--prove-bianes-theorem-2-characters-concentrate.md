@@ -2,14 +2,14 @@
 # qou-bia2
 $schema: bean/1.0.0
 title: 'Prove Biane''s Theorems 1 and 2 in Lean: characters and transition measures concentrate'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-22T20:07:00Z
-updated_at: 2026-12-22T20:07:00Z
+updated_at: 2026-12-22T23:20:24Z
 parent: qou-fpjy
 ---
 
@@ -26,3 +26,7 @@ Not covered: Corollary 1 (free cumulants) and Theorem 3 of the paper; the corpus
 ## Done when
 
 The branch is merged.
+
+## Completed 2026-12-22T23:20:24Z
+
+Merged in PR #17653 (thread "Work the backlog, lane 1 of 3 (evening)").

@@ -2,10 +2,10 @@
 # qou-rklc
 $schema: bean/1.0.0
 title: 'q-integer carrier lint red on main: 6 new recursion carriers'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-22T17:20:27Z
-updated_at: 2026-12-22T17:20:27Z
+updated_at: 2026-12-22T23:20:24Z
 parent: qou-trd0
 ---
 
@@ -14,3 +14,7 @@ Gate re-measure 2026-12-22 on main 44cb18e907: `python3 scripts/q-integer-carrie
 Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
 
 Done on branch claude/q-integer-canonical-carriers: rank, evenU, chebS, qnum are now the canonical `chebU`/`chebS`/`qInt`, errQ and errR are finite sums of `chebU`; every theorem statement is unchanged and compiles. The lint is green (71 carriers, new 0) with the baseline untouched. Goes on the next grouped owner card.
+
+## Completed 2026-12-22T23:20:24Z
+
+Merged in PR #17611 (thread "Work the backlog, lane 1 of 3 (evening)").
