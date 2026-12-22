@@ -3,6 +3,7 @@ import BraidKnotOctonion.CoCasimirDimQTraces
 import BraidKnotOctonion.MarkovTraceEveryStrandCount
 import BraidKnotOctonion.RossoJonesMiddle
 import HeckeTemperleyLieb.OcneanuWeightWindowInvolution
+import HeckeTemperleyLieb.SeminormalCharBranching
 import HeckeTemperleyLieb.MurphyProductTwist
 
 set_option autoImplicit false
@@ -98,15 +99,19 @@ theorem weight_eq_qDim {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOf
   have e2 : (q ^ (2 * h) - 1 : K) = q ^ (h : ℤ) * (q ^ (h : ℤ) - q ^ (-(h : ℤ))) := by
     rw [mul_sub, ← zpow_add₀ hq0, ← zpow_add₀ hq0, add_neg_cancel, zpow_zero, ← two_mul]
     norm_cast
-  have e3 : q + q⁻¹ = (q ^ 2 + 1) * q⁻¹ := by field_simp
+  have e3 : q + q⁻¹ = (q ^ 2 + 1) * q⁻¹ := by
+    rw [add_mul, sq, mul_assoc, mul_inv_cancel₀ hq0, mul_one, one_mul]
   have e4 : q ^ ((i : ℤ) + j + 1 - h) = q ^ ((i : ℤ) + j + 2) * q⁻¹ * (q ^ (h : ℤ))⁻¹ := by
     rw [← zpow_neg_one, ← zpow_neg, ← zpow_add₀ hq0, ← zpow_add₀ hq0]; congr 1; ring
   have hqh : q ^ (h : ℤ) ≠ 0 := zpow_ne_zero _ hq0
   rw [e1, e2, e3, e4, qNum, qNum]
   generalize q ^ (2 + content (i, j)) - q ^ (-(2 + content (i, j))) = A
   generalize q ^ (h : ℤ) - q ^ (-(h : ℤ)) = B at hh' ⊢
-  have hq21 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (hq2 2 (by norm_num))
-  field_simp
+  rw [div_div_div_cancel_right₀ hs]
+  simp only [div_eq_mul_inv, mul_inv]
+  have h1 := mul_inv_cancel₀ h21
+  generalize (q ^ 2 + 1)⁻¹ = v at h1 ⊢
+  linear_combination (q⁻¹ * q ^ ((i : ℤ) + j + 2) * A * (q ^ (h : ℤ))⁻¹ * B⁻¹) * h1
 
 /-- `d_λ = 0` exactly when `λ` has more than two rows. -/
 theorem qDim_eq_zero_iff {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
@@ -136,7 +141,7 @@ variable (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : 
 
 /-- The irreducible character `χ_λ` of `H_{n+1}(q)`, the trace of the seminormal module. -/
 noncomputable def char (lam : Nat.Partition (n + 1)) (x : Hecke K q q⁻¹ n) : K :=
-  (SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ lam) x).trace
+  LinearMap.trace K _ (SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam) x)
 
 /-- `d_λ(q)` for a partition `λ ⊢ n + 1`. -/
 def dimQ (lam : Nat.Partition (n + 1)) : K := qDim q (partitionShape lam)
@@ -155,7 +160,18 @@ theorem markov_eq_sum_char (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 /
   unfold tr
   rw [mul_sum]
   refine sum_congr rfl fun lam _ => ?_
-  rw [← mul_assoc, two_pow_mul_wD q n hq0 hq2, Ψ_apply]
+  rw [← mul_assoc, two_pow_mul_wD q n hq0 hq2, Ψ_apply, char,
+    SeminormalRep.trace_seminormalRepEnd]
+  exact congrArg _ (trace_reindex_self _ _)
+
+/-- A weighted seminormal trace, as a sum over partitions. -/
+theorem wtraceW_eq_sum_char (w : YoungDiagram → K) (x : Hecke K q q⁻¹ n) :
+    SeminormalRep.wtraceW q hq0 hq2 w n x
+      = ∑ lam, w (partitionShape lam) * char q hq0 hq2 n lam x := by
+  rw [← tr_Ψ_weight]
+  unfold tr
+  refine sum_congr rfl fun lam _ => ?_
+  rw [Ψ_apply, char, SeminormalRep.trace_seminormalRepEnd]
   exact congrArg _ (trace_reindex_self _ _)
 
 /-- `P` is a minimal idempotent of the block `λ`: idempotent, zero in every other block, and of
@@ -163,17 +179,16 @@ rank one in the block `λ`. -/
 structure IsMinimalIdempotent (lam : Nat.Partition (n + 1)) (P : Hecke K q q⁻¹ n) : Prop where
   idem : P * P = P
   other : ∀ ν : Nat.Partition (n + 1), ν ≠ lam →
-    SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ ν) P = 0
-  rank_one : (SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ lam) P).rank = 1
+    SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ ν) P = 0
+  rank_one : Module.finrank K (LinearMap.range
+    (SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam) P)) = 1
 
-theorem trace_eq_one_of_rank_one {m : Type*} [Fintype m] [DecidableEq m] (A : Matrix m m K)
-    (hA : A * A = A) (hr : A.rank = 1) : A.trace = 1 := by
-  have h1 : IsIdempotentElem (Matrix.toLin' A) := by
-    rw [IsIdempotentElem, Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hA]
-  have h2 := (LinearMap.IsIdempotentElem.isProj_range _ h1).trace
-  rw [Matrix.trace_toLin'_eq] at h2
-  rw [h2, show Module.finrank K (LinearMap.range (Matrix.toLin' A)) = A.rank from rfl, hr,
-    Nat.cast_one]
+/-- The trace of an idempotent in a block is its rank there. -/
+theorem char_idempotent {P : Hecke K q q⁻¹ n} (hP : P * P = P) (lam : Nat.Partition (n + 1)) :
+    char q hq0 hq2 n lam P = Module.finrank K (LinearMap.range
+      (SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam) P)) :=
+  (LinearMap.IsIdempotentElem.isProj_range _
+    (show IsIdempotentElem _ by rw [IsIdempotentElem, ← map_mul, hP])).trace
 
 variable {q hq0 hq2 n}
 
@@ -184,20 +199,23 @@ theorem IsMinimalIdempotent.mul_eq_zero {lam mu : Nat.Partition (n + 1)} {P Q : 
   apply (Ψ q hq0 hq2 n).injective
   rw [map_zero]
   funext ν
-  rw [Ψ_apply, map_mul]
-  by_cases h : ν = lam
-  · rw [hQ.other ν (h ▸ hne), mul_zero]; simp
-  · rw [hP.other ν h, zero_mul]; simp
+  have hz : SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ ν) (P * Q) = 0 := by
+    rw [map_mul]
+    by_cases h : ν = lam
+    · rw [hQ.other ν (h ▸ hne), mul_zero]
+    · rw [hP.other ν h, zero_mul]
+  have hz' : SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ ν) (P * Q) = 0 :=
+    LinearMap.toMatrixAlgEquiv'.symm.injective (hz.trans (map_zero _).symm)
+  rw [Ψ_apply, hz']; simp
 
 theorem IsMinimalIdempotent.char_eq [DecidableEq (Nat.Partition (n + 1))]
     {lam : Nat.Partition (n + 1)} {P : Hecke K q q⁻¹ n}
     (hP : IsMinimalIdempotent q hq0 hq2 n lam P) (ν : Nat.Partition (n + 1)) :
     char q hq0 hq2 n ν P = if ν = lam then 1 else 0 := by
-  unfold char
   split_ifs with h
   · subst h
-    exact trace_eq_one_of_rank_one _ (by rw [← map_mul, hP.idem]) hP.rank_one
-  · rw [hP.other ν h, Matrix.trace_zero]
+    rw [char_idempotent q hq0 hq2 n hP.idem, hP.rank_one, Nat.cast_one]
+  · rw [char, hP.other ν h, map_zero]
 
 /-- `[2]^r tr_M(p_λ) = d_λ(q)`: the block weight is `w_λ = d_λ(q)/[2]^r`. -/
 theorem IsMinimalIdempotent.markov {lam : Nat.Partition (n + 1)} {P : Hecke K q q⁻¹ n}
@@ -210,27 +228,30 @@ theorem IsMinimalIdempotent.markov {lam : Nat.Partition (n + 1)} {P : Hecke K q 
 variable (q hq0 hq2 n)
 
 /-- Every block has a minimal idempotent. -/
-theorem exists_isMinimalIdempotent (lam : Nat.Partition (n + 1)) :
+theorem exists_isMinimalIdempotent [CharZero K] (lam : Nat.Partition (n + 1)) :
     ∃ P, IsMinimalIdempotent q hq0 hq2 n lam P := by
+  obtain ⟨t⟩ : Nonempty (StandardYoungTableau (partitionShape lam)) := inferInstance
   have hpos : 0 < dim n lam := Fintype.card_pos
-  let i : Fin (dim n lam) := ⟨0, hpos⟩
-  have hΨ : ∀ ν, Ψ q hq0 hq2 n (primIdem q hq0 hq2 n lam i) ν
-      = (Pi.single lam (Matrix.single i i 1) : Blocks K (dim n)) ν := fun ν => by
-    rw [primIdem, AlgEquiv.apply_symm_apply]
-  refine ⟨primIdem q hq0 hq2 n lam i, primIdem_mul_self q hq0 hq2 n lam i, fun ν hν => ?_, ?_⟩
-  · have h := hΨ ν
-    rw [Pi.single_eq_of_ne hν, Ψ_apply] at h
-    exact (Matrix.reindex _ _).injective (h.trans (by simp))
-  · have h := hΨ lam
-    rw [Pi.single_eq_same, Ψ_apply] at h
-    rw [← Matrix.rank_reindex (Fintype.equivFin _) (Fintype.equivFin _), h]
-    refine le_antisymm ?_ (Nat.one_le_iff_ne_zero.mpr fun h0 => ?_)
-    · rw [show Matrix.single i i (1 : K) = Matrix.vecMulVec (Pi.single i 1) (Pi.single i 1) from
-        Matrix.single_eq_single_vecMulVec_single i i]
-      exact Matrix.rank_vecMulVec_le _ _
-    · rw [Matrix.rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
-      have h1 := congrFun (LinearMap.congr_fun h0 (Pi.single i 1)) i
-      simp at h1
+  let P := primIdem q hq0 hq2 n lam ⟨0, hpos⟩
+  have hP : P * P = P := primIdem_mul_self q hq0 hq2 n lam _
+  have hc : ∀ w : YoungDiagram → K,
+      ∑ ν, w (partitionShape ν) * char q hq0 hq2 n ν P = w (partitionShape lam) := fun w => by
+    rw [← wtraceW_eq_sum_char]; exact wtraceW_primIdem q hq0 hq2 n w lam _
+  have hchar : ∀ ν, char q hq0 hq2 n ν P
+      = if partitionShape lam = partitionShape ν then 1 else 0 := fun ν => by
+    have h := hc fun μ => if μ = partitionShape ν then 1 else 0
+    rw [sum_eq_single ν (fun b _ hb => by
+      rw [if_neg fun h => hb (QOU.Mathlib.partitionShape_injective h), zero_mul])
+      (fun h => absurd (mem_univ _) h), if_pos rfl, one_mul] at h
+    exact h
+  refine ⟨P, hP, fun ν hν => ?_, ?_⟩
+  · have h := hchar ν
+    rw [if_neg fun h => hν (QOU.Mathlib.partitionShape_injective h).symm,
+      char_idempotent q hq0 hq2 n hP, Nat.cast_eq_zero, Submodule.finrank_eq_zero] at h
+    exact LinearMap.range_eq_bot.mp h
+  · have h := hchar lam
+    rw [if_pos rfl, char_idempotent q hq0 hq2 n hP] at h
+    exact_mod_cast h
 
 /-! ### The bilinear form on the representation ring -/
 
@@ -288,7 +309,7 @@ theorem diagonal_not_unique [CharZero K] {lam mu : Nat.Partition (n + 1)} (hne :
       (∀ ν, 2 < (partitionShape ν).colLen 0 → w ν = 0) ∧
       ∑ ν, w ν * char q hq0 hq2 n ν 1 = (q + q⁻¹) ^ (n + 1) := by
   have hc : ∀ ν, char q hq0 hq2 n ν 1 = (dim n ν : K) := fun ν => by
-    unfold char; rw [map_one, Matrix.trace_one]; rfl
+    unfold char; rw [map_one, LinearMap.trace_one, Module.finrank_fintype_fun_eq_card]; rfl
   have hpos : ∀ ν, (dim n ν : K) ≠ 0 := fun ν => by
     have : 0 < dim n ν := Fintype.card_pos
     exact_mod_cast this.ne'
@@ -353,8 +374,16 @@ theorem geom_eq_qNum {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUn
   have h2 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h1
   rw [geom_sum_eq h1, qNum, zpow_sub₀ hq0, zpow_one, zpow_neg, zpow_natCast, ← pow_mul, mul_comm 2 N,
     pow_mul]
-  have : q ^ N ≠ 0 := pow_ne_zero _ hq0
-  field_simp
+  have hN : q ^ N * (q ^ N)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq0)
+  have hs := sub_inv_ne_zero hq0 hq2
+  have h3 : q ^ 2 - 1 = (q - q⁻¹) * q := by rw [sub_mul, inv_mul_cancel₀ hq0, sq]
+  have h4 := mul_inv_cancel₀ hs
+  have h5 := mul_inv_cancel₀ hq0
+  rw [div_eq_iff h2, h3]
+  simp only [div_eq_mul_inv]
+  generalize (q - q⁻¹)⁻¹ = v at h4 ⊢
+  generalize (q ^ N)⁻¹ = w at hN ⊢
+  linear_combination hN - (q ^ N * (q ^ N - w) * (q * q⁻¹)) * h4 - (q ^ N * (q ^ N - w)) * h5
 
 /-- **Rosso–Jones for every number of strands `r = n + 1`**:
 `[2]^r tr_M(γ^s) = [r+1] q^{s(r−1)} − [r−1] q^{s(r−3)}` when `gcd(r, s) = 1`. -/
@@ -394,10 +423,16 @@ theorem torus_trace {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUni
 /-- The full twist `γ^r` acts on `V_λ` by `q^{2c_λ}`. -/
 theorem gamma_pow_act {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {n : ℕ}
     (lam : Nat.Partition (n + 1)) :
-    SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ lam) (gamma q n ^ (n + 1))
+    SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam)
+        (gamma q n ^ (n + 1))
       = q ^ (2 * ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, content c) • 1 := by
-  rw [map_pow, seminormalRep_gamma_pow, mul_sum]
-  rfl
+  have h : SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ lam)
+      (gamma q n ^ (n + 1))
+      = q ^ (2 * ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, content c) • 1 := by
+    rw [map_pow, seminormalRep_gamma_pow, mul_sum]
+    rfl
+  refine (congrArg LinearMap.toMatrixAlgEquiv'.symm h).trans ?_
+  rw [map_smul, map_one]
 
 /-! ### Hooks -/
 
@@ -496,7 +531,9 @@ theorem torus_jones {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUni
         * ((q + q⁻¹) ^ (n + 1) * T.tr n (gamma q n ^ s)) := by ring
   rw [e, h, qNum, qNum]
   have e1 : (1 - (q ^ (-2 : ℤ)) ^ 2) = q⁻¹ ^ 2 * ((q + q⁻¹) * (q - q⁻¹)) := by
-    rw [zpow_neg]; norm_cast; field_simp; ring
+    have hz : q ^ (-2 : ℤ) = q⁻¹ ^ 2 := by rw [zpow_neg, ← inv_zpow]; norm_cast
+    rw [hz]
+    linear_combination (-(q * q⁻¹ + 1)) * mul_inv_cancel₀ hq0
   rw [e1]
   have h3 : ∀ X Y A B : K, q⁻¹ ^ 2 * ((q + q⁻¹) * (q - q⁻¹)) * X
       * (A / (q - q⁻¹) * Y - B) = (q + q⁻¹) * (q⁻¹ ^ 2 * X * (A * Y - (q - q⁻¹) * B)) :=
@@ -549,7 +586,7 @@ theorem canonical_bilinear_form [CharZero K] (q : K) (hq0 : q ≠ 0)
           (∀ ν, 2 < (partitionShape ν).colLen 0 → w ν = 0) ∧
           ∑ ν, w ν * char q hq0 hq2 n ν 1 = (q + q⁻¹) ^ (n + 1))
     ∧ (∀ lam : Nat.Partition (n + 1),
-        SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ lam)
+        SeminormalRep.seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam)
           (gamma q n ^ (n + 1)) = q ^ (2 * ∑ c ∈ (partitionShape lam).cells, content c) • 1)
     ∧ (∀ j ≤ n, (hookYD (n - j) j).cells.card = n + 1 ∧
         2 * ∑ c ∈ (hookYD (n - j) j).cells, content c = ((n : ℤ) + 1) * (n - 2 * j))
@@ -580,8 +617,8 @@ theorem canonical_bilinear_form [CharZero K] (q : K) (hq0 : q ≠ 0)
     fun j hj => ⟨by rw [card_hookYD]; omega, ?_⟩,
     fun T => ⟨markov_eq_sum_char q hq0 hq2 n T, fun p hp lam mu => ⟨(hp lam).mul_eq_zero (hp mu), ?_⟩,
       fun s hs => ⟨?_, torus_trace hq0 hq2 hs T, torus_jones hq0 hq2 hs T⟩⟩⟩
-  · have := GenericParameter.sq_add_one_ne_zero hq2
-    field_simp
+  · rw [div_eq_div_iff (GenericParameter.sq_add_one_ne_zero hq2) (add_inv_ne_zero hq0 hq2)]
+    linear_combination q ^ 2 * mul_inv_cancel₀ hq0
   · rw [two_mul_content_hookYD]; push_cast [Nat.cast_sub hj]; ring
   · rw [rjForm_cls]
     split_ifs with h
