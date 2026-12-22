@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L761",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L761",
+      "ref": "docs/coordination/owner-rulings.md#L955",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L955",
       "quote": "Conditional theorem, keep attacking"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 761"
+      "note": "from owner-rulings.md line 955"
     }
   ],
   "summary": "Three generations is stated as a conditional theorem: on the even lepton ladder T(2,2k), if each lepton component stays null-homologous on the aether (Σ₄), exactly k = 1, 2, 3…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L761",
+  "targetLabel": "docs/coordination/owner-rulings.md#L955",
   "tags": {
     "roles": [
       "adjudicator",

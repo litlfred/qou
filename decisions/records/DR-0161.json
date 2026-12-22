@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L399",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L399"
+      "ref": "docs/coordination/owner-rulings.md#L592",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L592"
     }
   ],
   "decidedAt": "2026-11-25",
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 399"
+      "note": "from owner-rulings.md line 592"
     }
   ],
   "summary": "Move the 17 third-party PDFs on public main to qou-private, without rewriting history",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L399",
+  "targetLabel": "docs/coordination/owner-rulings.md#L592",
   "tags": {
     "roles": [
       "adjudicator",

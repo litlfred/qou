@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1348",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
+  "decides": "Hand PR 14354 (vacuum count = 2, fully proved) to the merge steward?",
+  "statement": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, merge 14354",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L160",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L160",
+      "quote": "Yes, merge 14354"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14354",
+      "url": "https://github.com/litlfred/qou/pull/14354"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14270",
+      "url": "https://github.com/litlfred/qou/pull/14270"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14354, issue #14270"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 160"
+    }
+  ],
+  "summary": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L160",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14354",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14270",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

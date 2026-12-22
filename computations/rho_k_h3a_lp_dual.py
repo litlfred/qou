@@ -105,7 +105,7 @@ from rho_k_h3a_refinement import (  # noqa: E402
     load_y_lambda_n6,
     partitions_of_n,
 )
-from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV, M_N_MEV_VALIDATION as M_N_MEV, M_D_MEV_VALIDATION as M_D_MEV  # noqa: E402  validation-only masses (qdzu)
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402

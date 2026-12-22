@@ -2,13 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1186",
   "status": "decided",
-  "kind": "change-set",
-  "title": "Open a pull request for three newly proved cited results",
-  "decides": "Open a pull request for three newly proved cited results?",
-  "statement": "Open a pull request with the Lean proofs of the tensor-power braid action and the two-variable hook telescope, the corrected Lean reference of the division theorem, and the matching notes and proof text.",
+  "kind": "standing-rule",
+  "title": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
+  "decides": "Apply the six proposed statement wording fixes in a new draft PR?",
+  "statement": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions); aufbau and Hund enter as hypotheses (shell-filling-rule); the seminormal character closure is exact for generic q; topological-mass-cat-descended restated as the trace identity tr(τ̂ₙ(α)) = trₙ(𝔡ₙ₊₁(α)) (identification with 𝔪(ϱ₀) tracked by bean tmdsc); norms dropped from topological-mass-conjecture; small fixes (J₂ label, branching blocks A, assembly genericity via the Poincaré polynomial, real degree theorem for heckePowerA).",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "lean"
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -18,58 +22,81 @@
       "role": "decider"
     },
     {
-      "id": "agent:backlog-lane-2-evening",
-      "name": "Backlog lane 2 (evening) thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Open it",
+      "label": "Apply all six in a draft PR",
       "chosen": true
     },
     {
-      "label": "Open it, Lean only",
+      "label": "Only the measured-value fix",
       "chosen": false
     },
     {
-      "label": "Do not open it yet",
+      "label": "Leave the statements",
       "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1151",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1151",
+      "quote": "Apply all six in a draft PR"
+    },
+    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFaH9txrgvm1kGWNNSxKsPA"
     }
   ],
   "effects": [
     {
-      "kind": "issue",
-      "ref": "#17098",
-      "url": "https://github.com/litlfred/qou/issues/17098"
+      "kind": "pull-request",
+      "ref": "#13034",
+      "url": "https://github.com/litlfred/qou/pull/13034"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13114",
+      "url": "https://github.com/litlfred/qou/pull/13114"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Back mass-endomorphism and molecular proofs with Lean\"; follows PR #13114"
     }
   ],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-22",
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1151"
     }
   ],
-  "summary": "Open a pull request for three newly proved cited results",
-  "createdAt": "2026-12-22",
+  "summary": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
+  "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1151",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -83,11 +110,24 @@
       },
       {
         "provider": "agent",
-        "id": "backlog-lane-2-evening",
-        "displayName": "Backlog lane 2 (evening) thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13034",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13114",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

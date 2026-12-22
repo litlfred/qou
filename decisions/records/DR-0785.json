@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L93",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L93",
+      "ref": "docs/coordination/owner-rulings.md#L283",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L283",
       "quote": "Do all of these … Do all of these, C first"
     },
     {
@@ -86,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 93"
+      "note": "from owner-rulings.md line 283"
     }
   ],
   "summary": "Route B of the direct β⁻ Q: build both parts, the analog step in Lean (strong part unchanged under isospin lowering, given charge independence) and the isospin step as a…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L93",
+  "targetLabel": "docs/coordination/owner-rulings.md#L283",
   "tags": {
     "roles": [
       "adjudicator",
