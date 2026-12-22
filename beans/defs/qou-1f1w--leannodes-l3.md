@@ -2,7 +2,7 @@
 # qou-1f1w
 $schema: bean/1.0.0
 title: '[LEANNODES L3] First full build and known-red baseline'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - leannodes
     - needs-owner
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-12-22T16:55:11Z
+updated_at: 2026-12-22T17:20:09Z
 parent: qou-ahxm
 ---
 
@@ -45,3 +45,11 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 ## 2026-12-22 — claimed (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Re-measuring the known-red baseline on current main with scripts/lean-content-sweep.sh (lean-direct against a shadow of the restored cache, no lake), one build at a time.
+
+## 2026-12-22 — re-measured; released: the cache cannot carry a full baseline here (thread "Drain the stability backlog chores")
+
+Ran `scripts/lean-content-sweep.sh -j 3` on main 44cb18e907 (no lake). It found 1,091 targets. The shadow rebuild planned `cone=1489 changed_since_snapshot=14095 rebuild=1427 levels=115`, so 1,427 of the 1,489 cone modules are newer than the restored olean snapshot. It failed at level 1 of 115: Mathlib oleans such as `Mathlib/LinearAlgebra/CliffordAlgebra/Contraction.olean` and `Mathlib/LinearAlgebra/Matrix/SchurComplement.olean` are missing from the restored package. This container has 3,744 Mathlib oleans, so the Mathlib restore is partial.
+
+Needed before L3 can run: a full Mathlib cache restore, and a refreshed qou lake-cache snapshot. That is the merge steward's Lean cache lane, the same blocker as qou-lpc1. After that, the rebuild is about 1.4k modules, which on a 4-core sandbox at LEAN_NUM_THREADS=1 takes hours. It is a job for a machine with a fresh cache, or for the Antigravity swarm's larger runners (compare qou-ag7m).
+
+The last full measurement is still docs/audits/2026-10-05-lean-blocks-known-red-baseline.{json,md}. The 2026-09-13 content-sibling sweep was 938/0 red.
