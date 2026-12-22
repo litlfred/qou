@@ -2,7 +2,7 @@
 # qou-2eum
 $schema: bean/1.0.0
 title: 'M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring''s Curve S₅ & X₀(15) Period Isogeny'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:54:21Z
 parent: qou-dxbw
 ---
 
@@ -87,3 +87,7 @@ Re-claimed: coordinator assigned the τC step here; the Dirac-twist thread confi
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claim and scope (thread "Clear stalled milestone items, part 1", session_01Qmmkt7PMZNBmBucEeLrTrE)
+Claimed at the coordinator's request, for one self-contained piece of item 3 as corrected on 2026-11-22: the lattice isogeny Jac(Bring) ~ E⁴. New file MathlibExt/BringJacobianIsogeny.lean, branch claude/bring-jacobian-isogeny-2026-12-22. For P = N − e eᵀ in genus g with N = g + 1 and signs e: coker P ≅ (ℤ/N)^(g−1), and V/(ℤ^g + τPℤ^g) → E_τ^g is onto with kernel (ℤ/N)^(g−1); Bring is g = 4, N = 5, order 125. Over any commutative ring K with 1, τ independent over ℤ; no Matrix.
+Not in this piece: Abel–Jacobi (that the Jacobian is this quotient), the conductor-50 identification of E, the uninstantiated carriers, the Kronecker limit formula and the Epstein zeta. The pull request waits for an owner card.
