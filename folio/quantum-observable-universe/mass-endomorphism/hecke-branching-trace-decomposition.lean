@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Kronecker
+import HeckeTemperleyLieb.HoefsmitBranchingOneStrand
 
 /-!
 # `prop:hecke-branching-trace-decomposition` — Hecke branching trace decomposition
@@ -106,6 +107,34 @@ theorem hecke_branching_trace_decomposition {ι : Type*} [Fintype ι] [Decidable
   have h1 : (blockDiagonal' fun p => (1 : Matrix (Tμ p × Tν p) (Tμ p × Tν p) R)) = 1 :=
     blockDiagonal'_one
   simpa only [h1, mul_one] using h
+
+/-- **The branching hypotheses discharged for a one-strand second factor.** For the Hoefsmit
+seminormal module of `λ` at a generic parameter and the inclusion `H_{|λ|-1}(q) ⊗ H_1(q) ↪
+H_{|λ|}(q)`, `h₁` and `h₂` hold in the branched basis indexed by the corners `c` of `λ`
+(`QOU.SchurWeyl.HoefsmitBranching`), so for `y` on the first `|λ| − 1` strands, a scalar `r`
+(the one-strand Hecke algebra) and every interface operator `M_I`:
+`tr(ρ_λ(ι y) M_I r) = Σ_c tr(A_c(I) · (ρ_{λ∖c}(y) ⊗ r))`, and `tr M_I = Σ_c tr A_c(I)`. -/
+theorem hecke_branching_trace_decomposition_one_strand {K : Type*} [CommRing K]
+    {μ : YoungDiagram} {q : K} (qi : K) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) {m : ℕ} (hN : μ.cells.card = m + 2)
+    (y : QOU.SchurWeyl.Hecke K q qi m) (r : K)
+    (M_I : Matrix (Σ c : QOU.SchurWeyl.HoefsmitBranching.Corner μ,
+        QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.eraseCorner μ c.1 c.2) × Unit)
+      (Σ c : QOU.SchurWeyl.HoefsmitBranching.Corner μ,
+        QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.eraseCorner μ c.1 c.2) × Unit) K) :
+    let e := QOU.SchurWeyl.HoefsmitBranching.branchedBasis (μ := μ) (by omega)
+    let ρ := fun c : QOU.SchurWeyl.HoefsmitBranching.Corner μ =>
+      QOU.SchurWeyl.SeminormalRep.seminormalRepOf q qi hqi hq2 m
+        (QOU.SchurWeyl.SeminormalRep.card_eraseCorner_of_card c.1 c.2 hN) y
+    (((QOU.SchurWeyl.SeminormalRep.seminormalRepOf q qi hqi hq2 (m + 1) hN
+          (QOU.SchurWeyl.HeckeInclusion.heckeIncl K q qi m y)).submatrix e.symm e.symm)
+        * M_I * ((r • 1 : Matrix (QOU.Mathlib.StandardYoungTableau μ)
+          (QOU.Mathlib.StandardYoungTableau μ) K).submatrix e.symm e.symm)).trace
+      = ∑ c, (blockDiag' M_I c * (ρ c ⊗ₖ (r • 1 : Matrix Unit Unit K))).trace ∧
+      M_I.trace = ∑ c, (blockDiag' M_I c).trace :=
+  hecke_branching_trace_decomposition _ (fun _ => (r • 1 : Matrix Unit Unit K)) _ M_I _
+    (QOU.SchurWeyl.HoefsmitBranching.seminormal_heckeIncl_branched qi hqi hq2 hN y)
+    (QOU.SchurWeyl.HoefsmitBranching.scalar_branched _ r)
 
 end BranchingDerived
 
