@@ -32,7 +32,7 @@
     "clausen",
     "hyperbolic-volume"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightVolume.kashaev_saddle_volume",
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean",
   "text": "volume-conjecture-figure-eight-borromean.md",
   "provenance": "authored"
 }

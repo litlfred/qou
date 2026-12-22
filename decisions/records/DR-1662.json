@@ -1,0 +1,150 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1662",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
+  "decides": "What about the last 8 files from 14117, which need tensor products or choice?",
+  "statement": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`, `QOU/MathlibExt/Comodule.lean`, `QOU/MathlibExt/ConvolutionDual.lean`, `QOU/MathlibExt/EndComodule.lean`, `QOU/VariationalBicomplex/CoactionBicommutant.lean`, `QOU/VariationalBicomplex/PointDerivationLeibniz.lean`, `QOU/VariationalBicomplex/EndComoduleAction.lean`, `QOU/VariationalBicomplex/WeylAveraging.lean`. Reason: the seven comodule and Hopf files state maps into tensor products (a coaction `M → A ⊗ M`), which have no tensor-free form over arbitrary modules; `WeylAveraging` would otherwise need choice. The other 13 of the 21 admits were drained in PRs #15692, #15699 and #15708; bean `qou-jmwy` is closed.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Permanent T3 for these 8",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1543",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1543",
+      "quote": "Permanent T3 for these 8"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMB2rX4Ztq4GR8fqxMezSPdu"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15692",
+      "url": "https://github.com/litlfred/qou/pull/15692"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15699",
+      "url": "https://github.com/litlfred/qou/pull/15699"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15708",
+      "url": "https://github.com/litlfred/qou/pull/15708"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-jmwy` (completed); branch `claude/permanent-t3-14117-2026-12-19`; `docs/audits/pre-transcription-baseline.json`"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1543"
+    }
+  ],
+  "summary": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1543",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15692",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15699",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15708",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

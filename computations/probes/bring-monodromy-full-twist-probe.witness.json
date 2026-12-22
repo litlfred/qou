@@ -4,7 +4,7 @@
   "computation": {
     "script": "computations/probes/bring_monodromy_full_twist_probe.py",
     "arithmetic": "mpmath mpc at 70 dps for root transport; exact integers for words, permutations, SL(2,Z) matrices; sympy over Q(t) for Burau characteristic polynomials. No float64; no float().",
-    "runtime_seconds": "97.087"
+    "runtime_seconds": "120.537"
   },
   "parameters": {
     "dps": 70,
@@ -496,11 +496,11 @@
     "scope": "(a)-free positive result: exact group-theoretic conclusion conditional on the numerically read words, which are guarded (one adjacent swap per step, positive u-gap, step < separation/2) and now jointly constrained by the full-twist identity"
   },
   "scriptFile": "bring_monodromy_full_twist_probe.py",
-  "scriptHash": "3992c4d6017b",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
+  "scriptHash": "fe64607f3e06",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "84a443b7c528f7a6da6e988b87a6c608c9bbe3e4",
   "engine": "python",
-  "computedAt": "2026-12-15T17:54:22.453108+00:00",
+  "computedAt": "2026-12-22T17:47:04.130805+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

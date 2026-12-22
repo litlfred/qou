@@ -15,7 +15,7 @@
   "title": "Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\\!A_{n-1}$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-type-b-folding-cpt",
-    "papers/quantum-observable-universe/blocks/conj-reverse-limit-q-to-infinity"
+    "papers/quantum-observable-universe/blocks/prop-reverse-crystal-bar-image"
   ],
   "cites": [
     "references/macdonald1971",

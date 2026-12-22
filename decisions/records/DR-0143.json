@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L375",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L375",
+      "ref": "docs/coordination/owner-rulings.md#L572",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L572",
       "quote": "try"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 375"
+      "note": "from owner-rulings.md line 572"
     }
   ],
   "summary": "`BraidBoostInertialEquivalence` needs a definition of inertial mass before it can be derived; pursue both the clock-Lagrangian definition and an explicit boost action",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L375",
+  "targetLabel": "docs/coordination/owner-rulings.md#L572",
   "tags": {
     "roles": [
       "adjudicator",

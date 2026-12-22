@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L943",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L943",
+      "ref": "docs/coordination/owner-rulings.md#L1146",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1146",
       "quote": "Fix all five in one draft PR"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 943"
+      "note": "from owner-rulings.md line 1146"
     }
   ],
   "summary": "Fix the five blocks outside group B that the group B statement fixes made stale (Baer-star corollary, shadow-ordering remark, antipode interpretation, phi-q truncation proof…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L943",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1146",
   "tags": {
     "roles": [
       "adjudicator",

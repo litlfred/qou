@@ -5,12 +5,12 @@
   "tier": "exact identity + numerical confirmation (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-08-15T11:44:11.105963+00:00",
-  "commitSha": "9cb49ff2b590fa0e683f9caa35f7273f2d93757a",
+  "computedAt": "2026-12-22T17:22:21.789094+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_modular_double_reciprocity.py",
-  "scriptHash": "7bfafe648c81",
+  "scriptHash": "f1b8f3ac4cb3",
   "assertions": [
     {
       "name": "b_squared_is_purely_imaginary",
@@ -23,7 +23,7 @@
     {
       "name": "reciprocity_log_q_times_log_qdual_eq_4pi2",
       "passed": true,
-      "detail": "rel err 0.0"
+      "detail": "rel err 1.26105e-61"
     },
     {
       "name": "product_independent_of_y",
@@ -50,7 +50,7 @@
     "log10_abs_q_dual": "-164.319921",
     "log_q_times_log_q_dual": "39.47841760435743447533796",
     "four_pi_squared": "39.47841760435743447533796",
-    "reciprocity_relative_error": "0.0",
+    "reciprocity_relative_error": "1.2610465e-61",
     "y_independence_check": [
       {
         "y": "0.001",
@@ -81,5 +81,7 @@
     ],
     "closes": "front (a) as stated \u2014 build the GZ pair at the substrate. The pair exists in phi_b_evaluator but its second entry is 1e-165 there.",
     "scope": "Scope-(b), invariant named (the reciprocity, identical in y). Does NOT exclude the state integral at other q, and does not bear on (H1) c_3^even = -Vol(4_1)."
-  }
+  },
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "durationMs": 0
 }

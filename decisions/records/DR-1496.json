@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1496",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
+  "decides": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
+  "statement": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work).",
+  "topics": [
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1378",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1378"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-5m3c"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the c_fcc error bound\"; bean qou-5m3c"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1378"
+    }
+  ],
+  "summary": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1378",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -6,7 +6,7 @@ export default remark({
   title:
     "Rostov Involutive-Operator Block-Diagonalization and Cosymmetry Degeneracy on Markov-Gram Cones",
   uses: ["def:bar-involution", "thm:bar-involution-cosymmetry-folding"],
-  citations: ["karapetiants-samko2001", "yudovich1991", "vaksman-soibelman1988"],
+  cites: ["karapetiants-samko2001", "yudovich1991", "vaksman-soibelman1988"],
   tags: [
     "bar-invariance",
     "involutive-operators",

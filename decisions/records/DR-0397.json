@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L570",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L570",
+      "ref": "docs/coordination/owner-rulings.md#L767",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L767",
       "quote": "Test punctured plane … Record and stop (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 570"
+      "note": "from owner-rulings.md line 767"
     }
   ],
   "summary": "Relayed: carrier (3) next, \"Test punctured plane\"",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L570",
+  "targetLabel": "docs/coordination/owner-rulings.md#L767",
   "tags": {
     "roles": [
       "adjudicator",

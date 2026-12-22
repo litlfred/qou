@@ -34,7 +34,7 @@ of Proposition 5.1.3 must divide by; this is the corrected line of Erratum E5.5.
 
 namespace Leitner2005.Thesis.DistMultBasis
 
-open QOU.FormalGroups Leitner2005.Thesis.DistFiltration
+open FormalGroups Leitner2005.Thesis.DistFiltration
 
 noncomputable section
 

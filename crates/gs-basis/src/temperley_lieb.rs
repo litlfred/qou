@@ -84,6 +84,34 @@ impl PlanarMatching {
         d
     }
 
+    /// The diagram with the given partner table on the points `0..2n` (numbered as in
+    /// [`PlanarMatching`]), or `None` when the table is not a non-crossing perfect matching.
+    pub fn from_partners(partner: Vec<u16>) -> Option<Self> {
+        let len = partner.len();
+        if !len.is_multiple_of(2) || len > usize::from(u16::MAX) {
+            return None;
+        }
+        let involution = partner.iter().enumerate().all(|(p, &r)| {
+            let r = usize::from(r);
+            r < len && r != p && usize::from(partner[r]) == p
+        });
+        if !involution {
+            return None;
+        }
+        // Walk the boundary clockwise; the matching is non-crossing exactly when every
+        // chord closes the most recently opened one.
+        let n = len / 2;
+        let mut open = Vec::with_capacity(n);
+        for p in (0..n).chain((n..len).rev()) {
+            if open.last() == Some(&usize::from(partner[p])) {
+                open.pop();
+            } else {
+                open.push(p);
+            }
+        }
+        open.is_empty().then_some(Self { num_strands: n as u16, partner })
+    }
+
     /// Number of strands $n$.
     pub fn num_strands(&self) -> usize {
         self.num_strands as usize

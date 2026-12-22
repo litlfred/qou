@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1372",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "decides": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "statement": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`). Each swarm manager opens one work item under it for the swarm it manages; that work item is the swarm handover document, updated as the swarm runs and pushed to the beans branch at least every 30 minutes, so an older item marks a stale manager. Swarm managers check for other active swarm managers under the milestone and coordinate with them through work items. Every new or changed skill and tool is defined in the KG.",
+  "topics": [
+    "beans",
+    "knowledge-graph",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1310",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1310",
+      "quote": "I want to update the swarm management processes. All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes … Make"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-swrm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ho13"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cohd"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Document swarm-manager handover process\""
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1310"
+    }
+  ],
+  "summary": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

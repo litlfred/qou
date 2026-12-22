@@ -7,6 +7,8 @@ export default remark({
   tags: ["jet-bundle", "descent", "cosimplicial"],
   uses: [
     "conj:cosimplicial-crossed-groupoid",
+    "prop:tangent-cosimplicial-group",
+    "prop:jet-prolongation",
     "def:descent-involution",
   ],
 });

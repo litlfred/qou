@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-16T02:32:47.492919+00:00",
-  "commitSha": "151a1a22060801fa50abb638233a9d8eb0d68e83",
+  "computedAt": "2026-12-22T18:15:47.508362+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "a2_matches_proved",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 602,
+  "durationMs": 1123,
   "computation": "qbeta-ohtsuki-nz-bridge-b4",
   "scriptFile": "qbeta_ohtsuki_nz_bridge_b4_probe.py",
   "scriptHash": "aa4a6fdf0c8a",
-  "scriptCommitSha": "69e6123f1614192675ebca40909ff2bf370baf3c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,10 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_ohtsuki_nz_bridge_b4_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_ohtsuki_nz_bridge_b4_probe.py"
   },
   "description": "E1 second equation for the OhtsukiNZBridgeScale lock (PR #5081): geometric a4 of the 4_1 complex volume V(u) (validated gluing Newton + Rogers dilog, 3-point Richardson, h-ladder stability, a2 validated against the proved i*sqrt(3)/4) vs the linear-bridge predictions a4 = -kappa2*kappaA^2/kappa1^2 for kappaA in {sqrt(3)/4, sqrt(3)/2} (exact Ohtsuki rungs kappa1 = 11*sqrt(3)*pi/108, kappa2 = 2*pi^2/27). The bridge also REQUIRES Im(a4) = 0. Verdict reported not asserted; nothing wired; no fit (all quantities derived or exact). Scope-(a). Beans qou-vfn2 / qou-yh67.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

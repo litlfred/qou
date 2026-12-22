@@ -75,6 +75,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e760c5c42ea7",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "smul_mem_image, weight_preserved and kashiwara_commute match the three facts; the prose-only parts are correct with the stated normalisation of the string decomposition.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -664,6 +681,25 @@
         "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
         "evidence": "Full read: conjecture statement, four-limit table, structural content, significance, diagnostics. The bar pairing of each limit is correct; 'complete picture' omits the root-of-unity regime (reported).",
         "notes": "noun chains parse aloud"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e760c5c42ea7",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "smul_mem_image, weight_preserved and kashiwara_commute match the three facts; the prose-only parts are correct with the stated normalisation of the string decomposition.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -27,8 +27,8 @@ export default proposition({
         "axiom. The witness is the all-zero record, so what is established " +
         "is inhabitation of the structure, not the shuffle-recursion " +
         "construction of Li2^q; the prose has been narrowed to match, and " +
-        "its previous claim of uniqueness moved to the conditional " +
-        "`conj:q-dilogarithm-unique`.",
+        "its previous claim of uniqueness was moved out and is now refuted " +
+        "(`prop:five-term-not-rank-one`).",
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],

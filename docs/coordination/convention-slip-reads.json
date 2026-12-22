@@ -1,0 +1,216 @@
+{
+ "schema": "convention-slip-reads/v1",
+ "note": "Mismatches found by convention_slip_extract.py that a reader has classified. Remove a row when its equation leaves the file.",
+ "reads": [
+  {
+   "file": "folio/quantum-observable-universe/appendix-surreals/balanced-holonomy-exclusion.md",
+   "left": "q^3",
+   "right": "q + 1",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/braid-twist-flip-relations.md",
+   "left": "\\sigma_1^2",
+   "right": "\\sigma_2^2",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/colour-relabel-singlet-proof.md",
+   "left": "q^{-3}",
+   "right": "q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/colour-relabel-singlet-proof.md",
+   "left": "-q^{-1}",
+   "right": "-q^{-3}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/colour-relabel-singlet-proof.md",
+   "left": "q^{-2}",
+   "right": "q^{-4}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/hecke-no-scalar-commutation-proof.md",
+   "left": "\\sigma_2\\sigma_1^2",
+   "right": "\\sigma_2^2\\sigma_1",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/braids-and-knots/hecke-no-scalar-commutation-proof.md",
+   "left": "\\sigma_1",
+   "right": "\\sigma_2",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md",
+   "left": "\\sigma_i^{-1}",
+   "right": "\\sigma_i",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/ew-trace-ladder-order.md",
+   "left": "h",
+   "right": "q^{-1} - q",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/higgs-chiral-difference-proof.md",
+   "left": "q^{2}",
+   "right": "q q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/higgs-chiral-difference-proof.md",
+   "left": "q^{2} q^{-1}",
+   "right": "q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/higgs-frobenius-nakayama-proof.md",
+   "left": "q^2",
+   "right": "q^2 q^{-2}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/higgs-singlet-adjoint-channels-proof.md",
+   "left": "q^2",
+   "right": "q^{-2}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/unit-circle-photonic-sector.md",
+   "left": "h",
+   "right": "q - 1",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.md",
+   "left": "\\sigma_i^2",
+   "right": "(q-1)\\sigma_i + q",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.md",
+   "left": "\\hbar_q",
+   "right": "q - q^{-1}",
+   "verdict": "defect"
+  },
+  {
+   "file": "folio/quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.md",
+   "left": "q^2",
+   "right": "q^{-2}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md",
+   "left": "h",
+   "right": "q - 1",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear-proof.md",
+   "left": "q - q^{-1}",
+   "right": "h(2 + h)/(1 + h)",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md",
+   "left": "h",
+   "right": "q - 1",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md",
+   "left": "h",
+   "right": "q - 1",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/models-of-qous/symmetric-point-intro.md",
+   "left": "h",
+   "right": "q - 1",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-proof.md",
+   "left": "q^{-1}",
+   "right": "1 - (q - 1)",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-proof.md",
+   "left": "[2]_q",
+   "right": "q + (2 - q)",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md",
+   "left": "[2]_q^2 - \\hbar_q^2",
+   "right": "(q + q^{-1})^2 - (q - q^{-1})^2",
+   "verdict": "defect"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge-proof.md",
+   "left": "(q - 1)(1 - q)",
+   "right": "(q^{-1} - 1)(1 - q^{-1})",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation-proof.md",
+   "left": "q^3(q^3 + q)",
+   "right": "q^2 + 1",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation-proof.md",
+   "left": "q^4(q^2+1)",
+   "right": "q^2 + 1",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/tetrahedral-simplicial-network-saturation-proof.md",
+   "left": "\\frac{[2]_q^2}{[3]_q^2[4]_q}",
+   "right": "\\frac{1}{(q^2 + 1 + q^{-2})^2(q^2 + q^{-2})}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/type-b-folding-half-twist-proof.md",
+   "left": "\\sigma_i^{-1}",
+   "right": "q^{-1}(\\sigma_i - (q-1))",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/nuclear-interactions/type-b-folding-half-twist.md",
+   "left": "\\sigma_i^2",
+   "right": "(q-1)\\sigma_i + q",
+   "verdict": "local-convention"
+  },
+  {
+   "file": "folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator-proof.md",
+   "left": "1 \\cdot q^{-1}",
+   "right": "q \\cdot q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-proof.md",
+   "left": "q - 1",
+   "right": "q - q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
+   "left": "1 \\cdot q^{-1}",
+   "right": "q \\cdot q^{-1}",
+   "verdict": "hypothesis"
+  },
+  {
+   "file": "folio/quantum-observable-universe/quantum-observable-universes/podles-spinor-curvature-trace-proof.md",
+   "left": "q^2",
+   "right": "q^{-2}",
+   "verdict": "hypothesis"
+  }
+ ]
+}

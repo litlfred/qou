@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L425",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L425",
+      "ref": "docs/coordination/owner-rulings.md#L622",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L622",
       "quote": "Symbols now, D migration waits"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 425"
+      "note": "from owner-rulings.md line 622"
     }
   ],
   "summary": "The flavour-split √q cluster stays on convention C, with √q as a ring symbol; the move to D waits for a derived convention-D pair Skein nucleon formula",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L425",
+  "targetLabel": "docs/coordination/owner-rulings.md#L622",
   "tags": {
     "roles": [
       "adjudicator",

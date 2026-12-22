@@ -307,6 +307,13 @@ for f in "${files[@]}"; do
           echo "▸ $f  [⚠ §7c MIXED generic + archimedean → split into two files per §7c]"
           printf '%s\n' "$body" | grep -nE "$RTYPE|$STRONG" | head -6 | sed 's/^/         /'
           action=1
+        elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ] \
+             && inherited=$(python3 "$ROOT/scripts/lean_inherited_real.py" "$f"); then
+          # Every ℝ here is fixed by an imported declaration, so this file cannot be
+          # generalized on its own (bean qou-9e7p). Informational: it says where the
+          # ring is set, not that the upstream ℝ is needed.
+          echo "▸ $f  [library Lean — ℝ inherited from an import; to generalize, start there]"
+          printf '%s\n' "$inherited" | head -6 | sed 's/^/         from /'
         elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ]; then
           echo "▸ $f  [⚠ §7c base-ring-minimal: ℝ in type but NO archimedean construct → likely gratuitous; generalize to {R}/[Field R]]"
           printf '%s\n' "$body" | grep -nE "$RTYPE" | head -6 | sed 's/^/         ℝ: /'
@@ -427,8 +434,8 @@ echo
 # Author-note Lean-coverage freshness (drift gate; PR #3490 mechanism).
 # The advertised proved-counts drift whenever a proof or conjecture
 # lands; refresh-authors-note.ts --check recomputes from the live tree.
-# Soft-skip when bun or the folio-assistant platform link is missing.
-if command -v bun >/dev/null 2>&1 && [ -e "$(dirname "$0")/../folio-assistant" ]; then
+# Soft-skip when bun or the platform is missing.
+if command -v bun >/dev/null 2>&1 && { [ -e "$(dirname "$0")/../cat-harness-tools" ] || [ -e "$(dirname "$0")/../folio-assistant" ]; }; then
   if ! bun run "$(dirname "$0")/refresh-authors-note.ts" --check >/dev/null 2>&1; then
     action=1
     echo "▸ authors-note Lean-coverage stats STALE (proved-counts drifted)"

@@ -10,7 +10,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "conj:jet-prefix-gb-filtration",
+    "def:jet-prefix-block-idempotent",
     "conj:chirality-from-frobenius-self-pairing",
     "prop:gb-spectral-sequence",
   ],

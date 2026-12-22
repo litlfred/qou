@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import fcntl
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sys
 import time
 from fractions import Fraction as F
@@ -70,7 +71,8 @@ def assemble():
                            "passed": all(lv(tab, N, v)[0] <= lv(tab, N, v)[1] for N in range(3) for v in range(3))},
                           {"name": "exploratory_corrected_values_inside", "passed": all(inside.values())}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ relativistic/nonadiabatic residual cut in atomic units"), indent=2) + "\n")
     print(json.dumps(out, indent=1))
 
 

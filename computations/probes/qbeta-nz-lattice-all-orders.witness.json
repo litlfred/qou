@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-07-27T17:45:11.337819+00:00",
-  "commitSha": "9f5929c34bc2678dfee5363c966087c596399c85",
+  "computedAt": "2026-12-22T18:04:59.905444+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "contour_extraction_radius_stable_branch_closed",
@@ -30,20 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 12,
   "computation": "qbeta-nz-lattice-all-orders",
   "scriptFile": "qbeta_nz_lattice_all_orders_probe.py",
   "scriptHash": "0bc1169ebc95",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_nz_lattice_all_orders_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_nz_lattice_all_orders_probe.py"
   },
   "description": "Beyond the 2-jet (#4401): higher NZ jets of the 4₁ potential and the exact all-orders Φ on the winding lattice, via the corpus A-polynomial machinery (qbeta_nz_even_series_fourone_probe). (1) No odd jets (v odd, corpus-verified). (2) Higher even jets: τ = −i√3, v₃ = −i√3/3 corpus-recognized; v₃/(2τ) = 1/6 EXACT ⇒ the 4-jet multiplies the 2-jet by (1 + u²/6), Eisenstein-arithmetic on the lattice; v₅, v₇ extracted radius-stably and recognition attempted at small height (tiered, see data). (3) All-orders Φ(u_{m,ℓ}) by tracked-branch ray integration at the canonical windings: the sign pattern agrees with the 2-jet arithmetic sign(G) at every tested winding, with worst all-orders deviation from the 2-jet < 2% at the physical scale ln q₀ — the lattice sign mechanism is NOT a truncation artifact. Signs compared within one branch convention. No c_k, no magnitude claim, nothing wired.",
   "contentBlock": "conj:binding-qbeta-complex-volume",

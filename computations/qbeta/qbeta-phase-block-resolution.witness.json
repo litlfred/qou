@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-26T20:59:09.385822+00:00",
-  "commitSha": "ea95c54601855a31bd71c6a7dd33259c3abdbf85",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:10:40.672243+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "delta_reproduces_the_corpus_NF_vector",
@@ -132,24 +132,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3155,
+  "durationMs": 3105,
   "computation": "qbeta-phase-block-resolution",
   "scriptFile": "qbeta_phase_block_resolution_probe.py",
-  "scriptHash": "67c3aec5bd4a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "731ba9e39f38",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -165,8 +170,8 @@
       "a": "(q + 1)/((q**2 + 1)*(q**2 - q + 1))",
       "y_at_z_C": "(q**(3/2) + q + 1)*(q**(7/2) + q**(3/2) + q + 1)/((q + 1)**2*(q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
       "y_at_z_D": "(q**4 + 1)/(q**2 + 1)**2",
-      "contribution_C": "-0.0897698052731703835168999950756833108385323051449381677652430",
-      "contribution_D": "-0.0708500915612808833814502554328820363360874814486906705966811",
+      "contribution_C": "-0.0897698052731703835168999950756833108385323051449248039416926",
+      "contribution_D": "-0.0708500915612808833814502554328820363360874814486838216371115",
       "parity_chi": "odd",
       "parity_a": "neither",
       "parity_y_D": "even"
@@ -189,16 +194,16 @@
       "a": "q**3*(q - 1)/((q**2 + 1)*(q**2 + q + 1))",
       "y_at_z_C": "-q**2*(-sqrt(q) + q**2 + q)*(q**(5/2) + sqrt(q) - q**4 - q**3)/((q + 1)**2*(q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
       "y_at_z_D": "0",
-      "contribution_C": "-0.000542899375756843972320448989709121610677227668145439999360133",
-      "contribution_D": "0.00423807276752580365226430701692905053669990614058239798817195",
+      "contribution_C": "-0.000542899375756843972320448989709121610677227668145096768345117",
+      "contribution_D": "0.00423807276752580365226430701692905053669990614058079015315104",
       "parity_chi": "odd",
       "parity_a": "neither",
       "parity_y_D": "even"
     },
     "commutator_floor_symbolic": "-(q - 1)**2*(q + 1)**2/((q**2 - q + 1)*(q**2 + q + 1))",
-    "commutator_floor_at_q0": "-0.0143595358875304501085086097144759087768871011997172248968326",
-    "two_alpha_C_at_q0": "-0.104672240536457677597729053779868341226096634012801363821219",
-    "two_alpha_D_at_q0": "-0.0809715546812855298376945581304288945762746765078259568867763",
+    "commutator_floor_at_q0": "-0.0143595358875304501085086097144759087768871011997122343439755",
+    "two_alpha_C_at_q0": "-0.104672240536457677597729053779868341226096634012782487420454",
+    "two_alpha_D_at_q0": "-0.0809715546812855298376945581304288945762746765078154328757303",
     "markov_convention": "both, compared — D canonical",
     "assertion_notes": [
       {

@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1443",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint…",
+  "decides": "Which Lamb and helium pieces should I build first?",
+  "statement": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint with the a_e thread.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Propagator + helium, then Hylleraas",
+      "chosen": true
+    },
+    {
+      "label": "Helium only, Lamb waits",
+      "chosen": false
+    },
+    {
+      "label": "Full relativistic vertex now",
+      "chosen": false
+    },
+    {
+      "label": "Report only, stop",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L129",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L129",
+      "quote": "Propagator + helium, then Hylleraas"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVzHAnP2dZKUn9nysX5MNaD"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`prop:dirac-propagator`, `prop:helium-scale-balance`, `rem:helium-hylleraas-convergence`; `/mnt/project-files/lamb-helium-2026-12-15/feasibility.md`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 129"
+    }
+  ],
+  "summary": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L129",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T09:59:47.047395+00:00",
-  "commitSha": "86df9c49b2c8a53a61d7b733fa49972557d0d668",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:09:03.178806+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "theta_and_annihilator_exact",
@@ -30,24 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 10,
   "computation": "qbeta-g3-deformed-blocks-41",
   "scriptFile": "qbeta_g3_deformed_blocks_41.py",
-  "scriptHash": "9282db487407",
-  "scriptCommitSha": "86df9c49b2c8a53a61d7b733fa49972557d0d668",
+  "scriptHash": "96125c83db74",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_deformed_blocks_41.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_deformed_blocks_41.py"
   },
   "description": "A_omega deformed leg, tranche A: GGM sec 5.2 holomorphic blocks A_m/B_m of the deformed 4_1 (q-Hahn Bessel + theta), certified by the theta q-difference, the PROVEN Theorem-14 factorization against the certified u=0 GK/G-series side, and the Theorem-16 annihilator. Exact deformed Z evaluated near the Kashaev ray where the two-saddle trans-series is unsuppressed.",
   "contentBlock": "conj:im-q-physical-role",

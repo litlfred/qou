@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-19T14:51:23.956271+00:00",
-  "commitSha": "4d32aec60d92f77e4173909a108af1e49ef3522d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:17:21.632478+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "zD_minus_bar_zD_is_exactly_h",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 74,
   "computation": "qbeta-ladder-phase-mirror-covariance",
   "scriptFile": "qbeta_ladder_phase_mirror_covariance_probe.py",
   "scriptHash": "50867ba8a6d8",
-  "scriptCommitSha": "2fd53664afd1cecc355fdc619df79a877b8bf856",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,13 +58,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_ladder_phase_mirror_covariance_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_ladder_phase_mirror_covariance_probe.py"
   },
   "description": "Closed form for the Q_beta ladder phase's bar-anomaly, backing the numerically-measured D-frame projection. For alpha = (z-1)h/2 with h bar-odd, bar(alpha)+alpha = h*(z - bar z)/2 for ANY z, so the phase is mirror-covariant iff z is exactly bar-fixed (QOU.QBeta.phaseTwice_bar_odd_iff_z_bar_fixed, sorry-free). Convention C's z = sqrt(q)/(1+q) IS bar-fixed (corpus lemma z_bar_invariant_field, PR #3449) so alpha_C is bar-odd by structure. Convention D's z = q^3/(q^2+1) is not, and its anomaly is EXACTLY h: z_D - bar(z_D) = q - 1/q, symbolically and at both anchors. Hence bar(alpha_D)+alpha_D = h^2/2 and the projection alpha_D - h^2/4 is the UNIQUE mirror-covariant part -- forced, not fitted (QOU.QBeta.phaseTwiceD_sub_hsq_bar_odd). Sec.4 sharpens what the anomaly IS: bar(z_D) = z_D - h is the NEGATIVE-stabilisation loop value, so under D bar EXCHANGES the two Markov loop values -- exactly what mirror must do, since mirroring exchanges positive and negative crossings -- while C's bar-fixed z is mirror-BLIND and misses the exchange by h. The h^2/2 anomaly is therefore not a defect of D but the signature that D tracks the crossing-sign exchange while the phase FORMULA was carried over unchanged from the C frame. And the projection is not a shift: alpha_D - h^2/4 is the same formula at the MEAN of the two loop values, which under D equals the bar-mean (phaseTwice_projected_eq_loopMean, zD_bar_mean_eq_loop_mean). Motivation for using bar-parity as the test: the Ocneanu trace needs a writhe-dependent framing prefactor (Jones 1987 Sec. 5) and writhe is mirror-odd (WritheMarkovInvariance.writhe_inv), so a framing phase must be bar-odd. SCOPE: closes nothing. The projected D phase still leaves a residual ~42x the C-frame one; that residual is untouched and the standing fence against hunting further phase corrections holds. No value wired, no tier moved, D stays canonical.",
   "data": {
@@ -124,5 +132,6 @@
     "source_residual_ratio_projectedD_over_C": "41.94",
     "closes_cds1": false
   },
-  "q0Anchor": "ambiguous"
+  "q0Anchor": "ambiguous",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

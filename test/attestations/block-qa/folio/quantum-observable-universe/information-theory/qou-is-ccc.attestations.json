@@ -100,6 +100,40 @@
         "reviewed_sha": "7fcd20d67cdb2c33ee7856c1aef320504713e34b",
         "evidence": "QOU.qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:67-75): CCC-1 is unit rescaling of the degree-0 subgroup N (unit-stable by hN, from the stated module hypothesis) leaving N and so the boundary quotient unchanged; CCC-3 is mk x = 0 for x in N and mk x = mk y iff -x + y in N. No sorry or axiom; CCC-2 stays outside the statement. Caveat: the vanishing-locus clause is proved by the sibling horizon_conformal_invariance_statement (part 4), and follows from the unchanged ideal.",
         "notes": "Fresh independent review for PR #14882 by a reviewer that did not write the change (the change only links the tuple (C, Theta, G, S) to ex:c-quantum-universe). Whole statement reviewed against the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "83c44ffd8f54",
+          "ts": "73bc14b412a9",
+          "lean": "4e31f3d6836b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-tuple-minimal",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:48:30.000Z",
+        "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
+        "evidence": "qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:62-75): the removed tuple supplied none of the statement's symbols; CCC-1 is the first conjunct (lambda N = N) and CCC-3 the two quotient conjuncts; hN is the stated submodule hypothesis. Pre-existing, unchanged by this edit: M_0, A_k and S_b are not defined in the block, and the vanishing-locus clause is in the sibling horizon_conformal_invariance_statement.",
+        "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
+      },
+      {
+        "field_hash": {
+          "md": "104b3212e178",
+          "ts": "73bc14b412a9",
+          "lean": "4e31f3d6836b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-ccc-notation",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:18:22.000Z",
+        "reviewed_sha": "7be703fc1ba1c269989d7354f9e6e472812f8598",
+        "evidence": "qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:62-76): M_0 and the brane tower A_k are now introduced as in def:jet-horizon; the boundary object is Y (was S_b), defined in def:aeon-boundary. Module hypothesis is DistribMulAction with N unit-stable; CCC-1 is N.map (g.) = N; CCC-3 is the two quotient conjuncts. Vanishing-locus clause and A_0|_Y = 0 are cited (prop:horizon-conformal-invariance item 4, def:jet-horizon), unchanged by this edit.",
+        "notes": "Fresh independent review after the owner card 2026-12-22 'Also fix the boundary definitions' (M_0 and A_k introduced; boundary objects renamed to Y in five blocks)."
       }
     ],
     "proof-statement-integrity": [
