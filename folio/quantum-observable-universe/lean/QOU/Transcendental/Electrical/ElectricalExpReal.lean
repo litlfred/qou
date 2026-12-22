@@ -6,7 +6,7 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 
 Let `A` be a normed algebra over `ℝ` or `ℂ`, for example real matrices, or the bounded operators
 of a representation of the electrical Lie algebra on a normed space. Generators with the
-electrical relations (`t ≠ 0`) are nilpotent (`isNilpotent_of_serrePair`), so they have divided
+electrical relations (`t ≠ 0`) are nilpotent (`pow_eq_zero_of_serrePair`), so they have divided
 powers and their exponential series is the finite sum `DivPow.exp`. The three relations of
 Theorem 4.1 for the exponential series are then those of
 `MathlibExt.Electrical.ElectricalExpBraid`.
@@ -37,11 +37,14 @@ theorem theorem_4_1_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [Norm
         = NormedSpace.exp 𝕜 ((b * c / (a + c + t * a * b * c)) • ε j)
           * NormedSpace.exp 𝕜 ((a + c + t * a * b * c) • ε i)
           * NormedSpace.exp 𝕜 ((a * b / (a + c + t * a * b * c)) • ε j)) := by
+  have hnil : ∀ {e f : A}, SerrePair t e f → IsNilpotent e := fun {e f} hp => by
+    obtain ⟨n, hn⟩ := exists_nat_gt (‖e * f - f * e‖ / ‖t‖)
+    exact ⟨n, pow_eq_zero_of_serrePair hp ((div_lt_iff₀ (norm_pos_iff.mpr ht)).mp hn)⟩
   have hn : ∀ i, IsNilpotent (ε i) := by
     intro i
     by_cases hi : (i : ℕ) + 1 < m
-    · exact isNilpotent_of_serrePair ht (h.near i ⟨i + 1, hi⟩ rfl)
-    · exact isNilpotent_of_serrePair ht (h.near ⟨i - 1, by omega⟩ i (by simp; omega)).symm
+    · exact hnil (h.near i ⟨i + 1, hi⟩ rfl)
+    · exact hnil (h.near ⟨i - 1, by omega⟩ i (by simp; omega)).symm
   have hc : ∀ {n : ℕ}, n ≠ 0 → (n : 𝕜) ≠ 0 := fun hn => Nat.cast_ne_zero.mpr hn
   haveI : IsAddTorsionFree A := ⟨fun n hn x y hxy => by
     have h1 : (n : 𝕜) • x = (n : 𝕜) • y := by simpa only [Nat.cast_smul_eq_nsmul] using hxy
