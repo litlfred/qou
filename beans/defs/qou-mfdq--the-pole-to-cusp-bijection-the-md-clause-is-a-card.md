@@ -2,13 +2,13 @@
 # qou-mfdq
 $schema: bean/1.0.0
 title: 'The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T15:56:47Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T11:20:00Z
 parent: b9cj
 ---
 
@@ -416,3 +416,9 @@ Local branch `claude/mfdq-pole-count-2026-12-19` (commit f0a3342dce6), not pushe
 a math PR waits on the owner's card. All 14 strangler ratchets, nonexact and KG
 checks clean. Still open (do not close): the geometric half (existence of the
 `n`-tetrahedron triangulation, shapes seeded by the roots) and what `n` is.
+
+## 2026-12-22: closed, all three findings are settled on main (thread "Work the backlog, lane 1 of 3")
+- Finding 1: clause (1) of conj:algebraic-geometric-dilog-equivalence now matches n roots with n ideal tetrahedra, and a note says n is not pinned. The "4 vertices" wording is gone.
+- Finding 2: the theorem is named `denomPolyLocal_roots_explicit`; the old name survives only in its rename note.
+- Finding 3: `scripts/lean-structure-word-audit.py` catches this class (its self-test uses the old name).
+Checked by reading main at 7411057e3e; no change was needed.
