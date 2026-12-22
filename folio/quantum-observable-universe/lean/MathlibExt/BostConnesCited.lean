@@ -363,7 +363,8 @@ structure HeckeRelations (H : Type*) [Ring H] [StarRing H] [Algebra ℚ H]
 /-- **Prop. 18 (named hypothesis).** `H`, standing for the rational Hecke algebra `H_ℚ`, with its
 elements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every algebra with
 involution carrying elements that satisfy the relations receives exactly one `*`-homomorphism
-from `H` matching the generators. The partial result proved in `BostConnesHecke.lean`
+from `H` matching the generators `μ n`, `n ≥ 1`, and `e γ`. (`μ 0` is a junk value that no relation
+constrains, so asking `f (μ 0) = μ' 0` would make the statement false for `H_ℚ`.) The partial result proved in `BostConnesHecke.lean`
 (`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`.
 
 Cited result: bost-connes1995#proposition:18 -/
@@ -372,7 +373,7 @@ def BostConnesProp18 (H : Type) [Ring H] [StarRing H] [Algebra ℚ H] [StarModul
   HeckeRelations H QmodZ μ e ∧
     ∀ (B : Type) [Ring B] [StarRing B] [Algebra ℚ B] [StarModule ℚ B] (μ' : ℕ → B)
       (e' : QmodZ → B), HeckeRelations B QmodZ μ' e' →
-      ∃! f : H →⋆ₐ[ℚ] B, (∀ n, f (μ n) = μ' n) ∧ ∀ γ, f (e γ) = e' γ
+      ∃! f : H →⋆ₐ[ℚ] B, (∀ n, 0 < n → f (μ n) = μ' n) ∧ ∀ γ, f (e γ) = e' γ
 
 /-! ## Thm. 5: the phase transition and the broken Galois symmetry -/
 
