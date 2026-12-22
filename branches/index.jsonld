@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-q-dilogarithm-refutation/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-q-dilogarithm-refutation/_build-record.json"
+      },
+      "slug": "claude-q-dilogarithm-refutation",
+      "branch": "claude/q-dilogarithm-refutation",
+      "commit": "3fbd31cbe086249de17f51b2cf7ad9724d189b3e",
+      "builtAt": "2026-12-22T16:13:53Z",
+      "pr": 17326,
+      "title": "Replace the q-dilogarithm uniqueness conjecture by its refutation"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -16,8 +32,8 @@
       },
       "slug": "claude-project-thread-7qhxct",
       "branch": "claude/project-thread-7qhxct",
-      "commit": "de7eacda0c51225da54cab6257cfd46701f7f79c",
-      "builtAt": "2026-12-22T12:23:49Z",
+      "commit": "dbb1e3a6554f31644bf90e9277efe109c8afef58",
+      "builtAt": "2026-12-22T15:57:22Z",
       "pr": 17382,
       "title": "Prove seventeen cited results in Lean"
     },
