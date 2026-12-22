@@ -13,21 +13,32 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-- The KZ connection form `ω_κ(z)(u) = κ Σ_{a,b} (u_a-u_b)/(z_a-z_b) (ρ(s_ab) - c)`,
-as a real-linear map in `u`. -/
-noncomputable def kzForm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z : Fin n → ℂ) :
+/-- The KZ connection form for an arbitrary residue family `Ω`:
+`ω_κ(z)(u) = κ Σ_{a,b} (u_a-u_b)/(z_a-z_b) Ω_ab`, as a real-linear map in `u`. -/
+noncomputable def kzFormOf (Ω : Fin n → Fin n → A) (κ : ℂ) (z : Fin n → ℂ) :
     (Fin n → ℂ) →L[ℝ] A :=
-  ∑ a, ∑ b, (κ * (z a - z b)⁻¹) • kzL ρ c a b
+  ∑ a, ∑ b, (κ * (z a - z b)⁻¹) • kzLOf Ω a b
 
 /-- The coefficient `-κ/(z_a - z_b)²` of the derivative of `kzForm`. -/
 noncomputable def kzCoeff' (κ : ℂ) (z : Fin n → ℂ) (a b : Fin n) : ℂ :=
   -(κ * ((z a - z b) ^ 2)⁻¹)
 
-/-- The derivative of `kzForm` in `z`:
-`ω'(z)(δ)(u) = -κ Σ_{a,b} (δ_a-δ_b)(u_a-u_b)/(z_a-z_b)² (ρ(s_ab) - c)`. -/
+/-- The derivative of `kzFormOf` in `z`:
+`ω'(z)(δ)(u) = -κ Σ_{a,b} (δ_a-δ_b)(u_a-u_b)/(z_a-z_b)² Ω_ab`. -/
+noncomputable def kzForm'Of (Ω : Fin n → Fin n → A) (κ : ℂ) (z : Fin n → ℂ) :
+    (Fin n → ℂ) →L[ℝ] (Fin n → ℂ) →L[ℝ] A :=
+  ∑ a, ∑ b, (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b)
+
+/-- The KZ connection form `ω_κ(z)(u) = κ Σ_{a,b} (u_a-u_b)/(z_a-z_b) (ρ(s_ab) - c)`,
+as a real-linear map in `u`: `kzFormOf` at the permutation residues. -/
+noncomputable def kzForm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z : Fin n → ℂ) :
+    (Fin n → ℂ) →L[ℝ] A :=
+  kzFormOf (resid ρ c) κ z
+
+/-- The derivative of `kzForm` in `z`: `kzForm'Of` at the permutation residues. -/
 noncomputable def kzForm' (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z : Fin n → ℂ) :
     (Fin n → ℂ) →L[ℝ] (Fin n → ℂ) →L[ℝ] A :=
-  ∑ a, ∑ b, (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b)
+  kzForm'Of (resid ρ c) κ z
 
 theorem kzForm_apply (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z u : Fin n → ℂ) :
     kzForm ρ κ c z u = κ • kzOp ρ c z u := by
