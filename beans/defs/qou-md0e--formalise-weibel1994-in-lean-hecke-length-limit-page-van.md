@@ -1,7 +1,6 @@
 ---
 # qou-md0e
-$schema: bean/1.0.0
-title: 'Formalise weibel1994 in Lean (cor:hecke-length-limit-page-vanishing, provedIn)'
+title: Formalise weibel1994 in Lean (cor:hecke-length-limit-page-vanishing, provedIn)
 status: in-progress
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T18:35:37Z
 parent: qou-pcit
 ---
 
@@ -35,3 +34,8 @@ Lean proves the statement weibel1994 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Proved on the same branch for q not a root of unity: `hecke_generic_limit_page`. Still open: q a root of unity with [k]_q nonzero for all k <= n, which needs the seminormal representation with only the units it uses at size n.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). `hecke_generic_limit_page` is on main and is the lean.ref. Stays open for q a root of unity.

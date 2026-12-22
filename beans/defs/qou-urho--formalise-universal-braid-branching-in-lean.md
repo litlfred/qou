@@ -1,16 +1,15 @@
 ---
 # qou-urho
-$schema: bean/1.0.0
-title: 'Formalise in Lean the cited result prop:universal-braid-branching (provedIn wenzl1988)'
-status: in-progress
+title: Formalise in Lean the cited result prop:universal-braid-branching (provedIn wenzl1988)
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
-parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T18:35:31Z
+parent: qou-pcit
 ---
 
 Block `prop:universal-braid-branching` (folio/quantum-observable-universe/mass-endomorphism/universal-braid-branching.ts) is provedIn `wenzl1988` (§2, Cor. 2.3 (iterated single-step Young-lattice branching V_λ↓_{H_m(q)} = ⊕_{μ⊢m} f^{λ/μ} V_μ for semisimple Iwahori–Hecke algebras, after hoefsmit1974, §2.3)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-urho"]`.
@@ -28,3 +27,8 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character` (standard axioms only), local branch lane2-braid-characters, patch in /mnt/project-files/braid-characters-2026-12-22/; needs an owner card before a PR.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of prop:universal-braid-branching is `QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.

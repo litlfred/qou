@@ -1,8 +1,7 @@
 ---
 # qou-vfgm
-$schema: bean/1.0.0
-title: 'Formalise jimbo1986 in Lean (prop:quantum-schur-weyl-duality, provedIn)'
-status: in-progress
+title: Formalise jimbo1986 in Lean (prop:quantum-schur-weyl-duality, provedIn)
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T18:35:34Z
 parent: qou-pcit
 ---
 
@@ -36,3 +35,8 @@ Lean proves the statement jimbo1986 gives at the locator above, in the form the 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/14129 (#14129: q-Schur–Weyl double commutant for U_q(sl₂) on V^{⊗n} in Lean), linked 2026-12-22 when the owner chose "File all of them".
 
 2026-12-22 (moved here from the front-matter field updated_at, which it had broken; text as written): `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of prop:quantum-schur-weyl-duality is `QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.

@@ -1,8 +1,7 @@
 ---
 # qou-x1ex
-$schema: bean/1.0.0
-title: 'Formalise mathas1999 in Lean (prop:jucys-murphy-central-elements-qou, provedIn)'
-status: in-progress
+title: Formalise mathas1999 in Lean (prop:jucys-murphy-central-elements-qou, provedIn)
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T18:35:33Z
 parent: qou-pcit
 ---
 
@@ -34,3 +33,8 @@ Lean proves the statement mathas1999 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum` (lean/BraidKnotOctonion/JucysMurphySpectrum.lean), commit 8e0e527b79 on local branch lane2-markov-weights; e_l(J_1..J_n) is central and acts on the seminormal block mu as e_l({q^{2c}}), all n, over a commutative ring with GenericUnits q. Waits for the owner's card on the PR.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of prop:jucys-murphy-central-elements-qou is `QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.

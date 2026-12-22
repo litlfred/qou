@@ -1,7 +1,6 @@
 ---
 # qou-4r7w
-$schema: bean/1.0.0
-title: 'Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)'
+title: Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)
 status: in-progress
 type: task
 priority: normal
@@ -9,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T18:35:39Z
 parent: qou-pcit
 ---
 
@@ -32,3 +31,8 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): part 2 of the lemma proved on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. `quantum_schur_weyl_duality_sl2`, `mult_spin`. Same block as qou-gmi3; close with it when merged.
 
 2026-12-22 (moved here from a front-matter line it had broken; text as written): `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). All three parts are proved on main, but lean.ref names parts 1 and 3 only. A single theorem for lean.ref is next on lane2-wave3.

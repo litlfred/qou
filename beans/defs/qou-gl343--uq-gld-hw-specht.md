@@ -1,15 +1,14 @@
 ---
 # qou-gl343
-$schema: bean/1.0.0
 title: 'G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - schur-weyl
 created_at: 2026-11-15T10:20:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T18:35:38Z
 parent: qou-qs0e
 ---
 
@@ -60,3 +59,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; dim HW_mu = f^mu and density now hold over any field, HW_mu = S_lambda(mu) in characteristic 0 (was: ordered field), on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. Still open: that identification in characteristic p.
 
 2026-12-22 (moved here from the front-matter field updated_at, which it had broken; text as written): `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). HW_mu = S_lambda(mu) holds on main over any field of characteristic 0. Stays open for characteristic p only; claim released.

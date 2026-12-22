@@ -1,7 +1,6 @@
 ---
 # qou-qy9v
-$schema: bean/1.0.0
-title: 'Formalise in Lean the U_q(sl2)-H_n(q) Schur-Weyl decomposition of V^{⊗n} for q not a root of unity (cited jimbo1986 in cor:descartes-knot-eigenbasis)'
+title: Formalise in Lean the U_q(sl2)-H_n(q) Schur-Weyl decomposition of V^{⊗n} for q not a root of unity (cited jimbo1986 in cor:descartes-knot-eigenbasis)
 status: in-progress
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T18:35:38Z
 parent: qou-pcit
 ---
 
@@ -56,3 +55,8 @@ touched yet.
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. gl2 image = sl2 image (`adjoin_sl2GensEnd_eq_uqImage`) proved from the existing `smul_weightEnd_mem_adjoin_kSl2`; it overlaps `uqImage_two_eq_adjoin_slGens` on branch claude/sl2-image-equals-gl2-image-2026-12-19, so only one of the two is needed. Still open for conj:descartes-knot-eigenbasis-general-q: detection and spanning over a general field, and the highest weight in characteristic p.
 
 2026-12-22 (moved here from the front-matter field updated_at, which it had broken; text as written): `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). The general field is done (`quantum_schur_weyl_duality_sl2`). What is left is content: conj:descartes-knot-eigenbasis-general-q still reads as a conjecture and cor:descartes-knot-eigenbasis still names the real case. Next on local branch lane2-wave3, needs the owner's card.

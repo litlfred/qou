@@ -1,8 +1,7 @@
 ---
 # qou-1eiy
-$schema: bean/1.0.0
 title: Formalise bozejko-speicher1991 in Lean (prop:q-gaussian-obstruction-at-q0, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T13:26:32Z
+updated_at: 2026-12-22T18:35:35Z
 parent: qou-pcit
 ---
 
@@ -41,3 +40,8 @@ Proved in Lean, whole statement, nothing cited any more: BraidKnotOctonion/QGaus
 ## 2026-12-22, backlog lane 2 (evening)
 
 Correction: the Lean style check (strangler) had failed on the first version (8 findings: analysis outside QOU/Transcendental, field class). Reorganised at e154687dcb: algebra over any commutative ring in MathlibExt/CrossingMomentAlgebra.lean, one analytic statement per file under QOU/Transcendental/BraidKnotOctonion/QGaussianObstruction/. Same theorem name and statement; axioms propext, Classical.choice, Quot.sound.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of prop:q-gaussian-obstruction-at-q0 is `BraidKnotOctonion.QGaussian.q_gaussian_obstruction`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.
