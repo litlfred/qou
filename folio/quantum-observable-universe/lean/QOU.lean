@@ -2711,6 +2711,7 @@ import QOU.Observations.SubstrateParameterLocality
 import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.TorusLinkT2nConway
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
+import QOU.Observations.TransseriesDerivation
 import QOU.Observations.VolumeOrderRule
 import QOU.Observations.benzene_threading_emergence
 import QOU.Observations.centered_hecke_variance_positive
@@ -2968,6 +2969,7 @@ import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
+import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
@@ -2987,9 +2989,11 @@ import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
+import QOU.StandardModel.RankTwoProductForm
+import QOU.StandardModel.RankTwoProductFormModel
+import QOU.StandardModel.RankTwoProductFormGlue
 import QOU.StandardModel.RankTwoColourJunction
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
-import QOU.StandardModel.RankTwoProductForm
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
@@ -6323,7 +6327,10 @@ import QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
+import QOU.Transcendental.StandardModel.PhotonBethePrefactorBridge
 import QOU.Transcendental.StandardModel.PhotonDiscussionChecks
+import QOU.Transcendental.StandardModel.PhotonModeDensityHeat
+import QOU.Transcendental.StandardModel.PhotonModeDensityLatticeCLT
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
 import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal

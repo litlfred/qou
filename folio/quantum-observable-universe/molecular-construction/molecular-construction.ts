@@ -79,6 +79,7 @@ export default chapter({
         "helium-scale-balance",
         "helium-scale-balance-proof",
         "helium-hylleraas-convergence",
+        "helium-relativistic-finite-mass",
         "rydberg-qdim-ladder-not-rydberg",
         "p-shell-term-ratio",
         "p-shell-term-ratio-proof",
