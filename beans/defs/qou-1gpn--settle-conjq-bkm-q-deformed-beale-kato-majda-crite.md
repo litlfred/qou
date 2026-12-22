@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:34Z
-updated_at: 2026-12-22T16:22:00Z
+updated_at: 2026-12-22T16:54:00Z
 parent: b9cj
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T16:09:26Z_ — Claimed by clt-local — pushed to cat/cat-harness/be
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 SETTLED AT FINITE RANK in Lean, not yet in a PR (patch: /mnt/project-files/open-conjectures-lane/q-bkm-finite-rank.patch). `QOU/Transcendental/FluidDynamics/FiniteRankQNavierStokes.lean` and the one-theorem files under `FiniteRankFlow/`. On a finite-dimensional space of divergence-free 1-forms, with v' = β(Dv, v) - νLv, β any bilinear Lamb term, L >= 0, ν >= 0: `bkm_criterion`, a solution on [0,T) extends past T iff ∫|Dv| < ∞. The iff has content: `blowup_solves` and `blowup_not_extends` give v = 1/(1-t). `global_solution`: if ⟪β(ω,v),v⟫ = 0 there is exactly one solution for all time, smooth, energy non-increasing, so the integral is always finite, which is the block's second sentence. Axioms propext, Classical.choice, Quot.sound. Why finite rank is the natural case: the snake identities make the aether dualizable, so a realisation in vector spaces is finite-dimensional. STILL OPEN: the compressible system of def:q-navier-stokes (variable density, quantum potential, viscous stress), infinite-dimensional realisations, and any bound uniform in the rank. The old class `QBKMContext` assumes both directions and should be retired when the block is updated (owner card needed).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Included in the owner card of 2026-12-22 on the dilogarithm limit, as a Lean-only part.

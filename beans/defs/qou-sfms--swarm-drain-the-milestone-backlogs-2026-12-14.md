@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:52:27Z
+updated_at: 2026-12-22T16:54:00Z
 parent: qou-swrm
 ---
 
@@ -518,3 +518,7 @@ Lane F5 (36 items): 7 closed as already on main. Five Lean results are on branch
 ## 2026-12-22T16:52Z thread "Drain the exposition backlog lane"
 
 Lane C (exposition): 40 of 223 closed (ga2n, sq0y with PR 17282). PR 17376 (page of Lean files without a block) merged. 24 rewording PRs, 17350 to 17373, wait on an owner merge card.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-gkco completed. qou-icx5 and qou-03lh proved (every regime of the dilogarithm limit). Two owner cards open in the lane thread.

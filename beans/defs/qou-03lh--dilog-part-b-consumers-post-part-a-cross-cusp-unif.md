@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T20:47:13Z
-updated_at: 2026-12-22T16:24:05Z
+updated_at: 2026-12-22T16:54:00Z
 parent: qou-r9ih
 ---
 
@@ -33,3 +33,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:24:05Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Cross-cusp uniformity PROVED in Lean, not yet in a PR (patch `dilog-uniform-to-cusp.patch` in /mnt/project-files/open-conjectures-lane/). `archimedeanLimit_uniform`: as q -> 1-, n(1-q) -> infinity, (1-q) log Φ_n(x;q) -> Li2(x) with one rate for all 0 <= x <= 1 - η(1-q). The bean also names "Kashaev pairing" and "consumer wiring": the consumers of the conjecture block are borromean-bloch-group-element, phi-q-wkb-greens-function, algebraic-geometric-dilog-equivalence and archimedean-functor-uniqueness; they are re-pointed in the same PR if the owner approves the paper edit. No separate statement of a Kashaev pairing was found under this bean. Owner card posted 2026-12-22.

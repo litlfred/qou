@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:17:08Z
-updated_at: 2026-12-22T16:23:46Z
+updated_at: 2026-12-22T16:54:00Z
 parent: qou-r9ih
 ---
 
@@ -36,3 +36,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:23:46Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROVED in Lean, not yet in a PR (patches `dilog-branch-point-limit.patch`, `dilog-limit-theorem.patch` in /mnt/project-files/open-conjectures-lane/). `regLog_limit` (`QOU/Transcendental/MassTheory/DilogPartBOffResonance.lean`): for 0 < x < 1, q -> 1+, n(q-1) -> infinity, (1-q) log Φ_n(x;q) less the pole log(xq^k) and the phase iπ of each negative factor tends to Li2(x) - π²/3, uniformly over the q with |1 - xq^k| >= η(q-1). This is the limit of the product itself. The assembly already on main (`tendsto_partB_total_joint_of_no_resonance`, `ae_partB_total_tendsto`) used the tail Σ log(1-q^-j), which is the negative half only when the crossing falls exactly on a power of q; its docstring says the reindexing was left out. `exists_offResonance` shows such q accumulate at 1. Without a distance condition the statement is false (`not_tendsto_boundary_zero`). Owner card posted 2026-12-22; complete on merge.

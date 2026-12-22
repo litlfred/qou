@@ -2,13 +2,13 @@
 # qou-gkco
 $schema: bean/1.0.0
 title: 'Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-06T22:48:21Z
-updated_at: 2026-12-22T16:23:30Z
+updated_at: 2026-12-22T16:54:00Z
 parent: qou-r9ih
 ---
 
@@ -383,3 +383,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:23:30Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED on its 2026-11-22 corrected question. On main, recompiled from source 2026-12-22 (base f569ad058e): `cLiTwoExt` continues Li2 to C minus [1, infinity) (`analyticOnNhd_cLiTwoExt`); `cLiTwoExt_reflection` is the Euler reflection on all of C minus the two cuts, so off the disc; `invCombo_eq` is the inversion Li2(w) + Li2(1/w) + log(-w)²/2 = -π²/6 on C minus [0, infinity). Not done, and not mathematics: renaming for and offering to Mathlib, an outside contribution that is the owner's to start.
