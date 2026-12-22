@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-1nclwx",
-    "sha": "894ece56295e8b3f40818b379b3ab5a4bbd8b241",
+    "sha": "d02a9144ef04fb3a160208c03ce1bfa066c72563",
     "pr": "claude/project-thread-1nclwx",
-    "run": "51108883919"
+    "run": "51141376153"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "QOU branch, PR and merge workflow",
       "description": "\"How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules.\"",
       "instructionsPath": "skills/local/qou-merge-workflow.md",
-      "instructionLines": 595,
+      "instructionLines": 602,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

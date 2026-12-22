@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 103806,
+ "pages": 104295,
  "unresolved": [
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -5019,6 +5019,10 @@
   {
    "page": "en/cat-harness/tools/qou/crate-qou-scene/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/cat-harness/tools/qou/crate-qou-scene/"
+  },
+  {
+   "page": "en/cat-harness/tools/qou/crate-qou-shaders-native/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/cat-harness/tools/qou/crate-qou-shaders-native/"
   },
   {
    "page": "en/cat-harness/tools/qou/crate-qou-shaders/index.html",
@@ -15025,6 +15029,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/abbes2022/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/abbott-nguyen-rasmussen2023/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/abbott-nguyen-rasmussen2023/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/abdo2009/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/abdo2009/"
   },
@@ -15135,6 +15143,18 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/aitken1956/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/aitken1956/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/akemann-etal1997/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/akemann-etal1997/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/akemann-gorski-kieburg2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/akemann-gorski-kieburg2022/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/akemann-nagao2011/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/akemann-nagao2011/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/alber2026-so42-lamb-shifts-decay-rates/index.html",
@@ -15275,6 +15295,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/andre2004-motifs/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/andre2004-motifs/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/andreoli-etal2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/andreoli-etal2025/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/andrews-petsche2020/index.html",
@@ -15677,6 +15701,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/balazs-seppalainen2010/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/baldwin-sivek2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/baldwin-sivek2025/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/ballantine2024/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/ballantine2024/"
   },
@@ -15817,6 +15845,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bazhanov-mangazeev-sergeev2007-faddeev-volkov/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/bazhanov-mangazeev-sergeev2007/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bazhanov-mangazeev-sergeev2007/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/bazhanov-mangazeev-sergeev2008/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bazhanov-mangazeev-sergeev2008/"
   },
@@ -15909,6 +15941,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/beliakova-le2011/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/belin-etal2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/belin-etal2026/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/belkale-fakhruddin-mukhopadhyay2023/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/belkale-fakhruddin-mukhopadhyay2023/"
   },
@@ -15941,8 +15977,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/benders1962/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/benedetti-etal2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/benedetti-etal2025/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/benedetti-petronio/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/benedetti-petronio/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/benizri-troost2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/benizri-troost2025/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/benkart-et-al2011/index.html",
@@ -15983,6 +16027,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/berg1995/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/berg1995/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/bergh-schnurer2019/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bergh-schnurer2019/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/bergman1978/index.html",
@@ -16305,6 +16353,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/blanes-casas-oteo-ros2009/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/blatt-etal2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/blatt-etal2025/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/blatt-reiter-schikorra2015/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/blatt-reiter-schikorra2015/"
   },
@@ -16373,8 +16425,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/blum-hagedorn-hohenegger2008/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/boalch2001/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/boalch2001/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/boalch2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/boalch2002/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/boas1954/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/boas1954/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/bobkov-gotze2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bobkov-gotze2010/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/bochnak-coste-roy1998/index.html",
@@ -16497,6 +16561,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borasoy-meissner-1995/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/borcea-branden-liggett2009/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borcea-branden-liggett2009/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/borcea-branden2009/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borcea-branden2009/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/borel1974/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borel1974/"
   },
@@ -16513,12 +16585,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borodin-okounkov-olshanski2000/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/boros-moll2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/boros-moll2002/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/bost-connes1995/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/bost-connes1995/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/boughezal-etal2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/boughezal-etal2026/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/bourbaki1968/index.html",
@@ -16671,6 +16751,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/brio-wu1988/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/brio-wu1988/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/brion-etal2012/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/brion-etal2012/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/brittenham-jensen2006/index.html",
@@ -16981,6 +17065,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/casimir1948/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/caspers-isono-wasilewski2019/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/caspers-isono-wasilewski2019/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/casselman1994/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/casselman1994/"
   },
@@ -17113,6 +17201,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/chattopadhyay-dutta-mukherjee-neetu2019/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/chatzidakis-hardouin-singer2007/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/chatzidakis-hardouin-singer2007/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/chekhov-fock1999/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
@@ -17211,6 +17303,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/chevalley-weil1934/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/chevalley-weil1934/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/chhaibi-etal2020/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/chhaibi-etal2020/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/chinta-jorgenson-karlsson-smajlovic2025/index.html",
@@ -17541,6 +17637,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/crampe-poulain-dandecy2020/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/creignou-diet2008/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/creignou-diet2008/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/creutzig-milas2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/creutzig-milas2014/"
   },
@@ -17619,6 +17719,18 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/dalfovo1999/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dalfovo1999/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/damgaard-etal2000/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/damgaard-etal2000/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/damgaard-nishigaki2001/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/damgaard-nishigaki2001/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/damgaard-splittorff-verbaarschot2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/damgaard-splittorff-verbaarschot2010/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/damour1993/index.html",
@@ -17789,6 +17901,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/delius-gould-zhang1994/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/deloera-etal2006/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/deloera-etal2006/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/deloera-etal2008/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/deloera-etal2008/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/deloera-hemmecke-koeppe2013/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/deloera-hemmecke-koeppe2013/"
   },
@@ -17887,6 +18007,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/diekert1990/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/diekert1990/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/dieng-schwarz2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dieng-schwarz2002/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/dietrich-buchecker-sauvage1989/index.html",
@@ -18117,6 +18241,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/drellhearn1966/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/dreyfus-poulet2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dreyfus-poulet2025/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/drinfeld1983/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/drinfeld1983/"
   },
@@ -18209,6 +18337,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dupont-sah1982/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/duppala-etal2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/duppala-etal2026/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/dupuis-girelli-livine2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dupuis-girelli-livine2014/"
   },
@@ -18227,6 +18359,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/duval-kook-lee-martin-simplicial-resistance/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/duval-kook-lee-martin-simplicial-resistance/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/dvali-funcke2016/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/dvali-funcke2016/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/dvorak-kolmogorov2024/index.html",
@@ -18325,8 +18461,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/einstein1955/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/ekbatani-natura-vegh2021/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/ekbatani-natura-vegh2021/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/eldan-shamir2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/eldan-shamir2022/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/elhatisari-et-al-2016-quantum-phase-transition/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/elhatisari-et-al-2016-quantum-phase-transition/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/elias-etal2020/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/elias-etal2020/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/elias-hogancamp-full-twists/index.html",
@@ -18485,6 +18633,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/faddeevniemi1997/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/faifman2020/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/faifman2020/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/falbel-et-al2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/falbel-et-al2014/"
   },
@@ -18507,6 +18659,14 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/fantini-wheeler2024/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fantini-wheeler2024/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/faraday-etal2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/faraday-etal2026/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/farchioni-etal2000/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/farchioni-etal2000/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/farkas-kra1992/index.html",
@@ -18559,6 +18719,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/fennrourke1979/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/feray-meliot-nikeghbali2013/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/feray-meliot-nikeghbali2013/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/feray-meliot-nikeghbali2019/index.html",
@@ -18721,6 +18885,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/foot1994/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/fore-etal2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fore-etal2022/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/forrester-nagao-honner1999/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/forrester-nagao-honner1999/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/forster1981/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/forster1981/"
   },
@@ -18755,6 +18927,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/franks1987/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/franks1987/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/freches-etal2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/freches-etal2025/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/frechet-shohat1931/index.html",
@@ -18917,6 +19093,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fulman2003/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/fulman2005-inductive/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fulman2005-inductive/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/fulman2005/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/fulman2005/"
   },
@@ -18931,6 +19111,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/funaba-ohara2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/funaba-ohara2014/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/funano2009/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/funano2009/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/funk-neubauer2008-tridiagonal/index.html",
@@ -18993,6 +19177,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/futer-kalfagianni-purcell2008/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/futer-kalfagianni-purcell2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/futer-kalfagianni-purcell2010/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/gabrielov1974dynkin/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/gabrielov1974dynkin/"
   },
@@ -19045,8 +19233,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/gao-jing2024/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/garbaczewski-kondrat-olkiewicz1997/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garbaczewski-kondrat-olkiewicz1997/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/garbe-vondrak2018/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garbe-vondrak2018/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/garcia-redondo-et-al2025-effective-resistance/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garcia-redondo-et-al2025-effective-resistance/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/garciaberro-etal2012/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garciaberro-etal2012/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/garciaetxebarria2018/index.html",
@@ -19139,6 +19339,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/garoufalidis2004/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garoufalidis2004/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/garoufalidis2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/garoufalidis2010/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/garoufalidis2012/index.html",
@@ -19565,6 +19769,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/grandis2026/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/granger-schulze2006/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/granger-schulze2006/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/granssamuelsson2020/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/granssamuelsson2020/"
   },
@@ -19697,6 +19905,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/gueritaud2006/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/guhr-etal1999/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/guhr-etal1999/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/guilhot-lecouvey-tarrago2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/guilhot-lecouvey-tarrago2022/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/guillera-sondow2008-double-integrals-lerch/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/guillera-sondow2008-double-integrals-lerch/"
   },
@@ -19811,6 +20027,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/hahn-et-al2024/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hahn-et-al2024/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/haimi-hedenmalm2013/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/haimi-hedenmalm2013/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/hain1997-malcev/index.html",
@@ -19973,6 +20193,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/heckman-opdam1987/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/hedenmalm-haimi2014/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hedenmalm-haimi2014/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/heidenreich2018/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/heidenreich2018/"
   },
@@ -20063,6 +20287,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/hilbert1890/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hilbert1890/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/hill-etal2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hill-etal2002/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/hill-simmons-2003/index.html",
@@ -20173,6 +20401,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hosotani-yamatsu2015/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/hossein-starr2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hossein-starr2022/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/hoyer2024/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/hoyer2024/"
   },
@@ -20271,6 +20503,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/ip2012/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/ip2012/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/isaacson-etal2021/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/isaacson-etal2021/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/isaev-ogievetsky2005/index.html",
@@ -20427,6 +20663,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/jerison-lee1987/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/jerison-lee1987/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/jesusvalls2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/jesusvalls2026/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/jimbo1986/index.html",
@@ -20673,8 +20913,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kassel2008/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/kathuria2020/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kathuria2020/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/kato1950/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kato1950/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/katselis-etal2021/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/katselis-etal2021/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/kattan2024/index.html",
@@ -20771,6 +21019,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/kenyon-pemantle2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kenyon-pemantle2014/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kenyon-schlenker2005/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kenyon-schlenker2005/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/kenyon-wilson2011/index.html",
@@ -21069,6 +21321,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kondo-saito2009/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/kondo1984/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kondo1984/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/kondo2009/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kondo2009/"
   },
@@ -21149,6 +21405,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/koutschan2013/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/kovacs-pittler2012/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kovacs-pittler2012/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/kraehmer2004/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kraehmer2004/"
   },
@@ -21203,6 +21463,30 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/kuhlmann-matusinski-2012/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuhlmann-matusinski-2012/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-etal2016/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-etal2016/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2015/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2015/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-inhomogeneous/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-inhomogeneous/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-multispecies-totally/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-multispecies-totally/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-multispecies/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016-multispecies/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/kuniba-maruyama-okado2016/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/kuniba-okado-yamada2013/index.html",
@@ -21437,6 +21721,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/layzer1959/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/lazag2019/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lazag2019/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/lazard1955/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lazard1955/"
   },
@@ -21459,6 +21747,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/le2006/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/le2006/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/leake2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/leake2022/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/lebed2013-braided-systems/index.html",
@@ -21677,6 +21969,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lindner-weiser1996/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/lipton-nair2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lipton-nair2022/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/litlfred-mathlib4/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/litlfred-mathlib4/"
   },
@@ -21771,6 +22067,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/lu1999/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lu1999/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/lubeck-malle2016/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/lubeck-malle2016/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/luck-schick1999/index.html",
@@ -22225,12 +22525,24 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/meissner2010/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/meli-dillery2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/meli-dillery2026/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/meliot-nikeghbali2014/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/meliot-nikeghbali2014/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/meliot2010/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/meliot2010/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/meliot2011/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/meliot2011/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/mellit2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/mellit2025/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/mellor-melvin2003/index.html",
@@ -22323,6 +22635,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/minahan-ramond-warner1990/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/minahan-ramond-warner1990/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/mingo-sniady-speicher2007/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/mingo-sniady-speicher2007/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/minkov1996/index.html",
@@ -22433,6 +22749,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/morita2014/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/morozov1994/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/morozov1994/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/morrison-penneys-plavnik2018/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/morrison-penneys-plavnik2018/"
   },
@@ -22515,6 +22835,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/mostow1968/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/mostow1968/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/mousavi2016/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/mousavi2016/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/mueger-roberts-tuset2002/index.html",
@@ -22805,6 +23129,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/nink-reuter-2013/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/nishigaki-damgaard-wettig1998/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/nishigaki-damgaard-wettig1998/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/niu-kamien2026-laves/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/niu-kamien2026-laves/"
   },
@@ -22919,6 +23247,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/olivarespilon2017/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/olivarespilon2017/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/olshanetsky-rogov1997/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/olshanetsky-rogov1997/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/onn2006/index.html",
@@ -23111,6 +23443,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/pekeris1959/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pekeris1959/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/pemantle-peres2011/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pemantle-peres2011/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/pemantle-wilson-melczer2024/index.html",
@@ -23353,6 +23689,18 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/purcell2020-hyperbolic-knot-theory/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/pushpa-etal2012-quaternion/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pushpa-etal2012-quaternion/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/pushpa-etal2012-quaternionoctonion/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pushpa-etal2012-quaternionoctonion/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/pushpa-etal2012/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pushpa-etal2012/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/pusz-woronowicz1978/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/pusz-woronowicz1978/"
   },
@@ -23371,6 +23719,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/qi2016-alpha-probe/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/qi2016-alpha-probe/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/qin-hobert-khare2017/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/qin-hobert-khare2017/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/quevedo-schachner2024/index.html",
@@ -23681,6 +24033,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/rowell2005-unitary-mtc/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/roy2008/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/roy2008/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/rozansky1995/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/rozansky1995/"
   },
@@ -23737,6 +24093,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sagan2001/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/sahai2024/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sahai2024/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/saito-regular-weights/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/saito-regular-weights/"
   },
@@ -23751,6 +24111,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/saito2014-qboson/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/saito2014-qboson/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/sakurai2017/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sakurai2017/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/salasnich2007/index.html",
@@ -23795,6 +24159,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/sauloy2004/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sauloy2004/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/saumard2018/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/saumard2018/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/sauzin2006/index.html",
@@ -24045,6 +24413,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/shum1994/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/shuryak-verbaarschot1993/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/shuryak-verbaarschot1993/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/siegert1937/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/siegert1937/"
   },
@@ -24161,6 +24533,18 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sorce2023-intuitive-modular-flow/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/sossinsky2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/sossinsky2010/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/souissi-andolsi2025/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/souissi-andolsi2025/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/souissi-barhoumi2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/souissi-barhoumi2026/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/souriau1997-structure/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/souriau1997-structure/"
   },
@@ -24219,6 +24603,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/stickelberger1890/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/stickelberger1890/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/stocks2017/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/stocks2017/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/stoimenow2006/index.html",
@@ -24477,6 +24865,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/thurston1978/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/tierz2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tierz2026/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/titchmarsh1986/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/titchmarsh1986/"
   },
@@ -24485,8 +24877,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tits1969/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/tlas2026/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tlas2026/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/todd2001/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/todd2001/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/todorov-drenska2018/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/todorov-drenska2018/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/todorov2018/index.html",
@@ -24503,6 +24903,14 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/toledano-laredo2000/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/toledano-laredo2000/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/toledanolaredo-xu2022/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/toledanolaredo-xu2022/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/toledanolaredo2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/toledanolaredo2002/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/tolmachov-zhylinskyi2025/index.html",
@@ -24535,6 +24943,14 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/trachenko2020/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/trachenko2020/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/tracy-widom1994-levelspacing/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tracy-widom1994-levelspacing/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/tracy-widom1994/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tracy-widom1994/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/traczyk1991/index.html",
@@ -24579,6 +24995,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/tubbenhauer-vaz-2023/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tubbenhauer-vaz-2023/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/tubbenhauer-vaz-wedrich2017/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/tubbenhauer-vaz-wedrich2017/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/tunnell1983/index.html",
@@ -24741,6 +25161,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/venkatesh2019-derived-hecke-algebra/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/verbaarschot-wettig2000/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/verbaarschot-wettig2000/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/verlinde1988/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/verlinde1988/"
   },
@@ -24813,6 +25237,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wade1941/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/wagner2009/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wagner2009/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/wagner2025/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wagner2025/"
   },
@@ -24865,8 +25293,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/walls1995/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/walters2015/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/walters2015/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/walton-wang2016/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/walton-wang2016/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/wang2023/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wang2023/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/washington1997/index.html",
@@ -25023,6 +25459,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/wiles1995/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wiles1995/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/wilke-guhr-wettig1998/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/wilke-guhr-wettig1998/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/wilkinson1982/index.html",
@@ -25193,6 +25633,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/yao2024/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/ye-wong-lim2019/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/ye-wong-lim2019/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/yekutieli-zhang1999-auslander-dualizing/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/yekutieli-zhang1999-auslander-dualizing/"
   },
@@ -25329,6 +25773,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/zeeman1963-combinatorial-topology/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/zelditch2000/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/zelditch2000/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/zhang-na-jiao-chew2022/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/zhang-na-jiao-chew2022/"
   },
@@ -25367,6 +25815,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/zhedanov1991/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/zhedanov1991/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/zhu-etal2010/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1nclwx/en/folio-assistant-core/bibliography/references/zhu-etal2010/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/zickert2009/index.html",

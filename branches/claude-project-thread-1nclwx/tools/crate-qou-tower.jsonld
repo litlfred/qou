@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-1nclwx",
-    "sha": "894ece56295e8b3f40818b379b3ab5a4bbd8b241",
+    "sha": "d02a9144ef04fb3a160208c03ce1bfa066c72563",
     "pr": "claude/project-thread-1nclwx",
-    "run": "51108883919"
+    "run": "51141376153"
   },
   "@graph": [
     {
@@ -373,7 +373,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-tower",
       "title": "Rust crate qou-tower (crates/qou-tower)",
-      "description": "Skeleton: sparse normal-form vectors over a known Gröbner–Shirshov basis (Temperley–Lieb, Hecke, coloured tower), generator actions as sparse column maps, word sweeps, and the mod-p sweep that feeds the multi-modular driver. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-tower/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "Sparse normal-form vectors over a known Gröbner–Shirshov basis (Temperley–Lieb, Hecke, coloured tower), generator actions as sparse column maps, word sweeps, and the mod-p sweep that feeds the multi-modular driver. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-tower/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },

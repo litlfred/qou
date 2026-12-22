@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hyperelliptic-z5-classification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hyperelliptic-z5-classification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hyperelliptic-z5-classification",
+  "kind": "proof",
+  "title": "Proof of Minimal-genus hyperelliptic curves with faithful $\\mathbb{Z}_5$-symmetry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "text": "hyperelliptic-z5-classification-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hyperelliptic-z5-classification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hyperelliptic-z5-classification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hyperelliptic-z5-classification</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hyperelliptic-z5-classification">en/quantum-observable-universe/#prf:hyperelliptic-z5-classification</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Minimal-genus hyperelliptic curves with faithful <code class="language-math math-inline">\mathbb{Z}_5</code>-symmetry.</strong> A hyperelliptic surface of genus <code class="language-math math-inline">g</code> is a double cover of <code class="language-math math-inline">\mathbb{P}^1</code> branched at <code class="language-math math-inline">2g+2</code> points. In homogeneous coordinates it is <code class="language-math math-inline">y^2 = F(x,z)</code>, where <code class="language-math math-inline">F</code> is a binary form of degree <code class="language-math math-inline">2g+2</code> without repeated factors, and <code class="language-math math-inline">z = 1</code> gives the affine equation. A morphism between two such surfaces that respects the double covers is a pair <code class="language-math math-inline">(M, e)</code>: a linear substitution <code class="language-math math-inline">M \in \mathrm{GL}_2(\mathbb{C})</code> of <code class="language-math math-inline">(x,z)</code> and a scaling <code class="language-math math-inline">y \mapsto ey</code>. It takes <code class="language-math math-inline">y^2 = G</code> to <code class="language-math math-inline">y^2 = F</code> when <code class="language-math math-inline">F \circ M = e^2 G</code>. The pairs <code class="language-math math-inline">(\lambda I, \lambda^{g+1})</code> act as the identity.</p>
+<p><strong>The genus.</strong> Hyperelliptic surfaces have <code class="language-math math-inline">g \geq 2</code> by definition. The surface <code class="language-math math-inline">\mathcal{X}_5</code> has the form <code class="language-math math-inline">x^5 z - z^6</code>. Its <code class="language-math math-inline">x</code>-derivative <code class="language-math math-inline">5x^4z</code> and the form itself can share only a power of <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">z^2</code> does not divide <code class="language-math math-inline">x^5z - z^6</code>, so there is no repeated factor and the genus is <code class="language-math math-inline">2</code>. The map <code class="language-math math-inline">(x,y) \mapsto (\zeta_5 x, y)</code> is a faithful <code class="language-math math-inline">\mathbb{Z}_5</code>-symmetry commuting with <code class="language-math math-inline">\iota</code>. So the minimal genus is <code class="language-math math-inline">2</code>, and it remains to show that <code class="language-math math-inline">\mathcal{X}_5</code> is the only surface of genus <code class="language-math math-inline">2</code> with such a symmetry.</p>
+<p><strong>The symmetry moves the line.</strong> Let <code class="language-math math-inline">g(X) = 2</code>, and let <code class="language-math math-inline">\phi = (M, e)</code> be the automorphism of <code class="language-math math-inline">X \colon y^2 = F</code>. If <code class="language-math math-inline">M = \lambda I</code> then <code class="language-math math-inline">F \circ M = \lambda^6 F</code>, so <code class="language-math math-inline">e = \pm\lambda^3</code>, and <code class="language-math math-inline">\phi</code> is the identity or <code class="language-math math-inline">\iota</code>. Neither has order <code class="language-math math-inline">5</code>. So <code class="language-math math-inline">M</code> is not scalar, although <code class="language-math math-inline">M^5</code> is.</p>
+<p><strong>The symmetry is a rotation.</strong> A matrix with a single eigenvalue <code class="language-math math-inline">s</code> has the form <code class="language-math math-inline">M = sI + N</code> with <code class="language-math math-inline">N^2 = 0</code>, so <code class="language-math math-inline">M^5 = s^5 I + 5s^4 N</code>. This is scalar only when <code class="language-math math-inline">N = 0</code>, which was just excluded. So <code class="language-math math-inline">M</code> has two distinct eigenvalues <code class="language-math math-inline">s \neq t</code>, with <code class="language-math math-inline">s^5 = t^5</code> because <code class="language-math math-inline">M^5</code> is scalar. In eigenvector coordinates <code class="language-math math-inline">M</code> is <code class="language-math math-inline">x \mapsto sx</code>, <code class="language-math math-inline">z \mapsto tz</code>, that is, the rotation of <code class="language-math math-inline">\mathbb{P}^1</code> by <code class="language-math math-inline">\zeta = s/t</code>, where <code class="language-math math-inline">\zeta^5 = 1</code> and <code class="language-math math-inline">\zeta \neq 1</code>.</p>
+<p><strong>Only two exponents survive.</strong> In these coordinates write <code class="language-math math-inline">F = \sum_{k=0}^{6} c_k x^k z^{6-k}</code>. The condition <code class="language-math math-inline">F \circ M = e^2 F</code> says <code class="language-math math-inline">c_k s^k t^{6-k} = e^2 c_k</code> for every <code class="language-math math-inline">k</code>. If <code class="language-math math-inline">c_j</code> and <code class="language-math math-inline">c_k</code> are both nonzero, then <code class="language-math math-inline">\zeta^{k-j} = 1</code>, so <code class="language-math math-inline">k \equiv j \pmod 5</code>. The exponents that occur are therefore contained in <code class="language-math math-inline">\{0,5\}</code>, <code class="language-math math-inline">\{1,6\}</code>, <code class="language-math math-inline">\{2\}</code>, <code class="language-math math-inline">\{3\}</code> or <code class="language-math math-inline">\{4\}</code>. The form has no repeated factor, so neither <code class="language-math math-inline">x^2</code> nor <code class="language-math math-inline">z^2</code> divides it. This excludes the last three cases, and in the first two it forces both coefficients to be nonzero. Geometrically, the six branch points are one orbit of five points and one of the two fixed points <code class="language-math math-inline">0</code>, <code class="language-math math-inline">\infty</code>.</p>
+<p><strong>Normalisation.</strong> In the first case <code class="language-math math-inline">F = c_5 x^5 z + c_0 z^6</code>, with branch point <code class="language-math math-inline">\infty</code>. Choose <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u^5 = -c_5/c_0</code> and <code class="language-math math-inline">e</code> with <code class="language-math math-inline">e^2 = -1/c_0</code>. Then</p>
+<pre><code class="language-math math-display">  (ux)^5 z - z^6 = -\frac{1}{c_0}\left(c_5 x^5 z + c_0 z^6\right) = e^2 F,</code></pre>
+<p>so <code class="language-math math-inline">(x, z, y) \mapsto (ux, z, ey)</code> is an isomorphism from <code class="language-math math-inline">X</code> to <code class="language-math math-inline">\mathcal{X}_5</code>. In the second case <code class="language-math math-inline">F = c_1 x z^5 + c_6 x^6</code>, with branch point <code class="language-math math-inline">0</code>. Exchanging <code class="language-math math-inline">x</code> and <code class="language-math math-inline">z</code> gives the first case, with <code class="language-math math-inline">u^5 = -c_1/c_6</code> and <code class="language-math math-inline">e^2 = -1/c_6</code>.</p>
+<p>Hence <code class="language-math math-inline">X \cong \mathcal{X}_5</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/hyperelliptic-z5-classification-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/hyperelliptic-z5-classification-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hyperelliptic-z5-classification</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Minimal-genus hyperelliptic curves with faithful $\mathbb{Z}_5$-symmetry</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification</dd>
+<dt>text</dt><dd>hyperelliptic-z5-classification-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
