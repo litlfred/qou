@@ -599,7 +599,7 @@
   "QOU/Transcendental/StandardModel/RibbonPantBernKosowerGluonVertex.lean": 7,
   "QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": 16,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
-  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
+  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 0,
   "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
   "QOU/Transcendental/Knot/MilnorCrofton.lean": 8
  }
