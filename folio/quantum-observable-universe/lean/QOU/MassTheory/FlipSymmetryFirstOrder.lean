@@ -4,7 +4,7 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.LinearAlgebra.Trace
 
 /-!
-# Mirror weight sectors agree to first order in `q − 1`
+# Mirror weight sectors agree modulo `q − 1`
 
 Let `D = q⁻¹(hol − 1) + (1 − q⁻¹)T³` be the jet derivative of a braid word acting on
 `(C²)^{⊗n}`, realised as `St n → R`, and let the closed strands carry the pivotal weight
@@ -306,7 +306,7 @@ theorem dvd_sectorTr_sub {c : R} {L : Module.End R (St n → R)}
   rw [h1, hFL, mul_add, map_add, mul_smul_comm, map_smul, sectorTr, smul_eq_mul]
   ring
 
-/-- **Mirror sectors agree to first order.** Let `q·q⁻¹ = 1`. For every braid word on `n`
+/-- **Mirror sectors agree modulo `q − 1`.** Let `q·q⁻¹ = 1`. For every braid word on `n`
 strands, every `T³` and every polynomial `f`, the traces of `K f(D)` over the sector with `m`
 bits `u` and over the sector with `n − m` bits `u` differ by a multiple of `q − 1`. -/
 theorem sub_one_dvd_sectorTr_sub {q qi : R} (hq : q * qi = 1) (w : List (Fin (n - 1) × Bool))
