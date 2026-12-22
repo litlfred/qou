@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sq2f",
+  "dcterms:title": "RC drain: operator-valued-combiner-convergence (structural no-narrative-proof,cites-but-no-provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-07T23:30:50Z",
+  "dcterms:modified": "2026-12-22T16:39:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hitc/",
+    "dcterms:identifier": "qou-hitc",
+    "dcterms:title": "Drain mass-theory result-completeness, blocks i–p"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sq2f--rc-drain-operator-valued-combiner-convergence-stru.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.ts — result-completeness finding `structural|no-narrative-proof,cites-but-no-provedIn` on main a30b40654. Claimed by thread \"Drain mass-theory proofs, blocks i–p\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 claimed\nThread \"Complete the mass theory results, I–P\" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p): re-measuring on main.\n\n## 2026-12-22: done, already on main\nMeasured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). operator-valued-combiner-convergence: now `conj:operator-valued-combiner-convergence`, case (b), tracked by qou-qkev (open; owner card 2026-12-22 11:21Z \"Keep open, no test now\").\nClosed by thread \"Complete the mass theory results, I–P\" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p)."
+}

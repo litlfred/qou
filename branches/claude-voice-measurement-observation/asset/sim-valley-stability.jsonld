@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-measurement-observation",
+    "sha": "a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2",
+    "pr": "claude/voice-measurement-observation",
+    "run": "51097486087"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-valley-stability",
+      "path": "simulators/valley_stability.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

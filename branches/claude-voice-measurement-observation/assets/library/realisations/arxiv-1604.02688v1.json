@@ -1,0 +1,102 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1604.02688v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1604.02688v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "50-51",
+    "block": "prop-sec-031-01"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "prop-sec-032-01"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "prop-sec-032-02"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#corollary:A",
+    "kind": "corollary",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "cor-sec-032-03"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#corollary:A",
+    "kind": "corollary",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "cor-sec-032-05"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "ex-sec-032-07"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "thm-sec-032-08"
+   },
+   {
+    "claim": "arxiv-1604.02688v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "51-55",
+    "block": "prop-sec-032-09"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2/folio/quantum-observable-universe/lean/QCalculus"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The 3D-index and normal surfaces",
+  "reference": "garoufalidis-hodgson-hoffman-rubinstein2016",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Craig D. Hodgson",
+   "Neil R. Hoffman",
+   "J. Hyam Rubinstein"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1604.02688"
+ }
+}

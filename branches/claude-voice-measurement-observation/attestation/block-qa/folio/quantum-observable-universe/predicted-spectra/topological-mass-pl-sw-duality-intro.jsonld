@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-measurement-observation",
+    "sha": "a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2",
+    "pr": "claude/voice-measurement-observation",
+    "run": "51097486087"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro (folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

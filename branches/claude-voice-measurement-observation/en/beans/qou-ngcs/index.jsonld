@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ngcs",
+  "dcterms:title": "Formalise UGB Theorem 2 beyond free algebras",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T02:44:18Z",
+  "dcterms:modified": "2026-12-14T23:39:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1o8n/",
+    "dcterms:identifier": "qou-1o8n",
+    "dcterms:title": "T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ngcs--formalise-ugb-theorem-2-beyond-free-algebras.md"
+  },
+  "dcterms:description": "PR 13708 narrowed ugb-main-theorem-statement to the free associative algebra (theorem2_free). Open: general R-algebra free as module without quasi-zeros.\n\n## 2026-12-22 claimed\nThread \"Work the backlog, lane 1 of 3 (evening)\".\n\n## 2026-12-22 closed: already on main\n`folio/unital-groebner-bases/lean/UGB/UnitalGroebner/NormalFormsRing.lean`, no sorry: `theorem2_unital [Nontrivial R] {G : Set A} (hU : IsUnital b G) (hG : IsGroebnerBasis b G) : IsCompl (idealOf b G) (remainderModuleTilde b (idealOf b G)) ∧ Nonempty ((A ⧸ idealOf b G) ≃ₗ[R] remainderModuleTilde …)`, for any commutative ring R and any A free on a well-ordered monomial basis b. Quasi-zeros are allowed, so this is more general than the source.\nThe block thm:ugb-main keeps its link to `theorem2_free`: owner ruling 2026-12-19 (docs/coordination/owner-rulings.md, \"A (no relink) + B in QOU\")."
+}

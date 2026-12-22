@@ -1,0 +1,114 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0403224v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0403224v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "2-2",
+    "block": "prop-page-002-02"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "3-3",
+    "block": "prop-page-003-01"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "3-3",
+    "block": "thm-page-003-02"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "3-3",
+    "block": "prop-page-003-03"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "4-4",
+    "block": "thm-page-004-02"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#proposition:9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9",
+    "pages": "5-5",
+    "block": "prop-page-005-02"
+   },
+   {
+    "claim": "arxiv-math-0403224v1#proposition:10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10",
+    "pages": "6-6",
+    "block": "prop-page-006-01"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Difference equation of the colored Jones polynomial for torus knot",
+  "reference": "hikami2004torus",
+  "authors": [
+   "Kazuhiro Hikami"
+  ],
+  "issued": "2004",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/math/0403224"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hitc",
+  "dcterms:title": "Drain mass-theory result-completeness, blocks i–p",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-07T23:30:43Z",
+  "dcterms:modified": "2026-12-22T16:39:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hitc--drain-mass-theory-result-completeness-blocks-ip.md"
+  },
+  "dcterms:description": "Thread \"Drain mass-theory proofs, blocks i–p\" (session https://claude.ai/code/session_01Qmmkt6EwGH6FfLYxVn5oQE). Scope: the 31 mass-theory blocks with stem i–p in result-completeness findings on main a30b40654 that are not held by the \"Back mass-theory proofs with Lean\" thread (its not-provable list, now with the conjecture-audit thread) or by PR #13189. One child bean per block. Agreement verdicts are recorded only on Lean this thread did not write.\n\n## 2026-12-19 — bean hygiene (qou-w3yy)\n\nHad no parent (orphan). Parent set to `qou-lpep` by the owner-approved 2026-11-22 rule (orphans get a topical epic): result-completeness drain of the paper (milestone Exposition & paper, where the sibling drain epics sit). Old parent: none.\n\n## 2026-12-22: all children done\nAll 31 child items are closed with evidence measured on main 9bb6519967. The remaining work is tracked outside this epic: the open conjectures (qou-dnoz, qou-qkev, qou-1p1l, qou-g1do, qou-3f2n, qou-mpjo) and the cited-result Lean (qou-xx66, qou-63xn). (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p)"
+}
