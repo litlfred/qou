@@ -13,8 +13,8 @@ export default proposition({
     "markov-trace",
     "uniqueness",
   ],
-  lean: { ref: "qou:QOU.Archimedean.rj_canonical_inner_product",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.Archimedean.SchurWeylTrace.rj_canonical_inner_product_general",
+    validation: "leanok",
   },
   uses: [
     "prop:cohomological-embedding",
@@ -36,6 +36,7 @@ export default proposition({
       body: "The general-$r$ Markov-trace character-weight descent $\\langle [\\lambda], [\\mu]\\rangle_{\\mathrm{RJ}} = d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ ($w_\\lambda = d_\\lambda(q)/[2]_q^r$, radical spanned by partitions with more than two rows) and the coprime torus-knot hook formula $[2]_q^r\\,\\mathrm{tr}_M(\\gamma^s) = [r+1]_q q^{s(r-1)} - [r-1]_q q^{s(r-3)}$ are cited (`provedIn`) to Rosso--Jones Thm. 1 / §3 and Wenzl §2--§3, Thm. 3.4 (see also Jones §5--§6); `rj_canonical_inner_product.lean` and `RossoJonesH4.lean` machine-check the $r = 2, 3, 4$ cases and Markov parameter $z_D = q^2/[2]_q$.",
     },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration rj_canonical_inner_product proves that the Markov parameter is $q^2/[2]_q$, the hook-product identity $\\prod_{i<r}[2+i] = [r+1]\\prod_{i<r}[r-i]$, and part (iii) at $r = 2$; the descent of $\\mathrm{tr}_M$ to the form $d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ on $R(H_r(q))$ for general $r$ is not formalised." },
+    { kind: "status", date: "2026-12-22", body: "General $r$ now formalised in the tensor model $V^{\\otimes r}$ (work item qou-rxun): `rj_canonical_inner_product_general` (BraidKnotOctonion/RossoJonesTwoRow.lean) proves (i) that the quantum trace of every weight-preserving operator commuting with $E$ splits over the two-row standard modules $W_{r,j} = \\ker E \\cap V_{r-j}$, $2j \\le r$, with weight $q^r [r - 2j + 1]_q$, so only classes with at most two rows occur; and (iii) the Rosso--Jones formula for every coprime $(r, s)$ (`rossoJones_of_coprime`; its form for every Markov trace with $z = q^2/[2]_q$ is `markov_rossoJones`). Not formalised: the identification of $W_{r,j}$ with the Specht module of $(r - j, j)$, i.e. the passage from the tensor model to the representation ring $R(H_r(q))$. Axioms: propext, Classical.choice, Quot.sound only." },
     {
       kind: "note",
       date: "2026-11-24",

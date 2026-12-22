@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-depth-one-transseries",
     "papers/quantum-observable-universe/blocks/prop-transseries-instanton-beyond-all-orders"
   ],
+  "leanVerified": true,
   "text": "transseries-sign-rule-proof.md",
   "provenance": "authored"
 }
