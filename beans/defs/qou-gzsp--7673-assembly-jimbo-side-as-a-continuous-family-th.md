@@ -1,12 +1,11 @@
 ---
 # qou-gzsp
-$schema: bean/1.0.0
 title: '#7673 assembly: Jimbo side as a continuous family + the KZ≅Jimbo comparison theorem with gaps as explicit hypotheses'
 status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:31:38Z
-updated_at: 2026-12-22T21:21:31Z
+updated_at: 2026-12-22T22:54:39Z
 parent: qou-59vq
 ---
 
@@ -52,3 +51,8 @@ Merged 2026-12-22: PR #17554 (T(q) to Core).
 ## 2026-12-22, backlog lane 2 (evening)
 
 2026-12-22 lane 2: the conjugacy clause KohnoTypeA d N is proved for every d and N (QOU.Mass.KohnoThm128.kohnoTypeA; axioms propext, Classical.choice, Quot.sound), local branch lane2-wave8, bundle /mnt/project-files/lane2-bundle-2026-12-22/kohno-type-a-on-main.bundle; waits on a card. U_q clause: PR 17605. Open after both merge: KohnoThm128TypeA as their conjunction; types B, C, D (KohnoBCD).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Note on KohnoBCD (types B, C, D): it is relative to JimboVectorData, whose fields do not pin the R-matrix. By hand: the constant R(x,q) = x^2 flip satisfies every field, and the statement fails for it already on two strands, because the KZ half-turn has three distinct eigenvalues. The hypothesis needs the explicit matrix of Jimbo (1986). Nothing depends on KohnoBCD.
