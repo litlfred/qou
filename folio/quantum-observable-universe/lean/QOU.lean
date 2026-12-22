@@ -1032,6 +1032,10 @@ import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.Cech.TriSurface
+import QOU.Core.Cech.SimplexPieces
+import QOU.Core.Cech.EdgeSubdivMaps
+import QOU.Core.Cech.SquaredLength
+import QOU.Core.TwistCharacterSign
 import QOU.Core.Cech.BringTriSurface
 import QOU.Core.Cech.Genus4TriSurface
 import QOU.Core.Cech.OpenCocycleAlgebra
