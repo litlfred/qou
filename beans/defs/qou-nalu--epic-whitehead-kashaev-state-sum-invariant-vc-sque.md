@@ -2,13 +2,13 @@
 # qou-nalu
 $schema: bean/1.0.0
 title: Whitehead Kashaev — state sum → invariant → VC squeeze proof → c_σ
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:45:01Z
-updated_at: 2026-11-29T10:25:52Z
+updated_at: 2026-12-22T16:07:33Z
 parent: qou-n4nr
 ---
 
@@ -50,3 +50,5 @@ Arc map refreshed: compute done (#4382/#4310/#4394); Lean squeeze done (`qou-t2s
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T16:07:33Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
