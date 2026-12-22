@@ -1,0 +1,64 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2411.03801v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2411.03801v2#theorem:1.1",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "1.1",
+    "pages": "2-3",
+    "block": "thm-sec-001-01",
+    "lean": [
+     {
+      "name": "cubic_ne_zero",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2411.03801v2#lemma:B",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "21-23",
+    "block": "lem-sec-012-01"
+   }
+  ],
+  "tally": {
+   "ingest-linked": 1,
+   "paper-cited": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/speculative-open-problems/vol41-transcendence-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/speculative-open-problems/vol41-transcendence-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "1-loop equals torsion for two-bridge knots",
+  "reference": "garoufalidis-yoon-2024",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Seokbeom Yoon"
+  ],
+  "issued": "2024",
+  "url": "https://arxiv.org/abs/2411.03801"
+ }
+}

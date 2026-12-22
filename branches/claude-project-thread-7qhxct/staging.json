@@ -1,0 +1,21 @@
+{
+  "branch": "claude/project-thread-7qhxct",
+  "sha": "de7eacd",
+  "built": "2026-12-22T12:22:38Z (built locally by an agent)",
+  "pr": "17092",
+  "prUrl": "https://github.com/litlfred/qou/pull/17092",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-7qhxct",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/de7eacda0c51225da54cab6257cfd46701f7f79c",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-8089/index.html",
+    "en/beans/qou-c69j/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-borromean-octahedral-tiling/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling/index.html"
+  ]
+}

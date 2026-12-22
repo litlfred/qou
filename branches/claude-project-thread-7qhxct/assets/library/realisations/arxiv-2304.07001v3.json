@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2304.07001v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2304.07001v3#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "13-17",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "arxiv-2304.07001v3#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "13-17",
+    "block": "lem-sec-002-02"
+   },
+   {
+    "claim": "arxiv-2304.07001v3#proposition:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "13-17",
+    "block": "prop-sec-002-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/appendix-surreals"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "RESURGENCE, HABIRO ELEMENTS AND STRANGE IDENTITIES",
+  "reference": "crew2023",
+  "authors": [
+   "Samuel Crew",
+   "Veronica Fantini",
+   "Ankush Goswami",
+   "Robert Osburn",
+   "Campbell Wheeler"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2304.07001"
+ }
+}

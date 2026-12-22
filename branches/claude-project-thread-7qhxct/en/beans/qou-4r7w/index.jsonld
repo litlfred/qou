@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4r7w",
+  "dcterms:title": "Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "`QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4r7w--formalise-feynman-eigenbasis-decomposition-in-lean.md"
+  },
+  "dcterms:description": "Block `lem:feynman-eigenbasis-decomposition` (folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.ts) is provedIn `jimbo1986` (main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-4r7w\"]`.\n\nThe block's lean.ref today is `qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition`; check whether it states the cited result or is a partial model/wrapper.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.\n\n\n2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: \"Do the formalizations\").\n\n\n2026-12-14: R-matrix Hecke action on V^{⊗n}, weight preservation and commutation with U_q(sl2) proved for every n (QOU/BraidsAndKnots/QuantumSchurWeylSl2.lean). Remaining: double centraliser / the decomposition V^{⊗n} ≅ ⊕ L_λ ⊗ S_λ (Jimbo 1986).\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"): part 2 of the lemma proved on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. `quantum_schur_weyl_duality_sl2`, `mult_spin`. Same block as qou-gmi3; close with it when merged."
+}

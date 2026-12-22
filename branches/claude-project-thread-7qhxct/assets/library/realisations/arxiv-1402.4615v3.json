@@ -1,0 +1,156 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1402.4615v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1402.4615v3#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "17-19",
+    "block": "prop-sec-013-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "17-19",
+    "block": "prop-sec-013-02"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#lemma:8.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.2",
+    "pages": "54-56",
+    "block": "lem-sec-038-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#lemma:8.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.3",
+    "pages": "56-58",
+    "block": "lem-sec-039-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#corollary:8.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.4",
+    "pages": "56-58",
+    "block": "cor-sec-039-02"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#lemma:8.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.5",
+    "pages": "56-58",
+    "block": "lem-sec-039-03"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "59-60",
+    "block": "prop-sec-042-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "60-62",
+    "block": "prop-sec-043-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "62-63",
+    "block": "prop-sec-044-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#lemma:7.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.3",
+    "pages": "63-64",
+    "block": "lem-sec-046-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "64-65",
+    "block": "prop-sec-047-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "64-65",
+    "block": "prop-sec-047-02"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "65-68",
+    "block": "prop-sec-048-01"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "65-68",
+    "block": "lem-sec-048-02"
+   },
+   {
+    "claim": "arxiv-1402.4615v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "65-68",
+    "block": "prop-sec-048-03"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Gaussian fluctuations of Young diagrams and structure constants of Jack characters",
+  "reference": "dolega-feray2014",
+  "authors": [
+   "Maciej Dołęga",
+   "Valentin Féray"
+  ],
+  "issued": "2014",
+  "url": "https://arxiv.org/abs/1402.4615"
+ }
+}
