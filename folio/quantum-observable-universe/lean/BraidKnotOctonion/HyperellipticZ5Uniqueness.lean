@@ -12,7 +12,9 @@ characteristic not two is `y² = F(x, z)` in the weighted plane `ℙ(1, g+1, 1)`
 with `F` a squarefree binary form of degree `2g + 2`.  Its isomorphisms, and
 its automorphisms (all of which commute with `y ↦ -y`), are the pairs of an
 invertible linear substitution `M` and a scalar `e ≠ 0` with `F ∘ M = e² G`;
-the pair `(λ·1, λ^(g+1))` acts trivially.
+the pair `(λ·1, λ^(g+1))` acts trivially.  The curves, their isomorphisms and
+the two normal forms are set up over any commutative ring, with units in place
+of nonzero scalars; only the classification is over a field.
 
 In this model we prove that `x⁵z - z⁶` has genus two and a faithful
 `ℤ₅`-symmetry, and that every curve of genus two with a faithful
@@ -136,7 +138,144 @@ theorem coeff_unique {n : ℕ} {c c' : ℕ → K}
 
 end Substitution
 
-section Eigen
+section Curves
+
+variable {K : Type*} [CommRing K]
+
+/-- `y² = F(x, z)` is a hyperelliptic curve of genus `g`: the binary form `F`
+has degree `2g + 2` and no repeated factor. -/
+structure IsCurve (g : ℕ) (F : MvPolynomial (Fin 2) K) : Prop where
+  homogeneous : F.IsHomogeneous (2 * g + 2)
+  squarefree : Squarefree F
+
+/-- An isomorphism from the curve `y² = G` to the curve `y² = F`, compatible
+with the double covers of the line:
+`(x, z, y) ↦ (a x + b z, c x + d z, e y)` with `F(a x + b z, c x + d z) = e² G`. -/
+structure CurveIso (F G : MvPolynomial (Fin 2) K) where
+  /-- matrix entry -/
+  a : K
+  /-- matrix entry -/
+  b : K
+  /-- matrix entry -/
+  c : K
+  /-- matrix entry -/
+  d : K
+  /-- the scaling of `y` -/
+  e : K
+  det_unit : IsUnit (a * d - b * c)
+  e_unit : IsUnit e
+  map_eq : subst a b c d F = C (e ^ 2) * G
+
+/-- The action on points `(x, z, y)` of the weighted plane. -/
+def CurveIso.act {F G : MvPolynomial (Fin 2) K} (φ : CurveIso F G) (v : K × K × K) : K × K × K :=
+  (φ.a * v.1 + φ.b * v.2.1, φ.c * v.1 + φ.d * v.2.1, φ.e * v.2.2)
+
+/-- A self-map of the weighted plane `ℙ(1, 1, g + 1)`, given on coordinates,
+is the identity: it is `(x, z, y) ↦ (l x, l z, l^(g+1) y)` for some unit `l`. -/
+def IsTrivial (g : ℕ) (f : K × K × K → K × K × K) : Prop :=
+  ∃ l : K, IsUnit l ∧ ∀ x z y, f (x, z, y) = (l * x, l * z, l ^ (g + 1) * y)
+
+/-- The curve `y² = F` of genus `g` has a faithful `ℤ₅`-symmetry over the line:
+an automorphism whose fifth iterate is the identity and which is not. -/
+def HasZ5Symmetry (g : ℕ) (F : MvPolynomial (Fin 2) K) : Prop :=
+  ∃ φ : CurveIso F F, IsTrivial g φ.act^[5] ∧ ¬ IsTrivial g φ.act
+
+/-- The sextic of `y² = x⁵ - 1`, that is `x⁵ z - z⁶`. -/
+noncomputable def bolza (K : Type*) [CommRing K] : MvPolynomial (Fin 2) K :=
+  X 0 ^ 5 * X 1 - X 1 ^ 6
+
+/-- The points of the curve go to points of the curve. -/
+theorem CurveIso.act_mem {F G : MvPolynomial (Fin 2) K} (φ : CurveIso F G) (x z y : K)
+    (h : y ^ 2 = eval ![x, z] G) :
+    (φ.act (x, z, y)).2.2 ^ 2 = eval ![(φ.act (x, z, y)).1, (φ.act (x, z, y)).2.1] F := by
+  have h1 := congrArg (eval ![x, z]) φ.map_eq
+  have h2 : ∀ H : MvPolynomial (Fin 2) K, eval ![x, z] (subst φ.a φ.b φ.c φ.d H) =
+      eval ![φ.a * x + φ.b * z, φ.c * x + φ.d * z] H := by
+    intro H
+    induction H using MvPolynomial.induction_on with
+    | C r => simp
+    | add p q hp hq => simp [hp, hq]
+    | mul_X p i hp =>
+      rw [map_mul, map_mul, hp, map_mul]
+      congr 1
+      revert i
+      simp [Fin.forall_fin_two]
+  rw [h2] at h1
+  simp only [CurveIso.act, h1, map_mul, eval_C, ← h]
+  ring
+
+theorem subst_inv {a b c d : K} (h : IsUnit (a * d - b * c)) :
+    ∃ a' b' c' d' : K, IsUnit (a' * d' - b' * c') ∧
+      (∀ F, subst a' b' c' d' (subst a b c d F) = F) ∧
+      (∀ F, subst a b c d (subst a' b' c' d' F) = F) := by
+  obtain ⟨D, hD⟩ := h.exists_left_inv
+  refine ⟨D * d, -(D * b), -(D * c), D * a, ?_, fun F => ?_, fun F => ?_⟩
+  · refine isUnit_iff_exists_inv.2 ⟨a * d - b * c, ?_⟩
+    linear_combination (D * (a * d - b * c) + 1) * hD
+  · rw [subst_subst]
+    conv_rhs => rw [← subst_one F]
+    rw [show a * (D * d) + b * -(D * c) = 1 by linear_combination hD,
+      show a * -(D * b) + b * (D * a) = 0 by ring, show c * (D * d) + d * -(D * c) = 0 by ring,
+      show c * -(D * b) + d * (D * a) = 1 by linear_combination hD]
+  · rw [subst_subst]
+    conv_rhs => rw [← subst_one F]
+    rw [show D * d * a + -(D * b) * c = 1 by linear_combination hD,
+      show D * d * b + -(D * b) * d = 0 by ring, show -(D * c) * a + D * a * c = 0 by ring,
+      show -(D * c) * b + D * a * d = 1 by linear_combination hD]
+
+theorem subst_squarefree {a b c d : K} (h : IsUnit (a * d - b * c))
+    {F : MvPolynomial (Fin 2) K} (hF : Squarefree F) : Squarefree (subst a b c d F) := by
+  obtain ⟨a', b', c', d', -, h1, h2⟩ := subst_inv h
+  intro x hx
+  have h3 := map_dvd (subst a' b' c' d') hx
+  rw [h1, map_mul] at h3
+  have h4 := (hF _ h3).map (subst a b c d)
+  rwa [h2] at h4
+
+/-- The form `c₅ x⁵z + c₀ z⁶` is the normal form up to a rescaling, once the
+fifth root and the square root it needs are given. -/
+theorem iso_of_exponents_zero_five {c₀ c₅ u e : K} (hu : IsUnit u) (he : IsUnit e)
+    (h₅ : u ^ 5 = e ^ 2 * c₅) (h₀ : e ^ 2 * c₀ = -1) :
+    Nonempty (CurveIso (bolza K) (C c₅ * X 0 ^ 5 * X 1 + C c₀ * X 1 ^ 6)) := by
+  refine ⟨⟨u, 0, 0, 1, e, by simpa using hu, he, ?_⟩⟩
+  have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C c₅ := by
+    rw [← C_pow, ← C_mul, h₅]
+  have E2 : C (e ^ 2) * C c₀ = (-1 : MvPolynomial (Fin 2) K) := by
+    rw [← C_mul, h₀, C_neg, C_1]
+  simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
+  rw [map_pow] at E1 E2
+  linear_combination (X 0 ^ 5 * X 1) * E1 - X 1 ^ 6 * E2
+
+/-- The form `c₁ x z⁵ + c₆ x⁶` is the normal form up to a rescaling and the
+swap of `x` and `z`. -/
+theorem iso_of_exponents_one_six {c₁ c₆ u e : K} (hu : IsUnit u) (he : IsUnit e)
+    (h₁ : u ^ 5 = e ^ 2 * c₁) (h₆ : e ^ 2 * c₆ = -1) :
+    Nonempty (CurveIso (bolza K) (C c₁ * X 0 * X 1 ^ 5 + C c₆ * X 0 ^ 6)) := by
+  refine ⟨⟨0, u, 1, 0, e, by simpa using hu, he, ?_⟩⟩
+  have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C c₁ := by
+    rw [← C_pow, ← C_mul, h₁]
+  have E2 : C (e ^ 2) * C c₆ = (-1 : MvPolynomial (Fin 2) K) := by
+    rw [← C_mul, h₆, C_neg, C_1]
+  simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
+  rw [map_pow] at E1 E2
+  linear_combination (X 0 * X 1 ^ 5) * E1 - X 0 ^ 6 * E2
+
+/-- An isomorphism after an invertible substitution gives one before it. -/
+theorem iso_of_subst {H F : MvPolynomial (Fin 2) K} {p q r w : K}
+    (hdet : IsUnit (p * w - q * r)) (h : Nonempty (CurveIso H (subst p q r w F))) :
+    Nonempty (CurveIso H F) := by
+  obtain ⟨ψ⟩ := h
+  obtain ⟨p', q', r', w', hdet', hi1, -⟩ := subst_inv hdet
+  refine ⟨⟨ψ.a * p' + ψ.b * r', ψ.a * q' + ψ.b * w', ψ.c * p' + ψ.d * r',
+    ψ.c * q' + ψ.d * w', ψ.e, ?_, ψ.e_unit, ?_⟩⟩
+  · have h0 := ψ.det_unit.mul hdet'
+    convert h0 using 1
+    ring
+  · rw [← subst_subst, ψ.map_eq, map_mul, subst_C, hi1]
+
+end Curves
+
+section Classification
 
 variable {K : Type*} [Field K]
 
@@ -244,104 +383,6 @@ theorem exists_diagonal [IsAlgClosed K] (h5 : (5 : K) ≠ 0) {a b c d l : K} (hl
       linear_combination -hdet + p * hw
     exact hqw.elim (· hq) (· hw)
 
-end Eigen
-
-section Curves
-
-variable {K : Type*} [Field K]
-
-/-- `y² = F(x, z)` is a hyperelliptic curve of genus `g`: the binary form `F`
-has degree `2g + 2` and no repeated factor. -/
-structure IsCurve (g : ℕ) (F : MvPolynomial (Fin 2) K) : Prop where
-  homogeneous : F.IsHomogeneous (2 * g + 2)
-  squarefree : Squarefree F
-
-/-- An isomorphism from the curve `y² = G` to the curve `y² = F`, compatible
-with the double covers of the line:
-`(x, z, y) ↦ (a x + b z, c x + d z, e y)` with `F(a x + b z, c x + d z) = e² G`. -/
-structure CurveIso (F G : MvPolynomial (Fin 2) K) where
-  /-- matrix entry -/
-  a : K
-  /-- matrix entry -/
-  b : K
-  /-- matrix entry -/
-  c : K
-  /-- matrix entry -/
-  d : K
-  /-- the scaling of `y` -/
-  e : K
-  det_ne : a * d - b * c ≠ 0
-  e_ne : e ≠ 0
-  map_eq : subst a b c d F = C (e ^ 2) * G
-
-/-- The action on points `(x, z, y)` of the weighted plane. -/
-def CurveIso.act {F G : MvPolynomial (Fin 2) K} (φ : CurveIso F G) (v : K × K × K) : K × K × K :=
-  (φ.a * v.1 + φ.b * v.2.1, φ.c * v.1 + φ.d * v.2.1, φ.e * v.2.2)
-
-/-- A self-map of the weighted plane `ℙ(1, 1, g + 1)`, given on coordinates,
-is the identity: it is `(x, z, y) ↦ (l x, l z, l^(g+1) y)` for some `l ≠ 0`. -/
-def IsTrivial (g : ℕ) (f : K × K × K → K × K × K) : Prop :=
-  ∃ l : K, l ≠ 0 ∧ ∀ x z y, f (x, z, y) = (l * x, l * z, l ^ (g + 1) * y)
-
-/-- The curve `y² = F` of genus `g` has a faithful `ℤ₅`-symmetry over the line:
-an automorphism whose fifth iterate is the identity and which is not. -/
-def HasZ5Symmetry (g : ℕ) (F : MvPolynomial (Fin 2) K) : Prop :=
-  ∃ φ : CurveIso F F, IsTrivial g φ.act^[5] ∧ ¬ IsTrivial g φ.act
-
-/-- The sextic of `y² = x⁵ - 1`, that is `x⁵ z - z⁶`. -/
-noncomputable def bolza (K : Type*) [CommRing K] : MvPolynomial (Fin 2) K :=
-  X 0 ^ 5 * X 1 - X 1 ^ 6
-
-/-- The points of the curve go to points of the curve. -/
-theorem CurveIso.act_mem {F G : MvPolynomial (Fin 2) K} (φ : CurveIso F G) (x z y : K)
-    (h : y ^ 2 = eval ![x, z] G) :
-    (φ.act (x, z, y)).2.2 ^ 2 = eval ![(φ.act (x, z, y)).1, (φ.act (x, z, y)).2.1] F := by
-  have h1 := congrArg (eval ![x, z]) φ.map_eq
-  have h2 : ∀ H : MvPolynomial (Fin 2) K, eval ![x, z] (subst φ.a φ.b φ.c φ.d H) =
-      eval ![φ.a * x + φ.b * z, φ.c * x + φ.d * z] H := by
-    intro H
-    induction H using MvPolynomial.induction_on with
-    | C r => simp
-    | add p q hp hq => simp [hp, hq]
-    | mul_X p i hp =>
-      rw [map_mul, map_mul, hp, map_mul]
-      congr 1
-      revert i
-      simp [Fin.forall_fin_two]
-  rw [h2] at h1
-  simp only [CurveIso.act, h1, map_mul, eval_C, ← h]
-  ring
-
-theorem subst_inv {a b c d : K} (h : a * d - b * c ≠ 0) :
-    ∃ a' b' c' d' : K, a' * d' - b' * c' ≠ 0 ∧
-      (∀ F, subst a' b' c' d' (subst a b c d F) = F) ∧
-      (∀ F, subst a b c d (subst a' b' c' d' F) = F) := by
-  obtain ⟨D, hD⟩ : ∃ D, D * (a * d - b * c) = 1 := ⟨_, inv_mul_cancel₀ h⟩
-  refine ⟨D * d, -(D * b), -(D * c), D * a, ?_, fun F => ?_, fun F => ?_⟩
-  · intro h0
-    have : D = 0 := by linear_combination h0 * 1 - D * hD
-    rw [this, zero_mul] at hD
-    exact zero_ne_one hD
-  · rw [subst_subst]
-    conv_rhs => rw [← subst_one F]
-    rw [show a * (D * d) + b * -(D * c) = 1 by linear_combination hD,
-      show a * -(D * b) + b * (D * a) = 0 by ring, show c * (D * d) + d * -(D * c) = 0 by ring,
-      show c * -(D * b) + d * (D * a) = 1 by linear_combination hD]
-  · rw [subst_subst]
-    conv_rhs => rw [← subst_one F]
-    rw [show D * d * a + -(D * b) * c = 1 by linear_combination hD,
-      show D * d * b + -(D * b) * d = 0 by ring, show -(D * c) * a + D * a * c = 0 by ring,
-      show -(D * c) * b + D * a * d = 1 by linear_combination hD]
-
-theorem subst_squarefree {a b c d : K} (h : a * d - b * c ≠ 0)
-    {F : MvPolynomial (Fin 2) K} (hF : Squarefree F) : Squarefree (subst a b c d F) := by
-  obtain ⟨a', b', c', d', -, h1, h2⟩ := subst_inv h
-  intro x hx
-  have h3 := map_dvd (subst a' b' c' d') hx
-  rw [h1, map_mul] at h3
-  have h4 := (hF _ h3).map (subst a b c d)
-  rwa [h2] at h4
-
 theorem prime_X (i : Fin 2) : Prime (X i : MvPolynomial (Fin 2) K) := by
   have h0 : Prime (X 0 : MvPolynomial (Fin 2) K) := by
     rw [← MulEquiv.prime_iff (finSuccEquiv K 1).toMulEquiv]
@@ -420,11 +461,11 @@ theorem bolza_hasZ5Symmetry [IsAlgClosed K] (h5 : (5 : K) ≠ 0) : HasZ5Symmetry
   have hζ0 : ζ ≠ 0 := by
     rintro rfl
     exact zero_ne_one (by linear_combination hζ5 : (0 : K) = 1)
-  refine ⟨⟨ζ, 0, 0, 1, 1, by simpa using hζ0, one_ne_zero, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨ζ, 0, 0, 1, 1, by simpa using hζ0, isUnit_one, ?_⟩, ?_, ?_⟩
   · have hC : (C ζ : MvPolynomial (Fin 2) K) ^ 5 = 1 := by rw [← C_pow, hζ5, C_1]
     simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
     linear_combination (X 0 ^ 5 * X 1) * hC
-  · refine ⟨1, one_ne_zero, fun x z y => ?_⟩
+  · refine ⟨1, isUnit_one, fun x z y => ?_⟩
     simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id,
       CurveIso.act, Prod.mk.injEq]
     exact ⟨by linear_combination x * hζ5, by ring, by ring⟩
@@ -479,11 +520,11 @@ theorem nonscalar_of_order_five (h2 : (2 : K) ≠ 0) {g : ℕ} {F : MvPolynomial
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih]
       simp only [CurveIso.act, Prod.mk.injEq, true_and]
       ring
-  refine ⟨?_, l, hl, fun x y => ?_⟩
+  refine ⟨?_, l, hl.ne_zero, fun x y => ?_⟩
   · rintro ⟨hb, hc, had⟩
     have hd0 : φ.a ≠ 0 := by
       intro h0
-      apply φ.det_ne
+      apply φ.det_unit.ne_zero
       rw [h0, hb]; ring
     have hsc : subst φ.a φ.b φ.c φ.d F = C (φ.a ^ (2 * g + 2)) * F := by
       rw [hb, hc, ← had]
@@ -493,7 +534,7 @@ theorem nonscalar_of_order_five (h2 : (2 : K) ≠ 0) {g : ℕ} {F : MvPolynomial
       have h3 := C_injective (Fin 2) K (mul_right_cancel₀ hF.squarefree.ne_zero hsc)
       rw [h3]; ring
     rcases sq_eq_sq_iff_eq_or_eq_neg.1 he with he | he
-    · refine h1 ⟨φ.a, hd0, fun x z y => ?_⟩
+    · refine h1 ⟨φ.a, hd0.isUnit, fun x z y => ?_⟩
       simp only [CurveIso.act, hb, hc, ← had, he, Prod.mk.injEq]
       exact ⟨by ring, by ring, trivial⟩
     · have h3 := h 1 0 1
@@ -527,7 +568,7 @@ theorem iso_bolza [IsAlgClosed K] (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
   -- the sextic in the eigenbasis
   obtain ⟨G, hG⟩ : ∃ G, G = subst p q r w F := ⟨_, rfl⟩
   have hGh : G.IsHomogeneous 6 := hG ▸ subst_isHomogeneous p q r w hF.homogeneous
-  have hGs : Squarefree G := hG ▸ subst_squarefree hdet hF.squarefree
+  have hGs : Squarefree G := hG ▸ subst_squarefree hdet.isUnit hF.squarefree
   have hGe : subst s 0 0 t G = C (φ.e ^ 2) * G := by
     have h3 : subst p q r w (subst φ.a φ.b φ.c φ.d F) = subst s 0 0 t (subst p q r w F) := by
       rw [subst_subst, subst_subst, e1, e2, e3, e4]
@@ -557,17 +598,7 @@ theorem iso_bolza [IsAlgClosed K] (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
       C (c 3) * X 0 ^ 3 * X 1 ^ 3 + C (c 4) * X 0 ^ 4 * X 1 ^ 2 + C (c 5) * X 0 ^ 5 * X 1 +
       C (c 6) * X 0 ^ 6 := by
     rw [hc]; simp [Finset.sum_range_succ]
-  -- enough to treat `G`
-  suffices H : Nonempty (CurveIso (bolza K) G) by
-    obtain ⟨ψ⟩ := H
-    obtain ⟨p', q', r', w', hdet', hi1, -⟩ := subst_inv hdet
-    refine ⟨⟨ψ.a * p' + ψ.b * r', ψ.a * q' + ψ.b * w', ψ.c * p' + ψ.d * r',
-      ψ.c * q' + ψ.d * w', ψ.e, ?_, ψ.e_ne, ?_⟩⟩
-    · intro h0
-      exact mul_ne_zero ψ.det_ne hdet' (by linear_combination h0)
-    · have hi2 := hi1 F
-      rw [← hG] at hi2
-      rw [← subst_subst, ψ.map_eq, map_mul, subst_C, hi2]
+  refine iso_of_subst hdet.isUnit (hG ▸ ?_)
   by_cases h0 : c 0 = 0
   · -- exponents `1` and `6`
     have h1 : c 1 ≠ 0 := by
@@ -592,15 +623,11 @@ theorem iso_bolza [IsAlgClosed K] (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
     have he0 : e ≠ 0 := by
       rintro rfl
       exact (div_ne_zero (neg_ne_zero.2 one_ne_zero) h6) (by rw [← he]; ring)
-    refine ⟨⟨0, u, 1, 0, e, by simpa using hu0, he0, ?_⟩⟩
-    have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C (c 1) := by
-      rw [← C_pow, ← C_mul, hu, he]; congr 1; ring
-    have E2 : C (e ^ 2) * C (c 6) = (-1 : MvPolynomial (Fin 2) K) := by
-      rw [← C_mul, he, div_mul_cancel₀ _ h6, C_neg, C_1]
-    rw [hG7, h0, z2, z3, z4, z5]
-    simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
-    rw [map_pow] at E1 E2
-    linear_combination (X 0 * X 1 ^ 5) * E1 - X 0 ^ 6 * E2
+    have hG' : G = C (c 1) * X 0 * X 1 ^ 5 + C (c 6) * X 0 ^ 6 := by
+      rw [hG7, h0, z2, z3, z4, z5, C_0]; ring
+    rw [hG']
+    exact iso_of_exponents_one_six hu0.isUnit he0.isUnit (by rw [hu, he]; ring)
+      (by rw [he, div_mul_cancel₀ _ h6])
   · -- exponents `0` and `5`
     have z1 := hpair 0 1 (by decide) (by decide) (by decide) h0
     have z2 := hpair 0 2 (by decide) (by decide) (by decide) h0
@@ -620,15 +647,11 @@ theorem iso_bolza [IsAlgClosed K] (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
     have he0 : e ≠ 0 := by
       rintro rfl
       exact (div_ne_zero (neg_ne_zero.2 one_ne_zero) h0) (by rw [← he]; ring)
-    refine ⟨⟨u, 0, 0, 1, e, by simpa using hu0, he0, ?_⟩⟩
-    have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C (c 5) := by
-      rw [← C_pow, ← C_mul, hu, he]; congr 1; ring
-    have E2 : C (e ^ 2) * C (c 0) = (-1 : MvPolynomial (Fin 2) K) := by
-      rw [← C_mul, he, div_mul_cancel₀ _ h0, C_neg, C_1]
-    rw [hG7, z1, z2, z3, z4, z6]
-    simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
-    rw [map_pow] at E1 E2
-    linear_combination (X 0 ^ 5 * X 1) * E1 - X 1 ^ 6 * E2
+    have hG' : G = C (c 5) * X 0 ^ 5 * X 1 + C (c 0) * X 1 ^ 6 := by
+      rw [hG7, z1, z2, z3, z4, z6, C_0]; ring
+    rw [hG']
+    exact iso_of_exponents_zero_five hu0.isUnit he0.isUnit (by rw [hu, he]; ring)
+      (by rw [he, div_mul_cancel₀ _ h0])
 
 /-- **Bolza's classification.**  Over an algebraically closed field of
 characteristic not two or five: the least genus `g ≥ 2` of a hyperelliptic
@@ -643,6 +666,6 @@ theorem hyperelliptic_z5_classification [IsAlgClosed K] (h2 : (2 : K) ≠ 0) (h5
   ⟨⟨⟨le_rfl, bolza K, bolza_isCurve h5, bolza_hasZ5Symmetry h5⟩, fun _ hg => hg.1⟩,
     ⟨bolza_isCurve h5, bolza_hasZ5Symmetry h5⟩, fun _ hF hZ => iso_bolza h2 h5 hF hZ⟩
 
-end Curves
+end Classification
 
 end BraidKnotOctonion.HyperellipticZ5
