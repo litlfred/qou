@@ -9,6 +9,6 @@ export default proposition({
   proofs: ["prf:categorical-chart-transition-semidirect"],
   tags: ["categorical-coordinate", "chart-transition", "projective-line", "semidirect-product"],
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-pbgp). Lean: `QOU.ChartTransition.chart_transition_semidirect`." },
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-pbgp; owner card 2026-12-22, verbatim option \"Open one PR with all seven\"; issue #17141). Lean: `QOU.ChartTransition.chart_transition_semidirect`." },
   ],
 });

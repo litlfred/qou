@@ -9,6 +9,6 @@ export default proposition({
   proofs: ["prf:categorical-q-connection-gauge-inheritance"],
   tags: ["q-connection", "gauge"],
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-3ovr). Lean: `QOU.QConnectionGauge.FormBimodule.gauge_inheritance`; without centrality of $\\varTheta_A$ the unconditional statement is false, `QOU.QConnectionGauge.inheritance_fails`. The commutative case is also `MathlibExt.QConnectionGauge.gauge_inheritance` (bean qou-wlqv)." },
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-3ovr; owner card 2026-12-22, verbatim option \"Open one PR with all seven\"; issue #17141). Lean: `QOU.QConnectionGauge.FormBimodule.gauge_inheritance`; without centrality of $\\varTheta_A$ the unconditional statement is false, `QOU.QConnectionGauge.inheritance_fails`. The commutative case is also `MathlibExt.QConnectionGauge.gauge_inheritance` (bean qou-wlqv)." },
   ],
 });

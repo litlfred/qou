@@ -9,6 +9,6 @@ export default proposition({
   proofs: ["prf:categorical-dq-squared-horizontal"],
   tags: ["exterior-derivative", "deformation", "contact-projection"],
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-m3ui). Lean: `QOU.DqSquaredHorizontal.categorical_dq_squared_horizontal`." },
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-m3ui; owner card 2026-12-22, verbatim option \"Open one PR with all seven\"; issue #17141). Lean: `QOU.DqSquaredHorizontal.categorical_dq_squared_horizontal`." },
   ],
 });

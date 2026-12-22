@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-full",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-full"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c6e8eb43c7c1",
+          "ts": "a532d18fa6a6",
+          "lean": "ffe089865ec1"
+        },
+        "result": "pass",
+        "evidence": "Items 1-5 equal the five conjuncts of projector_coadjoint_orbit; the coadjoint-orbit sentence is marked as a consequence.",
+        "notes": "Independent second read by a reviewer agent that did not write the block; its wording fixes are applied.",
+        "reviewed_at": "2026-12-22T10:18:30.000Z",
+        "reviewed_sha": "0f9e1139de34c6baeb2d74a432011f7f57fafb99",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae1608f6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c6e8eb43c7c1",
+          "ts": "a532d18fa6a6",
+          "lean": "ffe089865ec1"
+        },
+        "result": "pass",
+        "evidence": "Hypotheses satisfiable and conclusion derived, not assumed. Items 1-5 equal the five conjuncts of projector_coadjoint_orbit; the coadjoint-orbit sentence is marked as a consequence.",
+        "notes": "Independent second read by a reviewer agent that did not write the block; its wording fixes are applied.",
+        "reviewed_at": "2026-12-22T10:18:30.000Z",
+        "reviewed_sha": "0f9e1139de34c6baeb2d74a432011f7f57fafb99",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae1608f6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
