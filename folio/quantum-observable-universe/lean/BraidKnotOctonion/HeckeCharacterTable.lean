@@ -17,7 +17,7 @@ sizes `μ_1, μ_2, …`. Let `q` and the `1 − q^m`, `m ≠ 0`, be units of a c
 Proof: by the Frobenius formula the table expresses the products `∏_i q̃_{μ_i}` in the Schur
 polynomials; `bsum_mem_span` goes back; and Schur polynomials in `n + 1` variables are independent.
 
-LaTeX label: `prop:jones-markov-weights-unique`
+Related block: `prop:jones-markov-weights-unique`.
 
 -- Ref: [ram1991-frobenius-formula] Thm. 4.14.
 -- Ref: [geckpfeiffer2000] §8.2, minimal length elements span the cocenter.
