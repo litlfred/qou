@@ -2,11 +2,15 @@
 # qou-dhdn
 $schema: bean/1.0.0
 title: 'GAP: state Morita 2011 Thm 1 (Hahn-Exton connection formula) in Lean'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-11-29T10:14:01Z
+updated_at: 2026-12-22T21:55:00Z
 parent: qou-5tog
 ---
 
 Cited result arxiv-1105.1998v3#theorem:1 (eq. (4), p. 3). STATE-ONLY, low priority: the corpus (mass-theory/hahn-exton-connection-prior-art.md) cites it accurately as prior art and uses no step of it, and it is proved for 0<|q|<1 while the corpus works at q>1. A faithful statement needs four new definitions from Mathlib tsum/tprod/jacobiTheta2: infinite q-Pochhammer, 1phi1, theta_p, and Zhang's p-Laplace sum over a spiral. Proof is analytic (Borel-Laplace summation), out of reach. Note the extracted statement in library candidates.json drops the 1/(.)_inf prefactors and theta quotients. Full triage: /mnt/project-files/cited-results-lean-2026-11-28/triage-group1.md section 22.
+
+## 2026-12-22: claimed by thread "Prove cited descent and Bring results in Lean" (https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc)
+
+Plan: prove it, not only state it. f(t) = sum a_n t^n converges, so Zhang's p-Laplace integral returns f itself and no contour integral is needed. Both sides are Laurent series in t. The coefficients agree by the partial fractions of 1/((A tau;p)_N (B tau;p)_N) at its 2N simple poles, with N -> infinity.
