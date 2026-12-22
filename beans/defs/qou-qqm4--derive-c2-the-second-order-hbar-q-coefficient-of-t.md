@@ -2,13 +2,13 @@
 # qou-qqm4
 $schema: bean/1.0.0
 title: 'DERIVE c2: the second-order hbar_q coefficient of the trace difference -- and why the pairwise chain is nearly additive at that order'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T16:04:25Z
+updated_at: 2026-12-22T16:35:03Z
 parent: qou-v2om
 ---
 
@@ -2063,3 +2063,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Status check on main: the "PR waits on an owner card" note is out of date. PR #14885 (c2 = 0 for every nucleus on γγ bonds) merged 2026-12-15T16:25Z. Still open: the leading non-zero order (ε⁴ / ε⁵ at A = 2), and a Lean proof of the all-A cycle-count statement.
+
+## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+The all-A cycle-count statement is proved in Lean for any number of nucleons, without enumeration: GammaGammaBondShadowAllNuclei.lean (numCycles_mul_threeCycle, shadow_sum_eq_zero), commit 009d1d8949, not pushed yet because the branch is on an owner card. Copy at /mnt/project-files/milestone-drain-2026-12-22/f5-lean/. Reason: a strand whose nucleon differs from the other two shares no cycle with them after Y (a b), so c and its inverse both merge two cycles. Still open: the leading non-zero order at A = 2, and the q = 1 Markov trace identification (cited).

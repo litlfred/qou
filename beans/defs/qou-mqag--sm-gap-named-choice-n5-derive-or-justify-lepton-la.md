@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:35:03Z
 parent: qou-4iop
 ---
 
@@ -31,3 +31,6 @@ Claimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/pr
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Read against the audits of 2026-12-04 and 2026-12-05: N5 has a scope-(a) negative. The trace of sigma^(2g) satisfies a second-order recurrence that never stops, so the count 1, 2, 3 is not forced by it, and choosing q^2 a cube root of unity to stop at 3 would be a fit. Pure two-braids are sigma^(2k), so linking number g does give T(2,2g). Open: why a lepton has two strands. No new route found; stays a named choice.
