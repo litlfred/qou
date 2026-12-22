@@ -2,7 +2,7 @@
 # qou-ai99
 $schema: bean/1.0.0
 title: 'Formalise kassel1995 in Lean (prop:r-matrix-braiding-structure, provedIn)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -27,3 +27,5 @@ Beans the block already names: qou-x60n (completed), qou-z9ws (completed); none 
 ## Done when
 
 Lean proves the statement kassel1995 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-22 — scrapped as a duplicate of qou-saiv (same block prop:r-matrix-braiding-structure, same source kassel1995); work continues there.
