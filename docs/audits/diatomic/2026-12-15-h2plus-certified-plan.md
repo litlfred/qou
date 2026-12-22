@@ -402,3 +402,22 @@ Every tail bound is monotone in R, so its value at R = 29 covers the whole tail.
 3. **The Laguerre basis on [0, ∞).** M_ξ is pentadiagonal there and the residual grows like N⁴. The diagonal grows like −1.5N², but the proved tail bound c grows only like −4pN.
 
 *Next.* Prove a quadratic tail bound for route 3 directly. In the Laguerre basis the tail of M_ξ is an explicit banded matrix whose entries are quadratic in n. A bound on its symbol, with explicit corrections for the slowly varying coefficients, would give c ≈ −κN² and close the certificate.
+
+**Route 3 (the Laguerre tail) cannot close (2026-12-22).** At R = 0.21 and b = p, Galerkin on Laguerre indices N+1 … 60 gives lower bounds on the supremum of the form over the tail W = span{ψ_n : n > N}:
+
+| N | sup over W ≥ | proved bound c = −2p(2N+3) + k |
+|---|---|---|
+| 10 | −15.8 | −6.5 |
+| 20 | −27.4 | −12.2 |
+| 30 | −43.7 | −17.8 |
+
+The true supremum therefore grows only linearly in N. Functions in W concentrated near t = 0 keep it linear, because there the kinetic term t·X′² is weak. So no quadratic tail bound exists. The single-scalar Schur certificate needs K_NN ≤ (μ − c)(μ − M_NN). Here K_NN ~ N⁴, from the t-multiplication leakage, while (μ − c)(μ − M_NN) ~ (pN)·N². That fails for every N once p is small, which is a limit of the method, not of the basis size.
+
+**United-atom Temple: also out.** It needs a lower bound on the third gerade level, about −0.4, for R ≤ 0.3. The only proved comparison, H(R) ≥ (1 − s)T − 2/r with s ≥ 8R, requires R < 1/8.
+
+**Next route: validated Sturm–Liouville shooting.** Both separated equations are 1D. Their eigenvalue counts above μ follow from the oscillation theorem by counting zeros, through the Prüfer angle, of the solution regular at ξ = 1 (respectively η = ±1). This needs:
+- rigorous integration of a linear ODE, with exact-rational Taylor models and remainder bounds;
+- a Frobenius series at the regular singular point ξ = 1;
+- an asymptotic bound for large ξ, where the potential −p²ξ² dominates.
+
+This is standard validated numerics. It avoids basis-truncation leakage entirely.
