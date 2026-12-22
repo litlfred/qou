@@ -1,1 +1,1 @@
-For the Hopf algebra $A$ in a :refterm[quantum universe]{#quantum-universe}, an antipode $S$ with $S \circ S = \mathrm{id}_A$ provides an :refterm[involutive structure]{#involutive-structure} via $f^{\dagger} = \int_A \circ \mu(S(f) \otimes -)$.
+For the Hopf algebra $A$ in a :refterm[quantum universe]{#quantum-universe}, the antipode $S$ provides an :refterm[involutive structure]{#involutive-structure} via $f^{\dagger} = \int_A \circ \mu(S(f) \otimes -)$.
