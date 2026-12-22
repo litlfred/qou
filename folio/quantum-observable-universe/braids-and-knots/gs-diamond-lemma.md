@@ -3,7 +3,7 @@
 1. *$S$ is a :refterm[Gröbner--Shirshov basis]{#groebner-shirshov-basis}, that is, every overlap and inclusion composition of two rules of $S$ reduces to zero, if and only if every composition is trivial modulo its word;*
 2. *if $S$ is a Gröbner--Shirshov basis, any two normal forms of the same element $f \in R\langle X\rangle$ are equal as elements of $R\langle X\rangle$.*
 
-**Proof.** We follow Bergman \cite{bergman1978}. Dividing each rule by its leading coefficient, we may write $s = \mathrm{lm}(s) + t_s$ with every word of $t_s$ below $\mathrm{lm}(s)$. For a word $w$ let $J_{<w}$ be the span of the products $a\,s\,b$ with $s \in S$ and $a\,\mathrm{lm}(s)\,b < w$. A composition with word $w$ is *trivial modulo $w$* if it lies in $J_{<w}$.
+**Proof.** The argument follows Bergman \cite{bergman1978}. After division of each rule by its leading coefficient, $s = \mathrm{lm}(s) + t_s$ with every word of $t_s$ below $\mathrm{lm}(s)$. For a word $w$ let $J_{<w}$ be the span of the products $a\,s\,b$ with $s \in S$ and $a\,\mathrm{lm}(s)\,b < w$. A composition with word $w$ is *trivial modulo $w$* if it lies in $J_{<w}$.
 
 *Steps are linear operators.* The reduction step at a site $(a, s, b)$ is $f \mapsto f - f_w\,a\,s\,b$, where $w = a\,\mathrm{lm}(s)\,b$ and $f_w$ is the coefficient of $w$ in $f$. It is $R$-linear and fixes normal forms. So one sequence of steps can be applied to two summands at once: if $f$ and $g$ each have a unique normal form, then every normal form of $f + g$ is the sum of the two, and the same holds for $c f$.
 

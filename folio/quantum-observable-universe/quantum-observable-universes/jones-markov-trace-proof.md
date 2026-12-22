@@ -56,7 +56,7 @@ $$
 q^2\, V_+ - q^{-2}\, V_- = (q - q^{-1})\, V_0
 $$
 
-for three links that differ in one place, by a positive crossing, a negative crossing and no crossing \cite{jones1987}. We show that any function $L \mapsto V_L$ of oriented links with these two properties is given on closed braids by the formula in the statement, and that such a function exists.
+for three links that differ in one place, by a positive crossing, a negative crossing and no crossing \cite{jones1987}. Two things are to be shown: any function $L \mapsto V_L$ of oriented links with these two properties is given on closed braids by the formula in the statement, and such a function exists.
 
 Let $V$ denote such a function. For a braid $\beta \in B_n$ with exponent sum $w$ put $u_n(\beta) = q^{2w}\, V_{\hat\beta}$. The factor $q^{2w}$ absorbs the coefficients of the skein relation, which becomes
 
