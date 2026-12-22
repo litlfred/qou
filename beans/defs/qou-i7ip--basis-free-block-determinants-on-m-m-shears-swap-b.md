@@ -1,5 +1,6 @@
 ---
 # qou-i7ip
+$schema: bean/1.0.0
 title: Basis-free block determinants on M × M (shears, swap, block-triangular)
 status: in-progress
 type: task

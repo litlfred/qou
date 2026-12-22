@@ -1,5 +1,6 @@
 ---
 # qou-wdkt
+$schema: bean/1.0.0
 title: 'Formalise Wada–Kitano: the Wada quotient is the Reidemeister torsion (4₁ exterior, Fig8ExactTorsion)'
 status: in-progress
 type: task

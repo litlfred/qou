@@ -2,14 +2,14 @@
 # qou-l5j4
 $schema: bean/1.0.0
 title: '[TOOLS T8] script-qa/v1 → qa nodeSchema; publish the 1,230 sidecars via qa-store.ts'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:43Z
-updated_at: 2026-12-15T02:45:00Z
+updated_at: 2026-12-22T15:54:11Z
 parent: qou-k3er
 ---
 
@@ -46,3 +46,7 @@ Next, once #2708 merges and qou re-pins cat-harness-tools: copy the 1,236 tracke
 After qou PR 16317 re-pinned cat-harness-tools to b5ff37a (with PR 2708), the 1,236 tracked sidecars went byte for byte to fsh-guts b4dadd96c3a (`fsh-guts/retired-qa/script-qa-sidecars/`, blob lists identical) and were removed from main; `silent_self_check_audit.py --write-sidecars` writes to the results tree. Close this bean when #17231 merges. Noticed: that audit's witness is stale since 2026-08-16 (68 findings then, 89 now).
 
 Closed 2026-12-22: #17231 merged.
+
+## 2026-12-22 — status set to completed (thread "Drain the stability backlog chores")
+
+The closing note above was recorded but the status stayed todo. Verified: PR #17231 merged 2026-12-22T12:40:37Z (merge commit 666985ffb5), and origin/main 25651c4f38 tracks 0 files matching */script-qa/*.script-qa.json.
