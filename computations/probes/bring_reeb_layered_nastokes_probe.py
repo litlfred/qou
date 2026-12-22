@@ -67,6 +67,7 @@ for _rel in (
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import roots  # noqa: E402
 from exact_algebraic import upper_half_root  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_P_E_STR, q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -176,10 +177,9 @@ def exact_stationary_farey_shapes(kind: str):
     if kind == "RRRRL":
         # Exact Groebner polynomial for RRRRL: z^6 + 14*z^4 + 120*z^2 + 4 = 0
         # Geometric hyperbolic branch: Re(z) < 0, Im(z) > 2
-        zv = mp.findroot(
-            lambda u: u**6 + 14 * u**4 + 120 * u**2 + 4,
-            mp.mpc("-1.405317", "2.993022"),
-        )
+        # the unique root with Re < 0 and Im > 2, exact (CRootOf isolating region)
+        zv = next(v for v in (r.approx() for r in roots([1, 0, 14, 0, 120, 0, 4]))
+                  if mp.re(v) < 0 and mp.im(v) > 2)
         yv = (-3 * zv**4 - 11 * zv**2 + 106) / mp.mpf(151)
         xv = (-4 * zv**5 - 65 * zv**3 - 513 * zv) / mp.mpf(151)
         (x1, y1, z1), shapes = step_farey_with_shape("RRRRL", xv, yv, zv)
@@ -188,10 +188,9 @@ def exact_stationary_farey_shapes(kind: str):
     if kind == "RRLRL":
         # Exact Groebner polynomial for RRLRL: z^4 - z^3 + 2*z^2 + 4*z + 8 = 0
         # Geometric hyperbolic branch: Re(z) > 1, Im(z) > 1
-        zv = mp.findroot(
-            lambda u: u**4 - u**3 + 2 * u**2 + 4 * u + 8,
-            mp.mpc("1.2", "1.7"),
-        )
+        # the unique root with Re > 1 and Im > 1, exact (CRootOf isolating region)
+        zv = next(v for v in (r.approx() for r in roots([1, -1, 2, 4, 8]))
+                  if mp.re(v) > 1 and mp.im(v) > 1)
         # Check Im(z) != 0 and solve 56*y^2 = -5*z^6 + 5*z^5 - 17*z^4 - 13*z^3 - 26*z^2
         ysq = (-5 * zv**6 + 5 * zv**5 - 17 * zv**4 - 13 * zv**3 - 26 * zv**2) / mp.mpf(56)
         yv_cand = mp.sqrt(ysq)
