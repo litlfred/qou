@@ -5,12 +5,14 @@ export default conjecture({
   title:
     "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 - c(R^q_\\nabla)$",
   uses: [
+    "prop:module-connection-twist",
+    "prop:dirac-square-spin-factor",
     "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
     "def:q-hodge-star",
     "def:categorical-instanton",
     "ex:categorical-reeb-brings",
-    "conj:categorical-dq-squared-curvature",
+    "prop:categorical-dq-squared-curvature",
     "prop:podles-spinor-curvature-trace",
   ],
   cites: ["lichnerowicz1963", "mesland-rennie2024"],

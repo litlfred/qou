@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:37.767300+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:52:06.343447+00:00",
+  "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
   "assertions": [
     {
       "name": "habiroNorm_tiling_derived",
@@ -70,20 +70,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "bring_schwinger_normalization_derivation_probe",
   "scriptFile": "bring_schwinger_normalization_derivation_probe.py",
-  "scriptHash": "526410ecc0f5",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "afa115e1f894",
+  "scriptCommitSha": "7c9b14e2b33e411f2964c304a6cb3446ecd76446",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",

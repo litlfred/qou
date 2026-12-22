@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-substrate-parameter-locality",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:substrate-parameter-locality",
+  "kind": "conjecture",
+  "title": "The substrate parameter is a local value, and the constants it fixes drift together",
+  "tags": [
+    "varying-constants",
+    "substrate-parameter",
+    "observations"
+  ],
+  "text": "substrate-parameter-locality.md",
+  "provenance": "authored"
+}
