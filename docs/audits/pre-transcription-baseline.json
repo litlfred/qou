@@ -4372,6 +4372,12 @@
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
    "stage": 3
   },
+  "QOU/StandardModel/RankTwoProductFormGlue.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoProductFormModel.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/ReebRootNeutralSectorGauge.lean": {
    "stage": 3
   },
