@@ -2,13 +2,13 @@
 # qou-8e6n
 $schema: bean/1.0.0
 title: Formalise Weil's bound for curves over finite fields in Lean (thm:hasse-weil-bound, provedIn weil1948)
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T15:18:38Z
+updated_at: 2026-12-22T18:10:00Z
 parent: qou-pcit
 ---
 
@@ -28,3 +28,6 @@ Milestones in order of reach:
 - M2: Stepanov's method for y^m = f(x) (Schmidt's book, ch. I–II): elementary, several thousand lines, gives |N - q| <= C sqrt q with an explicit C.
 - M3: Bombieri–Stepanov for a general curve needs Riemann–Roch on curves. Only then can IsWeilZeta be discharged as stated.
 The bound in the block's own form (eigenvalues of the local q-zeta) follows from M3; M1 and M2 are the special cases on the way.
+
+## 2026-12-22T18:10:00Z — claimed (session_01Qmmkt7yHEwrQ5audL7azvr, thread "Prove Weil's bound for curves in Lean")
+Branch claude/project-thread-q0e601. Starting with M1. Route: Manin's elementary proof, run over the function field F_q(E) with the b-invariant form of the x-coordinate addition law, so that it covers every elliptic curve in every characteristic. Heights are degrees of coprime pairs in F_q[x]; no isogeny theory needed. The owner is asked on a card before any math PR.
