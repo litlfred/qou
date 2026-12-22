@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L83",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L83",
+      "ref": "docs/coordination/owner-rulings.md#L87",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L87",
       "quote": "Replace with derived m_s"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 83"
+      "note": "from owner-rulings.md line 87"
     }
   ],
   "summary": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L83",
+  "targetLabel": "docs/coordination/owner-rulings.md#L87",
   "tags": {
     "roles": [
       "adjudicator",

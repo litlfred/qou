@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1481",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1481",
+      "ref": "docs/coordination/owner-rulings.md#L1496",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1496",
       "quote": "Restate as CP-odd map"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1481"
+      "note": "from owner-rulings.md line 1496"
     }
   ],
   "summary": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1481",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1496",
   "tags": {
     "roles": [
       "adjudicator",

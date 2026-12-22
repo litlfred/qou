@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1369",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1369",
+      "ref": "docs/coordination/owner-rulings.md#L1375",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1375",
       "quote": "Open PR, add a proposition block"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1369"
+      "note": "from owner-rulings.md line 1375"
     }
   ],
   "summary": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1369",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1375",
   "tags": {
     "roles": [
       "adjudicator",

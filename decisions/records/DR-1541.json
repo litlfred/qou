@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1418",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1418",
+      "ref": "docs/coordination/owner-rulings.md#L1433",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1433",
       "quote": "also in abstract... accurate version of \"jet of coframeaction of bradiedmonoidal gives twisted Dirac, from which langrangian..."
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1418"
+      "note": "from owner-rulings.md line 1433"
     }
   ],
   "summary": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1418",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1433",
   "tags": {
     "roles": [
       "adjudicator",

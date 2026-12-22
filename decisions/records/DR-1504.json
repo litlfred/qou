@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1381",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1381"
+      "ref": "docs/coordination/owner-rulings.md#L1387",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1387"
     }
   ],
   "effects": [
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1381"
+      "note": "from owner-rulings.md line 1387"
     }
   ],
   "summary": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1381",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1387",
   "tags": {
     "roles": [
       "adjudicator",

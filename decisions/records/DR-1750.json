@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L38",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L38",
+      "ref": "docs/coordination/owner-rulings.md#L42",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L42",
       "quote": "Hopf pairing route"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 38"
+      "note": "from owner-rulings.md line 42"
     }
   ],
   "summary": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L38",
+  "targetLabel": "docs/coordination/owner-rulings.md#L42",
   "tags": {
     "roles": [
       "adjudicator",

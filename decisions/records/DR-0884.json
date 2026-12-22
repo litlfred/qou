@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1146",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1146",
+      "ref": "docs/coordination/owner-rulings.md#L1152",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1152",
       "quote": "dont call it Yekutieli lifting . especially not in abstract. only if needed to distringuish from anoter lifting. would non-abelian lifting work? … Ok"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1146"
+      "note": "from owner-rulings.md line 1152"
     }
   ],
   "summary": "Do not call the lifting \"Yekutieli lifting\", above all not in the abstract; use the eponym only where needed to tell it apart from another lifting",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1146",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1152",
   "tags": {
     "roles": [
       "adjudicator",
