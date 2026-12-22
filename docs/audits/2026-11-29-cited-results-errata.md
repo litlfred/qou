@@ -10,6 +10,7 @@ the UGB paper (`folio/unital-groebner-bases/unital-groebner-bases-chapter/genera
 |---|---|---|---|---|---|
 | 23 | Andersen–Mistegård, arXiv:1811.05376v4, Thm 2 (TeX source) | (a) eq. (4) constant | `iκ/(4π)` | `κ/(4πi)`, from the paper's definition of `Z₀` | `QOU/MassTheory/AndersenMistegardBorel.lean`, `BorelClause` |
 | 23 | same | (b) clause 3, missing hypothesis | every Seifert homology sphere | no non-zero pole with integral Chern–Simons value (`NoIntegralCS`); fails for `Σ(9, 25, 49)` | `QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean`, `AndersenMistegardThm2` |
+| 23 | same | (c) clause 3, eq. (5) | `Ω = −2πi CS* + 2πiℤ` | the same equality modulo `2πiℤ`; as printed it fails for every `X` (`pole_set_ne_literal`, proved) | `QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean`, `PoleClause` |
 | 45 | Garoufalidis–Wheeler, *Modular q-holonomic modules*, Thm 1.7 (extracted text) | (a) eq. (204) coefficient | `2ξ B(q^{1/2}ξ)` | `2q^{1/2}ξ B(q^{1/2}ξ)` | `QCalculus/GaroufalidisWheelerFigureEight.lean`, `Bfuel` |
 | 45 | same | (b) eq. (201) sign | `(−1)^k` | `(−1)^{k+1}`, as in (200) | same file, `fMinus1` |
 | 45 | same | (c) weights in (29)/(32) | `κ = (1, 0)` | `κ = (0, 1)`, as in §5.2 | same file, `kappa` (printed value kept as `kappaSource`) |
