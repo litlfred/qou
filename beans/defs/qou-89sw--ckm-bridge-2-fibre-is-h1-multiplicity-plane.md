@@ -2,7 +2,7 @@
 # qou-89sw
 $schema: bean/1.0.0
 title: 'conj:ckm-hodge-dual-coupling bridge 2: identify the rank-two fibre tau(V) with the S5-multiplicity plane of H^1(Bring)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - ckm
     - vacuum-algebra
 created_at: 2026-12-18T21:15:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-8lxd
 ---
 
@@ -41,3 +41,6 @@ Sharper (same day): the block already gives τ(V) its rotation J (J² = −1), a
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done. PR #17140 is on main: prop ckm-fibre-is-h1-multiplicity-plane derives the identification of tau(V) with the S5-multiplicity plane, carrying J to the Hodge star and the mirror to conjugation by sigma (Lean QOU.StandardModel.BringMultiplicityPlane, no sorry). The H^1 character and "c commutes with S5" are cited inputs. The remaining question, why the coupling is J, is qou-jyhx.

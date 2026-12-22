@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-v2om
 ---
 
@@ -2060,3 +2060,6 @@ Thread "Derive the alpha-step shell term from the trace". Branch claude/qqm4-c2-
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Status check on main: the "PR waits on an owner card" note is out of date. PR #14885 (c2 = 0 for every nucleus on γγ bonds) merged 2026-12-15T16:25Z. Still open: the leading non-zero order (ε⁴ / ε⁵ at A = 2), and a Lean proof of the all-A cycle-count statement.

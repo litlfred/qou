@@ -2,14 +2,14 @@
 # qou-cr2v
 $schema: bean/1.0.0
 title: 'SM gap: triple gauge vertices W W gamma and W W Z'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:41Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -40,3 +40,6 @@ Owner thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?threa
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Claimed. qou-faa1 closed 2026-12-16, but its Z word is still the single-pair word σ₀⁶, so `wwz_vanish` applies unchanged. Working now: the generator triple "computed, not yet in Lean" in closed form for every cyclic trace, plus the quartic and sandwich values, ring-first.

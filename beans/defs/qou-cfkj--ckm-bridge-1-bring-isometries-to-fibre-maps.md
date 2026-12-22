@@ -2,7 +2,7 @@
 # qou-cfkj
 $schema: bean/1.0.0
 title: 'conj:ckm-hodge-dual-coupling bridge 1: a map from Bring isometries to maps of the fibre tau(V)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - ckm
     - vacuum-algebra
 created_at: 2026-12-18T21:15:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-8lxd
 ---
 
@@ -32,3 +32,6 @@ Narrowed open question: either a functor to maps of τ(V) that does not factor t
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done by the "or a no-go is proved" branch of this bean's condition. PR #17140 is on main: remark ckm-bridge-one-no-go, Lean `isometry_images_not_orientation_odd`, `holomorphic_orientation_reversing_eq_multJ`, `gauge_fixing_vacForm_diagonal`, `jet_zero_orientation_vacuous`. Scope: isometries acting through H^1. The remaining question, why the coupling is J, is qou-jyhx.

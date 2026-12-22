@@ -2,13 +2,13 @@
 # qou-pe7z
 $schema: bean/1.0.0
 title: 'SM gap (named choice N1): derive or justify "four-term photon"'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:51Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-4iop
 ---
 
@@ -31,3 +31,6 @@ Claimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/pr
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done. N1 is no longer a named choice on main: intro-named-choices.md lists it as "Relabelled a Reading: ... the identification of which word carries the name ... no longer counted as a choice". Term-by-term neutrality fixes the weights ±q^{±1}h, and the old N2 is derived from it. Nothing is left here to derive.

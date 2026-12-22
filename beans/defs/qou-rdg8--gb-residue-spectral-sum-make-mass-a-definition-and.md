@@ -2,11 +2,11 @@
 # qou-rdg8
 $schema: bean/1.0.0
 title: 'gb-residue-spectral-sum: make mass a definition and the spectral decomposition a lemma (3-block change)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-09-04T23:34:22Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-v2om
 ---
 
@@ -86,3 +86,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done. PR #16115 merged 2026-12-20T12:25Z. `spectralMass` is a def, `spectral_decomposition` is a theorem proved by rfl, and both copies of the class (library file and block sibling) agree. Not covered, and it needs an owner decision: a law relating `residue` to `gradedTrace` (the class docstrings state that gap).

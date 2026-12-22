@@ -2,13 +2,13 @@
 # qou-ndsa
 $schema: bean/1.0.0
 title: 'Break the confinement-LP homogeneity: get the braid into t or G, not just n_target'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:16:15Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:24Z
 parent: qou-v2om
 ---
 
@@ -238,3 +238,6 @@ Owner card 15:34Z: "Close as proved negative". The owner also asked "Using all s
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:24Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done. PR #16025 merged 2026-12-21T16:30Z, and the 2026-12-19 note says "Complete this bean when it merges" (owner card 2026-12-19 15:34Z, "Close as proved negative"). On main: QOU/Confinement/MarkovCostBlindToSignBlock.lean, no sorry, stated for H_n(q) at every n. Result: no Markov-trace cost breaks the confinement-LP degeneracy.

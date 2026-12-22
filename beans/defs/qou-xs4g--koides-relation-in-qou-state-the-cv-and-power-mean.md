@@ -2,11 +2,11 @@
 # qou-xs4g
 $schema: bean/1.0.0
 title: 'Koide''s relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:49Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-8lxd
 ---
 
@@ -20,3 +20,6 @@ Source: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the t
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Claimed. Working on the remaining part: the Z3-orbit versus reflection record in Lean.
