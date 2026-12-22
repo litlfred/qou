@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:44:54Z
+updated_at: 2026-12-22T21:47:44Z
 parent: qou-swrm
 ---
 
@@ -647,3 +647,7 @@ Stock "Archimedean specialisation" paragraph ("What follows sits on the archimed
 
 ## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
 Batches 1 to 3 are merged. Next: the schemas/ declaration (qou-pjfi).
+
+## 2026-12-22T21:47Z thread "Drain the exposition backlog lane"
+
+PR #17585 merged 2026-12-22 21:44Z. On main at 286c7ee896 the voice audit finds 0 declaration names (L2), 1 "Lean" (L1, `mass-endomorphism/binding-period-involution-statistic-proof.md:8`) and 3 "we" (L3: `lifting-and-descent/categorical-jet-prolongation-proof.md:5`, `mass-endomorphism/rogers-dilogarithm-real-line-proof.md:11`, `appendix-mass-binding-algorithms/fivetwo-saddle-integral-proof.md:8`), all from other PRs merged today. They go into the next exposition PR; then issue #17303 can close. PR #17660 (small slips) is with the steward at fb145db1a9.
