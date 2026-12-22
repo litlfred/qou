@@ -485,6 +485,7 @@ export default chapter({
         "complexity-interpretation-intro",
         "fermion-boson-chart-localization",
         "complex-chirality-rotation",
+        "mirror-conjugation-unit-circle-proof",
         "crossing-energy-interpretation",
         "einstein-nonsymmetric-metric-comparison",
         "time-reversal-energy-barrier",
