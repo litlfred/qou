@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T20:35:38Z
+updated_at: 2026-12-22T20:51:30Z
 parent: qou-swrm
 ---
 
@@ -629,3 +629,5 @@ qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner 
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approved and waiting for the branch: counterexample proposition + shell-conjecture fix; 6_1 recursion + Tait weight (#17575); pi^2/(4n) curve area, proved in Lean for every real n > 1 (#17606).
+
+2026-12-22: thread "Clear stalled milestone items, part 2": PRs 17495 and 17629 in the merge queue; third strangler batch and qou-9c5t kernels done on branches, one owner card open for both.

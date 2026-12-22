@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:05Z
-updated_at: 2026-12-22T16:29:32Z
+updated_at: 2026-12-22T20:51:30Z
 parent: qou-2swo
 ---
 
@@ -25,3 +25,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Remaining items: adapter from gs_basis::TemperleyLiebBasis, Bratteli path basis, mod-p sweep against the exact gate (preregistered first).
 
 2026-12-22: Catalan ranking and the TL_n action are in PR #17398 (issue #17397). Left: the Bratteli path basis of the coloured tower and the preregistered mod-p sweep against the exact gate.
+
+2026-12-22 (session 01Qmmkt8g4fxNdSNvS5gDFek): branch claude/qou-tower-modp-2026-12-22, head 0e82ca210d. (1) TL adapter and Catalan ranking were already on main. (2) New ColouredPaths: Bratteli path basis in a gauge without square roots, entries rational in q; s = q^(1/4) is not needed because the channel labels are even. (3) New sweep_program (open/close strands). (4) Preregistered gate at q = 3/2 passes: 12/12 TL programs for A = 2..4 against exact fmpq, 36/36 coloured traces against the arb engine, lifted mod-p values equal the exact ones. See computations/probes/tower_mod_p_gate/RESULT.md. Waiting for the owner's card on opening the PR. Still open: the GPU (WGSL) step and timing; F4 only for quotients with unknown basis.
