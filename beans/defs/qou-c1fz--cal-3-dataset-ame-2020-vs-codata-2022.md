@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-22T22:39:37Z
+updated_at: 2026-12-22T23:54:15Z
 parent: qou-2002
 ---
 
@@ -41,3 +41,5 @@ Owner tap 21:25Z: CODATA 2022 for the decay energy. The calibration witness cal-
 Owner tap 22:06Z: switch the default neutron mass to CODATA 2022 too, replacing the ruling of 2026-12-04. Work is on branch claude/neutron-mass-codata-2026-12-22 (every reader re-run with both values).
 
 2026-12-22: PR #17731 (issue #17730), draft while the last checks run.
+
+2026-12-22: PR #17731 head 0e39a8f3fc is ready and with the merge steward. After it merges: regenerate delta-lambda-imme-triplet, delta-lambda-imme-quartet and qbeta-interface-w-deciding-test (each runs for more than 25 minutes), then complete this bean and qou-cgbd.
