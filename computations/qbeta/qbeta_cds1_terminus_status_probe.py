@@ -196,7 +196,7 @@ def main() -> int:
     # sympy Float first costs ~4e-11 on the root, which is a precision artifact
     # of the substitution and not a disagreement with Step 10.
     gz = sp.lambdify((q, Z), Y[0] - Y[2], "mpmath")
-    z_req = mp.findroot(lambda t: gz(q0, t) - g_want, mp.mpf("0.9985"))
+    z_req = mp.findroot(lambda t: gz(q0, t) - g_want, mp.mpf("0.9985"))  # measured-inverse: g_want is the factor needed to reproduce the measured Q_beta
     _req_wit = json.loads((HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
     _z_req_ref = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["z_required"]))
     check("z_required_re_solves_to_0_998500302563",

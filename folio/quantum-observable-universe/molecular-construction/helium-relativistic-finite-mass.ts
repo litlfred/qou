@@ -7,6 +7,7 @@ export default remark({
   cites: ["hylleraas1929", "pekeris1959", "bethesalpeter1957", "kandula2010", "fang2023helium"],
   uses: ["prop:helium-scale-balance", "rem:helium-hylleraas-convergence"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: Probe: `computations/probes/helium_breit_pauli/` (preregistered; findings, witness and comparison alongside)." },
     {
       kind: "status",
       date: "2026-12-15",

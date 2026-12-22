@@ -190,6 +190,11 @@ import qou_substrate.constants as CONST  # noqa: E402
 from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from hecke_core import build_nucleon_nf  # noqa: E402
 from hecke_core_symbolic import NF_NAMES, h as h_sym, hm_sym, q as q_sym  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
+from flint import arb  # noqa: E402
 
 mp.mp.dps = 40
 Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
@@ -281,6 +286,36 @@ def laurent_to_x(expr):
 
 
 # ------------------------------------------------------------- ladder quantities
+
+def _arb_eval(expr, sym, x):
+    """Evaluate a sympy expression built from integers, rationals, ``sym``, +, *
+    and powers (integer or half-integer) at the Arb ball ``x``, exactly in the
+    rationals' sense (no float literal is ever formed)."""
+    if expr == sym:
+        return x
+    if expr.is_Integer:
+        return arb(int(expr))
+    if expr.is_Rational:
+        return arb(int(expr.p)) / int(expr.q)
+    if expr.is_Add:
+        acc = arb(0)
+        for a in expr.args:
+            acc = acc + _arb_eval(a, sym, x)
+        return acc
+    if expr.is_Mul:
+        acc = arb(1)
+        for a in expr.args:
+            acc = acc * _arb_eval(a, sym, x)
+        return acc
+    if expr.is_Pow:
+        b, e = expr.args
+        bv = _arb_eval(b, sym, x)
+        if e.is_Integer:
+            return bv ** int(e)
+        if e.is_Rational and e.q == 2:
+            return bv.sqrt() ** int(e.p)
+    raise ValueError(f"no Arb evaluation for {expr!r}")
+
 def h_of(qq):
     return qq - 1 / qq
 
@@ -498,6 +533,16 @@ def main() -> int:  # noqa: C901 — one linear narrative, deliberately not spli
         r = tr_f(qq) / (2 * mp.sqrt(dt_f(qq)))
         return mp.acos(r) if abs(r) <= 1 else None
 
+    # The same functions in Arb ball arithmetic, for the certified bracket below.
+    tr_e, dt_e = curves["long"]["tr"], curves["long"]["det"]
+    zf_arb = {"z_C": lambda x: x.sqrt() / (1 + x), "z_D": lambda x: x ** 3 / (x ** 2 + 1)}
+
+    def gap_arb(x, zf):
+        hh = x - 1 / x
+        uu = ((hh ** 2 + 3) / (hh ** 2 + 4)).sqrt() * ((x - 1) / x) ** 2
+        th_req = abs((zf(x) - 1) * hh / 2 - uu / 2)
+        return (_arb_eval(tr_e, q_sym, x) / (2 * _arb_eval(dt_e, q_sym, x).sqrt())).acos() - th_req
+
     roots_x = sorted({mp.mpf(str(sp.N(r, 35)))
                       for r in sp.real_roots(sp.Poly(sp.expand(
                           16 * curves["long"]["P"]), X))})
@@ -525,8 +570,10 @@ def main() -> int:  # noqa: C901 — one linear narrative, deliberately not spli
             cq = lo + (hi - lo) * mp.mpf(i) / n_scan
             cur = gap(cq)
             if prev is not None and cur is not None and prev * cur < 0:
-                found.append(mp.findroot(gap, (prev_q, cq), solver="bisect",
-                                         tol=mp.mpf("1e-45")))
+                # the bracket's sign change is re-proved in Arb ball arithmetic
+                # and halved under proved signs (certified_roots.bracket_real_root)
+                found.append(bracket_real_root(
+                    lambda x, _zf=zf_arb[lbl]: gap_arb(x, _zf), prev_q, cq))
             prev, prev_q = cur, cq
         crossings[lbl] = {
             "theta_req_at_q0": theta_required(Q0, zf),

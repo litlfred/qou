@@ -126,6 +126,7 @@ def main() -> int:
     for n, v in basis_dict.items():
         try:
             pslq_attempted += 1
+            # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
             rel = mp.pslq([c_3, v], tol=mp.mpf("1e-12"), maxcoeff=10000)
             if rel and rel[0] != 0:
                 ratio = -mp.mpf(rel[1]) / mp.mpf(rel[0])
@@ -152,6 +153,7 @@ def main() -> int:
             v1, v2 = basis_dict[n1], basis_dict[n2]
             try:
                 pslq_attempted += 1
+                # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
                 rel = mp.pslq([c_3, v1, v2], tol=mp.mpf("1e-15"), maxcoeff=200)
                 if rel and rel[0] != 0:
                     a0, a1, a2 = rel
@@ -171,6 +173,7 @@ def main() -> int:
     print(f"\n[PSLQ — full basis (c_3, b_1, ..., b_n) at maxcoeff 50]")
     try:
         full = [c_3] + basis_values
+        # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
         rel = mp.pslq(full, tol=mp.mpf("1e-25"), maxcoeff=50)
         if rel and rel[0] != 0:
             # Express c_3 = -(Σ a_i · b_i) / a_0

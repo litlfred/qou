@@ -37,6 +37,10 @@ import qbeta_e0  # noqa: E402
 from codata_2022_source import Q_BETA_MEV_AME  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 DPS = 60
 mp.mp.dps = DPS
@@ -77,9 +81,17 @@ def block(W: sp.Matrix, nd: int) -> sp.Matrix:
 
 
 def roots_at_q0(poly):
-    p = sp.Poly(sp.expand(poly), lam)
-    coeffs = [mp.mpf(str(sp.N(c.subs(q, Q0), DPS + 10))) for c in p.all_coeffs()]
-    return mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+    """Roots at q0 with multiplicity: square-free factorisation over Z[q, lam]
+    first (exact), then the certified roots of each factor at q0."""
+    out = []
+    _, factors = sp.sqf_list(sp.expand(poly), lam)
+    for fac, mult in factors:
+        p = sp.Poly(fac, lam)
+        if p.degree() < 1:
+            continue
+        coeffs = [mp.mpf(str(sp.N(c.subs(q, Q0), DPS + 10))) for c in p.all_coeffs()]
+        out += poly_roots(coeffs) * mult
+    return out
 
 
 def classify(roots):
