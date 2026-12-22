@@ -1,0 +1,33 @@
+---
+# qou-hdp1
+$schema: bean/1.0.0
+title: 'Prove the Hasse-Davenport product formula (HasseDavenportProduct), via Stickelberger'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean
+    - cited-proof
+    - mathlib-gap
+created_at: 2026-12-22T22:40:00Z
+updated_at: 2026-12-22T22:40:00Z
+parent: qou-vwtg
+---
+
+`QOU.Transcendental.Zeta.GammaGaussSpectralDual.HasseDavenportProduct` (QOU/Core/HasseDavenportProduct.lean) is a cited `Prop`; orders 1 and 2 are proved, and `hasseDavenportProduct_of_three_le` reduces it to orders n >= 3. Consumers: GammaGaussSpectralDual and four of its submodules.
+
+## Route (checked 2026-12-22)
+No elementary proof is known to me or found in the literature search: Berndt-Evans-Williams 11.3 and Fuselier-Long (arXiv 1510.02575, Remark after Thm 2.7) prove it from Stickelberger's congruence; Cohen (arXiv 1809.10904, Thm 4.19) calls it "considerably more difficult" than the other Gauss-sum relations; the other proof is Gross-Koblitz. Mathlib has neither Stickelberger nor Gross-Koblitz. The repo cites Stickelberger as the class StickelbergerTateType.
+
+Plan: the ratio R of the two sides lies in Z[zeta_p, zeta_(q-1)][1/p]. (1) every conjugate of R has absolute value 1 (from g(chi) g(chi^-1) = chi(-1) q); (2) Stickelberger's valuation theorem makes R an algebraic integer, so R is a root of unity (Mathlib: NumberField.Embeddings.pow_eq_one_of_norm_eq_one); (3) Stickelberger's congruence modulo the next power of the prime above p makes R = 1.
+
+## Slices, smallest useful first
+A. Stickelberger's congruence over a prime field, ring-first: in a commutative ring with a p-th root of unity zeta, lambda = zeta - 1, p in (lambda^(p-1)), and a multiplicative omega with omega(x) = x mod (lambda^(p-1)): a! g(omega^-a) = -lambda^a mod lambda^(a+1), 0 <= a <= p-2. Medium (one module). Useful alone: it is the core lemma of every Stickelberger proof, and it gives the p-adic valuation of Gauss sums over F_p.
+B. The same over F_q, q = p^f, with the digit sum s(a): Gauss sum = Teichmueller character twisted by Frobenius; product over the f digits. Large.
+C. R is a root of unity: absolute values of conjugates, integrality from A/B, Kronecker. Medium.
+D. R = 1 from the congruence. Medium.
+E. Transfer from the cyclotomic field to MulChar F C (any embedding) and state it over any field of characteristic not p containing the roots of unity. Medium.
+Over prime fields, A + C + D + E prove the formula; B is needed for general F.
+
+## Claimed
+2026-12-22 22:40Z by thread "Complete the surreals appendix results" (session https://claude.ai/code/session_01Qmmkt6phGnFTJXWX45QCxS). Starting slice A. Owner card before any PR.
