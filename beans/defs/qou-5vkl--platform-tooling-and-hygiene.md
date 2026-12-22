@@ -1,14 +1,13 @@
 ---
 # qou-5vkl
-$schema: bean/1.0.0
-title: Stability
+title: Stability, platform & swarm
 status: in-progress
 type: milestone
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-09T13:49:27Z
+updated_at: 2026-12-22T09:31:16Z
 ---
 
 qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.
@@ -63,3 +62,6 @@ HeckeWedderburnData/Symbolic: seminormal action from words. No T3 tokens remain;
 No Strangler-admit line is needed. Item 2 (existence of E_T) is still open.
 
 - 2026-12-19: PR https://github.com/litlfred/qou/pull/15865 opened (owner tap); with merge steward.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Retitled from "Stability"; absorbs swarm management. Content epics moved to their topic milestones; this milestone is for tooling, migration and process.

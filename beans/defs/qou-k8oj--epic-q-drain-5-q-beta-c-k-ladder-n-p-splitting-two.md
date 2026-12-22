@@ -1,6 +1,5 @@
 ---
 # qou-k8oj
-$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-5]: Q_beta c_k Ladder, n-p Splitting & Two-Loop 1-ppQ Radiative Dressings'
 status: todo
 type: epic
@@ -8,8 +7,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:47Z
-updated_at: 2026-12-03T14:00:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:14Z
+parent: qou-10v9
 blocking:
     - qou-xip2
 ---
@@ -42,3 +41,6 @@ blocking:
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-10v9.

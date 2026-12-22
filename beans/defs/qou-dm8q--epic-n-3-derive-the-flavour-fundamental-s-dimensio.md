@@ -1,6 +1,5 @@
 ---
 # qou-dm8q
-$schema: bean/1.0.0
 title: 'EPIC: N = 3: derive the flavour fundamental''s dimension'
 status: in-progress
 type: epic
@@ -9,8 +8,8 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-04T15:55:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:11Z
+parent: qou-0uga
 ---
 
 Open item from the SM / eightfold-way hub thread "Run the stability epic on SM and 8-fold gaps" (Carl, 2026-12-04: "make sure each is epic under milestone and siblings attacking").
@@ -25,3 +24,6 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 ## 2026-12-18 — S1 follow-on (PR #15614)
 `QOU/Confinement/AtomicityTangentForm.lean`: T6 proved from the definitions (a dual-number tangent of a J-preserving group is symplectic ⇒ `SelfDualToSymplectic`). T4 evidence at SL₂ only: the diagonal-torus tangent space is K·diag(1,−1), dim 1 = rank 𝔰𝔩₂; general `RankGroupEqRankLie` open. W stays postulated.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.

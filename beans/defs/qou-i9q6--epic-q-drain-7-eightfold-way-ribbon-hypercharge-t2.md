@@ -1,13 +1,12 @@
 ---
 # qou-i9q6
-$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-7]: Eightfold Way, Ribbon Hypercharge T2 & Math-Only QFT / Standard Model Cores'
 status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:49Z
-updated_at: 2026-12-03T14:00:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:13Z
+parent: qou-0uga
 blocking:
     - qou-xip2
 ---
@@ -41,3 +40,6 @@ Batch 7 Q-Drain-7 complete on origin/claude/backlog-drain-batch7-20261123 (61595
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.

@@ -1,15 +1,15 @@
 ---
 # qou-nt00
-$schema: bean/1.0.0
 title: 'Milestone: N-table to zero — strangle the named-choice register'
 status: todo
-type: milestone
+type: epic
 priority: high
 tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-09T08:17:51Z
+updated_at: 2026-12-22T09:31:09Z
+parent: qou-0uga
 ---
 
 Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp7), verbatim: "make that a milestone-- Ntable to strangle". Goal: the register of named choices (folio/quantum-observable-universe/introduction/intro-named-choices.md) drains to zero: every choice is derived, merged, or moved to a cited premise. Ratchet: scripts/named-choices-ratchet.py --check (baseline scripts/named-choices-baseline.json, strict gate `named-choices` in scripts/lean-qa.py); the active count only goes down. Changing or retiring a choice needs the owner's card.
@@ -28,3 +28,6 @@ Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and
 - 2026-12-09T08:17Z (merge-steward): Landed Domain 1 N-Table Post-Landing Mega-Closure (counted named choices `19 -> 15` [`-4`], active IDs `23 -> 17` [`-6`]: `N2<=N1, N8, N15, N30->N34, N33->N13, N42->N12+N34, N48, N49->N47` retired; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13288 (`d1042911073955ddbc33ea21a8fc04e22c7d3377` -> `0ad6682ac1f3b172cf5533c1b91f0bebd33cf679`).
 
 - 2026-12-13T19:00Z (thread "Close the N-table choices"): regrouped by root on the owner's "y" (cmsg_011bkBLBMGfXd4kzKFRJBWKuNesaQUmEBvf5awDyzjwLL5). Six root epics added: qou-nr26, qou-nr46, qou-nr18 (N18 and N20), qou-nr43, qou-nr64, qou-nr67; qou-nk50 moved under qou-nr46. The older group epics qou-nt01 to nt07 stay as history and are not deleted; count is 19 (N1 a Reading, N51 a selected constant), seven roots.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-0uga; children unchanged.

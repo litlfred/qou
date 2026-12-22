@@ -1,9 +1,8 @@
 ---
 # qou-swrm
-$schema: bean/1.0.0
 title: 'Milestone: Swarm management (one handover work item per live swarm)'
 status: in-progress
-type: milestone
+type: epic
 priority: high
 tags:
     - swarm-management
@@ -11,7 +10,8 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-14T11:30:00Z
-updated_at: 2026-12-14T23:34:32Z
+updated_at: 2026-12-22T09:31:15Z
+parent: qou-5vkl
 ---
 
 Owner, 2026-12-14 11:19Z, verbatim: "I want to update the swarm management processes.  All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes"
@@ -36,3 +36,6 @@ Process docs: cat-harness skill `swarm-handover-work-item` and its BPMN, linked 
 - qou-ho13 — the QOU project swarm (coordinator), keeper thread "Update the swarm handover bean". Supersedes qou-cohd.
 
 • qou-sfms — milestone-backlog drain swarm, manager thread "Drain the milestone backlogs" (2026-12-14).
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-5vkl; children unchanged.

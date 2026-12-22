@@ -1,12 +1,12 @@
 ---
 # qou-spz0
-$schema: bean/1.0.0
-title: 'Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime'
+title: Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime
 status: in-progress
-type: milestone
+type: epic
 priority: high
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T09:31:05Z
+parent: b9cj
 ---
 
 Parent milestone tracking the eight owner-approved work packages (2026-12-08):
@@ -66,3 +66,6 @@ Verified references for the open formalisation beans were added in PR https://gi
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Front matter carried `id: qou-spz0`, which beans does not read, in place of the `# qou-spz0` line; replaced (no other change).
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under b9cj; children unchanged.

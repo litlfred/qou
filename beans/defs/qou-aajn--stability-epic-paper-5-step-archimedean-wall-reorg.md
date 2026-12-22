@@ -1,13 +1,12 @@
 ---
 # qou-aajn
-$schema: bean/1.0.0
 title: 'Stability Epic: Paper 5-Step / Archimedean-Wall Reorganization, Remark Purge, & Unwired-Lean Exposition Drain'
 status: todo
 type: epic
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-09T16:44:56Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:04Z
+parent: qou-lpep
 ---
 
 ## Measured Baseline (`8b27130bdf72`, 2026-12-09)
@@ -58,3 +57,6 @@ parent: qou-5vkl
    - *(+ 4 additional post-wall empirical sections)*
 
 4. **Existing EGA Terminal `Задачи` & `Compléments` Sections (`7` sections):** redistribute to the terminal slots of 12A and 12B.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-lpep.

@@ -1,12 +1,12 @@
 ---
 # qou-ufju
-$schema: bean/1.0.0
-title: 'UI and site presentation'
+title: UI and site presentation
 status: in-progress
-type: milestone
+type: epic
 priority: high
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-11T14:45:00Z
+updated_at: 2026-12-22T09:31:03Z
+parent: qou-lpep
 ---
 
 Owner, 2026-12-03 (relayed by the coordinator), verbatim: "there are also some UI issues that needed to be take care of. maybe collected into new milestone".
@@ -32,3 +32,6 @@ New children, in suggested order:
 5. qou-uimb: phone layout.
 6. qou-uirq: render QA ratchet on the built site (absorbs qou-k8q6, qou-h59j checks).
 7. qou-uipl: per-paper Lean overview pages (mockup to the owner first).
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-lpep; children unchanged.

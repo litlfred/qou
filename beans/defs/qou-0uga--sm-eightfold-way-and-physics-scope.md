@@ -1,14 +1,13 @@
 ---
 # qou-0uga
-$schema: bean/1.0.0
-title: Physics scope (SM / eightfold way)
+title: 'Physics: Standard Model and named choices'
 status: in-progress
 type: milestone
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-02T06:41:05Z
+updated_at: 2026-12-22T09:31:16Z
 ---
 
 Standard-Model / eightfold-way derivation and physics-claim scope audits.
@@ -38,3 +37,6 @@ Standard-Model / eightfold-way derivation and physics-claim scope audits.
 
 
 - **2026-12-02T06:41Z (`merge-steward`):** Landed **`PR #10843`** (`S06`, `bef0fa0fc2de` -> **`653da60476a9ef429f38eeed89201ded6f9f4828`**, `merge`): `QOU/MassTheory/QTetrahedronAlgebraBridge.lean` (`0 sorry`, `0` `ℝ`/`ℂ` imports) + `q-tetrahedron-algebra-leonard-hinge-bridge` monograph blocks + 85-dps $K_4$ Onsager hinge probe (`3/3` assertions) + `hartwig-terwilliger2007`, `ito-terwilliger2007`, `ito-rosengren-terwilliger2014` (`outside boundary: 0`, `26` scorecard witnesses, `.jsonld`, and `QOUBlocks` `100%` green on `origin/main`).
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Retitled from "Physics scope (SM / eightfold way)"; now hosts SM closure, N-table, forces table and the physics epics formerly under Stability.

@@ -1,16 +1,15 @@
 ---
 # qou-stm1
-$schema: bean/1.0.0
 title: 'Milestone: base ring — every algebraic-side Lean file stated over a commutative ring'
 status: todo
-type: milestone
+type: epic
 priority: high
 tags:
     - base-ring
     - strangler
-parent: qou-stm0
 created_at: 2026-12-11T14:50:00Z
-updated_at: 2026-12-11T14:50:00Z
+updated_at: 2026-12-22T09:31:07Z
+parent: qou-stm0
 ---
 
 Front of qou-stm0. Rule: skills/local/qou-lean-rules.md §7c. Gate: scripts/base-ring-audit.py --check (strict lean-qa row `base-ring`; baseline docs/audits/base-ring-baseline.json; reasoned field-bound exceptions docs/audits/base-ring-exceptions.json). Related milestone qou-ifwe (R/Q statements to CommRing R).
@@ -24,3 +23,6 @@ Exit criteria:
 3. Every exception carries a reason that a reader can check (ordered field, finrank boundary, Bridges/Realisation).
 
 Shards: S-BR6..S-BR9 briefs in project files strangler-guard-2026-12-04/base-ring/; hub thread "Drain the base-ring regression".
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-stm0; children unchanged.

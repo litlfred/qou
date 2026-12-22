@@ -1,15 +1,15 @@
 ---
 # qou-ifwe
-$schema: bean/1.0.0
 title: Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R
 status: in-progress
-type: milestone
+type: epic
 priority: high
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-17T11:59:36Z
+updated_at: 2026-12-22T09:31:05Z
+parent: qou-stm0
 ---
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
@@ -65,3 +65,6 @@ This thread now owns qou-4ljd, qou-8h7w, qou-zfhp and qou-b18u. PR #12969 does f
 - 2026-12-09T13:39Z (merge-steward): Shrank `docs/audits/local-classical-baseline.json` `560 -> 523` (`-37` files / `-55` hits; `24` Lean modules `GREEN`, `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13310 (`e6589352950d75d65e498e15073fd0e7a46d949f` -> `d383d7381f3329101ab34ffdb9a0a7f33bf473fc`).
 
 2026-12-17: Added child epic `qou-dq3c` (Pullback results to vacuum ring `k = End_C(1)` & quadratic aether extension `k_q`; clarify `QU` vs `QOU` axioms vs transcription functor `τ` and clean up hypotheses) per owner directive.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-stm0; children unchanged.

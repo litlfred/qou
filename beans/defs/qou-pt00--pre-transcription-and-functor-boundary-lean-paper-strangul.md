@@ -1,13 +1,12 @@
 ---
 # qou-pt00
-$schema: bean/1.0.0
-title: "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Brugui\u00e8res\u2013Bressler + T5 Archimedean Boundary Organization)"
+title: Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Bruguières–Bressler + T5 Archimedean Boundary Organization)
 status: todo
 type: epic
 priority: high
-parent: qou-5vkl
 created_at: 2026-12-08T21:51:01Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T09:31:08Z
+parent: qou-stm0
 ---
 
 Epic under Stability milestone `qou-5vkl` governing the 6-stage Functor-Boundary Organization (`T0..T5`) across both the Lean library (`folio/quantum-observable-universe/lean/QOU/`) and upfront paper exposition (Ch. 0, Ch. 2, App. G):
@@ -28,3 +27,6 @@ Category: tooling/migration. Verdict: open; platform migration or owner-gated ar
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Front matter carried `id: qou-pt00`, which beans does not read, in place of the `# qou-pt00` line; replaced (no other change).
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-stm0.

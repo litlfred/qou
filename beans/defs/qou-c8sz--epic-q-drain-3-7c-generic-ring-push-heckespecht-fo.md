@@ -1,13 +1,12 @@
 ---
 # qou-c8sz
-$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-3]: §7c Generic-Ring Push, Hecke/Specht Foundations & Nakayama/Frobenius Algebra'
 status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:46Z
-updated_at: 2026-12-16T11:10:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:08Z
+parent: qou-stm0
 blocking:
     - qou-xip2
 ---
@@ -41,3 +40,6 @@ Progress update (post-merge): Constructive Algebra Package A landed in PR #10734
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-stm0.

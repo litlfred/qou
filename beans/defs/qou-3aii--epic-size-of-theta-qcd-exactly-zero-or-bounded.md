@@ -1,6 +1,5 @@
 ---
 # qou-3aii
-$schema: bean/1.0.0
 title: 'EPIC: Size of theta_QCD: exactly zero or bounded'
 status: in-progress
 type: epic
@@ -9,8 +8,8 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-19T04:30:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:12Z
+parent: qou-0uga
 ---
 
 Open item from the SM / eightfold-way hub thread "Run the stability epic on SM and 8-fold gaps" (Carl, 2026-12-04: "make sure each is epic under milestone and siblings attacking").
@@ -40,3 +39,6 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 ## 2026-12-19 ring-first rewrite
 Owner card 11:40Z chose "Rewrite the spin chain ring-first". PR https://github.com/litlfred/qou/pull/15891 (head da70c8334): CommRing, q*qi=1, no Field/field_simp/Matrix; trace on Module.End with direct cyclicity; standard axioms only. With merge steward.
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.

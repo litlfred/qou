@@ -1,13 +1,12 @@
 ---
 # qou-8gjf
-$schema: bean/1.0.0
 title: Corpus-Wide Knuth & Trent Mathematical Writing QA, Voice Overlay (K1-K20), and Authoring Audit Sweep (post folio-assistant-sci#294)
 status: todo
 type: epic
 priority: normal
 created_at: 2026-12-10T00:31:49Z
-updated_at: 2026-12-15T16:20:00Z
-parent: qou-5vkl
+updated_at: 2026-12-22T09:31:04Z
+parent: qou-lpep
 ---
 
 ## Deferred Queue Item (DO NOT RUN TODAY — Queued per Owner Directive 2026-12-09)
@@ -38,3 +37,6 @@ Run the full Knuth–Larrabee–Roberts (`STAN-CS-88-1193`, `knuth-mathematical-
 ## Round-3 note 2026-12-15
 
 Content QA epic (Knuth & Trent writing sweep), owner-gated. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+
+- 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-lpep.
