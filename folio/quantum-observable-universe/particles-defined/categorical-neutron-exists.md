@@ -10,4 +10,4 @@ As elements of $H_3(q)$, $\mathfrak{n}$ and the [categorical proton](#prop:categ
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. The categorical identities hold over an abstract coefficient ring. Only the archimedean realization requires specialization.
 
-**Scope.** What is proved is that the Borromean word $(\sigma_0\sigma_1^{-1})^3$ has one normal-form coordinate vector in every algebra satisfying the Hecke and braid relations, and that $\sigma_1$ is invertible there. Nothing in it refers to the strand weights, so it does not distinguish $\mathfrak{n}$ from $\mathfrak{p}$.
+**Scope.** The existence claim says only that the Borromean word $(\sigma_0\sigma_1^{-1})^3$ has one normal-form coordinate vector in every algebra satisfying the Hecke and braid relations, and that $\sigma_1$ is invertible there. Nothing in this claim refers to the strand weights, so it does not distinguish $\mathfrak{n}$ from $\mathfrak{p}$.

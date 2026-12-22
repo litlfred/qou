@@ -25,4 +25,4 @@ $$
 
 where $\lambda$ runs over the blocks in $\varepsilon_{k-3}$, the weights $w_\lambda$ are those of the candidate Term 6 and are not fixed by this definition, and $m_\lambda$ counts the irreducible constituents of the restriction, with multiplicity. The numerator is the Markov trace restricted to the block sum.
 
-For pairwise orthogonal idempotents in any ring, the sum $\varepsilon$ is idempotent, $x \mapsto x\varepsilon$ is a projection, and the sums over disjoint level sets are orthogonal.
+For finitely many pairwise orthogonal idempotents in any ring, their sum $\varepsilon$ is idempotent, $x \mapsto x\varepsilon$ is a projection, and the sums over disjoint level sets are orthogonal.

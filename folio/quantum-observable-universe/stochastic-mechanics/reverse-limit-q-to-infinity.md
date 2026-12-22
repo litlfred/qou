@@ -18,7 +18,9 @@ By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \
 
 **Arrow colours.** The bar involution keeps weights, so an arrow of colour $i$ in the crystal graph goes to an arrow of colour $i$ in the reverse crystal, not of colour $-i$. What the bar involution reverses is the parameter, $q \to 0$ against $q \to \infty$, not the root data. The lattice $L^\infty(\lambda)$ is the $L_\infty$ member of Kashiwara's balanced triple $(V_{\mathbb{Q}}(\lambda), L(\lambda), \psi L(\lambda))$ \cite{kashiwara1991}, which is how the two conventions meet in the global basis.
 
-**Cited inputs.** The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition are cited. The Hecke-algebra fragment of the same duality is an isomorphism that intertwines the $q \to 0$ and $q \to \infty$ specialisations to the $0$-Hecke algebra.
+**Cited inputs.** The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition, in which $u_n = 0$ whenever $F_i^{(n)} u_n = 0$, are cited.
+
+**The Hecke-algebra fragment.** The same duality holds for the Hecke algebra: an isomorphism of $0$-Hecke algebras intertwines the $q \to 0$ and $q \to \infty$ specialisations.
 
 **The four canonical limits of $H_n(q)$**
 
