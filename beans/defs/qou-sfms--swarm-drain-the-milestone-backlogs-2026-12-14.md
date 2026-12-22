@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T11:52:54Z
+updated_at: 2026-12-22T12:01:59Z
 parent: qou-swrm
 ---
 
@@ -419,3 +419,7 @@ Lane file: `milestone-drain-2026-12-22/D2-10v9-part1.tsv` (184 beans). Triage: `
 - Beans 92–184: screened through the triage for chores. Only **qou-4c5a** was one, and it was already done on main (closed with evidence; issue #11247 can be closed). The other 92 are derivations, re-scopes or probes that need an owner pick, or are blocked on qou-cds1 (qmnb, fgte); not claimed, left `todo` under the owner's "keep rest".
 - Lane has no chores left.
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-22 lane D (then D4) progress — thread "Drain the stability backlog chores"
+
+Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vfy1 disagreements 2 → 0, ACCURACY AME row). With merge steward: #17156 (q0 stamps, qou-3f7a), #17166 (hollowness audit, qou-lpio), #17187 (three stale probes, qou-ncyx/g94g/36i2; owner card "Fix all three"). Filed: qou-c69j, qou-8089. qou-lpc1 handed to the steward cache lane.
