@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:38.511242+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:34.603633+00:00",
+  "commitSha": "e16691988cc66c5228733b22f790f5012cf316de",
   "assertions": [
     {
       "name": "measures_differ",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "alpha-em-loop-measure-consistency",
   "scriptFile": "alpha_em_loop_measure_consistency_probe.py",
   "scriptHash": "4051c8cedcac",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "7c9b14e2b33e411f2964c304a6cb3446ecd76446",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,7 +35,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -67,32 +67,32 @@
     "ladder_residuals_ppb": {
       "mu_A = 1/(pi*b1) = 1/(8pi)  [phase-4, UNDERIVED]": {
         "proton": {
-          "1loop_ppb": "1.6723270456964245288",
-          "2loop_ppb": "-0.20015278862491064289"
+          "1loop_ppb": "0.99367325607867091580",
+          "2loop_ppb": "-0.87880657697189872242"
         },
         "muon": {
-          "1loop_ppb": "81.035740382392584513",
-          "2loop_ppb": "79.163260839275295433"
+          "1loop_ppb": "80.357086538914549772",
+          "2loop_ppb": "78.484606997068026028"
         }
       },
       "mu_B = 1/Area    = 1/(12pi) [PROVED heat-kernel per-mode]": {
         "proton": {
-          "1loop_ppb": "-1418.5557947035201419",
-          "2loop_ppb": "-1419.3880115072867678"
+          "1loop_ppb": "-1419.2344475292947002",
+          "2loop_ppb": "-1420.0666643324965390"
         },
         "muon": {
-          "1loop_ppb": "-1339.1922703681584390",
-          "2loop_ppb": "-1340.0244870424999352"
+          "1loop_ppb": "-1339.8709232477933538",
+          "2loop_ppb": "-1340.7031399215700629"
         }
       },
       "mu_hybrid = 1/(pi*sqrt(b1*Area/pi)) ": {
         "proton": {
-          "1loop_ppb": "-780.17732245046241622",
-          "2loop_ppb": "-781.42564526644410522"
+          "1loop_ppb": "-780.85597570947494318",
+          "2loop_ppb": "-782.10429852460945317"
         },
         "muon": {
-          "1loop_ppb": "-700.81384800797996583",
-          "2loop_ppb": "-702.06217062982470815"
+          "1loop_ppb": "-701.49250132085281539",
+          "2loop_ppb": "-702.74082394185037883"
         }
       }
     },

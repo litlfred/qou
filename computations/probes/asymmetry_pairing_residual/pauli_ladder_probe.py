@@ -7,7 +7,7 @@ Comparison (AME2020 via residual_split_probe) is read after the predictions are 
 import json, os, sys, statistics
 from collections import defaultdict
 from mpmath import mp, mpf, pi, nstr, sqrt
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402

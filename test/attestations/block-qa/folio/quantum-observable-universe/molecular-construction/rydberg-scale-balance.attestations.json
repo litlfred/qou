@@ -79,6 +79,24 @@
         "reviewed_at": "2026-12-14T17:04:24.645Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b1339a2809b8",
+          "ts": "1b8a4ec1a89a",
+          "lean": "3d49548b6e09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:22:34.000Z",
+        "reviewed_sha": "6446cd406f70d5b2efdb0d4383fefaf92b025f61",
+        "agreement": "agree",
+        "evidence": "Statement -> rydberg_scale_balance_statement conjuncts: (1) L.M=0 -> conj 1 (via selfSquare_End_pauli, A=mulLeft J, B=mulRight J on End_k(R), Casimir hJ = j(j+1)); (2) L^2+M^2+1 = n^2 -> conj 2 ((n:k)^2 . 1) and 4C+1=n^2 -> conj 3 (ring identity from hjn: 2j+1=n); (3) min of K/s^2 - kappa/s with K=tau n^2 is -kappa^2/(4 tau n^2) -> conj 4 (lower bound for every unit s>0, tau>0); (4) attained at s=2K/kappa -> conj 5; 'every n>=1, even n included' -> n:N arbitrary with IsUnit (n:K'), no parity hypothesis. Hypotheses are as general or more general than the prose (J need not satisfy su2 brackets; kappa only a unit, sign not needed for the bound). Non-vacuous: satisfiable e.g. k=C with Pauli matrices/2 (spinHalf_selfSquare), K'=Q. Narrative proof mirrors Lean: commuting left/right multiplication + equal Casimirs -> selfSquare_LdotM / selfSquare_LsqMsq (2(C+C)=4C); clearing denominators identity (2K-kappa s)^2/(4K s^2) = the 'key' linear_combination in scaleEnergy_ge; equality point -> scaleEnergy_at_min. Remarks ('What is still an input', 'Both degrees from one Laplacian', 'Fock reading', 'No magnetic field') are scope/context remarks outside the proposition: they name inputs, a named hypothesis (Lean in RydbergPressureGreen, sorry-free, plus cited Watson/Joyce), Fock's input (fock_coulomb_eigenvalue), and the zero-field scope via prop:twisted-discrete-quantum-pressure. grep sorry/admit/axiom in RydbergContentLadder.lean: none (only the docstring word 'sorry-free'). No measured value in the Lean or the proof; the CODATA comparison is only in an authorNote marked 'not in any proof'.",
+        "notes": "Independent review 2026-12-22 on branch claude/dirac-twist-sites-2026-12-15, including the newly added 'No magnetic field' paragraph: it is a scope remark (the ladder is the zero-field, untwisted case) whose one substantive clause (pressure changes only through holonomies != 1) is attributed to and linked to prop:twisted-discrete-quantum-pressure, listed in uses[]; it adds no claim to this proposition's statement. Minor, non-blocking: the Lean takes K = tau*n^2 as a scalar rather than literally tau*(L^2+M^2+1), the link being conjunct 2. Not compiled in this review: the local Mathlib oleans are missing (lake env lean failed: unknown module prefix 'Mathlib'); judgement by reading the source."
       }
     ]
   }

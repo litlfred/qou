@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2608.06005v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2608.06005v2",
+  "contains": [
+    "library/arxiv-2608.06005v2/sections/sec-front-matter",
+    "library/arxiv-2608.06005v2/sections/sec-000",
+    "library/arxiv-2608.06005v2/sections/sec-001",
+    "library/arxiv-2608.06005v2/sections/sec-002",
+    "library/arxiv-2608.06005v2/sections/sec-003",
+    "library/arxiv-2608.06005v2/sections/sec-004",
+    "library/arxiv-2608.06005v2/sections/sec-005",
+    "library/arxiv-2608.06005v2/sections/sec-006",
+    "library/arxiv-2608.06005v2/sections/sec-007",
+    "library/arxiv-2608.06005v2/sections/sec-008",
+    "library/arxiv-2608.06005v2/sections/sec-009",
+    "library/arxiv-2608.06005v2/sections/sec-010",
+    "library/arxiv-2608.06005v2/sections/sec-011",
+    "library/arxiv-2608.06005v2/sections/sec-012",
+    "library/arxiv-2608.06005v2/sections/sec-013",
+    "library/arxiv-2608.06005v2/sections/sec-014",
+    "library/arxiv-2608.06005v2/sections/sec-015"
+  ],
+  "provenance": "ingested",
+  "meta": {
+    "doc_id": "arxiv-2608.06005v2",
+    "source_file": "2608.06005v2.pdf",
+    "source_sha256": "0720b2b66798c8967926f2109a6f1186add3e4e8ee4fdb09c93ccca1cc81e58a",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

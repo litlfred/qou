@@ -29,6 +29,8 @@ export default chapter({
         "quantum-pressure-interpretation",
         "quantum-volume-remark",
         "discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure-proof",
         "group-like-quantum-stress",
         "group-like-quantum-stress-proof",
         "tower-quantum-pressure",

@@ -178,7 +178,7 @@
         "n": 2,
         "V_hat_recursion": "1.0218531042662609947",
         "V_hat_closed_form": "1.0218531042662609947",
-        "abs_difference": "2.6727647100921956461e-51",
+        "abs_difference": "0.0",
         "abs_V_over_q": "0.92060614515040724082",
         "past_the_pole": false
       },
@@ -186,7 +186,7 @@
         "n": 3,
         "V_hat_recursion": "-0.31815906470097575696",
         "V_hat_closed_form": "-0.31815906470097575696",
-        "abs_difference": "6.6819117752304891154e-52",
+        "abs_difference": "9.0556790788267123675e-72",
         "abs_V_over_q": "0.28663531859536680663",
         "past_the_pole": false
       },
@@ -194,7 +194,7 @@
         "n": 4,
         "V_hat_recursion": "1.0883675333971881278",
         "V_hat_closed_form": "1.0883675333971881278",
-        "abs_difference": "0.0",
+        "abs_difference": "1.8111358157653424735e-71",
         "abs_V_over_q": "0.9805302105013378955",
         "past_the_pole": false
       },
@@ -210,7 +210,7 @@
         "n": 6,
         "V_hat_recursion": "1.2024503809027993559",
         "V_hat_closed_form": "1.2024503809027993559",
-        "abs_difference": "0.0",
+        "abs_difference": "1.8111358157653424735e-71",
         "abs_V_over_q": "1.0833095337048777069",
         "past_the_pole": true
       },
@@ -218,7 +218,7 @@
         "n": 7,
         "V_hat_recursion": "-0.7970781423509343988",
         "V_hat_closed_form": "-0.7970781423509343988",
-        "abs_difference": "1.3363823550460978231e-51",
+        "abs_difference": "9.0556790788267123675e-72",
         "abs_V_over_q": "0.71810227218543405515",
         "past_the_pole": false
       },
@@ -226,7 +226,7 @@
         "n": 8,
         "V_hat_recursion": "1.3690877755061588294",
         "V_hat_closed_form": "1.3690877755061588294",
-        "abs_difference": "2.6727647100921956461e-51",
+        "abs_difference": "0.0",
         "abs_V_over_q": "1.233436209293792062",
         "past_the_pole": true
       },
@@ -234,7 +234,7 @@
         "n": 9,
         "V_hat_recursion": "-1.083300041775709125",
         "V_hat_closed_form": "-1.083300041775709125",
-        "abs_difference": "2.6727647100921956461e-51",
+        "abs_difference": "1.8111358157653424735e-71",
         "abs_V_over_q": "0.97596481464575493437",
         "past_the_pole": false
       },
@@ -242,7 +242,7 @@
         "n": 10,
         "V_hat_recursion": "1.5955628059251171319",
         "V_hat_closed_form": "1.5955628059251171319",
-        "abs_difference": "5.3455294201843912923e-51",
+        "abs_difference": "1.8111358157653424735e-71",
         "abs_V_over_q": "1.43747170505766433",
         "past_the_pole": true
       },
@@ -250,7 +250,7 @@
         "n": 11,
         "V_hat_recursion": "-1.4168688787296227769",
         "V_hat_closed_form": "-1.4168688787296227769",
-        "abs_difference": "5.3455294201843912923e-51",
+        "abs_difference": "1.8111358157653424735e-71",
         "abs_V_over_q": "1.2764830788153873497",
         "past_the_pole": true
       },
@@ -258,7 +258,7 @@
         "n": 12,
         "V_hat_recursion": "1.8917738370665745158",
         "V_hat_closed_form": "1.8917738370665745158",
-        "abs_difference": "5.3455294201843912923e-51",
+        "abs_difference": "3.622271631530684947e-71",
         "abs_V_over_q": "1.7043336389223868193",
         "past_the_pole": true
       }
@@ -288,7 +288,7 @@
     {
       "name": "vHat_invChain: recursion == ((1/q)^n + (-q)^n)/2",
       "passed": true,
-      "detail": "worst |recursion - closed form| over n = 1..12 = 5.3455294201843912923e-51"
+      "detail": "worst |recursion - closed form| over n = 1..12 = 3.622271631530684947e-71"
     },
     {
       "name": "the alphabet maximum IS the n=4 chain value",
@@ -303,16 +303,16 @@
     {
       "name": "vHat_half_h_eq_avg_evals holds on every alphabet element",
       "passed": true,
-      "detail": "worst |vHat(h/2) - (eval_q + eval_-1/q)/2| = 1.3363823550460978231e-51"
+      "detail": "worst |vHat(h/2) - (eval_q + eval_-1/q)/2| = 1.8111358157653424735e-71"
     }
   ],
   "all_checks_passed": true,
   "scriptFile": "tower_vhat_chain_length_pole_margin_probe.py",
-  "scriptHash": "c5be8b883f97",
-  "scriptCommitSha": "unknown",
-  "commitSha": "c2b9513dc63c1ee4cff38d2f172cfdab2bdbb217",
+  "scriptHash": "2f4088da5153",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "engine": "python",
-  "computedAt": "2026-08-29T09:44:03.759163+00:00",
+  "computedAt": "2026-12-22T09:47:31.498537+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
