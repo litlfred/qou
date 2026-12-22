@@ -83,6 +83,7 @@ export default chapter({
         "network-collisions-rebound-rerouting-intro",
         "electrical-collision-rewrite-bridge",
         "electrical-collision-rewrite-bridge-proof",
+        "collision-network-class-figure",
         "ohm-local-yang-baxter",
         "ohm-local-yang-baxter-proof",
         "electrical-braid-relation",

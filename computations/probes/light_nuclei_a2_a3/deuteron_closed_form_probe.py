@@ -152,8 +152,9 @@ def main():
                 "the log law; scope (b) for this word and trace only, says nothing about a closure "
                 "with further terms. No fit, no selection; AME not used.",
     }
+    import sys as _sys_prov; _sys_prov.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))); import _path_bridge  # noqa: E402,F401  computations/ + cluster dirs (witness_base is in substrate/)
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
     with open(os.path.join(HERE, "deuteron-closed-form.witness.json"), "w") as fh:
-        from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
         _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
         json.dump(out, fh, indent=1, ensure_ascii=False)
     print("wrote deuteron-closed-form.witness.json")
