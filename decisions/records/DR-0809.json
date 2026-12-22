@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L309",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L309",
+      "ref": "docs/coordination/owner-rulings.md#L313",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L313",
       "quote": "Do all of these"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 309"
+      "note": "from owner-rulings.md line 313"
     }
   ],
   "summary": "Pairing, shell and spin-orbit gaps: run all three follow-ups (corpus pairing beyond seniority, the N = 126 overshoot, N43 written as non-universal)",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L309",
+  "targetLabel": "docs/coordination/owner-rulings.md#L313",
   "tags": {
     "roles": [
       "adjudicator",

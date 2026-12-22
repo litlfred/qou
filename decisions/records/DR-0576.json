@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L927",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L927",
+      "ref": "docs/coordination/owner-rulings.md#L931",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L931",
       "quote": "MathlibExt.MarkovBondRule … Comm ring, q2+1 a unit … do it propoerly w/ dividied powers as needed and such.. be general. … be correct. … weakest assumption"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 927"
+      "note": "from owner-rulings.md line 931"
     }
   ],
   "summary": "The official `markovZ` for APIs and schemas is `QOU.MathlibExt.MarkovBondRule.markovZ`; it is stated over a commutative ring with the weakest assumption",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L927",
+  "targetLabel": "docs/coordination/owner-rulings.md#L931",
   "tags": {
     "roles": [
       "adjudicator",

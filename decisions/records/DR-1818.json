@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1636",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1636",
+      "ref": "docs/coordination/owner-rulings.md#L1655",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1655",
       "quote": "Investigate all three … We need to derive the gloun from all stands \\g\\g production"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1636"
+      "note": "from owner-rulings.md line 1655"
     }
   ],
   "summary": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1655",
   "tags": {
     "roles": [
       "adjudicator",

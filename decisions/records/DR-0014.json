@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L409",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L409"
+      "ref": "docs/coordination/owner-rulings.md#L413",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L413"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 409"
+      "note": "from owner-rulings.md line 413"
     }
   ],
   "summary": "Lepton placement for the β-decay GB reduction: compute both B (pair created one-sided) and C (active lepton strand, premise L); neither is chosen",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L409",
+  "targetLabel": "docs/coordination/owner-rulings.md#L413",
   "tags": {
     "roles": [
       "adjudicator",

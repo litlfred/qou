@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L432",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L432"
+      "ref": "docs/coordination/owner-rulings.md#L436",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L436"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 432"
+      "note": "from owner-rulings.md line 436"
     }
   ],
   "summary": "Derive the reading of the one-sided factor before choosing one",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L432",
+  "targetLabel": "docs/coordination/owner-rulings.md#L436",
   "tags": {
     "roles": [
       "adjudicator",

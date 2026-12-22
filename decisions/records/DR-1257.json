@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1472",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1472",
+      "ref": "docs/coordination/owner-rulings.md#L1487",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1487",
       "quote": "Yes, add the Lean lemma … Yes, open the PR"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1472"
+      "note": "from owner-rulings.md line 1487"
     }
   ],
   "summary": "Open a math PR with the complex-volume lemmas (IsospinMirrorParity, ComplexVolumeMirrorConjugation)",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1472",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1487",
   "tags": {
     "roles": [
       "adjudicator",

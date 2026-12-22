@@ -152,6 +152,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -301,8 +302,10 @@ def main() -> int:
     h_at_silver = sp.simplify(silver - 1 / silver)
     coin3 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma3 - t_sigma3))))
     coin2 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma2 - t_sigma2))))
-    root3 = sp.nsimplify(sp.nsolve(coin3, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
-    root2 = sp.nsimplify(sp.nsolve(coin2, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
+    # the root in (2, 3) of each coincidence polynomial, found exactly (sympy real-root
+    # isolation over Q), never by a numeric solve plus a guessed closed form
+    root3 = next(r for r in sp.Poly(coin3, Q).real_roots() if 2 < r < 3)
+    root2 = next(r for r in sp.Poly(coin2, Q).real_roots() if 2 < r < 3)
     hit3 = sp.simplify(root3 - silver) == 0
     hit2 = sp.simplify(root2 - silver) == 0
     # the Lean n=2 cost vector is 2[2]_q * (T(gamma), T(sigma))
@@ -329,14 +332,13 @@ def main() -> int:
     ratio = sp.simplify(t_markov[1] / t_markov[0])
     not_h_over_2 = sp.simplify(ratio - H / 2) != 0
     supergolden_poly = sp.Poly(Q ** 3 - Q ** 2 - 1, Q)
-    psi = mp.findroot(lambda x: x ** 3 - x ** 2 - 1, mp.mpf("1.5"))
+    psi = real_root_in([1, -1, 0, -1], 1, 2).approx()  # exact: x^3 - x^2 - 1, root in [1, 2]
     h_psi = psi - 1 / psi
     gm_num = sp.factor(sp.numer(sp.cancel(sp.together(
         t_markov[0] - t_markov[1]))))
     ge_num = sp.factor(sp.numer(sp.cancel(sp.together(
         t_markov[0] - t_markov[5]))))
-    second = mp.findroot(lambda x: x ** 5 + x ** 4 - 2 * x ** 2 - x - 1,
-                         mp.mpf("1.25"))
+    second = real_root_in([1, 1, 0, -2, -1, -1], 1, 2).approx()  # exact quintic root
     h_second = second - 1 / second
     non_metallic = all(
         min(abs(hv - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
@@ -362,8 +364,8 @@ def main() -> int:
     ge3 = sp.factor(sp.numer(sp.cancel(sp.together(
         t_gamma3 - sum(w * c for w, c in zip(
             w3, [CHI_SYM[5], CHI_STD[5], CHI_ALT[5]]))))))
-    _ge3_mp = sp.lambdify(Q, ge3, "mpmath")
-    extra = mp.findroot(_ge3_mp, mp.mpf("2.8"))
+    # the root of ge3 in [5/2, 3], exact (minimal polynomial + isolating interval)
+    extra = real_root_in(sp.Poly(ge3, Q).all_coeffs(), sp.Rational(5, 2), 3).approx()
     h_extra = extra - 1 / extra
     off_ladder = min(abs(h_extra - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
     between = mp.mpf(2) < h_extra < mp.mpf(3)

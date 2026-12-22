@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L96",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L96",
+      "ref": "docs/coordination/owner-rulings.md#L100",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L100",
       "quote": "remove \\\"Notice what has not happened yet: nothing has been counted.\\\" from the intro.. that's a one-voice audit failure... agentic language"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 96"
+      "note": "from owner-rulings.md line 100"
     }
   ],
   "summary": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L96",
+  "targetLabel": "docs/coordination/owner-rulings.md#L100",
   "tags": {
     "roles": [
       "adjudicator",

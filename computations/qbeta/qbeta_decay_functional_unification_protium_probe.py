@@ -260,8 +260,8 @@ def main() -> int:
     target = QB / QA
     d_aff = 2 * Q0 / (2 * Q0 - Q0 ** 2 + 1)
     d_cos = mp.sin(U / 2) * H / 2
-    z_aff = mp.findroot(lambda z: affine(z) - target, mp.mpf("0.99"))
-    z_cos = mp.findroot(lambda z: cosfac(z) - target, mp.mpf("0.5"))
+    z_aff = mp.findroot(lambda z: affine(z) - target, mp.mpf("0.99"))  # measured-inverse: target = Q_beta(CODATA)/Q_A
+    z_cos = mp.findroot(lambda z: cosfac(z) - target, mp.mpf("0.5"))  # measured-inverse: target = Q_beta(CODATA)/Q_A
     print(f"\n[4] ONE FUNCTIONAL, TWO COORDINATES — both invert to the same number")
     print(f"    measured Q_beta/Q_A = {mp.nstr(target, 14)}")
     print(f"    affine slope at z=1 = {mp.nstr(d_aff, 10)}     -> z = {mp.nstr(z_aff, 12)}")

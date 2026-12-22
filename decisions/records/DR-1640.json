@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1517",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1517",
+      "ref": "docs/coordination/owner-rulings.md#L1532",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1532",
       "quote": "No, follow the Dec 14 drop"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1517"
+      "note": "from owner-rulings.md line 1532"
     }
   ],
   "summary": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1517",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1532",
   "tags": {
     "roles": [
       "adjudicator",

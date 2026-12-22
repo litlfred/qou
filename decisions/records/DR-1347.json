@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L159",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L159",
+      "ref": "docs/coordination/owner-rulings.md#L163",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L163",
       "quote": "go. add needed mathlib"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 159"
+      "note": "from owner-rulings.md line 163"
     }
   ],
   "summary": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L159",
+  "targetLabel": "docs/coordination/owner-rulings.md#L163",
   "tags": {
     "roles": [
       "adjudicator",

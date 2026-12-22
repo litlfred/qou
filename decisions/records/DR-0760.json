@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L258",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L258",
+      "ref": "docs/coordination/owner-rulings.md#L262",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L262",
       "quote": "Apply all three"
     }
   ],
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 258"
+      "note": "from owner-rulings.md line 262"
     }
   ],
   "summary": "Retire the abstract `MarkovTrace` / `WedderburnDecomposition` / `WenzlBridge` trio of `QOU.Mathlib.HeckeAlgebra` to fsh-guts; drop the Lean ref of `rem:no-goedel-closed-chains`…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L258",
+  "targetLabel": "docs/coordination/owner-rulings.md#L262",
   "tags": {
     "roles": [
       "adjudicator",

@@ -47,7 +47,7 @@ def main():
     basis = [mp.mpf(1), h_p**2, h_p**4, h_p**6, h_p**8]
     print("PSLQ on basis: 1, h^2, h^4, h^6, h^8, delta_target at q_p")
     res = mp.pslq(basis + [dt], tol=tol)
-    print("Result at q_p:", res)
+    print("Result at q_p (numerically identified by PSLQ, not proved):", res)
 
     basis2 = [
         mp.mpf(1),
@@ -59,7 +59,7 @@ def main():
         alpha_em * h_p**4,
     ]
     res2 = mp.pslq(basis2 + [dt], tol=tol)
-    print("Result2 at q_p:", res2)
+    print("Result2 at q_p (numerically identified by PSLQ, not proved):", res2)
 
     resid_p = dt - _x_baseline(q_p)
     print(f"resid_p: {resid_p}")
