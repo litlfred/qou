@@ -5,4 +5,4 @@ $$
   \;=\; V_{(9,1)} \oplus V_{(8,1,1)},
 $$
 
-*where $V_{\mathrm{std}}$ (dimension 9) and $\Lambda^2 V_{\mathrm{std}}$ (dimension 36) are irreducible, so the two summands are non-isomorphic and exhaust the 45-dimensional space. The identification of these two irreducibles with the Specht modules of the partitions $(9,1)$ and $(8,1,1)$ is cited \cite[Ex. 4.6]{fulton-harris1991}; everything else is proved.*
+*where $V_{\mathrm{std}}$ (dimension 9) and $\Lambda^2 V_{\mathrm{std}}$ (dimension 36) are irreducible, so the two summands are non-isomorphic and exhaust the 45-dimensional space. They are the Specht modules of the hook partitions $(9,1)$ and $(8,1,1)$, as for any hook \cite[Ex. 4.6]{fulton-harris1991}.*
