@@ -46,6 +46,7 @@ import BraidKnotOctonion.GenusFourFromGermStabilisers
 import BraidKnotOctonion.GluingBridge
 import BraidKnotOctonion.HeckeCarrierSemisimple
 import BraidKnotOctonion.HeckeCrossing
+import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize

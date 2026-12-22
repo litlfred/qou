@@ -1,49 +1,28 @@
-/-
-The δ_q decoration of the Iwahori–Hecke algebra H_n(q).
+import BraidKnotOctonion.HeckeDeltaQ
+
+/-!
+# The `δ_q`-decoration of the Iwahori–Hecke algebra
 
 LaTeX label: `def:delta-q-decoration`
-Computational reference:
-  computations/delta_q_decoration.py
-  computations/delta-q-decoration.witness.json
--/
 
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+`δ_q : H_n(q) → R^{Par(n)}` sends `b` to the tuple `(χ_λ(b))_{λ ⊢ n}` of its characters in the
+seminormal representations. The Markov trace is the sum of these coordinates with weights `w_λ`;
+`δ_q` keeps them apart.
+
+`BraidKnotOctonion/HeckeDeltaQ.lean` proves that `δ_q` is onto with kernel the span of the
+commutators, and that each trace function on `H_n(q)` is `∑_λ c_λ χ_λ` for exactly one `c`.
+-/
 
 namespace QOU.BraidKnot
 
-/-! ## Status of this formalisation
-The q-dimension decoration map δ_q : H_n(q) → R^|Par(n)| sending an
-algebra element to the tuple of its q-characters in each irreducible
-representation V_λ for λ ⊢ n.
+open QOU.SchurWeyl QOU.SchurWeyl.GenericParameter
 
-This refines the Markov trace by preserving the per-irrep structure that
-the Markov trace collapses by summing.  Required for the analysis in
-`conj:force-carrier-intertwining-correspondence`, which identifies how
-α_EM projects through specific Wedderburn components of the bound-state
-operator.
+variable {R : Type*} [CommRing R]
 
-Conjecture / open: a full Lean formalization requires the q-deformed
-Specht module construction (V_λ over R = ℤ[q^±1/2, (q-q⁻¹)⁻¹]) and the
-seminormal-basis representation matrices, which are not in Mathlib at
-present.  The algorithmic content is implemented in Python
-(`delta_q_decoration.py`) and validated against witness data.
-
--- Ref: [wenzl1988b] Wenzl 1988, DOI 10.1007/BF01393839 — placeholder
---                   -- bib entry (title/venue to be verified); distinct from
---                   -- wenzl1988 = Hecke algebras of type An (DOI BF01404457)
--/
-/-- **CONJECTURE.** A full Lean formalization requires the q-deformed Specht module construction. -/
-class DeltaQDecorationConjecture where
-  /-- The placeholder delta_q map. -/
-  delta_q_map : ℕ → Type
-
-/-- Concrete model: the indexing type for the per-irrep tuple is the
-    finite type of partitions of `n`, here represented by the
-    list-based partition records `Fin (Nat.partition.length n)`.
-    The full per-irrep matrix data (q-deformed Specht modules in
-    seminormal basis) is the upgrade target documented above. -/
--- Ref: [wenzl1988b] Wenzl 1988, DOI 10.1007/BF01393839 — placeholder
-def delta_q (n : ℕ) [hi : DeltaQDecorationConjecture] : Type := hi.delta_q_map n
+/-- **The `δ_q`-decoration** `b ↦ (χ_λ(b))_λ` on `n + 1` strands, over a commutative ring with
+inverse units `q`, `qi` and units `1 − q^m`, `m ≠ 0`. -/
+noncomputable def delta_q (q qi : R) (hqi : q * qi = 1) (hq : GenericUnits q) (n : ℕ) :
+    Hecke R q qi n →ₗ[R] (Nat.Partition (n + 1) → R) :=
+  HeckeDeltaQ.deltaQ qi hqi hq n
 
 end QOU.BraidKnot
