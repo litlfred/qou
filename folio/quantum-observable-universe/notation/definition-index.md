@@ -1,4 +1,4 @@
-**1366** indexed entries across 7 categories.
+**1367** indexed entries across 7 categories.
 
 **Definitions**
 
@@ -993,6 +993,7 @@
 | [prop:jackson-depth-baer-star](#prop:jackson-depth-baer-star) | Baer-* at every Jackson depth, with only the trivial projections | Ch 20 | [`QOU.StochasticMechanics.JacksonDepthBaerStar.projection_eq_zero_or_one`](https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.GradedBaerStarHq/QOU.StochasticMechanics.JacksonDepthBaerStar.projection_eq_zero_or_one) |
 | [prop:reverse-crystal-bar-image](#prop:reverse-crystal-bar-image) | The reverse crystal at $q \to \infty$ is the bar image of the Kashiwara crystal | Ch 20 | [`QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute`](https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.ReverseLimitQToInfinity/QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute) |
 | [prop:haploid-aether-q-system](#prop:haploid-aether-q-system) | A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | — |
+| [prop:unitarity-does-not-fix-frobenius-positivity](#prop:unitarity-does-not-fix-frobenius-positivity) | Unitarity of the category does not fix the sign of the Frobenius pairing | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | [`QOU.IndefinitePairing.neither_sign_positive`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.AetherIndefinitePairing/QOU.IndefinitePairing.neither_sign_positive) |
 | [prop:mirror-conjugation-unit-circle](#prop:mirror-conjugation-unit-circle) | On the unit circle, the mirror is complex conjugation | Ch 16 | [`QOU.Observations.MirrorConjugation.eval_invert_unit_circle`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.ComplexChiralityRotation/QOU.Observations.MirrorConjugation.eval_invert_unit_circle) |
 | [prop:spin-not-from-so3-frame](#prop:spin-not-from-so3-frame) | Spin one half is not produced by the $\mathrm{SO}(3)$ action on the colour sheets | Ch 13 | [`QOU.BraidsAndKnots.equivariant_zero_of_central_sign`](https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SpinFromSo3Fiber/QOU.BraidsAndKnots.equivariant_zero_of_central_sign) |
 | [prop:cemetery-group-emergence](#prop:cemetery-group-emergence) | The cemetery group is closed under induction | Ch 8 | [`QOU.BraidsAndKnots.CemeteryGroupInduction`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction) |
