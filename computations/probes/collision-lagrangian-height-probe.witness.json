@@ -1,36 +1,60 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T20:57:49.396779+00:00",
-  "commitSha": "80237c6c77a42169954f64846058510be228a29e",
-  "assertions": [],
+  "computedAt": "2026-12-22T09:33:39.107519+00:00",
+  "commitSha": "12d1c12c8c59e2d1818d45da4ac1cfd5c1ec0b74",
+  "assertions": [
+    {
+      "name": "A1_lp_primal_equals_dual",
+      "computed": "3.4227e-60",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-30",
+      "unit": "crossings",
+      "source": "the primal mixture is feasible and g(mu*) = min_s c(s) - mu*.chi(s) is dual-feasible by construction, so equal values prove both optimal"
+    },
+    {
+      "name": "A3_lp_primal_equals_dual",
+      "computed": "2.987e-59",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-30",
+      "unit": "crossings",
+      "source": "the primal mixture is feasible and g(mu*) = min_s c(s) - mu*.chi(s) is dual-feasible by construction, so equal values prove both optimal"
+    }
+  ],
   "allPassed": true,
-  "durationMs": 232851,
+  "durationMs": 183365,
   "computation": "collision-lagrangian-height-probe",
   "scriptFile": "collision_lagrangian_height_probe.py",
-  "scriptHash": "61cada297d23",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "75b7216a58fd",
+  "scriptCommitSha": "12d1c12c8c59e2d1818d45da4ac1cfd5c1ec0b74",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
-      "computations/probes/collision_lagrangian_height_probe.py",
-      "/tmp/claude-0/-home-claude/e2d4c1a9-b7a0-5952-916e-04c0e384d9ce/scratchpad/chi3.txt"
+      "computations/probes/collision_lagrangian_height_probe.py"
     ],
-    "reproduce": "python3 -u computations/probes/collision_lagrangian_height_probe.py /tmp/claude-0/-home-claude/e2d4c1a9-b7a0-5952-916e-04c0e384d9ce/scratchpad/chi3.txt"
+    "reproduce": "python3 -u computations/probes/collision_lagrangian_height_probe.py"
   },
-  "description": "LP dual multipliers of the reading-3 constraints (certified in mpmath), used as the penalty weight and as the Lagrangian height c - mu*.chi of the collision landscape; local minima, metastable confined states and gaps with tunnelling. A=1 (V^k in H_3) and the 3-particle open chain, convention D, proton pin. Model units. Lean: QOU.Optimization.CollisionBarrier.",
+  "description": "LP dual multipliers of the reading-3 constraints (solved exactly in mpmath), used as the penalty weight and as the Lagrangian height c - mu*.chi of the collision landscape; local minima, metastable confined states and gaps with tunnelling. A=1 (V^k in H_3) and the 3-particle open chain, convention D, proton pin. Model units. Lean: QOU.Optimization.CollisionBarrier.",
   "parameters": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "dps": 40,
@@ -50,22 +74,38 @@
   "data": {
     "A1": {
       "mu_star": {
-        "chi(2,1)": "1.316702493595709"
+        "chi(2,1)": "1.3167024935957091102"
       },
       "certificate": {
-        "primal_value": "3.3742505673560946626",
-        "bound_gap": "-9.4227e-17",
-        "worst_primal_constraint": "-1.5889e-16",
+        "primal_value": "3.3742505673560948718",
+        "bound_gap": "3.4227e-60",
+        "worst_primal_constraint": "-8.5566e-61",
         "multiplier_range_on_optimal_face": {
           "chi(2,1)": [
-            "1.3167024926375848",
-            "1.316702494097167"
+            "1.3167024935957091102",
+            "1.3167024935957091102"
           ]
         }
       },
-      "g_star": "3.3742505673560947568",
+      "lp_duals": {
+        "lp_form": "gram-cover",
+        "backend": "mpmath-simplex",
+        "input_precision": "exact-or-mpf",
+        "y_star": [
+          "0.0",
+          "1.3167024935957091101712533896"
+        ],
+        "y0_star": "3.37425056735609487178807974484",
+        "active_set": [
+          1
+        ],
+        "primal_obj": "3.37425056735609487178807974484",
+        "dual_obj": "3.37425056735609487178807974484",
+        "duality_gap": "3.4227e-60"
+      },
+      "g_star": "3.3742505673560948718",
       "ilp_value": 6,
-      "integrality_gap": "2.6257494326439052432",
+      "integrality_gap": "2.6257494326439051282",
       "lp_mixture": [
         [
           "1",
@@ -77,7 +117,7 @@
         ]
       ],
       "penalty": {
-        "mu": "1.316702493595709",
+        "mu": "1.3167024935957091102",
         "metastable": [
           [
             "0",
@@ -244,48 +284,80 @@
     },
     "A3": {
       "mu_star": {
-        "group(8, 1)": "1.0873572908571252",
-        "alone0(2, 1)": "0.9587709795204462",
-        "alone1(2, 1)": "1.3302652422270456",
-        "alone2(2, 1)": "0.9587709795204462"
+        "group(8, 1)": "1.0873572908571251061",
+        "alone0(2, 1)": "0.95877097952044626561",
+        "alone1(2, 1)": "1.3302652422270456826",
+        "alone2(2, 1)": "0.95877097952044626561"
       },
       "certificate": {
-        "primal_value": "18.524638095440665393",
-        "bound_gap": "-3.7611e-16",
-        "worst_primal_constraint": "-1.7883e-16",
+        "primal_value": "18.524638095440666119",
+        "bound_gap": "2.987e-59",
+        "worst_primal_constraint": "-3.9015e-61",
         "multiplier_range_on_optimal_face": {
           "group(8, 1)": [
-            "1.087357288151497",
-            "1.087357291320497"
+            "1.0873572908571251061",
+            "1.0873572908571251061"
           ],
           "alone0(2, 1)": [
-            "0.9587709782457029",
-            "0.958770980483791"
+            "0.95877097952044626561",
+            "0.95877097952044626561"
           ],
           "alone1(2, 1)": [
-            "1.330265241110613",
-            "1.3302652427285022"
+            "1.3302652422270456826",
+            "1.3302652422270456826"
           ],
           "alone2(2, 1)": [
-            "0.9587709782457037",
-            "0.9587709804837916"
+            "0.95877097952044626561",
+            "0.95877097952044626561"
           ]
         }
       },
-      "g_star": "18.524638095440665769",
+      "lp_duals": {
+        "lp_form": "gram-cover",
+        "backend": "mpmath-simplex",
+        "input_precision": "exact-or-mpf",
+        "y_star": [
+          "0.0",
+          "1.08735729085712510613857087333",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.958770979520446265611186232527",
+          "0.0",
+          "1.33026524222704568262962279172",
+          "0.0",
+          "0.958770979520446265611186232527"
+        ],
+        "y0_star": "18.5246380954406661191986778765",
+        "active_set": [
+          1,
+          6,
+          8,
+          10
+        ],
+        "primal_obj": "18.5246380954406661191986778765",
+        "dual_obj": "18.5246380954406661191986778765",
+        "duality_gap": "2.987e-59"
+      },
+      "g_star": "18.524638095440666119",
       "ilp_value": 30,
-      "integrality_gap": "11.475361904559334231",
+      "integrality_gap": "11.475361904559333881",
       "lp_mixture": [
         [
           "(1, 1, 1, 1, 1)",
-          "0.3631105154935"
+          "0.0697836728260242"
+        ],
+        [
+          "(1, 1, 3, 1, 1)",
+          "0.293326842667476"
         ],
         [
           "(1, 3, 1, 1, 1)",
           "0.293326842667476"
         ],
         [
-          "(3, 1, 3, 1, 1)",
+          "(3, 1, 1, 1, 1)",
           "0.293326842667476"
         ],
         [
@@ -294,7 +366,7 @@
         ]
       ],
       "penalty": {
-        "mu": "1.3302652422270456",
+        "mu": "1.3302652422270456826",
         "metastable": [
           [
             "(3, 3, 3, 1, 2)",
@@ -321,27 +393,12 @@
       "lagrangian": {
         "local_minima": [
           [
-            "(3, 3, 3, 2, 2)",
-            "18.5246380954",
-            true
-          ],
-          [
             "(1, 1, 1, 1, 1)",
             "18.5246380954",
             false
           ],
           [
             "(1, 1, 3, 1, 1)",
-            "18.5246380954",
-            false
-          ],
-          [
-            "(3, 1, 1, 1, 1)",
-            "18.5246380954",
-            false
-          ],
-          [
-            "(3, 1, 3, 1, 1)",
             "18.5246380954",
             false
           ],
@@ -356,9 +413,24 @@
             false
           ],
           [
+            "(3, 1, 1, 1, 1)",
+            "18.5246380954",
+            false
+          ],
+          [
+            "(3, 1, 3, 1, 1)",
+            "18.5246380954",
+            false
+          ],
+          [
             "(3, 3, 1, 1, 1)",
             "18.5246380954",
             false
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "18.5246380954",
+            true
           ],
           [
             "(3, 3, 3, 1, 1)",
@@ -391,22 +463,12 @@
             false
           ],
           [
-            "(6, 1, 1, 1, 1)",
-            "24.545574099",
-            false
-          ],
-          [
-            "(3, 1, 6, 1, 1)",
-            "24.545574099",
-            false
-          ],
-          [
-            "(6, 1, 3, 1, 1)",
-            "24.545574099",
-            false
-          ],
-          [
             "(1, 3, 6, 1, 1)",
+            "24.545574099",
+            false
+          ],
+          [
+            "(6, 1, 1, 1, 1)",
             "24.545574099",
             false
           ],
@@ -416,7 +478,17 @@
             false
           ],
           [
+            "(3, 1, 6, 1, 1)",
+            "24.545574099",
+            false
+          ],
+          [
             "(3, 3, 6, 1, 1)",
+            "24.545574099",
+            false
+          ],
+          [
+            "(6, 1, 3, 1, 1)",
             "24.545574099",
             false
           ],
