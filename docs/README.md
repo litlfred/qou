@@ -64,7 +64,7 @@ Canonical reference (cite this in any audit/coord that touches λ_scale): [`lamb
 | [`mass-1ppm-workplan.md`](mass-1ppm-workplan.md) | Mass 1ppm workplan |
 | [`pyhecke-optimization-workplan.md`](pyhecke-optimization-workplan.md) | pyhecke optimization roadmap |
 | [`alpha-blend-derivation.md`](alpha-blend-derivation.md) | α-blend tower formula derivation |
-| [`picard-lefschetz-plan.md`](picard-lefschetz-plan.md) | Picard-Lefschetz SW period plan |
+| [`picard-lefschetz-plan.md`](picard-lefschetz-plan.md) | Picard-Lefschetz SW period plan (exploratory record; its m_p prescription was selected against a CODATA-derived target) |
 | [`v-hat-within-level-candidates.md`](v-hat-within-level-candidates.md) | V̂ within-a-level improvement candidates |
 | [`paper-formula-reconciliation-diagnostic.md`](paper-formula-reconciliation-diagnostic.md) | Paper formula reconciliation |
 | [`canonicalization-review.md`](canonicalization-review.md) | Canonicalization review (1 ppb path) |
