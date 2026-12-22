@@ -61,11 +61,13 @@ mp.mp.dps = max(50, mp.mp.dps)
 
 FAILURES: list[str] = []
 CHECKS = 0
+RESULTS: list[tuple[str, bool]] = []
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
     global CHECKS
     CHECKS += 1
+    RESULTS.append((label, bool(ok)))
     print(f"  [{'ok  ' if ok else 'FAIL'}] {label}")
     if detail:
         for line in detail.splitlines():
@@ -159,6 +161,8 @@ def main() -> int:
     print()
 
     w = WitnessBuilder("trace-id-quantum-dimension", engine="mpmath")
+    for label, ok in RESULTS:
+        w.add_assertion(label, ok, True)
     w.save(
         {
             "q0Anchor": "proton",

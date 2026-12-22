@@ -106,5 +106,14 @@
     "does_not_prove_anything": "G5: algebraically equivalent to Route 24's closed form. A repackaging. Its value is the SHAPE -- a single trace equal to pi^2/2 is what five-term functional equations produce, and rogersL_fiveTerm is already Lean-proved here.",
     "why_a_trace_at_all": "G1: no root-by-root ladder exists -- L(y_3) is not a rational multiple of pi^2 and Li2(y_3) is not in span{pi^2, L^2}. The identity is irreducibly a sum over embeddings.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route25_rogers_trace_probe.py",
+  "scriptHash": "ed83c6729f78",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:37:15.268178+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

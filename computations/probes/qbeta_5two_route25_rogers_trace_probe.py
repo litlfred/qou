@@ -69,7 +69,10 @@ import json
 import pathlib
 
 from mpmath import (arg, conj, exp, fabs, im, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, pslq, re)
+                    pslq, re)
+
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 
 def main() -> int:
@@ -77,7 +80,7 @@ def main() -> int:
     TOL = mpf(10) ** -95
     gates = []
 
-    rts = polyroots([1, -2, 3, -1], maxsteps=2000, extraprec=6000)
+    rts = all_roots_mp([1, -2, 3, -1])
     y3 = [r for r in rts if fabs(im(r)) < mpf(10) ** -90][0].real
     y1 = [r for r in rts if im(r) > mpf(10) ** -90][0]
     L, th = log(y3), arg(y1)

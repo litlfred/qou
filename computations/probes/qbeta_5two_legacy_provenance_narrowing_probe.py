@@ -45,6 +45,7 @@ import mpmath as mp
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import all_roots_mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(85)
@@ -65,7 +66,7 @@ def _ext(y, branch, pi=None):
 
 def _roots(dps=40):
     with mp.workdps(dps):
-        rts = mp.polyroots([1, -2, 3, -1], maxsteps=400, extraprec=400)
+        rts = all_roots_mp([1, -2, 3, -1])
         y3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-dps // 3))
         y1 = next(r for r in rts if mp.im(r) > 0)
         return y1, y3
@@ -104,7 +105,7 @@ def main() -> int:
         if coeffs == [1, -2, 3, -1]:
             continue
         try:
-            rr = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+            rr = all_roots_mp(coeffs, multiplicity=True)
         except Exception:  # noqa: BLE001
             continue
         for r in rr:

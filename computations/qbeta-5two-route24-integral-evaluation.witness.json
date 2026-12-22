@@ -27,8 +27,8 @@
       "ibp_matches_I": "0.0",
       "residues_of_Pprime_over_P": [
         "1.0",
-        "(1.0 - 8.55172578805e-122j)",
-        "(1.0 + 8.55172578805e-122j)"
+        "(1.0 + 8.55172578805e-122j)",
+        "(1.0 - 8.55172578805e-122j)"
       ],
       "all_residues_are_one": true,
       "per_pole_integral": "0.488251591942598124049825702706",
@@ -99,5 +99,14 @@
     "residues": "Ruled out, demonstrably (G3). IBP makes the integrand rational apart from log z, but P'/P is a logarithmic derivative with simple roots so every residue is exactly 1 -- no arithmetic content. The branch cut of log z contributes Li2 at each pole and returns the original sum. It is the circle qou-0yqu warns about, traversed the other way.",
     "where_to_attack": "G6: y and 1-y are units and the field's unit rank is 1, so the wedge obstruction vanishes identically and a weight-2 ladder should exist. Explicit five-term functional equations are the route, and rogersL_fiveTerm is already a Lean theorem on this branch. G5 cautions that the disc -23 zeta_F(2) literature governs the Bloch-Wigner invariant, which is NOT this one.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route24_integral_evaluation_probe.py",
+  "scriptHash": "f0b01c268c30",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:38:03.350116+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

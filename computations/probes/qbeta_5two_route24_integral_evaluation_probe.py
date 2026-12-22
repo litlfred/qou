@@ -82,7 +82,10 @@ import json
 import pathlib
 
 from mpmath import (arg, conj, diff, fabs, im, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, pslq, quad, re)
+                    pslq, quad, re)
+
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 
 def main() -> int:
@@ -90,7 +93,7 @@ def main() -> int:
     TOL = mpf(10) ** -90
     gates = []
 
-    rts = polyroots([1, -2, 3, -1], maxsteps=2000, extraprec=6000)
+    rts = all_roots_mp([1, -2, 3, -1])
     y3 = [r for r in rts if fabs(im(r)) < mpf(10) ** -90][0].real
     y1 = [r for r in rts if im(r) > mpf(10) ** -90][0]
     P = lambda z: 1 - 2 * z + 3 * z ** 2 - z ** 3
@@ -127,7 +130,7 @@ def main() -> int:
 
     # ---- G3: the residue route, run to its end, is circular -----------------
     ibp = quad(lambda z: log(z) * Pp(z) / P(z), [mpf(0), mpf(1)], maxdegree=14)
-    Proots = polyroots([-1, 3, -2, 1], maxsteps=2000, extraprec=6000)
+    Proots = all_roots_mp([-1, 3, -2, 1])
     residues = [Pp(r) / diff(P, r) for r in Proots]
     per_pole = quad(lambda z: log(z) / (z - Proots[0]), [mpf(0), mpf(1)], maxdegree=14)
     back = sum(polylog(2, 1 / r) for r in Proots)

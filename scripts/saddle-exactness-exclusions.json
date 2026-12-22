@@ -41,5 +41,13 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume/BorromeanFunctionalLe.lean": {
    "compact": "borromeanFunctional_le: compactness gives a maximiser; the same declaration's critical equation (2 sin a)^2 = 2 sin(2a - pi) then pins it exactly at a = 3pi/4 (moved verbatim from BorromeanVolume.lean by the strangler split)"
   }
+ },
+ "compute": {
+  "computations/exact_algebraic.py": {
+   "compute:rootfinder": "the exact replacement itself: its docstrings name the root finders it replaces, and its self-test compares the exact cut with one findroot value"
+  },
+  "computations/qbeta/qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py": {
+   "compute:rootfinder": "not a saddle location: q* is where S(q), extracted from the measured Q_beta, changes sign, so it is an inverse of measured data and has no exact form"
+  }
  }
 }

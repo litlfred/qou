@@ -54,6 +54,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import all_roots_mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -113,9 +114,9 @@ def main() -> int:
     })
 
     # ---- G3: at x = -1 the cubic is level-7, and w = -y ----------------------
-    rs = [re(r) for r in polyroots([1, 2, -1, -1])]
+    rs = [re(r) for r in all_roots_mp([1, 2, -1, -1])]
     ws = sorted([-r for r in rs], reverse=True)
-    ws_direct = sorted([re(r) for r in polyroots([1, -2, -1, 1])], reverse=True)
+    ws_direct = sorted([re(r) for r in all_roots_mp([1, -2, -1, 1])], reverse=True)
     worst_w = max(fabs(a - b) for a, b in zip(ws, ws_direct))
     rs_curve = sorted([re(r) for r in roots_at(mpf(-1))])
     worst_c = max(fabs(a - b) for a, b in zip(sorted(rs), rs_curve))
