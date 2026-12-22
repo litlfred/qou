@@ -19,7 +19,7 @@ vacuum ring, `δ` the loop value and `q = qRoot δ = ⟨0, 1⟩`. Ring-first, no
 * `sqrt_of_loopSquare`: the narrowed conjecture gives `u` with `u² = q` in `AetherExt K δ`:
   `u = ⟨b, b⟩ = b (1 + q)` or `u = ⟨−b, b⟩ = b (q − 1)`.
 * `loopSquare_of_sqrt`: conversely, over a domain `K`, any `u` with `u² = q` in
-  `AetherExt K δ` comes from such a `b`. So `sqrt_qRoot_iff`.
+  `AetherExt K δ` comes from such a `b`. So `exists_mul_self_eq_qRoot_iff`.
 * `vacuumRingSqrtQ_iff`: the same statement for the class `VacuumRingSqrtQ`.
 * `kauffman_add_two`, `kauffman_sub_two`, `kauffman_root`: at the Kauffman loop value
   `δ = −A² − A⁻²`, `δ + 2 = −(A − A⁻¹)²`, `δ − 2 = −(A + A⁻¹)²`, and `−A²` is a root.
@@ -102,7 +102,7 @@ theorem loopSquare_of_sqrt [IsDomain K] {δ : K} {u : AetherExt K δ}
 
 /-- Over a domain, the aether ring has a square root of `q` exactly when the narrowed
 conjecture holds in the vacuum ring. -/
-theorem sqrt_qRoot_iff [IsDomain K] (δ : K) :
+theorem exists_mul_self_eq_qRoot_iff [IsDomain K] (δ : K) :
     (∃ u : AetherExt K δ, u * u = qRoot δ) ↔ VacuumRingLoopSquare K δ :=
   ⟨fun ⟨_, hu⟩ => loopSquare_of_sqrt hu, sqrt_of_loopSquare⟩
 

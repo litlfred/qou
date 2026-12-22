@@ -6,7 +6,7 @@ Sibling Lean file for
 
 The declarations live in
 [`QOU.Observations.VacuumRingSqrtQCriterion`](../lean/QOU/Observations/VacuumRingSqrtQCriterion.lean).
-`lean.ref` is `qou:QOU.Observations.VacuumRingSqrtQCriterion.sqrt_qRoot_iff`.
+`lean.ref` is `qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff`.
 
 -- Ref: [leitner2026] prop:vacuum-ring-sqrt-q-criterion — content block
 -/

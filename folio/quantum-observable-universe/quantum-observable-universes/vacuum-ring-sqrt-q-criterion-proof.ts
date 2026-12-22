@@ -6,7 +6,7 @@ export default proof({
   title: "Squaring $1 + q$ and $q - 1$ against the aether relation",
   uses: ["prop:vacuum-ring-sqrt-q-criterion", "def:aether-parameter"],
   lean: {
-    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.sqrt_qRoot_iff",
+    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff",
     validation: "leanok",
   },
 });

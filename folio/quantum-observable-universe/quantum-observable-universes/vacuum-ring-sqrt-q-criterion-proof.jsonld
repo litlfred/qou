@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
-  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.sqrt_qRoot_iff",
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff",
   "leanVerified": true,
   "text": "vacuum-ring-sqrt-q-criterion-proof.md",
   "provenance": "authored"

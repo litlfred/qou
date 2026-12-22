@@ -30,7 +30,7 @@
     "square-root",
     "kauffman-bracket"
   ],
-  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.sqrt_qRoot_iff",
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff",
   "text": "vacuum-ring-sqrt-q-criterion.md",
   "leanSource": "vacuum-ring-sqrt-q-criterion.lean",
   "provenance": "authored"
