@@ -5,7 +5,6 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -15,8 +14,9 @@ import Mathlib.Tactic.NormNum
 Bring's curve is `Σ xₖ = Σ xₖ² = Σ xₖ³ = 0` in `ℙ⁴`. The Hulek–Craig model is the plane sextic
 `F = X(Y⁵ + Z⁵) + (XYZ)² - X⁴YZ - 2(YZ)³`. This file proves that the two are birational, by an
 explicit map with an explicit inverse, and that the `A₅` of even permutations of the `xₖ` acts on
-the plane model by collineations. `K` is any field with a root `ζ` of `z⁴ + z³ + z² + z + 1`, of
-characteristic prime to the few integers named in the statements; `K = ℂ` is the classical case.
+the plane model by collineations. `K` is a commutative ring with a root `ζ` of
+`z⁴ + z³ + z² + z + 1`, in which the few integers named in the statements are invertible, and an
+integral domain where a statement needs it. `K = ℂ` is the classical case.
 
 ## The map
 
@@ -204,7 +204,7 @@ end Inverse
 
 section Collineations
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `y z^m + y' z^(-m)`. -/
 def twist (z : K) (m : Fin 5) (v : Fin 3 → K) : K :=
@@ -281,30 +281,27 @@ theorem flipFun_flipFun (v : Fin 3 → K) : flipFun z (flipFun z v) = fun i => 5
   have h5 := pow_five hz
   ext i; fin_cases i <;> simp [flipFun] <;> grind
 
-/-- The order-2 collineation `(1/√5) flipFun`, with `√5 = 1 + 2(ζ + ζ⁻¹)`. -/
-def flipEquiv (h : (5 : K) ≠ 0) : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K) :=
-  have hinv : ∀ v : Fin 3 → K, (1 + 2 * (z + z ^ 4))⁻¹ • flipFun z
-      ((1 + 2 * (z + z ^ 4))⁻¹ • flipFun z v) = v := fun v => by
+/-- The order-2 collineation `(1/√5) flipFun`, with `√5 = 1 + 2(ζ + ζ⁻¹)`. For an inverse `u` of
+`5` the scalar `1/√5` is `u √5`. -/
+def flipEquiv {u : K} (hu : 5 * u = 1) : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K) :=
+  have hinv : ∀ v : Fin 3 → K, (u * (1 + 2 * (z + z ^ 4))) • flipFun z
+      ((u * (1 + 2 * (z + z ^ 4))) • flipFun z v) = v := fun v => by
     have hs := sqrtFive_sq hz
-    have hs0 : (1 + 2 * (z + z ^ 4)) ≠ 0 := fun h0 => h (by rw [← hs, h0]; ring)
     have hlin : ∀ (c : K) (w : Fin 3 → K), flipFun z (c • w) = c • flipFun z w := fun c w => by
       ext i; fin_cases i <;> simp [flipFun] <;> ring
     rw [hlin, flipFun_flipFun hz, smul_smul]
     ext i
     simp only [Pi.smul_apply, smul_eq_mul]
-    rw [← hs, sq]
-    generalize 1 + 2 * (z + z ^ 4) = s at hs0
-    rw [mul_assoc, ← mul_assoc _ (s * s), ← mul_assoc _ s, inv_mul_cancel₀ hs0, one_mul,
-      inv_mul_cancel_left₀ hs0]
-  { toFun := fun v => (1 + 2 * (z + z ^ 4))⁻¹ • flipFun z v
-    invFun := fun v => (1 + 2 * (z + z ^ 4))⁻¹ • flipFun z v
+    linear_combination 5 * u ^ 2 * v i * hs + (5 * u + 1) * v i * hu
+  { toFun := fun v => (u * (1 + 2 * (z + z ^ 4))) • flipFun z v
+    invFun := fun v => (u * (1 + 2 * (z + z ^ 4))) • flipFun z v
     map_add' := fun v w => by ext i; fin_cases i <;> simp [flipFun] <;> ring
     map_smul' := fun c v => by ext i; fin_cases i <;> simp [flipFun] <;> ring
     left_inv := hinv
     right_inv := hinv }
 
-theorem flipEquiv_apply (h : (5 : K) ≠ 0) (v : Fin 3 → K) :
-    flipEquiv hz h v = (1 + 2 * (z + z ^ 4))⁻¹ • flipFun z v := rfl
+theorem flipEquiv_apply {u : K} (hu : 5 * u = 1) (v : Fin 3 → K) :
+    flipEquiv hz hu v = (u * (1 + 2 * (z + z ^ 4))) • flipFun z v := rfl
 
 omit hz in
 theorem ell_smul (c : K) (x y : Fin 5) (v : Fin 3 → K) :
@@ -345,18 +342,19 @@ theorem Lifts.inv {σ : Perm (Fin 5)} {T : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)
 
 theorem lifts_rot : Lifts z (finRotate 5) (rotEquiv hz) := ⟨ell_rot hz, toBring_rot hz⟩
 
-theorem lifts_flip (h : (5 : K) ≠ 0) : Lifts z flipPerm (flipEquiv hz h) := by
+theorem lifts_flip {u : K} (hu : 5 * u = 1) : Lifts z flipPerm (flipEquiv hz hu) := by
   have hs := sqrtFive_sq hz
-  have hs0 : (1 + 2 * (z + z ^ 4)) ≠ 0 := fun h0 => h (by rw [← hs, h0]; ring)
   refine ⟨fun x y v => ?_, fun k v => ?_⟩
-  · rw [flipEquiv_apply, ell_smul, ell_flip hz, inv_mul_cancel_left₀ hs0]
+  · rw [flipEquiv_apply, ell_smul, ell_flip hz]
+    linear_combination u * ell z x y v * hs + ell z x y v * hu
   · rw [flipEquiv_apply, toBring_smul, toBring_flip hz]
-    have : (1 + 2 * (z + z ^ 4))⁻¹ ^ 3 * (5 * (1 + 2 * (z + z ^ 4))) = 1 := by
-      rw [← hs, ← pow_succ, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hs0)]
-    rw [← mul_assoc, this, one_mul]
+    have h4 : (1 + 2 * (z + z ^ 4)) ^ 4 = 25 := by
+      linear_combination ((1 + 2 * (z + z ^ 4)) ^ 2 + 5) * hs
+    linear_combination 5 * u ^ 3 * toBring z v k * h4 +
+      ((5 * u) ^ 2 + 5 * u + 1) * toBring z v k * hu
 
 /-- The ten linear forms separate vectors, so a permutation has at most one lift. -/
-theorem eq_of_ell_eq (h : (10 : K) ≠ 0) {v w : Fin 3 → K}
+theorem eq_of_ell_eq (h : IsUnit (10 : K)) {v w : Fin 3 → K}
     (hv : ∀ x y, ell z x y v = ell z x y w) : v = w := by
   have h5 := pow_five hz
   have e0 := hv 2 3
@@ -366,18 +364,45 @@ theorem eq_of_ell_eq (h : (10 : K) ≠ 0) {v w : Fin 3 → K}
   have e4 := hv 1 2
   simp [ell, twist] at e0 e1 e2 e3 e4
   have c0 : 10 * v 0 = 10 * w 0 := by
-    linear_combination (2) * e0 + (2) * e1 + (2) * e2 + (2) * e3 + (2) * e4 + (8*(v 1 - w 1) + 4*(v 2 - w 2)*z^16 - 4*(v 2 - w 2)*z^15 + 4*(v 2 - w 2)*z^13 + 8*(v 2 - w 2)*z^12 - 8*(v 2 - w 2)*z^11 - 4*(v 2 - w 2)*z^10 + 4*(v 2 - w 2)*z^9 + 12*(v 2 - w 2)*z^8 - 4*(v 2 - w 2)*z^7 - 8*(v 2 - w 2)*z^6 - 4*(v 2 - w 2)*z^2 + 8*(v 2 - w 2) + z^4*(4*(v 1 - w 1) + 12*(v 2 - w 2)) + z*(4*(v 1 - w 1) - 4*(v 2 - w 2))) * hz
+    linear_combination (2) * e0 + (2) * e1 + (2) * e2 + (2) * e3 + (2) * e4 + (8*(v 1 - w 1)
+        + 4*(v 2 - w 2)*z^16 - 4*(v 2 - w 2)*z^15 + 4*(v 2 - w 2)*z^13 + 8*(v 2 - w 2)*z^12 -
+        8*(v 2 - w 2)*z^11 - 4*(v 2 - w 2)*z^10 + 4*(v 2 - w 2)*z^9 + 12*(v 2 - w 2)*z^8 -
+        4*(v 2 - w 2)*z^7 - 8*(v 2 - w 2)*z^6 - 4*(v 2 - w 2)*z^2 + 8*(v 2 - w 2) + z^4*(4*(v 1 -
+        w 1) + 12*(v 2 - w 2)) + z*(4*(v 1 - w 1) - 4*(v 2 - w 2))) * hz
   have c1 : 10 * v 1 = 10 * w 1 := by
-    linear_combination (-(1 - (z + z ^ 4)) * z ^ 0) * e0 + (-(1 - (z + z ^ 4)) * z ^ 4) * e1 + (-(1 - (z + z ^ 4)) * z ^ 8) * e2 + (-(1 - (z + z ^ 4)) * z ^ 12) * e3 + (-(1 - (z + z ^ 4)) * z ^ 16) * e4 + (-(v 0 - w 0)*z^11 + (v 0 - w 0)*z^7 + (v 0 - w 0)*z^2 + (v 0 - w 0) + 4*(v 1 - w 1)*z^21 - 2*(v 1 - w 1)*z^20 + 2*(v 1 - w 1)*z^19 + 6*(v 1 - w 1) + 2*(v 2 - w 2)*z^36 - 2*(v 2 - w 2)*z^35 + 4*(v 2 - w 2)*z^33 - 2*(v 2 - w 2)*z^32 + 4*(v 2 - w 2)*z^25 + 2*(v 2 - w 2)*z^22 + 6*(v 2 - w 2)*z^17 - 4*(v 2 - w 2) + z^24*(2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^23*(-2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^18*(-2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^16*(-(v 0 - w 0) + 2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^15*((v 0 - w 0) - 2*(v 2 - w 2)) + z^14*(2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^13*(-(v 0 - w 0) - 2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^12*((v 0 - w 0) + 2*(v 2 - w 2)) + z^10*((v 0 - w 0) + 2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^9*(-(v 0 - w 0) + 2*(v 1 - w 1) + 6*(v 2 - w 2)) + z^8*(-2*(v 1 - w 1) - 4*(v 2 - w 2)) + z^6*(-(v 0 - w 0) - 2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^5*(4*(v 1 - w 1) - 2*(v 2 - w 2)) + z^4*(2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^3*(-2*(v 1 - w 1) - 2*(v 2 - w 2)) + z*(-2*(v 0 - w 0) - 4*(v 1 - w 1) + 6*(v 2 - w 2))) * hz
+    linear_combination (-(1 - (z + z ^ 4)) * z ^ 0) * e0 + (-(1 - (z + z ^ 4)) * z ^ 4) * e1 +
+        (-(1 - (z + z ^ 4)) * z ^ 8) * e2 + (-(1 - (z + z ^ 4)) * z ^ 12) * e3 + (-(1 - (z +
+        z ^ 4)) * z ^ 16) * e4 + (-(v 0 - w 0)*z^11 + (v 0 - w 0)*z^7 + (v 0 - w 0)*z^2 + (v 0 -
+        w 0) + 4*(v 1 - w 1)*z^21 - 2*(v 1 - w 1)*z^20 + 2*(v 1 - w 1)*z^19 + 6*(v 1 - w 1)
+        + 2*(v 2 - w 2)*z^36 - 2*(v 2 - w 2)*z^35 + 4*(v 2 - w 2)*z^33 - 2*(v 2 - w 2)*z^32 +
+        4*(v 2 - w 2)*z^25 + 2*(v 2 - w 2)*z^22 + 6*(v 2 - w 2)*z^17 - 4*(v 2 - w 2)
+        + z^24*(2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^23*(-2*(v 1 - w 1) - 2*(v 2 - w 2))
+        + z^18*(-2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^16*(-(v 0 - w 0) + 2*(v 1 - w 1) - 2*(v 2 -
+        w 2)) + z^15*((v 0 - w 0) - 2*(v 2 - w 2)) + z^14*(2*(v 1 - w 1) + 2*(v 2 - w 2))
+        + z^13*(-(v 0 - w 0) - 2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^12*((v 0 - w 0) + 2*(v 2 -
+        w 2)) + z^10*((v 0 - w 0) + 2*(v 1 - w 1) - 2*(v 2 - w 2)) + z^9*(-(v 0 - w 0) + 2*(v 1 -
+        w 1) + 6*(v 2 - w 2)) + z^8*(-2*(v 1 - w 1) - 4*(v 2 - w 2)) + z^6*(-(v 0 - w 0)
+        - 2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^5*(4*(v 1 - w 1) - 2*(v 2 - w 2)) + z^4*(2*(v 1 -
+        w 1) + 2*(v 2 - w 2)) + z^3*(-2*(v 1 - w 1) - 2*(v 2 - w 2)) + z*(-2*(v 0 - w 0)
+        - 4*(v 1 - w 1) + 6*(v 2 - w 2))) * hz
   have c2 : 10 * v 2 = 10 * w 2 := by
-    linear_combination (-(1 - (z + z ^ 4)) * z ^ 0) * e0 + (-(1 - (z + z ^ 4)) * z ^ 1) * e1 + (-(1 - (z + z ^ 4)) * z ^ 2) * e2 + (-(1 - (z + z ^ 4)) * z ^ 3) * e3 + (-(1 - (z + z ^ 4)) * z ^ 4) * e4 + ((v 0 - w 0) + 2*(v 1 - w 1)*z^12 - 2*(v 1 - w 1)*z^11 + 2*(v 1 - w 1)*z^7 - 4*(v 1 - w 1)*z^2 - 4*(v 1 - w 1) + 2*(v 2 - w 2)*z^24 - 2*(v 2 - w 2)*z^23 + 4*(v 2 - w 2)*z^21 - 2*(v 2 - w 2)*z^20 + 2*(v 2 - w 2)*z^19 - 2*(v 2 - w 2)*z^18 + 2*(v 2 - w 2)*z^16 + 2*(v 2 - w 2)*z^14 - 2*(v 2 - w 2)*z^13 - 2*(v 2 - w 2)*z^8 - 2*(v 2 - w 2)*z^6 + 6*(v 2 - w 2) + z^10*(2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^9*(2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^5*(2*(v 1 - w 1) + 4*(v 2 - w 2)) + z^4*(-(v 0 - w 0) - 2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^3*(4*(v 1 - w 1) - 2*(v 2 - w 2)) + z*(-(v 0 - w 0) + 6*(v 1 - w 1) - 4*(v 2 - w 2))) * hz
+    linear_combination (-(1 - (z + z ^ 4)) * z ^ 0) * e0 + (-(1 - (z + z ^ 4)) * z ^ 1) * e1 +
+        (-(1 - (z + z ^ 4)) * z ^ 2) * e2 + (-(1 - (z + z ^ 4)) * z ^ 3) * e3 + (-(1 - (z +
+        z ^ 4)) * z ^ 4) * e4 + ((v 0 - w 0) + 2*(v 1 - w 1)*z^12 - 2*(v 1 - w 1)*z^11 + 2*(v 1 -
+        w 1)*z^7 - 4*(v 1 - w 1)*z^2 - 4*(v 1 - w 1) + 2*(v 2 - w 2)*z^24 - 2*(v 2 - w 2)*z^23 +
+        4*(v 2 - w 2)*z^21 - 2*(v 2 - w 2)*z^20 + 2*(v 2 - w 2)*z^19 - 2*(v 2 - w 2)*z^18 +
+        2*(v 2 - w 2)*z^16 + 2*(v 2 - w 2)*z^14 - 2*(v 2 - w 2)*z^13 - 2*(v 2 - w 2)*z^8 -
+        2*(v 2 - w 2)*z^6 + 6*(v 2 - w 2) + z^10*(2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^9*(2*(v 1 -
+        w 1) + 2*(v 2 - w 2)) + z^5*(2*(v 1 - w 1) + 4*(v 2 - w 2)) + z^4*(-(v 0 - w 0)
+        - 2*(v 1 - w 1) + 2*(v 2 - w 2)) + z^3*(4*(v 1 - w 1) - 2*(v 2 - w 2)) + z*(-(v 0 - w 0)
+        + 6*(v 1 - w 1) - 4*(v 2 - w 2))) * hz
   funext i
   fin_cases i
-  · exact mul_left_cancel₀ h c0
-  · exact mul_left_cancel₀ h c1
-  · exact mul_left_cancel₀ h c2
+  · exact h.mul_left_cancel c0
+  · exact h.mul_left_cancel c1
+  · exact h.mul_left_cancel c2
 
-theorem Lifts.unique (h : (10 : K) ≠ 0) {σ : Perm (Fin 5)}
+theorem Lifts.unique (h : IsUnit (10 : K)) {σ : Perm (Fin 5)}
     {T T' : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)} (hT : Lifts z σ T) (hT' : Lifts z σ T') : T = T' := by
   ext1 v
   refine eq_of_ell_eq hz h fun x y => ?_
@@ -389,7 +414,8 @@ theorem Lifts.unique (h : (10 : K) ≠ 0) {σ : Perm (Fin 5)}
 omit hz in
 /-- A permutation whose lift is a scalar is the identity: look at the points `[0:1:0]` and
 `[0:0:1]`, whose images are `[ζ^(3k)]` and `[ζ^(2k)]`. -/
-theorem Lifts.eq_one_of_scalar (hz : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0) (h : (5 : K) ≠ 0)
+theorem Lifts.eq_one_of_scalar [IsDomain K] (hz : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0) (h : (5 : K)
+    ≠ 0)
     {σ : Perm (Fin 5)} {T : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)} (hT : Lifts z σ T) {c : K}
     (hc : ∀ v, T v = c • v) : σ = 1 := by
   have h5 := pow_five hz
@@ -441,34 +467,37 @@ theorem mem_of_rot_flip {H : Subgroup (Perm (Fin 5))} (hr : finRotate 5 ∈ H)
 
 section Main
 
-variable {K : Type*} [Field K] {z : K} (hz : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0)
+variable {K : Type*} [CommRing K] {z : K} (hz : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0)
 include hz
 
-theorem exists_lift (h : (5 : K) ≠ 0) {σ : Perm (Fin 5)} (hσ : σ ∈ alternatingGroup (Fin 5)) :
+theorem exists_lift {u : K} (hu : 5 * u = 1)
+    {σ : Perm (Fin 5)} (hσ : σ ∈ alternatingGroup (Fin 5)) :
     ∃ T, Lifts z σ T := by
   let H : Subgroup (Perm (Fin 5)) :=
     { carrier := {σ | ∃ T, Lifts z σ T}
       one_mem' := ⟨1, Lifts.one⟩
       mul_mem' := fun ⟨T, hT⟩ ⟨T', hT'⟩ => ⟨T * T', hT.mul hT'⟩
       inv_mem' := fun ⟨T, hT⟩ => ⟨T⁻¹, hT.inv⟩ }
-  exact mem_of_rot_flip (H := H) ⟨_, lifts_rot hz⟩ ⟨_, lifts_flip hz h⟩ hσ
+  exact mem_of_rot_flip (H := H) ⟨_, lifts_rot hz⟩ ⟨_, lifts_flip hz hu⟩ hσ
 
 /-- **`A₅` acts on the plane model of Bring's curve by collineations.** There is a homomorphism `ρ`
 from `A₅` to `GL₃(K)` that preserves the sextic, induces the permutation of the coordinates of
 Bring's curve, and stays injective in `PGL₃(K)`.
 
 Cited result: s40879-023-00706-0#theorem:2.12 -/
-theorem exists_collineations (h : (10 : K) ≠ 0) :
+theorem exists_collineations [IsDomain K] (h : IsUnit (10 : K)) :
     ∃ ρ : alternatingGroup (Fin 5) →* ((Fin 3 → K) ≃ₗ[K] (Fin 3 → K)),
       (∀ g v, sextic (ρ g v) = sextic v) ∧
       (∀ g v k, toBring z (ρ g v) (g.1 k) = toBring z v k) ∧
       ∀ g (c : K), (∀ v, ρ g v = c • v) → g = 1 := by
-  have h5 : (5 : K) ≠ 0 := fun h0 => h (by linear_combination 2 * h0)
-  choose T hT using fun g : alternatingGroup (Fin 5) => exists_lift hz h5 g.2
+  have h5 : (5 : K) ≠ 0 := fun h0 => h.ne_zero (by linear_combination 2 * h0)
+  obtain ⟨t, ht⟩ := isUnit_iff_exists_inv.1 h
+  choose T hT using fun g : alternatingGroup (Fin 5) =>
+    exists_lift hz (u := 2 * t) (by linear_combination ht) g.2
   refine ⟨⟨⟨T, (hT 1).unique hz h Lifts.one⟩,
     fun g g' => (hT (g * g')).unique hz h ((hT g).mul (hT g'))⟩, fun g v => ?_,
     fun g v k => (hT g).2 k v, fun g c hc => Subtype.ext ((hT g).eq_one_of_scalar hz h5 hc)⟩
-  refine mul_left_cancel₀ h ?_
+  refine h.mul_left_cancel ?_
   change 10 * sextic (T g v) = _
   rw [← sum_sq_toBring hz, ← sum_sq_toBring hz, ← Equiv.sum_comp g.1]
   exact sum_congr rfl fun k _ => by rw [(hT g).2]
@@ -478,10 +507,10 @@ theorem exists_collineations (h : (10 : K) ≠ 0) :
 omit hz in
 /-- On the sextic, `toPlane ∘ toBring` is a non-zero multiple of the identity away from the six
 nodes `[1:0:0]`, `[w:w²:1]` (`w⁵ = 1`) and the two points `[0:1:0]`, `[0:0:1]`. -/
-theorem sextic_exceptional {v : Fin 3 → K} (hv : sextic v = 0)
+theorem sextic_exceptional [IsDomain K] {v : Fin 3 → K} (hv : sextic v = 0)
     (h0 : (v 0 ^ 2 - v 1 * v 2) * (v 0 * v 2 ^ 2 - v 1 ^ 3) = 0) :
     (v 1 = 0 ∧ v 2 = 0) ∨ (v 0 = 0 ∧ v 2 = 0) ∨ (v 0 = 0 ∧ v 1 = 0) ∨
-      ∃ w : K, w ^ 5 = 1 ∧ v 0 = w * v 2 ∧ v 1 = w ^ 2 * v 2 := by
+      (v 2 ≠ 0 ∧ v 0 ^ 5 = v 2 ^ 5 ∧ v 1 * v 2 = v 0 ^ 2) := by
   unfold sextic at hv
   rcases eq_or_ne (v 2) 0 with h2 | h2
   · rw [h2] at h0
@@ -498,10 +527,7 @@ theorem sextic_exceptional {v : Fin 3 → K} (hv : sextic v = 0)
       rw [h'] at h
       exact (mul_eq_zero.1 (show v 1 * v 2 = 0 by linear_combination -h)).resolve_right h2
     · have e := pow_eq_zero_iff (by norm_num) |>.1 h'
-      refine Or.inr (Or.inr (Or.inr ⟨v 0 / v 2, ?_, ?_, ?_⟩))
-      · rw [div_pow, div_eq_one_iff_eq (pow_ne_zero _ h2)]; linear_combination e
-      · field_simp
-      · field_simp; linear_combination -h
+      exact Or.inr (Or.inr (Or.inr ⟨h2, sub_eq_zero.1 e, by linear_combination -h⟩))
   · have key : v 1 ^ 3 * (v 1 ^ 5 - v 2 ^ 5) ^ 2 = 0 := by
       have e : v 0 * v 2 ^ 2 = v 1 ^ 3 := by linear_combination h
       grind
@@ -512,25 +538,29 @@ theorem sextic_exceptional {v : Fin 3 → K} (hv : sextic v = 0)
       exact (mul_eq_zero.1 (show v 0 * v 2 ^ 2 = 0 by linear_combination h)).resolve_right
         (pow_ne_zero _ h2)
     · have e := pow_eq_zero_iff (by norm_num) |>.1 h'
-      have e5 : (v 1 / v 2) ^ 5 = 1 := by
-        rw [div_pow, div_eq_one_iff_eq (pow_ne_zero _ h2)]; linear_combination e
-      have e0 : v 0 = (v 1 / v 2) ^ 3 * v 2 := by field_simp; linear_combination h
-      refine Or.inr (Or.inr (Or.inr ⟨(v 1 / v 2) ^ 3, ?_, e0, ?_⟩))
-      · rw [← pow_mul, mul_comm, pow_mul, e5, one_pow]
-      · rw [← pow_mul, show 3 * 2 = 5 + 1 from rfl, pow_succ, e5]; field_simp
+      have e1 : v 0 * v 2 ^ 2 = v 1 ^ 3 := by linear_combination h
+      refine Or.inr (Or.inr (Or.inr ⟨h2, ?_, ?_⟩))
+      · apply mul_left_cancel₀ (pow_ne_zero 10 h2)
+        calc v 2 ^ 10 * v 0 ^ 5 = (v 0 * v 2 ^ 2) ^ 5 := by ring
+          _ = (v 1 ^ 5) ^ 3 := by rw [e1]; ring
+          _ = v 2 ^ 10 * v 2 ^ 5 := by rw [sub_eq_zero.1 e]; ring
+      · apply mul_left_cancel₀ (pow_ne_zero 4 h2)
+        calc v 2 ^ 4 * (v 1 * v 2) = v 1 * v 2 ^ 5 := by ring
+          _ = (v 1 ^ 3) ^ 2 := by rw [← sub_eq_zero.1 e]; ring
+          _ = v 2 ^ 4 * v 0 ^ 2 := by rw [← e1]; ring
 
 omit hz in
 /-- On Bring's curve, `toBring ∘ toPlane` is a non-zero multiple of the identity away from a
 finite set. In the coordinates `l` (the four cubics) the set consists of three coordinate points
-and of the points `l₃ = 1`, `l₀(l₀¹⁰ + 11 l₀⁵ - 1) = 0`, `5 l₁ = 3 l₀¹² + 34 l₀⁷ + 5 l₀²`,
-`l₂ = -l₀ l₁`. -/
-theorem bring_exceptional {l : Fin 4 → K} (hq : l 0 * l 1 + l 2 * l 3 = 0)
+and of the points with `l₃ = 1`, `l₀(l₀¹⁰ + 11 l₀⁵ - 1) = 0`, `5 l₁ = 3 l₀¹² + 34 l₀⁷ + 5 l₀²`,
+`l₂ = -l₀ l₁`; the statement is homogeneous. -/
+theorem bring_exceptional [IsDomain K] {l : Fin 4 → K} (hq : l 0 * l 1 + l 2 * l 3 = 0)
     (hc : l 1 * l 3 ^ 2 - l 0 ^ 2 * l 3 - l 0 * l 2 ^ 2 + l 1 ^ 2 * l 2 = 0)
     (h0 : surfaceFactor l = 0) :
     (l 3 = 0 ∧ ((l 0 = 0 ∧ l 1 = 0) ∨ (l 0 = 0 ∧ l 2 = 0) ∨ (l 1 = 0 ∧ l 2 = 0))) ∨
-      ∃ a b c : K, l 0 = a * l 3 ∧ l 1 = b * l 3 ∧ l 2 = c * l 3 ∧
-        a * (a ^ 10 + 11 * a ^ 5 - 1) = 0 ∧ 5 * b = 3 * a ^ 12 + 34 * a ^ 7 + 5 * a ^ 2 ∧
-        c = -(a * b) := by
+      (l 3 ≠ 0 ∧ l 0 * (l 0 ^ 10 + 11 * l 0 ^ 5 * l 3 ^ 5 - l 3 ^ 10) = 0 ∧
+        5 * l 1 * l 3 ^ 11 = 3 * l 0 ^ 12 + 34 * l 0 ^ 7 * l 3 ^ 5 + 5 * l 0 ^ 2 * l 3 ^ 10 ∧
+        l 2 * l 3 = -(l 0 * l 1)) := by
   unfold surfaceFactor at h0
   rcases eq_or_ne (l 3) 0 with h3 | h3
   · refine Or.inl ⟨h3, ?_⟩
@@ -547,29 +577,32 @@ theorem bring_exceptional {l : Fin 4 → K} (hq : l 0 * l 1 + l 2 * l 3 = 0)
       rcases mul_eq_zero.1 this with h' | h'
       · exact Or.inl ⟨h', h⟩
       · exact Or.inr (Or.inr ⟨h, pow_eq_zero_iff (by norm_num) |>.1 h'⟩)
-  · obtain ⟨a, ha⟩ : ∃ a, l 0 = a * l 3 := ⟨l 0 / l 3, by field_simp⟩
-    obtain ⟨b, hb⟩ : ∃ b, l 1 = b * l 3 := ⟨l 1 / l 3, by field_simp⟩
-    obtain ⟨c, hc'⟩ : ∃ c, l 2 = c * l 3 := ⟨l 2 / l 3, by field_simp⟩
-    rw [ha, hb, hc'] at hq hc h0
-    have q1 : c = -(a * b) := by
-      apply mul_left_cancel₀ (pow_ne_zero 2 h3); linear_combination hq
-    have q2 : b - a ^ 2 - a ^ 3 * b ^ 2 - a * b ^ 3 = 0 := by
-      apply mul_left_cancel₀ (pow_ne_zero 3 h3)
-      rw [q1] at hc; linear_combination hc
-    have q3 : 2 * a ^ 3 + a ^ 4 * b ^ 2 - a * b - b ^ 4 = 0 := by
-      apply mul_left_cancel₀ (pow_ne_zero 5 h3)
-      rw [q1] at h0; linear_combination -h0
-    have q4 : (a * (a ^ 10 + 11 * a ^ 5 - 1)) ^ 3 = 0 := by
-      linear_combination (a ^ 10 + 11 * a ^ 5 - 1) ^ 2 *
-        ((a ^ 11 - 2 * a ^ 9 * b - 2 * a ^ 7 * b ^ 2 + a ^ 6 + 3 * a ^ 5 * b ^ 3 - a ^ 4 * b -
-            a ^ 2 * b ^ 2 - a - b ^ 3) * q2 +
-          (a ^ 10 - a ^ 8 * b - 3 * a ^ 6 * b ^ 2 + 6 * a ^ 5 + 2 * a ^ 3 * b + a * b ^ 2 - 1) * q3)
-    have q5 : 5 * b = 3 * a ^ 12 + 34 * a ^ 7 + 5 * a ^ 2 := by
-      linear_combination
-        (-3 * a ^ 10 + 6 * a ^ 8 * b + 6 * a ^ 6 * b ^ 2 - 4 * a ^ 5 - 9 * a ^ 4 * b ^ 3 +
-            5 * a ^ 3 * b + 5 * a * b ^ 2 + 5) * q2 +
-          (-3 * a ^ 9 + 3 * a ^ 7 * b + 9 * a ^ 5 * b ^ 2 - 19 * a ^ 4 - 5 * a ^ 2 * b) * q3
-    exact Or.inr ⟨a, b, c, ha, hb, hc', pow_eq_zero_iff (by norm_num) |>.1 q4, q5, q1⟩
+  · have q2 : l 1 * l 3 ^ 4 - l 0 ^ 2 * l 3 ^ 3 - l 0 ^ 3 * l 1 ^ 2 - l 0 * l 1 ^ 3 * l 3 = 0 := by
+      linear_combination l 3 ^ 2 * hc + (l 0 * (l 2 * l 3 - l 0 * l 1) - l 1 ^ 2 * l 3) * hq
+    have q3 : 2 * l 0 ^ 3 * l 3 ^ 3 + l 0 ^ 4 * l 1 ^ 2 - l 0 * l 1 * l 3 ^ 4 -
+        l 1 ^ 4 * l 3 ^ 2 = 0 := by
+      linear_combination -l 3 * h0 - l 0 ^ 2 * (l 2 * l 3 - l 0 * l 1) * hq
+    have q4 : l 0 ^ 2 * l 3 ^ 3 *
+        (l 0 * (l 0 ^ 10 + 11 * l 0 ^ 5 * l 3 ^ 5 - l 3 ^ 10)) = 0 := by
+      linear_combination (l 0 ^ 11 - 2 * l 0 ^ 9 * l 1 * l 3 - 2 * l 0 ^ 7 * l 1 ^ 2 * l 3 ^ 2 +
+          l 0 ^ 6 * l 3 ^
+          5 + 3 * l 0 ^ 5 * l 1 ^ 3 * l 3 ^ 3 - l 0 ^ 4 * l 1 * l 3 ^ 6 - l 0 ^ 2 * l 1
+          ^ 2 * l 3 ^ 7 - l 0 * l 3 ^ 10 - l 1 ^ 3 * l 3 ^ 8) * q2 + (l 0 ^ 10 - l 0 ^ 8 * l 1 *
+              l 3 - 3 * l 0 ^ 6 * l 1 ^ 2 * l 3 ^ 2 + 6 * l 0 ^ 5 * l 3 ^
+          5 + 2 * l 0 ^ 3 * l 1 * l 3 ^ 6 + l 0 * l 1 ^ 2 * l 3 ^ 7 - l 3 ^ 10) * q3
+    refine Or.inr ⟨h3, ?_, ?_, by linear_combination hq⟩
+    · rcases mul_eq_zero.1 q4 with h | h
+      · have : l 0 = 0 := pow_eq_zero_iff (by norm_num) |>.1
+          ((mul_eq_zero.1 h).resolve_right (pow_ne_zero _ h3))
+        rw [this, zero_mul]
+      · exact h
+    · apply mul_left_cancel₀ (pow_ne_zero 3 h3)
+      linear_combination (-3 * l 0 ^ 10 + 6 * l 0 ^ 8 * l 1 * l 3 + 6 * l 0 ^ 6 * l 1 ^ 2 *
+          l 3 ^ 2 - 4 * l 0 ^ 5
+          * l 3 ^ 5 - 9 * l 0 ^ 4 * l 1 ^ 3 * l 3 ^ 3 + 5 * l 0 ^ 3 * l 1 * l 3 ^ 6 + 5
+          * l 0 * l 1 ^ 2 * l 3 ^ 7 + 5 * l 3 ^ 10) * q2 + (-3 * l 0 ^ 9 + 3 * l 0 ^ 7 * l 1 *
+              l 3 + 9 * l 0 ^ 5 * l 1 ^ 2 * l 3 ^ 2 - 19 * l 0 ^ 4
+          * l 3 ^ 5 - 5 * l 0 ^ 2 * l 1 * l 3 ^ 6) * q3
 
 /-- **The plane sextic is a model of Bring's curve.** `toBring` maps the plane to the surface
 `Σ xₖ = Σ xₖ³ = 0`, and the sextic is the preimage of Bring's curve. `toPlane` maps Bring's curve
@@ -577,7 +610,7 @@ to the sextic. Both composites are the identity up to a scalar, which vanishes o
 many points of `sextic_exceptional` and `bring_exceptional`.
 
 Cited result: s40879-023-00706-0#proposition:2.9 -/
-theorem plane_model (h : (30 : K) ≠ 0) :
+theorem plane_model [IsDomain K] (h : IsUnit (30 : K)) :
     (∀ v : Fin 3 → K, sextic v = 0 ↔ ∑ k, toBring z v k = 0 ∧ ∑ k, toBring z v k ^ 2 = 0 ∧
       ∑ k, toBring z v k ^ 3 = 0) ∧
     (∀ v : Fin 3 → K, toPlane z (toBring z v) =
@@ -585,12 +618,13 @@ theorem plane_model (h : (30 : K) ≠ 0) :
     ∀ x : Fin 5 → K, ∑ k, x k = 0 → ∑ k, x k ^ 2 = 0 → ∑ k, x k ^ 3 = 0 →
       sextic (toPlane z x) = 0 ∧
         toBring z (toPlane z x) = (5 * surfaceFactor (fourier z x)) • x := by
-  have h10 : (10 : K) ≠ 0 := fun h0 => h (by linear_combination 3 * h0)
-  have h15 : (15 : K) ≠ 0 := fun h0 => h (by linear_combination 2 * h0)
+  have h10 : (10 : K) ≠ 0 := fun h0 => h.ne_zero (by linear_combination 3 * h0)
+  have h15 : IsUnit (15 : K) := isUnit_of_mul_isUnit_left (y := 2) (by
+    rw [show (15 : K) * 2 = 30 by norm_num]; exact h)
   refine ⟨fun v => ?_, fun v => toPlane_toBring hz v, fun x h1 h2 h3 => ?_⟩
   · rw [sum_toBring hz, sum_cube_toBring hz, sum_sq_toBring hz]
     simp [h10]
-  · have e := toBring_toPlane hz h1 h3 (IsUnit.mk0 _ h15)
+  · have e := toBring_toPlane hz h1 h3 h15
     refine ⟨(mul_eq_zero.1 ?_).resolve_left h10, e⟩
     rw [← sum_sq_toBring hz, e]
     have : ∀ k, (5 * surfaceFactor (fourier z x) * x k) ^ 2 =

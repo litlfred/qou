@@ -36,7 +36,7 @@ namespace BringCyclicFixedPoints
 
 open Equiv Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The equations of Bring's curve. -/
 def OnBring (x : Fin 5 → K) : Prop :=
@@ -95,6 +95,8 @@ theorem onBring_faceCentre {z : K} (hz : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0) :
     OnBring (faceCentre z) := by
   have h5 : z ^ 5 = 1 := by linear_combination (z - 1) * hz
   refine ⟨?_, ?_, ?_⟩ <;> rw [Fin.sum_univ_five] <;> simp [faceCentre] <;> grind
+
+variable [IsDomain K]
 
 /-- **The points of Bring's curve fixed by an automorphism of order 4** are the permutations of
 `[1 : i : -1 : -i : 0]`.

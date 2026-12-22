@@ -183,7 +183,8 @@ theorem key_identity {A B C D : E} (h1 : tp A * D - tp C * B = 1) :
     tp A * qE * (pE * D * qE) * pE - tp (pE * C) * qE * (B * qE) * pE = (25 : ℤ) • 1 := by
   have e1 : tp A * qE * (pE * D * qE) * pE = (25 : ℤ) • (tp A * D) := by
     calc _ = tp A * (qE * pE) * D * (qE * pE) := by noncomm_ring
-      _ = _ := by rw [qE_mul_pE]; simp only [mul_smul_comm, smul_mul_assoc, mul_one, smul_smul]; norm_num
+      _ = _ := by rw [qE_mul_pE]; simp only [mul_smul_comm, smul_mul_assoc, mul_one,
+          smul_smul]; norm_num
   have e2 : tp (pE * C) * qE * (B * qE) * pE = (25 : ℤ) • (tp C * B) := by
     calc _ = tp C * (pE * qE) * B * (qE * pE) := by rw [tp_mul, tp_pE]; noncomm_ring
       _ = _ := by
@@ -270,7 +271,10 @@ theorem ip_five : ∀ i j, ip (five i) (five j) = if i = j then 4 else -1 := by 
 theorem bound_of_ip {v : Fin 4 → ℤ} (h : ip v v ≤ 4) (i : Fin 4) : -2 ≤ v i ∧ v i ≤ 2 := by
   rw [ip_self] at h
   have hi : v i ^ 2 ≤ 4 := by
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3), sq_nonneg (v 0 + v 1), sq_nonneg (v 0 + v 2), sq_nonneg (v 0 - v 3), sq_nonneg (v 1 - v 2), sq_nonneg (v 1 + v 3), sq_nonneg (v 2 + v 3)]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one,
+        Fin.reduceFinMk] <;> nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2),
+        sq_nonneg (v 3), sq_nonneg (v 0 + v 1), sq_nonneg (v 0 + v 2), sq_nonneg (v 0 - v 3),
+        sq_nonneg (v 1 - v 2), sq_nonneg (v 1 + v 3), sq_nonneg (v 2 + v 3)]
   constructor <;> nlinarith
 
 theorem short_table : ∀ a b c d : Fin 5,
@@ -335,7 +339,6 @@ theorem ip_smul (a b : ℤ) (v w : Fin 4 → ℤ) : ip (a • v) (b • w) = a *
 /-- An injection of four points into five extends to a permutation. -/
 theorem exists_perm (k : Fin 4 → Fin 5) (hk : Function.Injective k) :
     ∃ σ : Equiv.Perm (Fin 5), ∀ i, σ i.castSucc = k i := by
-  classical
   let e : {x : Fin 5 // x ∈ Set.range (Fin.castSucc (n := 4))} ≃ {x : Fin 5 // x ∈ Set.range k} :=
     (Equiv.ofInjective _ (Fin.castSucc_injective 4)).symm.trans (Equiv.ofInjective k hk)
   refine ⟨e.extendSubtype, fun i => ?_⟩
@@ -576,7 +579,8 @@ theorem qE_rho_pE (σ : Equiv.Perm (Fin 5)) : qE * rho σ * pE = (5 : ℤ) • t
     rw [← tp_mul, rho_mul, mul_inv_cancel, rho_one]
     exact ent4_ext fun i j => by rw [ent4_tp]; simp [ent4, eq_comm]
   calc qE * rho σ * pE = qE * (rho σ * pE * tp (rho σ)) * tp (rho σ⁻¹) := by
-        rw [mul_assoc qE (rho σ * pE * tp (rho σ)), mul_assoc (rho σ * pE) (tp (rho σ)), h1, mul_one,
+        rw [mul_assoc qE (rho σ * pE * tp (rho σ)), mul_assoc (rho σ * pE) (tp (rho σ)), h1,
+            mul_one,
           mul_assoc qE (rho σ) pE]
     _ = _ := by rw [rho_isometry, qE_mul_pE, smul_mul_assoc, one_mul]
 
@@ -648,7 +652,8 @@ theorem blocks_eq {A B C D U : E} {α β γ δ : ℤ} (hA : A = α • U) (hB : 
       refine smul_cancel (c := 5) (by norm_num) ?_
       rw [← smul_mul_assoc, ← qE_rho_pE, mul_assoc, pE_mul_qE, mul_smul_comm, mul_one]
     ext1
-    · simp only [sE, gE, mul_A, hA, zero_mul, add_zero, mul_smul_comm, mul_one, smul_smul, smul_zero]
+    · simp only [sE, gE, mul_A, hA, zero_mul, add_zero, mul_smul_comm, mul_one, smul_smul,
+        smul_zero]
     · simp only [sE, gE, mul_B, eB, zero_mul, add_zero, mul_smul_comm, smul_zero]
     · simp only [sE, gE, mul_C, eC, zero_mul, zero_add, mul_smul_comm, hqr, smul_zero]
     · simp only [sE, gE, mul_D, eD, zero_mul, zero_add, mul_smul_comm, mul_one, smul_zero]
