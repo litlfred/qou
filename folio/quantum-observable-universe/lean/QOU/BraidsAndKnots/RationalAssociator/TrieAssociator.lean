@@ -33,7 +33,7 @@ same way to two free letters, since `t₁₂ + t₁₃ + t₂₃` is central in 
 
 namespace QOU.BraidsAndKnots.RationalAssociator.Trie
 
-open TensorProduct Friedrichs Natural
+open Friedrichs Natural
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 

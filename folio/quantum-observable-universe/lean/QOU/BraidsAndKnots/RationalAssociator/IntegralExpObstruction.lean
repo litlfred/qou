@@ -27,7 +27,7 @@ No `axiom`, no `sorry`, no analysis.
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open TensorProduct Friedrichs Natural
+open Friedrichs Natural
 open QOU.Torsion.ChenMultiplicativeIntegralBridge
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
@@ -68,7 +68,6 @@ theorem coeffW_int {p : F2} (hp : p ∈ ZForm) (w : List (Fin 2)) : ∃ n : ℤ,
 /-- Every element is the sum of its coefficients times words. -/
 theorem exists_eq_sum_coeffW (p : F2) :
     ∃ s : Finset (List (Fin 2)), p = ∑ w ∈ s, coeffW w p • word w := by
-  classical
   set e : F2 ≃ₐ[ℚ] MonoidAlgebra ℚ (FreeMonoid (Fin 2)) :=
     FreeAlgebra.equivMonoidAlgebraFreeMonoid with he
   refine ⟨(e p).support.image FreeMonoid.toList, e.injective ?_⟩

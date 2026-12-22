@@ -74,8 +74,8 @@ from the Dimofte–Gaiotto–Gukov tetrahedral index in the companion probe
   perturbative series of `4₁`. That identification is GGM Conjecture 10 plus
   their resurgence analysis; it is analytic and is cited, not formalized. If it
   is ever stated in Lean it belongs behind `QOU/Transcendental/`.
-* The equality with the 3D index beyond the probe's `q⁶`. The higher
-  coefficients are checked only by the exact-integer probe, not here.
+* The equality with the 3D index. It is proved to all orders in
+  `QOU.Nuclear.FourOneIndexStokes` (`rotIndex_eq_stokes`).
 
 Integrality of `S^±`, `det W_{-1} = 2` and `det S^± = 1` to all orders in `q` are
 proved in `QCalculus.FigureEightStokesDeterminant`.

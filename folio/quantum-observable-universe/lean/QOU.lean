@@ -2598,6 +2598,7 @@ import QOU.Nuclear.TLTowerRadicalDescent
 import QOU.Nuclear.TauNormalizationChoice
 import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.TetBlockFactorisation
+import QOU.Nuclear.FourOneIndexStokes
 import QOU.Nuclear.TetIndexDegree
 import QOU.Nuclear.TetIndexTriality
 import QOU.Nuclear.TetrahedralAlphaSimplexCoordination

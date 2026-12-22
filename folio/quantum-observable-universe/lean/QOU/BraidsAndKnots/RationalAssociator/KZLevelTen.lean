@@ -30,7 +30,7 @@ No `axiom`, no `sorry`, no `native_decide`, no analysis.
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open TensorProduct Friedrichs Natural Trie
+open Friedrichs Natural Trie
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
