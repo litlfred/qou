@@ -1,27 +1,28 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T18:34:15.220502+00:00",
-  "commitSha": "84fe88de8669d89a2b9dfbbb44a068780dd68d3d",
+  "computedAt": "2026-12-21T22:17:16.841428+00:00",
+  "commitSha": "7c866e820e214e8c46907b57f89b24cf7ea128cd",
   "assertions": [
     {
       "name": "route1_count_cancels_in_M",
-      "computed": "0",
+      "computed": "3.1115076389305708536e-61",
       "expected": "0",
       "passed": true,
-      "tolerance": "0"
+      "tolerance": "1e-50",
+      "source": "normalised_ratio_scale_invariant (Lean), at sample traces"
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 6,
   "computation": "symmetry-energy-routes",
   "scriptFile": "symmetry_energy_routes_probe.py",
-  "scriptHash": "a0a0fb5f356c",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4af7a4fa0151",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -30,8 +31,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
