@@ -1,0 +1,17 @@
+---
+# qou-hbw5
+$schema: bean/1.0.0
+title: 'Prove Habiro''s multi-sum formula for the coefficients of omega_p (Masbaum, Theorem 4.5)'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+created_at: 2026-12-22T22:52:14Z
+updated_at: 2026-12-22T22:52:14Z
+parent: qou-a30t
+---
+
+library ids agt-v3-n1-p17-p#theorem:4.5 and its duplicate 0306345v1#theorem:4.5. Plan: start from the closed formula (35) and iterate the Bailey step in p.
+
+Claimed by thread "Prove cited information and knot results in Lean".

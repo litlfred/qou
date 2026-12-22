@@ -1,0 +1,17 @@
+---
+# qou-trn4
+$schema: bean/1.0.0
+title: 'Prove Tran (arXiv:1404.0331) Lemma 3.1 and Proposition 3.2 for the torus-knot coloured Jones function'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+created_at: 2026-12-22T22:52:14Z
+updated_at: 2026-12-22T22:52:14Z
+parent: qou-a30t
+---
+
+library ids arxiv-1404.0331v1#lemma:3.1 and #proposition:3.2. Plan: Morton's formula for the torus knot as the definition, over a field with a unit t, t^4 != 1; the inhomogeneous recurrence; then both statements as functions on Z.
+
+Claimed by thread "Prove cited information and knot results in Lean".
