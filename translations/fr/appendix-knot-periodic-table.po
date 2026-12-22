@@ -23,10 +23,14 @@ msgstr "Protocole d'étalonnage, propagation des erreurs par le jacobien de Fré
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
-msgstr "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de nœuds des atomes légers"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
+msgstr "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de mots des atomes légers"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
 msgid "Knot-centric periodic table and interactive visualisations"
 msgstr "Tableau périodique centré sur les nœuds et visualisations interactives"
+
+#~ msgctxt "title"
+#~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+#~ msgstr "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de nœuds des atomes légers"

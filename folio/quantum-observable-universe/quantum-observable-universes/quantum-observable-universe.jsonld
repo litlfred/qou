@@ -15,8 +15,10 @@
   "title": "Quantum Observable Universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
     "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/unital-groebner-bases/blocks/def-admissible-system"
   ],
   "examples": [
@@ -26,7 +28,10 @@
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes"
   ],
   "cites": [
-    "references/reshetikhin-turaev1990"
+    "references/reshetikhin-turaev1990",
+    "references/zhang1998",
+    "references/walton-wang2016",
+    "references/bichon2003"
   ],
   "tags": [
     "quantum",

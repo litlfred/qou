@@ -42,7 +42,8 @@ from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
-M_E = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 q0 = mpf(str(Q0))
 h0 = q0 - 1 / q0
 mu0 = M_E / (3 * h0 / 2)

@@ -29,7 +29,7 @@ The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
 octet is the subject here.
 
-## The eight states
+**The eight states**
 
 Writing the weight as $(2I_3, Y)$ keeps every entry an integer.
 
@@ -49,7 +49,7 @@ $(0,0)$.  They are separated only by isospin, $I = 1$ against $I = 0$.  The
 octet's eight states therefore occupy seven lattice points: six on the hexagon
 and two stacked at the centre.
 
-## The degeneracy is a constraint
+**The degeneracy is a constraint**
 
 Every other eightfold relation this chapter examines --- [Gell-Mann--Okubo](#rem:meson-mass-splitting),
 [the decuplet equal-spacing rule](#rem:decuplet-equal-spacing) and
@@ -72,7 +72,7 @@ $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
 about nine times the $0.8\%$ Coleman--Glashow residual.
 The class is excluded outright.
 
-This is a scope-(b) structural exclusion, and the invariant justifying it is
+This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
 The obligation it creates falls on every framework, this one included --- a
 label beyond $(2I_3, Y)$ must be supplied.  Physically that label is isospin,
@@ -82,7 +82,7 @@ which is demonstrably not a function of the weight
 equal-spacing rule runs on $Y$ alone while Gell-Mann--Okubo needs the isospin
 Casimir as well.
 
-## Two twos, kept apart, and the diquark projector split
+**Two twos, kept apart, and the diquark projector split**
 
 The multiplicity $\dim S^{(2,1)} = 2$ and the $\Lambda$/$\Sigma^0$ degeneracy
 are distinct phenomena: the first counts copies of the eight-dimensional
@@ -119,7 +119,7 @@ under-predicting the observed $76.959\;\mathrm{MeV}$ ($6.90\%$) gap at
 $31.53\;\mathrm{MeV}$ ($-59.0\%$), whereas the single-crossing ratio $q_0 =
 1.10998$ over-predicts at $122.70\;\mathrm{MeV}$ ($+59.4\%$).
 
-## What the framework supplies
+**What the framework supplies**
 
 The decomposition above, and everything drawn from it, is conditional on
 $N = 3$.  The framework's single-fibre construction gives $\dim V = 2$, at

@@ -66,7 +66,7 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 import codata_constants as _codata  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from hecke_core import E_HARTREE_EV as _E_HARTREE_EV_DERIVED  # noqa: E402
+from pyhecke.constants import e_hartree_ev_mp as _e_hartree_ev_mp  # noqa: E402
 from tetrahedral_alpha_simplex import (  # noqa: E402
     comb_int as comb,
     eval_su4_z3a_plancherel,
@@ -273,7 +273,7 @@ def _ame_table() -> dict[tuple[int, int], tuple[mp.mpf, mp.mpf, mp.mpf | None, m
 def _electron_binding_mev(Z: int) -> mp.mpf:
     """Total atomic electron binding B_el(Z) in MeV — DERIVED bare-Z hydrogenic shell sum."""
     with mp.workdps(max(mp.mp.dps, WORK_DPS)):
-        ry_mev = mp.mpf(str(_E_HARTREE_EV_DERIVED)) / mp.mpf(2) / mp.mpf("1e6")
+        ry_mev = _e_hartree_ev_mp(mp.mp.dps) / mp.mpf(2) / mp.mpf("1e6")
         total, n, left = mp.mpf(0), 1, Z
         while left > 0:
             k = min(2 * n * n, left)

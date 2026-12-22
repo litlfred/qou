@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cell-level share rules N1,N3 (PREREGISTRATION_CELL.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Cell-level share rules N1,N3 (PREREGISTRATION_CELL.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 from qou_substrate.precision import fmt, f64_repr_strings
@@ -38,4 +38,4 @@ spall={r:f64_repr_strings(float(spearmanr([float(rows[k]["_s"][r]) for k in rows
 out={"light":light,"all":st(big),"holdout":st(hold),"max_abs_perA_band_A7_40":band,"spearman_NeqZ_vs_sstar":sp,"spearman_all_vs_sstar_posthoc":spall,
      "s_N1_by_nucleus":{f"{Z}_{N}":fmt(rows[(Z,N)]["_s"]["N1"]) for (Z,N) in [(1,1),(1,2),(2,2),(4,4),(8,8),(14,14),(20,20)] if (Z,N) in rows}}
 print(json.dumps(out,indent=1))
-(HERE/"cell-share.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/cell_share_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","result":out},indent=1,default=str)+"\n")
+(HERE/"cell-share.witness.json").write_text(json.dumps({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/cell_share_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","result":out},indent=1,default=str)+"\n")

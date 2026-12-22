@@ -114,4 +114,24 @@ theorem ydelta_not_integral : ¬ ∃ n : ℤ, n * (1 + 1 + 1) = 1 * 1 := by
 theorem ydelta_integral_example : ∃ n : ℤ, n * (3 + 3 + 3) = 3 * 3 :=
   ⟨1, by norm_num⟩
 
+/-- **The confinement ILP is a cone; network conductances form a cone; Y–Δ breaks integrality.**
+Bundles the statements above: the feasible set contains `0` and every `ℕ`-combination of two
+feasible points; adding rows (a finer level) only shrinks it; nonnegative integer conductances give
+a nonnegative Laplacian form, additive in the conductances; and the unit star-triangle edge `1/3`
+is not an integer. -/
+theorem confinement_ilp_cone (g : κ → ι → ℤ) :
+    Feasible g 0
+      ∧ (∀ x y : ι → ℤ, Feasible g x → Feasible g y → ∀ m n : ℕ,
+          Feasible g (fun i => (m : ℤ) * x i + (n : ℤ) * y i))
+      ∧ (∀ {κ' : Type*} [Fintype κ'] (g' : κ' → ι → ℤ) (f : κ → κ'),
+          (∀ k, g' (f k) = g k) → ∀ x, Feasible g' x → Feasible g x)
+      ∧ (∀ (src tgt : ε → ι) (c c' : ε → ℤ) (x : ι → ℤ), (∀ e, 0 ≤ c e) →
+          0 ≤ lapForm src tgt c x
+            ∧ lapForm src tgt (c + c') x = lapForm src tgt c x + lapForm src tgt c' x)
+      ∧ ¬ ∃ n : ℤ, n * (1 + 1 + 1) = 1 * 1 :=
+  ⟨feasible_zero g, fun _ _ hx hy m n => feasible_lincomb g hx hy m n,
+    fun g' f hf _ hx => feasible_of_rows g g' f hf hx,
+    fun src tgt c c' x hc => ⟨lapForm_nonneg src tgt c hc x, lapForm_add src tgt c c' x⟩,
+    ydelta_not_integral⟩
+
 end QOU.PreTranscription.ConfinementConeILP

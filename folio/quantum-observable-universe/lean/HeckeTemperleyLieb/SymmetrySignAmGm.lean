@@ -50,16 +50,19 @@ structure OrderedLogHom (K G : Type*) [Field K] [LinearOrder K]
   /-- Order-isomorphism property `L(x) ≤ L(y) ↔ x ≤ y` on positive weights. -/
   le_iff_le : ∀ {x y : K}, 0 < x → 0 < y → (toFun x ≤ toFun y ↔ x ≤ y)
 
+variable {K G : Type*} [Field K] [Field G]
+
+omit [Field K] in
 /-- The `p–n` symmetry slope `δ = (L(b_pp) + L(b_nn)) / 2 - L(b_pn)`. Positive
 means mixing binds more (the SEMF sign). -/
-def delta {K G : Type*} [Field G] (L : K → G) (bpp bpn bnn : K) : G :=
+def delta (L : K → G) (bpp bpn bnn : K) : G :=
   (L bpp + L bnn) / 2 - L bpn
 
 /-- **Root-free AM–GM sign criterion**: for any ordered logarithm `L`,
 `δ ≤ 0 ↔ b_pp · b_nn ≤ b_pn²`. -/
 theorem delta_nonpos_iff_sq
-    {K G : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Field G] [LinearOrder G] [IsStrictOrderedRing G]
+    [LinearOrder K] [IsStrictOrderedRing K]
+    [LinearOrder G] [IsStrictOrderedRing G]
     (L : OrderedLogHom K G) {bpp bpn bnn : K}
     (hpp : 0 < bpp) (hpn : 0 < bpn) (hnn : 0 < bnn) :
     delta L.toFun bpp bpn bnn ≤ 0 ↔ bpp * bnn ≤ bpn ^ 2 := by
@@ -79,8 +82,8 @@ theorem delta_nonpos_iff_sq
 /-- **Root-parameterised AM–GM sign criterion**: if `g ≥ 0` satisfies
 `g² = b_pp · b_nn`, then `δ ≤ 0 ↔ g ≤ b_pn`. -/
 theorem delta_nonpos_iff
-    {K G : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Field G] [LinearOrder G] [IsStrictOrderedRing G]
+    [LinearOrder K] [IsStrictOrderedRing K]
+    [LinearOrder G] [IsStrictOrderedRing G]
     (L : OrderedLogHom K G) {bpp bpn bnn g : K}
     (hpp : 0 < bpp) (hpn : 0 < bpn) (hnn : 0 < bnn)
     (hg0 : 0 ≤ g) (hg : g ^ 2 = bpp * bnn) :
@@ -91,7 +94,7 @@ theorem delta_nonpos_iff
 
 /-- **Algebraic AM–GM in root-parameterised two-variable form**: for `a, b, g ≥ 0`
 with `g² = a · b`, `g ≤ (a + b) / 2`. -/
-theorem gm_le_midpoint {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem gm_le_midpoint [LinearOrder K] [IsStrictOrderedRing K]
     {a b g : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (_hg0 : 0 ≤ g) (hg : g ^ 2 = a * b) :
     g ≤ (a + b) / 2 := by
   have hsq : g ^ 2 ≤ ((a + b) / 2) ^ 2 := by
@@ -103,8 +106,8 @@ theorem gm_le_midpoint {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
 /-- **An equal-weight `p–n` bond is always wrong-signed**, over every ordered
 field without needing square roots. -/
 theorem delta_midpoint_nonpos
-    {K G : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Field G] [LinearOrder G] [IsStrictOrderedRing G]
+    [LinearOrder K] [IsStrictOrderedRing K]
+    [LinearOrder G] [IsStrictOrderedRing G]
     (L : OrderedLogHom K G) {bpp bnn : K}
     (hpp : 0 < bpp) (hnn : 0 < bnn) :
     delta L.toFun bpp ((bpp + bnn) / 2) bnn ≤ 0 := by
@@ -113,7 +116,7 @@ theorem delta_midpoint_nonpos
 
 /-- **The crossing weight, in the pinned case.** With `b_pp = q²/[2]_q` and
 `b_nn = q⁻²/[2]_q`, the convex weight landing on `1/[2]_q` is `w = 1 / (q² + 1)`. -/
-theorem crossing_weight {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem crossing_weight [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) :
     (1 / (q ^ 2 + 1)) * (q ^ 2 / (q + 1 / q))
       + (1 - 1 / (q ^ 2 + 1)) * ((q ^ 2)⁻¹ / (q + 1 / q))
@@ -121,16 +124,21 @@ theorem crossing_weight {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRi
   have hq0 : q ≠ 0 := ne_of_gt hq
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q + 1 / q ≠ 0 := by positivity
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq0
+  have eD := mul_inv_cancel₀ h1
+  simp only [div_eq_mul_inv, one_mul, mul_inv, ← inv_pow]
+  generalize q⁻¹ = r at e ⊢
+  generalize (q + r)⁻¹ = S
+  generalize (q ^ 2 + 1)⁻¹ = D at eD ⊢
+  linear_combination (D * S * (q * r + 1)) * e + (-S * (r - 1) * (r + 1)) * eD
 
 /-- Strict monotonicity of the convex combination in `w` when `b_nn < b_pp`. -/
-theorem convex_strictMono {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem convex_strictMono [LinearOrder K] [IsStrictOrderedRing K]
     {bpp bnn w w' : K} (h : bnn < bpp) (hw : w < w') :
     w * bpp + (1 - w) * bnn < w' * bpp + (1 - w') * bnn := by nlinarith
 
 /-- **No `q > 1` rescues an equal-weight construction**: `1 / (q² + 1) < 1 / 2`. -/
-theorem crossing_lt_half {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem crossing_lt_half [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 1 < q) : 1 / (q ^ 2 + 1) < 1 / 2 := by
   have hq2 : (1 : K) < q ^ 2 := by nlinarith
   have hpos : (0 : K) < q ^ 2 + 1 := by linarith
@@ -138,44 +146,52 @@ theorem crossing_lt_half {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedR
   linarith
 
 /-- **The AM–GM gap equals `h² / (2[2]_q)`** with `h = q - 1 / q`. -/
-theorem am_sub_gm_eq {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem am_sub_gm_eq [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) :
     (q ^ 2 / (q + 1 / q) + (q ^ 2)⁻¹ / (q + 1 / q)) / 2 - 1 / (q + 1 / q)
       = (q - 1 / q) ^ 2 / (2 * (q + 1 / q)) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hsum : q + 1 / q ≠ 0 := by positivity
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq0
+  simp only [div_eq_mul_inv, one_mul, mul_inv, ← inv_pow]
+  generalize q⁻¹ = r at e ⊢
+  generalize (q + r)⁻¹ = S
+  linear_combination S * e
 
 /-! ## Deriving the convex weight `w` -/
 
 /-- **The convex weight is forced by the averaging convention**:
 `w = 1 / 2 + δ / 4` identically over any field `K` (`char ≠ 2`). -/
-theorem weight_of_convention {K : Type*} [Field K] [CharZero K] (z h d : K) :
+theorem weight_of_convention [CharZero K] (z h d : K) :
     z - h * (1 / 2 - d / 4)
       = (1 / 2 + d / 4) * z + (1 - (1 / 2 + d / 4)) * (z - h) := by ring
 
 /-- **The miss against the crossing, split** into `(q² - 1) / (2(q² + 1)) + d / 4`. -/
-theorem weight_miss {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem weight_miss [LinearOrder K] [IsStrictOrderedRing K]
     {q d : K} (hq : 0 < q) :
     (1 / 2 + d / 4) - 1 / (q ^ 2 + 1)
       = (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) + d / 4 := by
-  have : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have eD := mul_inv_cancel₀ h1
+  simp only [div_eq_mul_inv, one_mul, mul_inv, ← inv_pow]
+  generalize (q ^ 2 + 1)⁻¹ = D at eD ⊢
+  linear_combination (-1 / 2 : K) * eD
 
 /-! ## Harmonic vs arithmetic mean mirror symmetry -/
 
 /-- `HM · AM = a · b`, the `p = ±1` duality of power means. -/
-theorem harmonic_mul_arithmetic {K : Type*} [Field K] [CharZero K]
+theorem harmonic_mul_arithmetic [CharZero K]
     {a b : K} (hab : a + b ≠ 0) :
     (2 * a * b / (a + b)) * ((a + b) / 2) = a * b := by
-  field_simp
+  have eT := mul_inv_cancel₀ hab
+  simp only [div_eq_mul_inv]
+  generalize (a + b)⁻¹ = T at eT ⊢
+  linear_combination (a * b) * eT
 
 /-- **The harmonic mean mirrors the arithmetic mean with opposite `δ`.** -/
 theorem delta_harmonic_eq_neg_delta_arithmetic
-    {K G : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Field G] [LinearOrder G] [IsStrictOrderedRing G]
+    [LinearOrder K] [IsStrictOrderedRing K]
+    [LinearOrder G] [IsStrictOrderedRing G]
     (L : OrderedLogHom K G) {a b : K} (ha : 0 < a) (hb : 0 < b) :
     delta L.toFun a (2 * a * b / (a + b)) b = -delta L.toFun a ((a + b) / 2) b := by
   have hab : (0 : K) < a + b := by linarith
@@ -190,8 +206,8 @@ theorem delta_harmonic_eq_neg_delta_arithmetic
 
 /-- **Consequently the harmonic mean satisfies `0 ≤ δ` for all positive bonds.** -/
 theorem delta_harmonic_nonneg
-    {K G : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Field G] [LinearOrder G] [IsStrictOrderedRing G]
+    [LinearOrder K] [IsStrictOrderedRing K]
+    [LinearOrder G] [IsStrictOrderedRing G]
     (L : OrderedLogHom K G) {a b : K} (ha : 0 < a) (hb : 0 < b) :
     0 ≤ delta L.toFun a (2 * a * b / (a + b)) b := by
   rw [delta_harmonic_eq_neg_delta_arithmetic L ha hb, neg_nonneg]
@@ -200,16 +216,16 @@ theorem delta_harmonic_nonneg
 /-! ## The three means in `[2]_q` form -/
 
 /-- `AM = [2]_{q²} / (2[2]_q)`. -/
-theorem arithmetic_pinned {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem arithmetic_pinned [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) :
     (q ^ 2 / (q + 1 / q) + (q ^ 2)⁻¹ / (q + 1 / q)) / 2
       = (q ^ 2 + 1 / q ^ 2) / (2 * (q + 1 / q)) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
-  have : q + 1 / q ≠ 0 := by positivity
-  field_simp
+  simp only [div_eq_mul_inv, one_mul, mul_inv, ← inv_pow]
+  ring
 
 /-- `HM = 2 / ([2]_q · [2]_{q²})`. -/
-theorem harmonic_pinned {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem harmonic_pinned [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) :
     2 * (q ^ 2 / (q + 1 / q)) * ((q ^ 2)⁻¹ / (q + 1 / q))
         / (q ^ 2 / (q + 1 / q) + (q ^ 2)⁻¹ / (q + 1 / q))
@@ -217,6 +233,16 @@ theorem harmonic_pinned {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRi
   have hq0 : q ≠ 0 := ne_of_gt hq
   have h2 : q + 1 / q ≠ 0 := by positivity
   have h4 : q ^ 2 + 1 / q ^ 2 ≠ 0 := by positivity
-  field_simp
+  have h5 : q ^ 2 / (q + 1 / q) + (q ^ 2)⁻¹ / (q + 1 / q) ≠ 0 := by positivity
+  have e := mul_inv_cancel₀ hq0
+  have eV := mul_inv_cancel₀ h4
+  have eU := mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, one_mul, mul_inv, ← inv_pow] at eV eU ⊢
+  generalize q⁻¹ = r at e eV eU ⊢
+  generalize (q + r)⁻¹ = S at eU ⊢
+  generalize (q ^ 2 + r ^ 2)⁻¹ = V at eV ⊢
+  generalize (q ^ 2 * S + r ^ 2 * S)⁻¹ = U at eU ⊢
+  linear_combination (2 * S ^ 2 * U * V * (q ^ 2 + r ^ 2) * (q * r + 1)) * e
+    + (-2 * S ^ 2 * U * q ^ 2 * r ^ 2) * eV + (2 * S * V) * eU
 
 end QOU.Hecke.SymmetrySignAmGm

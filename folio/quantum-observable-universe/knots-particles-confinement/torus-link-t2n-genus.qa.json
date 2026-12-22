@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c228179e9aeb",
+          "ts": "e0b8ffde7867",
+          "lean": "cb2f007799c6",
+          "lean_statement": "7da2ab677051"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-brief-i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:04:52.463Z",
+        "reviewed_sha": "cbb60301863fd7f1a2936279ddae30a8dd665ad5",
+        "evidence": "Item 1: permutation parity = swap_pow_eq_one_iff; components = cycles cited (lickorish1997). Item 2: recursion nabla_{n+2}=z nabla_{n+1}+nabla_n = conway/conway_succ_succ, monic degree n-1 = conway_monic_natDegree, conway_even; nabla_8 = conway_eight; identification with the Conway polynomial via cited skein relation + normalisation + split-link vanishing (lickorish1997). Item 3: chi = 2-2k and g = k-1 arithmetic = seifert_euler_char; Seifert algorithm cited (seifert1935); lower bound deg nabla <= 2g+mu-1 cited (lickorish1997). T(2,8) case = t28_facts. Lean EXIT 0; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Non-blocking: recursion uses T(2,0) though the statement defines T(2,n) for n>=1; Seifert-matrix formula holds up to the V vs V^T (z vs -z) convention, harmless for degree; \"the right side is a polynomial of degree at most 2g+mu-1 in z\" is better phrased as a Laurent polynomial in t^{1/2} of top power <= 2g+mu-1; trailing remark calls item 1 a braid-group computation though components=cycles is cited in the proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T20:04:52.463Z"
+}

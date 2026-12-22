@@ -103,7 +103,7 @@ def main():
     print(json.dumps(r, default=_mpf_json_default), flush=True)
     out.append(r)
     (HERE / "fixed-point-bench.witness.json").write_text(json.dumps(
-        q0_stamped(f64_repr_strings({"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
+        q0_stamped(f64_repr_strings({"scriptFile": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
          "all_pass": ok}), "proton"), indent=1, default=_mpf_json_default) + "\n")
     return 0 if ok else 1
 

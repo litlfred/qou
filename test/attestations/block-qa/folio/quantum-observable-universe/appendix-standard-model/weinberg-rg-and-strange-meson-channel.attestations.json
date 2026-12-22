@@ -55,6 +55,22 @@
         "reviewed_at": "2026-12-09T05:11:46.582Z",
         "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
         "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "897f7e6b13a7",
+          "ts": "19bd380d7d1e",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.436228Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean; package axioms [propext, Classical.choice, Quot.sound]. Package (l.914) items: (1) thirtyBeta1/sixBeta2/30(b1-b2)/eighteenBetaEM at (3,1) = 123,-19,218,66 = md item 1; (2) GQW cleared running with the three evolution laws plus 3αEM=8αU+11t and αEM sW^2=α2 hyps = md item 2 (checked 9αEM-109t = 24αU-76t by hand); (3) splitBundleMinDeg (n-1)+2a+b >= 3, =3 iff (2,0,2) under 2<=n, 2<=a+b = md item 3; (4) [2]dim_q W(0,2)=[3][4]=[2]+[4]+[6], [4]!=[2]!([3][4]), q-(1+G(0,ħ))=qħ^2 = md item 4. qDimSl3U branch (a+1,b+1 odd) matches the proof's 'even parity of a+b+2' step. Proof md walks each computation."
       }
     ]
   }

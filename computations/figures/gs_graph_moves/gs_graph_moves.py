@@ -166,7 +166,8 @@ def main():
         sys.exit(1 if bad else 0)
     mine = compute()
     assert mine["normalFormEqualsWalk"] and all(mine["flagGraph"][k] for k in ("quadratic0", "quadratic1", "braid"))
-    witness = {"$schema": "qou-figure-witness/v1", "figure": "sim:gs-graph-moves",
+    witness = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "q0 appears only as a sympy symbol in the Hecke relations; no value of q0 is read", "figure": "sim:gs-graph-moves",
                "generator": "computations/figures/gs_graph_moves/gs_graph_moves.py",
                "construction": "GS reduction of s2 s2 s0 s1 s2 in H_4, the walk of delta_e on the permutahedron of S_4, and the flag graph of F_2^3",
                "illustrative": "the word is a choice; q = 2 for the flag graph is the smallest prime power, not q0",

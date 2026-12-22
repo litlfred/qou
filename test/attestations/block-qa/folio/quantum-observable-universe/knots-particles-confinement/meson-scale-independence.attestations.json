@@ -372,6 +372,22 @@
         "reviewed_at": "2026-12-14T21:14:51.984Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 5): heading '(cited; Lean statement pending)' became '(cited)'; the paragraph still says the volume normalisation 'is not part of the proposition'. Statement and proof unchanged; QOU.ParticleInteractions.meson_scale_independence (meson-scale-independence.lean) unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "35d4924e00bd",
+          "ts": "5fd79795925a",
+          "lean": "a83d414de067"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.603838Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on meson-scale-independence.lean; meson_scale_independence axioms [propext, Classical.choice, Quot.sound]. Statement (ratio conditions b m_i = a m_j over ordered comm ring; c>0 rescaling keeps positivity and all conditions; another assignment with different m_π) = Lean conjunction exactly (RatioConstraint.Holds, ratio_rescale, witness c=2 with m_π≠0 from positivity). Hecke-ratio applicability is stated as pending and volume vanishing as cited, both outside the Lean. prf:meson-scale-independence explains the scale-invariance mechanism and the c=2 witness."
       }
     ],
     "proof-rater-strategy-clarity": [

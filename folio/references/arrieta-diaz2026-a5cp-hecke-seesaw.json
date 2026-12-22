@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arrieta-diaz2026-a5cp-hecke-seesaw",
+  "type": "article",
+  "title": "Neutrino Mass and Mixing Predictions from an Axiomatic $A_5\\times CP$ Topological Manifold",
+  "author": [
+    { "family": "Arrieta-Diaz", "given": "Enrique" }
+  ],
+  "issued": { "date-parts": [[2026]] },
+  "URL": "https://arxiv.org/abs/2609.31406",
+  "_comment": [
+    "arXiv:2609.31406 (preprint). Heavy Majorana masses from an A_2 Iwahori-Hecke / Temperley-Lieb mass operator and a type-I seesaw; the absolute heavy scale M_0 is set by a Dirac-Yukawa normalisation choice and the light scale is calibrated to the two splittings (read 2026-12-18). Prior art for a Hecke/TL seesaw reading in which the scale is not derived."
+  ]
+}

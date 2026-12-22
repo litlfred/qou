@@ -22,6 +22,13 @@ Companion: docs/audits/2026-07-11-path-to-1ppq-alpha-em-opportunity.md.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import re
 import sys
@@ -48,7 +55,7 @@ def alpha_residual_ppb():
     d = read_json("alpha-em-4pi-fixed-point-solve.witness.json")
     if not d:
         return None
-    vals = [float(m) for m in re.findall(r'"residual_ppb"\s*:\s*(-?\d+\.?\d*)', json.dumps(d))]
+    vals = [float(m) for m in re.findall(r'"residual_ppb"\s*:\s*(-?\d+\.?\d*)', json.dumps(d, default=_mpf_strict_json_default))]
     return min(vals, key=abs) if vals else None
 
 
@@ -56,7 +63,7 @@ def l2_count():
     d = read_json("per-observable-100x-status.witness.json")
     if not d:
         return None
-    m = re.search(r'"beats_100x_count"\s*:\s*(\d+)', json.dumps(d))
+    m = re.search(r'"beats_100x_count"\s*:\s*(\d+)', json.dumps(d, default=_mpf_strict_json_default))
     return int(m.group(1)) if m else None
 
 

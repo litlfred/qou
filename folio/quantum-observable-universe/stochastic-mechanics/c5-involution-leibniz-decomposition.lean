@@ -14,11 +14,11 @@ h/2 contributions that propagate to the c_5 closed form via the
 Leibniz product expansion of Markov-trace.
 -/
 
--- Ref: [leitner2026] prop:silver-ratio-beta-decay-null
+-- Ref: [leitner2026] QOU.Confinement.silver_ratio_beta_decay_null (Hoefsmit b² = 7/8 at the silver ratio)
 -- Ref: [leitner2026] prop:neutron-qvalue-symbolic
 -- Ref: [wenzl1988] doi:10.1007/BF01404457 (Hecke Markov trace)
 -- Ref: [hoefsmit1974] (Hoefsmit seminormal forms)
--- Ref: [jones1985] doi:10.2307/1971403 (Hopf-link Jones polynomial)
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2 (Hopf-link Jones polynomial)
 
 namespace QOU.BraidKnot
 

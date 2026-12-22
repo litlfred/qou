@@ -41,13 +41,12 @@ THREE RESULTS, on the deuteron at the proton pin, 50 dps:
      difference 6.87855e-4 -- the trace attenuates it, it does not amplify it.
 
   3. THE CORPUS ALREADY CARRIES THE COLOUR-WEIGHTED VALUE.  The committed
-     `atomic-tr-m-mpfr-50dps.witness.json` deuteron entry agrees with the
-     colour-WEIGHTED sum to 1.48e-7 and misses the colour-blind sum by 1.416e-4 --
-     which is the whole weighting gap, to within 0.09%.
-     Its residual 1.48e-7 is the known q_0 pin straddle that
-     `rho_k_h3a_residual_decomposition.py` decomposes (8.34e-8 straddle plus
-     1.85e-9 of witness self-inconsistency) -- i.e. the witness and this probe
-     agree to the limit of a defect the corpus has already characterised.
+     proton-layer `atomic-tr-m-mpfr-50dps-proton.witness.json` deuteron entry
+     (beta_Bor intra word, read live) equals the colour-WEIGHTED sum to the limit
+     of the arithmetic (3.6e-50 relative, 2026-12-19) and misses the colour-blind
+     sum by 1.4147e-4, which is the whole weighting gap.  (Before 2026-12-19 this
+     compared a hardcoded grouped-word copy against the muon layer and carried a
+     1.48e-7 q_0 pin straddle; bean qou-ft38.)
 
 WHAT THAT MEANS, stated carefully.  There are now two live routes to tr_M for a
 mixed nucleus and they disagree by 1.41e-4: the Rust canonical path (colour-blind)
@@ -94,13 +93,21 @@ from canonical_braid_crossings import (  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-# The deuteron's committed tr_M, both branches, from
-# `atomic-tr-m-mpfr-50dps.witness.json`.  Carried as strings and compared as
-# mpf -- never parsed through float.  Values quoted in
-# `rho_k_h3a_residual_decomposition.py`'s header, which is where the two-branch
-# disagreement was first recorded.
-WITNESS_PRIMARY = "0.57517232916588433221594741758"
-WITNESS_PEEL = "0.57517233101788385191979179668"
+# The deuteron's committed tr_M is READ from the producer's witness, never
+# copied.  Until 2026-12-19 it was a hardcoded copy of the grouped-word value
+# (0.575172...); when the intra word moved to beta_Bor and the producer was
+# re-run, the copy went stale and assertions 4-5 failed on a value no witness
+# carries any more (bean qou-ft38).  The proton-layer witness matches this
+# probe's own pin (Q_50_DIGIT_STR), so no q0 straddle enters the comparison.
+WITNESS_PATH = Path(__file__).resolve().parents[1] / "atomic-tr-m-mpfr-50dps-proton.witness.json"
+
+
+def committed_deuteron():
+    """(tr_M string, intra frame, q0 string) of the deuteron row, as committed."""
+    import json
+    d = json.loads(WITNESS_PATH.read_text())
+    row = next(r for r in d["results"] if r.get("atom") == "deuteron")
+    return row["tr_M_at_q0_50dps"], d.get("intra_ordering_frame"), d.get("q0Value")
 
 
 def schur_weyl_sum_with_shift(q, q_sym, y_sym, crossings, parts, d_weighted):
@@ -203,16 +210,14 @@ def main() -> int:
         print(f"\n  Rust canonical D   = {mp.nstr(rust_val, 40)}")
         print(f"  vs S(colour-blind) rel = {mp.nstr(rust_rel, 10)}")
 
-    wit_p = mp.mpf(WITNESS_PRIMARY)
-    wit_peel = mp.mpf(WITNESS_PEEL)
+    wit_str, wit_frame, wit_q0 = committed_deuteron()
+    wit_p = mp.mpf(wit_str)
     wit_vs_w = abs(s_w - wit_p) / abs(wit_p)
     wit_vs_blind = abs(s_blind - wit_p) / abs(wit_p)
     print(f"\n  committed witness (primary) = {mp.nstr(wit_p, 30)}")
     print(f"    vs colour-WEIGHTED  rel = {mp.nstr(wit_vs_w, 10)}   <- agrees")
     print(f"    vs colour-blind     rel = {mp.nstr(wit_vs_blind, 10)}   <- misses")
-    print(f"  committed witness (peel)    = {mp.nstr(wit_peel, 30)}")
-    print(f"    vs colour-WEIGHTED  rel = "
-          f"{mp.nstr(abs(s_w - wit_peel) / abs(wit_peel), 10)}")
+    print(f"  witness intra frame = {wit_frame};  witness q0 = {wit_q0}")
 
     w = WitnessBuilder("colour-weighting-trace-magnitude", engine="python")
     w.add_parameter("nucleus", "deuteron (Z=1, N=1)")
@@ -232,6 +237,9 @@ def main() -> int:
     w.add_data("rust_canonical_tr_M", mp.nstr(rust_val, 50) if rust_val is not None
                else None)
     w.add_data("rust_unavailable_reason", rust_reason)
+    w.add_data("witness_deuteron_tr_M", wit_str)
+    w.add_data("witness_intra_ordering_frame", wit_frame)
+    w.add_data("witness_q0", wit_q0)
     w.add_data("witness_primary_vs_colour_weighted_rel", mp.nstr(wit_vs_w, 20))
     w.add_data("witness_primary_vs_colour_blind_rel", mp.nstr(wit_vs_blind, 20))
 
@@ -270,8 +278,8 @@ def main() -> int:
         computed=mp.nstr(wit_vs_w, 30),
         expected="0",
         tolerance="1e-6",
-        source=f"atomic-tr-m-mpfr-50dps.witness.json primary = {WITNESS_PRIMARY}; "
-               f"its residual is the known q_0 pin straddle",
+        source=f"atomic-tr-m-mpfr-50dps-proton.witness.json deuteron = {wit_str} "
+               f"(intra frame {wit_frame}), read live",
     )
     # Self-normalising form: the witness's distance from the colour-blind arm is
     # the WHOLE colour-weighting gap, to within the pin straddle.  Stated as a
@@ -296,10 +304,11 @@ def main() -> int:
         "qou-fv0s); the probe prices it, it does not settle it."
     )
     w.add_caveat(
-        "The 1.48e-7 residual between the colour-weighted sum and the committed "
-        "witness is the q_0 pin straddle decomposed in "
-        "rho_k_h3a_residual_decomposition.py (8.34e-8 straddle + 1.85e-9 of "
-        "witness self-inconsistency), not a further disagreement."
+        "The reference is the PROTON-layer witness, read live, so it shares this "
+        "probe's q_0 pin and intra word. Before 2026-12-19 the probe compared a "
+        "hardcoded grouped-word copy against the muon layer (a 1.48e-7 pin "
+        "straddle); that copy went stale when the intra word moved to beta_Bor "
+        "(bean qou-ft38)."
     )
 
     out = w.save()

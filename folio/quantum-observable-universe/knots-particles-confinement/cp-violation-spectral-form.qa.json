@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab67452dec19",
+          "ts": "f903f086b27e",
+          "lean": "03178130a5eb",
+          "lean_statement": "7f83fc57701b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:54:25.679Z",
+        "reviewed_sha": "a7c29649eb5e61dc4075c7a001f72c2202f5ebe9",
+        "evidence": "Statement and proof match QOU.Observations.CPWritheRatio.alt_mul_pow_pos (division-free chi_alt*q^(2P) = (-1)^(P+N) chi_sym q^(2N), over CommRing with q*qi=1, Hecke algebra of any symmetric Coxeter matrix) and append_pos (factors -qi and q, so ratio x -q^-2). Letter values q,-q^-1 / q^-1,-q checked by hand; induction steps in prose match the Lean cases. No measured values. Ratio form is valid because chi_sym(beta) is a product of q^{+-1}, a unit.",
+        "notes": "Explanatory, not a Lean transcript. Lean append_pos allows any generator j, more general than 'a new strand'; fine. The Pauli-factor/crossing-reversal paragraph is interpretive commentary, not claimed as proved. Compilation not rechecked: Mathlib oleans absent in .lake/packages/mathlib; QOU oleans present with mtimes matching sources, no sorry/axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:54:25.679Z"
+}

@@ -81,9 +81,19 @@ GATES = [
       selftest=[PY, "computations/witness_raw_float64_audit.py", "--self-test"]),
     g("q0-value-drift", "Task_Staleness", "q0-value drift ratchet",
       [[PY, "computations/q0_value_drift_audit.py", "--strict"]]),
+    g("q0-declared-producer", "Task_Staleness", "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+      [[PY, "computations/audits/q0_declared_producer_ratchet.py", "--check"]]),
     g("accuracy-scorecard", "Task_Staleness", "Observational accuracy scorecard drift & witness gate",
       [[PY, "scripts/generate-accuracy-scorecard.py", "--check"]],
       selftest=[PY, "scripts/generate-accuracy-scorecard.py", "--self-test"]),
+    # ── Möbius cell-term expansion (sec:cell-expansion, PR 13520): identities,
+    # catalogue invariants, Lean theorem census, paper labels, producer registry;
+    # the rerun gate re-runs every producer and reports any stale output.
+    g("cell-expansion", "Task_Staleness", "Cell-term expansion complete and current (warn)",
+      [[PY, "computations/cell_expansion/cell_expansion_qa.py"]], mode="warn", lines=50,
+      selftest=[PY, "computations/cell_expansion/cell_expansion_qa.py", "--self-test"]),
+    g("cell-expansion-rerun", "Task_Staleness", "Cell-term producers reproduce their outputs (advisory)",
+      [[PY, "computations/cell_expansion/cell_expansion_qa.py", "--rerun"]], mode="advisory", lines=50),
     # ── Rendered values: a computed-value placeholder a reader would see raw.
     # Thirty were live on 2026-12-03 (the 26-parameter table), each closed by `}`
     # instead of `}}`, so no reference was parsed and val-resolves never saw them.

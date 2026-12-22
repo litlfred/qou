@@ -61,7 +61,7 @@ and there are $\lfloor n/2 \rfloor + 1$ summands. Under this bijection
 $2j = \lambda_1 - \lambda_2 = n - 2k$, so as $k$ runs from $0$ to $\lfloor n/2 \rfloor$ the
 spin runs from $n/2$ down by steps of one to $(n \bmod 2)/2$, each value once. $\square$
 
-### Remarks (not part of the proof)
+**Remarks (not part of the proof)**
 
 The formal counterpart works with a second scalar $q'$ in
 place of $q^{-1}$ and no relation between $q$ and $q'$: it takes

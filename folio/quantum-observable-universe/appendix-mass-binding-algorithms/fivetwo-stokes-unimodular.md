@@ -15,7 +15,7 @@ $$
 \det W_{-1}(0) = -2 .
 $$
 
-## What the three statements do
+**What the three statements do**
 
 **Unimodularity.** $\det S^{\pm}(0) = 1$ is the leading-order instance of the
 $\det S^{\pm}(q) = 1$ condition that a Stokes sandwich must satisfy. It is the
@@ -38,10 +38,10 @@ why the split recorded in
 **The $W_{-1}$ determinant.** The magnitude $2$ is the "$\det \pm 2$"
 phenomenon of the $W_{-1}$ block. The sign matters and is easy to get wrong:
 $W_{-1}(0)$ carries denominators of $6$ from the $c$-slot subtraction, so it
-is a matrix over $\mathbb{Q}$ and its determinant is $-2$. An earlier framing
-assumed a fitted integer $+2$; the honest statement is the rational one.
+is a matrix over $\mathbb{Q}$ and its determinant is $-2$, a rational
+statement rather than an integer one.
 
-## Why these are finite checks
+**Why these are finite checks**
 
 Every assertion above is a finite decidable identity about a concrete matrix
 with rational entries. There is no analysis, no limit and no convergence

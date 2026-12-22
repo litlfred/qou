@@ -1,5 +1,7 @@
 # GAP-A-4: A=3 Δ_λ magnitude from the coordination-EDGE structure — the braid-order WALL
 
+> **Re-run 2026-12-19 (owner card).** The `0.297` MeV near-miss and `r* = 1.585×` below are convention-C values on the old `grouped` word. `r*` is `1.549` under D with that word and `2.458` under D with the canonical `borromean` word (bean `qou-cds5`). The triangle candidate in this audit does not use the atom word. It moves with the convention alone: `c₃ = −565.6` MeV under D, not `−189.3` MeV.
+
 **Date:** 2026-08-01
 **Branch:** `claude/deltalambda-gap-a4-brane-tower-level-2026-08-01` (PR #4472)
 **Axis:** per-isotope binding `B(K) = m_e·Σ_λ y_λ χ^λ Δ_λ` — the A=3 3-body **magnitude**.

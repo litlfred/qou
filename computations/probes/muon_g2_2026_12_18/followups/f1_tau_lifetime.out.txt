@@ -1,0 +1,3 @@
+CODATA 2022 delta ln(m_tau/m_mu) ~ 60.84485764245839 ppm ; tau_tau pred shift ~ -304.224288212292 ppm
+PDG 2024 delta ln(m_tau/m_mu) ~ 21.943326820775827 ppm ; tau_tau pred shift ~ -109.71663410387913 ppm
+sigma tau_tau exp ppm 1722.356183258698  sigma from B_e ppm 2244.6689113355783

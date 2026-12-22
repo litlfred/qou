@@ -7,7 +7,8 @@
 | 3 | cubic | 3 | $3_1^{\sigma}$ | Backup **:refterm[positron]{#positron-knot}** $e^+$, partner of **down** $d$ | Backup $e^-$, $d^{\sigma}$ | Right trefoil; opposite chirality |
 | 4 | quartic | 4 | $4_1$; $4^2_1$ | **Higgs** $H$ ($4_1$); primary **muon** $\mu^-$ ($T(2,4)$) | (self) / $\mu^+$ | Amphichiral $4_1$ mass mechanism; Solomon link from $\sigma_0^4\sigma_1^{-1} \in B_3$ |
 | 4 | quartic | 0+0+0 | $\mathcal{B}_3$ | **:refterm[Proton]{#categorical-proton}** $p$, **:refterm[neutron]{#categorical-neutron}** $n$ | $p^{\sigma}$, $n^{\sigma}$ | Borromean link of 3 quarks; linking requires quartic |
-| 5 | quintic | 5 | $5^2_1$; $5_1$ | Primary **tau** $\tau^-$ ($5^2_1$); backup $\mu^-$, partner of **charm** $c$ ($5_1$) | $\tau^+$; $\mu^+$, $c^{\sigma}$ | Hyperbolic Whitehead link ($\mathrm{Vol}=4G$) and chiral cinquefoil |
+| 5 | quintic | 5 | $5_1$ | Backup $\mu^-$, partner of **charm** $c$ | $\mu^+$, $c^{\sigma}$ | Chiral cinquefoil |
 | 5 | quintic | 5 | $5_1^{\sigma}$ | Backup **antimuon** $\mu^+$, partner of **strange** $s$ | $\mu^-$, $s^{\sigma}$ | Mirror cinquefoil |
+| 6 | sextic | 6 | $6^2_1$ | Primary **tau** $\tau^-$ ($T(2,6)$, from $\sigma_0^6\sigma_1^{-1} \in B_3$) | $\tau^+$ | Torus link, linking number $3$, $\mathrm{Vol} = 0$ |
 | 7 | septic | 7 | $7_1$ | Backup **tau** $\tau^-$, partner of **bottom** $b$ | $\tau^+$, $b^{\sigma}$ | Third-generation two-strand torus knot and quark partner |
 | 8 | octic | 8 | $8_{19}$ | Hopf${}^2$ **color binding** | — | $T_{3,4}$ force carrier in $H^{0,1}$ |

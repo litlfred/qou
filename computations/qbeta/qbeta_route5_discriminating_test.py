@@ -19,7 +19,7 @@ reproduces by accident"*. **It is neither rigid evidence nor novel.**
 So the supergolden root is **exactly the point where `z_D = 1`**, which is
 immediate from `alpha = (z-1)h/2`. And the corpus already records it: the Lean
 of `centered_hecke_variance_positive` states `z < 1  <=>  q^3 < q^2 + 1  <=>
-q < psi`, naming psi by value. `predicted-spectra/spectrahedral-phase-collapse`
+q < psi`, naming psi by value. `mass-theory/spectrahedral-phase-collapse`
 independently carries psi as the convention-C Gram degeneracy at `u = 1/psi`.
 
 **Consequence, and it is the important part.** Since `alpha = (z-1)h/2`

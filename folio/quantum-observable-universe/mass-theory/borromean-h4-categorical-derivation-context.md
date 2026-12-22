@@ -1,4 +1,4 @@
-## Connection to the wider framework
+**Connection to the wider framework**
 
 The two ingredients each acquired a categorical home elsewhere in the
 framework after the initial derivation:
@@ -6,7 +6,7 @@ framework after the initial derivation:
 - **Step 1 (the polynomial form `χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶`)**
   shares its Wedderburn partition-indexed framework with the
   [q-heat-kernel Peter–Weyl
-  decomposition](../information-theory/q-heat-kernel-peter-weyl.md)
+  decomposition](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md)
   and the [Habiro residue-sum equivalence](habiro-residue-sum-equivalence.md).
   Note the q-heat-kernel proposition supplies the
   $q$-Laplacian eigenvalues $\mu_\lambda(q)$ — heat-flow decay rates,
@@ -40,7 +40,7 @@ categorical replacement for the explicit $8 \times 8$ R-matrix
 computation; both lead to the same
 `χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶` identity.
 
-## Significance
+**Significance**
 
 The Borromean $h^4 = -3/4$ — the *first topological invariant* of the
 Borromean linking, the part of the Jones polynomial that distinguishes

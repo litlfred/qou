@@ -73,6 +73,60 @@ theorem kron_independent (hind : ∀ u v, u ∉ S → v ∉ S → N.c u v = 0)
   rw [sum_ite_eq']
   simp [b.2]
 
+/-- **Simultaneous elimination of an independent set, loops allowed.** If no two distinct vertices
+off `S` are joined, Kron reduction onto `S` adds to each conductance the star–mesh terms of the
+eliminated vertices, with the degree `d_u = ∑_{y ≠ u} c(u, y)` that ignores a loop at `u`. -/
+theorem kron_independent_loops (hind : ∀ u v, u ∉ S → v ∉ S → u ≠ v → N.c u v = 0)
+    (hd : ∀ u, u ∉ S → 0 < ∑ y ∈ univ.erase u, N.c u y) (a b : S) (hab : a ≠ b) :
+    (N.kron hL hS hN).c a b
+      = N.c a b + ∑ u ∈ univ.filter (fun u => u ∉ S),
+          N.c a u * N.c u b / ∑ y ∈ univ.erase u, N.c u y := by
+  have hab' : (a : V) ≠ b := Subtype.coe_injective.ne hab
+  set ψ : V → K := fun y => if y ∈ S then delta (b : V) y else
+    N.c y b / ∑ w ∈ univ.erase y, N.c y w with hψ
+  have hext : N.ebasis hL hS b = ψ := by
+    refine N.hext_unique hL hS (fun x hx => by simp [hψ, hx]) (fun x hx => ?_)
+    have hdx := (hd x hx).ne'
+    have hxb : x ≠ (b : V) := fun h => hx (h ▸ b.2)
+    have key : ∀ y, N.c x y * (ψ x - ψ y)
+        = (if y = x then 0 else N.c x y * (N.c x b / ∑ w ∈ univ.erase x, N.c x w)) -
+          (if y = b then N.c x b else 0) := by
+      intro y
+      by_cases hyx : y = x
+      · subst hyx; simp [hxb]
+      by_cases hy : y ∈ S
+      · by_cases hyb : y = b
+        · subst hyb; simp [hψ, hx, hy, delta, hyx]; ring
+        · simp [hψ, hx, hy, delta, hyb, hyx]
+      · have h0 := hind x y hx hy (Ne.symm hyx)
+        have hyb : y ≠ b := fun h => hy (h ▸ b.2)
+        simp [h0, hyb, hyx]
+    simp only [lap]
+    rw [sum_congr rfl fun y _ => key y, sum_sub_distrib, sum_ite_eq']
+    simp only [mem_univ, if_true]
+    have hsplit : ∑ y, (if y = x then (0 : K) else
+        N.c x y * (N.c x b / ∑ w ∈ univ.erase x, N.c x w)) =
+        (∑ y ∈ univ.erase x, N.c x y) * (N.c x b / ∑ w ∈ univ.erase x, N.c x w) := by
+      rw [sum_mul, ← sum_erase_add _ _ (mem_univ x), if_pos rfl, add_zero]
+      exact sum_congr rfl fun y hy => if_neg (ne_of_mem_erase hy)
+    rw [hsplit, mul_div_assoc', mul_div_cancel_left₀ _ hdx, sub_self]
+  change N.kronC hL hS a b = _
+  rw [kronC, if_neg hab, hext]
+  have hψa : ψ a = 0 := by simp [hψ, a.2, delta, hab']
+  simp only [lap, hψa, zero_sub, mul_neg, sum_neg_distrib, neg_neg]
+  have : ∀ y, N.c a y * ψ y = if y ∈ S then (if y = b then N.c a b else 0)
+      else N.c a y * N.c y b / ∑ w ∈ univ.erase y, N.c y w := by
+    intro y
+    by_cases hy : y ∈ S
+    · by_cases hyb : y = b
+      · subst hyb; simp [hψ, hy, delta]
+      · simp [hψ, hy, hyb, delta]
+    · simp [hψ, hy, mul_div_assoc]
+  rw [sum_congr rfl fun y _ => this y, sum_ite]
+  congr 1
+  rw [sum_ite_eq']
+  simp [b.2]
+
 /-- The star–mesh term of a Kennelly star: `x` on the side `ab` of its triangle. -/
 theorem kennelly_share (u : V) {a b c : V} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     {x y z : K} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)

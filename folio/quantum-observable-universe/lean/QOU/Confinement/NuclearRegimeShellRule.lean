@@ -168,7 +168,7 @@ theorem not_shellRuleT2_of_bounded_index (S : StepSelection Op R)
 The probe rescales the running nucleus by a positive scalar at each step, which
 multiplies every candidate's demand at that step by the same positive scalar,
 so the selected operator does not change. -/
-theorem isSelected_smul_iff {K : Type*} [Field K] [LinearOrder K]
+theorem isSelected_smul_iff {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (cands : Finset Op) (c : Op → K) (lam : K)
     (hlam : 0 < lam) (o : Op) :
     IsSelected (⟨cands, fun _ x => lam * c x⟩ : StepSelection Op K) 0 o ↔

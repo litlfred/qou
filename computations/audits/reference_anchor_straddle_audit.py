@@ -108,6 +108,15 @@ def _names_actually_loaded(src: str) -> set:
             for t in node.targets:
                 if isinstance(t, _ast.Name):
                     bound[t.id] = node.value.value
+        elif isinstance(node, _ast.Return) and node.value is not None:
+            # a selector that RETURNS a witness name exists to have it loaded,
+            # e.g. `return ("x-proton.witness.json" if _on_proton() else
+            # "x.witness.json")` in markov_peel_atomic_witness: both pins named
+            # on purpose, picked by the running anchor.
+            v = node.value
+            for e in ((v.body, v.orelse) if isinstance(v, _ast.IfExp) else (v,)):
+                if lit(e):
+                    loaded.add(e.value)
         elif isinstance(node, (_ast.For,)) and isinstance(node.iter, (_ast.List, _ast.Tuple)):
             names = {e.value for e in node.iter.elts if lit(e)}
             if names and isinstance(node.target, _ast.Name):
@@ -148,7 +157,7 @@ def _twin(name: str) -> str | None:
 
 
 def scan():
-    straddles, comparisons, unknown = [], [], []
+    straddles, comparisons, unknown, pin_free = [], [], [], []
     for py in sorted(ROOT.rglob("*.py")):
         if ({"_deprecated", "fsh-guts", ".claude", ".git", "node_modules", ".lake"} & set(py.parts)) or py.name.startswith("test_"):
             continue
@@ -186,19 +195,29 @@ def scan():
                 continue
             if w_anchor == p_anchor:
                 continue
+            if w_anchor not in ("muon", "proton"):
+                # `independent` / `comparison` / `ambiguous` references hold no
+                # value of q0, or hold both: reading one at either pin
+                # measures nothing against the other layer (qou-dld9: 181 of
+                # 193 reported straddles were proton producers reading an
+                # `independent` witness).
+                pin_free.append((py, r, w_anchor))
+                continue
             row = (py, r, p_anchor, w_anchor, _twin(r))
             (comparisons if base in deliberate else straddles).append(row)
-    return straddles, comparisons, unknown
+    return straddles, comparisons, unknown, pin_free
 
 
 def main(argv) -> int:
-    straddles, comparisons, unknown = scan()
+    straddles, comparisons, unknown, pin_free = scan()
     print("=" * 74)
     print("  REFERENCE-ANCHOR STRADDLE AUDIT")
     print("=" * 74)
     print(f"  straddles (producer pin != reference pin) : {len(straddles)}")
     print(f"  deliberate cross-anchor comparisons       : {len(comparisons)}")
     print(f"  reference declares no q0Anchor            : {len(unknown)}")
+    print(f"  reference holds no single pin (skipped)   : {len(pin_free)}"
+          "  (independent / comparison / ambiguous)")
     print("  (anchor-DEFINING sources and audit tooling excluded — see the\n   note at _ANCHOR_SOURCES; including them gives 214, dominated 200:1\n   by the qou-aj91 mislabel class, which is a different defect)")
     if straddles:
         print("\n  STRADDLES — a computation measured against the other layer:")
@@ -227,7 +246,12 @@ def main(argv) -> int:
         # a line-local check misses both, so they pin the other direction.
         for stem, want_absent in (("tr_m_q_hecke_seminormal", True),
                                   ("markov_peel_atomic_witness", True),
-                                  ("markov_trace_axiomatic_multi_atom", True)):
+                                  ("markov_trace_axiomatic_multi_atom", True),
+                                  # reads compute-audit-scan, which declares
+                                  # `independent`: no pin to straddle (qou-dld9)
+                                  ("canonical_derivation_pipeline_compliance", True),
+                                  # reads the muon atomic tr_M at the proton pin
+                                  ("rho_k_h3a_residual_decomposition", False)):
             good = (stem not in names) == want_absent
             ok &= good
             print(f"  selftest {stem} not-a-straddle: {'OK' if good else 'FAIL'}")

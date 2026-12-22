@@ -1,6 +1,7 @@
 import QOU.Core.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.NahmRegulator
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 
 /-!

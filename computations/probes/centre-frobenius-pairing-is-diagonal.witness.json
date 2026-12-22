@@ -1,7 +1,7 @@
 {
   "computation": "centre-frobenius-pairing-is-diagonal",
   "scriptFile": "centre_frobenius_pairing_is_diagonal_probe.py",
-  "computedAt": "2026-08-26T07:13:29+00:00",
+  "computedAt": "2026-12-19T05:17:36.791691+00:00",
   "bean": "qou-xsv8",
   "kind": "exploratory-probe",
   "engine": "sympy exact QQ(q); mpmath mpf for the single q0 evaluation",
@@ -70,5 +70,8 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 333
+  "durationMs": 0,
+  "scriptHash": "ee1a28c1f52f",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "3eb6af6cad398feeb7fbab4a55a0ecc2400481d7"
 }

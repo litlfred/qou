@@ -14,4 +14,5 @@ export default remark({
     "spectral-filter",
   ],
   uses: ["thm:embeddability-closure"],
+  cites: ["scharlemann-thompson1989"],
 });

@@ -54,6 +54,8 @@ the weights `hbar`, `e0Weight`, `e0TowerWeight` and their values at `q = 1` are 
 commutative ring (ordered where `q > 1` is used) in `QOU.Core.E0ScaleChart`, under the same names.
 
 -- Ref: [leitner2026] nuclear-interactions/energy-scale-planck (rem:energy-scale-planck)
+
+Archimedean step: T3 tauE_continuousAt
 -/
 
 namespace QOU.Transcendental.Observations.E0ScaleChart
@@ -108,33 +110,11 @@ section Trace
 
 variable {β : Type*} [Fintype β] [DecidableEq β]
 
-theorem framedTrace_continuousAt (fe : ℝ → ℝ) (hfe : ContinuousAt fe 1)
-    (we : List (Letter β)) : ContinuousAt (fun q => fe q * traceD q we) 1 :=
-  hfe.mul (traceD_continuousAt_one we)
-
 theorem framedTrace_one_ne (fe : ℝ → ℝ) (hfe1 : fe 1 ≠ 0) (we : List (Letter β)) :
     fe 1 * traceD 1 we ≠ 0 := by
   refine mul_ne_zero hfe1 ?_
   rw [traceD_one]
   exact_mod_cast (trClassical_pos (wordPerm we)).ne'
-
-/-- **No framed-trace electron weight makes `Λ = E₀ = m_e/(q(q−1))`.** -/
-theorem trace_chart_ne_e0 {me : ℝ} {Λ : ℝ → ℝ} (fe : ℝ → ℝ) (hfe : ContinuousAt fe 1)
-    (hfe1 : fe 1 ≠ 0) (we : List (Letter β))
-    [h : CalibratedLinearChart me (fun q => fe q * traceD q we) Λ] :
-    ¬ ∀ q : ℝ, 1 < q → Λ q = me / e0Weight q :=
-  scale_ne_of_regular_electron (h := h) e0Weight (fun _ hq => e0Weight_ne hq)
-    e0Weight_continuousAt e0Weight_one (framedTrace_continuousAt fe hfe we)
-    (framedTrace_one_ne fe hfe1 we)
-
-/-- **No framed-trace electron weight makes `Λ` the tower-summed `E₀`.** -/
-theorem trace_chart_ne_e0Tower {me : ℝ} {Λ : ℝ → ℝ} (fe : ℝ → ℝ) (hfe : ContinuousAt fe 1)
-    (hfe1 : fe 1 ≠ 0) (we : List (Letter β))
-    [h : CalibratedLinearChart me (fun q => fe q * traceD q we) Λ] :
-    ¬ ∀ q : ℝ, 1 < q → Λ q = me / e0TowerWeight q :=
-  scale_ne_of_regular_electron (h := h) e0TowerWeight (fun _ hq => e0TowerWeight_ne hq (lt_trans zero_lt_one hq).ne'.isUnit)
-    e0TowerWeight_continuousAt e0TowerWeight_one (framedTrace_continuousAt fe hfe we)
-    (framedTrace_one_ne fe hfe1 we)
 
 end Trace
 
@@ -162,40 +142,5 @@ theorem tauE_chart_ne_e0Tower {me : ℝ} {Λ : ℝ → ℝ} [h : CalibratedLinea
     e0TowerWeight_continuousAt e0TowerWeight_one tauE_continuousAt (tauE_one_ne (R := ℝ) two_ne_zero.isUnit)
 
 /-! ## The log pipeline: `m_e/(−ln τ_e)` is not either E₀ -/
-
-theorem negLogTauE_continuousAt : ContinuousAt (fun q : ℝ => -Real.log (tauE q)) 1 :=
-  ((Real.continuousAt_log (tauE_one_ne (R := ℝ) two_ne_zero.isUnit)).comp tauE_continuousAt).neg
-
-theorem negLogTauE_one_ne : -Real.log (tauE (1 : ℝ)) ≠ 0 := by
-  rw [tauE_one, invOf_eq_inv, Real.log_inv, neg_neg]
-  exact (Real.log_pos (by norm_num)).ne'
-
-/-- `ln τ_e < 0` on `(1, 6/5)`, so the log unit is defined there. -/
-theorem negLogTauE_pos {q : ℝ} (h1 : 1 < q) (h2 : q < 6 / 5) : 0 < -Real.log (tauE q) := by
-  have hτ := tauE_pos q (by linarith)
-  have hτ1 := tauE_lt_one q h1.le h2.le
-  linarith [Real.log_neg hτ hτ1]
-
-theorem logUnit_ne_aux {me : ℝ} (hme : me ≠ 0) (w : ℝ → ℝ) (hw : ∀ q : ℝ, 1 < q → w q ≠ 0)
-    (hwc : ContinuousAt w 1) (hw1 : w 1 = 0) :
-    ¬ ∀ᶠ q in 𝓝[>] (1 : ℝ), me / (-Real.log (tauE q)) = me / w q := by
-  intro hev
-  apply not_eventually_eq_of_vanish _ w negLogTauE_continuousAt negLogTauE_one_ne hwc hw1
-  have hI : Set.Ioo (1 : ℝ) (6 / 5) ∈ 𝓝[>] (1 : ℝ) := Ioo_mem_nhdsGT (by norm_num)
-  filter_upwards [hev, hI] with q hq hqI
-  have hl := (negLogTauE_pos hqI.1 hqI.2).ne'
-  rw [div_eq_div_iff hl (hw q hqI.1)] at hq
-  exact (mul_left_cancel₀ hme hq).symm
-
-/-- **The derived per-nat unit is not the order-zero E₀**, on any right neighbourhood of 1. -/
-theorem logUnit_ne_e0 {me : ℝ} (hme : me ≠ 0) :
-    ¬ ∀ᶠ q in 𝓝[>] (1 : ℝ), me / (-Real.log (tauE q)) = me / e0Weight q :=
-  logUnit_ne_aux hme e0Weight (fun _ hq => e0Weight_ne hq) e0Weight_continuousAt e0Weight_one
-
-/-- **The derived per-nat unit is not the tower-summed E₀** either. -/
-theorem logUnit_ne_e0Tower {me : ℝ} (hme : me ≠ 0) :
-    ¬ ∀ᶠ q in 𝓝[>] (1 : ℝ), me / (-Real.log (tauE q)) = me / e0TowerWeight q :=
-  logUnit_ne_aux hme e0TowerWeight (fun _ hq => e0TowerWeight_ne hq (lt_trans zero_lt_one hq).ne'.isUnit)
-    e0TowerWeight_continuousAt e0TowerWeight_one
 
 end QOU.Transcendental.Observations.E0ScaleChart

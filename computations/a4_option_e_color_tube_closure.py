@@ -43,7 +43,8 @@ Q0_STR = Q_50_DIGIT_STR
 # Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 B_4HE_AME = AME_B_HE4_MEV_VALIDATION # MeV
 
 def conjugate(lam):

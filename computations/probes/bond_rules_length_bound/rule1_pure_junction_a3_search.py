@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.argv = [sys.argv[0], "4", "3"]          # ceiling-probe globals: L (unused here), A = 3
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 import binding_ceiling_q0_probe as bc  # noqa: E402
+import sys as _sq, pathlib as _pq; _sq.path.insert(0, str(next(p for p in _pq.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0  # noqa: E401,E402,E702 (bean qou-q5pf)
 
 mp = bc.mp
 LMAX = 7
@@ -76,7 +77,7 @@ def main() -> int:
     first = min((r["length"] for r in done.values() if r["pass"]), default=None)
     passing = sorted((r for r in done.values() if r["pass"] and r["length"] == first),
                      key=lambda r: mp.mpf(r["minus_ln_r"]))
-    E0 = mp.mpf("4.2274833556290305503")
+    E0 = qbeta_e0.tower_summed()  # derived; was typed to 20 digits (qou-q5pf)
     by_m = {}
     for r in passing:
         by_m.setdefault(r["merges"], []).append(r)

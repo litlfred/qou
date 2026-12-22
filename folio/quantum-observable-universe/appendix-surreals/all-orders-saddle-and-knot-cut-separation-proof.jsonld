@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-all-orders-saddle-and-knot-cut-separation",
     "papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts"
   ],
+  "leanVerified": true,
   "text": "all-orders-saddle-and-knot-cut-separation-proof.md",
   "provenance": "authored"
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "witten1992-2d-revisited",
+  "type": "article-journal",
+  "title": "Two dimensional gauge theories revisited",
+  "author": [
+    {
+      "family": "Witten",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Journal of Geometry and Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "volume": "9",
+  "page": "303-368",
+  "DOI": "10.1016/0393-0440(92)90034-X",
+  "URL": "https://arxiv.org/abs/hep-th/9204083",
+  "note": "arXiv:hep-th/9204083; title and author VERIFIED from PDF. UNVERIFIED: journal, volume, pages, DOI. Ingest: ingest/witten-1992-two-dimensional-gauge-theories-revisited.md."
+}

@@ -13,7 +13,7 @@ The masses use the Hecke presentation of the tower (`QOU.Mass.HeckeMonodromy`: q
 far commutation, shadow at `q = 1`). This file assembles it from **one postulate class** and two
 named, cited inputs that are theorems of the literature, not postulates:
 
-* **Postulate** `BridgeAFactorizableAction` (no instance for the substrate). It says, as data:
+* **Postulate** `BridgeAFactorizableAction` (an instance on the aether colimit (`BridgeAAetherInstance.aetherFactorizable`)). It says, as data:
   - (P1) the action's `n`-body sector is a local system on `Conf_n / S_n`, i.e. a monodromy
     representation `ρ : Γ →* Aˣ` of its fundamental group `Γ`, with `s i` the half-twist loop
     exchanging strands `i` and `i + 1`;
@@ -92,7 +92,7 @@ end NormalForm
 
 /-! ## The postulate -/
 
-/-- **Postulate (Bridge A, one class; no instance for the substrate).** The action's `n`-body
+/-- **Postulate (Bridge A, one class; an instance on the aether colimit (`BridgeAAetherInstance.aetherFactorizable`)).** The action's `n`-body
 sector is a factorizable local system on `Conf_n / S_n`:
 
 * `monodromy` — (P1) its monodromy representation of `Γ = π₁(Conf_n / S_n)` on the fibre

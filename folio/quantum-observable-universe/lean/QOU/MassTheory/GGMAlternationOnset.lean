@@ -28,8 +28,10 @@ Consequence for the shift calculus: the full-alternation hypothesis of
 handled by `twoOp_residual_from_level_kills_residue_beyond`, and the coefficient threshold
 `q^(m+1) < 2` (at the proton `q₀`: `m ≤ 5`) is a lower bound on `n₀`.
 
-Ground ring: the sign statements need an ordered field, so per §7c this module sits on the
-archimedean side of the wall — `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
+Ground ring: the sign statements need an order but no division, so per §7c this module sits on
+the archimedean side of the wall over an ordered commutative ring —
+`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`. Every ordered field is one, so the
+field statements are the special case.
 
 ## References
 
@@ -41,7 +43,7 @@ LaTeX label: (library module — no content block)
 
 namespace QOU.Mass.GGMAlternationOnset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- One step of the three-term recurrence `y (m+2) = c · y (m+1) − y m`. -/
 def step (c a b : K) : K := c * b - a

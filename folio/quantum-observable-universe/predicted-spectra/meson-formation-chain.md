@@ -52,4 +52,4 @@ $$
   \mathrm{NF}(\mathfrak{M}_+) = \mathbf{1} + h\,\sigma_0 \approx \mathbf{1} + 0.209\,\sigma_0
 $$
 
-This produces the net value $\mathrm{net}(\mathfrak{M}_+) = 1 + h \approx +1.209$ at $q_0$.
+Its convention-D Markov trace is $\mathrm{tr}_M(\mathfrak{M}_+) = 1 + h z_D = y_{(2)} q^2 + y_{(1,1)} q^{-2} \approx 1.128$ at $q_0$, with characters $\chi_{(2)} = q^2$ and $\chi_{(1,1)} = q^{-2}$.

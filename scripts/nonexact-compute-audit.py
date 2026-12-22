@@ -12,6 +12,8 @@ without a closed-form remainder is NON-EXACT.
 Clusters (each hit is one code token, comments and strings excluded):
   rootfind    findroot fsolve brentq newton bisect root_scalar nsolve polyroots np.roots ...
   fit         minimize argmax argmin curve_fit least_squares lstsq polyfit ...
+              linprog milp, cvxpy `cp.Problem`, `clarabel.DefaultSolver` (float LP/SDP
+              solves; bean qou-9l34, owner card 2026-12-11 "Also cvxpy/Clarabel")
   identify    pslq identify findpoly (a closed form guessed from digits)
   quadrature  quad quadgl quadts dblquad nsum odeint solve_ivp simpson trapz ...
   grid        linspace / logspace / meshgrid (scanning for a location)
@@ -33,6 +35,9 @@ Usage:
     python3 scripts/nonexact-compute-audit.py --check         # ratchet: exit 1 on a NEW
                                                               # file or a GROWN count
     python3 scripts/nonexact-compute-audit.py --rebaseline    # only after a DRAIN
+    python3 scripts/nonexact-compute-audit.py --rebaseline --admit
+                                                              # detector widened: owner
+                                                              # card only (qou-9l34)
 
 Baseline scripts/nonexact-compute-baseline.json (per file, per cluster) drains, never
 grows. An empirical input (CODATA, AME) is a labelled literal and belongs in a named
@@ -59,7 +64,7 @@ NAMES = {
                  "bisection", "root_scalar", "nsolve", "polyroots", "fixed_point"},
     "fit": {"minimize", "minimize_scalar", "argmax", "argmin", "curve_fit", "least_squares",
             "leastsq", "lstsq", "polyfit", "differential_evolution", "basinhopping",
-            "fmin", "nnls"},
+            "fmin", "nnls", "linprog", "milp"},
     "identify": {"pslq", "identify", "findpoly", "lindep", "integer_relation"},
     "quadrature": {"quad", "quadgl", "quadts", "quadosc", "dblquad", "tplquad", "nquad",
                    "nsum", "odeint", "odefun", "solve_ivp", "simpson", "simps", "trapz",
@@ -111,6 +116,12 @@ def scan_python(text: str) -> dict[str, int]:
         if (tok.type == tokenize.NAME and tok.string == "roots" and before == "."
                 and i >= 2 and sig[i - 2].string == "np"):
             out["rootfind"] = out.get("rootfind", 0) + 1
+        # A float LP/SDP solve built through cvxpy or Clarabel (bean qou-9l34):
+        # `cp.Problem(...)` / `cvxpy.Problem(...)` / `clarabel.DefaultSolver(...)`.
+        if (tok.type == tokenize.NAME and before == "." and i >= 2
+                and ((tok.string == "Problem" and sig[i - 2].string in ("cp", "cvxpy"))
+                     or (tok.string == "DefaultSolver" and sig[i - 2].string == "clarabel"))):
+            out["fit"] = out.get("fit", 0) + 1
         if tok.type == tokenize.NAME:
             # Not numeric methods (bean qou-sdx8): the stdlib `bisect` module
             # (`import bisect`, `bisect.bisect_left`: sorted-list search) and SnapPy's
@@ -205,11 +216,14 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--rebaseline", action="store_true")
+    ap.add_argument("--admit", action="store_true",
+                    help="with --rebaseline: also admit growth from a widened detector "
+                         "(owner card only; PR body carries 'Strangler-admit: nonexact-compute')")
     a = ap.parse_args()
     excl = json.loads(EXCLUSIONS.read_text()) if EXCLUSIONS.exists() else {}
     res = {s: survey(s, excl) for s in a.scope.split(",")}
     if a.check or a.rebaseline:
-        return ratchet(res, a.rebaseline)
+        return ratchet(res, a.rebaseline, a.admit)
     if a.json:
         json.dump(res, sys.stdout, indent=1, ensure_ascii=False)
         print()
@@ -239,7 +253,7 @@ def main() -> int:
     return 0
 
 
-def ratchet(res: dict, rebaseline: bool) -> int:
+def ratchet(res: dict, rebaseline: bool, admit: bool = False) -> int:
     base_all = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
     red = False
     for s, files in res.items():
@@ -262,13 +276,14 @@ def ratchet(res: dict, rebaseline: bool) -> int:
                 if files.get(f, {}).get(c, 0) < n:
                     drained.append((f, c, n, files.get(f, {}).get(c, 0)))
         if rebaseline:
-            if s in base_all and (new or grew):
+            if s in base_all and (new or grew) and not admit:
                 print(f"[{s}] refusing to rebaseline: the count would GROW ({len(new)} new, "
                       f"{len(grew)} grown).")
                 red = True
                 continue
             base_all[s] = {f: dict(sorted(h.items())) for f, h in sorted(files.items())}
-            print(f"[{s}] baseline: {len(files)} files")
+            print(f"[{s}] baseline: {len(files)} files"
+                  + (f" (ADMITTED {len(new)} new, {len(grew)} grown)" if new or grew else ""))
             continue
         if drained:
             print(f"[{s}] drained {len(drained)} (file, cluster) counts; --rebaseline to lock in")

@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume
+import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.ImV41LeadingUnreachableOfLt
 
 /-!
 # u(q₀) family pruning — the corrected harmonic-form kill-test laws

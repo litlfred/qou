@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-04T00:33:36.431074+00:00",
-  "commitSha": "1901fde05efa4200df44c569af122c2e3d9a8a25",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T12:43:20.029476+00:00",
+  "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
   "assertions": [
     {
       "name": "Mn_derived_as_bondcount_3H_within_1pct",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 4,
   "computation": "theta-mn-bondcount-linearchain",
   "scriptFile": "theta_mn_bondcount_linearchain.py",
-  "scriptHash": "d59b4841a622",
-  "scriptCommitSha": "21b8e426c0aace22119f21325e65bd11a5d1d7f6",
+  "scriptHash": "ad83b7de4e0f",
+  "scriptCommitSha": "65684255c5af33c422e0e86b091603c453b5b875",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,17 +26,26 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/theta_mn_bondcount_linearchain.py"
+    ],
+    "reproduce": "python3 -u computations/theta_mn_bondcount_linearchain.py"
   },
   "description": "M_n(A) DERIVED as the linear-chain inter-nucleon bond count (n−1): B=m_e·Σ (n−1)·Vol(consecutive n-sub-chain). ³H reproduced to 0.2%, ³He to −3%, ZERO fitted parameters (m_e × derived bond count × topological volume). Deuteron Hopf Vol=0 is a structural exception; ⁴He 4-body Vol predicted (falsifiable). Linear-chain structure derived from the braid recipe. No fit.",
   "data": {
     "predictions": {
-      "T": 8.468598397968139,
+      "T": 8.468598397968137,
       "3He": 7.4889193198832205
     },
     "vol4_He4_predicted": 8.048382268684042

@@ -15,6 +15,7 @@
   "title": "Why a one-dimensional source $HH^2 \\cong k$ does not link verdicts across open problems",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+    "papers/speculative-open-problems/blocks/rem-collatz-substrate-and-kummer-clearance",
     "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
@@ -24,6 +25,7 @@
     "kummer",
     "millennium-problem"
   ],
+  "leanRef": "qou:QOU.InformationTheory.ObstructionVerdictCap.single_verdict_refuted_by_counter_model",
   "text": "qou-obstruction-millennium-specializations.md",
   "provenance": "authored"
 }

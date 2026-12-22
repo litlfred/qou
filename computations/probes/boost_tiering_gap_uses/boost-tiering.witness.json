@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/boost_tiering_gap_uses/probe.py",
+ "scriptFile": "computations/probes/boost_tiering_gap_uses/probe.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",

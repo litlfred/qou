@@ -33,6 +33,8 @@ Scope: constant vector fields only, so the bracket part of `d` is zero. Non-cons
 (Mathlib's `VectorField.lieBracket`) are covered by
 `QOU.Transcendental.Calculus.SmoothVectorFields`, through `C^∞(E)`-linear cochains.
 Sorry-free; no empirical value enters this file. Bean `qou-pn77`.
+
+The remaining 8 archimedean statement(s) of this file are one per module in the `LieDerivativeExtDeriv/` chain (one archimedean step per module, per the precedent of #16146); import `QOU.Transcendental.Calculus.LieDerivativeExtDeriv.CartanConstField` for all of them.
 -/
 
 open scoped ContDiff
@@ -94,9 +96,6 @@ lemma contDiff_fderiv_apply {f : E → F} (hf : ContDiff 𝕜 ∞ f) (x : E) :
 def dirDeriv (x : E) (f : Smooth 𝕜 E F) : Smooth 𝕜 E F :=
   ⟨fun y => fderiv 𝕜 (f : E → F) y x, contDiff_fderiv_apply (smooth_contDiff f) x⟩
 
-@[simp] lemma dirDeriv_apply (x : E) (f : Smooth 𝕜 E F) (y : E) :
-    (dirDeriv x f : E → F) y = fderiv 𝕜 (f : E → F) y x := rfl
-
 lemma dirDeriv_comm (x y : E) (f : Smooth 𝕜 E F) :
     dirDeriv x (dirDeriv y f) = dirDeriv y (dirDeriv x f) := by
   have hf := smooth_contDiff f
@@ -132,9 +131,6 @@ instance : LieRingModule (ConstVF E) (Smooth 𝕜 E F) where
     rw [map_zero, zero_add]
     exact hc
 
-@[simp] lemma lie_smooth_apply (x : ConstVF E) (f : Smooth 𝕜 E F) (z : E) :
-    ((⁅x, f⁆ : Smooth 𝕜 E F) : E → F) z = fderiv 𝕜 (f : E → F) z (x : E) := rfl
-
 instance : LieModule 𝕜 (ConstVF E) (Smooth 𝕜 E F) where
   smul_lie c x f := by
     apply Subtype.ext; funext z
@@ -165,10 +161,6 @@ def toCE (φ : E → E [⋀^Fin n]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ) :
   map_eq_zero_of_eq' v i j h hij := by
     apply Subtype.ext; funext y; exact (φ y).map_eq_zero_of_eq v h hij
 
-@[simp] lemma toCE_apply (φ : E → E [⋀^Fin n]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ)
-    (v : Fin n → ConstVF E) (y : E) :
-    ((toCE φ hφ v : Smooth 𝕜 E F) : E → F) y = φ y v := rfl
-
 /-- With constant vector fields the bracket part of the Koszul differential vanishes. -/
 lemma bracketPart_constVF (φ : ConstVF E [⋀^Fin n]→ₗ[𝕜] Smooth 𝕜 E F)
     (v : Fin (n + 1) → ConstVF E) : bracketPart φ v = 0 := by
@@ -186,52 +178,6 @@ lemma theta_constVF (x : ConstVF E) (φ : ConstVF E [⋀^Fin n]→ₗ[𝕜] Smoo
     (v : Fin n → ConstVF E) : theta x φ v = 0 :=
   Finset.sum_eq_zero fun i _ => by
     rw [constVF_lie]; exact φ.map_coord_zero i (by simp)
-
-/-- **Bridge to Mathlib's exterior derivative.** On constant vector fields the
-Chevalley–Eilenberg differential `ceDAlt` of `QOU.Core.LieDerivativeComplex` is Mathlib's
-analytic `extDeriv`. -/
-theorem ceDAlt_toCE (φ : E → E [⋀^Fin n]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ)
-    (v : Fin (n + 1) → ConstVF E) (y : E) :
-    ((ceDAlt (toCE φ hφ) v : Smooth 𝕜 E F) : E → F) y = extDeriv φ y v := by
-  rw [ceDAlt_apply, ceD_eq, bracketPart_constVF, add_zero,
-    extDeriv_apply ((hφ.differentiable (by simp)) y)]
-  simp only [firstSum, Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul_of_tower,
-    Pi.smul_apply, lie_smooth_apply]
-  rfl
-
-/-- **Lie derivative along a constant field** is the directional derivative of the form. -/
-theorem lieDerivAlt_toCE (x : E) (φ : E → E [⋀^Fin n]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ)
-    (v : Fin n → ConstVF E) (y : E) :
-    ((lieDerivAlt (ConstVF.of x) (toCE φ hφ) v : Smooth 𝕜 E F) : E → F) y =
-      fderiv 𝕜 φ y x v := by
-  have hd := (hφ.differentiable (by simp)) y
-  simp only [lieDerivAlt_apply, lieDeriv, constVF_lie, AlternatingMap.map_update_zero,
-    Finset.sum_const_zero, sub_zero]
-  exact fderiv_continuousAlternatingMap_apply_const_apply hd v x
-
-lemma contDiff_curryLeft {φ : E → E [⋀^Fin (n + 1)]→L[𝕜] F} (hφ : ContDiff 𝕜 ∞ φ) (x : E) :
-    ContDiff 𝕜 ∞ (fun z => (φ z).curryLeft x) :=
-  ((ContinuousAlternatingMap.curryLeftLI (𝕜 := 𝕜) (E := E) (F := F) (n := n)).contDiff.comp
-    hφ).clm_apply contDiff_const
-
-lemma toCE_curryLeft (φ : E → E [⋀^Fin (n + 1)]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ) (x : E) :
-    toCE (fun z => (φ z).curryLeft x) (contDiff_curryLeft hφ x) =
-      (toCE φ hφ).curryLeft (ConstVF.of x) := by
-  ext; rfl
-
-/-- **Cartan's magic formula for constant vector fields on a normed space**, stated with
-Mathlib's analytic `extDeriv` and `ContinuousAlternatingMap.curryLeft`:
-`D_x ω = d (ι_x ω) + ι_x (d ω)`. It is the algebraic `cartan_formula` transported along
-`ceDAlt_toCE`. -/
-theorem cartan_constField (x : E) (φ : E → E [⋀^Fin (n + 1)]→L[𝕜] F) (hφ : ContDiff 𝕜 ∞ φ)
-    (v : Fin (n + 1) → E) (y : E) :
-    fderiv 𝕜 φ y x v =
-      extDeriv (fun z => (φ z).curryLeft x) y v + extDeriv φ y (Fin.cons x v) := by
-  rw [← ceDAlt_toCE _ (contDiff_curryLeft hφ x) v y, ← ceDAlt_toCE φ hφ (Fin.cons x v) y,
-    ← lieDerivAlt_toCE x φ hφ v y, toCE_curryLeft, ceDAlt_apply, ceDAlt_apply,
-    lieDerivAlt_apply]
-  exact (congrArg (fun g : Smooth 𝕜 E F => (g : E → F) y)
-    (cartan_formula (ConstVF.of x) (toCE φ hφ) v)).symm
 
 end QOU.Transcendental.LieDerivativeExtDeriv
 

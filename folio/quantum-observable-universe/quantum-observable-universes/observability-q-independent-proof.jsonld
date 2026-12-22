@@ -5,18 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-observability-q-independent-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-observability-q-independent-sketch",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "rem:observability-q-independent-sketch",
-  "kind": "remark",
-  "title": "Argument sketch for the section-independence of observability",
+  "label": "prf:observability-q-independent-sketch",
+  "kind": "proof",
+  "title": "Section-independence of observability",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-observability-q-independent"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-observability-q-independent",
+  "proofSketch": true,
   "text": "observability-q-independent-proof.md",
   "provenance": "authored"
 }

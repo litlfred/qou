@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-01T21:31:41.260195+00:00",
-  "commitSha": "efc3bdec6625854587550fdd70e44418a2a5c8ca",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T12:50:22.702905+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 73129,
+  "durationMs": 44692,
   "computation": "collision-open-issues-canonical-rho-gamow-probe",
   "scriptFile": "collision_open_issues_canonical_rho_gamow_probe.py",
-  "scriptHash": "876dcc0859f0",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "f3eb27bcac66",
+  "scriptCommitSha": "b31e451376c6f7e04b4724f8e517395fe306217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +17,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

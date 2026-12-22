@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 import sys
 
 W = json.loads((HERE / (sys.argv[1] if len(sys.argv) > 1 else "stiffness.witness.json")).read_text())
-B = np.array(W["betas"])
+B = np.array(W["betas"], dtype=float)
 M = np.stack([0.5 * B * B, B ** 3 / 6], 1)
 COV = np.linalg.inv(M.T @ M)
 LEB26 = {"100": 6 / 21, "110": 12 * 4 / 105, "111": 8 * 9 / 280}
@@ -23,13 +23,13 @@ for A, r in W["results"].items():
         parts, var = [], 0.0
         for ax in LEB26:
             row = r["per_axis"][ax][k]
-            c = np.array(row["curve"])
+            c = np.array(row["curve"], dtype=float)
             y = c - c[list(B).index(0.0)]
-            res = y - M @ np.array([row["K2"], row["K3"]])
+            res = y - M @ np.array([row["K2"], row["K3"]], dtype=float)
             s2 = (res @ res) / (len(B) - 2)
             sK2 = math.sqrt(s2 * COV[0, 0])
-            norm = r["E_s_prod"] if k == "B_arm4" else row["F0"]
+            norm = float(r["E_s_prod"]) if k == "B_arm4" else float(row["F0"])
             sk = K * sK2 / abs(norm)
-            parts.append(f"<{ax}> {row['kappa']:+.2f}±{sk:.2f}")
+            parts.append(f"<{ax}> {float(row['kappa']):+.2f}±{sk:.2f}")
             var += (LEB26[ax] * sk) ** 2
-        print(f"  {k:7s} " + "  ".join(parts) + f"   avg {r['avg'][k]['kappa_leb26']:+.2f}±{math.sqrt(var):.2f}")
+        print(f"  {k:7s} " + "  ".join(parts) + f"   avg {float(r['avg'][k]['kappa_leb26']):+.2f}±{math.sqrt(var):.2f}")

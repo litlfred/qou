@@ -12,6 +12,7 @@
   ],
   "label": "prf:deuteron-and-hall-post-three-body",
   "kind": "proof",
+  "leanVerified": true,
   "text": "deuteron-and-hall-post-three-body-proof.md",
   "provenance": "authored"
 }

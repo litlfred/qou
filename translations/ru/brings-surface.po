@@ -13,18 +13,8 @@ msgstr "Поверхность Бринга"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Why this universe"
-msgstr "Почему именно эта вселенная"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Physical regimes and limiting context"
-msgstr "Физические режимы и предельный контекст"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Bring's surface algebraic substructure"
-msgstr "Алгебраическая подструктура поверхности Бринга"
+msgid "Bring's surface from symmetry constraints and algebraic substructure"
+msgstr "Поверхность Бринга из ограничений симметрии и алгебраической подструктуры"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -33,13 +23,8 @@ msgstr "Поверхность Бринга как QOU"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Color tube coordinates"
-msgstr "Координаты цветовой трубки"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Color fibration and elliptic curves"
-msgstr "Цветовое расслоение и эллиптические кривые"
+msgid "Color tube coordinates and elliptic fibration"
+msgstr "Координаты цветовой трубки и эллиптическое расслоение"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -48,8 +33,13 @@ msgstr "Структуры расслоений и гладкость"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Spectral resolvents and gauge structures"
-msgstr "Спектральные резольвенты и калибровочные структуры"
+msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
+msgstr "Кватернионные спектральные резольвенты и тетраплектическая абелианизация"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
+msgstr "Периоды вычетов Зайберга--Виттена и эллиптическая кривая Декарта"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -63,8 +53,18 @@ msgstr "Условие Декарта: лептоны и киральность"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Descartes condition: torus-knot generators and genus completeness"
-msgstr "Условие Декарта: образующие торических узлов и полнота по роду"
+msgid "Torus-knot generators and the Hecke photon vertex"
+msgstr "Образующие торических узлов и фотонная вершина Гекке"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
+msgstr "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
+msgstr "Глубина торможения фотона, когомологическое вложение и род Чебышёва"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -83,10 +83,67 @@ msgstr "Теорема Декарта"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Orbital Symmetry and Cohomological Embedding"
-msgstr "Орбитальная симметрия и когомологическое вложение"
+msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
+msgstr "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Two-photon Hecke normal-form channels and colour content"
+msgstr "Двухфотонные каналы нормальной формы Гекке и цветовое содержание"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
 msgstr "Слои Бринга, межнуклонный канал и зарядовое сопряжение"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Задачи: Bring's surface as a concrete genus-4 curve"
+msgstr "Задачи: поверхность Бринга как конкретная кривая рода 4"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
+msgstr "Compléments sur la surface de Bring: Дополнения о поверхности Бринга"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
+msgstr "Compléments sur le cône tétraplectique: Дополнения о конусе Бринга"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
+msgstr "Compléments sur la filtration de genre: Дополнения о фильтрации по роду"
+
+#~ msgctxt "title"
+#~ msgid "Why this universe"
+#~ msgstr "Почему именно эта вселенная"
+
+#~ msgctxt "title"
+#~ msgid "Physical regimes and limiting context"
+#~ msgstr "Физические режимы и предельный контекст"
+
+#~ msgctxt "title"
+#~ msgid "Bring's surface algebraic substructure"
+#~ msgstr "Алгебраическая подструктура поверхности Бринга"
+
+#~ msgctxt "title"
+#~ msgid "Color tube coordinates"
+#~ msgstr "Координаты цветовой трубки"
+
+#~ msgctxt "title"
+#~ msgid "Color fibration and elliptic curves"
+#~ msgstr "Цветовое расслоение и эллиптические кривые"
+
+#~ msgctxt "title"
+#~ msgid "Spectral resolvents and gauge structures"
+#~ msgstr "Спектральные резольвенты и калибровочные структуры"
+
+#~ msgctxt "title"
+#~ msgid "Descartes condition: torus-knot generators and genus completeness"
+#~ msgstr "Условие Декарта: образующие торических узлов и полнота по роду"
+
+#~ msgctxt "title"
+#~ msgid "Orbital Symmetry and Cohomological Embedding"
+#~ msgstr "Орбитальная симметрия и когомологическое вложение"

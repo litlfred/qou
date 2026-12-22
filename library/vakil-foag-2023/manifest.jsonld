@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/vakil-foag-2023",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The Rising Sea: Foundations of Algebraic Geometry (public draft, July 31, 2023)",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "https://math.stanford.edu/~vakil/216blog/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "https://math.stanford.edu/~vakil/216blog/",
+    "basis": "Author's public draft, freely posted (c) Ravi Vakil; no redistribution licence stated. Referenced (fair-use) entry: identity and short quoted excerpts only, each with a link back to the source. PDF not committed here: owner upload 2026-12-18 is in litlfred/qou-private commit c42eb43bcc6bde020bf79512af12d9540e70ca05 (uploads/FOAGjul3123public.pdf); owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\".",
+    "written_by": "three-volume reorg thread (2026-12-18), exposition exemplar per owner request 21:28Z"
+  },
+  "meta": {
+    "doc_id": "vakil-foag-2023",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "FOAGjul3123public.pdf",
+    "source_sha256": "70b619f3f434d77bdd187edcf6c25b3ff2b4c61b8911cbce442f8e4f8e9ae3aa",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

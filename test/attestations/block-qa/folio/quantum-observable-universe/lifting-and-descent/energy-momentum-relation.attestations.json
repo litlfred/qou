@@ -39,6 +39,21 @@
         "reviewed_at": "2026-12-10T18:58:52.019Z",
         "reviewed_sha": "4509b7aeb89fdc3bb5d3d0740d7633f0e25ef6e9",
         "notes": "Independent agreement review (reviewer did not author). causal_cone_energy_momentum: over a CommRing, from c(q-1) = 1 and gamma^2(c^2 - v^2) = c^2, with E = gamma m c^2, p = gamma m v: E^2 - p^2 c^2 = (m c^2)^2, E at gamma = 1 is m c^2, (q-1)^2 m c^2 = m. Exactly the statement; satisfiable (lorentz_condition_rest). Narrative proof explains. Axioms propext, Quot.sound. Compiled here (lean-direct-cone -j 1: EnergyMomentumRelation 1/1, CategoricalHamiltonianLegendreReal cone 29/29; sibling mass-energy-equivalence.lean compiled directly, exit 0); no sorry. Reviewed at f6d07ad5bc; re-recorded after the byte-identical move to lifting-and-descent (4509b7aeb8)."
+      },
+      {
+        "field_hash": {
+          "md": "4efe056a37d8",
+          "ts": "a561b80ce95e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated over any aether algebra R in which q - 1 is a unit; exact equivalence with QOU.Core.EnergyMomentumRelation.causal_cone_energy_momentum preserved."
       }
     ]
   }

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Heisenberg Double and Pentagon Relation",
+    "version": "v1",
+    "document_number": "arXiv:q-alg/9503005v1",
+    "date": "1995-03-14",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-q-alg-9503005v1.pdf",
+    "sha256": "a22ff1632474c55ef7181d6a2a590738860cb2fcdba87e5b4ad0be628b8b447a",
+    "bytes": 111684,
+    "mtime": "2026-12-19T14:44:30Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/q-alg/9503005"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "The arXiv abstract page for q-alg/9503005 states the 'assumed' licence for 1991-2003 submissions (http://arxiv.org/licenses/assumed-1991-2003/), which grants arXiv distribution only and no right to republish; the text is withheld and the PDF stays in qou-private (owner ruling 2026-11-25, 'pdfs stay in qou-private, derived KG is fair use')."
+  }
+}

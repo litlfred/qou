@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bar-even-vertex-conjugate-mass",
+  "kind": "conjecture",
+  "title": "Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "cites": [
+    "references/georgi-jarlskog1979"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "quarks",
+    "yukawa-couplings",
+    "georgi-jarlskog",
+    "conditional-hypothesis",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.BarEvenVertexConjugateMass",
+  "text": "bar-even-vertex-conjugate-mass.md",
+  "leanSource": "bar-even-vertex-conjugate-mass.lean",
+  "provenance": "authored"
+}
