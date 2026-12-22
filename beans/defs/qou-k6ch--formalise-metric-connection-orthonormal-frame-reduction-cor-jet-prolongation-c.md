@@ -2,14 +2,14 @@
 # qou-k6ch
 $schema: bean/1.0.0
 title: 'Formalise in Lean the reduction of metric connections to orthonormal frames, and pin the Kobayashi–Nomizu locator (cor:jet-prolongation-C)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T20:56:29Z
-updated_at: 2026-12-14T23:39:24Z
+updated_at: 2026-12-22T15:30:00Z
 parent: qou-rtxm
 ---
 
@@ -22,3 +22,6 @@ Open: (1) the correspondence "a connection preserving a fibre metric = a connect
 ## Done when
 
 The locator is verified and recorded as provedIn on the block, and a Lean theorem gives the orthonormal-frame reduction of a metric connection (or the block's lean.ref covers the full statement).
+
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).

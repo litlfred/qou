@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: low
 created_at: 2026-12-18T15:34:47Z
-updated_at: 2026-12-20T11:39:02Z
+updated_at: 2026-12-22T15:30:00Z
 parent: qou-rtxm
 ---
 
@@ -15,3 +15,6 @@ parent: qou-rtxm
 
 
 2026-12-20 (drum thread): proved, uncited, on branch claude/qou-hd2t-hodge-traces (b9952371ae4): lean/QOU/FluidDynamics/SimplicialHodgeDiagonal.lean — trace_hodge0 (2E), trace_hodge1 (2E+3F), trace_hodge2 (3F+4N_alpha with N_alpha = #tetrahedra), trace_hodge2_hollow (3F). Next: owner card to cite it from the remark.
+
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
