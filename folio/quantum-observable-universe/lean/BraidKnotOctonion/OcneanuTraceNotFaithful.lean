@@ -95,7 +95,6 @@ kills it. -/
 theorem exists_nonzero_wtrace_orthogonal (q : ℝ) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (hq21 : q ^ 2 + 1 ≠ 0) :
     ∃ x : Hecke ℝ q q⁻¹ 2, x ≠ 0 ∧ ∀ b : Hecke ℝ q q⁻¹ 2, wtrace q hq0 hq2 2 (x * b) = 0 := by
-  classical
   obtain ⟨lam₀, hlam₀⟩ := exists_partitionShape_eq (n := 3) colThree colThree_card
   obtain ⟨x, hx⟩ := heckeProduct_surjective q hq0 hq2 2
     (Function.update 0 lam₀ (1 : Matrix (StandardYoungTableau (partitionShape lam₀))

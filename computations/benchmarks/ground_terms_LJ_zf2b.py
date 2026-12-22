@@ -18,6 +18,7 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from ground_multiplicity_zf2b import NIST, predict, occ
 
@@ -124,7 +125,8 @@ if __name__ == "__main__":
                scored_counts=counts, full_misses=misses, rows=rows,
                diagnostic_unscored=dict(note="steps 4-6 on the NIST configuration (measured input)",
                                         counts=dcounts, full_misses=dmisses))
-    (HERE / "ground-terms-LJ-zf2b.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "ground-terms-LJ-zf2b.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: L, J and parity from integer shell occupancies"), indent=1) + "\n")
     print("scored:", counts, "misses:", misses)
     print("diagnostic (NIST config):", dcounts, "misses:", dmisses)
     for r in rows:
