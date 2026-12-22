@@ -29,35 +29,29 @@ set_option autoImplicit false
 
 namespace UnitParticlePrincipalPart
 
-open PowerSeries Finset
+open PowerSeries
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- The coefficient of `t ^ k` in `log_q (1 + t)`. -/
+/-- The coefficient of `t ^ k` in `log_q (1 + t)`, by recursion: `c₁ = 1` and
+`(k + 1) c_{k + 1} = (h - k) c_k`. -/
 def logqCoeff (h : R) : ℕ → R
   | 0 => 0
-  | k + 1 => algebraMap ℚ R (1 / (k + 1).factorial) * ∏ j ∈ range k, (h - (j + 1))
+  | 1 => 1
+  | m + 2 => algebraMap ℚ R (1 / (m + 2)) * ((h - (m + 1)) * logqCoeff h (m + 1))
 
 /-- The `q`-logarithm `log_q z = (z ^ h - 1) / h` as a power series in `t = z - 1`. -/
 def logq (h : R) : R⟦X⟧ := PowerSeries.mk (logqCoeff h)
 
-theorem logqCoeff_one (h : R) : logqCoeff h 1 = 1 := by simp [logqCoeff]
+theorem logqCoeff_one (h : R) : logqCoeff h 1 = 1 := rfl
 
 theorem logqCoeff_succ (h : R) (m : ℕ) :
     logqCoeff h (m + 2) * (m + 2) = (h - (m + 1)) * logqCoeff h (m + 1) := by
-  have hq : (algebraMap ℚ R (1 / (m + 2).factorial)) * (m + 2) =
-      algebraMap ℚ R (1 / (m + 1).factorial) := by
-    have : ((m : R) + 2) = algebraMap ℚ R (m + 2) := by
-      rw [map_add, map_natCast, map_ofNat]
-    rw [this, ← map_mul]
-    congr 1
-    rw [Nat.factorial_succ (m + 1)]
-    push_cast
-    rw [one_div, one_div, mul_inv, show (m : ℚ) + 1 + 1 = m + 2 by ring, mul_right_comm,
-      inv_mul_cancel₀ (by positivity), one_mul]
-  simp only [logqCoeff]
-  rw [prod_range_succ, ← hq]
-  ring
+  have hu : algebraMap ℚ R (1 / (m + 2)) * ((m : R) + 2) = 1 := by
+    rw [show ((m : R) + 2) = algebraMap ℚ R (m + 2) by rw [map_add, map_natCast, map_ofNat],
+      ← map_mul, one_div_mul_cancel (by positivity), map_one]
+  rw [logqCoeff]
+  linear_combination (h - (m + 1)) * logqCoeff h (m + 1) * hu
 
 /-- **The equation of the `q`-logarithm**: `(1 + t) L' = 1 + h L`. -/
 theorem one_add_X_mul_derivative_logq (h : R) :
