@@ -741,6 +741,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.RankClassification` | `RankClassification.lean` |
 | `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
+| `FothLeitner2003.SchoutenJacobi` | `SchoutenJacobi.lean` |
 | `FothLeitner2003.SchoutenLie` | `SchoutenLie.lean` |
 | `FothLeitner2003.Sp2Basis` | `Sp2Basis.lean` |
 
