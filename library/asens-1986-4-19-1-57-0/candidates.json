@@ -624,11 +624,11 @@
    "route_to": "formalizer",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PimsnerPopa/Inequality.lean:condExp_ge_smul",
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement/PimsnerPopaTL.lean:pimsnerPopaIneq_TL"
+    "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa/Inequality.lean:condExp_ge_smul",
+    "folio/quantum-observable-universe/lean/QOU/Confinement/PimsnerPopaTL.lean:pimsnerPopaIneq_TL_iff"
    ],
    "needs_lean_proof": false,
-   "lean_note": "The inequality E(Z) >= lambda Z with lambda^-1 = max_l sum_k min(a_kl, n_k) s_k / t_l is proved, over the reals. That lambda is the best constant is not formalised.",
+   "lean_note": "The inequality E(Z) >= lambda Z with lambda^-1 = max_l sum_k min(a_kl, n_k) s_k / t_l is proved over every ordered commutative ring, and lambda is proved to be the best constant (MathlibExt/PimsnerPopa/BestConstant.lean).",
    "lean_updated": "2026-12-22"
   },
   {

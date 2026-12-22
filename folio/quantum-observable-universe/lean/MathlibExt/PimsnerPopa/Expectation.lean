@@ -18,6 +18,7 @@ The conditional expectation averages the copies of each block: on the block `k`,
 * `condExp_incl`: `E` fixes `N`.
 * `trace_condExp`: `tr(Y E(Z)) = tr(Y Z)` for `Y` in `N`. Together these say that `E` is the
   trace-preserving conditional expectation onto `N`.
+* `quadForm_condExp`: the quadratic form of `E(ξ ξᵀ)` is a weighted sum of squares.
 * `sum_incl`, `incl_apply`, `sum_big`: the bookkeeping of the basis.
 
 Everything holds over any commutative ring. Matrices are written as functions of two indices.
@@ -163,5 +164,33 @@ theorem sum_big (f : Idx a n → R) (l : L) (hf : ∀ p, p.big ≠ l → f p = 0
   rw [Fintype.sum_prod_type, Fintype.sum_sigma, Fintype.sum_eq_single l]
   intro l' hl
   exact sum_eq_zero fun i _ => sum_eq_zero fun x _ => hf _ hl
+
+/-- The quadratic form of `E(ξ ξᵀ)`: one square for each pair of copies of each block. -/
+theorem quadForm_condExp (w : K → L → R) (ξ y : Idx a n → R) :
+    ∑ p, ∑ q, y p * y q * condExp w (fun p q => ξ p * ξ q) p q
+      = ∑ k, ∑ u : Σ l : L, Fin (a k l), ∑ v : Σ l : L, Fin (a k l),
+          w k v.1 * (∑ x, ξ ⟨k, v, x⟩ * y ⟨k, u, x⟩) ^ 2 := by
+  rw [condExp, sum_incl _ (fun p q : Idx a n => y p * y q)]
+  refine sum_congr rfl fun k _ => sum_congr rfl fun u _ => ?_
+  simp only [partialTrace, sq, sum_mul_sum]
+  simp only [mul_sum]
+  rw [sum_congr rfl fun x _ => sum_comm, sum_comm]
+  exact sum_congr rfl fun v _ => sum_congr rfl fun x _ => sum_congr rfl fun x' _ => by ring
+
+omit [Fintype L] [Fintype K] [DecidableEq L] [DecidableEq K] in
+/-- The `a × n` array with ones on the diagonal has `min a n` of them. -/
+theorem sum_diag (a n : ℕ) : ∑ j : Fin a, ∑ x : Fin n, (if j.val = x.val then (1 : R) else 0)
+    = (min a n : ℕ) := by
+  have h : ∀ j : Fin a, ∑ x : Fin n, (if j.val = x.val then (1 : R) else 0)
+      = if j.val < n then 1 else 0 := fun j => by
+    split_ifs with hj
+    · rw [Fintype.sum_eq_single ⟨j.val, hj⟩ fun x hx => if_neg fun h => hx (Fin.ext h.symm)]
+      simp
+    · exact sum_eq_zero fun x _ => if_neg fun h : j.val = x.val => hj (h ▸ x.isLt)
+  simp only [h]
+  rw [Fin.sum_univ_eq_sum_range (fun j => if j < n then (1 : R) else 0), ← sum_filter,
+    sum_const, nsmul_eq_mul, mul_one]
+  congr 1
+  rw [show (range a).filter (· < n) = range (min a n) by ext; simp, card_range]
 
 end MathlibExt.PimsnerPopa

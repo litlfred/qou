@@ -30,7 +30,7 @@ conditional expectation.
   `g* - g_chain ≤ κ (c₀ - g_chain)/(κ + m₀)`.
 
 The Pimsner–Popa inequality enters part (B) as the hypothesis `PimsnerPopaIneq`. It is proved
-for `TL₆ ⊂ TL₉` with `λ = δ⁻⁶` in `QOU.Transcendental.Confinement.PimsnerPopaTL`.
+for `TL₆ ⊂ TL₉` with `λ = δ⁻⁶` in `QOU.Confinement.PimsnerPopaTL`.
 -/
 
 namespace QOU.Confinement.PimsnerPopaGap
@@ -314,6 +314,24 @@ theorem pimsnerPopaIneq_of_forms {E M} {lam : ℝ}
     fun y => (hform y).symm ▸ hpos.2 y
   refine ⟨by ext p q; simpa using h1 p q, fun y => (h2 y).trans (le_of_eq ?_)⟩
   simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum, sub_apply, smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+
+/-- The Pimsner–Popa inequality tested on a rank-one matrix `ξ ξᵀ` and a vector `y`. -/
+theorem PimsnerPopaIneq.form_rankOne {E M} {lam : ℝ} (h : PimsnerPopaIneq (n := n) E M lam)
+    (ξ y : n → ℝ) (hξ : (fun p q => ξ p * ξ q) ∈ M) :
+    lam * (∑ p, ξ p * y p) ^ 2 ≤ ∑ p, ∑ q, y p * y q * E (fun p q => ξ p * ξ q) p q := by
+  have hform : ∀ v : n → ℝ, v ⬝ᵥ (fun p q => ξ p * ξ q) *ᵥ v = (∑ p, ξ p * v p) ^ 2 := fun v => by
+    rw [sq, Finset.sum_mul_sum]
+    simp only [dotProduct, mulVec, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+  have hpos : PosSemidef (fun p q => ξ p * ξ q) :=
+    ⟨by ext p q; simp [conjTranspose_apply, mul_comm], fun v => by
+      rw [star_trivial, hform]; positivity⟩
+  have h2 := (h _ hξ hpos).2 y
+  rw [star_trivial, sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul, hform,
+    smul_eq_mul, sub_nonneg] at h2
+  refine h2.trans (le_of_eq ?_)
+  simp only [dotProduct, mulVec, Finset.mul_sum]
   exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
 lemma posSemidef_smul_one {c : ℝ} (hc : 0 ≤ c) : (c • (1 : Matrix n n ℝ)).PosSemidef :=

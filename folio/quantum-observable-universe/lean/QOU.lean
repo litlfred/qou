@@ -907,6 +907,7 @@ import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.PhotonVertexCubic
 import QOU.Confinement.PhotonVertexSiteRule
 import QOU.Confinement.PimsnerPopaGap
+import QOU.Confinement.PimsnerPopaTL
 import QOU.Confinement.QBetaChiralityMarkovGap
 import QOU.Confinement.QBetaChiralitySymmetricPoint
 import QOU.Confinement.QBetaLongoDimensionState
@@ -5798,7 +5799,6 @@ import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.WeierstrassFactor
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.IntegralPowMulExpExpSumR
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.ReExpSumLe
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.NormOneSubWeierstrassFactorLe
-import QOU.Transcendental.MathlibExt.PimsnerPopa
 import QOU.Transcendental.Molecular.RydbergBindingCurve
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
@@ -6663,7 +6663,6 @@ import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.Definable
 import QOU.Transcendental.RealAlgebraic.RealLine
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
-import QOU.Transcendental.Confinement.PimsnerPopaTL
 import QOU.OperatorAlgebra.DaggerConvolution
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
