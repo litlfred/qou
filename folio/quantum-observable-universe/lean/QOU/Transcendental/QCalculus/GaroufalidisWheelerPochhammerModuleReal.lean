@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.JacobiTripleProductAnalytic
-import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.F0EqG1OfJTP
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds
 
 /-!
 # Complex-Analytic Evaluation Layer of `GaroufalidisWheelerPochhammerModule` (§7c / `qou-dk7p`)
@@ -45,6 +44,6 @@ def GWTheorem15 : Prop := GWTheorem15Monodromy ∧ OmegaSModular
 /-- The monodromy clause holds, by the Jacobi triple product; the cocycle clause `OmegaSModular`
 is the one input left. -/
 theorem GWTheorem15_of (hΩ : OmegaSModular) : GWTheorem15 :=
-  ⟨monodromy_of_JTP MathlibExt.JacobiTripleProductAnalytic.jacobiTripleProduct, hΩ⟩
+  ⟨gwTheorem15Monodromy, hΩ⟩
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule
