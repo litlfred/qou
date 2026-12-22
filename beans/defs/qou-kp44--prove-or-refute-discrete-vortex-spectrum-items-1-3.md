@@ -2,14 +2,14 @@
 # qou-kp44
 $schema: bean/1.0.0
 title: 'Prove or refute: discrete vortex spectrum items 1-3 (q-Laplacian eigenvalues, intensity levels, ladder transitions)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:44Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T19:45:02Z
 parent: b9cj
 ---
 
@@ -35,3 +35,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Owner card posted: define the vortex energy as the scaled q-Casimir (q-rotor), which makes items 1-2 provable. Lean being prepared on that basis.

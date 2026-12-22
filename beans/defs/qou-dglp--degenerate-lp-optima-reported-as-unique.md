@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - claim-status
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T19:45:02Z
 parent: qou-sdx0
 ---
 
@@ -32,3 +32,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 re-measured
+The audit file (commit d9a6c97fd5) is not on main and not on GitHub. The T/3He separation is already settled by qou-sprt. New: the program in computations/compound_shift_nf.py is UNBOUNDED for D, 3He, 4He, 5Li, 6Li. Exact rational rays (sum r = 0, G r >= 0, t.r < 0) at q0 to 50 digits, 11099/10000 and 111/100; script /mnt/project-files/r5-f6a-work/ray.py (needs part.py beside it at /tmp). The recorded minima miss dual feasibility by 0.003 to 0.22: the least-squares dual solve assumes six tight equations and reports n*y0 = t.x as a zero gap. prop:operator-selection-lp uses cost tr_M(b_i), not c_i*tr_M(b_i), and is not affected. Owner card posted: retire / mark invalid / use the paper's cost. Still to do: wording of the phase_b dual (a one-parameter family, y0 = 0 is one point).
