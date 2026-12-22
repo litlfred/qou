@@ -1,0 +1,217 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import BraidKnotOctonion.IntegralSeminormalJucysMurphy
+import BraidKnotOctonion.SpechtCentralC2Scalar
+import BraidKnotOctonion.SpechtWedderburnGeneral
+import BraidKnotOctonion.SymmetricGroupInclusion
+import BraidKnotOctonion.SytContentTuple
+import HeckeTemperleyLieb.RegularRepTrace
+import MathlibExt.RegTraceMatrix
+
+/-!
+# Traces of diagonal elements on Specht modules
+
+Every Specht module `S^μ` has a basis indexed by the standard tableaux of `μ` on which each
+Jucys–Murphy element acts diagonally, by the content of the cell with the corresponding label
+(Okounkov–Vershik). If `z` acts on these bases, for all `μ ⊢ n`, by a function `φ` of the content
+vector, then `tr z = Σ_T φ(c(T))` on `S^μ`, and
+`n! · z(1) = Σ_{μ ⊢ n} dim S^μ · Σ_{T ∈ SYT(μ)} φ(c(T))`.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.BraidKnot.GelfandZetlinTrace
+
+open Equiv Finset Module
+open QOU.BraidKnot QOU.BraidKnot.Specht QOU.BraidKnot.SpechtClassification
+open QOU.BraidKnot.JucysMurphy (jucysMurphy cellContent)
+open QOU.SchurWeyl.TableauCells (cellOf)
+
+variable {k : Type} [Field k] [CharZero k]
+
+/-- Standard tableaux with entries `1, …, |μ|`. -/
+abbrev SYT (μ : YoungDiagram) : Type := QOU.Mathlib.StandardYoungTableau μ
+
+noncomputable instance (μ : YoungDiagram) : Fintype (SYT μ) := Fintype.ofFinite _
+
+/-- The content of the cell with label `s + 1`. -/
+noncomputable def contentVec {μ : YoungDiagram} (T : SYT μ) (s : ℕ) : ℤ :=
+  cellContent (cellOf T (s + 1))
+
+/-- The Gelfand–Zetlin basis of a Specht module. -/
+theorem exists_basis (μ : YoungDiagram) :
+    ∃ b : Basis (SYT μ) k (SpechtSubmodule (k := k) μ),
+      ∀ T (s : Fin (nOf μ)), (spechtRep (k := k) μ).asAlgebraHom (jucysMurphy (nOf μ) s) (b T) =
+        (contentVec T s : k) • b T := by
+  let c : SYT μ → Fin (nOf μ) → k := fun T s => (contentVec T s : k)
+  have hv : ∀ T : SYT μ, ∃ v : SpechtSubmodule (k := k) μ, v ≠ 0 ∧
+      ∀ s, (spechtRep (k := k) μ).asAlgebraHom (jucysMurphy (nOf μ) s) v = c T s • v := by
+    intro T
+    obtain ⟨v, hmem, hnz, hv⟩ :=
+      IntegralSeminormalJucysMurphy.seminormalVector_data_exists_integral (k := k) μ T.toBraidKnot
+    refine ⟨⟨v, hmem⟩, fun h => hnz (congrArg Subtype.val h), fun s => Subtype.ext ?_⟩
+    rw [SpechtCentralC2Scalar.spechtRep_asAlgebraHom_coe]
+    refine (hv s).trans ?_
+    rw [← QOU.SchurWeyl.cellOf_eq_tableauCellEquiv, ← Int.cast_smul_eq_zsmul k]
+    rfl
+  choose v hnz hv using hv
+  have hli : LinearIndependent k v := by
+    refine IntegralSeminormalJucysMurphy.linearIndependent_of_joint_eigenvectors_domain
+      (fun s => (spechtRep (k := k) μ).asAlgebraHom (jucysMurphy (nOf μ) s)) v c hnz
+      (fun T s => hv T s) (fun T T' h => QOU.SchurWeyl.syt_eq_of_cellContent_eq T T' ?_)
+    intro l h1 h2
+    have h3 : (contentVec T (l - 1) : k) = (contentVec T' (l - 1) : k) := congrFun h ⟨l - 1, by change l - 1 < μ.cells.card; omega⟩
+    have h4 : contentVec T (l - 1) = contentVec T' (l - 1) := by exact_mod_cast h3
+    rw [contentVec, contentVec, Nat.sub_add_cancel h1] at h4
+    exact h4
+  have hcard : Fintype.card (SYT μ) = finrank k (SpechtSubmodule (k := k) μ) := by
+    rw [SpechtFinrankWired.specht_finrank_eq_numSYT_wired,
+      SYTEncodingBridge.numSYT_eq_numStandardYoungTableaux,
+      QOU.Mathlib.numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
+  haveI : Nonempty (SYT μ) := by
+    refine Fintype.card_pos_iff.1 ?_
+    rw [hcard]
+    haveI := spechtSubmodule_nontrivial (k := k) μ
+    exact finrank_pos
+  refine ⟨basisOfLinearIndependentOfCardEqFinrank hli hcard, fun T s => ?_⟩
+  rw [coe_basisOfLinearIndependentOfCardEqFinrank]
+  exact hv T s
+
+/-- `z` acts on the Gelfand–Zetlin basis of every Specht module of `S_n` through `φ`. -/
+def ActsBy (n : ℕ) (z : MonoidAlgebra k (Perm (Fin n))) (φ : (ℕ → ℤ) → k) : Prop :=
+  ∀ i : PartitionIndex n, ∀ T : SYT i.1,
+    (spechtRepAt (k := k) i.2).asAlgebraHom z ((exists_basis (k := k) i.1).choose T) =
+      φ (contentVec T) • (exists_basis (k := k) i.1).choose T
+
+theorem ActsBy.mul {n : ℕ} {z w : MonoidAlgebra k (Perm (Fin n))} {φ χ : (ℕ → ℤ) → k}
+    (hz : ActsBy n z φ) (hw : ActsBy n w χ) : ActsBy n (z * w) (φ * χ) := fun i T => by
+  rw [map_mul, End.mul_apply, hw, map_smul, hz, smul_smul, Pi.mul_apply, mul_comm]
+
+theorem actsBy_one (n : ℕ) : ActsBy (k := k) n 1 1 := fun i T => by
+  rw [map_one, End.one_apply, Pi.one_apply, one_smul]
+
+theorem ActsBy.pow {n : ℕ} {z : MonoidAlgebra k (Perm (Fin n))} {φ : (ℕ → ℤ) → k}
+    (hz : ActsBy n z φ) (l : ℕ) : ActsBy n (z ^ l) (φ ^ l) := by
+  induction l with
+  | zero => simpa using actsBy_one n
+  | succ l ih => rw [pow_succ, pow_succ]; exact ih.mul hz
+
+theorem ActsBy.affine {n : ℕ} {z : MonoidAlgebra k (Perm (Fin n))} {φ : (ℕ → ℤ) → k}
+    (hz : ActsBy n z φ) (a b : k) :
+    ActsBy n (a • (z - algebraMap k _ b)) (fun c => a * (φ c - b)) := fun i T => by
+  rw [map_smul, map_sub, AlgHom.commutes, LinearMap.smul_apply, LinearMap.sub_apply, hz,
+    algebraMap_end_apply]
+  module
+
+theorem actsBy_jucysMurphy {n : ℕ} (s : Fin n) :
+    ActsBy (k := k) n (jucysMurphy n s) (fun c => (c s : k)) := by
+  rintro ⟨μ, h⟩ T
+  change nOf μ = n at h
+  subst h
+  have h1 := (exists_basis (k := k) μ).choose_spec T s
+  have h2 : (spechtRepAt (k := k) (rfl : nOf μ = nOf μ)) = spechtRep (k := k) μ := by
+    refine MonoidHom.ext fun g => ?_
+    rfl
+  exact (congrArg (fun ρ : Representation k _ _ => ρ.asAlgebraHom (jucysMurphy (nOf μ) s) _) h2).trans h1
+
+/-- The trace on one Specht module. -/
+theorem ActsBy.trace {n : ℕ} {z : MonoidAlgebra k (Perm (Fin n))} {φ : (ℕ → ℤ) → k}
+    (hz : ActsBy n z φ) (i : PartitionIndex n) :
+    LinearMap.trace k _ ((spechtRepAt (k := k) i.2).asAlgebraHom z) =
+      ∑ T : SYT i.1, φ (contentVec T) := by
+  let b := (exists_basis (k := k) i.1).choose
+  have h : (spechtRepAt (k := k) i.2).asAlgebraHom z =
+      ∑ T, φ (contentVec T) • (b.coord T).smulRight (b T) := by
+    refine b.ext fun T => ?_
+    rw [LinearMap.sum_apply, sum_eq_single T]
+    · rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_same, one_smul]
+      exact hz i T
+    · intro S _ hS
+      rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_of_ne hS, zero_smul, smul_zero]
+    · exact fun h => absurd (mem_univ T) h
+  rw [h, map_sum]
+  refine sum_congr rfl fun T _ => ?_
+  rw [map_smul, LinearMap.trace_smulRight, Basis.coord_apply, Basis.repr_self,
+    Finsupp.single_eq_same, smul_eq_mul, mul_one]
+
+omit [CharZero k] in
+theorem trace_mulLeft_end {V : Type} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (A : End k V) :
+    LinearMap.trace k (End k V) (LinearMap.mulLeft k A) = (finrank k V : k) * LinearMap.trace k V A := by
+  let b := finBasis k V
+  let e := (LinearMap.toMatrixAlgEquiv b).toLinearEquiv
+  have h : e.conj (LinearMap.mulLeft k A) =
+      Algebra.lmul k _ (LinearMap.toMatrixAlgEquiv b A) := by
+    refine LinearMap.ext fun x => ?_
+    change LinearMap.toMatrixAlgEquiv b (A * (LinearMap.toMatrixAlgEquiv b).symm x) = _
+    rw [map_mul, AlgEquiv.apply_symm_apply]
+    rfl
+  rw [← LinearMap.trace_conj' _ e, h, MathlibExt.trace_lmul_matrix, Fintype.card_fin,
+    LinearMap.trace_eq_matrix_trace k b]
+  rfl
+
+omit [CharZero k] in
+/-- The regular trace of a product of matrix algebras. -/
+theorem trace_mulLeft_of_algEquiv {A : Type} [Ring A] [Algebra k A] {ι : Type} [Fintype ι]
+    [DecidableEq ι] {V : ι → Type} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
+    [∀ i, FiniteDimensional k (V i)] (e : A ≃ₐ[k] ∀ i, End k (V i)) (z : A) :
+    LinearMap.trace k A (LinearMap.mulLeft k z) =
+      ∑ i, (finrank k (V i) : k) * LinearMap.trace k (V i) (e z i) := by
+  have h : e.toLinearEquiv.conj (LinearMap.mulLeft k z) =
+      MathlibExt.piDiag fun i => LinearMap.mulLeft k (e z i) := by
+    refine LinearMap.ext fun x => ?_
+    change e (z * e.symm x) = _
+    rw [map_mul, AlgEquiv.apply_symm_apply]
+    rfl
+  rw [← LinearMap.trace_conj' _ e.toLinearEquiv, h, MathlibExt.trace_piDiag]
+  exact sum_congr rfl fun i _ => trace_mulLeft_end _
+
+/-- The coefficient of the identity through the Specht traces. -/
+theorem factorial_mul_coeff_one (n : ℕ) (z : MonoidAlgebra k (Perm (Fin n))) :
+    (n.factorial : k) * z 1 = ∑ i : PartitionIndex n,
+      (finrank k (SpechtSubmodule (k := k) i.1) : k) *
+        LinearMap.trace k _ ((spechtRepAt (k := k) i.2).asAlgebraHom z) := by
+  have h := RegularRepTrace.trace_mulLeft_eq_card_mul_coeff_one z
+  rw [Fintype.card_perm, Fintype.card_fin] at h
+  exact h.symm.trans (trace_mulLeft_of_algEquiv
+    (V := fun i : PartitionIndex n => SpechtSubmodule (k := k) i.1)
+    (SpechtWedderburnGeneral.spechtEquiv (k := k) n) z)
+
+/-! ### A diagonal element that isolates one content vector -/
+
+theorem exists_separating (q : ℕ) (t : ℕ → ℤ) (S : List (ℕ → ℤ)) :
+    ∃ (y : MonoidAlgebra k (Perm (Fin q))) (φ : (ℕ → ℤ) → k), ActsBy q y φ ∧
+      ActsBy (q + 1) (inclAlg q y) φ ∧ φ t = 1 ∧ (∀ a b, (∀ i < q, a i = b i) → φ a = φ b) ∧
+      ∀ s ∈ S, (∃ i < q, s i ≠ t i) → φ s = 0 := by
+  induction S with
+  | nil =>
+    refine ⟨1, 1, actsBy_one q, ?_, rfl, fun _ _ _ => rfl, fun s hs => absurd hs List.not_mem_nil⟩
+    rw [map_one]; exact actsBy_one _
+  | cons s S ih =>
+    obtain ⟨y, φ, h1, h2, h3, h4, h5⟩ := ih
+    by_cases hs : ∃ i < q, s i ≠ t i
+    · obtain ⟨i, hi, hne⟩ := hs
+      have hne' : ((t i : k) - s i) ≠ 0 := by
+        rw [sub_ne_zero]; exact_mod_cast hne.symm
+      let a : k := ((t i : k) - s i)⁻¹
+      refine ⟨a • (jucysMurphy q ⟨i, hi⟩ - algebraMap k _ (s i : k)) * y,
+        (fun c => a * ((c i : k) - s i)) * φ, ((actsBy_jucysMurphy ⟨i, hi⟩).affine a _).mul h1,
+        ?_, ?_, fun b c hbc => ?_, fun r hr hrt => ?_⟩
+      · rw [map_mul, map_smul, map_sub, AlgHom.commutes, inclAlg_jucysMurphy]
+        exact ((actsBy_jucysMurphy (Fin.castSucc ⟨i, hi⟩)).affine a _).mul h2
+      · rw [Pi.mul_apply, h3, mul_one]; exact inv_mul_cancel₀ hne'
+      · rw [Pi.mul_apply, Pi.mul_apply, h4 b c hbc, hbc i hi]
+      · rw [Pi.mul_apply]
+        rcases List.mem_cons.1 hr with rfl | hr
+        · rw [sub_self, mul_zero, zero_mul]
+        · rw [h5 r hr hrt, mul_zero]
+    · refine ⟨y, φ, h1, h2, h3, h4, fun r hr hrt => ?_⟩
+      rcases List.mem_cons.1 hr with rfl | hr
+      · exact absurd hrt hs
+      · exact h5 r hr hrt
+
+end QOU.BraidKnot.GelfandZetlinTrace

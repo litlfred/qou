@@ -1,3 +1,4 @@
+import QOU.PreTranscription.T2VacuumAetherHypothesisStrata
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Tactic.LinearCombination
@@ -93,11 +94,14 @@ theorem pow_add_two_diff (a b : R) (hab : a * b = 1) (n : ℕ) :
     a ^ (n + 2) - b ^ (n + 2) = (a + b) * (a ^ (n + 1) - b ^ (n + 1)) - (a ^ n - b ^ n) := by
   linear_combination (b ^ n - a ^ n) * hab
 
-/-- `W_n(δ) = U_{2n}(δ)/δ`: `W₀ = 0, W₁ = 1, W_{n+2} = (δ² − 2) W_{n+1} − W_n`, in `ℤ[δ]`. -/
-def evenU (δ : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (δ ^ 2 - 2) * evenU δ (n + 1) - evenU δ n
+/-- `W_n(δ) = U_{2n}(δ)/δ = u_n(δ² − 2)`, with `u_n` the canonical `chebU`: `W₀ = 0, W₁ = 1,
+W_{n+2} = (δ² − 2) W_{n+1} − W_n`, in `ℤ[δ]`. -/
+def evenU (δ : R) (n : ℕ) : R := T2VacuumAetherHypothesisStrata.chebU (δ ^ 2 - 2) n
+
+@[simp] theorem evenU_zero (δ : R) : evenU δ 0 = 0 := rfl
+@[simp] theorem evenU_one (δ : R) : evenU δ 1 = 1 := rfl
+theorem evenU_add_two (δ : R) (n : ℕ) :
+    evenU δ (n + 2) = (δ ^ 2 - 2) * evenU δ (n + 1) - evenU δ n := rfl
 
 variable {q qi s : R}
 
@@ -152,9 +156,9 @@ theorem even_carrier_bar_odd_part (hq : q * qi = 1) (hs : s ^ 2 = (q - qi) * s +
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n, ih with
-    | 0, _ => simp [evenU]
+    | 0, _ => simp
     | 1, _ =>
-      simp only [evenU, mul_one]
+      simp only [evenU_one, mul_one]
       exact ⟨by ring, by ring⟩
     | m + 2, ih =>
       have e1 := pow_add_two_diff (s ^ 2) ((s - (q - qi)) ^ 2) h1 m
@@ -163,8 +167,8 @@ theorem even_carrier_bar_odd_part (hq : q * qi = 1) (hs : s ^ 2 = (q - qi) * s +
       obtain ⟨a1, b1⟩ := ih (m + 1) (by omega)
       obtain ⟨a0, b0⟩ := ih m (by omega)
       refine ⟨?_, ?_⟩
-      · rw [e1, h3, a1, a0, hX]; simp only [evenU]; ring
-      · rw [e2, b1, b0, hX]; simp only [evenU]; ring
+      · rw [e1, h3, a1, a0, hX, evenU_add_two]; ring
+      · rw [e2, b1, b0, hX, evenU_add_two]; ring
 
 /-- **Odd carriers swap the roles:** for `s^{2n+1}` the bar-even part is a vacuum scalar times
 `eps` and the bar-odd part is `h` times a vacuum scalar (times `1`). Cleared by `2`. -/

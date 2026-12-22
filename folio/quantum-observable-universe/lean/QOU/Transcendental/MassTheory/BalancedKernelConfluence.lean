@@ -1,8 +1,7 @@
 import QOU.Transcendental.MassTheory.BalancedKernelConfluence.BalancedKernelTendstoSchwinger
 
 /-
-# Balanced q-Borel kernel confluence — the conditional weak-convergence
-# theorem (the named analytic gap of the merged conjecture campaign)
+# Balanced q-Borel kernel confluence — the weak-convergence theorem
 
 The rigorous kernel-convergence statement demanded by
 `docs/audits/2026-07-25-qborel-confluence-pos-attack.md` §4 gap 1: from
@@ -15,13 +14,10 @@ The rigorous kernel-convergence statement demanded by
       `BalancedMomentConfluence.tendsto_balancedNormalizerR`, and the
       corollary `balanced_kernel_tendsto_schwinger_of_confluence` there
       discharges `hmom` down to balanced-moment representability;
-(ii)  the Fréchet–Shohat method-of-moments theorem — a Mathlib gap,
-      carried as the hypothesis class
-      `QOU.MathlibExt.FrechetShohat.FrechetShohatStieltjes`;
-(iii) Carleman determinacy of `{k!}` — the divergence hypothesis is
-      Lean-PROVED (`BorelProperTimeMoment.carleman_divergence`, merged);
-      the classical Carleman ⇒ determinate step is a Mathlib gap,
-      carried as the class `CarlemanDeterminacyStieltjes`;
+(ii)  the Fréchet–Shohat method-of-moments theorem — PROVED in
+      `BalancedKernelTightness.tendsto_of_hasStieltjesMoments`;
+(iii) determinacy of `{k!}` — PROVED in `stieltjesDeterminate_factorial`
+      from `MeasureTheory.Measure.ext_of_integral_pow_eq`;
 
 it follows that the balanced kernel family converges weakly to the unit
 Schwinger measure `e^{−s}·ds`.
@@ -31,29 +27,20 @@ PROVED here (sorry-free):
 * `carlemanCondition_factorial` — the general `CarlemanCondition`
   predicate instantiated at `M k = k!`, definitionally the merged
   divergence proof (compose-don't-restate).
-* `stieltjesDeterminate_factorial` — CONDITIONAL on
-  `[CarlemanDeterminacyStieltjes]`: the factorial Stieltjes problem is
-  determinate. The only unproved input is the classical Carleman
-  theorem; its hypothesis is the Lean-proved divergence.
-* `eq_schwingerMeasure_of_factorial_moments` — CONDITIONAL determinacy
-  pin: any probability measure on `[0,∞)` with factorial moments IS the
-  Schwinger measure. This is the Attack-A "positive + right moments ⇒
-  the kernel is `e^{−s}ds`" forcing, now type-carried.
-* `balanced_kernel_tendsto_schwinger` — the MAIN conditional theorem:
-  under both classes, any sequence of probability measures on `[0,∞)`
-  whose `k`-th moments converge to `k!` converges weakly to the
-  Schwinger measure. (POS) survives the limit for free — the limit is a
-  `ProbabilityMeasure`.
-* `bindingKernel_measure_eq_schwinger` — the bridge to the merged
+* `stieltjesDeterminate_factorial` — the factorial Stieltjes problem is
+  determinate. General Carleman determinacy is not needed and is not
+  proved here.
+* `eq_schwingerMeasure_of_factorial_moments` — any probability measure on
+  `[0,∞)` with factorial moments is the Schwinger measure.
+* `balanced_kernel_tendsto_schwinger` — any sequence of probability
+  measures on `[0,∞)` whose `k`-th moments converge to `k!` converges
+  weakly to the Schwinger measure.
+* `bindingKernel_measure_eq_schwinger` — the bridge to the
   `BindingKernelSchwingerRepresentation` reduction class: a kernel
   satisfying that class's (open) hypotheses, packaged as a measure with
-  the factorial moment data, is FORCED (conditionally on
-  `[CarlemanDeterminacyStieltjes]`) to be the Schwinger measure.
+  the factorial moment data, is the Schwinger measure.
 
-NOT proved here (the honest residual, unchanged in kind):
-* the two classical theorems themselves (Mathlib gaps — the classes;
-  no instance exists or may be fabricated, §Axiomatization is NOT a
-  Proof);
+NOT proved here (the honest residual):
 * the Lean formalization of the per-`n` balanced moment confluence
   (audit §2; entered as hypothesis `hmom`) — DISCHARGED qualitatively in
   `QOU.Archimedean.BalancedMomentConfluence` (`tendsto_balancedNormalizerR`
@@ -94,11 +81,10 @@ satisfying the (open) hypotheses of
 and the keystone-forced factorial `ds/s`-moments — determines, once
 packaged as a probability measure with the corresponding Stieltjes
 moment data, the unit Schwinger measure: the two open conjecture
-hypotheses plus the classical Carleman theorem pin the kernel measure
-uniquely. This closes the loop `moments → measure` that the merged
+hypotheses pin the kernel measure uniquely. This closes the loop `moments → measure` that the merged
 `kernel_moments_eq_schwinger` (moment-level indistinguishability) left
 at the moment level. -/
-theorem bindingKernel_measure_eq_schwinger [CarlemanDeterminacyStieltjes]
+theorem bindingKernel_measure_eq_schwinger
     (Kb : ℝ → ℝ)
     [QOU.Archimedean.BorelProperTimeMoment.BindingKernelSchwingerRepresentation Kb]
     (μKb : Measure ℝ) (hprob : IsProbabilityMeasure μKb)

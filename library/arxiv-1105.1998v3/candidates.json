@@ -46,7 +46,7 @@
    "source_kind": "theorem",
    "number": "1",
    "name": null,
-   "statement": "For any x \u2208C\u2217\\ [p\u03bd+2; p], z \u00121 x \u0013 = (p\u22122\u03bd, p; p)\u221e \u03b8p \u0010 \u2212p2\u03bd+2 x \u0011 \u03b8p \u0010 \u2212p\u03bd+2 x \u0011 1\u03d51 \u00000, p1+2\u03bd; p, x \u0001 + (p2\u03bd, p; p)\u221e \u03b8p \u0010 \u2212p2 x \u0011 \u03b8p \u0010 \u2212p\u03bd+2 x \u0011 1\u03d51 \u00000, p1\u22122\u03bd; p, p\u22122\u03bdx \u0001 . (4)",
+   "statement": "For any x \u2208 C* \\ [p^{\u03bd+2}; p], z(1/x) = 1/(p^{-2\u03bd}, p; p)_\u221e \u00b7 \u03b8_p(-p^{2\u03bd+2}/x)/\u03b8_p(-p^{\u03bd+2}/x) \u00b7 1\u03c61(0; p^{1+2\u03bd}; p, x) + 1/(p^{2\u03bd}, p; p)_\u221e \u00b7 \u03b8_p(-p\u00b2/x)/\u03b8_p(-p^{\u03bd+2}/x) \u00b7 1\u03c61(0; p^{1-2\u03bd}; p, p^{-2\u03bd} x). (4)",
    "claim_domain": "math",
    "evidence_kind": "deductive-proof",
    "evidence_location": "in-paper",
@@ -64,7 +64,7 @@
    "claim_id": "arxiv-1105.1998v3#theorem:1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/QBeta/C1ConnectionPoles.lean:neg_zpow_split"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HahnExtonConnection.lean:connection_formula"
    ],
    "needs_lean_proof": false
   }
