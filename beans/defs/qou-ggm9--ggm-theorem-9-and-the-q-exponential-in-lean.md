@@ -14,10 +14,11 @@ updated_at: 2026-12-22T23:02:30Z
 parent: qou-dk7p
 ---
 
-Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFepCMM6CW. From round5/library-links/results-needing-proof.md. Branch `claude/ggm-theorem9-all-indices`, head f616bf38bb.
+Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFepCMM6CW. From round5/library-links/results-needing-proof.md. Branch `claude/ggm-theorem9-all-indices`, head 1901fc2a64.
 
 - [x] `arxiv-2012.00062v3#theorem:9`: (49), (52), (54), (55) for all integers m, l over any commutative ring, at q and at q^-1 (`QCalculus.GGMFigureEightAllIndices`). (53) is misprinted in the source: `symmetry` is the corrected law, `symmetry_as_printed_false` refutes the printed one.
 - [x] `arxiv-1107.5588v2#equation:34` and `arxiv-math-0311245v7#equation:51`, formal part (`QCalculus.QExponential`): product, (52), uniqueness up to a constant, (53), logarithm (sign error in the source, already noted in CitedClusterDilog).
 - [x] (54), `QOU.Transcendental.QCalculus.QExponentialAsymptotics`.
-- [ ] Ratchets against the merge base; owner card; PR; merge.
+- [x] 14 ratchets clean at 1901fc2a64; KG check passes; owner card posted 2026-12-22.
+- [ ] PR; merge.
 - [ ] After PR #17736 (library entries) and this one are merged: set the three claims to proved, linked to the theorems above.
