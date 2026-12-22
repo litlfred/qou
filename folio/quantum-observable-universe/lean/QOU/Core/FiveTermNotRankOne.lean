@@ -13,12 +13,12 @@ set_option autoImplicit false
 `f(y) + f(x) = f(xy) + f(x(1-y)/(1-xy)) + f(y(1-x)/(1-xy))` form a module of rank one. This file
 refutes it.
 
-Let `v, w` be two maps on a field `F` that turn products of nonzero elements into sums and vanish
+Let `v, w` be two maps on `ℚ` that turn products of nonzero elements into sums and vanish
 at `-1`. The function `f(x) = v(x) w(1-x) - w(x) v(1-x)`, with `f(0) = f(1) = 0`, satisfies the
 relation (`bracket_fiveTerm`). It is the pairing of `v ∧ w` with `x ∧ (1 - x)`, the symbol that
 vanishes on the five-term combinations in the definition of the Bloch group.
 
-On `F = ℚ` the pairs of `p`-adic valuations at `(2, 3)` and at `(2, 5)` give two solutions with
+The pairs of `p`-adic valuations at `(2, 3)` and at `(2, 5)` give two solutions with
 values `2, 0` and `0, 2` at `4, -4`. They pull back to every ring `H` with a ring homomorphism to
 `ℚ`, for example a Hecke algebra over `ℤ[q, q⁻¹]` with `q` and its generators sent to `1`.
 So no single `f₀` spans the solutions on `H` (`not_rank_one`).
@@ -30,40 +30,37 @@ So no single `f₀` spans the solutions on `H` (`not_rank_one`).
 
 namespace QOU.FiveTermNotRankOne
 
-section Field
-
-variable {F : Type*} [Field F]
+section Bracket
 
 /-- A map that turns products of nonzero elements into sums, and vanishes at `-1`. -/
-structure IsLog (v : F → ℤ) : Prop where
-  map_mul : ∀ x y : F, x ≠ 0 → y ≠ 0 → v (x * y) = v x + v y
+structure IsLog (v : ℚ → ℤ) : Prop where
+  map_mul : ∀ x y : ℚ, x ≠ 0 → y ≠ 0 → v (x * y) = v x + v y
   map_neg_one : v (-1) = 0
 
-variable {v w : F → ℤ}
+variable {v w : ℚ → ℤ}
 
 theorem IsLog.map_one (hv : IsLog v) : v 1 = 0 := by
   have := hv.map_mul 1 1 one_ne_zero one_ne_zero
   rw [mul_one] at this; omega
 
-theorem IsLog.map_div (hv : IsLog v) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
+theorem IsLog.map_div (hv : IsLog v) {x y : ℚ} (hx : x ≠ 0) (hy : y ≠ 0) :
     v (x / y) = v x - v y := by
   have := hv.map_mul (x / y) y (div_ne_zero hx hy) hy
   rw [div_mul_cancel₀ x hy] at this; omega
 
-open Classical in
 /-- `v(x) w(1-x) - w(x) v(1-x)`, extended by zero to `x = 0, 1`. -/
-noncomputable def bracket (v w : F → ℤ) (x : F) : ℤ :=
+def bracket (v w : ℚ → ℤ) (x : ℚ) : ℤ :=
   if x = 0 ∨ x = 1 then 0 else v x * w (1 - x) - w x * v (1 - x)
 
 theorem bracket_zero : bracket v w 0 = 0 := by simp [bracket]
 
 theorem bracket_one : bracket v w 1 = 0 := by simp [bracket]
 
-theorem bracket_of_ne {x : F} (h0 : x ≠ 0) (h1 : x ≠ 1) :
+theorem bracket_of_ne {x : ℚ} (h0 : x ≠ 0) (h1 : x ≠ 1) :
     bracket v w x = v x * w (1 - x) - w x * v (1 - x) := by simp [bracket, h0, h1]
 
 /-- The five-term relation, whenever `1 - xy ≠ 0`. -/
-theorem bracket_fiveTerm (hv : IsLog v) (hw : IsLog w) {x y : F} (hxy : 1 - x * y ≠ 0) :
+theorem bracket_fiveTerm (hv : IsLog v) (hw : IsLog w) {x y : ℚ} (hxy : 1 - x * y ≠ 0) :
     bracket v w y + bracket v w x =
       bracket v w (x * y) + bracket v w (x * (1 - y) / (1 - x * y)) +
         bracket v w (y * (1 - x) / (1 - x * y)) := by
@@ -73,11 +70,11 @@ theorem bracket_fiveTerm (hv : IsLog v) (hw : IsLog w) {x y : F} (hxy : 1 - x * 
   · subst hy0; simp [bracket_zero]
   by_cases hx1 : x = 1
   · subst hx1
-    have h : (1 : F) - y ≠ 0 := by simpa using hxy
+    have h : (1 : ℚ) - y ≠ 0 := by simpa using hxy
     simp [bracket_zero, bracket_one, div_self h]
   by_cases hy1 : y = 1
   · subst hy1
-    have h : (1 : F) - x ≠ 0 := by simpa using hxy
+    have h : (1 : ℚ) - x ≠ 0 := by simpa using hxy
     simp [bracket_zero, bracket_one, div_self h]
   have hX : 1 - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx1)
   have hY : 1 - y ≠ 0 := sub_ne_zero.mpr (Ne.symm hy1)
@@ -100,7 +97,7 @@ theorem bracket_fiveTerm (hv : IsLog v) (hw : IsLog w) {x y : F} (hxy : 1 - x * 
     hv.map_mul _ _ hx0 hy0, hw.map_mul _ _ hx0 hy0]
   ring
 
-end Field
+end Bracket
 
 /-- The `p`-adic valuation on `ℚ` is such a map. -/
 theorem isLog_padicValRat (p : ℕ) [Fact p.Prime] : IsLog (padicValRat p) where
