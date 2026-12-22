@@ -21,11 +21,15 @@ Session https://claude.ai/code/session_01Qmmkt8Qr87Pu1VXUdRF7iM, project thread 
 For a perfect normal subgroup N of G: an acyclic group A with a homomorphism onto N, and BG⁺ = BG with the cone on BA glued on, along a mapping cylinder. K_n(R) = π_n(BGL(R)⁺) with N = E(R), n ≥ 1, R any ring.
 
 ## Slices
-1. The logarithm of a comonoid map is primitive, in any braided preadditive monoidal category, without division. Proved on the branch: `MathlibExt/TruncatedLog.lean`, `MathlibExt/PrimitiveLogarithm.lean`.
-2. The acyclic group A for a perfect group.
+1. The logarithm of a comonoid map is primitive, in any braided preadditive monoidal category, without division. Proved on the branch: `MathlibExt/TruncatedLog.lean`, `MathlibExt/PrimitiveLogarithm.lean`. The local form (`isPrimitiveHom_comp_convLog`) is the one to use for coalgebras that are only locally conilpotent.
+2. The acyclic group A. Proved on the branch: `MathlibExt/FreeGroupHomology.lean` (H_n of a free group vanishes for n ≥ 2, any coefficients), `MathlibExt/GroupHomologyDirectedColimit.lean`, `MathlibExt/AcyclicCover.lean` (for every group P a functorial acyclic group whose image in P is the largest perfect subgroup). Stacked on PR #17747.
 3. The structure theorem: a conilpotent cocommutative Hopf algebra over a ℚ-algebra is the enveloping algebra of its primitives.
 4. The space BG⁺, π_1 = G/N, the homology isomorphism, the universal property; K_1 agrees with KTheory.KOne.
 5. The Künneth isomorphism for group homology, and K_n(R) ⊗ ℚ ≃ KTheory.RationalK R n, natural in R (rational Hurewicz for H-spaces).
+
+## State 2026-12-22 evening
+Slices 1 and 2 are on the branch, no sorry, axioms propext, Classical.choice, Quot.sound; owner card asks about the PR. Slices 3 to 5 are not started, and neither Milnor–Moore nor the plus construction is proved yet. Slice 3 can avoid PBW: the inverse H → U(P) is the convolution exponential of the logarithm of the identity.
+Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib.
 
 ## Done when
 K_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms.
