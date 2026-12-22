@@ -331,7 +331,7 @@ pub mod mpfr {
     /// buffer `precision_scalar::to_rug` uses.
     #[inline]
     pub fn bits_for_dps(dps: u32) -> u32 {
-        (dps as f64 * std::f64::consts::LOG2_10 + 8.0).ceil() as u32
+        ((dps as u64 * 332_193).div_ceil(100_000) + 8) as u32
     }
 
     /// `z(q) = q^3/(q^2+1)` at the precision of `q` (convention D).

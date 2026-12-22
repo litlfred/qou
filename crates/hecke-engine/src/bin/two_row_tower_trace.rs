@@ -298,9 +298,8 @@ fn trace_of_word(
     let last = std::sync::Mutex::new(Instant::now());
     if progress {
         eprintln!(
-            "level {nlev}: irrep dims {:?}, columns {total}, factor applications x dim = {total_work:.3e}",
+            "level {nlev}: irrep dims {:?}, columns {total}, factor applications x dim = {total_work}",
             reps.iter().map(|r| r.dim).collect::<Vec<_>>(),
-            total_work = total_work as f64 // display only
         );
     }
     // Chunks run in order; each finished chunk's exact sum is appended to the
@@ -338,14 +337,24 @@ fn trace_of_word(
                     let mut l = last.lock().unwrap();
                     if l.elapsed().as_secs() >= 10 || c == total {
                         *l = Instant::now();
-                        let el = t0.elapsed().as_secs_f64();
-                        let frac = w as f64 / total_work as f64; // display only
+                        let el_secs = t0.elapsed().as_secs();
+                        let permille = if total_work > 0 {
+                            ((w as u128) * 1000) / (total_work as u128)
+                        } else {
+                            1000
+                        };
                         // ETA from the work done in THIS process, not the resumed part.
-                        let fresh = (w - resumed_work) as f64 / (total_work - resumed_work) as f64;
-                        let eta = if fresh > 0.0 { el / fresh - el } else { 0.0 };
+                        let fresh_done = w.saturating_sub(resumed_work) as u128;
+                        let fresh_rem = total_work.saturating_sub(w) as u128;
+                        let eta_secs = if fresh_done > 0 {
+                            ((el_secs as u128) * fresh_rem) / fresh_done
+                        } else {
+                            0
+                        };
                         eprintln!(
-                            "  [{c}/{total} cols, {:.1}% work] elapsed {el:.0}s eta {eta:.0}s",
-                            100.0 * frac
+                            "  [{c}/{total} cols, {}.{}% work] elapsed {el_secs}s eta {eta_secs}s",
+                            permille / 10,
+                            permille % 10
                         );
                     }
                 }
@@ -425,7 +434,7 @@ fn self_check(q: &Float, prec: u32) -> Float {
         for (k, t) in tabs.iter().enumerate() {
             let rep = Irrep::new(n, k, t);
             let sig = factor_coeffs(q, &zero, &one, n + 1, prec);
-            let quad = factor_coeffs(q, &one, &h, n + 1, prec);
+            let hecke_quad = factor_coeffs(q, &one, &h, n + 1, prec);
             let mut t1 = Float::with_val(prec, 0);
             let mut t2 = Float::with_val(prec, 0);
             for j in 0..rep.dim {
@@ -440,7 +449,7 @@ fn self_check(q: &Float, prec: u32) -> Float {
                     apply(&rep, i, &sig, &mut a, &mut t1, &mut t2);
                     apply(&rep, i, &sig, &mut a, &mut t1, &mut t2);
                     let mut b = e(j);
-                    apply(&rep, i, &quad, &mut b, &mut t1, &mut t2);
+                    apply(&rep, i, &hecke_quad, &mut b, &mut t1, &mut t2);
                     for (x, y) in a.iter().zip(b.iter()) {
                         upd(Float::with_val(prec, x - y));
                     }
