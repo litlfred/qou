@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:15:38Z
-updated_at: 2026-12-22T10:44:23Z
+updated_at: 2026-12-22T10:54:55Z
 parent: qou-trd0
 ---
 
@@ -131,3 +131,5 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 ## 2026-12-22 — claimed, re-measured, on an owner card (thread "Drain the stability backlog chores", lane D4)
 
 On main `11ee557d6c` the probe still asserts `18Z+21N+1` and measures p, d, t, ³He, ⁴He = 18, 38, 58, 54, 74 (`16Z+20N+2`); Li-5/Li-6 still have no table. The paper now states `12Z+20N+14` in `mass-theory/per-nucleon-shift-additive-linearity.md` for the current word, so the probe tests neither law. Card "Fix three stale stability probes" (rec. A: move the probe to fsh-guts with a pointer to the paper's law).
+
+2026-12-22T10:55Z: owner chose "Fix all three". PR #17187 (issue #17186), head b148a22189, with the merge steward. Completes on merge.

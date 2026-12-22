@@ -9,7 +9,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-22T10:44:23Z
+updated_at: 2026-12-22T10:54:55Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -50,3 +50,5 @@ What is left is not a crash:
 Re-reading what each probe tests under convention D is a content question. It goes to the owner on a card (thread "Drain the stability backlog chores"); the probes and witnesses are not changed here.
 
 2026-12-22: on owner card "Fix three stale stability probes" in thread "Drain the stability backlog chores".
+
+2026-12-22T10:55Z: owner chose "Fix all three". PR #17187 (issue #17186), head b148a22189, with the merge steward. Completes on merge.
