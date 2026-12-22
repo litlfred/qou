@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-25T11:42:17.715789+00:00",
-  "commitSha": "0dead7f4afdae440e7d509b9a99a11bd713b6da3",
+  "computedAt": "2026-12-22T17:09:06.046610+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "c1_over_c0_eq_dressing",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 20,
   "computation": "probe-d-dressing-cross-a",
   "scriptFile": "probe_d_dressing_cross_a.py",
-  "scriptHash": "2664ce6e37d5",
-  "scriptCommitSha": "d5b4067b05d093095ad6868778acfaf05c2f4cb7",
+  "scriptHash": "359648d60749",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,8 +33,8 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "248f1a54d4f699f2"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

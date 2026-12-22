@@ -8,6 +8,7 @@ export default proof({
     "thm:jones-markov-trace",
     "prop:markov-pair-z2",
     "def:atomic-braid",
+    "prop:hoefsmit-seminormal-form",
   ],
   cites: ["jimbo1986", "macdonald1995", "jones1987"],
 });

@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hedenmalm-haimi2014",
+  "library": {
+    "docId": "arxiv-1303.0720v2",
+    "dir": "library/arxiv-1303.0720v2",
+    "pdf": "library/arxiv-1303.0720v2/1303.0720v2.pdf",
+    "stage": "candidates",
+    "pages": 41,
+    "sections": 53,
+    "arxiv": "1303.0720v2"
+  },
+  "type": "article-journal",
+  "title": "Asymptotic expansion of polyanalytic Bergman kernels",
+  "author": [
+    {
+      "family": "Hedenmalm",
+      "given": "Haakan"
+    },
+    {
+      "family": "Haimi",
+      "given": "Antti"
+    }
+  ],
+  "container-title": "Journal of Functional Analysis",
+  "volume": "267",
+  "page": "4667-4731",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1303.0720",
+  "DOI": "10.1016/j.jfa.2014.09.002",
+  "URL": "https://arxiv.org/abs/1303.0720",
+  "note": "PDF library/arxiv-1303.0720v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

@@ -3,12 +3,12 @@
   "description": "Authoritative 5\u2082=K_2 cyclotomic coefficients C_{5_2,n}(q) from Masbaum's twist-knot formula (masbaum2003), via the derived Kashaev-tail basis bridge C_{K,n}=(-1)^n q^{n(n+1)/2} f\u0303_{K,n}. Reproduces V_{5_2} at N=2; the self-calibrating heuristic matches exactly. scope-(b).",
   "audit_only": true,
   "tier": "symbolic-exact (cited authoritative formula)",
-  "computedAt": "2026-07-18T22:19:29.880665+00:00",
-  "commitSha": "76944209cd14a37795d665823121b113755b86d0",
+  "computedAt": "2026-12-22T16:26:32.467116+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_5two_masbaum_cyclotomic_probe.py",
-  "scriptHash": "44c4960b614a",
+  "scriptHash": "627e75b3deac",
   "assertions": [
     {
       "name": "masbaum_reproduces_jones_5two_at_N2",
@@ -53,5 +53,9 @@
     "reference": "masbaum2003 (DOI 10.2140/agt.2003.3.537); library/agt-v3-n1-p17-p/agt-v3-n1-p17-p.pdf",
     "lean": "QOU.QBeta.HabiroCyclotomicOddLocus (c52_1/c52_2/c52_3, sorry-free)",
     "supports": "#3966 b3ix"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

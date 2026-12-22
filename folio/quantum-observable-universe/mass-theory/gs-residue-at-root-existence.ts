@@ -8,6 +8,7 @@ export default conjecture({
     ref: "qou:BraidKnotOctonion.ResidueAtRoot",
     validation: "leanok",
   },
+  cites: ["habiro2004cyclotomic"],
   uses: [
     "conj:gs-graded-markov-trace-existence",
     "def:habiro-ring",
@@ -31,6 +32,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Residue at a root of unity defined as Habiro evaluation, with membership in the Habiro ring as the stated hypothesis; reality claimed only for bar-invariant elements. Owner card tap 17:28:04Z 2026-12-15, option \"Habiro evaluation\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-11-24", body: "Relocated from the block prose by the reading-order drain (qou-d4kh): and [Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition](#prop:residue-at-root) proves the residue is its image for any element of the Habiro ring." },
     { kind: "status", date: "2026-11-21", body: "The cyclotomic projection itself is now constructed (`QOU/BraidKnot/QHabiroCompletion.lean`, sorry-free), and `QOU.BraidKnot.ResidueAtRoot` has the instance `QHabiro.instResidueAtRoot`. The note below, which calls the projection the conjectural content, predates that. What remains open is membership of $\\Phi_q \\cdot \\mathrm{tr}_{M,\\ell}(T_w)$ in the Habiro ring, reality, and well-definedness modulo $J^{\\ell+1}$ (bean qou-rh4b)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition](#prop:residue-at-root) is stated conditionally on it." },

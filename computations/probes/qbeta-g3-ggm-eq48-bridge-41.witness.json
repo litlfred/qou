@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T09:06:54.643361+00:00",
-  "commitSha": "b6ddbbe84ed295cd08897afd4c54d56a2e345984",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:09:33.789304+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "integer_M_derived",
@@ -30,24 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 5,
   "computation": "qbeta-g3-ggm-eq48-bridge-41",
   "scriptFile": "qbeta_g3_ggm_eq48_bridge_41.py",
-  "scriptHash": "64b0854b0f33",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d34ac5721cd1",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_ggm_eq48_bridge_41.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_ggm_eq48_bridge_41.py"
   },
   "description": "A_omega step 3, u=0 calibration leg: numeric verification of GGM eq (48) for 4_1 at the substrate ray. Exact convergent G-series side vs order-3 exact asymptotic side; integer connection matrix M_I(0) DERIVED (not OCR-read, not fitted) and cross-checked against the Conjecture-10 W-transpose shape. Records the structural finding that the u=0 non-perturbative channel is ~1e-164 at the substrate while the deformed odd datum is O(1).",
   "contentBlock": "conj:im-q-physical-role",

@@ -12,12 +12,13 @@
   ],
   "label": "rem:two-filtration-bridge-small-cases",
   "kind": "remark",
-  "title": "Two-filtration bridge map verified at small partitions ($n \\leq 4$)",
+  "title": "Two-filtration bridge map compared with knot periods at small partitions ($n \\leq 4$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-b1-torus-knot-rows-theorem"
   ],
   "cites": [
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/neumann2004"
   ],
   "tags": [
     "two-filtration-bridge",
