@@ -228,7 +228,7 @@
   "QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean": 11,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxisUniqueness.lean": 1,
-  "QOU/Transcendental/MassTheory/HyperbolicIsometryAffine.lean": 5,
+  "QOU/Transcendental/MassTheory/HyperbolicIsometryAffine.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicIsometryReflection.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicMetric.lean": 8,
   "QOU/Transcendental/MassTheory/HyperbolicNormalization.lean": 4,
