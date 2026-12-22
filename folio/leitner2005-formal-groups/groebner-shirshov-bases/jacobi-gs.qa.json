@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "21e971cc24ad",
+          "ts": "fabaf0e30f0f",
+          "lean": "5eb5e87b87d2",
+          "lean_statement": "4572882ce6b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T13:36:54.441Z",
+        "reviewed_sha": "e154687dcbb1fa91a43748112c7ea4a40262e858",
+        "evidence": "prop_3_2_1: both directions for an alternating bracket on a free module with any linearly ordered basis over any commutative ring; Gröbner-Shirshov means the leading word of every nonzero element of the ideal contains a descent. The written proof is the Lean one: the Jacobi sum has degree one; the normal form is independent of the descent (disjoint and overlapping cases); triangularity in the graded lexicographic order."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T13:36:54.441Z"
+}

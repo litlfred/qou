@@ -36,11 +36,11 @@
       "two_A_minus_1": 7
     }
   ],
-  "scriptHash": "cf00cedaf01d",
+  "scriptHash": "1b01940c9724",
   "scriptCommitSha": "unknown",
-  "commitSha": "3a3f077c4a52b148f9b9ac11733a6e0380c4e877",
+  "commitSha": "b2e331ad1082a8f1694f26b2a18f11885fe06b10",
   "engine": "python",
-  "computedAt": "2026-12-05T04:49:46.699595+00:00",
+  "computedAt": "2026-12-22T16:03:19.037372+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

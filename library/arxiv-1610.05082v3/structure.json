@@ -878,5 +878,8 @@
     }
    ]
   }
- }
+ },
+ "duplicate_copies": [
+  "ising"
+ ]
 }
