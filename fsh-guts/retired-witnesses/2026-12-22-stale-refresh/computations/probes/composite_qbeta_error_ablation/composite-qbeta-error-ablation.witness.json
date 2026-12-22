@@ -1,0 +1,362 @@
+{
+ "description": "Exact ablation of the composite beta-minus Q-value error (diagnostic only).\n\nQ_pred(Z,N) = Q_n^QOU + B_pred(Z+1,N-1) - B_pred(Z,N)   (Table 3.4b form)\nQ_AME(Z,N)  = Q_n^exp + B_AME(Z+1,N-1)  - B_AME(Z,N)    (atomic masses, e-binding ignored)\n\nso the error splits EXACTLY, transition by transition, into\n    dQ = dQ_n + [dB(daughter) - dB(parent)],   dB = B_pred - B_AME,\nand dB itself splits into strong and Coulomb where the witness carries E_C.\n\nMeasured values (AME2020, CODATA Q_n) enter ONLY as the comparison boundary.\nNothing here is wired, fitted, or used in a proof. No float64 arithmetic:\nall values are parsed from strings into mpmath.mpf.\nInputs: computations/mass-table-comprehensive.witness.json (B_pred, B_3d_beta,\nB_3d_cas, E_C_corpus), computations/master-atlas-80dps.witness.json (Q_n^QOU),\ncomputations/data/ame2020.json.",
+ "exploratory": true,
+ "q0Anchor": "proton",
+ "q0AnchorReason": "reads B_pred and Q_n from witnesses computed at the proton pin",
+ "n_transitions": 1009,
+ "Qn_qou_MeV": "0.325433928735",
+ "Qn_exp_MeV": "0.78233355931",
+ "dQn_MeV": "-0.456899630575",
+ "D1_ame_closure_max_keV": "0.0359407",
+ "median_Q_AME_MeV": "4.22824",
+ "frac_Q_below_1MeV": "0.1388",
+ "beta_gap": {
+  "median_rel_err_full": "0.59928",
+  "mean_rel_err_full": "3.7073",
+  "median_rel_err_if_Qn_exact": "0.59411",
+  "median_rel_err_if_binding_exact": "0.10806",
+  "median_signed_dB_diff_MeV": "0.86645",
+  "median_abs_dB_diff_MeV": "3.0133",
+  "sq_err_share_Qn": "0.007663",
+  "sq_err_share_binding": "1.002",
+  "sq_err_cross_term_share": "-0.009733",
+  "by_parent_parity": {
+   "ee": {
+    "n": 188,
+    "median_dB_diff_MeV": "1.8683",
+    "median_abs_MeV": "3.0643"
+   },
+   "oo": {
+    "n": 320,
+    "median_dB_diff_MeV": "0.058893",
+    "median_abs_MeV": "3.0731"
+   },
+   "oddA": {
+    "n": 501,
+    "median_dB_diff_MeV": "1.0129",
+    "median_abs_MeV": "2.9514"
+   }
+  },
+  "by_A_band": {
+   "2-16": {
+    "n": 27,
+    "median_signed_dB_diff_MeV": "-10.951",
+    "median_rel_full": "0.67081"
+   },
+   "17-56": {
+    "n": 175,
+    "median_signed_dB_diff_MeV": "-3.1892",
+    "median_rel_full": "0.61438"
+   },
+   "57-150": {
+    "n": 514,
+    "median_signed_dB_diff_MeV": "0.65448",
+    "median_rel_full": "0.46161"
+   },
+   "151-400": {
+    "n": 293,
+    "median_signed_dB_diff_MeV": "2.8466",
+    "median_rel_full": "1.7344"
+   }
+  }
+ },
+ "casimir": {
+  "median_rel_err_full": "0.69535",
+  "mean_rel_err_full": "5.1988",
+  "median_rel_err_if_Qn_exact": "0.72424",
+  "median_rel_err_if_binding_exact": "0.10806",
+  "median_signed_dB_diff_MeV": "2.4805",
+  "median_abs_dB_diff_MeV": "3.9501",
+  "sq_err_share_Qn": "0.006375",
+  "sq_err_share_binding": "1.043",
+  "sq_err_cross_term_share": "-0.04959",
+  "by_parent_parity": {
+   "ee": {
+    "n": 188,
+    "median_dB_diff_MeV": "3.2259",
+    "median_abs_MeV": "4.2008"
+   },
+   "oo": {
+    "n": 320,
+    "median_dB_diff_MeV": "1.7665",
+    "median_abs_MeV": "3.7046"
+   },
+   "oddA": {
+    "n": 501,
+    "median_dB_diff_MeV": "2.6297",
+    "median_abs_MeV": "3.9501"
+   }
+  },
+  "by_A_band": {
+   "2-16": {
+    "n": 27,
+    "median_signed_dB_diff_MeV": "-10.8",
+    "median_rel_full": "0.66471"
+   },
+   "17-56": {
+    "n": 175,
+    "median_signed_dB_diff_MeV": "-2.6915",
+    "median_rel_full": "0.583"
+   },
+   "57-150": {
+    "n": 514,
+    "median_signed_dB_diff_MeV": "2.0662",
+    "median_rel_full": "0.46367"
+   },
+   "151-400": {
+    "n": 293,
+    "median_signed_dB_diff_MeV": "5.1987",
+    "median_rel_full": "2.9512"
+   }
+  }
+ },
+ "corpus_coulomb": {
+  "median_rel_err_full": "1.7587",
+  "mean_rel_err_full": "6.1171",
+  "median_rel_err_if_Qn_exact": "1.6518",
+  "median_rel_err_if_binding_exact": "0.10806",
+  "median_signed_dB_diff_MeV": "-8.3994",
+  "median_abs_dB_diff_MeV": "8.3994",
+  "sq_err_share_Qn": "0.002227",
+  "sq_err_share_binding": "0.9174",
+  "sq_err_cross_term_share": "0.08042",
+  "by_parent_parity": {
+   "ee": {
+    "n": 188,
+    "median_dB_diff_MeV": "-6.9828",
+    "median_abs_MeV": "6.9828"
+   },
+   "oo": {
+    "n": 320,
+    "median_dB_diff_MeV": "-9.6749",
+    "median_abs_MeV": "9.6749"
+   },
+   "oddA": {
+    "n": 501,
+    "median_dB_diff_MeV": "-8.2508",
+    "median_abs_MeV": "8.2508"
+   }
+  },
+  "by_A_band": {
+   "2-16": {
+    "n": 27,
+    "median_signed_dB_diff_MeV": "-12.239",
+    "median_rel_full": "0.7617"
+   },
+   "17-56": {
+    "n": 175,
+    "median_signed_dB_diff_MeV": "-7.7423",
+    "median_rel_full": "0.85527"
+   },
+   "57-150": {
+    "n": 514,
+    "median_signed_dB_diff_MeV": "-7.8115",
+    "median_rel_full": "1.6288"
+   },
+   "151-400": {
+    "n": 293,
+    "median_signed_dB_diff_MeV": "-9.7429",
+    "median_rel_full": "4.5774"
+   }
+  }
+ },
+ "corpus_coulomb_split": {
+  "n": 1009,
+  "median_pred_coulomb_step_MeV": "11.479",
+  "median_signed_dB_diff_MeV": "-8.3994",
+  "median_signed_dB_diff_strong_only_pred_MeV": "3.6894"
+ },
+ "attribution_reading": {
+  "note": "y = dB_diff (MeV); regressors are term-shape steps; a coefficient c means the model's binding lacks c * shape (sign: binding convention, B = +...). Diagnostic only.",
+  "beta_gap": {
+   "median_rel_err_after_removing_DIAGNOSTIC": {
+    "asym_only": "2.573",
+    "asym_pair": "2.634",
+    "asym_pair_const": "1.915",
+    "pair_only": "0.5925"
+   },
+   "coef_MeV": {
+    "const": "3.0346",
+    "asym_step_(N-Z)^2/A": "14.137",
+    "coul_step_Z(Z-1)/A^1/3": "0.47176",
+    "pair_step_d/sqrtA": "-9.1672",
+    "shell_cross": "0.53708"
+   },
+   "R2": "0.684",
+   "variance_share_lost_if_dropped": {
+    "asym_step_(N-Z)^2/A": "0.3152",
+    "coul_step_Z(Z-1)/A^1/3": "0.3654",
+    "pair_step_d/sqrtA": "0.08564",
+    "shell_cross": "0.001504"
+   },
+   "residual_rms_MeV": "2.9325",
+   "median_rel_err_after_reading_removed_DIAGNOSTIC": "0.4527"
+  },
+  "casimir": {
+   "median_rel_err_after_removing_DIAGNOSTIC": {
+    "asym_only": "2.922",
+    "asym_pair": "2.949",
+    "asym_pair_const": "2.297",
+    "pair_only": "0.7302"
+   },
+   "coef_MeV": {
+    "const": "2.8996",
+    "asym_step_(N-Z)^2/A": "14.047",
+    "coul_step_Z(Z-1)/A^1/3": "0.55686",
+    "pair_step_d/sqrtA": "-9.1892",
+    "shell_cross": "0.5281"
+   },
+   "R2": "0.7239",
+   "variance_share_lost_if_dropped": {
+    "asym_step_(N-Z)^2/A": "0.2732",
+    "coul_step_Z(Z-1)/A^1/3": "0.447",
+    "pair_step_d/sqrtA": "0.07554",
+    "shell_cross": "0.001277"
+   },
+   "residual_rms_MeV": "2.9256",
+   "median_rel_err_after_reading_removed_DIAGNOSTIC": "0.4523"
+  },
+  "corpus_coulomb": {
+   "median_rel_err_after_removing_DIAGNOSTIC": {
+    "asym_only": "0.5384",
+    "asym_pair": "0.5274",
+    "asym_pair_const": "0.4319",
+    "pair_only": "1.725"
+   },
+   "coef_MeV": {
+    "const": "2.7814",
+    "asym_step_(N-Z)^2/A": "14.001",
+    "coul_step_Z(Z-1)/A^1/3": "0.011899",
+    "pair_step_d/sqrtA": "-9.2055",
+    "shell_cross": "0.5175"
+   },
+   "R2": "0.524",
+   "variance_share_lost_if_dropped": {
+    "asym_step_(N-Z)^2/A": "0.4689",
+    "coul_step_Z(Z-1)/A^1/3": "0.0003527",
+    "pair_step_d/sqrtA": "0.131",
+    "shell_cross": "0.002118"
+   },
+   "residual_rms_MeV": "2.9224",
+   "median_rel_err_after_reading_removed_DIAGNOSTIC": "0.4538"
+  }
+ },
+ "alpha": {
+  "n": 1051,
+  "median_Q_AME_MeV": "4.7092",
+  "beta_gap": {
+   "median_rel_err": "1.784",
+   "median_signed_dQ_MeV": "-7.9661",
+   "reading_coef_MeV": {
+    "const": "144.78",
+    "asym_step": "-20.349",
+    "coul_step": "1.4114",
+    "surface_step_A^2/3": "181.63",
+    "pair_step": "-36.73",
+    "shell_cross": "3.2163"
+   },
+   "R2": "0.1077",
+   "median_rel_err_after_reading_DIAGNOSTIC": "1.05"
+  },
+  "casimir": {
+   "median_rel_err": "2.657",
+   "median_signed_dQ_MeV": "-12.571",
+   "reading_coef_MeV": {
+    "const": "142.36",
+    "asym_step": "-20.367",
+    "coul_step": "1.4877",
+    "surface_step_A^2/3": "178.32",
+    "pair_step": "-41.699",
+    "shell_cross": "3.2609"
+   },
+   "R2": "0.1401",
+   "median_rel_err_after_reading_DIAGNOSTIC": "1.055"
+  },
+  "corpus_coulomb": {
+   "median_rel_err": "2.708",
+   "median_signed_dQ_MeV": "12.922",
+   "reading_coef_MeV": {
+    "const": "140.53",
+    "asym_step": "-20.38",
+    "coul_step": "0.93441",
+    "surface_step_A^2/3": "175.81",
+    "pair_step": "-45.469",
+    "shell_cross": "3.2948"
+   },
+   "R2": "0.0508",
+   "median_rel_err_after_reading_DIAGNOSTIC": "1.055"
+  }
+ },
+ "worst_beta_gap": [
+  {
+   "Z": 89,
+   "N": 138,
+   "A": 227,
+   "Q_AME": "0.044756",
+   "Q_pred": "12.152"
+  },
+  {
+   "Z": 88,
+   "N": 140,
+   "A": 228,
+   "Q_AME": "0.04554",
+   "Q_pred": "12.183"
+  },
+  {
+   "Z": 94,
+   "N": 147,
+   "A": 241,
+   "Q_AME": "0.02078",
+   "Q_pred": "3.6461"
+  },
+  {
+   "Z": 75,
+   "N": 109,
+   "A": 184,
+   "Q_AME": "0.032746",
+   "Q_pred": "4.7653"
+  },
+  {
+   "Z": 28,
+   "N": 35,
+   "A": 63,
+   "Q_AME": "0.066977",
+   "Q_pred": "7.4157"
+  },
+  {
+   "Z": 96,
+   "N": 154,
+   "A": 250,
+   "Q_AME": "0.037582",
+   "Q_pred": "3.7554"
+  },
+  {
+   "Z": 46,
+   "N": 61,
+   "A": 107,
+   "Q_AME": "0.034046",
+   "Q_pred": "3.339"
+  },
+  {
+   "Z": 96,
+   "N": 151,
+   "A": 247,
+   "Q_AME": "0.043584",
+   "Q_pred": "3.7554"
+  },
+  {
+   "Z": 44,
+   "N": 62,
+   "A": 106,
+   "Q_AME": "0.039404",
+   "Q_pred": "3.3104"
+  },
+  {
+   "Z": 69,
+   "N": 102,
+   "A": 171,
+   "Q_AME": "0.096547",
+   "Q_pred": "7.5399"
+  }
+ ]
+}

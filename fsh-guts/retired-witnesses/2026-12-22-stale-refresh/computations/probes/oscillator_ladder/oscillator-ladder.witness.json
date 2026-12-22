@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "m_pi_MeV": "139.57039",
+    "m_N_model_MeV": "938.690305867037"
+  },
+  "Q1_spacing": {
+    "16": {
+      "hw_MeV": "12.2560031500",
+      "A_d_HO": "65.36535013",
+      "ratio_to_FG": "1.0181451"
+    },
+    "40": {
+      "hw_MeV": "8.87144289585",
+      "A_d_HO": "59.14295264",
+      "ratio_to_FG": "0.92122366"
+    },
+    "100": {
+      "hw_MeV": "6.58208557417",
+      "A_d_HO": "55.95672904",
+      "ratio_to_FG": "0.87159434"
+    },
+    "208": {
+      "hw_MeV": "5.07772170346",
+      "A_d_HO": "53.02203500",
+      "ratio_to_FG": "0.82588290"
+    },
+    "300": {
+      "hw_MeV": "4.49181453090",
+      "A_d_HO": "52.14453094",
+      "ratio_to_FG": "0.81221470"
+    }
+  },
+  "Q1_A_d_FG": "64.2004272066",
+  "Q2_isobar_curvature": {
+    "A4-300": {
+      "missing_before": "8.3006868",
+      "missing_after_HO": "2.8623331",
+      "fraction_removed": "0.655169"
+    },
+    "A4-16": {
+      "missing_before": "9.4162444",
+      "missing_after_HO": "4.4584508",
+      "fraction_removed": "0.526515"
+    },
+    "A17-56": {
+      "missing_before": "12.133218",
+      "missing_after_HO": "6.3093133",
+      "fraction_removed": "0.479997"
+    },
+    "A57-150": {
+      "missing_before": "7.9514977",
+      "missing_after_HO": "2.1612825",
+      "fraction_removed": "0.728192"
+    },
+    "A151-300": {
+      "missing_before": "7.4075854",
+      "missing_after_HO": "2.4217195",
+      "fraction_removed": "0.673076"
+    }
+  },
+  "Q3_A_Delta3_HO_median": {
+    "N_even": "-12.19993059",
+    "N_odd": "12.25705193",
+    "Z_odd": "11.04476484",
+    "Z_even": "-10.90046708"
+  },
+  "Q3_A_even_minus_odd": {
+    "N": "-24.45698252",
+    "Z": "-21.94523192"
+  },
+  "Q4_V0_median_rel_err": "1.7586718",
+  "Q4_V1_median_rel_err": "1.1417149",
+  "Q4_n": 1009,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"
+}

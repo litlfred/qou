@@ -1,0 +1,9 @@
+{
+  "Q5_slope_residual": "-0.21962762",
+  "n_residual": 1524,
+  "Q5_slope_AME": "-0.21974140",
+  "n_AME": 2163,
+  "prediction_window": "[-0.40, -0.25] (seniority + oscillator shells + contact); SEMF shape -0.5",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"
+}
