@@ -1,8 +1,7 @@
 ---
 # qou-notr
-$schema: bean/1.0.0
 title: The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - convention-d
     - reorg-2026-10-04
 created_at: 2026-08-22T07:40:00Z
-updated_at: 2026-10-04T15:24:58Z
+updated_at: 2026-12-22T15:16:23Z
 parent: qou-mub3
 ---
 
@@ -136,3 +135,5 @@ hygiene with a real trap — do not "correct" the printed tails by hand, since
 that is what produced them; either give the constants a producer or truncate to
 what is backed. Item 6 needs someone to decide which of the formula and the
 table is right, which is a math call. Item 7 is an owner decision.
+
+Claimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread.

@@ -1,14 +1,13 @@
 ---
 # qou-voa6
-$schema: bean/1.0.0
 title: 'qou-swiso: the bare Schur-Weyl iso is a surjection at N=2 -- three sites, one in the notation register'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T09:39:58Z
-updated_at: 2026-10-04T15:13:39Z
+updated_at: 2026-12-22T15:16:23Z
 parent: qou-mub3
 ---
 
@@ -88,3 +87,5 @@ symbol in the paper have **no QA coverage at all**.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+Claimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread.
