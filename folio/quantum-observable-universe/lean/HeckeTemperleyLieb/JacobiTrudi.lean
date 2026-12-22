@@ -11,13 +11,13 @@ Let `h_r(x)` be the complete symmetric polynomial in `x_1, …, x_N` over a comm
 `a_α(x) = a_δ(x) · det (h_{α_i − j}(x))`   (`alt_eq_jt`),
 
 with `a_α = det (x_i ^ α_j)` and `δ = (0, 1, …, N − 1)`. For `α = λ + δ` the determinant is the Schur
-polynomial of `λ` (`jt_expo`), the Jacobi–Trudi formula. No division is used.
+polynomial of `λ` (`jt_expo` in `BraidKnotOctonion/SchurCauchy.lean`), the Jacobi–Trudi formula. No division is used.
 
 Proof. The generating series `H = ∑ h_r T^r` satisfies `H · ∏ (1 − x_l T) = 1`. Leaving out the factor
 `l = i` gives `∑ x_i^r T^r = H · ∏_{l ≠ i} (1 − x_l T)`, and the last product has degree below `N`. So
 `x_i^α = ∑_{j < N} h_{α − j} c_{j i}` with coefficients `c` that do not depend on `α`. Taking
 determinants, `a_α = det (h_{α_i − j}) · det c`; for `α = δ` the first factor is triangular with ones
-on the diagonal, so `det c = a_δ`.
+on the diagonal, so `det c = a_δ`. Determinants are written as alternating sums (`vol`).
 
 -- Ref: [macdonald1995] I.3, (3.6).
 -/
@@ -142,48 +142,104 @@ theorem pow_eq_sum (x : Fin N → R) (i : Fin N) (α : ℕ) :
       rw [cof, coeff_prod_eq_zero _ _ _ (by simp at hj; omega), zero_mul]
   rw [a1, a2]
 
-open Matrix in
+/-! ### Alternating sums -/
+
+/-- The value on `F_1, …, F_N ∈ R^N` of the alternating form that is `1` on the standard basis:
+`∑_σ sgn(σ) ∏_a F_a(σ a)`. -/
+def vol (F : Fin N → Fin N → R) : R :=
+  ∑ σ : Equiv.Perm (Fin N), ((Equiv.Perm.sign σ : ℤ) : R) * ∏ a, F a (σ a)
+
+theorem vol_perm (F : Fin N → Fin N → R) (τ : Equiv.Perm (Fin N)) :
+    vol (F ∘ τ) = ((Equiv.Perm.sign τ : ℤ) : R) * vol F := by
+  rw [vol, vol, mul_sum]
+  refine Fintype.sum_equiv (Equiv.mulRight τ⁻¹) _ _ fun σ => ?_
+  have h1 : ∏ a, F a ((σ * τ⁻¹) a) = ∏ a, (F ∘ τ) a (σ a) := by
+    rw [← Equiv.prod_comp τ]
+    simp [Equiv.Perm.mul_apply]
+  have h2 : ((Equiv.Perm.sign τ : ℤ) : R) * ((Equiv.Perm.sign τ : ℤ) : R) = 1 := by
+    rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]; simp
+  rw [Equiv.coe_mulRight, h1, Equiv.Perm.sign_mul, Equiv.Perm.sign_inv, Units.val_mul, Int.cast_mul]
+  linear_combination (-(((Equiv.Perm.sign σ : ℤ) : R) * ∏ a, (F ∘ τ) a (σ a))) * h2
+
+theorem vol_of_tie (F : Fin N → Fin N → R) {a b : Fin N} (hab : a ≠ b) (h : F a = F b) :
+    vol F = 0 := by
+  refine sum_involution (fun σ _ => σ * Equiv.swap a b) (fun σ _ => ?_) (fun σ _ _ => ?_)
+    (fun _ _ => mem_univ _) (fun σ _ => ?_)
+  · have h1 : ∏ c, F c ((σ * Equiv.swap a b) c) = ∏ c, F c (σ c) := by
+      rw [← Equiv.prod_comp (Equiv.swap a b)]
+      refine prod_congr rfl fun c _ => ?_
+      rw [Equiv.Perm.mul_apply, Equiv.swap_apply_self]
+      rcases eq_or_ne c a with rfl | ha
+      · rw [Equiv.swap_apply_left, h]
+      rcases eq_or_ne c b with rfl | hb
+      · rw [Equiv.swap_apply_right, h]
+      · rw [Equiv.swap_apply_of_ne_of_ne ha hb]
+    rw [h1, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hab]
+    simp
+  · intro e
+    have := congrArg (fun τ : Equiv.Perm (Fin N) => τ a) e
+    simp only [Equiv.Perm.mul_apply, Equiv.swap_apply_left] at this
+    exact hab (σ.injective this).symm
+  · simp only [mul_assoc, Equiv.swap_mul_self, mul_one]
+
+/-- An alternating form on the images of `F_1, …, F_N` under a linear map with values `C_j` on the
+standard basis. -/
+theorem vol_mul (C F : Fin N → Fin N → R) :
+    vol (fun a i => ∑ j, C j i * F a j) = vol C * vol F := by
+  have h1 : vol (fun a i => ∑ j, C j i * F a j) =
+      ∑ f : Fin N → Fin N, (∏ a, F a (f a)) * vol (C ∘ f) := by
+    simp only [vol, prod_univ_sum, mul_sum, Fintype.piFinset_univ, prod_mul_distrib]
+    rw [sum_comm]
+    exact sum_congr rfl fun f _ => sum_congr rfl fun σ _ => by simp only [Function.comp_apply]; ring
+  rw [h1, vol.eq_def F, mul_sum]
+  symm
+  refine sum_of_injOn (fun σ : Equiv.Perm (Fin N) => (σ : Fin N → Fin N))
+    (fun σ _ τ _ e => DFunLike.coe_injective e) (fun _ _ => mem_univ _) (fun f _ hf => ?_)
+    fun σ _ => ?_
+  · have hinj : ¬ Function.Injective f := fun hinj =>
+      hf ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.1 hinj), mem_univ _, rfl⟩
+    simp only [Function.Injective, not_forall] at hinj
+    obtain ⟨a, b, h, hab⟩ := hinj
+    rw [vol_of_tie (C ∘ f) hab (by simp only [Function.comp_apply, h]), mul_zero]
+  · rw [vol_perm]; ring
+
 /-- `det (h_{α_i − j}(x))`. -/
-def jt (x : Fin N → R) (α : Fin N → ℕ) : R :=
-  (of fun a j : Fin N => hz x ((α a : ℤ) - (j : ℕ))).det
+def jt (x : Fin N → R) (α : Fin N → ℕ) : R := vol fun a j => hz x ((α a : ℤ) - (j : ℕ))
 
-open Matrix in
+theorem jt_eq_sum (x : Fin N → R) (α : Fin N → ℕ) :
+    jt x α = ∑ w : Equiv.Perm (Fin N), ((Equiv.Perm.sign w : ℤ) : R) *
+      ∏ a, hz x ((α a : ℤ) - (w a : ℕ)) := rfl
+
 theorem jt_stair (x : Fin N → R) : jt x (stair N) = 1 := by
-  rw [jt, det_of_lowerTriangular]
-  · refine prod_eq_one fun i _ => ?_
-    rw [of_apply, stair, hz_sub_of_le x le_rfl, Nat.sub_self, hsym_zero]
-  · intro i j hij
-    exact hz_sub_of_lt x (show (i : ℕ) < j from hij)
+  rw [jt_eq_sum, sum_eq_single (1 : Equiv.Perm (Fin N))]
+  · rw [Equiv.Perm.sign_one, prod_eq_one fun a _ => ?_]
+    · simp
+    · rw [Equiv.Perm.one_apply, stair, hz_sub_of_le x le_rfl, Nat.sub_self, hsym_zero]
+  · intro w _ hw
+    by_contra h0
+    have hle : ∀ a, w a ≤ a := fun a => not_lt.1 fun h => h0 (by
+      rw [prod_eq_zero (mem_univ a) (hz_sub_of_lt x h), mul_zero])
+    have hs : ∑ a, (w a : ℕ) = ∑ a : Fin N, (a : ℕ) := Equiv.sum_comp w fun a => (a : ℕ)
+    exact hw (Equiv.ext fun a =>
+      Fin.ext ((sum_eq_sum_iff_of_le fun a _ => Fin.le_def.1 (hle a)).1 hs a (mem_univ a)))
+  · exact fun h => absurd (mem_univ _) h
 
-open Matrix in
 theorem alt_eq_mul (x : Fin N → R) (α : Fin N → ℕ) :
-    alt x α = (of fun i j : Fin N => cof x i j).det * jt x α := by
-  rw [alt, jt, ← det_transpose (of fun a j : Fin N => hz x ((α a : ℤ) - (j : ℕ))), ← det_mul]
-  congr 1
-  ext i a
-  rw [mul_apply, of_apply, pow_eq_sum]
-  rfl
+    alt x α = vol (fun j i : Fin N => cof x i j) * jt x α := by
+  rw [jt, ← vol_mul, alt_eq_sum, vol]
+  simp only [pow_eq_sum]
 
 /-- **Alternants in the complete symmetric polynomials.** -/
 theorem alt_eq_jt (x : Fin N → R) (α : Fin N → ℕ) : alt x α = alt x (stair N) * jt x α := by
   rw [alt_eq_mul x (stair N), jt_stair, mul_one, ← alt_eq_mul]
 
-open Matrix in
-theorem jt_eq_sum (x : Fin N → R) (α : Fin N → ℕ) :
-    jt x α = ∑ w : Equiv.Perm (Fin N), ((Equiv.Perm.sign w : ℤ) : R) *
-      ∏ a, hz x ((α a : ℤ) - (w a : ℕ)) := by
-  rw [jt, ← det_transpose, det_apply']
-  rfl
-
-open Matrix in
 theorem jt_perm (x : Fin N → R) (σ : Equiv.Perm (Fin N)) (α : Fin N → ℕ) :
     jt x (α ∘ σ) = ((Equiv.Perm.sign σ : ℤ) : R) * jt x α :=
-  det_permute σ (of fun a j : Fin N => hz x ((α a : ℤ) - (j : ℕ)))
+  vol_perm (fun a j => hz x ((α a : ℤ) - (j : ℕ))) σ
 
-open Matrix in
 theorem jt_of_tie (x : Fin N → R) (α : Fin N → ℕ) {a b : Fin N} (hab : a ≠ b) (h : α a = α b) :
     jt x α = 0 :=
-  det_zero_of_row_eq hab (by funext j; simp only [of_apply, h])
+  vol_of_tie _ hab (by simp only [h])
 
 theorem map_hsym {S : Type*} [CommRing S] (φ : R →+* S) (x : Fin N → R) (r : ℕ) :
     φ (hsym x r) = hsym (fun i => φ (x i)) r := by simp [hsym]
