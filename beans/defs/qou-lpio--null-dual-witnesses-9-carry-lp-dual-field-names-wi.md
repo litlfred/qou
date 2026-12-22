@@ -2,13 +2,13 @@
 # qou-lpio
 $schema: bean/1.0.0
 title: 'Null-dual witnesses: 9 carry LP-dual field names with empty values — track the drain'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:49:12Z
-updated_at: 2026-12-22T10:37:18Z
+updated_at: 2026-12-22T12:12:51Z
 parent: qou-5vkl
 ---
 
@@ -138,3 +138,5 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-22 — claimed and drained (thread "Drain the stability backlog chores", lane D4, qou-sfms)
 
 The one null-dual witness left on main, `probes/frobenius-repose`, records `feasible: false` on every per-nucleus block: an infeasible LP has no optimum, so null duals are its result. PR #17166 (issue #17165) teaches the audit that, as it already excuses an all-below-threshold empty `active_set`. On the PR head: null-dual 0 (was 9 on 2026-08-24), offences 39 → 38. Completes on merge.
+
+2026-12-22: PR #17166 merged. null-dual is 0 on main. Status → completed.
