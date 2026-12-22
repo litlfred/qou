@@ -7,8 +7,8 @@
 //! which is what a container without a GPU has.
 //!
 //! The results are candidates (design note §10.1). The integration tests compare
-//! them with the CPU kernels in [`qou_shaders::cpu`]: word for word for the mod-p
-//! sweep, and within a stated `f32` tolerance for the drawing kernel.
+//! them word for word with the CPU kernels in [`qou_shaders::cpu`]. Both kernels are
+//! integer arithmetic, so no tolerance is involved.
 
 use bytemuck::cast_slice;
 use qou_shaders::cpu::Tri;
@@ -183,19 +183,19 @@ impl Gpu {
     }
 
     /// One 1 → 3 subdivision; the twin of [`qou_shaders::cpu::subdivide_expand`].
-    /// Drawing only.
-    pub fn subdivide_expand(&self, parents: &[Tri], w: [f32; 3]) -> Result<Vec<Tri>, GpuError> {
+    /// Drawing only. The weights must sum to [`qou_shaders::cpu::ONE`].
+    pub fn subdivide_expand(&self, parents: &[Tri], w: [u32; 3]) -> Result<Vec<Tri>, GpuError> {
         if parents.is_empty() {
             return Ok(Vec::new());
         }
-        let padded: Vec<f32> = parents.iter().flatten().flat_map(|v| [v[0], v[1], v[2], 1.0]).collect();
+        let padded: Vec<i32> = parents.iter().flatten().flat_map(|v| [v[0], v[1], v[2], 0]).collect();
         let buffers = [
             self.storage(cast_slice(&padded)),
             self.output(3 * 4 * padded.len() as u64),
-            self.uniform(cast_slice(&[w[0], w[1], w[2], 0.0])),
+            self.uniform(cast_slice(&[w[0], w[1], w[2], 0])),
         ];
         let bytes = self.run(&SUBDIVIDE_EXPAND, &buffers, 1, parents.len())?;
-        let f: Vec<f32> = words(&bytes).map(f32::from_le_bytes).collect();
+        let f: Vec<i32> = words(&bytes).map(i32::from_le_bytes).collect();
         Ok(f.chunks_exact(12).map(|t| [0, 4, 8].map(|k| [t[k], t[k + 1], t[k + 2]])).collect())
     }
 }

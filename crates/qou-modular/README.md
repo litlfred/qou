@@ -19,13 +19,12 @@ second half is the caller's exact gate.
 | `driver` | `lift_vector`: run a mod-p kernel prime by prime until stable | working |
 | `batch` | `ResidueBatch`: many residue vectors in one `u32` buffer, the GPU layout | working |
 | `laurent` | `lift_laurent`: Laurent polynomials in q from mod-p samples at several points | working |
-| `interval` | f64 interval with outward rounding, for on-screen readings only; `enclose`, `contains_rational`, division | working |
+| `interval` | closed interval with fixed-point integer endpoints, rounded outward, for on-screen readings; no floating point | working |
 
 Not here: the ring trait (`gs_basis::RingScalar`), Laurent polynomials in q
 (`gs_basis::LaurentPoly`), the compile-time modulus `ZMod<N>` (`qou-mesh`, PR #11108).
 
-`interval` has no transcendental operations: none is needed so far, and `f64`
-library functions give no error bound to round outward from.
+`interval` has no transcendental operations: none is needed so far.
 
 ```sh
 CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target cargo test -p qou-modular

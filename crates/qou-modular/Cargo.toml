@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/litlfred/qou"
-description = "Residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32."
+description = "Residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus a fixed-point interval for CPU-side readings. Pure Rust, builds to wasm32."
 
 [dependencies]
 gs-basis = { path = "../gs-basis" }

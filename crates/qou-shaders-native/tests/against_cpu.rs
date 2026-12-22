@@ -53,18 +53,13 @@ fn sweep_steps_match_word_for_word() {
 }
 
 #[test]
-fn subdivision_matches_to_f32_rounding() {
+fn subdivision_matches_word_for_word() {
     let gpu = Gpu::open().unwrap();
     let mut rng = Rng(42);
-    let mut coord = || rng.below(1 << 20) as f32 / (1 << 20) as f32;
-    let tris: Vec<cpu::Tri> = (0..1_000).map(|_| [[0; 3]; 3].map(|v| v.map(|_: i32| coord()))).collect();
-    let w = [0.25, 0.4, 0.35];
-    let want = cpu::subdivide_expand(&tris, w);
-    let got = gpu.subdivide_expand(&tris, w).unwrap();
-    assert_eq!(want.len(), got.len());
-    // Coordinates are below 1; three products and two sums stay within 4 rounding steps,
-    // with or without fused multiply-add.
-    for (a, b) in want.iter().flatten().flatten().zip(got.iter().flatten().flatten()) {
-        assert!((a - b).abs() <= 4.0 * f32::EPSILON, "{a} {b}");
+    // Coordinates over the whole i32 range, where the 32-bit sums come closest to overflow.
+    let tris: Vec<cpu::Tri> = (0..1_000).map(|_| [[0; 3]; 3].map(|v| v.map(|_| rng.next() as i32))).collect();
+    for shares in [[1, 1, 1], [5, 8, 7], [1, 0, 0], [1, 1_000_000, 1]] {
+        let w = cpu::weights(shares).unwrap();
+        assert_eq!(gpu.subdivide_expand(&tris, w).unwrap(), cpu::subdivide_expand(&tris, w));
     }
 }

@@ -1039,6 +1039,7 @@ name = "qou-shaders"
 version = "0.1.0"
 dependencies = [
  "naga",
+ "num-bigint",
  "serde",
  "serde_json",
 ]

@@ -12,3 +12,4 @@ serde_json = "1"
 
 [dev-dependencies]
 naga = { version = "31", features = ["wgsl-in"] }
+num-bigint = "0.4"
