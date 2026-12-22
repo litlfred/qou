@@ -116,4 +116,40 @@ $z_0 = D z$ with $D = \prod_\lambda D_\lambda^2$. Then
 $\Gamma(z_0) = D \cdot 1$ in $H_n(A, t)$. After specialisation to $R$, the image of $D$ is a product
 of powers of $q$ and of elements $\pm [m]_q$ with $1 \le m \le n$, so it is a
 unit, and dividing the image of $z_0$ by it gives $z \in H_n(R, q)$ with
-$\Gamma(z) = 1$. $\square$
+$\Gamma(z) = 1$.
+
+**(4) Splitting.** Let $A_n$ be $A$ with $[1]_t, \dots, [n]_t$ inverted. The map $t \mapsto q$
+extends to $A_n \to R$, so it is enough to find in $H_n(A_n, t)$ a full set of matrix units, that
+is, elements $E_{s s'}$ for each pair of standard tableaux of one shape, with
+$E_{s s'} E_{s' s''} = E_{s s''}$, all other products zero and $\sum_s E_{s s} = 1$, such that every
+$\sigma_i$ is a combination of them with coefficients in $A_n$. These relations are identities
+between elements, so they pass to $H_n(R, q)$.
+
+*The matrix units have coefficients in $A_n$.* Take the matrix units of the seminormal form over
+$K$. For the diagonal ones this is the computation in (3): the denominators are products of a power of $t$
+and of $\pm[m]_t$ with $m \le n$. For the others, let $s$ be a tableau
+of shape $\lambda$ in which $i$ and $i + 1$ lie in different rows and columns, let $\rho$ be the content of
+$i + 1$ minus the content of $i$, and let $s_i s$ be the tableau with the two entries exchanged. Then
+$E_{s_i s, s_i s}\, \sigma_i\, E_{s s} = b\, E_{s_i s, s}$, where $b$ is the matrix entry of $\sigma_i$.
+The basis vectors may be scaled so that $b = 1$ for $\rho > 0$, and then, for $\rho < 0$,
+
+$$
+  b \;=\; 1 + a_\rho a_{-\rho} \;=\; \frac{[\rho - 1]_t\, [\rho + 1]_t}{[\rho]_t^2},
+  \qquad a_\rho = \frac{t - t^{-1}}{1 - t^{-2\rho}} = \frac{t^{\rho}}{[\rho]_t} .
+$$
+
+Here $|\rho| \ge 2$. Also $|\rho| \le n - 1$: the row of the cell with the larger content and the
+column of the other cell have at most one cell in common, and together they contain at least $|\rho| + 1$ of the $n$
+cells of $\lambda$.
+So $b$ is a unit of $A_n$, and $E_{s_i s, s}$ has coefficients in $A_n$. Any two standard tableaux of the same shape are
+joined by a chain of such exchanges, and multiplying along the chain gives every $E_{s s'}$.
+
+*The generators.* The entries of $\sigma_i$ in the seminormal form are the $a_\rho$, the numbers $b$, and zeros, and
+$a_\rho = t^\rho / [\rho]_t$ with $1 \le |\rho| \le n - 1$. They all lie in $A_n$.
+
+*The isomorphism.* In $H_n(R, q)$ the matrix units give a map of $R$-algebras
+$\prod_\lambda \mathrm{End}_R(R^{\mathrm{SYT}(\lambda)}) \to H_n(R, q)$. It is onto, because its image contains
+the generators. Both sides are free of rank $n! = \sum_\lambda |\mathrm{SYT}(\lambda)|^2$, and a
+surjective map between free modules of the same finite rank over a commutative ring is injective. The relation
+$\tilde L_k E_{s s'} = t^{c}[c]_t\, E_{s s'}$, with $c$ the content of $k$ in $s$, holds over $K$, so it holds in
+$H_n(R, q)$, and it gives the stated action. $\square$

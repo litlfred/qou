@@ -472,17 +472,27 @@ theorem isUnit_numProd (u : Rˣ) {n : ℕ}
 variable {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1) (hq2 : GenericUnits q)
 
 include hqi hq2 in
-/-- **The split at a generic parameter, read on the Jucys–Murphy elements.** -/
+/-- **The split at a generic parameter, read on the Jucys–Murphy elements and on the
+generators.** -/
 theorem exists_split (n : ℕ)
     (hsep : ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
       ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
     ∃ e : Hecke K q qi n ≃ₐ[K]
         ∀ lam : Nat.Partition (n + 1), Module.End K (StandardYoungTableau (partitionShape lam) → K),
-      ∀ (s : Tab n), ∀ k ≤ n,
-        e (jm q qi n k) s.1 (Pi.single s.2 1) = num q qi (s.content k) • Pi.single s.2 1 := by
+      (∀ (s : Tab n), ∀ k ≤ n,
+        e (jm q qi n k) s.1 (Pi.single s.2 1) = num q qi (s.content k) • Pi.single s.2 1) ∧
+      ∀ (lam : Nat.Partition (n + 1)) (i : Fin n) (s t : StandardYoungTableau (partitionShape lam)),
+        e (Hecke.σ K q qi n i) lam (Pi.single t 1) s
+          = SeminormalRep.seminormalGen q n (partitionShape_card_succ lam) i s t := by
   let u : Kˣ := ⟨q, qi, hqi, (mul_comm qi q).trans hqi⟩
   refine ⟨(heckeWedderburnOf q qi hqi hq2 n hsep).trans
-    (AlgEquiv.piCongrRight fun lam => LinearMap.toMatrixAlgEquiv'.symm), fun s k hk => ?_⟩
+    (AlgEquiv.piCongrRight fun lam => LinearMap.toMatrixAlgEquiv'.symm), fun s k hk => ?_,
+    fun lam i s t => ?_⟩
+  swap
+  · change LinearMap.toMatrixAlgEquiv'.symm (SeminormalRep.seminormalRepOf q qi hqi hq2 n
+      (partitionShape_card_succ lam) (Hecke.σ K q qi n i)) (Pi.single t 1) s = _
+    rw [SeminormalRep.seminormalRepOf_σ]
+    simp [LinearMap.toMatrixAlgEquiv'_symm]
   have hu : IsUnit (q - qi) := by
     have h2 := hq2.isUnit (m := (2 : ℕ)) (by norm_num)
     rw [rzpow_natCast, show 1 - q ^ 2 = -q * (q - qi) by linear_combination -hqi] at h2
@@ -561,7 +571,7 @@ theorem exists_avg_laurent (n : ℕ) :
   set φ := algebraMap (LaurentPolynomial ℤ) GenericField
   have hu : φ (LaurentPolynomial.T 1) * φ (LaurentPolynomial.T (-1)) = 1 := by
     rw [← map_mul, T_mul_T_neg, map_one]
-  obtain ⟨e, he⟩ := exists_split (φ (LaurentPolynomial.T 1)) (φ (LaurentPolynomial.T (-1))) hu
+  obtain ⟨e, he, -⟩ := exists_split (φ (LaurentPolynomial.T 1)) (φ (LaurentPolynomial.T (-1))) hu
     genericUnits_genT n fun lam lam' h => by
       obtain ⟨m, hm⟩ := contentPowSum_separates genT (left_ne_zero_of_mul_eq_one hu)
         (notRootOfUnity_iff_genericUnits.2 genericUnits_genT) n lam lam' h
