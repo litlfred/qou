@@ -109,7 +109,6 @@ then `J` is `q`-holonomic: multiply every coefficient by the monic polynomial
 arguments clear denominators that vanish at finitely many `n`. -/
 theorem isQHolonomic_of_eventually (q : R) {J : ℕ → R} (P : QDiffOp R) (N : ℕ)
     (hP : ∀ n, N ≤ n → P.act q J n = 0) : IsQHolonomic R q J := by
-  classical
   set m : R[X] := ∏ k ∈ Finset.range N, (X - C (q ^ k)) with hm
   have hmon : m.Monic := monic_prod_of_monic _ _ fun k _ => monic_X_sub_C _
   obtain ⟨j₀, hj₀⟩ := P.nontrivial
@@ -134,40 +133,45 @@ section SumClosure
 variable {K : Type*} [CommRing K] [IsDomain K]
 
 omit [IsDomain K] in
+/-- Cut a recurrence of length `m + 1` at its top nonzero coefficient. -/
+theorem exists_top_recurrence_aux {q : K} {J : ℕ → K} :
+    ∀ (m : ℕ) (a : ℕ → K[X]), (∃ j ≤ m, a j ≠ 0) →
+      (∀ n, ∑ j ∈ Finset.range (m + 1), (a j).eval (q ^ n) * J (n + j) = 0) →
+      ∃ t : ℕ, ∃ a' : ℕ → K[X], a' t ≠ 0 ∧
+        ∀ n, ∑ j ∈ Finset.range (t + 1), (a' j).eval (q ^ n) * J (n + j) = 0
+  | m, a, ⟨j, hj, hja⟩, hrec => by
+    by_cases hm : a m = 0
+    · cases m with
+      | zero =>
+        obtain rfl : j = 0 := Nat.le_zero.mp hj
+        exact absurd hm hja
+      | succ m' =>
+        have hjm : j ≤ m' := by
+          rcases Nat.lt_or_ge j (m' + 1) with h | h
+          · omega
+          · obtain rfl : j = m' + 1 := le_antisymm hj h
+            exact absurd hm hja
+        refine exists_top_recurrence_aux m' a ⟨j, hjm, hja⟩ fun n => ?_
+        have h := hrec n
+        rw [Finset.sum_range_succ, hm, eval_zero, zero_mul, add_zero] at h
+        exact h
+    · exact ⟨m, a, hm, hrec⟩
+
+omit [IsDomain K] in
 /-- **Normal form.** An annihilating operator can be cut at its top nonzero coefficient:
 `∑_{j ≤ t} a_j(q^n) J(n+j) = 0` for all `n`, with `a_t ≠ 0` (here `t = 0` is allowed). -/
 theorem exists_top_recurrence {q : K} {J : ℕ → K} (P : QDiffOp K) (hP : P.Annihilates q J) :
     ∃ t : ℕ, ∃ a : ℕ → K[X], a t ≠ 0 ∧
       ∀ n, ∑ j ∈ Finset.range (t + 1), (a j).eval (q ^ n) * J (n + j) = 0 := by
-  classical
   let a : ℕ → K[X] := fun j => if h : j < P.order + 1 then P.coeff ⟨j, h⟩ else 0
-  set S := (Finset.range (P.order + 1)).filter (fun j => a j ≠ 0) with hS
-  have hne : S.Nonempty := by
-    obtain ⟨j₀, hj₀⟩ := P.nontrivial
-    refine ⟨j₀.val, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr j₀.isLt, ?_⟩⟩
-    simpa [a, j₀.isLt] using hj₀
-  have ht := Finset.mem_filter.mp (S.max'_mem hne)
-  rw [Finset.mem_range] at ht
-  refine ⟨S.max' hne, a, ht.2, fun n => ?_⟩
+  obtain ⟨j₀, hj₀⟩ := P.nontrivial
+  refine exists_top_recurrence_aux P.order a
+    ⟨j₀.val, Nat.lt_succ_iff.mp j₀.isLt, by simpa [a, j₀.isLt] using hj₀⟩ fun n => ?_
   have h := hP n
   simp only [QDiffOp.act] at h
-  have hbig : ∑ j ∈ Finset.range (P.order + 1), (a j).eval (q ^ n) * J (n + j) = 0 := by
-    rw [← Fin.sum_univ_eq_sum_range (fun j => (a j).eval (q ^ n) * J (n + j))]
-    rw [← h]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    simp [a, j.isLt]
-  rw [← hbig]
-  have hlt := ht.1
-  refine Finset.sum_subset (fun x hx => ?_) fun j hj hnot => ?_
-  · rw [Finset.mem_range] at hx ⊢
-    omega
-  have hj' : a j = 0 := by
-    by_contra hne'
-    have hmem : j ∈ S := Finset.mem_filter.mpr ⟨hj, hne'⟩
-    have := S.le_max' j hmem
-    rw [Finset.mem_range] at hnot
-    omega
-  simp [hj']
+  rw [← Fin.sum_univ_eq_sum_range (fun j => (a j).eval (q ^ n) * J (n + j)), ← h]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  simp [a, j.isLt]
 
 /-- **Every shift is a polynomial combination of the first `t` values**, up to a nonzero
 polynomial factor: for each `k` there are `E ≠ 0` and `r_i` with
@@ -176,7 +180,6 @@ theorem shift_rep {q : K} (hq : q ≠ 0) {J : ℕ → K} (t : ℕ) (a : ℕ → 
     (hrec : ∀ n, ∑ j ∈ Finset.range (t + 1), (a j).eval (q ^ n) * J (n + j) = 0) :
     ∀ k, ∃ E : K[X], E ≠ 0 ∧ ∃ r : Fin t → K[X],
       ∀ n, E.eval (q ^ n) * J (n + k) = ∑ i : Fin t, (r i).eval (q ^ n) * J (n + i) := by
-  classical
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -246,7 +249,6 @@ operator. -/
 theorem isQHolonomic_add {q : K} (hq : q ≠ 0) {J₁ J₂ : ℕ → K}
     (h₁ : IsQHolonomic K q J₁) (h₂ : IsQHolonomic K q J₂) :
     IsQHolonomic K q (fun n => J₁ n + J₂ n) := by
-  classical
   obtain ⟨P₁, hP₁⟩ := h₁
   obtain ⟨P₂, hP₂⟩ := h₂
   obtain ⟨t₁, a₁, ha₁, hrec₁⟩ := exists_top_recurrence P₁ hP₁
