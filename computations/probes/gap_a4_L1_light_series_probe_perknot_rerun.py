@@ -86,7 +86,7 @@ COMPUTE_DIR = HERE.parent
 Q_0_50DPS = Q_50_DIGIT_STR
 
 # Per-knot hyperbolic volumes — identical to the original probe.
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z1 = mp.mpf("12.776")
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 

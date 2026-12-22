@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-16T13:20:05.920Z",
         "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
         "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "61568ced995e",
+          "ts": "c86d850519d1",
+          "lean": "8c97dd7a161a",
+          "lean_statement": "bfb36c3713de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:54.091Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Scope sentence and narrower title added (owner card 2026-12-22): items 2-4 are stated as holding in the propositional model W, which is what the Lean proves."
       }
     ]
   },
-  "updated_at": "2026-12-16T13:20:05.920Z"
+  "updated_at": "2026-12-22T15:09:54.091Z"
 }
