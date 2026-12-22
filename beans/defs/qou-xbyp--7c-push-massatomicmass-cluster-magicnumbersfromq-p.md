@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-22T17:03:31Z
+updated_at: 2026-12-22T17:08:35Z
 parent: qou-rtxm
 ---
 
@@ -52,3 +52,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. Re-measuring on main first.
+
+## 2026-12-22: re-measured on main 63191e01e9
+MagicNumbersFromQ, RogersSzegoInhabited and TauQuantumIntegerForm carry no real type in code. mass_categorical_descent generalises to values in any additive commutative monoid; the patch compiles and adds nothing to the base-ring audit (/mnt/project-files/r5-f6a-work/mass-categorical-descent-generic-ring.patch) and waits for an owner card. PaddedShapeLevelRational is the only file left; it needs the ring form of the QPartitionCombinatorics bracket.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

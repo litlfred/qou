@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-12-22T17:03:31Z
+updated_at: 2026-12-22T17:08:35Z
 parent: qou-10v9
 ---
 
@@ -81,3 +81,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. Landing the 2026-12-19 probe run.
+
+## 2026-12-22: probe rebuilt and run
+The files of the 2026-12-19 run were gone, so the probe was written again from the preregistration, with no amendments. Same answers: H1 no negative in 1276 + 2720 sector values; H2 1276 of 1276 exact; H3 split formula exact, all m = 6 differences nonzero; H4 order 4 in 48 of 48. New: the interface multiplies every sector value at m <= 6 by one scalar that depends on the second nucleon word only. Files until the PR: /mnt/project-files/r5-f6a-work/gg_flavour_sector_tower/. Goes into the next compute PR after #17401 merges.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
