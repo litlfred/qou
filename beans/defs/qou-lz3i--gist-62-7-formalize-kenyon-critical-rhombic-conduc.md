@@ -2,7 +2,7 @@
 # qou-lz3i
 $schema: bean/1.0.0
 title: 'Gist §6.2 & §7: Formalize Kenyon critical rhombic conductance D*D factorization on (111) FCC belts and cite Joyce elliptic G_FCC(0) / Brio–Wu'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - dec
     - lean
 created_at: 2026-12-08T14:04:44Z
-updated_at: 2026-12-22T10:37:10Z
+updated_at: 2026-12-22T12:45:00Z
 parent: qou-o9iw
 ---
 
@@ -34,3 +34,5 @@ Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain
 Part (1) is on main (145991b4ca, `QOU/Core/KenyonDiracLaplacian.lean`). The FCC (111) step is in PR #17174 (issue #17173): `QOU/Core/KenyonFcc111.lean` proves the (111) layer is the image of a(1,-1,0) + b(0,1,-1), proves corner balance on the triangular torus for every period, and states `kenyon_fcc111`, Lemma 6.1 with no hypothesis on the graph. Strangler clean. Left on this bean after merge: derive `CornerBalanced` for a general planar map from a rotation system.
 
 ## 2026-12-22: PR #17174 merged (FCC (111) corner balance). The follow-on, corner balance for every rotation system, is PR #17189 with the steward; close this bean when it merges.
+
+## Completed 2026-12-22: #17189 merged (corner balance for every rotation system). Kenyon Lemma 6.1 needs no graph hypothesis.

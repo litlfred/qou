@@ -2,7 +2,7 @@
 # qou-v62n
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result lem:generator-choice (provedIn madlenerreinert1993)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T12:45:00Z
 ---
 
 Block `lem:generator-choice` (folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.ts) is provedIn `madlenerreinert1993` (§3 (reduction by unital Gröbner generators)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-v62n"]`.
@@ -30,3 +30,5 @@ Lean proof drafted on branch claude/ugb-generator-choice-1797936982: `UGB.Unital
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; proved on local branch lane2-markov-weights at 16f2c7352e, waiting for the owner card. `UGB.UnitalGroebner.GeneratorChoice.generator_choice` (folio/unital-groebner-bases/lean/UGB/UnitalGroebner/GeneratorChoice.lean), any commutative ring R, any algebra with a well-ordered R-basis: a divisor h in I in one division step can be replaced by a generator. Axioms propext, Classical.choice, Quot.sound. lean.ref added, provedIn removed. Close when merged.
 
 2026-12-22 (moved here from the front-matter field updated_at, which it had broken; text as written): `UGB.UnitalGroebner.GeneratorChoice.generator_choice` (folio/unital-groebner-bases/lean/UGB/UnitalGroebner/GeneratorChoice.lean), any commutative ring R, any algebra with a well-ordered R-basis: a divisor h in I in one division step can be replaced by a generator. Axioms propext, Classical.choice, Quot.sound. lean.ref added, provedIn removed.
+
+## Completed 2026-12-22: PR #17213 merged; lem:generator-choice lean.ref = UGB.UnitalGroebner.GeneratorChoice.generator_choice.
