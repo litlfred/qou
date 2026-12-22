@@ -8,7 +8,7 @@ priority: normal
 tags:
     - braid-pullback-t3
 created_at: 2026-12-15T20:30:00Z
-updated_at: 2026-12-15T20:30:00Z
+updated_at: 2026-12-22T11:10:00Z
 ---
 
 conj:bond-order-eq-jet-degree now has a defined left side, the cluster n-body terms V_n of def:cluster-n-body-term (Mobius inversion of the Markov traces of the sub-braids). The right side gr_n needs the jet-prefix filtration fixed by card 13 (Wedderburn block idempotents, conj:jet-prefix-gb-filtration).
@@ -27,3 +27,6 @@ I did not compute anything: each side of the test is missing one of its inputs. 
 3. **There is no canonical nuclear-core word for the deuteron or ⁴He.** `def:cluster-n-body-term` deletes strands from "the atomic braid ... each nucleon a block of three strands", but `def:atomic-braid` lives in H_{A+Z} (electrons included) and its own text says it cannot be a word on 3A strands. The electron-free core B_K ∈ H_{3A} is meant instead. The old interface-letter core words were superseded by the γγ ruling (owner 2026-11-15), and the γγ-selected per-nucleus word is still open (`qou-99qc`; `nuc11_interleaved` fails the whole-word SDP). Computing V_n on any particular word now would measure that word, not the nucleus.
 
 Next honest step, once #14997 lands: add the map n ↦ levels (or a gr_n defined directly by body order) to `conj:bond-order-eq-jet-degree`, and settle the core word for A = 2 and 4. After that the test is cheap: about 2^A sub-braid traces plus one Wedderburn split per nucleus. Stays todo.
+
+## 2026-12-22 — re-checked (thread "Define and report the T3 braid conjectures")
+Blocker 1 clears when PR #14997 merges (owner tapped "Merge all three" 10:59Z; handed to the merge steward). Blocker 2 is met by the statement in #14997: the level map n -> j(n) is part of the conjecture (existential), so the test is "for each n, is V_n equal to tr_M(T_w eps_j) for some level j", with no map chosen after the fact. Blocker 3 remains: no canonical electron-free core word for A = 2 and 4 (owner call qou-99qc). Stays todo until that word is fixed.
