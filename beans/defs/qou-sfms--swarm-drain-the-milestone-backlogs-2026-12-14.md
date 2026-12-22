@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T12:01:59Z
+updated_at: 2026-12-22T12:11:59Z
 parent: qou-swrm
 ---
 
@@ -423,3 +422,6 @@ Checked against qou `main` at `6395eb2455`.
 ## 2026-12-22 lane D (then D4) progress — thread "Drain the stability backlog chores"
 
 Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vfy1 disagreements 2 → 0, ACCURACY AME row). With merge steward: #17156 (q0 stamps, qou-3f7a), #17166 (hollowness audit, qou-lpio), #17187 (three stale probes, qou-ncyx/g94g/36i2; owner card "Fix all three"). Filed: qou-c69j, qou-8089. qou-lpc1 handed to the steward cache lane.
+
+
+- 2026-12-22 drum thread: claimed qou-jyax (Ram Thm 3.23 proof drafted; owner card posted).
