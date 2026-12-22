@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T11:05:05Z
+updated_at: 2026-12-22T11:35:00Z
 parent: qou-swrm
 ---
 
@@ -388,3 +388,7 @@ Six beans claimed. qou-lz3i: (111) layer specialisation in PR #17174, handed to 
 ## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
 
 Lane C progress: 28 beans closed so far. PR #17149 (seven conjectures proved) passes all gates at fff922e50f and waits for the owner's merge card. A second card asks to open a PR for qou-ga2n and qou-sq0y. Most of what is left is open conjectures, epics and owner questions.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1 (older half of the open conjectures). Lean proved, waiting on one owner card: qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9 (branch `claude/project-thread-b1d7sm`, commit 444b8e376a). Closed with evidence from main: qou-1v16, qou-gcwm, qou-4hbq. Released: qou-1t4i (needs litlfred/qou-private). Nothing merged by this lane yet.

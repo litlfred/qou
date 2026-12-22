@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T10:49:51Z
+updated_at: 2026-12-22T11:35:00Z
 parent: qou-i6e2
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T10:27:52Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 The gap is proved in Lean: `QOU/BringsSurface/BringEnstrophyGap.lean` (branch claude/project-thread-b1d7sm, commit f81747e27f). `bring_gap` (5 − s)|w|² ≤ ⟨w, Δ₂w⟩ for mean-zero w, `gap_attained` (best constant), `bring_enstrophy_decay` (no spectral hypothesis). Any linearly ordered commutative ring with s ≥ 0, s² = 5. No sorry; standard axioms. Left: the content block, which needs the owner.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Restated with explicit sums over `K` (no `Matrix`, no `LinearMap`), branch `claude/project-thread-b1d7sm`, commit 444b8e376a. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges. The planned paper block can follow `prop:discrete-energy-circulation`, drafted in thread "lane 3" (session_01Qmmkt8HDzHDC9BvCbvJ2tW).
