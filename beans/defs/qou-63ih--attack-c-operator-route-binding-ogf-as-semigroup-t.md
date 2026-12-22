@@ -2,13 +2,13 @@
 # qou-63ih
 $schema: bean/1.0.0
 title: 'Attack C: operator route — binding OGF as semigroup trace of (an isospectral relative of) the Jacobian Laplacian'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T11:53:44Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T10:43:08Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Attack C: operator route — binding OGF as semigroup trace of (an isospectral relative of) the Jacobian Laplacian. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T10:43:08Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
