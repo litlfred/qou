@@ -658,6 +658,7 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.DrinfeldKohnoThree
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpLogTrunc
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpTrunc
 import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
+import QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.FourStrand
 import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
 import QOU.BraidsAndKnots.HAdicDrinfeld.Hexagon
