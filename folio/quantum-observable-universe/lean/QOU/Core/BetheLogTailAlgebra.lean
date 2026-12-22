@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -18,8 +17,6 @@ Two ring-level facts behind the proved tail bound for the 1S Bethe-log series
   `1 = (1 − x) Σ_{j<L} x^j + x^L`, and for `0 ≤ ρ ≤ 1`, `0 ≤ s ≤ 1` the cut-off part obeys
   `0 ≤ (ρ s)^L` and `(ρ s)^L (1 − ρ) ≤ ρ^L s^L (1 − ρ s)`, i.e. the remainder
   `(ρ s)^L / (1 − ρ s)` lies between `0` and `ρ^L s^L / (1 − ρ)`.
-* `tk_integrand`, `cut_gen`, `denom_cut`: the pointwise identities that the integral lemmas in
-  `QOU.Transcendental.Observations.BetheLogTail` integrate (any ordered field, or any field).
 -/
 
 namespace QOU.Core.BetheLogTail
@@ -45,50 +42,5 @@ theorem geom_cut_bracket {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrder
   have hp : 0 ≤ ρ ^ L * s ^ L := mul_nonneg (pow_nonneg hρ0 L) (pow_nonneg hs0 L)
   have h : 1 - ρ ≤ 1 - ρ * s := by nlinarith
   exact mul_le_mul_of_nonneg_left h hp
-
-/-- Pointwise form of Lemma 1. -/
-theorem tk_integrand {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (n : ℕ) {w : F} (hw : 0 ≤ w) :
-    ((n : F) + 2) * (w ^ (2 * n + 1) * (1 + w) ^ 3 * (w ^ 2 - ((n : F) + 1) / ((n : F) + 3))
-        / (w + ((n : F) + 1) / ((n : F) + 3)))
-      = 2 * (w ^ (2 * n + 2) * (1 + w) ^ 2 * (1 - w) / (((n : F) + 1) + ((n : F) + 3) * w))
-        + (((n : F) + 2) * w ^ (2 * n + 5) + (2 * (n : F) + 6) * w ^ (2 * n + 4)
-            + 4 * w ^ (2 * n + 3) + (-2 * (n : F) - 2) * w ^ (2 * n + 2)
-            - ((n : F) + 2) * w ^ (2 * n + 1)) := by
-  have hn : (0:F) ≤ n := Nat.cast_nonneg n
-  have h3 : (n : F) + 3 ≠ 0 := by positivity
-  have hd : ((n : F) + 1) + ((n : F) + 3) * w ≠ 0 := by positivity
-  have hd' : w + ((n : F) + 1) / ((n : F) + 3) ≠ 0 := by
-    have : 0 < ((n : F) + 1) / ((n : F) + 3) := div_pos (by positivity) (by positivity)
-    exact ne_of_gt (by linarith)
-  have key : w + ((n : F) + 1) / ((n : F) + 3) = (((n : F) + 1) + ((n : F) + 3) * w) / ((n : F) + 3) := by
-    field_simp; ring
-  rw [key]
-  field_simp
-  ring
-
-/-- Geometric cut over any field: if `D = K (1 − ρ s)` with `D, K ≠ 0`, then
-`s / D = (1/K) Σ_{j<L} ρ^j s^{j+1} + (ρ s)^L s / D`. -/
-theorem cut_gen {F : Type*} [Field F] (ρ s D K : F) (L : ℕ) (hD : D ≠ 0) (hK : K ≠ 0)
-    (hDK : D = K * (1 - ρ * s)) :
-    s / D = (1 / K) * (∑ j ∈ Finset.range L, ρ ^ j * s ^ (j + 1)) + (ρ * s) ^ L * s / D := by
-  have h1 : 1 - ρ * s ≠ 0 := by
-    intro h; apply hD; rw [hDK, h, mul_zero]
-  have hsum : ∑ j ∈ Finset.range L, ρ ^ j * s ^ (j + 1)
-      = s * ∑ j ∈ Finset.range L, (ρ * s) ^ j := by
-    rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro j _; rw [mul_pow]; ring
-  have hg := mul_neg_geom_sum (ρ * s) L
-  rw [hsum, hDK]
-  generalize ρ * s = x at hg h1 ⊢
-  generalize (∑ i ∈ Finset.range L, x ^ i) = S at hg ⊢
-  field_simp
-  linear_combination (-s) * hg
-
-/-- The denominator of `tk_exact` in cut form: with `k = n + 2` and `ρ = (k+1)/(2k)`,
-`(k−1) + (k+1) w = 2k (1 − ρ (1 − w))`. -/
-theorem denom_cut {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (n : ℕ) (w : F) :
-    ((n : F) + 1) + ((n : F) + 3) * w
-      = (2 * ((n : F) + 2)) * (1 - (((n : F) + 3) / (2 * ((n : F) + 2))) * (1 - w)) := by
-  have hk : (2 * ((n : F) + 2)) ≠ 0 := by positivity
-  field_simp; ring
 
 end QOU.Core.BetheLogTail

@@ -5,7 +5,7 @@ import QOU.Core.BetheLogTailAlgebra
 # Bethe-log 1S tail bound: `tail_bracket_gen` (Lemma 2)
 
 The integral left by Lemma 1 is cut with the finite geometric sum in `ρ (1 − w)`
-(`QOU.Core.BetheLogTail.cut_gen`): it equals `(1/K) Σ_{j<L} ρ^j M_j + E` with
+: it equals `(1/K) Σ_{j<L} ρ^j M_j + E` with
 `M_j = ∫₀¹ w^{2k−2}(1+w)²(1−w)^{j+1} dw`, a polynomial integral (a finite sum of Beta values),
 and a remainder `0 ≤ E`, `(k − 1) E ≤ ρ^L M_L`. The certified enclosure in
 `computations/probes/hydrogen_spectral_algebra/bethe_log_series_probe.py` evaluates this bracket.
@@ -32,6 +32,20 @@ theorem tail_bracket_gen (n L : ℕ) (ρ K : ℝ) (hK : 0 < K) (hρ0 : 0 ≤ ρ)
       ∧ 0 ≤ E
       ∧ E * ((n : ℝ) + 1) ≤
           ρ ^ L * ∫ w in (0:ℝ)..1, w ^ (2 * n + 2) * (1 + w) ^ 2 * (1 - w) ^ (L + 1) := by
+  have cut_gen : ∀ (ρ s D K : ℝ) (L : ℕ), D ≠ 0 → K ≠ 0 → D = K * (1 - ρ * s) →
+    s / D = (1 / K) * (∑ j ∈ Finset.range L, ρ ^ j * s ^ (j + 1)) + (ρ * s) ^ L * s / D  := by
+    intro ρ s D K L hD hK hDK
+    have h1 : 1 - ρ * s ≠ 0 := by
+      intro h; apply hD; rw [hDK, h, mul_zero]
+    have hsum : ∑ j ∈ Finset.range L, ρ ^ j * s ^ (j + 1)
+        = s * ∑ j ∈ Finset.range L, (ρ * s) ^ j := by
+      rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro j _; rw [mul_pow]; ring
+    have hg := mul_neg_geom_sum (ρ * s) L
+    rw [hsum, hDK]
+    generalize ρ * s = x at hg h1 ⊢
+    generalize (∑ i ∈ Finset.range L, x ^ i) = S at hg ⊢
+    field_simp
+    linear_combination (-s) * hg
   have hn : (0:ℝ) ≤ n := Nat.cast_nonneg n
   have hDpos : ∀ w ∈ Set.Icc (0:ℝ) 1, 0 < ((n : ℝ) + 1) + ((n : ℝ) + 3) * w := by
     intro w hw; have := hw.1; positivity
