@@ -1,0 +1,600 @@
+{
+ "source": "NIST Atomic Spectra Database ver. 5.12 (Kramida, Ralchenko, Reader, NIST ASD Team 2024), Levels Output, PDF uploaded by the owner 2026-12-13; primary source Kramida 2010. Parsed by pdftotext. cm^-1 relative to 1s. D I: [ ] interpolated, ( ) theory plus hyperfine shifts; n-only centroids omitted.",
+ "units": "cm-1",
+ "levels": [
+  {
+   "n": 1,
+   "l": "s",
+   "j2": 1,
+   "E": "0.000000000",
+   "unc": "0.000000005",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 2,
+   "l": "p",
+   "j2": 1,
+   "E": "82281.3010273",
+   "unc": "0.0000020",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 2,
+   "l": "p",
+   "j2": 3,
+   "E": "82281.667009",
+   "unc": "0.000010",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 2,
+   "l": "s",
+   "j2": 1,
+   "E": "82281.336361094",
+   "unc": "0.000000005",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 3,
+   "l": "p",
+   "j2": 1,
+   "E": "97518.738088",
+   "unc": "0.000010",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 3,
+   "l": "p",
+   "j2": 3,
+   "E": "97518.846525",
+   "unc": "0.000010",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 3,
+   "l": "s",
+   "j2": 1,
+   "E": "97518.748607",
+   "unc": "0.000017",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 3,
+   "l": "d",
+   "j2": 3,
+   "E": "97518.84627",
+   "unc": "0.00006",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 3,
+   "l": "d",
+   "j2": 5,
+   "E": "97518.88241",
+   "unc": "0.00005",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "p",
+   "j2": 1,
+   "E": "102851.826163",
+   "unc": "0.000006",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "p",
+   "j2": 3,
+   "E": "102851.871920",
+   "unc": "0.000005",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "s",
+   "j2": 1,
+   "E": "102851.8306186",
+   "unc": "0.0000007",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "d",
+   "j2": 3,
+   "E": "102851.871846",
+   "unc": "0.000008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "d",
+   "j2": 5,
+   "E": "102851.8870958",
+   "unc": "0.0000013",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "f",
+   "j2": 5,
+   "E": "102851.88706860",
+   "unc": "0.00000006",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 4,
+   "l": "f",
+   "j2": 7,
+   "E": "102851.89469315",
+   "unc": "0.00000006",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "p",
+   "j2": 1,
+   "E": "105320.27762",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "p",
+   "j2": 3,
+   "E": "105320.30105",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "s",
+   "j2": 1,
+   "E": "105320.27991",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "d",
+   "j2": 3,
+   "E": "105320.30125",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "d",
+   "j2": 5,
+   "E": "105320.30906",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "f",
+   "j2": 5,
+   "E": "105320.30891596",
+   "unc": "0.00000007",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "f",
+   "j2": 7,
+   "E": "105320.31281973",
+   "unc": "0.00000007",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "g",
+   "j2": 7,
+   "E": "105320.31281242",
+   "unc": "0.00000007",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 5,
+   "l": "g",
+   "j2": 9,
+   "E": "105320.31515469",
+   "unc": "0.00000007",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "p",
+   "j2": 1,
+   "E": "106661.16228",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "p",
+   "j2": 3,
+   "E": "106661.17584",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "s",
+   "j2": 1,
+   "E": "106661.16360",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "d",
+   "j2": 3,
+   "E": "106661.17594",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "d",
+   "j2": 5,
+   "E": "106661.18046",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "f",
+   "j2": 5,
+   "E": "106661.18039908",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "f",
+   "j2": 7,
+   "E": "106661.18265821",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "g",
+   "j2": 7,
+   "E": "106661.18265396",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "g",
+   "j2": 9,
+   "E": "106661.18400944",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "h",
+   "j2": 9,
+   "E": "106661.18400680",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 6,
+   "l": "h",
+   "j2": 11,
+   "E": "106661.18491047",
+   "unc": "0.00000008",
+   "flag": "theory",
+   "offset": null
+  },
+  {
+   "n": 7,
+   "l": "p",
+   "j2": 1,
+   "E": "107469.67224",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 7,
+   "l": "p",
+   "j2": 3,
+   "E": "107469.68077",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 7,
+   "l": "s",
+   "j2": 1,
+   "E": "107469.67307",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 7,
+   "l": "d",
+   "j2": 3,
+   "E": "107469.68079",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 7,
+   "l": "d",
+   "j2": 5,
+   "E": "107469.68364",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 8,
+   "l": "p",
+   "j2": 1,
+   "E": "107994.4256640",
+   "unc": "0.0000010",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 8,
+   "l": "p",
+   "j2": 3,
+   "E": "107994.4313836",
+   "unc": "0.0000013",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 8,
+   "l": "s",
+   "j2": 1,
+   "E": "107994.42622296",
+   "unc": "0.00000023",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 8,
+   "l": "d",
+   "j2": 3,
+   "E": "107994.43137506",
+   "unc": "0.00000020",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 8,
+   "l": "d",
+   "j2": 5,
+   "E": "107994.43328127",
+   "unc": "0.00000020",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 9,
+   "l": "p",
+   "j2": 1,
+   "E": "108354.19456",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 9,
+   "l": "p",
+   "j2": 3,
+   "E": "108354.19858",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 9,
+   "l": "s",
+   "j2": 1,
+   "E": "108354.19495",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 9,
+   "l": "d",
+   "j2": 3,
+   "E": "108354.19854",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 9,
+   "l": "d",
+   "j2": 5,
+   "E": "108354.19987",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 10,
+   "l": "p",
+   "j2": 1,
+   "E": "108611.53490",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 10,
+   "l": "p",
+   "j2": 3,
+   "E": "108611.53783",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 10,
+   "l": "s",
+   "j2": 1,
+   "E": "108611.53518",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 10,
+   "l": "d",
+   "j2": 3,
+   "E": "108611.5378026",
+   "unc": "0.0000013",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 10,
+   "l": "d",
+   "j2": 5,
+   "E": "108611.5387786",
+   "unc": "0.0000013",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 11,
+   "l": "p",
+   "j2": 1,
+   "E": "108801.93752",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 11,
+   "l": "p",
+   "j2": 3,
+   "E": "108801.93972",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 11,
+   "l": "s",
+   "j2": 1,
+   "E": "108801.93774",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 11,
+   "l": "d",
+   "j2": 3,
+   "E": "108801.93971",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 11,
+   "l": "d",
+   "j2": 5,
+   "E": "108801.94044",
+   "unc": "0.00008",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 12,
+   "l": "p",
+   "j2": 1,
+   "E": "108946.75429",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 12,
+   "l": "p",
+   "j2": 3,
+   "E": "108946.75599",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 12,
+   "l": "s",
+   "j2": 1,
+   "E": "108946.75446",
+   "unc": "0.00020",
+   "flag": "interpolated",
+   "offset": null
+  },
+  {
+   "n": 12,
+   "l": "d",
+   "j2": 3,
+   "E": "108946.75594",
+   "unc": "0.00000",
+   "flag": "experimental",
+   "offset": null
+  },
+  {
+   "n": 12,
+   "l": "d",
+   "j2": 5,
+   "E": "108946.75650876",
+   "unc": "0.00000023",
+   "flag": "experimental",
+   "offset": null
+  }
+ ]
+}
