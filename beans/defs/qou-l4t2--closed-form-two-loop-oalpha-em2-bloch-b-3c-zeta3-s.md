@@ -162,3 +162,11 @@ docs/audits/2026-12-22-two-loop-c2-resummation-scoping.md, PR #17137 (issue #171
 
 ## 2026-12-22 10:53Z — owner picked 'Bose statistics via PBW' (card)
 Next: ring-first Lean, the photon line's Fock space as the q-symmetric algebra of the braiding's q-eigenspace; PBW graded dimension = classical, giving the Bose log-trace Σ e^{−nE}/n. Show the owner before a math PR.
+
+## 2026-12-22 12:00Z Bose statistics via PBW (P2), Lean on a branch
+
+PR #17137 (scoping note) merged. P2 Lean: `QOU/Transcendental/Realisation/BoseFromQSymmetric.lean`, branch
+`claude/bose-pbw-2026-12-22`, head d4c7be43d8f. Fraction-free log-trace `NewtonLog` (k a_k = Σ c_n a_{k−n});
+graded ranks fix the weights c_n (`newtonLog_unique`); Bose mode c_n = 1, Fermi mode c_n = (−1)^{n+1};
+quantum plane (PBW ranks k+1) forces c_n = 2 = 1+1, never Fermi. Standard axioms; strangler clean.
+Still a premise: the line's Fock space is the q-symmetric (not q-exterior) algebra. No PR: owner card first.
