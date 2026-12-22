@@ -2,13 +2,13 @@
 # prn1
 $schema: bean/1.0.0
 title: two bulk prunes removed 785 dependencies, not redundancies
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T04:30:00Z
-updated_at: 2026-12-19T15:02:26Z
+updated_at: 2026-12-22T21:14:00Z
 parent: qou-hqo3
 ---
 
@@ -479,3 +479,5 @@ Note: adding edges makes 42 existing edges transitively redundant under prune-tr
 Left: 10 forward (reorg), 10 split verdicts (need a third reading).
 ## 2026-12-19 readers C and D (thread "Drain process and tooling beans", PR 15798)
 A second pair of blind readers read the same 138 (docs/audits/2026-12-19-prune-damage-two-reader-verdicts/). On the batch above's 10 split edges they decide three as restore by both (crossing-graded-mass-expansion -> thurston-volume-additivity, delta-max-uniform-bound -> mass-endomorphism-jet-tower, transfer-matrix-operator -> building-block-knots); the rest stay split, unsure or drop. A duplicate 21-edge restore on PR 15798 was reverted (8db069c140) so the citation/exposition thread's PR owns the restore.
+
+- 2026-12-22 21:14Z: closed. PR #17381 restored 19 agreed edges, the third reading settled the 24 split edges (none restored), and PR #17540 recorded the four forward links as foreshadows and kept the loop direction (owner card 18:06Z). Issue #16016 closed. The remaining lost edges are reader-agreed drops or ledger rejections.
