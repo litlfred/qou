@@ -2,7 +2,7 @@
 # qou-k455
 $schema: bean/1.0.0
 title: 'sdx8 slice 4/8: exact roots, fits and identifications in probes subfolders (53 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -85,3 +85,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py`: fit 2
 - `computations/probes/w10_continuum_ecat_intranuc_em/w10_continuum_ecat_intranuc_em_probe.py`: rootfind 1
 - `computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py`: rootfind 1
+
+## 2026-12-22 claimed by the Bohr thread (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), branch claude/sdx8-k455-probes-subfolders. Slice 3 (19tn) was already held by Antigravity.
