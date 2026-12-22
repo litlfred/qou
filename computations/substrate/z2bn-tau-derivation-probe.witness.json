@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T07:31:02.589172+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 472,
+  "computedAt": "2026-12-22T17:59:37.263175+00:00",
+  "commitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
+  "durationMs": 1254,
   "computation": "z2bn-tau-derivation-probe",
   "scriptFile": "z2bn_tau_derivation_probe.py",
-  "scriptHash": "51b7fcfb94c1",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "3289beb56a54",
+  "scriptCommitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,15 +15,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
