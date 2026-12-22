@@ -1,6 +1,5 @@
 ---
 # qou-a56g
-$schema: bean/1.0.0
 title: 'Formalise bring-orbifold-signatures fully: subgroup class distributions, Burnside/orbit-stabiliser to cone points, item (ii) quotient complexes'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:06:17Z
-updated_at: 2026-12-22T22:42:24Z
+updated_at: 2026-12-22T22:52:04Z
 parent: qou-rtxm
 ---
 
@@ -43,3 +42,8 @@ PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `cone_points` and `quo
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed again by backlog lane 2 for the last open part, item (c): the sigRefl table of the reflecting quotients.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Item (c) proved: QOU.Brings.ReflectingQuotients.reflecting_quotient_signature (QOU/BringsSurface/BringReflectingQuotients.lean, on MathlibExt/MirrorComplex.lean). For every subgroup H of S5 the signature of B/(H x <c>) (Euler characteristic, orientability, boundary curves, cone points, corner reflectors) is the row of its representative in sigRefl. Axioms propext, Classical.choice, Quot.sound. Local branch lane2-wave9, bundle /mnt/project-files/lane2-bundle-2026-12-22/quantum-3d-r-and-reflecting-quotients.bundle; waits for the owner card. This was the last open item: close when the PR merges.
