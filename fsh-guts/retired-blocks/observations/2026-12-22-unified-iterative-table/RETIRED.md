@@ -1,0 +1,10 @@
+# Retired to the Recycle Bin: retired-blocks/observations/2026-12-22-unified-iterative-table
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-22 | `folio/quantum-observable-universe/observations/unified-iterative-correction-table-data.jsonld` | b0cf93eee3 | No live producer (the deleted mass_qvalue_by_level.py, retired muon pin); B_unif = B_dedi + sum fails on 4 of 7 rows; 3 AME entries mistyped | Owner card 2026-12-22 14:47Z, option A: "Bin the table" on "Move the unified-iterative-correction comparison table to the recycle bin?" | kept |
+| 2026-12-22 | `folio/quantum-observable-universe/observations/unified-iterative-correction-table-data.md` | b0cf93eee3 | No live producer (the deleted mass_qvalue_by_level.py, retired muon pin); B_unif = B_dedi + sum fails on 4 of 7 rows; 3 AME entries mistyped | Owner card 2026-12-22 14:47Z, option A: "Bin the table" on "Move the unified-iterative-correction comparison table to the recycle bin?" | kept |
+| 2026-12-22 | `folio/quantum-observable-universe/observations/unified-iterative-correction-table-data.ts` | b0cf93eee3 | No live producer (the deleted mass_qvalue_by_level.py, retired muon pin); B_unif = B_dedi + sum fails on 4 of 7 rows; 3 AME entries mistyped | Owner card 2026-12-22 14:47Z, option A: "Bin the table" on "Move the unified-iterative-correction comparison table to the recycle bin?" | kept |
+| 2026-12-22 | `test/attestations/block-qa/folio/quantum-observable-universe/observations/unified-iterative-correction-table-data.attestations.json` | b0cf93eee3 | No live producer (the deleted mass_qvalue_by_level.py, retired muon pin); B_unif = B_dedi + sum fails on 4 of 7 rows; 3 AME entries mistyped | Owner card 2026-12-22 14:47Z, option A: "Bin the table" on "Move the unified-iterative-correction comparison table to the recycle bin?" | kept |
