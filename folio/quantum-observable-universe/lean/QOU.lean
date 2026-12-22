@@ -976,6 +976,7 @@ import QOU.Core.BringCycleCount
 import QOU.Core.BringCycleSumCusps
 import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
+import QOU.Core.BulkFloorIndex
 import QOU.Core.BulkShareUnknownMechanism
 import QOU.Core.C1ConnectionAlgebraicIdentities
 import QOU.Core.C1GevreyLinearCoeffAlgebra
@@ -1148,7 +1149,6 @@ import QOU.Core.GaroufalidisZagierTorsionDenominators
 import QOU.Core.GaugeFieldFluidDynamics
 import QOU.Core.GeodesicHermitianForm
 import QOU.Core.GeodesicHermitianMobius
-import QOU.Core.GeomSumBound
 import QOU.Core.GeometricDepletion
 import QOU.Core.GeometricPochhammerSucc
 import QOU.Core.Glossary

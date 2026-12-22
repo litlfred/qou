@@ -2,7 +2,7 @@ import QOU.Transcendental.Nuclear.C1SeriesConvergence
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecificLimits.Normed
 import QOU.Core.C1SeriesCoeffs
-import QOU.Core.GeomSumBound
+import QOU.Core.BondCutSymmetryFibreTowerBound
 
 /-!
 # `C1SeriesConvergence`, step 7 of 9: `norm_le_of_ratio_le_one_add_geometric`
@@ -69,5 +69,7 @@ theorem norm_le_of_ratio_le_one_add_geometric {a : ℕ → ℂ} {C ρ : ℝ} {K 
               exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr this) hA0
   refine (key k).trans (mul_le_mul_of_nonneg_left ?_ hA0)
   exact Real.exp_le_exp.mpr
-    (mul_le_mul_of_nonneg_left (GeomSumBound.geom_sum_le_inv hρ0 hρ1 k) hC)
+    (mul_le_mul_of_nonneg_left (by
+      simpa using Hecke.BondCutSymmetryFibreTowerBound.geom_partial_le hρ0 hρ1
+        (sub_pos.mpr hρ1).ne'.isUnit k) hC)
 end QOU.QBeta.C1Series

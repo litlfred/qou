@@ -98,23 +98,18 @@ distances among three points of `ℝ³` and must satisfy the triangle
 inequalities. The witness §7 uses, `(1, 1/d, 1)`, needs `d ≥ 1/2`, so §7 left open
 whether the characterisation survives the restriction at small `d`.
 
-**It does.** No single witness family is needed: a second one carries every small
-`x` to a value where §7's witness is realisable. No square root is taken, so the
-argument holds over any linearly ordered field.
+**It does.** Write `x` for the transformed chord, so that `d = x·da·db` and invariance
+reads `f x = (da·db)² · f (x·da·db)`, with no division (`RealisableScaling`). Let
+`y = 1/x`. The two cases are:
 
-Take the isosceles configuration `da = db = t` with chord `c`. Of the three
-triangle inequalities only `c ≤ 2t` binds — `t ≤ c + t` holds for free — and
-invariance reads
+* **`x ≥ 1/2`:** the triple `(1, y, 1)` is realisable, since `y ≤ 2`, and it gives
+  `f x = y² · f 1`.
+* **`x < 1/2`:** the triple `(y, y, y)` is equilateral, hence realisable, and it gives
+  `f x = y⁴ · f y`. Now `y > 2`, so the first case applies to `f y = x² · f 1`, and
+  `y⁴x² = y²`.
 
-    f (c / t²) = t⁴ · f c        whenever  0 < c,  0 < t,  c ≤ 2t.
-
-That is `isoscelesStep`. The two cases are:
-
-* **`x ≥ 1/2`:** §7's witness `(1, 1/x, 1)` is realisable, since `1/x ≤ 2`, and it
-  gives `f x = f 1 / x²` directly (`realisable_inverse_square_of_half_le`).
-* **`x < 1/2`:** take `c = t = 1/x` in the isosceles law. It is realisable because
-  `1/x ≤ 2/x`, and `c/t² = x`, so `f x = x⁻⁴ · f (1/x)`. Now `1/x > 2`, so the first
-  case applies to `f (1/x)`, and substituting gives the result.
+No square root is taken, so the argument holds in any ordered commutative ring where `x`
+has an inverse (`realisableScaling_forces`).
 
 So the restricted hypothesis is **not** weaker in its consequence, and §7's
 result may now be cited without the caveat. Bean `qou-zfs6`.
@@ -129,14 +124,14 @@ channel's magnitude — it is purely about the kernel's functional form.
     pairwise distances of three points of `ℝ³` — the chord `d` between the two
     curve points, and their distances `da`, `db` to the inversion centre — iff
     they are positive and satisfy the three triangle inequalities. -/
-def Realisable {K : Type*} [Field K] [LinearOrder K] (d da db : K) : Prop :=
+def Realisable {K : Type*} [CommRing K] [LinearOrder K] (d da db : K) : Prop :=
   0 < d ∧ 0 < da ∧ 0 < db ∧ d ≤ da + db ∧ da ≤ d + db ∧ db ≤ d + da
 
 /-- **Möbius invariance restricted to realisable triples** — the honest
     hypothesis §7 wished it had. Strictly weaker than `MobiusInvariantKernel`,
     which quantifies over all positive triples. -/
-def MobiusInvariantOnRealisable {K : Type*} [Field K] [LinearOrder K] (f : K → K) : Prop :=
-  ∀ d da db : K, Realisable d da db →
+def MobiusInvariantOnRealisable (f : ℝ → ℝ) : Prop :=
+  ∀ d da db : ℝ, Realisable d da db →
     f (d / (da * db)) * (1 / da ^ 2) * (1 / db ^ 2) = f d
 
 end MobiusMutualChannel
@@ -678,48 +673,64 @@ namespace MobiusMutualChannel
     curve points (`da = db = t`), only `c ≤ 2t` binds, and invariance becomes a
     clean scaling law. This is the two-parameter freedom §7's single-witness
     search missed. -/
-theorem isoscelesStep {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {f : K → K} (h : MobiusInvariantOnRealisable f) {c t : K} (hc : 0 < c) (ht : 0 < t) (hle : c ≤ 2 * t) :
+theorem isoscelesStep {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
+    {c t : ℝ} (hc : 0 < c) (ht : 0 < t) (hle : c ≤ 2 * t) :
     f (c / t ^ 2) = t ^ 4 * f c := by
   have hr : Realisable c t t :=
     ⟨hc, ht, ht, by linarith, by linarith, by linarith⟩
   have key := h c t t hr
   rw [show t * t = t ^ 2 by ring] at key
-  have ht2 : t ^ 2 ≠ 0 := by positivity
+  have ht2 : (t : ℝ) ^ 2 ≠ 0 := by positivity
   have e : t ^ 4 * ((1 / t ^ 2) * (1 / t ^ 2)) = 1 := by
     rw [show t ^ 4 = t ^ 2 * t ^ 2 by ring, mul_mul_mul_comm, mul_one_div_cancel ht2, one_mul]
   rw [← key, mul_assoc (f _), mul_left_comm, e, mul_one]
 
-/-- **Step one: the characterisation for `x ≥ 1/2`**, from the triple `(1, 1/x, 1)`. Its only
-    binding triangle inequality is `1/x ≤ 2`. -/
-theorem realisable_inverse_square_of_half_le {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {f : K → K} (h : MobiusInvariantOnRealisable f)
-    {x : K} (hx : 1 / 2 ≤ x) : f x = f 1 / x ^ 2 := by
-  have hx0 : 0 < x := lt_of_lt_of_le (by norm_num) hx
-  have hinv : 0 < 1 / x := one_div_pos.mpr hx0
-  have hle : 1 / x ≤ 1 + 1 := by rw [div_le_iff₀ hx0]; linarith
-  have key := h 1 (1 / x) 1 ⟨one_pos, hinv, one_pos, by linarith, hle, by linarith⟩
-  rw [mul_one, one_div_one_div] at key
-  rw [← key]
-  field_simp
+/-- **Möbius invariance on realisable triples, without division.** With `x` the transformed
+    chord, the original chord is `x·da·db`, and invariance says `f x = (da·db)² f (x·da·db)`. -/
+def RealisableScaling {K : Type*} [CommRing K] [LinearOrder K] (f : K → K) : Prop :=
+  ∀ x da db : K, Realisable (x * da * db) da db → f x = (da * db) ^ 2 * f (x * da * db)
+
+/-- **The scaling law forces the inverse square**, in any ordered commutative ring: if
+    `x > 0` has inverse `y`, then `f x = y² · f 1`. For `2x ≥ 1` use the triple `(1, y, 1)`;
+    for `2x < 1` the equilateral triple `(y, y, y)` reduces to the first case at `y`. -/
+theorem realisableScaling_forces {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {f : K → K} (h : RealisableScaling f) {x y : K} (hx : 0 < x) (hxy : x * y = 1) :
+    f x = y ^ 2 * f 1 := by
+  have step : ∀ {x y : K}, 0 < x → x * y = 1 → 1 ≤ 2 * x → f x = y ^ 2 * f 1 := by
+    intro x y hx hxy h2
+    have hy : 0 < y := pos_of_mul_pos_right (hxy ▸ one_pos) hx.le
+    have hy2 : y ≤ 1 + 1 := by nlinarith
+    have key := h x y 1
+    rw [mul_one, mul_one, hxy] at key
+    exact key ⟨one_pos, hy, one_pos, by linarith, hy2, by linarith⟩
+  have hy : 0 < y := pos_of_mul_pos_right (hxy ▸ one_pos) hx.le
+  rcases le_or_gt 1 (2 * x) with h2 | h2
+  · exact step hx hxy h2
+  · have key := h x y y
+    rw [hxy, one_mul] at key
+    rw [key ⟨hy, hy, hy, by linarith, by linarith, by linarith⟩,
+      step hy (by rw [mul_comm]; exact hxy) (by nlinarith)]
+    linear_combination (y ^ 2 * f 1 * (x * y + 1)) * hxy
 
 /-- **The restricted hypothesis still forces the inverse square, at every `x > 0`.**
 
     So `mobiusInvariant_forces_inverse_square` may be cited without its realisability
-    caveat: its conclusion does not depend on triples that no three points realise.
-    For `x < 1/2` the isosceles law with `c = t = 1/x` gives `f x = x⁻⁴ · f (1/x)`, and
-    step one applies at `1/x > 2`. -/
-theorem realisable_forces_inverse_square {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {f : K → K} (h : MobiusInvariantOnRealisable f)
-    {x : K} (hx : 0 < x) : f x = f 1 / x ^ 2 := by
-  rcases le_or_gt (1 / 2) x with hx2 | hx2
-  · exact realisable_inverse_square_of_half_le h hx2
-  · have hinv : 0 < 1 / x := one_div_pos.mpr hx
-    have hstep := isoscelesStep h hinv hinv (by linarith)
-    rw [show 1 / x / (1 / x) ^ 2 = x by field_simp] at hstep
-    have hbig : 1 / 2 ≤ 1 / x := by rw [le_div_iff₀ hx]; linarith
-    rw [hstep, realisable_inverse_square_of_half_le h hbig]
-    field_simp
+    caveat: its conclusion does not depend on triples that no three points realise. This is
+    `realisableScaling_forces` over `ℝ`. -/
+theorem realisable_forces_inverse_square
+    {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f) {x : ℝ} (hx : 0 < x) :
+    f x = f 1 / x ^ 2 := by
+  have hs : RealisableScaling f := by
+    intro x da db hr
+    have ha : da ^ 2 ≠ 0 := pow_ne_zero 2 hr.2.1.ne'
+    have hb : db ^ 2 ≠ 0 := pow_ne_zero 2 hr.2.2.1.ne'
+    have key := h _ da db hr
+    rw [mul_assoc x, mul_div_cancel_right₀ _ (mul_ne_zero hr.2.1.ne' hr.2.2.1.ne'),
+      mul_assoc (f x)] at key
+    have e : (da * db) ^ 2 * (1 / da ^ 2 * (1 / db ^ 2)) = 1 := by
+      rw [mul_pow, mul_mul_mul_comm, mul_one_div_cancel ha, mul_one_div_cancel hb, one_mul]
+    rw [mul_assoc x, ← key, mul_left_comm, e, mul_one]
+  rw [realisableScaling_forces hs hx (mul_inv_cancel₀ hx.ne'), inv_pow, mul_comm, div_eq_mul_inv]
 
 
 /-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
@@ -744,7 +755,7 @@ theorem realisable_forces_inverse_square {K : Type*} [Field K] [LinearOrder K]
 
     **The restriction costs nothing (§8).** The restricted hypothesis gives the same conclusion:
     `realisable_forces_inverse_square` proves `f x = f 1 / x ^ 2` on all of
-    `(0, ∞)` from `MobiusInvariantOnRealisable` alone: the isosceles triple
+    `(0, ∞)` from `MobiusInvariantOnRealisable` alone: the equilateral triple
     `(1/x, 1/x, 1/x)` carries `x < 1/2` to `1/x > 2`, where the witness above is
     realisable.
 

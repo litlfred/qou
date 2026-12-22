@@ -41,8 +41,11 @@ theorem tri_angles_close {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x * y < 1)
 one point with `x > 0`: `tri_curve_exists_unique_of_sq` at the real square root of the
 discriminant, which is nonnegative because `2y² < m²`. -/
 theorem tri_curve_exists_unique {m2 y : ℝ} (hm : 0 < m2) (hy : 0 ≤ y) (hym : 2 * y ^ 2 < m2) :
-    ∃! x : ℝ, 0 < x ∧ 2 * (x + y) ^ 2 = m2 * (1 - x * y) :=
-  tri_curve_exists_unique_of_sq hm hy hym (Real.sqrt_nonneg _)
-    (Real.sq_sqrt (by nlinarith [sq_nonneg ((4 + m2) * y)]))
+    ∃! x : ℝ, 0 < x ∧ 2 * (x + y) ^ 2 = m2 * (1 - x * y) := by
+  have hd : 0 ≤ ((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2) := by
+    nlinarith [sq_nonneg ((4 + m2) * y)]
+  have e : 4 * ((√(((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2)) - (4 + m2) * y) / 4) + (4 + m2) * y
+      = √(((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2)) := by ring
+  exact tri_curve_exists_unique_of_sq hm hy hym (e ▸ Real.sqrt_nonneg _) (by rw [e, Real.sq_sqrt hd])
 
 end QOU.MassTheory.MTower.KenyonChainKron

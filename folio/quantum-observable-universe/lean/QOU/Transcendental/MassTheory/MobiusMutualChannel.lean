@@ -168,8 +168,8 @@ theorem disjoint_not_imp_uniformSeparation (m : M) :
 
 /-! ## 8. The realisable-triples restriction
 
-`realisable_forces_inverse_square`, proved over any linearly ordered field in
-`QOU.Core.MobiusMutualChannelAlgebra`. -/
+`realisable_forces_inverse_square` and its division-free form `realisableScaling_forces`,
+over any ordered commutative ring, are in `QOU.Core.MobiusMutualChannelAlgebra`. -/
 
 end MobiusMutualChannel
 

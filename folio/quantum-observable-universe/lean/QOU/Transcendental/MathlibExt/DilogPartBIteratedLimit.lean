@@ -1,3 +1,4 @@
+import QOU.Core.BulkFloorIndex
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 
@@ -37,8 +38,9 @@ The **iterated-limit** reading of W-P1 (coordination ledger
 This file provides the INNER brick, sorry-free:
 
 * `nOfQ` — the bulk floor index `n(q)`, the largest `n` with `x qⁿ ≤ ρ`; no logarithm is needed.
-* `nOfQ_mul_pow_le` / `nOfQ_mul_pow_gt` — the two-sided endpoint bracket
-  `ρ/q < x q^{n(q)} ≤ ρ` for `1 < q`, over any archimedean ordered field.
+* `nOfQ_mul_pow_le` / `lt_nOfQ_mul_pow_mul` — the two-sided endpoint bracket
+  `ρ/q < x q^{n(q)} ≤ ρ` for `1 < q`. These and `nOfQ` are in `QOU.Core.BulkFloorIndex`,
+  over any archimedean ordered commutative ring.
 * `tendsto_nOfQ_mul_pow` — the clean endpoint limit `x q^{n(q)} → ρ` in `𝓝[>] 1`.
 * `wp1_bulk_tendsto` — the INNER bulk closure `−(1−q)·Σ → Li₂(x) − Li₂(ρ)`.
 
@@ -58,43 +60,9 @@ open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranch
 
 open Filter Topology _root_.QPochhammer
 
-/-- The **bulk floor index** `n(q)`: the largest `n` with `x qⁿ ≤ ρ` when `1 < q` and
-    `x < ρ`, and `0` when there is none.  It exists because the ordered field is archimedean,
-    so no logarithm is needed to name it; over `ℝ` it is `⌊log(ρ/x)/log q⌋₊`.  Unlike the
-    branch-point index `⌊log_q(1/x)⌋`, the target `ρ` is *interior* (`ρ < 1`), which is what
-    makes the endpoint limit oscillation-free. -/
-noncomputable def nOfQ {K : Type*} [Field K] [LinearOrder K] (x q ρ : K) : ℕ :=
-  open Classical in if h : ∃ n : ℕ, x * q ^ n ≤ ρ ∧ ρ < x * q ^ (n + 1) then h.choose else 0
-
-/-- The index brackets the target: `x q^{n(q)} ≤ ρ < x q^{n(q)+1}`, over any archimedean
-    ordered field.  The powers of `q > 1` are unbounded, so `ρ/x` lies between two
-    consecutive ones. -/
-theorem nOfQ_spec {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
-    {x ρ q : K} (hx0 : 0 < x) (hxρ : x < ρ) (hq1 : 1 < q) :
-    x * q ^ nOfQ x q ρ ≤ ρ ∧ ρ < x * q ^ (nOfQ x q ρ + 1) := by
-  have h : ∃ n : ℕ, x * q ^ n ≤ ρ ∧ ρ < x * q ^ (n + 1) := by
-    obtain ⟨n, hn, hn'⟩ := exists_nat_pow_near ((one_le_div hx0).mpr hxρ.le) hq1
-    exact ⟨n, by rwa [le_div_iff₀' hx0] at hn, by rwa [div_lt_iff₀' hx0] at hn'⟩
-  rw [nOfQ, dif_pos h]
-  exact h.choose_spec
-
-/-- **Upper endpoint bound.**  For `0 < x`, `x < ρ`, `1 < q`:  `x · q^{n(q)} ≤ ρ`. -/
-theorem nOfQ_mul_pow_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Archimedean K] {x ρ q : K} (hx0 : 0 < x) (hxρ : x < ρ) (hq1 : 1 < q) :
-    x * q ^ nOfQ x q ρ ≤ ρ :=
-  (nOfQ_spec hx0 hxρ hq1).1
-
-/-- **Lower endpoint bound.**  For `0 < x`, `x < ρ`, `1 < q`:  `ρ/q < x · q^{n(q)}`, which is
-    `ρ < x q^{n(q)+1}` divided by `q`. -/
-theorem nOfQ_mul_pow_gt {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Archimedean K] {x ρ q : K} (hx0 : 0 < x) (hxρ : x < ρ) (hq1 : 1 < q) :
-    ρ / q < x * q ^ nOfQ x q ρ := by
-  rw [div_lt_iff₀ (one_pos.trans hq1), mul_assoc, ← pow_succ]
-  exact (nOfQ_spec hx0 hxρ hq1).2
-
 /-- **Clean endpoint limit (INNER, bulk).**  For `0 < x`, `x < ρ`, `ρ < 1`, the endpoint
     `x · q^{n(q)}` converges to `ρ` as `q → 1⁺`.  Squeezed between `ρ/q → ρ` (lower,
-    `nOfQ_mul_pow_gt`) and the constant `ρ` (upper, `nOfQ_mul_pow_le`).  The absence of
+    `lt_nOfQ_mul_pow_mul`) and the constant `ρ` (upper, `nOfQ_mul_pow_le`).  The absence of
     oscillation — the whole point of the bulk route — is visible in the `ρ/q` lower
     envelope tending to `ρ` cleanly. -/
 theorem tendsto_nOfQ_mul_pow {x ρ : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (_hρ1 : ρ < 1) :
@@ -106,7 +74,7 @@ theorem tendsto_nOfQ_mul_pow {x ρ : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (_hρ1 :
     exact h.mono_left nhdsWithin_le_nhds
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
   · filter_upwards [self_mem_nhdsWithin] with q hq
-    exact (nOfQ_mul_pow_gt hx0 hxρ hq).le
+    exact ((div_lt_iff₀ (one_pos.trans hq)).mpr (lt_nOfQ_mul_pow_mul hx0 hxρ hq)).le
   · filter_upwards [self_mem_nhdsWithin] with q hq
     exact nOfQ_mul_pow_le hx0 hxρ hq
 

@@ -36,9 +36,9 @@
 
   General mathematics only: no measured number enters any statement.
 
-  All of it is algebra over an ordered field or a group, so the proofs are in
+  All of it is algebra over an ordered commutative ring or a group, so the proofs are in
   `QOU.Core.BondRuleGeneralN`, including the sign of a polynomial just above `0`
-  (item 2), where the interval is explicit. This module re-exports them.
+  (item 2), where the range of `x` is explicit. This module re-exports them.
 
   Ref: [leitner2026] thread "Prove the bond rule for any number of particles";
   builds on `QOU.Confinement.ChainLocalDP` (thread "Try polytope methods for
