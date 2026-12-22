@@ -1,0 +1,321 @@
+{
+  "$schema": "script-qa/v1",
+  "script_path": "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py",
+  "language": "python",
+  "references": [
+    "wenzl1988",
+    "murasugi1996",
+    "lusztig1993"
+  ],
+  "source_hash": "3079e1bb3034",
+  "criteria": {
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252",
+        "severity": "minor",
+        "evidence": "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:95: `def hook_length(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:102: `def specht_dim(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:115: `def n_stat(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:120: `def content_neg_two_mult(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:130: `def lr_coeff(…)` has 3 parameters without type annotation: ...], ...], ...] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252",
+        "severity": "minor",
+        "evidence": "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252",
+        "severity": "minor",
+        "evidence": "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:1: script `second_order_gpmt_h12_cabled_singlet_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741",
+        "severity": "minor",
+        "evidence": "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py:1: script `second_order_gpmt_h12_cabled_singlet_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "3676d25e7a01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "7c54cb6d509f63f2db74cc0ae929265d1f118252"
+      },
+      {
+        "field_hash": {
+          "ts": "3079e1bb3034"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "0934eb2c916279a3bd6441c376d0697415dcb741"
+      }
+    ]
+  }
+}

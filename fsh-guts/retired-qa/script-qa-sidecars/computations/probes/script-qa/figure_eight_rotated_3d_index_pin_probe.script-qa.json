@@ -1,0 +1,302 @@
+{
+  "$schema": "script-qa/v1",
+  "script_path": "computations/probes/figure_eight_rotated_3d_index_pin_probe.py",
+  "language": "python",
+  "source_hash": "2f2951036c5c",
+  "criteria": {
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473",
+        "severity": "minor",
+        "evidence": "computations/probes/figure_eight_rotated_3d_index_pin_probe.py:1: script `figure_eight_rotated_3d_index_pin_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f",
+        "severity": "minor",
+        "evidence": "computations/probes/figure_eight_rotated_3d_index_pin_probe.py:1: script `figure_eight_rotated_3d_index_pin_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "6905d241adce2e9c6dafee8d0225fb279c34b473"
+      },
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "ts": "2f2951036c5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "f8d8cd1bc0486396ac9d89b62f0ea87fbb3c184f"
+      }
+    ]
+  },
+  "references": [
+    "garoufalidis-gu-marino2023peacock",
+    "garoufalidis-hodgson-hoffman-rubinstein2016"
+  ]
+}
