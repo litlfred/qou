@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T21:41:00Z
+updated_at: 2026-12-22T22:16:00Z
 parent: qou-sdx0
 ---
 
@@ -24,3 +24,4 @@ _2026-12-22T21:15:15Z_ — Batch 2 READY PR #17645 (Refs #17640, head `32f7fec3c
 _2026-12-22T21:27:52Z_ — Batch 3 READY PR #17661 (Refs #17640, head `7b2755c36be6`, 11 pure-`literal` scripts / **100 literal sites drained** [9/11 -> 0, incl. `generate-appendix-table-v2.py` 56->0 & `generate-appendix-table.py` 29->2]; cumulative **36 scripts, 174 literal sites** drained across #17641, #17645, #17661, KG-UPDATE PASS). Rolling into Batch 4.
 
 _2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d997677199c6`, 15 pure-`literal` scripts / **24 literal sites -> 0**; cumulative **51 scripts, 198 literal sites** drained across #17641, #17645, #17661, #17673, KG-UPDATE PASS). Rolling into Batch 5 (canonical CODATA/AME/sibling-witness/closed-form conversions).
+- **2026-12-22 Batch 5 (`#17701`, head `9a381313e7f7`, Ready):** Drained 53 genuine `literal` sites (`53 -> 0`) across 13 scripts via live sibling-witness reads, exact closed forms, `sys.float_info.epsilon`, and `mp.catalan` (8 witnesses restamped; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx7`: 64 scripts, 251 `literal` sites drained across 5 Ready PRs (`#17641`, `#17645`, `#17661`, `#17673`, `#17701`).
