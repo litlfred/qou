@@ -1,12 +1,11 @@
 ---
 # qou-gzsp
-$schema: bean/1.0.0
 title: '#7673 assembly: Jimbo side as a continuous family + the KZ≅Jimbo comparison theorem with gaps as explicit hypotheses'
 status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:31:38Z
-updated_at: 2026-12-22T18:56:46Z
+updated_at: 2026-12-22T21:21:31Z
 parent: qou-59vq
 ---
 
@@ -47,3 +46,8 @@ Two of the three open items are now on main: V != C^2 by KohnoAssemblyGL.kz_conj
 PR #17554: Kohno T(q) and coordinate lemmas moved to QOU/Core/KohnoThm128Tq.lean, KohnoThm128 debt 5 -> 0 (matrix-use exception, owner card 2026-12-22). Remaining: Kohno Thm 1.2.8 for N >= 2.
 
 Merged 2026-12-22: PR #17554 (T(q) to Core).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+2026-12-22 lane 2: the conjugacy clause KohnoTypeA d N is proved for every d and N (QOU.Mass.KohnoThm128.kohnoTypeA; axioms propext, Classical.choice, Quot.sound), local branch lane2-wave8, bundle /mnt/project-files/lane2-bundle-2026-12-22/kohno-type-a-on-main.bundle; waits on a card. U_q clause: PR 17605. Open after both merge: KohnoThm128TypeA as their conjunction; types B, C, D (KohnoBCD).
