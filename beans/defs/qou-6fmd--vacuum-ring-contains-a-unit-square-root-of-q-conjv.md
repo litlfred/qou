@@ -2,11 +2,11 @@
 # qou-6fmd
 $schema: bean/1.0.0
 title: 'Vacuum ring contains a unit square root of q (conj:vacuum-ring-sqrt-q)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-12T13:51:15Z
-updated_at: 2026-12-22T11:12:49Z
+updated_at: 2026-12-22T13:13:10Z
 parent: b9cj
 ---
 
@@ -25,3 +25,7 @@ Branch claude/vacuum-ring-sqrt-q-2026-12-22 @ 983dea45c1, lean/QOU/Observations/
 
 ## 2026-12-22 — PR opened (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 PR #17193 (issue #17190), owner card "PR and narrow the conjecture"; restated over AetherExt K δ per owner 10:59Z. Awaiting merge.
+
+
+## 2026-12-22 — completed (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17193 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merged), with the owner's "Merge both".

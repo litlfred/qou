@@ -2,13 +2,13 @@
 # qou-ffwk
 $schema: bean/1.0.0
 title: 'GAP: 10 conjecture carriers use a trivially-inhabited ''residual = 0'' placeholder'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:15:21Z
-updated_at: 2026-12-22T11:12:49Z
+updated_at: 2026-12-22T13:13:10Z
 parent: qou-5p7n
 ---
 
@@ -853,3 +853,7 @@ Main 8149dbf: `git grep residual_eq_zero` finds the plain placeholder only in le
 
 ## 2026-12-22 — PR opened (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 PR #17196 (issue #17195), owner card "All three": conj:vacuum-epsilon -> VacuumEpsilon', placeholder to fsh-guts. Last of the ten. Awaiting merge.
+
+
+## 2026-12-22 — completed (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17196 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merged), with the owner's "Merge both".
