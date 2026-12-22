@@ -331,3 +331,33 @@ The crude bound ΔU ≥ −114α² (about −6.07 × 10⁻³ E_h) now holds agai
 The shift lowers the Kato–Temple gap bound, but the shifted Morse level E_{v+1} still lies above every certified level λ_{N,v} (N, v ≤ 2) by at least 6.4 × 10⁻⁴ E_h.
 
 **What is left of H_cut: the mass correction.** The lower bounds need c(R) ≥ c_min on the whole half-line, that is W_∥(R) ≤ W_glob. Lowering c_min to 1/(2μ) − W_glob/μ² rescales the Morse level offsets, about 0.03 E_h, by 2W_glob/μ. This is an estimate, still to be proved: against the 6.4 × 10⁻⁴ gap margin, even a crude W_glob of about 8 would do. The proposed route is W_∥ ≤ ‖Q∂_Rψ‖²/g, with a proved R-uniform Σ_g gap g and a proved bound on ‖∂_Rψ‖. Neither is in hand yet.
+
+### Localising the gap step: the mass correction is only needed as c ≥ 0 (2026-12-22, issue 16411)
+
+Script: [`certify_hcut_ims.py`](../../../computations/probes/h2plus/certify_hcut_ims.py); witness: `h2plus-hcut-ims.witness.json`. Everything is exact rationals.
+
+The lower bounds need only one fact about the operator H_full, which has the corrections switched on for every R: it has at most k + 1 eigenvalues below β_k = E_{k+1}(M′). The C5.4c route proves this from H ≥ c_min(−d²/dR²) + M′ on the whole half-line, and that is what forced a global bound on W_∥. An IMS localisation in R gives the same count while using W_∥ only inside the window.
+
+**Partition.** Take J_in = sin θ and J_out = cos θ. θ rises linearly from 0 to π/2 on T_lo = [3/5, 9/10], equals π/2 up to R = 4, and falls back to 0 on T_hi = [4, 61/10]. So J_in lives in the window and J_in² + J_out² = 1. For the kinetic term −(d/dR)c(d/dR), the IMS formula gives
+
+H_full = J_in H_full J_in + J_out H_full J_out − e,  with e = c θ′².
+
+Since W_∥ ≥ 0, c ≤ 1/(2μ). With π/2 < 11/7, this gives e ≤ 0.0149 E_h on T_lo and e ≤ 3.05 × 10⁻⁴ E_h on T_hi.
+
+**Inside.** J_in f lives in the window, where H_full = H_cut, c ≥ c_min and c_⊥ ≥ 0. So the comparison with h = c_min(−d²) + M′ goes through as in C5.4c, provided the potential margin U_lo + ΔU_lo − M′ also covers e on the transitions. It does, cell by cell: the smallest margin is 0.0099 E_h on T_lo and 0.0089 E_h on T_hi.
+
+**Outside.** J_out f lives in [0, 9/10] ∪ [4, ∞). If c ≥ 0 and c_⊥ ≥ 0 there, then the kinetic and rotational terms are non-negative and can be dropped. What is left is the potential, which beats the largest β (−0.5703 E_h) everywhere J_out lives:
+- by 0.024 E_h on T_hi;
+- by 0.165 E_h on T_lo;
+- by 0.053 E_h on the C2 cells off the window;
+- by 0.030 E_h beyond the C2 range.
+
+These use ΔU ≥ −114α² from the potential part above. The Morse shift DC is no longer needed, though it does no harm.
+
+**Count.** Since f ↦ (J_in f, J_out f) is an isometry, q_full(f) ≥ q_h(J_in f) + β‖J_out f‖². By min-max, H_full then has no more eigenvalues below β than h has. That is the Kato–Temple gap fact for every v ≤ 2 and N ≤ 2.
+
+The C5.4c upper bounds are unchanged, because their trial functions vanish outside the window.
+
+**What is left of H_cut.** One qualitative hypothesis remains, H_pos: c ≥ 0 and c_⊥ ≥ 0 outside the window. That is, W_∥(R) ≤ μ/2 ≈ 459 and W_⊥(R)/R² ≤ μ/2 for R < 3/5 and R > 61/10. The probe values are about 0.1. Without H_pos, the effective Hamiltonian is not bounded below, so H_pos is also the condition for the model to make sense.
+
+The earlier requirement was much stronger: W_∥ ≤ about 8 everywhere, together with a Morse shift. A proof of H_pos still needs an R-uniform gap in the Σ_g and Π_g sectors outside the window, together with a bound on ‖∂_Rψ‖. The literature search found no rigorous R-uniform bound for H2+ of this kind (2026-12-22). Two results are near but neither gives one: Gherghe, [arXiv:2407.04640](https://arxiv.org/abs/2407.04640), proves a spectral gap for bosonic neutral molecules; Mátyus, [arXiv:1811.01186](https://arxiv.org/abs/1811.01186), computes the mass correction numerically.
