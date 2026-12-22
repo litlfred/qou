@@ -5094,6 +5094,7 @@ import QOU.Transcendental.MathlibExt.ArgumentPrinciple.CircleIntegralSumSimplePo
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.ArgumentPrinciple
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.EntireZeroCount
 import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus
+import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus.ArgumentPrincipleAnnulus
 import QOU.Transcendental.MathlibExt.BesselAiryReal
 import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryAiZero
 import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryFSummable
