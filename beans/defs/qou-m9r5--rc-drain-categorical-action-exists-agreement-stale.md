@@ -1,5 +1,6 @@
 ---
 # qou-m9r5
+$schema: bean/1.0.0
 title: 'RC drain: categorical-action-exists (agreement stale)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ujkc
+$schema: bean/1.0.0
 title: 'RC drain: categorical-q-ext-deriv-exists (agreement stale)'
 status: in-progress
 type: task

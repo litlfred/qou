@@ -1,5 +1,6 @@
 ---
 # qou-w7qw
+$schema: bean/1.0.0
 title: 'Conjecture: monoidality of the categorical Laplace transform'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-u0xo
+$schema: bean/1.0.0
 title: 'RC drain: categorical-lagrangian-unique (agreement stale)'
 status: completed
 type: task

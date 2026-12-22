@@ -1,5 +1,6 @@
 ---
 # qou-mlqw
+$schema: bean/1.0.0
 title: 'RC drain: dq-squared (agreement stale)'
 status: completed
 type: task

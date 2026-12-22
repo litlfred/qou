@@ -1,5 +1,6 @@
 ---
 # qou-x29a
+$schema: bean/1.0.0
 title: 'RC drain: categorical-q-connection-unique (agreement disagree)'
 status: completed
 type: task

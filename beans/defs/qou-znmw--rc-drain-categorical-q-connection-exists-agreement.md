@@ -1,5 +1,6 @@
 ---
 # qou-znmw
+$schema: bean/1.0.0
 title: 'RC drain: categorical-q-connection-exists (agreement stale)'
 status: in-progress
 type: task

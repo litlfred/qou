@@ -1,5 +1,6 @@
 ---
 # qou-vqbq
+$schema: bean/1.0.0
 title: 'RC drain: fiber-adjoint-involution (agreement stale)'
 status: completed
 type: task

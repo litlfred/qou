@@ -1,5 +1,6 @@
 ---
 # qou-yigr
+$schema: bean/1.0.0
 title: 'RC drain: categorical-laplace-monoidal (conjecture-untracked)'
 status: completed
 type: task

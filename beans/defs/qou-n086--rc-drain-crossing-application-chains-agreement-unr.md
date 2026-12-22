@@ -1,5 +1,6 @@
 ---
 # qou-n086
+$schema: bean/1.0.0
 title: 'RC drain: crossing-application-chains (agreement unreviewed)'
 status: completed
 type: task

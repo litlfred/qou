@@ -1,5 +1,6 @@
 ---
 # qou-vs6y
+$schema: bean/1.0.0
 title: 'RC drain: categorical-fourier-transform-exists (agreement stale)'
 status: completed
 type: task

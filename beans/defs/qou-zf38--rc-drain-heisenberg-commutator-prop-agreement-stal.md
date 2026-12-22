@@ -1,5 +1,6 @@
 ---
 # qou-zf38
+$schema: bean/1.0.0
 title: 'RC drain: heisenberg-commutator-prop (agreement stale)'
 status: completed
 type: task

@@ -2,7 +2,7 @@
 # qou-68e1
 $schema: bean/1.0.0
 title: 'B5b: hook-length/content product identities (consolidate WenzlSchurElement.schurElement product form). [track5]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -26,3 +26,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — Wenzl-weight audit (thread "Write the Markov trace as weighted characters", branch claude/project-thread-b83pp0)
 The Markov trace as a Wenzl-weighted character sum is proved on main at every z: `SeminormalRep.ocneanuMarkovTraceEveryZ` (tr = wtraceW (ocneanuWeight q z)), uniqueness `eq_ocneanuWtrace_of_markov`, Wenzl lattice `ocneanuWeight_wenzlZ`, gl_d case `JimboGL.jimboTrace_eq_wenzl`. New on the branch (sorry-free, standard axioms, preregistered in docs/audits/2026-12-07-markov-row-weight-prereg.md): `RowColumnWeight.ocneanuWeight_row` [k]!·w_(k) = Π_{j<k}(1+zq[j]_{q²}), `ocneanuWeight_col` (z ↦ h−z), `wenzlWeight_row` (level d), and `CableSymmetriser.tr_symL_eq_rowWeight` tr(SymL 0 k) = [k+1]!·w_(k+1) on H_∞ at every z.
 Partial: the one-row and one-column hook/content products are now closed forms at every z (`ocneanuWeight_row`, `ocneanuWeight_col`). The general hook-content consolidation of `schurElement` is not done. Keep open.
+
+
+## 2026-12-22 — claimed (thread "Define and report the T3 braid conjectures", self-serve pool)
+Plan: prove, over any field with q ≠ 0, that ocneanuWeight q z μ is the Wenzl Schur element in hook-content form: Q^{n(μ)} ∏_x (A + B Q^{c(x)}) / ∏_x (Q^{h(x)} − 1), with Q = q², A = q² − 1 − qz, B = qz; ring-first, every z.

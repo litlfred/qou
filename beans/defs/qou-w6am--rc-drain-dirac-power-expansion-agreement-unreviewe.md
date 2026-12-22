@@ -1,5 +1,6 @@
 ---
 # qou-w6am
+$schema: bean/1.0.0
 title: 'RC drain: dirac-power-expansion (agreement unreviewed)'
 status: completed
 type: task

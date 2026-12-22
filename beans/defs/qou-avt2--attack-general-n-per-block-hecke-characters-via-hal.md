@@ -1,5 +1,6 @@
 ---
 # qou-avt2
+$schema: bean/1.0.0
 title: 'ATTACK 2: general-n per-block Hecke characters via Halverson-Ram / Jing-Liu'
 status: todo
 type: task
