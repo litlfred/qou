@@ -521,6 +521,21 @@ theorem seminormalRep_qJM (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericPa
   rw [e]
   exact seminormalRepOf_qJM q q⁻¹ _ _ n hN k hk
 
+/-- **Ram (1997) Thm 4.1, module form.**  The tableau basis vector `δ_T` of
+`StandardYoungTableau μ → K` is an eigenvector of the `q`-Jucys–Murphy element `L_k`, with
+eigenvalue `q^{2·c}` for `c` the content of the cell of `T` holding `k+1`. -/
+theorem seminormalRepEnd_qJM_single (q : K) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) (T : StandardYoungTableau μ) :
+    seminormalRepEnd q hq0 hq2 n hN (qJM K q q⁻¹ n k) (Pi.single T 1)
+      = q ^ (2 * cellContent (cellOf T (k + 1))) • Pi.single T 1 := by
+  change LinearMap.toMatrixAlgEquiv'.symm (seminormalRep q hq0 hq2 n hN _) _ = _
+  rw [seminormalRep_qJM q hq0 hq2 n hN k hk]
+  funext T'
+  by_cases h : T' = T
+  · subst h; simp [jmDiagVal]
+  · simp [jmDiagVal, Pi.single_apply, h]
+
 /-- The inverse eigenvalue matrix: diagonal with `q^{-2·content}`. -/
 noncomputable def jmDiagValInv (q : K) (v : ℕ) :
     Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=

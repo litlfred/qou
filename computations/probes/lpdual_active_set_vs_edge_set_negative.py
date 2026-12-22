@@ -92,17 +92,30 @@ def main():
           f"no symmetry gradient")
     print(f"  deuteron LP duality_gap = {dgap} (≫0 ⇒ degenerate; shadow-price magnitudes unreliable)")
 
+    # The verdict follows the measurements above (bean qou-ncyx, 2026-12-22).
+    # It used to be one fixed string naming [1^6] and [3,2,1] as inactive; after
+    # the exact deuteron LP (63f7ab425b) only [5,1] is inactive, and the fixed
+    # string contradicted this witness's own data.
+    inactive_blocks = [d["block"] for d in rows_data if not d["active"]]
+    clean_keys = [k for k, s_ in sep.items() if s_["cleanly_separates"]]
     verdict = (
         "NEGATIVE — NO connection. (1) The LP-dual active set is Wedderburn BLOCKS "
         "(partitions λ⊢6); lever-2's edge-set is nucleon BONDS (p-n vs p-p/n-n) + "
-        "Z·N occupancy — different objects. (2) No simple block statistic "
-        "(rows/cols/n(λ)/chirality) separates active from inactive. (3) Only the "
-        "Pauli endpoints agree ([6] active, [1⁶] inactive); the interior breaks any "
-        "symmetry rule ([2,1,1,1,1] near-antisymmetric is the MOST active block, "
-        "[3,2,1] balanced is inactive). (4) Moot — the raw LP-dual is degenerate "
-        f"(duality_gap={dgap}), so shadow-price magnitudes are unreliable. The "
-        "block-active-set is NOT lever-2's bond-occupancy answer; only the two Pauli "
-        "endpoints, which lever-2 already has from PauliChannelBinding.lean, agree."
+        "Z·N occupancy — different objects. "
+        f"(2) {len(active)} of {len(parts)} blocks are active; inactive: {inactive_blocks}. "
+        + ("No simple block statistic (rows/cols/n(λ)/chirality) separates active from "
+           "inactive. " if not clean_keys else
+           f"The statistic(s) {clean_keys} separate active from inactive on this LP, "
+           "which says nothing about nucleon bonds. ")
+        + "(3) Pauli endpoints: [6] "
+        + ("active" if fully_sym["active"] else "inactive") + ", [1⁶] "
+        + ("active" if fully_anti["active"] else "inactive")
+        + (" — consistent with lever-2's Pauli reading. " if pauli_endpoints_ok else
+           " — the Pauli-endpoint agreement does NOT hold on this LP. ")
+        + f"The most active block is {most_active['block']} "
+        f"(y_star {most_active['y_star']:.3f}). (4) The recorded LP duality_gap is "
+        f"{dgap}, so shadow-price magnitudes are not relied on. The block active set "
+        "is NOT lever-2's bond-occupancy answer."
     )
     print("\nVERDICT:", verdict)
 
@@ -110,8 +123,8 @@ def main():
         "computation": "lpdual_active_set_vs_edge_set_negative",
         "description": ("Cross-tab of the deuteron LP-dual active set (Wedderburn blocks) "
                         "against lever-2's binding edge-set (nucleon bonds) and Pauli symmetry "
-                        "character. NEGATIVE: blocks ≠ bonds, no clean block-level separating "
-                        "rule, only Pauli endpoints agree, and the LP-dual is degenerate."),
+                        "character. NEGATIVE: blocks ≠ bonds. The verdict records, from the "
+                        "current LP, which blocks are inactive and whether the Pauli endpoints agree."),
         "discipline": "no fit; consumes canonical deuteron LP-dual; audit-only; NEGATIVE result",
         "consumes_witness": "computations/deuteron-real-sdp.witness.json",
         "auditOnly": "docs/audits/2026-06-24-lpdual-active-set-not-lever2-edge-set.md",

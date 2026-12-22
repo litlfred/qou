@@ -191,7 +191,13 @@ def main() -> int:
 
     # 4 -- the only counting code
     dep = ROOT / "fsh-guts/deprecated/computations/confinement_adaptive.py"
-    src = dep.read_text() if dep.exists() else ""
+    if not dep.exists():
+        # fsh-guts/ is a branch store. Without it the check below has nothing to
+        # read, and an unread file is not a finding.
+        print(f"\n  {dep.relative_to(ROOT)} is not on disk. Mount the bin with "
+              "scripts/mount-fsh-guts.sh and run again; no witness written.")
+        return 2
+    src = dep.read_text()
     returns = sorted({int(m) for m in re.findall(r"return (\d+)\n", src)})
     importers = subprocess.run(
         ["grep", "-rl", "confinement_adaptive", "--include=*.py",
