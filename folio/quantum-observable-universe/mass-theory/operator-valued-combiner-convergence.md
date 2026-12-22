@@ -1,16 +1,14 @@
-Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} in $\mathbf{H}_{3A}(q)$, with inter-nucleon interfaces at the peel levels $n_k = 3(A - k + 1)$, and write $\mathrm{cv}(A) := \chi^\lambda_A := \chi^\lambda(\beta_{\mathrm{atom}})$ for the level-$A$ character. There are weights $w(A)$, depending only on the Littlewood–Richardson data of the peel at level $A$ and on the Wenzl $A$-operator, such that
+Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} on $3A$ strands, read in $\mathbf{H}_{3A}(q)$, and write
+$$
+  \mathrm{cv}(A) := \mathrm{tr}_M(\beta_{\mathrm{atom}})
+$$
+for its :refterm[Markov trace]{#markov-trace}, with $z = q^3/(q^2+1)$. There are weights $w(A)$, computed from the peel of one nucleon at level $A$ (the Littlewood–Richardson data of $\mathbf{H}_{3A+3}(q) \supseteq \mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and the join of the new nucleon to the rest), such that
 $$
   \mathrm{cv}(A + 1) = w(A)\cdot\mathrm{cv}(A), \qquad A \ge 2.
 $$
 
-Without the clause on what $w(A)$ depends on, the identity is empty: whenever $\mathrm{cv}(A) \ne 0$ the quotient $w(A) := \mathrm{cv}(A+1)/\mathrm{cv}(A)$ satisfies it. The content of the conjecture is that the quotient is computed from the LR data alone, which is not proved and enters only as a hypothesis.
+Without the clause on what $w(A)$ is computed from, the identity is empty: whenever $\mathrm{cv}(A) \ne 0$ the quotient $w(A) := \mathrm{cv}(A+1)/\mathrm{cv}(A)$ satisfies it. The content of the conjecture is that the quotient is computed from the peel alone, without the trace at full strand count $3A + 3$.
 
-If it holds, the atomic Markov trace need not be recomputed at full strand count $3A$ for each isotope. It peels one nucleon at a time, bottoms out at the deuteron, computed directly in $\mathbf{H}_6$, and the per-isotope binding tower is the telescoping product $\mathrm{cv}(A) = \mathrm{cv}(2)\prod_{k=2}^{A-1} w(k)$.
+If it holds, the atomic Markov trace need not be recomputed at $3A$ strands for each isotope. It peels one nucleon at a time, bottoms out at the deuteron, computed directly in $\mathbf{H}_6$, and the per-isotope binding tower is the telescoping product $\mathrm{cv}(A) = \mathrm{cv}(2)\prod_{k=2}^{A-1} w(k)$.
 
-**Candidate weight.** In the convention $(T_i - q)(T_i + q^{-1}) = 0$, with the one-row partition $(n)$ on the $q$-eigenspace, and with Littlewood–Richardson multiplicities $c^{\lambda_{A+1}}_{\lambda_A, \mu}$ for the peel $H_{3A+3}(q) \supseteq H_{3A}(q) \otimes H_3(q)$, the nucleon word $\beta_N \in H_3(q)$ and the content sum $\kappa(\lambda) = \sum_{(i,j) \in \lambda} (j - i)$,
-
-$$
-  w(A) \;=\; \sum_{\mu \vdash 3} c^{\lambda_{A+1}}_{\lambda_A, \mu}\; \chi^\mu(\beta_N)\; q^{2(\kappa(\lambda_{A+1}) - \kappa(\lambda_A) - \kappa(\mu))},
-$$
-
-the last factor being the eigenvalue of the double braiding of the peeled nucleon on the component $V_{\lambda_A} \otimes V_\mu \subset V_{\lambda_{A+1}}$. Keeping only the $\lambda_A$-component of the restriction is part of the hypothesis. The candidate is preregistered with an exact test, as rational functions of $q$, for $A = 2$ and $A = 3$.
+**The join is a single crossing.** In the canonical atomic word, with strands counted from $0$, nucleon $k$ is joined to nucleon $k + 1$ by one weighted crossing on $\sigma_{3k-1}$, between the last strand of nucleon $k$ and the first strand of nucleon $k+1$. It is not the double braiding of a whole nucleon around the rest. That double braiding is central in $\mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and acts on each component $V_{\xi} \otimes V_{\mu}$ of the restriction of $V_{\lambda}$ by a scalar, a power of $q$ in the contents of $\lambda$, $\xi$ and $\mu$, so a weight built from it is a function of the Littlewood–Richardson data. The single crossing $\sigma_{3A-1}$ lies outside $\mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and changes the shape at level $3A$ of a Gelfand–Tsetlin path, so it mixes components with different $\xi$, and its contribution to the trace is not a function of $(\xi, \mu, \lambda)$ alone. A weight $w(A)$ for the actual join must use more of the peel than its Littlewood–Richardson multiplicities, and no such candidate is stated here.

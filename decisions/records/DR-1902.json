@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1737",
-      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1737",
+      "ref": "docs/coordination/owner-rulings.md#L1763",
+      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1763",
       "quote": "Open all, merge when green"
     },
     {
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1737"
+      "note": "from owner-rulings.md line 1763"
     }
   ],
   "summary": "Open and merge the proof of Theorem 1.0.1 of the Leitner thesis (SPL1 and FGL1 are equivalent), the paragraph on when the weak deformation family is flat, and the remark that PBW…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1737",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1763",
   "tags": {
     "roles": [
       "adjudicator",
