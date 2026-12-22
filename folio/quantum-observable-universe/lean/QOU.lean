@@ -537,6 +537,8 @@ import QCalculus.QuantumDilogarithmInfinite
 import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersSzegoInhabited
 import QCalculus.ThomaeJacksonCalculus
+import QOU.Algebra.BlockDetProd
+import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.BraidsAndKnots.AJMinimality
