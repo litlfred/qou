@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T18:44:04.424718+00:00",
-  "commitSha": "24ed10dd983ac1c854e0036e2495f2d0b3527bd0",
+  "computedAt": "2026-12-22T20:15:12.448311+00:00",
+  "commitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
   "assertions": [
     {
       "name": "proton_pin_80dps_roundtrip",
@@ -118,11 +118,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3033,
+  "durationMs": 8074,
   "computation": "sm8w-bring-ngen3-ckm-tau",
   "scriptFile": "sm8w_bring_ngen3_ckm_tau_probe.py",
-  "scriptHash": "b84130602350",
-  "scriptCommitSha": "86e503167730bfe1c1dbbfb55fcb2bd3ede7c094",
+  "scriptHash": "44df4600f3d0",
+  "scriptCommitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -130,8 +130,9 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
