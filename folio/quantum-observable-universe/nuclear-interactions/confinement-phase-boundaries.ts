@@ -5,6 +5,8 @@ export default conjecture({
   title: "Phase boundaries of the confinement locus",
   tracking: ["qou-50a7", "qou-qynz"],
   uses: [
+    "prop:confinement-phase-boundaries-semialgebraic",
+    "prop:confinement-sdp",
     "prop:confinement-phase-stratification",
     "prop:level-sufficiency",
     "prop:shell-closure-stability",
@@ -20,6 +22,7 @@ export default conjecture({
     "strict-complementarity",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Data pinned to prop:confinement-sdp. Items 1 (in the form: finitely many boundaries) and 3 (under non-degeneracy) are proved by citation in prop:confinement-phase-boundaries-semialgebraic. Items 2 (genericity at aether parameters), 4 and 5 stay open. Owner card tap 17:28:42Z 2026-12-15, option \"Pin the data, add non-degeneracy\" (thread \"Define and report the T3 braid conjectures\", issue #14939)." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: REASONABLE, UNFORMALIZABLE-NOW. On q ∈ ℝ_{>1} the zero locus of a non-zero Laurent minor is finite, so boundaries are isolated points, consistent with (1). σ_F, Ω(P) depend on the SDP, which has no Lean definition.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",

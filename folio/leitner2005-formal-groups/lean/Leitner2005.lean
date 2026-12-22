@@ -5,6 +5,7 @@ import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
 import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
+import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCounterexample
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW

@@ -41,6 +41,25 @@
         "reviewed_at": "2026-12-22T16:46:07.770Z",
         "reviewed_sha": "3d13a08d6d74d0141d8e19dfeb2358dff017cb6f",
         "evidence": "Prop. 6.2.13 against DistIntegration.integration: same hypotheses (filtered, internal symmetry, Groebner-Shirshov, strongly multiplicative), same conclusion including 1-geometricity (E6.22). Reviewed by the authoring session."
+      },
+      {
+        "field_hash": {
+          "md": "741c35d49f7c",
+          "ts": "c35f9be3cad2",
+          "lean": "2f4a1c9b489b",
+          "lean_statement": "1719b09ad057"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:44:00.614Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "severity": "minor",
+        "evidence": "integration-proof.md:32: statement agrees with DistIntegration.integration; the written proof omits the case of two letters on one axis, which needs internal symmetry and commutativity of Dist(H_i).",
+        "notes": "Repair prepared for the next pull request."
       }
     ]
   }

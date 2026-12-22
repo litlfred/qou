@@ -6,13 +6,13 @@ The idea is that $\mathrm{Dist}(G)$ remembers everything. As an algebra it is ge
 
 > $F$ is skew-Poisson if and only if there is a homomorphism $\varphi\colon G\to G'$ whose restriction to each $H_i$ is $F_i$.
 
-Take letters $\eta\in X_i$ and $\zeta\in X_{i'}$. If $i\le i'$, both sides of the skew-Poisson condition vanish, by internal symmetry and because $j_i\le j_{i'}$. If $i > i'$, then $j_i > j_{i'}$, so [Lemma 6.2.6](#lem:commutator-lemma) applies in $D' = \mathrm{Dist}(G')$, and there
+Take letters $\eta\in X_i$ and $\zeta\in X_{i'}$. If $i = i'$, both sides of the skew-Poisson condition vanish by internal symmetry. If $i < i'$, then $j_i < j_{i'}$, and both sides vanish because the brackets are skewed (erratum E6.7). If $i > i'$, then $j_i > j_{i'}$, so [Lemma 6.2.6](#lem:commutator-lemma) applies in $D' = \mathrm{Dist}(G')$, and there
 
 $$
 \tilde\star'_1(\tilde F\eta, \tilde F\zeta) = F(\eta)F(\zeta) - F(\zeta)F(\eta).
 $$
 
-So the condition says that the elements $F(\eta)$ of $\mathrm{Dist}(G')$ satisfy the commutator relations of $D$. If $\varphi$ exists, they do, because $F(\eta) = \varphi_*(\eta)$ and $\varphi_*$ is a homomorphism of algebras. Conversely, suppose they do. They also satisfy the relations $\eta^p = R_<(\eta)$, which hold inside $\mathrm{Dist}(H_i)$ and are preserved by $F_i$. Hence there is an algebra homomorphism $\mathrm{Dist}(G) = D\to\mathrm{Dist}(G')$ that is $F_i$ on $\mathrm{Dist}(H_i)$. As in the [proof of Proposition 6.3.2](#prf:spl1-to-fg1), it respects the coproduct and the counit, because it does so on letters, and so it is $\varphi_*$ for a homomorphism $\varphi$ that restricts to the $F_i$.
+So the condition says that the elements $F(\eta)$ of $\mathrm{Dist}(G')$ satisfy the commutator relations of $D$. If $\varphi$ exists, they do, because $F(\eta) = \varphi_*(\eta)$ and $\varphi_*$ is a homomorphism of algebras. Conversely, suppose they do. For two letters of the same $X_i$ the commutator relation is $\eta\zeta = \zeta\eta$, and it holds because $F(\eta)$ and $F(\zeta)$ lie in the commutative algebra $\mathrm{Dist}(H'_{j_i})$. They also satisfy the relations $\eta^p = R_<(\eta)$, which hold inside $\mathrm{Dist}(H_i)$ and are preserved by $F_i$. Hence there is an algebra homomorphism $\mathrm{Dist}(G) = D\to\mathrm{Dist}(G')$ that is $F_i$ on $\mathrm{Dist}(H_i)$. As in the [proof of Proposition 6.3.2](#prf:spl1-to-fg1), it respects the coproduct and the counit, because it does so on letters, and so it is $\varphi_*$ for a homomorphism $\varphi$ that restricts to the $F_i$.
 
 For $\star_1 = \pi_<$ and $\star'_1 = \pi_{<'}$ the two directions are Propositions [6.3.3](#prop:morphism-to-skew-poisson) and [6.3.2](#prop:spl1-to-fg1). The claim is slightly more general, since a group may integrate a bracket that is not literally its own $\pi_<$. This is needed in Step 4. The claim also shows that SPL1 is a category: every object is integrated by some group (Proposition 6.2.13), homomorphisms of groups compose, and therefore skew-Poisson families compose.
 

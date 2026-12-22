@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Prime-power structure of $T_{3,p^k}$ generators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots"
+    "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots",
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
   "tags": [

@@ -28,8 +28,8 @@ $d_n = 4u^{18}$.
 Under the archimedean evaluation $u \mapsto u_0 = 1 + \varepsilon$ with
 $\varepsilon > 0$ small, $(u_0;\,u_0)_m = (-1)^m\, m!\,\varepsilon^m\bigl(1 + O(m^2\varepsilon)\bigr)$,
 so each $(u_0;\,u_0)_m$ with $m \ll 1/\varepsilon$ contributes a factor that
-shrinks like $\sim \hbar_q^m$, where $\hbar_q = q - q^{-1} = 4\varepsilon + O(\varepsilon^2)$
-is the universal aether Planck quantum.
+shrinks like $\sim h^m$, where $h = q - q^{-1} = 4\varepsilon + O(\varepsilon^2)$
+is the skein step.
 
 At the :refterm[aether]{#aether} square-root $u_0$ the range is
 $m \ll 1/(u_0 - 1) \approx 19$; the exact algebraic values at the aether

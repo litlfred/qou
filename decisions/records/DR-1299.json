@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1299",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "decides": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "statement": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson. The EW triplet is W = T(2,4), Z = T(2,6), H = T(2,8) (N12); T(3,5) closes to one component, so the N12 two-component rule excludes it as a particle. Only the triplet block's \"EM/strong sector\" wording changes, to \"saturating force carriers\".",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep 'weak' as a role label",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1266",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1266",
+      "quote": "Keep 'weak' as a role label"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFRgnoc9X7uBW2UJeEFBFj9"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14098",
+      "url": "https://github.com/litlfred/qou/pull/14098"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-odi6"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Settle weak carrier and EM exponent\""
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1266"
+    }
+  ],
+  "summary": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14098",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

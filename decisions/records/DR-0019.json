@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L229",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L229"
+      "ref": "docs/coordination/owner-rulings.md#L419",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L419"
     }
   ],
   "decidedAt": "2026-11-21",
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 229"
+      "note": "from owner-rulings.md line 419"
     }
   ],
   "summary": "The scoreboard and all β-decay routes use the two-term Lagrangian trace",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L229",
+  "targetLabel": "docs/coordination/owner-rulings.md#L419",
   "tags": {
     "roles": [
       "adjudicator",

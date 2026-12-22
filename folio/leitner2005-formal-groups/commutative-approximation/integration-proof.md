@@ -29,7 +29,7 @@ $$
 $$
 form a $k$-basis of $D$, indexed like the basis of $\mathrm{Dist}(H) = \bigotimes_i\mathrm{Dist}(H_i)$. This gives the $k$-module isomorphism. The first-order statement is $\eta\zeta - \zeta\eta = \star_1(\eta,\zeta)$ in $D$, which is the relation $G_{\eta,\zeta}$.
 
-*Step 2: the coproduct descends.* This is the computation printed above. $\Delta$ is the algebra map $TX\to TX\otimes TX$ extending the coproducts of the $\mathrm{Dist}(H_i)$. It kills $F_\eta$ because $\mathrm{Dist}(H_i)$ is a sub-bialgebra, and it kills $G_{\eta,\zeta}$ by the displayed congruences together with strong multiplicativity.
+*Step 2: the coproduct descends.* This is the computation printed above. $\Delta$ is the algebra map $TX\to TX\otimes TX$ extending the coproducts of the $\mathrm{Dist}(H_i)$. It kills $F_\eta$ because $\mathrm{Dist}(H_i)$ is a sub-bialgebra. For $\eta > \zeta$ in different $X_i$ it kills $G_{\eta,\zeta}$ by the displayed congruences together with strong multiplicativity. For $\eta > \zeta$ in the same $X_i$, internal symmetry gives $\star_1(\eta,\zeta) = 0$. The coproducts of $\eta$ and $\zeta$ then lie in $\mathrm{Dist}(H_i)\otimes\mathrm{Dist}(H_i)$, which is commutative, so $\Delta$ kills $\eta\zeta - \zeta\eta$.
 
 *Step 3: the counit.* Let $\varepsilon\colon D\to k$ be the linear map with $\varepsilon(\delta_I) = 1$ for $I = 0$ and $0$ otherwise, in the basis of Step 1. By the formula for $\Delta(\delta_I)$ in Step 4, which does not use $\varepsilon$, it is a counit for $\Delta$. It is also multiplicative, with no further condition on $\star_1$. Put $m(A,B) = \varepsilon(\delta_A\delta_B)$. Since $\varepsilon = (\varepsilon\otimes\varepsilon)\circ\Delta$ and $\Delta$ is multiplicative,
 $$
