@@ -215,7 +215,14 @@ def part0_production_trace(results: dict, assertions: dict) -> None:
     hardcode = '["p"] * Z + ["n"] * N'
     checks = {
         # the hardcoded ordering, in BOTH branches of the production closed form
-        "closed_form_ratio_hardcodes_canonical_ordering": hardcode in src_cfr,
+        # closed_form_ratio no longer spells the list itself: it calls
+        # canonical_interface_kinds, which does (checked on the next line).
+        # Either form keeps the ordering hardcoded in the production closed
+        # form (2026-12-22, follow-up of bean qou-xy5f).
+        "closed_form_ratio_hardcodes_canonical_ordering":
+            hardcode in src_cfr
+            or ("canonical_interface_kinds(" in src_cfr
+                and hardcode in src_kinds),
         "canonical_interface_kinds_hardcodes_canonical_ordering": hardcode in src_kinds,
         # binding_canonical is the A>=3 production binding consumer
         "binding_canonical_imports_atom_braid_word_3A":

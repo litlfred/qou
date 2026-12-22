@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:42.743400+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:52.670568+00:00",
+  "commitSha": "35c8a18b946c1ed6c9c85021af37ba62f2406b29",
   "assertions": [
     {
       "name": "color_too_small_for_tn3he",
@@ -13,20 +13,22 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 19,
+  "durationMs": 15,
   "computation": "binding-color-vs-charge-tn3he",
   "scriptFile": "binding_color_vs_charge_tn3he.py",
   "scriptHash": "50f9ab5c0b66",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "e7c023e129114e999008d56ac08bccaad36d55a4",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -44,7 +46,7 @@
   "data": {
     "q_0": "1.10997858275138080759166909561",
     "delta_flavor_split": 0.001375710807027096,
-    "alpha_em": 0.007297352569283801,
+    "alpha_em": 0.007297352564331425,
     "B0_bonds_MeV": {
       "pp": 0.43443937894435775,
       "pn": 0.16455022397738905,
