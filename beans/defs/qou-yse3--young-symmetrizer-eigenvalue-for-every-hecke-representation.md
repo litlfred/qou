@@ -2,14 +2,14 @@
 # qou-yse3
 $schema: bean/1.0.0
 title: "Prove the eigenvalue property of the three-strand Young symmetrizer for every Hecke representation"
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-22T20:56:46Z
-updated_at: 2026-12-22T20:56:46Z
+updated_at: 2026-12-22T21:02:29Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,5 @@ parent: qou-pcit
 `youngSym3_eigenvalue` holds for every `HeckeRep 3 d` with no class hypothesis, and the class is removed.
 
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
+
+Closed as a duplicate: thread "Complete the universe chapter, blocks A–M" proved `youngSym3_eigenvalue` for every representation on branch claude/gw-theorem17-modular before this claim.

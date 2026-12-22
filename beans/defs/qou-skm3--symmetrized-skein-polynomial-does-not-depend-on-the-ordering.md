@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-22T20:57:48Z
-updated_at: 2026-12-22T20:57:48Z
+updated_at: 2026-12-22T21:02:29Z
 parent: qou-a30t
 ---
 
@@ -19,3 +19,5 @@ parent: qou-a30t
 The invariance is a theorem for all configurations with equal counts, and the class is removed.
 
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
+
+Proved: `skeinPolynomialSym_eq_of_count` (standard axioms); class removed. Patch in round5/skein-ordering; card follows once PR 17613 is merged.
