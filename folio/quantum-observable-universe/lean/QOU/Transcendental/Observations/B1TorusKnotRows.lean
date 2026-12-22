@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # The torus-knot rows of the depth correspondence
 
-Compiled formalisation of `conj:b1-torus-knot-rows-theorem`. Three cited theorems enter as named
+Compiled formalisation of `prop:b1-torus-knot-rows-theorem`. Three cited theorems enter as named
 hypotheses on the functions `vol`, `cs` and `kashaev`: the volume of a Seifert-fibred complement is
 `0`, the Chern–Simons value on the component of `k` is `csCoeff p q k · π²` modulo `π²ℤ`, and the
 Kashaev invariant of a torus knot has no exponential growth. The placement of the values in the weight filtration is proved.

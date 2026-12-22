@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:b1-torus-knot-rows-theorem",
   of: "prop:b1-torus-knot-rows-theorem",
-  title: "Proof of the depth correspondence at the torus-knot rows",
+  title: "Proof of the period depths at the torus-knot rows",
   uses: ["prop:b1-torus-knot-rows-theorem", "rem:b1-figure-8-row-depth-reading"],
   cites: ["thurston1978", "kashaev-tirkkonen2014", "dubois-kashaev2007"],
   authorNotes: [

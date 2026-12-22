@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.Rat.Lemmas
+import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -11,9 +12,9 @@ import Mathlib.Tactic.Ring
 # Chern–Simons coefficients of torus knots
 
 The irreducible `SL(2, ℂ)`-characters of the group of `T(p, q)` form `(p - 1)(q - 1)/2` components.
-Each meets the abelian characters at points indexed by integers `k` divisible by neither `p` nor
-`q`, and the Chern–Simons value there is `-k²/(pq) · π²` modulo `π²ℤ` (Dubois–Kashaev,
-arXiv:math/0510607, Corollary 9). This file proves the arithmetic of the coefficient. The row
+Each meets the abelian characters at two points, indexed by integers `k` divisible by neither `p`
+nor `q`, and the Chern–Simons value at its characters of meridian trace `±2` is `-k²/(pq) · π²`
+modulo `π²ℤ`, up to an orientation-dependent sign (Dubois–Kashaev, arXiv:math/0510607, Corollary 9). This file proves the arithmetic of the coefficient. The row
 theorem is `b1_torus_knot_rows` in `QOU/Transcendental/Observations/B1TorusKnotRows.lean`.
 -/
 
@@ -27,7 +28,7 @@ def csCoeff (p q k : ℕ) : ℚ := -((k : ℚ) ^ 2 / (p * q))
 theorem csCoeff_comm (p q k : ℕ) : csCoeff p q k = csCoeff q p k := by
   unfold csCoeff; rw [mul_comm (p : ℚ)]
 
-/-- `k` and `pq - k`, the two lifts of one `PSL(2, ℂ)`-character, give the same value modulo `ℤ`. -/
+/-- `k` and `pq - k`, the characters of meridian trace `2` and `-2`, give the same value modulo `ℤ`. -/
 theorem csCoeff_reflect {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (hk : k ≤ p * q) :
     csCoeff p q (p * q - k) = csCoeff p q k + ((2 * k - p * q : ℤ) : ℚ) := by
   have hp' : (p : ℚ) ≠ 0 := by exact_mod_cast hp
@@ -36,6 +37,26 @@ theorem csCoeff_reflect {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (hk : k ≤ 
   push_cast [Nat.cast_sub hk]
   field_simp
   ring
+
+/-- The two integers `j, k` of one component satisfy `j ≡ ±k` modulo `p` and modulo `q`; they give
+the same value modulo `ℤ`. -/
+theorem csCoeff_component {p q j k : ℕ} (hpq : p.Coprime q) (hp : p ≠ 0) (hq : q ≠ 0)
+    (h₁ : (p : ℤ) ∣ j - k ∨ (p : ℤ) ∣ j + k) (h₂ : (q : ℤ) ∣ j - k ∨ (q : ℤ) ∣ j + k) :
+    ∃ l : ℤ, csCoeff p q j = csCoeff p q k + l := by
+  have hsq : (j : ℤ) ^ 2 - k ^ 2 = (j - k) * (j + k) := by ring
+  have hd : ((p : ℤ) * q) ∣ (j : ℤ) ^ 2 - k ^ 2 := by
+    rw [hsq]
+    exact (Nat.isCoprime_iff_coprime.mpr hpq).mul_dvd
+      (h₁.elim (·.mul_right _) (·.mul_left _)) (h₂.elim (·.mul_right _) (·.mul_left _))
+  obtain ⟨l, hl⟩ := hd
+  have hp' : (p : ℚ) ≠ 0 := by exact_mod_cast hp
+  have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast hq
+  have hl' : (j : ℚ) ^ 2 - k ^ 2 = p * q * l := by exact_mod_cast hl
+  refine ⟨-l, ?_⟩
+  unfold csCoeff
+  push_cast
+  field_simp
+  linear_combination -hl'
 
 /-- An integral coefficient forces `pq ∣ k²`. -/
 theorem dvd_sq_of_csCoeff_eq_int {p q k : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) {l : ℤ}
