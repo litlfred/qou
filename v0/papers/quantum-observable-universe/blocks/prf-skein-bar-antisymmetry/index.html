@@ -62,8 +62,12 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:skein-bar-antisymmetry">en/quantum-observable-universe/#prf:skein-bar-antisymmetry</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Skein relation <code class="language-math math-inline">L_+ - L_- = (q - q^{-1})\,L_0</code> is bar-antisymmetric.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> swaps <code class="language-math math-inline">L_+ \leftrightarrow L_-</code> and <code class="language-math math-inline">q
-\leftrightarrow q^{-1}</code> while fixing <code class="language-math math-inline">L_0</code>.  Direct substitution
-gives both equalities above.</p>
+\leftrightarrow q^{-1}</code> while fixing <code class="language-math math-inline">L_0</code>. On the left side of (S) it
+gives <code class="language-math math-inline">\overline{L_+ - L_-} = \overline{L_+} - \overline{L_-} = L_- - L_+</code>,
+which is <code class="language-math math-inline">-(L_+ - L_-)</code>. On the right side it sends the coefficient
+<code class="language-math math-inline">q - q^{-1}</code> to <code class="language-math math-inline">q^{-1} - q = -(q - q^{-1})</code> and fixes <code class="language-math math-inline">L_0</code>, so
+<code class="language-math math-inline">\overline{(q - q^{-1})L_0} = -(q - q^{-1})L_0</code>. Both sides change sign,
+so the barred relation is <code class="language-math math-inline">-1</code> times (S) and holds exactly when (S) does.</p>
 <p><strong>Corollary (case-split collapse).</strong></p>
 <p>Any proof in the braid--knot framework that establishes a property
 <code class="language-math math-inline">\Phi(L_+)</code> for the positive crossing automatically establishes

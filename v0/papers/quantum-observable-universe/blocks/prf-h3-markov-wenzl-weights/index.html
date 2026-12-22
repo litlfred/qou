@@ -101,7 +101,7 @@ value is exactly the normalising <code class="language-math math-inline">[2]_q^2
 <pre><code class="language-math math-display">  y_{(2,1)}(q) \;=\; \frac{1}{h^2 + 4} \;=\; \frac{1}{[2]_q^{2}}
   \qquad\text{(uniquely, when } h \text{ and } [3]_q \text{ are invertible)}.</code></pre>
 <p>The formula itself holds wherever <code class="language-math math-inline">[2]_q</code> is invertible, by the direct computation on
-the normal-form basis in the Lean proof; at <code class="language-math math-inline">q = 1</code> it gives <code class="language-math math-inline">1/4</code>. The Lean proof also gives uniqueness of the
+the normal-form basis; at <code class="language-math math-inline">q = 1</code> it gives <code class="language-math math-inline">1/4</code>. The same computation gives uniqueness of the
 three weights whenever <code class="language-math math-inline">[3]_q</code> is invertible, without the condition on <code class="language-math math-inline">h</code>.</p>
 <p>Then Step 2 gives <code class="language-math math-inline">y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
 = [4]_q / [2]_q^3</code> using Step 1's identity.</p>
@@ -115,8 +115,7 @@ trace factors through <code class="language-math math-inline">\mathrm{TL}_3</cod
 the fibre has rank two, because the Noetherian vacuum algebra, condition 3(b)
 of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
-condition 5, excludes rank one
-(<code>QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral</code>). The second is
+condition 5, excludes rank one. The second is
 that the fibre braiding is the Kauffman crossing <code class="language-math math-inline">p + p^{-1}U</code> found below, on
 which the <code class="language-math math-inline">q</code>-antisymmetriser of <code class="language-math math-inline">\mathrm{H}_3(q)</code>, <code class="language-math math-inline">q = p^2</code>, acts as zero on
 <code class="language-math math-inline">V^{\otimes 3}</code>. It acts as zero also for the crossing of
@@ -140,18 +139,16 @@ the formula for <code class="language-math math-inline">B^{-1}</code> by <code c
 <code class="language-math math-inline">U</code>, and eliminating <code class="language-math math-inline">U</code> leaves <code class="language-math math-inline">(1 - p^3 s^{-1})(B + s^{-1}) = 0</code>. The crossing
 is not a scalar, since a scalar crossing would make <code class="language-math math-inline">V \otimes V</code> factor through
 <code class="language-math math-inline">\mathbf 1</code>, which rank two forbids. So over a domain, where the free
-fibre makes the endomorphisms of <code class="language-math math-inline">V \otimes V</code> torsion-free, <code class="language-math math-inline">s = p^3</code>
-(<code>QOU.QuantumObservableUniverse.twistScalar_eq_cube</code>). If also
+fibre makes the endomorphisms of <code class="language-math math-inline">V \otimes V</code> torsion-free, <code class="language-math math-inline">s = p^3</code>. If also
 <code class="language-math math-inline">p^4 \neq 1</code>, the linear relation can be solved for <code class="language-math math-inline">B</code>:</p>
 <pre><code class="language-math math-display">  B \;=\; p + p^{-1}\,U ,</code></pre>
-<p>the Kauffman crossing (<code>QOU.QuantumObservableUniverse.braiding_eq_kauffman</code>). With <code class="language-math math-inline">q = p^2</code> the generators of <code class="language-math math-inline">\mathrm{H}_3(q)</code> act
+<p>the Kauffman crossing. With <code class="language-math math-inline">q = p^2</code> the generators of <code class="language-math math-inline">\mathrm{H}_3(q)</code> act
 as <code class="language-math math-inline">pB_i = q + U_i</code>. Expanding the <code class="language-math math-inline">q</code>-antisymmetriser in the <code class="language-math math-inline">U_i</code> and using
 <code class="language-math math-inline">U_i^2 = -[2]_q\,U_i</code> and <code class="language-math math-inline">U_1U_2U_1 = U_1</code>, every coefficient cancels, so it
-acts as zero on <code class="language-math math-inline">V^{\otimes 3}</code>
-(<code>QOU.QuantumObservableUniverse.antisymmetriser_eq_zero</code>). This is what the
+acts as zero on <code class="language-math math-inline">V^{\otimes 3}</code>. This is what the
 trace needs in order to factor through <code class="language-math math-inline">\mathrm{TL}_3</code>. Rank two without the
 coform would not be enough. The <code class="language-math math-inline">\mathrm{GL}(1|1)</code>-type Hecke crossing also acts
-on a rank-two fibre, and, with <code class="language-math math-inline">q</code> now its own Hecke parameter, a direct computation, not part of the Lean proof, shows
+on a rank-two fibre, and, with <code class="language-math math-inline">q</code> now its own Hecke parameter, a direct computation, separate from this proof, shows
 that its <code class="language-math math-inline">q</code>-antisymmetriser has entries such as <code class="language-math math-inline">1 + q^{-2}</code>. For
 <code class="language-math math-inline">q^4 \neq 1</code> it is therefore non-zero, and by the argument above this crossing
 admits no such coform. The semisimple rigid monoidal categories with the fusion rules of

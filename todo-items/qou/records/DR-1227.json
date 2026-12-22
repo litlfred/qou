@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1182",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1182",
+      "ref": "docs/coordination/owner-rulings.md#L1188",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1188",
       "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1182"
+      "note": "from owner-rulings.md line 1188"
     }
   ],
   "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1188",
   "tags": {
     "roles": [
       "adjudicator",

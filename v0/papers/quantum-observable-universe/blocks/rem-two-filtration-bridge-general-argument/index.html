@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general",
+  "cites": [
+    "references/neumann2004"
+  ],
   "text": "two-filtration-bridge-general-proof.md",
   "provenance": "authored"
 }
@@ -88,10 +91,11 @@ the bar involution acts on the period side by:</p>
 Lives in <code class="language-math math-inline">\mathcal{P}_2^+</code> (real, bar-fixed).</li>
 <li><strong>Chern–Simons</strong>: <code class="language-math math-inline">\mathrm{CS}(K) = -\mathrm{CS}(\overline{K})</code> mod
 <code class="language-math math-inline">\pi^2 \mathbb{Z}</code> — bar-ANTI-INVARIANT (CS picks up the
-orientation sign). Lives in <code class="language-math math-inline">\mathcal{P}_3^-</code> (Tate-twisted).</li>
+orientation sign). Lives in <code class="language-math math-inline">\mathcal{P}_2^-</code>: the complexified volume <code class="language-math math-inline">\mathrm{CS}(K) + i\,\mathrm{Vol}(K)</code> is a single value of the Rogers dilogarithm on the extended Bloch group <span class="cite" data-keys="neumann2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>]</span>.</li>
 </ul>
-<p>These are the two characteristic period-class bar-types at depths 2
-and 3 respectively.</p>
+<p>Both bar-types occur at depth 2, so the depth of a period does not fix its
+sign. For odd depth the argument below assumes (H-parity), that every
+depth-3 period is bar-anti-fixed; no knot invariant is offered as an example.</p>
 <p><strong>Step 3 (pairing analysis).</strong></p>
 <p><em>Self-conjugate case <code class="language-math math-inline">\lambda = \lambda'</code>.</em> <code class="language-math math-inline">\#(e_\lambda) =
 e_\lambda</code> — the cell is <code class="language-math math-inline">\#</code>-fixed. Pairing with a depth-<code class="language-math math-inline">n</code> grouplike
@@ -99,8 +103,8 @@ e_\lambda</code> — the cell is <code class="language-math math-inline">\#</cod
 the bar-fixed component of <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n - 1}</code>:</p>
 <ul>
 <li>At <code class="language-math math-inline">n = 2</code>: pairs with <code class="language-math math-inline">\mathrm{Vol}</code> (bar-fixed), which can be non-zero.</li>
-<li>At <code class="language-math math-inline">n = 3</code>: pairs with <code class="language-math math-inline">\mathrm{CS}</code> (bar-anti-fixed) — gives zero
-on bar-fixed cells.</li>
+<li>At <code class="language-math math-inline">n = 3</code>: under (H-parity) all periods are bar-anti-fixed, so the
+pairing gives zero on bar-fixed cells.</li>
 </ul>
 <p>So bar-fixed cell <code class="language-math math-inline">\Rightarrow</code> <code class="language-math math-inline">d_{\mathrm{II}}(\lambda) = 2</code>.</p>
 <p><em>Chiral pair case <code class="language-math math-inline">\lambda \neq \lambda'</code>.</em> <code class="language-math math-inline">\#(e_\lambda) =
@@ -109,17 +113,19 @@ eigenvector: it is the sum of its symmetric and antisymmetric parts below,
 both nonzero. The bar-eigenspaces of the
 direct sum <code class="language-math math-inline">e_\lambda + e_{\lambda'}</code> decompose as:</p>
 <ul>
-<li>Bar-symmetric: <code class="language-math math-inline">(e_\lambda + e_{\lambda'})/2</code> — pairs with depth-2
-(Vol-type) periods.</li>
+<li>Bar-symmetric: <code class="language-math math-inline">(e_\lambda + e_{\lambda'})/2</code> — pairs with bar-fixed
+periods, such as the volume.</li>
 <li>Bar-antisymmetric: <code class="language-math math-inline">(e_\lambda - e_{\lambda'})/2</code> — pairs with
-depth-3 (CS-type) periods, if the matching holds.</li>
+bar-anti-fixed periods, if the matching holds.</li>
 </ul>
 <p>The bar-symmetric part pairs by definition with depth-2 of a chiral knot
 (volume can be non-zero, but in the chiral pair the antisymmetric
 content carries the orientation-dependent signature). The
 bar-antisymmetric part is the natural pairing partner of
-<code class="language-math math-inline">\mathrm{CS}</code> (which is bar-anti-invariant).</p>
-<p>So chiral pair <code class="language-math math-inline">\Rightarrow</code> <code class="language-math math-inline">d_{\mathrm{II}}(\lambda) = 3</code>.</p>
+<code class="language-math math-inline">\mathrm{CS}</code>, which is bar-anti-invariant and has depth 2. The value
+<code class="language-math math-inline">d_{\mathrm{II}}(\lambda) = 3</code> for a chiral pair therefore does not follow from
+the sign alone. It needs a non-zero depth-3 period on the antisymmetric part,
+and none is known.</p>
 <p><strong>What this argument does not prove.</strong> Steps 2 and 3 assume that <code class="language-math math-inline">\#</code> on the
 Hecke side matches orientation reversal on the period side, and that "pairing
 with a depth-<code class="language-math math-inline">n</code> grouplike" lands in the matching eigenspace. Neither is proved
@@ -156,6 +162,7 @@ from the definition of <code class="language-math math-inline">d_{\mathrm{II}}</
 <dt>title</dt><dd>Argument for two filtration bridge general (not a proof)</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general</dd>
+<dt>cites</dt><dd>references/neumann2004</dd>
 <dt>text</dt><dd>two-filtration-bridge-general-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

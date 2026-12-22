@@ -28,7 +28,8 @@
     "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
   ],
   "cites": [
-    "references/bloch2000"
+    "references/bloch2000",
+    "references/neumann2004"
   ],
   "tags": [
     "tier:S",
@@ -168,7 +169,7 @@ the conjecture predicts.</p>
 <td><code class="language-math math-inline">(3), (1,1,1)</code> chiral pair</td>
 <td>3</td>
 <td><strong>3</strong></td>
-<td><code class="language-math math-inline">\mathrm{CS}(3_1) \in \mathcal{P}_3^-</code></td>
+<td>(none known)</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">(2, 1)</code> self-conj.</td>
@@ -192,16 +193,24 @@ the conjecture predicts.</p>
 </table>
 <p>The period column is a comparison: the cell-to-knot assignment is chosen,
 not derived, and is not part of the conjecture.</p>
-<p>The general pattern: <strong>self-conjugacy under partition transpose
-<code class="language-math math-inline">\Rightarrow</code> even iterated-integral depth (real period); chiral
-pair <code class="language-math math-inline">\Rightarrow</code> odd depth (Tate-twisted period)</strong>. Verifies
-<a href="../../../../../en/quantum-observable-universe/#rem:chirality-period-pairing">Chirality structure on Goncharov period classes via the bar involution</a>.</p>
+<p><strong>Chern–Simons is not a depth-3 witness.</strong> Orientation reversal fixes the
+volume and changes the sign of the Chern–Simons invariant, but both have depth
+2: for a hyperbolic knot the complexified volume <code class="language-math math-inline">\mathrm{CS}(K) + i\,\mathrm{Vol}(K)</code> is a single value of the Rogers dilogarithm on the extended Bloch group <span class="cite" data-keys="neumann2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>]</span>.
+So orientation reversal acts on depth-2 periods with both signs, and
+(H-parity) fails on any space of periods that contains a volume and a non-zero
+Chern–Simons invariant. No knot invariant is known that would witness the value
+<code class="language-math math-inline">3</code> on a chiral pair, and the conjecture has no example there.</p>
+<p>The general pattern the conjecture proposes: <strong>self-conjugacy under partition
+transpose <code class="language-math math-inline">\Rightarrow</code> even iterated-integral depth; chiral pair
+<code class="language-math math-inline">\Rightarrow</code> odd depth</strong>. The
+<a href="../../../../../en/quantum-observable-universe/#rem:chirality-period-pairing">chirality structure on period classes</a> does not
+support the second half, since its odd period, Chern–Simons, has depth 2.</p>
 <p><strong>Reduction to known structure</strong></p>
 <p>At <code class="language-math math-inline">n = 2, 3, 4</code>: the table above can be checked exhaustively against
 the Hecke-cell structure. Self-conjugate partitions of small <code class="language-math math-inline">n</code> are
 <code class="language-math math-inline">(1)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(2,2)</code>, <code class="language-math math-inline">(3,1,1)</code>, <code class="language-math math-inline">(3,2,1)</code>, <code class="language-math math-inline">\ldots</code> (these are the partitions equal to their transpose, called
-<em>self-conjugate</em>). The bridge map gives them depth-<code class="language-math math-inline">2</code> witnesses;
-chiral pairs split into depth-<code class="language-math math-inline">3</code> witnesses.</p>
+<em>self-conjugate</em>). The bridge map assigns them depth <code class="language-math math-inline">2</code> and assigns
+chiral pairs depth <code class="language-math math-inline">3</code>.</p>
 <p>At <code class="language-math math-inline">n \geq 5</code>: the partition combinatorics gets richer; Hoefsmit
 seminormal form
 (<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal matrices as <code class="language-math math-inline">R</code>-matrix evaluations in <code class="language-math math-inline">H_n(q)</code></a>)
@@ -219,7 +228,7 @@ allow the bridge to be computed cell-by-cell.</p>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent</li><li>papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration</li></ul></dd>
-<dt>cites</dt><dd>references/bloch2000</dd>
+<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/neumann2004</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>two-filtration-bridge</li><li>iterated-integral-depth</li><li>partition-cellular-depth</li><li>central-idempotent</li><li>graded-mikusinski</li><li>open-problem</li></ul></dd>
 <dt>leanRef</dt><dd>qou:BraidKnotOctonion.TwoFiltrationBridge</dd>
 <dt>text</dt><dd>two-filtration-bridge.md</dd>

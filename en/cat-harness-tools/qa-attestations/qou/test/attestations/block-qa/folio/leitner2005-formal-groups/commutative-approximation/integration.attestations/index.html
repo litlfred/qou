@@ -218,6 +218,25 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Class B scope mismatch (first review), recorded in the block&#39;s own 2026-11-28 note. lean.ref skew_poisson_integrates (Thesis/FormalGroups.lean:134) is the preprint&#39;s Thm 3.7, a related result with different hypotheses: it assumes a skew-symmetric Poisson bracket with Jacobi on the splay and strong multiplicativity as a global identity, whereas Prop 6.2.13 assumes an SPL1 object (Gröbner–Shirshov condition 6.2.4.1(a) and (6.2.7.1) on generators) and concludes D = TX/I ≅ Dist(H) as k-modules, weakly integrating star_1, and that D is the distribution bialgebra of a possibly non-commutative formal group. Hypotheses are not shown equivalent, so the Lean does not prove the md.&quot;,
       &quot;notes&quot;: &quot;Fix options for the owner: restate Prop 6.2.13 with the Lean&#39;s hypotheses, or formalise SPL1 and the prop as stated; the existing note already says &#39;a related result, not this statement&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;741c35d49f7c&quot;,
+        &quot;ts&quot;: &quot;c35f9be3cad2&quot;,
+        &quot;lean&quot;: &quot;2f4a1c9b489b&quot;,
+        &quot;lean_statement&quot;: &quot;1719b09ad057&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fresh-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T17:44:00.614Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5321ff9385f4c2f07702db213cf02c5192ce8563&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;integration-proof.md:32: statement agrees with DistIntegration.integration; the written proof omits the case of two letters on one axis, which needs internal symmetry and commutativity of Dist(H_i).&quot;,
+      &quot;notes&quot;: &quot;Repair prepared for the next pull request.&quot;
     }
   ]
 }</pre></dd>

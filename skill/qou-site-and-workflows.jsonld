@@ -10,7 +10,7 @@
       "title": "QOU site and GitHub workflows",
       "description": "\"The gh-pages site and how it is published, what each GitHub workflow on qou actually does, what is on the gh-pages branch, and where the retired workflows went.\"",
       "instructionsPath": "skills/local/qou-site-and-workflows.md",
-      "instructionLines": 137,
+      "instructionLines": 138,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

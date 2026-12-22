@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L131",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L131",
+      "ref": "docs/coordination/owner-rulings.md#L135",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L135",
       "quote": "go … Restate small, then attack"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 131"
+      "note": "from owner-rulings.md line 135"
     }
   ],
   "summary": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L131",
+  "targetLabel": "docs/coordination/owner-rulings.md#L135",
   "tags": {
     "roles": [
       "adjudicator",

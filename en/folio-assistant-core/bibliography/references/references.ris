@@ -24843,6 +24843,22 @@ UR  - https://doi.org/10.1017/S0022112069000991
 ER  - 
 
 TY  - JOUR
+ID  - mohamed-hirani-samtaney2016
+AU  - Mohamed, M. S.
+AU  - Hirani, A. N.
+AU  - Samtaney, R.
+TI  - Discrete exterior calculus discretization of incompressible Navier--Stokes equations over surface simplicial meshes
+T2  - Journal of Computational Physics
+PY  - 2016
+DA  - 2016
+VL  - 312
+SP  - 175
+EP  - 191
+DO  - 10.1016/j.jcp.2016.02.028
+UR  - https://arxiv.org/abs/1508.01166
+ER  - 
+
+TY  - JOUR
 ID  - mohamed2016
 AU  - Mohamed, Mamdouh S.
 AU  - Hirani, Anil N.

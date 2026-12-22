@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L442",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L442",
+      "ref": "docs/coordination/owner-rulings.md#L446",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L446",
       "quote": "Also inform all the siblings of the working assumption and to track the being in progress of trying to prove and formalize it"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 442"
+      "note": "from owner-rulings.md line 446"
     }
   ],
   "summary": "The working assumption m_p = m_n at q = 1 is shared with every sibling thread, and its proof is tracked",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L442",
+  "targetLabel": "docs/coordination/owner-rulings.md#L446",
   "tags": {
     "roles": [
       "adjudicator",

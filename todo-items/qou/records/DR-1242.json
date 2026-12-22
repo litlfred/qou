@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1229",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1229",
+      "ref": "docs/coordination/owner-rulings.md#L1235",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1235",
       "quote": "Radial-node rule for q-Bessel"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1229"
+      "note": "from owner-rulings.md line 1235"
     }
   ],
   "summary": "Define a radial-node rule for the q-Bessel shells (exploratory, preregistered; nothing wired without a further tap)",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1229",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1235",
   "tags": {
     "roles": [
       "adjudicator",

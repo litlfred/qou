@@ -10,7 +10,7 @@
       "title": "Documentation Generation Skill",
       "description": "Generate and deploy documentation artifacts: TypeDoc schema docs, Lean doc-gen4, dependency graphs, schema manifests, and per-paper HTML/PDF/Markdown outputs.",
       "instructionsPath": "skills/local/docs-generation.md",
-      "instructionLines": 264,
+      "instructionLines": 259,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

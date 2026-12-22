@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bia2",
+  "dcterms:title": "Prove Biane's Theorems 1 and 2 in Lean: characters and transition measures concentrate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T20:07:00Z",
+  "dcterms:modified": "2026-12-22T20:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fpjy/",
+    "dcterms:identifier": "qou-fpjy",
+    "dcterms:title": "Class-carried external inputs are invisible to #print axioms and the vacuity audit"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bia2--prove-bianes-theorem-2-characters-concentrate.md"
+  },
+  "dcterms:description": "`BianeTheorem2` (arxiv-math-0006111v2, Theorem 2) was a named hypothesis in `QOU/Transcendental/Observations/BianeConcentration.lean`. `observations/q-plancherel-asymptotic-skeleton.md` quotes its bound.\n\nClaimed and proved 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/biane-characters-concentrate`: `bianeTheorem2` in `BianeConcentration/CharactersConcentrate.lean`, standard axioms only. The proof is a second-moment estimate for characters and Chebyshev's inequality for each cycle type, not Biane's transition-measure route.\n\nThe same branch corrects \"of support size l\" in that remark to \"of length l\", which is what the source defines.\n\n`BianeTheorem1` (moments of the transition measure) is proved on the same branch, from Theorem 2: `bianeTheorem1` in `BianeConcentration/MomentsConcentrate.lean`. New on the way: the moments of the last Jucys–Murphy element (`moment_jucysMurphy_last`) and Kerov's formula for the transition measure (`transitionWeight_content`).\n\nNot covered: Corollary 1 (free cumulants) and Theorem 3 of the paper; the corpus does not state or use them.\n\n## Done when\n\nThe branch is merged."
+}

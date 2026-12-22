@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1266",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1266",
+      "ref": "docs/coordination/owner-rulings.md#L1272",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1272",
       "quote": "Keep 'weak' as a role label"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1266"
+      "note": "from owner-rulings.md line 1272"
     }
   ],
   "summary": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1272",
   "tags": {
     "roles": [
       "adjudicator",

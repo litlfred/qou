@@ -28,7 +28,8 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
   "cites": [
-    "references/bloch2000"
+    "references/bloch2000",
+    "references/neumann2004"
   ],
   "tags": [
     "chirality",
@@ -103,7 +104,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>The figure-8 row</strong></p>
 <p>The knot <code class="language-math math-inline">4_1</code> is amphichiral: <code class="language-math math-inline">4_1 \cong \overline{4_1}</code>. Its dominant cell in <code class="language-math math-inline">H_4(q)</code> is <code class="language-math math-inline">\lambda = (2, 2)</code>, the unique self-conjugate <code class="language-math math-inline">4</code>-partition. The bar-fixed projection <code class="language-math math-inline">e_{(2,2)}</code> yields the real period <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3) \in \mathbb{R}</code> without a Tate twist.</p>
 <p><strong>A chiral example: trefoil</strong></p>
-<p>The knot <code class="language-math math-inline">3_1</code> is chiral: <code class="language-math math-inline">3_1 \neq \overline{3_1}</code>. Its dominant cell <code class="language-math math-inline">\lambda = (3)</code> pairs with <code class="language-math math-inline">\lambda' = (1, 1, 1)</code> under the bar involution: <code class="language-math math-inline">*(e_{(3)}) = e_{(1, 1, 1)}</code>. The volume vanishes (the trefoil is not hyperbolic), but the Chern–Simons invariant <code class="language-math math-inline">\mathrm{CS}(3_1) = \pm \pi^2 / 6</code> flips sign under the bar involution. This yields the chirality-twisted depth-<code class="language-math math-inline">3</code> period in <code class="language-math math-inline">\mathcal{P}_3 / \mathcal{P}_2</code>. It manifests the same chirality structure at depth <code class="language-math math-inline">3</code>.</p>
+<p>The knot <code class="language-math math-inline">3_1</code> is chiral: <code class="language-math math-inline">3_1 \neq \overline{3_1}</code>. Its dominant cell <code class="language-math math-inline">\lambda = (3)</code> pairs with <code class="language-math math-inline">\lambda' = (1, 1, 1)</code> under the bar involution: <code class="language-math math-inline">*(e_{(3)}) = e_{(1, 1, 1)}</code>. The volume vanishes (the trefoil is not hyperbolic), but the Chern–Simons invariant <code class="language-math math-inline">\mathrm{CS}(3_1) = \pm \pi^2 / 6</code> flips sign under the bar involution. This is a chirality-odd period of depth <code class="language-math math-inline">2</code>, the same depth as the volume: a rational multiple of <code class="language-math math-inline">\pi^2 = -(i\pi)^2</code>, so a product of two depth-<code class="language-math math-inline">1</code> periods.</p>
 <p><strong>Compatibility with the depth filtration</strong></p>
 <p>The bar involution preserves the iterated-integral depth filtration: <code class="language-math math-inline">* \colon G^{(n)}(\mathcal{H}_q) \to G^{(n)}(\mathcal{H}_q)</code>. Each depth <code class="language-math math-inline">G^{(n)}</code> decomposes into bar-eigenspaces:</p>
 <pre><code class="language-math math-display">  G^{(n)}(\mathcal{H}_q) \;=\; G^{(n), +} \;\oplus\; G^{(n), -},</code></pre>
@@ -112,7 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">G^{(n), +} \to \mathcal{P}_n(\mathbb{R})</code> produces real periods.</li>
 <li><code class="language-math math-inline">G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})</code> produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a <code class="language-math math-inline">(2\pi i)^n</code>-factor from the Tate motive.</li>
 </ul>
-<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code>, Chern–Simons in <code class="language-math math-inline">\mathcal{P}_3^-</code>, and multiple polylog values split according to the amphichirality of the underlying motive.</p>
+<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code> and Chern–Simons in <code class="language-math math-inline">\mathcal{P}_2^-</code>, because the complexified volume <code class="language-math math-inline">\mathrm{CS}(K) + i\,\mathrm{Vol}(K)</code> is a single value of the Rogers dilogarithm on the extended Bloch group <span class="cite" data-keys="neumann2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>]</span>. Depth <code class="language-math math-inline">2</code> therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.</p>
 <p><strong>Provenance</strong></p>
 <p>The bar involution's role remains structural. It organises period classes by the orientation-reversal symmetry of the motivic base ring.</p>
 <p><strong>Falsifiability</strong></p>
@@ -120,7 +121,7 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li>The dominant cell of <code class="language-math math-inline">5_2</code> in <code class="language-math math-inline">H_4(q)</code> (or <code class="language-math math-inline">H_5(q)</code>) forms a chiral pair, rather than a self-conjugate cell.</li>
 <li>The depth-<code class="language-math math-inline">2</code> pairing produces the real <code class="language-math math-inline">\mathrm{Vol}(5_2)</code>.</li>
-<li>The depth-<code class="language-math math-inline">3</code> pairing on the same cell produces the chirality-twisted <code class="language-math math-inline">\mathrm{CS}(5_2)</code>.</li>
+<li>The odd part of the depth-<code class="language-math math-inline">2</code> pairing on the same cell produces the chirality-twisted <code class="language-math math-inline">\mathrm{CS}(5_2)</code>.</li>
 </ol>
 <p>Discharge remains open. The cell identification at <code class="language-math math-inline">H_5(q)</code> presents the primary technical obstacle.</p>
 </div>
@@ -135,7 +136,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Chirality structure on Goncharov period classes via the bar involution</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic</dd>
-<dt>cites</dt><dd>references/bloch2000</dd>
+<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/neumann2004</li></ul></dd>
 <dt>tags</dt><dd><ul><li>chirality</li><li>amphichirality</li><li>bar-involution</li><li>period-pairing</li><li>chern-simons</li><li>tate-twist</li><li>graded-mikusinski</li></ul></dd>
 <dt>text</dt><dd>chirality-period-pairing.md</dd>
 <dt>provenance</dt><dd>authored</dd>

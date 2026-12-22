@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T18:56:28Z",
-  "dcterms:modified": "2026-12-22T19:03:37Z",
+  "dcterms:modified": "2026-12-22T20:34:20Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hgi3--helicity-gauge-invariance-r3.md"
   },
-  "dcterms:description": "Self-serve pool line \"cited-proof HelicityGaugeInvariance\". Prove the Poincare lemma for C1 closed 1-forms on R^3 and the integration by parts, and make khesinTheorem22 unconditional.\n\n## Done when\n\nHelicityGaugeInvariance is a theorem with the three standard axioms, and KhesinTheorem22 holds for every VolDiffeo with no hypothesis.\n\nClaimed 2026-12-22T18:56:28Z by thread \"Prove cited information and knot results in Lean\", session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H\n\n- 2026-12-22T19:03Z: proved. QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22 holds for every VolDiffeo with no hypothesis; axioms propext, Classical.choice, Quot.sound. Branch claude/project-thread-g0novz at e458e2b102. Waits for the owner's card."
+  "dcterms:description": "Self-serve pool line \"cited-proof HelicityGaugeInvariance\". Prove the Poincare lemma for C1 closed 1-forms on R^3 and the integration by parts, and make khesinTheorem22 unconditional.\n\n## Done when\n\nHelicityGaugeInvariance is a theorem with the three standard axioms, and KhesinTheorem22 holds for every VolDiffeo with no hypothesis.\n\nClaimed 2026-12-22T18:56:28Z by thread \"Prove cited information and knot results in Lean\", session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H\n\n- 2026-12-22T19:03Z: proved. QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22 holds for every VolDiffeo with no hypothesis; axioms propext, Classical.choice, Quot.sound. Branch claude/project-thread-g0novz at e458e2b102. Waits for the owner's card.\n\n2026-12-22 20:35Z: in PR #17613 (owner approved opening and merging on a card), with the merge steward at head fcadd703c7. All gates pass. Close on merge."
 }

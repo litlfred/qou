@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
   ],
+  "cites": [
+    "references/neumann2004"
+  ],
   "tags": [
     "extracted-table"
   ],
