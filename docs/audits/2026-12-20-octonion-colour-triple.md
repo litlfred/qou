@@ -120,7 +120,9 @@ With the derived W* ⊂ W⊗W this reads: the quotient (W⊗W)/W* is simple, not
 Then Λ³W ≅ 1 gives k = 3 with [1³] invertible, so the fusion rules are SL(3)'s; Kazhdan–Wenzl plus Feng–Rowell–Ming then give the
 category and its braiding up to colour q, orientation and the ℤ/3 phase.
 
-Why both halves are needed: the order-21 model has End(W⊗W) three-dimensional (fails the first half); W⊠L with L an invertible
-object of a braided ℤ/3 category makes the braiding chiral while S²W still splits (so chirality alone does not suffice).
-Still assumed: semisimplicity of the category W generates (Kerler and KW assume it). Not yet checked: whether the first half
+Why the chirality half is needed (corrected 2026-12-22): Klein's simple group PSL(2,7), of order 168, has a faithful
+non-self-dual 3-dimensional W in SL(3) with W⊗W ≅ W* ⊕ S²W, both simple (GAP character check, exploratory, not a repo probe:
+⟨S²W,S²W⟩ = 1, ⟨W⊗W,W⊗W⟩ = 2; the same holds for the Valentiner group 3.A6 of order 1080). Its category is symmetric, so every
+clause holds and the two-summand half holds, but the fusion ring is finite. The earlier claim that W⊠L (L invertible, ℤ/3)
+meets the chirality half was wrong: there β² is the scalar s², so it fails that half too. Still assumed: semisimplicity of the category W generates (Kerler and KW assume it). Not yet checked: whether the first half
 alone suffices in the non-symmetric setting.
