@@ -11,6 +11,9 @@ declaration names). This file keeps what needs the real place.
 The real place enters through `ladder_lt_of_sum_bound` (kept with it, because their statements or proofs are analytic or use it: `sum_bound_of_ladder_ge`, `ladder_lt_of_sum_bound_exp`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 ladder_lt_of_sum_bound
+
+Archimedean step: T3 `ladder_lt_of_sum_bound`. The remaining 2 statement(s) of this file are one per module in the `LadderUniformBound/` chain; import `QOU.Transcendental.Nuclear.LadderUniformBound.LadderLtOfSumBoundExp` for all of them.
+
 -/
 set_option autoImplicit false
 
@@ -47,45 +50,5 @@ theorem ladder_lt_of_sum_bound (u α F S : ℝ) (l : List ℝ)
   rw [e]
   linarith
 
-/-- The contrapositive an agent actually wants: a ladder that DOES reach `F`
-forces a total absolute rung weight above `S`.  Reading the corpus numbers into
-it is the probe's job, not this file's. -/
-theorem sum_bound_of_ladder_ge (u α F S : ℝ) (l : List ℝ)
-    (hu : 0 < u) (hu2 : u ^ 2 < 1) (hS1 : S < 1) (hF : 1 < F * (1 - S))
-    (hreach : F ≤ Real.cos (α - u / 2) * (1 - u ^ 2) * (l.map (fun x => 1 + x)).prod) :
-    S < (l.map abs).sum := by
-  by_contra hcon
-  push_neg at hcon
-  exact absurd hreach (not_le.mpr (ladder_lt_of_sum_bound u α F S l hu hu2 hcon hS1 hF))
-
-/-- **The ladder exclusion via Mathlib's product bound** — an independent route
-to `ladder_lt_of_sum_bound`, with no `S < 1` hypothesis and no sign hypothesis
-on the rungs. -/
-theorem ladder_lt_of_sum_bound_exp (u α F S : ℝ) {ι : Type*} (t : Finset ι)
-    (f : ι → ℝ) (hu2 : u ^ 2 < 1)
-    (hS : ∑ i ∈ t, |f i| ≤ S) (hF : Real.exp S < F) :
-    Real.cos (α - u / 2) * (1 - u ^ 2) * (∏ i ∈ t, (1 + f i)) < F := by
-  have hml := Finset.norm_prod_one_add_sub_one_le t f
-  simp only [Real.norm_eq_abs] at hml
-  set P := ∏ i ∈ t, (1 + f i) with hPdef
-  have h1 : |P| - |(1:ℝ)| ≤ |P - 1| := abs_sub_abs_le_abs_sub P 1
-  rw [abs_one] at h1
-  have hPabs : |P| ≤ Real.exp (∑ x ∈ t, |f x|) := by linarith
-  have hmono : Real.exp (∑ x ∈ t, |f x|) ≤ Real.exp S := Real.exp_le_exp.mpr hS
-  have hc := Real.abs_cos_le_one (α - u / 2)
-  have hq : |1 - u ^ 2| = 1 - u ^ 2 := abs_of_nonneg (by linarith)
-  have key : |Real.cos (α - u / 2) * (1 - u ^ 2) * P| ≤ |P| := by
-    rw [abs_mul, abs_mul, hq]
-    have hcq : |Real.cos (α - u / 2)| * (1 - u ^ 2) ≤ 1 := by
-      nlinarith [abs_nonneg (Real.cos (α - u / 2))]
-    calc |Real.cos (α - u / 2)| * (1 - u ^ 2) * |P|
-        ≤ 1 * |P| := mul_le_mul_of_nonneg_right hcq (abs_nonneg P)
-      _ = |P| := one_mul _
-  calc Real.cos (α - u / 2) * (1 - u ^ 2) * P
-      ≤ |Real.cos (α - u / 2) * (1 - u ^ 2) * P| := le_abs_self _
-    _ ≤ |P| := key
-    _ ≤ Real.exp (∑ x ∈ t, |f x|) := hPabs
-    _ ≤ Real.exp S := hmono
-    _ < F := hF
 
 end QOU.QBeta.LadderUniformBound

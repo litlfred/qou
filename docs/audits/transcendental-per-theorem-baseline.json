@@ -404,7 +404,7 @@
   "QOU/Transcendental/Nuclear/FloorRemainderFromDerivedShapeFields.lean": 3,
   "QOU/Transcendental/Nuclear/IsospinCountLogShapeReal.lean": 0,
   "QOU/Transcendental/Nuclear/LadderCosClash.lean": 1,
-  "QOU/Transcendental/Nuclear/LadderUniformBound.lean": 2,
+  "QOU/Transcendental/Nuclear/LadderUniformBound.lean": 0,
   "QOU/Transcendental/Nuclear/LatticeOrbitalMoment.lean": 2,
   "QOU/Transcendental/Nuclear/LaurentBoundedness.lean": 2,
   "QOU/Transcendental/Nuclear/LogFormUniqueness.lean": 1,
