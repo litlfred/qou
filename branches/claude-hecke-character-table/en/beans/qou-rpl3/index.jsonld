@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rpl3",
+  "dcterms:title": "Three beta probes no longer reproduce the production B_pred they copy",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T22:15:00Z",
+  "dcterms:modified": "2026-12-22T22:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-agvb/",
+    "dcterms:identifier": "qou-agvb",
+    "dcterms:title": "Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rpl3--beta-replica-probes-no-longer-reproduce-production.md"
+  },
+  "dcterms:description": "beta_conversion_strong_split_probe, mirror_placement_probe and error_attribution_probe rebuild the production binding B_pred from its pieces, and each one checks that the pieces add up to production. On main the check fails:\n- beta-conversion-strong-split: the identity is off by 5.405 MeV, against a tolerance of 1e-5.\n- mirror-placement: off by 73.42 MeV.\n- error-attribution: reproduces_production_B_pred is false.\n\nProduction changed underneath them: the site-sum Coulomb (owner card 2026-12-07, #12889) and the shell-term Richardson extrapolation (owner card 2026-12-11). Update each probe's copy of the formula, preferably by importing the production pieces instead of copying them. Then re-run and refresh the witnesses, and re-read the audits that cite them (2026-12-05-beta-conversion-strong-split, 2026-12-04-error-attribution, 2026-12-04-layer-fold-error-attribution).\n\nOwner card 2026-12-22 (\"Refresh, work items for bugs\"): these three are not refreshed until the probes are fixed. Details: /mnt/project-files/moved-results-2026-12-22/README.md."
+}
