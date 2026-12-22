@@ -1,7 +1,7 @@
 {
   "description": "Door-v: is the residual between the GGM eq-49 q-difference module and its C1-tensor-square {+1,-1} realization a CONSTANT UNIPOTENT STOKES AUTOMORPHISM (monodromy datum)? Tests whether GGM_fundamental = (constant unipotent Stokes) x (TS-{+1,-1} fundamental) up to diagonal slope-scaling, via (1) convergence of the column-normalized transition That_m to a constant unipotent and (2) the basis-free R_m = T_m T_{m-1}^{-1} diagonal test, with a same-operator positive control validating the constancy detector.",
   "computation": "mpmath dps=70; C1 [m+2]_q b_{m+2}=b_{m+1}+b_m; growing carrier lift f+=[m]_q! b (~q^{+m^2/4}), decaying f-=b (~q^{-m^2/4}); TS-{+1,-1} frame (f+^2 slope+1, f-^2 slope-1); GGM y_{m+1}=(2-q^m)y_m-y_{m-1}, growing y_a forward + recessive via Miller backward from m=220; 2x2 value+shift Casoratian frames, columns normalized to unit max-abs (strips diagonal slope-scaling AND well-conditions the inverse whose raw cond ~ q^{m^2}); That_m on m=14..40, convergence on tail m=30..40; positive control = same-GGM-operator frame change (y_a,yrec) vs (y_b,yrec)",
-  "generated": "2026-07-20T05:16:52+00:00",
+  "generated": "2026-12-22T19:00:19+00:00",
   "parameters": {
     "dps": 70,
     "m_max": 60,
@@ -211,5 +211,14 @@
     ],
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf p.14 (eq 49)",
     "discipline": "scope-(a) vocabulary per AGENTS.md refuted-discipline; pre-stated kill criterion; positive control validates the constancy detector; column-normalization is the diagonal-slope-strip AND the conditioning fix; no AME data; a landing is triple-verified (That convergence + R_m diagonal + control), a refutation characterizes the residual (character vs non-constant fine-structure)"
-  }
+  },
+  "scriptFile": "qlift_doorV_stokes_automorphism_probe.py",
+  "scriptHash": "fd45b525842b",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:19.316690+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

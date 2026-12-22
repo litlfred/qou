@@ -27,7 +27,7 @@
     "trace",
     "kazhdan-lusztig"
   ],
-  "leanRef": "qou:QOU.MassCore.CellDepthTruncation.tower_stable",
+  "leanRef": "qou:QOU.MassCore.CellDepthTruncation.cell_depth_truncation",
   "text": "cell-depth-truncation.md",
   "leanSource": "cell-depth-truncation.lean",
   "provenance": "authored"

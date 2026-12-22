@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import BraidKnotOctonion.Topology.PL.PolygonSample
 import QOU.Transcendental.BraidKnotOctonion.PLReachAll
 import QOU.Transcendental.BraidKnotOctonion.PLC1Uniform
 import QOU.Transcendental.BraidKnotOctonion.PLSampleBuild
@@ -40,14 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
-theorem carrier_eq_image_Icc (Q : Polygon ℝ E) : Q.carrier = Q.param '' Icc 0 1 := by
-  apply Subset.antisymm
-  · rw [← Q.range_param]
-    rintro _ ⟨t, rfl⟩
-    exact ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩, Q.param_fract t⟩
-  · rw [← Q.range_param]
-    exact image_subset_range _ _
-
 theorem isCompact_carrier (Q : Polygon ℝ E) : IsCompact Q.carrier := by
   rw [carrier_eq_image_Icc]
   exact isCompact_Icc.image Q.continuous_param
@@ -64,29 +57,9 @@ lemma norm_sub_le_of_mem_edge (P : Polygon ℝ E) {i : Fin (P.n + 1)} {z : E} (h
       abs_of_nonpos (by linarith)]
     exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
 
-lemma ofList_eq_of_ofFn {P : Polygon ℝ E} {l : List E} (h : 3 ≤ l.length)
-    (hl : List.ofFn P.v = l) : ofList l h = P := by
-  subst hl; exact ofList_ofFn P
-
-lemma ofFn_orderEmbOfFin {α : Type*} (S : Finset ℝ) {m : ℕ} (hcard : S.card = m)
-    (f : ℝ → α) :
-    List.ofFn (fun k => f (S.orderEmbOfFin hcard k)) = (S.sort (· ≤ ·)).map f := by
-  apply List.ext_getElem
-  · simp [hcard]
-  · intro n h1 h2
-    rw [List.getElem_ofFn]
-    simp only [Finset.orderEmbOfFin_apply, List.getElem_map]
-    rfl
-
 section Fine
 
 variable (g : E → E) (P : Polygon ℝ E) {K : Set E} {M ε δ : ℝ}
-
-lemma v_mem_carrier' (i : Fin (P.n + 1)) : P.v i ∈ P.carrier :=
-  mem_iUnion.mpr ⟨i, left_mem_segment ℝ _ _⟩
-
-lemma v_next_mem_carrier (i : Fin (P.n + 1)) : P.v (P.next i) ∈ P.carrier :=
-  mem_iUnion.mpr ⟨i, right_mem_segment ℝ _ _⟩
 
 /-- The derivative along a short edge stays close to its value at either endpoint. -/
 lemma fderiv_near_ends (hPK : P.carrier ⊆ K)
@@ -283,7 +256,7 @@ theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink ℝ E} (I :
         ∀ v : Fin (Q'.n + 1), ∃ s ∈ S i, Int.fract (φ i s) = Q'.vtime v := by
       rintro _ rfl v
       exact hV' i v
-    have h := PolygonalLink.reaches_reparam L'' m (S i) (hS01 i) (hφ i) (key _ hm')
+    have h := PolygonalLink.reaches_reparam L'' m (S i) (hS01 i) (hφ i).strictMono (hφ i).add_one (key _ hm')
     rw [Polygon.ofList_eq_of_ofFn (P := (Lt 1).comp i) _ (by
       rw [hm', ← Polygon.ofFn_orderEmbOfFin (S i) (hcard i)]
       exact congrArg List.ofFn (funext fun k => hfin i (σ i k)))] at h

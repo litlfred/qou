@@ -14,10 +14,11 @@ first kind of order `x`: for every `M₀ > 0` there is `C = C(M₀)` with
 * (3.41) `|J_x(2√α)| ≤ C α^{−1/6} exp(−¼ · min(¼ α^{1/6}, |ξ|^{1/2}) · |ξ|)` for `ξ ∈ [−M₀, ∞)`;
 * (3.42) `α^{1/6} J_x(2√α) → Ai(ξ)` as `α → ∞`, uniformly for `ξ ∈ [−M₀, M₀]`.
 
-The paper gives **no proof**: it says the lemma "can be deduced from classical asymptotic results
-[Wa]" (Watson's treatise) or by steepest descent on its integral (3.28) as in [Jo3, §5]. So this
-file can only *state* it. It is a named hypothesis `JohanssonLemma39`, not an axiom and not a
-`sorry`; any theorem that uses it takes it as an explicit argument.
+The paper gives no proof: it says the lemma "can be deduced from classical asymptotic results
+[Wa]" (Watson's treatise) or by steepest descent on its integral (3.28) as in [Jo3, §5]. This file
+states it as `JohanssonLemma39`; it is **proved** in `JohanssonLemma39/JohanssonLemma39.lean`
+(`johanssonLemma39`), by steepest descent on Schläfli's integral
+(`QOU/Transcendental/MathlibExt/SchlafliBessel.lean`).
 
 **Reading of the quantifier on `α`.** The source leaves the range of `α` implicit. We state
 (3.41) for all `α ≥ α₀` with `α₀` existentially quantified alongside `C`. That is the *weakest*
@@ -56,7 +57,7 @@ def JohanssonTailBound (M₀ : ℝ) : Prop :=
 def JohanssonAiryLimit (M₀ : ℝ) : Prop :=
   TendstoUniformlyOn (fun α ξ => edgeBessel α ξ) airyAi atTop (Set.Icc (-M₀) M₀)
 
-/-- **Johansson, Lemma 3.9** (named hypothesis; the source proves it only by reference to [Wa]).
+/-- **Johansson, Lemma 3.9** (proved as `johanssonLemma39`; the source refers to [Wa] for it).
 
 Cited result: arxiv-math-9906120v3#lemma:3.9 -/
 def JohanssonLemma39 : Prop := ∀ M₀ > 0, JohanssonTailBound M₀ ∧ JohanssonAiryLimit M₀

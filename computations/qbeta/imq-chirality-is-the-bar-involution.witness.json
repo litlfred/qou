@@ -9,17 +9,17 @@
     "corpus_identification": "chirality flip = q -> 1/q (bar involution, mirror knot)",
     "corpus_citations": [
       {
-        "file": "content/quantum-observable-universe/mass-theory/archimedean-image-table-table1-data.md",
+        "file": "folio/quantum-observable-universe/mass-theory/archimedean-image-table-table1-data.md",
         "where": "row 4",
         "text": "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"
       },
       {
-        "file": "content/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
+        "file": "folio/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
         "where": "bar-involution row",
         "text": "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"
       },
       {
-        "file": "content/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid-table2-data.md",
+        "file": "folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid-table2-data.md",
         "where": "bar-involution row",
         "text": "Bar involution: H_q^{(n,K)} -> H_q^{(n,K*)} ; mirror knot K*"
       }
@@ -96,5 +96,9 @@
       "detail": "max |Q_beta(conj q) - conj(Q_beta(q))| = 0.0 over 3 points x 2 extensions, at 50 dps"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "computedAt": "2026-12-22T19:00:52.844342+00:00",
+  "scriptFile": "imq_chirality_is_the_bar_involution_probe.py",
+  "scriptHash": "930612e20b22",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

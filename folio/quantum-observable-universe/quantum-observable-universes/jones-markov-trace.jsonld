@@ -35,7 +35,8 @@
     "hecke-algebra",
     "markov-trace",
     "jones-polynomial",
-    "external-proof"
+    "external-proof",
+    "key-result"
   ],
   "leanRef": "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
   "text": "jones-markov-trace.md",

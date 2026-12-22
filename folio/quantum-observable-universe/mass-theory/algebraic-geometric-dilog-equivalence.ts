@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:dilogarithm-archimedean-limit",
+    "thm:dilogarithm-archimedean-limit",
     "conj:binding-qbeta-complex-volume",
     "prop:phi-b-unitary-bar-odd",
   ],

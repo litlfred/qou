@@ -31,7 +31,7 @@
     "yekutieli",
     "descent"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.QuToQou.qu_to_qou_items",
+  "leanRef": "qou:QOU.LiftingDescent.QuToQou.qu_to_qou",
   "text": "qu-to-qou.md",
   "provenance": "authored"
 }

@@ -34,9 +34,9 @@ endpoint, and `S(0) = 3·S(π)`. So this assembles one endpoint of a transport
 that **reformulates** the sum rule rather than approaching it. It is a
 composition of proved parts, and the parts were the work.
 
-Still open and untouched here: **Gap A** (`qou-glbl`), the globally
-differentiable root labelling — the one remaining hypothesis in the transport
-that would connect `S(π)` to `S(0)`.
+**Gap A** (`qou-glbl`) is closed: `envelopeS_total_concrete_final`
+(`FiveTwoEnvelopeInstance`) proves `S(π) = S(0) + π²` for the root labelling of
+`FiveTwoRootLabelling`, which is differentiable off one collision point.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
