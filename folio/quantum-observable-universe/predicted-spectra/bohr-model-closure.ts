@@ -18,6 +18,7 @@ export default conjecture({
     "def:three-calibration-discipline",
     "cor:vacuum-ring",
     "def:aether-parameter",
+    "def:q-step",
   ],
   tags: ["hydrogen", "bohr-model", "gap", "named-hypothesis", "open"],
   authorNotes: [
@@ -29,5 +30,6 @@ export default conjecture({
     { kind: "status", date: "2026-12-21", body: "Owner 2026-12-21 18:21:07Z, verbatim: \"Formalize gap on lean so we can track.\" Item (4) is the named open Prop `QOU.Observations.AetherQuadraticExtension.CoulombScaleGap` (κ = αħc for aether-ring κ and vacuum-ring ħc), with `coulombScaleGap_not_vacuum` (a solution has κ outside k) and `alpha_sq_eq_qinv_sq_mul_norm` (α² = q⁻²·αᾱ). Next: routes 1 (a return step that cancels q², e.g. Reeb vs Wick) and 2 (α's q⁻¹ from the chiral element), owner \"1 2\" 18:20:57Z." },
     { kind: "status", date: "2026-12-21", body: "Owner 18:22:59Z, verbatim: \"These timescales are already related, so you should be able to prove it.\" Lean `QOU.Observations.CoulombReebReturn` (sorry-free): `alpha_bar_eq` (ᾱ = q²α), `thermalStep_weight_neg_one` and `wick_return_eq_thermal` (the bar/Wick return is one thermal step σ_q of def:reeb-thermal-circle applied to the Reeb return, for an exchange element of Reeb weight −1), `bar_ne_reeb_at_real_q`, `reeb_round_trip` (Reeb round trip α²(ħc)², no q²). Premise left: the exchange element carrying α has Reeb weight −1. Item (4) itself stays open (`CoulombScaleGap`)." },
     { kind: "status", date: "2026-12-21", body: "Owner 18:27:34Z, verbatim: \"Keep going. Try to prove all the assertions that you can\". Route 2 in Lean (CoulombReebReturn): singlet_eigen, singlet_full_twist (two same-direction crossings act on the singlet by q⁻¹, the numerator of α), singlet_round_trip (crossing then inverse acts by 1). chart_coordinate_thermal: the chart coordinate Z = y x⁻¹ (torus weights of thm:reeb-u1-chart-swap) has σ_q Z = q² Z, the weight the Wick return needs. Also alpha_norm_trace, markov_round_trip, half_twist_eigen_parity. Premises left: the Coulomb exchange is carried by Z; the quantum torus weights; tr(e₋) = 1." },
+    { kind: "status", date: "2026-12-21", body: "Owner card tap 21:38:36Z, option verbatim \"Restate item 4\" on \"Restate the Coulomb premise as κ = α₀ · ħ_q c_q?\". Item (4) is now κ = α₀ ħ_q c_q ħc with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ (Lean `QOU.Observations.CoulombReebReturn.hbar_q_mul_c_q`, `alpha_eq_vacuum_mul_hbar_c_q`, `zigzag_gauge`; PR #16963). Still a conjecture: κ is not yet derived from the Green function." },
   ],
 });

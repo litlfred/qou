@@ -43,6 +43,11 @@ The `spans` field captures that `A` is generated as an `R`-algebra
 by `embed`'s image (every element is a finite `R`-linear combination
 of monomials in the generators). Stated existentially to keep the
 class lightweight.
+**Not the only `HeckeAlgebra`.** `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra`
+(`HeckeTemperleyLieb/IwahoriHeckeAlgebra.lean`) is the Iwahori normalisation
+`(T − Q)(T + 1) = 0`, i.e. `T² = (Q − 1)T + Q`. This class is the σ-form
+`σ² = (q − q⁻¹)σ + 1`; the two match at `Q = q²`, `σ = q⁻¹T`. Cite this one as
+`QOU.Hecke.HeckeAlgebra` (bean `qou-csgy`).
 -/
 class HeckeAlgebra (R : Type u) (n : ℕ) (q : R) (A : Type u)
     [CommRing R] [Inv R] [Ring A] [Algebra R A] where
