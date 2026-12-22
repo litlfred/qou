@@ -2,13 +2,13 @@
 # qou-anpu
 $schema: bean/1.0.0
 title: 'F1-infra: build Mathlib-absent Stanley q-hook/major-index + RSK machinery for general-n involution identity'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T17:13:51Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: '2026-12-22T16:13:26Z'
 parent: qou-1oif
 ---
 
@@ -19,3 +19,4 @@ parent: qou-1oif
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8414, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 - 2026-12-22 (lane A drain, main 9676a20141): RSK is now on main. `BraidKnotOctonion/SchenstedRSKBurnside.lean:56` `theorem rskBurnsideHolds (n : ℕ) : RSKBurnsideHolds n` (= Σ_{p⊢n} (dimSYT p)² = n!, all n), built on `MathlibExt/Schensted*.lean` (insertion, recording, reverse row, readback); `MathlibExt/InvolutionNumbers.lean` is present too. Remaining for this bean: the Stanley q-hook/major-index side and the general-n involution identity. Still todo.
+- 2026-12-22 claim (thread "Fix the unit behind the linear spectral measure"): building in three stages, one PR each under QOU/MathlibExt: (1) maj and descents on SYT plus the hook-shape q-hook formula (a q-binomial), (2) two-row shapes, (3) RSK symmetry on involutions (P = Q). Each PR gets an owner card.
