@@ -2,7 +2,7 @@
 # qou-sw8n
 $schema: bean/1.0.0
 title: 'def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -217,3 +217,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 1. The test this bean names as "NOT run" WAS run: `computations/audits/confinement_filtration_vs_gbdepth_probe.py` (main, 16/16). No LP is needed: E(λ,q) = (d_q(λ) − 1)/[k]_q!, and the E-grouping differs from gbDepth at n = 3..7 under both d_q conventions (scope a).
 2. NEW: scope (b) for every n ≥ 3, q > 1. (n) and (n−1,1) have gbDepth n; d_q(λ) ≥ f^λ (non-negative tableau coefficients, Stanley EC2 7.19.11), so E((n)) = 0 < E((n−1,1)). Preregistered (5a1045350), checked n = 3..12, 1092/1092. Note: docs/audits/2026-12-19-qou-sw8n-confinement-filtration-all-n.md. Patches in /mnt/project-files/qou-sw8n-confinement-all-n/patches/ (local branch; PR after 15911 merges).
 3. Bean stays OPEN (rule 13a): the wpdb bridge is still a conjecture, and report F row 2's J^• choice is the owner's.
+
+## 2026-12-22 claimed (thread "Prove the 3D binding network conjectures", session https://claude.ai/code/session_01Qmmkt6Arwjk4z3miAFLHFc)
+The 2026-12-19 all-n patches in project files are gone. Re-deriving the all-n separation, (n) vs (n-1,1), in Lean (ring-first, generic q).
