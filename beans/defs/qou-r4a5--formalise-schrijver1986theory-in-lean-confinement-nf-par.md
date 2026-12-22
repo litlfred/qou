@@ -2,7 +2,7 @@
 # qou-r4a5
 $schema: bean/1.0.0
 title: 'Formalise schrijver1986theory in Lean (prop:confinement-nf-partial-proof, provedIn)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-pcit
 ---
 
@@ -27,3 +27,7 @@ Beans the block already names: qou-d4kh (todo), qou-k7ra (todo); none of them is
 ## Done when
 
 Lean proves the statement schrijver1986theory gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof`, block status 2026-12-14: "Proved (bean qou-wsyv). All three parts are machine-checked"; part 3 keeps Sub-lemma 2.1 as a hypothesis, as the statement does.

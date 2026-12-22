@@ -2,7 +2,7 @@
 # qou-wqvu
 $schema: bean/1.0.0
 title: 'Formalise kassel1995 in Lean (prop:spin-labels, provedIn)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,7 @@ Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then ne
 ## Done when
 
 Lean proves the statement kassel1995 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:UqSl2Mod.spin_labels`, block note 2026-12-15: "proves the classification exactly as cited, in both settings, over a field".
