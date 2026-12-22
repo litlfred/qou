@@ -2,14 +2,14 @@
 # qou-q5pf
 $schema: bean/1.0.0
 title: 'Second laundering surface: pasted decimal literals in high-dps files (153 candidate files, defect rate UNMEASURED)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-22T13:46:31Z
+updated_at: 2026-12-22T14:39:27Z
 parent: qou-9nnz
 ---
 
@@ -100,3 +100,7 @@ _2026-12-22T11:57:43Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — batch 1-2 (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 PR #17293 (issue #17292). The remaining sampled D-class sites from the 2026-12-15 audit: d* (1.4746198) and the needed strengths c (2.987793, 2.912916, 10.04277, 9.545716) are read from their producers in five probes, now emitted at 30 digits. CODATA copies from witness-value-copy-audit: diatomic_e0_chain m_e (typed 510998.95, a real truncation; E0 moves 1.35e-9 rel), hlike_ie_ladder (same digits). Of the 13 sampled D sites, the other 7 were already drained on main (12-19 batches). The full value-based audit (scripts/known-constant-literal-audit.py over computations/) does not finish in 90 min single-core here; the next batch should use the witness-value-copy-audit findings (33 NARROW, 152 SHARED). Stays in-progress until the PR merges, then todo for the rest.
 Checked against qou `main` at `fdee86f009`.
+
+## 2026-12-22 — batch 1-2 merged (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR #17293 merged. Released to todo for the remaining sites (next: witness-value-copy-audit NARROW findings).
+Checked against qou `main` at `694c1af3fe`.
