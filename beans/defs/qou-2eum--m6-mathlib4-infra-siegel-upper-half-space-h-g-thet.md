@@ -11,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T21:24:33Z
+updated_at: 2026-12-22T22:22:06Z
 parent: qou-dxbw
 ---
 
@@ -93,3 +93,15 @@ Claimed at the coordinator's request, for one self-contained piece of item 3 as 
 Not in this piece: Abel–Jacobi (that the Jacobian is this quotient), the conductor-50 identification of E, the uninstantiated carriers, the Kronecker limit formula and the Epstein zeta. The pull request waits for an owner card.
 
 2026-12-22: draft PR #17649 (issue #17648) opened on the owner's card tap "Open it". The merge waits for a second card.
+
+## 2026-12-22 second piece: LocalCohomologyGroup and MaximalIdealDefect (thread "Clear stalled milestone items, part 1")
+Proved in MathlibExt/LocalCohomologyPrincipal.lean, branch claude/local-cohomology-at-one-2026-12-22, no pull request yet (owner card first).
+- For t not a zero divisor in a commutative ring A, and any embedding of A in an injective module, R¹Γ_t(A) ≅ A[1/t]/A. It is nonzero exactly when t is not a unit, and then it is not finitely generated.
+- In R[z,1/z]: ker(ev₁) = (z − 1); it is maximal exactly when R is a field; H¹ there is nonzero for every R ≠ 0. The antipode z ↦ 1/z fixes z = u exactly when u² = 1.
+
+What this says about the paper (nothing changed yet):
+- The Lean structures LocalCohomologyGroup and UnitParticleState are not about cohomology; UnitParticleState asks for a generator while its uniqueness field makes all maps from the unit equal, so in an additive category the generator is 0.
+- rem:maximal-ideal-defect-remark calls z = 1 the fixed point of the antipode; z = −1 is another.
+- The remark blowup-local-cohomology-origin says H¹ at z = 1 vanishes for q > 1. For R[z,1/z] it does not, whatever R is.
+- def:unit-particle-state calls Li_q a generator of H¹; H¹ has no single generator as a module.
+- Its remark says the q → 1 limit is the dilogarithm Li₂. The equation becomes d Li = dz/log z, whose solution is the logarithmic integral li(z).
