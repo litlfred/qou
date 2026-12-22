@@ -2,7 +2,7 @@
 # qou-7per
 $schema: bean/1.0.0
 title: 'sdx8 slice 6/8: exact roots, fits and identifications in computations root B (34 files)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:55:00Z
+updated_at: 2026-12-22T19:40:00Z
 parent: qou-sdx8
 ---
 
@@ -71,3 +71,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 That thread cannot write to the bean store, so the lattice-stiffness thread set this claim on its behalf (coordinator assignment, 17:33Z). Close this bean when that thread's PR for the slice merges.
 
 - 2026-12-22 17:52Z: PR #17451 (head ae47d76d37) is with the steward. Per the carriers thread, no committed witness value moves (q-pochhammer-seed lists the same six roots, with one conjugate pair in swapped order). Stale on main, not from this PR: computations/mp-habiro-c4-keystone-probe.witness.json. Re-running main's script gives proton_pin 0.000541904472922373… against the committed 0.000541901158935659… (relative 6.1e-6), and q_0_muon_pin moves at 1e-18. The witness is left as committed (witness sweep, qou-5glq).
+
+- 2026-12-22 19:40Z: closed. PR #17451 merged at 19:36Z (head ae47d76d37). No committed witness value moved, per the carriers thread. The stale mp-habiro-c4-keystone witness noted above is left for the witness sweep.
