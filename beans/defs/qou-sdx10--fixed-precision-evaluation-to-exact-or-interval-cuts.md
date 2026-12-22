@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T21:19:26Z
+updated_at: 2026-12-22T21:19:55Z
 parent: qou-sdx0
 ---
 
@@ -20,3 +20,5 @@ _2026-12-22T20:49:11Z_ — Claimed by Antigravity swarm (Worker 1 — Batch 1 fi
 _2026-12-22T21:04:25Z_ — Batch 1 READY PR #17643 (Refs #17642, head `9deb6511539b`, 15 pure-`precision` scripts [9 `substrate/` + 6 `deltalambda/`] / **26 precision sites -> 0**, KG-UPDATE PASS). Rolling into Batch 3 (`deltalambda/` + `alpha*/`) while Worker 4 runs Batch 2 (`qbeta/` + `nuclear/` + `knots/`).
 
 _2026-12-22T21:19:26Z_ — Batch 2 READY PR #17646 (Refs #17642, head `d674041f7da2`, 13 pure-`precision` scripts in `computations/qbeta/` / **26 precision sites -> 0**; cumulative **28 scripts, 52 precision sites -> 0** across #17643 + #17646, KG-UPDATE PASS). Rolling into Batch 4 (`qbeta/`+`nuclear/`+`knots/`).
+
+_2026-12-22T21:19:55Z_ — Batch 3 READY PR #17647 (Refs #17642, head `fe3c31f88631`, 18 pure-`precision` scripts [all 5 remaining `alpha*/` + 13 `deltalambda/`] / **22 precision sites -> 0**; cumulative **46 scripts, 74 precision sites -> 0** across #17643, #17646, #17647, KG-UPDATE PASS). Rolling into Batch 5 (`deltalambda/` remainder + `meson*/`/`habiro/`/`ptolemy/`/`observations/`).
