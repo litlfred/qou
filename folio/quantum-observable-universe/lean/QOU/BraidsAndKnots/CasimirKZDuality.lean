@@ -2,7 +2,6 @@ import QOU.BraidsAndKnots.CasimirConnectionFlatness
 import MathlibExt.KZHolonomy.FlatnessGeneral
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.Module.LinearMap.End
 
 /-!
 # The Casimir connection of `𝔤𝔩_n` is the Knizhnik–Zamolodchikov connection of `𝔤𝔩_k`
@@ -143,23 +142,23 @@ end MatrixWeyl
 variable (κ ι) (R : Type*) [CommRing R]
 
 /-- Multiplication by the coordinate `x_{pi}`. -/
-noncomputable def coordOp (p : κ) (i : ι) : Module.End R (MvPolynomial (κ × ι) R) :=
-  LinearMap.mulLeft R (MvPolynomial.X (p, i))
+noncomputable def coordOp (p : κ) (i : ι) : AddMonoid.End (MvPolynomial (κ × ι) R) :=
+  AddMonoidHom.mulLeft (MvPolynomial.X (p, i))
 
 /-- Differentiation in the coordinate `x_{pi}`. -/
-noncomputable def derivOp (p : κ) (i : ι) : Module.End R (MvPolynomial (κ × ι) R) :=
-  (MvPolynomial.pderiv (p, i)).toLinearMap
+noncomputable def derivOp (p : κ) (i : ι) : AddMonoid.End (MvPolynomial (κ × ι) R) :=
+  (MvPolynomial.pderiv (R := R) (p, i)).toLinearMap.toAddMonoidHom
 
 omit [Fintype κ] in
 /-- **Polynomials on `k × n` matrices** carry the two actions. -/
 theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   XX p i q j := by
-    refine LinearMap.ext fun f => ?_
+    refine AddMonoidHom.ext fun f => ?_
     show MvPolynomial.X (p, i) * (MvPolynomial.X (q, j) * f) =
       MvPolynomial.X (q, j) * (MvPolynomial.X (p, i) * f)
     ring
   DD p i q j := by
-    refine LinearMap.ext fun f => ?_
+    refine AddMonoidHom.ext fun f => ?_
     show MvPolynomial.pderiv (p, i) (MvPolynomial.pderiv (q, j) f) =
       MvPolynomial.pderiv (q, j) (MvPolynomial.pderiv (p, i) f)
     induction f using MvPolynomial.induction_on with
@@ -172,10 +171,10 @@ theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
       simp only [Derivation.leibniz, map_add, smul_eq_mul, MvPolynomial.pderiv_X, hf, hc]
       ring
   DX p i q j := by
-    refine LinearMap.ext fun f => ?_
-    rw [LinearMap.add_apply]
+    refine AddMonoidHom.ext fun f => ?_
     show MvPolynomial.pderiv (p, i) (MvPolynomial.X (q, j) * f) =
-      MvPolynomial.X (q, j) * MvPolynomial.pderiv (p, i) f + _
+      MvPolynomial.X (q, j) * MvPolynomial.pderiv (p, i) f +
+        (if p = q ∧ i = j then 1 else 0 : AddMonoid.End (MvPolynomial (κ × ι) R)) f
     rw [Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul, smul_eq_mul]
     by_cases e : p = q ∧ i = j
     · obtain ⟨rfl, rfl⟩ := e; simp
