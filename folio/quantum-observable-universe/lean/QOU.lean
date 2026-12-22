@@ -5808,6 +5808,8 @@ import QOU.Transcendental.MathlibExt.TrapezoidRule.HasDerivAtLogTwoSin
 import QOU.Transcendental.MathlibExt.TrapezoidRule.HasDerivAtCosDivSin
 import QOU.Transcendental.MathlibExt.TrapezoidRule.AbsTrapezoidSubIntegralLogTwoSinLe
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules
+import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules.Prop13PartTwo
+import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules.Prop13PartThree
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.WeierstrassFactorOne
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.HasDerivAtExpSumR
