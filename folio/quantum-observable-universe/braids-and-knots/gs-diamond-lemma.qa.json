@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ef2048687db0",
+          "ts": "d370c0273fcf",
+          "lean": "721a02e94b96",
+          "lean_statement": "11fb597f3200"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:24.674Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "The written proof follows the sections of DiamondLemma.lean: linear reduction operators, additivity of normal forms, the ideal below a word, two steps from one word, well-founded induction, and both directions of the composition criterion (diamond_lemma)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:38:24.674Z"
+}

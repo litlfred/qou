@@ -3,11 +3,10 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:jones-markov-trace",
   proofs: ["prf:jones-markov-trace"],
-  lean: { ref: "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
+  lean: { ref: "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure",
     validation: "leanok",
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
-  provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },
   tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
   cites: [
     "jones1987",
@@ -25,6 +24,12 @@ export default theorem({
     "prop:braiding-eigenvalue-extraction",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body:
+        "`provedIn` removed. `lean.ref` is `jones_markov_trace_closure` (`lean/BraidKnotOctonion/JonesPolynomialClosure.lean`), which adds the last sentence of the statement to `jones_markov_trace`: a function of link diagrams that is invariant under the Reidemeister moves, is $1$ on the unknot and has the skein relation $q^2 V_+ - q^{-2} V_- = (q - q^{-1}) V_0$ exists (the quantum $\\mathfrak{sl}_2$ state sum, `isJones_stateSum`; `stateSum_skein` is its skein relation at a crossing of any diagram), and every such function equals $[2]_q^{n-1} q^{-2w} \\mathrm{tr}_M$ on closed braids (`jones_eq_trace`). Markov's theorem is not used. Diagrams are the combinatorial codes of `MathlibExt/LinkDiagramCode.lean`, whose moves include the turn of a crossing; that isotopic links have diagrams related by Reidemeister moves is Reidemeister's theorem and is not formalised. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. This supersedes the last two sentences of the scope in the next note.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

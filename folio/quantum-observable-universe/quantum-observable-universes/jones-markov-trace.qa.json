@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ade3683f937f",
+          "ts": "b3ae861d890a",
+          "lean": "8f66347a4b6a",
+          "lean_statement": "4e72b4453cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:18.835Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Narrative and Lean (jones_markov_trace_closure) agree clause by clause: uniqueness, block weights, radical, Temperley-Lieb quotient, and the Jones polynomial of a closed braid through a linear functional on the Hecke algebra, its two stabilisations and uniqueness; existence by the state sum."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:38:18.835Z"
+}

@@ -77,6 +77,7 @@ import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import BraidKnotOctonion.IdentityIHLFBridge
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import BraidKnotOctonion.JonesMarkovTraceAllStrands
+import BraidKnotOctonion.JonesPolynomialClosure
 import BraidKnotOctonion.JonesMobiusDiagonal
 import BraidKnotOctonion.HoefsmitSeminormalForm
 import BraidKnotOctonion.JucysMurphySpectrum

@@ -37,7 +37,7 @@
     "jones-polynomial",
     "external-proof"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
+  "leanRef": "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure",
   "text": "jones-markov-trace.md",
   "leanSource": "jones-markov-trace.lean",
   "provenance": "authored"
