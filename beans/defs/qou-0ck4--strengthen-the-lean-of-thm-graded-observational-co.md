@@ -18,3 +18,5 @@ The Lean proves completeness over finite admissible sets with Bool evaluation, c
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
 
 Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
+
+2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU/InformationTheory/BoundedObservationalCompleteness.lean`, clause 5 of the statement). Waits for an owner card.

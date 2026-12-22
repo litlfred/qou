@@ -16,3 +16,5 @@ Items 2-4 are proved only in the propositional model W = (PEqNP, FPEqSharpP, tod
 
 ## Done when
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
+
+2026-12-22 (lane 1): not taken. Item 2 is an independence statement about P, NP and #P; a version about the classes themselves would need an oracle or a separation result, and an unconditional one is not available. The narrowed scope looks final; the owner can accept it.
