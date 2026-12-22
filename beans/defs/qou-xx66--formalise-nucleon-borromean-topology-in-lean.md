@@ -1,5 +1,6 @@
 ---
 # qou-xx66
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result lem:nucleon-borromean-topology (provedIn thurston1978)
 status: in-progress
 type: task
