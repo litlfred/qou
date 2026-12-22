@@ -55,7 +55,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath
-mpmath.mp.dps = 50
 
 sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q_50_DIGIT_STR, Q_MP
@@ -125,6 +124,11 @@ def partitions_of(n):
 
 
 def main():
+    with mpmath.workdps(max(50, mpmath.mp.dps)):
+        return _main()
+
+
+def _main():
     n = 6
     print(f"Δ_I probe — β_EW(Δ_I^minimal) on H_{n}(q)")
     print(f"  Δ_I^minimal = σ_2 · σ_4 · σ_2")

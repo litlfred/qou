@@ -21,9 +21,10 @@ from mpmath import mp, mpf, sqrt, log
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(50, mp.dps))
 q = Q_MP
 h = q - 1 / q
 hbar = 1 - 1 / q

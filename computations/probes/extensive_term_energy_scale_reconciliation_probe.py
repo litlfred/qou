@@ -111,19 +111,23 @@ from b_over_a_evaluator import E_0_MEV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
-
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E_MEV = +_CODATA_M_E
-STRANDS_PER_NUCLEON = 3
-B_OVER_A_PLATEAU = mp.mpf("8.5")
-SEMF_A_V = mp.mpf("15.8")
+with mp.workdps(max(40, mp.dps)):
+    M_E_MEV = +_CODATA_M_E
+    STRANDS_PER_NUCLEON = 3
+    B_OVER_A_PLATEAU = mp.mpf("8.5")
+    SEMF_A_V = mp.mpf("15.8")
 
-# The ROAST's published figure, quoted from the document, not recomputed.
-ROAST_MEV_PER_STRAND = mp.mpf("2.91")
+    # The ROAST's published figure, quoted from the document, not recomputed.
+    ROAST_MEV_PER_STRAND = mp.mpf("2.91")
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     w = WitnessBuilder("extensive-term-energy-scale-reconciliation-probe")
     w.set_description(

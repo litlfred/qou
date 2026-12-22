@@ -64,14 +64,16 @@ import mpmath as mp  # noqa: E402
 from substrate.codata_constants import ame_binding_mev  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 65
-
-
 def fmt(x):
     return mp.nstr(mp.mpf(x), 30)
 
 
 def main():
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     wb = WitnessBuilder("eps-ratio-convention-asymmetry", engine="mpmath")
     wb.set_description(
         "qou-edt7 states its remaining open item as a PAIR -- eps(2)/eps(1) = "

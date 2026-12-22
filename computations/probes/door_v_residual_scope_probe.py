@@ -76,6 +76,11 @@ def seed_from(coeffs, lo=0):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     fail: list[str] = []
 
     def ok(cond, msg):
@@ -86,7 +91,6 @@ def main() -> int:
     print("=" * 78)
     print("(1) GGM sign-flip THRESHOLD at the proton q0 (mpmath, package dps)")
     print("=" * 78)
-    mp.dps = 60
     q0 = Q_MP
     print(f"  q0 = {mp.nstr(q0, 25)}  (proton pin, qou_substrate.constants.Q_50_DIGIT_STR)")
     ratio = mp.log(2) / mp.log(q0)

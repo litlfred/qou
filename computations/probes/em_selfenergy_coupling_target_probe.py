@@ -57,15 +57,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]
 
 from mpmath import mp  # noqa: E402
 
-mp.dps = 40
+with mp.workdps(max(40, mp.dps)):
+    ALPHA_EM_INV = _ALPHA_EM_INV   # CODATA 2018
+    M_P_MEV = mp.mpf("938.27208943")
+    CHARGE_GAP = mp.mpf(1) / 3               # DERIVED, corpus, parameter-free
 
-ALPHA_EM_INV = _ALPHA_EM_INV   # CODATA 2018
-M_P_MEV = mp.mpf("938.27208943")
-CHARGE_GAP = mp.mpf(1) / 3               # DERIVED, corpus, parameter-free
-
-# The framework's own leading prediction and its measured residual.
-DM_PRED = mp.mpf("1.301589")             # alpha*|Delta_Phi|, traced-volume term
-DM_CODATA = mp.mpf("1.293334")
+    # The framework's own leading prediction and its measured residual.
+    DM_PRED = mp.mpf("1.301589")             # alpha*|Delta_Phi|, traced-volume term
+    DM_CODATA = mp.mpf("1.293334")
 
 
 def substrate_hbar_q():
@@ -79,6 +78,11 @@ def substrate_hbar_q():
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q, hq = substrate_hbar_q()
     alpha = 1 / ALPHA_EM_INV
     resid = DM_PRED - DM_CODATA          # what the EM term must REMOVE
