@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:13:00Z
+updated_at: 2026-12-22T17:14:00Z
 parent: qou-swrm
 ---
 
@@ -541,3 +541,7 @@ Lane B1: qou-kifs and qou-ic22 completed with evidence. Next candidate: qou-wv2b
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: qou-wv2b and qou-4k93 completed with evidence (already proved on main).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Correction: qou-4k93 is reopened (content block missing). qou-wv2b stays completed.

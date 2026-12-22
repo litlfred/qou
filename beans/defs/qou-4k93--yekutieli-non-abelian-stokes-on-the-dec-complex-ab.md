@@ -2,11 +2,11 @@
 # qou-4k93
 $schema: bean/1.0.0
 title: 'Yekutieli non-abelian Stokes on the DEC complex: abelian DEC vorticity as its specialisation'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:40Z
-updated_at: 2026-12-22T17:13:00Z
+updated_at: 2026-12-22T17:14:00Z
 parent: qou-i6e2
 ---
 
@@ -24,3 +24,7 @@ _2026-12-22T17:13:29Z_ — Claimed by clt-local — pushed to cat/cat-harness/be
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 COMPLETED: parts (1)-(3) were done on 2026-11-25; the item listed as REMAINING is on main. `bring_yekutieli_nonabelian_stokes` (`QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean`, on main): for every group G and every edge connection on the 60 edges, the ordered product of the 24 kite holonomies equals [a1,b1][a2,b2][a3,b3][a4,b4]. Recompiled 2026-12-22, standard axioms. See qou-wv2b.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+CORRECTION, reopened: the note above closed this too early. The Lean part of REMAINING is on main, but the same line also asks for a content block, and no block in the paper states the theorem (`rem:bring-tree-cotree` only mentions the traversal). What is left: one block stating the surface relation for a connection on the Bring map, with a narrative proof, Lean ref `bring_yekutieli_nonabelian_stokes`. It adds paper text, so it needs an owner card first.
