@@ -1,8 +1,9 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Determinant
 import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Star.Unitary
 import Mathlib.Tactic
 
 /-!
@@ -10,296 +11,330 @@ import Mathlib.Tactic
 
 Block: `thm:fai-projector-coadjoint-orbit-full`.
 
-`V = ℂ²` with its standard Hermitian form and `G = SU(2)`. A rank-one projector is a
-Hermitian idempotent of trace one. No spectral theorem is used: a rank-one projector is
-`v v*` for a unit vector `v`, and `v` completes to a matrix in `SU(2)`.
+`V` is a two-dimensional Hermitian space with an orthonormal basis `e`, for instance `ℂ²`
+with its standard basis, and `G = SU(V)`. Operators are elements of `End(V)`; the matrix
+`diag(1, 0)` of the narrative is the projector `|e₀⟩⟨e₀|`. A rank-one projector is a
+self-adjoint idempotent of trace one. No spectral theorem is used: a rank-one projector is
+`|v⟩⟨v|` for a unit vector `v`, and `v` is the image of `e₀` under an element of `SU(V)`.
 -/
 
 namespace QOU.ProjectorOrbit
 
-open Matrix ComplexConjugate
-open scoped ComplexOrder
+open ComplexConjugate
 
-/-- `2 × 2` complex matrices, `End(V)`. -/
-abbrev M2 := Matrix (Fin 2) (Fin 2) ℂ
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
-/-- `SU(2)`. -/
-abbrev SU2 := Matrix.specialUnitaryGroup (Fin 2) ℂ
+local notation "⟪" x ", " y "⟫" => inner ℂ x y
 
-/-- Rank-one projectors: Hermitian idempotents of trace one. -/
-def IsProj (ρ : M2) : Prop := ρ * ρ = ρ ∧ ρᴴ = ρ ∧ ρ.trace = 1
+/-- `|v⟩⟨w|`, the operator `x ↦ ⟨w, x⟩ v`. -/
+noncomputable def kb (v w : V) : V →L[ℂ] V := (innerSL ℂ w).smulRight v
+
+@[simp] theorem kb_apply (v w x : V) : kb v w x = ⟪w, x⟫ • v := rfl
+
+/-- The trace of an operator. -/
+noncomputable def tr (A : V →L[ℂ] V) : ℂ := LinearMap.trace ℂ V A
+
+/-! ## Orthonormal bases -/
+
+section Basis
+
+variable (e : OrthonormalBasis (Fin 2) ℂ V)
+
+theorem e00 : ⟪e 0, e 0⟫ = 1 := by simp [e.inner_eq_ite]
+theorem e11 : ⟪e 1, e 1⟫ = 1 := by simp [e.inner_eq_ite]
+theorem e01 : ⟪e 0, e 1⟫ = 0 := by simp [e.inner_eq_ite]
+theorem e10 : ⟪e 1, e 0⟫ = 0 := by simp [e.inner_eq_ite]
+
+theorem expand (x : V) : x = ⟪e 0, x⟫ • e 0 + ⟪e 1, x⟫ • e 1 := by
+  conv_lhs => rw [← e.sum_repr x, Fin.sum_univ_two, e.repr_apply_apply, e.repr_apply_apply]
+
+theorem vec_ext {x y : V} (h0 : ⟪e 0, x⟫ = ⟪e 0, y⟫) (h1 : ⟪e 1, x⟫ = ⟪e 1, y⟫) : x = y := by
+  rw [expand e x, expand e y, h0, h1]
+
+theorem op_ext {A B : V →L[ℂ] V} (h0 : A (e 0) = B (e 0)) (h1 : A (e 1) = B (e 1)) : A = B := by
+  ext x
+  rw [expand e x, map_add, map_add, map_smul, map_smul, map_smul, map_smul, h0, h1]
+
+theorem tr_eq (A : V →L[ℂ] V) : tr A = ⟪e 0, A (e 0)⟫ + ⟪e 1, A (e 1)⟫ := by
+  haveI : Module.Finite ℂ V := Module.Finite.of_basis e.toBasis
+  have h : (A : V →ₗ[ℂ] V) = ((innerSL ℂ (e 0) : V →ₗ[ℂ] ℂ)).smulRight (A (e 0))
+      + ((innerSL ℂ (e 1) : V →ₗ[ℂ] ℂ)).smulRight (A (e 1)) := by
+    ext x
+    show A x = ⟪e 0, x⟫ • A (e 0) + ⟪e 1, x⟫ • A (e 1)
+    conv_lhs => rw [expand e x, map_add, map_smul, map_smul]
+  rw [tr, h, map_add, LinearMap.trace_smulRight, LinearMap.trace_smulRight]
+  rfl
+
+include e in
+/-- A unit vector is the first vector of an orthonormal basis. -/
+theorem exists_basis {v : V} (hv : ⟪v, v⟫ = 1) :
+    ∃ c : OrthonormalBasis (Fin 2) ℂ V, c 0 = v := by
+  haveI : Module.Finite ℂ V := Module.Finite.of_basis e.toBasis
+  have ho : Orthonormal ℂ (({0} : Set (Fin 2)).restrict fun _ => v) := by
+    refine ⟨fun _ => ?_, fun i j hij => (hij (Subsingleton.elim i j)).elim⟩
+    have h := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) v
+    rw [hv] at h
+    have h' : ‖v‖ ^ 2 = 1 := Complex.ofReal_injective (by push_cast; exact h.symm)
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg v) two_ne_zero).mp h'
+  obtain ⟨c, hc⟩ := ho.exists_orthonormalBasis_extension_of_card_eq
+    (by rw [Module.finrank_eq_card_basis e.toBasis])
+  exact ⟨c, hc 0 rfl⟩
+
+end Basis
+
+theorem exists_unit {v : V} (hv : v ≠ 0) :
+    ∃ (r : ℂ) (w : V), r ≠ 0 ∧ ⟪w, w⟫ = 1 ∧ v = r • w := by
+  have h : (‖v‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hv
+  refine ⟨‖v‖, (‖v‖ : ℂ)⁻¹ • v, h, ?_, by rw [smul_smul, mul_inv_cancel₀ h, one_smul]⟩
+  have h2 : ⟪v, v⟫ = (‖v‖ : ℂ) ^ 2 := inner_self_eq_norm_sq_to_K v
+  rw [inner_smul_left, inner_smul_right, h2, map_inv₀, Complex.conj_ofReal]
+  field_simp
+
+variable [CompleteSpace V]
+
+/-- `SU(V)`: unitary operators of determinant one. -/
+def IsSU (u : V →L[ℂ] V) : Prop :=
+  star u * u = 1 ∧ u * star u = 1 ∧ LinearMap.det (u : V →ₗ[ℂ] V) = 1
+
+/-- Rank-one projectors: self-adjoint idempotents of trace one. -/
+def IsProj (ρ : V →L[ℂ] V) : Prop := ρ * ρ = ρ ∧ star ρ = ρ ∧ tr ρ = 1
 
 /-- Traceless self-adjoint `X` with `X² = ¼`. -/
-def IsOrb (X : M2) : Prop := X * X = (4 : ℂ)⁻¹ • (1 : M2) ∧ Xᴴ = X ∧ X.trace = 0
+def IsOrb (X : V →L[ℂ] V) : Prop :=
+  X * X = (4 : ℂ)⁻¹ • (1 : V →L[ℂ] V) ∧ star X = X ∧ tr X = 0
 
 /-- `σ(ρ) = ρ - ½`. -/
-noncomputable def sigma (ρ : M2) : M2 := ρ - (2 : ℂ)⁻¹ • (1 : M2)
+noncomputable def sigma (ρ : V →L[ℂ] V) : V →L[ℂ] V := ρ - (2 : ℂ)⁻¹ • (1 : V →L[ℂ] V)
 
-/-- The base projector `diag(1, 0)`. -/
-def rho0 : M2 := !![1, 0; 0, 0]
+theorem star_left (A : V →L[ℂ] V) (x y : V) : ⟪star A x, y⟫ = ⟪x, A y⟫ :=
+  ContinuousLinearMap.adjoint_inner_left A y x
 
-/-- The matrix `[[a, -b̄], [b, ā]]`. -/
-def su (a b : ℂ) : M2 := !![a, -conj b; b, conj a]
+theorem star_right (A : V →L[ℂ] V) (x y : V) : ⟪x, star A y⟫ = ⟪A x, y⟫ :=
+  ContinuousLinearMap.adjoint_inner_right A x y
 
-theorem su_mem {a b : ℂ} (h : a * conj a + b * conj b = 1) :
-    su a b ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
-  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
-  constructor
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [su, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] <;>
-      first | ring1 | linear_combination h
-  · rw [su, Matrix.det_fin_two_of]; linear_combination h
+theorem IsSU.inner {u : V →L[ℂ] V} (hu : IsSU u) (x y : V) : ⟪u x, u y⟫ = ⟪x, y⟫ := by
+  rw [← star_right, ← ContinuousLinearMap.mul_apply, hu.1, ContinuousLinearMap.one_apply]
 
-theorem su_mul_star {u : M2} (hu : u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
-    u * uᴴ = 1 :=
-  Matrix.mem_unitaryGroup_iff.mp (Matrix.mem_specialUnitaryGroup_iff.mp hu).1
+/-- `u |v⟩⟨w| u* = |u v⟩⟨u w|`. -/
+theorem conj_kb (u : V →L[ℂ] V) (v w : V) : u * kb v w * star u = kb (u v) (u w) := by
+  ext x
+  show u (⟪w, star u x⟫ • v) = ⟪u w, x⟫ • u v
+  rw [map_smul, star_right]
 
-theorem star_mul_su {u : M2} (hu : u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
-    uᴴ * u = 1 :=
-  Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp hu).1
+omit [CompleteSpace V] in
+theorem tr_mul_comm (A B : V →L[ℂ] V) : tr (A * B) = tr (B * A) :=
+  LinearMap.trace_mul_comm ℂ (A : V →ₗ[ℂ] V) (B : V →ₗ[ℂ] V)
 
-/-- `su a b · diag(1,0) · (su a b)*` is `v v*` for `v = (a, b)`. -/
-theorem su_conj_rho0 (a b : ℂ) :
-    su a b * rho0 * (su a b)ᴴ = !![a * conj a, a * conj b; b * conj a, b * conj b] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [su, rho0, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+theorem tr_conj {u : V →L[ℂ] V} (hu : IsSU u) (A : V →L[ℂ] V) : tr (u * A * star u) = tr A := by
+  rw [tr_mul_comm, ← mul_assoc, hu.1, one_mul]
 
-theorem isProj_conj {u ρ : M2} (hu : u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ)
-    (h : IsProj ρ) : IsProj (u * ρ * uᴴ) := by
-  obtain ⟨h1, h2, h3⟩ := h
-  have hs := star_mul_su hu
+section Main
+
+variable (e : OrthonormalBasis (Fin 2) ℂ V)
+
+include e in
+theorem isProj_kb {v : V} (hv : ⟪v, v⟫ = 1) : IsProj (kb v v) := by
   refine ⟨?_, ?_, ?_⟩
-  · calc u * ρ * uᴴ * (u * ρ * uᴴ) = u * ρ * (uᴴ * u) * ρ * uᴴ := by simp only [mul_assoc]
-      _ = u * (ρ * ρ) * uᴴ := by rw [hs, mul_one]; simp only [mul_assoc]
-      _ = u * ρ * uᴴ := by rw [h1]
-  · rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, h2, mul_assoc]
-  · rw [Matrix.trace_mul_cycle, hs, one_mul, h3]
+  · ext x
+    show ⟪v, ⟪v, x⟫ • v⟫ • v = ⟪v, x⟫ • v
+    rw [inner_smul_right, hv, mul_one]
+  · ext x
+    refine ext_inner_right ℂ fun y => ?_
+    rw [star_left, kb_apply, kb_apply, inner_smul_right, inner_smul_left, inner_conj_symm, mul_comm]
+  · obtain ⟨c, rfl⟩ := exists_basis e hv
+    rw [tr_eq c]
+    simp only [kb_apply, inner_smul_right, e00, e01, e10]
+    ring
 
-theorem isProj_rho0 : IsProj rho0 := by
-  refine ⟨?_, ?_, ?_⟩
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [rho0, Matrix.mul_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [rho0]
-  · simp [rho0, Matrix.trace_fin_two]
-
-/-- **Every rank-one projector is `u diag(1,0) u*` with `u ∈ SU(2)`.** -/
-theorem exists_su_of_isProj {ρ : M2} (h : IsProj ρ) :
-    ∃ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, u * rho0 * uᴴ = ρ := by
+include e in
+/-- A rank-one projector that fixes the unit vector `v` is `|v⟩⟨v|`. -/
+theorem eq_kb_of_fix {ρ : V →L[ℂ] V} (h : IsProj ρ) {v : V} (hv : ⟪v, v⟫ = 1) (hf : ρ v = v) :
+    ρ = kb v v := by
+  obtain ⟨c, rfl⟩ := exists_basis e hv
   obtain ⟨h1, h2, h3⟩ := h
-  have e00 := congrFun (congrFun h1 0) 0
-  have s00 := congrFun (congrFun h2 0) 0
-  have s10 := congrFun (congrFun h2 1) 0
-  have s11 := congrFun (congrFun h2 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00
-  simp only [conjTranspose_apply, RCLike.star_def] at s00 s10 s11
-  rw [Matrix.trace_fin_two] at h3
-  -- the diagonal entries are real
-  obtain ⟨x, hx⟩ : ∃ x : ℝ, (x : ℂ) = ρ 0 0 := Complex.conj_eq_iff_real.mp s00 |>.imp fun _ h => h.symm
-  have hy : ρ 1 1 = ((1 - x : ℝ) : ℂ) := by push_cast; rw [hx]; linear_combination h3
-  have hb : ρ 1 0 = conj (ρ 0 1) := s10.symm
-  have hnorm : (Complex.normSq (ρ 0 1) : ℂ) = ((x * (1 - x) : ℝ) : ℂ) := by
-    rw [← Complex.mul_conj, ← hb]; push_cast; rw [hx]; linear_combination e00
-  have hnorm' : Complex.normSq (ρ 0 1) = x * (1 - x) := by exact_mod_cast hnorm
-  have hx01 : 0 ≤ x * (1 - x) := hnorm' ▸ Complex.normSq_nonneg _
-  have hx0 : 0 ≤ x := by nlinarith
-  have hx1 : x ≤ 1 := by nlinarith
-  rcases eq_or_lt_of_le hx0 with h0 | h0
-  · -- `ρ = diag(0, 1)`
-    have hz : ρ 0 1 = 0 := by
-      apply Complex.normSq_eq_zero.mp; rw [hnorm', ← h0]; ring
-    refine ⟨su 0 1, su_mem (by simp), ?_⟩
-    rw [su_conj_rho0]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [← hx, ← h0, hz, hb, hy]
-  · -- `v = (√x, ρ₁₀ / √x)`
-    set r := Real.sqrt x with hr
-    have hrr : (r : ℂ) * r = ρ 0 0 := by
-      rw [← hx, ← Complex.ofReal_mul, hr, Real.mul_self_sqrt hx0]
-    have hrne : (r : ℂ) ≠ 0 := by
-      exact_mod_cast (Real.sqrt_pos.mpr h0).ne'
-    have hbb : ρ 1 0 / r * conj (ρ 1 0 / r) = ρ 1 1 := by
-      rw [map_div₀, Complex.conj_ofReal, div_mul_div_comm, hrr, hb, Complex.conj_conj,
-        mul_comm (conj _), Complex.mul_conj, hnorm, ← hx, hy]
-      have : (x : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-      push_cast; field_simp
-    refine ⟨su r (ρ 1 0 / r), su_mem ?_, ?_⟩
-    · rw [hbb, Complex.conj_ofReal, hrr]; exact h3
-    · rw [su_conj_rho0]
-      ext i j
-      fin_cases i <;> fin_cases j
-      · simpa using hrr
-      · show (r : ℂ) * conj (ρ 1 0 / r) = ρ 0 1
-        rw [map_div₀, Complex.conj_ofReal, hb, Complex.conj_conj]; field_simp
-      · show ρ 1 0 / r * conj (r : ℂ) = ρ 1 0
-        rw [Complex.conj_ofReal]; field_simp
-      · exact hbb
+  have h4 : ⟪ρ (c 1), ρ (c 1)⟫ = 0 := by
+    rw [← star_right, h2, ← ContinuousLinearMap.mul_apply, h1]
+    rw [tr_eq c, hf, hv] at h3
+    linear_combination h3
+  refine op_ext c ?_ ?_
+  · rw [hf, kb_apply, hv, one_smul]
+  · rw [inner_self_eq_zero.mp h4, kb_apply, e01, zero_smul]
+
+include e in
+/-- Every rank-one projector is `|v⟩⟨v|` for a unit vector `v`. -/
+theorem exists_kb {ρ : V →L[ℂ] V} (h : IsProj ρ) : ∃ v : V, ⟪v, v⟫ = 1 ∧ ρ = kb v v := by
+  have hne : ∃ x, ρ x ≠ 0 := by
+    by_contra hc
+    push_neg at hc
+    have h3 := h.2.2
+    rw [tr_eq e, hc, hc, inner_zero_right, inner_zero_right, add_zero] at h3
+    exact zero_ne_one h3
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨r, w, hr, hw, hrw⟩ := exists_unit hx
+  refine ⟨w, hw, eq_kb_of_fix e h hw ?_⟩
+  have h5 : ρ (ρ x) = ρ x := by rw [← ContinuousLinearMap.mul_apply, h.1]
+  rw [hrw, map_smul] at h5
+  exact smul_right_injective V hr h5
+
+include e in
+/-- `SU(V)` is transitive on unit vectors. -/
+theorem exists_su {v w : V} (hv : ⟪v, v⟫ = 1) (hw : ⟪w, w⟫ = 1) : ∃ u, IsSU u ∧ u v = w := by
+  obtain ⟨c, rfl⟩ := exists_basis e hv
+  obtain ⟨d, rfl⟩ := exists_basis e hw
+  -- the phase that corrects the determinant
+  set δ : ℂ := c.toBasis.det d with hδ
+  have hδ1 : conj δ * δ = 1 := by
+    have h := c.det_to_matrix_orthonormalBasis d
+    rw [← hδ] at h
+    rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, h]; simp
+  set u : V →L[ℂ] V := kb (d 0) (c 0) + conj δ • kb (d 1) (c 1) with hu
+  have u0 : u (c 0) = d 0 := by
+    show ⟪c 0, c 0⟫ • d 0 + conj δ • ⟪c 1, c 0⟫ • d 1 = d 0
+    rw [e00, e10]; simp
+  have u1 : u (c 1) = conj δ • d 1 := by
+    show ⟪c 0, c 1⟫ • d 0 + conj δ • ⟪c 1, c 1⟫ • d 1 = conj δ • d 1
+    rw [e11, e01]; simp
+  have hs : star u * u = 1 := by
+    refine op_ext c ?_ ?_ <;> refine vec_ext c ?_ ?_ <;>
+      simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply, star_right, u0, u1,
+        inner_smul_left, inner_smul_right, e00, e11, e01, e10, Complex.conj_conj] <;>
+      first | ring1 | linear_combination hδ1
+  have hdet : LinearMap.det (u : V →ₗ[ℂ] V) = 1 := by
+    have h := c.toBasis.det_comp (u : V →ₗ[ℂ] V) c.toBasis
+    rw [Module.Basis.det_self, mul_one] at h
+    rw [← h]
+    have h' : (u : V →ₗ[ℂ] V) ∘ c.toBasis = Function.update d 1 (conj δ • d 1) := by
+      funext i
+      fin_cases i
+      · simpa using u0
+      · simpa using u1
+    rw [h', AlternatingMap.map_update_smul, Function.update_eq_self, ← hδ, smul_eq_mul, hδ1]
+  haveI : Module.Finite ℂ V := Module.Finite.of_basis e.toBasis
+  have hs' : u * star u = 1 := by
+    have h : (star u : V →L[ℂ] V).toLinearMap * u.toLinearMap = 1 :=
+      congrArg ContinuousLinearMap.toLinearMap hs
+    exact ContinuousLinearMap.coe_injective (LinearMap.mul_eq_one_comm.mp h)
+  exact ⟨u, ⟨hs, hs', hdet⟩, u0⟩
+
+theorem isProj_conj {u ρ : V →L[ℂ] V} (hu : IsSU u) (h : IsProj ρ) :
+    IsProj (u * ρ * star u) := by
+  obtain ⟨h1, h2, h3⟩ := h
+  refine ⟨?_, ?_, by rw [tr_conj hu, h3]⟩
+  · calc u * ρ * star u * (u * ρ * star u) = u * ρ * (star u * u) * ρ * star u := by
+          simp only [mul_assoc]
+      _ = u * (ρ * ρ) * star u := by rw [hu.1, mul_one]; simp only [mul_assoc]
+      _ = u * ρ * star u := by rw [h1]
+  · rw [star_mul, star_mul, star_star, h2, mul_assoc]
+
+/-- **Every rank-one projector is `u |e₀⟩⟨e₀| u*` with `u ∈ SU(V)`.** -/
+theorem exists_su_of_isProj {ρ : V →L[ℂ] V} (h : IsProj ρ) :
+    ∃ u, IsSU u ∧ u * kb (e 0) (e 0) * star u = ρ := by
+  obtain ⟨v, hv, rfl⟩ := exists_kb e h
+  obtain ⟨u, hu, huv⟩ := exists_su e (e00 e) hv
+  exact ⟨u, hu, by rw [conj_kb, huv]⟩
 
 /-! ## The correspondence with lines -/
 
+include e in
 /-- A rank-one projector fixes exactly a line, and each line is fixed by exactly one
 rank-one projector. -/
 theorem proj_line_correspondence :
-    (∀ ρ : M2, IsProj ρ → ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ∀ w, ρ *ᵥ w = w ↔ ∃ c : ℂ, w = c • v) ∧
-    (∀ v : Fin 2 → ℂ, v ≠ 0 → ∃! ρ : M2, IsProj ρ ∧ ρ *ᵥ v = v) := by
-  have fix0 : ∀ w : Fin 2 → ℂ, rho0 *ᵥ w = w ↔ w 1 = 0 := by
-    intro w
-    constructor
-    · intro h; simpa [rho0, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using (congrFun h 1).symm
-    · intro h; ext i; fin_cases i <;>
-        simp [rho0, Matrix.mulVec, dotProduct, Fin.sum_univ_two, h]
-  have fixu : ∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ w : Fin 2 → ℂ,
-      (u * rho0 * uᴴ) *ᵥ w = w ↔ (uᴴ *ᵥ w) 1 = 0 := by
-    intro u hu w
-    rw [← fix0, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
-    constructor
-    · intro h
-      calc rho0 *ᵥ (uᴴ *ᵥ w) = (uᴴ * u) *ᵥ (rho0 *ᵥ (uᴴ *ᵥ w)) := by
-            rw [star_mul_su hu, Matrix.one_mulVec]
-        _ = uᴴ *ᵥ (u *ᵥ (rho0 *ᵥ (uᴴ *ᵥ w))) := (Matrix.mulVec_mulVec _ _ _).symm
-        _ = uᴴ *ᵥ w := by rw [h]
-    · intro h
-      rw [h, Matrix.mulVec_mulVec, su_mul_star hu, Matrix.one_mulVec]
-  have line : ∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ w : Fin 2 → ℂ,
-      (uᴴ *ᵥ w) 1 = 0 ↔ ∃ c : ℂ, w = c • (u *ᵥ ![1, 0]) := by
-    intro u hu w
-    constructor
-    · intro h
-      refine ⟨(uᴴ *ᵥ w) 0, ?_⟩
-      have h2 : uᴴ *ᵥ w = (uᴴ *ᵥ w) 0 • ![1, 0] := by
-        ext i; fin_cases i
-        · simp
-        · simpa using h
-      calc w = u *ᵥ (uᴴ *ᵥ w) := by
-            rw [Matrix.mulVec_mulVec, su_mul_star hu, Matrix.one_mulVec]
-        _ = (uᴴ *ᵥ w) 0 • (u *ᵥ ![1, 0]) := by
-            conv_lhs => rw [h2]
-            rw [Matrix.mulVec_smul]
+    (∀ ρ : V →L[ℂ] V, IsProj ρ → ∃ v : V, v ≠ 0 ∧ ∀ w, ρ w = w ↔ ∃ c : ℂ, w = c • v) ∧
+    (∀ v : V, v ≠ 0 → ∃! ρ : V →L[ℂ] V, IsProj ρ ∧ ρ v = v) := by
+  refine ⟨fun ρ h => ?_, fun v hv => ?_⟩
+  · obtain ⟨v, hv, rfl⟩ := exists_kb e h
+    refine ⟨v, fun h0 => ?_, fun w => ⟨fun hw => ⟨_, hw.symm⟩, ?_⟩⟩
+    · rw [h0, inner_zero_left] at hv; exact zero_ne_one hv
     · rintro ⟨c, rfl⟩
-      rw [Matrix.mulVec_smul, Matrix.mulVec_mulVec, star_mul_su hu, Matrix.one_mulVec]
-      simp
-  refine ⟨?_, ?_⟩
-  · intro ρ hρ
-    obtain ⟨u, hu, rfl⟩ := exists_su_of_isProj hρ
-    refine ⟨u *ᵥ ![1, 0], ?_, fun w => (fixu u hu w).trans (line u hu w)⟩
-    intro h
-    have := congrArg (fun z => uᴴ *ᵥ z) h
-    simp only [Matrix.mulVec_mulVec, star_mul_su hu, Matrix.one_mulVec, Matrix.mulVec_zero] at this
-    simpa using congrFun this 0
-  · intro v hv
-    have hpos : 0 < Complex.normSq (v 0) + Complex.normSq (v 1) := by
-      rcases (Complex.normSq_nonneg (v 0)).lt_or_eq with h | h
-      · linarith [Complex.normSq_nonneg (v 1)]
-      · have h0 : v 0 = 0 := Complex.normSq_eq_zero.mp h.symm
-        have h1 : v 1 ≠ 0 := fun h1 => hv (by ext i; fin_cases i <;> simp [h0, h1])
-        rw [← h, zero_add]; exact Complex.normSq_pos.mpr h1
-    set n := Complex.normSq (v 0) + Complex.normSq (v 1) with hn
-    set r := Real.sqrt n with hr
-    have hrne : (r : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr hpos).ne'
-    have hrr : (r : ℂ) * r = v 0 * conj (v 0) + v 1 * conj (v 1) := by
-      rw [Complex.mul_conj, Complex.mul_conj, ← Complex.ofReal_mul, hr,
-        Real.mul_self_sqrt hpos.le, hn]
-      push_cast; ring
-    have hmem := su_mem (a := v 0 / r) (b := v 1 / r) (by
-      rw [map_div₀, map_div₀, Complex.conj_ofReal]
-      field_simp
-      linear_combination -hrr)
-    have hve : v = (r : ℂ) • (su (v 0 / r) (v 1 / r) *ᵥ ![1, 0]) := by
-      ext i; fin_cases i <;>
-        simp [su] <;> field_simp
-    refine ⟨_, ⟨isProj_conj hmem isProj_rho0, (fixu _ hmem v).mpr ((line _ hmem v).mpr ⟨_, hve⟩)⟩, ?_⟩
-    rintro ρ ⟨hρ, hρv⟩
-    -- both projectors kill the vector orthogonal to `v`
-    obtain ⟨w, hw, rfl⟩ := exists_su_of_isProj hρ
-    obtain ⟨c, hc⟩ := (line w hw v).mp ((fixu w hw v).mp hρv)
-    set a := w 0 0 with ha
-    set b := w 1 0 with hb
-    have hwv : w *ᵥ ![1, 0] = ![a, b] := by
-      ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ha, hb]
-    have h0 : v 0 = c * a := by simpa [hwv] using congrFun hc 0
-    have h1 : v 1 = c * b := by simpa [hwv] using congrFun hc 1
-    have hab : a * conj a + b * conj b = 1 := by
-      have := congrFun (congrFun (star_mul_su hw) 0) 0
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply, RCLike.star_def,
-        Matrix.one_apply_eq] at this
-      linear_combination this
-    have hcc : (r : ℂ) * r = c * conj c := by
-      rw [hrr, h0, h1, map_mul, map_mul]; linear_combination c * conj c * hab
-    have hconj : w * rho0 * wᴴ = !![a * conj a, a * conj b; b * conj a, b * conj b] := by
-      ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [rho0, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, ha, hb]
-    rw [hconj, su_conj_rho0]
-    have key : ∀ x y : ℂ, x * conj y = c * x / r * conj (c * y / r) := by
-      intro x y
-      have hne : c * conj c ≠ 0 := hcc ▸ mul_ne_zero hrne hrne
-      rw [map_div₀, map_mul, Complex.conj_ofReal, div_mul_div_comm, hcc, eq_div_iff hne]
-      ring
-    rw [h0, h1]
-    ext i j
-    fin_cases i <;> fin_cases j <;> exact key _ _
+      rw [kb_apply, inner_smul_right, hv, mul_one]
+  · obtain ⟨r, w, hr, hw, rfl⟩ := exists_unit hv
+    refine ⟨kb w w, ⟨isProj_kb e hw, ?_⟩, ?_⟩
+    · rw [kb_apply, inner_smul_right, hw, mul_one]
+    · rintro ρ ⟨hρ, hf⟩
+      rw [map_smul] at hf
+      exact eq_kb_of_fix e hρ hw (smul_right_injective V hr hf)
 
 /-! ## The orbit -/
 
-theorem isOrb_sigma_iff (ρ : M2) : IsOrb (sigma ρ) ↔ IsProj ρ := by
-  have hsq : sigma ρ * sigma ρ = ρ * ρ - ρ + (4 : ℂ)⁻¹ • (1 : M2) := by
+include e in
+theorem isOrb_sigma_iff (ρ : V →L[ℂ] V) : IsOrb (sigma ρ) ↔ IsProj ρ := by
+  have hsq : sigma ρ * sigma ρ = ρ * ρ - ρ + (4 : ℂ)⁻¹ • (1 : V →L[ℂ] V) := by
     rw [sigma]
     simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-    ext i j
-    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    module
+  have hst : star (sigma ρ) = star ρ - (2 : ℂ)⁻¹ • (1 : V →L[ℂ] V) := by
+    simp [sigma, star_sub, star_smul]
+  have htr : tr (sigma ρ) = tr ρ - 1 := by
+    rw [tr_eq e, tr_eq e]
+    simp only [sigma, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.one_apply, inner_sub_right, inner_smul_right, e00, e11]
     ring
-  have hst : (sigma ρ)ᴴ = ρᴴ - (2 : ℂ)⁻¹ • (1 : M2) := by
-    simp [sigma, conjTranspose_sub, conjTranspose_smul]
-  have htr : (sigma ρ).trace = ρ.trace - 1 := by
-    simp [sigma, Matrix.trace_sub, Matrix.trace_smul]
   rw [IsOrb, IsProj, hsq, hst, htr, sub_eq_zero]
   refine and_congr ?_ (and_congr ?_ Iff.rfl)
   · rw [add_eq_right, sub_eq_zero]
   · rw [sigma, sub_left_inj]
 
-theorem sigma_bijOn : Set.BijOn sigma {ρ | IsProj ρ} {X | IsOrb X} := by
-  refine ⟨fun ρ h => (isOrb_sigma_iff ρ).mpr h, fun a _ b _ h => sub_left_injective h, ?_⟩
+include e in
+theorem sigma_bijOn :
+    Set.BijOn (sigma (V := V)) {ρ | IsProj ρ} {X | IsOrb X} := by
+  refine ⟨fun ρ h => (isOrb_sigma_iff e ρ).mpr h, fun a _ b _ h => sub_left_injective h, ?_⟩
   intro X hX
-  have e : sigma (X + (2 : ℂ)⁻¹ • (1 : M2)) = X := add_sub_cancel_right _ _
-  exact ⟨X + (2 : ℂ)⁻¹ • 1, (isOrb_sigma_iff _).mp (by rw [e]; exact hX), e⟩
+  have h : sigma (X + (2 : ℂ)⁻¹ • (1 : V →L[ℂ] V)) = X := add_sub_cancel_right _ _
+  exact ⟨X + (2 : ℂ)⁻¹ • 1, (isOrb_sigma_iff e _).mp (by rw [h]; exact hX), h⟩
 
-theorem sigma_conj {u : M2} (hu : u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) (ρ : M2) :
-    sigma (u * ρ * uᴴ) = u * sigma ρ * uᴴ := by
-  rw [sigma, sigma, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, su_mul_star hu]
+theorem sigma_conj {u : V →L[ℂ] V} (hu : IsSU u) (ρ : V →L[ℂ] V) :
+    sigma (u * ρ * star u) = u * sigma ρ * star u := by
+  rw [sigma, sigma, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, hu.2.1]
 
-/-- `{X}` is the single orbit of `σ₀`. -/
+/-- `{X}` is the single orbit of `σ₀ = σ(|e₀⟩⟨e₀|)`. -/
 theorem orb_eq_orbit :
-    {X | IsOrb X} = {X | ∃ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, X = u * sigma rho0 * uᴴ} := by
+    {X : V →L[ℂ] V | IsOrb X}
+      = {X | ∃ u, IsSU u ∧ X = u * sigma (kb (e 0) (e 0)) * star u} := by
   ext X
   constructor
   · intro hX
-    obtain ⟨ρ, hρ, rfl⟩ := sigma_bijOn.surjOn hX
-    obtain ⟨u, hu, rfl⟩ := exists_su_of_isProj hρ
+    obtain ⟨ρ, hρ, rfl⟩ := (sigma_bijOn e).surjOn hX
+    obtain ⟨u, hu, rfl⟩ := exists_su_of_isProj e hρ
     exact ⟨u, hu, sigma_conj hu _⟩
   · rintro ⟨u, hu, rfl⟩
     rw [Set.mem_setOf_eq, ← sigma_conj hu]
-    exact (isOrb_sigma_iff _).mpr (isProj_conj hu isProj_rho0)
+    exact (isOrb_sigma_iff e _).mpr (isProj_conj hu (isProj_kb e (e00 e)))
+
+/-- The operator with matrix `[[a, b], [b̄, -a]]` in the basis `e`. -/
+noncomputable def coord (a : ℝ) (b : ℂ) : V →L[ℂ] V :=
+  (a : ℂ) • (kb (e 0) (e 0) - kb (e 1) (e 1)) + b • kb (e 0) (e 1) + conj b • kb (e 1) (e 0)
+
+omit [CompleteSpace V] in
+theorem coord_zero (a : ℝ) (b : ℂ) : coord e a b (e 0) = (a : ℂ) • e 0 + conj b • e 1 := by
+  simp [coord]
+
+omit [CompleteSpace V] in
+theorem coord_one (a : ℝ) (b : ℂ) : coord e a b (e 1) = b • e 0 - (a : ℂ) • e 1 := by
+  simp [coord]; abel
 
 /-- The orbit is the round sphere `a² + |b|² = ¼` in the coordinates
-`X = [[a, b], [b̄, -a]]` of the traceless self-adjoint matrices. -/
-theorem isOrb_iff_sphere (X : M2) :
-    IsOrb X ↔ ∃ (a : ℝ) (b : ℂ), X = !![(a : ℂ), b; conj b, -(a : ℂ)] ∧
-      a ^ 2 + Complex.normSq b = 1 / 4 := by
+`X = [[a, b], [b̄, -a]]` of the traceless self-adjoint operators. -/
+theorem isOrb_iff_sphere (X : V →L[ℂ] V) :
+    IsOrb X ↔ ∃ (a : ℝ) (b : ℂ), X = coord e a b ∧ a ^ 2 + Complex.normSq b = 1 / 4 := by
   constructor
   · rintro ⟨h1, h2, h3⟩
-    have s00 := congrFun (congrFun h2 0) 0
-    have s10 := congrFun (congrFun h2 1) 0
-    simp only [conjTranspose_apply, RCLike.star_def] at s00 s10
-    obtain ⟨a, ha⟩ := Complex.conj_eq_iff_real.mp s00
-    rw [Matrix.trace_fin_two] at h3
-    have h11 : X 1 1 = -(a : ℂ) := by rw [← ha]; linear_combination h3
-    refine ⟨a, X 0 1, ?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [ha, h11, s10]
-    · have e := congrFun (congrFun h1 0) 0
-      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply_eq,
-        smul_eq_mul, mul_one, ha, ← s10, Complex.mul_conj] at e
-      have : ((a ^ 2 + Complex.normSq (X 0 1) : ℝ) : ℂ) = ((1 / 4 : ℝ) : ℂ) := by
-        push_cast; linear_combination e
+    have hc : ∀ x y, conj ⟪x, X y⟫ = ⟪y, X x⟫ := fun x y => by
+      rw [inner_conj_symm, ← star_right, h2]
+    obtain ⟨a, ha⟩ := Complex.conj_eq_iff_real.mp (hc (e 0) (e 0))
+    rw [tr_eq e, ha] at h3
+    have x0 : X (e 0) = (a : ℂ) • e 0 + conj ⟪e 0, X (e 1)⟫ • e 1 := by
+      rw [hc, ← ha]; exact expand e _
+    refine ⟨a, ⟪e 0, X (e 1)⟫, op_ext e ?_ ?_, ?_⟩
+    · rw [coord_zero, x0]
+    · rw [coord_one, sub_eq_add_neg, ← neg_smul, ← eq_neg_of_add_eq_zero_right h3]
+      exact expand e _
+    · have h := congrArg (fun A : V →L[ℂ] V => ⟪e 0, A (e 0)⟫) h1
+      simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+        ContinuousLinearMap.one_apply, inner_smul_right, e00] at h
+      rw [x0, map_add, map_smul, map_smul, inner_add_right, inner_smul_right, inner_smul_right,
+        ha, mul_comm (conj _), Complex.mul_conj] at h
+      have : ((a ^ 2 + Complex.normSq ⟪e 0, X (e 1)⟫ : ℝ) : ℂ) = ((1 / 4 : ℝ) : ℂ) := by
+        push_cast; linear_combination h
       exact_mod_cast this
   · rintro ⟨a, b, rfl, h⟩
     have h' : (a : ℂ) * a + b * conj b = 4⁻¹ := by
@@ -307,135 +342,191 @@ theorem isOrb_iff_sphere (X : M2) :
       have : ((a ^ 2 + Complex.normSq b : ℝ) : ℂ) = ((1 / 4 : ℝ) : ℂ) := by rw [h]
       push_cast at this; linear_combination this
     refine ⟨?_, ?_, ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
-        first | ring1 | linear_combination h'
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [conjTranspose_apply]
-    · simp [Matrix.trace_fin_two]
+    · refine op_ext e ?_ ?_ <;>
+        simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+          ContinuousLinearMap.one_apply, coord_zero, coord_one, map_add, map_sub, map_smul,
+          ← h'] <;> module
+    · refine op_ext e ?_ ?_ <;> refine vec_ext e ?_ ?_ <;>
+        simp only [star_right, coord_zero, coord_one, inner_add_left, inner_add_right,
+          inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, e00, e01, e10, e11,
+          Complex.conj_ofReal, Complex.conj_conj] <;> ring
+    · rw [tr_eq e, coord_zero, coord_one]
+      simp only [inner_add_right, inner_sub_right, inner_smul_right, e00, e01, e10, e11]
+      ring
 
-theorem isClosed_orb : IsClosed {X : M2 | IsOrb X} := by
-  have : {X : M2 | IsOrb X} =
-      {X | X * X = (4 : ℂ)⁻¹ • (1 : M2)} ∩ ({X | Xᴴ = X} ∩ {X | X.trace = 0}) := rfl
-  rw [this]
-  exact (isClosed_eq (continuous_id.matrix_mul continuous_id) continuous_const).inter
-    ((isClosed_eq continuous_id.matrix_conjTranspose continuous_id).inter
-      (isClosed_eq continuous_id.matrix_trace continuous_const))
+include e in
+theorem isClosed_orb : IsClosed {X : V →L[ℂ] V | IsOrb X} := by
+  have h : {X : V →L[ℂ] V | IsOrb X} =
+      {X | X * X = (4 : ℂ)⁻¹ • (1 : V →L[ℂ] V)} ∩ ({X | star X = X} ∩ {X | tr X = 0}) := rfl
+  have ht : Continuous (tr (V := V)) := by
+    have : tr (V := V) = fun A => ⟪e 0, A (e 0)⟫ + ⟪e 1, A (e 1)⟫ := funext (tr_eq e)
+    rw [this]; fun_prop
+  rw [h]
+  exact (isClosed_eq (continuous_id.mul continuous_id) continuous_const).inter
+    ((isClosed_eq continuous_star continuous_id).inter (isClosed_eq ht continuous_const))
 
-/-- The trace form is conjugation invariant, and non-degenerate on the self-adjoint
-matrices. -/
+include e in
+/-- The trace form is conjugation invariant, and non-degenerate on the traceless
+self-adjoint operators. -/
 theorem traceForm_invariant_nondegenerate :
-    (∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ X Y : M2,
-      ((u * X * uᴴ) * (u * Y * uᴴ)).trace = (X * Y).trace) ∧
-    (∀ X : M2, Xᴴ = X → X.trace = 0 →
-      (∀ Y : M2, Yᴴ = Y → Y.trace = 0 → (X * Y).trace = 0) → X = 0) := by
+    (∀ u : V →L[ℂ] V, IsSU u → ∀ X Y : V →L[ℂ] V,
+      tr ((u * X * star u) * (u * Y * star u)) = tr (X * Y)) ∧
+    (∀ X : V →L[ℂ] V, star X = X → tr X = 0 →
+      (∀ Y : V →L[ℂ] V, star Y = Y → tr Y = 0 → tr (X * Y) = 0) → X = 0) := by
   refine ⟨fun u hu X Y => ?_, fun X hX hX0 h => ?_⟩
-  · have e : (u * X * uᴴ) * (u * Y * uᴴ) = u * (X * Y) * uᴴ := by
-      calc (u * X * uᴴ) * (u * Y * uᴴ) = u * X * (uᴴ * u) * Y * uᴴ := by simp only [mul_assoc]
-        _ = u * (X * Y) * uᴴ := by rw [star_mul_su hu, mul_one]; simp only [mul_assoc]
-    rw [e, Matrix.trace_mul_cycle, star_mul_su hu, one_mul]
+  · have h : (u * X * star u) * (u * Y * star u) = u * (X * Y) * star u := by
+      calc (u * X * star u) * (u * Y * star u) = u * X * (star u * u) * Y * star u := by
+            simp only [mul_assoc]
+        _ = u * (X * Y) * star u := by rw [hu.1, mul_one]; simp only [mul_assoc]
+    rw [h, tr_conj hu]
   · have h1 := h X hX hX0
-    nth_rewrite 1 [← hX] at h1
-    exact Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp h1
+    have h2 : ∀ x, ⟪x, (X * X) x⟫ = ((‖X x‖ ^ 2 : ℝ) : ℂ) := fun x => by
+      rw [ContinuousLinearMap.mul_apply]
+      nth_rewrite 1 [← hX]
+      rw [star_right]
+      exact_mod_cast inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (X x)
+    rw [tr_eq e, h2, h2] at h1
+    have h3 : ‖X (e 0)‖ ^ 2 + ‖X (e 1)‖ ^ 2 = 0 := by exact_mod_cast h1
+    have z0 : ‖X (e 0)‖ = 0 := by nlinarith [sq_nonneg ‖X (e 0)‖, sq_nonneg ‖X (e 1)‖]
+    have z1 : ‖X (e 1)‖ = 0 := by nlinarith [sq_nonneg ‖X (e 0)‖, sq_nonneg ‖X (e 1)‖]
+    exact op_ext e (norm_eq_zero.mp z0) (norm_eq_zero.mp z1)
 
 /-! ## `G/T` -/
 
-/-- The set of rank-one projectors, as a type. -/
-abbrev Proj := {ρ : M2 // IsProj ρ}
+variable (V) in
+/-- The kernel of the determinant on the unitary group. -/
+noncomputable def suSubgroup : Subgroup (unitary (V →L[ℂ] V)) :=
+  ((LinearMap.det : (V →ₗ[ℂ] V) →* ℂ).comp
+    ((ContinuousLinearMap.toLinearMapRingHom : (V →L[ℂ] V) →+* (V →ₗ[ℂ] V)).toMonoidHom.comp
+      (unitary (V →L[ℂ] V)).subtype)).ker
 
-noncomputable instance : MulAction SU2 Proj where
-  smul u ρ := ⟨(u : M2) * ρ.1 * (u : M2)ᴴ, isProj_conj u.2 ρ.2⟩
+variable (V) in
+/-- `G = SU(V)` as a group. -/
+def SU : Type _ := suSubgroup V
+
+noncomputable instance : Group (SU V) := inferInstanceAs (Group (suSubgroup V))
+
+/-- The operator of an element of `G`. -/
+def op (u : SU V) : V →L[ℂ] V := u.1.1
+
+theorem isSU_op (u : SU V) : IsSU (op u) :=
+  ⟨u.1.2.1, u.1.2.2,
+    (MonoidHom.mem_ker).mp u.2⟩
+
+theorem exists_op {u : V →L[ℂ] V} (hu : IsSU u) : ∃ g : SU V, op g = u :=
+  ⟨⟨⟨u, ⟨hu.1, hu.2.1⟩⟩, MonoidHom.mem_ker.mpr hu.2.2⟩, rfl⟩
+
+variable (V) in
+/-- The set of rank-one projectors, as a type. -/
+abbrev Proj := {ρ : V →L[ℂ] V // IsProj ρ}
+
+noncomputable instance : MulAction (SU V) (Proj V) where
+  smul u ρ := ⟨op u * ρ.1 * star (op u), isProj_conj (isSU_op u) ρ.2⟩
   one_smul ρ := Subtype.ext (by
-    show ((1 : SU2) : M2) * ρ.1 * ((1 : SU2) : M2)ᴴ = ρ.1
+    show (1 : V →L[ℂ] V) * ρ.1 * star (1 : V →L[ℂ] V) = ρ.1
     simp)
   mul_smul u w ρ := Subtype.ext (by
-    show ((u * w : SU2) : M2) * ρ.1 * ((u * w : SU2) : M2)ᴴ
-      = (u : M2) * ((w : M2) * ρ.1 * (w : M2)ᴴ) * (u : M2)ᴴ
-    simp only [Submonoid.coe_mul, conjTranspose_mul, mul_assoc])
+    show (op u * op w) * ρ.1 * star (op u * op w)
+      = op u * (op w * ρ.1 * star (op w)) * star (op u)
+    simp only [star_mul, mul_assoc])
 
-theorem smul_val (u : SU2) (ρ : Proj) : (u • ρ).1 = (u : M2) * ρ.1 * (u : M2)ᴴ := rfl
+theorem smul_val (u : SU V) (ρ : Proj V) : (u • ρ).1 = op u * ρ.1 * star (op u) := rfl
 
-/-- The base point `diag(1, 0)`. -/
-def base : Proj := ⟨rho0, isProj_rho0⟩
+/-- The base point `|e₀⟩⟨e₀|`, that is `diag(1, 0)`. -/
+noncomputable def base : Proj V := ⟨kb (e 0) (e 0), isProj_kb e (e00 e)⟩
 
-instance : MulAction.IsPretransitive SU2 Proj := by
-  have h : ∀ ρ : Proj, ∃ u : SU2, u • base = ρ := fun ρ => by
-    obtain ⟨u, hu, e⟩ := exists_su_of_isProj ρ.2
-    exact ⟨⟨u, hu⟩, Subtype.ext e⟩
+include e in
+theorem isPretransitive : MulAction.IsPretransitive (SU V) (Proj V) := by
+  have h : ∀ ρ : Proj V, ∃ u : SU V, u • base e = ρ := fun ρ => by
+    obtain ⟨u, hu, hρ⟩ := exists_su_of_isProj e ρ.2
+    obtain ⟨g, rfl⟩ := exists_op hu
+    exact ⟨g, Subtype.ext hρ⟩
   refine ⟨fun ρ₁ ρ₂ => ?_⟩
   obtain ⟨u, rfl⟩ := h ρ₁
   obtain ⟨w, rfl⟩ := h ρ₂
   exact ⟨w * u⁻¹, by rw [MulAction.mul_smul, inv_smul_smul]⟩
 
-/-- The stabiliser of `diag(1, 0)` is the diagonal torus. -/
-theorem mem_stabilizer_base (u : SU2) :
-    u ∈ MulAction.stabilizer SU2 base ↔ (u : M2) 0 1 = 0 ∧ (u : M2) 1 0 = 0 := by
-  have hs := star_mul_su u.2
-  have hconj : (u : M2) * rho0 * (u : M2)ᴴ = rho0 ↔ (u : M2) * rho0 = rho0 * (u : M2) := by
-    constructor
-    · intro h
-      calc (u : M2) * rho0 = (u : M2) * rho0 * ((u : M2)ᴴ * u) := by rw [hs, mul_one]
-        _ = rho0 * u := by rw [← mul_assoc, h]
-    · intro h; rw [h, mul_assoc, su_mul_star u.2, mul_one]
+/-- The stabiliser of `diag(1, 0)` is the diagonal torus: the elements whose two
+off-diagonal coefficients in the basis `e` vanish. -/
+theorem mem_stabilizer_base (u : SU V) :
+    u ∈ MulAction.stabilizer (SU V) (base e) ↔
+      ⟪e 0, op u (e 1)⟫ = 0 ∧ ⟪e 1, op u (e 0)⟫ = 0 := by
+  have hu := isSU_op u
+  have n0 : ⟪op u (e 0), op u (e 0)⟫ = 1 := by rw [hu.inner, e00]
   rw [MulAction.mem_stabilizer_iff, Subtype.ext_iff, smul_val]
-  show (u : M2) * rho0 * (u : M2)ᴴ = rho0 ↔ _
-  rw [hconj]
+  show op u * kb (e 0) (e 0) * star (op u) = kb (e 0) (e 0) ↔ _
+  rw [conj_kb]
   constructor
   · intro h
-    have h01 := congrFun (congrFun h 0) 1
-    have h10 := congrFun (congrFun h 1) 0
-    simp [rho0, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
-    exact ⟨by simpa using h01.symm, by simpa using h10⟩
-  · rintro ⟨h01, h10⟩
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [rho0, Matrix.mul_apply, Fin.sum_univ_two, h01, h10]
+    have h0 : op u (e 0) = ⟪e 0, op u (e 0)⟫ • e 0 := by
+      have := congrArg (fun A : V →L[ℂ] V => A (op u (e 0))) h
+      simpa only [kb_apply, n0, one_smul] using this
+    refine ⟨?_, by rw [h0, inner_smul_right, e10, mul_zero]⟩
+    have h1 : ⟪op u (e 0), op u (e 1)⟫ = 0 := by rw [hu.inner, e01]
+    rw [h0, inner_smul_left] at h1
+    refine (mul_eq_zero.mp h1).resolve_left fun hz => ?_
+    rw [h0, inner_smul_left, hz, zero_mul] at n0
+    exact zero_ne_one n0
+  · rintro ⟨-, h1⟩
+    have h0 : op u (e 0) = ⟪e 0, op u (e 0)⟫ • e 0 := by
+      conv_lhs => rw [expand e (op u (e 0)), h1, zero_smul, add_zero]
+    rw [h0, inner_smul_left, inner_smul_right, e00, mul_one] at n0
+    ext x
+    rw [h0, kb_apply, kb_apply, inner_smul_left, smul_smul, mul_right_comm, n0, one_mul]
 
 /-- `ℙ(V) ≅ G/T`, equivariantly, with `T` the stabiliser of `diag(1, 0)`. -/
 theorem proj_equiv_quotient :
-    ∃ e : (SU2 ⧸ MulAction.stabilizer SU2 base) ≃ Proj,
-      (∀ u : SU2, e (QuotientGroup.mk u) = u • base) ∧
-      ∀ (u : SU2) (x : SU2 ⧸ MulAction.stabilizer SU2 base), e (u • x) = u • e x := by
-  refine ⟨Equiv.ofBijective (MulAction.ofQuotientStabilizer SU2 base)
-    ⟨MulAction.injective_ofQuotientStabilizer SU2 base, fun ρ => ?_⟩, fun u => rfl, fun u x => ?_⟩
-  · obtain ⟨u, hu⟩ := MulAction.exists_smul_eq SU2 base ρ
+    ∃ f : (SU V ⧸ MulAction.stabilizer (SU V) (base e)) ≃ Proj V,
+      (∀ u : SU V, f (QuotientGroup.mk u) = u • base e) ∧
+      ∀ (u : SU V) (x : SU V ⧸ MulAction.stabilizer (SU V) (base e)), f (u • x) = u • f x := by
+  haveI := isPretransitive e
+  refine ⟨Equiv.ofBijective (MulAction.ofQuotientStabilizer (SU V) (base e))
+    ⟨MulAction.injective_ofQuotientStabilizer (SU V) (base e), fun ρ => ?_⟩, fun u => rfl,
+    fun u x => ?_⟩
+  · obtain ⟨u, hu⟩ := MulAction.exists_smul_eq (SU V) (base e) ρ
     exact ⟨QuotientGroup.mk u, hu⟩
-  · exact MulAction.ofQuotientStabilizer_smul SU2 base u x
+  · exact MulAction.ofQuotientStabilizer_smul (SU V) (base e) u x
 
 /-- **Rank-one projectors, `ℙ(V) ≅ G/T` and the coadjoint orbit**
-(`thm:fai-projector-coadjoint-orbit-full`), for `V = ℂ²` and `G = SU(2)`.
+(`thm:fai-projector-coadjoint-orbit-full`), for a two-dimensional Hermitian space `V` with
+orthonormal basis `e` and `G = SU(V)`; `V = ℂ²` with its standard basis is the case of the
+narrative, and `diag(1, 0)` is `|e₀⟩⟨e₀|`.
 
 1. `σ` is a bijection from the rank-one projectors onto
    `{X : X² = ¼, X* = X, tr X = 0}`, equivariant for conjugation by `G`.
 2. That set is the single `G`-orbit of `σ₀ = σ(diag(1,0))`, it is closed, and in the
    coordinates `[[a, b], [b̄, -a]]` it is the sphere `a² + |b|² = ¼`.
 3. Conjugation preserves the trace form, which is non-degenerate on the traceless
-   self-adjoint matrices.
+   self-adjoint operators.
 4. Rank-one projectors correspond to lines: each fixes exactly one line, and each line
    is fixed by exactly one.
 5. `G` acts transitively on them with the diagonal torus `T` as the stabiliser of
    `diag(1, 0)`, giving an equivariant bijection `G/T ≅ ℙ(V)`. -/
 theorem projector_coadjoint_orbit :
-    (Set.BijOn sigma {ρ | IsProj ρ} {X | IsOrb X} ∧
-      ∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ ρ, sigma (u * ρ * uᴴ) = u * sigma ρ * uᴴ) ∧
-    ({X | IsOrb X} =
-        {X | ∃ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, X = u * sigma rho0 * uᴴ} ∧
-      IsClosed {X : M2 | IsOrb X} ∧
-      ∀ X, IsOrb X ↔ ∃ (a : ℝ) (b : ℂ), X = !![(a : ℂ), b; conj b, -(a : ℂ)] ∧
+    (Set.BijOn (sigma (V := V)) {ρ | IsProj ρ} {X | IsOrb X} ∧
+      ∀ u : V →L[ℂ] V, IsSU u → ∀ ρ, sigma (u * ρ * star u) = u * sigma ρ * star u) ∧
+    ({X : V →L[ℂ] V | IsOrb X}
+        = {X | ∃ u, IsSU u ∧ X = u * sigma (kb (e 0) (e 0)) * star u} ∧
+      IsClosed {X : V →L[ℂ] V | IsOrb X} ∧
+      ∀ X, IsOrb X ↔ ∃ (a : ℝ) (b : ℂ), X = coord e a b ∧
         a ^ 2 + Complex.normSq b = 1 / 4) ∧
-    ((∀ u ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∀ X Y : M2,
-        ((u * X * uᴴ) * (u * Y * uᴴ)).trace = (X * Y).trace) ∧
-      ∀ X : M2, Xᴴ = X → X.trace = 0 →
-        (∀ Y : M2, Yᴴ = Y → Y.trace = 0 → (X * Y).trace = 0) → X = 0) ∧
-    ((∀ ρ : M2, IsProj ρ →
-        ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ∀ w, ρ *ᵥ w = w ↔ ∃ c : ℂ, w = c • v) ∧
-      ∀ v : Fin 2 → ℂ, v ≠ 0 → ∃! ρ : M2, IsProj ρ ∧ ρ *ᵥ v = v) ∧
-    ((∀ u : SU2, u ∈ MulAction.stabilizer SU2 base ↔
-        (u : M2) 0 1 = 0 ∧ (u : M2) 1 0 = 0) ∧
-      ∃ e : (SU2 ⧸ MulAction.stabilizer SU2 base) ≃ Proj,
-        (∀ u : SU2, e (QuotientGroup.mk u) = u • base) ∧
-        ∀ (u : SU2) (x : SU2 ⧸ MulAction.stabilizer SU2 base), e (u • x) = u • e x) :=
-  ⟨⟨sigma_bijOn, fun _ hu ρ => sigma_conj hu ρ⟩,
-   ⟨orb_eq_orbit, isClosed_orb, isOrb_iff_sphere⟩,
-   traceForm_invariant_nondegenerate, proj_line_correspondence,
-   ⟨mem_stabilizer_base, proj_equiv_quotient⟩⟩
+    ((∀ u : V →L[ℂ] V, IsSU u → ∀ X Y : V →L[ℂ] V,
+        tr ((u * X * star u) * (u * Y * star u)) = tr (X * Y)) ∧
+      ∀ X : V →L[ℂ] V, star X = X → tr X = 0 →
+        (∀ Y : V →L[ℂ] V, star Y = Y → tr Y = 0 → tr (X * Y) = 0) → X = 0) ∧
+    ((∀ ρ : V →L[ℂ] V, IsProj ρ →
+        ∃ v : V, v ≠ 0 ∧ ∀ w, ρ w = w ↔ ∃ c : ℂ, w = c • v) ∧
+      ∀ v : V, v ≠ 0 → ∃! ρ : V →L[ℂ] V, IsProj ρ ∧ ρ v = v) ∧
+    ((∀ u : SU V, u ∈ MulAction.stabilizer (SU V) (base e) ↔
+        ⟪e 0, op u (e 1)⟫ = 0 ∧ ⟪e 1, op u (e 0)⟫ = 0) ∧
+      ∃ f : (SU V ⧸ MulAction.stabilizer (SU V) (base e)) ≃ Proj V,
+        (∀ u : SU V, f (QuotientGroup.mk u) = u • base e) ∧
+        ∀ (u : SU V) (x : SU V ⧸ MulAction.stabilizer (SU V) (base e)), f (u • x) = u • f x) :=
+  ⟨⟨sigma_bijOn e, fun _ hu ρ => sigma_conj hu ρ⟩,
+   ⟨orb_eq_orbit e, isClosed_orb e, isOrb_iff_sphere e⟩,
+   traceForm_invariant_nondegenerate e, proj_line_correspondence e,
+   ⟨mem_stabilizer_base e, proj_equiv_quotient e⟩⟩
+
+end Main
 
 end QOU.ProjectorOrbit

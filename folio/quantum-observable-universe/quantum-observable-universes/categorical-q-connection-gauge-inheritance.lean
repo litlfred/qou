@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Module.Submodule.LinearMap
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
@@ -90,10 +90,8 @@ end FormBimodule
 
 section Counterexample
 
-open Matrix
-
-/-- `2 × 2` integer matrices. -/
-abbrev A2 := Matrix (Fin 2) (Fin 2) ℤ
+/-- `End(ℤ²)`, the ring `M₂(ℤ)`. -/
+abbrev A2 := Module.End ℤ (ℤ × ℤ)
 
 /-- `Ω = A ⊕ A` with the diagonal bimodule structure and `ι` the first projection. -/
 def pairForms : FormBimodule ℤ A2 (A2 × A2) where
@@ -114,9 +112,11 @@ def pairForms : FormBimodule ℤ A2 (A2 × A2) where
   ι_l a x := rfl
   ι_r a x := rfl
 
-/-- `E₁₂` and `E₂₁`. -/
-def e12 : A2 := !![0, 1; 0, 0]
-def e21 : A2 := !![0, 0; 1, 0]
+/-- `E₁₂`, the map `(x, y) ↦ (y, 0)`. -/
+def e12 : A2 := LinearMap.inl ℤ ℤ ℤ ∘ₗ LinearMap.snd ℤ ℤ ℤ
+
+/-- `E₂₁`, the map `(x, y) ↦ (0, x)`. -/
+def e21 : A2 := LinearMap.inr ℤ ℤ ℤ ∘ₗ LinearMap.fst ℤ ℤ ℤ
 
 /-- The inner derivation `a ↦ ([E₁₂, a], 0)`. -/
 def innerD : A2 →ₗ[ℤ] A2 × A2 :=
@@ -140,7 +140,7 @@ theorem inheritance_fails :
   have hd := pairForms.leibniz_defect (((-1 : ℤˣ)⁻¹ : ℤˣ) : ℤ) (1, e21) innerD
     innerD_isDerivation e21 e12
   rw [← h e21 e12, sub_self] at hd
-  have h2 := congrArg (fun x : A2 × A2 => x.2 0 0) hd
+  have h2 := congrArg (fun x : A2 × A2 => (x.2 (1, 0)).1) hd
   revert h2
   decide
 
