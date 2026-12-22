@@ -2,14 +2,14 @@
 # qou-6k8b
 $schema: bean/1.0.0
 title: 'binding forces: weak cannot account for the low-dashboard error; charge-symmetry breaking is 2.97x too large'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T21:46:35Z
-updated_at: 2026-11-27T14:18:21Z
+updated_at: 2026-12-22T11:38:18Z
 parent: qou-v2om
 ---
 
@@ -130,3 +130,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed o
 ## 2026-12-20 — narrowed (EW lane drain, thread "Derive the electroweak triplet N12")
 The title question (can the weak force account for the low-dashboard miss?) is answered in this bean and nothing on main contradicts it: the parity-violating NN term is ~1e-6 MeV, six to seven orders too small, and the weak sector enters only through CAL-2 pinning q0. Nothing more for the electroweak lane.
 What stays open is a strong-sector question, not a weak one: the pp/nn inter-nucleon crossings are still assigned σ and σ⁻¹ on main (computations/mass_at_3A_proper.py:764-765, qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py:761-762), which breaks charge symmetry and drives the 2.97x mirror overshoot; changing it re-derives the "5" in g_reeb (coupled, see above). That is a model change and needs an owner card. Suggest re-homing to the nuclear-binding lane (qou-v2om / qou-h7mh) and retitling to "charge-symmetric pp/nn crossings". Left todo, unclaimed.
+
+_2026-12-22T11:38:18Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
