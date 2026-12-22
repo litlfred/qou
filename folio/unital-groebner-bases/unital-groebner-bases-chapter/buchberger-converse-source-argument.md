@@ -74,4 +74,8 @@ $\alpha$, our desired contradiction.
 as "$h_i = \sum_{k' \in K'} c'_{k'} \beta'_{k'}$"; it is $h_i'$. (b) In the
 second term of $S_{i,j}$ the source writes $\LM(h_i) \cdot g_j \cdot \LM(h'_j)$;
 it is $\LM(h_j)$. (c) The source repeats "the the" before "$S$-polynomials";
-one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
+one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$. (e) The step "the $S_{i,j}$'s are also $S$-polynomials about $g_i$ and
+$g_j$" holds only when $\LT(\LM(h_i) \cdot g_i \cdot \LM(h'_i))$ equals
+$\LT(\LM(h_i) \cdot \LT(g_i) \cdot \LM(h'_i))$, which can fail when a product of
+basis elements vanishes; this is where the argument needs the correction stated
+in the editorial note of [Theorem 8](#thm:buchberger).

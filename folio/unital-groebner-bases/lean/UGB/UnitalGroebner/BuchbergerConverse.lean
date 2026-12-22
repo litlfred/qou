@@ -23,11 +23,12 @@ leading monomial `α` cancel at `α`, so they are a combination of S-polynomials
 each of which lies below `α`; hence `h` lies in a strictly lower span, and well-founded induction
 on `α` ends at `LM(h)`.
 
-**Relation to Def. 5.3.** The source builds the S-polynomial from `LT(u · LT(g) · v)`, which equals
-`LT(u · g · v)` only when multiplying by basis elements does not kill the leading term (the
-source's standing hypothesis that `A` has no quasi-zeros). The S-polynomials above are those of
-Def. 5.3 under that hypothesis; this file states the converse with them directly, so no such
-hypothesis is needed.
+**Relation to Defs. 3.6 and 5.3.** The source builds S-polynomials and its divisibility test from
+`LT(u · LT(g) · v)`. That agrees with `LT(u · g · v)` when `u · LM(g) · v ≠ 0`, but not in general,
+and with the printed definitions the equivalence fails: in `k[x,y]/(x²)` (deglex, `x > y`) the
+unital set `{x + y}` satisfies the printed S-polynomial condition but `y² = (y − x)(x + y)` has no
+standard representation, because `x · LT(x + y) = 0` while `x · (x + y) = xy`. This file uses
+the products' own leading terms, which is the corrected form the paper states.
 
 -- Ref: [leitnerpawloski2004] F. Leitner, R. Pawloski, arXiv:math/0409565v2, Defs. 5.1–5.3, Thm. 8.
 -- Ref: [bergman1978] G. M. Bergman, The diamond lemma for ring theory, Adv. Math. 29 (1978).
