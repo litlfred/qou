@@ -1,8 +1,8 @@
-The source's proof of Theorem 8, which argues the direction of
-[Conjecture](#conj:buchberger-converse): if all $S$-polynomials reduce to zero,
-every element of $I$ has a Gröbner representation. It is kept as printed, with
-the editorial notes of the restoration; it is not machine-checked, and
-[Theorem 8](#thm:buchberger) does not rely on it.
+The source's proof of [Theorem 8](#thm:buchberger), which argues its converse
+direction: if all $S$-polynomials reduce to zero, every element of $I$ has a
+Gröbner representation. It is kept as printed, with the editorial notes of the
+restoration. The [proof of Theorem 8](#prf:buchberger) proves that direction by
+the same descent on the top monomial, organised without Proposition 7.
 
 We show that if all $S$-polynomials reduce to zero and $f \in I$ then $f$ has a
 Gröbner basis representation — i.e. a representation satisfying

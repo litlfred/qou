@@ -6,11 +6,28 @@ $$
 \mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}
 $$
 
-for some index set $\Gamma$. If $\mathcal{G}$ is a
-[Gröbner basis](#def:groebner-basis) for $I$, then every
-[$S$-polynomial](#def:s-polynomial) for $\mathcal{G}$ has zero remainder
-under the [division algorithm](#def:division-algorithm), whatever choices the
-algorithm makes.
+for some index set $\Gamma$. Then $\mathcal{G}$ is a
+[Gröbner basis](#def:groebner-basis) for $I$ if and only if every
+[$S$-polynomial](#def:s-polynomial) for $\mathcal{G}$ reduces to zero under the
+[division algorithm](#def:division-algorithm).
 
-The source states Theorem 8 as an equivalence; the converse direction is
-[Conjecture](#conj:buchberger-converse).
+Here an $S$-polynomial $S$ *reduces to zero* when it has a representation
+
+$$
+S = \sum_l \lambda_l\, u_l \cdot g_{\gamma_l} \cdot v_l, \qquad
+\lambda_l \in R^{\ast},\ u_l, v_l \in \mathcal{B},\ \gamma_l \in \Gamma,
+$$
+
+with $\LM(u_l \cdot g_{\gamma_l} \cdot v_l) \le \LM(S)$ for every non-zero
+term; this is what a run of the division algorithm that divides by the
+generators and ends with remainder $0$ produces. When $\mathcal{G}$ is a
+Gröbner basis, every run of the division algorithm on an $S$-polynomial ends
+with remainder $0$, whatever choices it makes.
+
+*Editorial note.* The $S$-polynomials are those of
+[Definition 5.3](#def:s-polynomial) for the products
+$u \cdot g \cdot v$ and $u' \cdot g' \cdot v'$ with a common leading monomial,
+$S = u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'$ with
+$\LC(u \cdot g \cdot v) = \lambda' \LC(u' \cdot g' \cdot v')$. Definition 5.3
+compares $\LT(u \cdot \LT(g) \cdot v)$, which equals $\LT(u \cdot g \cdot v)$
+because $A$ has no quasi-zeros.
