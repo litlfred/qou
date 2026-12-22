@@ -2,11 +2,11 @@
 # qou-w8cg
 $schema: bean/1.0.0
 title: 'GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-20T18:30:00Z
-updated_at: 2026-11-21T04:29:34Z
+updated_at: 2026-12-22T21:50:28Z
 parent: qou-6qbv
 ---
 
@@ -59,3 +59,5 @@ binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run o
 Thread "Work the backlog, lane 1 of 3 (evening)": the open item "general-n invertibility" of the character matrix in prop:alpha-k-derivation-procedure.
 
 Proved 2026-12-22 on branch claude/hecke-character-table (4af63d1423): the character table on cycle-type words is invertible for every n (`heckeCharTable_isUnit`), the Jones-Markov system has a unique solution for every n and z (`jones_markov_weights_unique`, `markov_eq_sum_iff`), and the normalisation sum f^lambda y_lambda = 1 (`sum_numSYT_mul_weight`). Underlying: a trace on H_n is determined by one block word per cycle type, over any commutative ring with q a unit (`HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean`). Owner card pending. Remaining in this bean: the spectral-sequence carrier encoding (owner deferred).
+
+Landed 2026-12-22 in PR 17483.
