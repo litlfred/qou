@@ -2,7 +2,7 @@
 # qou-x2ob
 $schema: bean/1.0.0
 title: 'Formalise in Lean the vanishing of H^2(M, O_M^x) on a closed surface (prop:yekutieli-lifting)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ A Lean statement over a site derives H²(M, O^×) = 0 from the exponential seque
 - `QOU.Transcendental.LiftingDescent.star_band_unobstructed`: for the open-star cover of any finite complex of dimension at most two (so any triangulated closed surface) both hypotheses hold, the class is trivial, and every level of the gerbe tower lifts.
 
 Open: the bands of smooth and of holomorphic functions; Radó's theorem (every closed surface can be triangulated); the comparison of this Čech group with derived-functor cohomology.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). Released. Open: the smooth and holomorphic bands, triangulability of closed surfaces, and the comparison with derived-functor cohomology.

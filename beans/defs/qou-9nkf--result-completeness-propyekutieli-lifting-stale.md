@@ -2,7 +2,7 @@
 # qou-9nkf
 $schema: bean/1.0.0
 title: 'Result completeness: prop:yekutieli-lifting (stale)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -23,3 +23,5 @@ Claimed by project thread "Complete the lifting and climax-volume results".
 ## 2026-12-22 (lane R5-F2, thread "Complete the lifting and climax-volume results")
 
 Statement and Lean did not cover the same claims on main. Fix prepared on branch claude/project-thread-r08moh (Lean compiles, axioms propext, Classical.choice, Quot.sound only); it waits for the owner card before a PR.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). The result-completeness check reports no finding for this block on main.

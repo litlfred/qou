@@ -2,7 +2,7 @@
 # qou-fu3g
 $schema: bean/1.0.0
 title: Formalise mi-sw-abelianisation beyond the discrete Cartan step
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -34,3 +34,5 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/MISWAbelianisationCar
 2026-12-22 (thread "Complete the lifting and climax-volume results"): `MathlibExt/GridNonabelianStokes.lean` on branch `claude/project-thread-r08moh` proves the lattice form of non-abelian Stokes in any group, with no hypothesis: the holonomy around an m x n grid is the ordered product of the cell holonomies carried to the origin (`GridStokes.boundary_eq_surface`); flat cells give trivial boundary; in a commutative group it is the plain product (`boundary_eq_prod`). The earlier grid lemmas in YekutieliIntegration.lean cover only pure-gauge edges. So the surface-ordered to path-ordered reduction holds at the finite level for Cartan values. Open: its limit on a surface, and the jet prolongation step.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): `conj:mi-sw-abelianisation` is restated on branch `claude/project-thread-r08moh` (owner card, "Compare the group elements"): the integral equals exp(a_D^(n) H). No norm is left in it, so the Killing-norm item of this bean is closed.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). Released. Open: the surface-ordered limit and the jet prolongation step.
