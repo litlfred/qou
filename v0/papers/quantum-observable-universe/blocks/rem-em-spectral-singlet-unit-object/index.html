@@ -24,15 +24,17 @@
   "kind": "remark",
   "title": "The singlet summand $V_-$ and the unit object",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
   "tags": [
     "spectral-completeness",
     "singlet",
     "two-strand",
-    "open-derivation"
+    "unit-object"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one",
   "text": "rem-em-spectral-singlet-unit-object.md",
   "provenance": "authored"
 }
@@ -69,14 +71,30 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:em-spectral-singlet-unit-object">en/quantum-observable-universe/#rem:em-spectral-singlet-unit-object</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark II.9.72</span> <strong>The singlet summand <code class="language-math math-inline">V_-</code> and the unit object.</strong> In <a href="../../../../../en/quantum-observable-universe/#thm:em-spectral-completeness">two-strand spectral completeness</a> the summand
-<code class="language-math math-inline">V_-</code>, the image of <code class="language-math math-inline">e_-</code>, has endomorphism ring <code class="language-math math-inline">R</code>. For the fundamental
-representation <code class="language-math math-inline">A</code> of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> more is expected: the <code class="language-math math-inline">q</code>-antisymmetric
-square of <code class="language-math math-inline">A</code> is the trivial representation, <code class="language-math math-inline">V_- \cong \Lambda^2_q A \cong \mathbf{1}</code>,
-and <code class="language-math math-inline">V_+ \cong S^2_q A</code> is the three-dimensional representation. Then
-<code class="language-math math-inline">\dim_q V_- = 1</code> and <code class="language-math math-inline">\dim_q V_+ = [3]_q</code>, so item 4 of the theorem gives
-<code class="language-math math-inline">w_+ = [3]_q/[2]_q^{\,2}</code> and <code class="language-math math-inline">w_- = 1/[2]_q^{\,2}</code>. This paper does not prove the
-identification for the abstract category <code class="language-math math-inline">\mathbf{C}</code>; the theorem itself shows
-only that <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code> and <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code> are equivalent.</p>
+<code class="language-math math-inline">V_-</code>, the image of <code class="language-math math-inline">e_-</code>, has endomorphism ring <code class="language-math math-inline">R</code>. It is a copy of the unit object,
+<code class="language-math math-inline">V_- \cong \mathbf{1}</code>, and so <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code>, once the self-duality pairing of
+<code class="language-math math-inline">A</code> is the volume pairing of condition 5 of the
+<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>. The reason is that the
+singlet idempotent is then the cup–cap divided by the loop.</p>
+<p>Write <code class="language-math math-inline">P = \mathrm{coev}_A \circ \mathrm{ev}_A \in E</code> for the cup–cap, and <code class="language-math math-inline">\lambda_+</code>,
+<code class="language-math math-inline">\lambda_-</code> for the symmetric and antisymmetric eigenvalues of <code class="language-math math-inline">c_{A,A}</code> in item 3, so that
+<code class="language-math math-inline">(\lambda_+ - \lambda_-)\, e_- = \lambda_+\,\mathrm{id} - c_{A,A}</code>. One loop closes in
+<code class="language-math math-inline">P^2</code>, so <code class="language-math math-inline">P^2 = [2]_q P</code>, and the categorical trace gives <code class="language-math math-inline">\mathrm{tr}_q(P) =
+\mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q</code>. Condition 5 says that the braiding acts on the
+antisymmetric quotient <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> by the antisymmetric eigenvalue; with
+<code class="language-math math-inline">\mathrm{ev}_A</code> that quotient map, the cap and the cup lie in the antisymmetric channel,
+<code class="language-math math-inline">c_{A,A} P = P\, c_{A,A} = \lambda_- P</code>. Then
+<code class="language-math math-inline">(\lambda_+ - \lambda_-)\, e_- P = (\lambda_+ - \lambda_-) P</code>, so <code class="language-math math-inline">e_- P = P = P e_-</code>: the
+cup–cap sits in the corner <code class="language-math math-inline">e_- E e_-</code>. That corner is <code class="language-math math-inline">R\, e_-</code> (item 2 of the theorem), so
+<code class="language-math math-inline">P = \rho\, e_-</code> for some <code class="language-math math-inline">\rho \in R</code>, and <code class="language-math math-inline">P^2 = [2]_q P</code> forces <code class="language-math math-inline">\rho^2 = [2]_q \rho</code>. As
+<code class="language-math math-inline">P \neq 0</code>, <code class="language-math math-inline">\rho = [2]_q</code>:</p>
+<pre><code class="language-math math-display">  e_- \;=\; \frac{\mathrm{coev}_A \circ \mathrm{ev}_A}{[2]_q} .</code></pre>
+<p>So <code class="language-math math-inline">V_-</code> is the image of <code class="language-math math-inline">\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A</code>, a copy of
+<code class="language-math math-inline">\mathbf{1}</code>, and <code class="language-math math-inline">\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1</code>. By item 4,
+<code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>, <code class="language-math math-inline">w_+ = [3]_q/[2]_q^{\,2}</code> and <code class="language-math math-inline">w_- = 1/[2]_q^{\,2}</code>. The channel
+of the cup is the one input that decides this: a cup in the symmetric channel,
+<code class="language-math math-inline">c_{A,A} P = \lambda_+ P</code>, would give <code class="language-math math-inline">e_- P = 0</code> and <code class="language-math math-inline">V_+ \cong \mathbf{1}</code> instead, and it is
+condition 5 that names the volume quotient antisymmetric.</p>
 <p>The integer-power Iwahori–Hecke relation <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code> has
 eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code> and the same idempotents built from them. It comes from
 the half-power relation of the theorem by the substitution <code class="language-math math-inline">q^{1/2} \mapsto q</code>, not
@@ -94,9 +112,10 @@ above their sum is <code class="language-math math-inline">([3]_q^{\,2} + 1)/[2]
 <dt>label</dt><dd>rem:em-spectral-singlet-unit-object</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The singlet summand $V_-$ and the unit object</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</dd>
-<dt>tags</dt><dd><ul><li>spectral-completeness</li><li>singlet</li><li>two-strand</li><li>open-derivation</li></ul></dd>
+<dt>tags</dt><dd><ul><li>spectral-completeness</li><li>singlet</li><li>two-strand</li><li>unit-object</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one</dd>
 <dt>text</dt><dd>rem-em-spectral-singlet-unit-object.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -329,6 +329,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T20:18:40.744Z&quot;,
       &quot;reviewed_sha&quot;: &quot;5323b3e3b7fe7a235b662541a000c86b47611148&quot;,
       &quot;evidence&quot;: &quot;r6 re-review of 5323b3e3b7fe: gauge-coupling-uniqueness.md:1 now defines phi once as an R-linear map E=End(A⊗A)-&gt;R with phi(e+)=0 as an explicit hypothesis; the unargued Hom(V+,1)=0 aside is gone (also from the .lean docstring l.48). Lean gauge_coupling_uniqueness (.lean l.70-82): hyps span (= thm:em-spectral-completeness item 1), hφ, hψ, IsUnit (ψ em) match the statement (V-≅1 assumption gives the unit); conclusion ∃! lam, ∀ x, φ x = lam*ψ x matches &#39;exactly one λ&#39;. Compiles, axioms propext+Quot.sound. Proof .md follows the Lean steps (span, kill e+ term, λ=φ(e-)tr(e-)^-1, uniqueness at e-).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;eb079fe75dd1&quot;,
+        &quot;ts&quot;: &quot;e31cd2c8bc7f&quot;,
+        &quot;lean&quot;: &quot;c6a56601076a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-narrative-lean-pr16965&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-21T22:06:46.676Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5eebdfbed4d39e13140a75a8feeb1c2e69a9315a&quot;,
+      &quot;notes&quot;: &quot;Independent review of PR 16965 head 5eebdfbed4 (read gauge-coupling-uniqueness.md/.ts, -proof.md, gauge-coupling-uniqueness.lean, rem-em-spectral-singlet-unit-object, T2SingletUnitObject.lean). The statement is still conditional: it assumes V- ~ 1 so that tr_tau(e-) is a unit; the change only replaces &#39;(not proved in this paper)&#39; by &#39;(which holds when the self-duality pairing of A is the volume pairing of condition 5; see the singlet remark)&#39;, a conditional justification backed by trace_singlet_eq_one. QOU.Archimedean.gauge_coupling_uniqueness takes exactly the narrative&#39;s inputs as hypotheses: span (every x = alpha e+ + beta e-, item 1 of thm:em-spectral-completeness), phi R-linear with phi e+ = 0, reference psi R-linear with psi e+ = 0 and IsUnit (psi e-) (the narrative&#39;s psi(alpha e+ + beta e-) = beta tr(e-) with tr(e-) a unit), and concludes ExistsUnique lam, phi = lam psi pointwise; the narrative proof (coordinates, vanishing kills the e+ term, lam = phi(e-) tr(e-)^-1, uniqueness by evaluating at e-) is the human version of the Lean&#39;s two linear_combination steps. Lean is mildly more general (any psi of that shape), not weaker. Non-vacuous: E = R x R, ep=(1,0), em=(0,1), psi = second projection satisfies all hypotheses. No measured values, no sorry. Lean not compiled by this reviewer (no toolchain in container).&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

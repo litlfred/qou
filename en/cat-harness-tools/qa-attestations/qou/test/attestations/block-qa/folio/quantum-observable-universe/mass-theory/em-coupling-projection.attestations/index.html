@@ -401,6 +401,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T17:04:23.916Z&quot;,
       &quot;reviewed_sha&quot;: &quot;7ed7dec62fe08a25b67f6479cd2de3ac39792807&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14284 (owner card 2026-12-07, &#39;Use all three rules&#39;). The only change to this block&#39;s narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: &#39;not proved here&#39; became &#39;pending&#39; or &#39;cited; its Lean statement is pending&#39;. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c4e4455372be&quot;,
+        &quot;ts&quot;: &quot;cfca28ea96d1&quot;,
+        &quot;lean&quot;: &quot;0b767ef72fd5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-narrative-lean-pr16965&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-21T22:06:46.647Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5eebdfbed4d39e13140a75a8feeb1c2e69a9315a&quot;,
+      &quot;notes&quot;: &quot;Independent review of PR 16965 head 5eebdfbed4 (read em-coupling-projection.md, -proof.md, em-coupling-projection.lean, rem-em-spectral-singlet-unit-object.md/.ts, lean/QOU/PreTranscription/T2SingletUnitObject.lean, def quantum-observable-universe condition 5). The only change: tr_tau(e-)=1 / V- ~ 1 is no longer flagged pending but attributed to the singlet remark (e- = coev.ev/[2]_q from the volume pairing of condition 5). The block&#39;s own Lean (em_coupling_projection_statement) is unchanged and still proves every assertion it proved before (c^2 e- = q^-1 e- in any algebra; trace q^-1 in the rank-2 model where the rank-one singlet diag(0,1) is built in; crossing numbers 9/10; [9][10] nonzero non-unit in Z[q^+-1] and in R; unique solution in FractionRing R_q; specialisation). The rank-one input is a cited step, discharged by trace_singlet_eq_one in the remark&#39;s Lean, whose hypotheses (cup-cap in the antisymmetric channel T P = P T = -sbar P; End(V-)=R corner e P e = rho e; loop P^2 = lam P, tr P = lam != 0; R-homogeneous trace; domain, no zero smul divisors) are exactly what the narrative names as resting on condition 5 and item 2. Non-vacuous: hypotheses satisfied by B=R^2 diagonal, T=diag(s,-sbar), e=(0,1), P=(0,lam). No measured values. Non-blocking notes: (1) condition 5 gives the braiding scalar on the volume quotient (cap side); the cup side and &#39;ev_A is the volume quotient map&#39; are identifications taken as Lean hypotheses, as the remark&#39;s authorNote records; (2) Lean not compiled by this reviewer (no toolchain in container); (3) earlier minor notes on FractionRing R_q vs Frac(R) still apply.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [
