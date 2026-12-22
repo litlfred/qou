@@ -89,3 +89,4 @@ where the near-miss actually happened.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (lane A drain): re-measured on main, 4 declarations remain (HeckeTemperleyLieb/{Algebra,MarkovTraceOnHecke,IwahoriHeckeAlgebra}.lean); doing option 1 (qualify citation sites).
+- 2026-12-22: PR #17095 (issue #17094) adds the cross-reference at both declarations; with the earlier TwFullRank/FullRank fixes, option 1 is complete once it merges.
