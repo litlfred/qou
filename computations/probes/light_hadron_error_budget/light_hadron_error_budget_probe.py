@@ -98,7 +98,7 @@ def s(x, n=16):
 # 0. The q0 pin
 # ---------------------------------------------------------------------------
 def solve_q0(target, **kw):
-    return mp.findroot(lambda q: proton_ratio(q, **kw) - target, mpf("1.11"))
+    return mp.findroot(lambda q: proton_ratio(q, **kw) - target, mpf("1.11"))  # measured-inverse: pins q to the measured m_p/m_e
 
 
 q0 = solve_q0(R["mp_over_me"][0])
@@ -116,7 +116,7 @@ OUT["q0"] = dict(q0=s(q0, 60), sigma_q0_from_mp_over_me=s(sig_q0, 6),
                  h=s(h0, 30), hbar_q=s(hb0, 30))
 
 # muon pin (held): m_mu/m_e = Vol/hbar^2 ; the two pins differ by the "12"
-q_mu = mp.findroot(lambda q: VOL41 / hbar(q) ** 2 - R["m_mu"][0] / m_e, q0)
+q_mu = mp.findroot(lambda q: VOL41 / hbar(q) ** 2 - R["m_mu"][0] / m_e, q0)  # measured-inverse: muon pin to the measured m_mu/m_e
 N12_needed_for_mu = 2 * (R["m_mu"][0] / m_e) * F_bor(q_mu) - R["mp_over_me"][0]
 OUT["q0"]["q_mu_pin"] = s(q_mu, 30)
 OUT["q0"]["q_mu_minus_q0_rel_ppb"] = s((q_mu / q0 - 1) * mpf(10) ** 9, 8)
@@ -181,7 +181,7 @@ k_bracket2 = 3 - mp.log(F_req) / mp.log(qint(q0, 2))   # [2]^k in place of [2]^3
 Q_classical_limit = Qbeta(1 + mpf(10) ** -40)
 assert abs(Q_classical_limit / m_e - mpf(3) / 4) < mpf("1e-30")
 q_eps_zero = mp.findroot(lambda q: eps_V3(q), (mpf("1.5"), mpf("2")), solver="anderson")
-q_close = mp.findroot(lambda q: Qbeta(q) - Q_EXP, (q_eps_zero + mpf("0.01"), mpf("2.5")), solver="anderson")
+q_close = mp.findroot(lambda q: Qbeta(q) - Q_EXP, (q_eps_zero + mpf("0.01"), mpf("2.5")), solver="anderson")  # measured-inverse: measured Q_beta
 dlnQ_dlnq = mp.diff(lambda x: mp.log(Qbeta(mp.e ** x)), mp.log(q0))
 sig_Q_from_q0 = Qp * abs(dlnQ_dlnq) * sig_q0 / q0
 sig_Q_from_me = Qp * R["m_e"][1] / m_e           # direct m_e (E0) leg only

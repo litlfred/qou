@@ -2298,7 +2298,6 @@
 "precision": 1
 },
 "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
-"fit": 3,
 "precision": 1
 },
 "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py": {
@@ -2777,9 +2776,9 @@
 "precision": 1
 },
 "computations/probes/electron_weight/electron_mass_chart_weight_probe.py": {
+"measured_inverse": 1,
 "precision": 1,
-"quadrature": 1,
-"rootfind": 1
+"quadrature": 1
 },
 "computations/probes/electron_weight/electron_ring_mass_reading_probe.py": {
 "precision": 1
@@ -2804,7 +2803,6 @@
 "precision": 1
 },
 "computations/probes/energy_bridge/log_uniqueness_inputs.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/energy_length_map/casimir_gap_radius_probe.py": {
@@ -2814,8 +2812,7 @@
 "precision": 1
 },
 "computations/probes/energy_scale_bridge/orientation_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/energy_scale_bridge/scale_bridge_probe.py": {
 "precision": 1
@@ -2827,7 +2824,6 @@
 "precision": 1
 },
 "computations/probes/error_attribution/error_attribution_probe.py": {
-"fit": 4,
 "precision": 1
 },
 "computations/probes/evans_berger_third_order_winding_probe.py": {
@@ -2867,11 +2863,9 @@
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_probe_fixcheck.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_threshold_probe.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/facet-subdivision/flip_probe.py": {
@@ -3005,9 +2999,6 @@
 "computations/probes/gap2_irreducible_triple_bracket_probe.py": {
 "precision": 1
 },
-"computations/probes/gap2_mtau_hyperbolic_census_torsion/gap2_mtau_hyperbolic_census_torsion_probe.py": {
-"rootfind": 1
-},
 "computations/probes/gap3b_t29_composite_decay_threshold/gap3b_t29_composite_decay_threshold_probe.py": {
 "quadrature": 2
 },
@@ -3070,8 +3061,7 @@
 "precision": 1
 },
 "computations/probes/gg_four_strand/gg_four_strand_pure_long_q0_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/gg_four_strand/gg_four_strand_pure_threshold_probe.py": {
 "precision": 1
@@ -3303,9 +3293,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/probes/icosahedral_volume/frames.py": {
-"fit": 1
-},
 "computations/probes/identity_word_exchange_sign/identity_word_exchange_sign_probe.py": {
 "precision": 1
 },
@@ -3352,7 +3339,6 @@
 "precision": 1
 },
 "computations/probes/junction_word_long_search/analyse.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/junction_word_long_search/junction_word_long_search.py": {
@@ -3489,8 +3475,8 @@
 "precision": 1
 },
 "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.py": {
-"precision": 1,
-"rootfind": 4
+"measured_inverse": 3,
+"precision": 1
 },
 "computations/probes/light_nuclei_a2_a3/binding_scale_tl_probe.py": {
 "precision": 1
@@ -3515,18 +3501,6 @@
 },
 "computations/probes/light_nuclei_a2_a3/sequential_capture_quadruple_probe.py": {
 "precision": 2
-},
-"computations/probes/light_nuclei_saturation_budget/addendum_c_probe.py": {
-"fit": 2
-},
-"computations/probes/light_nuclei_saturation_budget/cellpair_quartet_probe.py": {
-"fit": 2
-},
-"computations/probes/light_nuclei_saturation_budget/saturated_quartet_probe.py": {
-"fit": 2
-},
-"computations/probes/light_nuclei_saturation_budget/saturation_budget_probe.py": {
-"fit": 2
 },
 "computations/probes/lob_taylor_saddle_probe.py": {
 "quadrature": 1
@@ -3624,8 +3598,7 @@
 "precision": 1
 },
 "computations/probes/mn_own_identity/mn_d2_vs_quark_mass_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/mn_own_identity/mn_eigenvalue_charge_probe.py": {
 "precision": 1
@@ -3682,8 +3655,7 @@
 "precision": 1
 },
 "computations/probes/mn_own_identity/mn_vertex_eigenvalue_h6_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/mn_own_identity/mn_vertex_eigenvalue_probe.py": {
 "precision": 1
@@ -3710,9 +3682,6 @@
 "computations/probes/mtower/f10j_c_block_probe.py": {
 "precision": 1
 },
-"computations/probes/mtower/f10n_guess.py": {
-"rootfind": 2
-},
 "computations/probes/mtower/f10o_probe.py": {
 "precision": 1,
 "quadrature": 1,
@@ -3727,17 +3696,8 @@
 "computations/probes/mtower/f12e_stokes_orientation_probe.py": {
 "precision": 1
 },
-"computations/probes/mtower/f12f_guess.py": {
-"rootfind": 2
-},
-"computations/probes/mtower/f12f_stokes_slopes_probe.py": {
-"rootfind": 2
-},
 "computations/probes/mtower/f12g_framed_slot_probe.py": {
 "precision": 1
-},
-"computations/probes/mtower/f12j_pexp_probe.py": {
-"rootfind": 1
 },
 "computations/probes/mtower/f13b_fgl_probe.py": {
 "truncation": 3
@@ -3789,8 +3749,7 @@
 },
 "computations/probes/mtower/f3c_isoradial_ladder_probe.py": {
 "precision": 2,
-"quadrature": 1,
-"rootfind": 2
+"quadrature": 1
 },
 "computations/probes/mtower/f3c_kenyon_ust_probe.py": {
 "precision": 2,
@@ -4015,8 +3974,7 @@
 "rootfind": 3
 },
 "computations/probes/nucleon_photon_colour_weights/colour_weights_np_probe.py": {
-"precision": 1,
-"rootfind": 2
+"precision": 1
 },
 "computations/probes/nucleon_qed_covariance_probe.py": {
 "precision": 1
@@ -4083,15 +4041,11 @@
 "quadrature": 3
 },
 "computations/probes/ohara_link_energy/multistart/ms_analyse.py": {
-"fit": 1,
 "literal": 7,
 "quadrature": 2
 },
 "computations/probes/ohara_link_energy/multistart/ms_lib.py": {
 "grid": 1
-},
-"computations/probes/ohara_link_energy/ohara_lib.py": {
-"fit": 1
 },
 "computations/probes/ohara_link_energy/posthoc_extend.py": {
 "quadrature": 1
@@ -4170,8 +4124,7 @@
 "precision": 1
 },
 "computations/probes/photon_jet_spectral/borromean_extra_factorisations_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/photon_jet_spectral/borromean_factorisation_selection_probe.py": {
 "precision": 1
@@ -4186,12 +4139,10 @@
 "precision": 1
 },
 "computations/probes/photon_weights_forced/exact_elimination_probe.py": {
-"precision": 2,
-"rootfind": 2
+"precision": 2
 },
 "computations/probes/photon_weights_forced/six_weight_factorisations_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/physics_proof_gaps_and_nv_ninety_probe.py": {
 "precision": 1
@@ -4230,12 +4181,6 @@
 "computations/probes/poly_q_proof_probe.py": {
 "precision": 1
 },
-"computations/probes/port_cap_channel_weighted/classical_arms_probe.py": {
-"fit": 4
-},
-"computations/probes/port_cap_channel_weighted/hybrid_cap_probe.py": {
-"fit": 2
-},
 "computations/probes/positive_sector_operator_selection_probe.py": {
 "fit": 2
 },
@@ -4269,23 +4214,21 @@
 "rootfind": 2
 },
 "computations/probes/proton_d_trace_normaliser/proton_d_trace_normaliser_probe.py": {
-"precision": 1,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 1
 },
 "computations/probes/proton_muon_stokes_carrier_and_counterterm_probe.py": {
 "precision": 1
 },
 "computations/probes/proton_q3_normaliser/proton_q3_normaliser_probe.py": {
-"precision": 1,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 1
 },
 "computations/probes/proton_q3_photon_factorisation/electron_three_photon_krawczyk.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/proton_q3_photon_factorisation/electron_three_photon_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/proton_reeb_kz_weight_probe.py": {
 "precision": 1
@@ -4735,8 +4678,7 @@
 "precision": 1
 },
 "computations/probes/qbeta_lepton_strand/qbeta_lepton_strand_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/qbeta_mn_dnp_haar_schwinger_probe.py": {
 "precision": 1
@@ -4947,28 +4889,20 @@
 "computations/probes/segment_window_bring_chirality_probe.py": {
 "precision": 2
 },
-"computations/probes/shell_coulomb_attribution/dirac_point_probe.py": {
-"fit": 1
-},
 "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/shell_coulomb_attribution_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/square_well_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
@@ -4980,9 +4914,6 @@
 },
 "computations/probes/six_crossing_shape_field_discriminant.py": {
 "precision": 1
-},
-"computations/probes/six_strand_photon_pair/six_strand_pair_probe.py": {
-"rootfind": 1
 },
 "computations/probes/sl_n_framing_colour_factor_probe.py": {
 "precision": 1
@@ -5004,21 +4935,16 @@
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/_strutinsky_shared.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/dirac_edge_words_probe.py": {
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_reading_14c/spin_reading_14c_probe.py": {
 "precision": 1
-},
-"computations/probes/sprt_exact_optimal_partition/sprt_exact_optimal_partition.py": {
-"fit": 2
 },
 "computations/probes/stacked_unbinding_family_exclusion_probe.py": {
 "precision": 1
@@ -5042,7 +4968,6 @@
 "precision": 1
 },
 "computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/structured_combiner_and_triangle_probe.py": {
@@ -5261,8 +5186,7 @@
 "precision": 4
 },
 "computations/probes/w10_continuum_ecat_intranuc_em/w10_continuum_ecat_intranuc_em_probe.py": {
-"quadrature": 2,
-"rootfind": 1
+"quadrature": 2
 },
 "computations/probes/w1_base_qshift_rationality_prune_probe.py": {
 "truncation": 3
@@ -5317,8 +5241,7 @@
 "precision": 1
 },
 "computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py": {
-"precision": 2,
-"rootfind": 1
+"precision": 2
 },
 "computations/probes/weaving_kashaev_root_of_unity/weaving_habiro_coefficients.py": {
 "precision": 1
@@ -6642,9 +6565,6 @@
 },
 "computations/sigma_shell_characterization.py": {
 "precision": 1
-},
-"computations/snappy_cusp_seeding.py": {
-"fit": 1
 },
 "computations/spectral_decomposition_qvalue_d.py": {
 "precision": 1

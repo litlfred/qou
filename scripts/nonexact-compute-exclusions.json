@@ -365,6 +365,144 @@
   },
   "computations/probes/gap3_ngen3_bring_prym_riemann_roch/gap3_ngen3_bring_prym_riemann_roch_probe.py": {
    "rootfind": "inverts the j-invariant on the line Re tau = -1/2 at j = -121945/32, a non-CM value, so tau0 is transcendental (Schneider); no closed form exists, and the 80-dps root is checked against j(tau0) and j(5 tau0) to 1e-72 (work item qou-k455)"
+  },
+  "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/error_attribution/error_attribution_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/shell_coulomb_attribution/dirac_point_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model; argmax only reads the 90%/10% radii off a profile"
+  },
+  "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/shell_coulomb_attribution/shell_coulomb_attribution_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/shell_coulomb_attribution/square_well_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model; argmax only reads the 90%/10% radii off a profile"
+  },
+  "computations/probes/spin_orbit_from_twist/_strutinsky_shared.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): least-squares regression of the model residual against AME 2020 (measured data) is the object of study: an error-attribution diagnostic, not a derivation; no coefficient enters the model"
+  },
+  "computations/probes/energy_bridge/log_uniqueness_inputs.py": {
+   "identify": "Slice qou-k455 batch 3 (sdx8): PSLQ search for an integer relation among logs of trace values (height <= 1e6) as numerical evidence for QOU.MassTheory.LogEnergyUniqueness inputs; a null result is evidence only, printed as a search result"
+  },
+  "computations/probes/energy_scale_bridge/orientation_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): log tau_e(q) = 0 is transcendental in q; locates the sign change of the log-chart unit for a printed diagnostic"
+  },
+  "computations/probes/facet-q-spiral/sqrt3_probe_fixcheck.py": {
+   "identify": "Slice qou-k455 batch 3 (sdx8): findpoly on a numerically bisected threshold, printed as a candidate algebraic form; a labelling check, nothing cited"
+  },
+  "computations/probes/facet-q-spiral/sqrt3_threshold_probe.py": {
+   "identify": "Slice qou-k455 batch 3 (sdx8): findpoly/identify on a numerically bisected threshold, printed with its residual as a candidate algebraic form; nothing cited"
+  },
+  "computations/probes/junction_word_long_search/analyse.py": {
+   "identify": "Slice qou-k455 batch 3 (sdx8): mp.identify only prettifies printed search coefficients (falls back to nstr); the preregistered checks S1-S4 do not use it"
+  },
+  "computations/probes/gap2_mtau_hyperbolic_census_torsion/gap2_mtau_hyperbolic_census_torsion_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of a numeric-coefficient deflated polynomial, each refined by Newton steps; the integer-polynomial census roots in this file are already exact (batch 2b)"
+  },
+  "computations/probes/gg_four_strand/gg_four_strand_pure_long_q0_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of a characteristic polynomial whose coefficients are evaluated at the numeric pin q0 (or a sample q); used as a fallback when mp.eig fails on repeated eigenvalues; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/mn_own_identity/mn_vertex_eigenvalue_h6_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of a characteristic polynomial whose coefficients are evaluated at the numeric pin q0 (or a sample q); used as a fallback when mp.eig fails on repeated eigenvalues; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/qbeta_lepton_strand/qbeta_lepton_strand_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of a characteristic polynomial whose coefficients are evaluated at the numeric pin q0 (or a sample q); used as a fallback when mp.eig fails on repeated eigenvalues; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/icosahedral_volume/frames.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): false positive: argmin picks the antipodal vertex index over 12 vertices (a finite selection), not an optimiser"
+  },
+  "computations/probes/ohara_link_energy/multistart/ms_analyse.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): false positive: argmax picks which of two components is the knot (a finite selection), not an optimiser"
+  },
+  "computations/probes/ohara_link_energy/ohara_lib.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): false positive: argmax picks the candidate point farthest from the others (a finite selection), not an optimiser"
+  },
+  "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): eps_V3(q) = 0 is transcendental in q (bracketed anderson solve); the three pins to measured values are labelled measured-inverse"
+  },
+  "computations/probes/light_nuclei_saturation_budget/addendum_c_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): MILP occupancy search: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/light_nuclei_saturation_budget/cellpair_quartet_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): MILP occupancy search: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/light_nuclei_saturation_budget/saturated_quartet_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): MILP occupancy search: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/light_nuclei_saturation_budget/saturation_budget_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): LP occupancy: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/port_cap_channel_weighted/classical_arms_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): LP/ILP arms: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/port_cap_channel_weighted/hybrid_cap_probe.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): LP arm: HiGHS proposes in float and every reported value is certified exactly afterwards (rational primal snapped and checked, dual snapped and checked, zero duality gap; docstring); uncertified rows are reported as such"
+  },
+  "computations/probes/sprt_exact_optimal_partition/sprt_exact_optimal_partition.py": {
+   "fit": "Slice qou-k455 batch 3 (sdx8): the float LP only proposes a support; certify() then checks the optimal partition exactly in rationals (this file is the exact certificate other probes cite)"
+  },
+  "computations/probes/mn_own_identity/mn_d2_vs_quark_mass_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): root of a rational function of q in (1.01, q0), bracketed; the same file cross-checks it against sympy nroots of the numerator"
+  },
+  "computations/probes/mtower/f10n_guess.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): false positive: newton() reads Newton-polygon slopes of a recursion, not Newton iteration"
+  },
+  "computations/probes/mtower/f12f_guess.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): false positive: newton() reads Newton-polygon slopes of a recursion, not Newton iteration"
+  },
+  "computations/probes/mtower/f12f_stokes_slopes_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): false positive: newton() reads Newton-polygon slopes of a recursion, not Newton iteration"
+  },
+  "computations/probes/mtower/f12j_pexp_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): inverse of an infinite product E(y) by a numeric solve, to illustrate the formal-group assembly; transcendental, printed only"
+  },
+  "computations/probes/mtower/f3c_isoradial_ladder_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): fan-embedding ground condition and an elliptic-modulus ratio (complete elliptic integrals) are transcendental; diagnostics of an exploratory embedding"
+  },
+  "computations/probes/nucleon_photon_colour_weights/colour_weights_np_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): elimination roots of polynomials whose coefficients are evaluated at a numeric h; each candidate is filtered by residual checks; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/photon_jet_spectral/borromean_extra_factorisations_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of a minimal polynomial specialised at a numeric h (Float coefficients); candidates checked against the matrix identity; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/photon_weights_forced/exact_elimination_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): inner elimination roots in b and c have coefficients evaluated at exact algebraic a (outer roots exact, batch 2c); each candidate is residual-checked; follow-up: certified_poly_roots (PR #17481) once merged"
+  },
+  "computations/probes/photon_weights_forced/six_weight_factorisations_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): multi-start Newton on a 6-variable polynomial system, a search for factorisations; distinct solutions are counted, none is cited as an exact value"
+  },
+  "computations/probes/proton_q3_photon_factorisation/electron_three_photon_krawczyk.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): Newton gives the centre of the Krawczyk box; the zero is then CERTIFIED unique in the box by the Krawczyk interval test (outward rounding)"
+  },
+  "computations/probes/proton_q3_photon_factorisation/electron_three_photon_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): Newton on the six-equation system finds an approximate factorisation; its existence is certified by the sibling electron_three_photon_krawczyk.py"
+  },
+  "computations/probes/six_strand_photon_pair/six_strand_pair_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): random-start Newton on a polynomial system at random rational (z, A) to test solvability; non-convergence is a miss, not a result"
+  },
+  "computations/probes/w10_continuum_ecat_intranuc_em/w10_continuum_ecat_intranuc_em_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): pi (sinh 2r - 2r) = 8 Catalan is transcendental in r"
+  },
+  "computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py": {
+   "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of the reconstructed trace polynomial are printed for inspection only; the exact result is the polynomial and its coefficients, which the probe reconstructs exactly"
   }
  },
  "rust": {
