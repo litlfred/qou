@@ -1237,6 +1237,7 @@ import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GrowthExponentTrichotomy
 import QOU.Core.HabiroPochhammerCountingTower
 import QOU.Core.HabiroPrimeCyclotomicIdeal
+import QOU.Core.HahnExtonExponents
 import QOU.Core.HalfTwistPositions
 import QOU.Core.HasseDeltaNegNat
 import QOU.Core.HeatKernelDividedPower
@@ -1259,6 +1260,7 @@ import QOU.Core.HeckeWedderburnData
 import QOU.Core.HeckeWedderburnSymbolic
 import QOU.Core.HeckeIdempotentExistence
 import QOU.Core.IdempotentFunctionalCalculus
+import QOU.Core.QPochhammerPartialFractions
 import QOU.Core.ToddAhatHalfDensity
 import QOU.Core.KenyonDiracLaplacian
 import QOU.Core.HermFormBoundary
@@ -6553,6 +6555,7 @@ import QOU.Transcendental.QCalculus.HadamardQuotient.HadamardQuotientSpec
 import QOU.Transcendental.QCalculus.HadamardQuotient.HadamardQuotientSpecOfOrder
 import QOU.Transcendental.QCalculus.HadamardQuotient.MultipliableCanonicalProduct
 import QOU.Transcendental.QCalculus.HadamardQuotient.ZeroSeqNeZero
+import QOU.Transcendental.QCalculus.HahnExtonConnection
 import QOU.Transcendental.QCalculus.LiTwoNegOne
 import QOU.Transcendental.QCalculus.MTowerPrefactorReal
 import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
