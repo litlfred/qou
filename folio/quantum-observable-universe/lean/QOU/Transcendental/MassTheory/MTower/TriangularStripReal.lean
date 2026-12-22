@@ -38,32 +38,14 @@ theorem tri_angles_close {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x * y < 1)
   linarith
 
 /-- **P2.** For every `y ≥ 0` with `2y² < m²` the curve `2(x + y)² = m²(1 − xy)` has exactly
-one point with `x > 0`. -/
+one point with `x > 0`: `tri_curve_exists_unique_of_sq` at the real square root of the
+discriminant, which is nonnegative because `2y² < m²`. -/
 theorem tri_curve_exists_unique {m2 y : ℝ} (hm : 0 < m2) (hy : 0 ≤ y) (hym : 2 * y ^ 2 < m2) :
     ∃! x : ℝ, 0 < x ∧ 2 * (x + y) ^ 2 = m2 * (1 - x * y) := by
-  -- the quadratic `2x² + B x + C = 0`, `B = (4 + m²) y ≥ 0`, `C = 2y² − m² < 0`
-  set B := (4 + m2) * y with hB
-  set C := 2 * y ^ 2 - m2 with hC
-  have hB0 : 0 ≤ B := by positivity
-  have hC0 : C < 0 := by linarith
-  have hdisc : 0 ≤ B ^ 2 - 8 * C := by nlinarith
-  set r := Real.sqrt (B ^ 2 - 8 * C) with hr
-  have hr2 : r ^ 2 = B ^ 2 - 8 * C := Real.sq_sqrt hdisc
-  have hrB : B < r := by
-    rw [hr]
-    calc B = Real.sqrt (B ^ 2) := (Real.sqrt_sq hB0).symm
-      _ < Real.sqrt (B ^ 2 - 8 * C) := Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith)
-  refine ⟨(r - B) / 4, ⟨by linarith, ?_⟩, ?_⟩
-  · nlinarith
-  · rintro x ⟨hx, hx2⟩
-    -- `F(t) = 2t² + Bt + C` is strictly increasing on `t ≥ 0`
-    have e1 : 2 * x ^ 2 + B * x + C = 0 := by rw [hB, hC]; nlinarith
-    have e2 : 2 * ((r - B) / 4) ^ 2 + B * ((r - B) / 4) + C = 0 := by nlinarith
-    have hx' : 0 < (r - B) / 4 := by linarith
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with h | h
-    · nlinarith
-    · nlinarith
-
+  have hd : 0 ≤ ((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2) := by
+    nlinarith [sq_nonneg ((4 + m2) * y)]
+  have e : 4 * ((√(((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2)) - (4 + m2) * y) / 4) + (4 + m2) * y
+      = √(((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2)) := by ring
+  exact tri_curve_exists_unique_of_sq hm hy hym (e ▸ Real.sqrt_nonneg _) (by rw [e, Real.sq_sqrt hd])
 
 end QOU.MassTheory.MTower.KenyonChainKron

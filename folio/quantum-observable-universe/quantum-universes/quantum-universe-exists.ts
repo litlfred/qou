@@ -15,4 +15,7 @@ export default proposition({
   ],
   proofs: ["prf:quantum-universe-exists"],
   tags: ["existence", "quantum-universe"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: The Lean witness is" },
+  ],
 });

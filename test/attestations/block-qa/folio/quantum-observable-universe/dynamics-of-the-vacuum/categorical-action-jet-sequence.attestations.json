@@ -23,6 +23,44 @@
         "reviewed_sha": "be2e92f9549c60c313fd716440abbb212ff4a290",
         "notes": "Owner approval by decision-card tap (2026-12-18 17:08Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLLExZab68PadHcp7dHYq3i, \"Approve, record it\"; recorded on the text as corrected in PR 15518), transcribed by agent."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "400252fe7ab6",
+          "ts": "c8b48b4b0782",
+          "lean": "9ff4b42ca901"
+        },
+        "result": "pass",
+        "evidence": "categorical_action_jet_sequence states the block in a preadditive braided monoidal category with biadditive tensor: dualizability of each new piece in the Karoubi envelope, the one-step trace formula, and constancy from J0 on iff the later traces vanish. pairTr is the block's trace, in the same order of maps; End(1) and traces agree between C and its envelope (unitEndEquiv, pairTr_toKaroubi_f). The dual in the proof is dualSummand. The Lean compiled in an independent run; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Independent read by an agent that did not write the text or the Lean. The Lean gets additivity of the trace from cyclicity, the text from the biproduct's evaluation and coevaluation; both are valid. The closing clause 'not independent of J in general' has no example in the text or the Lean; it follows from the equivalence as soon as one new trace is nonzero.",
+        "reviewed_at": "2026-12-22T18:00:04.000Z",
+        "reviewed_sha": "4282b1ecf06b2358938c079f2283d83b2b375992",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-lane-review",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "400252fe7ab6",
+          "ts": "c8b48b4b0782",
+          "lean": "9ff4b42ca901"
+        },
+        "result": "pass",
+        "evidence": "categorical_action_jet_sequence states the block in a preadditive braided monoidal category with biadditive tensor: dualizability of each new piece in the Karoubi envelope, the one-step trace formula, and constancy from J0 on iff the later traces vanish. pairTr is the block's trace, in the same order of maps; End(1) and traces agree between C and its envelope (unitEndEquiv, pairTr_toKaroubi_f). The dual in the proof is dualSummand. The Lean compiled in an independent run; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Independent read by an agent that did not write the text or the Lean. The Lean gets additivity of the trace from cyclicity, the text from the biproduct's evaluation and coevaluation; both are valid. The closing clause 'not independent of J in general' has no example in the text or the Lean; it follows from the equivalence as soon as one new trace is nonzero.",
+        "reviewed_at": "2026-12-22T18:00:04.000Z",
+        "reviewed_sha": "4282b1ecf06b2358938c079f2283d83b2b375992",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-lane-review",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
     ]
   }
 }

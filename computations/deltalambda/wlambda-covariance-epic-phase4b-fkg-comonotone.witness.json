@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-24T20:44:50.626168+00:00",
-  "commitSha": "1bc44fa18d7923c48f03ebf2bb841e3dc9c241f4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:02:15.576419+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_phase4b_off_the_shelf_closers_eliminated",
@@ -14,21 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 10,
   "computation": "wlambda-covariance-epic-phase4b-fkg-comonotone",
   "scriptFile": "wlambda_covariance_epic_phase4b_fkg_comonotone.py",
   "scriptHash": "bc1af45e010f",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase4b_fkg_comonotone.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase4b_fkg_comonotone.py"
   },
   "description": "Phase 4b of the covariance-kernel proof epic (qou-x631): test the two off-the-shelf closers for the Phase-4 interval reduction Cov_β(C₂,ln f)≤0 on [2,3], and CORRECT two Phase-4 over-statements. CORRECTION 1: C₂ and Σln h are NOT dominance-monotone — both are conjugation-invariant and U-shaped (large at row/column extremes, small in the middle). ROUTE FKG (needs (f^λ)^β log-supermodular on the dominance lattice): ELIMINATED — f is log-supermodular for k≤7 but FAILS at k=8 (λ=(4,2,1,1),μ=(3,3,2): f_λf_μ=3780>f_∨f_∧=3136). ROUTE Chebyshev (needs C₂,Σln h comonotone): ELIMINATED — only ~77–80% pairwise concordant (systematic discordant family (m,2) vs (m,1,1)). CORRECTION 3: the reduction does NOT sidestep the dimension — Σln h=ln k!−ln f still contains the log-dimension (∉ Ivanov–Olshanski algebra A); it lowers the dimension POWER (from (f)³-weighting to a ln f-covariance), a genuine simplification but not an escape. NET: the interval reduction stands; both off-the-shelf correlation-inequality closers fail; Cov_β(C₂,ln f)≤0 on [2,3] remains open. scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {
