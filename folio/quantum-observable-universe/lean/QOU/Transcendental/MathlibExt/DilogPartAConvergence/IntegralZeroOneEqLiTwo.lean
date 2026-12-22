@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 import QOU.Transcendental.MathlibExt.DilogPartARiemannSum
+import QOU.Transcendental.MathlibExt.DilogPartARiemannSum.TendstoPowMulNhdsZero
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 

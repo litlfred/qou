@@ -1,0 +1,84 @@
+{
+  "bean": "qou-zf1c",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_p_shell_ratio_zf1c.md",
+  "blind": false,
+  "rows": [
+    {
+      "route": "one_configuration",
+      "obs": "O1_R(C)",
+      "pred": "1.5000000",
+      "target": "1.1271572",
+      "rel": "0.3308",
+      "passed": false
+    },
+    {
+      "route": "one_configuration",
+      "obs": "O1_R(O)",
+      "pred": "1.5000000",
+      "target": "1.1352026",
+      "rel": "0.3214",
+      "passed": false
+    },
+    {
+      "route": "one_configuration",
+      "obs": "O2_R(C)/R(O)",
+      "pred": "1.0000000",
+      "target": "0.99291280",
+      "abs_dev_from_obs": "0.007087",
+      "passed": true
+    },
+    {
+      "route": "route_Z",
+      "obs": "O1_R(C)",
+      "pred": "1.0781120",
+      "target": "1.1271572",
+      "rel": "-0.04351",
+      "passed": true
+    },
+    {
+      "route": "route_Z",
+      "obs": "O1_R(O)",
+      "pred": "1.1492823",
+      "target": "1.1352026",
+      "rel": "0.01240",
+      "passed": true
+    },
+    {
+      "route": "route_Z",
+      "obs": "O2_R(C)/R(O)",
+      "pred": "0.93807415",
+      "target": "0.99291280",
+      "abs_dev_from_obs": "-0.05484",
+      "passed": false
+    },
+    {
+      "route": "route_Q_reported",
+      "obs": "O1_R(C)",
+      "pred": "1.5543990",
+      "target": "1.1271572",
+      "rel": "0.3790",
+      "passed": null
+    },
+    {
+      "route": "route_Q_reported",
+      "obs": "O1_R(O)",
+      "pred": "1.5543990",
+      "target": "1.1352026",
+      "rel": "0.3693",
+      "passed": null
+    },
+    {
+      "route": "route_Q_reported",
+      "obs": "O2_R(C)/R(O)",
+      "pred": "1.0000000",
+      "target": "0.99291280",
+      "abs_dev_from_obs": "0.007087",
+      "passed": null
+    }
+  ],
+  "O3": {
+    "C": "normal (3P0 lowest)",
+    "O": "inverted (3P2 lowest)",
+    "route": "none (unscored)"
+  }
+}

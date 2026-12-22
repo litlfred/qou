@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaEquiv.EventuallyExistsSingleDeltaMove
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 import BraidKnotOctonion.PLSubdivide
 
 /-!

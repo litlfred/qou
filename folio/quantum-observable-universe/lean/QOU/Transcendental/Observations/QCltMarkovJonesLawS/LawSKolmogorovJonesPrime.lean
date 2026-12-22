@@ -1,5 +1,5 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesLawS.LawSIsProbJones
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 import QOU.Core.LagrangeSpectralWeight
 
 /-!

@@ -1,6 +1,6 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesRoot.NuAPos
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # `QCltMarkovJonesRoot`, step 9 of 15: `nuA_sq`

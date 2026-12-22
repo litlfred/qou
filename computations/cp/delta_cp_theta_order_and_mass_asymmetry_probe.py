@@ -41,7 +41,7 @@ Sources, all quoted rather than paraphrased:
          equality."
 
   conj:cp-violation-spectral-form
-      content/.../observations/cp-violation-spectral-form.md
+      content/.../knots-particles-confinement/cp-violation-spectral-form.md
       delta_CP = Im(chi_{(1^n)}/chi_{(n)}) ~ (n_{(1^n)} - n_{(n)}).theta_res,
       "recovering delta_CP ~ n_c theta_res."     <- LINEAR in theta.
 """

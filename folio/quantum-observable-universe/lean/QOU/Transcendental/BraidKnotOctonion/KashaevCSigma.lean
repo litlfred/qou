@@ -33,6 +33,7 @@ Archimedean step: T2 cSigma_saddle (the one-loop constant 3^{-1/4} at the saddle
 Archimedean step: T3 `cSigma_sq_mul_abs_cot`. The remaining 7 statement(s) of this file are one per module in the `KashaevCSigma/` chain; import `QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.CSigmaPowFourMulSqAbsCotDivTwo` for all of them.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
+import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds.KashaevBoundsOfModel
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 
 namespace QOU.Knot.FigureEightVolume

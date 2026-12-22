@@ -14,16 +14,20 @@ Archimedean step: T3 vals_cocycle
 -/
 
 open CategoryTheory Opposite TopologicalSpace
-namespace CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.TriSurface
 open CechGerbe
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
 local notation "NC" => NerveNormalize.cob
-variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
-  [DiscreteTopology G]
+variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
+/-! ### The degree of a cochain on the star cover -/
 
-theorem vals_cocycle (c : TwoCocycle U4 (contPresheaf Surf G)) :
-    IsCocycle Q4 (vals c.toTwoCochain) := fun i j k l hq => by
+variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
+  [DiscreteTopology G] [NeZero nF] [S.Valid]
+
+theorem vals_cocycle (c : TwoCocycle S.openStar (contPresheaf S.Surf G)) :
+    IsCocycle S.Q (S.vals c.toTwoCochain) := fun i j k l hq => by
   have e := congrArg Additive.ofMul
-    (nval_cocycle connFamily_star c i j k l ((star4_nonempty_iff i j k l).mpr hq))
+    (nval_cocycle S.connFamily_star c i j k l ((S.star4_nonempty_iff i j k l).mpr hq))
   simpa only [vals, ofMul_mul] using e
-end CentralExtension.Cech.Genus4
+
+end CentralExtension.Cech.TriSurface
