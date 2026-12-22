@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-fourier-model-spectral-sobolev",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-fourier-model-spectral-sobolev",
+  "kind": "proof",
+  "title": "Proof of the discrete spectrum and Sobolev embedding in the $q$-Fourier model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-fourier-model-spectral-sobolev",
+    "papers/quantum-observable-universe/blocks/def-q-fourier-model"
+  ],
+  "text": "q-fourier-model-spectral-sobolev-proof.md",
+  "provenance": "authored"
+}
