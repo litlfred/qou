@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:32:49.659339+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2026-12-22T12:42:25.393088+00:00",
+  "commitSha": "646399c5ea59754dd5e65d1d00a4b87b34889b55",
   "assertions": [
     {
       "name": "sensitivity_computed",
@@ -14,7 +14,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 222,
+  "durationMs": 242,
   "computation": "alpha-em-4pi-q0-sensitivity",
   "scriptFile": "alpha_em_4pi_q0_sensitivity.py",
   "scriptHash": "af419647faa7",
@@ -27,13 +27,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -48,7 +48,7 @@
     "q_0": "1.10997858275138080759166909561",
     "alpha_at_q0": "0.00729735256699660673373929531974",
     "alpha_inv_at_q0": "137.035999126950912420172700496",
-    "CODATA_alpha_inv": "137.035999084",
+    "CODATA_alpha_inv": "137.035999177",
     "sigma_q0_ppb": 22.0,
     "residual_ppb": 0.31,
     "derivatives": [

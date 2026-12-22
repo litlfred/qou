@@ -3,13 +3,13 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:buchberger-converse-source-argument",
   title: "Remark (the source's argument for the converse of Theorem 8)",
-  interprets: "conj:buchberger-converse",
+  interprets: "thm:buchberger",
   tags: ["groebner-basis", "buchberger", "s-polynomial"],
   meta: {
     paperLocation: "§2, pp. 8–9",
   },
   uses: [
-    "conj:buchberger-converse",
+    "thm:buchberger",
     "def:groebner-basis",
     "prop:s-polynomial-decomposition",
   ],

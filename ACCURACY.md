@@ -1090,8 +1090,8 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 |---|---:|---|---|
 | [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `44b4ce322514` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
 | [`computations/per-observable-100x-status.witness.json`](computations/per-observable-100x-status.witness.json) | `d87b9e877d47` | `allPassed: true` | §2, §3.1a, §3.2a (tower E_0), §3.4a |
-| [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `dfd8ef9bbd5d` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
-| [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `305079c4bb1b` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
+| [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `ef1209427b5e` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
+| [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `e3c97ee39bfc` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha-em-seifert-kappa-pairing.witness.json`](computations/alpha/alpha-em-seifert-kappa-pairing.witness.json) | `f161bc417925` | `allPassed: true` | §3.3a, §5.1 |
 | [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `6510e13aa39e` | `allPassed: true` | §3.3a |
 | [`computations/probes/electroweak-bring-schwinger-bridge.witness.json`](computations/probes/electroweak-bring-schwinger-bridge.witness.json) | `754502bf2e00` | `allPassed: true` | §2, §3.4a, §5.1 |

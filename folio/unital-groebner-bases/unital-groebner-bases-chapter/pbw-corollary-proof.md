@@ -62,7 +62,6 @@ bases, so it extends to an isomorphism of $R$-modules
 $\mathfrak{U}\mathfrak{g} \cong S\mathfrak{g}$. The Lean formalisation stops at the sorted-word basis of $\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J$; this last identification is not formalised.
 
 The source's proof argues that $\mathcal{G}$ is a Gröbner basis through the
-converse direction of Theorem 8, which is open in the generality of this paper
-([Conjecture](#conj:buchberger-converse)); the argument above does not use it,
-because in the free algebra $T\mathfrak{g}$ the Composition–Diamond lemma
-supplies that direction.
+converse direction of [Theorem 8](#thm:buchberger); the argument above does not
+need it, because in the free algebra $T\mathfrak{g}$ the Composition–Diamond
+lemma supplies that direction.

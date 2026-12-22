@@ -1,3 +1,4 @@
+import QOU.Transcendental.MassTheory.BridgeAP2Regular.KzOfRegularSingular
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
 
 /-!
@@ -95,102 +96,27 @@ No empirical number enters. `q`, `α`, `β` are free complex parameters.
 -- Ref: [deligne1970] Deligne, Équations différentielles à points singuliers réguliers, LNM 163.
 -- Ref: [deligne1971] Deligne, Théorie de Hodge II, Publ. Math. IHÉS 40 (1971), §3.2.
 -- Ref: [arnold1969] Arnold, The cohomology ring of the colored braid group, Mat. Zametki 5.
+
+This file is split into a chain under `BridgeAP2Regular/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
 -/
 
 namespace QOU.Mass.BridgeAP2
-
 open QOU.Mass.BridgeAStokes _root_.KZHolonomy
-
-/-! ## Scalar Arnold forms and the cited span property -/
-
 section Scalar
-
 variable {n : ℕ}
-
-/-- The scalar Arnold form with coefficients `c`, normalised as `nbodyForm`:
-`u ↦ ½ Σ_{a,b} c_ab (u_a − u_b)/(z_a − z_b)`. -/
-noncomputable def scalarArnold (c : Fin n → Fin n → ℂ) (z u : Fin n → ℂ) : ℂ :=
-  ∑ a, ∑ b, c a b * ((2 : ℂ)⁻¹ * (z a - z b)⁻¹ * (u a - u b))
-
-/-- **The cited input, as a property of a class of scalar forms.** Every form in `L` agrees on
-`Conf_n` with a scalar Arnold form. For `L` = the global logarithmic 1-forms on
-`P¹ × M̄_{0,n+1}`, pulled back to `Conf_n`, this is Deligne (Hodge II, §3.2) plus Arnold 1969.
-It is a hypothesis here, never proved. -/
-def ArnoldSpan (L : Set ((Fin n → ℂ) → (Fin n → ℂ) → ℂ)) : Prop :=
-  ∀ φ ∈ L, ∃ c : Fin n → Fin n → ℂ, ∀ z, Function.Injective z → ∀ u, φ z u = scalarArnold c z u
 
 /-- The Arnold forms themselves have the span property: the hypothesis is satisfiable. -/
 theorem arnoldSpan_range :
     ArnoldSpan (Set.range (scalarArnold (n := n))) := by
   rintro _ ⟨c, rfl⟩
   exact ⟨c, fun _ _ _ => rfl⟩
-
 end Scalar
-
-/-! ## Vector-valued forms: constant residues from the scalar span -/
-
 section Vector
-
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
-
-/-- **P2 from the scalar span, for every `n`.** If every scalar component of `Ω` lies in a
-class with the Arnold-span property, then on `Conf_n` the form `Ω` is the `n`-body form with
-constant residues `M_ab ∈ A`. -/
-theorem nbody_of_components [FiniteDimensional ℂ A]
-    {L : Set ((Fin n → ℂ) → (Fin n → ℂ) → ℂ)} (hL : ArnoldSpan L)
-    (Ω : (Fin n → ℂ) → (Fin n → ℂ) → A)
-    (hΩ : ∀ φ : Module.Dual ℂ A, (fun z u => φ (Ω z u)) ∈ L) :
-    ∃ M : Fin n → Fin n → A, ∀ z, Function.Injective z → ∀ u, Ω z u = nbodyForm M z u := by
-  let e := Module.finBasis ℂ A
-  have hc : ∀ i, ∃ c : Fin n → Fin n → ℂ, ∀ z, Function.Injective z → ∀ u,
-      e.coord i (Ω z u) = scalarArnold c z u := fun i => hL _ (hΩ (e.coord i))
-  choose c hc using hc
-  refine ⟨fun a b => ∑ i, c i a b • e i, fun z hz u => ?_⟩
-  rw [nbodyForm_apply]
-  conv_lhs => rw [← e.sum_repr (Ω z u)]
-  have hcoord : ∀ i, e.repr (Ω z u) i = scalarArnold (c i) z u := fun i => by
-    rw [← hc i z hz u]; rfl
-  simp only [hcoord, scalarArnold, Finset.sum_smul, Finset.smul_sum, smul_smul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun i _ => ?_
-  rw [mul_comm]
-
-/-- The diagonal residues of an `n`-body form do not matter: `(z_a − z_a)⁻¹ = 0`. -/
-theorem nbodyForm_congr_offDiag {M N : Fin n → Fin n → A} (h : ∀ a b, a ≠ b → M a b = N a b)
-    (z u : Fin n → ℂ) : nbodyForm M z u = nbodyForm N z u := by
-  rw [nbodyForm_apply, nbodyForm_apply]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  by_cases hab : a = b
-  · subst hab; simp
-  · rw [h a b hab]
-
-/-- **The residues of an `n`-body form are determined by the form on `Conf_n`** (symmetric
-residues). So "the residues of `Ω`" is well defined, and P3 can be imposed on them. -/
-theorem nbodyForm_residue_unique {M N : Fin n → Fin n → A} (hM : ∀ a b, M a b = M b a)
-    (hN : ∀ a b, N a b = N b a)
-    (h : ∀ z : Fin n → ℂ, Function.Injective z → ∀ u, nbodyForm M z u = nbodyForm N z u) :
-    ∀ a b, a ≠ b → M a b = N a b := by
-  refine QOU.Mass.LagrangianKZ.arnoldCoeff_injective (K := ℂ) fun z hz m => ?_
-  rw [← QOU.Mass.LagrangianKZ.arnoldForm_single, ← QOU.Mass.LagrangianKZ.arnoldForm_single,
-    ← nbodyForm_eq_arnoldForm hM, ← nbodyForm_eq_arnoldForm hN]
-  exact h z hz _
-
-/-- **P2 (from regularity) + P3 ⇒ KZ.** If every scalar component of `Ω` is in an
-Arnold-span class (the cited regularity input) and the off-diagonal residues are
-`α + β·ρ(s_ab)` (P3), then `Ω` is the KZ form with `κ = β/2`, `c = −α/β` on `Conf_n`. -/
-theorem kz_of_regular_singular [FiniteDimensional ℂ A] (ρ : Equiv.Perm (Fin n) →* A)
-    {α β : ℂ} (hβ : β ≠ 0) {L : Set ((Fin n → ℂ) → (Fin n → ℂ) → ℂ)} (hL : ArnoldSpan L)
-    (Ω : (Fin n → ℂ) → (Fin n → ℂ) → A)
-    (hΩ : ∀ φ : Module.Dual ℂ A, (fun z u => φ (Ω z u)) ∈ L)
-    (hP3 : ∀ M : Fin n → Fin n → A,
-      (∀ z, Function.Injective z → ∀ u, Ω z u = nbodyForm M z u) →
-        ∀ a b, a ≠ b → M a b = pairResid ρ α β a b) :
-    ∀ z, Function.Injective z → ∀ u, Ω z u = kzForm ρ (β / 2) (-α / β) z u := by
-  obtain ⟨M, hM⟩ := nbody_of_components hL Ω hΩ
-  intro z hz u
-  rw [hM z hz u, nbodyForm_congr_offDiag (hP3 M hM) z u, nbodyForm_eq_kzForm ρ hβ]
 
 end Vector
 
