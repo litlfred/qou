@@ -68,6 +68,10 @@ Bean qou-edt7.
 """
 from __future__ import annotations
 
+import pathlib as _pl
+import sys as _sys
+
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
 
