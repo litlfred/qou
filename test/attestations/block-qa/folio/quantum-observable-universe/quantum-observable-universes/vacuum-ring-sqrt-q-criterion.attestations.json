@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4e53a1e9555",
+          "ts": "8fccb0d73860",
+          "lean": "4e5efe3e9d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-17193",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:42:04.722Z",
+        "reviewed_sha": "e53175fac4675365848de6b56c27356044dd4058",
+        "evidence": "Head e53175fac4. Derived independently: for u = a + bq in K[x]/(x^2 - dx + 1), u^2 = (a^2 - b^2) + b(2a + db) q, so u^2 = q iff a^2 = b^2 and b(2a + db) = 1; then t = 2a + db is a unit with inverse b, e = ta has e^2 = 1, t^2 = d + 2e; conversely u = t^-1 (q + e). Brute force agrees over all Z/n, n <= 40, and F_2[e]/e^2; 40 pairs (n, d) there need e other than +-1 (first: n = 15, d = 8), so the general e is necessary. Statement items match Lean (QOU/Observations/VacuumRingSqrtQCriterion.lean): 1 = one_add_sq, sub_one_sq with qRoot_relation; 2 = exists_mul_self_eq_qRoot_iff, whose only premises are [CommRing K] and d, with qRoot_isUnit and vacuumRingSqrtQ_iff for \"u is a unit\"; 3 = loopSquare_iff_of_isDomain ([IsDomain K]); 4 = kauffman_root, kauffman_add_two, kauffman_sub_two; 5 = not_vacuumRingSqrtQ_at_A_two. The narrative proof (trace and norm) is correct and gives the same t = tr u, e = N(u) as loopSquare_of_sqrt. Compiled with Lean 4.24.0 with its two QOU imports rebuilt from source: no errors, no sorry; #print axioms on the 14 theorems shows only propext, Classical.choice, Quot.sound.",
+        "notes": "Non-blocking: the explicit roots u = t^-1 (q + e) and u = b(1 + q), b(q - 1) are witnesses inside the Lean proofs or one-line consequences of one_add_sq/sub_one_sq, not part of a Lean statement. The remark that the Kauffman model over an ordered field never supplies a root is true but not formalised (Lean has A = 2 over Q). Wording points on conj:vacuum-ring-sqrt-q were sent to the authoring thread."
+      }
+    ]
+  }
+}
