@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T02:58:49.381173+00:00",
-  "commitSha": "6a22e17a4e8abdfd31e1d9f72dd4ad8de5d08b58",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T11:44:11.352836+00:00",
+  "commitSha": "f43ffba5521c40251b0c84e6ccaab7a1f98f4f7b",
   "assertions": [
     {
       "name": "denominator_degree6_factor_is_exactly_the_numerator_of_J_62",
@@ -14,22 +14,22 @@
       "source": "q^6-q^5+2q^4-2q^3+2q^2-2q+1 equals q^5*J(6_2) identically. The Jones polynomial being compared against survives in the ratio's DENOMINATOR."
     },
     {
-      "name": "q_plus_1_exponent_equals_n_minus_1",
-      "computed": "5",
-      "expected": "5",
+      "name": "trace_denominator_is_monomial_times_a_power_of_quantum_two",
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "unit": "exponent",
-      "source": "the other denominator factor is (q+1)^5 at 6 strands -- the exponent the omitted normalisation carries, so it is accounted for and is not evidence against the identification."
+      "unit": "bool",
+      "source": "the only non-monomial factor of the trace's denominator is q^2+1, that is q*[2], so it belongs to the normalisation."
     },
     {
-      "name": "J62_numerator_does_NOT_divide_the_trace",
-      "computed": "12",
-      "expected": "12",
+      "name": "J62_numerator_does_NOT_divide_the_trace_in_any_reading",
+      "computed": "4",
+      "expected": "4",
       "passed": true,
       "tolerance": "0",
-      "unit": "remainder terms",
-      "source": "THE RESULT. Polynomial division after q -> t^2 leaves a nonzero remainder, so no rescaling makes the trace a multiple of J(6_2)."
+      "unit": "readings",
+      "source": "THE RESULT. Exact polynomial division over Q leaves a nonzero remainder at t = q, 1/q, q^2 and q^-2."
     },
     {
       "name": "J62_numerator_irreducible_and_coprime_to_the_normalisation_factors",
@@ -38,30 +38,33 @@
       "passed": true,
       "tolerance": "0",
       "unit": "bool",
-      "source": "irreducible over Q, gcd 1 with both (q-1) and (q+1). This is what makes the divisibility failure CONVENTION-INDEPENDENT: no monomial*(1+/-q)^k normalisation can contribute the missing factor."
+      "source": "irreducible over Q and coprime to q, q-1, q+1 and q^2+1 in all four readings, so no normalisation built from those factors can contribute the missing one."
     }
   ],
   "allPassed": true,
-  "durationMs": 1,
+  "durationMs": 2,
   "computation": "r5full-anchor-gate-divisibility",
   "scriptFile": "r5full_anchor_gate_divisibility_probe.py",
-  "scriptHash": "c630c17eb6cc",
-  "scriptCommitSha": "8da6e65a96b05827bb07393add4bfe23a4622345",
+  "scriptHash": "18cd2c4e6a27",
+  "scriptCommitSha": "4e3914b899ebb337669fef40344164b37bf329af",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -69,7 +72,7 @@
     ],
     "reproduce": "python3 -u computations/probes/r5full_anchor_gate_divisibility_probe.py"
   },
-  "description": "EXPLORATORY. qou-5vhf hands over the target 'aim at the ratio being a pure power of -q^{1/2}', taken from atom_nf_symbolic_D.py:290. That test is MISCALIBRATED: the same file's docstring (line 194) names the omitted factor as ((-1/sqrt q)^{n-1} * (q/(1-q^2))^{n-1}), a RATIONAL function, so a non-monomial ratio is what a CORRECT identification would give. Factoring the committed ratio shows the denominator is 32*q^1327*(q+1)^5*(q^5*J(6_2)): the (q+1)^5 carries exponent n-1=5 and is accounted for by the missing normalisation, while the degree-6 factor is EXACTLY the numerator of J(6_2), surviving in the denominator. The gate STANDS on a sharper test -- q^5*J(6_2) does not divide the trace (remainder 12 terms), and being irreducible over Q and coprime to (q-1) and (q+1) it cannot be supplied by any normalisation of the shape monomial*(1+/-q)^k. Convention-independent, unlike the stated test. Scope (a) on the EVIDENCE, not on the knot. Nothing wired.",
+  "description": "EXPLORATORY. qou-5vhf hands over the target 'aim at the ratio being a pure power of -q^{1/2}', taken from atom_nf_symbolic_D.py:290. That test is MISCALIBRATED: the same file's docstring (line 194) names the omitted factor as ((-1/sqrt q)^{n-1} * (q/(1-q^2))^{n-1}), a RATIONAL function, so a non-monomial ratio is what a CORRECT identification would give. In the committed ratio the only non-monomial denominator factors are (q^2+1)^3, a power of the quantum integer [2] carried by the trace itself, and the degree-6 numerator of J(6_2). The gate STANDS on a sharper test: that numerator, read at t = q, 1/q, q^2 or q^-2, does not divide the trace, and being irreducible over Q and coprime to q, q-1, q+1 and q^2+1 it cannot be supplied by any normalisation c*q^m*(q-1)^a*(q+1)^b*(q^2+1)^e. Scope (a) on the EVIDENCE, not on the knot. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-13-atom-knot-rule-a5plus-constraints.md",
   "data": {
     "the_contradiction_inside_one_file": {
@@ -79,28 +82,49 @@
       "consequence_for_the_handover": "qou-5vhf's closing recommendation points the next agent at the miscalibrated target; this probe replaces it with the divisibility test."
     },
     "ratio_structure": {
-      "numerator_terms": 83,
-      "denominator_terms": 11,
-      "denominator_factored": "32*q**1327*(q + 1)**5*(q**6 - q**5 + 2*q**4 - 2*q**3 + 2*q**2 - 2*q + 1)",
-      "q_plus_1_exponent": 5,
+      "numerator_terms": 51,
+      "denominator_terms": 13,
+      "denominator_factored": "192*q**18*(q**2 + 1)**3*(q**6 - q**5 + 2*q**4 - 2*q**3 + 2*q**2 - 2*q + 1)",
+      "trace_denominator_factored": "192*q**23*(q**2 + 1)**3",
+      "quantum_two_exponent": 3,
       "n_strands": 6,
-      "n_minus_1": 5,
-      "reading": "(q+1)^5 carries exponent n-1 at 6 strands, matching the exponent of the docstring's omitted factor, so it is accounted for. Matching an exponent is NOT verifying the convention and no such claim is made here."
+      "reading": "(q^2+1)^e is a monomial times [2]^e and is the whole non-monomial denominator of the trace, so it belongs to the trace normalisation. No claim is made that this matches the docstring's omitted factor."
     },
     "the_sharp_test": {
       "divisor": "q^5 * J(6_2) = q^6 - q^5 + 2q^4 - 2q^3 + 2q^2 - 2q + 1",
-      "J62_divides_the_trace": false,
-      "remainder_terms": 12,
-      "irreducible_over_Q": true,
-      "gcd_with_q_minus_1": "1",
-      "gcd_with_q_plus_1": "1",
-      "conclusion": "J(6_2)'s numerator is irreducible and coprime to (q-1) and (q+1), so no normalisation of the shape monomial*(1+/-q)^k -- the shape every Markov-to-Jones convention takes -- can supply it. Hence tr != N*J(6_2) for every such N. The gate stands, convention-independently."
+      "readings": {
+        "t=q": {
+          "divides_the_trace": false,
+          "remainder_terms": 6,
+          "irreducible_over_Q": true,
+          "coprime_to_normalisation_factors": true
+        },
+        "t=q^-1": {
+          "divides_the_trace": false,
+          "remainder_terms": 6,
+          "irreducible_over_Q": true,
+          "coprime_to_normalisation_factors": true
+        },
+        "t=q^2": {
+          "divides_the_trace": false,
+          "remainder_terms": 12,
+          "irreducible_over_Q": true,
+          "coprime_to_normalisation_factors": true
+        },
+        "t=q^-2": {
+          "divides_the_trace": false,
+          "remainder_terms": 11,
+          "irreducible_over_Q": true,
+          "coprime_to_normalisation_factors": true
+        }
+      },
+      "conclusion": "tr != N*J(6_2) for every N = c*q^m*(q-1)^a*(q+1)^b*(q^2+1)^e with integer exponents, in each of the four readings."
     },
     "scope": {
       "kind": "(a), on the evidence rather than on the knot",
-      "not_shown": "that D's atom link is not 6_2 by some other route. What is shown is that the HECKE-LEVEL identification fails in a way no framing or normalisation convention can repair."
+      "not_shown": "that D's atom link is not 6_2 by some other route. What is shown is that the HECKE-LEVEL identification fails in a way no normalisation of the stated shape can repair."
     }
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "reads no q0. Works entirely in Q[q]: sympy factorisation, polynomial division after q -> t^2, gcd and irreducibility over Q on a symbolic q. No numerical substitution occurs on any path, so no q0Value exists."
+  "q0AnchorReason": "reads no q0. Works entirely in Q[q]: sympy factorisation, polynomial division, gcd and irreducibility over Q on a symbolic q. No numerical substitution occurs on any path, so no q0Value exists."
 }

@@ -10,6 +10,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -42,5 +43,5 @@ out = dict(bean="qou-zf1g", preregistration="computations/benchmarks/PREREGISTRA
                    gap_zero=G1_gap_zero, passed=G1_gap_zero),
            G2=dict(route="Conditional (Form C alpha; Kubo step from literature)", A_pred_percent=dec(A, 8),
                    A_obs_percent="2.3", sigma_percent="0.1", residual_pp=dec((A[0] - A_obs, A[1] - A_obs), 4), passed=G2_pass))
-(HERE / "honeycomb-zf1g.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "honeycomb-zf1g.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 print(out)

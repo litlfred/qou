@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Coalgebra.TensorProduct
+import MathlibExt.HopfGroupLikeAntipode
 
 /-!
 # The antipode reverses products and coproducts
@@ -241,5 +242,147 @@ theorem comul_antipode :
       mul'_comp_map_comul, LinearMap.comp_apply, LinearMap.comp_apply,
       mul_antipode_lTensor_comul_apply]
     simp [Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]
+
+end HopfAlgebra
+
+/-!
+## Hopf pairings, the two translation actions, and the antipode
+
+A Hopf pairing `⟨·,·⟩ : U × A → K` between Hopf algebras `U` and `A` (Klimyk–Schmüdgen,
+*Quantum Groups and Their Representations*, §1.2.5; Majid, *Foundations of Quantum Group
+Theory*, §1.4) turns `U` into operators on `A` in two ways:
+
+* the left action `g ▷ x = Σ x₍₁₎ ⟨g, x₍₂₎⟩` (`HopfPairing.lact`);
+* the right action `x ◁ g = Σ ⟨g, x₍₁₎⟩ x₍₂₎` (`HopfPairing.ract`).
+
+The antipode exchanges them: `S (S h ▷ x) = S x ◁ h` (`HopfPairing.antipode_lact`).  The proof
+uses only `⟨S h, x⟩ = ⟨h, S x⟩` and `Δ ∘ S = (S ⊗ S) ∘ τ ∘ Δ` (`HopfAlgebra.comul_antipode`).
+For a group-like `k` (`Δ k = k ⊗ k`, `ε k = 1`), `S (S k) = k`, so `S (k ▷ x) = S x ◁ S k`
+(`HopfPairing.antipode_lact_groupLike`): the antipode turns the left action of `k` into the
+right action of `k⁻¹ = S k`.
+
+The right action is an anti-action, `x ◁ (g h) = (x ◁ g) ◁ h` (`HopfPairing.ract_mul`), with
+`x ◁ 1 = x` (`HopfPairing.ract_one`).
+
+Every proof is complete and uses no axiom beyond Mathlib's.
+-/
+
+namespace HopfAlgebra
+
+open TensorProduct Coalgebra
+
+variable {K U A : Type*} [CommRing K] [Ring U] [HopfAlgebra K U] [Ring A] [HopfAlgebra K A]
+
+variable (K U A) in
+/-- A **Hopf pairing** between `U` and `A`: a bilinear form with
+`⟨g h, x⟩ = Σ ⟨g, x₍₁₎⟩ ⟨h, x₍₂₎⟩`, `⟨1, x⟩ = ε x`, `⟨g, x y⟩ = Σ ⟨g₍₁₎, x⟩ ⟨g₍₂₎, y⟩`,
+`⟨g, 1⟩ = ε g` and `⟨S g, x⟩ = ⟨g, S x⟩`. -/
+structure HopfPairing where
+  /-- The pairing. -/
+  pair : U →ₗ[K] A →ₗ[K] K
+  pair_mul : ∀ (g h : U) (x : A),
+    pair (g * h) x = LinearMap.mul' K K (TensorProduct.map (pair g) (pair h) (comul x))
+  pair_one : ∀ x : A, pair 1 x = counit x
+  pair_mul_right : ∀ (g : U) (x y : A),
+    pair g (x * y) = LinearMap.mul' K K (TensorProduct.map (pair.flip x) (pair.flip y) (comul g))
+  pair_one_right : ∀ g : U, pair g 1 = counit g
+  pair_antipode : ∀ (g : U) (x : A), pair (antipode K g) x = pair g (antipode K x)
+
+namespace HopfPairing
+
+variable (P : HopfPairing K U A)
+
+/-- The left action `g ▷ x = Σ x₍₁₎ ⟨g, x₍₂₎⟩`. -/
+noncomputable def lact (g : U) : A →ₗ[K] A :=
+  (TensorProduct.rid K A).toLinearMap ∘ₗ LinearMap.lTensor A (P.pair g) ∘ₗ comul
+
+/-- The right action `x ◁ g = Σ ⟨g, x₍₁₎⟩ x₍₂₎`. -/
+noncomputable def ract (g : U) : A →ₗ[K] A :=
+  (TensorProduct.lid K A).toLinearMap ∘ₗ LinearMap.rTensor A (P.pair g) ∘ₗ comul
+
+theorem lact_apply (g : U) (x : A) :
+    P.lact g x = TensorProduct.rid K A (LinearMap.lTensor A (P.pair g) (comul x)) := rfl
+
+theorem ract_apply (g : U) (x : A) :
+    P.ract g x = TensorProduct.lid K A (LinearMap.rTensor A (P.pair g) (comul x)) := rfl
+
+/-- `x ◁ 1 = x`. -/
+theorem ract_one (x : A) : P.ract 1 x = x := by
+  have : P.pair 1 = counit := LinearMap.ext P.pair_one
+  rw [ract_apply, this, rTensor_counit_comul]
+  simp
+
+/-- `g ▷` with `g = 1` is the identity. -/
+theorem lact_one (x : A) : P.lact 1 x = x := by
+  have : P.pair 1 = counit := LinearMap.ext P.pair_one
+  rw [lact_apply, this, lTensor_counit_comul]
+  simp
+
+/-- **The right action is an anti-action:** `x ◁ (g h) = (x ◁ g) ◁ h`. -/
+theorem ract_mul (g h : U) (x : A) : P.ract (g * h) x = P.ract h (P.ract g x) := by
+  -- both sides are a map applied to `(Δ ⊗ id) (Δ x)`
+  set Φ : (A ⊗[K] A) ⊗[K] A →ₗ[K] A :=
+    (TensorProduct.lid K A).toLinearMap ∘ₗ
+      LinearMap.rTensor A (LinearMap.mul' K K ∘ₗ TensorProduct.map (P.pair g) (P.pair h)) with hΦ
+  have e1 : P.ract (g * h) x = Φ (LinearMap.rTensor A comul (comul x)) := by
+    rw [ract_apply, hΦ]
+    induction comul (R := K) x using TensorProduct.induction_on with
+    | zero => simp
+    | add s t h₁ h₂ => simp only [map_add, h₁, h₂]
+    | tmul a b => simp [P.pair_mul]
+  set Ψ : A ⊗[K] (A ⊗[K] A) →ₗ[K] A :=
+    (TensorProduct.lid K A).toLinearMap ∘ₗ LinearMap.rTensor A (P.pair g) ∘ₗ
+      LinearMap.lTensor A ((TensorProduct.lid K A).toLinearMap ∘ₗ
+        LinearMap.rTensor A (P.pair h)) with hΨ
+  have e2 : P.ract h (P.ract g x) = Ψ (LinearMap.lTensor A comul (comul x)) := by
+    rw [P.ract_apply g, hΨ]
+    induction comul (R := K) x using TensorProduct.induction_on with
+    | zero => simp
+    | add s t h₁ h₂ => simp only [map_add, h₁, h₂]
+    | tmul a b => simp [ract_apply]
+  have hΦΨ : Φ = Ψ ∘ₗ (TensorProduct.assoc K A A A).toLinearMap := by
+    apply TensorProduct.ext_threefold
+    intro a b c
+    simp [hΦ, hΨ, mul_smul, smul_comm (P.pair g a)]
+  rw [e1, e2, hΦΨ, LinearMap.comp_apply, LinearEquiv.coe_coe, coassoc_apply]
+
+/-- **The antipode exchanges the two actions:** `S (S h ▷ x) = S x ◁ h`. -/
+theorem antipode_lact (h : U) (x : A) :
+    antipode K (P.lact (antipode K h) x) = P.ract h (antipode K x) := by
+  have hΔ := LinearMap.congr_fun (comul_antipode (K := K) (A := A)) x
+  simp only [LinearMap.comp_apply] at hΔ
+  rw [lact_apply, ract_apply, hΔ]
+  induction comul (R := K) x using TensorProduct.induction_on with
+  | zero => simp
+  | add s t h₁ h₂ => simp only [map_add, h₁, h₂]
+  | tmul a b => simp [P.pair_antipode]
+
+/-- The antipode of a group-like element is group-like. -/
+theorem groupLike_antipode {k : U} (hΔ : comul (R := K) k = k ⊗ₜ[K] k)
+    (hε : counit (R := K) k = 1) :
+    comul (R := K) (antipode K k) = antipode K k ⊗ₜ[K] antipode K k ∧
+      counit (R := K) (antipode K k) = 1 := by
+  refine ⟨?_, by rw [counit_antipode, hε]⟩
+  have := LinearMap.congr_fun (comul_antipode (K := K) (A := U)) k
+  simpa [hΔ] using this
+
+/-- For a group-like `k`, `S (S k) = k`. -/
+theorem antipode_antipode_groupLike {k : U} (hΔ : comul (R := K) k = k ⊗ₜ[K] k)
+    (hε : counit (R := K) k = 1) : antipode K (antipode K k) = k := by
+  obtain ⟨hΔ', hε'⟩ := groupLike_antipode (K := K) hΔ hε
+  have h1 := (antipode_groupLike (R := K) (antipode K k) hΔ' hε').1
+  have h2 := (antipode_groupLike (R := K) k hΔ hε).1
+  calc antipode K (antipode K k)
+      = antipode K (antipode K k) * (antipode K k * k) := by rw [h2, mul_one]
+    _ = k := by rw [← mul_assoc, h1, one_mul]
+
+/-- **For a group-like `k`, the antipode turns `k ▷` into `◁ k⁻¹`:**
+`S (k ▷ x) = S x ◁ S k`, with `S k = k⁻¹`. -/
+theorem antipode_lact_groupLike {k : U} (hΔ : comul (R := K) k = k ⊗ₜ[K] k)
+    (hε : counit (R := K) k = 1) (x : A) :
+    antipode K (P.lact k x) = P.ract (antipode K k) (antipode K x) := by
+  rw [← P.antipode_lact, antipode_antipode_groupLike hΔ hε]
+
+end HopfPairing
 
 end HopfAlgebra

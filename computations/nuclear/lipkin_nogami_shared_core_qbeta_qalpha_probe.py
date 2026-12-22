@@ -1018,8 +1018,20 @@ def main() -> int:
             light_map_dn[(zi, ni)] = eval_light_simplicial_mev(zi, ni, b_k4_singlet_dn)
 
     # ── 5. Evaluate All 6 Pre-Registered Zero-Fit Ablation Arms (`selected = "none"`) ──
-    p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
+    # BCS level sets for the 6-emitter WKB check (owner card 2026-12-15 "Adopt both", redone on the
+    # raw-Thomas spectrum 2026-12-22 "Redo it on current main"; probe computations/probes/nk51_nk54_arm_spectrum,
+    # PREREGISTRATION-2026-12-22-raw-thomas.md): every level is read from the arm's own Nilsson point
+    # (1, C_K(q_0), D(q_0)) at hbar*omega_0(A). The doublet gaps are 9(C - 2D) and 11(C - 2D) in closed
+    # form (N51 derived), and each set straddles its closure with the arm's own hole level, so N = 126
+    # needs no special case (N54 derived).
+    def bcs_alpha_level_sets(a_par: int) -> tuple[list[tuple[mp.mpf, int]], list[tuple[mp.mpf, int]]]:
+        hw_a = hw_bm_pref * (mp.mpf(a_par) ** (-one / three))
+        e_of = lambda s_sub: (twice_nilsson_centroid(one, c_kenyon_unit, d_nilsson_unit, s_sub) / two) * hw_a
+        gap_cd = (c_kenyon_unit - two * d_nilsson_unit) * hw_a
+        e_f72, e_g92 = e_of((5, 3, True)), e_of((6, 4, True))
+        p_set = [(e_of((5, 5, True)) - e_f72, 6), (zero, 4), (mp.mpf(9) * gap_cd, 5)]  # 1h11/2 hole, 2f7/2, 1h9/2
+        n_set = [(e_of((5, 1, False)) - e_g92, 1), (zero, 5), (mp.mpf(11) * gap_cd, 6)]  # 3p1/2 hole, 2g9/2, 1i11/2
+        return p_set, n_set
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -1267,12 +1279,10 @@ def main() -> int:
                 zd, ad, q_der, mu_mev, b2_dau, r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s
             )
             kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-            if np_ == 126:
-                s_bcs = one / mp.mpf(20)
-            else:
-                _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-                _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-                s_bcs = max(fp1) * max(fn1)
+            p_set, n_set = bcs_alpha_level_sets(ap)
+            _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_set, zp - 82 + 12, kram_gap)
+            _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_set, np_ - 126 + 2, kram_gap)
+            s_bcs = max(fp1) * max(fn1)
             t_bcs_s = wkb["T_half_prolate_s"] / s_bcs
             dex_v = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_v))
