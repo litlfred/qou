@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T15:26:23Z
+updated_at: 2026-12-22T16:35:37Z
 parent: qou-pcit
 ---
 
@@ -31,3 +31,13 @@ Lean proves the statement cardona2021 gives at the locator above, in the form th
 ## 2026-12-22, claimed (round 5, lane N7)
 
 Claimed by thread "Prove cited information and knot results in Lean" (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+## 2026-12-22, proved in Lean on branch claude/project-thread-g0novz (not merged)
+
+- `QOU.InformationTheory.turing_complete_flow` (`QOU/Transcendental/InformationTheory/TuringSuspensionReal.lean`): a continuous flow on the suspension of a universal reversible machine, with a clopen target region, whose reachability problem is not computable. The ring-first layer is in `QOU/InformationTheory/` (UniversalTuringMachine, ReversibleHistoryMap, SuspensionFlow, TuringSuspension).
+- `IsRotationalBeltrami.reeb`, `.wedge_eq` (`QOU/InformationTheory/BeltramiReeb.lean`): one direction of cardona2021 Theorem 3.2, on a frame over a commutative ring.
+- Block: statement corrected to rotational Beltrami fields and a reparametrisation; lean.ref added.
+
+Out of reach, and said in the block caveat: realising the flow as a Reeb flow on a closed contact 3-manifold (Theorems 4.1, 6.2, 7.1) and the converse of Theorem 3.2.
+
+Checked: every module compiles, axioms propext, Classical.choice, Quot.sound only; KG check PASS; paper preflight pass. Opening the PR waits on the owner's card in thread "Prove cited information and knot results in Lean".

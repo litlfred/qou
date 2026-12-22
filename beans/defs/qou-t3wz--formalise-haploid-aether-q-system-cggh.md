@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T19:00:00Z
-updated_at: 2026-12-22T15:26:23Z
+updated_at: 2026-12-22T16:35:37Z
 parent: qou-pcit
 ---
 
@@ -28,3 +28,15 @@ Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-2
 ## 2026-12-22, claimed (round 5, lane N7)
 
 Claimed by thread "Prove cited information and knot results in Lean" (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+## 2026-12-22, the cited theorem is proved in Lean on branch claude/project-thread-g0novz (not merged)
+
+(1) `QOU.OperatorAlgebra.haploid_exists_isQSystem` (`QOU/Transcendental/OperatorAlgebra/HaploidQSystem.lean`): CGGH 2023, Theorem 3.2, rigid implies equivalent to a Q-system, proved and not assumed. Setting: a C*-tensor category with simple unit (`DaggerMonoidal`, `CStarCategory`) and an algebra with finite-dimensional endomorphisms. The isomorphism is positive, the unit is an isometry, and the Frobenius relation is included. Axioms: propext, Classical.choice, Quot.sound. Not formalised: standardness (Longo-Roberts), the converse direction, and that Rep SU_q(2) is an instance.
+
+(2) Haploidy of the aether: does not follow from def:frobenius-hopf-aether. Pen-and-paper counterexample, not in Lean: A = 1 + 1 with pointwise product, S = id, form a + b, comultiplication e_i -> e_i (x) e_i satisfies the algebra, coalgebra, Frobenius, non-degeneracy and antipode axioms, and Hom(1, A) is two-dimensional. So haploidy stays an input on the particular aether, at q_0 as elsewhere.
+
+(3) Reeb identification: open, narrowed. If A is haploid then Hom(A, 1) is one-dimensional, so the Q-system pairing pulled back to A is a scalar multiple of the aether's own Frobenius pairing. What stays open is that the reflection theta is the antilinear involution given by the adjoint, and the sign of the scalar.
+
+Giorgetti-Yuan-Zhao (arXiv:2312.12019v2), Theorem 4.13: an algebra in a multitensor C*-category is isomorphic to a special C*-Frobenius algebra if and only if it is separable. Their Section 2 asks for an abelian rigid monoidal C*-category with finite-dimensional End(1) and unitary constraints. Rep SU_q(2) at real q > 0 has these properties, so it is covered, and separability can replace haploidy. The sentence "not settled here" in the block (PR 14979) can be updated.
+
+Next: point the block's lean.ref at the theorem once both PR 14979 and this branch are on main.

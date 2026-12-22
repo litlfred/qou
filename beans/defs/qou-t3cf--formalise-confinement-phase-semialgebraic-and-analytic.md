@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-22T15:26:23Z
+updated_at: 2026-12-22T16:35:37Z
 parent: qou-pcit
 ---
 
@@ -30,3 +30,14 @@ Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-2
 ## 2026-12-22, claimed (round 5, lane N7)
 
 Claimed by thread "Prove cited information and knot results in Lean" (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+## 2026-12-22, both items proved in Lean on branch claude/project-thread-g0novz (not merged)
+
+- `QOU.Confinement.confinement_phases` (`QOU/Transcendental/Confinement/ConfinementPhases.lean`) states both items.
+- Item 1: Tarski-Seidenberg is proved over an ordered commutative ring (`QOU/RealAlgebraic/`), with the real line as an instance; `finite_frontier_strictlyFeasible` gives finitely many boundary points of strict feasibility.
+- Item 2: the analytic implicit function theorem (`exists_analyticAt_implicit`) applied to the optimality system of a semidefinite program in a star algebra with a positive faithful trace.
+- Done-when (3): the conjecture keeps items 2, 4 and 5 open; no edit needed.
+
+Not formalised, and said on the block: that a sum of matrix blocks with the matrix trace is such an algebra, and that the strictly feasible set is open.
+
+Overlaps PR 15844 (item 1 partial, now has merge conflicts). Opening the PR waits on the owner's card.
