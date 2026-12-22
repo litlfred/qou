@@ -33,6 +33,7 @@ import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
 
 import nz_gluing_from_braid_monodromy_probe as nz  # noqa: E402
+from exact_algebraic import roots as exact_roots  # noqa: E402
 
 set_compute_dps()
 mp.dps = 50
@@ -150,7 +151,13 @@ def main() -> int:
             reduce_mod(sp.Mul(*[Z[j] ** a[j] * (1 - Z[j]) ** b[j] for j in range(n)]) - sgn, gen, m) == 0
             for (a, b, sgn) in er + [cusp])
         check(f"{word}_all_gluing_rows_hold_exactly", rows_ok)
-        r0 = mp.findroot(lambda x: sp.lambdify(gen, m, "mpmath")(x), mp.mpc(complex(ROOT[word])))
+        # the exact root of the minimal polynomial nearest the recorded one: every root is isolated
+        # over Q (exact_algebraic, sdx8), and the selection is checked to be unambiguous
+        _rs = sorted(exact_roots([int(c) for c in sp.Poly(m, gen).all_coeffs()]),
+                     key=lambda r: abs(r.approx() - mp.mpc(complex(ROOT[word]))))
+        check(f"{word}_root_selection_unambiguous", len(_rs) == 1 or
+              abs(_rs[1].approx() - mp.mpc(complex(ROOT[word]))) > 10 * abs(_rs[0].approx() - mp.mpc(complex(ROOT[word]))))
+        r0 = _rs[0].approx()
         zs = [mp.mpc(sp.lambdify(gen, z, "mpmath")(r0)) for z in Z]
         check(f"{word}_root_upper_half_plane", all(mp.im(z) > 0 for z in zs))
         print(f"  disc(minpoly) = {sp.discriminant(m, gen)}")

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:discrete-energy-circulation",
+  "kind": "proposition",
+  "title": "Energy and circulation on a finite $2$-complex",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-discrete-energy-circulation"
+  ],
+  "tags": [
+    "navier-stokes",
+    "energy",
+    "circulation",
+    "discrete-exterior-calculus"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation",
+  "text": "discrete-energy-circulation.md",
+  "provenance": "authored"
+}
