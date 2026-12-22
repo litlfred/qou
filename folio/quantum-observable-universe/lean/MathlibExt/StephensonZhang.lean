@@ -104,7 +104,6 @@ theorem finrank_le_of_le {ι : Type*} (S : Finset ι) (d : ι → ℕ) (x : ι �
 rank has subexponential growth: for every `ρ > 1`, `rank A_n < ρⁿ` for all large `n`. -/
 theorem eventually_finrank_lt [IsNoetherianRing A] {ρ : ℚ} (hρ : 1 < ρ) :
     ∃ K : ℕ, ∀ n, K ≤ n → (Module.finrank R (𝒜 n) : ℚ) < ρ ^ n := by
-  classical
   by_contra hcon
   push_neg at hcon
   obtain ⟨σ, hσ1, hσρ⟩ := exists_between hρ
@@ -130,12 +129,12 @@ theorem eventually_finrank_lt [IsNoetherianRing A] {ρ : ℚ} (hρ : 1 < ρ) :
       finrank_le_of_le 𝒜 S Prod.fst Prod.snd (fun p hp => (hS.1 p hp).2) n (hc n hn))
   obtain ⟨n, hn, y, hy, hyJ⟩ := hex
   have hnS : (n, y) ∉ S := fun h => hyJ (Submodule.subset_span ⟨_, h, rfl⟩)
-  refine hmax _ ⟨insert (n, y) S, ⟨?_, ?_⟩, rfl⟩ ?_
+  refine hmax _ ⟨cons (n, y) S hnS, ⟨?_, ?_⟩, rfl⟩ ?_
   · intro p hp
-    rcases mem_insert.1 hp with rfl | hp
+    rcases mem_cons.1 hp with rfl | hp
     · exact ⟨by simp only; omega, hy⟩
     · exact hS.1 p hp
-  · rw [sum_insert hnS]
+  · rw [sum_cons]
     have h1 : (σ ^ n)⁻¹ ≤ σ⁻¹ ^ N := by
       rw [← inv_pow]
       exact pow_le_pow_of_le_one (by positivity) (inv_lt_one_of_one_lt₀ hσ1).le (by omega)
