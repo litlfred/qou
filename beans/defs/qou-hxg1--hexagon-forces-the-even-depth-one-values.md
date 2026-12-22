@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-22T20:45:00Z
-updated_at: 2026-12-22T20:45:00Z
+updated_at: 2026-12-22T20:34:20Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,5 @@ parent: qou-pcit
 For every associator modulo degree N and every k >= 1 with 2k + 1 < N, the coefficient of A^(2k-1) B is B_{2k} / (2 (2k)!) as a Lean theorem (no sorry, no new axioms).
 
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
+
+2026-12-22 20:35Z: proved, `DepthOneHexagon.depthOne_eq_bernoulli` and `isDepthOneHexagon`, standard axioms. Only inversion, the hexagon and the commuting case of the pentagon are used; group-likeness is not assumed. Waits for the owner card named in qou-hlr1. Patch: milestone-drain-2026-12-22/round5/hexagon.
