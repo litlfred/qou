@@ -2,10 +2,10 @@
 # qou-xx46
 $schema: bean/1.0.0
 title: 'qou-mass vendor mirror re-drifted 2026-12-19: --apply touches 21 modules and 125 witnesses'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-19T06:25:50Z
-updated_at: 2026-12-22T16:05:18Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-5vkl
 ---
 
@@ -17,3 +17,6 @@ Measured on main 342af87df4 (thread Run zero-fit benchmarks, 2026-12-19): script
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
 
 PR #17375: vendor re-synced, predict_nucleon("p") returns the proton (was the hydrogen atom), golden values refreshed, 24/24 tests. Complete on merge.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17375 merged (867a39d5f98).

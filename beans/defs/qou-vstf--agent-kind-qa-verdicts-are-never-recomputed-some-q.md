@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-22T15:15:51Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-5vkl
 ---
 
@@ -205,3 +205,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PR #17409. Remainder: marking a verdict needs-agent when a block field changes is upstream in folio-assistant.

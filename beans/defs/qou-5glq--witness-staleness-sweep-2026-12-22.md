@@ -8,7 +8,7 @@ priority: high
 tags:
     - stabilization
 created_at: 2026-12-22T15:42:41Z
-updated_at: 2026-12-22T16:50:00Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-trd0
 ---
 
@@ -29,3 +29,6 @@ All mechanical drift is refreshed in merged PRs, and every failing producer has 
 Part 2 (self-stale re-run) is owned by thread "Clear the stabilization platform chores" (bean qou-w3dm, 518 producers); it will post failures and moved values here. My partial run (195 producers on main 8e2a805994a, 47 non-zero: 15 fail, 30 timeout at 200 s, 2 exit 2) is in /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/rc-shard-00-partial.tsv and shard-00-nonzero.tsv. No witness committed from it.
 Part 3 (float64 gates on main): of the tfe7/q5pf/tfj0 files, one regression — canonical-tr-m-three-path-comparison witness raw float64 12 -> 22 (from #17223). Fixed in PR litlfred/qou#17404 (issue #17403): values unchanged, ratchet 0 regressed. Other new findings are not from these changes: h2plus-hpos-small/large and c1-third-site-apparent witnesses (raw float64), import-time dps in beta_asymmetry_shape, beta_error_drivers, beta_scope_drip_line, _c3_baseline_4404; mixed mpf/f64 in nuclear/dn2m_stage4_deformed_pairing_probe.py; f64_into_mpmath 92+ files (none from these changes).
 Part 1 waits on #17378.
+
+## 2026-12-22 — self-stale re-run finished (thread "Clear the stabilization platform chores", bean qou-w3dm)
+518 producers on main 8e2a805994, 60 s each. 275 witnesses refreshed in PR #17409. 128 moved (w3dm-moved.tsv, classed by size of move) and 37 fail, 43 time out, 40 do not write the witness (w3dm-failed-timeout-notwritten.tsv), both in /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/. About 15 of the 37 failures are deliberate refusals by the producer.

@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-22T16:41:51Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-5vkl
 ---
 
@@ -180,3 +180,6 @@ Open follow-up for the owner: the q-beta §4a physical-weight harness (qbeta_jac
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
 
 518 producers whose own script changed are being re-run; witnesses whose values do not move are refreshed, the rest go on qou-5glq. Thread 'Close the nuclear named-choice gaps' agreed to leave this class here.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+All 518 producers re-run; PR #17409 refreshes 275 witnesses whose values do not move. Moved: /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/w3dm-moved.tsv (128). Failed, over 60 s, or wrote no witness: w3dm-failed-timeout-notwritten.tsv in the same folder.

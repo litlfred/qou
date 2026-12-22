@@ -5,7 +5,7 @@ title: 'Lean validation write-back: check the remaining 951 not_checked blocks'
 status: in-progress
 type: task
 created_at: 2026-12-22T11:07:41Z
-updated_at: 2026-12-22T15:15:51Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-5vkl
 ---
 
@@ -17,3 +17,6 @@ After a fresh `lake build QOU QOUBlocks` (or a reseeded lake-cache branch built 
 `not_checked` counts only blocks whose Lean has `sorryAx`, and each unresolvable ref is repointed or listed for the owner.
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PR #17409: 31 blocks and one glossary entry repointed, checker indexes `foo.{u}` and `alias`. Four glossary entries still name modules absent from main (CyclotomicPrincipalPart, SortingColorEnergyGap, TruncatedAction, DequantisedAction). Remainder: a current Lean build and `scripts/lean-validation-sync.py --write`.

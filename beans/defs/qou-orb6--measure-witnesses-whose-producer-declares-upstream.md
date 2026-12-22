@@ -2,13 +2,13 @@
 # qou-orb6
 $schema: bean/1.0.0
 title: 'MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T16:15:24Z
-updated_at: 2026-12-22T16:21:58Z
+updated_at: 2026-12-22T17:21:13Z
 parent: qou-5vkl
 ---
 
@@ -343,3 +343,6 @@ PR #17375: attach-order fixed in 16 producers; audit ATTACHED_TOO_EARLY 16 -> 0,
 Correction: the audit still lists 1 ATTACHED_TOO_EARLY, qbeta_transfer_eigenvalue_proof.py. It judges by line order; at run time the __main__ block now loads before it saves, so the edge is recorded.
 
 c_3 finding belongs to qou-00ot / qou-1g6q (c_k claims against the current witness): on the committed N=3 witness the additive c_3 needed is -974.12, while rem:q-beta-gamma-gamma-canonical-derivation says c_3 = -2 is empirically validated at a 112x residual reduction. No text changed here.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17375 merged (867a39d5f98). The c_3 finding is on an owner card in this thread (rem:q-beta-gamma-gamma-canonical-derivation); the null-c_k crash is qou-fvdf.
