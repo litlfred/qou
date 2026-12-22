@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L153",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L153",
+      "ref": "docs/coordination/owner-rulings.md#L157",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L157",
       "quote": "french and Russian sections should always be last in chapter. also should be <foreign language tag>: <locale description of contents of whats covered>"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 153"
+      "note": "from owner-rulings.md line 157"
     }
   ],
   "summary": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L153",
+  "targetLabel": "docs/coordination/owner-rulings.md#L157",
   "tags": {
     "roles": [
       "adjudicator",

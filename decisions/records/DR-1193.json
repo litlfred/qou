@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1213",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1213",
+      "ref": "docs/coordination/owner-rulings.md#L1219",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1219",
       "quote": "I want to show the brake closure for all of the fundamental particles. It could be presented in a nice compact format and could be in an annex and in the main paper is just one. One more detailed view of it explained. So the annex becomes of the reference. They're supposed to be something like a not particle dictionary. It should be a braid particle dictionary already and we need to fix it up. … D. C plus generated Lean checks"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1213"
+      "note": "from owner-rulings.md line 1219"
     }
   ],
   "summary": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1219",
   "tags": {
     "roles": [
       "adjudicator",

@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L436",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L436",
+      "ref": "docs/coordination/owner-rulings.md#L440",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L440",
       "quote": "Rulled summed trace can be relaxed.... Working assumption. Work folding conjectures"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 436"
+      "note": "from owner-rulings.md line 440"
     }
   ],
   "summary": "The summed-trace ruling is relaxed to a working assumption",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L436",
+  "targetLabel": "docs/coordination/owner-rulings.md#L440",
   "tags": {
     "roles": [
       "adjudicator",
