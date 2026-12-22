@@ -1,4 +1,4 @@
-The formula is a restriction argument: an irreducible representation of a larger Hecke algebra, restricted to the copy of $H_3$ on the first three strands, splits into the three irreducibles of $H_3$ with multiplicities given by skew tableau counts, and characters add over direct sums. The base characters are then explicit $2 \times 2$ computations in the seminormal form, all reduced to the trace of the single matrix $T_1 T_2^{-1}$.
+The formula is a restriction argument: an irreducible representation of a larger Hecke algebra, restricted to the copy of $H_3$ on the first three strands, splits into the three irreducibles of $H_3$ with multiplicities given by skew tableau counts, and characters add over direct sums. The base characters then need only three numbers for each irreducible of $H_3$, because the relations of $H_3$ and the cyclicity of the trace reduce every word to $1$, $T_1$ and $T_1 T_2$.
 
 **Restriction.** The braid $K$ lives in $H_3(R, q)$ (generators $T_1, T_2$). The
 representation $\rho_\lambda$ of $H_k(R, q)$ restricts to $H_3(R, q)$
@@ -12,29 +12,46 @@ $$
 
 The trace of $K$ on a direct sum is the sum of its traces on the summands, which is the displayed formula.
 
-**Base characters.** In the two one-dimensional channels $T_1$ and $T_2$ act by the same scalar, $q$ in $[3]$ and $-q^{-1}$ in $[1^3]$, so $T_1 T_2^{-1}$ acts by $1$, and so does any word of total exponent sum zero, in particular every power of $T_1 T_2^{-1}$. This gives $\chi^{\mathrm{sym}} = \chi^{\mathrm{alt}} = 1$ for all three rows, and the identity braid has standard character $\dim \rho_{[2,1]} = 2$.
-
-In the standard channel $[2{,}1]$ the Hoefsmit matrices are $T_1 = \mathrm{diag}(q, -q^{-1})$ and $T_2$ with diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. Put $M = T_1 T_2^{-1}$ and $h = q - q^{-1}$. The quadratic relation $T_2^2 = h T_2 + 1$ gives $T_2^{-1} = T_2 - h$, hence
+**Base characters.** Let $\tau$ be a trace function on $H_3(R, q)$, that is, a linear form with $\tau(xy) = \tau(yx)$, and put $h = q - q^{-1}$. The relation $T_i^2 = h T_i + 1$ shortens any word with a repeated letter, the braid relation $T_1 T_2 T_1 = T_2 T_1 T_2$ creates such a repetition in every longer alternating word, and cyclicity lets a letter move from one end of a word to the other. Applying $\tau$ to the two sides of the braid relation gives $h\,\tau(T_1T_2) + \tau(T_2) = h\,\tau(T_1T_2) + \tau(T_1)$, so $\tau(T_1) = \tau(T_2)$. Hence $\tau$ is determined by
 
 $$
-  \mathrm{tr}(M) = \mathrm{tr}(T_1 T_2) - h\,\mathrm{tr}(T_1).
+  a = \tau(1), \qquad b = \tau(T_1), \qquad c = \tau(T_1 T_2).
 $$
 
-With $T_1$ diagonal only the diagonal of $T_2$ enters: $\mathrm{tr}(T_1 T_2) = q\alpha - q^{-1}\gamma = -\frac{1}{q^2+1} - \frac{q^2}{q^2+1} = -1$, and $\mathrm{tr}(T_1) = q - q^{-1} = h$. So $t := \mathrm{tr}(M) = -1 - h^2 = 2 - [3]_q$, using $[3]_q = q^2 + 1 + q^{-2} = h^2 + 3$.
-
-Both $T_1$ and $T_2$ have eigenvalues $q$ and $-q^{-1}$, so each has determinant $-1$ and $\det M = 1$. The Cayley–Hamilton relation $M^2 = tM - 1$ then gives the Chebyshev recurrence $\mathrm{tr}(M^{j+1}) = t\,\mathrm{tr}(M^j) - \mathrm{tr}(M^{j-1})$, starting from $\mathrm{tr}(M^0) = 2$ and $\mathrm{tr}(M) = t$.
-
-*Figure-eight.* $4_1$ is the closure of $M^2 = (T_1 T_2^{-1})^2$, so its standard character is
+Put $M = T_1 T_2^{-1} = T_1 T_2 - h T_1$. Expanding $M^2$ gives four words, with
 
 $$
-  \mathrm{tr}(M^2) = t^2 - 2 = (2 - [3]_q)^2 - 2 .
+  \tau(T_1^2) = hb + a, \qquad
+  \tau(T_1 T_2 T_1) = \tau(T_1^2 T_2) = hc + b, \qquad
+  \tau(T_1 T_2 T_1 T_2) = \tau(T_1^3 T_2) = h(hc + b) + c .
 $$
 
-*Borromean rings.* $B_3$ is the closure of $M^3 = (T_1 T_2^{-1})^3$, and one more step of the recurrence gives
+The eight words of $M^3$ reduce in the same way; the longest one uses $(T_1T_2)^3 = (T_1T_2T_1)^2$. Collecting terms,
 
 $$
-  \mathrm{tr}(M^3) = t\,(t^2 - 2) - t = t\,(t^2 - 3)
+  \tau(M^2) = (1 - h^2)\,c + (h^3 - h)\,b + h^2 a, \qquad
+  \tau(M^3) = h^4 c - h^5 b + (1 - h^4)\,a .
+$$
+
+It remains to read $a$, $b$, $c$ off the seminormal form, where $T_1$ is diagonal, so that only the diagonal of $T_2$ enters $c$.
+
+- *Shape $[3]$.* Both generators act by $q$, so $(a, b, c) = (1, q, q^2)$. Since $hq = q^2 - 1$, both formulas give $1$.
+- *Shape $[1^3]$.* Both generators act by $-q^{-1}$, so $(a, b, c) = (1, -q^{-1}, q^{-2})$. Since $hq^{-1} = 1 - q^{-2}$, both formulas give $1$.
+- *Shape $[2{,}1]$.* Here $T_1 = \mathrm{diag}(q, -q^{-1})$, and $T_2$ has diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. So $a = 2$, $b = h$ and $c = q\alpha - q^{-1}\gamma = -\frac{1}{q^2+1} - \frac{q^2}{q^2+1} = -1$.
+
+The first two shapes agree with a direct argument: there $T_1$ and $T_2$ act by the same scalar, so $M$ acts by $1$. For the third, put $t = 2 - [3]_q$; since $[3]_q = q^2 + 1 + q^{-2} = h^2 + 3$, we have $t = -1 - h^2$.
+
+*Figure-eight.* $4_1$ is the closure of $M^2$, so its standard character is
+
+$$
+  \tau(M^2) = -(1 - h^2) + (h^4 - h^2) + 2h^2 = h^4 + 2h^2 - 1 = t^2 - 2 = (2 - [3]_q)^2 - 2 .
+$$
+
+*Borromean rings.* $B_3$ is the closure of $M^3$, so its standard character is
+
+$$
+  \tau(M^3) = -h^4 - h^6 + 2(1 - h^4) = 2 - 3h^4 - h^6 = t\,(t^2 - 3)
   = (2 - [3])\,([3]^2 - 4[3] + 1),
 $$
 
-since $t^2 - 3 = [3]^2 - 4[3] + 1$. These are the entries of the table. $\square$
+since $t^2 - 3 = [3]^2 - 4[3] + 1$. The two values are the Chebyshev traces $\mathrm{tr}(M^2)$ and $\mathrm{tr}(M^3)$ of a $2 \times 2$ matrix with $\det M = 1$ and $\mathrm{tr}(M) = t$. Finally, the identity braid has character $a = 1, 2, 1$ on the three shapes. These are the entries of the table. $\square$

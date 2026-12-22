@@ -23,7 +23,7 @@
     "bialgebra",
     "counterexample"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.LiftingDescentRoot.kahlerOmega_eq_bot_of_comul_restricts",
+  "leanRef": "qou:QOU.LiftingDescent.kahlerOmega_eq_bot_of_comul_restricts",
   "text": "jet-comul-does-not-restrict.md",
   "provenance": "authored"
 }

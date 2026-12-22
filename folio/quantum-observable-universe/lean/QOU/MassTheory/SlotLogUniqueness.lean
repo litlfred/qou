@@ -17,7 +17,7 @@ sites satisfies `F(s + t + st) = F(s) + F(t)` in `R⟦s, t⟧`. Here:
 * `primitive_coeff_cleared`: so `(n + 1) F_{n+1} = (−1)ⁿ F_1` for every `n`. Over a ring where the
   integers are units this is `F = F_1 · log(1 + t)`: **every morphism `Ĝ_m → Ĝ_a` is a scalar
   multiple of the logarithm**, and the scalar is the one free datum (`h`, the slot scale).
-  Existence is `QOU.FormalGroups.logOnePlus_subst_mulLaw`.
+  Existence is `FormalGroups.logOnePlus_subst_mulLaw`.
 
 Over any commutative ring, division-free (base-ring rule §7c). The proof reads the coefficient of
 `s¹ tᵇ` through the distribution algebra: `⟨δ₁ * δ_b, F⟩ = (b + 1) F_{b+1} + b F_b`
@@ -35,7 +35,7 @@ mass of a slot depends on the slot only through its factor. The logarithm itself
 
 namespace QOU.MassTheory.SlotLogUniqueness
 
-open MvPowerSeries QOU.FormalGroups
+open MvPowerSeries FormalGroups
 
 noncomputable section
 

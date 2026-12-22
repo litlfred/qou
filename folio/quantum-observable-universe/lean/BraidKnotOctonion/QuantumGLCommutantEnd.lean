@@ -281,10 +281,12 @@ theorem eq_sum_weightEnd {m : ℕ} (v : Tensor L d (m + 1)) :
   simp only [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.one_apply] at h
   exact h.symm
 
-/-- **F2: a nonzero invariant subspace contains a nonzero highest-weight vector.** -/
-theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tensor L d (m + 1))}
-    (hW : Invariant (uqGens q qi m) W) (hne : W ≠ ⊥) :
-    ∃ μ, ∃ v ∈ W, v ≠ 0 ∧ v ∈ hwSpaceOf q qi m μ := by
+/-- **F2, with the weight located.** A nonzero invariant subspace contains a nonzero
+highest-weight vector whose potential is the largest among the weights of the subspace. -/
+theorem exists_mem_hwSpaceOf_potential_max (q qi : L) (m : ℕ)
+    {W : Submodule L (Tensor L d (m + 1))} (hW : Invariant (uqGens q qi m) W) (hne : W ≠ ⊥) :
+    ∃ μ, (∃ v ∈ W, v ≠ 0 ∧ v ∈ hwSpaceOf q qi m μ) ∧
+      ∀ ν, (∃ v ∈ W, v ≠ 0 ∧ weightEnd ν v = v) → potential ν ≤ potential μ := by
   set T : Set (Fin d → ℕ) := {μ | μ ∈ QuantumGL.occWeights d m ∧
     ∃ v ∈ W, v ≠ 0 ∧ weightEnd μ v = v} with hT
   have hTfin : T.Finite := (QuantumGL.occWeights d m).finite_toSet.subset fun μ h => h.1
@@ -304,7 +306,11 @@ theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tens
     rw [hemp] at hmem; exact hmem
   obtain ⟨μ, hμT, hmax⟩ := Set.exists_max_image T potential hTfin hTne
   obtain ⟨-, v, hvW, hv0, hvμ⟩ := hμT
-  refine ⟨μ, v, hvW, hv0, hvμ, fun i j hij => ?_⟩
+  refine ⟨μ, ⟨v, hvW, hv0, hvμ, fun i j hij => ?_⟩, fun ν ⟨w, hwW, hw0, hwν⟩ => ?_⟩
+  swap
+  · refine hmax ν ⟨?_, w, hwW, hw0, hwν⟩
+    by_contra hν
+    exact hw0 (by rw [← hwν, weightEnd_eq_zero_of_not_mem hν, LinearMap.zero_apply])
   set u := raiseEnd q qi (m + 1) i j v with hu
   have huW : u ∈ W := hW _ (raiseEnd_mem_uqGens q qi m hij) v hvW
   rw [eq_sum_weightEnd u]
@@ -316,6 +322,12 @@ theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tens
     omega
   · rw [hu, ← hvμ, ← Module.End.mul_apply, ← Module.End.mul_apply,
       weightEnd_mul_raiseEnd_mul_weightEnd q qi hij hshift, LinearMap.zero_apply]
+
+/-- **F2: a nonzero invariant subspace contains a nonzero highest-weight vector.** -/
+theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tensor L d (m + 1))}
+    (hW : Invariant (uqGens q qi m) W) (hne : W ≠ ⊥) :
+    ∃ μ, ∃ v ∈ W, v ≠ 0 ∧ v ∈ hwSpaceOf q qi m μ :=
+  (exists_mem_hwSpaceOf_potential_max q qi m hW hne).imp fun _ h => h.1
 
 /-- The span of all highest-weight spaces. -/
 def hwAll (q qi : L) (m : ℕ) : Submodule L (Tensor L d (m + 1)) := ⨆ μ, hwSpaceOf q qi m μ
