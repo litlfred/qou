@@ -1,0 +1,8 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:hecke-separable-quantum-integers",
+  title: "Proof of Centre and separability of $H_n(R, q)$ over a commutative ring",
+  uses: ["prop:hecke-separable-quantum-integers", "prop:hoefsmit-seminormal-form"],
+  cites: ["geckpfeiffer2000"],
+});

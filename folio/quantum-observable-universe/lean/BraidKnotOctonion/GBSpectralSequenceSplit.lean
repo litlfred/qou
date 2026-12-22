@@ -1,5 +1,5 @@
 import BraidKnotOctonion.GBSpectralSequenceLimitPage
-import BraidKnotOctonion.HeckeSpecialization
+import BraidKnotOctonion.HeckeSeparable
 
 /-!
 # `QOU.BraidKnot` — the length spectral sequence, with its limit in the split case
@@ -18,7 +18,10 @@ The rank of the centre needs only that `q` is a unit
 
 Generic `[CommRing R]`; no field, no fraction.
 
-LaTeX label: `prop:gb-spectral-sequence`
+`hecke_length_limit_page_vanishing` is the vanishing in positive degree when `[1]_q, …, [n+1]_q` are
+units; the split is not needed there.
+
+LaTeX labels: `prop:gb-spectral-sequence`, `cor:hecke-length-limit-page-vanishing`
 -/
 
 namespace QOU.BraidKnot
@@ -58,5 +61,18 @@ theorem gb_spectral_sequence_full (A : Type v) [Ring A] (R : Type w) [CommRing R
       type_of% (hecke_split_abutment q qi hqi n d e) :=
   ⟨gb_spectral_sequence_converges A R, fun q qi hqi n _ d e =>
     hecke_split_abutment q qi hqi n d e⟩
+
+/-- **`cor:hecke-length-limit-page-vanishing`.** If `[1]_q, …, [n+1]_q` are units
+(`q^{m-1} [m]_q = 1 + q² + ⋯ + q^{2(m-1)}`), the late pages of the length spectral sequence of
+`H_{n+1}(R, q)` are zero in every positive cochain degree. -/
+theorem hecke_length_limit_page_vanishing {R : Type*} [CommRing R] (q qi : R) (hqi : q * qi = 1)
+    (n : ℕ) (hN : ∀ m, 1 ≤ m → m ≤ n + 1 → IsUnit (∑ i ∈ Finset.range m, q ^ (2 * i)))
+    (k : ℕ) (p : ℤ) (hp : -((n * (n + 1) / 2 : ℕ) : ℤ) ≤ p) (r : ℕ)
+    (hr : (k + 1 + 2) * (n * (n + 1) / 2) ≤ r)
+    (x : (Fin (k + 1) → Perm (Fin (n + 1))) → Perm (Fin (n + 1)) → R)
+    (hx : ZrH (permLengthData n).zlen (permHeckeC n (q - qi)) (r + 1) p (k + 1) x) :
+    ErDenom (permLengthData n).zlen (permHeckeC n (q - qi)) r p k x := by
+  obtain ⟨a, b, h⟩ := HeckeSeparable.exists_isSeparabilityFamily q qi hqi n hN
+  exact (hecke_limit_page q qi hqi n h).2.1 k p hp r hr x hx
 
 end QOU.BraidKnot

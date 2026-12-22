@@ -79,6 +79,8 @@ export default chapter({
         "gb-spectral-sequence",
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
+        "hecke-separable-quantum-integers",
+        "hecke-separable-quantum-integers-proof",
         "hecke-length-limit-page-vanishing",
         "qou-motivic-galois-instance",
         "qou-motivic-galois-instance-verification",

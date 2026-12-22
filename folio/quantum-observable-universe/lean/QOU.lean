@@ -51,6 +51,8 @@ import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeLimitTraceUnique
 import BraidKnotOctonion.HeckeSchurInRam
 import BraidKnotOctonion.HeckeSpecialization
+import BraidKnotOctonion.HeckeSeparable
+import MathlibExt.SymmetricCasimir
 import BraidKnotOctonion.HeckeCharacterTable
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes
 import BraidKnotOctonion.FullTwistScalar
