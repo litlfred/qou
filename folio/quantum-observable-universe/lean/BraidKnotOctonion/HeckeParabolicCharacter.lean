@@ -18,8 +18,8 @@ the dimension of the part of `V_ν` fixed by one diagonal matrix unit in each bl
 (`lrMult`). This is `hecke_char_parabolic`, over any field, for `q ≠ 0` not a root of unity. The
 identity determines the multiplicities (`hecke_char_parabolic_unique`).
 
-That `c^ν_{λμ}` counts Littlewood–Richardson tableaux is a separate statement
-(`prop:lr-coefficient-hecke`) and is not proved here.
+That `c^ν_{λμ}` counts Littlewood–Richardson tableaux is `prop:lr-coefficient-hecke`, proved in
+`BraidKnotOctonion/HeckeLittlewoodRichardson.lean`.
 
 -- Ref: [geckpfeiffer2000] Geck–Pfeiffer, Ch. 9 (parabolic restriction in type A)
 -- Ref: [ram1991] Ram, Invent. Math. 106 (1991)

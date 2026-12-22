@@ -16,23 +16,23 @@
     "b3_asym_MeV_at_live_alpha": "0.873536621380459821746434074985"
   },
   "ame": {
-    "b3_sym_MeV": "1.426220160000000000000000000000000000000000000000010625263498411031408",
-    "b3_asym_MeV": "0.3818774400000000000000000000000000000000000000000069370842570629967591",
+    "b3_sym_MeV": "1.42622016",
+    "b3_asym_MeV": "0.38187744",
     "ratio_asym_over_sym": "0.267754902581099400530139750654"
   },
   "relative_miss_on_ratio_pct": "-218.97720143794614583",
   "prior_candidates_same_discriminant": [
     {
       "candidate": "product_beyond_pairwise",
-      "ratio_asym_over_sym": "0.054252528888885506531"
+      "ratio_asym_over_sym": "-0.012022282643041236764"
     },
     {
       "candidate": "product_two_bond_only",
-      "ratio_asym_over_sym": "0.068345279213110018664"
+      "ratio_asym_over_sym": "0.0021232777640151313672"
     },
     {
       "candidate": "product_three_bond_only",
-      "ratio_asym_over_sym": "0.14067812717858751094"
+      "ratio_asym_over_sym": "0.075146681629278847227"
     },
     {
       "candidate": "joint_trace_abs_c3",
@@ -80,7 +80,7 @@
     {
       "name": "ALPHA_CANCELS_in_the_ratio",
       "passed": true,
-      "detail": "ratio(alpha) = -0.31856728980389109791; ratio(7*alpha) = -0.31856728980389109791; |drift| = 4.52784e-72 < 1e-40.  The individual parts DO move: b3_sym -2.74207883 -> -19.19455181."
+      "detail": "ratio(alpha) = -0.31856728980389109791; ratio(7*alpha) = -0.31856728980389109791; |drift| = 0.0 < 1e-40.  The individual parts DO move: b3_sym -2.74207883 -> -19.19455181."
     },
     {
       "name": "CHANNEL_NONVACUOUS_f_pp_ne_f_nn",
@@ -93,5 +93,9 @@
       "detail": "derived b3_asym = 0.87353662138 MeV; AME b3_asym = 0.38187744 MeV.  Both positive."
     }
   ],
-  "computedAt": "2026-10-13T11:42:04.347264+00:00"
+  "computedAt": "2026-12-22T22:08:04.047432+00:00",
+  "engine": "python",
+  "scriptFile": "b3_asym_over_sym_is_alpha_free_probe.py",
+  "scriptHash": "1751c63c04e1",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

@@ -13,7 +13,6 @@ namespace QOU.Archimedean.BalancedKernelTightness
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-open QOU.Archimedean.BalancedKernelConfluence
 
 /-- The Markov tail bound in `ℝ≥0∞`, against the complement of the
 compact window `[−R, R] = Metric.closedBall 0 R` — the shape consumed by

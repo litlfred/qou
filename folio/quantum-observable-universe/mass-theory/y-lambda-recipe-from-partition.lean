@@ -107,6 +107,8 @@ import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.SYTEnumerationBridge
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import HeckeTemperleyLieb.OcneanuWeightWenzl
+import BraidKnotOctonion.SpinSectorMeasure
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 namespace QOU.BraidsAndKnots
 
@@ -902,5 +904,149 @@ theorem yLambdaRecipe_eq_ocneanuWeight {R : Type u} [Field R] (q : R) (hq : q �
   rw [hn, (partitionFunctionZ_closed_form q n hk).2, schurPrincipal_eq_wenzl q hq lam hs hpos,
     QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
     QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum, add_comm (1 : R)]
+
+/-! ## The recipe as one statement -/
+
+/-- The numerator polynomial of the two-row weight, `P_{(m,k)}(X) = X^{2k}(1 + X² + ⋯ + X^{2(m−k)})`,
+    which is the Schur polynomial `s_{(m,k)}(1, X²)`. -/
+noncomputable def yLambdaTwoRowNum (m k : ℕ) : Polynomial ℤ :=
+  Polynomial.X ^ (2 * k) * ∑ i ∈ Finset.range (m - k + 1), Polynomial.X ^ (2 * i)
+
+/-- A partition into positive parts with at most two parts, as a pair `k ≤ m`. -/
+private theorem two_rows (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hl : lam.length ≤ 2) :
+    ∃ (m k : ℕ) (h : k ≤ m),
+      YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
+        (∀ a, lam = [a] → m = a ∧ k = 0) ∧ (∀ a b, lam = [a, b] → m = a ∧ k = b) := by
+  match lam, hs, hl with
+  | [], hs, _ => exact ⟨0, 0, le_rfl, by
+      ext ⟨i, j⟩
+      rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells, YoungDiagram.mem_ofRowLens,
+        QOU.SchurWeyl.mem_twoRow]; simp, rfl, by simp, by simp⟩
+  | [m], hs, _ => exact ⟨m, 0, Nat.zero_le _, by
+      ext ⟨i, j⟩
+      rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells, YoungDiagram.mem_ofRowLens,
+        QOU.SchurWeyl.mem_twoRow]
+      constructor
+      · rintro ⟨h1, h2⟩
+        obtain rfl : i = 0 := by simpa using h1
+        exact Or.inl ⟨rfl, by simpa using h2⟩
+      · rintro (⟨rfl, h⟩ | ⟨_, h⟩)
+        · exact ⟨by simp, by simpa using h⟩
+        · omega, by simp, by simp, by simp⟩
+  | [m, k], hs, _ => exact ⟨m, k, by simpa [List.Sorted] using hs, rfl, by simp, by simp, by simp⟩
+  | _ :: _ :: _ :: _, _, hl => exact absurd hl (by simp)
+
+/-- `[m,k]`: numerator over hook denominator, as an identity in `ℤ[X]`. -/
+private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+    {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h)
+    (hsum : lam.sum = m + k) :
+    yLambdaNum lam Polynomial.X
+      = yLambdaTwoRowNum m k * yLambdaHookDen lam (Polynomial.X : Polynomial ℤ) := by
+  apply IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField
+  have hψ : algebraMap (Polynomial ℤ) YLambdaGenericField Polynomial.X = yLambdaGenericQ := rfl
+  rw [map_mul, map_Nf, map_Hf, hψ, ← div_eq_iff (Hf_q0_ne_zero lam), ← schurPrincipal_eq_Nf_div_Hf]
+  have hq := q0_ne_zero
+  have h21 : yLambdaGenericQ ^ 2 + 1 ≠ 0 := by
+    intro h
+    have h1 : (Polynomial.X ^ 2 + 1 : Polynomial ℤ) = 0 :=
+      IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField
+        (by simp [yLambdaGenericQ] at h ⊢; exact h)
+    have := congrArg (Polynomial.eval 0) h1
+    simp at this
+  have hW := QOU.SchurWeyl.SpinSector.ocneanuWeight_twoRow_conventionD yLambdaGenericQ hq h21
+    (fun i hi => by rw [← pow_mul]; exact q0_pow_ne_one _ (by omega)) h
+  rw [← hsh, QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal _ hq h21,
+    ← schurPrincipal_eq_wenzl _ hq lam hs hpos, QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum] at hW
+  have hq2 : yLambdaGenericQ ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (q0_pow_ne_one 2 two_ne_zero)
+  have hgeom : (∑ i ∈ Finset.range (m - k + 1), yLambdaGenericQ ^ (2 * i))
+      * (yLambdaGenericQ ^ 2 - 1) = yLambdaGenericQ ^ (2 * (m - k + 1)) - 1 := by
+    simp only [pow_mul]; exact geom_sum_mul _ _
+  simp only [yLambdaTwoRowNum, map_mul, map_pow, map_sum, hψ]
+  generalize yLambdaGenericQ = t at *
+  generalize schurPrincipal lam t = S at *
+  refine mul_right_cancel₀ hq2 ?_
+  rw [mul_assoc, hgeom]
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+  rw [show k + d - k + 1 = d + 1 by omega] at *
+  have e : (t + t⁻¹) = (t ^ 2 + 1) * t⁻¹ := by field_simp
+  have hp : (t ^ 2 + 1) ^ (k + d + k) ≠ 0 := pow_ne_zero _ h21
+  have h3 : t⁻¹ ^ (k + d + k) * t ^ (k + d + k) = 1 := by rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+  have h4 : t⁻¹ ^ (d + 1) * t ^ (d + 1) = 1 := by rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+  have h5 : S / (t ^ 2 + 1) ^ (k + d + k) * (t ^ 2 + 1) ^ (k + d + k) = S := div_mul_cancel₀ _ hp
+  have h6 : (t - t⁻¹) * t = t ^ 2 - 1 := by rw [sub_mul, inv_mul_cancel₀ hq, sq]
+  rw [e, mul_pow] at hW
+  calc S * (t ^ 2 - 1)
+      = (S / (t ^ 2 + 1) ^ (k + d + k) * ((t - t⁻¹)
+          * ((t ^ 2 + 1) ^ (k + d + k) * t⁻¹ ^ (k + d + k)))) * (t ^ (k + d + k) * t) := by
+        rw [← h6]
+        linear_combination (-(S * (t - t⁻¹) * t)) * h3
+          - ((t - t⁻¹) * t⁻¹ ^ (k + d + k) * t ^ (k + d + k) * t) * h5
+    _ = (t ^ (d + 1) - t⁻¹ ^ (d + 1)) * (t ^ (k + d + k) * t) := by rw [← hW]; ring
+    _ = t ^ (2 * k) * (t ^ (2 * (d + 1)) - 1) := by
+        have : t ^ (k + d + k) * t = t ^ (2 * k) * t ^ (d + 1) := by ring
+        rw [this]; linear_combination (-(t ^ (2 * k))) * h4
+
+/-- **`prop:y-lambda-recipe-from-partition`.** Let `λ ⊢ n`, `q ≠ 0`, `q² + 1 ≠ 0` and
+    `q^{2k} ≠ 1` for `1 ≤ k ≤ n`. Then:
+
+    * step 2: `z_W/(1 − Q + z_W) = q⁴`;
+    * step 4: `Z_n = (1 + q²)^n`;
+    * `y_λ = 0` when `λ` has more than two rows, and for `λ = (m, k)`
+      `y_λ = q^{2k}(1 + q² + ⋯ + q^{2(m−k)})/(1 + q²)^n`;
+    * step 5: `y_λ = P_λ(q)/Φ₄(q)^n` for one polynomial `P_λ ∈ ℤ[X]` depending on `λ` only. -/
+theorem yLambdaRecipe_steps (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n) :
+    ∃ P : Polynomial ℤ,
+      (2 < lam.length → P = 0) ∧
+      (∀ m, lam = [m] → P = yLambdaTwoRowNum m 0) ∧
+      (∀ m k, lam = [m, k] → P = yLambdaTwoRowNum m k) ∧
+      ∀ {R : Type u} [Field R] (q : R), q ^ 2 + 1 ≠ 0 →
+        (∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) →
+        markovZW q / (1 - q ^ 2 + markovZW q) = (q ^ 2) ^ 2 ∧
+        partitionFunctionZ n q = (1 + q ^ 2) ^ n ∧
+        yLambdaRecipe lam q = Polynomial.eval₂ (Int.castRingHom R) q P
+          / Polynomial.eval₂ (Int.castRingHom R) q (Polynomial.cyclotomic 4 ℤ) ^ n := by
+  obtain ⟨hs, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
+  have hn : lam.foldr (· + ·) 0 = n := by rw [← List.sum_eq_foldr]; exact hsum
+  have main : ∀ P : Polynomial ℤ,
+      yLambdaNum lam Polynomial.X = P * yLambdaHookDen lam (Polynomial.X : Polynomial ℤ) →
+      ∀ {R : Type u} [Field R] (q : R), q ^ 2 + 1 ≠ 0 →
+        (∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) →
+        markovZW q / (1 - q ^ 2 + markovZW q) = (q ^ 2) ^ 2 ∧
+        partitionFunctionZ n q = (1 + q ^ 2) ^ n ∧
+        yLambdaRecipe lam q = Polynomial.eval₂ (Int.castRingHom R) q P
+          / Polynomial.eval₂ (Int.castRingHom R) q (Polynomial.cyclotomic 4 ℤ) ^ n := by
+    intro P hP R _ q h1 hk
+    obtain ⟨hH, hZ⟩ := partitionFunctionZ_closed_form q n hk
+    have h2 := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) q) hP
+    rw [map_mul, map_Nf, map_Hf, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X] at h2
+    have h3 : Polynomial.eval₂ (Int.castRingHom R) q (Polynomial.cyclotomic 4 ℤ) = 1 + q ^ 2 := by
+      rw [show (4 : ℕ) = 2 ^ (1 + 1) by norm_num, Polynomial.cyclotomic_prime_pow_eq_geom_sum
+        Nat.prime_two]
+      simp [Finset.sum_range_succ]
+    refine ⟨by rw [universalX_eq_lattice q h1, universalX]; ring, hZ, ?_⟩
+    rw [yLambdaRecipe, hn, hZ, h3, schurPrincipal_eq_Nf_div_Hf, h2, mul_div_cancel_right₀ _ (hH lam hlam)]
+  by_cases hl : lam.length ≤ 2
+  · obtain ⟨m, k, h, hsh, hsm, ha, hb⟩ := two_rows lam hs hl
+    refine ⟨yLambdaTwoRowNum m k, fun h => absurd hl (by omega),
+      fun a e => by obtain ⟨rfl, rfl⟩ := ha a e; rfl, fun a b e => by obtain ⟨rfl, rfl⟩ := hb a b e; rfl,
+      main _ (num_eq_twoRow lam hs hpos h hsh hsm)⟩
+  · refine ⟨0, fun _ => rfl, fun m h => absurd (by simp [h]) hl,
+      fun m k h => absurd (by simp [h]) hl, main 0 ?_⟩
+    rw [zero_mul, yLambdaNum]
+    refine Finset.prod_eq_zero (i := 2) (by rw [Finset.mem_range]; omega)
+      (Finset.prod_eq_zero (i := 0) ?_ (by simp [yLambdaCellNum]))
+    have : 2 < lam.length := by omega
+    rw [Finset.mem_range, List.getElem?_eq_getElem this]
+    exact hpos _ (List.getElem_mem this)
+
+/-- **Worked example, `λ = (1,1)` at `n = 2`**: `y_{(1,1)} = q²/(1 + q²)²`. -/
+theorem y_lambda_recipe_n2_partition_11 {R : Type u} [Field R] (q : R) (h1 : q ^ 2 + 1 ≠ 0)
+    (hq2 : q ^ 2 ≠ 1) (hq4 : q ^ 4 ≠ 1) :
+    yLambdaRecipe [1, 1] q = q ^ 2 / (1 + q ^ 2) ^ 2 := by
+  obtain ⟨P, _, _, hP, h⟩ := yLambdaRecipe_steps.{u} 2 [1, 1] (by decide)
+  rw [(h q h1 fun k hk hk2 => by interval_cases k <;> assumption).2.2, hP 1 1 rfl,
+    show (4 : ℕ) = 2 ^ (1 + 1) by norm_num, Polynomial.cyclotomic_prime_pow_eq_geom_sum
+      Nat.prime_two]
+  simp [yLambdaTwoRowNum, Finset.sum_range_succ]
 
 end QOU.BraidsAndKnots
