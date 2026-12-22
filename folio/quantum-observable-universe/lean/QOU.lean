@@ -1946,6 +1946,7 @@ import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
 import QOU.MassTheory.ExteriorSquarePermIrreducible
+import QOU.MassTheory.ExteriorSquareSpechtHooks
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
 import QOU.MassTheory.FigureEightGluingFromMonodromy
