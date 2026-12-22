@@ -25,3 +25,6 @@ Two-channel W, Markov weights at z_D: a=1.5136, b=0.4973, no zero-pressure state
 
 ## 2026-12-13 — Two-channel W
 Markov weights at z_D: a=1.5136, b=0.4973, no zero-pressure state. docs/audits/diatomic/2026-12-12-bound-weight-two-channel-findings.md (PR #13868, open).
+
+## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
+The lattice-bond no-go is proved in Lean (commit c10ccc9a234, branch claude/project-thread-fw5x6e, QOU/FluidDynamics/LatticeBondNoGo.lean): a pair weight mu >= 0 never satisfies the zero-pressure condition, for every V, z <= V-1 and N >= 1, and a bound state forces mu < 0. With the Hecke-trace negatives (13-12 two-channel, Frobenius weights, w-continuation), every corpus weight tried is positive. What is still missing is a construction: a bonded-pair weight with negative value (the antisymmetric channel) as a fixed channel weight, or a derived volume map V(k). None is in the corpus. Stays open.
