@@ -567,6 +567,8 @@ import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
 import MathlibExt.SheafCohomologyVanishing
+import MathlibExt.SL2BinaryForms
+import MathlibExt.SL2ClebschGordan
 import MathlibExt.Sl2Classification
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
@@ -6597,6 +6599,8 @@ import QOU.Transcendental.RpowSqrtHelpers.RealLtSqrtOfSqLt
 import QOU.Transcendental.RpowSqrtHelpers.RealSqrtLtOfLtSq
 import QOU.Transcendental.RpowSqrtHelpers.SqrtAddInvGeTwo
 import QOU.Transcendental.SqueezeModulus
+import QOU.Transcendental.Representations.SU2Group
+import QOU.Transcendental.Representations.SU2Irreducibles
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
 import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
