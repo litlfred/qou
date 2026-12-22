@@ -13,8 +13,9 @@ export default proposition({
     "markov-trace",
     "uniqueness",
   ],
-  lean: { ref: "qou:QOU.Archimedean.rj_canonical_inner_product",
-    validation: "not_checked",
+  lean: {
+    ref: "qou:QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form",
+    validation: "leanok",
   },
   uses: [
     "prop:cohomological-embedding",
@@ -24,18 +25,20 @@ export default proposition({
     "wenzl1988",
     "jones1987",
   ],
-  provedIn: {
-    cite: "rosso-jones1993",
-    locator:
-      "Thm. 1 & §3 (torus-knot Adams-operation hook formula for general coprime (r, s)); Markov trace character weights w_λ = d_λ(q)/[2]_q^r, two-row radical, and Schur orthogonality on R(H_r(q)) in wenzl1988, §2–§3, Thm. 3.4 & jones1987, §5–§6",
-  },
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The general-$r$ Markov-trace character-weight descent $\\langle [\\lambda], [\\mu]\\rangle_{\\mathrm{RJ}} = d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ ($w_\\lambda = d_\\lambda(q)/[2]_q^r$, radical spanned by partitions with more than two rows) and the coprime torus-knot hook formula $[2]_q^r\\,\\mathrm{tr}_M(\\gamma^s) = [r+1]_q q^{s(r-1)} - [r-1]_q q^{s(r-3)}$ are cited (`provedIn`) to Rosso--Jones Thm. 1 / §3 and Wenzl §2--§3, Thm. 3.4 (see also Jones §5--§6); `rj_canonical_inner_product.lean` and `RossoJonesH4.lean` machine-check the $r = 2, 3, 4$ cases and Markov parameter $z_D = q^2/[2]_q$.",
+      date: "2026-12-22",
+      body:
+        "Proved instead of cited (`qou-q425`). `QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form` " +
+        "(`BraidKnotOctonion/RossoJonesForm.lean`) states all three parts for every $r = n + 1$, over a field of " +
+        "characteristic zero with $q \\neq 0$ not a root of unity: existence and uniqueness of the Markov trace at " +
+        "$z = q^3/(q^2+1) = q^2/[2]_q$; $[2]_q^r\\,\\mathrm{tr}_M = \\sum_\\lambda d_\\lambda \\chi_\\lambda$; the values " +
+        "$d_\\lambda \\delta_{\\lambda\\mu}$ for any choice of minimal idempotents; the radical; that diagonality with the value " +
+        "at $1$ leaves the form undetermined once there are two two-row classes; the full twist scalar; and for " +
+        "$\\gcd(r, s) = 1$ the signed hook sum, its closed form and the Jones polynomial of $\\tau(r, s)$ at $t = q^{-2}$ in " +
+        "closed form. Rosso--Jones, Wenzl and Jones stay in `cites` as the original sources.",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration rj_canonical_inner_product proves that the Markov parameter is $q^2/[2]_q$, the hook-product identity $\\prod_{i<r}[2+i] = [r+1]\\prod_{i<r}[r-i]$, and part (iii) at $r = 2$; the descent of $\\mathrm{tr}_M$ to the form $d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ on $R(H_r(q))$ for general $r$ is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",
@@ -52,7 +55,7 @@ export default proposition({
       kind: "status",
       date: "2026-10-10",
       body:
-        "**Lean status: partial, sorry-free.** `QOU/Archimedean/rj_canonical_inner_product.lean` " +
+        "**Lean status on 2026-10-10.** `QOU/Archimedean/rj_canonical_inner_product.lean` " +
         "no longer carries the self-assuming `HeckeRepRingContext` (its fields " +
         "`claim_unique_up_to_scalar`, false, and `jonesPoly_eq_eval`, the convention-C sum, were " +
         "projected out as theorems). Proved over a generic field: `z = q^2/[2] = z_D`; the " +
@@ -68,7 +71,7 @@ export default proposition({
         "Markov uniqueness holds for every `r` (`QOU/IwahoriHecke/JonesNormalForm.lean`), and " +
         "`QOU/IwahoriHecke/MarkovTransfer.lean` shows the torus-braid trace is the same in every " +
         "Hecke-family algebra, so a closed form at a given `r` needs one model with a Markov " +
-        "trace. Part (iii) for general `r` is not formalised; it is cited and checked in " +
+        "trace. Part (iii) for general `r` is proved since 2026-12-22 (note above); it was also checked in " +
         "exact arithmetic for `r = 2, 3, 4` by `computations/probes/rj_inner_product_conventionD_torus_probe.py`. " +
         "Bean `qou-q425`.",
     },
