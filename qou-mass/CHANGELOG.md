@@ -8,6 +8,17 @@ witness-JSON change (modulo timestamps), any removed or renamed public symbol,
 or any default change; **MINOR** for new public symbols, optional kwargs or
 observables; **PATCH** for fixes, performance and docs.
 
+## Unreleased
+
+### Fixed
+
+- **`predict_nucleon("p")` returned the hydrogen atom.** It read the row's
+  `composite_mass` (938.7830884 MeV, electron included) in place of the free
+  proton row (938.2720894 MeV). The neutron value is unchanged.
+- The golden values in `tests/test_p2_integration.py` are those of the
+  witnesses the package now ships. Nine of them were an earlier vintage.
+- `_internal/` and the bundled witnesses re-synced from `computations/`.
+
 ## 1.0.0 — 2026-08-15
 
 **MAJOR — every bundled `tr_M` value changes.** This is a data release: no

@@ -96,4 +96,14 @@ theorem exists_solution_ordinary (hfact : ∀ n : ℕ, IsUnit (n.factorial : R))
   obtain ⟨c, ⟨hc0, hc⟩, -⟩ := exists_unique_ordinary hfact Δ u₀
   exact ⟨c, hc0, hc, factorial_smul_coeff Δ u₀ hc0 hc⟩
 
+/-- **Existence, both forms.** The statement of `prop:q-heat-equation-exists`: over any
+commutative ring the divided-power solution exists, and, if every `n!` is a unit of `R`, so
+does the ordinary power-series solution with `n! cₙ = (-Δ)ⁿ u₀`. -/
+theorem exists_solution_both (Δ : V →ₗ[R] V) (u₀ : V) :
+    (∃ u : ℕ → V, u 0 = u₀ ∧ IsSolution Δ u ∧ ∀ n, u n = ((-Δ) ^ n) u₀) ∧
+    ((∀ n : ℕ, IsUnit (n.factorial : R)) →
+      ∃ c : ℕ → V, c 0 = u₀ ∧ (∀ n : ℕ, ((n : R) + 1) • c (n + 1) = -Δ (c n)) ∧
+        ∀ n : ℕ, ((n.factorial : ℕ) : R) • c n = ((-Δ) ^ n) u₀) :=
+  ⟨exists_solution Δ u₀, fun hfact => exists_solution_ordinary hfact Δ u₀⟩
+
 end QOU.QHeatEquation

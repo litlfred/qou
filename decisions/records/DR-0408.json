@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L581",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L581",
+      "ref": "docs/coordination/owner-rulings.md#L774",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L774",
       "quote": "work - … rhombic embedding … forced by q … can we get angles from q-tetraherda on netwrok ?"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 581"
+      "note": "from owner-rulings.md line 774"
     }
   ],
   "summary": "Derive the isoradial angles from q-tetrahedra on the network",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L581",
+  "targetLabel": "docs/coordination/owner-rulings.md#L774",
   "tags": {
     "roles": [
       "adjudicator",

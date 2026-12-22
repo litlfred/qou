@@ -24,7 +24,8 @@ Markov-trace (static loop / partition-function) mass. These lemmas pin the
 two algebraic facts the resolution rests on:
 
 1. `𝔈₀` factorises to `m_e / (q(q−1))`;
-2. `ε(Δ) · 𝔈₀` is the closed form `m_e (q+1)(q²−2q−1) / (2q³)`.
+2. `ε(Δ) · 𝔈₀` is the closed form `m_e (q+1) P₁₂(q) / (4q⁸)` for the
+   full-twist nucleon difference `Δ`.
 
 `ℏ_q^E = (q−1)/q` (energy-scale action-per-tick) is **distinct** from the
 Hecke parameter `h = q − q⁻¹`; they are kept separate here.
@@ -76,33 +77,34 @@ theorem E0_eq (me : R) (q d : Rˣ) :
 
 variable [Invertible (2 : R)]
 
-/-- Coordinate sum (the functional `σ ↦ 1`, which is not a counit) of the `N=0`
-    neutron−proton NF difference, in `q`
-    (via `h = q − q⁻¹`): `ε(Δ) = (q²−1)(q²−2q−1) / (2q²)`. Matches
-    `QBetaCounitTrace.epsNP_q`. -/
-def epsNPq (q : Rˣ) : R :=
-  ((q : R) ^ 2 - 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 2
+/-- The degree-12 factor of the counit of the full-twist nucleon difference,
+    `P₁₂(q) = q¹² + q¹¹ − 6q¹⁰ − 10q⁹ + 6q⁸ + 15q⁷ − 6q⁶ − 15q⁵ + 6q⁴ + 10q³
+    − 6q² − q + 1`. -/
+def P12 (x : R) : R :=
+  x ^ 12 + x ^ 11 - 6 * x ^ 10 - 10 * x ^ 9 + 6 * x ^ 8 + 15 * x ^ 7 - 6 * x ^ 6
+    - 15 * x ^ 5 + 6 * x ^ 4 + 10 * x ^ 3 - 6 * x ^ 2 - x + 1
 
-/-- **Q_β closed form.** The β-decay Q-value as *(net reduction content)*
-    `×` *(per-Hecke-step energy)*:
-    `Q_β = ε(Δ) · 𝔈₀ = m_e (q+1)(q²−2q−1) / (2q³)`. -/
+/-- Frobenius counit of the full-twist neutron−proton difference `Δ`, in `q`:
+    `ε(Δ) = (q²−1)·P₁₂(q) / (4q⁷)`. The word-level computation that produces
+    it is `QOU.Nuclear.QbetaCounitClosedForm.eps_in_Q`. -/
+def epsNPq (q : Rˣ) : R :=
+  ((q : R) ^ 2 - 1) * P12 (q : R) * ⅟(2 : R) ^ 2 * (↑q⁻¹ : R) ^ 7
+
+/-- **Q_β closed form.** The counit of the full-twist difference times the
+    per-Hecke-step energy: `ε(Δ)·𝔈₀ = m_e (q+1) P₁₂(q) / (4q⁸)`. -/
 theorem Qbeta_closed (me : R) (q d : Rˣ) (hd : (d : R) = (q : R) - 1) :
     epsNPq q * E0 me q d
-      = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
-          * (↑q⁻¹ : R) ^ 3 := by
+      = me * ((q : R) + 1) * P12 (q : R) * ⅟(2 : R) ^ 2 * (↑q⁻¹ : R) ^ 8 := by
   have hdi : (↑d⁻¹ : R) * (d : R) = 1 := Units.inv_mul d
   have hq2 : (q : R) ^ 2 - 1 = (d : R) * ((q : R) + 1) := by rw [hd]; ring
-  calc epsNPq q * E0 me q d
-      = ((q : R) ^ 2 - 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
-            * (↑q⁻¹ : R) ^ 2
-          * (me * (↑d⁻¹ : R) ^ 2 * ((d : R) * (↑q⁻¹ : R))) := rfl
-    _ = (d : R) * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
-            * (↑q⁻¹ : R) ^ 2
-          * (me * (↑d⁻¹ : R) ^ 2 * ((d : R) * (↑q⁻¹ : R))) := by rw [hq2]
-    _ = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
-            * (↑q⁻¹ : R) ^ 3
-          * (((↑d⁻¹ : R) * (d : R)) * ((↑d⁻¹ : R) * (d : R))) := by ring
-    _ = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
-            * (↑q⁻¹ : R) ^ 3 := by rw [hdi, mul_one, mul_one]
+  rw [E0_eq]
+  unfold epsNPq
+  rw [hq2]
+  calc (d : R) * ((q : R) + 1) * P12 (q : R) * ⅟(2 : R) ^ 2 * (↑q⁻¹ : R) ^ 7
+          * (me * (↑q⁻¹ : R) * (↑d⁻¹ : R))
+      = me * ((q : R) + 1) * P12 (q : R) * ⅟(2 : R) ^ 2 * (↑q⁻¹ : R) ^ 8
+          * ((↑d⁻¹ : R) * (d : R)) := by ring
+    _ = me * ((q : R) + 1) * P12 (q : R) * ⅟(2 : R) ^ 2 * (↑q⁻¹ : R) ^ 8 := by
+          rw [hdi, mul_one]
 
 end QOU.Interactions.QBetaEnergyScale

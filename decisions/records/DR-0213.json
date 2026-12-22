@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L182",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L182"
+      "ref": "docs/coordination/owner-rulings.md#L372",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L372"
     }
   ],
   "effects": [
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 182"
+      "note": "from owner-rulings.md line 372"
     }
   ],
   "summary": "Top-level Rust `crates/` workspace, domain-neutral `gs-basis`, `tool-defs/` KG registration, and 80-dps proton-pinned `qou-values` architecture (Owner card decisions `A1`, `A2`…",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L182",
+  "targetLabel": "docs/coordination/owner-rulings.md#L372",
   "tags": {
     "roles": [
       "adjudicator",

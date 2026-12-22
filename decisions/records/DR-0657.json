@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L794",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L794",
+      "ref": "docs/coordination/owner-rulings.md#L989",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L989",
       "quote": "Keep class, add bridge"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 794"
+      "note": "from owner-rulings.md line 989"
     }
   ],
   "summary": "Form B's Lean class keeps its measure fields; a bridge records the Betti route",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L794",
+  "targetLabel": "docs/coordination/owner-rulings.md#L989",
   "tags": {
     "roles": [
       "adjudicator",

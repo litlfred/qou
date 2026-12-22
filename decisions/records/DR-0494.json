@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L667",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L667",
+      "ref": "docs/coordination/owner-rulings.md#L860",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L860",
       "quote": "Record, binding OPEN (Rec.)"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 667"
+      "note": "from owner-rulings.md line 860"
     }
   ],
   "summary": "Binding: record the indefinite-glue negative; ⁴He binding is OPEN",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L667",
+  "targetLabel": "docs/coordination/owner-rulings.md#L860",
   "tags": {
     "roles": [
       "adjudicator",

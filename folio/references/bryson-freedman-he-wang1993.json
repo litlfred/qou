@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "bryson-freedman-he-wang1993",
+  "library": {
+    "docId": "arxiv-math-9301212v1",
+    "dir": "library/arxiv-math-9301212v1",
+    "pdf": "library/arxiv-math-9301212v1/9301212v1.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5,
+    "arxiv": "math/9301212v1"
+  },
   "type": "article-journal",
   "title": "Möbius invariance of knot energy",
   "author": [
