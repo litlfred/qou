@@ -9,7 +9,7 @@ tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:39Z
-updated_at: 2026-12-22T17:06:40Z
+updated_at: 2026-12-22T17:14:28Z
 parent: b9cj
 ---
 
@@ -27,3 +27,5 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-22: Lean done, owner card open
 Items 1-4 of `prop:cell-depth-truncation` are proved on H_n(q) itself in `QOU/MassTheory/Backing/CellDepthTruncationHecke.lean` (branch claude/project-thread-e5cdx0, commit b40d1c4cac, no PR yet). It is sorry-free with standard axioms, uses no Kazhdan-Lusztig theory, and adds no strangler finding. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgSD43cghUTvNrbNS5Qx3F7E asks whether to retire this conjecture to fsh-guts (recommended), also retire conj:mass-formula-regime-switching, add the proof only, or change nothing.
+
+2026-12-22: the earlier card was replaced by cmsg_01H9cBvdoT3vcjHkS7QAyTqgBu8g5vjLTfgvUTijndjf7S, which also covers qou-3f2n. The edited proposition needs a fresh agreement verdict before its PR.

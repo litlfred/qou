@@ -9,7 +9,7 @@ tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:37Z
-updated_at: 2026-12-22T17:08:28Z
+updated_at: 2026-12-22T17:14:28Z
 parent: b9cj
 ---
 
@@ -30,3 +30,6 @@ Read for the "finite ones first" pass and found it is not finite as it stands: t
 
 ## 2026-12-22: claimed by thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p)
 The partition-indexed program in the block's Evidence paragraph is explicit, so its optimal duals can be computed exactly for every finite index set and every nonnegative weight. Formalising that in Lean over an ordered commutative ring; it decides whether the duals can carry a nuclear datum (Z, N, A). An owner card follows before any PR.
+
+## 2026-12-22: refuted for the program on record, owner card open
+`QOU/MassTheory/Backing/PartitionShadowPrice.lean` (branch claude/project-thread-e5cdx0, 5e78dd9c02, no PR yet; sorry-free, standard axioms, no strangler finding) finds every optimal dual of the partition-indexed program, for any index set and weights >= 0. With x >= 0 the optimal set is u0 = min g, g u <= g - min g, so prices are not unique and zero is always optimal. With x free, g u = g - u0, unique where g is nonzero. The box constraint x >= -M is taken as inactive. In both forms a price on a nonzero-weight block is <= 1, while 2[2][7], 2[4]^2, 3[2][7], [3][7] exceed 1 at every q > 0. The program contains no (Z, N, A). A block of zero weight has a free price, so nothing is claimed there; the Coulomb coefficient is not covered. The committed 3-strand duals (1, 1, unidentified) agree. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgBu8g5vjLTfgvUTijndjf7S. If the block is replaced, 14 citing blocks need review.
