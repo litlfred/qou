@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T11:51:01Z
-updated_at: 2026-12-22T16:52:14Z
+updated_at: 2026-12-22T16:54:18Z
 parent: qou-59vq
 ---
 
@@ -102,3 +102,6 @@ Was in-progress with no bean update since 2026-08-16 and no main commit naming i
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:52:14Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — resolved, PR open (self-serve; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+All three items checked on main: (1) Schur-Weyl residual is 5.9e-51 PASS in crystal, lp_dual and refinement (the straddle fix of #5260 reached all three through refinement's proton-table loader). (2) crystal WRONG_SIGN, now sum/target = -64.04: the probe's honest outcome for the crystal-weight Delta_lambda candidate, same refuted class as PROBE 4 (docs/audits/2026-05-25-option-e-crystal-weight-delta-lambda.md); not a regression. (3) Deprecated M_P/M_N/M_D_MEV imports replaced by the *_VALIDATION names in PR litlfred/qou#17406 (issue #17405); witness values unchanged. Complete when #17406 merges.
