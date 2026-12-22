@@ -1712,6 +1712,7 @@ import QOU.InformationTheory.CountingModuliGrade
 import QOU.InformationTheory.DimqRegularisationIdentities
 import QOU.InformationTheory.DispersionSuppressionScale
 import QOU.InformationTheory.EulerCharacteristicOfHochschild
+import QOU.InformationTheory.FLWJonesWenzlDensity
 import QOU.InformationTheory.GCTPerRankObstruction
 import QOU.InformationTheory.GeometryOfIncompleteness
 import QOU.InformationTheory.GradedGodelCompletenessAndInnerOuterCA
