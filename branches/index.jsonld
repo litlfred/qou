@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-1nclwx/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-1nclwx/_build-record.json"
+      },
+      "slug": "claude-project-thread-1nclwx",
+      "branch": "claude/project-thread-1nclwx",
+      "commit": "894ece56295e8b3f40818b379b3ab5a4bbd8b241",
+      "builtAt": "2026-12-22T18:53:34Z",
+      "pr": 17493,
+      "title": "Blocks for three dilogarithm results the 5\u2082 files already prove"
+    },
+    {
       "@id": "./claude-voice-measurement-observation/",
       "@type": [
         "prov:Entity",
