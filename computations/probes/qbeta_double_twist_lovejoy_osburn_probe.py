@@ -441,11 +441,12 @@ def main() -> int:
     pslq_83 = mp.pslq([A0_83, pi2], tol=mp.mpf("1e-65"), maxcoeff=10000)
 
     # Discrete finite-t optimal-truncation convergence checks (t = 0.1, 0.05, 0.025)
-    disc_61_neg = [habiro_opt_trunc(2, 1, mp.exp(mp.mpf(tt)), n_cap=55)[2] for tt in ("0.1", "0.05", "0.025")]
-    disc_83 = [habiro_opt_trunc(2, 2, mp.exp(mp.mpf(tt)), n_cap=50)[2] for tt in ("0.1", "0.05", "0.025")]
-    disc_61_pos = [habiro_opt_trunc(1, 2, mp.exp(mp.mpf(tt)), n_cap=65)[2] for tt in ("0.1", "0.05", "0.025")]
-    # The saddle values are checked against the discrete minimal terms, not only for order.
     ts = [mp.mpf(tt) for tt in ("0.1", "0.05", "0.025")]
+    disc_61_neg, disc_83, disc_61_pos = (
+        [habiro_opt_trunc(m, p, mp.exp(t), n_cap=n_cap)[2] for t in ts]
+        for m, p, n_cap in ((2, 1, 55), (2, 2, 50), (1, 2, 65))
+    )
+    # The saddle values are checked against the discrete minimal terms, not only for order.
     lim_61_neg, lim_61_pos, lim_83 = (_extrapolate_t_to_0(ts, d) for d in (disc_61_neg, disc_61_pos, disc_83))
     limits_ok = max(abs(lim_61_neg - pi2_over_8), abs(lim_61_pos - A0_61_pos), abs(lim_83 - A0_83)) < mp.mpf("0.01")
     conv_61_neg_ok = disc_61_neg[0] < disc_61_neg[1] < disc_61_neg[2] < pi2_over_8
