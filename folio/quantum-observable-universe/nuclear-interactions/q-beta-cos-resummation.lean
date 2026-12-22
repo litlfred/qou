@@ -1,9 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.Tactic
 
 
@@ -534,72 +532,59 @@ theorem cos_resummation_contracts (q : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ)
   rw [abs_le]
   constructor <;> linarith
 
-/-- The spectrum posited for the transfer matrix: over `ℂ` its characteristic polynomial has the
-two roots `e^{iα}` and `e^{-iα}`. -/
-def HasEigenphase (M : Matrix (Fin 2) (Fin 2) ℝ) (α : ℝ) : Prop :=
-  (M.map Complex.ofReal).charpoly.roots
+/-- The spectrum posited for the transfer operator on a finite-dimensional complex space: its
+characteristic polynomial has exactly the two roots `e^{iα}` and `e^{-iα}`. -/
+def HasEigenphase {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (M : Module.End ℂ V) (α : ℝ) : Prop :=
+  (LinearMap.charpoly M).roots
     = {Complex.exp (α * Complex.I), Complex.exp (-(α * Complex.I))}
 
-/-- A real `2 × 2` matrix with eigenvalues `e^{±iα}` has trace `2 cos α`. -/
-theorem trace_eq_two_cos {M : Matrix (Fin 2) (Fin 2) ℝ} {α : ℝ} (hM : HasEigenphase M α) :
-    M.trace = 2 * Real.cos α := by
-  have h := Matrix.trace_eq_sum_roots_charpoly (M.map Complex.ofReal)
-  rw [hM] at h
-  have ht : (M.map Complex.ofReal).trace = ((M.trace : ℝ) : ℂ) := by
-    simp [Matrix.trace, Matrix.diag]
-  rw [ht] at h
-  have hc : ((M.trace : ℝ) : ℂ) = ((2 * Real.cos α : ℝ) : ℂ) := by
-    rw [h]
-    push_cast
-    rw [Complex.two_cos]
-    simp [neg_mul]
-  exact_mod_cast hc
+/-- An operator with eigenvalues `e^{±iα}` has trace `2 cos α`. -/
+theorem trace_eq_two_cos {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {M : Module.End ℂ V} {α : ℝ} (hM : HasEigenphase M α) :
+    LinearMap.trace ℂ V M = 2 * (Real.cos α : ℂ) := by
+  let b := Module.finBasis ℂ V
+  have h := (LinearMap.toMatrix b b M).trace_eq_sum_roots_charpoly
+  rw [LinearMap.charpoly_toMatrix, hM, ← LinearMap.trace_eq_matrix_trace] at h
+  rw [h, Complex.ofReal_cos, Complex.two_cos]
+  simp [neg_mul]
 
-/-- The posited spectrum is realised by a rotation, so the hypothesis is consistent. -/
-theorem hasEigenphase_rotation (α : ℝ) :
-    HasEigenphase !![Real.cos α, -Real.sin α; Real.sin α, Real.cos α] α := by
-  have hp : ((!![Real.cos α, -Real.sin α; Real.sin α, Real.cos α] :
-      Matrix (Fin 2) (Fin 2) ℝ).map Complex.ofReal).charpoly
-      = (Polynomial.X - Polynomial.C (Complex.exp (α * Complex.I)))
-        * (Polynomial.X - Polynomial.C (Complex.exp (-(α * Complex.I)))) := by
-    have e1 : Complex.exp (α * Complex.I) + Complex.exp (-(α * Complex.I))
-        = 2 * Complex.cos α := by rw [Complex.two_cos, neg_mul]
-    have e2 : Complex.exp (α * Complex.I) * Complex.exp (-(α * Complex.I)) = 1 := by
-      rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
-    have hs := Complex.sin_sq_add_cos_sq (α : ℂ)
-    have hdet : Complex.cos α * Complex.cos α - -Complex.sin α * Complex.sin α = 1 := by
-      linear_combination hs
-    rw [Matrix.charpoly_fin_two]
-    have ht : ((!![Real.cos α, -Real.sin α; Real.sin α, Real.cos α] :
-        Matrix (Fin 2) (Fin 2) ℝ).map Complex.ofReal).trace = 2 * Complex.cos α := by
-      simp [Matrix.trace_fin_two, two_mul]
-    have hd : ((!![Real.cos α, -Real.sin α; Real.sin α, Real.cos α] :
-        Matrix (Fin 2) (Fin 2) ℝ).map Complex.ofReal).det = 1 := by
-      rw [Matrix.det_fin_two]
-      simpa using hdet
-    rw [ht, hd, ← e1, ← e2, map_add, map_mul]
-    ring
+/-- The posited spectrum occurs, for the diagonal operator on `ℂ × ℂ`. -/
+theorem exists_hasEigenphase (α : ℝ) : ∃ M : Module.End ℂ (ℂ × ℂ), HasEigenphase M α := by
+  have hc : ∀ a : ℂ, LinearMap.charpoly (a • (1 : Module.End ℂ ℂ))
+      = Polynomial.X - Polynomial.C a := by
+    intro a
+    have hX := (LinearMap.charpoly_monic (a • (1 : Module.End ℂ ℂ))).eq_X_add_C
+      (by rw [LinearMap.charpoly_natDegree, Module.finrank_self])
+    have h0 := LinearMap.congr_fun (LinearMap.aeval_self_charpoly (a • (1 : Module.End ℂ ℂ))) 1
+    rw [hX] at h0 ⊢
+    have h1 : a + (LinearMap.charpoly (a • (1 : Module.End ℂ ℂ))).coeff 0 = 0 := by
+      simpa [Algebra.algebraMap_eq_smul_one] using h0
+    rw [eq_neg_of_add_eq_zero_right h1, map_neg, ← sub_eq_add_neg]
+  refine ⟨LinearMap.prodMap (Complex.exp (α * Complex.I) • 1)
+    (Complex.exp (-(α * Complex.I)) • 1), ?_⟩
   unfold HasEigenphase
-  rw [hp, Polynomial.roots_mul
+  rw [LinearMap.charpoly_prodMap, hc, hc, Polynomial.roots_mul
     (mul_ne_zero (Polynomial.X_sub_C_ne_zero _) (Polynomial.X_sub_C_ne_zero _)),
     Polynomial.roots_X_sub_C, Polynomial.roots_X_sub_C]
   rfl
 
 /-- **`prop:q-beta-cos-resummation`.** For every base value `Q` and every `q`:
 1. dressing by `cos α` cannot raise `|Q|`;
-2. if the transfer matrix `M` has eigenvalues `e^{±iα}`, half its trace is `cos α`;
+2. if the transfer operator `M` has eigenvalues `e^{±iα}`, half its trace is `cos α`;
 3. for `q > 0`, `q ≠ 1`, the bar involution does not negate `α`:
    `α(q⁻¹) + α(q) = (q² - 1)² / (2q²) ≠ 0`.
 The spectrum in item 2 is an open input; items 1 and 3 assume nothing. -/
 -- Ref: [leitner2026] prop:q-beta-cos-resummation
 theorem q_beta_cos_resummation_full (q Q : ℝ) :
     |Q * Real.cos (eigenphase q)| ≤ |Q| ∧
-    (∀ M : Matrix (Fin 2) (Fin 2) ℝ, HasEigenphase M (eigenphase q) →
-      Q * (M.trace / 2) = Q * Real.cos (eigenphase q)) ∧
+    (∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (M : Module.End ℂ V),
+      HasEigenphase M (eigenphase q) →
+        LinearMap.trace ℂ V M / 2 = (Real.cos (eigenphase q) : ℂ)) ∧
     (0 < q → q ≠ 1 →
       eigenphase q⁻¹ + eigenphase q = (q ^ 2 - 1) ^ 2 / (2 * q ^ 2) ∧
         eigenphase q⁻¹ ≠ -eigenphase q) := by
-  refine ⟨?_, fun M hM => ?_, fun hq hq1 =>
+  refine ⟨?_, fun V _ _ _ M hM => ?_, fun hq hq1 =>
     ⟨eigenphase_bar_even_sum q hq.ne', eigenphase_not_bar_odd q hq hq1⟩⟩
   · rw [abs_mul]
     exact mul_le_of_le_one_right (abs_nonneg Q) (Real.abs_cos_le_one _)
@@ -622,3 +607,4 @@ end QOU.Interactions
 #print axioms QOU.Interactions.eigenphase_mirror_covariant_projection_bar_odd
 #print axioms QOU.Interactions.eigenphaseC_bar_involution
 #print axioms QOU.Interactions.q_beta_cos_resummation
+#print axioms QOU.Interactions.q_beta_cos_resummation_full

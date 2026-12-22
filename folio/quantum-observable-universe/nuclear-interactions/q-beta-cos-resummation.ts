@@ -43,7 +43,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "lean.ref now covers all three claims (bean qou-mybv): the contraction, half the trace equal to cos alpha derived from the posited eigenvalues e^{+-i alpha} of the characteristic polynomial, and the bar defect of alpha. The old target assumed the trace value it concluded. The spectrum stays an open input; a rotation realises it (`hasEigenphase_rotation`)." },
+    { kind: "status", date: "2026-12-22", body: "lean.ref now covers all three claims (bean qou-mybv): the contraction, half the trace equal to cos alpha derived from the posited eigenvalues e^{+-i alpha} of the characteristic polynomial, and the bar defect of alpha. The old target assumed the trace value it concluded. The spectrum stays an open input; a diagonal operator realises it (`exists_hasEigenphase`)." },
     {
       kind: "refined-framing",
       date: "2026-10-10",
