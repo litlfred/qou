@@ -32,3 +32,6 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)": step 7, Delta3(qdet3) = qdet3 (x) qdet3, then the quotient O_q(SL3).
+### Steps 7 and 8 done (local branch wip-oqsl3; copies in /mnt/project-files/backlog-lanes-2026-12-20/)
+`OqMatGroupLike.lean`: `Delta3_qdet3` (Delta(qdet3) = qdet3 (x) qdet3), from the q-alternating row minors `minor2`, `minor3`. `OqSL3.lean`: `mul_cof`, `cof_mul` (x cof = cof x = qdet3), `OqSL3` = O_q(M3)/(qdet3 - 1), `u_mul_v`, `v_mul_u`, `lift`, `comul`, `counit`. Any CommRing, any unit q, standard axioms.
+Next: the antipode as an anti-homomorphism (v satisfies the opposite FRT relations), S^2(u_ij) = q^{2(i-j)} u_ij, then PBW (spanning, independence).

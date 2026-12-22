@@ -2,7 +2,7 @@
 # qou-nuw5
 $schema: bean/1.0.0
 title: 45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -24,3 +24,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 Thread "Work the backlog, lane 1 of 3 (evening)". arXiv is reachable from this container, so the arXiv papers among the 40 `uploads/` rows can be re-verified.
 
 36 of 40 rows re-pointed to arXiv (title and first author matched), patch lane1-bib-ledger.patch in project files, PR to follow. Left: gromov1982, klein1888, mostow1968, pham1965, and the 13 qou-private rows.
+
+## 2026-12-22
+PR #17310 merged: the 36 arXiv rows are re-pointed. Left: the 4 non-arXiv and 13 qou-private rows.
