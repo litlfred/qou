@@ -336,32 +336,69 @@ def main() -> int:
             + f". Endpoint patterns: {endpoint}.",
         )
 
-        # W5: All-roots polyroots completeness verification
-        missed: dict[int, list[mp.mpf]] = {}
-        root_tol = mp.mpf(10) ** (-60)
+        # W5: Sturm-sequence real-root completeness verification on [0, h] (sdx8)
+        def _sturm_real_root_count(coeffs_desc: list[mp.mpf], a: mp.mpf, b: mp.mpf, ztol: mp.mpf) -> int:
+            def _trim(q: list[mp.mpf]) -> list[mp.mpf]:
+                q = list(q)
+                while len(q) > 1 and abs(q[0]) <= ztol:
+                    q.pop(0)
+                return q
+
+            def _norm(q: list[mp.mpf]) -> list[mp.mpf]:
+                m = max(abs(c) for c in q)
+                return [c / m for c in q] if m > ztol else [mp.mpf(0)]
+
+            def _rem(u: list[mp.mpf], v: list[mp.mpf]) -> list[mp.mpf]:
+                u = list(u)
+                dv = len(v) - 1
+                while len(u) - 1 >= dv and abs(u[0]) > ztol:
+                    fac = u[0] / v[0]
+                    for idx_v in range(len(v)):
+                        u[idx_v] -= fac * v[idx_v]
+                    u.pop(0)
+                return _trim(u)
+
+            def _eval(q: list[mp.mpf], x: mp.mpf) -> mp.mpf:
+                acc = mp.mpf(0)
+                for c in q:
+                    acc = acc * x + c
+                return acc
+
+            p0 = _norm(_trim(coeffs_desc))
+            deg = len(p0) - 1
+            if deg <= 0:
+                return 0
+            p1 = _norm([p0[i] * (deg - i) for i in range(deg)])
+            seq = [p0, p1]
+            while len(seq[-1]) > 1:
+                r = _rem(seq[-2], seq[-1])
+                if len(r) == 1 and abs(r[0]) <= ztol:
+                    break
+                seq.append(_norm([-c for c in r]))
+
+            def _var(x: mp.mpf) -> int:
+                s = [1 if _eval(q, x) > 0 else -1 for q in seq if abs(_eval(q, x)) > ztol]
+                return sum(1 for i in range(len(s) - 1) if s[i] != s[i + 1])
+
+            at_a = 1 if abs(_eval(p0, a)) <= ztol else 0
+            return at_a + (_var(a) - _var(b))
+
+        missed_counts: dict[int, int] = {}
+        sturm_tol = mp.mpf(10) ** (-80)
         for a_m, p_poly in polys.items():
             coeffs = list(reversed(p_poly))
             while coeffs and coeffs[0] == mp.mpf(0):
                 coeffs.pop(0)
-            allr = mp.polyroots(coeffs, maxsteps=800, extraprec=500)
-            real_in = [
-                mp.re(r)
-                for r in allr
-                if abs(mp.im(r)) < root_tol and mp.mpf(0) <= mp.re(r) <= h_val
-            ]
-            missed[a_m] = [
-                r
-                for r in real_in
-                if all(abs(r - g) > root_tol for g in roots[a_m])
-            ]
-        total_missed = sum(len(v) for v in missed.values())
+            sturm_n = _sturm_real_root_count(coeffs, mp.mpf(0), h_val, sturm_tol)
+            missed_counts[a_m] = max(0, sturm_n - len(roots[a_m]))
+        total_missed = sum(missed_counts.values())
         w5_ok = total_missed == 0
         check(
             "W5_no_root_missed_by_grid",
             w5_ok,
-            "real roots of P_A in [0,h] from polyroots (all-roots, extraprec 500) not bracketed by the "
+            "real roots of P_A in [0,h] from Sturm sequence (135 dps) not bracketed by the "
             f"{GRID}-point grid: "
-            + "; ".join(f"A={a_m}: {len(missed[a_m])}" for a_m in polys),
+            + "; ".join(f"A={a_m}: {missed_counts[a_m]}" for a_m in polys),
         )
 
         n_ok = sum(1 for x in results if x["pass"])
@@ -457,7 +494,7 @@ def main() -> int:
             computed=total_missed,
             expected=0,
             tolerance=0,
-            source="All real roots of P_A in [0, h] from polyroots(extraprec=500) are grid-bracketed",
+            source="All real roots of P_A in [0, h] from Sturm sequence (135 dps) are grid-bracketed",
         )
         out_path = wb.save(
             {
