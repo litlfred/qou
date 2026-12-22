@@ -5791,6 +5791,8 @@ import QOU.Transcendental.Nuclear.HalfTwistDihedralFramingReal
 import QOU.Transcendental.Nuclear.ImQAnchorCarrier
 import QOU.Transcendental.Nuclear.InterfaceScalarReal
 import QOU.Transcendental.Nuclear.IsospinCountLogShapeReal
+import QOU.Transcendental.Nuclear.IsospinCountLogShapeReal.LogWeightBounds
+import QOU.Transcendental.Nuclear.IsospinCountLogShapeReal.FlavourEnergyBounds
 import QOU.Transcendental.Nuclear.LadderCoeffNormalisation
 import QOU.Transcendental.Nuclear.LadderCoeffNormalisation.HasDerivAtCosFactor
 import QOU.Transcendental.Nuclear.LadderCoeffNormalisation.HasDerivAtLadderModel
