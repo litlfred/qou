@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L812",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L812",
+      "ref": "docs/coordination/owner-rulings.md#L816",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L816",
       "quote": "Keep research all angles"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 812"
+      "note": "from owner-rulings.md line 816"
     }
   ],
   "summary": "Keep researching all angles",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L812",
+  "targetLabel": "docs/coordination/owner-rulings.md#L816",
   "tags": {
     "roles": [
       "adjudicator",

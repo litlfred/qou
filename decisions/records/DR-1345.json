@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L157",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L157",
+      "ref": "docs/coordination/owner-rulings.md#L161",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L161",
       "quote": "Go. Try"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 157"
+      "note": "from owner-rulings.md line 161"
     }
   ],
   "summary": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L157",
+  "targetLabel": "docs/coordination/owner-rulings.md#L161",
   "tags": {
     "roles": [
       "adjudicator",

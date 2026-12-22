@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L467",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L467",
+      "ref": "docs/coordination/owner-rulings.md#L471",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L471",
       "quote": "Ask before any math PR"
     },
     {
@@ -69,7 +69,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 467"
+      "note": "from owner-rulings.md line 471"
     }
   ],
   "supersedes": [
@@ -82,7 +82,7 @@
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L467",
+  "targetLabel": "docs/coordination/owner-rulings.md#L471",
   "tags": {
     "roles": [
       "adjudicator",

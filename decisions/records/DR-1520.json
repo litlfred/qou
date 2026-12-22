@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1397",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1397",
+      "ref": "docs/coordination/owner-rulings.md#L1403",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1403",
       "quote": "https://litlfred.github.io/qou/en/fothleitner2003-quaternionic-flags/index.html should have full paper contents … I am author, so give permission to put public"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1397"
+      "note": "from owner-rulings.md line 1403"
     }
   ],
   "summary": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1397",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1403",
   "tags": {
     "roles": [
       "adjudicator",

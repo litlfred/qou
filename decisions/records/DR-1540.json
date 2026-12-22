@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1417",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1417",
+      "ref": "docs/coordination/owner-rulings.md#L1432",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1432",
       "quote": "abstract should also emphasize exact rational forms, predictive modules w/ compute on desktop devices … we should also put in the formula for the FSC … there and in intro … also put approx value of q_0 in abstract"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1417"
+      "note": "from owner-rulings.md line 1432"
     }
   ],
   "summary": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
   "tags": {
     "roles": [
       "adjudicator",

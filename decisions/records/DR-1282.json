@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L197",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L197",
+      "ref": "docs/coordination/owner-rulings.md#L201",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L201",
       "quote": "Reword N47 (Recommended)"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 197"
+      "note": "from owner-rulings.md line 201"
     }
   ],
   "summary": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L197",
+  "targetLabel": "docs/coordination/owner-rulings.md#L201",
   "tags": {
     "roles": [
       "adjudicator",
