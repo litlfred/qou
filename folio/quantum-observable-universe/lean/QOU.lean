@@ -55,6 +55,8 @@ import BraidKnotOctonion.HeckeSchurInRam
 import BraidKnotOctonion.HeckeSpecialization
 import BraidKnotOctonion.HeckeSeparable
 import BraidKnotOctonion.HeckeSplitQuantumIntegers
+import BraidKnotOctonion.MarkovTraceJucysMurphy
+import BraidKnotOctonion.MarkovTraceGramDeterminant
 import MathlibExt.SymmetricCasimir
 import BraidKnotOctonion.HeckeCharacterTable
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes

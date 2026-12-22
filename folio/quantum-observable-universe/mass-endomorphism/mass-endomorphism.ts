@@ -132,6 +132,8 @@ export default chapter({
         "markov-trace-recursive-reducer-proof",
         "markov-trace-hecke-functional",
         "markov-trace-hecke-functional-proof",
+        "markov-trace-gram-determinant",
+        "markov-trace-gram-determinant-proof",
         "markov-trace-frobenius-selection",
         "markov-trace-frobenius-selection-proof",
         "borromean-markov-trace-closed-form",
