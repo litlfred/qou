@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "def:q-pochhammer-partial-product",
     "def:categorical-dirac-operator",
-    "conj:dilogarithm-archimedean-limit",
+    "thm:dilogarithm-archimedean-limit",
     "conj:algebraic-geometric-dilog-equivalence",
     "def:archimedean-realization-functor",
     "rem:kashaev-as-archimedean-realization",

@@ -10,6 +10,23 @@ is fitted below (the reference Coulomb radius, the strong scale `s`, the residua
 the fit exists only to measure how much error a piece of that shape could carry. None of these
 coefficients is a model term or a proposal for one.
 
+> **Note, 2026-12-22 (re-run on current main).** The saved result was refreshed. The probe no longer
+> reproduces production: `reproduces_production_B_pred` is now `false`, with a largest difference of
+> 336.18 MeV (it was `5.0e-7 MeV`), because the production table `mass-table-comprehensive.witness.json`
+> has changed since this audit and the probe still evaluates the strong part of 2026-12-04. Read every
+> statement below about production `B_pred` as a statement about that older formula. The binding, derived
+> `Q_α` and precision rows come out exactly as before. The nucleon rows moved:
+>
+> | Quantity | 2026-12-04 | 2026-12-22 |
+> |---|---|---|
+> | Neutron mass error `δm_n` | −0.4569 MeV | −0.0172 MeV |
+> | Share of the rest-mass error carried by the neutron mass | 1.06 % | 0.0015 % |
+> | Share of the composite `Q_β⁻` error carried by the nucleon split (scorecard column) | 0.76 % | 0.0011 % |
+> | Median `Q_β⁻` error (scorecard column) | 59.9 % | 59.6 % |
+> | Median `Q_β⁻` error (production column) | 176 % | 165 % |
+>
+> The conclusion that the weak vertex is not where the composite β error lives is stronger than before.
+
 ## Method
 
 Each scored error is split into five source classes:
