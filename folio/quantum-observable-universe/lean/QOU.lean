@@ -1190,6 +1190,7 @@ import QOU.Core.InvSquareSeriesLocatedCut
 import QOU.Core.IsospinMirrorParity
 import QOU.Core.JetOrderIndependenceAlgebra
 import QOU.Core.KZLocalMonodromyAlgebra
+import QOU.Core.KZClusterResidues
 import QOU.Core.KashaevHabiroBridge
 import QOU.Core.KashaevHermitianCertificate
 import QOU.Core.KashaevLevelProduct
