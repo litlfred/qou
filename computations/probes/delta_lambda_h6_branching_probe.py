@@ -138,9 +138,9 @@ if deut_witness_path.exists():
         yc_prod = float(entry.get('y_chi_product', entry.get('yc', 0)))
         deut_yc[lam] = yc_prod
 else:
-    print("WARNING: deuteron witness not found; using placeholder")
-    deut_target = -4.353
-    deut_yc = {l: 0.0 for l in PARTS_6}
+    raise FileNotFoundError(
+        f"Required upstream witness not found: {deut_witness_path}"
+    )
 
 # ══════════════════════════════════════════════════════════════════
 #  BRANCHING: propagate H_3 Δ → H_6 Δ

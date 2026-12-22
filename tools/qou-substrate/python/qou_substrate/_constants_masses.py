@@ -126,6 +126,6 @@ Q_NEUTRON_MEV_ERR = float(_q_n_err_mp)
 # Borromean hyperbolic volumes.  These f64 values are accurate to
 # machine epsilon; the substrate cluster's knot_volumes.py carries
 # the mpmath versions if higher precision is needed.
-CATALAN_G       = 0.9159655941772190     # ± < f64 ε
+CATALAN_G       = float(_mp.catalan)     # ± < f64 ε (exact mp.catalan rounded to f64)
 VOL_BORROMEAN   = 8.0 * CATALAN_G        # 7.32772475… (8·G exactly)
 VOL_4_1         = VOL_FIGURE_EIGHT        # alias: figure-8 = 4_1 in Rolfsen

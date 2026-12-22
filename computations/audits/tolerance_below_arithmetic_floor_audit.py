@@ -83,7 +83,7 @@ SKIP_DIRS = {"_deprecated", "fsh-guts", "__pycache__", "data", "node_modules"}
 
 #: IEEE-754 double machine epsilon. The RELATIVE resolution; multiply by the
 #: compared magnitude to get the absolute cancellation floor at that scale.
-FLOAT64_EPS = 2.220446049250313e-16
+FLOAT64_EPS = sys.float_info.epsilon
 
 #: Serializers that render a value to N SIGNIFICANT DIGITS. Their second
 #: argument is N, and it imposes a SECOND floor on the comparison -- coarser

@@ -85,7 +85,7 @@ def test_slack_accounts_for_margin_already_consumed():
     """
     roomy = {"tolerance": 1e-3, "computed": 1.0, "expected": 1.0}
     # 99.999% of a 1e-3 tolerance already spent -> 1e-8 left, below the move.
-    consumed = {"tolerance": 1e-3, "computed": 1.00099999, "expected": 1.0}
+    consumed = {"tolerance": 1e-3, "computed": 1.0 + 1e-3 - 1e-8, "expected": 1.0}
     assert slack_of(roomy) > ANCHOR_IMPACT
     assert slack_of(consumed) < ANCHOR_IMPACT
     # Both carry the SAME tolerance, which is the point: sorting by tolerance

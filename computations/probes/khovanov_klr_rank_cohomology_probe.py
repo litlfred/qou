@@ -145,9 +145,11 @@ def main():
     b_sq = b * b
     b_sq_f = float(b_sq)
 
-    # Empirical c_k values (from binding_q_target_sweep)
-    empirical_c4 = -1.143537  # sign-flipped form's exact-closure value
-    empirical_c5 = 12.816990
+    # Empirical c_k values (loaded live from sibling khovanov-at-q0-probe.witness.json)
+    import json as _json
+    _kh_w = _json.loads((Path(__file__).resolve().parent / "khovanov-at-q0-probe.witness.json").read_text(encoding="utf-8"))
+    empirical_c4 = float(_kh_w["data"]["c_k_comparison"]["c_4_empirical"])
+    empirical_c5 = float(_kh_w["data"]["c_k_comparison"]["c_5_empirical"])
 
     klr_dims = compute_klr_dimensions()
     c4_decomps = search_decompositions(empirical_c4, b_sq_f, alpha_max=5)
