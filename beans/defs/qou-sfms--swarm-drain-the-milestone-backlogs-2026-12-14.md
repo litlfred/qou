@@ -460,3 +460,10 @@ Lane B1: screened qou-r111, 524t, 085a, t28w, p494, y7o7, hrom, a6vt, cons, yl86
 Lane B1: completed qou-q95i, qou-j3dk (issue #14218 closed) and qou-7795 (issue #13921 closed), all already settled on main. qou-7o3f is in draft PR #17282 (another thread).
 
 - 2026-12-22 lane R5-N1 (quantum groups): qou-ai99, qou-rzug, qou-6jw4 were already closed as duplicates. Claimed qou-saiv, qou-07pq, qou-t3cm. qou-86jb stays with "Make the conjecture carriers honest statements".
+
+## 2026-12-22 15:45Z — round 5, lane cited-blocks-not-checked ("Reconcile the compute and accuracy backlog")
+Measured on main 0145027731. Of the 21 blocks with provedIn, a lean.ref and validation not_checked:
+- leanok (2): prop:jonquiere-cyclotomic-tate-rationality, prop:y-lambda-recipe-from-partition. lean-direct exit 0, axioms propext/Classical.choice/Quot.sound. Chore PR #17330, handed to the steward.
+- Partial lean.ref, open bean already covers it (14): alexander (1js9), feynman-eigenbasis (4r7w/gmi3/qy9v), knot-eigenbasis-complete (vaxh), markov (37dd), descartes (bqt0), bn-mtc-action (d6of), rj-canonical-inner-product (rxun), universal-braid-branching (urho), jucys-murphy (x1ex), lr-tensor (dk0e), macdonald-hook-telescope (vs34), nucleon-borromean (xx66), schur-weyl-mass (m9sh/p48p), skew-poisson (n7c8).
+- Partial, and the owner already accepted the citation for the rest (2): degree-one-braid (xes2 scrapped, owner card 2026-12-15 "Scrap 5 cited, keep 8 gaps"), thurston-volume-additivity (730x closed as out of reach, PR #17002).
+- Partial, no bean: filed qou-g7f9 (Borel rank), qou-8e6n (Weil bound), qou-ib8r (HH^k vanishing for separable algebras). These are math; they go on an owner card.

@@ -1,0 +1,18 @@
+---
+# qou-ib8r
+title: Formalise vanishing of Hochschild cohomology for separable algebras in Lean (prop:gb-spectral-sequence, provedIn weibel1994)
+status: todo
+type: task
+tags:
+    - result-completeness
+    - lean-formalisation
+created_at: 2026-12-22T15:18:38Z
+updated_at: 2026-12-22T15:18:38Z
+parent: qou-pcit
+---
+
+prop:gb-spectral-sequence (folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.ts): after qou-qek8 and qou-6ks0 the pages, convergence and the first page are proved (QOU.BraidKnot.gb_spectral_sequence_converges). Only HH^k(A) = 0 for k >= 1 when A is separable stays cited (weibel1994 §9). Found 2026-12-22, round-5 lane cited-blocks-not-checked (log qou-sfms): no open bean covered it. Size: moderate. The block already has the Hochschild cochain complex, and a separability idempotent gives a contracting homotopy in positive degrees, ring-first, with no quotients. Estimate a few hundred lines.
+
+## Done when
+
+A ring-first Lean theorem proves that the Hochschild cohomology of an algebra with a separability idempotent vanishes in degrees k >= 1, in the complex the block uses, the block's lean.ref covers it, and validation is leanok.
