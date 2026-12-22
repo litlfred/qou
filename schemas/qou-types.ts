@@ -7,6 +7,7 @@
  * export.
  *
  * @module schemas/qou-types
+ * @graphNode none — TypeScript types the pipeline imports, not a schema document
  */
 
 // =============================================================================

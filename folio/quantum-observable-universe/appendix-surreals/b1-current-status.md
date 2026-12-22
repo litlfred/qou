@@ -1,6 +1,6 @@
 The current status of the depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)) is collected here in one place.
 
-**Summary:** the correspondence is theorem-level at depth 1; at depth 2 over every Bring-natural number field and at the figure-8 / 7 torus-knot / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
+**Summary:** the correspondence is theorem-level at depth 1; at the 7 torus-knot rows the volume and the Chern–Simons values are proved, from cited theorems, to lie in the predicted step; at depth 2 over every Bring-natural number field and at the figure-8 / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
 
 Its open content reduces to:
 

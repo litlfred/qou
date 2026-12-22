@@ -26,5 +26,14 @@
   },
   "verdict": "The bar-parity sub-test of bean qou-jcmw is VACUOUS as posed: parity is a property of a chosen generator, not of a one-dimensional class, and both parities are realised. Scope-(b) for the GATE (invariant cited: Hilbert 90 for K/K^sigma together with sigma(a) = -a). This neither advances nor refutes the c_3 route -- it removes a proposed filter, so the route must be advanced or pruned on other grounds.",
   "wired_to_production": false,
-  "fit_performed": false
+  "fit_performed": false,
+  "scriptFile": "hh1_bar_parity_is_not_an_invariant.py",
+  "scriptHash": "999c248815ab",
+  "scriptCommitSha": "unknown",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:50:18.054661+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

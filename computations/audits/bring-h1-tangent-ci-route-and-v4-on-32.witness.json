@@ -1,26 +1,211 @@
 {
   "engine": "exact-rational",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-15T20:39:40.287220+00:00",
-  "commitSha": "3391774dc9f6878c8d4ccbbd455da3b6b0933154",
-  "assertions": [],
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:31:22.822820+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "the seven rows are orthonormal for the class-weighted inner product",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sum of squared dimensions is 120",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "every character value is an integer, so every irreducible is self-dual (chi = chi-bar)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^2(perm_5): power-sum formula agrees with the fixed-monomial count on all 7 classes",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^3(perm_5): power-sum formula agrees with the fixed-monomial count on all 7 classes",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^2 V_4 = [5] + [4,1] + [3,2]   (dim 10)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^3 V_4 = [5] + 2[4,1] + [3,2] + [3,1,1]   (dim 20)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Alt^2 V_4 = [3,1,1]   (irreducible, dim 6)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "V_4 (x) V_4 = [5] + [4,1] + [3,2] + [3,1,1]   (so sl(V_4) = [4,1] + [3,2] + [3,1,1], dim 15)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "dim H^0(O_C(2)) = 9 = 3g-3 and dim H^0(O_C(3)) = 15 = 5g-5 at g = 4",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "dim H^0(N_C) = 24 and dim sl(V_4) = 15, so dim H^1(T_C) = 9 = 3g-3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "route 2: H^1(T_C) = [4,1] + [3,2]",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "route 1 (Serre + Noether) gives the same virtual character on every class",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "the identity forcing agreement: Sym^3 V_4 = V_4 (x) V_4 + V_4 as S_5-modules",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "H^0(N_C) = 2[4,1] + 2[3,2] + [3,1,1]; the sl(V_4) image removes one of each and all of [3,1,1]",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "H^1(T_C)^{S_5} = 0 (no invariant first-order deformation: Bring's curve is rigid as an S_5-curve)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "H^1(T_C) has no sign summand either",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "V_4 (x) [3,2] = [4,1] + [3,2] + [3,1,1] + [2,2,1]   (dim 20)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Hom_{S_5}(V_4 (x) [3,2], [3,2]) is ONE-dimensional: V_4 acts on [3,2] equivariantly in exactly one way up to scale",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Hom_{S_5}(V_4 (x) [3,2], V_4) is one-dimensional too: a unique equivariant pairing [3,2] x V_4 -> V_4",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "[3,2] = Sym^2 V_4 / ([5] + [4,1]): the quotient of quadratic forms on V_4 by the invariant quadric and the diagonal copy of V_4",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^2 [3,2] carries exactly ONE invariant: the Frobenius (self-duality) form on the block is symmetric",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Alt^2 [3,2] carries NO invariant: there is no S_5-invariant symplectic form on [3,2]",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "[3,2] (x) [3,2] contains V_4 exactly once (the unique equivariant product [3,2] x [3,2] -> V_4)",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "Sym^2 H^1(T) has exactly 2 invariants (one symmetric form per summand) and Alt^2 H^1(T) has NONE: no S_5-invariant symplectic structure on the 9-dimensional deformation space",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "dimensions: HH_1 = 4, HH_0 = 2, HH_-1 = 4; HH^0 = 1, HH^1 = 4, HH^2 = 9",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "invariants: HH_0^{S_5} = k^2 (H^0(O) and H^1(K) = H^2(M_0;k)), HH^0^{S_5} = k, and ZERO in HH_{+-1}, HH^1, HH^2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "alternating sum of the invariant homology is chi(Sigma_4 / S_5) = chi(P^1) = 2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "alternating sum of the full homology is chi_eu(Sigma_4) = 2 - 2g = -6",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "consequence: an S_5-equivariant map from ANY one-dimensional space to HH^2(M_0) is zero; the Wigner class cannot land in the deformations of the base curve",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
   "durationMs": 4,
   "computation": "bring-h1-tangent-ci-route-and-v4-on-32",
   "scriptFile": "bring_h1_tangent_ci_route_and_v4_on_32_probe.py",
-  "scriptHash": "a2d84ecaa106",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2c4dce373ed4",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

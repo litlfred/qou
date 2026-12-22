@@ -35,12 +35,11 @@ sorry-free on top of the predicates `HasStieltjesMoments` /
 
 ## What is NOT proved here
 
-- Carleman's criterion (`CarlemanDeterminacyStieltjes`) and
-  Fréchet–Shohat (`FrechetShohatStieltjes`) remain Mathlib-gap hypothesis
-  classes in `FrechetShohat.lean`; nothing here instantiates them.
+- Carleman's criterion for a general moment sequence.
   Geometric moment growth (`M k ≤ C R^k`) is far stronger than Carleman
   and does NOT cover the factorial (Schwinger) moments `M k = k!`, which
-  are the case the q-Borel kernel-convergence theorem needs.
+  are the case the q-Borel kernel-convergence theorem needs. That case is
+  `BalancedKernelConfluence.stieltjesDeterminate_factorial`.
 
 -- Ref: [leitner2026] P. Billingsley, Probability and Measure, 3rd ed.,
 -- Wiley 1995, Thm 30.1 (compactly supported / bounded measures are

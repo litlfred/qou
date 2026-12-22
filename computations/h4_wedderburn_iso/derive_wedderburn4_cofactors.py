@@ -45,6 +45,8 @@ Inputs (read-only):
 Outputs (scratchpad only):
   cofactors.json
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, sys, time, re
 from collections import OrderedDict
 import sympy as sp
@@ -53,7 +55,7 @@ T0 = time.time()
 def log(msg):
     print(f"[{time.time()-T0:7.1f}s] {msg}", flush=True)
 
-DATA = "/home/user/qou/computations/h4_wedderburn/hecke-h4-wedderburn-seminormal.data.json"
+DATA = _os_rr.path.join(_REPO, "computations/h4_wedderburn/hecke-h4-wedderburn-seminormal.data.json")
 OUT = "/tmp/claude-0/-home-user-qou/4d3616f5-f4c0-5922-a632-19628cf5cbf8/scratchpad/h4_wedderburn_iso/cofactors.json"
 
 q = sp.Symbol('q')

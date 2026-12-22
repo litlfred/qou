@@ -25,10 +25,10 @@
     "6_2": {
       "cusps": 1,
       "tetrahedra": 5,
-      "distinct_values": 20,
+      "distinct_values": 19,
       "exponents_integral": false,
-      "generator": "1.02653046000155713799057356426838330217284835977527549707757",
-      "generator_identified_as": "unidentified (rank>=2: 10 distinct gaps)"
+      "generator": "1.01368268680999295239551967899294185694755948798187022967923",
+      "generator_identified_as": "unidentified (rank>=2: 12 distinct gaps)"
     },
     "L5a1": {
       "cusps": 2,
@@ -56,5 +56,14 @@
     "PR #4691",
     "PR #4658"
   ],
-  "timestamp": "2026-08-08T00:49:39+00:00"
+  "timestamp": "2026-12-22T22:08:01+00:00",
+  "scriptFile": "one_loop_ambiguity_group_probe.py",
+  "scriptHash": "176a537018e8",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:01.329435+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
