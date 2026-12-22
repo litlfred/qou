@@ -190,7 +190,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 `𝔡(φ) = r ∘ φ ∘ ℓ`. With `ℓ` the unit section and `r` the counit
 restriction this is the descent map of `lem:descent`. It is linear; it is not
 multiplicative (`descentCompression_not_multiplicative`). -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 3
 def descentCompression (ℓ : N →ₗ[R] M) (r : M →ₗ[R] N) :
     Module.End R M →ₗ[R] Module.End R N where
   toFun φ := r ∘ₗ φ ∘ₗ ℓ
@@ -202,7 +202,7 @@ def descentCompression (ℓ : N →ₗ[R] M) (r : M →ₗ[R] N) :
 
 /-- **Descent is surjective as a linear map**, given only `r ∘ ℓ = id`:
 `φ` is the compression of `ℓ ∘ φ ∘ r`. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 3
 theorem descentCompression_surjective {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     (hrl : r ∘ₗ ℓ = LinearMap.id) :
     Function.Surjective (descentCompression ℓ r) := by
@@ -232,7 +232,7 @@ lemma mem_blockEnd {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N} {φ : Module.End R 
 /-- **The descent homomorphism** on block-diagonal endomorphisms, an `R`-algebra
 map. Multiplicativity: `r φ ψ ℓ = r φ (ℓ r) ψ ℓ` because `φ` commutes with
 `ℓ ∘ r` and `r ∘ ℓ = id`. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 3
 def descentHom {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N} (hrl : r ∘ₗ ℓ = LinearMap.id) :
     blockEnd ℓ r →ₐ[R] Module.End R N where
   toFun φ := r ∘ₗ (φ : Module.End R M) ∘ₗ ℓ
@@ -255,7 +255,7 @@ def descentHom {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N} (hrl : r ∘ₗ ℓ = L
 /-- **`lem:descent`, in the form that holds**: descent is a surjective algebra
 homomorphism from the block-diagonal subalgebra of `End(M)` onto `End(N)`,
 for any split pair `r ∘ ℓ = id`. The lift `ℓ ∘ φ ∘ r` is block-diagonal. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 3
 theorem descentHom_surjective {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     (hrl : r ∘ₗ ℓ = LinearMap.id) : Function.Surjective (descentHom hrl) := by
   intro φ
@@ -279,7 +279,7 @@ theorem descentCompression_not_multiplicative :
   have := LinearMap.congr_fun h 1
   simp [ℓ, r, φ] at this
 
-/-! ### Intertwining the `G_q`-actions (`lem:descent`, proof Step 5)
+/-! ### Intertwining the `G_q`-actions (`lem:descent`, proof Step 4)
 
 An action on each level is a map `ρ : H → End(M)`, `ρ' : H → End(N)`, and the
 split pair is **equivariant** when `r ∘ ρ h = ρ' h ∘ r` and
@@ -291,7 +291,7 @@ intertwines the actions on `End(M)` and `End(N)`. Nothing about `H` is used
 beyond the two equivariance equations. -/
 
 /-- **Descent commutes with one sandwich.** -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem descentCompression_sandwich {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     {a b : Module.End R M} {a' b' : Module.End R N}
     (ha : r ∘ₗ a = a' ∘ₗ r) (hb : b ∘ₗ ℓ = ℓ ∘ₗ b') (φ : Module.End R M) :
@@ -305,7 +305,7 @@ theorem descentCompression_sandwich {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
 /-- **Descent intertwines any finite-sum action** `φ ↦ Σᵢ ρ(uᵢ) φ ρ(vᵢ)` built
 from an equivariant pair of actions. Covers group conjugation and the Hopf
 adjoint action. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem descentCompression_intertwines {H ι : Type*} {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     {ρ : H → Module.End R M} {ρ' : H → Module.End R N}
     (hr : ∀ h, r ∘ₗ ρ h = ρ' h ∘ₗ r) (hl : ∀ h, ρ h ∘ₗ ℓ = ℓ ∘ₗ ρ' h)
@@ -317,7 +317,7 @@ theorem descentCompression_intertwines {H ι : Type*} {ℓ : N →ₗ[R] M} {r :
 
 /-- **Group case**: for representations `ρ : G →* End(M)`, `ρ' : G →* End(N)`
 with `r`, `ℓ` equivariant, descent commutes with conjugation. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem descentCompression_conj {G : Type*} [Group G] {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     {ρ : G →* Module.End R M} {ρ' : G →* Module.End R N}
     (hr : ∀ g, r ∘ₗ ρ g = ρ' g ∘ₗ r) (hl : ∀ g, ρ g ∘ₗ ℓ = ℓ ∘ₗ ρ' g)
@@ -342,7 +342,7 @@ theorem rho_mem_blockEnd {H : Type*} {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
   simp [Module.End.mul_apply, h1, h2]
 
 /-- **`descentHom` is equivariant** for an equivariant pair of actions. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem descentHom_sandwich {H : Type*} {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
     (hrl : r ∘ₗ ℓ = LinearMap.id)
     {ρ : H → Module.End R M} {ρ' : H → Module.End R N}
@@ -366,7 +366,7 @@ theorem descentHom_tower_surjective {R : Type*} [CommRing R] (level : ℕ → Ty
 
 end Compression
 
-/-! ### The Hopf adjoint action, and equivariance of `r_n`, `ℓ_n` (proof Step 5)
+/-! ### The Hopf adjoint action, and equivariance of `r_n`, `ℓ_n` (proof Step 4)
 
 `adEnd h` is `a ↦ Σ h₍₁₎ a S(h₍₂₎)`. A Hopf morphism, an algebra map `f` with
 `(f ⊗ f) ∘ Δ = Δ ∘ f` and `f ∘ S = S ∘ f`, intertwines it: `f ∘ ad_h = ad_{f h} ∘ f`
@@ -445,7 +445,7 @@ theorem hopf_l_equivariant (ℓ : B →ₐ[R] A)
 
 /-- **Descent intertwines the Hopf actions**, derived from `r`, `ℓ` being Hopf
 morphisms with `r ∘ ℓ = id`. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem descentCompression_hopf_intertwines {ι : Type*} (r : A →ₐ[R] B) (ℓ : B →ₐ[R] A)
     (hrl : r.toLinearMap ∘ₗ ℓ.toLinearMap = LinearMap.id)
     (hΔr : TensorProduct.map r.toLinearMap r.toLinearMap ∘ₗ Coalgebra.comul (R := R)
@@ -600,7 +600,7 @@ theorem archDescentHom_surjective {ℓ : F →L[𝕜] E} (hiso : adjoint ℓ ∘
 /-- **Archimedean equivariance**: if `ℓ` intertwines `a` with `a'` and `a†`
 with `a'†` (e.g. unitaries of a compact group action), descent commutes with
 conjugation. -/
--- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 5
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
 theorem archDescent_sandwich (ℓ : F →L[𝕜] E) {a b : E →L[𝕜] E} {a' b' : F →L[𝕜] F}
     (ha : star a ∘L ℓ = ℓ ∘L star a') (hb : b ∘L ℓ = ℓ ∘L b') (φ : E →L[𝕜] E) :
     archDescent ℓ (a * φ * b) = a' * archDescent ℓ φ * b' := by
