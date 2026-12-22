@@ -231,4 +231,21 @@ theorem alt_add_stair (N : ℕ) (ν : Fin N → ℕ) (hν : Monotone ν) (x : Fi
     rw [halt, hih, ← hexp, pow_add]
     ring
 
+/-! ## The alternant as an alternating sum -/
+
+/-- The alternant is the alternating sum of the monomial `∏ x_j ^ α_j`. -/
+theorem alt_eq_sum {N : ℕ} (x : Fin N → R) (α : Fin N → ℕ) :
+    alt x α = ∑ σ : Equiv.Perm (Fin N), ((Equiv.Perm.sign σ : ℤ) : R) * ∏ j, x (σ j) ^ α j := by
+  rw [alt, det_apply']; rfl
+
+/-- Permuting the exponents multiplies the alternant by the sign. -/
+theorem alt_perm {N : ℕ} (x : Fin N → R) (σ : Equiv.Perm (Fin N)) (α : Fin N → ℕ) :
+    alt x (α ∘ σ) = ((Equiv.Perm.sign σ : ℤ) : R) * alt x α := by
+  unfold alt; exact det_permute' σ (of fun i j => x i ^ α j)
+
+/-- The Vandermonde alternant of distinct elements of a domain is not zero. -/
+theorem alt_stair_ne_zero_of_injective [IsDomain R] {N : ℕ} {x : Fin N → R}
+    (hx : Function.Injective x) : alt x (stair N) ≠ 0 :=
+  det_vandermonde_ne_zero_iff.2 hx
+
 end QOU.Mathlib.Bialternant

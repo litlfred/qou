@@ -6,6 +6,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SimpleExistsSlide
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import QOU.Core.PL.PlaneCollinear
+import BraidKnotOctonion.Topology.PL.RegularProjection
 
 set_option autoImplicit false
 
@@ -18,23 +19,8 @@ set_option autoImplicit false
 The projection is fixed. The proof moves the vertices one at a time, each by a small generic
 slide (`Shape.Simple.exists_slide`, `PLGenericSlide.lean`), into general position.
 
-## What is a DEFINITION here
-
-* `pr : ℝ³ →ₗ ℝ²` — the vertical projection `x ↦ (x 0, x 1)`.
-* `Coll p q r` — three points of the plane are collinear: `det (q - p, r - p) = 0`.
-* `PolygonalLink.IsRegularProj L` — the classical regular projection (Reidemeister;
-  Burde–Zieschang, *Knots*, 1.12): every point of the plane has **at most two** preimages on
-  the link, and **no vertex** shares its image with another point of the link. These two
-  conditions force finitely many double points, each a transverse crossing of two edges away
-  from the vertices; that consequence is not needed below and is not stated.
-* `Shape.GenPos W S` — general position of the vertices in a set `S` of slots: their images are
-  distinct, no three are collinear, and no three edges with all endpoints in `S` have images
-  through a common point.
-
 ## What is a THEOREM here
 
-* `Shape.GenPos.isRegularProj` — general position of all vertices implies a regular
-  projection.
 * `Shape.GenPos.exists_step` — one more vertex can be put in general position by a
   Δ-equivalence: the new position avoids finitely many proper affine subspaces of `ℝ³`
   (Lebesgue-null, `MeasureTheory.Measure.addHaar_affineSubspace`) inside the ball given by
@@ -43,9 +29,14 @@ slide (`Shape.Simple.exists_slide`, `PLGenericSlide.lean`), into general positio
 
 ## Moved to Core
 
-Planar collinearity (`det2`, `Coll`, `coll_of_mem_segment`, `coll_of_two_mem`,
-`eq_of_mem_segment_of_not_coll`) holds over any ordered commutative ring and now lives in
-`QOU.Core.PL.PlaneCollinear` (same names; strangler bean `qou-tnz4`).
+These hold over any ordered commutative ring `𝕜` and keep their names (strangler bean
+`qou-tnz4`):
+
+* planar collinearity (`det2`, `Coll`, `coll_of_mem_segment`, `coll_of_two_mem`,
+  `eq_of_mem_segment_of_not_coll`) in `QOU.Core.PL.PlaneCollinear`;
+* the projection `pr`, regular projections `PolygonalLink.IsRegularProj`, general position
+  `Shape.GenPos`, and `Shape.GenPos.isRegularProj` (general position of all vertices implies a
+  regular projection) in `BraidKnotOctonion.Topology.PL.RegularProjection`.
 
 Archimedean step: T3 volume_affine_null (general position: a proper affine subspace of `ℝ³` is
 Lebesgue-null, so generic vertex moves avoid the finitely many bad planes).
@@ -62,53 +53,7 @@ namespace QOU.MathlibExt.PL
 
 open Set MeasureTheory
 
-/-! ## The projection and collinearity in the plane -/
-
-/-- **The vertical projection** `ℝ³ → ℝ²`, `x ↦ (x 0, x 1)`. -/
-noncomputable def pr : R3 →ₗ[ℝ] ℝ × ℝ := (LinearMap.proj 0).prod (LinearMap.proj 1)
-
-@[simp] lemma pr_apply (x : R3) : pr x = (x 0, x 1) := rfl
-
-/-- `pr` is injective on a segment whose endpoints have different images. -/
-lemma eq_of_pr_eq_of_mem_segment {p q x y : R3} (hpq : pr p ≠ pr q)
-    (hx : x ∈ segment ℝ p q) (hy : y ∈ segment ℝ p q) (h : pr x = pr y) : x = y := by
-  obtain ⟨a, b, -, -, hab, rfl⟩ := hx
-  obtain ⟨a', b', -, -, hab', rfl⟩ := hy
-  obtain rfl : a = 1 - b := by linarith
-  obtain rfl : a' = 1 - b' := by linarith
-  have hb : b = b' := by
-    by_contra hb
-    apply hpq
-    have hb' : b - b' ≠ 0 := sub_ne_zero.mpr hb
-    simp only [map_add, map_smul, pr_apply, Prod.mk.injEq] at h ⊢
-    simp only [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, Prod.mk.injEq] at h
-    constructor
-    · have := (mul_eq_zero.mp (show (b - b') * (q 0 - p 0) = 0 by linear_combination h.1)).resolve_left hb'
-      linarith
-    · have := (mul_eq_zero.mp (show (b - b') * (q 1 - p 1) = 0 by linear_combination h.2)).resolve_left hb'
-      linarith
-  rw [hb]
-
-lemma pr_mem_segment {p q x : R3} (hx : x ∈ segment ℝ p q) :
-    pr x ∈ segment ℝ (pr p) (pr q) := by
-  obtain ⟨a, b, ha, hb, hab, rfl⟩ := hx
-  exact ⟨a, b, ha, hb, hab, by simp only [map_add, map_smul]⟩
-
 /-! ## Null sets of `ℝ³` -/
-
-/-- The linear form `z ↦ det (w, pr z)`. -/
-noncomputable def lineForm (w : ℝ × ℝ) : R3 →ₗ[ℝ] ℝ := w.1 • LinearMap.proj 1 - w.2 • LinearMap.proj 0
-
-lemma lineForm_apply (w : ℝ × ℝ) (z : R3) : lineForm w z = det2 w (pr z) := by
-  simp [lineForm, det2]
-
-lemma lineForm_ne_zero {w : ℝ × ℝ} (hw : w ≠ 0) : lineForm w ≠ 0 := by
-  intro h
-  apply hw
-  have h0 := LinearMap.congr_fun h (Pi.single 0 1)
-  have h1 := LinearMap.congr_fun h (Pi.single 1 1)
-  simp [lineForm] at h0 h1
-  exact Prod.ext h1 h0
 
 /-- A proper affine subspace through `p` with direction `S ≠ ⊤` is null. -/
 lemma volume_affine_null (p : R3) {S : Submodule ℝ R3} (hS : S ≠ ⊤) :
@@ -160,101 +105,15 @@ lemma exists_near_not_mem {x : R3} {ε : ℝ} (hε : 0 < ε) {B : Set R3} (hB : 
   have hsub : Metric.ball x ε ⊆ B := fun c hc => h c (Metric.mem_ball.mp hc)
   exact (Metric.measure_ball_pos volume x hε).ne' (measure_mono_null hsub hB)
 
-/-! ## Regular projections and general position -/
-
-/-- **A regular projection** (Reidemeister; Burde–Zieschang 1.12) for the vertical projection
-`pr`: every point of the plane has at most two preimages on the link, and a vertex is the only
-point of the link over its image. -/
-def PolygonalLink.IsRegularProj (L : PolygonalLink ℝ R3) : Prop :=
-  (∀ x ∈ L.carrier, ∀ y ∈ L.carrier, ∀ z ∈ L.carrier, pr x = pr y → pr x = pr z →
-      x = y ∨ x = z ∨ y = z) ∧
-    ∀ i (j : Fin ((L.comp i).n + 1)), ∀ x ∈ L.carrier, pr x = pr ((L.comp i).v j) →
-      x = (L.comp i).v j
+/-! ## General position is reached -/
 
 namespace Shape
 
 variable {σ : Shape}
 
-/-- The image in the plane of the edge in slot `e`. -/
-def pe (W : σ.Slot → R3) (e : σ.Slot) : Set (ℝ × ℝ) := segment ℝ (pr (W e)) (pr (W (nx e)))
-
-lemma pr_mem_pe {W : σ.Slot → R3} {e : σ.Slot} {x : R3} (hx : x ∈ edgeW ℝ W e) :
-    pr x ∈ pe W e :=
-  pr_mem_segment hx
-
-/-- **General position of the vertices in `S`**: distinct images, no three images collinear,
-and no three edges with all endpoints in `S` whose images share a point. -/
-structure GenPos (W : σ.Slot → R3) (S : Set σ.Slot) : Prop where
-  inj : ∀ t ∈ S, ∀ u ∈ S, t ≠ u → pr (W t) ≠ pr (W u)
-  noncoll : ∀ t ∈ S, ∀ u ∈ S, ∀ v ∈ S, t ≠ u → t ≠ v → u ≠ v →
-    ¬ Coll (pr (W t)) (pr (W u)) (pr (W v))
-  notriple : ∀ e f g : σ.Slot, e ∈ S → nx e ∈ S → f ∈ S → nx f ∈ S → g ∈ S → nx g ∈ S →
-    e ≠ f → e ≠ g → f ≠ g → ∀ y, y ∈ pe W e → y ∈ pe W f → y ∈ pe W g → False
-
-lemma genPos_empty (W : σ.Slot → R3) : GenPos W ∅ :=
-  ⟨by simp, by simp, by simp⟩
-
 variable {W : σ.Slot → R3}
 
-/-- **General position of all vertices gives a regular projection.** -/
-theorem GenPos.isRegularProj (hW : Simple ℝ W) (hG : GenPos W univ) :
-    (link ℝ W hW).IsRegularProj := by
-  have hedge : ∀ e, pr (W e) ≠ pr (W (nx e)) := fun e =>
-    hG.inj e trivial (nx e) trivial (nx_ne e).symm
-  refine ⟨fun x hx y hy z hz hxy hxz => ?_, fun i j x hx hxv => ?_⟩
-  · rw [link_carrier] at hx hy hz
-    obtain ⟨e, hxe⟩ := mem_iUnion.mp hx
-    obtain ⟨f, hyf⟩ := mem_iUnion.mp hy
-    obtain ⟨g, hzg⟩ := mem_iUnion.mp hz
-    by_cases hef : e = f
-    · rw [← hef] at hyf
-      exact Or.inl (eq_of_pr_eq_of_mem_segment (hedge e) hxe hyf hxy)
-    by_cases heg : e = g
-    · rw [← heg] at hzg
-      exact Or.inr (Or.inl (eq_of_pr_eq_of_mem_segment (hedge e) hxe hzg hxz))
-    by_cases hfg : f = g
-    · rw [← hfg] at hzg
-      exact Or.inr (Or.inr (eq_of_pr_eq_of_mem_segment (hedge f) hyf hzg (hxy.symm.trans hxz)))
-    exact (hG.notriple e f g trivial trivial trivial trivial trivial trivial hef heg hfg (pr x)
-      (pr_mem_pe hxe) (hxy ▸ pr_mem_pe hyf) (hxz ▸ pr_mem_pe hzg)).elim
-  · show x = W ⟨i, j⟩
-    have hxv' : pr x = pr (W ⟨i, j⟩) := hxv
-    rw [link_carrier] at hx
-    obtain ⟨e, hxe⟩ := mem_iUnion.mp hx
-    by_cases h1 : (⟨i, j⟩ : σ.Slot) = e
-    · exact eq_of_pr_eq_of_mem_segment (hedge e) hxe
-        (by rw [h1]; exact left_mem_edgeW e) hxv'
-    by_cases h2 : (⟨i, j⟩ : σ.Slot) = nx e
-    · exact eq_of_pr_eq_of_mem_segment (hedge e) hxe
-        (by rw [h2]; exact right_mem_edgeW e) hxv'
-    exfalso
-    have hc := coll_of_mem_segment (pr_mem_pe hxe)
-    rw [hxv'] at hc
-    exact hG.noncoll e trivial (nx e) trivial ⟨i, j⟩ trivial (nx_ne e).symm (Ne.symm h1)
-      (Ne.symm h2) hc
-
 variable {S : Set σ.Slot}
-
-/-- In general position, the images of two distinct edges meet in at most one point. -/
-lemma GenPos.pe_inter_unique (hG : GenPos W S) {e f : σ.Slot} (he : e ∈ S) (hne : nx e ∈ S)
-    (hf : f ∈ S) (hnf : nx f ∈ S) (hef : e ≠ f) {y y' : ℝ × ℝ} (hy : y ∈ pe W e)
-    (hyf : y ∈ pe W f) (hy' : y' ∈ pe W e) (hyf' : y' ∈ pe W f) : y = y' := by
-  by_contra hne'
-  obtain ⟨h3, h4⟩ := coll_of_two_mem hne' hy hyf hy' hyf'
-  by_cases h1 : f = nx e
-  · refine hG.noncoll e he (nx e) hne (nx f) hnf (nx_ne e).symm ?_ ?_ h4
-    · rw [h1]; exact (nx_nx_ne e).symm
-    · exact fun h => hef (nx_injective h)
-  · exact hG.noncoll e he (nx e) hne f hf (nx_ne e).symm hef (Ne.symm h1) h3
-
-/-- In general position, a vertex of `S` whose image is on the image of an edge is one of the
-edge's endpoints. -/
-lemma GenPos.incident (hG : GenPos W S) {e x : σ.Slot} (he : e ∈ S) (hne : nx e ∈ S)
-    (hx : x ∈ S) (h : pr (W x) ∈ pe W e) : x = e ∨ x = nx e := by
-  by_contra hc
-  push_neg at hc
-  exact hG.noncoll e he (nx e) hne x hx (nx_ne e).symm (Ne.symm hc.1) (Ne.symm hc.2)
-    (coll_of_mem_segment h)
 
 /-- **One more vertex in general position.** If the vertices in `S` are in general position
 and `b ∉ S`, then a Δ-equivalent link has the vertices in `insert b S` in general position; only

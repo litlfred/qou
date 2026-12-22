@@ -21,6 +21,11 @@
    "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: the centre argument is stated over any CommRing with the Wedderburn split as a hypothesis (central_block_scalar_of_split, central_eq_sum_of_split, same file); only the instantiation at H_{n+1}(q) is over a field. The split fails over Z[q,q^-1] (for n+1 = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity, where H_n(q) is not semisimple; heckeWedderburnF is proved only over fields. Primitivity uses c^2 = c => c in {0,1}, false in a non-domain such as Z x Z."
   },
+  "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
+   "reason": "Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1))."
+  },
   "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -82,6 +87,11 @@
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/ObservationTraceEveryN.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-1jrr)",
+   "reason": "Hand-reviewed 2026-12-22: the trace laws of the observation map are stated over any commutative ring; only observation_eq_sum_heckeChar, the expansion in irreducible characters, is over a field, because heckeChar is built from the seminormal representation over a field, where the 1 - q^m are invertible."
   },
   "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
    "field-class": 1,
@@ -572,10 +582,40 @@
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
+  "MathlibExt/QuantumClassification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, the field K of the modules. The statement classifies simple modules over a field. The proof cancels quantum integers [m] with m not 0, which vanish in some rings with q a unit. The identity of quantum integers used is over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumFieldExtension.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for the field K and its extension L. The statement passes simplicity from K to L, and simplicity fails over a ring: over k[t] the trivial module has the stable submodule t k[t]. The proof uses linear forms on L as a vector space over K."
+  },
+  "MathlibExt/QuantumFundamentalModules.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, for the last theorem only. It takes tensor products of nonzero vectors, and v ⊗ w = 0 with v, w not zero happens over a ring: 2 ⊗ 1 = 0 in Z/4 ⊗ Z/2. The Fock module and the tensor product of vectors killed by all E_i are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumGenericTypeA.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the instantiation at a transcendental number q in a field L of characteristic 0, compared with a field k of characteristic 0; two binders in each of its two sections. It only collects results from the other files of this stack. Transcendence is needed over a field: it makes the nonzero polynomials in q invertible."
+  },
   "MathlibExt/QuantumSimplicity.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
    "reason": "Hand-reviewed 2026-12-22: two section binders, the field of fractions K of a principal ideal domain A and the residue field k where q becomes 1. The conclusion, simplicity over K, is a statement over a field; over A the submodule cL of the lattice L is stable for every non-unit c. The lattice, its specialisation and the reduction lemma are over commutative rings (QuantumWeightModule, exists_reduction)."
+  },
+  "MathlibExt/QuantumTensorRule.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for each of the two fields compared, K for q and k for 1. The proof removes direct summands one at a time, which needs complete reducibility, false over k[t] (see QuantumWeightReducibility), and it reads dimensions from traces of projections in characteristic 0. The tensor product of weight modules is over any commutative ring (QuantumWeightTensor)."
+  },
+  "MathlibExt/QuantumWeightReducibility.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field K of the modules, and the residue field k of the last theorem, where q becomes 1. The conclusion fails over a ring: over k[t] the stable submodule t k[t] of the trivial module has no complement. The symmetry of the quantum binomials, the dual module and the lattice of stable submodules are over commutative rings in the same file."
   },
   "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
    "field-class": 2,
