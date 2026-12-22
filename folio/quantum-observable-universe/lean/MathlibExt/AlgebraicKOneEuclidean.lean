@@ -214,7 +214,7 @@ theorem levelDet_diag (u : Rˣ) (h : diag 0 u ∈ levelGL R 1) :
     change (1 + matUnit 0 0 ((u : R) - 1) : StableEnd R) (incl 1 w) 0 = (u : R) * w 0
     rw [LinearMap.add_apply, Module.End.one_apply, matUnit_apply, Finsupp.add_apply,
       Finsupp.single_eq_same, incl_apply, dif_pos Nat.one_pos]
-    change w 0 + ((u : R) - 1) * w 0 = _
+    change w 0 + w 0 * ((u : R) - 1) = _
     ring
   change LinearMap.det (levelHom 1 ⟨diag 0 u, h⟩) = u
   nontriviality R
@@ -275,7 +275,7 @@ theorem elem_mem_levelE {N i j : ℕ} (h : i ≠ j) (hi : i < N) (hj : j < N) (c
 theorem elem_apply {i j : ℕ} (h : i ≠ j) (c : E) (v : ℕ →₀ E) (k : ℕ) :
     ((elem i j h c : (StableEnd E)ˣ) : StableEnd E) v k = v k + if i = k then c * v j else 0 := by
   change (v + matUnit i j c v) k = _
-  rw [matUnit_apply, Finsupp.add_apply, Finsupp.single_apply]
+  rw [matUnit_apply, Finsupp.add_apply, Finsupp.single_apply, mul_comm]
 
 /-- The Euclidean algorithm on two coordinates. -/
 theorem exists_clear_one {N : ℕ} (a b : E) : ∀ i j : ℕ, i ≠ j → i < N → j < N →
@@ -396,10 +396,10 @@ theorem stableGL_le : stableGL E ≤ elementary E ⊔ (diag (R := E) 0).range :=
       refine LinearMap.ext fun v => ?_
       have s : (Finsupp.single N (v N) : ℕ →₀ E) = v N • Finsupp.single N 1 := by simp
       rw [diag_val, hq, add_mul, one_mul, matUnit_mul_same, Module.End.mul_apply,
-        LinearMap.add_apply, matUnit_apply, matUnit_apply, one_mul, s, map_smul, hBN, ← s,
+        LinearMap.add_apply, matUnit_apply, matUnit_apply, mul_one, s, map_smul, hBN, ← s,
         Finsupp.smul_single, ← Finsupp.single_add]
       congr 1
-      change v N * a = v N + (a - 1) * 1 * v N
+      change v N * a = v N + v N * (1 * (a - 1))
       ring
     have Cq : ((C : StableEnd E) - 1) * q = 0 := by
       rw [sub_mul, one_mul, hC, Units.val_mul, mul_assoc, Bq, ← mul_assoc, Units.inv_mul,

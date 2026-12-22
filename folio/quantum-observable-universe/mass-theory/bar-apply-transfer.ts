@@ -23,7 +23,7 @@ export default proposition({
       date: "2026-08-09",
       body:
         "**Archimedean specialisation (AGENTS.md §7c) — why, specifically.** " +
-        "The block `.md` carries the standard archimedean banner; this note " +
+        "[Superseded 2026-12-22: that stock paragraph was removed, issue #17687; the statement itself says $q > 0$.] The block `.md` carries the standard archimedean banner; this note " +
         "records the file-specific reason, because the generic banner's list " +
         "(real-valued observables, transcendental constants, numerical " +
         "evaluation at q₀) does **not** apply here. The actual reason is the " +

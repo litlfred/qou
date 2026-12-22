@@ -39,9 +39,9 @@
    "in-paper": 1
   },
   "by_lean_status": {
-   "proved-here": 1
+   "stated": 1
   },
-  "needs_lean_proof": 0
+  "needs_lean_proof": 1
  },
  "candidates": [
   {
@@ -87,11 +87,13 @@
    "block_id": "lem-sec-004-01",
    "block_iri": "library/arxiv-2006.02042v1/blocks/lem-sec-004-01",
    "claim_id": "arxiv-2006.02042v1#lemma:2.1",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranLemma21.lean:nguyen_tran_lemma_2_1"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved from Tran's Lemmas 3.2 and 3.3, which stay hypotheses (`Tran32`, `Tran33`). Earlier link withdrawn, not this result: `hc3_eq`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

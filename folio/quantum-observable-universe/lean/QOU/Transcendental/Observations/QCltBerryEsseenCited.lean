@@ -4,7 +4,7 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 import QOU.Observations.QCltMarkovSecondMoment
 
 /-!
-# Berry–Esseen from uniform cumulant bounds (Féray–Méliot–Nikeghbali), as a cited hypothesis
+# Berry–Esseen from uniform cumulant bounds (Féray–Méliot–Nikeghbali): the statement
 
 Cited result: feray-meliot-nikeghbali2019 Corollary 30
 (`cor:Cumulants_Kol` in the source TeX, `library/arxiv-1705.10485v2/source/files/speed_wide.tex`,
@@ -46,8 +46,9 @@ where (§1) `d_Kol(Y, φ) = sup_a |ℙ[Y ≤ a] − φ((−∞, a])|`.
   `Φ(a) = (gaussianReal 0 1)(Iic a)` (Mathlib's standard Gaussian). No `cdf` import is needed.
 * `76.36` is encoded exactly as `7636/100`. The Remark after the corollary gives sharper
   variants (`52.52` if `σ̃² ≤ A²`; `27.55((A/σ̃)³ + A/σ̃)`); they are not encoded.
-* `FMNCorollary30` is a `Prop`-valued `def`, never an axiom and never instantiated here.
-  Every theorem below takes it as an explicit hypothesis.
+* `FMNCorollary30` is a `Prop`-valued `def`, never an axiom. The theorems of this file that
+  need it take it as an explicit hypothesis. It is proved as `QCltFMN.fmnCorollary30`, with the
+  constant `76.36`; `QCltFMN.kolmogorov_rate` is the sequence form without the hypothesis.
 
 ## Numbering
 
@@ -101,6 +102,7 @@ def UniformCumulantBound (μ : Measure ℝ) (N D A : ℝ) : Prop :=
 For a centred law `μ` on `ℝ` with finite mgf near `0`, positive variance, and uniform cumulant
 bounds with parameters `(D, N, A)`, the Kolmogorov distance of `S/√Var S` to `𝒩(0,1)` is at
 most `76.36 · A³/σ̃³ · √(D/N)`, `σ̃² = Var/(N D)`. Stated pointwise in `a`.
+Proved: `QCltFMN.fmnCorollary30`.
 
 -- Ref: [feray-meliot-nikeghbali2019] Corollary 30, §4.1 -/
 def FMNCorollary30 : Prop :=
