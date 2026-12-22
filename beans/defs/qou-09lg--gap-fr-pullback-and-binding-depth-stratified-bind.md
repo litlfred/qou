@@ -2,7 +2,7 @@
 # qou-09lg
 $schema: bean/1.0.0
 title: 'GAP: fr_pullback_* and binding_depth_stratified_* bind q as a Python float — the f64_into_mpmath half-fix trap is LIVE'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -88,3 +88,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22 — knot_weighted done (PR #17211)
 binding_depth_stratified_knot_weighted now carries q as a 50-digit mpf; values move <= 1.2e-15. _lr and _rust (built on the fitted E_0_CALIBRATION) still bind the float Q: upgrade vs retire is on an owner card in thread "Probe lattice stiffness and anisotropy". Stays in-progress until that is answered.
+
+## 2026-12-22 — done: owner card option A "Bin producers and table" (PR #17239)
+Retired to fsh-guts as recorded in docs/coordination/owner-rulings.md (2026-12-22 row).
