@@ -528,7 +528,7 @@
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 1,
   "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 2,
   "QOU/Transcendental/Nuclear/Stokes3LargeOrderAmplitude.lean": 0,
-  "QOU/Transcendental/Nuclear/ThetaKAV5DefinitionReal.lean": 2,
+  "QOU/Transcendental/Nuclear/ThetaKAV5DefinitionReal.lean": 0,
   "QOU/Transcendental/Nuclear/ThomaeJacksonCoulombAndAlphaTunnelingReal.lean": 1,
   "QOU/Transcendental/Nuclear/ToroidalHarmonicsBasisReal.lean": 1,
   "QOU/Transcendental/Nuclear/TowerGeometricSumTsum.lean": 1,

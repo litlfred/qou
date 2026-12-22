@@ -5911,6 +5911,8 @@ import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.CosEnvelopeInterval
 import QOU.Transcendental.Nuclear.StrandWeightSplitReal
 import QOU.Transcendental.Nuclear.T3BondCountStrandReuseReal
 import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal
+import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal.SChannelAtUFromC3EqSleak
+import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal.DepthOneHeatKernelExcludedForFigureEight
 import QOU.Transcendental.Nuclear.ThomaeJacksonCoulombAndAlphaTunnelingReal
 import QOU.Transcendental.Nuclear.ToroidalHarmonicsBasisReal
 import QOU.Transcendental.Nuclear.TowerDissipativeReadings
