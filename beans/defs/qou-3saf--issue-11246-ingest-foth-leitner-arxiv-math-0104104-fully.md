@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-22T21:05:00Z
+updated_at: 2026-12-22T23:00:00Z
 parent: qou-5vkl
 ---
 
@@ -46,3 +46,12 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-22
 Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o), from the self-serve pool: Lean for the nine results of the paper whose blocks have no lean.ref.
+
+2026-12-22 23:00Z: result of the nine blocks. Owner card tap 22:28Z, "Open it, merge when checks pass" (DR-2062). The work is one commit, bundle /mnt/project-files/leitner-lean-2026-12-22/fl-lean.bundle; its pull request opens after PR 17623 merges (same branch).
+- Prop 4.1: Lean `BruhatQuatrisson.prop_4_1` (translated to the identity). Printed reason wrong (erratum E4.3).
+- Prop 5.1: false for every n >= 3 (E5.4), Lean pair; `alephBracket_eq_zero_iff`: [aleph,aleph]=0 exactly for n <= 2. Descent and Sigma-invariance proved for every n.
+- Prop 5.4: Lean `prop_5_4` in the abstract model of Lemma 5.3.
+- Lemma 5.5: Lean pair for E5.2, every n >= 3 and every pair of rows.
+- Prop 5.6 and Thm 7.2: leaves do not fill Sp(n), since kappa has rank 7+8(n-2) at a rotation (E5.5, E7.1). Proved in the text only.
+- Thm 5.7: false for every n >= 3 (text; Lean pair for n = 3).
+Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds (the Lie algebra case is `SchoutenLie`: anti-symmetry and Leibniz; Jacobi not yet); Thm 6.1. Also: E5.1 says that Sp(n) "cannot act on the left" on Sigma\Sp(n); g.Sigma h = Sigma h g^-1 is a left action, so the sentence is too strong (wording change, needs the owner).

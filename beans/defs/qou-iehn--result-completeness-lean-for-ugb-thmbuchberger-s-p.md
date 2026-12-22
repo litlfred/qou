@@ -23,3 +23,5 @@ Leitner half claimed and proved: `prop:integration` = `DistIntegration.integrati
 2026-12-22 17:45Z: owner approved (DR-1843); PR https://github.com/litlfred/qou/pull/17436 handed to the merge steward.
 
 2026-12-22 20:50Z: completed. PR https://github.com/litlfred/qou/pull/17436 merged as a95d5f63f3; on main the block links to `Leitner2005.Thesis.DistIntegration.integration`. The owner's approval is recorded as DR-1901 (called DR-1843 above, renumbered in the merge). The converse of Buchberger's criterion is not part of this close; it is tracked in qou-bk8c.
+
+2026-12-22 23:00Z correction: the converse of Buchberger's criterion is not open. qou-bk8c was completed by PR 17269.
