@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T15:14:16Z
+updated_at: 2026-12-22T15:15:31Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -117,3 +117,7 @@ The owner chose "Restate on the full twist" (card tap 10:39Z). Draft PR #17216 r
 
 Probe computations/probes/gluon_full_twist_impact_probe.py. For 1H, 2H, 3H, 3He, 4He, 6Li, 7Li it computes tr_M(build_atom_nf(Z,N)) at q0 with the per-nucleon gluon as now (sigma_0^2) and as the full twist (s0 s1)^3, and the relative change. Also tr_M of p, n and n-p for the single-nucleon builder.
 Predictions, fixed now: (1) n-p trace goes -0.15419 -> -0.22203 (already seen in a float check, so this is a consistency check, not a test). (2) Every atom with A >= 2 moves by more than 10% relative. (3) No sign flip of tr_M for any listed atom. Pass/fail is per prediction; the result is reported either way. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg8Hq4VUh6DWQCPcqMfCU4rD.
+
+
+## Result: gluon impact probe (2026-12-22)
+All three predictions pass (PR #17329, witness computations/probes/gluon-full-twist-impact.witness.json). n-p trace -0.15419 -> -0.22203 (matches paper). Atom traces move x3.4 (2H), x3.7 (4He), x15.6 (7Li), no sign flips. Swapping production needs the atom tower re-derived.
