@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:52Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:32:47Z
 parent: qou-4iop
 ---
 
@@ -31,3 +31,6 @@ Claimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/pr
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #16421 (thread 'N26, N18') already covers the narrowing of N26: closability forces purity on unlike strands. Not worked here, to avoid a duplicate. Look at this bean again when that PR merges.

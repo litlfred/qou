@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-22T16:04:25Z
+updated_at: 2026-12-22T16:32:46Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -43,3 +43,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Claimed. qou-faa1 closed 2026-12-16, but its Z word is still the single-pair word σ₀⁶, so `wwz_vanish` applies unchanged. Working now: the generator triple "computed, not yet in Lean" in closed form for every cyclic trace, plus the quartic and sandwich values, ring-first.
+
+## 2026-12-22T16:32:46Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+GaugeSelfCouplingValue.lean (branch claude/project-thread-khtbm3, commit a124211726) proves the values that were only computed: for every cyclic trace on the three-strand Hecke relations, WWgamma = f4^2 Theta, WWWW and gggg = 2 (f_m f_n)^2 Theta, WWZ sandwich = -f6 f4^2 (q+1/q)^3 Theta, with Theta = tau(st) - h tau(s) - tau(1), equal to -(q^2+1+q^-2) on the two-dimensional block. lean-direct clean, core axioms only. The PR waits on an owner card (posted 2026-12-22).

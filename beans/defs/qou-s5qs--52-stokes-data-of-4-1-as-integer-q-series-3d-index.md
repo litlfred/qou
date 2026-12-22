@@ -2,13 +2,13 @@
 # qou-s5qs
 $schema: bean/1.0.0
 title: '5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:32:47Z
 parent: qou-dk7p
 ---
 
@@ -48,3 +48,6 @@ State on main 7d3442341: stage 1 merged (#10142, `FigureEightStokesQSeries`); #1
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+FigureEightStokesDeterminant.lean (commit dcab23379c): S+ and S- exist over any commutative ring, the three-term recursion holds from the row m = -1, det W_{-1} = 2, and det S+ = det S- = 1 where 2 can be cancelled, all to every order in q. The m >= 0 case of GGM Theorem 9 was already on main (GGMFigureEight.det_WR). Plan step 3: StokesDTBPSBridge already reads its value 3 from StokesQZeroDTCount, not from a literal. Still open: the DGG tetrahedral index as a Laurent series in q^(1/2), its equality with S+ to all orders, and stokesDesc in StokesConstantQDimCategoricity, which is a truncated literal. The PR waits on an owner card.
