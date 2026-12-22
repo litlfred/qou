@@ -1,4 +1,4 @@
-*Let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity) and $H$ a subgroup of $S_5$. The quotient $\mathcal{B}/(H\times\langle c\rangle)$ is a compact orbifold whose boundary, if it has one, is a single curve of mirrors. It depends only on the conjugacy class of $H$, and for the $19$ classes it is the following.*
+*Let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity) and $H$ a subgroup of $S_5$. The quotient $\mathcal{B}/(H\times\langle c\rangle)$ is a compact orbifold whose boundary, if it has one, is a single curve of mirrors. For $H = 1$ it is $\mathcal{B}/\langle c\rangle$. It depends only on the conjugacy class of $H$, and for the $19$ classes it is the following.*
 
 | $H$ | underlying surface | cone points | corner reflectors |
 |---|---|---|---|
