@@ -1,5 +1,7 @@
 import QCalculus.HabiroTailStar
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Coeff
 
 /-!
 # QCalculus.MasbaumTwistCoefficient — Masbaum's twist-knot coefficient as a chain sum
@@ -80,5 +82,105 @@ theorem F_succ (m c : ℕ) : F q (m + 1) c = F q m (c + 1) := by
 theorem F_eq_one : ∀ m c : ℕ, F q m c = 1
   | 0, c => by simp [F, T, P_zero]
   | m + 1, c => by rw [F_succ, F_eq_one m (c + 1)]
+
+/-! ### q-factorials -/
+
+/-- `P q a (b+c) = P q a b * P q (a+b) c`. -/
+theorem P_add (a b c : ℕ) : P q a (b + c) = P q a b * P q (a + b) c := by
+  rw [P, prod_range_add, P, P]
+  congr 1
+  refine prod_congr rfl fun t _ => ?_
+  ring_nf
+
+/-- `(q;q)_{a+b} = (q;q)_a (q^{a+1};q)_b`. -/
+theorem P0_add (a b : ℕ) : P q 0 (a + b) = P q 0 a * P q a b := by
+  rw [P_add, zero_add]
+
+/-- **`[a+b; a] (q;q)_a (q;q)_b = (q;q)_{a+b}`.** -/
+theorem gaussBinom_mul_P0 : ∀ a b : ℕ,
+    gaussBinom q (a + b) a * P q 0 a * P q 0 b = P q 0 (a + b)
+  | 0, b => by simp [P_zero]
+  | a + 1, 0 => by simp [gaussBinom_self, P_zero]
+  | a + 1, b + 1 => by
+      have h1 := gaussBinom_mul_P0 a (b + 1)
+      have h2 := gaussBinom_mul_P0 (a + 1) b
+      rw [show a + 1 + (b + 1) = (a + b + 1) + 1 by ring, gaussBinom_succ_succ]
+      rw [show a + (b + 1) = a + b + 1 by ring] at h1
+      rw [show a + 1 + b = a + b + 1 by ring] at h2
+      have e1 : P q 0 (a + 1) = P q 0 a * (1 - q ^ (a + 1)) := by
+        rw [P0_add]; simp [P]
+      have e2 : P q 0 (b + 1) = P q 0 b * (1 - q ^ (b + 1)) := by
+        rw [P0_add]; simp [P]
+      have e3 : P q 0 (a + b + 1 + 1) = P q 0 (a + b + 1) * (1 - q ^ (a + b + 2)) := by
+        rw [P0_add]; simp [P]
+      have hq : q ^ (a + b + 2) = q ^ (a + 1) * q ^ (b + 1) := by rw [← pow_add]; ring_nf
+      rw [e2] at h1
+      rw [e1] at h2
+      rw [e3, e1, e2, hq]
+      linear_combination (1 - q ^ (a + 1)) * h1 + q ^ (a + 1) * (1 - q ^ (b + 1)) * h2
+
+/-! ### The termwise factorial identity of the Bailey step -/
+
+/-- Both sides times `(q;q)_i (q;q)_l (q;q)_{2k+1+i}` equal `(q;q)_{2n+1}`, `n = k+i+l`. -/
+theorem gaussId_mul (k i l : ℕ) :
+    gaussBinom q (2 * (k + i) + 1 + 2 * l) (2 * (k + i) + 1) * P q l l *
+        gaussBinom q (2 * (k + i) + 1) i * (P q 0 i * P q 0 l * P q 0 (2 * k + 1 + i)) =
+      gaussBinom q (2 * (k + i + l) + 1) (i + l) * gaussBinom q (i + l) i *
+        P q (2 * k + 1 + i) l * (P q 0 i * P q 0 l * P q 0 (2 * k + 1 + i)) := by
+  have hL1 := gaussBinom_mul_P0 q i (2 * k + 1 + i)
+  have hL2 := P0_add q l l
+  have hL3 := gaussBinom_mul_P0 q (2 * (k + i) + 1) (l + l)
+  have hR1 := gaussBinom_mul_P0 q i l
+  have hR2 := P0_add q (2 * k + 1 + i) l
+  have hR3 := gaussBinom_mul_P0 q (i + l) (2 * k + 1 + i + l)
+  rw [show i + (2 * k + 1 + i) = 2 * (k + i) + 1 by ring] at hL1
+  rw [show 2 * (k + i) + 1 + (l + l) = 2 * (k + i) + 1 + 2 * l by ring] at hL3
+  rw [show i + l + (2 * k + 1 + i + l) = 2 * (k + i + l) + 1 by ring] at hR3
+  have hL : gaussBinom q (2 * (k + i) + 1 + 2 * l) (2 * (k + i) + 1) * P q l l *
+        gaussBinom q (2 * (k + i) + 1) i * (P q 0 i * P q 0 l * P q 0 (2 * k + 1 + i)) =
+      P q 0 (2 * (k + i) + 1 + 2 * l) := by
+    rw [← hL3, ← hL1, hL2]; ring
+  have hR : gaussBinom q (2 * (k + i + l) + 1) (i + l) * gaussBinom q (i + l) i *
+        P q (2 * k + 1 + i) l * (P q 0 i * P q 0 l * P q 0 (2 * k + 1 + i)) =
+      P q 0 (2 * (k + i + l) + 1) := by
+    rw [← hR3, ← hR1, hR2]; ring
+  rw [hL, hR, show 2 * (k + i) + 1 + 2 * l = 2 * (k + i + l) + 1 by ring]
+
+theorem one_sub_X_pow_ne_zero (t : ℕ) : (1 - Polynomial.X ^ (t + 1) : Polynomial ℤ) ≠ 0 := by
+  intro h
+  have := congrArg (fun f => Polynomial.coeff f 0) h
+  simp [Polynomial.coeff_one, Polynomial.coeff_X_pow] at this
+
+theorem P_X_ne_zero (a b : ℕ) : P (Polynomial.X : Polynomial ℤ) a b ≠ 0 := by
+  rw [P, prod_ne_zero_iff]
+  intro t _
+  rw [show a + t + 1 = (a + t) + 1 by ring]
+  exact one_sub_X_pow_ne_zero (a + t)
+
+theorem map_gaussBinom' {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) :
+    ∀ n k : ℕ, f (gaussBinom x n k) = gaussBinom (f x) n k
+  | 0, 0 => by simp
+  | 0, k + 1 => by simp
+  | n + 1, 0 => by simp [gaussBinom]
+  | n + 1, k + 1 => by
+    simp only [gaussBinom, map_add, map_mul, map_pow, map_gaussBinom' f x n k,
+      map_gaussBinom' f x n (k + 1)]
+
+theorem map_P {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) (a b : ℕ) :
+    f (P x a b) = P (f x) a b := by
+  simp [P, map_prod]
+
+/-- **The termwise identity**, in every commutative ring (proved in `ℤ[X]`, then evaluated). -/
+theorem gaussId (k i l : ℕ) :
+    gaussBinom q (2 * (k + i) + 1 + 2 * l) (2 * (k + i) + 1) * P q l l *
+        gaussBinom q (2 * (k + i) + 1) i =
+      gaussBinom q (2 * (k + i + l) + 1) (i + l) * gaussBinom q (i + l) i *
+        P q (2 * k + 1 + i) l := by
+  have hX := mul_right_cancel₀
+    (mul_ne_zero (mul_ne_zero (P_X_ne_zero 0 i) (P_X_ne_zero 0 l)) (P_X_ne_zero 0 (2 * k + 1 + i)))
+    (gaussId_mul (Polynomial.X : Polynomial ℤ) k i l)
+  have := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) q) hX
+  simpa only [map_mul, map_gaussBinom', map_P, Polynomial.coe_eval₂RingHom,
+    Polynomial.eval₂_X] using this
 
 end QCalculus.MasbaumTwist
