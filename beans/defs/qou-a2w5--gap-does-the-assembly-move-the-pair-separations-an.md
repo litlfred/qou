@@ -2,13 +2,13 @@
 # qou-a2w5
 $schema: bean/1.0.0
 title: 'GAP: does the assembly move the pair separations, and by how much — route (2)''s entire many-body content, unmeasurable until a nucleus has a derived geometry'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T19:14:01Z
-updated_at: 2026-12-22T10:57:39Z
+updated_at: 2026-12-22T11:03:28Z
 parent: qou-v2om
 ---
 
@@ -277,3 +277,7 @@ the six `innerPairEnergy_congr_of_sep_eq` instances as `have`s and pass them to
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 _2026-12-22T10:57:39Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open research, released.** No work on main since its batch PR was closed on 2026-11-20 (or since its last recorded wall); what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
+Checked against qou `main` at `9f00384e0b`.
