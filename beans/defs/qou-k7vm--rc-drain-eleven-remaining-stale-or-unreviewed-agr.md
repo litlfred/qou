@@ -23,3 +23,6 @@ Claimed by thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt
 
 ## Done when
 Each block has a current independent narrative–Lean agreement verdict, or its disagreement is on a card to the owner.
+
+## 2026-12-22 progress
+Nine of the eleven reviewed, all pass: PR #17402 (with qou-122b's block). The other two are on an owner card: categorical-action-jet-sequence (the categorical Lean proof is written; it needs an independent review, since the reviewer here wrote it) and categorical-jet-prolongation (the text needs ⊗ right exact for (A⊗A)/I² to be an algebra). Patch: /mnt/project-files/universe-chapter-am-2026-12-22/jet-changes.patch. Tracking issue #17400.
