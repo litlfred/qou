@@ -62,3 +62,9 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 6. `lean-build-bg.sh`: no platform copy remains (none in cat-harness, cat-harness-tools, sci or core at the 2026-12-22 pins; code search 0). It is qou's own script now, nothing to reconcile.
 7. `session-start-coord-sweep.sh` (measured 2026-12-22 on qou): qou's emits 2,498 lines, 442 of them scrapped/completed beans under "non-completed", and a recommended action pointing at an archived STATUS.md; the platform's emits 322 lines (beans prime, prefs, roadmap, bun pin, processes, siblings waiting) and says honestly when sibling branches are not visible. Platform lacks two qou things: the first-parent ahead count on a shallow clone (it prints 285 where qou prints 42), and qou's Lean sections (artifact freshness, axiom gate liveness). Plan: platform PR for the first-parent count plus a per-folio extension point; qou keeps the two Lean sections as its extension and calls the platform primer.
    2026-12-22: #17315 merged (sci be0bc38 + core b8a027f re-pin; setup-lean-toolchain.sh is a wrapper; fork in fsh-guts). File 4 done.
+   2026-12-22: #17315 merged (sci be0bc38 + core b8a027f re-pin; setup-lean-toolchain.sh is a wrapper; fork in fsh-guts). File 4 done.
+
+## 2026-12-22 22:50Z — file 5 of T11: session-start-coord-sweep.sh
+- Platform: cat-harness-tools PR 2715 merged (41ebb0c): first-parent ahead count; runs scripts/session-start.d/* (60 s each).
+- qou PR 17729: re-pin cat-harness-tools 41ebb0c (owner tap "Yes, merge, re-pin, switch"), Lean freshness + axiom-gate liveness moved to scripts/session-start.d/, script is a wrapper, fork in fsh-guts retired-scripts/t11-forks. Handed to the merge steward.
+- Next: refresh-authors-note.ts (sci copy), split-pdf-by-chapter.py, language-trap-audit.ts, qa-agent-entry.ts, lake-cache-refresh.yml.
