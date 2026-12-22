@@ -6201,6 +6201,11 @@ import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Transcendental.Realisation.KestenNormRealisation
 import QOU.Transcendental.Realisation.ModularSlotRealisation
+import QOU.Transcendental.Realisation.ModularSlotRealisation.QOscTermFibreK
+import QOU.Transcendental.Realisation.ModularSlotRealisation.QOscTermFibreN
+import QOU.Transcendental.Realisation.ModularSlotRealisation.QOscillatorLogTrace
+import QOU.Transcendental.Realisation.ModularSlotRealisation.QTrilogSummable
+import QOU.Transcendental.Realisation.ModularSlotRealisation.DeltaB3EqSecondDifference
 import QOU.Transcendental.Realisation.DividedPowerRatRealisation
 import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
 import QOU.Transcendental.Realisation.HasseDeltaRealisation
