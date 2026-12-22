@@ -2,14 +2,14 @@
 # qou-sdx9
 $schema: bean/1.0.0
 title: 'Quadrature and truncated series to closed forms or closed-form cuts'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T19:01:57Z
 parent: qou-sdx0
 ---
 
@@ -31,3 +31,5 @@ Head `0df26c0d966c`. Hasse series at real s>0 has a geometric exact cut (`HasseG
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+_2026-12-22T19:01:57Z_ — Claimed by Antigravity swarm (Wave 3, Worker 2 — Batch 1 quadrature & truncated series to closed forms/cuts, branch antigravity/sdx9-quadrature-batch1-2026-12-22).
