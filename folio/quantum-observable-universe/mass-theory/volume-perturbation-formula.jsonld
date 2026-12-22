@@ -22,7 +22,7 @@
     "markov-parameter",
     "jet-level"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.volume_perturbation",
+  "leanRef": "qou:QOU.BraidKnot.volume_perturbation",
   "text": "volume-perturbation-formula.md",
   "provenance": "authored"
 }

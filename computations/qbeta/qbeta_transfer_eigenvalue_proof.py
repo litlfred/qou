@@ -35,7 +35,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-del _sys, _Path, _bridge
+import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 
 import json
 import sys
@@ -62,7 +62,10 @@ def main():
     q = Q_MP
     hbar = 1 - 1 / q
 
-    w = record_upstream(HERE / "q-beta-operator-valued-N3.witness.json", _UPSTREAM_RECORDS)
+    w = record_upstream(
+        _pb.witness_path("q-beta-operator-valued-N3.witness.json", HERE),
+        _UPSTREAM_RECORDS,
+    )
     d = w["data"]
 
     Q_A = mpf(d["Q_A"])
@@ -94,7 +97,6 @@ def main():
     c3_model = J - hbar ** 2
 
     wb = WitnessBuilder("qbeta-transfer-eigenvalue-proof", engine="mpmath")
-    wb.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     wb.set_description(
         "PROOF: Q_beta ladder has eigenvalue b*hbar_q^2 with "
         "topologically-modulated coefficients. "
@@ -147,6 +149,7 @@ def main():
         source="Level 1 is cos(alpha_eff)",
     )
 
+    wb.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     wb.save()
 
     print("=== Q_BETA TRANSFER EIGENVALUE PROOF ===")
@@ -194,7 +197,10 @@ def derive_b_closed_form():
     h = q - 1 / q
     hbar = 1 - 1 / q
 
-    w = record_upstream(HERE / "q-beta-operator-valued-N3.witness.json", _UPSTREAM_RECORDS)
+    w = record_upstream(
+        _pb.witness_path("q-beta-operator-valued-N3.witness.json", HERE),
+        _UPSTREAM_RECORDS,
+    )
     b_witness = mpf(w["data"]["hoefsmit_b"])
 
     b_sq_derived = (h ** 2 + 3) / (h ** 2 + 4)
@@ -209,5 +215,6 @@ def derive_b_closed_form():
 
 
 if __name__ == "__main__":
-    main()
+    # Reads the N=3 witness, so it runs before `main` saves the edge.
     derive_b_closed_form()
+    main()

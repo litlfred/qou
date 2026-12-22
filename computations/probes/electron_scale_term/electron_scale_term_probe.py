@@ -14,6 +14,7 @@ from itertools import permutations
 import sympy as sp
 import mpmath as mpm
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 q, z = sp.symbols('q z', positive=True)
 h = q - 1/q
@@ -59,7 +60,7 @@ fBor = sp.lambdify(q, FBOR, 'mpmath'); fE = sp.lambdify(q, FE, 'mpmath')
 FBOR1 = sp.cancel(FBOR).subs(q, 1); FE1 = sp.cancel(FE).subs(q, 1)
 
 R_MU = '206.7682827'          # CODATA 2022 m_mu/m_e (input)
-R_P = '1836.152673426'        # CODATA 2022 m_p/m_e (input)
+R_P = _codata_value("proton-electron mass ratio")        # CODATA 2022 m_p/m_e (input)
 Q_P = '1.1099785827513808075916690956107688798744991218736'  # proton pin, computations/m-p-substrate-identity-50dps.witness.json q0Value (input)
 # mpf constants are built by these functions, called only after main() has raised the
 # working precision (a module-level mpf literal would be rounded at the import-time default).

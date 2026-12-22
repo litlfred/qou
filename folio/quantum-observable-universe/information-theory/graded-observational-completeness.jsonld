@@ -12,7 +12,7 @@
   ],
   "label": "thm:graded-observational-completeness-and-inner-outer-ca",
   "kind": "theorem",
-  "title": "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders",
+  "title": "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded completeness over finite admissible sets across accuracy orders",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
     "papers/quantum-observable-universe/blocks/def-computational-horizon",
