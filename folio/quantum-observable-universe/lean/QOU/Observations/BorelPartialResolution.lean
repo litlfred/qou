@@ -1,4 +1,4 @@
-import MathlibExt.BorelRankPlaces
+import QOU.Transcendental.MathlibExt.BorelRankPlaces
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
@@ -14,8 +14,9 @@ import Mathlib.Tactic
 Compiled formalisation of `prop:borel-partial-resolution`.
 
 Borel's rank theorem (`borel1974`) is quoted, not proved: it enters as the number
-`borelRankOfPlaces F n` of `MathlibExt.BorelRankPlaces`, computed from the real and complex
-places of the field `F` (`r₂` for even `n`, `r₁ + r₂` for odd `n`). What is proved here is
+`borelRankOfPlaces F n` of `QOU.Transcendental.MathlibExt.BorelRankPlaces`, computed from
+the real and complex places of the field `F` (`r₂` for even `n`, `r₁ + r₂` for odd `n`). What
+is proved here is
 the arithmetic of the four Bring-natural fields of Table 1: their signatures `(r₁, r₂)` as
 numbers of real and complex places, the values of the formula on those fields at depth `2`
 (`K₃`) and depth `3` (`K₅`), and, by Dirichlet's unit theorem, the ranks of their unit groups.
