@@ -17,5 +17,10 @@
  },
  "ratio_ex1_over_ex2": "q**2",
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy identities in the symbol q; no pin is read"
+ "q0AnchorReason": "exact sympy identities in the symbol q; no pin is read",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:15.559700+00:00",
+ "scriptFile": "writhe_framing_probe.py",
+ "scriptHash": "a3b0652fe95a",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

@@ -31,7 +31,7 @@
   ],
   "checks_passed": 5,
   "checks_total": 5,
-  "computedAt": "2026-11-20T15:07:07.962267+00:00",
+  "computedAt": "2026-12-22T18:43:49.290763+00:00",
   "corrects": "D5 of deuteron_qborel_slope_derivation_probe.py: the n^{3/2} residual is the DEGREE part, not REV",
   "deg_Z_closed_form": "deg Z_n = n^2 - H_min(n)",
   "dps": 60,
@@ -252,5 +252,9 @@
       "degree_part": "-24.2070471141",
       "n": 44
     }
-  ]
+  ],
+  "engine": "python",
+  "scriptFile": "hmin_closed_form_and_rev_sublinearity_probe.py",
+  "scriptHash": "d002f52b4978",
+  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }
