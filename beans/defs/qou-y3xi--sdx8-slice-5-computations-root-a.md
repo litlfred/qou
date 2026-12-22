@@ -1,8 +1,7 @@
 ---
 # qou-y3xi
-$schema: bean/1.0.0
 title: 'sdx8 slice 5/8: exact roots, fits and identifications in computations root A (34 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T17:38:44Z
 parent: qou-sdx8
 ---
 
