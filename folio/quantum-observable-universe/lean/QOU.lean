@@ -146,6 +146,8 @@ import BraidKnotOctonion.SYTHookFormulaRows
 import BraidKnotOctonion.SchenstedAddable
 import BraidKnotOctonion.SchenstedCascadeColStrict
 import BraidKnotOctonion.SchenstedCornersAlong
+import BraidKnotOctonion.SchenstedInvolutionDiagonal
+import BraidKnotOctonion.SchenstedInvolutionMaj
 import BraidKnotOctonion.SchenstedListOfSYT
 import BraidKnotOctonion.SchenstedMaxCorner
 import BraidKnotOctonion.SchenstedPartitionShape
