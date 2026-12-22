@@ -1,0 +1,62 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0312084v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0312084v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0312084v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0312084v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0312084v1#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "12-13"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9243abb8ffd070203689fe6d7849ea3c9cd070d8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Noncommutative Hypergeometry",
+  "reference": "volkov2005",
+  "authors": [
+   "Alexandre Yu. Volkov"
+  ],
+  "issued": "2005",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://doi.org/10.1007/s00220-005-1342-5"
+ }
+}

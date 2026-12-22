@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i7ip",
+  "dcterms:title": "Basis-free block determinants on M × M (shears, swap, block-triangular)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T15:41:17Z",
+  "dcterms:modified": "2026-12-22T15:44:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i7ip--basis-free-block-determinants-on-m-m-shears-swap-b.md"
+  },
+  "dcterms:description": "Unblocks qou-wdkt without a Matrix file. Over a commutative ring and M free finite: det of the shear (a,b) |-> (a+Tb, b) is 1 (commutator of block shears on M^3), det of the swap is (-1)^finrank, det[[A,B],[0,1]] = det A, det[[0,1],[C,D]] = (-1)^n det C. Proved with LinearMap.det_comp, det_prodMap, det_conj, det_smul only.\n\n\n2026-12-22: done on branch claude/two-term-torsion-2026-12-22 (523d9a84195), QOU/Algebra/BlockDetProd.lean, standard axioms, matrix-use ratchet unchanged. Used by QOU/Algebra/TwoTermTorsion.lean (qou-wdkt)."
+}
