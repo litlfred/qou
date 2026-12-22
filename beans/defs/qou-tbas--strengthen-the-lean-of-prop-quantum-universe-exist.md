@@ -18,3 +18,5 @@ The Lean witness (QOU.QuantumUniverse.exists_instance) is R-Mod with A = 1, whic
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
 
 Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)": witness with A = functions on a two-element set, over every non-trivial commutative ring.
+
+2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU.QuantumUniverse.exists_with_nontrivial`, `QOU/Core/GroupAlgebraQuantumUniverse.lean`): the group algebra of a finite group is a model over every non-zero ring. Waits for an owner card.

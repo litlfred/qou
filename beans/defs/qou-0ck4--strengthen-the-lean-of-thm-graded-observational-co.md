@@ -2,7 +2,7 @@
 # qou-0ck4
 $schema: bean/1.0.0
 title: 'Strengthen the Lean of thm:graded-observational-completeness beyond finite Bool completeness'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T15:08:24Z
@@ -16,3 +16,5 @@ The Lean proves completeness over finite admissible sets with Bool evaluation, c
 
 ## Done when
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
+
+Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
