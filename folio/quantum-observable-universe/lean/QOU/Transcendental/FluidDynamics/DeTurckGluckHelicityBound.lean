@@ -27,7 +27,8 @@ of the same volume; `V` a smooth vector field on `Ω`. With
 
 `ℝ³ = EuclideanSpace ℝ (Fin 3)` with Lebesgue measure; `×` is `crossProduct`;
 `∇_y φ(|x − y|) = (y − x)/(4π|y − x|³)`; `BS` is a Bochner set integral (`biotSavart`).
-`DeTurckGluckR3` is the `ℝ³` clause as a named Prop.
+`DeTurckGluckR3` is the `ℝ³` clause as a named Prop. It is proved in `DeTurckGluckR3/NormBound.lean`
+(`deTurckGluckR3`), and the bound for the helicity in `DeTurckGluckR3/HelicityBound.lean`.
 
 **Reading chosen (a stronger statement).** "Compact, smoothly bounded" is replaced by "compact of
 positive volume", and "smooth" by "continuous on `Ω`": Mathlib has no smoothly bounded domains,
