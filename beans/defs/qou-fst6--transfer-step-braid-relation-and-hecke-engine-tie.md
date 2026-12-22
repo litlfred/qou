@@ -9,7 +9,7 @@ tags:
     - filtration
     - hecke
 created_at: 2026-12-17T13:37:44Z
-updated_at: 2026-12-22T12:46:47Z
+updated_at: 2026-12-22T13:02:09Z
 parent: qou-fst0
 ---
 
@@ -18,3 +18,7 @@ HeckeWordTransferAllLengths proves the quadratic relation for the abstract step.
 
 ## 2026-12-22 claimed
 Claimed by thread "Prove the Wulff stiffness limit" (lane B2 research, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA). Plan: abstract braid relation for the transfer step from five descent-weight identities, then the symmetric-group instance on Perm (Fin n), branch claude/fst6-step-braid-2026-12-22.
+
+
+## 2026-12-22 proved on branch
+Branch claude/fst6-step-braid-2026-12-22 (head f227e69): HeckeWordTransferBraid.lean (step_braid from five exchange identities; perm_step_quadratic, perm_step_braid on Perm (Fin n), any distinct i j k) and HeckeWordTransferEngine.lean (mul_right_s0_eq_step, mul_right_s1_eq_step, engine_braid, engine_quadratic_s0 at h = HA). Axioms propext, Classical.choice, Quot.sound only; strangler diff clean. PR waits on the owner card in thread "Prove the Wulff stiffness limit".
