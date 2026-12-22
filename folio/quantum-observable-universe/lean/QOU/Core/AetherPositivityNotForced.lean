@@ -4,10 +4,12 @@ import Mathlib.CategoryTheory.Monoidal.Preadditive
 /-!
 # The aether axioms do not fix the sign of the Frobenius form
 
-`conj:wenzl-positivity-implies-aether-positivity` asks whether positivity of the
-ambient category (Wenzl: `Rep U_q(sl₂)` is a unitary tensor category for real
-`q > 0`) forces the reflected Frobenius pairing `⟨θ φ, φ⟩ = λ(θφ · φ)` of every
-Frobenius–Hopf aether to be positive. **It does not.**
+Does positivity of the ambient category (Wenzl: `Rep U_q(sl₂)` is a unitary
+tensor category for real `q > 0`) force the reflected Frobenius pairing
+`⟨θ φ, φ⟩ = λ(θφ · φ)` of every Frobenius–Hopf aether to be positive?
+**It does not.** `prop:haploid-aether-q-system` is the positive statement that
+survives: a haploid aether is equivalent, as an algebra, to a Q-system. It does
+not say that the aether's own form is the positive one.
 
 If `λ` is the Frobenius form of an aether, then so is `-λ`: the form enters the
 axioms only through non-degeneracy, where the sign is absorbed by the
