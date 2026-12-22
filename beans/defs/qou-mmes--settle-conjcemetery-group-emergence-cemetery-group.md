@@ -8,8 +8,12 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:31Z
-updated_at: 2026-12-22T11:24:31Z
+updated_at: 2026-12-22T15:35:02Z
 parent: b9cj
 ---
 
 Tracking bean for the conjecture block conj:cemetery-group-emergence in the knots-particles-confinement chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.
+
+
+## 2026-12-22 — re-measured (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Main: Lean carrier QOU/BraidsAndKnots/CemeteryGroupEmergence.lean is a class whose field is the conclusion with an arbitrary predicate inCemetery (vacuous). Two findings on the prose: (1) def:cemetery-group calls ker tau (graded Euler characteristic) a "localising Serre subcategory"; that is false: M = R plus R<1> (grading shift) has tau = 1 - 1 = 0 but its summand R has tau = 1, so ker tau is not closed under subobjects; it is closed under extensions and direct sums only. (2) "Continuation" is undefined; under the KLR induction-product reading the conjecture is true, since tau is additive and the graded dimension of Ind(M x N) is that of M times that of N times a graded multiplicity, so tau(M) = 0 forces tau(Ind(M x N)) = 0. Owner call needed on the definition wording and the reading; put on a card.
