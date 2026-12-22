@@ -238,6 +238,7 @@ def main() -> int:
             1: (1 - (k_var ** 2) / 6) * sp.exp(-(k_var ** 2) / 4),
             2: (1 - (k_var ** 2) / 3 + (k_var ** 4) / 60) * sp.exp(-(k_var ** 2) / 4),
         }
+        f0_mismatches = 0
         for (la, lb), f0_pol in (
             ((0, 0), F0_1s1s),
             ((0, 1), F0_1s1p),
@@ -248,11 +249,13 @@ def main() -> int:
             f0_ft = sp.simplify(
                 sp.sqrt(2 / sp.pi) * sp.integrate(f_fourier[la] * f_fourier[lb], (k_var, 0, sp.oo))
             )
-            assert f0_ft == f0_pol, f"Mismatch ({la},{lb}): polar={f0_pol} vs fourier={f0_ft}"
+            if f0_ft != f0_pol:
+                print(f"Mismatch ({la},{lb}): polar={f0_pol} vs fourier={f0_ft}")
+                f0_mismatches += 1
 
         wb.add_assertion(
             "slater_F0_polar_matches_fourier_bessel_identically",
-            computed=mpf(0),
+            computed=mpf(f0_mismatches),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="ComptonHarmonicOscillatorSlaterRatios exact rational F^0 ladder",

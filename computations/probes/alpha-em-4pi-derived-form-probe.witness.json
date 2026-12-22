@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:46.006856+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:43:34.330589+00:00",
+  "commitSha": "2e44860e0f1e0575dabe0813c8318c05f78f1d6a",
   "assertions": [
     {
       "name": "all_candidates_evaluated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "alpha-em-4pi-derived-form-probe",
   "scriptFile": "alpha_em_4pi_derived_form_probe.py",
-  "scriptHash": "04b83d08e28c",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "be800e463353",
+  "scriptCommitSha": "68eec2f9201f5ad623f9fbceceaf4fdf582fdf21",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -46,8 +46,8 @@
   "data": {
     "inputs": {
       "q0": "1.10997858275138080759166909561",
-      "CODATA_alpha_inv": "137.035999084",
-      "target_alpha_over_4pi": "0.000580704866442929781562257812526",
+      "CODATA_alpha_inv": "137.035999177",
+      "target_alpha_over_4pi": "0.000580704866048832223960352038921",
       "g_Bring": 4,
       "chi_Bring": "-6",
       "area_Bring": "37.699111843077518862"
@@ -55,69 +55,69 @@
     "candidates_vs_target": {
       "1/Area² = 1/(12π)²": {
         "value": "0.00070361933084957",
-        "ratio_to_target": 1.2116642575419467,
-        "log10_abs_dev": -0.6743524724616692
+        "ratio_to_target": 1.2116642583642472,
+        "log10_abs_dev": -0.6743524707744661
       },
       "χ²/Area² = 36/(144π²)": {
         "value": "0.025330295910584",
-        "ratio_to_target": 43.619913271510086,
-        "log10_abs_dev": 1.6296125616207238
+        "ratio_to_target": 43.6199133011129,
+        "log10_abs_dev": 1.629612561922375
       },
       "1/(2g·Area) = 1/(8·12π)": {
         "value": "0.0033157279810812",
-        "ratio_to_target": 5.709833295166667,
-        "log10_abs_dev": 0.6730055355215732
+        "ratio_to_target": 5.709833299041667,
+        "log10_abs_dev": 0.6730055358788876
       },
       "1/(2g(g-1)·Area) = 1/(24·12π)": {
         "value": "0.0011052426603604",
-        "ratio_to_target": 1.9032777650555555,
-        "log10_abs_dev": -0.04417868016116652
+        "ratio_to_target": 1.9032777663472222,
+        "log10_abs_dev": -0.04417867954013529
       },
       "(2/(3π))² / [2]_q²": {
         "value": "0.011136228710027",
-        "ratio_to_target": 19.177088661647986,
-        "log10_abs_dev": 1.259524325561935
+        "ratio_to_target": 19.17708867466259,
+        "log10_abs_dev": 1.2595243258728854
       },
       "1/(2π·|PSL(2,5)|)": {
         "value": "0.0026525823848649",
-        "ratio_to_target": 4.567866636133333,
-        "log10_abs_dev": 0.5524086124434772
+        "ratio_to_target": 4.567866639233333,
+        "log10_abs_dev": 0.5524086128208211
       },
       "1/(Δ₃² length · Area) = 1/(6·12π)": {
         "value": "0.0044209706414415",
-        "ratio_to_target": 7.613111060222222,
-        "log10_abs_dev": 0.8204058162827897
+        "ratio_to_target": 7.613111065388889,
+        "log10_abs_dev": 0.8204058166220938
       },
       "Vol(S²)/Vol(S³)²": {
         "value": "0.032251534433199",
-        "ratio_to_target": 55.538598515204775,
-        "log10_abs_dev": 1.7367039736325025
+        "ratio_to_target": 55.53859855289626,
+        "log10_abs_dev": 1.7367039739326424
       },
       "1/j(i) = 1/1728  (Bring CM candidate)": {
         "value": "0.0005787037037037",
-        "ratio_to_target": 0.9965539074065556,
-        "log10_abs_dev": -2.4626730576245834
+        "ratio_to_target": 0.9965539080828707,
+        "log10_abs_dev": -2.4626731428573305
       },
       "(1/1728)·(1 + 1/[2]_q²)": {
         "value": "0.00072181590668289",
-        "ratio_to_target": 1.2429995827386935,
-        "log10_abs_dev": -0.6143944721401181
+        "ratio_to_target": 1.2429995835822598,
+        "log10_abs_dev": -0.6143944706324768
       },
       "ζ(3)/(2π)³": {
         "value": "0.0048460224503646",
-        "ratio_to_target": 8.345069467126388,
-        "log10_abs_dev": 0.8659959075526876
+        "ratio_to_target": 8.3450694727898,
+        "log10_abs_dev": 0.8659959078875502
       },
       "1/(2χ²·Area) = 1/(864π)": {
         "value": "0.00036841422012013",
-        "ratio_to_target": 0.6344259216851852,
-        "log10_abs_dev": -0.43702460627504935
+        "ratio_to_target": 0.6344259221157408,
+        "log10_abs_dev": -0.43702460678654054
       }
     },
     "best": {
       "candidate": "1/j(i) = 1/1728  (Bring CM candidate)",
-      "ratio": 0.9965539074065556,
-      "deviation_percent": -0.34460925934444164,
+      "ratio": 0.9965539080828707,
+      "deviation_percent": -0.34460919171293014,
       "verdict": "NEAR-MATCH"
     }
   },

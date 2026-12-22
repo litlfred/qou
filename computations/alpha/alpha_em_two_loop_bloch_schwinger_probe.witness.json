@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T21:39:34.274238+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T12:52:08.083966+00:00",
+  "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
   "assertions": [
     {
       "name": "four_topology_emfermionloop_cancels_tadpole_to_neg_h_sq",
@@ -38,10 +38,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 14,
   "computation": "alpha_em_two_loop_bloch_schwinger_probe",
   "scriptFile": "alpha_em_two_loop_bloch_schwinger_probe.py",
-  "scriptHash": "ea13e3111bb5",
+  "scriptHash": "e64755195c7e",
   "scriptCommitSha": "7c9b14e2b33e411f2964c304a6cb3446ecd76446",
   "precisionMetadata": {
     "compute_dps": 80,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

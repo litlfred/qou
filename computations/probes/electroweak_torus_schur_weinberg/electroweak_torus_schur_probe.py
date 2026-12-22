@@ -243,11 +243,8 @@ def main() -> int:
         # Check Plancherel sum on H_4: sum_{lam |- 4} (f_lam)^2 / c_lam? Wait: sum_{lam} f_lam / c_lam(1) = 1/24 + 9/8 + ... no,
         # in H_n(q), 1 = sum_{lam |- n} f_lam / c_lam(q) when tr_reg(1) = 1! Let's check!
         c4_211 = sp.factor((qi ** 2) * q_int_sym(4) * q_int_sym(2))
-        assert (
-            sp.simplify(
-                1 / c4_triv + 3 / c4_31 + 2 / c4_22 + 3 / c4_211 + 1 / c4_sign - 1
-            )
-            == 0
+        schur_unity_residual = sp.simplify(
+            1 / c4_triv + 3 / c4_31 + 2 / c4_22 + 3 / c4_211 + 1 / c4_sign - 1
         )
 
         tr_t42_h4 = sp.factor(y4_triv * (q ** 6) + y4_31 * (-(q ** 2)) + y4_22 * 2)
@@ -275,7 +272,7 @@ def main() -> int:
         )
         wb.add_assertion(
             "H4_schur_elements_plancherel_partition_of_unity_exact",
-            computed=mpf(0),
+            computed=abs(eval_sym_at(schur_unity_residual, q, q0)),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="1/c_(4) + 3/c_(3,1) + 2/c_(2,2) + 3/c_(2,1,1) + 1/c_(1^4) == 1 in Q(q)",

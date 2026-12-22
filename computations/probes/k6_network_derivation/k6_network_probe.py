@@ -15,7 +15,11 @@ from high_energy_folding_rebound_probe import build_h6_tait_edges, eff_res_mp
 
 WORK_DPS = 80
 set_compute_dps(WORK_DPS)
-TARGETS = {"c_d32": mp.mpf("2.987793"), "c_dstar": mp.mpf("2.912916")}
+# The needed strengths c (k'=3), read from their producer instead of pasted to
+# 7 digits (bean qou-q5pf).
+_NEEDED = json.loads((Path(__file__).resolve().parent.parent / "repulsive_partner_bond"
+                      / "repulsive-partner.witness.json").read_text())["needed_c"]
+TARGETS = {"c_d32": mp.mpf(_NEEDED["k'=3,d=3/2"]), "c_dstar": mp.mpf(_NEEDED["k'=3,d=d*"])}
 WIN = mp.mpf("0.03")
 
 def main():
