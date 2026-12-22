@@ -82,3 +82,5 @@ Claimed at the coordinator's request while D3 of the Dirac audit waits. The last
 
 ## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/bring-tau-line-91dt9i)
 Re-claimed: coordinator assigned the τC step here; the Dirac-twist thread confirms it is not working it. Next: identify the positive S₅-symmetric sheet (#14927) with {τC : Im τ > 0} in Riera–Rodríguez period-matrix coordinates.
+
+- 2026-12-22 step 6: the τC line, PR #17097 (issue #17096), MathlibExt/BringSiegelFixedLine.lean. An integral symplectic basis S (SᵀCS=J) in which α, β are block diagonal [[g,0],[0,g⁻ᵀ]]; the invariant forms are t·P (P = 5 − eeᵀ = polEnd); the fixed Siegel points are exactly τP with Im τ > 0. This closes the Riera–Rodríguez "S₅-symmetric period matrices = τP" statement in Lean. Still open on this bean: theta characteristics and X₀(15) period isogeny items (not this lane).
