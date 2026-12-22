@@ -1,6 +1,6 @@
 # Two-loop c₂: which all-orders resummation could produce Δ_B₃ (scoping audit, 2026-12-22)
 
-Bean `qou-l4t2`. **Owner authority:** card R4, option B (decision record DR-1165): "a literature-first
+Bean `qou-l4t2`. **Owner authority:** card R4, option B (decision record DR-1169): "a literature-first
 scoping audit of the two-loop c₂: which all-orders resummation could replace the finite route the Lean
 proof rules out. No probe or Lean until you see it." This audit runs no probe and adds no Lean. No
 measured value enters, and none is compared.
