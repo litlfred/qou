@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-archimedean-stpart"
   ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor"
+  ],
   "cites": [
     "references/robinson1966"
   ],

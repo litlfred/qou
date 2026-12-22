@@ -35,11 +35,11 @@ persist across the two-parameter double-twist family K(m, -p) and K(m, p):
        the q^{n_1^2 + n_1} weight shifts the saddle to Q(sqrt(2)) at
        e^{u*} = 1 + 1/sqrt(2), e^{v*} = sqrt(2), yielding the exact rational
        dilog value A_0^+(K(2, -1)) = A_0^-(6_1) = pi^2 / 8.
-     - K(1, -2) = 6_1 on q > 1 (quartic saddle z^4 - z^3 + z = e^{-u}):
-       A_0^+(6_1) = 1.64332316588828711216518929947... (PSLQ-independent of pi^2).
+     - K(1, -2) = 6_1 on q > 1 (inner saddle z^2 + (1 - e^{-u}) z = 1):
+       A_0^+(6_1) = 1.57318598902761575... (no PSLQ relation to pi^2 up to 10^4).
      - Amphichiral K(2, -2) = 8_3: bar-even, with optimal-truncation action
-       A_0(8_3) = 0.991260878719627008884049403767... != pi^2 / 5 (PSLQ-
-       independent of pi^2, and distinct from geometric Vol(8_3)/pi = 1.66480...).
+       A_0(8_3) = 0.96771976250144137... != pi^2 / 5 (no PSLQ relation to
+       pi^2 up to 10^4, and distinct from geometric Vol(8_3) = 5.23868...).
 
      Conclusion: bar-evenness generalises to the entire amphichiral diagonal
      K(m, -m), while A_0 = pi^2 / 5 is specific to the quadratic-free m = p = 1
@@ -334,13 +334,10 @@ def _envelope_action_80dps(mode: str) -> tuple[mp.mpf, mp.mpf]:
         return mp.log(((eu - 1) + mp.sqrt((eu - 1) ** 2 + 4)) / 2)
 
     def w_star(u):
-        eu_inv = mp.exp(-u)
-        # f(z) = z^4 - z^3 + z - e^{-u} has f'(z) >= 3/4 > 0 on [0, 1], so secant converges quadratically
-        z = mp.findroot(
-            lambda z: z ** 4 - z ** 3 + z - eu_inv,
-            (mp.mpf("0.65"), mp.mpf("0.85")),
-        )
-        return -mp.log(z)
+        # d/dw of phi_b below at fixed u: -2w - log(1 - z) + log(1 - e^{-u}/z) = 0 with
+        # z = e^{-w}, i.e. z^2 (1 - e^{-u}/z) = 1 - z, i.e. z^2 + (1 - e^{-u}) z - 1 = 0.
+        d = 1 - mp.exp(-u)
+        return -mp.log((-d + mp.sqrt(d ** 2 + 4)) / 2)
 
     def phi_a(u):
         v = v_star(u)
@@ -371,6 +368,13 @@ def _envelope_action_80dps(mode: str) -> tuple[mp.mpf, mp.mpf]:
 
     u_opt = mp.findroot(lambda u: total(u)[1], (mp.mpf("0.1"), mp.mpf("1.5")), solver="anderson")
     return u_opt, -total(u_opt)[0]
+
+
+def _extrapolate_t_to_0(ts, vals) -> mp.mpf:
+    """Limit a of the fit vals = a + b t + c t log t: the Riemann-sum correction to the
+    discrete action has exactly these two leading terms."""
+    mat = mp.matrix([[1, t, t * mp.log(t)] for t in ts])
+    return mp.lu_solve(mat, mp.matrix(vals))[0]
 
 
 def main() -> int:
@@ -437,8 +441,14 @@ def main() -> int:
     pslq_83 = mp.pslq([A0_83, pi2], tol=mp.mpf("1e-65"), maxcoeff=10000)
 
     # Discrete finite-t optimal-truncation convergence checks (t = 0.1, 0.05, 0.025)
-    disc_61_neg = [habiro_opt_trunc(2, 1, mp.exp(mp.mpf(tt)), n_cap=55)[2] for tt in ("0.1", "0.05", "0.025")]
-    disc_83 = [habiro_opt_trunc(2, 2, mp.exp(mp.mpf(tt)), n_cap=50)[2] for tt in ("0.1", "0.05", "0.025")]
+    ts = [mp.mpf(tt) for tt in ("0.1", "0.05", "0.025")]
+    disc_61_neg, disc_83, disc_61_pos = (
+        [habiro_opt_trunc(m, p, mp.exp(t), n_cap=n_cap)[2] for t in ts]
+        for m, p, n_cap in ((2, 1, 55), (2, 2, 50), (1, 2, 65))
+    )
+    # The saddle values are checked against the discrete minimal terms, not only for order.
+    lim_61_neg, lim_61_pos, lim_83 = (_extrapolate_t_to_0(ts, d) for d in (disc_61_neg, disc_61_pos, disc_83))
+    limits_ok = max(abs(lim_61_neg - pi2_over_8), abs(lim_61_pos - A0_61_pos), abs(lim_83 - A0_83)) < mp.mpf("0.01")
     conv_61_neg_ok = disc_61_neg[0] < disc_61_neg[1] < disc_61_neg[2] < pi2_over_8
     conv_83_ok = disc_83[0] < disc_83[1] < disc_83[2] < A0_83
 
@@ -464,8 +474,8 @@ def main() -> int:
         "bar-conjugation symmetry C_{K(m,-p),n}(1/q) = C_{K(p,-m),n}(q) making "
         "all amphichiral K(m,-m) tails strictly bar-even, and shows that A_0 = "
         "pi^2/5 is unique to m=p=1 (4_1), with K(2,-1) on q>1 yielding an exact "
-        "Q(sqrt(2)) dilogarithm action pi^2/8 while K(1,-2) on q>1 (1.643323...) "
-        "and amphichiral 8_3 = K(2,-2) (0.991261...) leave Q*pi^2."
+        "Q(sqrt(2)) dilogarithm action pi^2/8 while K(1,-2) on q>1 (1.573185...) "
+        "and amphichiral 8_3 = K(2,-2) (0.967719...) have no integer relation to pi^2 up to 10^4."
     )
     wb.set_content_block("prop:habiro-tail-archimedean-action")
 
@@ -533,10 +543,11 @@ def main() -> int:
             and pslq_61_pos is None
             and conv_61_neg_ok
             and conv_83_ok
+            and limits_ok
             and wall_distinct_ok
         )),
         expected="True",
-        source="Amphichiral 8_3 = K(2,-2) has A_0 = 0.9912608787... != pi^2/5 (quartic saddle leaves Q*pi^2)",
+        source="Amphichiral 8_3 = K(2,-2) has A_0 = 0.9677197625... != pi^2/5 (saddle value, matched to 0.01 by the extrapolated discrete minimal terms; no PSLQ relation to pi^2 up to 1e4)",
     )
 
     wb.add_data("q0_proton_pin", fmt(q0))
@@ -568,6 +579,8 @@ def main() -> int:
             "A0": fmt(A0_61_pos),
             "A0_over_pi2": fmt(A0_61_pos / pi2),
             "pslq_vs_pi2_norm_1e4": None,
+            "discrete_t_010_005_0025": [fmt(x) for x in disc_61_pos],
+            "discrete_extrapolated": fmt(lim_61_pos),
             "geometric_vol_over_pi": fmt(vol_61_over_pi),
         },
         "K2_neg2_8_3": {
@@ -576,13 +589,14 @@ def main() -> int:
             "A0_over_pi2": fmt(A0_83 / pi2),
             "pslq_vs_pi2_norm_1e4": None,
             "discrete_t_010_005_0025": [fmt(x) for x in disc_83],
+            "discrete_extrapolated": fmt(lim_83),
             "geometric_vol_over_pi": fmt(vol_83_over_pi),
         },
     })
     wb.save({"q0Anchor": "proton"})
     print(f"  4_1  K(1,-1): A_0 = {fmt(A0_41)} (= pi^2/5)")
     print(f"  6_1* K(2,-1) [t>0]: A_0 = {fmt(A0_61_neg)} (= pi^2/8, Q(sqrt(2)) saddle e^u*=1+1/sqrt(2))")
-    print(f"  6_1  K(1,-2) [t>0]: A_0 = {fmt(A0_61_pos)} (quartic saddle, != pi^2/8)")
+    print(f"  6_1  K(1,-2) [t>0]: A_0 = {fmt(A0_61_pos)} (!= pi^2/8)")
     print(f"  8_3  K(2,-2) [amphichiral]: A_0 = {fmt(A0_83)} (bar-even, != pi^2/5)")
     return 0 if all(a.passed for a in wb.assertions) else 1
 
