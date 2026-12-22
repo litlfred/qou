@@ -115,12 +115,13 @@
     "b_pn_times_two_q": "1.02199769102491"
   },
   "provenance": {
-    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+    "headSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
     "producer": "computations/qbeta/qbeta_loop_value_pinned_probe.py",
-    "elapsed_s": 0.367
+    "elapsed_s": 0.746
   },
   "engine": "python",
+  "computedAt": "2026-12-22T23:05:45.939725+00:00",
   "scriptFile": "qbeta_loop_value_pinned_probe.py",
-  "scriptHash": "5a2ca7746a5d",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "scriptHash": "64de57feab1e",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d"
 }

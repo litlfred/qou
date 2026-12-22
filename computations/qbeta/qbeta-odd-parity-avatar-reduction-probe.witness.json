@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T12:54:10.092316+00:00",
-  "commitSha": "c2e8518148cde8937a1688d298d45b52aa9ac387",
+  "computedAt": "2026-12-22T23:06:08.395639+00:00",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "assertions": [
     {
       "name": "reduction_c3_equals_g",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 31,
   "computation": "qbeta-odd-parity-avatar-reduction-probe",
   "scriptFile": "qbeta_odd_parity_avatar_reduction_probe.py",
-  "scriptHash": "1578db132db9",
-  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "scriptHash": "6c8dad697b89",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -47,8 +47,8 @@
   "description": "Odd-parity extension of the Q_β c_k generating-function avatar. Shows that the ladder constraints c_1=0 (starts at k=2) and c_2=-1 (proved, even) force the odd content into a single scalar g with c_3=g, so an odd-parity closure reduces EXACTLY to the already-saturated single-formula c_3 search. Confirms the reduction numerically (c_2=-1 indep of g; c_3=g) and tests bar-antisymmetric closed-form g candidates at both anchors (all NEGATIVE — inside the saturated bracket). Companion to the cosh-avatar even-parity NEGATIVE (PR #1866); together they close the generating-function reframing of c_3 as not opening new search space. No fits.",
   "contentBlock": "conj:qbeta-precision-ladder",
   "data": {
-    "c3_target_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
-    "c3_target_muon": "-1.71097277973195176697774085810501554513190946153355049220390",
+    "c3_target_proton": "-1.76045485833244113729941248537926622785094931697142931455447",
+    "c3_target_muon": "-1.71097277973195176697774085810501554513190946003737992355114",
     "reduction_c3_equals_g_confirmed": true,
     "g_candidates": [
       {

@@ -12,7 +12,7 @@
     "A5_alpha_not_weight_determined": true,
     "A6_shape_does_not_survive": true
   },
-  "A1_max_abs_dev": "4.61187e-61",
+  "A1_max_abs_dev": "4.60364e-61",
   "A5_nonvanishing_witness_at_q0": "-2.4371075895871860536",
   "values_at_proton_pin": {
     "q0_proton_pin": "1.1099785827513808076",
