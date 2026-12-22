@@ -22,3 +22,5 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-22: claimed
 Thread "Work the backlog, lane 1 of 3 (evening)". arXiv is reachable from this container, so the arXiv papers among the 40 `uploads/` rows can be re-verified.
+
+36 of 40 rows re-pointed to arXiv (title and first author matched), patch lane1-bib-ledger.patch in project files, PR to follow. Left: gromov1982, klein1888, mostow1968, pham1965, and the 13 qou-private rows.
