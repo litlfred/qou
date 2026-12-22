@@ -440,7 +440,7 @@ def main() -> int:
     w.add_assertion("saturation_threshold_tracks_dps",
                     abs(t_sat - dps_ln10) < 2, True)
     w.add_assertion("roundtrip_digits_track_the_law", law_ok, True)
-    w.add_assertion("magnitude_closed_by_this_probe", False, False)
+    w.add_data("magnitude_closed_by_this_probe", False)
     w.save({
         "q0Anchor": "proton",
         "q0Value": str(Q0_PROTON_STR),
