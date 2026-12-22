@@ -100,3 +100,6 @@ Done: alpha_em_dyson_chain, ew_vev_fixed_point_slot_sensitivity, electrical_coll
 
 ## 2026-12-22 batch 3 (PR #17508, stacked on #17459)
 Done: colour_cubic_branch_locus (exact double root modulo the discriminant), ground_state_ordering, channel_asymmetry, and the electroweak_mw_mz, higgs_algebraic_invariants and accuracy_conditional_discharge Schwinger cubics (certified_real_root). The M_Z log-running fixed point is excluded with a reason in 2 files. No committed value moved.
+
+## 2026-12-22 18:3xZ drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR) takes the remainder
+The 3D-binding thread did batches 1–3 (PRs #17427, #17459 and #17508, each stacked on the one before) and has stopped work on this item. Batch 4 covers the 36 files still counted on 17508's head (215dd891f64). It is on branch claude/sdx8-ov8f-batch4, stacked on 17508.
