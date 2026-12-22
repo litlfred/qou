@@ -211,4 +211,35 @@ theorem alpha_norm_trace {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar 
       _ = 1 := by rw [hα, hαbar, ← map_mul, mul_comm, q_mul_qinv, map_one]
   · rw [mul_add, hα, hαbar, ← map_add, add_comm, q_add_qinv]
 
+/-! ### The `q⁻¹` of `α` is the `q`-deformed `ħ c`, and ev/coev fix only gauge-invariant ratios
+
+`def:q-step`: `ħ_q = Δ₋ = 1 − q⁻¹` and `c_q = 1/Δ₊` with `Δ₊ = q − 1 = q Δ₋`.  Then
+`ħ_q c_q = q⁻¹` (`hbar_q_mul_c_q`): the `q`-deformed `ħ c` is the chiral element `q⁻¹`, and
+`[9][10] α = q⁻¹ = ħ_q c_q` (`alpha_eq_vacuum_mul_hbar_c_q`), so
+`α = α₀ · ħ_q c_q` with `α₀ = 1/([9][10])` in the vacuum ring.  The chirality of `α` sits entirely
+in `ħ_q c_q`, consistent with `coulomb_vacuum_forces`, which forbids `ħ c` in the vacuum ring.
+
+Rescaling `coev` by `λ` forces `ev` to scale by `μ` with `λ μ = 1` (the zigzag identity), so a
+diagram with one `ev` and one `coev` is unchanged (`zigzag_gauge`): the loop `δ`, the ratio
+`Δ₊ / Δ₋ = q` and `ħ_q c_q` are gauge invariants, while a lone emission is not. -/
+
+theorem hbar_q_mul_c_q {K : Type*} [CommRing K] (qv qi c : K) (hqi : qv * qi = 1)
+    (hc : c * (qv - 1) = 1) : (1 - qi) * c = qi := by
+  linear_combination (-c) * hqi + qi * hc
+
+theorem alpha_eq_vacuum_mul_hbar_c_q {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α α₀ c : L)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1) :
+    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) *
+      (α - α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c)) = 0 := by
+  have hqi : algebraMap (Ks δ) L (q δ) * algebraMap (Ks δ) L (qinv δ) = 1 := by
+    rw [← map_mul, q_mul_qinv, map_one]
+  have h := hbar_q_mul_c_q _ _ c hqi hc
+  rw [mul_sub, hα, ← mul_assoc, hα₀, one_mul, h, sub_self]
+
+theorem zigzag_gauge {K : Type*} [CommRing K] (lam mu e c : K) (h : lam * mu = 1) :
+    (mu * e) * (lam * c) = e * c := by
+  linear_combination (e * c) * h
+
 end QOU.Observations.CoulombReebReturn

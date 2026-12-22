@@ -72,7 +72,7 @@ import _path_bridge  # noqa: F401,E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 import mass_at_3A_proper as M3A  # noqa: E402
 from q_parameter import Q_MP as Q_EXACT  # noqa: E402

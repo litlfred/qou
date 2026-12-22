@@ -5,7 +5,7 @@
     {
       "name": "frobenius_invariant_holds_on_every_nf_basis_element",
       "passed": true,
-      "detail": "worst |tr_M(b_i) - sum y chi| = 5.38941e-16 (float64 characters; the floor, not a precision claim)"
+      "detail": "worst |tr_M(b_i) - sum y chi| = 1.41816e-17 (float64 characters; the floor, not a precision claim)"
     },
     {
       "name": "A1_words_differ_by_exactly_one_letter",
@@ -34,12 +34,12 @@
     }
   ],
   "per_basis_element_residual": {
-    "1": "1.06911e-50",
-    "s0": "8.10631e-17",
-    "s1": "1.10739e-16",
-    "s0s1": "2.88519e-16",
-    "s1s0": "2.88519e-16",
-    "s0s1s0": "5.38941e-16"
+    "1": "1.0e-50",
+    "s0": "7.23807e-18",
+    "s1": "7.23807e-18",
+    "s0s1": "8.51767e-18",
+    "s1s0": "8.51767e-18",
+    "s0s1s0": "1.41816e-17"
   },
   "word_lengths": [
     {
@@ -164,13 +164,14 @@
     "docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md"
   ],
   "source": "bean qou-hu1f; qou-tower; qou-m07y",
-  "scriptHash": "847c10328fc3",
-  "scriptCommitSha": "unknown",
-  "commitSha": "ae8bae258a21fc5a779f0cf8bd3a88cd00edc757",
+  "scriptFile": "nucleon_word_route_divergence_probe.py",
+  "scriptHash": "2380b91d180a",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "engine": "python+mpmath",
-  "computedAt": "2026-09-04T21:59:15.429311+00:00",
+  "computedAt": "2026-12-22T09:46:25.195531+00:00",
   "durationMs": 0,
-  "engineVersion": "python 3.11 + mpmath 1.4.1",
+  "engineVersion": "python 3.13 + mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561",
   "q0AnchorReason": "q read at the experimental pin via q_at(); it enters the letter tags and the Markov weights. The word-length and interface results are integer combinatorics and do not move with the pin."
