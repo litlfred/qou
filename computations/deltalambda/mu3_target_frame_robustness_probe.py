@@ -358,7 +358,7 @@ def main() -> int:
     # Q0_ANCHOR_MISSING (bean qou-1c4y).
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None)
-    out.write_text(json.dumps(witness, indent=2, default=str) + "\n")
+    out.write_text(json.dumps(witness, indent=2, default=str, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # ---- console report ----
     print("=== μ₃ (A=3 magnitude) target frame-robustness ===")
