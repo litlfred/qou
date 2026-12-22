@@ -65,12 +65,10 @@ section count
 
 variable {α : Type*} [Fintype α] [DecidableEq α] [LinearOrder α]
 
-open Classical in
 /-- The least elements of the cycles of `σ`, fixed points included. -/
 noncomputable def cycleMins (σ : Perm α) : Finset α :=
   univ.filter fun r => ∀ s, σ.SameCycle r s → r ≤ s
 
-open Classical in
 lemma mem_cycleMins {σ : Perm α} {r : α} :
     r ∈ cycleMins σ ↔ ∀ s, σ.SameCycle r s → r ≤ s := by
   simp [cycleMins]
@@ -78,7 +76,6 @@ lemma mem_cycleMins {σ : Perm α} {r : α} :
 lemma cycleMins_inv (σ : Perm α) : cycleMins σ⁻¹ = cycleMins σ := by
   ext r; simp only [mem_cycleMins, sameCycle_inv]
 
-open Classical in
 /-- **The least elements of the cycles of `σ` number `σ.cycleType.card + (card - #support)`.** -/
 theorem card_cycleMins (σ : Perm α) :
     (cycleMins σ).card = σ.cycleType.card + (Fintype.card α - σ.support.card) := by
