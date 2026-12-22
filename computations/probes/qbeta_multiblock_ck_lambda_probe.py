@@ -34,7 +34,6 @@ def _safe_target_div(target: mp.mpf, weight: mp.mpf) -> mp.mpf:
 def main():
     dps = 80
     set_compute_dps(dps)
-    mp.mp.dps = dps
     q_p = q_at(dps)
     q_m = q_muon_at(dps)
 
