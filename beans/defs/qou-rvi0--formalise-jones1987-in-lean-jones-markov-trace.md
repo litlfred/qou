@@ -32,3 +32,7 @@ Lean proves the statement jones1987 gives at the locator above, in the form the 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed: existence, uniqueness, weights and their vanishing for every n.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace` plus tr_loop, tr_stabilise, tr_stabilise_neg, tr_skein (lean/BraidKnotOctonion/JonesMarkovTraceAllStrands.lean), commit 8e0e527b79 on local branch lane2-markov-weights. Not formalised: Markov's theorem (braids to links) and uniqueness of V(t) from the skein relation. Waits for the owner's card on the PR.

@@ -30,3 +30,7 @@ Lean proves the statement mathas1999 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed: the spectrum of the elementary symmetric polynomials on each block.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum` (lean/BraidKnotOctonion/JucysMurphySpectrum.lean), commit 8e0e527b79 on local branch lane2-markov-weights; e_l(J_1..J_n) is central and acts on the seminormal block mu as e_l({q^{2c}}), all n, over a commutative ring with GenericUnits q. Waits for the owner's card on the PR.
