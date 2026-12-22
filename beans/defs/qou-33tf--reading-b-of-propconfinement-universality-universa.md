@@ -16,3 +16,6 @@ Owner E1 = (a), 2026-11-15: prop:confinement-universality is now stated definiti
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8439, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), narrowed
+The block now uses the 4-term photon (1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1), and reading (a) holds by construction. Reading (b) still cannot be stated: it needs a flavour extraction map F from the gamma-gamma pair NF to quark flavours, and no corpus block defines one. qou-usxh was closed by PR 15227 without defining F, and the 2026-11-15 audit section 1 shows that once F exists, constancy on Phi_N is automatic, so all the content is in choosing F. So (b) is a new named choice (F), not an open proof. Asked the owner on a card in the Bohr thread whether to retire (b) to fsh-guts or keep it open as a choice.
