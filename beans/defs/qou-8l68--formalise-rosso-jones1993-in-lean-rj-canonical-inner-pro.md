@@ -1,8 +1,7 @@
 ---
 # qou-8l68
-$schema: bean/1.0.0
-title: 'Formalise rosso-jones1993 in Lean (prop:rj-canonical-inner-product, provedIn)'
-status: todo
+title: Formalise rosso-jones1993 in Lean (prop:rj-canonical-inner-product, provedIn)
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T12:34:03Z
 parent: qou-pcit
 ---
 
@@ -28,3 +27,8 @@ Beans the block already names: qou-q425 (todo), qou-x60n (completed); none of th
 ## Done when
 
 Lean proves the statement rosso-jones1993 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Scrapped as a duplicate of qou-rxun: the same block (prop:rj-canonical-inner-product), the same citation and the same missing Lean proof. Nothing is lost: qou-rxun carries the work. That one states precisely what is missing.

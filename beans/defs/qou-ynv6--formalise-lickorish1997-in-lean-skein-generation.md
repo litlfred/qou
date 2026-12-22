@@ -1,8 +1,7 @@
 ---
 # qou-ynv6
-$schema: bean/1.0.0
-title: 'Formalise lickorish1997 in Lean (prop:skein-generation, provedIn)'
-status: todo
+title: Formalise lickorish1997 in Lean (prop:skein-generation, provedIn)
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T12:34:03Z
 parent: qou-pcit
 ---
 
@@ -27,3 +26,8 @@ Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then ne
 ## Done when
 
 Lean proves the statement lickorish1997 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Scrapped as a duplicate of qou-r2uk: the same block (prop:skein-generation), the same citation and the same missing Lean proof. Nothing is lost: qou-r2uk carries the work. That one states precisely what is missing.

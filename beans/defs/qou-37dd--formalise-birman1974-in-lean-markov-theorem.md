@@ -1,7 +1,6 @@
 ---
 # qou-37dd
-$schema: bean/1.0.0
-title: 'Formalise birman1974 in Lean (prop:markov-theorem, provedIn)'
+title: Formalise birman1974 in Lean (prop:markov-theorem, provedIn)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T12:34:02Z
 parent: qou-pcit
 ---
 
@@ -28,3 +27,8 @@ The block's caveat already says "Tracked in bean 37dd", but no such bean existed
 ## Done when
 
 Lean proves the statement birman1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+qou-b44n was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: a Lean proof that braids with isotopic closures are Markov equivalent, on a geometric link carrier; lean.ref points at it. The easy direction is already proved in LinkCarrier.lean.

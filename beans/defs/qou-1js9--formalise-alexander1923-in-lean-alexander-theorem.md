@@ -1,7 +1,6 @@
 ---
 # qou-1js9
-$schema: bean/1.0.0
-title: 'Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)'
+title: Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T12:34:02Z
 parent: qou-pcit
 ---
 
@@ -28,3 +27,8 @@ The block's caveat already says "Tracked in bean 1js9", but no such bean existed
 ## Done when
 
 Lean proves the statement alexander1923 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+qou-twvk was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: a Lean proof that every PL link is isotopic to a closed braid, on a geometric link carrier; lean.ref of prop:alexander-theorem points at the theorem.
