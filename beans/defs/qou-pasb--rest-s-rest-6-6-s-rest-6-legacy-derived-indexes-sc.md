@@ -2,7 +2,7 @@
 # qou-pasb
 $schema: bean/1.0.0
 title: '[REST S-REST-6] Legacy derived indexes'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - rest
     - needs-owner
 created_at: 2026-10-04T16:36:00Z
-updated_at: 2026-12-15T02:45:00Z
+updated_at: 2026-12-22T15:34:18Z
 parent: qou-5lsb
 ---
 
@@ -28,3 +28,7 @@ Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a plain mo
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22 — claimed for the first scoped PR (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Scope of this PR: the two legacy .tex compilations, under the owner ruling of 2026-12-15 ("Move files, keep :val, re-scope rest", the recycle-bin consent for these moves). proof-objects, glossary, mapping and references.bib still have live readers and come after.
