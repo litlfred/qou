@@ -2,10 +2,10 @@
 # qou-wv2b
 $schema: bean/1.0.0
 title: 'Global non-abelian (Yekutieli) Stokes theorem on the Bring {5,4} map: spanning tree + face order in Lean'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-25T16:40:47Z
-updated_at: 2026-11-25T16:40:47Z
+updated_at: 2026-12-22T17:12:24Z
 parent: qou-i6e2
 ---
 
@@ -19,3 +19,5 @@ Needs, none of which is in the corpus yet:
 
 Base: QOU/FluidDynamics/DECYekutieliStokes.lean (faceHolonomy, faceHolonomy_eq_vort). Sibling's non-abelian side: QOU/BringsSurface/NonabelianStokesTrace.lean (#9428). Coordinate with #9428/#9430 before starting.
 Done when: sorry-free Lean of the surface relation on Bring for arbitrary Group G, plus its abelian specialisation to total_circulation_zero. Generic G (§7c), lean-direct -DautoImplicit=false.
+
+_2026-12-22T17:12:24Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
