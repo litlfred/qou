@@ -2,13 +2,13 @@
 # qou-t1n8
 $schema: bean/1.0.0
 title: 'GAP: reconcile the three complex readings of tr_M (modulus/phase, Re/Im binding-Q_beta, Re/Im mass-width)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-22T10:47:44Z
-updated_at: 2026-12-22T09:30:00Z
+updated_at: 2026-12-22T11:50:00Z
 parent: qou-wxhi
 ---
 
@@ -43,3 +43,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-22 — claimed (thread "Derive the α-step shell term from the trace")
 Owner tap 2026-12-15 16:14:05Z "Reconcile the complex readings". Done on branch claude/t1n8-complex-readings-2026-12-15 (re-merged with main and re-verified 2026-12-22): ring-first Lean `QOU/MassTheory/BarIsStarOnUnitary.lean` (bar involution = star at a unitary point; no sorry) and audit `docs/audits/2026-12-15-three-complex-readings.md`. R1 and R3 are Re/Im of a log of a trace; R2 is stated on a difference. Waiting on the owner card: PR lemma+audit only, or also restate conj:binding-qbeta-complex-volume on the log-ratio.
+
+## 2026-12-22 — completed (PR #17138 merged)
+Lemma `QOU/MassTheory/BarIsStarOnUnitary.lean` and audit `docs/audits/2026-12-15-three-complex-readings.md` on main. Answer: R1 and R3 are Re/Im of a log of a trace; R2 is stated on a difference. Restating conj:binding-qbeta-complex-volume on the log-ratio was offered and not chosen (owner tap 09:47Z, "PR: lemma and audit only"); reopen as a new work item if wanted.
