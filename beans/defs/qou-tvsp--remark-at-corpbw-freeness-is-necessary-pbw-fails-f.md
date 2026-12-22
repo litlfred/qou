@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T18:29:19Z
-updated_at: 2026-12-22T17:25:00Z
+updated_at: 2026-12-22T20:50:00Z
 parent: qou-q4oa
 ---
 
@@ -54,3 +54,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 2026-12-22: proved in `Leitner2005.Thesis.PBWFreeness` (`iota_not_injective`; axioms propext, Classical.choice, Quot.sound): over F_2[y1,y2,y3]/(y_i^2) a class-two nilpotent Lie algebra does not embed in its enveloping algebra. Remark rem:pbw-freeness written after cor:pbw. The survey is not needed as evidence. Not yet on GitHub; waits for the owner's card. It also supports proposed erratum (b) of the UGB PBW corollary (owner call).
 
 2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
+
+2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.

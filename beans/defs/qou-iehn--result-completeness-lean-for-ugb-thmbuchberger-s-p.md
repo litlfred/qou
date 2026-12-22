@@ -2,11 +2,11 @@
 # qou-iehn
 $schema: bean/1.0.0
 title: 'Result-completeness: Lean for UGB thm:buchberger (S-polynomial criterion) and Leitner prop:integration (SPL1 hypotheses)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-12T12:13:38Z
-updated_at: 2026-12-22T16:20:00Z
+updated_at: 2026-12-22T20:50:00Z
 parent: qou-1o8n
 ---
 
@@ -21,3 +21,5 @@ Buchberger half: the forward direction is linked (`buchberger_forward`), the con
 Leitner half claimed and proved: `prop:integration` = `DistIntegration.integration` under the SPL1 hypotheses (https://github.com/litlfred/qou/blob/55e652866a/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistIntegration.lean). Branch `claude/project-thread-6o5ijh` at 55e652866a, no sorry, axioms propext/Classical.choice/Quot.sound only. The math PR waits for the owner's card. Thread "Prove cited formal-group results in Lean".
 
 2026-12-22 17:45Z: owner approved (DR-1843); PR https://github.com/litlfred/qou/pull/17436 handed to the merge steward.
+
+2026-12-22 20:50Z: completed. PR https://github.com/litlfred/qou/pull/17436 merged as a95d5f63f3; on main the block links to `Leitner2005.Thesis.DistIntegration.integration`. The owner's approval is recorded as DR-1901 (called DR-1843 above, renumbered in the merge). The converse of Buchberger's criterion is not part of this close; it is tracked in qou-bk8c.

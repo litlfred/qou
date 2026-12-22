@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T21:28:09Z
-updated_at: 2026-12-22T17:10:00Z
+updated_at: 2026-12-22T20:50:00Z
 parent: 08a2
 ---
 
@@ -25,3 +25,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 2026-12-22 answer, proved in `Leitner2005.Thesis.DistFlatness`: (1) Dist(G) is free over the base ring and commutes with base change (`dist_flat`, `baseChangeEquiv`); no Groebner-Shirshov hypothesis is needed. (2) For the family B_lambda the normal form at lambda = 1 does NOT give flatness; the affine group is a counterexample (`affine_isGS_and_not_isGS`). B_lambda is flat exactly when its own relations over R[[lambda]] are a Groebner-Shirshov basis (`blam_flat_tfae`). Not yet on GitHub: local commits on claude/project-thread-6o5ijh, saved in /mnt/project-files/leitner-lean-2026-12-22/next.bundle; the PR waits for the owner's card.
 
 2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
+
+2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.
