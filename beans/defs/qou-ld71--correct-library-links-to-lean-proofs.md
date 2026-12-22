@@ -20,3 +20,5 @@ updated_at: 2026-12-22T22:30:00Z
 Every such entry on main links to an existing declaration that proves the cited statement, or no longer claims a proof.
 
 Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", session https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc
+
+2026-12-22: PR #17736 (issue #17723). 7 proved, 25 partial or stated, 39 without proof; the list is in the PR. Close when it merges.
