@@ -1687,6 +1687,9 @@
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
    "stage": 4
   },
+  "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
+   "stage": 3
+  },
   "QOU/FluidDynamics/low_mode_block_global.lean": {
    "stage": 4
   },
@@ -2325,6 +2328,9 @@
   },
   "QOU/MassTheory/FlipSymmetryAtOneBridge.lean": {
    "stage": 4
+  },
+  "QOU/MassTheory/FlipSymmetryFirstOrder.lean": {
+   "stage": 3
   },
   "QOU/MassTheory/FormCTwoLoopChannelShare.lean": {
    "stage": 4
@@ -2971,8 +2977,38 @@
   "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/HasseWeil/HasseBound.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/HasseWeil/PointCount.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/MolienDiagonal.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/WeightedMonomialInvariants.lean": {
    "stage": 3

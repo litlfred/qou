@@ -57,6 +57,22 @@
           "id": "agent:independent-review-a2229c52",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9e3b912be3d",
+          "ts": "e38be38ba5a3"
+        },
+        "result": "pass",
+        "evidence": "the level bound holds for r = 0 and r >= 1; minimum re-enumerated for n = 1 to 30; the Lean agrees on the minimum, the second form, the triangular value and 1, 4, 8, 14.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -73,6 +89,22 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f9e3b912be3d",
+          "ts": "e38be38ba5a3"
+        },
+        "result": "pass",
+        "evidence": "the level bound holds for r = 0 and r >= 1; minimum re-enumerated for n = 1 to 30; the Lean agrees on the minimum, the second form, the triangular value and 1, 4, 8, 14.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }

@@ -2,7 +2,7 @@ The proof is a finite computation in the six-dimensional left regular module, wi
 
 **Duality.** $\tau_0(T_vT_{w^{-1}})=\delta_{v,w}$ on all 36 pairs, so $T_w^\vee=T_{w^{-1}}$.
 
-**Item 1.** Expanding $\sum_wT_wT_{w^{-1}}$ gives the stated coordinates, using $h^3+3h=q^3-q^{-3}$. Centrality is checked against $\sigma_1$ and $\sigma_2$. The characters are $q^{\ell(w)}$ (trivial), $(-q^{-1})^{\ell(w)}$ (sign) and $(2,h,h,-1,-1,0)$ on $(1,s_1,s_2,s_1s_2,s_2s_1,w_0)$ (reflection, from an explicit $2\times2$ representation). Solving $\tau_0=\sum_\lambda\chi_\lambda/c_\lambda$ on the basis gives the $c_\lambda$. The block scalar $c_\lambda d_\lambda$ is the standard fact $\sum_ib_ib_i^\vee\big|_{V_\lambda}=c_\lambda\chi_\lambda(1)$ for a symmetric algebra.
+**Item 1.** Expanding $\sum_wT_wT_{w^{-1}}$ gives the stated coordinates, using $h^3+3h=q^3-q^{-3}$. Centrality is checked against $\sigma_1$ and $\sigma_2$. The characters are $q^{\ell(w)}$ (trivial), $(-q^{-1})^{\ell(w)}$ (sign) and $(2,h,h,-1,-1,0)$ on $(1,s_1,s_2,s_1s_2,s_2s_1,w_0)$ (reflection, from an explicit $2\times2$ representation). Solving $\tau_0=\sum_\lambda\chi_\lambda/c_\lambda$ on the basis gives the $c_\lambda$. On the reflection block take $\sigma_1(x,y)=(-q^{-1}x+y,\,qy)$ and $\sigma_2(x,y)=(qx,\,x-q^{-1}y)$. Substituting these and the two characters into the coordinates of $C_{\mathrm{Frob}}$ gives the scalars $q^3[3]_q!$, $2[3]_q$ and $q^{-3}[3]_q!$, which are the $c_\lambda d_\lambda$. For $n$ strands the same scalar comes from the Schur relations: the $(a,d)$ entry of $\sum_w\rho_\lambda(T_{w^{-1}})\rho_\lambda(T_w)$ is a sum of $d_\lambda$ terms, one for each middle index, and each term is $c_\lambda$ if $a=d$ and $0$ otherwise.
 
 **Item 2.** By the Markov property and $\sigma_1\sigma_2\sigma_1\sim\sigma_1^2\sigma_2$, $\mathrm{tr}^z(T_w)=1,z,z,z^2,z^2,hz^2+z$. Solving $\mathrm{tr}^z=\sum_\lambda y_\lambda\chi_\lambda$ gives the $y_\lambda$. At $z = q^3/(q^2+1)$ the factor $q^2z+z-q^3$ vanishes.
 
@@ -12,4 +12,4 @@ The proof is a finite computation in the six-dimensional left regular module, wi
 
 **Item 5.** $t(e_\lambda/(\dim_q(\lambda)t(e_\lambda)))=1/\dim_q\lambda$ for each $\lambda$.
 
-That the multiplication rule above defines $H_3$ with its :refterm[standard basis]{#su2-basis} (in particular, that it is associative) is the standard textbook fact, and uniqueness of the Ocneanu trace is cited from [Jones 1987]. $\blacksquare$
+**The model.** Left multiplication by $T_s$ in the six-dimensional module commutes with the product, $(T_sx)y=T_s(xy)$, as one checks on coordinates. Hence $(T_wx)y=T_w(xy)$ for every $w$, and by linearity in the first factor the product is associative. With the quadratic and braid relations it is therefore a quotient of $H_3$, and it is $H_3$ itself because both have dimension $6$. The conditions on $\mathrm{tr}^z$ fix its value on every $T_w$, as in item 2, so it is unique. $\blacksquare$

@@ -1,7 +1,7 @@
 {
   "description": "Door-iv: does a TENSOR-SQUARE MATRIX realization y_m = a(q^m) f+^2 + b(q^m) f+f- + c(q^m) f-^2 (a,b,c rational in q^m; f+ = q-factorial carrier lift ~q^{+m^2/4}, f- = forward C1 ~q^{-m^2/4}, so f+f- is SLOPE-0) reproduce the GGM eq-49 solutions, with the cross term as the essential anisoclinic {+1,-1} connector? Upgrades Door-iii's refuted SCALAR combo to an m-dependent matrix ansatz and fixes its slope-1 cross-term mis-measurement.",
   "computation": "mpmath dps=70; C1 [m+2]_q b_{m+2}=b_{m+1}+b_m, growing companion g_m=[m]_q! b_m (recursion g_{m+2}=g_{m+1}+[m+1]_q g_m), GGM y_{m+1}=(2-q^m)y_m-y_{m-1}, m=0..60; fit a,b,c as degree<=4 polynomials in x=q^m on m=0..20, extrapolate m=40..60; also verify the reconstruction solves the GGM recurrence; recessive GGM/C1 via Miller backward recursion from m=200; cross-term-essential = with-cross vs no-cross residual; solver self-test on an in-span rational-coeff target",
-  "generated": "2026-07-20T04:59:18+00:00",
+  "generated": "2026-12-22T19:00:19+00:00",
   "parameters": {
     "dps": 70,
     "m_max": 60,
@@ -808,5 +808,14 @@
     ],
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf p.14 (eq 49)",
     "discipline": "scope-(a) vocabulary per AGENTS.md refuted-discipline; pre-stated kill criterion + slope precondition GATE + solver self-test; NON-module tensor realization by design (Door-i excludes module maps, explicitly not this route); the only 'fit' is the polynomial-coefficient solve for the extrapolation kill-test; no AME data; a landing is triple-verified (extrapolation + GGM-recurrence + cross-essential), a refutation measures the residual"
-  }
+  },
+  "scriptFile": "qlift_doorIV_matrix_crossterm_probe.py",
+  "scriptHash": "031d104b81b3",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:20.230379+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

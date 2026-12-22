@@ -85,6 +85,8 @@ WHAT THIS PROBE NOW ASSERTS (all measured under D, at the proton anchor)
 Measurement only.  Nothing is fitted and nothing is wired.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
 import math
 import os
@@ -92,8 +94,8 @@ import sys
 import warnings
 from pathlib import Path
 
-for _extra in ("/home/user/qou/computations", "/home/user/qou/computations/substrate",
-               "/home/user/qou/computations/hecke", "/home/user/qou/computations/deltalambda"):
+for _extra in (_os_rr.path.join(_REPO, "computations"), _os_rr.path.join(_REPO, "computations/substrate"),
+               _os_rr.path.join(_REPO, "computations/hecke"), _os_rr.path.join(_REPO, "computations/deltalambda")):
     if _extra not in sys.path:
         sys.path.append(_extra)
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent),

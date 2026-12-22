@@ -12,7 +12,7 @@ export default conjecture({
     "prop:vol-through-tau",
     "rem:vol-as-motivic-period",
     "conj:binding-scale-catalan",
-    "conj:dilogarithm-archimedean-limit",
+    "thm:dilogarithm-archimedean-limit",
   ],
   cites: [
     "neumann2004",

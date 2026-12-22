@@ -10,5 +10,10 @@
   "H_C_holds_q0_outside_modular_double": true,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "evaluates at q0 = Q_50_DIGIT_STR (proton pin)"
+  "q0AnchorReason": "evaluates at q0 = Q_50_DIGIT_STR (proton pin)",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:57:56.671752+00:00",
+  "scriptFile": "plancherel_probe.py",
+  "scriptHash": "8da5bb90500d",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }
