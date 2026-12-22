@@ -50,7 +50,6 @@ noncomputable def antisymm (m : ℕ) : Hecke R q qi m :=
 /-- `Y = Y' (1 - qi σ_i)`. -/
 theorem exists_antisymm_eq_mul {m : ℕ} (i : Fin m) :
     ∃ y : Hecke R q qi m, antisymm q qi m = y * (1 - qi • Hecke.σ R q qi m i) := by
-  classical
   let asc : Finset (Perm (Fin (m + 1))) := Finset.univ.filter fun w => w i.castSucc < w i.succ
   refine ⟨∑ w ∈ asc, (-qi) ^ ninv w • stdElt (K := R) (q := q) (qi := qi) m w, ?_⟩
   have hs : adjT i * adjT i = 1 := swap_mul_self _ _
