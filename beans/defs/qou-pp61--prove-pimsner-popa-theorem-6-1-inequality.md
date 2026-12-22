@@ -15,4 +15,4 @@ parent: qou-fpjy
 
 `PimsnerPopaIneq` (asens-1986-4-19-1-57-0, Theorem 6.1) was a named hypothesis in `QOU/Confinement/PimsnerPopaGap.lean`, asked on every matrix; `E` is only defined on the block-diagonal ones, so it is now asked there.
 
-Claimed and proved 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)", branch `claude/berry-esseen-from-cumulants` (with qou-fmn3): `MathlibExt.PimsnerPopa.condExp_ge_smul` for every inclusion with a trace, `QOU.Confinement.PimsnerPopaTL.pimsnerPopaIneq_TL` for TL6 in TL9 with constant delta^-6. Not proved: that the constant is the best one. Follows qou-q3rz.
+Claimed and proved 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)", branch `claude/berry-esseen-from-cumulants` (with qou-fmn3), in full and over every ordered commutative ring: `MathlibExt.PimsnerPopa.condExp_ge_smul` (the inequality), `MathlibExt.PimsnerPopa.le_of_condExp_ge` (the constant is the best one), `QOU.Confinement.PimsnerPopaTL.pimsnerPopaIneq_TL_iff` for TL6 in TL9 (constant delta^-6). Follows qou-q3rz.
