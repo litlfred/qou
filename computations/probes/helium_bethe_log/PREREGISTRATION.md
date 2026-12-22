@@ -1,9 +1,8 @@
 # Helium: the Bethe logarithm as a sum over real states — preregistration
 
 2026-12-22, written before the probe first runs. Thread "Derive the Lamb 11/24 and helium".
-The owner's message of 2026-12-22 asked threads with follow-up work to keep going. The order of
-the follow-ups is on a card (Bethe logarithm first is recommended), and this preregistration
-is written while that card is still open. Stacked on PR #14834
+Owner card 2026-12-22, option *"Do both side by side"* (this probe and a real-state route to
+the Lamb −3/8, in parallel). Stacked on PR #14834
 (`computations/probes/helium_breit_pauli/`).
 
 ## Question
