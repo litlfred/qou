@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:20Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:56:35Z
 parent: qou-d61a
 ---
 
@@ -20,3 +20,6 @@ folio-assistant-sci PR 328 (issue 327): `schemas/literature-verdict.ts` holds th
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 already built
+The verdict node, its hashes and its staleness check are in litlfred/folio-assistant-sci PR 328 (open, waiting for merge). Nothing else to build here; close when that PR merges.
