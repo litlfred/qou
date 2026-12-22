@@ -2,14 +2,14 @@
 # qou-wwb2
 $schema: bean/1.0.0
 title: 'Introduction too jargony: gloss or link specialist terms (QA Q5)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-22T18:49:05Z
+updated_at: 2026-12-22T21:15:27Z
 parent: qou-ufju
 ---
 
@@ -37,3 +37,7 @@ Drafts are in /mnt/project-files/exposition-lane/intro-wording/ (`intro-wording.
 ## 2026-12-22T18:49Z thread "Drain the exposition backlog lane"
 
 2026-12-22 18:50Z: PR #17492 (head cb0d5beca7) is open, draft. Main rewrote four of the introductions today; merged in, main's sentences kept. KG check passes on this head; preflight and ratchets are being re-run. Overlaps #17362, #17366 and #17370: only `predicted-spectra/chebyshev-intershell-torus-operators-intro.md` conflicts, with #17370, to resolve when that lands. The merge waits for an owner card.
+
+## 2026-12-22T21:15Z thread "Drain the exposition backlog lane"
+
+PR #17492 merged 2026-12-22 21:11Z (owner card tap "Merge both", 20:13Z). On main at 9dea23a107 the Q5 audit finds 1 hit, the surname Kashaev in `models-of-qous/finite-fields-intro.md`, which is not jargon. Issue #17478 is closed.
