@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-22T11:40:00Z
+updated_at: 2026-12-22T11:25:00Z
 parent: b9cj
 ---
 
@@ -36,3 +36,6 @@ No level-A partition lambda_A is recorded: the pipeline (canonical_tr_m_via_bran
 
 ## 2026-12-22 — owner chose tr_M for cv(A); structural finding before any new preregistration
 Owner card 11:01:22Z, option "Use the Markov trace tr_M". The pipeline word (canonical_braid_crossings.atom_canonical_crossings) joins nucleon k to k+1 by ONE weighted crossing on generator 3k-1 (ctype averaged_weighted / sigma), not by the double braiding of a whole nucleon around the rest. A single crossing T_{3A-1} does not commute with H_{3A-3} (x) H_3 and does not preserve the components V_xi (x) V_mu of the restriction, so its action is not a function of the LR data (xi, mu, lambda) alone; the old candidate (content-sum eigenvalue) assumed the double braiding. No computation run. Next: owner card on whether to test a full-twist interface variant or keep the recursion open.
+
+## 2026-12-22 — owner: keep open, no test now
+Owner card 11:21:10Z, option "Keep open, no test now". Follow-up after PR #14997 merges: restate conj:operator-valued-combiner-convergence with cv(A) := tr_M(beta_atom) (card 11:01:22Z, "Use the Markov trace tr_M") and record the single-crossing finding in the block; no candidate is preregistered until one uses the actual join.
