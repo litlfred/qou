@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1040",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1040",
+      "ref": "docs/coordination/owner-rulings.md#L1044",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1044",
       "quote": "Relabel to ruled words"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1040"
+      "note": "from owner-rulings.md line 1044"
     }
   ],
   "summary": "The lepton Nahm data are labelled by the ruled words: μ = σ₀⁴σ₁⁻¹ ↦ R⁴L, τ = σ₀⁶σ₁⁻¹ ↦ R⁶L; R²L is a control",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1040",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1044",
   "tags": {
     "roles": [
       "adjudicator",

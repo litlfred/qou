@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L622",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L622",
+      "ref": "docs/coordination/owner-rulings.md#L626",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L626",
       "quote": "One factor, as Form B is written"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 622"
+      "note": "from owner-rulings.md line 626"
     }
   ],
   "summary": "Under Form B the two-loop measure is one factor: `μ₂ = μ₁`, so the slot is `−h²[2]_q α²/(8π)` as Form B is written",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L622",
+  "targetLabel": "docs/coordination/owner-rulings.md#L626",
   "tags": {
     "roles": [
       "adjudicator",

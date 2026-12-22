@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1322",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1322",
+      "ref": "docs/coordination/owner-rulings.md#L1328",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1328",
       "quote": "Teach the audit real powers … A tooling PR makes the audit see real-exponent powers and ℂ norms in statements as archimedean; most of the 94 units then clear honestly."
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1322"
+      "note": "from owner-rulings.md line 1328"
     }
   ],
   "summary": "The per-theorem transcendental audit reads real-exponent powers (`x ^ y` with y : ℝ or ℂ, `Real.rpow`, `cpow`) and norms (`‖·‖`, `Complex.norm`) in a statement as archimedean; ℕ/ℤ…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1322",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1328",
   "tags": {
     "roles": [
       "adjudicator",

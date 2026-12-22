@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1237",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1237",
+      "ref": "docs/coordination/owner-rulings.md#L1243",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1243",
       "quote": "Re-stamp + fix text (Recommended)"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1237"
+      "note": "from owner-rulings.md line 1243"
     }
   ],
   "summary": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1237",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1243",
   "tags": {
     "roles": [
       "adjudicator",
