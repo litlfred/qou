@@ -164,7 +164,8 @@ export default chapter({
       label: "sec:aether-braiding-eigenvalues",
       blocks: [
         "substrate-parameter-intro",
-        "braiding-eigenvalue-extraction-conjecture",
+        "braiding-hecke-relation",
+        "braiding-hecke-relation-proof",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
         "quantum-su2",
@@ -353,6 +354,7 @@ export default chapter({
       blocks: [
         "categorical-dirac-operator-intro",
         "categorical-dirac-operator-unique",
+        "categorical-dirac-operator-unique-proof",
         "rieffel-metric-quotient-faithfulness",
       ],
     }),

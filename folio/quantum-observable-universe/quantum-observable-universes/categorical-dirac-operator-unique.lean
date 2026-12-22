@@ -1,5 +1,6 @@
 import QOU.Core.QDifferentialGeometry
 import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.Tactic.Ring
 
 
 /-!
@@ -56,6 +57,34 @@ theorem CategoricalDirac.unique
   -- remaining fields (`q_unit`, `dirac_formula`) are proof-irrelevant.
   have hd : d₁ = d₂ := hf₁.trans hf₂.symm
   subst hd
+  rfl
+
+/-- **Uniqueness with the Reeb term built from the interior product**
+(`prop:categorical-dirac-operator-unique`). Two categorical Dirac operators whose Reeb term
+is `∇ ≫ (A ◁ ι) ≫ μ`, with the same connection `∇`, the same interior product `ι`, the same
+connection term `N` and the same `q`, are equal. The inverse of `q`, the Reeb term and the
+Dirac morphism are derived, not assumed equal. -/
+theorem CategoricalDirac.unique_of_contraction
+    {R : Type*} [CommRing R]
+    {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
+    (fh : FrobeniusHopfData C)
+    (D₁ D₂ : CategoricalDiracOperatorWithContraction R C fh)
+    (hconn : D₁.connection = D₂.connection) (hiota : HEq D₁.iota D₂.iota)
+    (hq : D₁.q = D₂.q) (hnabla : D₁.nablaEndo = D₂.nablaEndo) :
+    D₁ = D₂ := by
+  obtain ⟨⟨c₁, q₁, qi₁, hu₁, n₁, r₁, d₁, hf₁⟩, i₁, hr₁⟩ := D₁
+  obtain ⟨⟨c₂, q₂, qi₂, hu₂, n₂, r₂, d₂, hf₂⟩, i₂, hr₂⟩ := D₂
+  simp only at hconn hiota hq hnabla hr₁ hr₂
+  subst hconn hq hnabla
+  obtain rfl := eq_of_heq hiota
+  obtain rfl : qi₁ = qi₂ := by
+    calc qi₁ = qi₁ * (q₁ * qi₂) := by rw [hu₂, mul_one]
+      _ = q₁ * qi₁ * qi₂ := by ring
+      _ = qi₂ := by rw [hu₁, one_mul]
+  obtain rfl : r₁ = r₂ := hr₁.trans hr₂.symm
+  obtain rfl : d₁ = d₂ := hf₁.trans hf₂.symm
   rfl
 
 end QOU
