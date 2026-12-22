@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T17:59:51Z
+updated_at: 2026-12-22T18:15:55Z
 parent: qou-pcit
 ---
 
@@ -30,3 +30,18 @@ Milestones in order of reach:
 
 ## 2026-12-22T17:59:51Z — claimed
 Session https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD, project thread "Prove Borel's rank theorem in Lean". Doing M1 and M2 now; M3 is scoped here before any work on it. Owner is asked on a card before a PR opens and before it merges.
+
+## 2026-12-22T18:15:55Z — M1 and M2 done on branch claude/project-thread-9aspad (commit 3272b70ed0), no PR yet
+- MathlibExt/BorelRankPlaces.lean: `borelRankOfPlaces F n` from Mathlib's place counts; even/odd values; two consecutive values add to [F:Q]; the rank of (O_F)^x modulo torsion plus one equals the value at n = 1 (Dirichlet, from Mathlib).
+- `borel_partial_resolution_table` now speaks about the four fields themselves and includes their unit ranks 0, 1, 0, 3. Axioms: propext, Classical.choice, Quot.sound.
+- Borel's theorem is still cited. Owner's card decides the PR.
+
+## 2026-12-22T18:15:55Z — M3 scope (not started)
+From memory of the literature, to be checked against borel1974 before use. Checked in the pinned Mathlib: group homology and continuous cohomology definitions, singular homology, homotopy groups, transvections and exterior derivatives on normed spaces exist; a text search finds no de Rham cohomology of manifolds, no reduction theory or arithmetic groups, no Hurewicz theorem, no plus construction.
+Shorter route: DEFINE the rational K-group as the primitive part of H_*(GL(R); Q), GL(R) the union of the GL_N(R). This drops the plus construction from the Lean side; that it equals Quillen's K_n(R) tensor Q (Milnor-Moore, Hurewicz) stays cited, and the block has to say so.
+- M3a (reachable): GL(R) and E(R) as unions over N, Whitehead's lemma E = [GL, GL], K_1(R) = GL(R)/E(R), K_1 of a field is F^x. Independent of the rest, and Mathlib-shaped.
+- M3b (reachable): H_*(GL(R); Q) for the union, its coproduct, and the graded primitive part. Block sum gives the product.
+- M3c (reachable once b exists): the counting step. Input as a hypothesis: Borel's stable answer, one exterior generator in degrees 5, 9, 13, ... per real place and in degrees 3, 5, 7, ... per complex place. Output: the primitive part in degree 2n-1 has dimension borelRankOfPlaces F n for n >= 2. This is a conditional theorem, and must be labelled one.
+- M3d (years, a separate library): the hypothesis of c, i.e. Borel's theorem proper. Needs reduction theory for SL_N(O_F), growth estimates or the Borel-Serre compactification, de Rham cohomology of the symmetric space quotient, van Est, and cohomology of the compact duals.
+- M3e: from O_F to F (Quillen localisation, finite fields torsion), or restate the block for O_F.
+The "Done when" of this bean needs M3a to M3d. Until then provedIn borel1974 stays.
