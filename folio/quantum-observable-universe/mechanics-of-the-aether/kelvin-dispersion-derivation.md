@@ -12,9 +12,9 @@ $$
   \lambda_k^{(q)} = [k]_q^2 \cdot \frac{\hbar_q}{L_q^2},
 $$
 
-the values in the [discrete vortex spectrum](#conj:discrete-vortex-spectrum) of a filament of length $L$.
+as for [the $q$-Laplacian on a vortex filament](#prop:vortex-filament-q-laplacian) of length $L$.
 
-Let $q > 1$ and $k \geq 1$. The $q$-deformed Kelvin-wave model adds two hypotheses about mode $k$, taken from the classical thin-core model by putting $[k]_q$ where $k$ stands; they are not derived here from the [q-Navier--Stokes equation](#def:q-navier-stokes). The frequency and the viscous decay rate are supposed to be
+Let $q > 1$ and $k \geq 1$. The $q$-deformed Kelvin-wave model adds two hypotheses about mode $k$. They are the undamped frequency and the decay rate of an oscillating mode in [an assumed damped wave equation](#rem:kelvin-dispersion-derivation-steps), and they are not derived from the [q-Navier--Stokes equation](#def:q-navier-stokes). The frequency and the viscous decay rate are supposed to be
 
 $$
   \omega_k^{(q)}

@@ -8,7 +8,7 @@ $$
   +  \nu_q\Delta_q\partial_t \eta,
 $$
 
-where $\Gamma_q = [j]_q[j+1]_q$ fixes the quantised circulation at intensity level $j$, $a_q$ specifies the $q$-deformed vortex core radius, and the trailing term applies viscous damping (the eigenvalues of $\Delta_q$ are negative, so the plus sign damps).
+where $\Gamma_q = [j]_q[j+1]_q$ fixes the quantised circulation at intensity level $j$, $a_q$ specifies the $q$-deformed vortex core radius, and the trailing term applies viscous damping. Here $\Delta_q$ is measured in units of $1/L_q^2$, without the factor $\hbar_q$ used for $\lambda_k^{(q)}$ below (the eigenvalues of $\Delta_q$ are negative, so the plus sign damps).
 
 **The $q$-Laplacian eigenvalue problem.**
 The $q$-Laplacian evaluated on a circle of length $L$ acts exclusively on $L$-periodic functions $f(s)$. Its eigenvalue problem reads
@@ -58,7 +58,7 @@ $$
   [k]_q^2 \cdot \frac{\hbar_q}{L_q^2}.
 $$
 
-This precisely matches the formula declared in the [discrete vortex spectrum](#conj:discrete-vortex-spectrum).
+This is the eigenvalue proved for [the $q$-Laplacian on a vortex filament](#prop:vortex-filament-q-laplacian).
 
 **Dispersion relation.**
 Inserting $\eta(s,t) = f_k(s)e^{-i\omega t}$ into the linearised equation and applying $\Delta_q f_k = -[k]_q^2 f_k / L_q^2$ yields

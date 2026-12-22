@@ -27,8 +27,8 @@ from Jones multiplicativity — and binding is exactly the connected (interactio
 vanishes iff the constituents are independent.
 
 What stays a modelling input (stated, not faked): (1) that the substrate assembly amplitude *is* the
-Markov trace, multiplicative under the nucleon-assembly connected sum (a citable theorem for the
-Jones polynomial, asserted here as the hypothesis `Multiplicative`); (2) the dimensional dressing
+Markov trace of a connected sum of braid words (given that, the product law is a theorem:
+`QOU.Knot.HomflyConnectedSum.homflyTot_csum`, and `freeEnergy_homflyTot_csum` is its logarithm); (2) the dimensional dressing
 `m = m_e · Vol · lw / ℏ_q²` (the CAL-1 scale `m_e`, the geometric `Vol`, the CAL-2 cusp `1/ℏ_q²`) —
 calibration and geometry, not derivable from the trace structure. The bridge below is the piece
 between them, and it is a theorem.

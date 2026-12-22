@@ -43,16 +43,15 @@ Two consequences follow:
 2. **It closes the binding program.** Given $R$, the recurrence of
    [The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference)
    determines every body term from the deuteron base case (fixing the
-   $\rho\cdot A$ growth law), which is precisely the per-term :refterm[mass identity]{#mass-identity}. Feeding it into
-   [Binding closure, conditional on the per-term mass identity](#thm:binding-closure-conditional)
-   discharges its one conditional input, promoting
+   $\rho\cdot A$ growth law), which would be a route to the per-term :refterm[mass identity]{#mass-identity}. That identity is one of the two inputs of
+   [Binding closure, conditional on the body-order series and the per-term mass identity](#thm:binding-closure-conditional);
+   the other is [the body-order series](#conj:bond-order-eq-jet-degree), and with both derived
    [Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration)
-   from conditional to unconditional.
+   would become unconditional.
 
-This conjecture is therefore the **single remaining input** to the binding
-closure: the residue form, the body-order = jet-degree coincidence, and the
-recurrence machinery are all proved; only the identification of $R$
-with the prolongation symbol remains. It is stated here as a precise,
+This conjecture is therefore not the only open input to the binding
+closure: the residue form and the recurrence machinery are proved, while the body-order = jet-degree coincidence is
+[a conjecture](#conj:bond-order-eq-jet-degree). It is stated here as a precise,
 falsifiable structural claim — to be *derived* from the prolonged connection's
 local monodromy, not fitted numerically.
 

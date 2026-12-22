@@ -36,7 +36,4 @@ $$
 
 In particular, $\Delta\mathrm{tr}_M^{\text{can}}(1) = 0$.
 
-**Cross-references**
-
-- Parent block: [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](qbeta-per-block-chi-closed-forms.md) (establishes the per-block $\chi_\lambda$ closed forms and states the canonical Markov-weight hypothesis).
-- Sibling: [$S(q) = \mathfrak{Q}_\beta(q)/E_0(q)$ vanishes at the classical point $q = 1$](../mass-theory/q-beta-over-e0-classical-vanishing.md) (shows the classical-point vanishing of the upstream object $S(q) = \mathfrak{Q}_\beta/E_0$).
+The factorisation holds for arbitrary weights; the normalisation is not used in it. The same vanishing at the classical point for $\mathfrak{Q}_\beta/E_0$ is [the classical-point proposition](#prop:q-beta-over-e0-classical-vanishing).

@@ -17,7 +17,7 @@ $$
 B(K) \;=\; m_e\sum_{n} a_D^{(n)}.
 $$
 
-If moreover $a_D^{(n)} = \oint_{\gamma_n}\lambda_{\mathrm{SW}}^{(n)}$, where the poles of $\lambda_{\mathrm{SW}}^{(n)}$ lie at the branch points $z_1,\dots,z_6$ on the $z$-line and $\gamma_n$ is a cycle there that avoids them and bounds a region containing exactly the subset $E_n$ of them, then
+If moreover $a_D^{(n)} = \oint_{\gamma_n}\lambda_{\mathrm{SW}}^{(n)}$, where the poles of $\lambda_{\mathrm{SW}}^{(n)}$ lie at the branch points $z_1,\dots,z_6$ on the $z$-line and $\gamma_n$ is a cycle there that avoids them and is the positively oriented boundary of a region containing exactly the subset $E_n$ of them, then
 
 $$
 B(K) \;=\; 2\pi i\,m_e\sum_{n}\;\sum_{p\,\in\,E_n}
@@ -28,5 +28,4 @@ by [the residue form of the period](#prop:sw-period-residue-sum).
 
 Both inputs are hypotheses here. Input (C) is
 [a conjecture](#conj:bond-order-eq-jet-degree), and input (B) is open. The choice of
-the subsets $E_n$ is not settled by the residue form and is part of what an
-instance has to supply.
+the subsets $E_n$ is not settled by the residue form and has to be made separately.
