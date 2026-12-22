@@ -4,8 +4,8 @@
  "issue": 11256,
  "q0Anchor": "proton",
  "n_nuclides": 2542,
- "reproduces_production_B_pred": true,
- "max_abs_diff_vs_witness_MeV": "4.9978e-7",
+ "reproduces_production_B_pred": false,
+ "max_abs_diff_vs_witness_MeV": "336.18",
  "binding": {
   "production_B_pred": {
    "n": 2542,
@@ -253,10 +253,10 @@
   }
  },
  "rest_mass": {
-  "dm_n_MeV": "-0.4569",
-  "sum_sq_share_neutron_mass": "0.01062",
-  "sum_sq_share_binding": "0.9894",
-  "median_abs_binding_fraction": "0.9053",
+  "dm_n_MeV": "-0.0172431",
+  "sum_sq_share_neutron_mass": "1.528e-5",
+  "sum_sq_share_binding": "1.0",
+  "median_abs_binding_fraction": "0.9961",
   "note": "the two pieces have opposite sign for most nuclides (m_n short, B short), so they partly cancel"
  },
  "composite_qbeta": [
@@ -265,15 +265,15 @@
    "n_transitions": 1009,
    "as_scored": {
     "n": 1009,
-    "mean_abs": "6.1171",
-    "median_abs": "1.7587",
-    "mean_signed": "-6.0184"
+    "mean_abs": "5.7708",
+    "median_abs": "1.6545",
+    "mean_signed": "-5.6366"
    },
    "if_binding_difference_exact": {
     "n": 1009,
-    "mean_abs": "0.3968",
-    "median_abs": "0.10806",
-    "mean_signed": "-0.3968"
+    "mean_abs": "0.014975",
+    "median_abs": "0.0040781",
+    "mean_signed": "-0.014975"
    },
    "if_nucleon_split_exact": {
     "n": 1009,
@@ -281,23 +281,23 @@
     "median_abs": "1.6518",
     "mean_signed": "-5.6216"
    },
-   "sum_sq_share_nucleon_split": "0.002422",
-   "sum_sq_share_binding_difference": "0.9976"
+   "sum_sq_share_nucleon_split": "3.458e-6",
+   "sum_sq_share_binding_difference": "1.0"
   },
   {
    "binding_column": "Bb",
    "n_transitions": 1009,
    "as_scored": {
     "n": 1009,
-    "mean_abs": "3.7073",
-    "median_abs": "0.59928",
-    "mean_signed": "3.3071"
+    "mean_abs": "4.0265",
+    "median_abs": "0.59616",
+    "mean_signed": "3.689"
    },
    "if_binding_difference_exact": {
     "n": 1009,
-    "mean_abs": "0.3968",
-    "median_abs": "0.10806",
-    "mean_signed": "-0.3968"
+    "mean_abs": "0.014975",
+    "median_abs": "0.0040781",
+    "mean_signed": "-0.014975"
    },
    "if_nucleon_split_exact": {
     "n": 1009,
@@ -305,8 +305,8 @@
     "median_abs": "0.59411",
     "mean_signed": "3.7039"
    },
-   "sum_sq_share_nucleon_split": "0.007589",
-   "sum_sq_share_binding_difference": "0.9924"
+   "sum_sq_share_nucleon_split": "1.089e-5",
+   "sum_sq_share_binding_difference": "1.0"
   }
  ],
  "derived_qalpha": [
@@ -382,5 +382,10 @@
    "measurement_spread_Rb_minus_Cs_ppb": "1.1676"
   }
  },
- "seconds": 13
+ "seconds": 28,
+ "engine": "python",
+ "computedAt": "2026-12-22T20:15:43.461768+00:00",
+ "scriptFile": "error_attribution_probe.py",
+ "scriptHash": "262657468ec2",
+ "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8"
 }

@@ -16,8 +16,8 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 * `lap_eq_lapOf`, `redLap`, `greenGround`, `greenGround_spec`, `foster_of_unit`: **"connected" replaced
   by "the reduced Laplacian is a unit".** If `det` of the Laplacian matrix with row and column `r`
   removed is a unit in `R`, its inverse, extended by `0`, is a grounded Green function, so Foster's
-  theorem holds. (By the matrix-tree theorem this determinant is the spanning-tree polynomial; that
-  identification is not formalised here.)
+  theorem holds. (By the matrix-tree theorem this determinant is the spanning-tree polynomial:
+  `MatrixTree.lean`, `det_redLap_eq_trees`.)
 -/
 
 set_option linter.unusedSectionVars false

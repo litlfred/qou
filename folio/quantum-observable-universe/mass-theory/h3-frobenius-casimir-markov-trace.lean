@@ -313,5 +313,111 @@ theorem cdimq_tautology {ι : Type*} [Fintype ι] (dq t : ι → K) (ht : ∀ i,
   · simp [hd]
   · field_simp [ht i]
 
-end QOU.MassCore.H3FrobeniusCasimir
+/-! ### The model is an associative algebra, and the blocks
 
+`(K⁶, mul)` is associative with unit `b 0`, so with the relations above it is the algebra
+`H_3(q)`. The three blocks are given by the two characters `σᵢ ↦ q`, `σᵢ ↦ -q⁻¹` and by the
+two-dimensional representation `r₁(x, y) = (-q⁻¹ x + y, q y)`, `r₂(x, y) = (q x, x - q⁻¹ y)`. -/
+
+theorem mul_L1 (q : K) (x y : V K) : mul q (L1 q x) y = L1 q (mul q x y) := by
+  funext j; fin_cases j <;>
+    simp [mul, Fin.sum_univ_succ, LT, L1, L2] <;> ring
+
+theorem mul_L2 (q : K) (x y : V K) : mul q (L2 q x) y = L2 q (mul q x y) := by
+  funext j; fin_cases j <;>
+    simp [mul, Fin.sum_univ_succ, LT, L1, L2] <;> ring
+
+theorem mul_LT (q : K) (i : Fin 6) (x y : V K) : mul q (LT q i x) y = LT q i (mul q x y) := by
+  fin_cases i <;> simp [LT, mul_L1, mul_L2]
+
+/-- **The product is associative.** -/
+theorem mul_assoc' (q : K) (x y w : V K) : mul q (mul q x y) w = mul q x (mul q y w) := by
+  have hadd : ∀ (f : Fin 6 → V K), mul q (∑ i, f i) w = ∑ i, mul q (f i) w := fun f => by
+    simp only [mul, Finset.sum_apply, Finset.sum_smul]; exact Finset.sum_comm
+  have hsmul : ∀ (c : K) (a : V K), mul q (c • a) w = c • mul q a w := fun c a => by
+    simp only [mul, Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
+  conv_lhs => rw [show mul q x y = ∑ i : Fin 6, x i • LT q i y from rfl, hadd]
+  simp only [hsmul, mul_LT]
+  rfl
+
+theorem one_mul' (q : K) (x : V K) : mul q (b 0) x = x := by rw [mul_b]; rfl
+
+theorem mul_one' (q : K) (x : V K) : mul q x (b 0) = x := by
+  funext j; fin_cases j <;> simp [mul, b, Fin.sum_univ_succ, LT, L1, L2, Pi.single_apply]
+
+/-- The first generator on the two-dimensional block. -/
+def r1 (q : K) (v : K × K) : K × K := (-q⁻¹ * v.1 + v.2, q * v.2)
+/-- The second generator on the two-dimensional block. -/
+def r2 (q : K) (v : K × K) : K × K := (q * v.1, v.1 - q⁻¹ * v.2)
+
+/-- `T_w` on the two-dimensional block. -/
+def rT (q : K) : Fin 6 → K × K → K × K
+  | 0 => id
+  | 1 => r1 q
+  | 2 => r2 q
+  | 3 => fun v => r1 q (r2 q v)
+  | 4 => fun v => r2 q (r1 q v)
+  | 5 => fun v => r1 q (r2 q (r1 q v))
+
+/-- The action of an element of `H_3(q)` on the block `(2,1)`. -/
+def actRefl (q : K) (x : V K) (v : K × K) : K × K := ∑ i : Fin 6, x i • rT q i v
+
+/-- The action on a one-dimensional block with values `χ` on the basis. -/
+def evalChar (χ : Fin 6 → K) (x : V K) : K := ∑ i : Fin 6, x i * χ i
+
+theorem actRefl_L1 (q : K) (hq : q ≠ 0) (x : V K) (v : K × K) :
+    actRefl q (L1 q x) v = r1 q (actRefl q x v) := by
+  have h := mul_inv_cancel₀ hq
+  ext <;> simp [actRefl, Fin.sum_univ_succ, rT, r1, r2, L1, hh]
+  · linear_combination (-(x 1 * v.1) + v.1 * x 5 * q * q⁻¹ - v.1 * q * x 3 - q * v.2 * x 5) * h
+  · linear_combination (-(x 1 * v.2) + x 5 * v.2 * (q * q⁻¹ - 1) + v.2 * q⁻¹ * x 3 - x 3 * v.1
+      + q⁻¹ * v.1 * x 5) * h
+
+theorem actRefl_L2 (q : K) (hq : q ≠ 0) (x : V K) (v : K × K) :
+    actRefl q (L2 q x) v = r2 q (actRefl q x v) := by
+  have h := mul_inv_cancel₀ hq
+  ext <;> simp [actRefl, Fin.sum_univ_succ, rT, r1, r2, L2, hh]
+  · linear_combination (-(x 2 * v.1) + v.1 * x 4 * q⁻¹ - v.1 * x 5 + v.1 * x 3 * (q⁻¹ + q)
+      - v.1 * x 5 * q⁻¹ ^ 2 - x 4 * v.2 - v.2 * x 3 + 2 * v.2 * x 5 * q⁻¹) * h
+  · linear_combination (-(x 2 * v.2) - v.2 * x 4 * q + v.2 * x 5 - v.2 * x 3 * (q⁻¹ + q)
+      - v.2 * x 5 * q ^ 2 + v.1 * x 3 - v.1 * x 5 * q⁻¹ - v.1 * x 5 * q) * h
+
+theorem actRefl_LT (q : K) (hq : q ≠ 0) (i : Fin 6) (x : V K) (v : K × K) :
+    actRefl q (LT q i x) v = rT q i (actRefl q x v) := by
+  fin_cases i <;> simp [LT, rT, actRefl_L1 q hq, actRefl_L2 q hq]
+
+/-- **The block `(2,1)` is a module**: `(xy)·v = x·(y·v)`. -/
+theorem actRefl_mul (q : K) (hq : q ≠ 0) (x y : V K) (v : K × K) :
+    actRefl q (mul q x y) v = actRefl q x (actRefl q y v) := by
+  have hadd : ∀ (f : Fin 6 → V K), actRefl q (∑ i, f i) v = ∑ i, actRefl q (f i) v := fun f => by
+    simp only [actRefl, Finset.sum_apply, Finset.sum_smul]; exact Finset.sum_comm
+  have hsmul : ∀ (c : K) (a : V K), actRefl q (c • a) v = c • actRefl q a v := fun c a => by
+    simp only [actRefl, Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
+  conv_lhs => rw [show mul q x y = ∑ i : Fin 6, x i • LT q i y from rfl, hadd]
+  simp only [hsmul, actRefl_LT q hq]
+  rfl
+
+/-- **The Casimir on the block `(3)`** is `c_(3) d_(3) = (q²+1)(q⁴+q²+1) = q³[3]_q!`. -/
+theorem casimir_triv (q : K) (hq : q ≠ 0) :
+    evalChar (chiTriv q) (C0 q) = (q ^ 2 + 1) * d3 q := by
+  have h := mul_inv_cancel₀ hq
+  rw [casimir_coords]
+  simp [evalChar, Fin.sum_univ_succ, chiTriv, hh, d3]
+  field_simp
+  ring
+
+/-- **The Casimir on the block `(1³)`** is `c_(1³) d_(1³) = q⁻³[3]_q!`. -/
+theorem casimir_sign (q : K) (hq : q ≠ 0) :
+    evalChar (chiSign q) (C0 q) = (q ^ 2 + 1) * d3 q / q ^ 6 := by
+  rw [casimir_coords]
+  simp [evalChar, Fin.sum_univ_succ, chiSign, hh, d3]
+  field_simp
+  ring
+
+/-- **The Casimir on the block `(2,1)`** is the scalar `c_(2,1) d_(2,1) = 2 [3]_q`. -/
+theorem casimir_refl (q : K) (hq : q ≠ 0) (v : K × K) :
+    actRefl q (C0 q) v = (d3 q / q ^ 2 * 2) • v := by
+  rw [casimir_coords]
+  ext <;> simp [actRefl, Fin.sum_univ_succ, rT, r1, r2, hh, d3] <;> field_simp <;> ring
+
+end QOU.MassCore.H3FrobeniusCasimir
