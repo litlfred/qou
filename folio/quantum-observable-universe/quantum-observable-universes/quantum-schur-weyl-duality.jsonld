@@ -13,6 +13,9 @@
   "label": "prop:quantum-schur-weyl-duality",
   "kind": "proposition",
   "title": "Quantum Schur--Weyl duality between $\\mathcal{U}_q(\\mathfrak{gl}_N)$ and $H_n(q)$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-schur-weyl-duality"
+  ],
   "cites": [
     "references/jimbo1986"
   ],
@@ -23,6 +26,7 @@
     "quantum-group",
     "classical"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality",
   "text": "quantum-schur-weyl-duality.md",
   "provenance": "authored"
 }
