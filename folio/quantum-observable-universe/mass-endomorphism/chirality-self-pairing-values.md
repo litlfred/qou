@@ -18,6 +18,6 @@ $$
   \langle(\sigma_1\sigma_2^{-1})^2\rangle = 1 + (1 + zh - z^2)\,h^2\,(1+h^2)^2 .
 $$
 
-   *Over an ordered ring, if $h > 0$ and $0 \le z \le 1$, the second value is at least $1$.*
+   *The second value differs from $1 - h^2$ by $h^2\bigl(1 + (1 + zh - z^2)(1+h^2)^2\bigr)$, whose second factor is $2 - z^2$ at $h = 0$.*
 
-So the self-pairing separates a knot from its mirror under none of the three readings of $\beta^*$ in the way that was expected: the figure-eight does not give $1 - h^2$ under the inverse or the reversal, the mirror pairing depends on the braid and not only on the knot, and the first-order term of the trefoil is $0$, $0$ or $3z$, which is the writhe $3$ only when $z = 1$.
+So the self-pairing separates a knot from its mirror under none of the three readings of $\beta^*$ in the way that was expected: the figure-eight gives $1$ for the inverse, and for the reversal it differs from $1 - h^2$ already in the term $h^2$ unless $z^2 = 2$ at $h = 0$; the mirror pairing depends on the braid and not only on the knot, and the first-order term of the trefoil is $0$, $0$ or $3z$, which is the writhe $3$ only when $z = 1$.
