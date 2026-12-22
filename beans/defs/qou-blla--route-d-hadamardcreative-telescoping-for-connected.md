@@ -2,13 +2,13 @@
 # qou-blla
 $schema: bean/1.0.0
 title: 'ROUTE D: Hadamard/creative-telescoping for connected sum - order <= n1*n2, does NOT cross depth'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:42:09Z
-updated_at: 2026-12-22T22:01:00Z
+updated_at: 2026-12-22T23:31:00Z
 parent: qou-n4nr
 ---
 
@@ -47,3 +47,7 @@ Proved in Lean on a local branch (db347b427e; patch `open-conjectures-lane/hadam
 - `ConnectedSumRecurrence.isQHolonomic_mul_order` (lean/QOU/BraidsAndKnots/ConnectedSumRecurrence.lean): the same for `QDiffOp` and `IsQHolonomic`, for q != 0 in a domain.
 
 Standard axioms only; ratchets clean; KG check passes. Not proved here: multiplicativity of the coloured Jones sequence under connected sum, which is cited.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: on main through PR #17739 (merged 2026-12-22 23:27 UTC, issue #17669, DR-1916).

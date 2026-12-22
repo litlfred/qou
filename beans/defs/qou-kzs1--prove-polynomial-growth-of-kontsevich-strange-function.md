@@ -2,7 +2,7 @@
 # qou-kzs1
 $schema: bean/1.0.0
 title: 'Prove the polynomial growth of Kontsevich''s strange function at roots of unity (named hypothesis KontsevichZagierPolyGrowth)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,7 @@ The named hypothesis is a theorem (no sorry, no new axioms) and `innerF_boundary
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7). Route: the finite form of the strange identity at a root of unity, 2 K_N = -Σ_{k<N} e_k (3k - (3k+2) ζ^{2k+1}) with |e_k| = 1.
 
 2026-12-22 20:35Z: proved, `kontsevichZagier_polyGrowth`: the value at exp(2 pi i/N) is at most 4 N^2 in absolute value. `innerF_boundary_poly` now assumes only the growth of the square-strange sum. Waits for the owner card named in qou-hlr1.
+
+Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

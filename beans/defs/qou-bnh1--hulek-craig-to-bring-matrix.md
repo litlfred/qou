@@ -15,3 +15,5 @@ parent: qou-a30t
 library id sigma12-065#theorem:1.
 
 Claimed by thread "Prove cited information and knot results in Lean".
+
+2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ.

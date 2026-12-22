@@ -2,7 +2,7 @@
 # qou-gws5
 $schema: bean/1.0.0
 title: "Prove that the Garoufalidis-Wheeler cocycle at S extends to the cut plane (OmegaSModular)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -23,3 +23,7 @@ Route: Faddeev's contour integral in the symmetric variable b = sqrt(tau); its t
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
 
 Proved with standard axioms: `Complex.Faddeev.exists_analytic_extension`, and `OmegaSModular` in the form of PR 17597 follows by one line (compiled against that branch). Patch in round5/omega-s-modular; card follows once PR 17613 is merged. With `JacobiTripleProduct` (PR 17615) this makes Garoufalidis-Wheeler Theorem 1.5 unconditional.
+
+Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

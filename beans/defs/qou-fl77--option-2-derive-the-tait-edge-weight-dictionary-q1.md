@@ -2,13 +2,13 @@
 # qou-fl77
 $schema: bean/1.0.0
 title: 'Option 2: derive the Tait-edge weight dictionary (q^{±1})'
-status: in-progress
+status: completed
 type: task
 tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:14Z
-updated_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T23:28:00Z
 parent: b9cj
 ---
 
@@ -27,3 +27,7 @@ Owner approved one PR with both results (issue #17575), 2026-12-22 20:15Z; opens
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17702 opened.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: the weight of a signed Tait edge is on main (PR #17702, merged 2026-12-22 23:26 UTC, issue #17575, DR-1914).

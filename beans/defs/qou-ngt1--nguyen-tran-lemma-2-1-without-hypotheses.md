@@ -15,3 +15,5 @@ parent: qou-a30t
 library id arxiv-2006.02042v1#lemma:2.1. NguyenTranLemma21.lean keeps Tran32 and Tran33 as hypotheses. Plan: the concrete quantum torus acting on functions of the colour, with t specialised to -1 by a ring map.
 
 Claimed by thread "Prove cited information and knot results in Lean".
+
+2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ.

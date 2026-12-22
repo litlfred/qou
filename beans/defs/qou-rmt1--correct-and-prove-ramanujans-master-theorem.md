@@ -2,7 +2,7 @@
 # qou-rmt1
 $schema: bean/1.0.0
 title: "Correct and prove Ramanujan's master theorem in Lean"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,7 @@ The statement carries `A < pi/2` and is a proved theorem, with the failure for `
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
 
 2026-12-22: proved, `RamanujanMaster.Admissible.hasMellin` and `ramanujanMasterTheorem_holds`, standard axioms; counterexample to the old condition in `RamanujanMaster/GrowthConditionSharp.lean`. Waits for the owner card named in qou-hlr1. Patch: milestone-drain-2026-12-22/round5/ramanujan-master.
+
+Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

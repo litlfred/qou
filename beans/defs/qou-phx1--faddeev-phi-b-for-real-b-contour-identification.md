@@ -2,7 +2,7 @@
 # qou-phx1
 $schema: bean/1.0.0
 title: "Prove that the real integral phiB extends to Faddeev's quantum dilogarithm for real b (PhiBFibreExtension)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -26,3 +26,7 @@ The extension is a theorem for all real b > 0 with correctly guarded shift equat
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
 
 Proved, standard axioms: `Complex.Faddeev.phiB_eq_extension_inv` (the real integral is the contour integral, every real b > 0), `fibrePhi_faddeevPhi` (both shift equations, Re b > 0), `phiBFibreExtensionOfPos` and `isEmpty_phiBFibreExtension` (the class PhiBFibreExtension is inhabited exactly when b^2 is not a ratio of two odd positive integers). On branch claude/project-thread-g0novz; card next.
+
+Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

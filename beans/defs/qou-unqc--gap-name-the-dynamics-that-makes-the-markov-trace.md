@@ -2,7 +2,7 @@
 # qou-unqc
 $schema: bean/1.0.0
 title: 'GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -114,3 +114,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 — claimed (session_01Qmmkt8B5tfg6onU4LmB8aA, Wulff stiffness thread)
 Plan: prove in Lean that a nondegenerate trace is KMS only for the trivial automorphism, and that any Gibbs density of it relative to a nondegenerate trace is central; so no nontrivial dynamics makes the Markov trace a finite-temperature state.
 - 2026-12-22: branch claude/markov-trace-kms-2026-12-22 @ 86165ead0b0 (Lean MarkovTraceKMS: kms_twist_eq_id, gibbs_density_central; remark sentence). Strangler, KG, half-power clean. Owner card pending.
+- 2026-12-22 23:2xZ: after independent review, PR #17744 scoped to two lemmas (nondegenerate trace => only trivial KMS twist; tracial Gibbs density central). Still open: nondegeneracy of the Markov trace on H_n(q) (qou-s7z2), the one-parameter-group step Ad(e^{itH}) -> twist, and the fact that the level-2 trace used is degenerate. Claim released.

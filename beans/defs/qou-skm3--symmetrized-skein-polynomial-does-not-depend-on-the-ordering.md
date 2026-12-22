@@ -2,7 +2,7 @@
 # qou-skm3
 $schema: bean/1.0.0
 title: "Prove that the symmetrized Skein polynomial does not depend on the order of the nucleons"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -21,3 +21,7 @@ The invariance is a theorem for all configurations with equal counts, and the cl
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
 
 Proved: `skeinPolynomialSym_eq_of_count` (standard axioms); class removed. Patch in round5/skein-ordering; card follows once PR 17613 is merged.
+
+Merged to main in PR 17695.
+
+2026-12-22: merged to main in PR 17695.

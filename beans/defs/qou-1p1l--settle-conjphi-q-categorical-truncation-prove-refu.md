@@ -2,14 +2,14 @@
 # qou-1p1l
 $schema: bean/1.0.0
 title: 'Settle conj:phi-q-categorical-truncation: prove, refute, or narrow'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:39Z
-updated_at: 2026-12-22T17:14:28Z
+updated_at: 2026-12-22T23:35:00Z
 parent: b9cj
 ---
 
@@ -32,3 +32,6 @@ Items 1-4 of `prop:cell-depth-truncation` are proved on H_n(q) itself in `QOU/Ma
 
 ## 2026-12-22: approved by the owner, draft PR 17515
 The owner chose "Add proofs, replace both conjectures" (DR-1843). The conjecture is in `fsh-guts/retired-blocks/mass-theory-2026-12-22/` and its citations are re-pointed in https://github.com/litlfred/qou/pull/17515 (issue 17514). Remaining: the strangler gate, an independent agreement reading, and the owner's merge tap. Close when the PR merges.
+
+## 2026-12-22: done
+PR #17515 merged 2026-12-22 23:13Z (merge 57fd6de561). The disproved conjecture is replaced by a proved block; the old block is in fsh-guts (owner card 2026-12-22 17:51Z, merge card 20:15Z, DR-1961). https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p
