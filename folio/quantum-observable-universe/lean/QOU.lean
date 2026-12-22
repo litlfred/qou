@@ -2730,6 +2730,7 @@ import QOU.PreTranscription.T2N12BarParitySpin
 import QOU.PreTranscription.T2ReebMassGap
 import QOU.PreTranscription.T2ReebUnitWeight
 import QOU.PreTranscription.T2SlotExteriorKoszul
+import QOU.PreTranscription.T2VacuumKoszulExclusion
 import QOU.PreTranscription.T2BorromeanHeisenbergMilnor
 import QOU.PreTranscription.T2BorromeanLowerCentralRank
 import QOU.PreTranscription.T2CentralMetricRealForm
