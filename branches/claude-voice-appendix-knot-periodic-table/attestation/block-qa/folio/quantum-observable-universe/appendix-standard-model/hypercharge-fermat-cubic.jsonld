@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-appendix-knot-periodic-table",
+    "sha": "5b10c9ee7b96efcc942b4af340c125cbb567a8fa",
+    "pr": "claude/voice-appendix-knot-periodic-table",
+    "run": "51097242721"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic (folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/hypercharge-fermat-cubic.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

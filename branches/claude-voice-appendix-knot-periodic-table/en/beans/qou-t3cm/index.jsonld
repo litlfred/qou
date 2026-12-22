@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3cm",
+  "dcterms:title": "Formalise the cited Kohno-Drinfeld theorem behind the colour-tube monodromy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-15T17:45:00Z",
+  "dcterms:modified": "2026-12-22T15:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3cm--formalise-toledano-laredo-colour-tube-monodromy.md"
+  },
+  "dcterms:description": "prop:colour-tube-monodromy-quantum-weyl cites Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1 (arXiv math/0009181): for sl_n, the monodromy of the Casimir connection, with h formal, is equivalent to the quantum Weyl group action of B_n, with ħ = 2πih.\n\nDone when: (1) the Casimir connection on h_reg for sl_3 and its monodromy over C[[h]] exist in Lean, or a smaller verified step is recorded (for example, flatness via Kohno's lemma 2.1); (2) the cited statement is a Lean theorem, or the remaining gap is named; (3) conj:colour-tube-monodromy-braided records the open steps that are left (the strand compatibility of the intertwiner, the specialisation to numerical q, and the Lusztig identification).\n\nIssue #14939; owner card tap 17:28:49Z 2026-12-15.\n\n## 2026-12-19 — step 1 done (thread \"Finish eightfold SU(3) and GMO\", branch claude/project-thread-jd15qb, commit 88ea848c0)\n\n`QOU/BraidsAndKnots/CasimirConnectionFlatness.lean` (sorry-free, standard axioms, lean-direct exit 0):\nthe algebraic half of flatness of the type-A Casimir connection. In any ring with elements x_ij\nsatisfying the gl commutation relations (`GLRelations`), with K_ij = x_ij x_ji + x_ji x_ij:\n- `casimir_commute`: the gl_s Casimir commutes with x_kl, k, l ∈ s;\n- `casimirK_commute_of_disjoint`: [K_ij, K_kl] = 0 for disjoint {i,j}, {k,l} (A1×A1);\n- `casimirK_commute_A2`: [K_ij, K_ij + K_jk + K_ik] = 0 for distinct i, j, k (A2);\n- `ugl_relations`: the relations hold in U(gl_n) (non-vacuity).\nStill open for done-when (1): the one-form half (Arnold relations), the connection over C[[h]], its\nmonodromy; (2) the Toledano Laredo theorem itself; (3) the conjecture-block update.\nToledano Laredo 2002 and Millson–Toledano Laredo 2005 are not in folio/references/ (ingest needs arxiv).\nPR not opened: math PR waits on the owner's approval in the thread.\n\n## 2026-12-19 — step 2 done (commits 17186c410, 50d9a1cf6, same branch)\n- Core file is now ring-first; the U(gl_n) witness (basis-free e_ij) moved to `CasimirConnectionFlatnessUgl.lean`.\n- `omega_sq_eq_zero`: Kohno's lemma on three strands, Ω∧Ω = 0 from Arnold + A2 relations (generic ring).\n- `casimirOmega_sq_eq_zero`: realised pointwise in Λ(R³) ⊗ U(gl₃) with ω_ij = (z_i−z_j)⁻¹(dz_i−dz_j).\nRemaining: dω = 0, assembly for n > 3, the connection over configuration space, monodromy / Toledano Laredo.\nStrangler: one crossing, Ugl file pre-transcription 0→3 (admit line in the PR body; owner card pending).\n\n## 2026-12-19 — bean hygiene (qou-w3yy)\n\nHad no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-22 rule (orphans get a topical epic): formalise a cited result (Kohno-Drinfeld). Old parent: none.\n\n## 2026-12-22 — taken over by thread \"Prove cited quantum-group results in Lean\" (quiet since 2026-12-19; lane R5-N1)\nQueued after qou-saiv and qou-07pq."
+}
