@@ -55,7 +55,8 @@ noncomputable def fccLambda (k : Fin 3 → ℝ) : ℝ :=
 
 /-- **Watson's FCC integral**, in the corrected form:
 `(2π)⁻³ ∫_{[−π,π]³} dk / (1 − λ(k)) = 9 Γ(1/3)⁶ / (2^{14/3} π⁴) ≈ 1.344661`.
-Ref: [guttmann2010] §1.1, p. 4 (corrected). Cited result: arxiv-1004.1435v1#display:p4-watson -/
+Ref: [guttmann2010] §1.1, p. 4 (corrected). Cited result: arxiv-1004.1435v1#display:p4-watson.
+Proved: `MathlibExt.WatsonFCC.watsonFCC` (`QOU/Transcendental/MathlibExt/WatsonFCC.lean`). -/
 def WatsonFCC : Prop :=
   (2 * Real.pi)⁻¹ ^ 3 * ∫ k in Set.pi Set.univ (fun _ : Fin 3 => Set.Icc (-Real.pi) Real.pi),
       1 / (1 - fccLambda k)

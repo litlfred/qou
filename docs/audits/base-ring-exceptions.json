@@ -21,6 +21,11 @@
    "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: the centre argument is stated over any CommRing with the Wedderburn split as a hypothesis (central_block_scalar_of_split, central_eq_sum_of_split, same file); only the instantiation at H_{n+1}(q) is over a field. The split fails over Z[q,q^-1] (for n+1 = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity, where H_n(q) is not semisimple; heckeWedderburnF is proved only over fields. Primitivity uses c^2 = c => c in {0,1}, false in a non-domain such as Z x Z."
   },
+  "BraidKnotOctonion/GelfandZetlinTrace.lean": {
+   "field-class": 1,
+   "pr": "branch claude/biane-characters-concentrate (bean qou-bia2)",
+   "reason": "Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
+  },
   "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
    "field-class": 1,
    "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
@@ -162,15 +167,15 @@
    "pr": "branch claude/schur-weyl-isotypic-2026-12-07 (owner 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: this is only the field instantiation layer. The decomposition itself is stated over any CommRing in MathlibExt/SplitIsotypic.lean, with the Wedderburn split as a hypothesis. The split H_n(q) = prod End(S_lambda) fails over a ring: over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit, and at a root of unity H_n(q) is not semisimple. heckeWedderburnF is proved only over fields."
   },
-  "BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-saiv; stack of qou-kd9k)",
-   "reason": "Hand-reviewed 2026-12-22, instantiation layer of the U_q(sl2) stack excepted under qou-kd9k. The hexagons, Yang-Baxter and the braid action are proved over any commutative ring for weight modules (QuantumSl2WeightRMatrix, QuantumSl2WeightBraidAction); this file only shows that finite-dimensional type-1 modules over a field are weight modules. The ring statement fails over Z[q,q^-1]: in V_0 + V_2 with weight vectors v and w_2, w_0, w_-2, the submodule spanned by v + w_2, (q^2-1)w_2, [2]w_2, w_0, w_-2 is stable but does not contain w_2, because (q^2-1, q+q^-1) is a proper ideal."
-  },
   "BraidKnotOctonion/QuantumGLNotRootOfUnity.lean": {
    "field-class": 1,
    "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field, no order and no characteristic. The statements compare dimensions of highest-weight spaces, use simple modules and the bicommutant of a semisimple module. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
+  },
+  "BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-saiv; stack of qou-kd9k)",
+   "reason": "Hand-reviewed 2026-12-22, instantiation layer of the U_q(sl2) stack excepted under qou-kd9k. The hexagons, Yang-Baxter and the braid action are proved over any commutative ring for weight modules (QuantumSl2WeightRMatrix, QuantumSl2WeightBraidAction); this file only shows that finite-dimensional type-1 modules over a field are weight modules. The ring statement fails over Z[q,q^-1]: in V_0 + V_2 with weight vectors v and w_2, w_0, w_-2, the submodule spanned by v + w_2, (q^2-1)w_2, [2]w_2, w_0, w_-2 is stable but does not contain w_2, because (q^2-1, q+q^-1) is a proper ideal."
   },
   "BraidKnotOctonion/QuantumSl2NotRootOfUnity.lean": {
    "field-class": 1,
