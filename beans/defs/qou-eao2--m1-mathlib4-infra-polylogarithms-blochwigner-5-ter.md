@@ -11,7 +11,7 @@ tags:
     - polylogarithm
     - bloch-suslin
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-12-22T20:15:43Z
+updated_at: 2026-12-22T22:17:25Z
 parent: qou-dxbw
 ---
 
@@ -125,3 +125,6 @@ Still open in this bean: complex Li_2 continuation identities, B_3(ℂ) and the 
 
 ## 2026-12-22T20:15:43Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Owner chose "Open a draft PR" (2026-12-22 20:14Z). Draft PR #17587, issue #17586, head f4f77d832b. Merging needs its own card.
+
+## 2026-12-22T22:17:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17587 merged. Restatement PR #17704 (issue #17676), head 66ca9d8ec8; checks clean; waits for an owner merge card. Refutation part of eao2 done; Li2/B3/Goncharov infrastructure stays todo.
