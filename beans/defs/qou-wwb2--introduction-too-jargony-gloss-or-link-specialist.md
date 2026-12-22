@@ -9,7 +9,7 @@ tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-22T17:04:37Z
+updated_at: 2026-12-22T17:13:50Z
 parent: qou-ufju
 ---
 
@@ -28,3 +28,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22T17:04Z thread "Drain the exposition backlog lane"
 
 Claimed by thread "Drain the exposition backlog lane" (issue comments and drafts there). Wording goes to the owner on a card before any pull request.
+
+## 2026-12-22T17:13Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 drafts ready, waiting for the owner
+Drafts are in /mnt/project-files/exposition-lane/intro-wording/ (`intro-wording.patch` against main 893b683db6, `intro-wording.md` before/after list, `draft-blocks.md`). One card in thread "Drain the exposition backlog lane" asks about both this bean and its pair (qou-wwb2 wording, qou-j0w1 three blocks). Q5 with the draft applied: 1 hit left, a person's name (Kashaev) in finite-fields-intro. No pull request before the answer.
