@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:02:07.982167+00:00",
-  "commitSha": "67bd5e3e16d6ebf109266e9d11a352152e5fa37a",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T19:50:21.257183+00:00",
+  "commitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
   "assertions": [
     {
       "name": "scalar_epstein_Z0_is_minus_one",
-      "computed": "0.000000000004012724921267500107315352022392935965439746264484103698500932037087914",
+      "computed": "0.00000000000401272492126750010731535202239293596543974626448410369850095",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.0001",
@@ -22,7 +22,7 @@
     },
     {
       "name": "covolume_in_heat_leading_not_in_zeta0",
-      "computed": "0.00000000000000000003606000984620582717166811142177453051126267037584031427987626420647603",
+      "computed": "3.60600098462058271716681114217745305112626703758403142798763e-20",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.001",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8089,
+  "durationMs": 50056,
   "computation": "alpha-em-zeta-anomaly-b1",
   "scriptFile": "alpha_em_zeta_anomaly_b1_probe.py",
-  "scriptHash": "61f99caba536",
-  "scriptCommitSha": "ca73dcc1820c0935a92c642ce2d5aa91fb4aee39",
+  "scriptHash": "50d02471fd14",
+  "scriptCommitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
