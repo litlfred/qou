@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:wedderburn-weight-canonical",
   title:
-    "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and named scalings (BW, LP for all $\\lambda$)",
+    "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and two named scalings, for all $\\lambda$",
   tags: [
     "wedderburn",
     "weight",

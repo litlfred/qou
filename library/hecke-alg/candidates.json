@@ -38,10 +38,11 @@
    "elsewhere": 3
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 110,
-   "proved-here": 6
+   "doc-cited-in-lean-unlinked-claim": 114,
+   "proved-here": 1,
+   "stated": 1
   },
-  "needs_lean_proof": 110
+  "needs_lean_proof": 114
  },
  "candidates": [
   {
@@ -284,9 +285,13 @@
    "claim_id": "hecke-alg#theorem:1.11",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf"
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwRegularRepGeneral.lean:basisTw",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwGeneralCoxeter.lean:Tw_mul_T_of_lt",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwGeneralCoxeter.lean:Tw_mul_T_of_gt"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Earlier link withdrawn, not this result: `colSuperstandard_trans_dOf`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -1048,11 +1053,11 @@
    "block_id": "thm-page-024-02",
    "block_iri": "library/hecke-alg/blocks/thm-page-024-02",
    "claim_id": "hecke-alg#theorem:1.11",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": false,
+   "lean_note": "This text is a definition that extraction attached to Theorem 1.11. No Lean is linked. Earlier link withdrawn, not this result: `colSuperstandard_trans_dOf`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "example",
@@ -1099,9 +1104,12 @@
    "claim_id": "hecke-alg#proposition:3.7",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/BraidKnotOctonion/CompositionDominanceBruhat.lean:dominates_iff_bruhatLe"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/CompositionDominanceBruhat.lean:dominates_iff_bruhatLe",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/DominanceIsBruhat.lean:dominance_iff_bruhatLe"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Proved for any composition (`dominates_iff_bruhatLe`); `dominance_iff_bruhatLe` is the partition case.",
+   "lean_updated": "2026-12-22 qou-mth3 (session_01Qmmkt85ToaaBtxQ34JPSN2)"
   },
   {
    "kind": "corollary",
@@ -1129,7 +1137,9 @@
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/CompositionCorollary38.lean:corollary_3_8",
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeCellularCorollary38.lean:corollary_3_8"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Proved for any composition, over any commutative ring and any q.",
+   "lean_updated": "2026-12-22 qou-mth3 (session_01Qmmkt85ToaaBtxQ34JPSN2)"
   },
   {
    "kind": "lemma",
@@ -1156,7 +1166,9 @@
    "lean_decls": [
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/MurphyLemma39.lean:lemma_3_9"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Proved as stated, with q invertible (Mathas's standing assumption after Chapter 1; the lemma fails at q = 0).",
+   "lean_updated": "2026-12-22 qou-mth3 (session_01Qmmkt85ToaaBtxQ34JPSN2)"
   },
   {
    "kind": "proposition",
@@ -1320,7 +1332,9 @@
    "lean_decls": [
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/MurphyLemma314.lean:lemma_3_14"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Proved with its dominance clause, q invertible.",
+   "lean_updated": "2026-12-22 qou-mth3 (session_01Qmmkt85ToaaBtxQ34JPSN2)"
   },
   {
    "kind": "lemma",

@@ -5,7 +5,7 @@
     "script": "qbeta/cauchymul_order_cancellation_witness.py"
   },
   "witness": {
-    "scriptCommitSha": "a62c6520478c8a3a2262776aac13d4c5597d1184"
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77"
   },
   "setup": {
     "q": 2,
@@ -167,5 +167,14 @@
   },
   "verdict": "The >= direction is FALSE AS STATED. Both factors have equal positive q-Gevrey order while the product has order 0, so order(a*b) < E(s,t) for any envelope positive on s,t > 0. Normalization-robust: whatever positive order the convention assigns a, it assigns the same to b. The fix is a HYPOTHESIS (non-cancellation on leading coefficients, or a positivity / field restriction), not a cleverer proof. The <= direction is unaffected.",
   "wired_to_production": false,
-  "is_fit": false
+  "is_fit": false,
+  "scriptFile": "cauchymul_order_cancellation_witness.py",
+  "scriptHash": "4deca00ed57c",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:51.903103+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

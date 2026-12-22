@@ -15,6 +15,8 @@
  *   3. Update `defaultTargets` in the root `lakefile.toml`.
  *
  * @module folio-assistant/cat-harness/schemas/lean-packages
+ *
+ * @graphNode none — a registry the pipeline imports, not a schema document
  */
 
 export interface LeanPackage {

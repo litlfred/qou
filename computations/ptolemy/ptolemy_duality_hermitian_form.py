@@ -80,9 +80,11 @@ TWO HONEST BOUNDARIES, both enforced by assertions rather than prose.
 NO FLOAT64: sympy Rationals and exact polynomial arithmetic mod f throughout;
 `sp.N(..., 60)` and mpmath at 50 dps for the archimedean reads only.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, sys, warnings
 warnings.filterwarnings('ignore')
-P = '/home/user/qou/computations/ptolemy'
+P = _os_rr.path.join(_REPO, 'computations/ptolemy')
 sys.path.insert(0, P)
 import sympy as sp
 import snappy
