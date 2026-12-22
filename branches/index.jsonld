@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-e5cdx0/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-e5cdx0/_build-record.json"
+      },
+      "slug": "claude-project-thread-e5cdx0",
+      "branch": "claude/project-thread-e5cdx0",
+      "commit": "0139b21ef74dda3ac5d5077aa5359084d5cfa889",
+      "builtAt": "2026-12-22T22:45:19Z",
+      "pr": 17515,
+      "title": "Replace two disproved mass-theory conjectures by the proved propositions"
+    },
+    {
       "@id": "./claude-finished-proofs-batch/",
       "@type": [
         "prov:Entity",
