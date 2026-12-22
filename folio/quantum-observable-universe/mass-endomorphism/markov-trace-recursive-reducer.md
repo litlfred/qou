@@ -69,15 +69,15 @@ quadratic relation $\sigma_i^2 = h\sigma_i + 1$.
 
 **Empirical verification**
 
-| atom | braid word | $H_n$ | $\mathrm{tr}_M(q_0)$ |
+| word | braid word | $H_n$ | $\mathrm{tr}_M(q_0)$ |
 |---|---|---|---|
-| proton | $\sigma_1^7 \sigma_2^4$ | $H_3$ | $1.884319\ldots$ |
-| neutron | $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ | $H_3$ | $1.464034\ldots$ |
-| deuteron disjoint | $\sigma_1^7\sigma_2^4 \oplus \sigma_4^6\sigma_5^4\sigma_4^{-1}$ | $H_6$ | $\mathrm{tr}_M(p)\cdot\mathrm{tr}_M(n)$ |
+| $p$ | $\sigma_1^7 \sigma_2^4$ | $H_3$ | $1.884319\ldots$ |
+| $n$ | $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ | $H_3$ | $1.464034\ldots$ |
+| $p \oplus n$ (disjoint) | $\sigma_1^7\sigma_2^4 \oplus \sigma_4^6\sigma_5^4\sigma_4^{-1}$ | $H_6$ | $\mathrm{tr}_M(p)\cdot\mathrm{tr}_M(n)$ |
 
 The two numeric entries are evaluated at
-$z = q^{3}/(q^{2}+1)$. They are *not* nucleon mass inputs: these braid words are
-not the canonical nucleon words, so the values must not be used for mass
+$z = q^{3}/(q^{2}+1)$. They are *not* mass inputs: these braid words are
+not the canonical three-strand block words, so the values must not be used for mass
 predictions.
 
 Direct evaluation also confirms the closed forms forced by the Markov axioms —

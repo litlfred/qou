@@ -21,6 +21,8 @@ export default chapter({
       blocks: [
         "stochastic-mechanics-intro",
         "stochastic-mechanics-chapter-thread",
+        "gibbs-weight",
+        "vertex-factor",
       ],
     }),
     section({

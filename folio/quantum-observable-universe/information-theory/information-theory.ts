@@ -239,6 +239,7 @@ export default chapter({
         "aeon-boundary-inheritance",
         "penrose-ccc",
         "penrose-ccc-table-data",
+        "schwinger-measure-unit",
       ],
     }),
     section({

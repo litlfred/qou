@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 fderiv_dot_apply
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 theorem fderiv_dot_apply {F G : E3 → E3} {y : E3} (hF : DifferentiableAt ℝ F y)

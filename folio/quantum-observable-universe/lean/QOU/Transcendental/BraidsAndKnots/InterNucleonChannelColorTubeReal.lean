@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.InterNucleonChannelColorTube
 import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance
+import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance.ReebCosDimSqWeightedSumZero
 
 /-!
 # Transcendental companion for `QOU.BraidsAndKnots.InterNucleonChannelColorTube`

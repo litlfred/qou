@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.FaddeevRatioPeriodic
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 
 /-!
 # `FaddeevCompactCurve`, step 1 of 2: `ratio_const`

@@ -20,6 +20,8 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import reduced_word, order3  # noqa: E402
 from pmns_theta13_qhyperbolic_lift_probe import t, lift  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -143,7 +145,7 @@ def run():
     else:
         name = "pmns-mutau-reflection.witness.json"
     with open(_HERE / name, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     for r in out["rows"]:
         print(r["arm"], r["g"], "fix", r["fixed_strand"], r["q"], "r0", r["reactor_at_theta0"])

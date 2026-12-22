@@ -1,0 +1,54 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "athenodorou-etal2019",
+  "library": {
+    "docId": "arxiv-1809.03383v2",
+    "dir": "library/arxiv-1809.03383v2",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "How perturbative are heavy sea quarks?",
+  "author": [
+    {
+      "family": "Athenodorou",
+      "given": "Andreas"
+    },
+    {
+      "family": "Finkenrath",
+      "given": "Jacob"
+    },
+    {
+      "family": "Knechtli",
+      "given": "Francesco"
+    },
+    {
+      "family": "Korzec",
+      "given": "Tomasz"
+    },
+    {
+      "family": "Leder",
+      "given": "Björn"
+    },
+    {
+      "family": "Krstić Marinković",
+      "given": "Marina"
+    },
+    {
+      "family": "Sommer",
+      "given": "Rainer"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "943",
+  "page": "114612",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.nuclphysb.2019.114612",
+  "URL": "https://doi.org/10.1016/j.nuclphysb.2019.114612",
+  "note": "arXiv:1809.03383. Metadata from the arXiv API record (journal ref: none). Referenced (fair-use) entry at library/arxiv-1809.03383v2/ (arXiv v2); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-18 for the alpha_s conditional."
+}

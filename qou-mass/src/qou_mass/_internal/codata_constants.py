@@ -55,6 +55,7 @@ from __future__ import annotations
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+from qou_substrate.particles import Nuclide as _Nuclide  # noqa: E402  (particle catalogue: AME2020 lookup)
 del _sys, _Path
 
 import json
@@ -62,6 +63,9 @@ import warnings
 from pathlib import Path
 
 import mpmath as mp
+from fractions import Fraction
+
+from codata_2022_source import register_source as _register_source  # noqa: E402
 
 # ── Witness JSON loader ─────────────────────────────────────────
 _WITNESS_DIR = Path(__file__).resolve().parent.parent  # was: .parent (pre-Phase-6 — substrate moved into substrate/, added .parent to reach root)
@@ -96,8 +100,9 @@ def _load_mpf(witness_path: Path, dotted_key: str) -> mp.mpf:
     # the module-level constants don't silently truncate to a low-
     # precision default at import time. Caller's dps is restored on
     # exit (per Copilot review note).
-    with mp.workdps(max(50, mp.mp.dps)):
-        return +mp.mpf(cursor)  # unary `+` to force re-rounding at workdps
+    with mp.workdps(PARSE_DPS):
+        # unary `+` to force re-rounding at workdps; the decimal is kept (qou-sdx10)
+        return _register_source(+mp.mpf(cursor), cursor)
 
 
 # ── CAL-1: electron mass (legitimate calibration input) ─────────
@@ -108,6 +113,7 @@ def _load_mpf(witness_path: Path, dotted_key: str) -> mp.mpf:
 # codata-precision-audit.md), 4+ scripts were already redefining
 # M_E_MEV at the full precision — this import unifies them.
 from codata_2022_source import (  # noqa: E402
+    PARSE_DPS,
     M_E_MEV,
     M_E_MEV_ERR,
     U_MEV as _U_MEV_CODATA2022,
@@ -122,8 +128,8 @@ from codata_2022_source import (  # noqa: E402
 # (mirrors `_load_mpf` and `codata_2022_source._load_mpf`) so a routed
 # import is bit-identical at any consumer precision ≤ 50 dps.
 def _mpf50(literal: str) -> mp.mpf:
-    with mp.workdps(max(50, mp.mp.dps)):
-        return +mp.mpf(literal)
+    with mp.workdps(PARSE_DPS):
+        return _register_source(+mp.mpf(literal), literal)
 
 # ── Q_β: DERIVED from CAL-1 + CAL-2 (cross-check, NOT independent) ─
 # Q_β = m_e·|q₀²−2q₀−1|·(q₀+1)/(2q₀³) ≈ 0.784 MeV (0.17% miss).
@@ -243,6 +249,18 @@ def _ame_entry(Z: int, A: int) -> dict:
     return _ame2020()["_index"][(Z, A)]
 
 
+def _ame_exact(Z: int, A: int, quantity: str) -> str:
+    """The AME2020 value as its exact quoted digit string, through the particle API
+    (`qou_substrate.particles.Nuclide.ame2020`, reading `library/ame-2020`). Owner card
+    2026-12-07, "Yes, where digits match": every one of the 3558 rows equals the vendored
+    table digit for digit in `binding_energy_per_A_keV`, `mass_excess_keV` and
+    `atomic_mass_micro_u`."""
+    v = _Nuclide(Z, A - Z).ame2020(quantity)
+    if v is None:
+        raise KeyError((Z, A, quantity))
+    return v
+
+
 # u→MeV conversion (bean me3r, 2026-06-30): sourced from the CODATA-2022
 # module rather than scraped from the vendored AME2020 metadata note.
 # The AME2020 metadata carries the CODATA-**2018** value 931.49410242;
@@ -276,9 +294,10 @@ def _ame_binding_mev(Z: int, A: int) -> mp.mpf:
     so the quoted digits survive the JSON float without a second re-parse of
     the file. The whole expression runs inside `workdps(≥50)` so the arithmetic,
     not just the parse, is high-precision (Gemini review)."""
-    with mp.workdps(max(50, mp.mp.dps)):
-        per_a = mp.mpf(repr(_ame_entry(Z, A)["binding_energy_per_A_keV"]))
-        return +(per_a * A / 1000)
+    with mp.workdps(PARSE_DPS):
+        src = _ame_exact(Z, A, "binding_energy_per_A_keV")
+        per_a = mp.mpf(src)
+        return _register_source(+(per_a * A / 1000), Fraction(src) * A / 1000)
 
 
 def _ame_atomic_mev(Z: int, A: int) -> mp.mpf:
@@ -286,8 +305,8 @@ def _ame_atomic_mev(Z: int, A: int) -> mp.mpf:
 
     Whole expression in `workdps(≥50)` so the multiplications are high-precision
     (Gemini review), not just the literal parse."""
-    with mp.workdps(max(50, mp.mp.dps)):
-        return +(mp.mpf(str(_ame_entry(Z, A)["atomic_mass_micro_u"]))
+    with mp.workdps(PARSE_DPS):
+        return +(mp.mpf(_ame_exact(Z, A, "atomic_mass_micro_u"))
                  * mp.mpf("1e-6") * _U_MEV)
 
 
@@ -347,7 +366,7 @@ M_C12_ATOMIC_MEV_VALIDATION = _ame_atomic_mev(6, 12)   # ¹²C atom
 # Computed at >=50 dps (exemption 1, 2026-11-20): at import time mp.dps is
 # the default 15, and m_n - m_p - m_e is a cancellation from ~939.57 to
 # ~0.78, so the residual below read 7.4e-17 -- binary53 rounding, not data.
-with mp.workdps(max(50, mp.mp.dps)):
+with mp.workdps(PARSE_DPS):
     _q_beta_from_codata_check = +(
         M_N_MEV_VALIDATION - M_P_MEV_VALIDATION - M_E_MEV
     )
@@ -361,8 +380,8 @@ with mp.workdps(max(50, mp.mp.dps)):
 if _q_beta_residual > 5 * _q_beta_combined_err:
     warnings.warn(
         f"Q_β consistency check failed: |Q_β - (m_n - m_p - m_e)| = "
-        f"{float(_q_beta_residual):.3e} MeV exceeds 5× combined CODATA σ "
-        f"({float(_q_beta_combined_err):.3e} MeV). Verify CODATA refresh "
+        f"{float(_q_beta_residual):.3e} MeV exceeds 5× combined CODATA σ "  # float64-ok: warning text only
+        f"({float(_q_beta_combined_err):.3e} MeV). Verify CODATA refresh "  # float64-ok: warning text only
         f"in codata-2022-validation-masses.witness.json + "
         f"cal-3-q-beta.witness.json.",
         stacklevel=2,

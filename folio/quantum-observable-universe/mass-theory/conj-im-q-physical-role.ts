@@ -106,4 +106,10 @@ export default remark({
     "open-conjecture",
     "phase-3",
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.py",
+    witness: "computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json",
+    status: "experimental",
+  },
 });

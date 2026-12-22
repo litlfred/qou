@@ -2,37 +2,26 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.CrossApply
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.PushDataOfPolyBody
 
-set_option autoImplicit false
-
 /-!
-# A Δ-move is a PL ambient isotopy (issue #8902, stage 2, part 11)
+
+This file is split into a chain under `PLDeltaPoly/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 crossφ_smul_basis
 -/
 
+set_option autoImplicit false
 namespace QOU.MathlibExt.PL
-
 open Set Metric Module
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
 section Cross
-
 variable {κ : Type} [Fintype κ]
-
-/-- The coefficient of coordinate `k` in the functional of sign pattern `σ`. -/
-noncomputable def crossCoef (sp sm : κ → ℝ) (σ : κ → Bool) (k : κ) : ℝ :=
-  if σ k then (sp k)⁻¹ else -(sm k)⁻¹
-
-/-- The algebraic linear functionals of the skew cross-polytope. -/
-noncomputable def crossφ (B : Basis κ ℝ E) (sp sm : κ → ℝ) (σ : κ → Bool) : E →ₗ[ℝ] ℝ :=
-  ∑ k, crossCoef sp sm σ k • B.coord k
-
 variable (B : Basis κ ℝ E) (sp sm : κ → ℝ)
-
-lemma crossφ_apply (σ : κ → Bool) (y : E) :
-    crossφ B sp sm σ y = ∑ k, crossCoef sp sm σ k * B.repr y k := by
-  simp [crossφ]
 
 lemma crossφ_smul_basis (σ : κ → Bool) (t : ℝ) (j : κ) :
     crossφ B sp sm σ (t • B j) = t * crossCoef sp sm σ j := by
@@ -281,41 +270,5 @@ theorem exists_polyBody {a b c wa wb : E} {R' : Set E}
       · simp only [↓reduceIte]
         rw [inv_lt_one₀ (by linarith)]
         linarith
-
-/-- **The prism push is a Δ-move provider with a PL track** (finite dimension). -/
-theorem deltaPushProvider_PL (a b c : E) : DeltaPushProvider HasPLTrack a b c := by
-  intro wa wb R' hsa hsb hta htb hR' hdisj
-  obtain ⟨ι, _, φ, r, hr, ha, hb, hc, hA, hB, hR⟩ := exists_polyBody hsa hsb hta htb hR' hdisj
-  exact pushData_of_polyBody φ r hr ha hb hc hA hB hR
-
-/-- **A Δ-move is a PL ambient isotopy.** -/
-theorem plAmbientIsotopic_of_delta (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
-    (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
-    (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
-    (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
-      segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) : PLAmbientIsotopic L L' :=
-  exists_ambientIsotopy_of_delta HasPLTrack L L' e m c hother hm htri (deltaPushProvider_PL _ _ c)
-
-/-- **Every move is a PL ambient isotopy.** -/
-theorem Move.plAmbientIsotopic {L L' : PolygonalLink ℝ E} (h : Move L L') :
-    PLAmbientIsotopic L L' := by
-  cases h with
-  | relabel e r h =>
-    refine ⟨AmbientIsotopy.ofRelabel e r h, ?_⟩
-    have : (AmbientIsotopy.ofRelabel e r h).track = Prod.snd := funext fun _ => rfl
-    rw [this]
-    exact IsPL.snd ℝ
-  | delta e m c hother hm htri => exact plAmbientIsotopic_of_delta L L' e m c hother hm htri
-
-/-- **Δ-equivalent polygonal links are PL ambient isotopic** (finite dimension). -/
-theorem DeltaEquiv.plAmbientIsotopic {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
-    PLAmbientIsotopic L L' := by
-  induction h with
-  | rel _ _ h => exact h.plAmbientIsotopic
-  | refl L => exact PLAmbientIsotopic.refl L
-  | symm _ _ _ ih => exact ih.symm
-  | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
-
 end Body
-
 end QOU.MathlibExt.PL

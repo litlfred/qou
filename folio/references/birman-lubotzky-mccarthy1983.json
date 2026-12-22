@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birman-lubotzky-mccarthy1983",
+  "type": "article-journal",
+  "title": "Abelian and solvable subgroups of the mapping class groups",
+  "author": [
+    {
+      "family": "Birman",
+      "given": "Joan S."
+    },
+    {
+      "family": "Lubotzky",
+      "given": "Alex"
+    },
+    {
+      "family": "McCarthy",
+      "given": "John"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "50",
+  "issue": "4",
+  "page": "1107-1120",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1215/S0012-7094-83-05046-9",
+  "note": "Bibliographic details entered 2026-12-14 from the work's standard citation; journal, volume and pages not checked against a DOI registry (Crossref is not reachable from this session)."
+}

@@ -54,8 +54,9 @@ rather than re-derived: `computations/qbeta/c3_w1_cover_monodromy.py`.
 > also proved, in `QOU.Mass.MoebiusThreePointRigidity`. So the prose chain from here
 > to the conclusion is **one link long, not two**.
 
-Ground ring: `[Field K] [CharZero K]` (§7c). Characteristic zero is used exactly
-to invert `16` and `24`; nothing archimedean appears.
+Ground ring: an integral domain of characteristic zero, `[CommRing K] [IsDomain K] [CharZero K]`
+(§7c); every field of characteristic zero is one. Characteristic zero is used exactly to cancel
+`16` and `24`; nothing archimedean appears.
 -/
 
 -- Homogeneous form (issue #9083): `QOU.Mass.BranchLocusStabiliser.dilation_rigid_of_diagonal`
@@ -102,15 +103,15 @@ theorem C_mul_branchSexticPoly (c : K) :
 
 end CommRing
 
-variable [Field K] [CharZero K]
+variable [CommRing K] [IsDomain K] [CharZero K]
 
 /-- **Scaling rigidity of the branch locus.** If the branch sextic precomposed
 with a dilation `z ↦ l·z` is a constant multiple of itself, then `l = 1` and the
 constant is `1`.
 
 The constant term gives `16 = c·16`, hence `c = 1`; the linear term then gives
-`24·l = 24`, hence `l = 1`. Characteristic zero is used only to invert those two
-integers. -/
+`24·l = 24`, hence `l = 1`. Characteristic zero is used only to cancel those two
+integers, which needs no division in an integral domain. -/
 theorem dilation_scaling_rigid (l c : K)
     (h : (branchSexticPoly : K[X]).comp (C l * X) = C c * branchSexticPoly) :
     l = 1 ∧ c = 1 := by
@@ -120,9 +121,10 @@ theorem dilation_scaling_rigid (l c : K)
   simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C] at h0 h1
   norm_num at h0 h1
   -- `h0` is the constant term `16 = c * 16`, which `norm_num` already solves for `c`;
-  -- `h1` is the linear term `24 * l = c * 24`.
+  -- `h1` is the linear term `24 * l = c * 24`, and `24 ≠ 0` cancels in characteristic zero.
   refine ⟨?_, h0⟩
-  linear_combination (1 / 24 : K) * h1 + h0
+  have h24 : (24 : K) * (l - 1) = 0 := by linear_combination h1 + 24 * h0
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h24).resolve_left (by norm_num))
 
 /-- **No nontrivial dilation preserves the branch locus.** Contrapositive form:
 a dilation by `l ≠ 1` cannot send the branch sextic to a multiple of itself, so

@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: E402,F401
-from q_parameter import Q_50_DIGIT_STR, MASS_RATIO_MU_E_STR  # noqa: E402
+from q_parameter import MASS_RATIO_MU_E_STR, Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 
@@ -106,7 +106,7 @@ ratio_mu = mpf(MASS_RATIO_MU_E_STR)
 
 hbar_mu = sqrt(vol / ratio_mu)
 q_mu = 1 / (1 - hbar_mu)
-q_p = mpf(Q_50_DIGIT_STR)
+q_p = Q_MP
 
 Ff = sp.lambdify(q, F, "mpmath")
 eps_pf = sp.lambdify(q, eps_p, "mpmath")

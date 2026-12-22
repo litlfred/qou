@@ -15,6 +15,8 @@ This script only does exact algebra (sympy, no floats):
 It does not derive S from first principles; the numerical identification is the evidence.
 """
 import json, sys
+from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 import sympy as sp
 
 Q, s, X = sp.symbols('Q sigma X')
@@ -96,10 +98,14 @@ ok5 = all(sp.expand(M_c_from_real[r] + M_real_from_c[r]) == 0 for r in REAL)
 ok5 &= all(sp.expand(M_c_from_real[r]) in allowed for r in REAL)
 ok5 &= all(abs(sp.expand(M_c_from_real[r]).subs(X, 1)) == GZ_abs_x1[r] for r in REAL)
 assertions.append({'label': 'G5 GZ matrix (complex <-> real) antisymmetric, entries in {0, +-1, +-sigma}, |.| at x=1 = GZ', 'passed': bool(ok5)})
-out = {'name': 'aomega-m3-pretzel-stokes-x-exact', 'engine': 'python+sympy', 'auditOnly': True,
+out = {'name': 'aomega-m3-pretzel-stokes-x-exact', 'computation': 'aomega-m3-pretzel-stokes-x-exact',
+       'scriptFile': 'aomega_m3_pretzel_stokes_x_exact_probe.py', 'engine': 'python+sympy', 'auditOnly': True,
        'auditDoc': 'docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md',
        'assertions': assertions, 'data': {'S_I_to_II_offdiag': rows, 'GZ_M_c_from_real': {r: str(M_c_from_real[r]) for r in REAL}}}
 for a in assertions: print(a['label'], a['passed'])
+WITNESS = Path(__file__).with_name('aomega-m3-pretzel-stokes-x-exact.witness.json')
 if '--write' in sys.argv:
-    json.dump(out, open(sys.argv[sys.argv.index('--write') + 1], 'w'), indent=1)
+    i = sys.argv.index('--write') + 1
+    dest = sys.argv[i] if i < len(sys.argv) else WITNESS
+    json.dump(q0_stamped(out, 'independent', 'pure knot-invariant algebra; no q0-dependent field'), open(dest, 'w'), indent=1)
 sys.exit(0 if all(a['passed'] for a in assertions) else 1)

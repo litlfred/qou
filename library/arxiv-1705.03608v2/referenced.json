@@ -1,0 +1,120 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "H2+, HeH and H2: approximating potential curves, calculating rovibrational states",
+    "version": "v2",
+    "document_number": "arXiv:1705.03608v2",
+    "date": "2017-12-30",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1705.03608v2.pdf",
+    "sha256": "aa55723b43b4cb41e2e83948d50dd3a08ebcbaf104ce3a02614a664efe34fdbb",
+    "bytes": 389116,
+    "mtime": "2026-12-11T20:14:18Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "I Generalities: THE MOLECULAR ION H2+",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "II H+2: The lowest states potential curves",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "A Energy gap between 1sg and 2pu states",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "B The ground state 1sg and the first excited state 2pu",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "C Rovibrational states associated with the ground state curve 1sg",
+      "page": 11
+    },
+    {
+      "level": 3,
+      "title": "1 The first excited state 2pu",
+      "page": 12
+    },
+    {
+      "level": 2,
+      "title": "D The excited states 2p u and 3d g",
+      "page": 15
+    },
+    {
+      "level": 3,
+      "title": "1 The dissociation energies",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "2 Vibrational states associated with the potential curve 2pu",
+      "page": 19
+    },
+    {
+      "level": 1,
+      "title": "III The ground state X2+ of the HeH molecule",
+      "page": 20
+    },
+    {
+      "level": 1,
+      "title": "IV The hydrogen molecule H2",
+      "page": 24
+    },
+    {
+      "level": 2,
+      "title": "A Energy gap (exchange energy)",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "title": "B The dissociation energies",
+      "page": 26
+    },
+    {
+      "level": 2,
+      "title": "C Asymptotics from fits",
+      "page": 29
+    },
+    {
+      "level": 2,
+      "title": "D Rotational and vibrational states",
+      "page": 31
+    },
+    {
+      "level": 1,
+      "title": "Conclusions",
+      "page": 31
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 34
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1705.03608"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}

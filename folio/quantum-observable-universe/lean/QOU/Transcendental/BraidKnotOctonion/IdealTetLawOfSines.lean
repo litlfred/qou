@@ -43,6 +43,15 @@
 -/
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
+/-!
+
+This file is split into a chain under `IdealTetLawOfSines/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+-/
+
 namespace QOU.Knot.IdealTet
 
 open Real Complex _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
@@ -59,95 +68,4 @@ theorem one_sub_ne_zero (hz : 0 < z.im) : (1 : ℂ) - z ≠ 0 := by
 /-- On the upper half plane, `z ≠ 0`. -/
 theorem ne_zero_of_im_pos (hz : 0 < z.im) : z ≠ 0 := by
   intro h; rw [h] at hz; simp at hz
-
-/-! ### The two sines -/
-
-/-- `sin θ₂ = Im z / ‖1 − z‖`. -/
-theorem sin_tetAngle₂ (hz : 0 < z.im) :
-    Real.sin (tetAngle₂ z) = z.im / ‖1 - z‖ := by
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
-  have hn : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
-  unfold tetAngle₂
-  rw [Complex.sin_arg, one_div, Complex.inv_im, norm_inv]
-  rw [Complex.normSq_eq_norm_sq]
-  field_simp
-  simp
-
-/-- `sin θ₃ = Im z / (‖z‖ · ‖1 − z‖)`. -/
-theorem sin_tetAngle₃ (hz : 0 < z.im) :
-    Real.sin (tetAngle₃ z) = z.im / (‖z‖ * ‖1 - z‖) := by
-  have hz0 : z ≠ 0 := ne_zero_of_im_pos hz
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
-  have hnz : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
-  have hn1 : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
-  unfold tetAngle₃
-  -- `1 - 1/z = (z - 1)/z`, whose imaginary part is `Im z / ‖z‖²`
-  have him : ((1 : ℂ) - 1 / z).im = z.im / ‖z‖ ^ 2 := by
-    rw [Complex.sub_im, Complex.one_im, one_div, Complex.inv_im,
-      Complex.normSq_eq_norm_sq]
-    ring
-  have hnorm : ‖(1 : ℂ) - 1 / z‖ = ‖(1 : ℂ) - z‖ / ‖z‖ := by
-    have hrw : (1 : ℂ) - 1 / z = -((1 - z) / z) := by field_simp; ring
-    rw [hrw, norm_neg, norm_div]
-  rw [Complex.sin_arg, him, hnorm]
-  field_simp
-
-/-! ### Positivity, so the ratio is safe -/
-
-theorem sin_tetAngle₂_pos (hz : 0 < z.im) : 0 < Real.sin (tetAngle₂ z) := by
-  rw [sin_tetAngle₂ hz]
-  exact div_pos hz (norm_pos_iff.mpr (one_sub_ne_zero hz))
-
-theorem sin_tetAngle₃_pos (hz : 0 < z.im) : 0 < Real.sin (tetAngle₃ z) := by
-  rw [sin_tetAngle₃ hz]
-  exact div_pos hz (mul_pos (norm_pos_iff.mpr (ne_zero_of_im_pos hz))
-    (norm_pos_iff.mpr (one_sub_ne_zero hz)))
-
-/-! ### The law of sines -/
-
-/-- **THE LAW OF SINES FOR AN IDEAL TETRAHEDRON.**
-
-For `Im z > 0`,
-
-    `‖z‖ = sin θ₂ / sin θ₃`
-
-with `θ₂ = arg(1/(1−z))`, `θ₃ = arg(1 − 1/z)`.
-
-This is what makes the radial reduction of Kummer's identity work: along a ray of
-constant `arg z`, it is exactly the condition under which the Λ-side and the
-dilogarithm side have the same derivative. -/
-theorem norm_eq_sin_div_sin (hz : 0 < z.im) :
-    ‖z‖ = Real.sin (tetAngle₂ z) / Real.sin (tetAngle₃ z) := by
-  have hz0 : z ≠ 0 := ne_zero_of_im_pos hz
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
-  have hnz : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
-  have hn1 : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
-  have him : z.im ≠ 0 := ne_of_gt hz
-  rw [sin_tetAngle₂ hz, sin_tetAngle₃ hz]
-  field_simp
-
-/-- The same, in the product form the derivative computation actually consumes:
-`sin θ₂ = ‖z‖ · sin θ₃`. -/
-theorem sin_tetAngle₂_eq (hz : 0 < z.im) :
-    Real.sin (tetAngle₂ z) = ‖z‖ * Real.sin (tetAngle₃ z) := by
-  have h3 := sin_tetAngle₃_pos hz
-  rw [norm_eq_sin_div_sin hz]
-  field_simp
-
-/-- **The log form**, which is the shape the Λ-derivative produces:
-`log(2 sin θ₃) − log(2 sin θ₂) = −log ‖z‖`.
-
-This is precisely the identity that makes the two sides of Kummer agree along a
-ray, so it is worth having stated separately. -/
-theorem log_sin_sub_log_sin (hz : 0 < z.im) :
-    Real.log (2 * Real.sin (tetAngle₃ z)) - Real.log (2 * Real.sin (tetAngle₂ z))
-      = -Real.log ‖z‖ := by
-  have h2 := sin_tetAngle₂_pos hz
-  have h3 := sin_tetAngle₃_pos hz
-  have hnz : (0 : ℝ) < ‖z‖ := norm_pos_iff.mpr (ne_zero_of_im_pos hz)
-  rw [sin_tetAngle₂_eq hz, show (2 : ℝ) * (‖z‖ * Real.sin (tetAngle₃ z))
-      = ‖z‖ * (2 * Real.sin (tetAngle₃ z)) by ring,
-    Real.log_mul (ne_of_gt hnz) (by positivity)]
-  ring
-
 end QOU.Knot.IdealTet
