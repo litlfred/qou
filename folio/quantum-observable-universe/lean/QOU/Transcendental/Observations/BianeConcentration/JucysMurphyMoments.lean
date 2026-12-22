@@ -2,7 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import BraidKnotOctonion.ContentVectorShape
+import QOU.Transcendental.Observations.BianeConcentration.ContentVectorShape
 import BraidKnotOctonion.YoungDiagramCornerReindex
 import MathlibExt.CharacterSecondMoment
 

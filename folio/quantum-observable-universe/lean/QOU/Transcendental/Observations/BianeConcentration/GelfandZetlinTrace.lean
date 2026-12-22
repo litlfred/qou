@@ -120,11 +120,22 @@ theorem ActsBy.trace {n : ℕ} {z : MonoidAlgebra k (Perm (Fin n))} {φ : (ℕ �
     (hz : ActsBy n z φ) (i : PartitionIndex n) :
     LinearMap.trace k _ ((spechtRepAt (k := k) i.2).asAlgebraHom z) =
       ∑ T : SYT i.1, φ (contentVec T) := by
-  classical
-  rw [LinearMap.trace_eq_matrix_trace k (exists_basis (k := k) i.1).choose, Matrix.trace]
+  let b := (exists_basis (k := k) i.1).choose
+  have h : (spechtRepAt (k := k) i.2).asAlgebraHom z =
+      ∑ T, φ (contentVec T) • (b.coord T).smulRight (b T) := by
+    refine b.ext fun T => ?_
+    rw [LinearMap.sum_apply, sum_eq_single T]
+    · rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_same, one_smul]
+      exact hz i T
+    · intro S _ hS
+      rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_of_ne hS, zero_smul, smul_zero]
+    · exact fun h => absurd (mem_univ T) h
+  rw [h, map_sum]
   refine sum_congr rfl fun T _ => ?_
-  rw [Matrix.diag_apply, LinearMap.toMatrix_apply, hz, map_smul, Finsupp.smul_apply,
-    Basis.repr_self, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  rw [map_smul, LinearMap.trace_smulRight, Basis.coord_apply, Basis.repr_self,
+    Finsupp.single_eq_same, smul_eq_mul, mul_one]
 
 omit [CharZero k] in
 theorem trace_mulLeft_end {V : Type} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
