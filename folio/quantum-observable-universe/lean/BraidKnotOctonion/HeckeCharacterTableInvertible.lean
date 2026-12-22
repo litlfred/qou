@@ -7,7 +7,7 @@ import HeckeTemperleyLieb.HeckeCocenterCycleTypes
 For `μ ⊢ n = m + 1` let `w_μ ∈ H_n(q)` be the block word of `μ` (`cycleWord`), one element per
 cycle type. Over a field of characteristic `0`, with `q ≠ 0` not a root of unity:
 
-* `heckeCharTable_isUnit`: the square table `A_{μλ} = χ_λ(w_μ)` is invertible.
+* `heckeCharTable_bijective`: the square table `A_{μλ} = χ_λ(w_μ)` is invertible.
 * `trace_eq_sum_heckeChar`: every trace on `H_n(q)` is a unique combination of the irreducible
   characters.
 * `jones_markov_weights_unique`: the system `Σ_λ χ_λ(w_μ) y_λ = z^{n - len μ}` has exactly one
@@ -128,19 +128,27 @@ variable {K : Type*} [Field K] [CharZero K]
 theorem heckeChar_cyclic (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ)
     (lam : Nat.Partition (m + 1)) (x y : Hecke K q q⁻¹ m) :
     heckeChar q hq0 hq2 m lam (x * y) = heckeChar q hq0 hq2 m lam (y * x) := by
-  rw [heckeChar_apply, heckeChar_apply, map_mul, map_mul, Pi.mul_apply, Pi.mul_apply,
-    Matrix.trace_mul_comm]
+  rw [heckeChar_apply, heckeChar_apply, map_mul, map_mul, Pi.mul_apply, Pi.mul_apply]
+  show ∑ k, ∑ l, _ * _ = ∑ k, ∑ l, _ * _
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_comm _ _
 
-/-- **The character table** `A_{μλ} = χ_λ(w_μ)` of `H_{m+1}(q)`. -/
+/-- **The character table** `A_{μλ} = χ_λ(w_μ)` of `H_{m+1}(q)`, as the linear map
+`y ↦ (∑_λ χ_λ(w_μ) y_λ)_μ`. -/
 noncomputable def heckeCharTable (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) : Matrix (Nat.Partition (m + 1)) (Nat.Partition (m + 1)) K :=
-  Matrix.of fun mu lam => heckeChar q hq0 hq2 m lam (cycleWord q q⁻¹ m mu)
+    (m : ℕ) : (Nat.Partition (m + 1) → K) →ₗ[K] (Nat.Partition (m + 1) → K) where
+  toFun y mu := ∑ lam, heckeChar q hq0 hq2 m lam (cycleWord q q⁻¹ m mu) * y lam
+  map_add' y y' := by funext mu; simp [mul_add, Finset.sum_add_distrib]
+  map_smul' c y := by
+    funext mu
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
-theorem heckeCharTable_mulVec (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+theorem heckeCharTable_apply (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) (y : Nat.Partition (m + 1) → K) (mu : Nat.Partition (m + 1)) :
-    (heckeCharTable q hq0 hq2 m).mulVec y mu =
+    heckeCharTable q hq0 hq2 m y mu =
       (∑ lam, y lam • heckeChar q hq0 hq2 m lam) (cycleWord q q⁻¹ m mu) := by
-  simp [Matrix.mulVec, dotProduct, heckeCharTable, LinearMap.sum_apply, mul_comm]
+  simp [heckeCharTable, LinearMap.sum_apply, mul_comm]
 
 theorem sum_heckeChar_cyclic (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) (y : Nat.Partition (m + 1) → K) (x x' : Hecke K q q⁻¹ m) :
@@ -151,27 +159,26 @@ theorem sum_heckeChar_cyclic (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
 
 /-- **The Hecke character table is invertible, for every `n = m + 1`**, over a field of
 characteristic `0` with `q ≠ 0` not a root of unity. -/
-theorem heckeCharTable_isUnit (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) : IsUnit (heckeCharTable q hq0 hq2 m) := by
-  rw [← Matrix.mulVec_injective_iff_isUnit]
-  intro y y' h
-  have h0 : ∑ lam, (y - y') lam • heckeChar q hq0 hq2 m lam = 0 := by
-    refine trace_eq_zero_of_cycleWord (mul_inv_cancel₀ hq0) m _
-      (sum_heckeChar_cyclic q hq0 hq2 m _) fun mu => ?_
-    rw [← heckeCharTable_mulVec, Matrix.mulVec_sub, h, sub_self]; rfl
-  funext lam
-  exact sub_eq_zero.mp
-    (Fintype.linearIndependent_iff.mp (heckeChar_linearIndependent q hq0 hq2 m) _ h0 lam)
+theorem heckeCharTable_bijective (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (m : ℕ) : Function.Bijective (heckeCharTable q hq0 hq2 m) := by
+  have hinj : Function.Injective (heckeCharTable q hq0 hq2 m) := by
+    intro y y' h
+    have h0 : ∑ lam, (y - y') lam • heckeChar q hq0 hq2 m lam = 0 := by
+      refine trace_eq_zero_of_cycleWord (mul_inv_cancel₀ hq0) m _
+        (sum_heckeChar_cyclic q hq0 hq2 m _) fun mu => ?_
+      rw [← heckeCharTable_apply, map_sub, h, sub_self]; rfl
+    funext lam
+    exact sub_eq_zero.mp
+      (Fintype.linearIndependent_iff.mp (heckeChar_linearIndependent q hq0 hq2 m) _ h0 lam)
+  exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
 
 /-- **The table system has exactly one solution**, for every right-hand side. -/
 theorem heckeCharTable_existsUnique (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (b : Nat.Partition (m + 1) → K) :
     ∃! y : Nat.Partition (m + 1) → K, ∀ mu,
       ∑ lam, heckeChar q hq0 hq2 m lam (cycleWord q q⁻¹ m mu) * y lam = b mu := by
-  have hu := heckeCharTable_isUnit q hq0 hq2 m
-  obtain ⟨y, hy⟩ := Matrix.mulVec_surjective_iff_isUnit.mpr hu b
-  exact ⟨y, fun mu => congrFun hy mu, fun y' hy' =>
-    Matrix.mulVec_injective_iff_isUnit.mpr hu ((funext hy').trans hy.symm)⟩
+  obtain ⟨y, hy, hu⟩ := (heckeCharTable_bijective q hq0 hq2 m).existsUnique b
+  exact ⟨y, fun mu => congrFun hy mu, fun y' hy' => hu y' (funext hy')⟩
 
 /-- **The irreducible characters are a basis of the traces**: every trace on `H_{m+1}(q)` is a
 unique combination of them. -/
@@ -185,7 +192,7 @@ theorem trace_eq_sum_heckeChar (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.N
     intro y
     have hv : ∀ mu, ∑ lam, heckeChar q hq0 hq2 m lam (cycleWord q q⁻¹ m mu) * y lam =
         (∑ lam, y lam • heckeChar q hq0 hq2 m lam) (cycleWord q q⁻¹ m mu) :=
-      heckeCharTable_mulVec q hq0 hq2 m y
+      heckeCharTable_apply q hq0 hq2 m y
     constructor
     · intro h mu; rw [hv, ← h]
     · intro h
@@ -214,7 +221,7 @@ theorem markov_eq_sum_iff (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRoo
           z ^ (m + 1 - Multiset.card mu.parts) := by
   have hv : ∀ mu, ∑ lam, heckeChar q hq0 hq2 m lam (cycleWord q q⁻¹ m mu) * y lam =
       (∑ lam, y lam • heckeChar q hq0 hq2 m lam) (cycleWord q q⁻¹ m mu) :=
-    heckeCharTable_mulVec q hq0 hq2 m y
+    heckeCharTable_apply q hq0 hq2 m y
   constructor
   · intro h mu
     rw [hv, ← h, markov_cycleWord q q⁻¹ m z t h1 hcyc hmk mu]
@@ -230,7 +237,8 @@ theorem sum_numSYT_mul_weight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
     ∑ lam, (Fintype.card (StandardYoungTableau (partitionShape lam)) : K) * y lam = 1 := by
   rw [← h1, h, LinearMap.sum_apply]
   refine Finset.sum_congr rfl fun lam _ => ?_
-  rw [LinearMap.smul_apply, heckeChar_apply, map_one, Pi.one_apply, Matrix.trace_one, smul_eq_mul,
-    mul_comm]
+  rw [LinearMap.smul_apply, heckeChar_apply, map_one, Pi.one_apply, smul_eq_mul, mul_comm]
+  congr 1
+  simp
 
 end QOU.SchurWeyl

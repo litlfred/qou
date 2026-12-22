@@ -31,7 +31,7 @@ The table is the one stated and used in
 `QOU.BraidsAndKnots.MarkovTraceTLUniqueness`. **General `n`
 (2026-12-22):** the character matrix of `H_n(q)` is invertible for every `n`,
 over a field of characteristic `0` with `q ≠ 0` not a root of unity:
-`QOU.SchurWeyl.heckeCharTable_isUnit` in
+`QOU.SchurWeyl.heckeCharTable_bijective` in
 `BraidKnotOctonion/HeckeCharacterTableInvertible.lean`. The ground ring is now a generic field (§7c); it was `ℝ`.
 
 The core mathematical content of the proposition is exactly this:

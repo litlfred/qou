@@ -21,6 +21,11 @@
    "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: the centre argument is stated over any CommRing with the Wedderburn split as a hypothesis (central_block_scalar_of_split, central_eq_sum_of_split, same file); only the instantiation at H_{n+1}(q) is over a field. The split fails over Z[q,q^-1] (for n+1 = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity, where H_n(q) is not semisimple; heckeWedderburnF is proved only over fields. Primitivity uses c^2 = c => c in {0,1}, false in a non-domain such as Z x Z."
   },
+  "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
+   "reason": "Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1))."
+  },
   "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -72,6 +77,11 @@
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/ObservationTraceEveryN.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-1jrr)",
+   "reason": "Hand-reviewed 2026-12-22: the trace laws of the observation map are stated over any commutative ring; only observation_eq_sum_heckeChar, the expansion in irreducible characters, is over a field, because heckeChar is built from the seminormal representation over a field, where the 1 - q^m are invertible."
   },
   "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
    "field-class": 1,
