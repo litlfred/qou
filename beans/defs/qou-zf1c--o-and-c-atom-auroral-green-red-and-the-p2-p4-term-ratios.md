@@ -26,3 +26,7 @@ RESULT: computations/benchmarks/RESULT_p_shell_ratio_zf1c.md (branch claude/proj
 
 ## 2026-12-19 O3 route (PR 15791)
 computations/probes/p_shell_fs_sign/: hole sign gives A = +zeta/2 (C) and -zeta/2 (O); with zeta > 0 (zeta_sign_dirac, conditional on H1' of PR 15896) the C term is normal and the O term inverted, matching NIST. Lande ratio 2 vs 1.646 / 2.303 (not blind, inside 25 %). R ratio still blocked on Slater integrals; bean stays open.
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+Still blocked: no multi-electron Coulomb matrix elements (Slater integrals F^k, G^k) in the Hecke/braid model, so R = (E(1S)-E(1D))/(E(1D)-E(3P)) has no QOU prediction beyond one-configuration 3/2. Nothing new on main since 2026-12-19.

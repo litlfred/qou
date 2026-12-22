@@ -49,3 +49,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - np_two_term_qed_mup_tension_probe.alpha_em_inv_qou: docstring now says RULED OUT single-point PSLQ fit, comparison arm only.
 - alpha_em_anchor_preference_probe: the "0.245 ppb" literals are now computed (0.145 ppb vs CODATA 2022). Issue #16122.
 Still open, owner decisions: canonical α functional (form B vs CS tower, also qou-aemx); keep #8554 two-term re-pin or one-term. Not formalised: monotonicity of the form-B root in q on q > 1. The 2026-11-18 audit's quote of the 45·[3]_q form is left as written (audits are dated records).
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+Blocked on two owner decisions, asked on one card in the Bohr thread: which alpha functional is canonical (form B or the CS tower), and whether the q0 pin is one-term or two-term.

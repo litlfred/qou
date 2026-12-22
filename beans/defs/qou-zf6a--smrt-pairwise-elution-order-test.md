@@ -22,3 +22,7 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Narrowed 2026-12-19
 See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+Still waits on qou-zfe5.

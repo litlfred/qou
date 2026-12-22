@@ -23,3 +23,7 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Partial run 2026-12-19 (branch claude/project-thread-847z3v)
 Preregistered the Table 3.3b B3 branching formula on 12 held-out C6/C7 alkane isomers vs NIST WebBook. Sign 12/12, bar 2.0 kJ/mol 6/12, most-stable isomer 1/2 (C7 wrong). Fails overbind crowded isomers: the gauche floor counts edges one at a time. RESULT_alkane_isomers_zf4b.md. Open: rings, wider CCCBDB set, a crowding term.
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+Still conditional on conj:organic-gb-confinement-toolbox-hypothesis; no new input.

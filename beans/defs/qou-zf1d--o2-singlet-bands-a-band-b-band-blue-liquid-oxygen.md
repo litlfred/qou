@@ -27,3 +27,7 @@ See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thre
 
 ## Run 2026-12-19 (commits feafea1da prereg, then run; branch claude/project-thread-847z3v)
 Sign bit: O2 triplet predicted, pass (not blind for O2). Widened count over 16 homonuclear diatomics Li2..Ar2 vs NIST WebBook (Huber-Herzberg): 15/16, miss Si2 (sigma_g' and pi_u near-degenerate). Paired-first control 11/16. RESULT_diatomic_multiplicity_zf1d.md. Open: singlet ratio T(b)/T(a) needs a pi_g exchange integral.
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+Still blocked: O2 is not built in molecular-construction, so T(b)/T(a) has no QOU input beyond one-configuration 2.

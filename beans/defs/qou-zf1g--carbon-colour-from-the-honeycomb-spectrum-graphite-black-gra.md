@@ -25,3 +25,7 @@ Preregistration rule: see milestone qou-zfm0.
 
 ## Result 2026-12-19 (zfm0 drain), bean stays open
 RESULT: computations/benchmarks/RESULT_honeycomb_zf1g.md (branch claude/project-thread-847z3v). G1: 1 + w + w^2 = 0 exactly (gapless) pass. G2: pi alpha (Form C) = 2.2925 % vs 2.3 +- 0.1 % pass; tests alpha only. Open: G1 in Lean (MathlibExt/Electrical) and the Kubo step.
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+G1 is already proved on main (QOU/Core/HoneycombGaplessAlgebra.lean, commit 5627a580143). Only the Kubo step (spectrum to absorbance pi*alpha) is open, and nothing in the corpus supplies it.

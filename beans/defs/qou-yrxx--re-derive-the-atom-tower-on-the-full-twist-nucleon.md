@@ -1,5 +1,6 @@
 ---
 # qou-yrxx
+$schema: bean/1.0.0
 title: Re-derive the atom tower on the full-twist nucleon gluon
 status: todo
 type: task
