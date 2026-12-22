@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-22T09:25:00Z
+updated_at: 2026-12-22T10:00:00Z
 parent: qou-dtrs
 ---
 
@@ -39,3 +39,5 @@ PR 14202 head 74d695651. Audit section 2c.
 2026-12-15 (PR #14951, merged; issue #14950; owner ruling 2026-12-15). Restated as the budget cap: block states the placement (P1 one pair per bond, P2 min(3,d) pairs); proved for any budget b and nonnegative weights: shares in [0,1], total <= min(b,d), equal iff saturated, full weight when d <= b (PortCapBudget.lean, PortCapRestated.lean). Open: the budget b (3 vs W6's 6, bond-share thread), saturation from the trace, the split of min(3,d) among bonds, the edge rule (min vs product) and attainment of min for arbitrary marginals.
 
 2026-12-22 09:25Z CLAIM (thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2): Lean proof that min(c_u, c_v) is attained by a joint placement for any two marginal placements (comonotone coupling), ring-first, branch claude/port-cap-edge-min-7rv0kw. ETA 2026-12-22 12:00Z; if this note is not updated by 2026-12-22 16:00Z the claim has failed, take it over. Math PR waits for the owner's card.
+
+2026-12-22 DONE (claim above): PortCapEdgeMin.lean on branch claude/port-cap-edge-min-7rv0kw: frechet_upper_sharp / exists_joint_eq_min prove min(c_u,c_v) is attained by a nonnegative joint placement for any two marginals (comonotone coupling, scale D kept, ring-first). lean-verify sorry-free, standard axioms, strangler diff clean. No PR yet: math PR waits for the owner's card. Still open: budget b, saturation from the trace, the split, which coupling the dynamics selects.
