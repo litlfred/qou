@@ -3,8 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLSubdivide
-import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
-import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
+import QOU.Core.PLPolygonParam
 import Mathlib.Data.Finset.Sort
 
 set_option autoImplicit false
@@ -30,18 +29,30 @@ list** `Q.sampleVerts S` lists `Q.param s` for `s ∈ S` in increasing order.
 * `Polygon.refines_sampleVerts` — **if `S ⊆ [0, 1)` contains all vertex times, the sample list
   refines the vertex list**: it is reached by insertions on edges and re-indexings.
 * `PolygonalLink.reaches_sampleVerts` — so a component is Δ-equivalent to its sample.
-* `Polygon.refines_reparam`, `PolygonalLink.reaches_reparam` — the same along an oriented
-  reparametrization `φ`, when the times `fract (φ s)` hit every vertex time. This is the form
+* `Polygon.refines_reparam`, `PolygonalLink.reaches_reparam` — the same along an strictly
+  increasing `φ` with `φ (t + 1) = φ t + 1`, when the times `fract (φ s)` hit every vertex time. This is the form
   met at the end of an ambient isotopy.
+* `Polygon.carrier_eq_image_Icc` — the polygon is the image of `[0, 1]`.
+
+Finite sets of times, sorted lists and the order of `ℝ`; no limit, norm or topology. Moved out of
+`QOU.Transcendental.BraidKnotOctonion` (`PLParamSample`, `PLC1Bridge`) by the per-theorem
+transcendental strangler (bean `qou-tnz4`). Names are unchanged; `refines_reparam` and
+`reaches_reparam` ask only for the two properties of the reparametrization that they use.
+
+No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 namespace Polygon
+
+export QOU.Core.PLPolygonParam (closedV pathRaw param pathRaw_zero pathRaw_one param_add_one
+  param_zero closedV_castSucc closedV_succ pathRaw_piece range_param exists_piece param_add_int
+  param_rotate rotateBy_n param_rotateBy)
 
 variable (Q : Polygon ℝ E)
 
@@ -62,7 +73,8 @@ lemma param_piece (i : Fin (Q.n + 1)) {x : ℝ} (h0 : (i : ℝ) / (Q.n + 1) ≤ 
   rw [le_div_iff₀ hN] at h1
   have hu0 : 0 ≤ (Q.n + 1 : ℝ) * x - i := by linarith
   have hu1 : (Q.n + 1 : ℝ) * x - i ≤ 1 := by linarith
-  have hx : x = ((i : ℝ) + ((Q.n + 1 : ℝ) * x - i)) / (Q.n + 1) := by field_simp; ring
+  have hx : x = ((i : ℝ) + ((Q.n + 1 : ℝ) * x - i)) / (Q.n + 1) := by
+    rw [add_sub_cancel, mul_div_cancel_left₀ _ hN.ne']
   rw [Q.param_eq_pathRaw hx0 hx1]
   conv_lhs => rw [hx]
   rw [Q.pathRaw_piece i hu0 hu1]
@@ -74,8 +86,8 @@ noncomputable def vtime (i : Fin (Q.n + 1)) : ℝ := (i : ℝ) / (Q.n + 1)
 lemma param_vtime (i : Fin (Q.n + 1)) : Q.param (Q.vtime i) = Q.v i := by
   have hN : (0 : ℝ) < Q.n + 1 := by positivity
   rw [vtime, Q.param_piece i le_rfl (by gcongr; linarith)]
-  rw [show (Q.n + 1 : ℝ) * ((i : ℝ) / (Q.n + 1)) - i = 0 by field_simp; ring, zero_smul,
-    add_zero]
+  rw [show (Q.n + 1 : ℝ) * ((i : ℝ) / (Q.n + 1)) - i = 0 by
+    rw [← mul_div_assoc, mul_div_cancel_left₀ _ hN.ne', sub_self], zero_smul, add_zero]
 
 lemma vtime_strictMono : StrictMono Q.vtime := fun i j h => by
   have hN : (0 : ℝ) < Q.n + 1 := by positivity
@@ -120,12 +132,14 @@ lemma param_mem_openSegment (i : Fin (Q.n + 1)) {p σ q : ℝ} (hp : (i : ℝ) /
     Q.param_piece i (x := q) (by linarith) hq]
   have hqp : 0 < q - p := by linarith
   refine ⟨(q - σ) / (q - p), (σ - p) / (q - p), div_pos (by linarith) hqp,
-    div_pos (by linarith) hqp, by field_simp; ring, ?_⟩
+    div_pos (by linarith) hqp, by rw [← add_div, div_eq_one_iff_eq hqp.ne']; ring, ?_⟩
   set a := (q - σ) / (q - p)
   set b := (σ - p) / (q - p)
-  have hab : a + b = 1 := by simp only [a, b]; field_simp; ring
+  have hab : a + b = 1 := by simp only [a, b]; rw [← add_div, div_eq_one_iff_eq hqp.ne']; ring
   have hc : a * ((Q.n + 1 : ℝ) * p - i) + b * ((Q.n + 1 : ℝ) * q - i) =
-      (Q.n + 1 : ℝ) * σ - i := by simp only [a, b]; field_simp; ring
+      (Q.n + 1 : ℝ) * σ - i := by
+    simp only [a, b]
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hqp.ne']; ring
   calc a • (Q.v i + ((Q.n + 1 : ℝ) * p - i) • (Q.v (Q.next i) - Q.v i)) +
         b • (Q.v i + ((Q.n + 1 : ℝ) * q - i) • (Q.v (Q.next i) - Q.v i))
       = (a + b) • Q.v i + (a * ((Q.n + 1 : ℝ) * p - i) + b * ((Q.n + 1 : ℝ) * q - i)) •
@@ -326,11 +340,11 @@ lemma three_le_card {S : Finset ℝ} (hV : Q.vertexTimes ⊆ S) : 3 ≤ S.card :
   have := Q.two_le
   omega
 
-/-- **Sampling after an oriented reparametrization.** If `φ` is an oriented reparametrization and
+/-- **Sampling after an oriented reparametrization.** If `φ` is strictly increasing with `φ (t + 1) = φ t + 1` and
 the times `fract (φ s)`, `s ∈ S`, hit every vertex time, the list `Q.param (φ s)` over the sorted
 `S` refines the vertex list. It is a rotation of the sample at `fract ∘ φ '' S`. -/
 theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {φ : ℝ → ℝ}
-    (hφ : OrientedReparam φ) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = Q.vtime i) :
+    (hmono : StrictMono φ) (hone : ∀ t, φ (t + 1) = φ t + 1) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = Q.vtime i) :
     Refines (List.ofFn Q.v) ((S.sort (· ≤ ·)).map fun s => Q.param (φ s)) := by
   set f : ℝ → ℝ := fun s => Int.fract (φ s)
   set S' := S.image f
@@ -345,9 +359,9 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
     exact Finset.mem_image.mpr ⟨s, hs, he⟩
   have href := Q.refines_sampleVerts S' hS' hV'
   set z := ⌊φ 0⌋
-  have hφ1 : φ 1 = φ 0 + 1 := by simpa using hφ.add_one 0
+  have hφ1 : φ 1 = φ 0 + 1 := by simpa using hone 0
   have hrange : ∀ s ∈ S, φ 0 ≤ φ s ∧ φ s < φ 0 + 1 := fun s hs =>
-    ⟨hφ.strictMono.monotone (hS s hs).1, hφ1 ▸ hφ.strictMono (hS s hs).2⟩
+    ⟨hmono.monotone (hS s hs).1, hφ1 ▸ hmono (hS s hs).2⟩
   have hz0 : (z : ℝ) ≤ φ 0 := Int.floor_le _
   have hz1 : φ 0 < z + 1 := Int.lt_floor_add_one _
   set p : ℝ → Bool := fun s => decide (φ s < z + 1)
@@ -373,7 +387,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
       decide_eq_false_iff_not, not_lt] at ha hb
     by_contra h
     push_neg at h
-    have := hφ.strictMono.monotone h
+    have := hmono.monotone h
     linarith [ha.2, hb.2]
   have hsplit : l = la ++ lb := by
     apply List.eq_of_perm_of_sorted (r := (· < ·)) _ hlt
@@ -386,13 +400,13 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
       have ha' := List.mem_filter.mp ha
       have hb' := List.mem_filter.mp hb
       rw [hfa a (hlS a ha'.1) ha'.2, hfa b (hlS b hb'.1) hb'.2]
-      linarith [hφ.strictMono hab]
+      linarith [hmono hab]
     have hsb : (lb.map f).Sorted (· < ·) := by
       refine List.pairwise_map.mpr ((hlt.filter _).imp_of_mem fun {a b} ha hb hab => ?_)
       have ha' := List.mem_filter.mp ha
       have hb' := List.mem_filter.mp hb
       rw [hfb a (hlS a ha'.1) (by simpa using ha'.2), hfb b (hlS b hb'.1) (by simpa using hb'.2)]
-      linarith [hφ.strictMono hab]
+      linarith [hmono hab]
     have hsorted : (lb.map f ++ la.map f).Sorted (· < ·) := by
       refine List.pairwise_append.mpr ⟨hsb, hsa, fun x hx y hy => ?_⟩
       obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hx
@@ -430,6 +444,44 @@ lemma card_le_of_reparam (S : Finset ℝ) {φ : ℝ → ℝ}
     exact Finset.mem_image.mpr ⟨s, hs, he⟩
   exact (Q.three_le_card hsub).trans Finset.card_image_le
 
+/-! ### The carrier and lists of vertices -/
+
+lemma param_fract (x : ℝ) : Q.param (Int.fract x) = Q.param x := by
+  simp [param, Int.fract_fract]
+
+theorem carrier_eq_image_Icc (Q : Polygon ℝ E) : Q.carrier = Q.param '' Icc 0 1 := by
+  apply Subset.antisymm
+  · rw [← Q.range_param]
+    rintro _ ⟨t, rfl⟩
+    exact ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩, Q.param_fract t⟩
+  · rw [← Q.range_param]
+    exact image_subset_range _ _
+
+lemma ofList_eq_of_ofFn {P : Polygon ℝ E} {l : List E} (h : 3 ≤ l.length)
+    (hl : List.ofFn P.v = l) : ofList l h = P := by
+  subst hl; exact ofList_ofFn P
+
+lemma ofFn_orderEmbOfFin {α : Type*} (S : Finset ℝ) {m : ℕ} (hcard : S.card = m)
+    (f : ℝ → α) :
+    List.ofFn (fun k => f (S.orderEmbOfFin hcard k)) = (S.sort (· ≤ ·)).map f := by
+  apply List.ext_getElem
+  · simp [hcard]
+  · intro n h1 h2
+    rw [List.getElem_ofFn]
+    simp only [Finset.orderEmbOfFin_apply, List.getElem_map]
+    rfl
+
+section
+variable (P : Polygon ℝ E)
+
+lemma v_mem_carrier' (i : Fin (P.n + 1)) : P.v i ∈ P.carrier :=
+  mem_iUnion.mpr ⟨i, left_mem_segment ℝ _ _⟩
+
+lemma v_next_mem_carrier (i : Fin (P.n + 1)) : P.v (P.next i) ∈ P.carrier :=
+  mem_iUnion.mpr ⟨i, right_mem_segment ℝ _ _⟩
+
+end
+
 end Polygon
 
 namespace PolygonalLink
@@ -450,14 +502,14 @@ theorem reaches_sampleVerts (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 
 /-- **The `t = 1` end.** A component is Δ-equivalent to its sample along an oriented
 reparametrization, when the reparametrized times hit every vertex time. -/
 theorem reaches_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {φ : ℝ → ℝ}
-    (hφ : OrientedReparam φ) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = (L.comp m).vtime i) :
+    (hmono : StrictMono φ) (hone : ∀ t, φ (t + 1) = φ t + 1) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = (L.comp m).vtime i) :
     L.Reaches m (Polygon.ofList ((S.sort (· ≤ ·)).map fun s => (L.comp m).param (φ s))
       (by simp only [List.length_map, Finset.length_sort]
           exact (L.comp m).card_le_of_reparam S hV)) := by
   have hm : L.comp m = Polygon.ofList (List.ofFn (L.comp m).v) (by
       simp only [List.length_ofFn]; have := (L.comp m).two_le; omega) :=
     (Polygon.ofList_ofFn _).symm
-  exact Reaches.of_refines L m ((L.comp m).refines_reparam S hS hφ hV) _ hm
+  exact Reaches.of_refines L m ((L.comp m).refines_reparam S hS hmono hone hV) _ hm
 
 end PolygonalLink
 

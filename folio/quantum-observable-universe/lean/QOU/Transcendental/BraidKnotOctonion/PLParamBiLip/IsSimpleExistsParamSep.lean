@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Core.MinAbsLeHalf
-import QOU.Transcendental.BraidKnotOctonion.PLParamSample
+import BraidKnotOctonion.Topology.PL.PolygonSample
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 import BraidKnotOctonion.PLInscribed
 
 /-!

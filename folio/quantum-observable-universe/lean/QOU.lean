@@ -223,6 +223,9 @@ import BraidKnotOctonion.Topology.PL.LinkingWellDefined
 import BraidKnotOctonion.Topology.PL.MoveVertexAt
 import BraidKnotOctonion.Topology.PL.RegularProjection
 import BraidKnotOctonion.Topology.PL.StrandPolygon
+import BraidKnotOctonion.Topology.PL.PolygonSample
+import BraidKnotOctonion.Topology.PL.ClosingEdge
+import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.TriangleParam
 import BraidKnotOctonion.Topology.PL.Unknot
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
@@ -3635,8 +3638,6 @@ import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.IsOpenDeltaSet
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.GaugeApexLt
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.GaugeLeftLeOne
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.IsCompactSegmentPrime
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.ApexSegNeZero
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.SubdivideLastFacts
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaPsiReparam
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.AmbientIsotopicOfDelta
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.MoveAmbientIsotopic
@@ -3688,7 +3689,6 @@ import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ExistsRatio
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
-import QOU.Transcendental.BraidKnotOctonion.PLParamSample
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.RestEqIUnionSegment
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.EventuallyDeltaEquiv
