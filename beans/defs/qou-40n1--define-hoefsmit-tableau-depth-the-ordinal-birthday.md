@@ -2,7 +2,7 @@
 # qou-40n1
 $schema: bean/1.0.0
 title: Define Hoefsmit tableau depth (the ordinal birthday grading of the Jones polynomial) in Lean
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
@@ -15,3 +15,8 @@ The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/o
 Missing object: the birthday (ordinal depth) attached to each Hoefsmit seminormal tableau contribution to the Jones polynomial, so that the refinement J~(K, alpha) is defined from the Hoefsmit construction rather than supplied.
 
 Done when: the refinement is a definition and the three clauses of conj:jones-birthday are a named Prop about it.
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)".
+### Result, 2026-12-22 (branch claude/tableau-birthday-grading)
+The grading is now a definition (`QOU/Observations/TableauBirthdayGrading.lean`: `tableauBirthday`, `birthdayPart`). Every n-box tableau has birthday n - 1, so the refinement is the Jones polynomial placed in degree n - 1: it is the pair (Jones polynomial, strand number) and changes under stabilisation. Clause 2 of conj:jones-birthday is then empty and clause 3 reduces to two knots with the same Jones polynomial and different braid index. Proposed: replace the conjecture by `tableau-birthday-grading.md`. Needs an owner card.
