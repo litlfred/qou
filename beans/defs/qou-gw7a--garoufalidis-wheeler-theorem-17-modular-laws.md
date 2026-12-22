@@ -20,3 +20,4 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - [x] Av(M) modular for all of SL(2, Z); Ω_{Av(U)} = Ω_V.
 - [ ] Merge `claude/gw-theorem17-modular` (commit d7eb56894404939225a7f8404409c93c1f12e790; needs an owner card).
 - [ ] Still cited: the connection formula V⁻¹U = M (`GWTheorem17a_iff_monodromy`), and modularity of the cocycle of V (`GWTheorem17b_iff_isModular_V`).
+- [x] Same branch: `youngSym3_eigenvalue` proved for every representation of H_3(q); the typeclass `YoungSym3Eigenvalue` is gone.
