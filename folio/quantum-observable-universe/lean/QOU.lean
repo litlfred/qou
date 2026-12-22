@@ -4202,6 +4202,7 @@ import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
+import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge.MesonRatioSqGtStrongGtTwelve
 import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
 import QOU.Transcendental.ExpSum.BernoulliTruncation
 import QOU.Transcendental.ExpSum.EulerMaclaurin
