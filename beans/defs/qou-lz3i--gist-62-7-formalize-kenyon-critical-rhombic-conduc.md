@@ -2,7 +2,7 @@
 # qou-lz3i
 $schema: bean/1.0.0
 title: 'Gist §6.2 & §7: Formalize Kenyon critical rhombic conductance D*D factorization on (111) FCC belts and cite Joyce elliptic G_FCC(0) / Brio–Wu'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - dec
     - lean
 created_at: 2026-12-08T14:04:44Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T10:37:10Z
 parent: qou-o9iw
 ---
 
@@ -26,3 +26,5 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 - Not done: deriving `CornerBalanced` from a rotation-system model of a planar map (stays a hypothesis); the FCC `(111)` belt specialisation.
 - Part (2): `kenyon2002`, `joyce1998`, `brio-wu1988` are already in `folio/references/`. Note: this bean's Kenyon DOI `10.1007/s002220200208` differs from the reference file's `10.1007/s00222-002-0249-4`; the latter is the related DOI arXiv lists for math-ph/0202018 (checked 2026-12-19).
 - Stays open until the PR merges (and the rotation-system derivation is a follow-on).
+
+Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain round 4, FCC slice).
