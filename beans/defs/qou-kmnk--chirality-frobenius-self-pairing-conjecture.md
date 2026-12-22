@@ -2,7 +2,7 @@
 # qou-kmnk
 $schema: bean/1.0.0
 title: 'Prove or refute conj:chirality-from-frobenius-self-pairing (chirality factor a_K = tau(beta beta*)/tau(1): chiral 1 + w h, amphichiral 1 - c_K h^2, Borromean product)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -27,3 +27,6 @@ A Lean computation of tau(beta beta*)/tau(1) for the figure-eight braid in H_3 (
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)": exact values of the self-pairing on 3_1 and 4_1 under each reading of the definition.
