@@ -5990,6 +5990,8 @@ import QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale.BridgeNormSq
 import QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale.ConventionsScaleRatioTwo
 import QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale.OrderTwoMatchNeg
 import QOU.Transcendental.Nuclear.OneInstantonNormalization
+import QOU.Transcendental.Nuclear.OneInstantonNormalization.BarOddLadderShapeOfOneInstanton
+import QOU.Transcendental.Nuclear.OneInstantonNormalization.HasDerivAtSAtQstarOneInstanton
 import QOU.Transcendental.Nuclear.OptionELevelAcceptanceTestReal
 import QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic
 import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
