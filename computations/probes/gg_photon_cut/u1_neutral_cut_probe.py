@@ -78,8 +78,8 @@ def main():
            "R_word_arm_A": r_word("A", g.ARMS["A"]), "R_word_arm_B": r_word("B", g.ARMS["B"])}
     wb = WitnessBuilder("u1-neutral-cut-d2", engine="mpmath", output_dir=HERE)
     wb.add_assertion("lean_table_agrees", computed=str(int(lean_ok)), expected="1", source="QOU/Photon/U1NeutralCut.lean table")
-    wb.add_assertion("rterm_forces_sigma_weights_zero", computed=str(int(rt["sigma_weights_forced_zero"])),
-                     expected=str(int(rt["sigma_weights_forced_zero"])), source="pre-registration 2026-11-21 14:05Z (recorded, not predicted)")
+    # R_term.sigma_weights_forced_zero is recorded, not predicted (pre-registration
+    # 2026-11-21 14:05Z), so it is a data field and not an assertion.
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "reading 3 at the proton pin, convention D",
              "description": "PROBE D2: phi01-psi01 cut from central U(1) colour neutrality; R-term solve and "
                             "R-word FrobeniusSelected over neutral words, arms A/B, <= 10 crossings.", **out})

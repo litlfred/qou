@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ashcroft-mermin1976",
+  "type": "book",
+  "title": "Solid State Physics",
+  "author": [
+    {
+      "family": "Ashcroft",
+      "given": "Neil W."
+    },
+    {
+      "family": "Mermin",
+      "given": "N. David"
+    }
+  ],
+  "publisher": "Holt, Rinehart and Winston",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "note": "Chapter 5 (the reciprocal lattice; the reciprocal of face-centred cubic is body-centred cubic) and Chapter 6 (Bragg and von Laue formulations, their equivalence, and the geometric structure factor with the FCC extinction rule)."
+}

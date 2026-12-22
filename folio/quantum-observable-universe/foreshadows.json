@@ -687,11 +687,11 @@
     },
     "prf:categorical-dq-squared": {
       "derived": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ],
       "declared": [],
       "effective": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ]
     },
     "prf:categorical-laplace-exists": {
@@ -930,11 +930,11 @@
     },
     "prop:categorical-dq-squared": {
       "derived": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ],
       "declared": [],
       "effective": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ]
     },
     "prop:categorical-lichnerowicz": {
@@ -2340,7 +2340,6 @@
         "tbl:mass-formula-validation-table2-data",
         "tbl:mass-formula-validation-table3-data",
         "tbl:mass-formula-validation-table4-data",
-        "tbl:mass-formula-validation-table5-data",
         "tbl:mass-formula-validation-table6-data",
         "tbl:mass-formula-validation-table7-data",
         "tbl:mass-formula-validation-table8-data",
@@ -2352,7 +2351,6 @@
         "tbl:mass-formula-validation-table2-data",
         "tbl:mass-formula-validation-table3-data",
         "tbl:mass-formula-validation-table4-data",
-        "tbl:mass-formula-validation-table5-data",
         "tbl:mass-formula-validation-table6-data",
         "tbl:mass-formula-validation-table7-data",
         "tbl:mass-formula-validation-table8-data",

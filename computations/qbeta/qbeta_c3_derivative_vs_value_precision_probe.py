@@ -73,7 +73,7 @@ import mpmath as mp
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 from qou_substrate import constants as C  # noqa: E402
 from qou_substrate.constants import (M_E_MEV, Q_NEUTRON_MEV,  # noqa: E402
