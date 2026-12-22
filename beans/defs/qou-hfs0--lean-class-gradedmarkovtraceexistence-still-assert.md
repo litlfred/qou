@@ -2,7 +2,7 @@
 # qou-hfs0
 $schema: bean/1.0.0
 title: Lean class GradedMarkovTraceExistence still asserts a trace at every filtration level
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -18,3 +18,5 @@ Found 2026-12-15 by the independent review of PR #14699 (owner card "Correct all
 The prose of conj:gs-graded-markov-trace-existence now assumes tr_M(J^{l+1}) = 0, following prop:graded-markov-trace-from-gs-filtration. Its Lean ref still disagrees. The class QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence (folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean:125) has gradedTrace : Fin levelBound → H → R, a cyclic functional at every level with no descent hypothesis. gradedTrace_zero makes level 0 equal markovTrace on all of H, which does not need tr_M(J^1) = 0.
 
 Done when: the class carries the descent hypothesis per level, or exposes only the levels where it holds, and the conjecture's prose and Lean agree. It is a Lean statement change, so ask the owner first.
+
+## 2026-12-22T10:20Z claimed, card posted (thread "Work the backlog, lane 1 of 3 (evening)")
