@@ -69,7 +69,7 @@ from pyhecke.gram import h as _h_f  # noqa: E402
 from q_parameter import HA_MP  # noqa: E402 — exact mpf, not the f64 twin
 
 set_compute_dps()
-mp.mp.dps = 300
+_WORK_DPS = 300
 
 # Recorded in confinement-nf-partial-proof.md from
 # habiro-coefficients-extended.witness.json; stable for A = 2..6.
@@ -135,8 +135,9 @@ def chi_hecke(shape, letters, q):
 # are genuinely 300-dps values, so the word is materialised at full precision
 # and no `allow_float64` override is needed.  Any three points work for a slope;
 # decades were never load-bearing.
-_DECADES = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
-_ZERO = mp.mpf(10) ** -250
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    _DECADES = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
+    _ZERO = mp.mpf(10) ** -250
 
 
 def word_at(q, conv="bring_color_weighted"):
@@ -204,6 +205,11 @@ def classify(letters, hq):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print("Does the missing magnitude live in Δ(β₁,β₂;A) — the nucleon words?")
     print("=" * 76)
