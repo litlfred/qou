@@ -2,12 +2,12 @@
 # qou-t9rd
 $schema: bean/1.0.0
 title: 'RC drain: milnor-total-curvature-bridge (structural no-lean,cites-but-no-provedIn)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:30:50Z
-updated_at: 2026-12-22T16:25:38Z
+updated_at: 2026-12-22T16:39:36Z
 parent: qou-hitc
 ---
 
@@ -21,3 +21,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p): re-measuring on main.
+
+## 2026-12-22: done, already on main
+Measured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). milnor-total-curvature-bridge: case (c): `provedIn` milnor1950. The Lean of the citation is tracked by qou-63xn (in progress, thread "Fix the unit behind the linear spectral measure").
+Closed by thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p).
