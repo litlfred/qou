@@ -1,12 +1,11 @@
 ---
 # qou-hpwf
-$schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
 status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T15:12:15Z
+updated_at: 2026-12-22T15:14:16Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -112,3 +111,9 @@ The owner chose "Restate on the full twist" (card tap 10:39Z). Draft PR #17216 r
 
 
 2026-12-22 15:3xZ: PR #17272 head a56ce9b830d carries the structural consumers on the full twist: cos-resummation comparison retired; Form A N=1 table 1.4285/1.4425 MeV; L_beta f(1)=4/5, slope -66/25; library epsNPq/Qbeta_closed restated; trace-counit conjecture restated with the 52% gap (owner 15:05Z). KG PASS, ratchet clean. Awaiting owner review, then steward.
+
+
+## Preregistration: production gluon swap impact probe (2026-12-22, before first run)
+
+Probe computations/probes/gluon_full_twist_impact_probe.py. For 1H, 2H, 3H, 3He, 4He, 6Li, 7Li it computes tr_M(build_atom_nf(Z,N)) at q0 with the per-nucleon gluon as now (sigma_0^2) and as the full twist (s0 s1)^3, and the relative change. Also tr_M of p, n and n-p for the single-nucleon builder.
+Predictions, fixed now: (1) n-p trace goes -0.15419 -> -0.22203 (already seen in a float check, so this is a consistency check, not a test). (2) Every atom with A >= 2 moves by more than 10% relative. (3) No sign flip of tr_M for any listed atom. Pass/fail is per prediction; the result is reported either way. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg8Hq4VUh6DWQCPcqMfCU4rD.
