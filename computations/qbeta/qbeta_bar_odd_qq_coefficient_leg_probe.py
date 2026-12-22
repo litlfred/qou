@@ -89,7 +89,11 @@ from codata_2022_source import (  # noqa: E402
     Q_BETA_MEV_AME_ERR,
 )
 from qou_substrate import codata as _codata  # noqa: E402
-from qou_substrate.constants import Q_NEUTRON_MEV  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 set_compute_dps()

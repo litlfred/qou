@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:00:21.959425+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:13:40.749023+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "removing_the_floor_improves_pairwise_additivity_for_every_isotope",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 271,
+  "durationMs": 198,
   "computation": "binding-chain-floor-corrected-probe",
   "scriptFile": "binding_chain_floor_corrected_probe.py",
-  "scriptHash": "63f6ca01b258",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "08ac2866f689",
+  "scriptCommitSha": "c3ad11189aaa1dec2b5f45350b1a8cbaf360fc5f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -47,7 +47,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -59,7 +59,7 @@
   "parameters": {
     "q0": "1.10997858275138080759166909561",
     "E0_convention_A_MeV": "4.18598136329447",
-    "E0_convention_B_MeV": "0.78233340931",
+    "E0_convention_B_MeV": "0.78233355931",
     "c0(2)": "0.125"
   },
   "data": {
@@ -232,7 +232,7 @@
           "chain_corrected_convA_MeV": "0.09228698315",
           "residual_raw_convA_MeV": "1.609031546",
           "residual_corrected_convA_MeV": "2.132279217",
-          "chain_corrected_convB_MeV": "0.01724785275"
+          "chain_corrected_convB_MeV": "0.01724785606"
         },
         {
           "isotope": "T",
@@ -242,7 +242,7 @@
           "chain_corrected_convA_MeV": "0.1326069701",
           "residual_raw_convA_MeV": "7.302693889",
           "residual_corrected_convA_MeV": "8.34918923",
-          "chain_corrected_convB_MeV": "0.02478340299"
+          "chain_corrected_convB_MeV": "0.02478340774"
         },
         {
           "isotope": "3He",
@@ -252,7 +252,7 @@
           "chain_corrected_convA_MeV": "0.2111543881",
           "residual_raw_convA_MeV": "6.460340271",
           "residual_corrected_convA_MeV": "7.506835612",
-          "chain_corrected_convB_MeV": "0.03946341802"
+          "chain_corrected_convB_MeV": "0.03946342559"
         },
         {
           "isotope": "4He",
@@ -262,7 +262,7 @@
           "chain_corrected_convA_MeV": "0.2514743751",
           "residual_raw_convA_MeV": "26.47444501",
           "residual_corrected_convA_MeV": "28.04418802",
-          "chain_corrected_convB_MeV": "0.04699896826"
+          "chain_corrected_convB_MeV": "0.04699897728"
         }
       ],
       "honest_note": "TRACE additivity improves; the BINDING residual gets larger, because the correction removes binding from the chain sum. At 4He the residual goes 26.47 -> 28.04 MeV under convention A (grouped superseded: 21.40 -> 22.97 MeV). Both are true and not in tension: the floor was inflating the pairwise sum, so removing it makes the pairwise picture more accurate AND leaves more for the cooperative alpha term."

@@ -198,7 +198,7 @@
     },
     "V1V0V1V0|mean8": {
       "A_E0_MeV": "-0.291561199985",
-      "abs_vs_Q_beta_pct": "-62.7318"
+      "abs_vs_Q_beta_pct": "-62.7319"
     }
   },
   "word_independent_standard": false,
@@ -268,5 +268,10 @@
   "A_mean8_word_independent": false,
   "ok": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:15:27.121343+00:00",
+  "scriptFile": "qbeta_gb_ordering_reversal_probe.py",
+  "scriptHash": "39b08a466358",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

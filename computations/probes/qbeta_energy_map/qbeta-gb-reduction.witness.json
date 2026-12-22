@@ -141,7 +141,7 @@
     },
     "S1_dM1xE0": {
       "MeV": "200.927105438",
-      "vs_Q_beta_pct": "25583.1",
+      "vs_Q_beta_pct": "25583.0",
       "vs_mn_minus_mp_pct": "15435.6"
     },
     "S2_dM1xE0": {
@@ -167,5 +167,10 @@
   },
   "ok": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:15:24.367726+00:00",
+  "scriptFile": "qbeta_gb_reduction_probe.py",
+  "scriptHash": "3c80731507fa",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }
