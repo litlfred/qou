@@ -429,6 +429,7 @@ import MathlibExt.HochschildCochainCupAndGerstenhaber
 import MathlibExt.HochschildSeparableVanishing
 import MathlibExt.HurwitzBessel
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
+import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LaurentTwoValuation
 import MathlibExt.LieValuedForms
 import MathlibExt.LineRestriction
