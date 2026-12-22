@@ -296,3 +296,24 @@ are made with that in view, so they test whether it holds nuclide by nuclide, no
 * P3, by reading the gap-3 radii witness: the Y½·D2 charge radius is already +1.4 % too large at A ≥ 200 (gap 3
   RESULTS §1). So a too-small radius cannot explain a 2–5 % Coulomb overshoot, and the lead is the energy functional,
   not the geometry.
+
+## Addendum 13: D6, which cell class could carry D5's volume and surface demand (coordinator relay 2026-12-22 09:32Z, ordering by my own recommendation), pushed before it runs
+
+D5 asks for Δa_vol ≈ +0.0208 × 15.379 = +0.320 MeV and Δa_surf ≈ +0.0479 × 18.360 = +0.879 MeV. Their ratio is
+R* = Δa_s/Δa_v ≈ 2.75. D6 splits the derived pair (a_vol∞, a_surf^W) by cell class c ∈ {bond (b_pair, b_like), face,
+tet, hinge, oct}. For each class alone (all other weights zero, caps and placement unchanged), it computes:
+* the bulk density v_c, read on the mid-plane of the (111) slab, the same check that gives a_vol∞ in §6;
+* σ_f,c for the three facets, with wulff.py's slab, T = 8, L = 7, c = 3.
+
+With the Wulff shape held fixed, a_surf is first-order exact in the σ's (it is stationary in the shape), so
+s_c = a_surf^W · Σ_f e_f σ_f,c / σ_f, where e_f are the production facet energy shares. Checks: Σ v_c = a_vol∞ and
+Σ σ_f,c = σ_f, to 10⁻²⁰. Then r_c = s_c / v_c. Scaling class c's weight by (1 + λ) moves the pair by λ(v_c, s_c), so
+one class can carry the demand only if r_c is near R*.
+**Diagnostic only. No λ is computed or used.** What I know beforehand: the O1 change of the oct weight moved
+(a_v, a_s) by (0.658, 1.323), so r_oct ≈ 2.01; and Σ s_c / Σ v_c = 1.194.
+
+* P1: the order is r_bond < r_face < r_tet ≤ r_hinge ≤ r_oct, so the higher a cell's order, the more of it is lost at the surface.
+* P2: no class has r_c within ±15 % of R* = 2.75, that is, in [2.34, 3.16]. So no single weight rescale reproduces D5.
+  The lead would then be how cells are capped at the surface (the three-strand port caps min(1, 3/deg)), not a weight.
+* **Decision rule:** if P2 fails, the class whose r_c is in the window becomes the lead, and I will look for a derivation
+  of its weight. If P2 holds, the lead is the surface caps.
