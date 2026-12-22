@@ -1,12 +1,11 @@
 ---
 # qou-tnjl
-$schema: bean/1.0.0
 title: 'GAP: state Ram 1991 Thm 4.14 (Hecke Frobenius formula) in Lean; exponent illegible in OCR'
 status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T16:18:33Z
+updated_at: 2026-12-22T16:40:34Z
 parent: qou-5tog
 ---
 
