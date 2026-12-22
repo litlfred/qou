@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1384",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1384"
+      "ref": "docs/coordination/owner-rulings.md#L1390",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1390"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1384"
+      "note": "from owner-rulings.md line 1390"
     }
   ],
   "summary": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1384",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1390",
   "tags": {
     "roles": [
       "adjudicator",

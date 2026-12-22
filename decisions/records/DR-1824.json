@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1642",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1642",
+      "ref": "docs/coordination/owner-rulings.md#L1661",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1661",
       "quote": "Open the PR"
     },
     {
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1642"
+      "note": "from owner-rulings.md line 1661"
     }
   ],
   "summary": "Add low-degree injectivity of wedging with dΘ to prop:dq-squared (rationals in the base ring, a Darboux frame of horizontal covectors, degree below half the rank), proved in Lean…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1642",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1661",
   "tags": {
     "roles": [
       "adjudicator",

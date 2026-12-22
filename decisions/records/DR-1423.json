@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L60",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L60",
+      "ref": "docs/coordination/owner-rulings.md#L64",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L64",
       "quote": "A, B, then C (g = 2 from Dirac) … add in subsection on Bohr model and derive what we can.. formal state gaps. … The natural route to g = 2 is to square the categorical Dirac operator with a U(1) twist--> should we be using this all over?"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 60"
+      "note": "from owner-rulings.md line 64"
     }
   ],
   "summary": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L60",
+  "targetLabel": "docs/coordination/owner-rulings.md#L64",
   "tags": {
     "roles": [
       "adjudicator",

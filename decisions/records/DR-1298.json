@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1265",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1265",
+      "ref": "docs/coordination/owner-rulings.md#L1271",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1271",
       "quote": "The 5 = V ⊕ W* (a = 3/4)"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1265"
+      "note": "from owner-rulings.md line 1271"
     }
   ],
   "summary": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1265",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1271",
   "tags": {
     "roles": [
       "adjudicator",

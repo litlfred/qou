@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1442",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1442",
+      "ref": "docs/coordination/owner-rulings.md#L1457",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1457",
       "quote": "Admit as thin coordinate file"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1442"
+      "note": "from owner-rulings.md line 1457"
     }
   ],
   "summary": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1442",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1457",
   "tags": {
     "roles": [
       "adjudicator",

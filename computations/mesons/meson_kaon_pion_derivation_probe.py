@@ -60,6 +60,7 @@ from mpmath import mpf, fabs, sqrt, log, polylog, zeta  # noqa: E402
 mp.mp.dps = max(mp.mp.dps, 80)
 
 import sympy as sp  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_K_0_MEV_VALIDATION,
     M_K_PM_MEV_VALIDATION,
@@ -163,10 +164,8 @@ def _solve_alpha_inv_form_b(q: mpf) -> mpf:
     t_const = q * _qbal_mp(9, q) * _qbal_mp(10, q) + mpf(2) / (mpf(3) * mp.pi)
     h_norm = _qbal_mp(2, q) / (mpf(8) * mp.pi)
     h_sq = (q - mpf(1) / q) ** 2
-    root = mp.findroot(
-        lambda a: -h_sq * h_norm * (a ** 3) + h_norm * (a ** 2) + t_const * a - mpf(1),
-        mpf(1) / t_const,
-    )
+    # Certified perturbative branch isolated via interval arithmetic (exact_algebraic, sdx8).
+    root = schwinger_branch(t_const, h_norm, h_sq, s=1)
     return mpf(1) / root
 
 
@@ -176,18 +175,16 @@ def _solve_alpha_inv_form_c1_bloch_b3(q: mpf) -> mpf:
     h_sq = (q - mpf(1) / q) ** 2
     delta_b3 = zeta(3) - polylog(3, q ** (-2))
     c2_add = h_norm * (delta_b3 / (mpf(8) * mp.pi))
-    root = mp.findroot(
-        lambda a: (c2_add - h_sq * h_norm) * (a ** 3) + h_norm * (a ** 2) + t_const * a - mpf(1),
-        mpf(1) / t_const,
-    )
+    # Certified perturbative branch isolated via interval arithmetic (exact_algebraic, sdx8).
+    root = schwinger_branch(t_const, h_norm, h_sq - c2_add / h_norm, s=1)
     return mpf(1) / root
 
 
 def _solve_alpha_inv_form_a(q: mpf) -> mpf:
     t_const = q * _qbal_mp(9, q) * _qbal_mp(10, q) + mpf(2) / (mpf(3) * mp.pi)
     h_norm = _qbal_mp(2, q) / (mpf(8) * mp.pi)
-    root = mp.findroot(lambda a: h_norm * (a ** 2) + t_const * a - mpf(1), mpf(1) / t_const)
-    return mpf(1) / root
+    # Closed-form positive root of h_norm * a^2 + t_const * a - 1 = 0 (sdx8).
+    return (t_const + sqrt(t_const * t_const + mpf(4) * h_norm)) / mpf(2)
 
 
 def _alpha_inv_seifert_cs(q: mpf) -> mpf:

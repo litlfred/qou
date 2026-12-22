@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1327",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1327",
+      "ref": "docs/coordination/owner-rulings.md#L1333",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1333",
       "quote": "QOU axioms should not mention O_q(SU2)!!!!!!! … should not mention even q!"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1327"
+      "note": "from owner-rulings.md line 1333"
     }
   ],
   "summary": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1327",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1333",
   "tags": {
     "roles": [
       "adjudicator",

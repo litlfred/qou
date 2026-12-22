@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1454",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1454",
+      "ref": "docs/coordination/owner-rulings.md#L1469",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1469",
       "quote": "Confinement first … then A and C as backip"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1454"
+      "note": "from owner-rulings.md line 1469"
     }
   ],
   "summary": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1454",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1469",
   "tags": {
     "roles": [
       "adjudicator",
