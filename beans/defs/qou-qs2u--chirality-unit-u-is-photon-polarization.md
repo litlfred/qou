@@ -2,13 +2,13 @@
 # qou-qs2u
 $schema: bean/1.0.0
 title: 'Test: chirality unit u in S^2 is the photon polarization point [v1:v2]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-15T08:00:00Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-qs0e
 ---
 
@@ -34,3 +34,5 @@ Tension to address: `prop:confinement-universality` (conditional, class Confinem
 3. The confinement class quantifies over real φ only, so it covers only the linear circle. Circular states are outside its scope as stated.
 
 The bean stays `todo` (rule 13a).
+
+## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)

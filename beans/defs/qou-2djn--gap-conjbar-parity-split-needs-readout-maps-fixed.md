@@ -2,10 +2,10 @@
 # qou-2djn
 $schema: bean/1.0.0
 title: 'GAP: conj:bar-parity-split needs readout maps fixed in advance (identity readouts provably fail)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-15T09:59:53Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-qs0e
 ---
 
@@ -18,3 +18,5 @@ With identity readouts, an F with even part tau and odd part Q_beta exists iff t
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8443, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)

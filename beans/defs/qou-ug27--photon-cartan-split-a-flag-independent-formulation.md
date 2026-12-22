@@ -2,10 +2,10 @@
 # qou-ug27
 $schema: bean/1.0.0
 title: 'Photon Cartan split: a flag-independent formulation (the k+p split depends on the GT flag)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-30T23:13:05Z
-updated_at: 2026-12-15T12:20:00Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-mfx2
 ---
 
@@ -14,3 +14,5 @@ Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where
 ## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Settled on main: The flag dependence is recorded in the block's authorNote (4612258df9).
 Still open: A flag-independent formulation of the photon Cartan split.
+
+## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
