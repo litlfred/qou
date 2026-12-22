@@ -22,6 +22,7 @@ import Leitner2005.Thesis.FormalGroups
 import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.Multiplicative
 import Leitner2005.Thesis.Pending
+import Leitner2005.Thesis.Transport
 
 /-!
 # `Leitner2005` — Deformation theory of non-commutative formal groups in positive characteristic
@@ -61,7 +62,8 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistMultBasis` (imports `QOU`): the multiplicative basis of `Dist(G)` (Prop. 5.1.3);
 * `Thesis.DistProduct` (imports `QOU`): `δ_I δ_J = δ_{I+J}` for products of one-dimensional laws
   (Lemma 6.2.11);
-* `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
+* `Thesis.Transport`: transport of a deformation along `1 - λφ`, and Prop. 2.2.5;
+* `Thesis.Pending`: statements whose proofs are pending (none at present);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
   (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13);
 * `Thesis.DistCommutativeModel` (imports `QOU`): the commutative model `C_x` for 1-geometric
