@@ -110,6 +110,7 @@ import BraidKnotOctonion.OS.Universal
 import BraidKnotOctonion.OcneanuMarkovStabilisation
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import BraidKnotOctonion.OcneanuTraceFaithful
+import BraidKnotOctonion.OcneanuTraceDegenerateParameters
 import BraidKnotOctonion.OctonionCocycle
 import BraidKnotOctonion.OctonionDerivationProperties
 import BraidKnotOctonion.OctonionDerivations
