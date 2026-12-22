@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zx5l",
+  "dcterms:title": "Settle conj:wenzl-positivity-implies-aether-positivity: Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-22T11:24:29Z",
+  "dcterms:modified": "2026-12-22T16:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zx5l--settle-conjwenzl-positivity-implies-aether-positiv.md"
+  },
+  "dcterms:description": "Tracking bean for the conjecture block conj:wenzl-positivity-implies-aether-positivity in the appendix-surreals chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose \"File all of them\". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.\n\n_2026-12-22T15:01:39Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).\n\n## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)\n\nDISPROVED as stated, in Lean, not yet in a PR (patch: /mnt/project-files/open-conjectures-lane/aether-positivity-counterexample.patch; owner card posted in the thread \"Drain the open-conjectures backlog lane\"). `QOU/Core/AetherPositivityNotForced.lean`: if λ is the Frobenius form of an aether then so is -λ, so no property of the category can make every aether positive. `QOU/Core/AetherIndefinitePairing.lean`: `neither_sign_positive`, the aether 1 ⊞ 1 with form p0 - p1 has states with pairing +1 and -1, in every braided preadditive monoidal category with that biproduct, so also in Rep U_q(sl2). Axioms propext, Classical.choice, Quot.sound; 14 ratchets clean. STILL OPEN: whether one particular aether has a positive form (the Q-system question in docs/audits/2026-11-28-conjecture-audit-S.md)."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nuw5",
+  "dcterms:title": "45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:00:20Z",
+  "dcterms:modified": "2026-12-15T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nuw5--45-source-ledger-rows-cite-a-local-file-that-was-n.md"
+  },
+  "dcterms:description": "## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.\n\n## 2026-12-22: claimed\nThread \"Work the backlog, lane 1 of 3 (evening)\". arXiv is reachable from this container, so the arXiv papers among the 40 `uploads/` rows can be re-verified.\n\n36 of 40 rows re-pointed to arXiv (title and first author matched), patch lane1-bib-ledger.patch in project files, PR to follow. Left: gromov1982, klein1888, mostow1968, pham1965, and the 13 qou-private rows.\n\n## 2026-12-22\nPR #17310 merged: the 36 arXiv rows are re-pointed. Left: the 4 non-arXiv and 13 qou-private rows."
+}
