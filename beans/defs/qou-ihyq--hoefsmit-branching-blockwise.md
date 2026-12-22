@@ -2,7 +2,7 @@
 # qou-ihyq
 $schema: bean/1.0.0
 title: 'Formalise the Halverson–Ram branching rule for the Hoefsmit module (blockwise action hypotheses h₁, h₂)'
-status: todo
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-22T17:30:00Z
 related: [qou-h0v1]
 ---
 
@@ -31,3 +31,5 @@ Instantiating h1, h2 for general (n, m) needs a Hecke LR branching basis (in the
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+2026-12-22 17:30Z CLAIM (round-5 lane R5-portcap-hecke-cited), thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2. Plan: instantiate h1, h2 for m = 1 (second factor one strand) from SeminormalBlockTrace / SeminormalBlockEquality (block-preserving + compress); general m needs a skew seminormal module plus its LR decomposition (owner card pending on whether to split it into a new bean). Branch claude/ihyq-branching-m1-7rv0kw. ETA 2026-12-23 18:00Z; failure deadline 2026-12-24 12:00Z.
