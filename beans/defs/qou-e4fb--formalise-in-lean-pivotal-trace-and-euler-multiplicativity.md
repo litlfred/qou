@@ -2,7 +2,7 @@
 # qou-e4fb
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited part of prop:euler-char-stability (pivotal trace, Euler characteristic of a fibre bundle)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -21,3 +21,5 @@ Cited in `prop:euler-char-stability` (egno2015, hatcher2002). Owner 2026-12-11, 
 2. χ(E) = χ(F)·χ(B) for a fibre bundle of finite CW complexes, or the finite cellular model of it, is in Lean.
 
 No sorry or new axioms, or the owner rules the citation sufficient.
+
+2026-12-22: claimed by thread "Complete the lifting and climax-volume results".
