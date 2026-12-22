@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:42:09Z
-updated_at: 2026-12-22T21:53:40Z
+updated_at: 2026-12-22T22:01:00Z
 parent: qou-n4nr
 ---
 
@@ -38,3 +38,12 @@ No change; template only, naive form excluded (`ConnectedSumAnnihilator.lean`). 
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T21:53:40Z_ — Claimed by visc-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Proved in Lean on a local branch (db347b427e; patch `open-conjectures-lane/hadamard-connected-sum.patch` in the project files), not yet in a pull request: it waits for an owner card.
+
+- `HadamardRecurrence.exists_recurrence_mul` (lean/MathlibExt/HadamardRecurrence.lean): over a commutative domain, recurrences of orders m and n with nonzero leading coefficients give a nontrivial recurrence of order at most m n for the product.
+- `ConnectedSumRecurrence.isQHolonomic_mul_order` (lean/QOU/BraidsAndKnots/ConnectedSumRecurrence.lean): the same for `QDiffOp` and `IsQHolonomic`, for q != 0 in a domain.
+
+Standard axioms only; ratchets clean; KG check passes. Not proved here: multiplicativity of the coloured Jones sequence under connected sum, which is cited.

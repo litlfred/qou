@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T22:45:51Z
-updated_at: 2026-12-22T21:54:01Z
+updated_at: 2026-12-22T22:01:00Z
 parent: qou-r9ih
 ---
 
@@ -96,3 +96,9 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T21:54:01Z_ — Claimed by visc-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Re-measured. The code fix is on main: `li_2_q_negative_continuation` in `computations/_li_2_q_util.py` is used by `li_2_q` for z < 0, and its self-test passes (worst relative disagreement 5.5e-66). The product formula is in Lean: `hasSum_neg_log_qPochhammer`, for 0 < p < 1 and |w| < 1.
+
+Left: `docs/canonical-derivation-cheat-sheet.md` still says the atom-word tower diverges for Z >= 2. Only the power series leaves its disc; the function is finite. The correction is on the same local branch as qou-blla. Complete this bean when it merges.
