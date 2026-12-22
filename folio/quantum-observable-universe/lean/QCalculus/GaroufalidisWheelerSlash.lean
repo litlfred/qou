@@ -30,6 +30,7 @@ set_option autoImplicit false
 namespace QOU.QCalculus.GaroufalidisWheelerSlash
 
 open Matrix
+open scoped MatrixGroups
 
 section MonoidCore
 
@@ -55,8 +56,13 @@ section CommRingCore
 
 variable {R : Type*} [CommRing R] {r : ℕ}
 
+/-- `ad − bc = 1` for `γ ∈ SL(2, ℤ)`. -/
+theorem entries_det (γ : SL(2, ℤ)) : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
+  have h := γ.det_coe
+  rwa [det_fin_two] at h
+
 /-- The automorphy factor `cτ + d` over any `[CommRing R]`. -/
-def jfac (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : R) : R :=
+def jfac (γ : SL(2, ℤ)) (τ : R) : R :=
   ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : R) * τ + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : R)
 
 /-- Unit diagonal weight cancellation over `[CommRing R]`. -/
