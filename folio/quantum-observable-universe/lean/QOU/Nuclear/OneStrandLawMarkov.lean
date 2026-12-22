@@ -21,8 +21,9 @@ denominator (`ratio_eq_tr2_of_markovTrace`).
 
 The traces this applies to exist in the package: the colimit trace
 `SeminormalRep.ocneanuMarkovTraceColimit q … z` is a `MarkovTrace` at every `z` (over a field,
-`q` generic), so in particular at `z = q³/(q² + 1)`. That instance, which needs a field, is
-`QOU.Transcendental.Nuclear.OneStrandLawColimit.ratio_eq_tr2_colimit`.
+`q` generic), so in particular at `z = q³/(q² + 1)`. Its parameter is the `z` it is built at
+(`ocneanuMarkovTraceColimit_z`, by `rfl`), so `hz` holds for it definitionally and the theorems
+below are not vacuous. (The instance needs a field, so it is not restated here.)
 
 Generic over `[CommRing F]` (§7c). No ordering, no `ℝ`.
 -/
