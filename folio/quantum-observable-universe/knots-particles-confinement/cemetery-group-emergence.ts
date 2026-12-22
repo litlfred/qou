@@ -1,18 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:cemetery-group-emergence",
+export default proposition({
+  label: "prop:cemetery-group-emergence",
   title:
-    "Cemetery group as the kernel of the observation functor",
-  lean: { ref: "qou:QOU.BraidsAndKnots.CemeteryGroupEmergence", validation: "stub" },
+    "The cemetery group is closed under induction",
+  lean: { ref: "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left" },
   uses: [
     "def:cemetery-group",
-    "conj:crystal-graph-realization",
-    "conj:gs-spectral-sum-finite",
   ],
   cites: [
     "khovanovlauda2009",
-    "brundankleshchev2009",
   ],
   tags: [
     "tier:S",
@@ -23,6 +20,7 @@ export default conjecture({
     "computational-shortcut",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Owner card 2026-12-22, verbatim \"Refine, then prove it\": with def:cemetery-group refined to tau vanishing on every residue sequence, the statement is proved for induction products on both sides. Lean: QOU.BraidsAndKnots.CemeteryGroupInduction (cemetery_ind_left, cemetery_ind_right; counterexample for the coarse kernel: coarse_kernel_not_closed). The induction character formula (Khovanov-Lauda 2009, Prop. 2.16, Lemma 2.20) is cited. The former crystal-path wording and the spectral-sum cutoff paragraph are in the fsh-guts bin (retired-blocks/knots-particles-confinement/2026-12-22-cemetery-refined); bean qou-mmes." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN, depends on a false upstream. Fields `inCemetery`, `tauImage` are free; `inCemetery := fun _ => False` satisfies the class. Upstream crystal-graph-realization is false as stated.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
   ],
 });
