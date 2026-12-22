@@ -9,7 +9,7 @@ tags:
     - lean-foundations
     - devacuify
 created_at: 2026-11-15T14:05:00Z
-updated_at: 2026-12-22T19:27:40Z
+updated_at: 2026-12-22T19:52:45Z
 parent: qou-6qbv
 ---
 
@@ -128,3 +128,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22T19:27:40Z — claimed: general-n path independence (thread 'Complete the universe chapter, blocks A–M')
 Working the open row `energy_path_independent` for every n. `heckeCompleted_normalForm_unique` (unconditional uniqueness of normal forms) is already on main, so the common-endpoint hypothesis in `thm:groebner-shirshov-energy` item 2 can be discharged. The Baer-* Hecke row is not part of this claim.
+
+## 2026-12-22T19:52:45Z — general-n path independence proved, waits on an owner card
+Branch `claude/energy-path-independence` (dbc064bbe6): `energyPathChange_completePath` and `exists_completePath` in `nuclear-interactions/groebner-shirshov-energy.lean`, for every n >= 1 and real q > 0, q != 1, with no confluence hypothesis; the headline `groebner_shirshov_energy_statement` carries it. Independent text-and-Lean review passed; KG-UPDATE PASS, paper-preflight pass, 14 strangler ratchets clean vs 62c6fa149c. Still open in this bean afterwards: the Baer-* Hecke row.
