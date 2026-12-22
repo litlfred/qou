@@ -2,14 +2,14 @@
 # qou-w3dm
 $schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-22T17:21:13Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-5vkl
 ---
 
@@ -183,3 +183,6 @@ Open follow-up for the owner: the q-beta §4a physical-weight harness (qbeta_jac
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 All 518 producers re-run; PR #17409 refreshes 275 witnesses whose values do not move. Moved: /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/w3dm-moved.tsv (128). Failed, over 60 s, or wrote no witness: w3dm-failed-timeout-notwritten.tsv in the same folder.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17409 merged (b8c4dc88b1d): all 518 producers re-run, 275 witnesses refreshed; 38 more are in the lane's third PR. The witnesses that moved and the producers that failed are tracked by qou-5glq (w3dm-moved.tsv, w3dm-failed-timeout-notwritten.tsv).

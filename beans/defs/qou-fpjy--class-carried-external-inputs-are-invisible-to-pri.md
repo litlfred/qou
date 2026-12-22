@@ -2,7 +2,7 @@
 # qou-fpjy
 $schema: bean/1.0.0
 title: 'Class-carried external inputs are invisible to #print axioms and the vacuity audit'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - honesty
     - reorg-2026-10-04
 created_at: 2026-08-16T12:55:03Z
-updated_at: 2026-12-15T12:44:51Z
+updated_at: 2026-12-22T18:34:24Z
 parent: qou-6qbv
 ---
 
@@ -102,3 +102,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8455, closed o
 Not closed. No scanner in scripts/ names this bean, and `#print axioms` still cannot see class-carried inputs by construction. Related live tool: scripts/lean-class-hypothesis-vacuity-probe.py. Remains a tooling gap.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 — claimed (thread "Register the missing library papers")
+Owner thread: cmsg_01H9cBvdoT3vcjHkS7QAyTqgYAQ53sgx7qrGc3Qgf1Hcvm. Set by the thread "Clear the stabilization platform chores" at the coordinator's request, because that thread cannot write to the bean store. Its log is round5/README.md.

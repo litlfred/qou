@@ -8,7 +8,7 @@ priority: high
 tags:
     - stabilization
 created_at: 2026-12-22T15:42:41Z
-updated_at: 2026-12-22T17:45:06Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-trd0
 ---
 
@@ -35,3 +35,6 @@ Part 1 waits on #17378.
 
 ## 2026-12-22 — four 17378 witnesses refreshed (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 PR litlfred/qou#17446 refreshes l1-ceiling-d-frame-remeasure, electron-mass-origin-probe, qbeta-binding-law-options and qbeta-network-dispersal-threshold. Moves: l1 ceilings (qou-92u9 regen); electron-mass P1 now FAILS (-2294 vs pinned 29.37 ppb; vev sigma=+1 ruling 2026-12-19); tau_n bare +9.3 ppm (same ruling). None caused by #17378.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+More moved witnesses from the li_2_q sweep: witness-sweep/zymu-moved.txt and zymu-failed-timeout.tsv. Some assertions turn false on re-run (qbeta-habiro-recursion, constit-factor-residual-phase5k, derive-binding-bond-type, binding-reeb-ratio-rho-free, pair-locality-shortfall, probe-9b-h-power-asymmetry).

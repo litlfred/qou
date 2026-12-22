@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-22T17:21:13Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-5vkl
 ---
 
@@ -208,3 +208,6 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 PR #17409. Remainder: marking a verdict needs-agent when a block field changes is upstream in folio-assistant.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PR #17409 merged (b8c4dc88b1d).

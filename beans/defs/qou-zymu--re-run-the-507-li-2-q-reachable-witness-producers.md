@@ -2,13 +2,13 @@
 # qou-zymu
 $schema: bean/1.0.0
 title: Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:03:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-5vkl
 ---
 
@@ -69,3 +69,6 @@ Was in-progress with no bean update since 2026-08-23 and no main commit naming i
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+354 witnesses made before the li_2_q fix re-run: 175 unchanged, about 20 more differ only in noise; refreshed in the third PR. 105 moved in the raw comparison; the 87 that stay after noise is removed are in witness-sweep/zymu-moved.txt, and 72 failed, timed out or wrote nothing (zymu-failed-timeout.tsv). The moves read so far come from later changes (convention D, the 2022 pins), not from the series. 48 older ones had already been re-run under qou-w3dm.

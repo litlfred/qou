@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-22T17:25:53Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-trd0
 ---
 
@@ -134,3 +134,6 @@ The notes above class what is left of the baseline as stale values that move on 
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
 Baseline on main is 68. Re-running each producer that writes its witness; those whose payload is unchanged are drained.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+14 witnesses drained in the third PR, including 8 that were new on main; the producers now stamp their output. Left: 61 baseline entries that move, exceed 240 s, or whose producer does not write the witness, plus ground-state-exact-maximum, one-valence-second-order and sodium-like-second-order (producer fixed or already stamping, long re-run needed).

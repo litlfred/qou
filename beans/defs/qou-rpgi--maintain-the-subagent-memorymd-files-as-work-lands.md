@@ -2,13 +2,13 @@
 # qou-rpgi
 $schema: bean/1.0.0
 title: Maintain the subagent MEMORY.md files as work lands
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T10:24:44Z
-updated_at: 2026-12-22T17:21:13Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-nu9d
 ---
 
@@ -207,3 +207,6 @@ Four agent-memory files over 200 lines are split; sections moved verbatim to sib
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 PR #17409. Complete on merge.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17409 merged (b8c4dc88b1d): every agent MEMORY.md is under 200 lines, no line lost.
