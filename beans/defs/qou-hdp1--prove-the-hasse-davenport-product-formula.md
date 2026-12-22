@@ -35,3 +35,9 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 ## Progress 2026-12-22 23:05Z
 - Slice A done on branch `claude/hasse-davenport-stickelberger` (head below): `MathlibExt/StickelbergerCongruence.lean`, namespace `Stickelberger`. `gaussSum_congr`: for an ideal I with p ∈ I, λ^(a+1) ∈ I and ω(x) ≡ x mod I, a!·Σ_{x<p} ω(x)^(p-1-a)(1+λ)^x + λ^a ∈ I (0 ≤ a ≤ p-2). Ring-first, any CommRing, no division, no `classical`; axioms propext/Classical.choice/Quot.sound only. Strangler diff clean vs e279a1d3e1; KG PASS.
 - Next: owner card for a PR; independent agreement review; then slice C.
+
+## Progress 2026-12-22 23:55Z
+- Slice A: PR 17763 (owner approved merge 23:21Z; handed to steward at 6a8354e9f9).
+- Slice C done on branch `claude/project-thread-dj3ne9` (head fb560ff5ae): `MathlibExt/HasseDavenportNorm.lean`. |g(χ)|²=q; both sides have |·|²=q^n; `norm_map_lhs_eq_norm_map_rhs` for characters valued in any domain K with injective σ : K → ℂ; `exists_pow_eq_one_of_lhs_eq_mul_rhs` (K a number field, R integral ⇒ R root of unity, Kronecker). `pow_ne_one_of_mul_pow_ne_one` derives χ^n ≠ 1 from the HD hypotheses. Independent review AGREE-WITH-NITS, nits applied. Strangler clean vs dff1746b24 with a base-ring exception entry (finite field F, number field K).
+- Open for E (found by review): HasseDavenportProduct is over ℂ; the transfer needs ℂ-valued χ, ρ, ψ to factor through a number field (ℚ(ζ_{p(q-1)})).
+- Next: slice D (integrality of R and R = 1 via the Stickelberger congruence).
