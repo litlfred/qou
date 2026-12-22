@@ -68,3 +68,8 @@ candidate lists, so each verdict below comes from reading the statement, its hyp
 - **True small lemmas or congruences whose hypotheses are in the statement, no change:** the rest.
   They will keep appearing in the audits; that is expected.
 - `MassCoefficientShadowPrice.shadow_price_weight_form` goes when PR 17515 merges.
+
+### 2026-12-22, after the owner's tap on the first batch (21:24:53Z, "Merge, retire old files")
+First batch: PR #17668 (issue #17667, DR-1846), waits for PR #17515. Second batch: moved to branch
+`claude/project-thread-e5cdx0-assumed-lean-2`, head 5302376b96, no PR until the owner answers card
+cmsg_01H9cBvdoT3vcjHkS7QAyTqg3W1ZaqBCCLE4wNq7sKASkb.
