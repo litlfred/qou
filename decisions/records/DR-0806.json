@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L116",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L116",
+      "ref": "docs/coordination/owner-rulings.md#L306",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L306",
       "quote": "Fix issues and resolving anomalies"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 116"
+      "note": "from owner-rulings.md line 306"
     }
   ],
   "summary": "Refresh the stale generation row and separate the leptons from the bosons on T(2,4)/T(2,6) by strand count (annular label, N31)",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "targetLabel": "docs/coordination/owner-rulings.md#L306",
   "tags": {
     "roles": [
       "adjudicator",

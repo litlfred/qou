@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L311",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L311",
+      "ref": "docs/coordination/owner-rulings.md#L504",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L504",
       "quote": "You do that with siblings and then foreground is for math and research"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 311"
+      "note": "from owner-rulings.md line 504"
     }
   ],
   "summary": "Infrastructure work goes to background agents; the foreground is for maths and research",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L311",
+  "targetLabel": "docs/coordination/owner-rulings.md#L504",
   "tags": {
     "roles": [
       "adjudicator",

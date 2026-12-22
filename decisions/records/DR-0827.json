@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L890",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L890",
+      "ref": "docs/coordination/owner-rulings.md#L1087",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1087",
       "quote": "Yes ... No fractions. Lots doing divided powers. Follow corpus"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 890"
+      "note": "from owner-rulings.md line 1087"
     }
   ],
   "summary": "No fractions in Core restatements: rational constants such as 1/2, 3/8, 2/3 do not enter a commutative-ring statement as `⅟2`, `Invertible 2` or `Ring.inverse` of a numeral",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L890",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1087",
   "tags": {
     "roles": [
       "adjudicator",

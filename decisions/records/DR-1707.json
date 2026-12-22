@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1707",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "decides": "Start a new 12-hour merge grant for the steward?",
+  "statement": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L72",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L72",
+      "quote": "Grant 12 hours"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 72"
+    }
+  ],
+  "summary": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "createdAt": "2026-12-20",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L72",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

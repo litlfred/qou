@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1359",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "decides": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "statement": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n).",
+  "topics": [
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L171",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L171"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14263",
+      "url": "https://github.com/litlfred/qou/pull/14263"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #14263"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 171"
+    }
+  ],
+  "summary": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L171",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14263",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
