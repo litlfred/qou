@@ -2,16 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1843",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
-  "decides": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
-  "statement": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges.",
+  "kind": "change-set",
+  "title": "Open a pull request for three newly proved cited results",
+  "decides": "Open a pull request for three newly proved cited results?",
+  "statement": "Open a pull request with the Lean proofs of the tensor-power braid action and the two-variable hook telescope, the corrected Lean reference of the division theorem, and the matching notes and proof text.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -21,49 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Hold it",
+      "label": "Open it",
+      "chosen": true
+    },
+    {
+      "label": "Open it, Lean only",
+      "chosen": false
+    },
+    {
+      "label": "Do not open it yet",
       "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1661",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1661",
-      "quote": "Open the pull request"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7VwShApNTeKJySPKBoXZeA"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17462",
-      "url": "https://github.com/litlfred/qou/pull/17462"
-    },
-    {
       "kind": "issue",
-      "ref": "#8902",
-      "url": "https://github.com/litlfred/qou/issues/8902"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-slid"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #17462; issue #8902; bean qou-slid"
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/issues/17098"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -74,24 +60,16 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1661"
     }
   ],
-  "summary": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
+  "summary": "Open a pull request for three newly proved cited results",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1661",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -105,18 +83,11 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17462",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

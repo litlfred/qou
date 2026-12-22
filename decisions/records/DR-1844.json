@@ -2,18 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1844",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
-  "decides": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
-  "statement": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each variable in the jet object and jet prolongation blocks; ask again before it merges.",
+  "kind": "change-set",
+  "title": "Add fourteen more proved results to the pull request of the three cited results",
+  "decides": "Add fourteen more proved results to the next pull request?",
+  "statement": "The pull request for issue #17098 carries seventeen results: the three approved earlier and the fourteen listed in the issue comment, with their changed statements and the base-ring exception for the classification of genus-2 curves with a symmetry of order 5. Merging is a separate decision.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "knots",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -23,57 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Lean proof only",
+      "label": "Add all fourteen",
+      "chosen": true
+    },
+    {
+      "label": "Open the fourteen separately",
       "chosen": false
     },
     {
-      "label": "Added hypothesis only",
-      "chosen": false
-    },
-    {
-      "label": "Change nothing",
+      "label": "Not yet",
       "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1662",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1662",
-      "quote": "Both in one pull request"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDs1cjQvVhw56g1V4eWyqGG"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANQZcQ8hiNuteLF2TLAxg3"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17464",
-      "url": "https://github.com/litlfred/qou/pull/17464"
-    },
-    {
       "kind": "issue",
-      "ref": "#17400",
-      "url": "https://github.com/litlfred/qou/issues/17400"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-k7vm"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #17464; issue #17400; bean qou-k7vm"
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/issues/17098"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -84,24 +60,16 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1662"
     }
   ],
-  "summary": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
+  "summary": "Add fourteen more proved results to the pull request of the three cited results",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1662",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -115,18 +83,11 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17464",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -31,7 +31,7 @@
     "classical-limit",
     "structural-obstruction"
   ],
-  "leanRef": "qou:QOU.MassTheory.BondFactorClassicalFloor.b3corpus_classical",
+  "leanRef": "qou:QOU.MassTheory.b3corpus_classical",
   "text": "body-number-expansion-classical-floor.md",
   "provenance": "authored"
 }

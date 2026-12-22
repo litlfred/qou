@@ -1,34 +1,43 @@
-**Step 1 — maximal crossings.** A perfect matching of $[2n]$ has at most
-$\binom{n}{2}$ crossings, attained by
-$M^\star = \{(i,\, n+i) : 1 \le i \le n\}$. For $i < j \le n$ the arcs
-interleave, $i < j < n+i < n+j$, so all $\binom{n}{2}$ arc-pairs cross; and no
-matching can exceed $\binom{n}{2}$ because that is the total number of arc-pairs.
+Write $[k]_q = 1 + q + \cdots + q^{k-1}$, and let $T(N) = \sum_\pi q^{\mathrm{cr}(\pi)}$ be the sum over the perfect matchings of $N$ points on a line. It is $0$ for odd $N$, and $T(2n) = T_n(q)$. The proof has five steps: the Fock space fails, the moments grow, a recurrence explains them, the recurrence gives the Hankel determinants and a measure, and the growth excludes a moment-generating function.
 
-**Step 2 — super-exponential lower bound.** Each summand $q^{\mathrm{cr}(\pi)}$
-is positive, so retaining only the $M^\star$ term,
+**Step 1: no $q$-Fock space.** Take two modes with $a_i a_j^\dagger - q\, a_j^\dagger a_i = \delta_{ij}$ and a vacuum $\Omega$ with $a_i\Omega = 0$, on a space where $a_i^\dagger$ is adjoint to $a_i$. Moving annihilators to the right gives $\|a_1^\dagger a_2^\dagger\Omega\|^2 = \|a_2^\dagger a_1^\dagger\Omega\|^2 = \|\Omega\|^2$, and the inner product of these two vectors is $q\|\Omega\|^2$. Hence
+
 $$
-  T_n(q) \;\ge\; q^{\binom{n}{2}}
-  \;=\; \exp\!\Big( \tfrac{n(n-1)}{2}\,\ln q \Big)
-  \;=\; \exp\!\big(\Theta(n^2)\big),
+  \big\| a_1^\dagger a_2^\dagger\Omega - a_2^\dagger a_1^\dagger\Omega \big\|^2 = 2(1-q)\,\|\Omega\|^2 .
 $$
-since $\ln q > 0$. The exponent is **quadratic** in $n$, so $T_n(q)$
-outgrows $c^{\,n}$ for every constant $c$ — super-exponential divergence.
 
-**Step 3 — no $q$-Fock realisation.** By Bożejko–Speicher \cite{bozejko-speicher1991}, the $q$-deformed
-commutation relations $a_i a_j^{\dagger} - q\, a_j^{\dagger} a_i = \delta_{ij}$
-admit a positive (Fock-space) representation **iff** $-1 \le q \le 1$. At
-$q > 1$ the associated Gram form fails to be positive semi-definite, so no
-$q$-Gaussian state on the $q$-Fock space exists.
+For $q > 1$ the right side is negative unless $\Omega = 0$. This is the easy half of the theorem of Bożejko and Speicher \cite{bozejko-speicher1991}. With a single mode the obstruction is absent, because there is nothing to antisymmetrise.
 
-**Step 4 — a measure still exists.** The moments $T_n$ are those of the
-three-term recurrence $x\,p_k = p_{k+1} + [k]_{q}\, p_{k-1}$ with
-$[k]_q = 1 + q + \cdots + q^{k-1}$ (the Touchard–Riordan expansion of the
-$q$-Hermite moments). For $q > 1$ every coefficient $[k]_{q}$ is positive, so
-the Hankel determinants equal $\prod_{k=1}^{n-1}[k]_{q}^{\,n-k} > 0$ by the Heilermann (Flajolet–Viennot) formula for a Jacobi recurrence, and, by
-Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \cite{simon1998}), probability measures with moments $T_n(q)$ exist (for
-example $\det H_3 = 1 + q$). None of them has a finite moment-generating function: if
-$\mathbb{E}\,e^{t|x|} < \infty$ for some $t > 0$, then
-$T_n = \mathbb{E}\,x^{2n} \le (2n)!\,t^{-2n}\,\mathbb{E}\,e^{t|x|} = \exp(O(n \ln n))$,
-contradicting the quadratic exponent of Step 2 (this step is argued here and not formalised). The obstruction
-is therefore to the Fock-space construction, not to the existence of a
-measure. $\square$
+**Step 2: super-exponential growth.** In the matching $i \leftrightarrow n+i$, $1 \le i \le n$, any two arcs cross, so it has $\binom{n}{2}$ crossings. All terms of $T_n(q)$ are positive, so $T_n(q) \ge q^{n(n-1)/2}$. The exponent is quadratic in $n$, and $T_n(q)$ outgrows $c^n$ for every constant $c$.
+
+**Step 3: matchings and the $q$-Hermite recurrence.** Let $H_0 = 1$, $H_1 = x$ and $xH_k = H_{k+1} + [k]_q H_{k-1}$. Call an arc of a partial matching *open* if its right end is not yet placed, and count a crossing whenever an open arc starts under a closed one. Then
+
+$$
+  x^N = \sum_{f} q^{\mathrm{cr}(f)} H_{\mathrm{open}(f)}(x),
+$$
+
+where $f$ runs over the partial matchings of $N$ points. To see this, add a point on the right. It either opens an arc, which gives the term $H_{k+1}$, or it closes one of the $k$ open arcs. Closing the arc with $j$ open arcs to its right adds exactly $j$ crossings, so the $k$ choices together give $1 + q + \cdots + q^{k-1} = [k]_q$. This is the recurrence for $xH_k$. Consequently, a linear functional that sends $1$ to $1$ and kills $H_k$ for all $k \ge 1$ has the moments $T(N)$.
+
+**Step 4: Hankel determinants.** Let $c(N,k)$ be the sum of $q^{\mathrm{cr}(f)}$ over the partial matchings of $N$ points with $k$ open arcs. Cut a perfect matching of $i + j$ points after the $i$-th point. If $k$ arcs cross the cut, the left part has $k$ open arcs, so does the mirror image of the right part, and the ways of joining them contribute $[k]_q! = [1]_q\cdots[k]_q$. So
+
+$$
+  T(i+j) = \sum_k c(i,k)\, c(j,k)\, [k]_q! .
+$$
+
+The numbers $c(i,k)$ vanish for $k > i$ and $c(i,i) = 1$. The Hankel form of size $n$ is therefore a diagonal form with entries $[0]_q!, \ldots, [n-1]_q!$ in a basis reached by a unitriangular change, and its determinant is $\prod_{k<n}[k]_q! = \prod_{k=1}^{n-1}[k]_q^{\,n-k} > 0$. For example, the determinant of size $3$ is $1 + q$.
+
+**Step 5: a measure.** Put $v = \tfrac14\ln q$. Let $\xi$ be Gaussian with variance $v$ and mean $v$ or $-v$, each with probability $\tfrac12$, and let
+
+$$
+  x = \frac{2\sinh\xi}{\sqrt{q-1}} .
+$$
+
+By Step 3 it is enough that $\mathbb{E}\,H_k(x) = 0$ for $k \ge 1$. For odd $k$ this holds because $H_k$ is odd and the law of $\xi$ is symmetric. For even $k$ the two means give the same value, so take the mean $v$. With $P_k = (q-1)^{k/2}H_k(x)$ the recurrence is $P_{k+1} = (e^{\xi} - e^{-\xi})P_k - (q^k - 1)P_{k-1}$, and the Gaussian integral $g(m) = \mathbb{E}\,e^{m\xi} = q^{m/4 + m^2/8}$ gives, by induction on $k$ for all $m$ at once,
+
+$$
+  \mathbb{E}\,\big(P_k\, e^{m\xi}\big) = g(m+k)\prod_{i=0}^{k-1}\Big(1 - q^{\,i-(m+k)/2}\Big).
+$$
+
+At $m = 0$ and $k = 2l \ge 2$ the factor $i = l$ is zero. So the law of $x$ is a probability measure whose moments are $T(N)$, and all its moments are finite.
+
+**No moment-generating function.** Let $\mu$ be any measure with these moments, and suppose $M = \int e^{t|x|}\,d\mu$ is finite for some $t > 0$. Since $(t|x|)^{2n} \le (2n)!\,e^{t|x|}$, Step 2 gives $q^{n(n-1)/2} \le T_n(q) \le (2n)!\,t^{-2n}M$ for every $n$. The ratio of consecutive terms of $q^{n(n-1)/2}t^{2n}/(2n)!$ is $q^n t^2/((2n+1)(2n+2))$, which tends to infinity, so this is impossible. The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\square$
