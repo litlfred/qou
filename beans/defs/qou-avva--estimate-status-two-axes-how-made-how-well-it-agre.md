@@ -2,10 +2,10 @@
 # qou-avva
 $schema: bean/1.0.0
 title: 'Estimate status: two axes (how made × how well it agrees) in qou''s accuracy tables'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-22T15:23:56Z
+updated_at: 2026-12-22T16:57:46Z
 parent: qou-myts
 ---
 
@@ -27,3 +27,6 @@ _2026-12-22T15:23:38Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — PR open (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 Owner tapped "Do the full change now" (15:14:37Z). PR litlfred/qou#17340 (issue #17339), head 865c7d1868: agreement status linked per row in the ACCURACY tables, both axes per scored row id in accuracy-headlines.witness.json (`estimateStatus.rows`), owner-rulings row. Muon row reads Conditional + discrepant (9.70σ); its Conditional relabel already landed 2026-12-12. Handed to the merge steward. Complete when #17340 merges.
 Checked against qou `main` at `f4772169935c`.
+
+## 2026-12-22 — completed (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR litlfred/qou#17340 merged 16:21Z: ACCURACY.md agreement column links to the estimate-status glossary, and accuracy-headlines.witness.json carries the two-axis estimateStatus block (29 rows).
