@@ -1,69 +1,69 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T22:12:56.939237+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "computedAt": "2026-12-22T23:28:54.672492+00:00",
+  "commitSha": "65d2cd37e51a3f66d03fd4c526fc99d9ac05b131",
   "assertions": [
     {
       "name": "closed_form_B_matches_transfer_D",
-      "computed": 8.534645236824293e-51,
-      "expected": 0.0,
+      "computed": "8.53464523682429250375893624818300251907784013751036511128301e-51",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
     },
     {
       "name": "expansion_sums_exactly_to_B_pred_D",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
     },
     {
       "name": "closed_form_B_matches_transfer_T",
-      "computed": 1.9252284648224147e-50,
-      "expected": 0.0,
+      "computed": "1.92522846482241458900201735329217047144171288731430746019120e-50",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
     },
     {
       "name": "expansion_sums_exactly_to_B_pred_T",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
     },
     {
       "name": "closed_form_B_matches_transfer_3He",
-      "computed": 2.1376651267377164e-50,
-      "expected": 0.0,
+      "computed": "2.13766512673771633285352444246468766604416086091402802988540e-50",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
     },
     {
       "name": "expansion_sums_exactly_to_B_pred_3He",
-      "computed": 1.0053823416929744e-87,
-      "expected": 0.0,
+      "computed": "1.00538234169297439807401409638118925168132413695988727093485e-87",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
     },
     {
       "name": "closed_form_B_matches_transfer_4He",
-      "computed": 2.4397399692329873e-50,
-      "expected": 0.0,
+      "computed": "2.43973996923298710900487251563607590695480788973831823255859e-50",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
     },
     {
       "name": "expansion_sums_exactly_to_B_pred_4He",
-      "computed": 5.026911708464872e-88,
-      "expected": 0.0,
+      "computed": "5.02691170846487199037007048190594625840662068479943635467423e-88",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 76,
+  "durationMs": 72,
   "computation": "probe-9b-manybody-expansion",
   "scriptFile": "probe_9b_manybody_expansion.py",
-  "scriptHash": "cd2163a707e5",
+  "scriptHash": "574e26d81796",
   "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 85,

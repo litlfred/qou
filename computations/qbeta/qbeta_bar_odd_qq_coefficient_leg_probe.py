@@ -93,7 +93,7 @@ from qou_substrate import codata as _codata  # noqa: E402
 # energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
 # 2022 since the owner ruling of 2026-12-22.
 from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
-Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)  # float64-intentional: the recorded reference is a binary64 value
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 set_compute_dps()
@@ -359,7 +359,7 @@ def main() -> int:
         "witness_reference_Q_NEUTRON_MEV": repr(Q_NEUTRON_MEV),
         "witness_reference_type": type(Q_NEUTRON_MEV).__name__,
         "m_n_literal_rounding_dropped_MeV": fmt(dropped, 6),
-        "rel_7118": fmt(rel_7118, 6),
+        "rel_7118": fmt(rel_7118, 6),  # float64-intentional: measures the binary64 reference
         "registry_Q_beta_MeV": fmt(q_reg, 20), "registry_err_MeV": fmt(q_reg_err, 6),
         "registry_source": "qou_substrate.codata: 'neutron-proton mass difference energy equivalent in MeV' = "
                            f"{row.value_str}({row.uncertainty_str}) minus 'electron mass energy equivalent in MeV'",
