@@ -9,7 +9,7 @@ diagonal `G → G × G` sends it to `(i₁)_* x + (i₂)_* x`, where `i₁, i₂
 inclusions.  Over a field the Künneth formula turns this into the usual condition
 `Δ x = x ⊗ 1 + 1 ⊗ x`; the definition below needs no Künneth formula.
 
-The rational K-group `K_n(R)_ℚ` of a commutative ring is defined here as the primitive part of
+The rational K-group `K_n(R)_ℚ` of a ring is defined here as the primitive part of
 `H_n(GL(R); ℚ)`, for `n ≥ 1`.
 
 ## Main definitions and results
@@ -148,9 +148,9 @@ end Homology
 
 section Ring
 
-/-- In degree 1 the primitive part of `H_1(GL(R); k)` is `K_1(R) ⊗ k`, for every commutative ring
-`R` and every commutative ring of coefficients `k`. -/
-noncomputable def primitiveKOneEquiv (R : Type u) [CommRing R] :
+/-- In degree 1 the primitive part of `H_1(GL(R); k)` is `K_1(R) ⊗ k`, for every ring `R`
+and every commutative ring of coefficients `k`. -/
+noncomputable def primitiveKOneEquiv (R : Type u) [Ring R] :
     primitiveHomology k (stableGL R) 1 ≃+ Additive (KOne R) ⊗[ℤ] k :=
   ((LinearEquiv.ofEq _ _ (primitiveHomology_one k (stableGL R))).trans
       Submodule.topEquiv).toAddEquiv.trans <|
@@ -159,7 +159,7 @@ noncomputable def primitiveKOneEquiv (R : Type u) [CommRing R] :
         (MulEquiv.toAdditive (kOneEquivAbelianization R).symm).toIntLinearEquiv
         (LinearEquiv.refl ℤ k)).toAddEquiv
 
-variable (R : Type) [CommRing R]
+variable (R : Type) [Ring R]
 
 /-- The rational K-group `K_n(R)_ℚ` for `n ≥ 1`: the primitive part of `H_n(GL(R); ℚ)`.
 Its identification with `π_n(BGL(R)⁺) ⊗ ℚ` is cited (Milnor and Moore), not proved. -/
