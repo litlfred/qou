@@ -283,3 +283,5 @@ Option 1, tightened: https://github.com/litlfred/qou/pull/17461 (issue #17460). 
 
 ## 2026-12-22 18:02Z
 PR #17468 (issue in its body): the per-declaration inheritance check. 37 of 213 flagged files read as inherited. Close when it merges.
+
+- 2026-12-22 18:46Z: PR 17461 closed as superseded by PR 17468 (stricter per-declaration rule, with tests). Completes when 17468 merges. (session_01Qmmkt5ZMWZazqDu6gwQaua)
