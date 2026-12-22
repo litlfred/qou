@@ -3,7 +3,7 @@
 **Date:** 2026-12-22. **Preregistration:** [`2026-12-22-c1-third-site-apparent-PREREGISTRATION.md`](2026-12-22-c1-third-site-apparent-PREREGISTRATION.md)
 (committed first, 8297266920). **Probe:** [`computations/probes/c1_third_site_apparent_probe.py`](../../computations/probes/c1_third_site_apparent_probe.py)
 → `c1-third-site-apparent.witness.json` (sha256 prefix `11f4340199a8`), all checks pass, exact arithmetic in `ℚ(√D)`.
-**Owner authority:** card R1, option A (DR-1162). **Scope:** (b) for `|q| < 1` (a proof, §2); (a) for `q > 1` (four
+**Owner authority:** card R1, option A (DR-1166; the preregistration, committed before the renumbering, calls it DR-1162). **Scope:** (b) for `|q| < 1` (a proof, §2); (a) for `q > 1` (four
 sample points, §3). No measured value enters; `q₀` is not used.
 
 ## 1. Result
