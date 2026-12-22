@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T22:31:07Z
-updated_at: 2026-12-22T22:50:46Z
+updated_at: 2026-12-22T22:54:56Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -25,3 +25,6 @@ Z0–Z6 compile, sorry-free, in the project folder weil-riemann-roch/: Riemann�
 
 ## 2026-12-22 — done in the project folder (session_01Qmmkt6Zw27qmx77N15X63w)
 Z0–Z10 in weil-riemann-roch/ (statements: Z-README.md), sorry-free, axioms propext/Classical.choice/Quot.sound. Every statement listed above is proved for every finite separable F over k(x), k finite, with no hypothesis on the field of constants. F. K. Schmidt's theorem and N_r = number of rational places over F_{q^r} are proved, not assumed, from package 3 (C1–C8). Not in the repo: waits for #17603 and the owner's card for the math PR.
+
+## 2026-12-22 — handed over
+The classical tactic is removed from Z0–Z10 (DecidableEq hypotheses where needed, owner card 2026-12-05). Handed to the thread "Prove Weil's bound for curves in Lean" for the port into qou, on one owner card with R*, B*, RH* and C*. Close this item when that PR merges.
