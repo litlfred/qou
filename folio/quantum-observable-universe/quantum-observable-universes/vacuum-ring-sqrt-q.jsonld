@@ -15,7 +15,8 @@
   "title": "Ribbon half-twist square root of $q$ over the aether ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion"
   ],
   "tags": [
     "vacuum-ring",
@@ -24,7 +25,7 @@
     "inertia",
     "ribbon"
   ],
-  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQ",
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.VacuumRingLoopSquare",
   "text": "vacuum-ring-sqrt-q.md",
   "provenance": "authored"
 }

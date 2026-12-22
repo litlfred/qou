@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.3",
-  "computedAt": "2026-12-19T13:58:32.539643+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2026-12-22T11:27:24.398528+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "reeb_rotation_pn_difference",
@@ -13,16 +13,18 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 16,
+  "durationMs": 15,
   "computation": "reeb-rotation-pn-test-reeb",
   "scriptFile": "reeb_rotation_pn_test.py",
-  "scriptHash": "e641e1860091",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "e7fc8ee5d1a1",
+  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
@@ -316,7 +318,7 @@
       "reeb_rotation_distinguishes_pn": false,
       "modulus_writhe_distinguishes_pn": true
     },
-    "experimental_mn_minus_mp_MeV": "1.29333235999999995868847690871916711330413818359375000000000",
+    "experimental_mn_minus_mp_MeV": "1.29333236",
     "mev_scale_status": "writhe channel differs but has NO derived MeV scale on the substrate; the only tr_M→MeV map is the m_p calibration (E0_MEV = m_p/tr_M(proton)), so mapping Δlog|det| → MeV would be a FITTED constant (RED, latent fit). Reeb-rotation channel is degenerate (no signal at all)."
   },
   "caveats": [
