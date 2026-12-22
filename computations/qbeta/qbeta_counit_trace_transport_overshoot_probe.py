@@ -33,9 +33,11 @@ that is arithmetic, not measurement.
 
 Exact mpmath at 60 dps end-to-end; no float64. NO fit, NO c_k, NO wiring.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import datetime, hashlib, json, os, subprocess, sys
-sys.path.insert(0, "/home/user/qou/computations")
-sys.path.insert(0, "/home/user/qou/computations/substrate")
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations"))
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations/substrate"))
 
 import mpmath as mp
 from mpmath import mpf, sqrt

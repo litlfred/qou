@@ -148,5 +148,10 @@
  ],
  "passed": 3,
  "total": 3,
- "ms": 1994
+ "ms": 2880,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:30:51.925265+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_discordance_split.py",
+ "scriptHash": "092bd6456d01",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

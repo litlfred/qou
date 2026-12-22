@@ -17,7 +17,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.StandardModel.QuarkWords.up_mem_of_down_mem",
   },
-  tags: ["standard-model", "quarks", "strong-cp", "generations"],
+  tags: ["standard-model", "quarks", "strong-cp", "generations", "key-result"],
   authorNotes: [
     {
       kind: "status",

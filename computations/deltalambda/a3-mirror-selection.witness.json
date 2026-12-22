@@ -72,5 +72,10 @@
  ],
  "passed": 3,
  "total": 3,
- "ms": 0
+ "ms": 0,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:29:29.450808+00:00",
+ "scriptFile": "wlambda_binding_a3_mirror_selection.py",
+ "scriptHash": "98ae03aad1bd",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

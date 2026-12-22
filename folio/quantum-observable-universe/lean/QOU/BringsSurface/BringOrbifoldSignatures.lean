@@ -57,7 +57,9 @@ The two tables are computed by `computations/probes/bring_orbifold_signatures_pr
 builds the `(2,4,5)` barycentric triangulation (240 triangles, on which `S₅ × C₂` acts simply
 transitively) and takes the quotient complex: orbits of cells, stabilisers, mirror edges,
 2-colouring for orientability. The `B/(H × c)` table is data checked here for consistency, not
-derived in Lean. Burnside's lemma and the orbifold Euler characteristic (Thurston) are cited.
+derived in Lean. For `B/H` the table is proved for every subgroup `H` in
+`BringQuotientClassification.lean` (`quotient_signature`), including Burnside's lemma and the
+list of 19 classes; for `B/(H × c)` the orbifold Euler characteristic (Thurston) is cited.
 No empirical value enters.
 
 -- Ref: [thurston1978] W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, ch. 13.

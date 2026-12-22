@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation",
     "papers/quantum-observable-universe/blocks/def-q-fourier-model",
     "papers/quantum-observable-universe/blocks/prop-q-fourier-model-spectral-sobolev",
+    "papers/quantum-observable-universe/blocks/prop-q-integer-square-bounds",
     "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl"
   ],
   "proofs": [

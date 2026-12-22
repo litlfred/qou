@@ -37,8 +37,6 @@ noncomputable instance figureEight : MostowRigidity FigureEight where
     have := QOU.Knot.Cl_2_pi_div_three_pos
     show (0 : ℝ) ≤ 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
     linarith
-  mostow_gap := 0.5  -- :leanval[mostow_gap_4_1]
-  mostow_gap_pos := by norm_num
 
 /-- **Volume comparison: unknot < figure-eight**. -/
 theorem unknot_volume_lt_figureEight_volume :
@@ -48,7 +46,7 @@ theorem unknot_volume_lt_figureEight_volume :
   linarith
 
 /-- **Concrete instance: `5_2` knot complement**, keyed on the exact constant
-`QOU.Knot.FiveTwoVolume.VOL_5_2 = 3 · D(fiveTwoShape)` and conservative lower gap `0.3 < 0.33584`. -/
+`QOU.Knot.FiveTwoVolume.VOL_5_2 = 3 · D(fiveTwoShape)`. -/
 noncomputable instance knot5_2 : MostowRigidity Knot5_2 where
   volume := QOU.Knot.FiveTwoVolume.VOL_5_2
   volume_nonneg := by
@@ -56,19 +54,11 @@ noncomputable instance knot5_2 : MostowRigidity Knot5_2 where
     have := QOU.Archimedean.BlochWignerPositive.blochWigner_lob_pos
       QOU.Knot.FiveTwoVolume.fiveTwoShape_im_pos
     linarith
-  mostow_gap := 0.3
-  mostow_gap_pos := by norm_num
 
 /-- **Volume comparison: figure-eight < 5_2**. -/
 theorem figureEight_volume_lt_knot5_2_volume :
     volumeInvariant FigureEight < volumeInvariant Knot5_2 := by
   show QOU.Knot.FigureEightVolume.VOL_4_1 < QOU.Knot.FiveTwoVolume.VOL_5_2
   exact QOU.Knot.FiveTwoVolumeChord.VOL_4_1_lt_VOL_5_2
-
-example : (0 : ℝ) < (inferInstance : MostowRigidity FigureEight).mostow_gap :=
-  mass_eigenvalue_isolated FigureEight
-
-example : (0 : ℝ) < (inferInstance : MostowRigidity Knot5_2).mostow_gap :=
-  mass_eigenvalue_isolated Knot5_2
 
 end QOU.Encounter.MostowRigidity

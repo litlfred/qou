@@ -66,7 +66,7 @@ import json
 import pathlib
 
 from mpmath import (arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -74,6 +74,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import all_roots_mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 # Raise precision BEFORE the module-scope constant below is built.  Without
@@ -103,7 +104,7 @@ def saddle_V(y, branch):
 
 
 def split_roots(coeffs):
-    rs = polyroots(coeffs, maxsteps=600, extraprec=2000)
+    rs = all_roots_mp(coeffs)
     up = [r for r in rs if im(r) > mpf(10) ** -40][0]
     dn = [r for r in rs if im(r) < -(mpf(10) ** -40)][0]
     real = [r for r in rs if fabs(im(r)) < mpf(10) ** -40][0].real
@@ -186,7 +187,7 @@ def main() -> int:
     galois_D = sum(bloch_wigner(r) for r in (y1, y2, y3))
     others = mpf(0)
     for co in [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 2, -3), (2, -1, 5), (7, -2, 4)]:
-        rs = polyroots([1, 1, 0, -1], maxsteps=600, extraprec=2000)
+        rs = all_roots_mp([1, 1, 0, -1])
         others = max(others, fabs(sum(
             bloch_wigner(co[0] + co[1] * r + co[2] * r ** 2) for r in rs)))
     gates.append({

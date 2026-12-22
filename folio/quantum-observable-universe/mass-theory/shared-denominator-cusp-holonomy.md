@@ -52,18 +52,18 @@ polynomial $(x; q_0)_n$ controls the algebraic singularities, the
 classical $\mathrm{Li}_2$ branch structure, and the Thurston cusp
 equations.
 
-**Proof sketch (modulo the upstream conjectures)**
+**Proof sketch (modulo the upstream conjecture)**
 
 Assume
 ([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
 and
-([Archimedean limit](#conj:dilogarithm-archimedean-limit)).
+([Archimedean limit](#thm:dilogarithm-archimedean-limit)).
 
 1. **Algebraic side** ([q-Pochhammer partial product §interpretation](#def:q-pochhammer-partial-product)).
    The denominator $(x; q)_n$ has $n$ simple zeros at $x = q^{-k}$
    for $k = 0, \dots, n-1$. Each is a simple pole of $\Phi_n(x; q)$.
 
-2. **Archimedean side** ([Archimedean limit](#conj:dilogarithm-archimedean-limit)).
+2. **Archimedean side** ([Archimedean limit](#thm:dilogarithm-archimedean-limit)).
    Under Faddeev's scaling, $(1 - q) \log \Phi_n(x; q) \to
    \mathrm{Li}_2(x)$. The poles of $\Phi_n$ map to the logarithmic
    branch point of $\mathrm{Li}_2$ at $t = 1$ in the integrand
@@ -135,7 +135,7 @@ locus.
 Stated conditional on
 ([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
 and
-([Archimedean limit](#conj:dilogarithm-archimedean-limit)). The
+([Archimedean limit](#thm:dilogarithm-archimedean-limit)). The
 shared-denominator statement is a conditional result over a hypothesis
 that is **not known to hold**: the conjecture is open.
 

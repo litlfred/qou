@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.StandardModel.AnomalousMomentSumRule.kappa_of_sum_rule" },
   uses: ["def:photon"],
   cites: ["pascalutsa2004", "gerasimov1966", "drellhearn1966", "schwinger1948", "eides2001"],
-  tags: ["electron", "anomalous-moment", "compton-scattering", "sum-rule", "lamb-shift", "ring-first"],
+  tags: ["electron", "anomalous-moment", "compton-scattering", "sum-rule", "lamb-shift", "ring-first", "key-result"],
   authorNotes: [
     {
       kind: "status",
