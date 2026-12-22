@@ -6,8 +6,8 @@ status: in-progress
 type: task
 tags:
     - lean-formalisation
-created_at: 2026-12-22T22:30:00Z
-updated_at: 2026-12-22T23:20:00Z
+created_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T22:39:00Z
 parent: qou-8e6n
 ---
 
@@ -22,7 +22,7 @@ Bombieri's bound over F_{q^r} and F. K. Schmidt's theorem both need it.
 
 Entry into qou waits for PR #17603 and for the owner's answer on a card.
 
-## 2026-12-22T22:30Z — claimed (session_01Qmmkt9Hvw5479z7icGKYB6, thread "Prove constant field extensions keep the genus")
+## 2026-12-22T22:21Z — claimed (session_01Qmmkt9Hvw5479z7icGKYB6, thread "Prove constant field extensions keep the genus")
 Files go to the project folder weil-riemann-roch/ as C*.lean. Results are stated as generally as they hold (owner, 2026-12-22: "Do everything as general as possible").
 Route: the integral closure commutes with separable algebraic base change (coordinates are traces), so both charts and H¹(0) base-change; places over v are the maximal ideals of k' ⊗ κ(v).
 
