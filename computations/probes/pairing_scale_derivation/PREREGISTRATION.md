@@ -25,3 +25,26 @@ I did a back-of-envelope estimate before writing this, and I declare it here: a 
   magnitude below the ¹S₀ scale, because the ¹S₀ channel is near-resonant and a first-order contact cannot produce
   that.
 * Comparison label only: the paper's 4·A^(−1/3) MeV.
+
+## Addendum 1: does the light-sector cell count already stagger? (owner, 2026-12-22 11:05Z, "Keep closing gaps"; pushed before it runs)
+
+This was prompted by bean qou-hkab's result (RESULTS, "Related result"): exact traces on odd-A graphs stagger by about
+±2.72 with exponent 0. The light-sector producer adds its own even-even pairing (3/2)w_tet/√A on top of a discrete
+cell count, and ⁴He's +(3/4)w_tet is part of that. If the cell count already staggers, the added term counts pairing
+twice, as the Coulomb did (bulk_coefficients_derived §16).
+
+**Test.** `light_k0.py` runs the production producer twice, with nothing else changed:
+* as is, called P;
+* with the light pairing removed, called K0. The two light-only uses of `kramers_scale` (dp_l and ⁴He's
+  +kramers/2) are set to 0. The bulk pu = 3w_tet/√A is untouched.
+
+For every non-bulk nuclide whose neutron neighbours N ± 1 exist in the model map and in AME, it computes the
+three-point neutron gap Δ⁽³⁾(Z, N) = −((−1)^N / 2)·[B(N+1) − 2B(N) + B(N−1)]. It reports medians at odd-N centres
+(the cleaner pairing measure, following Satuła, Dobaczewski and Nazarewicz 1998) and at even-N centres, for K0, for P,
+and for AME as a comparison label.
+
+**Predictions** (I have not seen any light Δ⁽³⁾ from the model):
+* P1: K0's median at odd-N centres is > 0. The cell count staggers by itself.
+* P2, the double-count test: K0's median at odd-N centres is ≥ 50 % of AME's. If it holds, the light 1/√A term is at
+  least partly a double count. If it fails, the added term is needed.
+* Either way, nothing is wired. A change to the light law would be the owner's ruling.
