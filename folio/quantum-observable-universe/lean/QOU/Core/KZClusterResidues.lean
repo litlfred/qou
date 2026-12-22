@@ -6,10 +6,13 @@ import QOU.Core.KZLocalMonodromyAlgebra
 Step 2a of the higher-spin Drinfeld–Kohno plan
 (`docs/audits/2026-12-20-drinfeld-kohno-higher-spin-plan.md`, bean `qou-86jb`).
 
-The spin-`j` KZ system on `n` points is the spin-½ system on `n` clusters of `b = 2j` strands:
-the Casimir is additive under tensor products, so the residue between points `A` and `B` is the
-**cluster residue** `Ω_AB = Σ_{i, j < b} (ρ(s_{(A,i),(B,j)}) − c)`, a sum of strand residues, and it
-is restricted to the Jones–Wenzl corner afterwards. Those residues are not of the form
+The spin-`j` KZ system on `n` points embeds in the spin-½ system on `n · bl` strands
+(`bl = 2j` strands per point), restricted to the symmetric corner (the Jones–Wenzl corner; the
+classical symmetriser at `q = 1`). The Casimir is additive, `(Δ ⊗ Δ)Ω`, so the residue between
+points `A` and `B` is the **cluster residue** `Ω_AB = Σ_{i, j < bl} (ρ(s_{(A,i),(B,j)}) − c)`, a sum of
+strand residues. It subtracts `c` once per strand pair, `bl² c` in all: `c = ½` is the `𝔰𝔩₂`
+Casimir `P − ½` per pair, `c = 0` the `𝔤𝔩₂` one. The restriction to the symmetric corner is not
+proved here. These residues are not of the form
 `ρ'(s_AB) − c'` for a representation `ρ'` of `S_n`, so the local-monodromy chain of
 `KZHolonomy.LocalMonodromy` (built for `resid ρ c`) does not apply to them as it stands.
 
@@ -48,13 +51,13 @@ variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 section Clusters
 
-variable {m b : ℕ} (ρ : Equiv.Perm (Fin (m + 2) × Fin b) →* A) (c : K)
+variable {m bl : ℕ} (ρ : Equiv.Perm (Fin (m + 2) × Fin bl) →* A) (c : K)
 
 /-- The residue `ρ(s_xy) − c` between two strands. -/
-def sres (x y : Fin (m + 2) × Fin b) : A := ρ (Equiv.swap x y) - algebraMap K A c
+def sres (x y : Fin (m + 2) × Fin bl) : A := ρ (Equiv.swap x y) - algebraMap K A c
 
 /-- **The cluster residue** between clusters `A` and `B`: the sum of the strand residues. -/
-def clus (P Q : Fin (m + 2)) : A := ∑ i : Fin b, ∑ j : Fin b, sres ρ c (P, i) (Q, j)
+def clus (P Q : Fin (m + 2)) : A := ∑ i : Fin bl, ∑ j : Fin bl, sres ρ c (P, i) (Q, j)
 
 theorem clus_comm (P Q : Fin (m + 2)) : clus ρ c P Q = clus ρ c Q P := by
   unfold clus sres
@@ -63,14 +66,14 @@ theorem clus_comm (P Q : Fin (m + 2)) : clus ρ c P Q = clus ρ c Q P := by
   rw [Equiv.swap_comm]
 
 /-- The permutation swapping clusters `P` and `Q`, strand by strand. -/
-def cableSwap (P Q : Fin (m + 2)) : Equiv.Perm (Fin (m + 2) × Fin b) :=
+def cableSwap (P Q : Fin (m + 2)) : Equiv.Perm (Fin (m + 2) × Fin bl) :=
   Equiv.prodCongr (Equiv.swap P Q) (Equiv.refl _)
 
-theorem cableSwap_apply (P Q : Fin (m + 2)) (x : Fin (m + 2) × Fin b) :
-    cableSwap (b := b) P Q x = (Equiv.swap P Q x.1, x.2) := rfl
+theorem cableSwap_apply (P Q : Fin (m + 2)) (x : Fin (m + 2) × Fin bl) :
+    cableSwap (bl := bl) P Q x = (Equiv.swap P Q x.1, x.2) := rfl
 
 theorem cableSwap_mul_self (P Q : Fin (m + 2)) :
-    cableSwap (b := b) P Q * cableSwap P Q = 1 := by
+    cableSwap (bl := bl) P Q * cableSwap P Q = 1 := by
   ext x <;> simp [cableSwap_apply, Equiv.Perm.mul_apply]
 
 /-- `Pc = ρ(cableSwap 0 1)`. -/
@@ -79,10 +82,10 @@ abbrev Pc : A := ρ (cableSwap 0 1)
 theorem Pc_sq : Pc ρ * Pc ρ = 1 := by
   rw [Pc, ← map_mul, cableSwap_mul_self, map_one]
 
-theorem conj_sres (x y : Fin (m + 2) × Fin b) :
+theorem conj_sres (x y : Fin (m + 2) × Fin bl) :
     Pc ρ * sres ρ c x y * Pc ρ = sres ρ c (cableSwap 0 1 x) (cableSwap 0 1 y) := by
   unfold sres
-  have hinv : (cableSwap (b := b) (0 : Fin (m + 2)) 1)⁻¹ = cableSwap 0 1 :=
+  have hinv : (cableSwap (bl := bl) (0 : Fin (m + 2)) 1)⁻¹ = cableSwap 0 1 :=
     inv_eq_of_mul_eq_one_right (cableSwap_mul_self 0 1)
   have hconj : Pc ρ * ρ (Equiv.swap x y) * Pc ρ =
       ρ (Equiv.swap (cableSwap 0 1 x) (cableSwap 0 1 y)) := by
@@ -154,13 +157,17 @@ theorem McOf_clus_sym {bl : ℕ} (ρ : Equiv.Perm (Fin (m + 2) × Fin bl) →* A
     ((-1 : K) ^ n) • (Pc ρ * McOf (clus ρ c) κ b n * Pc ρ) = McOf (clus ρ c) κ b n :=
   McOf_sym (clus ρ c) (Pc ρ) (conj_clus01 ρ c) (conj_clus0 ρ c) (conj_clus1 ρ c) κ b n
 
-/-- Non-vacuity: two clusters of two strands, any coupling, over `ℚ` (trivial `ρ`). -/
+/-- Non-vacuity: three clusters (one spectator) of two strands over `ℚ`, trivial `ρ`, `c = 0`,
+so every strand residue is `1` and `clus 0 1 = 4`. -/
 example (κ : ℚ) (n : ℕ) :
-    ((-1 : ℚ) ^ n) • (Pc (1 : Equiv.Perm (Fin 2 × Fin 2) →* ℚ) *
-      McOf (clus (1 : Equiv.Perm (Fin 2 × Fin 2) →* ℚ) (1 : ℚ)) κ Fin.elim0 n *
-      Pc (1 : Equiv.Perm (Fin 2 × Fin 2) →* ℚ)) =
-      McOf (clus (1 : Equiv.Perm (Fin 2 × Fin 2) →* ℚ) (1 : ℚ)) κ Fin.elim0 n :=
+    ((-1 : ℚ) ^ n) • (Pc (1 : Equiv.Perm (Fin 3 × Fin 2) →* ℚ) *
+      McOf (clus (1 : Equiv.Perm (Fin 3 × Fin 2) →* ℚ) (0 : ℚ)) κ (fun _ => (1 / 5 : ℚ)) n *
+      Pc (1 : Equiv.Perm (Fin 3 × Fin 2) →* ℚ)) =
+      McOf (clus (1 : Equiv.Perm (Fin 3 × Fin 2) →* ℚ) (0 : ℚ)) κ (fun _ => (1 / 5 : ℚ)) n :=
   McOf_clus_sym _ _ _ _ n
+
+example : clus (1 : Equiv.Perm (Fin 3 × Fin 2) →* ℚ) (0 : ℚ) 0 1 = 4 := by
+  simp [clus, sres]; norm_num
 
 end Series
 
