@@ -34,9 +34,18 @@
       "title": "Formal Groups",
       "pages": [
         19,
-        25
+        22
       ],
       "path": "formal-groups.pdf"
+    },
+    {
+      "slug": "deformations-and-ga",
+      "title": "Deformations and Gan",
+      "pages": [
+        23,
+        25
+      ],
+      "path": "deformations-and-ga.pdf"
     },
     {
       "slug": "commutative-approximation",

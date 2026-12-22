@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 13,
+  "total_pages": 14,
   "outputs": [
     {
       "slug": "introduction",
@@ -16,7 +16,7 @@
       "title": "Unital Gr\u00f6bner Bases",
       "pages": [
         5,
-        9
+        10
       ],
       "path": "unital-groebner-bases-chapter.pdf"
     },
@@ -24,8 +24,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        10,
-        13
+        11,
+        14
       ],
       "path": "glossary.pdf"
     },

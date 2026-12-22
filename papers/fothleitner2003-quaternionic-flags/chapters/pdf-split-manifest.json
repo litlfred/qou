@@ -25,9 +25,18 @@
       "title": "Quatrisson and tetraplectic structures",
       "pages": [
         6,
-        11
+        8
       ],
       "path": "quatrisson-structures.pdf"
+    },
+    {
+      "slug": "hp1",
+      "title": "Quatrisson structures on HP1",
+      "pages": [
+        9,
+        11
+      ],
+      "path": "hp1.pdf"
     },
     {
       "slug": "flag-manifolds",
