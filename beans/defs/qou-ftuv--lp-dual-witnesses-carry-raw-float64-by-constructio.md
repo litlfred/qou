@@ -1,8 +1,7 @@
 ---
 # qou-ftuv
-$schema: bean/1.0.0
 title: LP-dual witnesses carry raw float64 by construction — draining needs the shared contract changed
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-10T09:13:32Z
-updated_at: 2026-12-22T17:33:33Z
+updated_at: 2026-12-22T19:29:27Z
 parent: qou-9nnz
 ---
 
@@ -2348,3 +2347,6 @@ rho-k-h3a-lp-dual and onepb-status-dashboard at 0 raw float64. Only habiro-corre
 
 ## 2026-12-22T17:33:31Z — owner ruling: fix the 2 producers, retire the carve-out
 Owner card 2026-12-22 17:29Z, option "Fix the 2 producers, retire it". Claimed by session_01Qmmkt5ZMWZazqDu6gwQaua.
+
+## 2026-12-22 — completed
+PR https://github.com/litlfred/qou/pull/17432 merged 19:05Z: LP-dual float64 carve-out retired, both producers fixed. (session_01Qmmkt5ZMWZazqDu6gwQaua)
