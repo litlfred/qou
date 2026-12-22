@@ -170,3 +170,7 @@ PR #17137 (scoping note) merged. P2 Lean: `QOU/Transcendental/Realisation/BoseFr
 graded ranks fix the weights c_n (`newtonLog_unique`); Bose mode c_n = 1, Fermi mode c_n = (−1)^{n+1};
 quantum plane (PBW ranks k+1) forces c_n = 2 = 1+1, never Fermi. Standard axioms; strangler clean.
 Still a premise: the line's Fock space is the q-symmetric (not q-exterior) algebra. No PR: owner card first.
+
+## 2026-12-22 13:37Z P2 Lean merged
+
+PR #17259 merged (BoseFromQSymmetric.lean). Remaining premise: Fock space is the q-symmetric algebra.
