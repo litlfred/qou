@@ -2,7 +2,7 @@
 # qou-m9sh
 $schema: bean/1.0.0
 title: 'Formalise the level-2 Markov-trace weight decomposition tr_M = Σ s_λ(q,q⁻¹)/[2]^n χ^λ in Lean (prop:schur-weyl-mass-decomposition, provedIn wenzl1988)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:43Z
-updated_at: 2026-12-14T23:39:12Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-pcit
 ---
 
@@ -21,3 +21,7 @@ Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/c
 ## Done when
 
 Lean proves, for the Markov trace on H_n(q) at z = q²/[2], the block weights w_λ = s_λ(q,q⁻¹)/[2]^n (zero for three or more rows), at least for n ≤ 4 with general q, then all n; lean.ref points at it.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): same block as qou-p48p, worked together with it.
