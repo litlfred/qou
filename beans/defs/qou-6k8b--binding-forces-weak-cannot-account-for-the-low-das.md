@@ -2,14 +2,14 @@
 # qou-6k8b
 $schema: bean/1.0.0
 title: 'binding forces: weak cannot account for the low-dashboard error; charge-symmetry breaking is 2.97x too large'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T21:46:35Z
-updated_at: 2026-12-22T11:38:18Z
+updated_at: 2026-12-22T11:47:39Z
 parent: qou-v2om
 ---
 
@@ -132,3 +132,7 @@ The title question (can the weak force account for the low-dashboard miss?) is a
 What stays open is a strong-sector question, not a weak one: the pp/nn inter-nucleon crossings are still assigned σ and σ⁻¹ on main (computations/mass_at_3A_proper.py:764-765, qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py:761-762), which breaks charge symmetry and drives the 2.97x mirror overshoot; changing it re-derives the "5" in g_reeb (coupled, see above). That is a model change and needs an owner card. Suggest re-homing to the nuclear-binding lane (qou-v2om / qou-h7mh) and retitling to "charge-symmetric pp/nn crossings". Left todo, unclaimed.
 
 _2026-12-22T11:38:18Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
+Checked against qou `main` at `6395eb2455`.
