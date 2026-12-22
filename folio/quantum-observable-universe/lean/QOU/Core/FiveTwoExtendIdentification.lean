@@ -58,21 +58,20 @@ same `−t`-on-log's-cut phenomenon that produced corrections 5 and 6 in the
 transport lane. Here it is harmless, and *because* the partner factor is real —
 not because the cut was avoided.
 
-## Scope — what this closes, and what it does NOT
+## Scope
 
 **Closed:** `qou-rstq` item 4. `extended_sum` is stated for the piecewise
 `extend`; the level-7 bridge computes with the analytic `Re L`. This is the
 identification that lets them talk to each other, and it now covers every
 argument either of them uses.
 
-**NOT closed, and unchanged by this file:**
+**Proved in other modules:**
 
-* the **5₂ sum rule** itself — item 4 was one input to the level-7 bridge, not
-  the sum rule;
-* **Gap A**, the globally differentiable root labelling (`qou-glbl`), still the
-  one open hypothesis in the transport;
-* **assembling** `S(π)` and wiring `corr_sum_eq_neg_pi_sq` to `extended_sum`
-  (`qou-asem`) — that composition is now unblocked but is not written.
+* the **5₂ sum rule** itself, `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`;
+* **Gap A**, the root labelling that carries `S(0)` to `S(π)` (`qou-glbl`), in
+  `FiveTwoRootLabelling` and `FiveTwoEnvelopeInstance`;
+* **assembling** `S(π)` from `corr_sum_eq_neg_pi_sq` and `extended_sum`
+  (`qou-asem`), in `FiveTwoLevelSevenAssembly`.
 
 An earlier draft of this file said the inversion regime "needs a genuine
 boundary value rather than a constant of integration". **That was wrong** —
