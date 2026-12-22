@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:transseries-instanton-beyond-all-orders",
   lean: {
     ref: "qou:QOU.Observations.TransseriesDepthOne.abs_instanton_lt",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "An instanton term is smaller than every perturbative term",
   tags: ["resurgence", "transseries", "instanton", "beyond-all-orders"],

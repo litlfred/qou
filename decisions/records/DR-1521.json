@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1398",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1398",
+      "ref": "docs/coordination/owner-rulings.md#L1404",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1404",
       "quote": "Both true versions, with Lean"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1398"
+      "note": "from owner-rulings.md line 1404"
     }
   ],
   "summary": "Add both true versions of Foth–Leitner Lemma 3.6 beside erratum E3.1: the pointwise statement (the rank of a nonzero 4-vector is 4 or at least 6, never 1, 2, 3 or 5), with Lean…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1398",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1404",
   "tags": {
     "roles": [
       "adjudicator",

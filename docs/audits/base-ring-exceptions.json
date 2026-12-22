@@ -194,6 +194,11 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (72 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/TemperleyLiebCommutantGL2.lean": {
+   "field-class": 1,
+   "pr": "#17395 (TL ≅ U_q(gl_2) commutant, qou-voa6); owner approved this entry on a decision card 2026-12-22 18:02Z",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. The isomorphism TL_{m+1}(q+q^-1) ≅ commutant of U_q(gl_2) on V^(m+1) combines range_rhoGL_eq_commutant_generic (already an exception here, field-bound) with tlRep_injective (in the baseline, field-bound); the identification of the range with the centralizer is a dimension count over a field. q is transcendental over Q, so the statement is generic, not at a specialised value."
+  },
   "BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean": {
    "field-class": 1,
    "field-tactic": 1,

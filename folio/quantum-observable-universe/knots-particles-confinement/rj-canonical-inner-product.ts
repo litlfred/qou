@@ -37,8 +37,10 @@ export default proposition({
         "$d_\\lambda \\delta_{\\lambda\\mu}$ for any choice of minimal idempotents; the radical; that diagonality with the value " +
         "at $1$ leaves the form undetermined once there are two classes with at most two rows; the full twist scalar; and for " +
         "$\\gcd(r, s) = 1$ the signed hook sum, its closed form and the Jones polynomial of $\\tau(r, s)$ at $t = q^{-2}$ in " +
-        "closed form. Rosso--Jones, Wenzl and Jones stay in `cites` as the original sources.",
+        "closed form. The statement is in the representation ring itself; the tensor-model theorem of the next note " +
+        "stays as a second proof of (iii). Rosso--Jones, Wenzl and Jones stay in `cites` as the original sources.",
     },
+    { kind: "status", date: "2026-12-22", body: "General $r$ now formalised in the tensor model $V^{\\otimes r}$ (work item qou-rxun): `rj_canonical_inner_product_general` (BraidKnotOctonion/RossoJonesTwoRow.lean) proves (i) that the quantum trace of every weight-preserving operator commuting with $E$ splits over the two-row standard modules $W_{r,j} = \\ker E \\cap V_{r-j}$, $2j \\le r$, with weight $q^r [r - 2j + 1]_q$, so only classes with at most two rows occur; and (iii) the Rosso--Jones formula for every coprime $(r, s)$ (`rossoJones_of_coprime`; its form for every Markov trace with $z = q^2/[2]_q$ is `markov_rossoJones`). Not formalised: the identification of $W_{r,j}$ with the Specht module of $(r - j, j)$, i.e. the passage from the tensor model to the representation ring $R(H_r(q))$. Axioms: propext, Classical.choice, Quot.sound only." },
     {
       kind: "note",
       date: "2026-11-24",

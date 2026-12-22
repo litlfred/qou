@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1242",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1242",
+      "ref": "docs/coordination/owner-rulings.md#L1248",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1248",
       "quote": "Record negative at U-1"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1242"
+      "note": "from owner-rulings.md line 1248"
     }
   ],
   "summary": "Kinematic inertia versus holonomy mass: record the equivalence as a negative at unit U-1; do not name a u-unit energy scale as a second Reading",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1242",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1248",
   "tags": {
     "roles": [
       "adjudicator",
