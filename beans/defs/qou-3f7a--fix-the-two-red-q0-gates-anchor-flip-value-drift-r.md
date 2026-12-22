@@ -2,13 +2,13 @@
 # qou-3f7a
 $schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-22T10:26:27Z
+updated_at: 2026-12-22T12:10:53Z
 parent: qou-cdx1
 ---
 
@@ -385,3 +385,5 @@ Re-measuring on current main.
 ## 2026-12-22 — anchor gate red again; first 14 stamped (lane D, qou-sfms)
 
 On qou main `11ee557d6c`: `q0_anchor_ratchet.py --strict` exit 1, NEW 63 (baseline 1421, drained 250). `q0_value_drift_audit.py --strict` exit 0. PR #17156 (issue #17155) stamps 14 at the producer, re-run, only stamp and provenance fields change; NEW 63 → 49. Left: isotopologue_rot_zf3b (re-run moves values, upstream changed) and 48 others (h2plus certified runs, atomic-structure and beta probes). Stays in-progress for those.
+
+2026-12-22: PR #17156 merged (14 stamped, NEW 63 → 49). Claim released for the remaining 49; most of their producers are self-stale (re-run moves data: isotopologue, 4 beta probes), two beta probes fail on main (beta_coulomb_reference assertion (40,20); beta_asymmetry_shape import path), so they need content-aware handling, not a stamp.
