@@ -1,8 +1,7 @@
 ---
 # qou-notr
-$schema: bean/1.0.0
 title: The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - convention-d
     - reorg-2026-10-04
 created_at: 2026-08-22T07:40:00Z
-updated_at: 2026-12-22T15:16:23Z
+updated_at: 2026-12-22T21:17:54Z
 parent: qou-mub3
 ---
 
@@ -141,3 +140,6 @@ Claimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session
 
 ## 2026-12-22 evening — owner card applied (PR #17341, head ef4ffafb15)
 Owner tapped "Take all three recommendations" (17:26Z). Rep is now roman corpus-wide and in the skills. §2 and §3 above were measured wrong: the "exact" z(q₀) here is z at the float64 pin; at the 50-digit proton pin (`Q_50_DIGIT_STR`) z_D = 0.612688037146465251595…, so the printed 20 digits are correct. The register already prints the live CODATA-2022 muon q₀ 1.109978595642739…; 1.109978595554181 is the CODATA-2018 pin and survives only in labelled history caveats. No digit cut. §5 ratio: 9.41 = 1/|tr_M(𝔫−𝔭)| belongs to 𝔈₀^(cal) ≈ 7.364 MeV, 5.35 to the N=0 form; the sentence now states both. All seven items are addressed on PR #17341; close this bean when it merges.
+
+## 2026-12-22 closed
+Merged: PR #17341, all seven register items addressed (21:1xZ).
