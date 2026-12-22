@@ -1,7 +1,7 @@
 ---
 # qou-z8fd
 $schema: bean/1.0.0
-title: 'Witness sweep: proton_residual_rootcause.py fails on main (imports module 'proton_mass_tower_derivation', which is no l)'
+title: 'Witness sweep: proton_residual_rootcause.py fails on main (imports module ''proton_mass_tower_derivation'', which is no l)'
 status: todo
 type: bug
 priority: normal

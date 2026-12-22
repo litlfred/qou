@@ -1,7 +1,7 @@
 ---
 # qou-1fci
 $schema: bean/1.0.0
-title: 'Witness sweep: tower_walk_magic_replication_probe.py fails on main (imports module 'hoefsmit_blocks_direct', which is no longer )'
+title: 'Witness sweep: tower_walk_magic_replication_probe.py fails on main (imports module ''hoefsmit_blocks_direct'', which is no longer )'
 status: todo
 type: bug
 priority: normal

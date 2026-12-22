@@ -1,7 +1,7 @@
 ---
 # qou-pz4t
 $schema: bean/1.0.0
-title: 'Witness sweep: the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py fails on main (KeyError 'predicted_bridge_ratio')'
+title: 'Witness sweep: the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py fails on main (KeyError ''predicted_bridge_ratio'')'
 status: todo
 type: bug
 priority: normal
