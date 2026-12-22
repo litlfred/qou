@@ -218,5 +218,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "G-bundles, isomonodromy and quantum Weyl groups",
+  "reference": "boalch2002",
+  "authors": [
+   "Philip Boalch"
+  ],
+  "issued": "2002",
+  "container": "International Mathematics Research Notices",
+  "url": "https://arxiv.org/abs/math/0108152"
  }
 }

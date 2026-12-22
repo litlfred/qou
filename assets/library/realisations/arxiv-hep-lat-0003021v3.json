@@ -21,5 +21,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Low-lying Eigenvalues of the QCD Dirac Operator at Finite Temperature",
+  "reference": "damgaard-etal2000",
+  "authors": [
+   "P. H. Damgaard",
+   "U. M. Heller",
+   "R. Niclasen",
+   "K. Rummukainen"
+  ],
+  "issued": "2000",
+  "container": "Nuclear Physics B",
+  "url": "https://arxiv.org/abs/hep-lat/0003021"
  }
 }

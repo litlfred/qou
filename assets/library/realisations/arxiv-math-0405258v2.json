@@ -21,5 +21,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Second Order Freeness and Fluctuations of Random Matrices: II. Unitary Random Matrices",
+  "reference": "mingo-sniady-speicher2007",
+  "authors": [
+   "James A. Mingo",
+   "Piotr Sniady",
+   "Roland Speicher"
+  ],
+  "issued": "2007",
+  "container": "Advances in Mathematics",
+  "url": "https://arxiv.org/abs/math/0405258"
  }
 }

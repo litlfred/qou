@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/baldwin-sivek2025",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "L-spaces and knot traces",
+  "dcterms:creator": [
+    "Baldwin, John A.",
+    "Sivek, Steven"
+  ],
+  "dcterms:issued": "2025",
+  "dcterms:isPartOf": "arXiv",
+  "dcterms:identifier": "https://arxiv.org/abs/2501.00914"
+}

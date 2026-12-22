@@ -1,0 +1,155 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1442",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Cited module-level results (SU(2)/sl₂ Clebsch–Gordan, Sym²(V₁) ≅ V₀ ⊕ V₂, Λ² decompositions, spin labels) are formalised exactly as cited, on a small sl₂ / U_q(sl₂) module layer…",
+  "decides": "How should module results like Clebsch–Gordan be formalised?",
+  "statement": "Cited module-level results (SU(2)/sl₂ Clebsch–Gordan, Sym²(V₁) ≅ V₀ ⊕ V₂, Λ² decompositions, spin labels) are formalised exactly as cited, on a small sl₂ / U_q(sl₂) module layer built first (the V_n with explicit actions, highest-weight vectors, classification), not as character identities.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: exact, build sl2 layer",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L124",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L124",
+      "quote": "A: exact, build sl2 layer … Finite algebra first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14654",
+      "url": "https://github.com/litlfred/qou/pull/14654"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14674",
+      "url": "https://github.com/litlfred/qou/pull/14674"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14722",
+      "url": "https://github.com/litlfred/qou/pull/14722"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pcit"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-6fz0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-re46"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-zeta"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kd9k"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
+    },
+    {
+      "kind": "file",
+      "ref": "epic qou-pcit; beans qou-6fz0, qou-re46, qou-zeta, qou-kd9k; bean qou-sfms"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 124"
+    }
+  ],
+  "summary": "Cited module-level results (SU(2)/sl₂ Clebsch–Gordan, Sym²(V₁) ≅ V₀ ⊕ V₂, Λ² decompositions, spin labels) are formalised exactly as cited, on a small sl₂ / U_q(sl₂) module layer…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L124",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14654",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14674",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14722",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -118,5 +118,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Stokes phenomena, Poisson-Lie groups and quantum groups",
+  "reference": "toledanolaredo-xu2022",
+  "authors": [
+   "V. Toledano-Laredo",
+   "X. Xu"
+  ],
+  "issued": "2022",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2202.10298"
  }
 }

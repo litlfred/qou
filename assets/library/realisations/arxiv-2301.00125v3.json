@@ -46,5 +46,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Generating Function for Pinsky's Combinatorial Second Moment Formula for the Generalized Ulam Problem",
+  "reference": "hossein-starr2022",
+  "authors": [
+   "Samen Hossein",
+   "Shannon Starr"
+  ],
+  "issued": "2022",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2301.00125"
  }
 }

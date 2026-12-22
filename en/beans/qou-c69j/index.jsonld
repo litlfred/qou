@@ -10,7 +10,7 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-22T11:07:41Z",
-  "dcterms:modified": "2026-12-22T17:21:13Z",
+  "dcterms:modified": "2026-12-22T18:34:25Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c69j--lean-validation-write-back-check-the-remaining-951.md"
   },
-  "dcterms:description": "Filed 2026-12-22 from work item `qou-fjpw` sub-item (a), using the text its audit left ready to file (`docs/audits/2026-12-07-structural-cleanup-fjpw.md`, \"Ready-to-file bean\").\n\nAfter a fresh `lake build QOU QOUBlocks` (or a reseeded lake-cache branch built from current `main`), run `python3 scripts/lean-validation-sync.py --write` and commit the `.ts` changes. Also wire the tool into the post-merge QA run so the field cannot drift again, and triage the 46 refs the declaration index cannot resolve (appendix of that audit) with `scripts/lean-ref-check.py --list block`.\n\n## Done when\n`not_checked` counts only blocks whose Lean has `sorryAx`, and each unresolvable ref is repointed or listed for the owner.\n\n## 2026-12-22 — claimed (thread \"Clear the stabilization platform chores\", lane R5-N4)\n\n## 2026-12-22 — thread \"Clear the stabilization platform chores\", lane R5-N4\nPR #17409: 31 blocks and one glossary entry repointed, checker indexes `foo.{u}` and `alias`. Four glossary entries still name modules absent from main (CyclotomicPrincipalPart, SortingColorEnergyGap, TruncatedAction, DequantisedAction). Remainder: a current Lean build and `scripts/lean-validation-sync.py --write`."
+  "dcterms:description": "Filed 2026-12-22 from work item `qou-fjpw` sub-item (a), using the text its audit left ready to file (`docs/audits/2026-12-07-structural-cleanup-fjpw.md`, \"Ready-to-file bean\").\n\nAfter a fresh `lake build QOU QOUBlocks` (or a reseeded lake-cache branch built from current `main`), run `python3 scripts/lean-validation-sync.py --write` and commit the `.ts` changes. Also wire the tool into the post-merge QA run so the field cannot drift again, and triage the 46 refs the declaration index cannot resolve (appendix of that audit) with `scripts/lean-ref-check.py --list block`.\n\n## Done when\n`not_checked` counts only blocks whose Lean has `sorryAx`, and each unresolvable ref is repointed or listed for the owner.\n\n## 2026-12-22 — claimed (thread \"Clear the stabilization platform chores\", lane R5-N4)\n\n## 2026-12-22 — thread \"Clear the stabilization platform chores\", lane R5-N4\nPR #17409: 31 blocks and one glossary entry repointed, checker indexes `foo.{u}` and `alias`. Four glossary entries still name modules absent from main (CyclotomicPrincipalPart, SortingColorEnergyGap, TruncatedAction, DequantisedAction). Remainder: a current Lean build and `scripts/lean-validation-sync.py --write`.\n\n## 2026-12-22 — thread \"Clear the stabilization platform chores\", lane R5-N4\nPR #17409 merged (b8c4dc88b1d)."
 }

@@ -167,8 +167,41 @@
    "remark": 14
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/introduction"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/speculative-open-problems/yang-mills-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/speculative-open-problems/yang-mills-framing"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups",
+  "reference": "bichon-derijdt-vaes2006",
+  "authors": [
+   "Julien Bichon",
+   "An De Rijdt",
+   "Stefaan Vaes"
+  ],
+  "issued": "2006",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://arxiv.org/abs/math/0502018"
  }
 }

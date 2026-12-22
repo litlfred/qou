@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/verbaarschot-wettig2000",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Random Matrix Theory and Chiral Symmetry in QCD",
+  "dcterms:creator": [
+    "Verbaarschot, J. J. M.",
+    "Wettig, T."
+  ],
+  "dcterms:issued": "2000",
+  "dcterms:isPartOf": "Annual Review of Nuclear and Particle Science",
+  "bibo:volume": "50",
+  "bibo:pages": "343-410",
+  "bibo:doi": "10.1146/annurev.nucl.50.1.343",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0003017"
+}

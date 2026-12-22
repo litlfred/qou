@@ -35,5 +35,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Random Matrix Theory for the Hermitian Wilson Dirac Operator and the chGUE-GUE Transition",
+  "reference": "akemann-nagao2011",
+  "authors": [
+   "Gernot Akemann",
+   "Taro Nagao"
+  ],
+  "issued": "2011",
+  "container": "Journal of High Energy Physics",
+  "url": "https://arxiv.org/abs/1108.3035"
  }
 }

@@ -96,5 +96,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "L-spaces and knot traces",
+  "reference": "baldwin-sivek2025",
+  "authors": [
+   "John A. Baldwin",
+   "Steven Sivek"
+  ],
+  "issued": "2025",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2501.00914"
  }
 }

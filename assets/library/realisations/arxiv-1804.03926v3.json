@@ -184,5 +184,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Weighted Poincaré inequalities, concentration inequalities and tail bounds related to the Stein kernels in dimension one",
+  "reference": "saumard2018",
+  "authors": [
+   "Adrien Saumard"
+  ],
+  "issued": "2018",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1804.03926"
  }
 }

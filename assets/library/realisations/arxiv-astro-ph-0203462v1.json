@@ -42,5 +42,27 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "The extreme r-element rich, iron-poor halo giant CS31082-001: Implications for the r-process site(s) and radioactive cosmochronology",
+  "reference": "hill-etal2002",
+  "authors": [
+   "V. Hill",
+   "B. Plez",
+   "R. Cayrel",
+   "T. C. Beers",
+   "B. Nordström",
+   "J. Andersen",
+   "M. Spite",
+   "F. Spite",
+   "B. Barbuy",
+   "P. Bonifacio",
+   "E. Depagne",
+   "P. François",
+   "F. Primas"
+  ],
+  "issued": "2002",
+  "container": "Astronomy & Astrophysics",
+  "url": "https://arxiv.org/abs/astro-ph/0203462"
  }
 }

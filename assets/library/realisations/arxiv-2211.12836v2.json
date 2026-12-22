@@ -22,5 +22,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Quantum cohomology of the Grassmannian and unitary Dyson Brownian motion",
+  "reference": "guilhot-lecouvey-tarrago2022",
+  "authors": [
+   "Jérémie Guilhot",
+   "Cédric Lecouvey",
+   "Pierre Tarrago"
+  ],
+  "issued": "2022",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2211.12836"
  }
 }

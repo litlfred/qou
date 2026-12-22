@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Living Reviews in Relativity",
   "bibo:volume": "14",
   "bibo:pages": "2",
-  "bibo:doi": "10.12942/lrr-2011-2"
+  "bibo:doi": "10.12942/lrr-2011-2",
+  "dcterms:identifier": "https://arxiv.org/abs/1009.5514"
 }

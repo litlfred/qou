@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_TOKENS","SLOTS","UNIFORM_BYTES"],"enum":["Target","Theme"],"fn":["parse_hex"],"struct":["Palette"]};

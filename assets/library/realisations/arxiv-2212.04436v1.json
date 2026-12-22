@@ -28,5 +28,19 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Dilute neutron star matter from neural-network quantum states",
+  "reference": "fore-etal2022",
+  "authors": [
+   "Bryce Fore",
+   "Jane M. Kim",
+   "Giuseppe Carleo",
+   "Morten Hjorth-Jensen",
+   "Alessandro Lovato"
+  ],
+  "issued": "2022",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2212.04436"
  }
 }

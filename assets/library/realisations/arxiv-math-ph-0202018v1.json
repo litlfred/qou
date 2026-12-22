@@ -95,8 +95,34 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "The Laplacian and Dirac operators on critical planar graphs",
+  "reference": "kenyon2002",
+  "authors": [
+   "Richard Kenyon"
+  ],
+  "issued": "2002",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/math-ph/0202018"
  }
 }

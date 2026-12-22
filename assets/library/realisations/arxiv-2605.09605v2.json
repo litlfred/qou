@@ -30,5 +30,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Cocycle Actions on Hidden Quantum Markov Models: Symmetry Protection and Topological Order",
+  "reference": "souissi-barhoumi2026",
+  "authors": [
+   "Abdessatar Souissi",
+   "Abdessatar Barhoumi"
+  ],
+  "issued": "2026",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2605.09605"
  }
 }

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L197",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L197",
+      "ref": "docs/coordination/owner-rulings.md#L387",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L387",
       "quote": "this session closed out with an open question but not as a card. not evident new resarch path was there ... please fix processes … need to use caeds … cards"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 197"
+      "note": "from owner-rulings.md line 387"
     }
   ],
   "summary": "An open question or a new research path is always put to the owner as a decision card (`request_decision`), never only in prose, and a thread with an open question is never closed",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L197",
+  "targetLabel": "docs/coordination/owner-rulings.md#L387",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/borcea-branden2009",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Polya-Schur master theorems for circular domains and their boundaries",
+  "dcterms:creator": [
+    "Borcea, Julius",
+    "Brändén, Petter"
+  ],
+  "dcterms:issued": "2009",
+  "dcterms:isPartOf": "Annals of Mathematics",
+  "bibo:volume": "170",
+  "bibo:issue": "1",
+  "bibo:pages": "465-492",
+  "bibo:doi": "10.4007/annals.2009.170.465",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0607416"
+}

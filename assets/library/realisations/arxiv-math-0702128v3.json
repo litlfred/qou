@@ -90,8 +90,24 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/speculative-open-problems/riemann-hypothesis-framing"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Pentagon and hexagon equations",
+  "reference": "furusho2010",
+  "authors": [
+   "Hidekazu Furusho"
+  ],
+  "issued": "2010",
+  "container": "Annals of Mathematics",
+  "url": "https://arxiv.org/abs/math/0702128"
  }
 }

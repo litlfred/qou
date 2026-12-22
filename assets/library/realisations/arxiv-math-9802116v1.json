@@ -252,8 +252,30 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Quasialgebra structure of the octonions",
+  "reference": "albuquerque-majid1999",
+  "authors": [
+   "Helena Albuquerque",
+   "Shahn Majid"
+  ],
+  "issued": "1999",
+  "container": "Journal of Algebra",
+  "url": "https://arxiv.org/abs/math/9802116"
  }
 }

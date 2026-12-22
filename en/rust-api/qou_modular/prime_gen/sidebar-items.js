@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_prime_31","primes_31"],"struct":["PrimesDown"]};

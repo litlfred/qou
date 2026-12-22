@@ -825,8 +825,8 @@
 <a href=#823 id=823 data-nosnippet>823</a>        epistemic_tier: EpistemicTier::Conditional,
 <a href=#824 id=824 data-nosnippet>824</a>        unit: <span class="prelude-val">None</span>,
 <a href=#825 id=825 data-nosnippet>825</a>        is_calibration_pin: <span class="bool-val">false</span>,
-<a href=#826 id=826 data-nosnippet>826</a>        formula: <span class="string">"1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi - alpha_v*H*(1 - hbar_q^2*alpha_v)"</span>,
-<a href=#827 id=827 data-nosnippet>827</a>        description: <span class="string">"Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (-29.37 ppb)."</span>,
+<a href=#826 id=826 data-nosnippet>826</a>        formula: <span class="string">"1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi + alpha_v*H*(1 - h^2*alpha_v), h = q - 1/q"</span>,
+<a href=#827 id=827 data-nosnippet>827</a>        description: <span class="string">"Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (+2.294 ppm)."</span>,
 <a href=#828 id=828 data-nosnippet>828</a>        exp_ref: <span class="prelude-val">Some</span>(ExpRefSpec::Dynamic(exp_nv_ew, <span class="string">"CODATA 2022"</span>)),
 <a href=#829 id=829 data-nosnippet>829</a>        eval_fn: |p| n_v_ew_at(p.q),
 <a href=#830 id=830 data-nosnippet>830</a>    },
@@ -839,7 +839,7 @@
 <a href=#837 id=837 data-nosnippet>837</a>        unit: <span class="prelude-val">Some</span>(<span class="string">"GeV"</span>),
 <a href=#838 id=838 data-nosnippet>838</a>        is_calibration_pin: <span class="bool-val">false</span>,
 <a href=#839 id=839 data-nosnippet>839</a>        formula: <span class="string">"(m_p(q_0) / 1000) * N_v(q_0)"</span>,
-<a href=#840 id=840 data-nosnippet>840</a>        description: <span class="string">"Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (-29.37 ppb, -0.11 sigma)."</span>,
+<a href=#840 id=840 data-nosnippet>840</a>        description: <span class="string">"Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (+2.294 ppm, +8.9 sigma)."</span>,
 <a href=#841 id=841 data-nosnippet>841</a>        exp_ref: <span class="prelude-val">Some</span>(ExpRefSpec::Dynamic(exp_v_ew_gev, <span class="string">"CODATA 2022 / PDG 2024"</span>)),
 <a href=#842 id=842 data-nosnippet>842</a>        eval_fn: |p| {
 <a href=#843 id=843 data-nosnippet>843</a>            <span class="kw">let </span>prec = p.q.prec();

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kle6",
+  "dcterms:title": "Identify the zeta_5 pentad coordinate w with the spectral ratio eta (the open part of conj:klein-bring-icosahedral-bridge)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T18:53:05Z",
+  "dcterms:modified": "2026-12-22T18:53:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kle6--spectral-identification-klein-coordinate.md"
+  },
+  "dcterms:description": "The part of the conjecture that is Klein's theorem is proved in Lean (qou-kle5, thm:klein-icosahedral-quotient). Open: the pentad acts on the base ratio w = x0/x1, the colour trefoil on the spectral ratio eta (rem:braid-group-action); the conjecture is that one Moebius identification carries both into the same icosahedral action.\n\n## Done when\n\nA precise statement of the identification is written in the block, and proved or refuted in Lean over a field with a primitive 5th root of unity."
+}

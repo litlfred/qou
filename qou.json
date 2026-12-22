@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/0db4d45d6736b28dd64be96ec3b80245cec08b8a",
-  "sourceCommitSha": "0db4d45d6736b28dd64be96ec3b80245cec08b8a",
-  "sourceTree": "da3c3cba5b2d88e0f262e2126483ffcaa60a4f1a",
-  "sourceCommitAt": "2026-12-22T16:12:44Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/5aeaa30991501e94ed89612acd7d6c11db077e15",
+  "sourceCommitSha": "5aeaa30991501e94ed89612acd7d6c11db077e15",
+  "sourceTree": "a522085318c8101dde803a29ec79eb2b136affb3",
+  "sourceCommitAt": "2026-12-22T13:07:29-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,10 +381,10 @@
     "ProcessNode": 63,
     "TranslationSource": 214,
     "GraphTypology": 24,
-    "QaAttestation": 4504,
+    "QaAttestation": 4506,
     "Subgraph": 27,
     "Asset": 14,
-    "Tool": 357
+    "Tool": 358
   },
   "@graph": [
     {
@@ -655,7 +655,7 @@
       "title": "QOU branch, PR and merge workflow",
       "description": "\"How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules.\"",
       "instructionsPath": "skills/local/qou-merge-workflow.md",
-      "instructionLines": 591,
+      "instructionLines": 602,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -17746,6 +17746,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding (folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/hecke-relations-from-braiding.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split (folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -42337,6 +42346,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation (folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof",
@@ -46741,7 +46759,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 36141,
+      "fileCount": 36311,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46773,7 +46791,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2586,
+      "fileCount": 2706,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -46807,7 +46825,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16272,
+      "fileCount": 16276,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -46855,7 +46873,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
       ],
       "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
-      "fileCount": 376,
+      "fileCount": 389,
       "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
     },
     {
@@ -46871,7 +46889,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/tools"
       ],
       "description": "qou's Tool nodes: one per computation script a content block wires to a witness (scripts/gen-producer-tools.ts, story TOOLS T5, bean qou-a3l1), plus one per top-level Rust crate under crates/ (scripts/gen-crate-tools.ts, owner ruling A2 2026-11-28, bean qou-crwk).",
-      "fileCount": 28,
+      "fileCount": 29,
       "inSubgraph": "https://litlfred.github.io/qou/directory/tools"
     },
     {
@@ -46904,7 +46922,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1177,
+      "fileCount": 1846,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -46939,7 +46957,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4504,
+      "fileCount": 4506,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -47113,7 +47131,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 13408,
+      "fileCount": 13418,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -47145,7 +47163,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 27,
+      "fileCount": 28,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-leitner2005"
     },
     {
@@ -48611,7 +48629,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-modular",
       "title": "Rust crate qou-modular (crates/qou-modular)",
-      "description": "Skeleton: residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-modular/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "Residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus a fixed-point interval for CPU-side readings. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-modular/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },
@@ -48710,7 +48728,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-scene",
       "title": "Rust crate qou-scene (crates/qou-scene)",
-      "description": "Skeleton: the qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-scene/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "The qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-scene/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },
@@ -48743,7 +48761,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-shaders",
       "title": "Rust crate qou-shaders (crates/qou-shaders)",
-      "description": "Skeleton: WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-shaders/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-shaders/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },
@@ -48772,11 +48790,44 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/tools/crate-qou-shaders-native.jsonld",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
+      "name": "crate-qou-shaders-native",
+      "title": "Rust crate qou-shaders-native (crates/qou-shaders-native)",
+      "description": "Runs the compute shaders of qou-shaders through wgpu, on a GPU or a software Vulkan driver, and compares them with the CPU reference kernels. Excluded from the workspace because wgpu is a large dependency. (Target-specific FFI crate listed in root `Cargo.toml` `[workspace].exclude`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-shaders-native/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 cargo check --manifest-path crates/qou-shaders-native/Cargo.toml"
+      },
+      "io": {
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "qou_shaders_native",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
+            "description": "Rust crate `qou-shaders-native` at `crates/qou-shaders-native` (`crates/qou-shaders-native/Cargo.toml`)."
+          }
+        ]
+      },
+      "requirements": {
+        "runtime": [
+          "cargo"
+        ],
+        "network": false
+      },
+      "satisfies": [
+        "https://litlfred.github.io/qou/skill/rust-crates-and-values",
+        "https://litlfred.github.io/qou/skill/compute-author"
+      ]
+    },
+    {
       "@id": "https://litlfred.github.io/qou/tools/crate-qou-tower.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-tower",
       "title": "Rust crate qou-tower (crates/qou-tower)",
-      "description": "Skeleton: sparse normal-form vectors over a known Gröbner–Shirshov basis (Temperley–Lieb, Hecke, coloured tower), generator actions as sparse column maps, word sweeps, and the mod-p sweep that feeds the multi-modular driver. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-tower/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "Sparse normal-form vectors over a known Gröbner–Shirshov basis (Temperley–Lieb, Hecke, coloured tower), generator actions as sparse column maps, word sweeps, and the mod-p sweep that feeds the multi-modular driver. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-tower/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },

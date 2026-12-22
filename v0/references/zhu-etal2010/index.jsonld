@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/zhu-etal2010",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Soft and Supersoft X-ray Sources in Symbiotic Stars",
+  "dcterms:creator": [
+    "Zhu, Chunhua",
+    "Lu, Guoliang",
+    "Wang, Zhaojun",
+    "Zhang, Jun"
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:isPartOf": "New Astronomy",
+  "bibo:volume": "15",
+  "bibo:pages": "144-149",
+  "bibo:doi": "10.1016/j.newast.2009.07.002",
+  "dcterms:identifier": "https://arxiv.org/abs/0907.4143"
+}

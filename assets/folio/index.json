@@ -2146,8 +2146,8 @@
         },
         {
           "path": "leitner2005-formal-groups/errata/errata-list.md",
-          "bytes": 46000,
-          "size": "44.9 KB"
+          "bytes": 47195,
+          "size": "46.1 KB"
         },
         {
           "path": "leitner2005-formal-groups/errata/errata-list.ts",
@@ -2516,8 +2516,8 @@
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group-law.jsonld",
-          "bytes": 745,
-          "size": "745 B"
+          "bytes": 741,
+          "size": "741 B"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group-law.lean",
@@ -2531,13 +2531,13 @@
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group-law.ts",
-          "bytes": 820,
-          "size": "820 B"
+          "bytes": 816,
+          "size": "816 B"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group.jsonld",
-          "bytes": 705,
-          "size": "705 B"
+          "bytes": 701,
+          "size": "701 B"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group.lean",
@@ -2551,8 +2551,8 @@
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-group.ts",
-          "bytes": 630,
-          "size": "630 B"
+          "bytes": 626,
+          "size": "626 B"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/formal-groups-intro.jsonld",
@@ -2671,13 +2671,13 @@
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/buchberger.md",
-          "bytes": 456,
-          "size": "456 B"
+          "bytes": 1608,
+          "size": "1.6 KB"
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts",
-          "bytes": 1276,
-          "size": "1.2 KB"
+          "bytes": 1707,
+          "size": "1.7 KB"
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.jsonld",
@@ -3041,8 +3041,8 @@
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005.lean",
-          "bytes": 4202,
-          "size": "4.1 KB"
+          "bytes": 4274,
+          "size": "4.2 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie/OrderedSymbol.lean",
@@ -3073,6 +3073,11 @@
           "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup/StrongMultiplicativity.lean",
           "bytes": 5386,
           "size": "5.3 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/BuchbergerCounterexample.lean",
+          "bytes": 16060,
+          "size": "15.7 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/BuchbergerCriterion.lean",
@@ -3405,6 +3410,16 @@
           "size": "159 B"
         },
         {
+          "path": "pipeline/voice-leak-diff.test.ts",
+          "bytes": 1079,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "pipeline/voice-leak-diff.ts",
+          "bytes": 3650,
+          "size": "3.6 KB"
+        },
+        {
           "path": "pipeline/voice-leak-ratchet.test.ts",
           "bytes": 1503,
           "size": "1.5 KB"
@@ -3431,7 +3446,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-classical-results/classical-results-background.md",
-          "bytes": 3084,
+          "bytes": 3077,
           "size": "3.0 KB"
         },
         {
@@ -3651,8 +3666,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md",
-          "bytes": 4247,
-          "size": "4.1 KB"
+          "bytes": 4438,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.ts",
@@ -5166,17 +5181,17 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.jsonld",
-          "bytes": 1115,
+          "bytes": 1109,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.md",
-          "bytes": 2541,
+          "bytes": 2543,
           "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts",
-          "bytes": 1621,
+          "bytes": 1615,
           "size": "1.6 KB"
         },
         {
@@ -9551,8 +9566,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/intro-surreals-archimedean-positivity.md",
-          "bytes": 687,
-          "size": "687 B"
+          "bytes": 774,
+          "size": "774 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/intro-surreals-archimedean-positivity.ts",
@@ -10481,8 +10496,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.jsonld",
-          "bytes": 1413,
-          "size": "1.4 KB"
+          "bytes": 1134,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.lean",
@@ -10491,13 +10506,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.md",
-          "bytes": 5554,
-          "size": "5.4 KB"
+          "bytes": 4533,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.ts",
-          "bytes": 3340,
-          "size": "3.3 KB"
+          "bytes": 1637,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/authors-note/authors-note-authoring.jsonld",
@@ -10741,8 +10756,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding-rostov-remark.jsonld",
-          "bytes": 994,
-          "size": "994 B"
+          "bytes": 1123,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding-rostov-remark.md",
@@ -10751,13 +10766,13 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding-rostov-remark.ts",
-          "bytes": 580,
-          "size": "580 B"
+          "bytes": 576,
+          "size": "576 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding.jsonld",
-          "bytes": 959,
-          "size": "959 B"
+          "bytes": 1048,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding.lean",
@@ -10771,8 +10786,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-cosymmetry-folding.ts",
-          "bytes": 611,
-          "size": "611 B"
+          "bytes": 607,
+          "size": "607 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bar-involution-parity-decomposition-proof.jsonld",
@@ -14576,8 +14591,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/topological-vs-pl-link-type.jsonld",
-          "bytes": 989,
-          "size": "989 B"
+          "bytes": 988,
+          "size": "988 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/topological-vs-pl-link-type.md",
@@ -14586,7 +14601,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/topological-vs-pl-link-type.ts",
-          "bytes": 1180,
+          "bytes": 1179,
           "size": "1.2 KB"
         },
         {
@@ -14916,8 +14931,13 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/winding-lattice-norm-form.md",
-          "bytes": 3840,
-          "size": "3.8 KB"
+          "bytes": 4323,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/winding-lattice-norm-form.qa.json",
+          "bytes": 847,
+          "size": "847 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/winding-lattice-norm-form.ts",
@@ -19076,7 +19096,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/tetraplectic-su2-gauge-reading.jsonld",
-          "bytes": 1159,
+          "bytes": 1134,
           "size": "1.1 KB"
         },
         {
@@ -19086,7 +19106,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/tetraplectic-su2-gauge-reading.ts",
-          "bytes": 2690,
+          "bytes": 2665,
           "size": "2.6 KB"
         },
         {
@@ -20401,13 +20421,13 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-presentation.md",
-          "bytes": 1091,
-          "size": "1.1 KB"
+          "bytes": 1377,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-presentation.ts",
-          "bytes": 1042,
-          "size": "1.0 KB"
+          "bytes": 1487,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations-catalogue.jsonld",
@@ -20511,13 +20531,13 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-presentation.md",
-          "bytes": 936,
-          "size": "936 B"
+          "bytes": 1426,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-presentation.ts",
-          "bytes": 935,
-          "size": "935 B"
+          "bytes": 1380,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-relations-catalogue.jsonld",
@@ -20706,18 +20726,18 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.lean",
-          "bytes": 17645,
+          "bytes": 17616,
           "size": "17.2 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md",
-          "bytes": 1300,
-          "size": "1.3 KB"
+          "bytes": 1587,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.ts",
-          "bytes": 1218,
-          "size": "1.2 KB"
+          "bytes": 1314,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-action-jet-sequence.jsonld",
@@ -20811,8 +20831,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-dq-squared-proof.jsonld",
-          "bytes": 688,
-          "size": "688 B"
+          "bytes": 683,
+          "size": "683 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-dq-squared-proof.md",
@@ -20821,7 +20841,7 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-dq-squared-proof.ts",
-          "bytes": 3919,
+          "bytes": 3914,
           "size": "3.8 KB"
         },
         {
@@ -21506,8 +21526,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/q-generic-ground-ring.jsonld",
-          "bytes": 916,
-          "size": "916 B"
+          "bytes": 911,
+          "size": "911 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/q-generic-ground-ring.md",
@@ -21516,8 +21536,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/q-generic-ground-ring.ts",
-          "bytes": 786,
-          "size": "786 B"
+          "bytes": 781,
+          "size": "781 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/q-laplacian-diagonal-by-degree-proof.jsonld",
@@ -21916,8 +21936,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/vacuum-braid-relations-intro.md",
-          "bytes": 1165,
-          "size": "1.1 KB"
+          "bytes": 1302,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/vacuum-braid-relations-intro.ts",
@@ -22371,8 +22391,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/decuplet-equal-spacing.jsonld",
-          "bytes": 890,
-          "size": "890 B"
+          "bytes": 887,
+          "size": "887 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/decuplet-equal-spacing.md",
@@ -22381,7 +22401,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/decuplet-equal-spacing.ts",
-          "bytes": 2574,
+          "bytes": 2571,
           "size": "2.5 KB"
         },
         {
@@ -22401,7 +22421,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/dictionary-flavor-layer.jsonld",
-          "bytes": 1169,
+          "bytes": 1166,
           "size": "1.1 KB"
         },
         {
@@ -22411,7 +22431,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/dictionary-flavor-layer.ts",
-          "bytes": 1853,
+          "bytes": 1850,
           "size": "1.8 KB"
         },
         {
@@ -22431,7 +22451,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-open-problems.jsonld",
-          "bytes": 1387,
+          "bytes": 1384,
           "size": "1.4 KB"
         },
         {
@@ -22441,7 +22461,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-open-problems.ts",
-          "bytes": 12505,
+          "bytes": 12502,
           "size": "12.2 KB"
         },
         {
@@ -22466,7 +22486,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.jsonld",
-          "bytes": 1165,
+          "bytes": 1162,
           "size": "1.1 KB"
         },
         {
@@ -22476,7 +22496,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.ts",
-          "bytes": 4142,
+          "bytes": 4139,
           "size": "4.0 KB"
         },
         {
@@ -22681,8 +22701,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-mass-splitting.jsonld",
-          "bytes": 1023,
-          "size": "1023 B"
+          "bytes": 1020,
+          "size": "1020 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-mass-splitting.md",
@@ -22691,7 +22711,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-mass-splitting.ts",
-          "bytes": 3201,
+          "bytes": 3198,
           "size": "3.1 KB"
         },
         {
@@ -22846,8 +22866,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.jsonld",
-          "bytes": 958,
-          "size": "958 B"
+          "bytes": 955,
+          "size": "955 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.md",
@@ -22856,7 +22876,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.ts",
-          "bytes": 3790,
+          "bytes": 3787,
           "size": "3.7 KB"
         },
         {
@@ -23036,8 +23056,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.jsonld",
-          "bytes": 966,
-          "size": "966 B"
+          "bytes": 963,
+          "size": "963 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.md",
@@ -23046,13 +23066,13 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.ts",
-          "bytes": 3589,
+          "bytes": 3586,
           "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/vector-meson-nonet.jsonld",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 917,
+          "size": "917 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/vector-meson-nonet.md",
@@ -23061,7 +23081,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/vector-meson-nonet.ts",
-          "bytes": 2936,
+          "bytes": 2933,
           "size": "2.9 KB"
         },
         {
@@ -23521,8 +23541,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/ns-surreal-bound.jsonld",
-          "bytes": 998,
-          "size": "998 B"
+          "bytes": 1074,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/ns-surreal-bound.md",
@@ -23531,8 +23551,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/ns-surreal-bound.ts",
-          "bytes": 490,
-          "size": "490 B"
+          "bytes": 520,
+          "size": "520 B"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/observable-mtc-braiding-intro.jsonld",
@@ -23811,18 +23831,18 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.jsonld",
-          "bytes": 1374,
+          "bytes": 1364,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.md",
-          "bytes": 4545,
+          "bytes": 4535,
           "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.ts",
-          "bytes": 634,
-          "size": "634 B"
+          "bytes": 624,
+          "size": "624 B"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-turbulence-prediction.jsonld",
@@ -25196,7 +25216,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.jsonld",
-          "bytes": 1963,
+          "bytes": 1984,
           "size": "1.9 KB"
         },
         {
@@ -25206,18 +25226,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.md",
-          "bytes": 4166,
-          "size": "4.1 KB"
+          "bytes": 4474,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.qa.json",
-          "bytes": 690,
-          "size": "690 B"
+          "bytes": 1305,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.ts",
-          "bytes": 2400,
-          "size": "2.3 KB"
+          "bytes": 2421,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/gravitational-constant-properties.jsonld",
@@ -25826,17 +25846,17 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.jsonld",
-          "bytes": 1496,
+          "bytes": 1497,
           "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.md",
-          "bytes": 3150,
+          "bytes": 3151,
           "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.ts",
-          "bytes": 1478,
+          "bytes": 1479,
           "size": "1.4 KB"
         },
         {
@@ -26696,7 +26716,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.jsonld",
-          "bytes": 1756,
+          "bytes": 1781,
           "size": "1.7 KB"
         },
         {
@@ -26706,17 +26726,17 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
-          "bytes": 3434,
-          "size": "3.4 KB"
+          "bytes": 3753,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.qa.json",
-          "bytes": 1331,
-          "size": "1.3 KB"
+          "bytes": 1989,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.ts",
-          "bytes": 1522,
+          "bytes": 1547,
           "size": "1.5 KB"
         },
         {
@@ -27326,17 +27346,17 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.jsonld",
-          "bytes": 2127,
+          "bytes": 2151,
           "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 99900,
-          "size": "97.6 KB"
+          "bytes": 100418,
+          "size": "98.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
-          "bytes": 32214,
+          "bytes": 32234,
           "size": "31.5 KB"
         },
         {
@@ -29911,8 +29931,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/hadron-interpretation.jsonld",
-          "bytes": 738,
-          "size": "738 B"
+          "bytes": 808,
+          "size": "808 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/hadron-interpretation.md",
@@ -29921,8 +29941,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/hadron-interpretation.ts",
-          "bytes": 308,
-          "size": "308 B"
+          "bytes": 332,
+          "size": "332 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/hadron-operations.jsonld",
@@ -31176,8 +31196,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.jsonld",
-          "bytes": 963,
-          "size": "963 B"
+          "bytes": 1031,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean",
@@ -31191,7 +31211,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.ts",
-          "bytes": 1121,
+          "bytes": 1143,
           "size": "1.1 KB"
         },
         {
@@ -31366,13 +31386,13 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.md",
-          "bytes": 2948,
-          "size": "2.9 KB"
+          "bytes": 4711,
+          "size": "4.6 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.ts",
-          "bytes": 1439,
-          "size": "1.4 KB"
+          "bytes": 1965,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/pairwise-interaction-decomposition-proof.jsonld",
@@ -32336,8 +32356,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.jsonld",
-          "bytes": 820,
-          "size": "820 B"
+          "bytes": 887,
+          "size": "887 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.md",
@@ -32346,7 +32366,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.ts",
-          "bytes": 1352,
+          "bytes": 1373,
           "size": "1.3 KB"
         },
         {
@@ -32481,8 +32501,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/typed-crossing-operator.jsonld",
-          "bytes": 982,
-          "size": "982 B"
+          "bytes": 1108,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/typed-crossing-operator.lean",
@@ -32496,8 +32516,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/typed-crossing-operator.ts",
-          "bytes": 731,
-          "size": "731 B"
+          "bytes": 765,
+          "size": "765 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/unit-circle-photonic-sector.jsonld",
@@ -42210,6 +42230,11 @@
           "size": "7.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/SymplecticLefschetz.lean",
+          "bytes": 12084,
+          "size": "11.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/TannakaCoendOneObject.lean",
           "bytes": 13528,
           "size": "13.2 KB"
@@ -42871,7 +42896,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 391743,
+          "bytes": 391781,
           "size": "382.6 KB"
         },
         {
@@ -45501,8 +45526,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/volume_perturbation.lean",
-          "bytes": 5443,
-          "size": "5.3 KB"
+          "bytes": 5501,
+          "size": "5.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/wedderburn_bratteli_recursion.lean",
@@ -49405,6 +49430,11 @@
           "size": "6.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/KohnoThm128Algebra.lean",
+          "bytes": 2933,
+          "size": "2.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/KohnoTwoPoint.lean",
           "bytes": 9967,
           "size": "9.7 KB"
@@ -49676,8 +49706,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/MobiusMutualChannelAlgebra.lean",
-          "bytes": 34651,
-          "size": "33.8 KB"
+          "bytes": 39504,
+          "size": "38.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/ModularDoubleShiftCocycle.lean",
@@ -81516,8 +81546,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesic/FixedSetIsTotallyGeodesic.lean",
-          "bytes": 4768,
-          "size": "4.7 KB"
+          "bytes": 4536,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesic/HemisphereFixIsTotallyGeodesic.lean",
@@ -81540,9 +81570,19 @@
           "size": "5.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness/ExistsUniqueHypMinimizer.lean",
+          "bytes": 1944,
+          "size": "1.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness/HypMinimizerUniquePointwise.lean",
           "bytes": 3511,
           "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness/VsegIsHypMinimizer.lean",
+          "bytes": 1227,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxis.lean",
@@ -83941,8 +83981,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-          "bytes": 24068,
-          "size": "23.5 KB"
+          "bytes": 19423,
+          "size": "19.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/AnalyticAtQK.lean",
+          "bytes": 655,
+          "size": "655 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/AnalyticAtU2.lean",
+          "bytes": 1619,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoTypeATwo.lean",
+          "bytes": 2253,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/OneAddQKSqNeZeroNhds.lean",
+          "bytes": 908,
+          "size": "908 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/U2Zero.lean",
+          "bytes": 1074,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoTwoPoint.lean",
@@ -84751,8 +84816,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusMutualChannel.lean",
-          "bytes": 16622,
-          "size": "16.2 KB"
+          "bytes": 12780,
+          "size": "12.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusMutualChannel/FourPiAbsLkLeEnergy.lean",
@@ -97335,6 +97400,11 @@
           "size": "3.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/PhiBProdSameDivisorUniqueness.lean",
+          "bytes": 4054,
+          "size": "4.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/PhiBProdUniquenessComplete.lean",
           "bytes": 3090,
           "size": "3.0 KB"
@@ -100836,8 +100906,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-comul-does-not-restrict.jsonld",
-          "bytes": 921,
-          "size": "921 B"
+          "bytes": 902,
+          "size": "902 B"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-comul-does-not-restrict.md",
@@ -100846,8 +100916,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-comul-does-not-restrict.ts",
-          "bytes": 483,
-          "size": "483 B"
+          "bytes": 464,
+          "size": "464 B"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.jsonld",
@@ -103126,8 +103196,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.ts",
-          "bytes": 5973,
-          "size": "5.8 KB"
+          "bytes": 6459,
+          "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.jsonld",
@@ -103181,8 +103251,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser-proof.jsonld",
-          "bytes": 833,
-          "size": "833 B"
+          "bytes": 824,
+          "size": "824 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser-proof.md",
@@ -103191,8 +103261,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser-proof.ts",
-          "bytes": 515,
-          "size": "515 B"
+          "bytes": 506,
+          "size": "506 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser.jsonld",
@@ -105101,7 +105171,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/per-block-hopf-jones-absorption-pattern.jsonld",
-          "bytes": 1320,
+          "bytes": 1305,
           "size": "1.3 KB"
         },
         {
@@ -105116,7 +105186,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/per-block-hopf-jones-absorption-pattern.ts",
-          "bytes": 1545,
+          "bytes": 1530,
           "size": "1.5 KB"
         },
         {
@@ -107381,8 +107451,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.jsonld",
-          "bytes": 908,
-          "size": "908 B"
+          "bytes": 978,
+          "size": "978 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.lean",
@@ -107396,7 +107466,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.ts",
-          "bytes": 1404,
+          "bytes": 1428,
           "size": "1.4 KB"
         },
         {
@@ -107716,7 +107786,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.jsonld",
-          "bytes": 1229,
+          "bytes": 1204,
           "size": "1.2 KB"
         },
         {
@@ -107726,7 +107796,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.ts",
-          "bytes": 1778,
+          "bytes": 1753,
           "size": "1.7 KB"
         },
         {
@@ -107766,7 +107836,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bond-order-eq-jet-degree-proof.md",
-          "bytes": 1556,
+          "bytes": 1496,
           "size": "1.5 KB"
         },
         {
@@ -107776,8 +107846,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bond-order-eq-jet-degree.jsonld",
-          "bytes": 913,
-          "size": "913 B"
+          "bytes": 988,
+          "size": "988 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bond-order-eq-jet-degree.lean",
@@ -107786,13 +107856,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bond-order-eq-jet-degree.md",
-          "bytes": 1728,
-          "size": "1.7 KB"
+          "bytes": 1991,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bond-order-eq-jet-degree.ts",
-          "bytes": 1290,
-          "size": "1.3 KB"
+          "bytes": 1649,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/borromean-baryon-interpretation.jsonld",
@@ -108261,23 +108331,23 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent-context.jsonld",
-          "bytes": 972,
-          "size": "972 B"
+          "bytes": 954,
+          "size": "954 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent-context.md",
-          "bytes": 3476,
+          "bytes": 3507,
           "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent-context.ts",
-          "bytes": 4999,
+          "bytes": 4981,
           "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent.jsonld",
-          "bytes": 830,
-          "size": "830 B"
+          "bytes": 929,
+          "size": "929 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent.lean",
@@ -108286,13 +108356,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent.md",
-          "bytes": 880,
-          "size": "880 B"
+          "bytes": 871,
+          "size": "871 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-residue-resolvent.ts",
-          "bytes": 1686,
-          "size": "1.6 KB"
+          "bytes": 2132,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-trilog-depth-3-witness.jsonld",
@@ -108746,8 +108816,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/categorical-trace-is-the-markov-trace.jsonld",
-          "bytes": 1299,
-          "size": "1.3 KB"
+          "bytes": 1276,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/categorical-trace-is-the-markov-trace.md",
@@ -108756,7 +108826,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/categorical-trace-is-the-markov-trace.ts",
-          "bytes": 1633,
+          "bytes": 1610,
           "size": "1.6 KB"
         },
         {
@@ -109250,6 +109320,21 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/cluster-n-body-term.jsonld",
+          "bytes": 854,
+          "size": "854 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/cluster-n-body-term.md",
+          "bytes": 1085,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/cluster-n-body-term.ts",
+          "bytes": 609,
+          "size": "609 B"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/color-superconductivity-borromean.jsonld",
           "bytes": 1157,
           "size": "1.1 KB"
@@ -109551,23 +109636,28 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.jsonld",
-          "bytes": 938,
-          "size": "938 B"
+          "bytes": 903,
+          "size": "903 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.lean",
-          "bytes": 23555,
-          "size": "23.0 KB"
+          "bytes": 26221,
+          "size": "25.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.md",
-          "bytes": 952,
-          "size": "952 B"
+          "bytes": 3768,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.qa.json",
+          "bytes": 10140,
+          "size": "9.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.ts",
-          "bytes": 2232,
-          "size": "2.2 KB"
+          "bytes": 2855,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.jsonld",
@@ -109791,8 +109881,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.jsonld",
-          "bytes": 1044,
-          "size": "1.0 KB"
+          "bytes": 1125,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean",
@@ -109806,8 +109896,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.ts",
-          "bytes": 594,
-          "size": "594 B"
+          "bytes": 633,
+          "size": "633 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a-table1-data.jsonld",
@@ -110551,7 +110641,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-lambda-value-vs-magnitude.jsonld",
-          "bytes": 1142,
+          "bytes": 1119,
           "size": "1.1 KB"
         },
         {
@@ -110561,8 +110651,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-lambda-value-vs-magnitude.ts",
-          "bytes": 1393,
-          "size": "1.4 KB"
+          "bytes": 1370,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-max-uniform-bound-context.jsonld",
@@ -110596,7 +110686,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-max-uniform-bound.jsonld",
-          "bytes": 1179,
+          "bytes": 1260,
           "size": "1.2 KB"
         },
         {
@@ -110606,8 +110696,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-max-uniform-bound.ts",
-          "bytes": 2587,
-          "size": "2.5 KB"
+          "bytes": 2626,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-q-decoration.jsonld",
@@ -111076,8 +111166,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/e-infinity-page-identifications.jsonld",
-          "bytes": 995,
-          "size": "995 B"
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/e-infinity-page-identifications.md",
@@ -111086,7 +111176,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts",
-          "bytes": 2283,
+          "bytes": 2285,
           "size": "2.2 KB"
         },
         {
@@ -111491,8 +111581,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-classical-limit-interpretation.jsonld",
-          "bytes": 913,
-          "size": "913 B"
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-classical-limit-interpretation.md",
@@ -111501,7 +111591,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-classical-limit-interpretation.ts",
-          "bytes": 1197,
+          "bytes": 1183,
           "size": "1.2 KB"
         },
         {
@@ -111571,7 +111661,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-qou-dictionary.jsonld",
-          "bytes": 1270,
+          "bytes": 1256,
           "size": "1.2 KB"
         },
         {
@@ -111581,8 +111671,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-qou-dictionary.ts",
-          "bytes": 1491,
-          "size": "1.5 KB"
+          "bytes": 1477,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.jsonld",
@@ -112061,7 +112151,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frenet-framing-is-not-an-invariant.jsonld",
-          "bytes": 1088,
+          "bytes": 1082,
           "size": "1.1 KB"
         },
         {
@@ -112071,7 +112161,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frenet-framing-is-not-an-invariant.ts",
-          "bytes": 1790,
+          "bytes": 1784,
           "size": "1.7 KB"
         },
         {
@@ -112206,7 +112296,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-norm-collapse-magic-shell-resolvent-intro.md",
-          "bytes": 1608,
+          "bytes": 1644,
           "size": "1.6 KB"
         },
         {
@@ -113041,18 +113131,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-residue-at-root-existence.jsonld",
-          "bytes": 922,
-          "size": "922 B"
+          "bytes": 978,
+          "size": "978 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-residue-at-root-existence.md",
-          "bytes": 1876,
-          "size": "1.8 KB"
+          "bytes": 2793,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-residue-at-root-existence.ts",
-          "bytes": 2935,
-          "size": "2.9 KB"
+          "bytes": 3399,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-spectral-decomposition-existence.jsonld",
@@ -113061,13 +113151,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-spectral-decomposition-existence.md",
-          "bytes": 901,
-          "size": "901 B"
+          "bytes": 1425,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-spectral-decomposition-existence.ts",
-          "bytes": 2856,
-          "size": "2.8 KB"
+          "bytes": 3285,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gs-spectral-sum-finite.jsonld",
@@ -113276,8 +113366,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.md",
-          "bytes": 2233,
-          "size": "2.2 KB"
+          "bytes": 2200,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.qa.json",
+          "bytes": 832,
+          "size": "832 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.ts",
@@ -113811,8 +113906,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/hoefsmit-binding-genfun-closure-intro.md",
-          "bytes": 1874,
-          "size": "1.8 KB"
+          "bytes": 1920,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/hoefsmit-binding-genfun-closure-intro.ts",
@@ -114421,8 +114516,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/intro-spectral-sequence-chirality-confinement.md",
-          "bytes": 1900,
-          "size": "1.9 KB"
+          "bytes": 1883,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/intro-spectral-sequence-chirality-confinement.ts",
@@ -114541,8 +114636,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration-evidence.jsonld",
-          "bytes": 866,
-          "size": "866 B"
+          "bytes": 870,
+          "size": "870 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration-evidence.md",
@@ -114551,23 +114646,28 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration-evidence.ts",
-          "bytes": 437,
-          "size": "437 B"
+          "bytes": 441,
+          "size": "441 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.jsonld",
-          "bytes": 839,
-          "size": "839 B"
+          "bytes": 1029,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.lean",
+          "bytes": 2395,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.md",
-          "bytes": 825,
-          "size": "825 B"
+          "bytes": 1901,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.ts",
-          "bytes": 1340,
-          "size": "1.3 KB"
+          "bytes": 2093,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence-context.jsonld",
@@ -114601,8 +114701,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.jsonld",
-          "bytes": 757,
-          "size": "757 B"
+          "bytes": 838,
+          "size": "838 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.lean",
@@ -114621,8 +114721,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.ts",
-          "bytes": 1271,
-          "size": "1.2 KB"
+          "bytes": 1306,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-tail-bound-pair-commutation-intro.jsonld",
@@ -115856,8 +115956,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/markov-gram-bilinear-vs-star.jsonld",
-          "bytes": 912,
-          "size": "912 B"
+          "bytes": 910,
+          "size": "910 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/markov-gram-bilinear-vs-star.md",
@@ -115866,7 +115966,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/markov-gram-bilinear-vs-star.ts",
-          "bytes": 1349,
+          "bytes": 1347,
           "size": "1.3 KB"
         },
         {
@@ -116306,8 +116406,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-jet-tower.jsonld",
-          "bytes": 656,
-          "size": "656 B"
+          "bytes": 745,
+          "size": "745 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-jet-tower.md",
@@ -116316,8 +116416,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-jet-tower.ts",
-          "bytes": 270,
-          "size": "270 B"
+          "bytes": 307,
+          "size": "307 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-phi-q-history.jsonld",
@@ -116606,7 +116706,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 63982,
+          "bytes": 64013,
           "size": "62.5 KB"
         },
         {
@@ -117836,13 +117936,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.md",
-          "bytes": 1149,
-          "size": "1.1 KB"
+          "bytes": 2046,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.ts",
-          "bytes": 2848,
-          "size": "2.8 KB"
+          "bytes": 3175,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/operator-valued-magnitude-budget.jsonld",
@@ -118336,8 +118436,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-lepton-mass-tower-intro.md",
-          "bytes": 1885,
-          "size": "1.8 KB"
+          "bytes": 1950,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-lepton-mass-tower-intro.ts",
@@ -118421,7 +118521,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.jsonld",
-          "bytes": 1369,
+          "bytes": 1354,
           "size": "1.3 KB"
         },
         {
@@ -118436,8 +118536,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.ts",
-          "bytes": 759,
-          "size": "759 B"
+          "bytes": 744,
+          "size": "744 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-wkb-greens-function.jsonld",
@@ -118856,8 +118956,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.jsonld",
-          "bytes": 1125,
-          "size": "1.1 KB"
+          "bytes": 1200,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.md",
@@ -118866,8 +118966,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/pre-archimedean-derivation-chain.ts",
-          "bytes": 619,
-          "size": "619 B"
+          "bytes": 652,
+          "size": "652 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/pre-tau-vs-post-tau.jsonld",
@@ -119416,7 +119516,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.jsonld",
-          "bytes": 1535,
+          "bytes": 1527,
           "size": "1.5 KB"
         },
         {
@@ -119431,7 +119531,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.ts",
-          "bytes": 3010,
+          "bytes": 3002,
           "size": "2.9 KB"
         },
         {
@@ -122216,8 +122316,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/topological-mass-formula-algebraic-proof.md",
-          "bytes": 2907,
-          "size": "2.8 KB"
+          "bytes": 3002,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/topological-mass-formula-algebraic-proof.ts",
@@ -122236,8 +122336,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/topological-mass-formula-algebraic.md",
-          "bytes": 1629,
+          "bytes": 1685,
           "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/topological-mass-formula-algebraic.qa.json",
+          "bytes": 855,
+          "size": "855 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/topological-mass-formula-algebraic.ts",
@@ -122706,8 +122811,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator.jsonld",
-          "bytes": 839,
-          "size": "839 B"
+          "bytes": 929,
+          "size": "929 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator.lean",
@@ -122721,8 +122826,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator.ts",
-          "bytes": 732,
-          "size": "732 B"
+          "bytes": 758,
+          "size": "758 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/two-filtration-bridge-general-proof.jsonld",
@@ -123311,8 +123416,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/volume-perturbation-formula.jsonld",
-          "bytes": 800,
-          "size": "800 B"
+          "bytes": 795,
+          "size": "795 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/volume-perturbation-formula.md",
@@ -123321,8 +123426,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/volume-perturbation-formula.ts",
-          "bytes": 1238,
-          "size": "1.2 KB"
+          "bytes": 1359,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/waist-pairing-bridge.jsonld",
@@ -125341,8 +125446,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/connes-distance-not-reeb-step-count.jsonld",
-          "bytes": 1002,
-          "size": "1002 B"
+          "bytes": 1000,
+          "size": "1000 B"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/connes-distance-not-reeb-step-count.md",
@@ -125351,8 +125456,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/connes-distance-not-reeb-step-count.ts",
-          "bytes": 557,
-          "size": "557 B"
+          "bytes": 555,
+          "size": "555 B"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/discrete-quantum-pressure-madelung-factor.jsonld",
@@ -125641,18 +125746,18 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
-          "bytes": 13649,
+          "bytes": 13576,
           "size": "13.3 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.md",
-          "bytes": 5249,
+          "bytes": 5200,
           "size": "5.1 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.ts",
-          "bytes": 644,
-          "size": "644 B"
+          "bytes": 1236,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/information-bandwidth-remark.jsonld",
@@ -126071,8 +126176,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/mechanics-of-the-aether.ts",
-          "bytes": 9996,
-          "size": "9.8 KB"
+          "bytes": 10117,
+          "size": "9.9 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/ns-classical-formulation.jsonld",
@@ -126426,18 +126531,18 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.jsonld",
-          "bytes": 1073,
-          "size": "1.0 KB"
+          "bytes": 1302,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.md",
-          "bytes": 2415,
-          "size": "2.4 KB"
+          "bytes": 2808,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.ts",
-          "bytes": 1593,
-          "size": "1.6 KB"
+          "bytes": 2038,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/parallel-fibre-noninteraction-proof.jsonld",
@@ -126663,6 +126768,61 @@
           "path": "quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.ts",
           "bytes": 1163,
           "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev-proof.jsonld",
+          "bytes": 725,
+          "size": "725 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev-proof.md",
+          "bytes": 2691,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev-proof.ts",
+          "bytes": 288,
+          "size": "288 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev.jsonld",
+          "bytes": 920,
+          "size": "920 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev.md",
+          "bytes": 1002,
+          "size": "1002 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev.qa.json",
+          "bytes": 4531,
+          "size": "4.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev.ts",
+          "bytes": 681,
+          "size": "681 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model.jsonld",
+          "bytes": 872,
+          "size": "872 B"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model.lean",
+          "bytes": 5299,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model.md",
+          "bytes": 1067,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mechanics-of-the-aether/q-fourier-model.ts",
+          "bytes": 805,
+          "size": "805 B"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/q-from-epsilon-rationale.jsonld",
@@ -130871,8 +131031,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 432484,
-          "size": "422.3 KB"
+          "bytes": 432323,
+          "size": "422.2 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.ts",
@@ -132111,8 +132271,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/glossary-observed-value.jsonld",
-          "bytes": 859,
-          "size": "859 B"
+          "bytes": 841,
+          "size": "841 B"
         },
         {
           "path": "quantum-observable-universe/notation/glossary-observed-value.lean",
@@ -132126,8 +132286,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/glossary-observed-value.ts",
-          "bytes": 399,
-          "size": "399 B"
+          "bytes": 381,
+          "size": "381 B"
         },
         {
           "path": "quantum-observable-universe/notation/glossary-orbit.jsonld",
@@ -133291,8 +133451,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 49753,
-          "size": "48.6 KB"
+          "bytes": 49908,
+          "size": "48.7 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.ts",
@@ -133306,8 +133466,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.md",
-          "bytes": 51358,
-          "size": "50.2 KB"
+          "bytes": 52394,
+          "size": "51.2 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.ts",
@@ -133328,6 +133488,11 @@
           "path": "quantum-observable-universe/notation/volume-index-iii.ts",
           "bytes": 335,
           "size": "335 B"
+        },
+        {
+          "path": "quantum-observable-universe/notation/volume-index-vi.md",
+          "bytes": 10820,
+          "size": "10.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/algebraic-primality-qbeta-parity-intro.jsonld",
@@ -133726,8 +133891,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.jsonld",
-          "bytes": 846,
-          "size": "846 B"
+          "bytes": 925,
+          "size": "925 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md",
@@ -133736,8 +133901,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.ts",
-          "bytes": 694,
-          "size": "694 B"
+          "bytes": 727,
+          "size": "727 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.jsonld",
@@ -135676,8 +135841,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md",
-          "bytes": 5480,
-          "size": "5.4 KB"
+          "bytes": 5456,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.ts",
@@ -135696,13 +135861,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.md",
-          "bytes": 4614,
+          "bytes": 4584,
           "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.qa.json",
-          "bytes": 889,
-          "size": "889 B"
+          "bytes": 1528,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts",
@@ -137741,8 +137906,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-nf-observability.jsonld",
-          "bytes": 897,
-          "size": "897 B"
+          "bytes": 1042,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-nf-observability.md",
@@ -137751,8 +137916,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-nf-observability.ts",
-          "bytes": 486,
-          "size": "486 B"
+          "bytes": 539,
+          "size": "539 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-channels.jsonld",
@@ -141921,7 +142086,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
-          "bytes": 5393,
+          "bytes": 5383,
           "size": "5.3 KB"
         },
         {
@@ -143496,7 +143661,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/ns-blowup-physical-evidence.jsonld",
-          "bytes": 1098,
+          "bytes": 1168,
           "size": "1.1 KB"
         },
         {
@@ -143506,7 +143671,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/ns-blowup-physical-evidence.ts",
-          "bytes": 2470,
+          "bytes": 2498,
           "size": "2.4 KB"
         },
         {
@@ -146101,8 +146266,8 @@
         },
         {
           "path": "quantum-observable-universe/particles-defined/categorical-neutron-exists.jsonld",
-          "bytes": 941,
-          "size": "941 B"
+          "bytes": 954,
+          "size": "954 B"
         },
         {
           "path": "quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
@@ -146111,12 +146276,17 @@
         },
         {
           "path": "quantum-observable-universe/particles-defined/categorical-neutron-exists.md",
-          "bytes": 1993,
-          "size": "1.9 KB"
+          "bytes": 2325,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/particles-defined/categorical-neutron-exists.qa.json",
+          "bytes": 829,
+          "size": "829 B"
         },
         {
           "path": "quantum-observable-universe/particles-defined/categorical-neutron-exists.ts",
-          "bytes": 3608,
+          "bytes": 3621,
           "size": "3.5 KB"
         },
         {
@@ -147816,8 +147986,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.jsonld",
-          "bytes": 1034,
-          "size": "1.0 KB"
+          "bytes": 946,
+          "size": "946 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.md",
@@ -147826,8 +147996,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.ts",
-          "bytes": 2024,
-          "size": "2.0 KB"
+          "bytes": 1978,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.jsonld",
@@ -148896,7 +149066,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.jsonld",
-          "bytes": 1191,
+          "bytes": 1180,
           "size": "1.2 KB"
         },
         {
@@ -148911,7 +149081,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.ts",
-          "bytes": 3002,
+          "bytes": 2991,
           "size": "2.9 KB"
         },
         {
@@ -152871,8 +153041,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.jsonld",
-          "bytes": 1000,
-          "size": "1000 B"
+          "bytes": 1141,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md",
@@ -152881,8 +153051,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.ts",
-          "bytes": 525,
-          "size": "525 B"
+          "bytes": 574,
+          "size": "574 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adjoint-trace.jsonld",
@@ -153240,19 +153410,39 @@
           "size": "614 B"
         },
         {
-          "path": "quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-conjecture.jsonld",
-          "bytes": 944,
-          "size": "944 B"
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation-proof.jsonld",
+          "bytes": 615,
+          "size": "615 B"
         },
         {
-          "path": "quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-conjecture.md",
-          "bytes": 1136,
-          "size": "1.1 KB"
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation-proof.md",
+          "bytes": 1365,
+          "size": "1.3 KB"
         },
         {
-          "path": "quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-conjecture.ts",
-          "bytes": 431,
-          "size": "431 B"
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation-proof.ts",
+          "bytes": 242,
+          "size": "242 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.jsonld",
+          "bytes": 920,
+          "size": "920 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.lean",
+          "bytes": 4963,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.md",
+          "bytes": 1048,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.ts",
+          "bytes": 905,
+          "size": "905 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-interpretation.jsonld",
@@ -153711,8 +153901,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.md",
-          "bytes": 847,
-          "size": "847 B"
+          "bytes": 868,
+          "size": "868 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.ts",
@@ -153735,24 +153925,39 @@
           "size": "467 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique-proof.jsonld",
+          "bytes": 636,
+          "size": "636 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique-proof.md",
+          "bytes": 580,
+          "size": "580 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique-proof.ts",
+          "bytes": 243,
+          "size": "243 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.jsonld",
-          "bytes": 827,
-          "size": "827 B"
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.lean",
-          "bytes": 2431,
-          "size": "2.4 KB"
+          "bytes": 4030,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.md",
-          "bytes": 1158,
-          "size": "1.1 KB"
+          "bytes": 1001,
+          "size": "1001 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.ts",
-          "bytes": 347,
-          "size": "347 B"
+          "bytes": 894,
+          "size": "894 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-curvature-proof.jsonld",
@@ -154076,8 +154281,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-lagrangian-intro.md",
-          "bytes": 603,
-          "size": "603 B"
+          "bytes": 555,
+          "size": "555 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-lagrangian-intro.ts",
@@ -154611,8 +154816,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-self-duality-proof.jsonld",
-          "bytes": 783,
-          "size": "783 B"
+          "bytes": 816,
+          "size": "816 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-self-duality-proof.lean",
@@ -154626,8 +154831,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-self-duality-proof.ts",
-          "bytes": 866,
-          "size": "866 B"
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-self-duality.jsonld",
@@ -155136,8 +155341,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/dq-squared-proof.md",
-          "bytes": 2794,
-          "size": "2.7 KB"
+          "bytes": 4207,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/dq-squared-proof.ts",
@@ -155151,13 +155356,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/dq-squared.lean",
-          "bytes": 9114,
-          "size": "8.9 KB"
+          "bytes": 10550,
+          "size": "10.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/dq-squared.md",
-          "bytes": 916,
-          "size": "916 B"
+          "bytes": 1270,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/dq-squared.qa.json",
+          "bytes": 1588,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/dq-squared.ts",
@@ -155826,8 +156036,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.jsonld",
-          "bytes": 824,
-          "size": "824 B"
+          "bytes": 822,
+          "size": "822 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.md",
@@ -155836,12 +156046,12 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.ts",
-          "bytes": 326,
-          "size": "326 B"
+          "bytes": 352,
+          "size": "352 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.jsonld",
-          "bytes": 1132,
+          "bytes": 1130,
           "size": "1.1 KB"
         },
         {
@@ -155851,12 +156061,12 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.md",
-          "bytes": 2107,
+          "bytes": 2133,
           "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.ts",
-          "bytes": 1508,
+          "bytes": 1534,
           "size": "1.5 KB"
         },
         {
@@ -158711,8 +158921,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 30638,
-          "size": "29.9 KB"
+          "bytes": 30712,
+          "size": "30.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-schur-weyl-duality.jsonld",
@@ -159961,7 +160171,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/substrate-parameter-intro.md",
-          "bytes": 2122,
+          "bytes": 2152,
           "size": "2.1 KB"
         },
         {
@@ -162141,8 +162351,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.jsonld",
-          "bytes": 977,
-          "size": "977 B"
+          "bytes": 995,
+          "size": "995 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.lean",
@@ -162151,13 +162361,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.md",
-          "bytes": 180,
-          "size": "180 B"
+          "bytes": 484,
+          "size": "484 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.qa.json",
+          "bytes": 802,
+          "size": "802 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.ts",
-          "bytes": 454,
-          "size": "454 B"
+          "bytes": 472,
+          "size": "472 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.jsonld",
@@ -164086,8 +164301,8 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/canonical-basis-reverse-limits-intro.md",
-          "bytes": 1219,
-          "size": "1.2 KB"
+          "bytes": 1301,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/canonical-basis-reverse-limits-intro.ts",
@@ -164141,18 +164356,43 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.jsonld",
-          "bytes": 1062,
+          "bytes": 1050,
           "size": "1.0 KB"
         },
         {
+          "path": "quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.lean",
+          "bytes": 2493,
+          "size": "2.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.md",
-          "bytes": 1879,
-          "size": "1.8 KB"
+          "bytes": 2404,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.qa.json",
+          "bytes": 3405,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.ts",
-          "bytes": 1831,
+          "bytes": 1858,
           "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/stochastic-mechanics/jackson-depth-filtration.jsonld",
+          "bytes": 700,
+          "size": "700 B"
+        },
+        {
+          "path": "quantum-observable-universe/stochastic-mechanics/jackson-depth-filtration.md",
+          "bytes": 1152,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/stochastic-mechanics/jackson-depth-filtration.ts",
+          "bytes": 560,
+          "size": "560 B"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.qa.json",
@@ -164206,7 +164446,7 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.jsonld",
-          "bytes": 1214,
+          "bytes": 1212,
           "size": "1.2 KB"
         },
         {
@@ -164221,8 +164461,8 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.ts",
-          "bytes": 755,
-          "size": "755 B"
+          "bytes": 753,
+          "size": "753 B"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/markov-closure-ck-extraction-intro.jsonld",
@@ -164341,18 +164581,28 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.jsonld",
-          "bytes": 1147,
+          "bytes": 1146,
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.lean",
+          "bytes": 3708,
+          "size": "3.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md",
-          "bytes": 2543,
-          "size": "2.5 KB"
+          "bytes": 6143,
+          "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.qa.json",
+          "bytes": 9144,
+          "size": "8.9 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.ts",
-          "bytes": 2007,
-          "size": "2.0 KB"
+          "bytes": 2597,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/stochastic-mechanics-chapter-thread.jsonld",
@@ -164386,7 +164636,7 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts",
-          "bytes": 2970,
+          "bytes": 3006,
           "size": "2.9 KB"
         },
         {
@@ -164411,13 +164661,13 @@
         },
         {
           "path": "references/1172-2.json",
-          "bytes": 807,
-          "size": "807 B"
+          "bytes": 808,
+          "size": "808 B"
         },
         {
           "path": "references/1172-4.json",
-          "bytes": 666,
-          "size": "666 B"
+          "bytes": 665,
+          "size": "665 B"
         },
         {
           "path": "references/aaronsonwigderson2009.json",
@@ -164428,6 +164678,11 @@
           "path": "references/abbes2022.json",
           "bytes": 1159,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/abbott-nguyen-rasmussen2023.json",
+          "bytes": 978,
+          "size": "978 B"
         },
         {
           "path": "references/abdo2009.json",
@@ -164541,8 +164796,8 @@
         },
         {
           "path": "references/ahmedov1998.json",
-          "bytes": 718,
-          "size": "718 B"
+          "bytes": 719,
+          "size": "719 B"
         },
         {
           "path": "references/ahmedovduru1998.json",
@@ -164570,9 +164825,24 @@
           "size": "802 B"
         },
         {
+          "path": "references/akemann-etal1997.json",
+          "bytes": 1188,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/akemann-gorski-kieburg2022.json",
+          "bytes": 1219,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/akemann-nagao2011.json",
+          "bytes": 1036,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/alber2026-so42-lamb-shifts-decay-rates.json",
-          "bytes": 721,
-          "size": "721 B"
+          "bytes": 998,
+          "size": "998 B"
         },
         {
           "path": "references/alberts2002.json",
@@ -164586,8 +164856,8 @@
         },
         {
           "path": "references/albuquerque-majid1999.json",
-          "bytes": 1254,
-          "size": "1.2 KB"
+          "bytes": 1540,
+          "size": "1.5 KB"
         },
         {
           "path": "references/alekseev1995.json",
@@ -164666,7 +164936,7 @@
         },
         {
           "path": "references/ame2020.json",
-          "bytes": 1989,
+          "bytes": 1993,
           "size": "1.9 KB"
         },
         {
@@ -164716,8 +164986,8 @@
         },
         {
           "path": "references/andersen2014.json",
-          "bytes": 736,
-          "size": "736 B"
+          "bytes": 738,
+          "size": "738 B"
         },
         {
           "path": "references/anderson-brownawell-papanikolas2004.json",
@@ -164726,8 +164996,8 @@
         },
         {
           "path": "references/anderson1992-bicomplex.json",
-          "bytes": 684,
-          "size": "684 B"
+          "bytes": 1024,
+          "size": "1.0 KB"
         },
         {
           "path": "references/andre-baldassarri2002.json",
@@ -164736,13 +165006,18 @@
         },
         {
           "path": "references/andre-kahn2002.json",
-          "bytes": 742,
-          "size": "742 B"
+          "bytes": 743,
+          "size": "743 B"
         },
         {
           "path": "references/andre2004-motifs.json",
           "bytes": 646,
           "size": "646 B"
+        },
+        {
+          "path": "references/andreoli-etal2025.json",
+          "bytes": 1253,
+          "size": "1.2 KB"
         },
         {
           "path": "references/andrews-petsche2020.json",
@@ -164821,8 +165096,8 @@
         },
         {
           "path": "references/arcus2011.json",
-          "bytes": 642,
-          "size": "642 B"
+          "bytes": 643,
+          "size": "643 B"
         },
         {
           "path": "references/ardila-beck-hosten-pfeifle-seashore2011.json",
@@ -164936,8 +165211,8 @@
         },
         {
           "path": "references/arxiv-1803.04009v2.json",
-          "bytes": 912,
-          "size": "912 B"
+          "bytes": 913,
+          "size": "913 B"
         },
         {
           "path": "references/arxiv-1910.09966v1.json",
@@ -164981,13 +165256,13 @@
         },
         {
           "path": "references/arxiv-hep-th-9506138v1.json",
-          "bytes": 980,
-          "size": "980 B"
+          "bytes": 981,
+          "size": "981 B"
         },
         {
           "path": "references/arxiv-q-alg-9608020v2.json",
-          "bytes": 971,
-          "size": "971 B"
+          "bytes": 970,
+          "size": "970 B"
         },
         {
           "path": "references/asad2012.json",
@@ -165126,8 +165401,8 @@
         },
         {
           "path": "references/baez-dolan2001-finite-sets-feynman.json",
-          "bytes": 945,
-          "size": "945 B"
+          "bytes": 944,
+          "size": "944 B"
         },
         {
           "path": "references/baez-fong2018.json",
@@ -165186,18 +165461,18 @@
         },
         {
           "path": "references/baik-deift-johansson1999.json",
-          "bytes": 1370,
+          "bytes": 1371,
           "size": "1.3 KB"
         },
         {
           "path": "references/baik-rains2001.json",
-          "bytes": 807,
-          "size": "807 B"
+          "bytes": 809,
+          "size": "809 B"
         },
         {
           "path": "references/baik2022kpz.json",
-          "bytes": 777,
-          "size": "777 B"
+          "bytes": 779,
+          "size": "779 B"
         },
         {
           "path": "references/bailliewagstaff1980.json",
@@ -165245,14 +165520,19 @@
           "size": "1.5 KB"
         },
         {
+          "path": "references/baldwin-sivek2025.json",
+          "bytes": 868,
+          "size": "868 B"
+        },
+        {
           "path": "references/ballantine2024.json",
           "bytes": 766,
           "size": "766 B"
         },
         {
           "path": "references/balsam2010.json",
-          "bytes": 728,
-          "size": "728 B"
+          "bytes": 730,
+          "size": "730 B"
         },
         {
           "path": "references/banica-vergnioux2008-growth-estimates.json",
@@ -165326,8 +165606,8 @@
         },
         {
           "path": "references/barnich-brandt-henneaux2000.json",
-          "bytes": 810,
-          "size": "810 B"
+          "bytes": 1104,
+          "size": "1.1 KB"
         },
         {
           "path": "references/baroni2016.json",
@@ -165418,6 +165698,11 @@
           "path": "references/bazhanov-mangazeev-sergeev2007-faddeev-volkov.json",
           "bytes": 989,
           "size": "989 B"
+        },
+        {
+          "path": "references/bazhanov-mangazeev-sergeev2007.json",
+          "bytes": 1153,
+          "size": "1.1 KB"
         },
         {
           "path": "references/bazhanov-mangazeev-sergeev2008.json",
@@ -165535,6 +165820,11 @@
           "size": "696 B"
         },
         {
+          "path": "references/belin-etal2026.json",
+          "bytes": 1161,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/belkale-fakhruddin-mukhopadhyay2023.json",
           "bytes": 917,
           "size": "917 B"
@@ -165575,9 +165865,19 @@
           "size": "515 B"
         },
         {
+          "path": "references/benedetti-etal2025.json",
+          "bytes": 1240,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/benedetti-petronio.json",
           "bytes": 607,
           "size": "607 B"
+        },
+        {
+          "path": "references/benizri-troost2025.json",
+          "bytes": 902,
+          "size": "902 B"
         },
         {
           "path": "references/benkart-et-al2011.json",
@@ -165630,6 +165930,11 @@
           "size": "978 B"
         },
         {
+          "path": "references/bergh-schnurer2019.json",
+          "bytes": 935,
+          "size": "935 B"
+        },
+        {
           "path": "references/bergman1978.json",
           "bytes": 441,
           "size": "441 B"
@@ -165676,8 +165981,8 @@
         },
         {
           "path": "references/besser-dejeu2008.json",
-          "bytes": 818,
-          "size": "818 B"
+          "bytes": 819,
+          "size": "819 B"
         },
         {
           "path": "references/besser2000.json",
@@ -165698,6 +166003,11 @@
           "path": "references/bethe1947.json",
           "bytes": 428,
           "size": "428 B"
+        },
+        {
+          "path": "references/bethesalpeter1957.json",
+          "bytes": 466,
+          "size": "466 B"
         },
         {
           "path": "references/bettin-conrey2013.json",
@@ -165741,8 +166051,8 @@
         },
         {
           "path": "references/bhattacharyya2008.json",
-          "bytes": 1026,
-          "size": "1.0 KB"
+          "bytes": 1299,
+          "size": "1.3 KB"
         },
         {
           "path": "references/bhmv1995.json",
@@ -165776,8 +166086,8 @@
         },
         {
           "path": "references/bichon-derijdt-vaes2006.json",
-          "bytes": 629,
-          "size": "629 B"
+          "bytes": 927,
+          "size": "927 B"
         },
         {
           "path": "references/bichon-dubois-violette2013.json",
@@ -165841,8 +166151,8 @@
         },
         {
           "path": "references/bijnens-2013.json",
-          "bytes": 987,
-          "size": "987 B"
+          "bytes": 986,
+          "size": "986 B"
         },
         {
           "path": "references/billera-gelfand-sturmfels1990.json",
@@ -165866,13 +166176,13 @@
         },
         {
           "path": "references/bilson-thompson2005.json",
-          "bytes": 1174,
+          "bytes": 1173,
           "size": "1.1 KB"
         },
         {
           "path": "references/bilsonthompson2007.json",
-          "bytes": 841,
-          "size": "841 B"
+          "bytes": 842,
+          "size": "842 B"
         },
         {
           "path": "references/bing1954.json",
@@ -165921,8 +166231,8 @@
         },
         {
           "path": "references/birman-menasco-II2006.json",
-          "bytes": 809,
-          "size": "809 B"
+          "bytes": 810,
+          "size": "810 B"
         },
         {
           "path": "references/birman-menasco1993-iii.json",
@@ -165931,8 +166241,8 @@
         },
         {
           "path": "references/birman-menasco2002.json",
-          "bytes": 617,
-          "size": "617 B"
+          "bytes": 618,
+          "size": "618 B"
         },
         {
           "path": "references/birman-menasco2006.json",
@@ -165975,6 +166285,11 @@
           "size": "534 B"
         },
         {
+          "path": "references/bjorkendrell1964.json",
+          "bytes": 415,
+          "size": "415 B"
+        },
+        {
           "path": "references/bjorner-brenti2005.json",
           "bytes": 835,
           "size": "835 B"
@@ -166011,12 +166326,17 @@
         },
         {
           "path": "references/blanchet2020.json",
-          "bytes": 742,
-          "size": "742 B"
+          "bytes": 745,
+          "size": "745 B"
         },
         {
           "path": "references/blanes-casas-oteo-ros2009.json",
-          "bytes": 1156,
+          "bytes": 1157,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/blatt-etal2025.json",
+          "bytes": 1076,
           "size": "1.1 KB"
         },
         {
@@ -166105,9 +166425,24 @@
           "size": "949 B"
         },
         {
+          "path": "references/boalch2001.json",
+          "bytes": 918,
+          "size": "918 B"
+        },
+        {
+          "path": "references/boalch2002.json",
+          "bytes": 912,
+          "size": "912 B"
+        },
+        {
           "path": "references/boas1954.json",
           "bytes": 404,
           "size": "404 B"
+        },
+        {
+          "path": "references/bobkov-gotze2010.json",
+          "bytes": 920,
+          "size": "920 B"
         },
         {
           "path": "references/bochnak-coste-roy1998.json",
@@ -166260,6 +166595,16 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/borcea-branden-liggett2009.json",
+          "bytes": 1228,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/borcea-branden2009.json",
+          "bytes": 1038,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/borel1974.json",
           "bytes": 669,
           "size": "669 B"
@@ -166280,6 +166625,11 @@
           "size": "1.4 KB"
         },
         {
+          "path": "references/boros-moll2002.json",
+          "bytes": 955,
+          "size": "955 B"
+        },
+        {
           "path": "references/borsanyi-et-al-2015.json",
           "bytes": 1519,
           "size": "1.5 KB"
@@ -166290,14 +166640,19 @@
           "size": "711 B"
         },
         {
+          "path": "references/boughezal-etal2026.json",
+          "bytes": 1180,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/bourbaki1968.json",
           "bytes": 603,
           "size": "603 B"
         },
         {
           "path": "references/boutillier-detiliere-raschel2017.json",
-          "bytes": 608,
-          "size": "608 B"
+          "bytes": 906,
+          "size": "906 B"
         },
         {
           "path": "references/bovier-eckhoff-gayrard-klein2002.json",
@@ -166416,8 +166771,8 @@
         },
         {
           "path": "references/bredberg2011.json",
-          "bytes": 1032,
-          "size": "1.0 KB"
+          "bytes": 1305,
+          "size": "1.3 KB"
         },
         {
           "path": "references/breit-wigner1936.json",
@@ -166480,6 +166835,11 @@
           "size": "542 B"
         },
         {
+          "path": "references/brion-etal2012.json",
+          "bytes": 1114,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/brittenham-jensen2006.json",
           "bytes": 1129,
           "size": "1.1 KB"
@@ -166536,7 +166896,7 @@
         },
         {
           "path": "references/brown-motivic-p1-three-points.json",
-          "bytes": 1060,
+          "bytes": 1059,
           "size": "1.0 KB"
         },
         {
@@ -166571,8 +166931,8 @@
         },
         {
           "path": "references/bruguieres-virelizier2008.json",
-          "bytes": 755,
-          "size": "755 B"
+          "bytes": 757,
+          "size": "757 B"
         },
         {
           "path": "references/bruguieres2000.json",
@@ -166616,8 +166976,8 @@
         },
         {
           "path": "references/bryson-freedman-he-wang1993.json",
-          "bytes": 1311,
-          "size": "1.3 KB"
+          "bytes": 1595,
+          "size": "1.6 KB"
         },
         {
           "path": "references/brzezinski-majid1993.json",
@@ -166641,8 +167001,8 @@
         },
         {
           "path": "references/buffenoir-roche1999.json",
-          "bytes": 622,
-          "size": "622 B"
+          "bytes": 625,
+          "size": "625 B"
         },
         {
           "path": "references/buffenoir-roche2000.json",
@@ -166776,8 +167136,8 @@
         },
         {
           "path": "references/calmet-fritzsch2002.json",
-          "bytes": 758,
-          "size": "758 B"
+          "bytes": 840,
+          "size": "840 B"
         },
         {
           "path": "references/can-qcdsf-2025.json",
@@ -166856,13 +167216,18 @@
         },
         {
           "path": "references/carvalho2026.json",
-          "bytes": 808,
-          "size": "808 B"
+          "bytes": 811,
+          "size": "811 B"
         },
         {
           "path": "references/casimir1948.json",
           "bytes": 713,
           "size": "713 B"
+        },
+        {
+          "path": "references/caspers-isono-wasilewski2019.json",
+          "bytes": 1008,
+          "size": "1008 B"
         },
         {
           "path": "references/casselman1994.json",
@@ -167021,13 +167386,18 @@
         },
         {
           "path": "references/charlier-claeys2015.json",
-          "bytes": 1834,
+          "bytes": 1836,
           "size": "1.8 KB"
         },
         {
           "path": "references/chattopadhyay-dutta-mukherjee-neetu2019.json",
           "bytes": 1149,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/chatzidakis-hardouin-singer2007.json",
+          "bytes": 970,
+          "size": "970 B"
         },
         {
           "path": "references/chekhov-fock1999.json",
@@ -167116,8 +167486,8 @@
         },
         {
           "path": "references/cherednik1991.json",
-          "bytes": 973,
-          "size": "973 B"
+          "bytes": 974,
+          "size": "974 B"
         },
         {
           "path": "references/cherednik1992.json",
@@ -167155,6 +167525,11 @@
           "size": "643 B"
         },
         {
+          "path": "references/chhaibi-etal2020.json",
+          "bytes": 1379,
+          "size": "1.3 KB"
+        },
+        {
           "path": "references/chinta-jorgenson-karlsson-smajlovic2025.json",
           "bytes": 1306,
           "size": "1.3 KB"
@@ -167176,8 +167551,8 @@
         },
         {
           "path": "references/chmutov2007.json",
-          "bytes": 771,
-          "size": "771 B"
+          "bytes": 1044,
+          "size": "1.0 KB"
         },
         {
           "path": "references/cho2001.json",
@@ -167206,8 +167581,8 @@
         },
         {
           "path": "references/chryssomalakos1997.json",
-          "bytes": 986,
-          "size": "986 B"
+          "bytes": 987,
+          "size": "987 B"
         },
         {
           "path": "references/chudnovsky1984-contributions.json",
@@ -167231,13 +167606,13 @@
         },
         {
           "path": "references/ciccolikoelinkkoornwinder1999.json",
-          "bytes": 1587,
+          "bytes": 1586,
           "size": "1.5 KB"
         },
         {
           "path": "references/cigler-zeng2009.json",
-          "bytes": 1016,
-          "size": "1016 B"
+          "bytes": 1017,
+          "size": "1017 B"
         },
         {
           "path": "references/cima-garcia-ross-wogen2010.json",
@@ -167266,8 +167641,8 @@
         },
         {
           "path": "references/ciubotaru2014.json",
-          "bytes": 724,
-          "size": "724 B"
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "references/clark-morrison-walker2009.json",
@@ -167301,8 +167676,8 @@
         },
         {
           "path": "references/cohn-elkies2003.json",
-          "bytes": 548,
-          "size": "548 B"
+          "bytes": 847,
+          "size": "847 B"
         },
         {
           "path": "references/cohn1963.json",
@@ -167346,18 +167721,18 @@
         },
         {
           "path": "references/comes2009.json",
-          "bytes": 720,
-          "size": "720 B"
+          "bytes": 722,
+          "size": "722 B"
         },
         {
           "path": "references/comes2011.json",
-          "bytes": 731,
-          "size": "731 B"
+          "bytes": 733,
+          "size": "733 B"
         },
         {
           "path": "references/commelin-habegger-huber-exponential-periods.json",
-          "bytes": 745,
-          "size": "745 B"
+          "bytes": 1022,
+          "size": "1022 B"
         },
         {
           "path": "references/condon-shortley1935.json",
@@ -167481,7 +167856,7 @@
         },
         {
           "path": "references/cook2021.json",
-          "bytes": 1139,
+          "bytes": 1140,
           "size": "1.1 KB"
         },
         {
@@ -167521,7 +167896,7 @@
         },
         {
           "path": "references/corwin-deift-its2022.json",
-          "bytes": 1201,
+          "bytes": 1203,
           "size": "1.2 KB"
         },
         {
@@ -167536,7 +167911,7 @@
         },
         {
           "path": "references/costin1995.json",
-          "bytes": 1317,
+          "bytes": 1318,
           "size": "1.3 KB"
         },
         {
@@ -167563,6 +167938,11 @@
           "path": "references/crampe-poulain-dandecy2020.json",
           "bytes": 703,
           "size": "703 B"
+        },
+        {
+          "path": "references/creignou-diet2008.json",
+          "bytes": 886,
+          "size": "886 B"
         },
         {
           "path": "references/creutzig-milas2014.json",
@@ -167665,6 +168045,21 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/damgaard-etal2000.json",
+          "bytes": 1183,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/damgaard-nishigaki2001.json",
+          "bytes": 1052,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "references/damgaard-splittorff-verbaarschot2010.json",
+          "bytes": 1072,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/damour1993.json",
           "bytes": 629,
           "size": "629 B"
@@ -167676,8 +168071,8 @@
         },
         {
           "path": "references/dang-purcell.json",
-          "bytes": 560,
-          "size": "560 B"
+          "bytes": 561,
+          "size": "561 B"
         },
         {
           "path": "references/danielewicz-lee2009.json",
@@ -167756,8 +168151,8 @@
         },
         {
           "path": "references/dazagarcia-elduque-sayin2024.json",
-          "bytes": 784,
-          "size": "784 B"
+          "bytes": 786,
+          "size": "786 B"
         },
         {
           "path": "references/de-loera-hemmecke-lee2015.json",
@@ -167816,7 +168211,7 @@
         },
         {
           "path": "references/deift-its-krasovsky2012.json",
-          "bytes": 1501,
+          "bytes": 1503,
           "size": "1.5 KB"
         },
         {
@@ -167831,8 +168226,8 @@
         },
         {
           "path": "references/deligne-goncharov2005.json",
-          "bytes": 945,
-          "size": "945 B"
+          "bytes": 944,
+          "size": "944 B"
         },
         {
           "path": "references/deligne-milne-ogus-shih1982.json",
@@ -167875,6 +168270,16 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/deloera-etal2006.json",
+          "bytes": 1159,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/deloera-etal2008.json",
+          "bytes": 1066,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/deloera-hemmecke-koeppe2013.json",
           "bytes": 944,
           "size": "944 B"
@@ -167901,8 +168306,8 @@
         },
         {
           "path": "references/derickx-najman-siksek2020.json",
-          "bytes": 934,
-          "size": "934 B"
+          "bytes": 933,
+          "size": "933 B"
         },
         {
           "path": "references/desbrun-hirani-leok-marsden2005.json",
@@ -167921,13 +168326,13 @@
         },
         {
           "path": "references/deturck-gluck-electrodynamics2008.json",
-          "bytes": 1589,
-          "size": "1.6 KB"
+          "bytes": 1558,
+          "size": "1.5 KB"
         },
         {
           "path": "references/deturck-gluck2008.json",
-          "bytes": 2316,
-          "size": "2.3 KB"
+          "bytes": 2285,
+          "size": "2.2 KB"
         },
         {
           "path": "references/deur-brodsky-deteramond2015-lfh.json",
@@ -167941,8 +168346,8 @@
         },
         {
           "path": "references/deur-brodsky-deteramond2016.json",
-          "bytes": 646,
-          "size": "646 B"
+          "bytes": 927,
+          "size": "927 B"
         },
         {
           "path": "references/dgkmnsv2013-part2.json",
@@ -167951,12 +168356,12 @@
         },
         {
           "path": "references/dgkmsv2009.json",
-          "bytes": 1867,
+          "bytes": 1868,
           "size": "1.8 KB"
         },
         {
           "path": "references/dgkmsv2013.json",
-          "bytes": 1400,
+          "bytes": 1401,
           "size": "1.4 KB"
         },
         {
@@ -167998,6 +168403,11 @@
           "path": "references/diekert1990.json",
           "bytes": 731,
           "size": "731 B"
+        },
+        {
+          "path": "references/dieng-schwarz2002.json",
+          "bytes": 924,
+          "size": "924 B"
         },
         {
           "path": "references/dietrich-buchecker-sauvage1989.json",
@@ -168151,8 +168561,8 @@
         },
         {
           "path": "references/dolce2021.json",
-          "bytes": 828,
-          "size": "828 B"
+          "bytes": 829,
+          "size": "829 B"
         },
         {
           "path": "references/dolega-feray2014.json",
@@ -168181,13 +168591,13 @@
         },
         {
           "path": "references/domagala-lewandowski-2004.json",
-          "bytes": 1133,
+          "bytes": 1132,
           "size": "1.1 KB"
         },
         {
           "path": "references/donagi-markman1994.json",
-          "bytes": 777,
-          "size": "777 B"
+          "bytes": 778,
+          "size": "778 B"
         },
         {
           "path": "references/donagi1997.json",
@@ -168256,13 +168666,13 @@
         },
         {
           "path": "references/doty2006.json",
-          "bytes": 543,
-          "size": "543 B"
+          "bytes": 840,
+          "size": "840 B"
         },
         {
           "path": "references/dousse2016ising.json",
-          "bytes": 1364,
-          "size": "1.3 KB"
+          "bytes": 1405,
+          "size": "1.4 KB"
         },
         {
           "path": "references/doyle-snell1984.json",
@@ -168283,6 +168693,11 @@
           "path": "references/drellhearn1966.json",
           "bytes": 572,
           "size": "572 B"
+        },
+        {
+          "path": "references/dreyfus-poulet2025.json",
+          "bytes": 1049,
+          "size": "1.0 KB"
         },
         {
           "path": "references/drinfeld1983.json",
@@ -168306,7 +168721,7 @@
         },
         {
           "path": "references/drinfeld1991.json",
-          "bytes": 1310,
+          "bytes": 1311,
           "size": "1.3 KB"
         },
         {
@@ -168400,14 +168815,19 @@
           "size": "903 B"
         },
         {
+          "path": "references/duppala-etal2026.json",
+          "bytes": 1188,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/dupuis-girelli-livine2014.json",
           "bytes": 1203,
           "size": "1.2 KB"
         },
         {
           "path": "references/dupuis-girelli2013.json",
-          "bytes": 617,
-          "size": "617 B"
+          "bytes": 618,
+          "size": "618 B"
         },
         {
           "path": "references/dusenbury2025.json",
@@ -168423,6 +168843,11 @@
           "path": "references/duval-kook-lee-martin-simplicial-resistance.json",
           "bytes": 597,
           "size": "597 B"
+        },
+        {
+          "path": "references/dvali-funcke2016.json",
+          "bytes": 1010,
+          "size": "1010 B"
         },
         {
           "path": "references/dvorak-kolmogorov2024.json",
@@ -168545,9 +168970,24 @@
           "size": "510 B"
         },
         {
+          "path": "references/ekbatani-natura-vegh2021.json",
+          "bytes": 967,
+          "size": "967 B"
+        },
+        {
+          "path": "references/eldan-shamir2022.json",
+          "bytes": 1184,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/elhatisari-et-al-2016-quantum-phase-transition.json",
           "bytes": 1815,
           "size": "1.8 KB"
+        },
+        {
+          "path": "references/elias-etal2020.json",
+          "bytes": 908,
+          "size": "908 B"
         },
         {
           "path": "references/elias-hogancamp-full-twists.json",
@@ -168566,8 +169006,8 @@
         },
         {
           "path": "references/ellenberg-li-shusterman2020.json",
-          "bytes": 944,
-          "size": "944 B"
+          "bytes": 945,
+          "size": "945 B"
         },
         {
           "path": "references/elliott1953.json",
@@ -168671,8 +169111,8 @@
         },
         {
           "path": "references/etingof-ostrik2018.json",
-          "bytes": 736,
-          "size": "736 B"
+          "bytes": 738,
+          "size": "738 B"
         },
         {
           "path": "references/etingof-semenyakin2020-quantum-groups-intro.json",
@@ -168686,8 +169126,8 @@
         },
         {
           "path": "references/evans-berger1992.json",
-          "bytes": 637,
-          "size": "637 B"
+          "bytes": 638,
+          "size": "638 B"
         },
         {
           "path": "references/evans-pugh2010a2planar.json",
@@ -168745,6 +169185,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/faifman2020.json",
+          "bytes": 845,
+          "size": "845 B"
+        },
+        {
           "path": "references/falbel-et-al2014.json",
           "bytes": 1154,
           "size": "1.1 KB"
@@ -168760,6 +169205,11 @@
           "size": "740 B"
         },
         {
+          "path": "references/fang2023helium.json",
+          "bytes": 596,
+          "size": "596 B"
+        },
+        {
           "path": "references/fantini-rella2024.json",
           "bytes": 1155,
           "size": "1.1 KB"
@@ -168768,6 +169218,16 @@
           "path": "references/fantini-wheeler2024.json",
           "bytes": 1500,
           "size": "1.5 KB"
+        },
+        {
+          "path": "references/faraday-etal2026.json",
+          "bytes": 1231,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/farchioni-etal2000.json",
+          "bytes": 1248,
+          "size": "1.2 KB"
         },
         {
           "path": "references/farkas-kra1992.json",
@@ -168835,13 +169295,18 @@
           "size": "476 B"
         },
         {
+          "path": "references/feray-meliot-nikeghbali2013.json",
+          "bytes": 1069,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/feray-meliot-nikeghbali2019.json",
-          "bytes": 1283,
+          "bytes": 1285,
           "size": "1.3 KB"
         },
         {
           "path": "references/feray-meliot2012.json",
-          "bytes": 1124,
+          "bytes": 1126,
           "size": "1.1 KB"
         },
         {
@@ -169035,14 +169500,24 @@
           "size": "477 B"
         },
         {
+          "path": "references/fore-etal2022.json",
+          "bytes": 1095,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/forrester-nagao-honner1999.json",
+          "bytes": 1163,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/forster1981.json",
           "bytes": 766,
           "size": "766 B"
         },
         {
           "path": "references/fortierbourque2023.json",
-          "bytes": 739,
-          "size": "739 B"
+          "bytes": 1018,
+          "size": "1018 B"
         },
         {
           "path": "references/foster1924.json",
@@ -169056,8 +169531,8 @@
         },
         {
           "path": "references/fothleitner2003.json",
-          "bytes": 845,
-          "size": "845 B"
+          "bytes": 844,
+          "size": "844 B"
         },
         {
           "path": "references/francaviglia2003.json",
@@ -169078,6 +169553,11 @@
           "path": "references/franks1987.json",
           "bytes": 593,
           "size": "593 B"
+        },
+        {
+          "path": "references/freches-etal2025.json",
+          "bytes": 1041,
+          "size": "1.0 KB"
         },
         {
           "path": "references/frechet-shohat1931.json",
@@ -169236,7 +169716,7 @@
         },
         {
           "path": "references/ft-dpm-quaternion-kernel-ieee-tit-2014.json",
-          "bytes": 1026,
+          "bytes": 1027,
           "size": "1.0 KB"
         },
         {
@@ -169280,6 +169760,11 @@
           "size": "704 B"
         },
         {
+          "path": "references/fulman2005-inductive.json",
+          "bytes": 859,
+          "size": "859 B"
+        },
+        {
           "path": "references/fulman2005.json",
           "bytes": 805,
           "size": "805 B"
@@ -169298,6 +169783,11 @@
           "path": "references/funaba-ohara2014.json",
           "bytes": 1110,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/funano2009.json",
+          "bytes": 917,
+          "size": "917 B"
         },
         {
           "path": "references/funk-neubauer2008-tridiagonal.json",
@@ -169356,8 +169846,8 @@
         },
         {
           "path": "references/furusho2010.json",
-          "bytes": 687,
-          "size": "687 B"
+          "bytes": 983,
+          "size": "983 B"
         },
         {
           "path": "references/furusho2011.json",
@@ -169366,13 +169856,18 @@
         },
         {
           "path": "references/futer-gueritaud-angled.json",
-          "bytes": 646,
-          "size": "646 B"
+          "bytes": 645,
+          "size": "645 B"
         },
         {
           "path": "references/futer-kalfagianni-purcell2008.json",
           "bytes": 757,
           "size": "757 B"
+        },
+        {
+          "path": "references/futer-kalfagianni-purcell2010.json",
+          "bytes": 1110,
+          "size": "1.1 KB"
         },
         {
           "path": "references/gabrielov1974dynkin.json",
@@ -169440,9 +169935,24 @@
           "size": "907 B"
         },
         {
+          "path": "references/garbaczewski-kondrat-olkiewicz1997.json",
+          "bytes": 1110,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/garbe-vondrak2018.json",
+          "bytes": 908,
+          "size": "908 B"
+        },
+        {
           "path": "references/garcia-redondo-et-al2025-effective-resistance.json",
           "bytes": 866,
           "size": "866 B"
+        },
+        {
+          "path": "references/garciaberro-etal2012.json",
+          "bytes": 1478,
+          "size": "1.4 KB"
         },
         {
           "path": "references/garciaetxebarria2018.json",
@@ -169556,8 +170066,13 @@
         },
         {
           "path": "references/garoufalidis2004.json",
-          "bytes": 1005,
-          "size": "1005 B"
+          "bytes": 1006,
+          "size": "1006 B"
+        },
+        {
+          "path": "references/garoufalidis2010.json",
+          "bytes": 848,
+          "size": "848 B"
         },
         {
           "path": "references/garoufalidis2012.json",
@@ -169701,13 +170216,13 @@
         },
         {
           "path": "references/geck-lambropoulou-2004.json",
-          "bytes": 1110,
+          "bytes": 1109,
           "size": "1.1 KB"
         },
         {
           "path": "references/geck-rouquier-centsim.json",
-          "bytes": 630,
-          "size": "630 B"
+          "bytes": 631,
+          "size": "631 B"
         },
         {
           "path": "references/geck2000.json",
@@ -169716,8 +170231,8 @@
         },
         {
           "path": "references/geck2006.json",
-          "bytes": 670,
-          "size": "670 B"
+          "bytes": 673,
+          "size": "673 B"
         },
         {
           "path": "references/geck2024.json",
@@ -169751,8 +170266,8 @@
         },
         {
           "path": "references/gelca-nagasato.json",
-          "bytes": 555,
-          "size": "555 B"
+          "bytes": 554,
+          "size": "554 B"
         },
         {
           "path": "references/gelfand-naimark1943.json",
@@ -169841,8 +170356,8 @@
         },
         {
           "path": "references/giachetta-mangiarotti-sardanashvily2000.json",
-          "bytes": 733,
-          "size": "733 B"
+          "bytes": 1015,
+          "size": "1015 B"
         },
         {
           "path": "references/giacomini-castro-ruiz-brukner2019.json",
@@ -170021,12 +170536,12 @@
         },
         {
           "path": "references/gorbunov2024.json",
-          "bytes": 996,
-          "size": "996 B"
+          "bytes": 998,
+          "size": "998 B"
         },
         {
           "path": "references/gorsky-gukov-stosic2013.json",
-          "bytes": 1298,
+          "bytes": 1299,
           "size": "1.3 KB"
         },
         {
@@ -170076,8 +170591,8 @@
         },
         {
           "path": "references/graham-lehrer2004.json",
-          "bytes": 635,
-          "size": "635 B"
+          "bytes": 638,
+          "size": "638 B"
         },
         {
           "path": "references/graham1987.json",
@@ -170090,9 +170605,14 @@
           "size": "390 B"
         },
         {
-          "path": "references/granssamuelsson2020.json",
-          "bytes": 1041,
+          "path": "references/granger-schulze2006.json",
+          "bytes": 1037,
           "size": "1.0 KB"
+        },
+        {
+          "path": "references/granssamuelsson2020.json",
+          "bytes": 1320,
+          "size": "1.3 KB"
         },
         {
           "path": "references/grassi-gu-marino2019qsw.json",
@@ -170255,6 +170775,16 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/guhr-etal1999.json",
+          "bytes": 1154,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/guilhot-lecouvey-tarrago2022.json",
+          "bytes": 997,
+          "size": "997 B"
+        },
+        {
           "path": "references/guillera-sondow2008-double-integrals-lerch.json",
           "bytes": 795,
           "size": "795 B"
@@ -170286,7 +170816,7 @@
         },
         {
           "path": "references/gukov-stosic2012.json",
-          "bytes": 1856,
+          "bytes": 1857,
           "size": "1.8 KB"
         },
         {
@@ -170361,12 +170891,12 @@
         },
         {
           "path": "references/habiro2004.json",
-          "bytes": 1308,
+          "bytes": 1307,
           "size": "1.3 KB"
         },
         {
           "path": "references/habiro2004cyclotomic.json",
-          "bytes": 1512,
+          "bytes": 1511,
           "size": "1.5 KB"
         },
         {
@@ -170398,6 +170928,11 @@
           "path": "references/hahn-et-al2024.json",
           "bytes": 1205,
           "size": "1.2 KB"
+        },
+        {
+          "path": "references/haimi-hedenmalm2013.json",
+          "bytes": 987,
+          "size": "987 B"
         },
         {
           "path": "references/hain1997-malcev.json",
@@ -170451,7 +170986,7 @@
         },
         {
           "path": "references/halverson_ram_1998.json",
-          "bytes": 1322,
+          "bytes": 1325,
           "size": "1.3 KB"
         },
         {
@@ -170466,7 +171001,7 @@
         },
         {
           "path": "references/hammer2007fourbody.json",
-          "bytes": 3203,
+          "bytes": 3204,
           "size": "3.1 KB"
         },
         {
@@ -170600,14 +171135,19 @@
           "size": "865 B"
         },
         {
+          "path": "references/hedenmalm-haimi2014.json",
+          "bytes": 994,
+          "size": "994 B"
+        },
+        {
           "path": "references/heidenreich2018.json",
           "bytes": 659,
           "size": "659 B"
         },
         {
           "path": "references/heidersdorf2019.json",
-          "bytes": 751,
-          "size": "751 B"
+          "bytes": 753,
+          "size": "753 B"
         },
         {
           "path": "references/heinemeyer-mondragon-tracas-zoupanos2019.json",
@@ -170651,13 +171191,13 @@
         },
         {
           "path": "references/henning-lu-melia-murayama2017a.json",
-          "bytes": 913,
-          "size": "913 B"
+          "bytes": 1181,
+          "size": "1.2 KB"
         },
         {
           "path": "references/henning-lu-melia-murayama2017b.json",
-          "bytes": 882,
-          "size": "882 B"
+          "bytes": 1150,
+          "size": "1.1 KB"
         },
         {
           "path": "references/hermann1926.json",
@@ -170715,6 +171255,11 @@
           "size": "654 B"
         },
         {
+          "path": "references/hill-etal2002.json",
+          "bytes": 1757,
+          "size": "1.7 KB"
+        },
+        {
           "path": "references/hill-simmons-2003.json",
           "bytes": 669,
           "size": "669 B"
@@ -170761,8 +171306,8 @@
         },
         {
           "path": "references/hodgson2012.json",
-          "bytes": 740,
-          "size": "740 B"
+          "bytes": 741,
+          "size": "741 B"
         },
         {
           "path": "references/hoefsmit1974.json",
@@ -170850,9 +171395,14 @@
           "size": "828 B"
         },
         {
+          "path": "references/hossein-starr2022.json",
+          "bytes": 944,
+          "size": "944 B"
+        },
+        {
           "path": "references/hoyer2024.json",
-          "bytes": 665,
-          "size": "665 B"
+          "bytes": 667,
+          "size": "667 B"
         },
         {
           "path": "references/hu-mathas2012graded.json",
@@ -170915,6 +171465,11 @@
           "size": "698 B"
         },
         {
+          "path": "references/hylleraas1929.json",
+          "bytes": 483,
+          "size": "483 B"
+        },
+        {
           "path": "references/iau2024.json",
           "bytes": 552,
           "size": "552 B"
@@ -170961,8 +171516,13 @@
         },
         {
           "path": "references/ip2012.json",
-          "bytes": 706,
-          "size": "706 B"
+          "bytes": 708,
+          "size": "708 B"
+        },
+        {
+          "path": "references/isaacson-etal2021.json",
+          "bytes": 1338,
+          "size": "1.3 KB"
         },
         {
           "path": "references/isaev-ogievetsky2005.json",
@@ -171006,7 +171566,7 @@
         },
         {
           "path": "references/ito2008.json",
-          "bytes": 1290,
+          "bytes": 1291,
           "size": "1.3 KB"
         },
         {
@@ -171016,8 +171576,8 @@
         },
         {
           "path": "references/ivanov-olshanski2003.json",
-          "bytes": 748,
-          "size": "748 B"
+          "bytes": 749,
+          "size": "749 B"
         },
         {
           "path": "references/ivanov1992.json",
@@ -171066,8 +171626,8 @@
         },
         {
           "path": "references/jacoby-lawrence2004.json",
-          "bytes": 661,
-          "size": "661 B"
+          "bytes": 660,
+          "size": "660 B"
         },
         {
           "path": "references/jaeger1990.json",
@@ -171131,8 +171691,8 @@
         },
         {
           "path": "references/jentschura-etal2005-rydberg-shifts.json",
-          "bytes": 963,
-          "size": "963 B"
+          "bytes": 1268,
+          "size": "1.2 KB"
         },
         {
           "path": "references/jentschura-mohr2005-bethe-log-rydberg.json",
@@ -171160,6 +171720,11 @@
           "size": "700 B"
         },
         {
+          "path": "references/jesusvalls2026.json",
+          "bytes": 849,
+          "size": "849 B"
+        },
+        {
           "path": "references/jimbo1986.json",
           "bytes": 470,
           "size": "470 B"
@@ -171181,7 +171746,7 @@
         },
         {
           "path": "references/johansson2001.json",
-          "bytes": 1025,
+          "bytes": 1026,
           "size": "1.0 KB"
         },
         {
@@ -171310,14 +171875,19 @@
           "size": "558 B"
         },
         {
+          "path": "references/kandula2010.json",
+          "bytes": 699,
+          "size": "699 B"
+        },
+        {
           "path": "references/kaneko-kurokawa-wakayama2002.json",
           "bytes": 872,
           "size": "872 B"
         },
         {
           "path": "references/kanelbelov2020.json",
-          "bytes": 940,
-          "size": "940 B"
+          "bytes": 941,
+          "size": "941 B"
         },
         {
           "path": "references/kang-et-al2018.json",
@@ -171416,8 +171986,8 @@
         },
         {
           "path": "references/kashaev1997.json",
-          "bytes": 707,
-          "size": "707 B"
+          "bytes": 706,
+          "size": "706 B"
         },
         {
           "path": "references/kashaev1998.json",
@@ -171460,14 +172030,24 @@
           "size": "500 B"
         },
         {
+          "path": "references/kathuria2020.json",
+          "bytes": 838,
+          "size": "838 B"
+        },
+        {
           "path": "references/kato1950.json",
           "bytes": 496,
           "size": "496 B"
         },
         {
+          "path": "references/katselis-etal2021.json",
+          "bytes": 1037,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/kattan2024.json",
-          "bytes": 885,
-          "size": "885 B"
+          "bytes": 886,
+          "size": "886 B"
         },
         {
           "path": "references/kauffman-lins1994.json",
@@ -171496,7 +172076,7 @@
         },
         {
           "path": "references/kauffman1987.json",
-          "bytes": 1050,
+          "bytes": 1051,
           "size": "1.0 KB"
         },
         {
@@ -171585,14 +172165,19 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/kenyon-schlenker2005.json",
+          "bytes": 1042,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/kenyon-wilson2011.json",
           "bytes": 1194,
           "size": "1.2 KB"
         },
         {
           "path": "references/kenyon2002.json",
-          "bytes": 496,
-          "size": "496 B"
+          "bytes": 824,
+          "size": "824 B"
         },
         {
           "path": "references/kenyon2012.json",
@@ -171706,7 +172291,7 @@
         },
         {
           "path": "references/kimlee2018.json",
-          "bytes": 2242,
+          "bytes": 2241,
           "size": "2.2 KB"
         },
         {
@@ -171716,8 +172301,8 @@
         },
         {
           "path": "references/kirby1978.json",
-          "bytes": 540,
-          "size": "540 B"
+          "bytes": 541,
+          "size": "541 B"
         },
         {
           "path": "references/kirbymelvin1991.json",
@@ -171776,8 +172361,8 @@
         },
         {
           "path": "references/klein1884ikosaeder.json",
-          "bytes": 588,
-          "size": "588 B"
+          "bytes": 849,
+          "size": "849 B"
         },
         {
           "path": "references/klein1888.json",
@@ -171846,8 +172431,8 @@
         },
         {
           "path": "references/koelink-swarttouw-1994.json",
-          "bytes": 902,
-          "size": "902 B"
+          "bytes": 1188,
+          "size": "1.2 KB"
         },
         {
           "path": "references/koelink-swarttouw1994graf.json",
@@ -171955,6 +172540,11 @@
           "size": "541 B"
         },
         {
+          "path": "references/kondo1984.json",
+          "bytes": 813,
+          "size": "813 B"
+        },
+        {
           "path": "references/kondo2009.json",
           "bytes": 926,
           "size": "926 B"
@@ -172055,14 +172645,19 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/kovacs-pittler2012.json",
+          "bytes": 1019,
+          "size": "1019 B"
+        },
+        {
           "path": "references/kraehmer2004.json",
           "bytes": 935,
           "size": "935 B"
         },
         {
           "path": "references/kraemer-dissertation.json",
-          "bytes": 609,
-          "size": "609 B"
+          "bytes": 610,
+          "size": "610 B"
         },
         {
           "path": "references/kragh2002vortexatom.json",
@@ -172116,13 +172711,43 @@
         },
         {
           "path": "references/kuenzer-mathas2003.json",
-          "bytes": 743,
-          "size": "743 B"
+          "bytes": 744,
+          "size": "744 B"
         },
         {
           "path": "references/kuhlmann-matusinski-2012.json",
           "bytes": 929,
           "size": "929 B"
+        },
+        {
+          "path": "references/kuniba-etal2016.json",
+          "bytes": 1118,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kuniba-maruyama-okado2015.json",
+          "bytes": 1102,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kuniba-maruyama-okado2016-inhomogeneous.json",
+          "bytes": 1149,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kuniba-maruyama-okado2016-multispecies-totally.json",
+          "bytes": 1110,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kuniba-maruyama-okado2016-multispecies.json",
+          "bytes": 1137,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kuniba-maruyama-okado2016.json",
+          "bytes": 1109,
+          "size": "1.1 KB"
         },
         {
           "path": "references/kuniba-okado-yamada2013.json",
@@ -172201,8 +172826,8 @@
         },
         {
           "path": "references/lachowska2024.json",
-          "bytes": 873,
-          "size": "873 B"
+          "bytes": 875,
+          "size": "875 B"
         },
         {
           "path": "references/lack2004.json",
@@ -172221,8 +172846,8 @@
         },
         {
           "path": "references/lagarias2013-euler-constant.json",
-          "bytes": 639,
-          "size": "639 B"
+          "bytes": 910,
+          "size": "910 B"
         },
         {
           "path": "references/lakshmibai-seshadri1991.json",
@@ -172331,8 +172956,8 @@
         },
         {
           "path": "references/laszlo-pauly-sorger.json",
-          "bytes": 710,
-          "size": "710 B"
+          "bytes": 709,
+          "size": "709 B"
         },
         {
           "path": "references/latremoliere2016.json",
@@ -172415,6 +173040,11 @@
           "size": "488 B"
         },
         {
+          "path": "references/lazag2019.json",
+          "bytes": 903,
+          "size": "903 B"
+        },
+        {
           "path": "references/lazard1955.json",
           "bytes": 882,
           "size": "882 B"
@@ -172443,6 +173073,11 @@
           "path": "references/le2006.json",
           "bytes": 799,
           "size": "799 B"
+        },
+        {
+          "path": "references/leake2022.json",
+          "bytes": 1100,
+          "size": "1.1 KB"
         },
         {
           "path": "references/lebed2013-braided-systems.json",
@@ -172571,8 +173206,8 @@
         },
         {
           "path": "references/levin2005.json",
-          "bytes": 896,
-          "size": "896 B"
+          "bytes": 1211,
+          "size": "1.2 KB"
         },
         {
           "path": "references/levine-raksit2020.json",
@@ -172581,8 +173216,8 @@
         },
         {
           "path": "references/levine2020.json",
-          "bytes": 821,
-          "size": "821 B"
+          "bytes": 1021,
+          "size": "1021 B"
         },
         {
           "path": "references/lewandowski-nurowski-tafel1990.json",
@@ -172715,6 +173350,11 @@
           "size": "678 B"
         },
         {
+          "path": "references/lipton-nair2022.json",
+          "bytes": 885,
+          "size": "885 B"
+        },
+        {
           "path": "references/litlfred-mathlib4.json",
           "bytes": 773,
           "size": "773 B"
@@ -172833,6 +173473,11 @@
           "path": "references/lu1999.json",
           "bytes": 721,
           "size": "721 B"
+        },
+        {
+          "path": "references/lubeck-malle2016.json",
+          "bytes": 977,
+          "size": "977 B"
         },
         {
           "path": "references/luck-schick1999.json",
@@ -172971,8 +173616,8 @@
         },
         {
           "path": "references/machleidt-entem2011.json",
-          "bytes": 733,
-          "size": "733 B"
+          "bytes": 735,
+          "size": "735 B"
         },
         {
           "path": "references/machleidt-holinde-elster1987.json",
@@ -172981,8 +173626,8 @@
         },
         {
           "path": "references/machleidt2001.json",
-          "bytes": 729,
-          "size": "729 B"
+          "bytes": 731,
+          "size": "731 B"
         },
         {
           "path": "references/machleidt2001b.json",
@@ -173001,8 +173646,8 @@
         },
         {
           "path": "references/maclay2023-hydrogen-so42-radiative-shifts.json",
-          "bytes": 858,
-          "size": "858 B"
+          "bytes": 1135,
+          "size": "1.1 KB"
         },
         {
           "path": "references/madelung1927.json",
@@ -173106,7 +173751,7 @@
         },
         {
           "path": "references/mann2021partition.json",
-          "bytes": 1172,
+          "bytes": 1173,
           "size": "1.1 KB"
         },
         {
@@ -173131,8 +173776,8 @@
         },
         {
           "path": "references/mardby2024.json",
-          "bytes": 723,
-          "size": "723 B"
+          "bytes": 1002,
+          "size": "1002 B"
         },
         {
           "path": "references/margolus1998.json",
@@ -173171,7 +173816,7 @@
         },
         {
           "path": "references/marsh2000.json",
-          "bytes": 1152,
+          "bytes": 1151,
           "size": "1.1 KB"
         },
         {
@@ -173246,8 +173891,8 @@
         },
         {
           "path": "references/mathas1999.json",
-          "bytes": 922,
-          "size": "922 B"
+          "bytes": 925,
+          "size": "925 B"
         },
         {
           "path": "references/mathas2004mackey.json",
@@ -173321,18 +173966,18 @@
         },
         {
           "path": "references/mclaughlin2008.json",
-          "bytes": 569,
-          "size": "569 B"
+          "bytes": 568,
+          "size": "568 B"
         },
         {
           "path": "references/mclean2022.json",
-          "bytes": 1369,
+          "bytes": 1370,
           "size": "1.3 KB"
         },
         {
           "path": "references/mcmullen1988.json",
-          "bytes": 663,
-          "size": "663 B"
+          "bytes": 664,
+          "size": "664 B"
         },
         {
           "path": "references/mcmullen1998.json",
@@ -173396,8 +174041,18 @@
         },
         {
           "path": "references/meissner2010.json",
-          "bytes": 627,
-          "size": "627 B"
+          "bytes": 628,
+          "size": "628 B"
+        },
+        {
+          "path": "references/meli-dillery2026.json",
+          "bytes": 903,
+          "size": "903 B"
+        },
+        {
+          "path": "references/meliot-nikeghbali2014.json",
+          "bytes": 931,
+          "size": "931 B"
         },
         {
           "path": "references/meliot2010.json",
@@ -173408,6 +174063,11 @@
           "path": "references/meliot2011.json",
           "bytes": 902,
           "size": "902 B"
+        },
+        {
+          "path": "references/mellit2025.json",
+          "bytes": 811,
+          "size": "811 B"
         },
         {
           "path": "references/mellor-melvin2003.json",
@@ -173525,6 +174185,11 @@
           "size": "656 B"
         },
         {
+          "path": "references/mingo-sniady-speicher2007.json",
+          "bytes": 1124,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/minkov1996.json",
           "bytes": 945,
           "size": "945 B"
@@ -173556,13 +174221,13 @@
         },
         {
           "path": "references/moffatt-ricca-helicity.json",
-          "bytes": 665,
-          "size": "665 B"
+          "bytes": 666,
+          "size": "666 B"
         },
         {
           "path": "references/moffatt1969.json",
-          "bytes": 766,
-          "size": "766 B"
+          "bytes": 768,
+          "size": "768 B"
         },
         {
           "path": "references/moffatt1994.json",
@@ -173571,8 +174236,8 @@
         },
         {
           "path": "references/mohamed2016.json",
-          "bytes": 1008,
-          "size": "1008 B"
+          "bytes": 1287,
+          "size": "1.3 KB"
         },
         {
           "path": "references/mohapatra-senjanovic1980.json",
@@ -173601,8 +174266,8 @@
         },
         {
           "path": "references/moller2016epj.json",
-          "bytes": 716,
-          "size": "716 B"
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "references/moore-seiberg1989.json",
@@ -173621,8 +174286,8 @@
         },
         {
           "path": "references/morita-t2011.json",
-          "bytes": 657,
-          "size": "657 B"
+          "bytes": 658,
+          "size": "658 B"
         },
         {
           "path": "references/morita1981.json",
@@ -173631,13 +174296,13 @@
         },
         {
           "path": "references/morita1982.json",
-          "bytes": 891,
-          "size": "891 B"
+          "bytes": 892,
+          "size": "892 B"
         },
         {
           "path": "references/morita1993.json",
-          "bytes": 626,
-          "size": "626 B"
+          "bytes": 627,
+          "size": "627 B"
         },
         {
           "path": "references/morita2011.json",
@@ -173646,18 +174311,23 @@
         },
         {
           "path": "references/morita2012.json",
-          "bytes": 692,
-          "size": "692 B"
+          "bytes": 693,
+          "size": "693 B"
         },
         {
           "path": "references/morita2012b.json",
-          "bytes": 1489,
+          "bytes": 1491,
           "size": "1.5 KB"
         },
         {
           "path": "references/morita2014.json",
-          "bytes": 714,
-          "size": "714 B"
+          "bytes": 715,
+          "size": "715 B"
+        },
+        {
+          "path": "references/morozov1994.json",
+          "bytes": 917,
+          "size": "917 B"
         },
         {
           "path": "references/morrison-penneys-plavnik2018.json",
@@ -173731,8 +174401,8 @@
         },
         {
           "path": "references/morton-lukac-2001.json",
-          "bytes": 913,
-          "size": "913 B"
+          "bytes": 1199,
+          "size": "1.2 KB"
         },
         {
           "path": "references/morton-manchon-2007-homfly-annulus.json",
@@ -173763,6 +174433,11 @@
           "path": "references/mostow1968.json",
           "bytes": 504,
           "size": "504 B"
+        },
+        {
+          "path": "references/mousavi2016.json",
+          "bytes": 810,
+          "size": "810 B"
         },
         {
           "path": "references/mueger-roberts-tuset2002.json",
@@ -173881,8 +174556,8 @@
         },
         {
           "path": "references/murakami2021.json",
-          "bytes": 804,
-          "size": "804 B"
+          "bytes": 803,
+          "size": "803 B"
         },
         {
           "path": "references/murasugi1958.json",
@@ -173971,7 +174646,7 @@
         },
         {
           "path": "references/nath2006.json",
-          "bytes": 1068,
+          "bytes": 1067,
           "size": "1.0 KB"
         },
         {
@@ -174051,8 +174726,8 @@
         },
         {
           "path": "references/neumann-cspaper.json",
-          "bytes": 524,
-          "size": "524 B"
+          "bytes": 523,
+          "size": "523 B"
         },
         {
           "path": "references/neumann-raymond1978seifert.json",
@@ -174066,8 +174741,8 @@
         },
         {
           "path": "references/neumann-zagier1985.json",
-          "bytes": 919,
-          "size": "919 B"
+          "bytes": 1009,
+          "size": "1009 B"
         },
         {
           "path": "references/neumann1981.json",
@@ -174076,7 +174751,7 @@
         },
         {
           "path": "references/neumann2004.json",
-          "bytes": 1036,
+          "bytes": 1037,
           "size": "1.0 KB"
         },
         {
@@ -174125,6 +174800,11 @@
           "size": "666 B"
         },
         {
+          "path": "references/nishigaki-damgaard-wettig1998.json",
+          "bytes": 1123,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/niu-kamien2026-laves.json",
           "bytes": 547,
           "size": "547 B"
@@ -174171,7 +174851,7 @@
         },
         {
           "path": "references/nubase2020.json",
-          "bytes": 1157,
+          "bytes": 1160,
           "size": "1.1 KB"
         },
         {
@@ -174201,7 +174881,7 @@
         },
         {
           "path": "references/ohara1991.json",
-          "bytes": 1330,
+          "bytes": 1332,
           "size": "1.3 KB"
         },
         {
@@ -174231,8 +174911,8 @@
         },
         {
           "path": "references/ohtsuki2016.json",
-          "bytes": 829,
-          "size": "829 B"
+          "bytes": 830,
+          "size": "830 B"
         },
         {
           "path": "references/ohtsuki2017-seven-crossings.json",
@@ -174270,9 +174950,14 @@
           "size": "862 B"
         },
         {
+          "path": "references/olshanetsky-rogov1997.json",
+          "bytes": 906,
+          "size": "906 B"
+        },
+        {
           "path": "references/onn2006.json",
-          "bytes": 748,
-          "size": "748 B"
+          "bytes": 750,
+          "size": "750 B"
         },
         {
           "path": "references/ooguri-vafa2007.json",
@@ -174306,8 +174991,8 @@
         },
         {
           "path": "references/ormeno-martin-ryom-hansen.json",
-          "bytes": 736,
-          "size": "736 B"
+          "bytes": 737,
+          "size": "737 B"
         },
         {
           "path": "references/osipov2024-cubic.json",
@@ -174341,8 +175026,8 @@
         },
         {
           "path": "references/owr-2018-52.json",
-          "bytes": 957,
-          "size": "957 B"
+          "bytes": 959,
+          "size": "959 B"
         },
         {
           "path": "references/pachner1991.json",
@@ -174441,8 +175126,8 @@
         },
         {
           "path": "references/pastawski2015.json",
-          "bytes": 976,
-          "size": "976 B"
+          "bytes": 1255,
+          "size": "1.2 KB"
         },
         {
           "path": "references/pati-salam1974.json",
@@ -174503,6 +175188,16 @@
           "path": "references/pedersen1995.json",
           "bytes": 1136,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/pekeris1959.json",
+          "bytes": 426,
+          "size": "426 B"
+        },
+        {
+          "path": "references/pemantle-peres2011.json",
+          "bytes": 925,
+          "size": "925 B"
         },
         {
           "path": "references/pemantle-wilson-melczer2024.json",
@@ -174676,8 +175371,8 @@
         },
         {
           "path": "references/porta-shaul-yekutieli2014-completion-torsion.json",
-          "bytes": 1017,
-          "size": "1017 B"
+          "bytes": 1018,
+          "size": "1018 B"
         },
         {
           "path": "references/porti1997.json",
@@ -174771,7 +175466,7 @@
         },
         {
           "path": "references/procacci2016mayer.json",
-          "bytes": 1240,
+          "bytes": 1241,
           "size": "1.2 KB"
         },
         {
@@ -174805,6 +175500,21 @@
           "size": "822 B"
         },
         {
+          "path": "references/pushpa-etal2012-quaternion.json",
+          "bytes": 1137,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/pushpa-etal2012-quaternionoctonion.json",
+          "bytes": 1157,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/pushpa-etal2012.json",
+          "bytes": 1108,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/pusz-woronowicz1978.json",
           "bytes": 944,
           "size": "944 B"
@@ -174828,6 +175538,11 @@
           "path": "references/qi2016-alpha-probe.json",
           "bytes": 487,
           "size": "487 B"
+        },
+        {
+          "path": "references/qin-hobert-khare2017.json",
+          "bytes": 966,
+          "size": "966 B"
         },
         {
           "path": "references/quevedo-schachner2024.json",
@@ -174906,7 +175621,7 @@
         },
         {
           "path": "references/ramis-sauloy2006.json",
-          "bytes": 3050,
+          "bytes": 3051,
           "size": "3.0 KB"
         },
         {
@@ -175026,7 +175741,7 @@
         },
         {
           "path": "references/riera-rodriguez-1992.json",
-          "bytes": 1436,
+          "bytes": 1437,
           "size": "1.4 KB"
         },
         {
@@ -175071,8 +175786,8 @@
         },
         {
           "path": "references/rivin2005.json",
-          "bytes": 704,
-          "size": "704 B"
+          "bytes": 705,
+          "size": "705 B"
         },
         {
           "path": "references/rivoal2000.json",
@@ -175215,6 +175930,11 @@
           "size": "761 B"
         },
         {
+          "path": "references/roy2008.json",
+          "bytes": 807,
+          "size": "807 B"
+        },
+        {
           "path": "references/rozansky1995.json",
           "bytes": 787,
           "size": "787 B"
@@ -175285,6 +176005,11 @@
           "size": "446 B"
         },
         {
+          "path": "references/sahai2024.json",
+          "bytes": 790,
+          "size": "790 B"
+        },
+        {
           "path": "references/saito-regular-weights.json",
           "bytes": 585,
           "size": "585 B"
@@ -175303,6 +176028,11 @@
           "path": "references/saito2014-qboson.json",
           "bytes": 979,
           "size": "979 B"
+        },
+        {
+          "path": "references/sakurai2017.json",
+          "bytes": 874,
+          "size": "874 B"
         },
         {
           "path": "references/salasnich2007.json",
@@ -175351,13 +176081,18 @@
         },
         {
           "path": "references/sauloy2000.json",
-          "bytes": 748,
-          "size": "748 B"
+          "bytes": 749,
+          "size": "749 B"
         },
         {
           "path": "references/sauloy2004.json",
-          "bytes": 1630,
+          "bytes": 1632,
           "size": "1.6 KB"
+        },
+        {
+          "path": "references/saumard2018.json",
+          "bytes": 896,
+          "size": "896 B"
         },
         {
           "path": "references/sauzin2006.json",
@@ -175371,8 +176106,8 @@
         },
         {
           "path": "references/sauzin2023.json",
-          "bytes": 649,
-          "size": "649 B"
+          "bytes": 650,
+          "size": "650 B"
         },
         {
           "path": "references/savrasov1996.json",
@@ -175473,6 +176208,11 @@
           "path": "references/schunck2003-tetrahedral.json",
           "bytes": 756,
           "size": "756 B"
+        },
+        {
+          "path": "references/schwartz2006helium.json",
+          "bytes": 360,
+          "size": "360 B"
         },
         {
           "path": "references/schwer2006.json",
@@ -175651,8 +176391,8 @@
         },
         {
           "path": "references/shoji2019.json",
-          "bytes": 819,
-          "size": "819 B"
+          "bytes": 820,
+          "size": "820 B"
         },
         {
           "path": "references/shubsmale1995.json",
@@ -175663,6 +176403,11 @@
           "path": "references/shum1994.json",
           "bytes": 693,
           "size": "693 B"
+        },
+        {
+          "path": "references/shuryak-verbaarschot1993.json",
+          "bytes": 1048,
+          "size": "1.0 KB"
         },
         {
           "path": "references/siegert1937.json",
@@ -175761,8 +176506,8 @@
         },
         {
           "path": "references/snodgrass2026-periods-e-operators.json",
-          "bytes": 580,
-          "size": "580 B"
+          "bytes": 857,
+          "size": "857 B"
         },
         {
           "path": "references/snyder-tingley-2009-half-twist.json",
@@ -175810,6 +176555,21 @@
           "size": "778 B"
         },
         {
+          "path": "references/sossinsky2010.json",
+          "bytes": 898,
+          "size": "898 B"
+        },
+        {
+          "path": "references/souissi-andolsi2025.json",
+          "bytes": 949,
+          "size": "949 B"
+        },
+        {
+          "path": "references/souissi-barhoumi2026.json",
+          "bytes": 946,
+          "size": "946 B"
+        },
+        {
           "path": "references/souriau1997-structure.json",
           "bytes": 683,
           "size": "683 B"
@@ -175851,8 +176611,8 @@
         },
         {
           "path": "references/star2021bw.json",
-          "bytes": 869,
-          "size": "869 B"
+          "bytes": 1144,
+          "size": "1.1 KB"
         },
         {
           "path": "references/steenebrugge-vorderobermeier2022.json",
@@ -175883,6 +176643,11 @@
           "path": "references/stickelberger1890.json",
           "bytes": 404,
           "size": "404 B"
+        },
+        {
+          "path": "references/stocks2017.json",
+          "bytes": 835,
+          "size": "835 B"
         },
         {
           "path": "references/stoimenow2006.json",
@@ -175936,8 +176701,8 @@
         },
         {
           "path": "references/susskind-thorlacius-uglum1993.json",
-          "bytes": 917,
-          "size": "917 B"
+          "bytes": 916,
+          "size": "916 B"
         },
         {
           "path": "references/susskind-thorlacius1993.json",
@@ -175981,8 +176746,8 @@
         },
         {
           "path": "references/szangolies.json",
-          "bytes": 476,
-          "size": "476 B"
+          "bytes": 477,
+          "size": "477 B"
         },
         {
           "path": "references/taft1971.json",
@@ -176026,8 +176791,8 @@
         },
         {
           "path": "references/takata2008.json",
-          "bytes": 708,
-          "size": "708 B"
+          "bytes": 707,
+          "size": "707 B"
         },
         {
           "path": "references/takemura2018.json",
@@ -176051,7 +176816,7 @@
         },
         {
           "path": "references/tanabashi-1993.json",
-          "bytes": 1097,
+          "bytes": 1096,
           "size": "1.1 KB"
         },
         {
@@ -176141,8 +176906,8 @@
         },
         {
           "path": "references/teschner1997.json",
-          "bytes": 967,
-          "size": "967 B"
+          "bytes": 968,
+          "size": "968 B"
         },
         {
           "path": "references/tetali1991.json",
@@ -176205,6 +176970,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/tierz2026.json",
+          "bytes": 816,
+          "size": "816 B"
+        },
+        {
           "path": "references/titchmarsh1986.json",
           "bytes": 462,
           "size": "462 B"
@@ -176215,9 +176985,19 @@
           "size": "710 B"
         },
         {
+          "path": "references/tlas2026.json",
+          "bytes": 825,
+          "size": "825 B"
+        },
+        {
           "path": "references/todd2001.json",
           "bytes": 399,
           "size": "399 B"
+        },
+        {
+          "path": "references/todorov-drenska2018.json",
+          "bytes": 1041,
+          "size": "1.0 KB"
         },
         {
           "path": "references/todorov2018.json",
@@ -176238,6 +177018,16 @@
           "path": "references/toledano-laredo2000.json",
           "bytes": 683,
           "size": "683 B"
+        },
+        {
+          "path": "references/toledanolaredo-xu2022.json",
+          "bytes": 899,
+          "size": "899 B"
+        },
+        {
+          "path": "references/toledanolaredo2002.json",
+          "bytes": 904,
+          "size": "904 B"
         },
         {
           "path": "references/tolmachov-zhylinskyi2025.json",
@@ -176280,9 +177070,19 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/tracy-widom1994-levelspacing.json",
+          "bytes": 1031,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "references/tracy-widom1994.json",
+          "bytes": 1016,
+          "size": "1016 B"
+        },
+        {
           "path": "references/traczyk1991.json",
-          "bytes": 910,
-          "size": "910 B"
+          "bytes": 911,
+          "size": "911 B"
         },
         {
           "path": "references/traldi2005.json",
@@ -176335,14 +177135,19 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/tubbenhauer-vaz-wedrich2017.json",
+          "bytes": 1059,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/tunnell1983.json",
           "bytes": 1027,
           "size": "1.0 KB"
         },
         {
           "path": "references/turaev-virelizier2010.json",
-          "bytes": 730,
-          "size": "730 B"
+          "bytes": 1003,
+          "size": "1003 B"
         },
         {
           "path": "references/turaev-viro1992.json",
@@ -176386,8 +177191,8 @@
         },
         {
           "path": "references/uzan2011.json",
-          "bytes": 610,
-          "size": "610 B"
+          "bytes": 761,
+          "size": "761 B"
         },
         {
           "path": "references/vafa-witten1984.json",
@@ -176446,8 +177251,8 @@
         },
         {
           "path": "references/vancea2019.json",
-          "bytes": 655,
-          "size": "655 B"
+          "bytes": 656,
+          "size": "656 B"
         },
         {
           "path": "references/vandaele1994.json",
@@ -176471,7 +177276,7 @@
         },
         {
           "path": "references/vanderput2006.json",
-          "bytes": 2070,
+          "bytes": 2072,
           "size": "2.0 KB"
         },
         {
@@ -176535,6 +177340,11 @@
           "size": "1003 B"
         },
         {
+          "path": "references/verbaarschot-wettig2000.json",
+          "bytes": 1067,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/verlinde1988.json",
           "bytes": 510,
           "size": "510 B"
@@ -176580,6 +177390,11 @@
           "size": "443 B"
         },
         {
+          "path": "references/virelizier2003-kirby-elements.json",
+          "bytes": 707,
+          "size": "707 B"
+        },
+        {
           "path": "references/viro2001.json",
           "bytes": 532,
           "size": "532 B"
@@ -176618,6 +177433,11 @@
           "path": "references/wade1941.json",
           "bytes": 443,
           "size": "443 B"
+        },
+        {
+          "path": "references/wagner2009.json",
+          "bytes": 823,
+          "size": "823 B"
         },
         {
           "path": "references/wagner2025.json",
@@ -176685,9 +177505,19 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/walters2015.json",
+          "bytes": 825,
+          "size": "825 B"
+        },
+        {
           "path": "references/walton-wang2016.json",
           "bytes": 1155,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/wang2023.json",
+          "bytes": 873,
+          "size": "873 B"
         },
         {
           "path": "references/washington1997.json",
@@ -176885,6 +177715,11 @@
           "size": "480 B"
         },
         {
+          "path": "references/wilke-guhr-wettig1998.json",
+          "bytes": 1084,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/wilkinson1982.json",
           "bytes": 659,
           "size": "659 B"
@@ -176961,8 +177796,8 @@
         },
         {
           "path": "references/wong-2019.json",
-          "bytes": 876,
-          "size": "876 B"
+          "bytes": 1155,
+          "size": "1.1 KB"
         },
         {
           "path": "references/woodward-hoffmann1969.json",
@@ -177021,8 +177856,8 @@
         },
         {
           "path": "references/xi2005.json",
-          "bytes": 486,
-          "size": "486 B"
+          "bytes": 488,
+          "size": "488 B"
         },
         {
           "path": "references/xu-et-al2015-po212.json",
@@ -177046,8 +177881,8 @@
         },
         {
           "path": "references/yanagihara1980.json",
-          "bytes": 812,
-          "size": "812 B"
+          "bytes": 813,
+          "size": "813 B"
         },
         {
           "path": "references/yang-et-al2019-alpha-doubly-magic.json",
@@ -177076,8 +177911,8 @@
         },
         {
           "path": "references/yang2020.json",
-          "bytes": 668,
-          "size": "668 B"
+          "bytes": 667,
+          "size": "667 B"
         },
         {
           "path": "references/yao-knuth1975.json",
@@ -177093,6 +177928,11 @@
           "path": "references/yao2024.json",
           "bytes": 732,
           "size": "732 B"
+        },
+        {
+          "path": "references/ye-wong-lim2019.json",
+          "bytes": 928,
+          "size": "928 B"
         },
         {
           "path": "references/yekutieli-zhang1999-auslander-dualizing.json",
@@ -177116,12 +177956,12 @@
         },
         {
           "path": "references/yekutieli2009.json",
-          "bytes": 964,
-          "size": "964 B"
+          "bytes": 965,
+          "size": "965 B"
         },
         {
           "path": "references/yekutieli2010.json",
-          "bytes": 1730,
+          "bytes": 1731,
           "size": "1.7 KB"
         },
         {
@@ -177141,13 +177981,13 @@
         },
         {
           "path": "references/yekutieli2015.json",
-          "bytes": 676,
-          "size": "676 B"
+          "bytes": 677,
+          "size": "677 B"
         },
         {
           "path": "references/yekutieli2016-squaring-operation.json",
-          "bytes": 873,
-          "size": "873 B"
+          "bytes": 874,
+          "size": "874 B"
         },
         {
           "path": "references/yekutieli2018-flatness-completion.json",
@@ -177161,8 +178001,8 @@
         },
         {
           "path": "references/yekutieli2020-weak-proregularity-prisms.json",
-          "bytes": 880,
-          "size": "880 B"
+          "bytes": 881,
+          "size": "881 B"
         },
         {
           "path": "references/yekutieli2021-rigidity-overview.json",
@@ -177186,8 +178026,8 @@
         },
         {
           "path": "references/yuasa-rims2163.json",
-          "bytes": 695,
-          "size": "695 B"
+          "bytes": 696,
+          "size": "696 B"
         },
         {
           "path": "references/yudovich1991.json",
@@ -177265,6 +178105,11 @@
           "size": "538 B"
         },
         {
+          "path": "references/zelditch2000.json",
+          "bytes": 853,
+          "size": "853 B"
+        },
+        {
           "path": "references/zhang-na-jiao-chew2022.json",
           "bytes": 1083,
           "size": "1.1 KB"
@@ -177315,6 +178160,11 @@
           "size": "444 B"
         },
         {
+          "path": "references/zhu-etal2010.json",
+          "bytes": 1107,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/zickert2009.json",
           "bytes": 522,
           "size": "522 B"
@@ -177331,8 +178181,8 @@
         },
         {
           "path": "references/zudilin2001.json",
-          "bytes": 641,
-          "size": "641 B"
+          "bytes": 640,
+          "size": "640 B"
         },
         {
           "path": "references/zworski2017.json",
@@ -177351,8 +178201,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 180998,
-          "size": "176.8 KB"
+          "bytes": 184944,
+          "size": "180.6 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
@@ -177796,17 +178646,17 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.jsonld",
-          "bytes": 1372,
+          "bytes": 1373,
           "size": "1.3 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.md",
-          "bytes": 2819,
+          "bytes": 2820,
           "size": "2.8 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.ts",
-          "bytes": 1317,
+          "bytes": 1318,
           "size": "1.3 KB"
         },
         {
@@ -179086,7 +179936,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.jsonld",
-          "bytes": 1070,
+          "bytes": 1068,
           "size": "1.0 KB"
         },
         {
@@ -179096,8 +179946,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.ts",
-          "bytes": 740,
-          "size": "740 B"
+          "bytes": 738,
+          "size": "738 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/rendered/q-hecke-operator-0.svg",

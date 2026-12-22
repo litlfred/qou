@@ -471,6 +471,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T01:08:32.801Z&quot;,
       &quot;reviewed_sha&quot;: &quot;cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8&quot;,
       &quot;notes&quot;: &quot;Compared .md (a) structure equation, (b) K = [dq1,dq2] = F_q, consequences 1-2 with germ-commutator-q-curvature.lean: QFlatPair.structure_equation (L170, derived from semilinearity and commuting shifts), curvature_smul_flat (L178), ObservationParallelogram.commutator_eq_qflat_curvature (lean.ref, L206: curvature of the germ pair A_i = 1+dq_i equals the commutator, and the commutator equals F_q, by noncomm_ring under the shift-fixing hypotheses), agree_iff_flat, curvature_antisymm. Curvature and F_q are definitions, not structure fields asserting the claim; Lean&#39;s fixing hypotheses (sigma1 dq2 = dq2, sigma2 dq1 = dq1) are weaker than the .md&#39;s &#39;fixed by both shifts&#39;, so Lean is at least as general. No sorry/axiom. Proof .md explains why the double shifts cancel and only the ordering defect survives.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c5c34f3118e1&quot;,
+        &quot;ts&quot;: &quot;a10b3cd6fa70&quot;,
+        &quot;lean&quot;: &quot;181af17dda5a&quot;,
+        &quot;lean_statement&quot;: &quot;8f16496bd52c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:stab-platform-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T15:48:52.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bf9ccbda1112e8edb1da9ef5ded715d3fdafdea3&quot;,
+      &quot;notes&quot;: &quot;Read again after the link target of def:q-flat-connection was corrected (.md and .ts; the Lean is unchanged). Statement (a) is QFlatPair.structure_equation, proved from semilinearity and commuting shifts; &#39;K annihilates every section flat in both directions&#39; is curvature_smul_flat. Statement (b) is commutator_eq_qflat_curvature (lean.ref): the pair A_i = 1 + dq_i has curvature obsCommutator dq1 dq2, which equals P.Fq; it needs only sigma1 dq2 = dq2 and sigma2 dq1 = dq1, weaker than the .md hypothesis. Consequences 1 and 2 are agree_iff_flat and curvature_antisymm. The narrative proof follows the same steps. The fermionic question is stated as a separate conjecture and not claimed here.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

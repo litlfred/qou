@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["crt","driver","interval","prime"]};
+window.SIDEBAR_ITEMS = {"mod":["batch","crt","driver","interval","laurent","prime","prime_gen"]};

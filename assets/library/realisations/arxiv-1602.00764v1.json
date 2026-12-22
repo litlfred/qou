@@ -79,5 +79,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Inhomogeneous generalization of multispecies totally asymmetric zero range process",
+  "reference": "kuniba-maruyama-okado2016-inhomogeneous",
+  "authors": [
+   "Atsuo Kuniba",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2016",
+  "container": "Journal of Statistical Physics",
+  "url": "https://arxiv.org/abs/1602.00764"
  }
 }

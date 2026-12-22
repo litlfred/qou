@@ -81,8 +81,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Möbius invariance of knot energy",
+  "reference": "bryson-freedman-he-wang1993",
+  "authors": [
+   "Steve Bryson",
+   "Michael H. Freedman",
+   "Zheng-Xu He",
+   "Zhenghan Wang"
+  ],
+  "issued": "1993",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math/9301212"
  }
 }

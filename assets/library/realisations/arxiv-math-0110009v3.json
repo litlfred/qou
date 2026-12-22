@@ -99,8 +99,25 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "New upper bounds on sphere packings I",
+  "reference": "cohn-elkies2003",
+  "authors": [
+   "Henry Cohn",
+   "Noam Elkies"
+  ],
+  "issued": "2003",
+  "container": "Annals of Mathematics",
+  "url": "https://arxiv.org/abs/math/0110009"
  }
 }

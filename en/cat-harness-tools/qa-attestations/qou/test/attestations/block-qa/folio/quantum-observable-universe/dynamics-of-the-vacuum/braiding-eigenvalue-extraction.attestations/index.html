@@ -482,6 +482,23 @@
       &quot;reviewed_sha&quot;: &quot;cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8&quot;,
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;notes&quot;: &quot;Compared .md items 1-3 (q unit with inverse q-a, spectrum = {q,-q^-1}, Hecke relation) and the ring-generality paragraph with BraidingHecke.braiding_hecke_extraction (braiding-eigenvalue-extraction.lean L337-368: Field R, finrank A = 2, non-scalar beta, Hecke normalisation, q in spectrum R beta =&gt; exists qinv, q*qinv=1, beta^2=(q-qinv)•beta+1, spectrum = {q,-qinv}, (beta-q)(beta+qinv)=0), built on the proved exists_quadratic_of_finrank_eq_two (Core/BraidingQuadraticOfFinrankTwo.lean) and the CommRing-layer lemmas root_mul_sub, hecke_of_quadratic, root_mem_spectrum, spectrum_not_isUnit. Substantive, no sorry/axiom. Minor: .md asserts the coefficients a,b are unique, which Lean does not prove (hnorm quantifies over all a,b instead); beta is an abstract element of a 2-dim algebra, the identification with c_{V,V} is deferred to the conjecture as the .md says; the .ts authorNote &#39;archimedean specialisation over R&#39; is stale (Lean is over a generic field). Proof .md explains the argument.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6af7a27fd636&quot;,
+        &quot;ts&quot;: &quot;76bb3a2fddd8&quot;,
+        &quot;lean&quot;: &quot;7becf31803bb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Statement and proof match braiding_hecke_extraction; closing sentence tested on explicit examples and over the prime fields 2, 3, 5, 7, 13.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the block; the reviewer failed three older sentences (example of a two-dimensional algebra, coinciding eigenvalues, a sign in the proof opening); its replacement wording was applied verbatim after the review.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:11:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;21cb28997d8596e5fa0857ee615bd0f3d8c047cb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a8e203de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1338,6 +1355,25 @@
       &quot;reviewed_sha&quot;: &quot;58c0f40da5c008d9f53a3fb63025859ec45f88e5&quot;,
       &quot;evidence&quot;: &quot;Short declaratives throughout.&quot;,
       &quot;notes&quot;: &quot;CONVENTION VIOLATION to report (not a trap category, not edited): the block writes the Hecke relation as &#39;(T - q)(T + q^{-1}) = 0 for T = tau(c_{V,V})&#39;. AGENTS.md 7a is explicit that the Hecke generator is sigma_i and never T. Proposed: &#39;(sigma - q)(sigma + q^{-1}) = 0 for sigma = tau(c_{V,V})&#39;. Arithmetic checked and correct: q*(-q^{-1}) = -1 for the determinant constraint, and c^2 = id forces eigenvalues +-1, i.e. q = 1, consistent with lambda_- = -q^{-1}.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6af7a27fd636&quot;,
+        &quot;ts&quot;: &quot;76bb3a2fddd8&quot;,
+        &quot;lean&quot;: &quot;7becf31803bb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Statement and proof match braiding_hecke_extraction; closing sentence tested on explicit examples and over the prime fields 2, 3, 5, 7, 13.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the block; the reviewer failed three older sentences (example of a two-dimensional algebra, coinciding eigenvalues, a sign in the proof opening); its replacement wording was applied verbatim after the review.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:11:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;21cb28997d8596e5fa0857ee615bd0f3d8c047cb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a8e203de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

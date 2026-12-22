@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L455",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L455",
+      "ref": "docs/coordination/owner-rulings.md#L648",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L648",
       "quote": "note for paper: everytime a particle is identified (like electron) braid and closure should be illusgated.."
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 455"
+      "note": "from owner-rulings.md line 648"
     }
   ],
   "summary": "Every particle the paper identifies gets an illustration of its braid and its closure",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L455",
+  "targetLabel": "docs/coordination/owner-rulings.md#L648",
   "tags": {
     "roles": [
       "adjudicator",

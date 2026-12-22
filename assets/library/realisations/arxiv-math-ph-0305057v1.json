@@ -167,5 +167,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Rhombic embeddings of planar graphs with faces of degree 4",
+  "reference": "kenyon-schlenker2005",
+  "authors": [
+   "Richard Kenyon",
+   "Jean-Marc Schlenker"
+  ],
+  "issued": "2005",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math-ph/0305057"
  }
 }

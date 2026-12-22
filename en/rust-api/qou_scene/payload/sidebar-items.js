@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_DEPTH"],"enum":["Chirality","MeshSpec","Payload","SubdivisionRule"],"fn":["braid_letters"],"struct":["FoldingWord","KnotOperator","QTetrahedron","Subdivision","SubdivisionObject","TowerGraph"]};

@@ -223,8 +223,24 @@
    "remark": 13
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/brings-surface"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Linear programming bounds for hyperbolic surfaces",
+  "reference": "fortierbourque2023",
+  "authors": [
+   "Maxime Fortier Bourque",
+   "Bram Petri"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2302.02540"
  }
 }

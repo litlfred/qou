@@ -42,5 +42,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Microscopic Spectrum of the Wilson Dirac Operator",
+  "reference": "damgaard-splittorff-verbaarschot2010",
+  "authors": [
+   "P. H. Damgaard",
+   "K. Splittorff",
+   "J. J. M. Verbaarschot"
+  ],
+  "issued": "2010",
+  "container": "Physical Review Letters",
+  "url": "https://arxiv.org/abs/1001.2937"
  }
 }

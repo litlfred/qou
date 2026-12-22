@@ -22,5 +22,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Universality of random matrices in the microscopic limit and the Dirac operator spectrum",
+  "reference": "akemann-etal1997",
+  "authors": [
+   "G. Akemann",
+   "P. H. Damgaard",
+   "U. Magnea",
+   "S. Nishigaki"
+  ],
+  "issued": "1997",
+  "container": "Nuclear Physics B",
+  "url": "https://arxiv.org/abs/hep-th/9609174"
  }
 }

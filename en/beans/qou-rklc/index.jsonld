@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-rklc",
   "dcterms:title": "q-integer carrier lint red on main: 6 new recursion carriers",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-22T17:20:27Z",
   "dcterms:modified": "2026-12-22T17:20:27Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rklc--q-integer-carrier-lint-red-on-main-6-new-recursion.md"
   },
-  "dcterms:description": "Gate re-measure 2026-12-22 on main 44cb18e907: `python3 scripts/q-integer-carrier-lint.py --check` exits 1, 77 recursion carriers and 6 NEW: MathlibExt/DeckInvolution.lean qnum; QOU/PreTranscription/T2ChebyshevKineticErrorOrder.lean chebS, errQ, errR; QOU/PreTranscription/T2N12BarParitySpin.lean evenU; QOU/PreTranscription/T2RankRecurrence.lean rank. The lint asks for the canonical definition (Polynomial.Chebyshev.S / chebU; AetherExt K delta) or a bridge lemma in QOU/StandardModel/VacuumRingCarrierBridges*.lean plus a baseline row in the same PR. Done when: --check is green. Lean change; owner card first."
+  "dcterms:description": "Gate re-measure 2026-12-22 on main 44cb18e907: `python3 scripts/q-integer-carrier-lint.py --check` exits 1, 77 recursion carriers and 6 NEW: MathlibExt/DeckInvolution.lean qnum; QOU/PreTranscription/T2ChebyshevKineticErrorOrder.lean chebS, errQ, errR; QOU/PreTranscription/T2N12BarParitySpin.lean evenU; QOU/PreTranscription/T2RankRecurrence.lean rank. The lint asks for the canonical definition (Polynomial.Chebyshev.S / chebU; AetherExt K delta) or a bridge lemma in QOU/StandardModel/VacuumRingCarrierBridges*.lean plus a baseline row in the same PR. Done when: --check is green. Lean change; owner card first.\n\nClaimed 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\"."
 }

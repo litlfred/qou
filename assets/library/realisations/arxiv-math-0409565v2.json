@@ -60,42 +60,42 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 19,
+   "files": 20,
    "places": [
     {
      "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
     },
     {
      "path": "folio/leitner2005-formal-groups/groebner-shirshov-bases",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/leitner2005-formal-groups/groebner-shirshov-bases"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/leitner2005-formal-groups/groebner-shirshov-bases"
     },
     {
      "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+    },
+    {
+     "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
     },
     {
      "path": "folio/leitner2005-formal-groups/errata",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/leitner2005-formal-groups/errata"
-    },
-    {
-     "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/leitner2005-formal-groups/errata"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0db4d45d6736b28dd64be96ec3b80245cec08b8a/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

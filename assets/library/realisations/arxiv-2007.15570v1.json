@@ -21,5 +21,19 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A quantum Monte Carlo based approach to intranuclear cascades",
+  "reference": "isaacson-etal2021",
+  "authors": [
+   "Joshua Isaacson",
+   "William I. Jay",
+   "Alessandro Lovato",
+   "Pedro A. N. Machado",
+   "Noemi Rocco"
+  ],
+  "issued": "2021",
+  "container": "Physical Review C",
+  "url": "https://arxiv.org/abs/2007.15570"
  }
 }

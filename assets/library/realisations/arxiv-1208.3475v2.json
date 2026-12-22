@@ -63,5 +63,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Poisson to Random Matrix Transition in the QCD Dirac Spectrum",
+  "reference": "kovacs-pittler2012",
+  "authors": [
+   "Tamas G. Kovacs",
+   "Ferenc Pittler"
+  ],
+  "issued": "2012",
+  "container": "Physical Review D",
+  "url": "https://arxiv.org/abs/1208.3475"
  }
 }

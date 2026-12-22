@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/garbaczewski-kondrat-olkiewicz1997",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Burgers' Flows as Markovian Diffusion Processes",
+  "dcterms:creator": [
+    "Garbaczewski, P.",
+    "Kondrat, G.",
+    "Olkiewicz, R."
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:isPartOf": "Physical Review E",
+  "bibo:volume": "55",
+  "bibo:pages": "1401-1412",
+  "bibo:doi": "10.1103/PhysRevE.55.1401",
+  "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9802013"
+}

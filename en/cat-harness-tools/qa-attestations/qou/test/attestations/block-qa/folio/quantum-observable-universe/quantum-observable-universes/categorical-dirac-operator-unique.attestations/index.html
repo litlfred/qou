@@ -408,6 +408,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;categorical-dirac-operator-unique.lean:46-50 &#39;(D₁ D₂ : CategoricalDiracOperator R C fh) (hconn : D₁.connection = D₂.connection) (hq : D₁.q = D₂.q) (hqinv : D₁.qinv = D₂.qinv) (hnabla : D₁.nablaEndo = D₂.nablaEndo) (hreeb : D₁.reeb = D₂.reeb) : D₁ = D₂&#39; with key step line 57 &#39;have hd : d₁ = d₂ := hf₁.trans hf₂.symm&#39;; QDifferentialGeometry.lean structure field &#39;dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb&#39;; categorical-dirac-operator-unique-proof.md:2-5 &#39;Any morphism D&#39; that equals this combination with the same coefficients is literally the same morphism&#39;&quot;,
       &quot;notes&quot;: &quot;Definitional laundering / vacuity: the only content is transitivity through the dirac_formula field of the structure (hf₁.trans hf₂.symm), with every other field assumed equal; the .md claim (&#39;any endomorphism that decomposes as alpha nabla + beta iota_xi nabla with alpha = q^-1, beta = 1 - q^-1 equals D&#39;) is likewise transitivity of equality, the same defect that was removed from prop:categorical-action-unique (bean qou-jy1r). Also hqinv is redundant (inverses in a commutative ring are unique) and xi is absent (reeb free). Smallest fix: restate substantively and strengthen the Lean - e.g. D is determined by (connection, q, xi) alone: drop hqinv (derive from q_unit), drop hnabla/hreeb by pinning nablaEndo and reeb to the connection and iota_xi by formula fields; update the .md to say &#39;determined by nabla, q and xi&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6459c03ba744&quot;,
+        &quot;ts&quot;: &quot;baeb18d9e6a8&quot;,
+        &quot;lean&quot;: &quot;2037a61fab1f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Same shared data (connection, connection term, q, interior product) and the same three steps as unique_of_contraction; exists_withContraction supplies instances.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the block; second reading, no change requested.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:11:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;21cb28997d8596e5fa0857ee615bd0f3d8c047cb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a8e203de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1171,6 +1188,25 @@
       &quot;reviewed_at&quot;: &quot;2026-08-22T01:02:35.461Z&quot;,
       &quot;reviewed_sha&quot;: &quot;58c0f40da5c008d9f53a3fb63025859ec45f88e5&quot;,
       &quot;evidence&quot;: &quot;Two short declaratives.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6459c03ba744&quot;,
+        &quot;ts&quot;: &quot;baeb18d9e6a8&quot;,
+        &quot;lean&quot;: &quot;2037a61fab1f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Same shared data (connection, connection term, q, interior product) and the same three steps as unique_of_contraction; exists_withContraction supplies instances.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the block; second reading, no change requested.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:11:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;21cb28997d8596e5fa0857ee615bd0f3d8c047cb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a8e203de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

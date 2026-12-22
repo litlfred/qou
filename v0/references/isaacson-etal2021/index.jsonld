@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/isaacson-etal2021",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A quantum Monte Carlo based approach to intranuclear cascades",
+  "dcterms:creator": [
+    "Isaacson, Joshua",
+    "Jay, William I.",
+    "Lovato, Alessandro",
+    "Machado, Pedro A. N.",
+    "Rocco, Noemi"
+  ],
+  "dcterms:issued": "2021",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "103",
+  "bibo:pages": "015502",
+  "bibo:doi": "10.1103/PhysRevC.103.015502",
+  "dcterms:identifier": "https://arxiv.org/abs/2007.15570"
+}

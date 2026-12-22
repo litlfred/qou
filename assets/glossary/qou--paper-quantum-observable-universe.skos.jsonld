@@ -25062,7 +25062,7 @@
         }
       ],
       "skos:notation": "observed-value",
-      "skos:scopeNote": "Defined at rem:glossary-observed-value (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\"; Lean: qou:QOU.BringsSurface.BringsSurfaceRoot.observedValue.",
+      "skos:scopeNote": "Defined at rem:glossary-observed-value (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\"; Lean: qou:QOU.BringsSurface.observedValue.",
       "dcterms:source": "folio/quantum-observable-universe/notation/glossary-observed-value.md#rem:glossary-observed-value",
       "skos:note": "candidate"
     },

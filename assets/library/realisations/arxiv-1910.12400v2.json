@@ -56,5 +56,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Measurement of $e^+e^-$ Momentum and Angular Distributions from Linearly Polarized Photon Collisions",
+  "reference": "star2021bw",
+  "authors": [
+   "STAR Collaboration"
+  ],
+  "issued": "2021",
+  "container": "Physical Review Letters",
+  "url": "https://arxiv.org/abs/1910.12400"
  }
 }

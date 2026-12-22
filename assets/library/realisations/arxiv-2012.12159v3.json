@@ -56,5 +56,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A Funk perspective on billiards, projective geometry and Mahler volume",
+  "reference": "faifman2020",
+  "authors": [
+   "Dmitry Faifman"
+  ],
+  "issued": "2020",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2012.12159"
  }
 }

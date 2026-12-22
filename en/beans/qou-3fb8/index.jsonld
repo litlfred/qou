@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3fb8",
+  "dcterms:title": "Small text slips found in the agreement reviews of 22 December",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-22T18:54:51Z",
+  "dcterms:modified": "2026-12-22T18:54:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qm2d/",
+    "dcterms:identifier": "qou-qm2d",
+    "dcterms:title": "Put the Lean library into the paper: a KG node for every library module"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3fb8--small-text-slips-found-in-the-agreement-reviews-of-22-december.md"
+  },
+  "dcterms:description": "Independent readers noted these older slips while reading blocks for PRs 17149, 17282 and 17493. None affects a statement's truth, and none is fixed yet. They change content, so offer them on an owner card before a PR.\n\n1. `mass-endomorphism/binding-period-involution-statistic-hook-minimum-proof`: the level bound k+1 <= n used in the proof fails at n = 1. The statement still holds there.\n2. `molecular-construction/p-shell-term-ratio`, item 2: say that the integer matrix entries are inputs from an exact computation. The Lean proves only the relation between the two blocks.\n3. `appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane-proof`: \"c commutes with S_5 because Bring's curve is defined over Q\" is not enough. The reason is that the automorphisms (coordinate permutations) are themselves defined over R.\n4. `mass-theory/jones-markov-weights-unique`: check whether \"this general case is cited, not formalised\" is still true.\n5. Lean headers in `FiveTwoLevelSevenBridge.lean` and `FiveTwoLevelSevenAssembly.lean` describe an older state of the argument."
+}

@@ -22,5 +22,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "From Random Polynomials to Symplectic Geometry",
+  "reference": "zelditch2000",
+  "authors": [
+   "Steve Zelditch"
+  ],
+  "issued": "2000",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/math-ph/0010012"
  }
 }

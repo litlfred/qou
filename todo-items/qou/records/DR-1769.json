@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1769",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
+  "decides": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
+  "statement": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the Cartan part, Schur–Weyl and Frobenius duality and the QOU axioms.",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1616",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1616",
+      "quote": "Keep pushing … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16939",
+      "url": "https://github.com/litlfred/qou/pull/16939"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1616"
+    }
+  ],
+  "summary": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
+  "createdAt": "2026-12-21",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1616",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16939",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

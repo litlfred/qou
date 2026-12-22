@@ -46,5 +46,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Log concavity and concentration of Lipschitz functions on the Boolean hypercube",
+  "reference": "eldan-shamir2022",
+  "authors": [
+   "Ronen Eldan",
+   "Omer Shamir"
+  ],
+  "issued": "2022",
+  "container": "Journal of Functional Analysis",
+  "url": "https://arxiv.org/abs/2007.13108"
  }
 }

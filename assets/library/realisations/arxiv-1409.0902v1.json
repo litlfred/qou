@@ -282,5 +282,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Cocenters and representations of affine Hecke algebra",
+  "reference": "ciubotaru2014",
+  "authors": [
+   "Dan Ciubotaru",
+   "Xuhua He"
+  ],
+  "issued": "2014",
+  "url": "https://arxiv.org/abs/1409.0902"
  }
 }

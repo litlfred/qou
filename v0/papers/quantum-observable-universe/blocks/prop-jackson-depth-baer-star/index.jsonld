@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jackson-depth-baer-star",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jackson-depth-baer-star",
+  "kind": "proposition",
+  "title": "Baer-* at every Jackson depth, with only the trivial projections",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-jackson-depth-filtration",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
+  ],
+  "cites": [
+    "references/bloch2000",
+    "references/kontsevich1995"
+  ],
+  "tags": [
+    "tier:S",
+    "graded-baer-star",
+    "graded-mikusinski",
+    "depth-filtration",
+    "explicit-witnesses",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StochasticMechanics.JacksonDepthBaerStar.projection_eq_zero_or_one",
+  "text": "graded-baer-star-Hq.md",
+  "leanSource": "graded-baer-star-Hq.lean",
+  "provenance": "authored"
+}

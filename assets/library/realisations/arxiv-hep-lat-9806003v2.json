@@ -42,5 +42,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Statistical analysis and the equivalent of a Thouless energy in lattice QCD Dirac spectra",
+  "reference": "guhr-etal1999",
+  "authors": [
+   "T. Guhr",
+   "J. -Z. Ma",
+   "S. Meyer",
+   "T. Wilke"
+  ],
+  "issued": "1999",
+  "container": "Physical Review D",
+  "url": "https://arxiv.org/abs/hep-lat/9806003"
  }
 }

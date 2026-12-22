@@ -1,0 +1,126 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1335",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The bond letter V(2)³ is read on spin; the 2026-12-03 \"negative\" record of the spin reading is replaced by the 2026-12-04 p-shell result, and the size of the order-h³ term is the…",
+  "decides": "How should we move forward on the V(2)3 bond?",
+  "statement": "The bond letter V(2)³ is read on spin; the 2026-12-03 \"negative\" record of the spin reading is replaced by the 2026-12-04 p-shell result, and the size of the order-h³ term is the next derivation (no fitting). Binding need not hold at q = 1.",
+  "topics": [
+    "decision-cards",
+    "site",
+    "nuclear",
+    "q0",
+    "accuracy",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt spin reading, then derive size",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L147",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L147",
+      "quote": "dont need binding necc at q=1. what can we derived... … options/recommendation/we need to derive … Adopt spin reading, then derive size"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11188",
+      "url": "https://github.com/litlfred/qou/pull/11188"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11181",
+      "url": "https://github.com/litlfred/qou/pull/11181"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1n5o"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-04-pshell-exchange-sign.md`; PR #11188, issue #11181; bean qou-1n5o; `docs/audits/2026-12-03-bond-letter-comparison.md` §9"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 147"
+    }
+  ],
+  "summary": "The bond letter V(2)³ is read on spin; the 2026-12-03 \"negative\" record of the spin reading is replaced by the 2026-12-04 p-shell result, and the size of the order-h³ term is the…",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L147",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11188",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11181",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/souissi-barhoumi2026",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Cocycle Actions on Hidden Quantum Markov Models: Symmetry Protection and Topological Order",
+  "dcterms:creator": [
+    "Souissi, Abdessatar",
+    "Barhoumi, Abdessatar"
+  ],
+  "dcterms:issued": "2026",
+  "dcterms:isPartOf": "arXiv",
+  "dcterms:identifier": "https://arxiv.org/abs/2605.09605"
+}

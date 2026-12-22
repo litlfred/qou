@@ -35,5 +35,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "The microscopic spectrum of the QCD Dirac operator with finite quark masses",
+  "reference": "wilke-guhr-wettig1998",
+  "authors": [
+   "T. Wilke",
+   "T. Guhr",
+   "T. Wettig"
+  ],
+  "issued": "1998",
+  "container": "Physical Review D",
+  "url": "https://arxiv.org/abs/hep-th/9711057"
  }
 }

@@ -224,5 +224,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Concentration of empirical distribution functions with applications to non-i.i.d. models",
+  "reference": "bobkov-gotze2010",
+  "authors": [
+   "S. G. Bobkov",
+   "F. Götze"
+  ],
+  "issued": "2010",
+  "container": "Bernoulli",
+  "url": "https://doi.org/10.3150/10-BEJ254"
  }
 }

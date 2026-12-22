@@ -40,5 +40,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Explicit description of Christoffel deformations and Palm measures of the Plancherel measure, the $z$-measures and the Gamma process",
+  "reference": "lazag2019",
+  "authors": [
+   "Pierre Lazag"
+  ],
+  "issued": "2019",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1907.03683"
  }
 }

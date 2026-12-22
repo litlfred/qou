@@ -69,5 +69,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Stationary curves under the Möbius-Plateau energy",
+  "reference": "lipton-nair2022",
+  "authors": [
+   "Max Lipton",
+   "Gokul Nair"
+  ],
+  "issued": "2022",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2208.12678"
  }
 }

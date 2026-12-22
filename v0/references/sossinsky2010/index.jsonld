@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/sossinsky2010",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Mechanical Normal Forms of Knots and Flat Knots",
+  "dcterms:creator": [
+    "Sossinsky, A. B."
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:isPartOf": "arXiv",
+  "bibo:doi": "10.1134/S1061920811020105",
+  "dcterms:identifier": "https://arxiv.org/abs/1011.4891"
+}

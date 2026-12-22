@@ -150,5 +150,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A representation theoretic explanation of the Borcea–Brändén characterization",
+  "reference": "leake2022",
+  "authors": [
+   "Jonathan Leake"
+  ],
+  "issued": "2022",
+  "container": "Mathematische Zeitschrift",
+  "url": "https://arxiv.org/abs/1706.06168"
  }
 }

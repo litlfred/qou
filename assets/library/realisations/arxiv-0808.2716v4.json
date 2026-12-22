@@ -22,5 +22,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Cusp areas of Farey manifolds and applications to knot theory",
+  "reference": "futer-kalfagianni-purcell2010",
+  "authors": [
+   "David Futer",
+   "Efstratia Kalfagianni",
+   "Jessica S. Purcell"
+  ],
+  "issued": "2010",
+  "container": "International Mathematics Research Notices",
+  "url": "https://arxiv.org/abs/0808.2716"
  }
 }

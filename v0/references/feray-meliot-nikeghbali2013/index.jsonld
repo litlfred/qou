@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/feray-meliot-nikeghbali2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Mod-phi convergence I: Normality zones and precise deviations",
+  "dcterms:creator": [
+    "Féray, Valentin",
+    "Méliot, Pierre-Loïc",
+    "Nikeghbali, Ashkan"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "arXiv",
+  "bibo:doi": "10.1007/978-3-319-46822-8_3",
+  "dcterms:identifier": "https://arxiv.org/abs/1304.2934"
+}

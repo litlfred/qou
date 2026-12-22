@@ -21,5 +21,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A Concentration of Measure Phenomenon in Lattice Yang-Mills",
+  "reference": "tlas2026",
+  "authors": [
+   "Tamer Tlas"
+  ],
+  "issued": "2026",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2603.25236"
  }
 }

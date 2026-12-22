@@ -22,5 +22,14 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Asymptotics of some quantum invariants of the Whitehead chains",
+  "reference": "wong-2019",
+  "authors": [
+   "Ka Ho Wong"
+  ],
+  "issued": "2019",
+  "url": "https://arxiv.org/abs/1912.10638"
  }
 }

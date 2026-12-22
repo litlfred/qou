@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-qou-scene",
       "title": "Rust crate qou-scene (crates/qou-scene)",
-      "description": "Skeleton: the qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-scene/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "The qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-scene/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },

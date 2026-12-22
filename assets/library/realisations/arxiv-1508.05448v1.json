@@ -30,5 +30,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Concentration of Measure Techniques and Applications",
+  "reference": "walters2015",
+  "authors": [
+   "Meg Walters"
+  ],
+  "issued": "2015",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1508.05448"
  }
 }

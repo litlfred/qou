@@ -114,5 +114,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "The degree of a $q$-holonomic sequence is a quadratic quasi-polynomial",
+  "reference": "garoufalidis2010",
+  "authors": [
+   "Stavros Garoufalidis"
+  ],
+  "issued": "2010",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1005.4580"
  }
 }

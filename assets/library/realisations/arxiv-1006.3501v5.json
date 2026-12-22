@@ -305,8 +305,24 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/fluid-dynamics"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "On two approaches to 3-dimensional TQFTs",
+  "reference": "turaev-virelizier2010",
+  "authors": [
+   "Vladimir Turaev",
+   "Alexis Virelizier"
+  ],
+  "issued": "2010",
+  "url": "https://arxiv.org/abs/1006.3501"
  }
 }

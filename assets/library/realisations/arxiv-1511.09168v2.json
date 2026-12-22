@@ -191,5 +191,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Multispecies totally asymmetric zero range process: I. Multiline process and combinatorial $R$",
+  "reference": "kuniba-maruyama-okado2016-multispecies",
+  "authors": [
+   "Atsuo Kuniba",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2016",
+  "container": "Journal of Integrable Systems",
+  "url": "https://arxiv.org/abs/1511.09168"
  }
 }

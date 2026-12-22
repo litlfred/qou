@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-haploid-aether-q-system",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haploid-aether-q-system",
+  "kind": "proposition",
+  "title": "A haploid aether in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
+  ],
+  "cites": [
+    "references/carpi-gaudio-giorgetti-hillier2023",
+    "references/giorgetti-yuan-zhao2024",
+    "references/woronowicz1988",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "archimedean-bridge",
+    "c-star-frobenius",
+    "q-system",
+    "wenzl-positivity",
+    "yang-mills",
+    "cited"
+  ],
+  "text": "wenzl-positivity-implies-substrate-positivity.md",
+  "leanSource": "wenzl-positivity-implies-substrate-positivity.lean",
+  "provenance": "authored"
+}

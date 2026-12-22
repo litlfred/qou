@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["SCHEMA_TAG"],"enum":["ObjectKind","SceneError","Status"],"fn":["status_code"],"struct":["QSpec","Scene","SceneObject"]};
+window.SIDEBAR_ITEMS = {"constant":["SCHEMA_TAG"],"enum":["ObjectKind","SceneError","Status"],"fn":["status_code"],"mod":["frame","payload"],"struct":["QSpec","Scene","SceneObject"]};

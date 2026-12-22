@@ -77,5 +77,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence",
+  "reference": "pastawski2015",
+  "authors": [
+   "Fernando Pastawski",
+   "Beni Yoshida",
+   "Daniel Harlow",
+   "John Preskill"
+  ],
+  "issued": "2015",
+  "container": "Journal of High Energy Physics",
+  "url": "https://arxiv.org/abs/1503.06237"
  }
 }

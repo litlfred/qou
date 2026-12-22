@@ -22,5 +22,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Estimating the spectral gap of a trace-class Markov operator",
+  "reference": "qin-hobert-khare2017",
+  "authors": [
+   "Qian Qin",
+   "James P. Hobert",
+   "Kshitij Khare"
+  ],
+  "issued": "2017",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1704.00850"
  }
 }

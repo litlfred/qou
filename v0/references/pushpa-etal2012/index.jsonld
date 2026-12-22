@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/pushpa-etal2012",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quaternion-Octonion SU(3) Flavor Symmetry",
+  "dcterms:creator": [
+    "Pushpa",
+    "Bisht, P. S.",
+    "Li, Tianjun",
+    "Negi, O. P. S."
+  ],
+  "dcterms:issued": "2012",
+  "dcterms:isPartOf": "International Journal of Theoretical Physics",
+  "bibo:volume": "51",
+  "bibo:pages": "1866-1875",
+  "bibo:doi": "10.1007/s10773-011-1062-x",
+  "dcterms:identifier": "https://arxiv.org/abs/1107.1559"
+}

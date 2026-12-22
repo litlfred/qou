@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/mellit2025",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Cohomology rings of character varieties",
+  "dcterms:creator": [
+    "Mellit, Anton"
+  ],
+  "dcterms:issued": "2025",
+  "dcterms:isPartOf": "arXiv",
+  "dcterms:identifier": "https://arxiv.org/abs/2507.12454"
+}

@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chatzidakis-hardouin-singer2007",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "On the Definitions of Difference Galois Groups",
+  "dcterms:creator": [
+    "Chatzidakis, Zoé",
+    "Hardouin, Charlotte",
+    "Singer, Michael F."
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "arXiv",
+  "dcterms:identifier": "https://arxiv.org/abs/0705.2975"
+}

@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L87",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L87",
+      "ref": "docs/coordination/owner-rulings.md#L277",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L277",
       "quote": "Both, cells first"
     },
     {
@@ -89,14 +89,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 87"
+      "note": "from owner-rulings.md line 277"
     }
   ],
   "summary": "Heavy volume shortfall: derive the bulk cell cap first, then test a global proton-outward placement, each preregistered",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L87",
+  "targetLabel": "docs/coordination/owner-rulings.md#L277",
   "tags": {
     "roles": [
       "adjudicator",

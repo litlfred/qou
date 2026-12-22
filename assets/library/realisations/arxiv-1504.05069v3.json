@@ -230,5 +230,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Super $q$-Howe duality and web categories",
+  "reference": "tubbenhauer-vaz-wedrich2017",
+  "authors": [
+   "Daniel Tubbenhauer",
+   "Pedro Vaz",
+   "Paul Wedrich"
+  ],
+  "issued": "2017",
+  "container": "Algebraic & Geometric Topology",
+  "url": "https://arxiv.org/abs/1504.05069"
  }
 }

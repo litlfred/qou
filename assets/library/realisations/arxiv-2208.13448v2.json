@@ -71,5 +71,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "On the computation of the difference Galois groups of order three equations",
+  "reference": "dreyfus-poulet2025",
+  "authors": [
+   "Thomas Dreyfus",
+   "Marina Poulet"
+  ],
+  "issued": "2025",
+  "container": "Bulletin de la Société Mathématique de France",
+  "url": "https://arxiv.org/abs/2208.13448"
  }
 }

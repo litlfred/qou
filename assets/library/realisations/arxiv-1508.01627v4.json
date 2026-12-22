@@ -38,5 +38,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A Murnaghan–Nakayama rule for values of unipotent characters in classical groups",
+  "reference": "lubeck-malle2016",
+  "authors": [
+   "Frank Lübeck",
+   "Gunter Malle"
+  ],
+  "issued": "2016",
+  "container": "Representation Theory",
+  "url": "https://arxiv.org/abs/1508.01627"
  }
 }

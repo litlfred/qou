@@ -217,5 +217,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Random Matrix Theory and Chiral Symmetry in QCD",
+  "reference": "verbaarschot-wettig2000",
+  "authors": [
+   "J. J. M. Verbaarschot",
+   "T. Wettig"
+  ],
+  "issued": "2000",
+  "container": "Annual Review of Nuclear and Particle Science",
+  "url": "https://arxiv.org/abs/hep-ph/0003017"
  }
 }

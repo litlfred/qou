@@ -48,5 +48,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Mechanical Normal Forms of Knots and Flat Knots",
+  "reference": "sossinsky2010",
+  "authors": [
+   "A. B. Sossinsky"
+  ],
+  "issued": "2010",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1011.4891"
  }
 }

@@ -24,5 +24,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "A Tannakian description of the local Kaletha gerbe",
+  "reference": "meli-dillery2026",
+  "authors": [
+   "Alexander Bertoloni Meli",
+   "Peter Dillery"
+  ],
+  "issued": "2026",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2601.07042"
  }
 }

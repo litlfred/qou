@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cw7h",
+  "dcterms:title": "Prove the cited Hecke trace results of the mass-theory chapter in full (trace identity, weights recipe, Plancherel, three parameters)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-22T18:03:03Z",
+  "dcterms:modified": "2026-12-22T18:03:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cw7h.md"
+  },
+  "dcterms:description": "Four blocks still carry provedIn although Lean proves most of the statement: prop:wedderburn-trace-identity, prop:y-lambda-recipe-from-partition, prop:plancherel-weight-boundedness, prop:three-parameters-wedderburn. For each: compare the statement with the Lean, prove what is missing, then replace the citation by a proof.\n\nFirst step: the sum of f^lambda * s_lambda(q, 1/q) / [2]^n is 1 whenever [2] is a unit, with no condition on roots of unity.\n\n## Done when\n\nEach of the four is either proved (Lean reference states the block statement, no provedIn) or its remaining gap is written on the block and here.\n\n## 2026-12-22 — claimed by thread \"Work the backlog, lane 1 of 3 (evening)\"\n\n## 2026-12-22 18:55Z\nLean and text finished and pushed; owner card posted (cmsg_01H9cBvdoT3vcjHkS7QAyTqgUv4EXvjX9p8xV4VXZkqtaY) for opening the PR."
+}

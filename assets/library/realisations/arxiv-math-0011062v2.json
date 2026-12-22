@@ -163,5 +163,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Stokes Matrices and Poisson Lie Groups",
+  "reference": "boalch2001",
+  "authors": [
+   "Philip Boalch"
+  ],
+  "issued": "2001",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/math/0011062"
  }
 }

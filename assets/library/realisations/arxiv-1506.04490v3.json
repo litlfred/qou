@@ -128,5 +128,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Multispecies TASEP and combinatorial $R$",
+  "reference": "kuniba-maruyama-okado2015",
+  "authors": [
+   "Atsuo Kuniba",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2015",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "url": "https://arxiv.org/abs/1506.04490"
  }
 }

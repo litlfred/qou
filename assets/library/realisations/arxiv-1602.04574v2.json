@@ -105,5 +105,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Multispecies totally asymmetric zero range process: II. Hat relation and tetrahedron equation",
+  "reference": "kuniba-maruyama-okado2016-multispecies-totally",
+  "authors": [
+   "Atsuo Kuniba",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2016",
+  "container": "Journal of Integrable Systems",
+  "url": "https://arxiv.org/abs/1602.04574"
  }
 }

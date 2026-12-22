@@ -32,5 +32,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Euclidean Quantum Gravity on a Flat Lattice",
+  "reference": "kondo1984",
+  "authors": [
+   "Kei-ichi Kondo"
+  ],
+  "issued": "1984",
+  "container": "Progress of Theoretical Physics",
+  "url": "https://doi.org/10.1143/PTP.72.841"
  }
 }

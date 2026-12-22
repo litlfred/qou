@@ -46,5 +46,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Landen transformations and the integration of rational functions",
+  "reference": "boros-moll2002",
+  "authors": [
+   "George Boros",
+   "Victor H. Moll"
+  ],
+  "issued": "2002",
+  "container": "Mathematics of Computation",
+  "url": "https://arxiv.org/abs/0707.3910"
  }
 }

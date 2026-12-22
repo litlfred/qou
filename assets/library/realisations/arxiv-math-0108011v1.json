@@ -65,5 +65,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "The Homfly polynomial of the decorated Hopf link",
+  "reference": "morton-lukac-2001",
+  "authors": [
+   "Hugh R. Morton",
+   "Sascha G. Lukac"
+  ],
+  "issued": "2003",
+  "container": "Journal of Knot Theory and Its Ramifications",
+  "url": "https://arxiv.org/abs/math/0108011"
  }
 }

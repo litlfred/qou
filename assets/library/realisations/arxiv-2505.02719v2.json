@@ -184,5 +184,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "On the Palais-Smale condition in geometric knot theory",
+  "reference": "freches-etal2025",
+  "authors": [
+   "Nicolas Freches",
+   "Henrik Schumacher",
+   "Daniel Steenebrügge",
+   "Heiko von der Mosel"
+  ],
+  "issued": "2025",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2505.02719"
  }
 }

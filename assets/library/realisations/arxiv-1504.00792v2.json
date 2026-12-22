@@ -340,8 +340,26 @@
    "remark": 10
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aeaa30991501e94ed89612acd7d6c11db077e15/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "The Z-invariant massive Laplacian on isoradial graphs",
+  "reference": "boutillier-detiliere-raschel2017",
+  "authors": [
+   "Cédric Boutillier",
+   "Béatrice de Tilière",
+   "Kilian Raschel"
+  ],
+  "issued": "2017",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/1504.00792"
  }
 }

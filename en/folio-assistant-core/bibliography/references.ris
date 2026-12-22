@@ -359,6 +359,18 @@ UR  - https://doi.org/10.3233/FI-222133
 ER  - 
 
 TY  - JOUR
+ID  - abbott-nguyen-rasmussen2023
+AU  - Abbott, Carolyn
+AU  - Nguyen, Hoang Thanh
+AU  - Rasmussen, Alexander J.
+TI  - Largest hyperbolic actions of 3-manifold groups
+T2  - arXiv
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2305.07425
+ER  - 
+
+TY  - JOUR
 ID  - abdo2009
 AU  - Abdo, Aous A.
 AU  - Fermi LAT Collaboration
@@ -775,6 +787,53 @@ AU  - Aitken, A. C.
 TI  - Determinants and Matrices
 PY  - 1956
 DA  - 1956
+ER  - 
+
+TY  - JOUR
+ID  - akemann-etal1997
+AU  - Akemann, G.
+AU  - Damgaard, P. H.
+AU  - Magnea, U.
+AU  - Nishigaki, S.
+TI  - Universality of random matrices in the microscopic limit and the Dirac operator spectrum
+T2  - Nuclear Physics B
+PY  - 1997
+DA  - 1997
+VL  - 487
+SP  - 721
+EP  - 738
+DO  - 10.1016/S0550-3213(96)00713-4
+UR  - https://arxiv.org/abs/hep-th/9609174
+ER  - 
+
+TY  - JOUR
+ID  - akemann-gorski-kieburg2022
+AU  - Akemann, G.
+AU  - Gorski, V.
+AU  - Kieburg, M.
+TI  - Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2022
+DA  - 2022
+VL  - 55
+SP  - 194002
+DO  - 10.1088/1751-8121/ac5f16
+UR  - https://doi.org/10.1088/1751-8121/ac5f16
+ER  - 
+
+TY  - JOUR
+ID  - akemann-nagao2011
+AU  - Akemann, Gernot
+AU  - Nagao, Taro
+TI  - Random Matrix Theory for the Hermitian Wilson Dirac Operator and the chGUE-GUE Transition
+T2  - Journal of High Energy Physics
+PY  - 2011
+DA  - 2011
+VL  - 2011
+IS  - 10
+SP  - 060
+DO  - 10.1007/JHEP10(2011)060
+UR  - https://arxiv.org/abs/1108.3035
 ER  - 
 
 TY  - JOUR
@@ -1462,6 +1521,22 @@ PY  - 2004
 DA  - 2004
 PB  - Société Mathématique de France
 VL  - 17
+ER  - 
+
+TY  - JOUR
+ID  - andreoli-etal2025
+AU  - Andreoli, Lorenzo
+AU  - Weiss, Ronen
+AU  - Chambers-Wall, Graham
+AU  - Gnech, Alex
+AU  - Pastore, Saori
+AU  - Piarulli, Maria
+AU  - Gandolfi, Stefano
+TI  - Relativistic corrections for lepton-nucleus scattering in the short-time approximation
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2510.21576
 ER  - 
 
 TY  - JOUR
@@ -3006,6 +3081,17 @@ AB  - There has been a great deal of interest in understanding which knots are c
 ER  - 
 
 TY  - JOUR
+ID  - baldwin-sivek2025
+AU  - Baldwin, John A.
+AU  - Sivek, Steven
+TI  - L-spaces and knot traces
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2501.00914
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2401.04019v1
 AU  - BALLANTINE, CRISTINA
 AU  - FEIGON, BROOKE
@@ -3624,6 +3710,22 @@ DA  - 2007
 ER  - 
 
 TY  - JOUR
+ID  - bazhanov-mangazeev-sergeev2007
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry
+T2  - Nuclear Physics B
+PY  - 2007
+DA  - 2007
+VL  - 784
+SP  - 234
+EP  - 258
+DO  - 10.1016/j.nuclphysb.2007.05.013
+UR  - https://arxiv.org/abs/hep-th/0703041
+ER  - 
+
+TY  - JOUR
 ID  - bazhanov-mangazeev-sergeev2008fv
 AU  - Bazhanov, Vladimir V.
 AU  - Mangazeev, Vladimir V.
@@ -3973,6 +4075,23 @@ UR  - https://arxiv.org/abs/1801.00321
 ER  - 
 
 TY  - JOUR
+ID  - belin-etal2026
+AU  - Belin, Alexandre
+AU  - Collier, Scott
+AU  - Eberhardt, Lorenz
+AU  - Liska, Diego
+AU  - Post, Boris
+TI  - A universal sum over topologies in 3d gravity
+T2  - SciPost Physics
+PY  - 2026
+DA  - 2026
+VL  - 21
+SP  - 017
+DO  - 10.21468/SciPostPhys.21.1.017
+UR  - https://arxiv.org/abs/2601.07906
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2601.07906v2
 AU  - Belin1, Alexandre
 AU  - 2
@@ -4124,6 +4243,25 @@ UR  - https://arxiv.org/abs/2406.05311
 AB  - In this paper, we give a rule for the multiplication of a Schubert class by a tautological class in the (small) quantum cohomology ring of the ﬂag manifold. As an inter- mediate step, we establish a formula for the multiplication of a Schubert class by a quantum Schur polynomial indexed by a hook partition. This entails a detailed analysis of chains and intervals in the quantum Bruhat order. This analysis allows us to use results of Leung–Li and of Postnikov to reduce quantum products by hook Schur polynomials to the (known) classical product.
 ER  - 
 
+TY  - JOUR
+ID  - benedetti-etal2025
+AU  - Benedetti, Carolina
+AU  - Bergeron, Nantel
+AU  - Colmenarejo, Laura
+AU  - Saliola, Franco
+AU  - Sottile, Frank
+TI  - A quantum Murnaghan–Nakayama rule for the flag manifold
+T2  - Algebraic Combinatorics
+PY  - 2025
+DA  - 2025
+VL  - 8
+IS  - 3
+SP  - 619
+EP  - 653
+DO  - 10.5802/alco.427
+UR  - https://arxiv.org/abs/2406.05311
+ER  - 
+
 TY  - BOOK
 ID  - benedetti-petronio
 AU  - Benedetti, Riccardo
@@ -4143,6 +4281,17 @@ TI  - The String Dual to Two-dimensional Yang-Mills Theory Revisited
 DA  - D:20250206
 UR  - https://arxiv.org/abs/2502.02662
 AB  - We propose that chiral two-dimensional Yang-Mills theory on a Riemann surface X is dual to a deformed stationary subsector of the Gromov-Witten theory of X. Firstly, we argue that the algebraic structure that underlies the large N limit of the chiral gauge theory is a partial permutation Frobenius algebra of observables which codes covering maps of all degrees simultaneously. Secondly, we exploit the Gromov-Witten/Hurwitz correspondence to interpret chiral Yang-Mills theory as a finite deformation of a Gromov- Witten theory by an area-dependent transposition interaction and an operator that codes a compactification of Hurwitz space. The proposed string dual manifestly includes an integral over the moduli space of Riemann surfaces as well as the identification of closed string states as completed cycles. arXiv:2502.02662v1 [hep-th] 4 Feb 2025
+ER  - 
+
+TY  - JOUR
+ID  - benizri-troost2025
+AU  - Benizri, Lior
+AU  - Troost, Jan
+TI  - The String Dual to Two-dimensional Yang-Mills Theory Revisited
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2502.02662
 ER  - 
 
 TY  - JOUR
@@ -4332,6 +4481,17 @@ SP  - 27
 EP  - 55
 DO  - 10.1016/0377-0427(95)00099-2
 UR  - https://doi.org/10.1016/0377-0427(95)00099-2
+ER  - 
+
+TY  - JOUR
+ID  - bergh-schnurer2019
+AU  - Bergh, Daniel
+AU  - Schnürer, Olaf M.
+TI  - Decompositions of derived categories of gerbes and of families of Brauer-Severi varieties
+T2  - arXiv
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1901.08945
 ER  - 
 
 TY  - JOUR
@@ -4549,6 +4709,17 @@ IS  - 4
 SP  - 339
 EP  - 341
 DO  - 10.1103/PhysRev.72.339
+ER  - 
+
+TY  - BOOK
+ID  - bethesalpeter1957
+AU  - Bethe, Hans A.
+AU  - Salpeter, Edwin E.
+TI  - Quantum Mechanics of One- and Two-Electron Atoms
+PY  - 1957
+DA  - 1957
+PB  - Springer
+DO  - 10.1007/978-3-662-12869-5
 ER  - 
 
 TY  - JOUR
@@ -5354,6 +5525,16 @@ UR  - http://www.numdam.org/item/AST_1992__205__1_0/
 ER  - 
 
 TY  - BOOK
+ID  - bjorkendrell1964
+AU  - Bjorken, James D.
+AU  - Drell, Sidney D.
+TI  - Relativistic Quantum Mechanics
+PY  - 1964
+DA  - 1964
+PB  - McGraw-Hill
+ER  - 
+
+TY  - BOOK
 ID  - bjorner-brenti2005
 AU  - Björner, Anders
 AU  - Brenti, Francesco
@@ -5598,6 +5779,19 @@ UR  - https://doi.org/10.1007/s00526-018-1443-6
 ER  - 
 
 TY  - JOUR
+ID  - blatt-etal2025
+AU  - Blatt, Simon
+AU  - Gilsbach, Alexandra
+AU  - Reiter, Philipp
+AU  - von der Mosel, Heiko
+TI  - Stability of knot equivalence at low regularity, and symmetric critical knots for the Möbius energy
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2512.02998
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1202.5426v2
 AU  - Blatt∗, S.
 TI  - Hard analysis meets critical knots
@@ -5809,6 +6003,33 @@ DA  - D:20241126
 UR  - https://arxiv.org/abs/math/0011062
 ER  - 
 
+TY  - JOUR
+ID  - boalch2001
+AU  - Boalch, Philip
+TI  - Stokes Matrices and Poisson Lie Groups
+T2  - Inventiones Mathematicae
+PY  - 2001
+DA  - 2001
+VL  - 146
+SP  - 479
+EP  - 506
+DO  - 10.1007/s002220100170
+UR  - https://arxiv.org/abs/math/0011062
+ER  - 
+
+TY  - JOUR
+ID  - boalch2002
+AU  - Boalch, Philip
+TI  - G-bundles, isomonodromy and quantum Weyl groups
+T2  - International Mathematics Research Notices
+PY  - 2002
+DA  - 2002
+IS  - 22
+SP  - 1129
+EP  - 1166
+UR  - https://arxiv.org/abs/math/0108152
+ER  - 
+
 TY  - BOOK
 ID  - boas1954
 AU  - Boas, Ralph P.
@@ -5816,6 +6037,22 @@ TI  - Entire Functions
 PY  - 1954
 DA  - 1954
 PB  - Academic Press
+ER  - 
+
+TY  - JOUR
+ID  - bobkov-gotze2010
+AU  - Bobkov, S. G.
+AU  - Götze, F.
+TI  - Concentration of empirical distribution functions with applications to non-i.i.d. models
+T2  - Bernoulli
+PY  - 2010
+DA  - 2010
+VL  - 16
+IS  - 4
+SP  - 1385
+EP  - 1414
+DO  - 10.3150/10-BEJ254
+UR  - https://doi.org/10.3150/10-BEJ254
 ER  - 
 
 TY  - JOUR
@@ -6254,6 +6491,39 @@ AB  - We characterize all linear operators on ﬁnite or inﬁnite-dimensio- nal
 ER  - 
 
 TY  - JOUR
+ID  - borcea-branden-liggett2009
+AU  - Borcea, Julius
+AU  - Brändén, Petter
+AU  - Liggett, Thomas M.
+TI  - Negative dependence and the geometry of polynomials
+T2  - Journal of the American Mathematical Society
+PY  - 2009
+DA  - 2009
+VL  - 22
+IS  - 2
+SP  - 521
+EP  - 567
+DO  - 10.1090/S0894-0347-08-00618-8
+UR  - https://arxiv.org/abs/0707.2340
+ER  - 
+
+TY  - JOUR
+ID  - borcea-branden2009
+AU  - Borcea, Julius
+AU  - Brändén, Petter
+TI  - Polya-Schur master theorems for circular domains and their boundaries
+T2  - Annals of Mathematics
+PY  - 2009
+DA  - 2009
+VL  - 170
+IS  - 1
+SP  - 465
+EP  - 492
+DO  - 10.4007/annals.2009.170.465
+UR  - https://arxiv.org/abs/math/0607416
+ER  - 
+
+TY  - JOUR
 ID  - borel1974
 AU  - Borel, Armand
 TI  - Stable real cohomology of arithmetic groups
@@ -6322,6 +6592,20 @@ TI  - LANDEN TRANSFORMATIONS AND THE INTEGRATION OF RATIONAL FUNCTIONS
 DA  - D:20210811
 UR  - https://arxiv.org/abs/0707.3910
 AB  - We present a rational version of the classical Landen transfor- mation for elliptic integrals. This is employed to obtain explicit closed-form expressions for a large class of integrals of even rational functions and to de- velop an algorithm for numerical integration of these functions.
+ER  - 
+
+TY  - JOUR
+ID  - boros-moll2002
+AU  - Boros, George
+AU  - Moll, Victor H.
+TI  - Landen transformations and the integration of rational functions
+T2  - Mathematics of Computation
+PY  - 2002
+DA  - 2002
+VL  - 71
+SP  - 649
+EP  - 668
+UR  - https://arxiv.org/abs/0707.3910
 ER  - 
 
 TY  - JOUR
@@ -6403,6 +6687,21 @@ AU  - 4
 AU  - 2
 AU  - ‡
 TI  - Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes
+UR  - https://arxiv.org/abs/2608.15898
+ER  - 
+
+TY  - JOUR
+ID  - boughezal-etal2026
+AU  - Boughezal, Radja
+AU  - Cao, Haotian
+AU  - Kang, Zhong-Bo
+AU  - Liu, Xiaohui
+AU  - Mantry, Sonny
+AU  - Petriello, Frank
+TI  - Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes
+T2  - arXiv
+PY  - 2026
+DA  - 2026
 UR  - https://arxiv.org/abs/2608.15898
 ER  - 
 
@@ -6584,7 +6883,7 @@ DA  - 1991
 VL  - 137
 SP  - 519
 EP  - 531
-DO  - 10.1007/BF02100489
+DO  - 10.1007/BF02100275
 ER  - 
 
 TY  - JOUR
@@ -7005,6 +7304,22 @@ AU  - Carlier, F.
 AU  - Akulin, V. M.
 TI  - Quantum repeater with Rydberg blocked atomic ensembles in ﬁber-coupled cavities
 DA  - D:20210123
+UR  - https://arxiv.org/abs/1312.3086
+ER  - 
+
+TY  - JOUR
+ID  - brion-etal2012
+AU  - Brion, E.
+AU  - Carlier, F.
+AU  - Akulin, V. M.
+AU  - Moelmer, K.
+TI  - Quantum repeater with Rydberg blocked atomic ensembles in fiber-coupled cavities
+T2  - Physical Review A
+PY  - 2012
+DA  - 2012
+VL  - 85
+SP  - 042324
+DO  - 10.1103/PhysRevA.85.042324
 UR  - https://arxiv.org/abs/1312.3086
 ER  - 
 
@@ -7923,6 +8238,7 @@ PY  - 2002
 DA  - 2002
 VL  - 24
 SP  - 639
+UR  - https://arxiv.org/abs/hep-ph/0112110
 ER  - 
 
 TY  - GEN
@@ -8186,6 +8502,18 @@ DA  - 1948
 VL  - 51
 SP  - 793
 EP  - 795
+ER  - 
+
+TY  - JOUR
+ID  - caspers-isono-wasilewski2019
+AU  - Caspers, Martijn
+AU  - Isono, Yusuke
+AU  - Wasilewski, Mateusz
+TI  - $L_2$-cohomology, derivations and quantum Markov semi-groups on $q$-Gaussian algebras
+T2  - arXiv
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1905.11619
 ER  - 
 
 TY  - JOUR
@@ -8737,6 +9065,18 @@ AB  - Growth of Young diagrams, equipped with Plancherel measure, follows the au
 ER  - 
 
 TY  - JOUR
+ID  - chatzidakis-hardouin-singer2007
+AU  - Chatzidakis, Zoé
+AU  - Hardouin, Charlotte
+AU  - Singer, Michael F.
+TI  - On the Definitions of Difference Galois Groups
+T2  - arXiv
+PY  - 2007
+DA  - 2007
+UR  - https://arxiv.org/abs/0705.2975
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0705.2975v1
 AU  - Chatzidakis∗, Zoé
 AU  - Hardouin, Charlotte
@@ -9138,6 +9478,24 @@ SP  - 358
 EP  - 365
 DO  - 10.1007/BF02940687
 UR  - https://doi.org/10.1007/BF02940687
+ER  - 
+
+TY  - JOUR
+ID  - chhaibi-etal2020
+AU  - Chhaibi, Reda
+AU  - Delbaen, Freddy
+AU  - Méliot, Pierre-Loïc
+AU  - Nikeghbali, Ashkan
+TI  - Mod-$\phi$ convergence: Approximation of discrete measures and harmonic analysis on the torus
+T2  - Annales de l'Institut Fourier
+PY  - 2020
+DA  - 2020
+VL  - 70
+IS  - 3
+SP  - 1115
+EP  - 1197
+DO  - 10.5802/aif.3332
+UR  - https://doi.org/10.5802/aif.3332
 ER  - 
 
 TY  - JOUR
@@ -10468,6 +10826,17 @@ AB  - The linear programming method is applied to the space Un(C) of uni- tary m
 ER  - 
 
 TY  - JOUR
+ID  - creignou-diet2008
+AU  - Creignou, Jean
+AU  - Diet, Hervé
+TI  - Linear programming bounds for unitary space time codes
+T2  - arXiv
+PY  - 2008
+DA  - 2008
+UR  - https://arxiv.org/abs/0803.1227
+ER  - 
+
+TY  - JOUR
 ID  - creutzig-milas2014
 AU  - Creutzig, Thomas
 AU  - Milas, Antun
@@ -10843,6 +11212,52 @@ UR  - https://arxiv.org/abs/cond-mat/9806038
 ER  - 
 
 TY  - JOUR
+ID  - damgaard-etal2000
+AU  - Damgaard, P. H.
+AU  - Heller, U. M.
+AU  - Niclasen, R.
+AU  - Rummukainen, K.
+TI  - Low-lying Eigenvalues of the QCD Dirac Operator at Finite Temperature
+T2  - Nuclear Physics B
+PY  - 2000
+DA  - 2000
+VL  - 583
+SP  - 347
+EP  - 367
+DO  - 10.1016/S0550-3213(00)00345-X
+UR  - https://arxiv.org/abs/hep-lat/0003021
+ER  - 
+
+TY  - JOUR
+ID  - damgaard-nishigaki2001
+AU  - Damgaard, P. H.
+AU  - Nishigaki, S. M.
+TI  - Distribution of the k-th smallest Dirac operator eigenvalue
+T2  - Physical Review D
+PY  - 2001
+DA  - 2001
+VL  - 63
+SP  - 045012
+DO  - 10.1103/PhysRevD.63.045012
+UR  - https://arxiv.org/abs/hep-th/0006111
+ER  - 
+
+TY  - JOUR
+ID  - damgaard-splittorff-verbaarschot2010
+AU  - Damgaard, P. H.
+AU  - Splittorff, K.
+AU  - Verbaarschot, J. J. M.
+TI  - Microscopic Spectrum of the Wilson Dirac Operator
+T2  - Physical Review Letters
+PY  - 2010
+DA  - 2010
+VL  - 105
+SP  - 162002
+DO  - 10.1103/PhysRevLett.105.162002
+UR  - https://arxiv.org/abs/1001.2937
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1001.2937v3
 AU  - Damgaard, P.H.
 AU  - Splittorff, 1 K.
@@ -11199,6 +11614,40 @@ SP  - 22
 EP  - 128
 DO  - 10.1051/anphys/192510030022
 UR  - https://doi.org/10.1051/anphys/192510030022
+ER  - 
+
+TY  - JOUR
+ID  - deloera-etal2006
+AU  - De Loera, Jesús A.
+AU  - Hemmecke, Raymond
+AU  - Köppe, Matthias
+AU  - Weismantel, Robert
+TI  - Integer Polynomial Optimization in Fixed Dimension
+T2  - Mathematics of Operations Research
+PY  - 2006
+DA  - 2006
+VL  - 31
+IS  - 1
+SP  - 147
+EP  - 153
+DO  - 10.1287/moor.1050.0169
+UR  - https://arxiv.org/abs/math/0410111
+ER  - 
+
+TY  - JOUR
+ID  - deloera-etal2008
+AU  - De Loera, Jesús A.
+AU  - Hemmecke, Raymond
+AU  - Onn, Shmuel
+AU  - Weismantel, Robert
+TI  - N-Fold Integer Programming
+T2  - Discrete Optimization
+PY  - 2008
+DA  - 2008
+VL  - 5
+SP  - 231
+EP  - 241
+UR  - https://arxiv.org/abs/math/0605242
 ER  - 
 
 TY  - BOOK
@@ -12011,6 +12460,17 @@ TI  - arXiv:math/0203160v3 [math.QA] 28 Oct 2002
 DA  - D:20211124
 UR  - https://arxiv.org/abs/math/0203160
 AB  - We analyze in detail projective modules over two-dimensional noncom- mutative tori and complex structures on these modules.We concentrate our attention on properties of holomorphic vectors in these modules; the theory of these vectors generalizes the theory of theta-functions. The pa- per is self-contained; it can be used also as an introduction to the theory of noncommutative spaces with simplest space of this kind thoroughly analyzed as a basic example.
+ER  - 
+
+TY  - JOUR
+ID  - dieng-schwarz2002
+AU  - Dieng, Momar
+AU  - Schwarz, Albert
+TI  - Differential and complex geometry of two-dimensional noncommutative tori
+T2  - arXiv
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math/0203160
 ER  - 
 
 TY  - JOUR
@@ -12828,6 +13288,22 @@ AB  - In this paper we consider the problem of computing the diﬀere nce Galois
 ER  - 
 
 TY  - JOUR
+ID  - dreyfus-poulet2025
+AU  - Dreyfus, Thomas
+AU  - Poulet, Marina
+TI  - On the computation of the difference Galois groups of order three equations
+T2  - Bulletin de la Société Mathématique de France
+PY  - 2025
+DA  - 2025
+VL  - 153
+IS  - 1
+SP  - 143
+EP  - 186
+DO  - 10.24033/bsmf.2898
+UR  - https://arxiv.org/abs/2208.13448
+ER  - 
+
+TY  - JOUR
 ID  - drinfeld1983
 AU  - Drinfeld, V. G.
 TI  - Hamiltonian structures on Lie groups, Lie bialgebras and the geometric meaning of the classical Yang–Baxter equations
@@ -13243,6 +13719,23 @@ AB  - We study the question of whether submodular functions of random variables 
 ER  - 
 
 TY  - JOUR
+ID  - duppala-etal2026
+AU  - Duppala, Sharmila
+AU  - Li, George Z.
+AU  - Luque, Juan
+AU  - Srinivasan, Aravind
+AU  - Valieva, Renata
+TI  - Concentration of Submodular Functions and Read-k Families Under Negative Dependence
+T2  - Algorithmica
+PY  - 2026
+DA  - 2026
+VL  - 88
+SP  - 21
+DO  - 10.1007/s00453-026-01372-w
+UR  - https://doi.org/10.1007/s00453-026-01372-w
+ER  - 
+
+TY  - JOUR
 ID  - dupuis-girelli2013
 AU  - Dupuis, Maïté
 AU  - Girelli, Florian
@@ -13313,6 +13806,20 @@ AU  - Kook, Woong
 AU  - Lee, Kang-Ju
 AU  - Martin, Jeremy L.
 TI  - Simplicial effective resistance and enumeration of spanning trees
+ER  - 
+
+TY  - JOUR
+ID  - dvali-funcke2016
+AU  - Dvali, Gia
+AU  - Funcke, Lena
+TI  - Small neutrino masses from gravitational $\theta$-term
+T2  - Physical Review D
+PY  - 2016
+DA  - 2016
+VL  - 93
+SP  - 113002
+DO  - 10.1103/PhysRevD.93.113002
+UR  - https://arxiv.org/abs/1602.03191
 ER  - 
 
 TY  - JOUR
@@ -13630,6 +14137,18 @@ DO  - 10.2307/2007103
 ER  - 
 
 TY  - JOUR
+ID  - ekbatani-natura-vegh2021
+AU  - Ekbatani, Farbod
+AU  - Natura, Bento
+AU  - Végh, László A.
+TI  - Circuit imbalance measures and linear programming
+T2  - arXiv
+PY  - 2021
+DA  - 2021
+UR  - https://arxiv.org/abs/2108.03616
+ER  - 
+
+TY  - JOUR
 ID  - elrifai-morton1994
 AU  - El-Rifai, Elsayed A.
 AU  - Morton, Hugh R.
@@ -13662,6 +14181,20 @@ IS  - 2
 SP  - 025022
 DO  - 10.1103/PhysRevD.86.025022
 UR  - https://arxiv.org/abs/1203.6064
+ER  - 
+
+TY  - JOUR
+ID  - eldan-shamir2022
+AU  - Eldan, Ronen
+AU  - Shamir, Omer
+TI  - Log concavity and concentration of Lipschitz functions on the Boolean hypercube
+T2  - Journal of Functional Analysis
+PY  - 2022
+DA  - 2022
+VL  - 282
+SP  - 109392
+DO  - 10.1016/j.jfa.2022.109392
+UR  - https://arxiv.org/abs/2007.13108
 ER  - 
 
 TY  - GEN
@@ -13740,6 +14273,20 @@ TI  - Categorical diagonalization of full twists
 PY  - 2017
 DA  - 2017
 UR  - https://arxiv.org/abs/1801.00191
+ER  - 
+
+TY  - BOOK
+ID  - elias-etal2020
+AU  - Elias, Ben
+AU  - Makisumi, Shotaro
+AU  - Thiel, Ulrich
+AU  - Williamson, Geordie
+TI  - Introduction to Soergel Bimodules
+PY  - 2020
+DA  - 2020
+PB  - Springer
+DO  - 10.1007/978-3-030-48826-0
+UR  - https://doi.org/10.1007/978-3-030-48826-0
 ER  - 
 
 TY  - GEN
@@ -14318,6 +14865,16 @@ AB  - We explore connections furnished by the Funk metric, a relative of the Hil
 ER  - 
 
 TY  - JOUR
+ID  - faifman2020
+AU  - Faifman, Dmitry
+TI  - A Funk perspective on billiards, projective geometry and Mahler volume
+T2  - arXiv
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2012.12159
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1412.4711v1
 AU  - FALBEL, E.
 AU  - GUILLOUX, A.
@@ -14376,6 +14933,18 @@ UR  - https://doi.org/10.1103/PhysRevD.48.307
 ER  - 
 
 TY  - JOUR
+ID  - fang2023helium
+AU  - Fang, Hao
+AU  - Zhang, Yong-Hui
+AU  - Zhang, Pei-Pei
+AU  - Shi, Ting-Yun
+TI  - Application of the correlated B-spline basis functions to the leading relativistic and QED corrections of helium
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2301.05442
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2410.20973v1
 AU  - FANTINI, VERONICA
 AU  - WHEELER, CAMPBELL
@@ -14408,6 +14977,24 @@ UR  - https://arxiv.org/abs/2410.20973
 ER  - 
 
 TY  - JOUR
+ID  - faraday-etal2026
+AU  - Faraday, Coleridge
+AU  - Bert, Ben
+AU  - Brand, Jack
+AU  - Vogelsang, Werner
+AU  - Horowitz, W. A.
+TI  - From Lead to Helium: Potential for a Measurement of Jet Quenching in the Smallest Collision Systems
+T2  - Physical Review Letters
+PY  - 2026
+DA  - 2026
+VL  - 137
+IS  - 21
+SP  - 212301
+DO  - 10.1103/ykmp-fy57
+UR  - https://arxiv.org/abs/2512.17832
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2108.03616v2
 AU  - Farbod Ekbatani, Bento Natura
 AU  - Végh, László A.
@@ -14422,6 +15009,23 @@ ID  - arxiv-hep-lat-9912004v2
 AU  - Farchioni, F.
 TI  - arXiv:hep-lat/9912004v2 9 Mar 2000
 DA  - D:20181013
+UR  - https://arxiv.org/abs/hep-lat/9912004
+ER  - 
+
+TY  - JOUR
+ID  - farchioni-etal2000
+AU  - Farchioni, F.
+AU  - de Forcrand, Ph.
+AU  - Hip, I.
+AU  - Lang, C. B.
+AU  - Splittorff, K.
+TI  - Microscopic Universality and the Chiral Phase Transition in two Flavor QCD
+T2  - Physical Review D
+PY  - 2000
+DA  - 2000
+VL  - 62
+SP  - 014503
+DO  - 10.1103/PhysRevD.62.014503
 UR  - https://arxiv.org/abs/hep-lat/9912004
 ER  - 
 
@@ -14688,6 +15292,19 @@ VL  - 152
 SP  - 589
 EP  - 624
 DO  - 10.1007/s00440-010-0331-6
+ER  - 
+
+TY  - JOUR
+ID  - feray-meliot-nikeghbali2013
+AU  - Féray, Valentin
+AU  - Méliot, Pierre-Loïc
+AU  - Nikeghbali, Ashkan
+TI  - Mod-phi convergence I: Normality zones and precise deviations
+T2  - arXiv
+PY  - 2013
+DA  - 2013
+DO  - 10.1007/978-3-319-46822-8_3
+UR  - https://arxiv.org/abs/1304.2934
 ER  - 
 
 TY  - CHAP
@@ -15234,6 +15851,20 @@ UR  - https://arxiv.org/abs/2212.04436
 ER  - 
 
 TY  - JOUR
+ID  - fore-etal2022
+AU  - Fore, Bryce
+AU  - Kim, Jane M.
+AU  - Carleo, Giuseppe
+AU  - Hjorth-Jensen, Morten
+AU  - Lovato, Alessandro
+TI  - Dilute neutron star matter from neural-network quantum states
+T2  - arXiv
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2212.04436
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-q-alg-9608020v2
 AU  - FORMULA
 AU  - APPLICATIONS
@@ -15249,6 +15880,22 @@ AU  - formula, On the Cottingham
 AU  - electromagnetic, the
 TI  - On the Cottingham formula and the electromagnetic contribution to the proton-neutron mass splitting
 DA  - D:20190711
+ER  - 
+
+TY  - JOUR
+ID  - forrester-nagao-honner1999
+AU  - Forrester, P. J.
+AU  - Nagao, T.
+AU  - Honner, G.
+TI  - Correlations for the orthogonal-unitary and symplectic-unitary transitions at the hard and soft edges
+T2  - Nuclear Physics B
+PY  - 1999
+DA  - 1999
+VL  - 553
+SP  - 601
+EP  - 643
+DO  - 10.1016/S0550-3213(99)00272-2
+UR  - https://arxiv.org/abs/cond-mat/9811142
 ER  - 
 
 TY  - JOUR
@@ -15447,6 +16094,19 @@ SP  - 97
 EP  - 108
 DO  - 10.1090/S0002-9947-1987-0896009-2
 UR  - https://doi.org/10.1090/S0002-9947-1987-0896009-2
+ER  - 
+
+TY  - JOUR
+ID  - freches-etal2025
+AU  - Freches, Nicolas
+AU  - Schumacher, Henrik
+AU  - Steenebrügge, Daniel
+AU  - von der Mosel, Heiko
+TI  - On the Palais-Smale condition in geometric knot theory
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2505.02719
 ER  - 
 
 TY  - JOUR
@@ -16067,6 +16727,16 @@ UR  - https://arxiv.org/abs/math/0305423
 ER  - 
 
 TY  - JOUR
+ID  - fulman2005-inductive
+AU  - Fulman, Jason
+TI  - An Inductive Proof of the Berry-Esseen Theorem for Character Ratios
+T2  - arXiv
+PY  - 2005
+DA  - 2005
+UR  - https://arxiv.org/abs/math/0503227
+ER  - 
+
+TY  - JOUR
 ID  - fulman2005
 AU  - Fulman, Jason
 TI  - Stein's Method and Random Character Ratios
@@ -16119,6 +16789,21 @@ DA  - D:20090420
 DO  - 10.2969/jmsj/06120483
 UR  - https://doi.org/10.2969/jmsj/06120483
 AB  - In this paper, we study the Le´vy-Milman concentration phenomenon of 1-Lipschitz maps from mm-spaces to R-trees. Our main theorems assert that the concentration to R-trees is equivalent to the concentration to the real line.
+ER  - 
+
+TY  - JOUR
+ID  - funano2009
+AU  - Funano, Kei
+TI  - Central and $L^p$-concentration of 1-Lipschitz maps into $\mathbb{R}$-trees
+T2  - Journal of the Mathematical Society of Japan
+PY  - 2009
+DA  - 2009
+VL  - 61
+IS  - 2
+SP  - 483
+EP  - 506
+DO  - 10.2969/jmsj/06120483
+UR  - https://doi.org/10.2969/jmsj/06120483
 ER  - 
 
 TY  - JOUR
@@ -16366,6 +17051,23 @@ UR  - https://arxiv.org/abs/math/0612138
 ER  - 
 
 TY  - JOUR
+ID  - futer-kalfagianni-purcell2010
+AU  - Futer, David
+AU  - Kalfagianni, Efstratia
+AU  - Purcell, Jessica S.
+TI  - Cusp areas of Farey manifolds and applications to knot theory
+T2  - International Mathematics Research Notices
+PY  - 2010
+DA  - 2010
+VL  - 2010
+IS  - 23
+SP  - 4434
+EP  - 4497
+DO  - 10.1093/imrn/rnq037
+UR  - https://arxiv.org/abs/0808.2716
+ER  - 
+
+TY  - JOUR
 ID  - gabrielov1974dynkin
 AU  - Gabrielov, A. M.
 TI  - Dynkin diagrams of unimodal singularities
@@ -16589,6 +17291,22 @@ UR  - https://arxiv.org/abs/2408.04921
 ER  - 
 
 TY  - JOUR
+ID  - garbaczewski-kondrat-olkiewicz1997
+AU  - Garbaczewski, P.
+AU  - Kondrat, G.
+AU  - Olkiewicz, R.
+TI  - Burgers' Flows as Markovian Diffusion Processes
+T2  - Physical Review E
+PY  - 1997
+DA  - 1997
+VL  - 55
+SP  - 1401
+EP  - 1412
+DO  - 10.1103/PhysRevE.55.1401
+UR  - https://arxiv.org/abs/cond-mat/9802013
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-cond-mat-9802013v1
 AU  - Garbaczewski, Piotr
 AU  - Kondrat, Grzegorz
@@ -16609,6 +17327,17 @@ AB  - We explore the question whether Lipschitz functions of random variables un
 ER  - 
 
 TY  - JOUR
+ID  - garbe-vondrak2018
+AU  - Garbe, Kevin
+AU  - Vondrak, Jan
+TI  - Concentration of Lipschitz Functions of Negatively Dependent Variables
+T2  - arXiv
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1804.10084
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1202.0461v1
 AU  - Garc´ıa–Berro1, Enrique
 AU  - 2
@@ -16622,6 +17351,28 @@ TI  - Draft version October 11, 2018 DOUBLE DEGENERATE MERGERS AS PROGENITORS OF
 DA  - D:20181101
 UR  - https://arxiv.org/abs/1202.0461
 AB  - High-ﬁeld magnetic white dwarfs have been long suspected to be the result of stellar mergers. However, the nature of the coalescing stars and the precise mechanism that produces the magnetic ﬁeld are still unknown. Here we show that the hot, convective, diﬀerentially rotating corona present in the outer layers of the remnant of the merger of two degenerate cores is able to produce magnetic ﬁelds of the required strength that do not decay for long timescales. We also show, using an state-of-the-art Monte Carlo simulator, that the expected number of high-ﬁeld magnetic white dwarfs produced in this way is consistent with that found in the Solar neighborhood. Subject headings: stars: interiors — stars: evolution — stars: white dwarfs — stars: rotation — stars: magnetic ﬁeld — stars: binaries
+ER  - 
+
+TY  - JOUR
+ID  - garciaberro-etal2012
+AU  - García-Berro, E.
+AU  - Lorén-Aguilar, P.
+AU  - Aznar-Siguán, G.
+AU  - Torres, S.
+AU  - Camacho, J.
+AU  - Althaus, L. G.
+AU  - Córsco, A. H.
+AU  - Külebi, B.
+AU  - Isern, J.
+TI  - Double degenerate mergers as progenitors of high-field magnetic white dwarfs
+T2  - The Astrophysical Journal
+PY  - 2012
+DA  - 2012
+VL  - 749
+IS  - 1
+SP  - 25
+DO  - 10.1088/0004-637X/749/1/25
+UR  - https://arxiv.org/abs/1202.0461
 ER  - 
 
 TY  - JOUR
@@ -16904,6 +17655,16 @@ SP  - 1253
 EP  - 1293
 DO  - 10.2140/gt.2005.9.1253
 UR  - https://doi.org/10.2140/gt.2005.9.1253
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis2010
+AU  - Garoufalidis, Stavros
+TI  - The degree of a $q$-holonomic sequence is a quadratic quasi-polynomial
+T2  - arXiv
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1005.4580
 ER  - 
 
 TY  - JOUR
@@ -18749,6 +19510,22 @@ AB  - We characterize quasihomogeneity of isolated hypersurface singu- larities 
 ER  - 
 
 TY  - JOUR
+ID  - granger-schulze2006
+AU  - Granger, Michel
+AU  - Schulze, Mathias
+TI  - Quasihomogeneity of isolated singularities and logarithmic cohomology
+T2  - Manuscripta Mathematica
+PY  - 2006
+DA  - 2006
+VL  - 212
+IS  - 4
+SP  - 411
+EP  - 416
+DO  - 10.1007/s00229-006-0037-3
+UR  - https://arxiv.org/abs/math/0603444
+ER  - 
+
+TY  - JOUR
 ID  - granssamuelsson2020
 AU  - Grans-Samuelsson, Linnea
 AU  - Jacobsen, Jesper Lykke
@@ -19373,6 +20150,22 @@ UR  - https://arxiv.org/abs/math/0406242
 ER  - 
 
 TY  - JOUR
+ID  - guhr-etal1999
+AU  - Guhr, T.
+AU  - Ma, J. -Z.
+AU  - Meyer, S.
+AU  - Wilke, T.
+TI  - Statistical analysis and the equivalent of a Thouless energy in lattice QCD Dirac spectra
+T2  - Physical Review D
+PY  - 1999
+DA  - 1999
+VL  - 59
+SP  - 054501
+DO  - 10.1103/PhysRevD.59.054501
+UR  - https://arxiv.org/abs/hep-lat/9806003
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-lat-9806003v2
 AU  - Guhr1, T.
 AU  - Ma1, J.-Z.
@@ -19381,6 +20174,18 @@ AU  - Wilke1, T.
 TI  - Statistical analysis and the equivalent of a Thouless energy in lattice QCD Dirac spectra
 DA  - D:20220601
 UR  - https://arxiv.org/abs/hep-lat/9806003
+ER  - 
+
+TY  - JOUR
+ID  - guilhot-lecouvey-tarrago2022
+AU  - Guilhot, Jérémie
+AU  - Lecouvey, Cédric
+AU  - Tarrago, Pierre
+TI  - Quantum cohomology of the Grassmannian and unitary Dyson Brownian motion
+T2  - arXiv
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2211.12836
 ER  - 
 
 TY  - JOUR
@@ -19891,6 +20696,22 @@ TI  - The Polyanalytic Ginibre Ensembles
 DA  - D:20181101
 UR  - https://arxiv.org/abs/1106.2975
 AB  - For integers n, q = 1, 2, 3, . . ., let Poln,q denote the C-linear space of polynomials in z and ¯z, of degree ≤n −1 in z and of degree ≤q −1 in ¯z. We supply Poln,q with the inner product structure of L2  C, e−m|z|2dA  , where dA(z) = dxdy π , z = x + iy; the resulting Hilbert space is denoted by Polm,n,q. Here, it is assumed that m is a positive real. We let Km,n,q denote the reproducing kernel of Polm,n,q, and study the associated determinantal process, in the limit as m, n →+∞while n = m + O(1); the number q, the degree of polyanalyticity, is kept ﬁxed. We call these processes polyanalytic Ginibre ensembles, because they generalize the Ginibre ensemble – the eigenvalue process of random (normal) matrices with Gaussian weight. A possible interpretation is that we permit a few higher Landau levels. We consider local blow-ups of the polyanalytic Ginibre ensem- bles around points in the spectral droplet, which is here the closed unit disk ¯D := {z ∈C : |z| ≤1}. We obtain asymptotics for the blow-up process, using a blow-up to characteristic distance m−1/2; the typical distance is the same both for interior and for boundary points of ¯D. This amounts to obtaining the asymp- totical behavior of the generating kernel Km,n,q. Following [2], the asymptotics of the Km,n,q is rather conveniently expressed in terms of the Berezin measure (and density) dB⟨z⟩ m,n,q(w) := B⟨z⟩ m,n,q(w)dA(w), B⟨z⟩ m,n,q(w) = |Km,n,q(z, w)|2 Km,n,q(z, z) e−m|z|2. For interior points |z| < 1, we obtain that dB⟨z⟩ m,n,q(w) →dδz in the weak-star sense, where δz denotes the unit point mass at z. Moreover, if we blow up to the scale of m−1/2 around z, we get convergence to a measure which is Gaussian for q = 1, but exhibits more complicated Fresnel zone behavior for q > 1. In contrast, for exterior points |z| > 1, we have instead that dB⟨z⟩ m,n,q(w) →dω(w, z, De), where dω(w, z, De) is the harmonic measure at z with respect to the exterior disk De := {w ∈C : |w| > 1}. For boundary points, |z| = 1,
+ER  - 
+
+TY  - JOUR
+ID  - haimi-hedenmalm2013
+AU  - Haimi, Antti
+AU  - Hedenmalm, Haakan
+TI  - The polyanalytic Ginibre ensembles
+T2  - Journal of Statistical Physics
+PY  - 2013
+DA  - 2013
+VL  - 153
+IS  - 1
+SP  - 10
+EP  - 47
+DO  - 10.1007/s10955-013-0813-x
+UR  - https://arxiv.org/abs/1106.2975
 ER  - 
 
 TY  - JOUR
@@ -20523,6 +21344,21 @@ UR  - https://www.numdam.org/item/CM_1987__64_3_329_0
 ER  - 
 
 TY  - JOUR
+ID  - hedenmalm-haimi2014
+AU  - Hedenmalm, Haakan
+AU  - Haimi, Antti
+TI  - Asymptotic expansion of polyanalytic Bergman kernels
+T2  - Journal of Functional Analysis
+PY  - 2014
+DA  - 2014
+VL  - 267
+SP  - 4667
+EP  - 4731
+DO  - 10.1016/j.jfa.2014.09.002
+UR  - https://arxiv.org/abs/1303.0720
+ER  - 
+
+TY  - JOUR
 ID  - heidenreich2018
 AU  - Heidenreich, Ben
 AU  - Reece, Matthew
@@ -20940,6 +21776,32 @@ DO  - 10.1016/S0370-1573(03)00140-6
 UR  - https://arxiv.org/abs/hep-ph/0203079
 ER  - 
 
+TY  - JOUR
+ID  - hill-etal2002
+AU  - Hill, V.
+AU  - Plez, B.
+AU  - Cayrel, R.
+AU  - Beers, T. C.
+AU  - Nordström, B.
+AU  - Andersen, J.
+AU  - Spite, M.
+AU  - Spite, F.
+AU  - Barbuy, B.
+AU  - Bonifacio, P.
+AU  - Depagne, E.
+AU  - François, P.
+AU  - Primas, F.
+TI  - The extreme r-element rich, iron-poor halo giant CS31082-001: Implications for the r-process site(s) and radioactive cosmochronology
+T2  - Astronomy & Astrophysics
+PY  - 2002
+DA  - 2002
+VL  - 387
+SP  - 560
+EP  - 579
+DO  - 10.1051/0004-6361:20020434
+UR  - https://arxiv.org/abs/astro-ph/0203462
+ER  - 
+
 TY  - THES
 ID  - hirani2003
 AU  - Hirani, A. N.
@@ -21347,6 +22209,17 @@ UR  - https://arxiv.org/abs/2301.00125
 AB  - Given a uniform random permutation π ∈Sn, let Zn,k be equal to the number of increasing subsequences of length k: so Zn,k = |{(i1, . . . , ik) ∈Zk : 1 ≤i1 < · · · < ik ≤n , πi1 < · · · < πik}|. In an important paper, Ross Pinsky proved E  Z2 n,k  is equal to P i A(k −i, i)B(n, 2k −i), where for any nonnegative integers N and j, we have B(N, j) =  N j  /j! and A(N, j) is a particular nonnegative integer, which Pinsky characterized in two diﬀerent ways. One characterization of A(N, j) involves the occupation time of the x-axis prior to a ﬁrst return to the origin. Using this, he proved a law of large numbers for the sequence Zn,kn when kn = o(n2/5) as n →∞. In a follow-up paper, he also proved the sequence Zn,kn fails to obey a law of large numbers when 1/kn = o(1/n4/9) as n →∞. Here, we return to his combinatorial formula for the the second moment of Zn,k, and we obtain a generating function for the A(N, j) triangular array. We are motivated by the hope of applying spin glass techniques to the well-known Ulam’s problem to see if this gives a new perspective.
 ER  - 
 
+TY  - JOUR
+ID  - hossein-starr2022
+AU  - Hossein, Samen
+AU  - Starr, Shannon
+TI  - Generating Function for Pinsky's Combinatorial Second Moment Formula for the Generalized Ulam Problem
+T2  - arXiv
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2301.00125
+ER  - 
+
 TY  - GEN
 ID  - arxiv-1809.03383v2
 TI  - How perturbative are heavy sea quarks?
@@ -21557,6 +22430,19 @@ PY  - 1690
 DA  - 1690
 PB  - Pieter van der Aa
 UR  - https://gallica.bnf.fr/ark:/12148/bpt6k94887w
+ER  - 
+
+TY  - JOUR
+ID  - hylleraas1929
+AU  - Hylleraas, Egil A.
+TI  - Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium
+T2  - Zeitschrift für Physik
+PY  - 1929
+DA  - 1929
+VL  - 54
+SP  - 347
+EP  - 366
+DO  - 10.1007/BF01375457
 ER  - 
 
 TY  - GEN
@@ -21812,6 +22698,23 @@ TI  - From Navier-Stokes To Einstein
 DA  - D:20241126
 UR  - https://arxiv.org/abs/1101.2451
 AB  - We show by explicit construction that for every solution of the incompressible Navier-Stokes equation in p + 1 dimensions, there is a uniquely associated “dual” solution of the vacuum Einstein equations in p + 2 dimensions. The dual geometry has an intrinsically ﬂat timelike boundary segment Σ c whose extrinsic curvature is given by the stress tensor of the Navier-Stokes ﬂuid. We consider a “near-horizon” limit in which Σ c becomes highly accelerated. The near-horizon expansion in gravity is shown to be mathematically equivalent to the hydrodynamic expansion in ﬂuid dynamics, and the Einstein equation reduces to the incompressible Navier-Stokes equation. For p = 2, we show that the full dual geometry is algebraically special Petrov type II. The construction is a mathematically precise realization of suggestions of a holographic duality relating ﬂuids and horizons which began with the membrane paradigm in the 70’s and resurfaced recently in studies of the AdS/CFT correspondence. arXiv:1101.2451v2 [hep-th] 14 Jan 2011
+ER  - 
+
+TY  - JOUR
+ID  - isaacson-etal2021
+AU  - Isaacson, Joshua
+AU  - Jay, William I.
+AU  - Lovato, Alessandro
+AU  - Machado, Pedro A. N.
+AU  - Rocco, Noemi
+TI  - A quantum Monte Carlo based approach to intranuclear cascades
+T2  - Physical Review C
+PY  - 2021
+DA  - 2021
+VL  - 103
+SP  - 015502
+DO  - 10.1103/PhysRevC.103.015502
+UR  - https://arxiv.org/abs/2007.15570
 ER  - 
 
 TY  - JOUR
@@ -22472,6 +23375,16 @@ UR  - https://doi.org/10.4310/jdg/1214440849
 ER  - 
 
 TY  - JOUR
+ID  - jesusvalls2026
+AU  - Jesús-Valls, César
+TI  - ADoNIS: A Differentiable generatOr of Neutrino Interaction Samples
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2608.25107
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2104.07437v4
 AU  - Jie Gua, b
 AU  - Mariñoa, Marcos
@@ -22990,6 +23903,22 @@ TI  - Singular Euclidean Structures on a Simplicial Complex with Weighted Edges
 ER  - 
 
 TY  - JOUR
+ID  - kandula2010
+AU  - Kandula, Dominik Z.
+AU  - Gohle, Christoph
+AU  - Pinkert, Tjeerd J.
+AU  - Ubachs, Wim
+AU  - Eikema, Kjeld S. E.
+TI  - Extreme Ultraviolet Frequency Comb Metrology
+T2  - Physical Review Letters
+PY  - 2010
+DA  - 2010
+VL  - 105
+SP  - 063001
+DO  - 10.1103/PhysRevLett.105.063001
+ER  - 
+
+TY  - JOUR
 ID  - kaneko-kurokawa-wakayama2002
 AU  - Kaneko, Masanobu
 AU  - Kurokawa, Nobushige
@@ -23455,6 +24384,16 @@ AB  - The Entropy method provides a powerful framework for proving scalar concen
 ER  - 
 
 TY  - JOUR
+ID  - kathuria2020
+AU  - Kathuria, Tarun
+TI  - A Matrix Bernstein Inequality for Strong Rayleigh Distributions
+T2  - arXiv
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2011.13340
+ER  - 
+
+TY  - JOUR
 ID  - kato1950
 AU  - Kato, Tosio
 TI  - On the Adiabatic Theorem of Quantum Mechanics
@@ -23476,6 +24415,19 @@ TI  - On Concentration Inequalities for Vector-Valued Lipschitz Functions
 DA  - D:20210301
 UR  - https://arxiv.org/abs/2103.00651
 AB  - We derive two upper bounds for the probability of deviation of a vector-valued Lipschitz function of a collection of random variables from its expected value. The resulting upper bounds can be tighter than bounds obtained by a direct application of a classical theorem due to Bobkov and G¨otze.
+ER  - 
+
+TY  - JOUR
+ID  - katselis-etal2021
+AU  - Katselis, Dimitrios
+AU  - Xie, Xiaotian
+AU  - Beck, Carolyn L.
+AU  - Srikant, R.
+TI  - On Concentration Inequalities for Vector-Valued Lipschitz Functions
+T2  - arXiv
+PY  - 2021
+DA  - 2021
+UR  - https://arxiv.org/abs/2103.00651
 ER  - 
 
 TY  - JOUR
@@ -23847,6 +24799,20 @@ SP  - 409
 EP  - 439
 DO  - 10.1007/s00222-002-0249-4
 UR  - https://arxiv.org/abs/math-ph/0202018
+ER  - 
+
+TY  - JOUR
+ID  - kenyon-schlenker2005
+AU  - Kenyon, Richard
+AU  - Schlenker, Jean-Marc
+TI  - Rhombic embeddings of planar graphs with faces of degree 4
+T2  - Transactions of the American Mathematical Society
+PY  - 2005
+DA  - 2005
+VL  - 357
+SP  - 3443
+EP  - 3458
+UR  - https://arxiv.org/abs/math-ph/0305057
 ER  - 
 
 TY  - JOUR
@@ -24984,6 +25950,21 @@ DA  - D:20021031
 ER  - 
 
 TY  - JOUR
+ID  - kondo1984
+AU  - Kondo, Kei-ichi
+TI  - Euclidean Quantum Gravity on a Flat Lattice
+T2  - Progress of Theoretical Physics
+PY  - 1984
+DA  - 1984
+VL  - 72
+IS  - 4
+SP  - 841
+EP  - 852
+DO  - 10.1143/PTP.72.841
+UR  - https://doi.org/10.1143/PTP.72.841
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-q-alg-9709040v1
 AU  - Kontsevich, Maxim
 TI  - Deformation quantization of Poisson manifolds
@@ -25264,6 +26245,20 @@ UR  - https://arxiv.org/abs/1208.3475
 ER  - 
 
 TY  - JOUR
+ID  - kovacs-pittler2012
+AU  - Kovacs, Tamas G.
+AU  - Pittler, Ferenc
+TI  - Poisson to Random Matrix Transition in the QCD Dirac Spectrum
+T2  - Physical Review D
+PY  - 2012
+DA  - 2012
+VL  - 86
+SP  - 114515
+DO  - 10.1103/PhysRevD.86.114515
+UR  - https://arxiv.org/abs/1208.3475
+ER  - 
+
+TY  - JOUR
 ID  - kragh2002vortexatom
 AU  - Kragh, Helge
 TI  - The Vortex Atom: A Victorian Theory of Everything
@@ -25504,6 +26499,101 @@ VL  - 9
 SP  - 049
 DO  - 10.3842/SIGMA.2013.049
 UR  - https://arxiv.org/abs/1302.6298
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-maruyama-okado2015
+AU  - Kuniba, Atsuo
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Multispecies TASEP and combinatorial $R$
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2015
+DA  - 2015
+VL  - 48
+IS  - 34
+SP  - 34FT02
+DO  - 10.1088/1751-8113/48/34/34FT02
+UR  - https://arxiv.org/abs/1506.04490
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-maruyama-okado2016-inhomogeneous
+AU  - Kuniba, Atsuo
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Inhomogeneous generalization of multispecies totally asymmetric zero range process
+T2  - Journal of Statistical Physics
+PY  - 2016
+DA  - 2016
+SP  - 952
+EP  - 968
+DO  - 10.1007/s10955-016-1555-3
+UR  - https://arxiv.org/abs/1602.00764
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-maruyama-okado2016
+AU  - Kuniba, Atsuo
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Multispecies TASEP and the tetrahedron equation
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2016
+DA  - 2016
+VL  - 49
+IS  - 11
+SP  - 114001
+DO  - 10.1088/1751-8113/49/11/114001
+UR  - https://arxiv.org/abs/1509.09018
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-maruyama-okado2016-multispecies
+AU  - Kuniba, Atsuo
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Multispecies totally asymmetric zero range process: I. Multiline process and combinatorial $R$
+T2  - Journal of Integrable Systems
+PY  - 2016
+DA  - 2016
+VL  - 1
+IS  - 1
+SP  - xyw002
+DO  - 10.1093/integr/xyw002
+UR  - https://arxiv.org/abs/1511.09168
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-maruyama-okado2016-multispecies-totally
+AU  - Kuniba, Atsuo
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Multispecies totally asymmetric zero range process: II. Hat relation and tetrahedron equation
+T2  - Journal of Integrable Systems
+PY  - 2016
+DA  - 2016
+VL  - 1
+IS  - 1
+SP  - xyw008
+UR  - https://arxiv.org/abs/1602.04574
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-etal2016
+AU  - Kuniba, Atsuo
+AU  - Mangazeev, Vladimir V.
+AU  - Maruyama, Shouya
+AU  - Okado, Masato
+TI  - Stochastic $R$ matrix for $U_q(A^{(1)}_n)$
+T2  - Nuclear Physics B
+PY  - 2016
+DA  - 2016
+VL  - 913
+SP  - 248
+EP  - 277
+DO  - 10.1016/j.nuclphysb.2016.09.016
+UR  - https://arxiv.org/abs/1604.08304
 ER  - 
 
 TY  - JOUR
@@ -26329,6 +27419,16 @@ UR  - https://doi.org/10.1016/0003-4916(59)90023-4
 ER  - 
 
 TY  - JOUR
+ID  - lazag2019
+AU  - Lazag, Pierre
+TI  - Explicit description of Christoffel deformations and Palm measures of the Plancherel measure, the $z$-measures and the Gamma process
+T2  - arXiv
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1907.03683
+ER  - 
+
+TY  - JOUR
 ID  - lazard1955
 AU  - Lazard, Michel
 TI  - Sur les groupes de Lie formels à un paramètre
@@ -26416,6 +27516,20 @@ TI  - A Representation Theoretic Explanation of the Borcea-Brändén Characteriz
 DA  - D:20210808
 UR  - https://arxiv.org/abs/1706.06168
 AB  - In 2009, Borcea and Br¨and´en characterized all linear operators on multivariate polynomials which preserve the property of being non-vanishing (stable) on products of prescribed open circular regions. We give a representation theoretic interpretation of their ﬁndings, which generalizes and simpliﬁes their result and leads to a conceptual uniﬁcation of many related results in polynomial stability theory. At the heart of this uniﬁcation is a generalized Grace’s theorem which addresses polynomials whose roots are all contained in some real interval or ray. This generalization allows us to extend the Borcea-Br¨and´en result to characterize a certain subclass of the linear operators which preserve such polynomials.
+ER  - 
+
+TY  - JOUR
+ID  - leake2022
+AU  - Leake, Jonathan
+TI  - A representation theoretic explanation of the Borcea–Brändén characterization
+T2  - Mathematische Zeitschrift
+PY  - 2022
+DA  - 2022
+VL  - 300
+SP  - 1359
+EP  - 1400
+DO  - 10.1007/s00209-021-02825-4
+UR  - https://arxiv.org/abs/1706.06168
 ER  - 
 
 TY  - JOUR
@@ -27202,6 +28316,17 @@ AB  - Plateau problems with elastic boundary energies have been of recent theore
 ER  - 
 
 TY  - JOUR
+ID  - lipton-nair2022
+AU  - Lipton, Max
+AU  - Nair, Gokul
+TI  - Stationary curves under the Möbius-Plateau energy
+T2  - arXiv
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2208.12678
+ER  - 
+
+TY  - JOUR
 ID  - littelmann1995
 AU  - Littelmann, Peter
 TI  - Paths and root operators in representation theory
@@ -27556,6 +28681,20 @@ T2  - arXiv preprint
 PY  - 1999
 DA  - 1999
 UR  - https://arxiv.org/abs/math/9911033
+ER  - 
+
+TY  - JOUR
+ID  - lubeck-malle2016
+AU  - Lübeck, Frank
+AU  - Malle, Gunter
+TI  - A Murnaghan–Nakayama rule for values of unipotent characters in classical groups
+T2  - Representation Theory
+PY  - 2016
+DA  - 2016
+VL  - 20
+SP  - 139
+EP  - 161
+UR  - https://arxiv.org/abs/1508.01627
 ER  - 
 
 TY  - JOUR
@@ -29306,6 +30445,17 @@ AB  - We construct, for a p-adic field F, an explicit semisimple Tannakian categ
 ER  - 
 
 TY  - JOUR
+ID  - meli-dillery2026
+AU  - Meli, Alexander Bertoloni
+AU  - Dillery, Peter
+TI  - A Tannakian description of the local Kaletha gerbe
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2601.07042
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1009.4034v1
 AU  - MÉLIOT, PIERRE-LOÏC
 TI  - KEROV’S CENTRAL LIMIT THEOREM FOR SCHUR-WEYL MEASURES OF PARAMETER α = 1/2
@@ -29343,11 +30493,32 @@ UR  - https://arxiv.org/abs/1105.0091
 ER  - 
 
 TY  - JOUR
+ID  - meliot-nikeghbali2014
+AU  - Méliot, Pierre-Loïc
+AU  - Nikeghbali, Ashkan
+TI  - Mod-Gaussian convergence and its applications for models of statistical mechanics
+T2  - arXiv
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1409.2849
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2507.12454v1
 AU  - MELLIT, ANTON
 TI  - Cohomology rings of character varieties
 UR  - https://arxiv.org/abs/2507.12454
 AB  - In this talk I give an introduction and present some recent progress towards understanding the cohomology rings of character varieties of Riemann surfaces, such as the proof of the P = W conjecture and the computation of the zero-dimensional COHA. In the case of punctured sphere I present an explicit description relating the cohomology rings to the Hilbert scheme of C2, refining conjectures of Hausel-Letellier-Rodriguez-Villegas and Chuang-Diaconescu-Donagi-Pantev. I explain how the general case should be related to the symplectic geometry of the Hilbert scheme. 1. Classical motivation One way character varieties naturally arise is as follows. Suppose we have a linear ODE (1.1) ∂ ∂t⃗φ(t) = A(t)⃗φ(t) (t ∈C). Here A(t) is an n × n matrix-valued meromorphic function of one complex variable t, and we are looking for vector-valued solutions⃗φ(t). Let t1, . . . , tk be the poles of A(t) (including ∞if necessary), which we call punctures. Choose a basepoint ∗, away from the poles of A(t). In a neighborhood of ∗, we have an n-dimensional vector space of solutions of the ODE (1.1). For any loop γ based at ∗avoiding the punctures, solving the ODE along γ produces a linear transformation of the space of solutions. Choosing a basis, we obtain the monodromy representation of the fundamental group ρ : π1(∗, P1(C) \ {t1, . . . , tk}) →GLn(C). A different choice of basis produces an equivalent representation. Another way to think about this is that local solutions to the ODE form a locally constant sheaf on P1(C) \ {t1, . . . , tk}. Locally constant sheaves are also called local systems, and they are in a natural bijection with equivalence classes of monodromy representations. More explicitly, the fundamental group of P1(C) \ {t1, . . . , tk} is the free group on k −1 generators. Drawing loops around the punctures as shown on Figure 1, one obtains the Date: July 17, 2025. 1 arXiv:2507.12454v1 [math.AG] 16 Jul 2025
+ER  - 
+
+TY  - JOUR
+ID  - mellit2025
+AU  - Mellit, Anton
+TI  - Cohomology rings of character varieties
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2507.12454
 ER  - 
 
 TY  - GEN
@@ -29678,6 +30849,23 @@ IS  - 2
 SP  - 715
 EP  - 716
 DO  - 10.1103/PhysRevD.41.715
+ER  - 
+
+TY  - JOUR
+ID  - mingo-sniady-speicher2007
+AU  - Mingo, James A.
+AU  - Sniady, Piotr
+AU  - Speicher, Roland
+TI  - Second Order Freeness and Fluctuations of Random Matrices: II. Unitary Random Matrices
+T2  - Advances in Mathematics
+PY  - 2007
+DA  - 2007
+VL  - 209
+IS  - 1
+SP  - 212
+EP  - 240
+DO  - 10.1016/j.aim.2006.05.003
+UR  - https://arxiv.org/abs/math/0405258
 ER  - 
 
 TY  - JOUR
@@ -30142,6 +31330,20 @@ UR  - https://arxiv.org/abs/1404.2541
 AB  - We show connection formulae of local solutions of the Ramanu- jan equation between the origin and the inﬁnity. These solutions are given by the Ramanujan function, the q-Airy function and the diver- gent basic hypergeometric series 2ϕ0(0, 0; −; q, x). We use two diﬀerent q-Borel-Laplace resummation methods to obtain our connection for- mulae. We also introduce the q-Borel-Laplace transformation of level r−1, which are higher order extension of these transformations. These methods are useful to obtain an asymptotic formula of a divergent se- ries rϕ0(0, 0, . . . , 0; −; q, x).
 ER  - 
 
+TY  - JOUR
+ID  - morozov1994
+AU  - Morozov, A.
+TI  - Integrability and Matrix Models
+T2  - Physics-Uspekhi
+PY  - 1994
+DA  - 1994
+VL  - 37
+SP  - 1
+EP  - 55
+DO  - 10.1070/PU1994v037n01ABEH000001
+UR  - https://arxiv.org/abs/hep-th/9303139
+ER  - 
+
 TY  - THES
 ID  - morrison2007-thesis
 AU  - Morrison, Kim
@@ -30438,6 +31640,16 @@ ID  - arxiv-1603.06017v2
 AU  - Mousavi, Hamoon
 TI  - Automatic Theorem Proving in Walnut
 DA  - D:20210527
+UR  - https://arxiv.org/abs/1603.06017
+ER  - 
+
+TY  - JOUR
+ID  - mousavi2016
+AU  - Mousavi, Hamoon
+TI  - Automatic Theorem Proving in Walnut
+T2  - arXiv
+PY  - 2016
+DA  - 2016
 UR  - https://arxiv.org/abs/1603.06017
 ER  - 
 
@@ -31608,6 +32820,21 @@ UR  - https://arxiv.org/abs/1208.0031
 ER  - 
 
 TY  - JOUR
+ID  - nishigaki-damgaard-wettig1998
+AU  - Nishigaki, S. M.
+AU  - Damgaard, P. H.
+AU  - Wettig, T.
+TI  - Smallest Dirac Eigenvalue Distribution from Random Matrix Theory
+T2  - Physical Review D
+PY  - 1998
+DA  - 1998
+VL  - 58
+SP  - 087704
+DO  - 10.1103/PhysRevD.58.087704
+UR  - https://arxiv.org/abs/hep-th/9803007
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-th-9803007v2
 AU  - Nishigaki1, Shinsuke M.
 AU  - ∗
@@ -32079,6 +33306,17 @@ TI  - H$_2^+$, HeH and H$_2$: approximating potential curves, calculating rovibr
 PY  - 2017
 DA  - 2017
 UR  - https://arxiv.org/abs/1705.03608
+ER  - 
+
+TY  - JOUR
+ID  - olshanetsky-rogov1997
+AU  - Olshanetsky, M.
+AU  - Rogov, V.
+TI  - The $q$-Fourier transform of $q$-distributions
+T2  - arXiv
+PY  - 1997
+DA  - 1997
+UR  - https://arxiv.org/abs/q-alg/9712055
 ER  - 
 
 TY  - CHAP
@@ -32861,6 +34099,30 @@ IS  - 3
 SP  - 289
 EP  - 307
 UR  - https://www.sciencedirect.com/science/article/pii/S0021904585711227
+ER  - 
+
+TY  - JOUR
+ID  - pekeris1959
+AU  - Pekeris, Chaim L.
+TI  - $1\,{}^1S$ and $2\,{}^3S$ States of Helium
+T2  - Physical Review
+PY  - 1959
+DA  - 1959
+VL  - 115
+SP  - 1216
+EP  - 1221
+DO  - 10.1103/PhysRev.115.1216
+ER  - 
+
+TY  - JOUR
+ID  - pemantle-peres2011
+AU  - Pemantle, Robin
+AU  - Peres, Yuval
+TI  - Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures
+T2  - arXiv
+PY  - 2011
+DA  - 2011
+UR  - https://arxiv.org/abs/1108.0687
 ER  - 
 
 TY  - BOOK
@@ -33744,6 +35006,57 @@ UR  - https://arxiv.org/abs/2002.12652
 ER  - 
 
 TY  - JOUR
+ID  - pushpa-etal2012-quaternion
+AU  - Pushpa
+AU  - Bisht, P. S.
+AU  - Li, Tianjun
+AU  - Negi, O. P. S.
+TI  - Quaternion Octonion Reformulation of Grand Unified Theories
+T2  - International Journal of Theoretical Physics
+PY  - 2012
+DA  - 2012
+VL  - 51
+SP  - 3228
+EP  - 3235
+DO  - 10.1007/s10773-012-1204-9
+UR  - https://arxiv.org/abs/1205.4617
+ER  - 
+
+TY  - JOUR
+ID  - pushpa-etal2012
+AU  - Pushpa
+AU  - Bisht, P. S.
+AU  - Li, Tianjun
+AU  - Negi, O. P. S.
+TI  - Quaternion-Octonion SU(3) Flavor Symmetry
+T2  - International Journal of Theoretical Physics
+PY  - 2012
+DA  - 2012
+VL  - 51
+SP  - 1866
+EP  - 1875
+DO  - 10.1007/s10773-011-1062-x
+UR  - https://arxiv.org/abs/1107.1559
+ER  - 
+
+TY  - JOUR
+ID  - pushpa-etal2012-quaternionoctonion
+AU  - Pushpa
+AU  - Bisht, P. S.
+AU  - Li, Tianjun
+AU  - Negi, O. P. S.
+TI  - Quaternion-Octonion Unitary Symmetries and Analogous Casimir Operators
+T2  - International Journal of Theoretical Physics
+PY  - 2012
+DA  - 2012
+VL  - 51
+SP  - 3741
+EP  - 3756
+DO  - 10.1007/s10773-012-1258-8
+UR  - https://arxiv.org/abs/1205.4619
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1107.1559v1
 AU  - Pushpa(1)
 AU  - Bisht(1, P. S.
@@ -33859,6 +35172,18 @@ TI  - Estimating the spectral gap of a trace-class Markov operator
 DA  - D:20190408
 UR  - https://arxiv.org/abs/1704.00850
 AB  - The utility of a Markov chain Monte Carlo algorithm is, in large part, determined by the size of the spectral gap of the corresponding Markov operator. However, calculating (and even approximating) the spectral gaps of practical Monte Carlo Markov chains in statistics has proven to be an extremely difﬁcult and often insurmountable task, especially when these chains move on continuous state spaces. In this paper, a method for accurate estimation of the spectral gap is developed for general state space Markov chains whose operators are non-negative and trace-class. The method is based on the fact that the second largest eigenvalue (and hence the spectral gap) of such operators can be bounded above and below by simple functions of the power sums of the eigenvalues. These power sums often have nice integral representations. A classical Monte Carlo method is proposed to estimate these integrals, and a simple sufﬁcient condition for ﬁnite variance is provided. This leads to asymptotically valid conﬁdence intervals for the second largest eigenvalue (and the spectral gap) of the Markov operator. In contrast with previously existing techniques, our method is not based on a near-stationary version of the Markov chain, which, paradoxically, cannot be obtained in a principled manner without bounds on the spectral gap. On the other hand, it can be quite expensive from a computational standpoint. The efﬁciency of the method is studied both theoretically and empirically.
+ER  - 
+
+TY  - JOUR
+ID  - qin-hobert-khare2017
+AU  - Qin, Qian
+AU  - Hobert, James P.
+AU  - Khare, Kshitij
+TI  - Estimating the spectral gap of a trace-class Markov operator
+T2  - arXiv
+PY  - 2017
+DA  - 2017
+UR  - https://arxiv.org/abs/1704.00850
 ER  - 
 
 TY  - ELEC
@@ -35158,6 +36483,16 @@ UR  - https://arxiv.org/abs/math/0503226
 ER  - 
 
 TY  - JOUR
+ID  - roy2008
+AU  - Roy, Aidan
+TI  - Bounds for codes and designs in complex subspaces
+T2  - arXiv
+PY  - 2008
+DA  - 2008
+UR  - https://arxiv.org/abs/0806.2317
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0806.2317v1
 AU  - Roy∗, Aidan
 TI  - Bounds for codes and designs in complex subspaces
@@ -35349,6 +36684,16 @@ SN  - 978-0-387-95067-9
 ER  - 
 
 TY  - JOUR
+ID  - sahai2024
+AU  - Sahai, Aakash A.
+TI  - Extreme plasmons
+T2  - arXiv
+PY  - 2024
+DA  - 2024
+UR  - https://arxiv.org/abs/2404.02087
+ER  - 
+
+TY  - JOUR
 ID  - saito-regular-weights
 AU  - Saito, Kyoji
 TI  - Duality for regular systems of weights
@@ -35411,6 +36756,16 @@ TI  - 1. Introduction
 DA  - D:20180817
 UR  - https://arxiv.org/abs/1712.04212
 AB  - In this paper, we consider a concentration of measure problem on Riemannian manifolds with boundary. We study con- centration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition around zero, which is called bound- ary concentration phenomena. We ﬁrst examine relation between boundary concentration phenomena and large spectral gap phe- nomena of Dirichlet eigenvalues of Laplacian. We will obtain ana- logue of the Gromov-V. D. Milman theorem and the Funano-Shioya theorem for closed manifolds. Furthermore, to capture boundary concentration phenomena, we introduce a new invariant called the observable inscribed radius. We will formulate comparison theo- rems for such invariant under a lower Ricci curvature bound, and a lower mean curvature bound for the boundary. Based on such com- parison theorems, we investigate various boundary concentration phenomena of sequences of manifolds with boundary. In the present paper, we consider a concentration of measure problem on manifolds with boundary. We study concentration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition. 1.1. Motivations. Let us recall the following well-known fact: The normalized volume measure on the n-dimensional unit sphere concen- trates around the equator when n is large. One can rephrase this fact as follows: The normalized volume measure on the n-dimensional unit hemisphere concentrates around the boundary when n is large. We call a triple X = (X, dX, µX) a (smooth) metric measure space with boundary when X is a connected complete Riemannian manifold Date: August 16, 2018.
+ER  - 
+
+TY  - JOUR
+ID  - sakurai2017
+AU  - Sakurai, Yohei
+TI  - Concentration of $1$-Lipschitz functions on manifolds with boundary with Dirichlet boundary condition
+T2  - arXiv
+PY  - 2017
+DA  - 2017
+UR  - https://arxiv.org/abs/1712.04212
 ER  - 
 
 TY  - JOUR
@@ -35598,6 +36953,16 @@ TI  - Weighted Poincaré inequalities, concentration inequalities and tail bound
 DA  - D:20181125
 UR  - https://arxiv.org/abs/1804.03926
 AB  - We investigate links between the so-called Stein’s density approach in dimension one and some functional and concentration inequalities. We show that measures having a ﬁnite ﬁrst moment and a density with connected support satisfy a weighted Poincar´e inequality with the weight being the Stein kernel, that indeed exists and is unique in this case. Furthermore, we prove weighted log-Sobolev and asymmetric Brascamp-Lieb type inequalities related to Stein kernels. We also show that existence of a uniformly bounded Stein kernel is suﬃcient to ensure a positive Cheeger isoperimetric constant. Then we derive new concentration inequalities. In particular, we prove generalized Mills’ type inequalities when a Stein kernel is uniformly bounded and sub-gamma concentration for Lipschitz functions of a variable with a sub-linear Stein kernel. When some exponential moments are ﬁnite, a general concentration inequality is then expressed in terms of Legendre-Fenchel transform of the Laplace transform of the Stein kernel. Along the way, we prove a general lemma for bounding the Laplace transform of a random variable, that should be useful in many other contexts when deriving concentration inequalities. Finally, we provide density and tail formulas as well as tail bounds, generalizing previous results that where obtained in the context of Malliavin calculus.
+ER  - 
+
+TY  - JOUR
+ID  - saumard2018
+AU  - Saumard, Adrien
+TI  - Weighted Poincaré inequalities, concentration inequalities and tail bounds related to the Stein kernels in dimension one
+T2  - arXiv
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1804.03926
 ER  - 
 
 TY  - JOUR
@@ -35997,6 +37362,15 @@ T2  - International Journal of Modern Physics E
 PY  - 2003
 DA  - 2003
 UR  - https://arxiv.org/abs/nucl-th/0310033
+ER  - 
+
+TY  - JOUR
+ID  - schwartz2006helium
+AU  - Schwartz, Charles
+TI  - Further Computations of the He Atom Ground State
+PY  - 2006
+DA  - 2006
+UR  - https://arxiv.org/abs/math-ph/0605018
 ER  - 
 
 TY  - JOUR
@@ -36597,6 +37971,21 @@ EP  - 110
 ER  - 
 
 TY  - JOUR
+ID  - shuryak-verbaarschot1993
+AU  - Shuryak, E. V.
+AU  - Verbaarschot, J. J. M.
+TI  - Random matrix theory and spectral sum rules for the Dirac operator in QCD
+T2  - Nuclear Physics A
+PY  - 1993
+DA  - 1993
+VL  - 560
+SP  - 306
+EP  - 320
+DO  - 10.1016/0375-9474(93)90098-I
+UR  - https://arxiv.org/abs/hep-th/9212088
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-th-9212088v1
 AU  - Shuryak, E.V.
 AU  - Verbaarschot, J.J.M.
@@ -37085,6 +38474,17 @@ DA  - 2023
 ER  - 
 
 TY  - JOUR
+ID  - sossinsky2010
+AU  - Sossinsky, A. B.
+TI  - Mechanical Normal Forms of Knots and Flat Knots
+T2  - arXiv
+PY  - 2010
+DA  - 2010
+DO  - 10.1134/S1061920811020105
+UR  - https://arxiv.org/abs/1011.4891
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2512.18642v1
 AU  - Souissi, Abdessatar
 TI  - A Hidden Quantum Markov model framework for Entanglement and Topological Order in the AKLT Chain
@@ -37098,6 +38498,28 @@ AU  - Souissi, Abdessatar
 TI  - Cocycle Actions on Hidden Quantum Markov Models: Symmetry Protection and Topological Order
 UR  - https://arxiv.org/abs/2605.09605
 AB  - We develop a symmetry action framework for hidden quantum Markov models (HQMMs) tailored to one-dimensional quantum spin systems and symmetry-protected topological (SPT) phases. In our setting, a symmetry group G acts projectively on the hidden (virtual) degrees of freedom and linearly on the physical observation space, yielding a global HQMM state that is invariant under the combined action of G for both conventional and causal (input– output) structures. We show that such symmetry actions are naturally classified by a group- cohomology 2-cocycle [ω] ∈H2(G, U(1)), in direct analogy with the standard cohomological classification of one-dimensional bosonic SPT phases via projective edge representations. As an explicit example, we apply this construction to the Affleck–Kennedy–Lieb–Tasaki (AKLT) chain, where the hidden layer carries a nontrivial class [ω] ∈H2(SO(3), U(1)) encoding its SPT order. In this case the HQMM formalism reproduces the known SPT properties of the AKLT state while providing a stochastic, Markovian description of the underlying virtual dynamics. Our results establish HQMMs as a natural bridge between quantum stochas- tic processes, tensor-network descriptions of many-body systems, and symmetry-protected topological order.
+ER  - 
+
+TY  - JOUR
+ID  - souissi-andolsi2025
+AU  - Souissi, Abdessatar
+AU  - Andolsi, Amenallah
+TI  - A Hidden Quantum Markov model framework for Entanglement and Topological Order in the AKLT Chain
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2512.18642
+ER  - 
+
+TY  - JOUR
+ID  - souissi-barhoumi2026
+AU  - Souissi, Abdessatar
+AU  - Barhoumi, Abdessatar
+TI  - Cocycle Actions on Hidden Quantum Markov Models: Symmetry Protection and Topological Order
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2605.09605
 ER  - 
 
 TY  - BOOK
@@ -37411,6 +38833,16 @@ DA  - 1890
 VL  - 37
 SP  - 321
 EP  - 367
+ER  - 
+
+TY  - JOUR
+ID  - stocks2017
+AU  - Stocks, Theresa
+TI  - Iterated filtering methods for Markov process epidemic models
+T2  - arXiv
+PY  - 2017
+DA  - 2017
+UR  - https://arxiv.org/abs/1712.03058
 ER  - 
 
 TY  - JOUR
@@ -38638,6 +40070,16 @@ AB  - We show that, for non-interacting fermions under a monochromatic phase dri
 ER  - 
 
 TY  - JOUR
+ID  - tierz2026
+AU  - Tierz, Miguel
+TI  - Edge universality in Floquet sideband spectra
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2604.05244
+ER  - 
+
+TY  - JOUR
 ID  - codata2018
 AU  - Tiesinga, Eite
 AU  - Mohr, Peter J.
@@ -38673,6 +40115,16 @@ DA  - 1969
 PB  - Academic Press
 SP  - 175
 EP  - 185
+ER  - 
+
+TY  - JOUR
+ID  - tlas2026
+AU  - Tlas, Tamer
+TI  - A Concentration of Measure Phenomenon in Lattice Yang-Mills
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2603.25236
 ER  - 
 
 TY  - JOUR
@@ -38742,6 +40194,20 @@ UR  - https://arxiv.org/abs/1806.09450
 ER  - 
 
 TY  - JOUR
+ID  - todorov-drenska2018
+AU  - Todorov, Ivan
+AU  - Drenska, Svetla
+TI  - Octonions, exceptional Jordan algebra and the role of the group $F_4$ in particle physics
+T2  - Advances in Applied Clifford Algebras
+PY  - 2018
+DA  - 2018
+VL  - 28
+SP  - 82
+DO  - 10.1007/s00006-018-0899-y
+UR  - https://arxiv.org/abs/1805.06739
+ER  - 
+
+TY  - JOUR
 ID  - toen-vaquie2009
 AU  - Toën, Bertrand
 AU  - Vaquié, Michel
@@ -38778,6 +40244,30 @@ T2  - arXiv
 PY  - 2000
 DA  - 2000
 UR  - https://arxiv.org/abs/math/0009181
+ER  - 
+
+TY  - JOUR
+ID  - toledanolaredo-xu2022
+AU  - Toledano-Laredo, V.
+AU  - Xu, X.
+TI  - Stokes phenomena, Poisson-Lie groups and quantum groups
+T2  - arXiv
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2202.10298
+ER  - 
+
+TY  - JOUR
+ID  - toledanolaredo2002
+AU  - Toledano-Laredo, Valerio
+TI  - Flat Connections and Quantum Groups
+T2  - Acta Applicandae Mathematicae
+PY  - 2002
+DA  - 2002
+VL  - 73
+SP  - 155
+EP  - 173
+UR  - https://arxiv.org/abs/math/0205185
 ER  - 
 
 TY  - JOUR
@@ -38947,6 +40437,36 @@ DO  - 10.1126/sciadv.abc8662
 ER  - 
 
 TY  - JOUR
+ID  - tracy-widom1994
+AU  - Tracy, Craig A.
+AU  - Widom, Harold
+TI  - Level-Spacing Distributions and the Airy Kernel
+T2  - Communications in Mathematical Physics
+PY  - 1994
+DA  - 1994
+VL  - 159
+SP  - 151
+EP  - 174
+DO  - 10.1007/BF02100489
+UR  - https://arxiv.org/abs/hep-th/9211141
+ER  - 
+
+TY  - JOUR
+ID  - tracy-widom1994-levelspacing
+AU  - Tracy, Craig A.
+AU  - Widom, Harold
+TI  - Level-Spacing Distributions and the Bessel Kernel
+T2  - Communications in Mathematical Physics
+PY  - 1994
+DA  - 1994
+VL  - 161
+SP  - 289
+EP  - 310
+DO  - 10.1007/BF02099779
+UR  - https://arxiv.org/abs/hep-th/9304063
+ER  - 
+
+TY  - JOUR
 ID  - traczyk1991
 AU  - Traczyk, Paweł
 TI  - Periodic knots and the skein polynomial
@@ -39094,6 +40614,22 @@ T2  - arXiv
 PY  - 1999
 DA  - 1999
 UR  - https://arxiv.org/abs/math/9912013
+ER  - 
+
+TY  - JOUR
+ID  - tubbenhauer-vaz-wedrich2017
+AU  - Tubbenhauer, Daniel
+AU  - Vaz, Pedro
+AU  - Wedrich, Paul
+TI  - Super $q$-Howe duality and web categories
+T2  - Algebraic & Geometric Topology
+PY  - 2017
+DA  - 2017
+VL  - 17
+SP  - 3703
+EP  - 3749
+DO  - 10.2140/agt.2017.17.3703
+UR  - https://arxiv.org/abs/1504.05069
 ER  - 
 
 TY  - JOUR
@@ -39351,6 +40887,7 @@ DA  - 2011
 VL  - 14
 SP  - 2
 DO  - 10.12942/lrr-2011-2
+UR  - https://arxiv.org/abs/1009.5514
 ER  - 
 
 TY  - JOUR
@@ -39798,6 +41335,21 @@ UR  - https://arxiv.org/abs/1608.07234
 ER  - 
 
 TY  - JOUR
+ID  - verbaarschot-wettig2000
+AU  - Verbaarschot, J. J. M.
+AU  - Wettig, T.
+TI  - Random Matrix Theory and Chiral Symmetry in QCD
+T2  - Annual Review of Nuclear and Particle Science
+PY  - 2000
+DA  - 2000
+VL  - 50
+SP  - 343
+EP  - 410
+DO  - 10.1146/annurev.nucl.50.1.343
+UR  - https://arxiv.org/abs/hep-ph/0003017
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-ph-0003017v2
 AU  - Verbaarschot, J.J.M.
 TI  - arXiv:hep-ph/0003017v2 26 Jun 2000
@@ -39960,6 +41512,15 @@ IS  - 5
 SP  - 492
 EP  - 494
 DO  - 10.1090/noti1116
+ER  - 
+
+TY  - JOUR
+ID  - virelizier2003-kirby-elements
+AU  - Virelizier, Alexis
+TI  - Kirby elements and quantum invariants
+PY  - 2003
+DA  - 2003
+UR  - https://arxiv.org/abs/math/0312337
 ER  - 
 
 TY  - CHAP
@@ -40125,6 +41686,16 @@ TI  - MULTIVARIATE STABLE POLYNOMIALS: THEORY AND APPLICATIONS
 DA  - D:20181022
 UR  - https://arxiv.org/abs/0911.3569
 AB  - Univariate polynomials with only real roots – while special – do occur often enough that their properties can lead to interesting conclusions in diverse areas. Due mainly to the recent work of two young mathematicians, Julius Borcea and Petter Br¨and´en, a very successful multivariate generaliza- tion of this method has been developed. The ﬁrst part of this paper surveys some of the main results of this theory of “multivariate stable” polynomials – the most central of these results is the characterization of linear transfor- mations preserving stability of polynomials. The second part presents various applications of this theory in complex analysis, matrix theory, probability and statistical mechanics, and combinatorics.
+ER  - 
+
+TY  - JOUR
+ID  - wagner2009
+AU  - Wagner, David G.
+TI  - Multivariate stable polynomials: theory and applications
+T2  - arXiv
+PY  - 2009
+DA  - 2009
+UR  - https://arxiv.org/abs/0911.3569
 ER  - 
 
 TY  - JOUR
@@ -40338,6 +41909,16 @@ UR  - https://arxiv.org/abs/1508.05448
 ER  - 
 
 TY  - JOUR
+ID  - walters2015
+AU  - Walters, Meg
+TI  - Concentration of Measure Techniques and Applications
+T2  - arXiv
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1508.05448
+ER  - 
+
+TY  - JOUR
 ID  - walton-wang2016
 AU  - Walton, Chelsea
 AU  - Wang, Xingting
@@ -40351,6 +41932,16 @@ SP  - 543
 EP  - 574
 DO  - 10.1007/s00209-016-1666-1
 UR  - https://arxiv.org/abs/1503.09185
+ER  - 
+
+TY  - JOUR
+ID  - wang2023
+AU  - Wang, Juven
+TI  - Family Puzzle, Framing Topology, $c_-=24$ and 3(E8)$_1$ Conformal Field Theories: 48/16 = 45/15 = 24/8 =3
+T2  - arXiv
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2312.14928
 ER  - 
 
 TY  - JOUR
@@ -40890,6 +42481,22 @@ SP  - 443
 EP  - 551
 DO  - 10.2307/2118559
 UR  - https://doi.org/10.2307/2118559
+ER  - 
+
+TY  - JOUR
+ID  - wilke-guhr-wettig1998
+AU  - Wilke, T.
+AU  - Guhr, T.
+AU  - Wettig, T.
+TI  - The microscopic spectrum of the QCD Dirac operator with finite quark masses
+T2  - Physical Review D
+PY  - 1998
+DA  - 1998
+VL  - 57
+SP  - 6486
+EP  - 6495
+DO  - 10.1103/PhysRevD.57.6486
+UR  - https://arxiv.org/abs/hep-th/9711057
 ER  - 
 
 TY  - JOUR
@@ -41499,6 +43106,18 @@ DO  - 10.1016/j.jcta.2024.105903
 ER  - 
 
 TY  - JOUR
+ID  - ye-wong-lim2019
+AU  - Ye, Ke
+AU  - Wong, Ken Sze-Wai
+AU  - Lim, Lek-Heng
+TI  - Optimization on flag manifolds
+T2  - arXiv
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1907.00949
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0505170v2
 AU  - YEKUTIELI, AMNON
 TI  - AN AVERAGING PROCESS FOR UNIPOTENT GROUP ACTIONS
@@ -42094,6 +43713,16 @@ UR  - https://arxiv.org/abs/math-ph/0010012
 AB  - We review some recent results on random polynomials and their generalizations in complex and symplectic geometry. The main theme is the universality of statistics of zeros and critical points of (generalized) polynomials of degree N on length scales of order D √ N (complex case), resp. D N (real case).
 ER  - 
 
+TY  - JOUR
+ID  - zelditch2000
+AU  - Zelditch, Steve
+TI  - From Random Polynomials to Symplectic Geometry
+T2  - arXiv
+PY  - 2000
+DA  - 2000
+UR  - https://arxiv.org/abs/math-ph/0010012
+ER  - 
+
 TY  - GEN
 ID  - connes-consani-moscovici2023
 TI  - Zeta zeros and prolate wave operators: semilocal adelic operators
@@ -42278,6 +43907,23 @@ VL  - 89
 SP  - 1146
 EP  - 1157
 DO  - 10.1007/BF01015906
+ER  - 
+
+TY  - JOUR
+ID  - zhu-etal2010
+AU  - Zhu, Chunhua
+AU  - Lu, Guoliang
+AU  - Wang, Zhaojun
+AU  - Zhang, Jun
+TI  - Soft and Supersoft X-ray Sources in Symbiotic Stars
+T2  - New Astronomy
+PY  - 2010
+DA  - 2010
+VL  - 15
+SP  - 144
+EP  - 149
+DO  - 10.1016/j.newast.2009.07.002
+UR  - https://arxiv.org/abs/0907.4143
 ER  - 
 
 TY  - JOUR

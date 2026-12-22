@@ -22,5 +22,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Largest hyperbolic actions of 3-manifold groups",
+  "reference": "abbott-nguyen-rasmussen2023",
+  "authors": [
+   "Carolyn Abbott",
+   "Hoang Thanh Nguyen",
+   "Alexander J. Rasmussen"
+  ],
+  "issued": "2023",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2305.07425"
  }
 }

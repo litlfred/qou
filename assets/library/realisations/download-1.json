@@ -336,5 +336,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Central and $L^p$-concentration of 1-Lipschitz maps into $\\mathbb{R}$-trees",
+  "reference": "funano2009",
+  "authors": [
+   "Kei Funano"
+  ],
+  "issued": "2009",
+  "container": "Journal of the Mathematical Society of Japan",
+  "url": "https://doi.org/10.2969/jmsj/06120483"
  }
 }

@@ -38,5 +38,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "N-Fold Integer Programming",
+  "reference": "deloera-etal2008",
+  "authors": [
+   "Jesús A. De Loera",
+   "Raymond Hemmecke",
+   "Shmuel Onn",
+   "Robert Weismantel"
+  ],
+  "issued": "2008",
+  "container": "Discrete Optimization",
+  "url": "https://arxiv.org/abs/math/0605242"
  }
 }

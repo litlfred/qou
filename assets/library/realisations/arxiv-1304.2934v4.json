@@ -64,5 +64,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Mod-phi convergence I: Normality zones and precise deviations",
+  "reference": "feray-meliot-nikeghbali2013",
+  "authors": [
+   "Valentin Féray",
+   "Pierre-Loïc Méliot",
+   "Ashkan Nikeghbali"
+  ],
+  "issued": "2013",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1304.2934"
  }
 }

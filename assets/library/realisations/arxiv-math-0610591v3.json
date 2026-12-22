@@ -26,5 +26,14 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Schur-Weyl duality in positive characteristic",
+  "reference": "doty2006",
+  "authors": [
+   "Stephen Doty"
+  ],
+  "issued": "2006",
+  "url": "https://arxiv.org/abs/math/0610591v3"
  }
 }

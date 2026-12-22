@@ -77,5 +77,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Mutant knots and intersection graphs",
+  "reference": "chmutov2007",
+  "authors": [
+   "S. V. Chmutov",
+   "S. K. Lando"
+  ],
+  "issued": "2007",
+  "container": "Algebraic & Geometric Topology",
+  "url": "https://arxiv.org/abs/0704.1313"
  }
 }

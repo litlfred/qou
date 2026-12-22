@@ -54,5 +54,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Circuit imbalance measures and linear programming",
+  "reference": "ekbatani-natura-vegh2021",
+  "authors": [
+   "Farbod Ekbatani",
+   "Bento Natura",
+   "László A. Végh"
+  ],
+  "issued": "2021",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2108.03616"
  }
 }

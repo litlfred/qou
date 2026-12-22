@@ -71,5 +71,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Stochastic $R$ matrix for $U_q(A^{(1)}_n)$",
+  "reference": "kuniba-etal2016",
+  "authors": [
+   "Atsuo Kuniba",
+   "Vladimir V. Mangazeev",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2016",
+  "container": "Nuclear Physics B",
+  "url": "https://arxiv.org/abs/1604.08304"
  }
 }

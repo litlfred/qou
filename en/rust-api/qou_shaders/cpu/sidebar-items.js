@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["add_mod_u32","mul_mod_u32","subdivide_expand","sweep_step_mod_p"],"type":["Tri"]};
+window.SIDEBAR_ITEMS = {"constant":["FRACTION_BITS","ONE"],"fn":["add_mod_u32","mix3","mul_mod_u32","subdivide_expand","sweep_step_mod_p","weights"],"type":["Tri"]};

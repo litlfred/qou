@@ -23,5 +23,6 @@
   "dcterms:issued": "2002",
   "dcterms:isPartOf": "European Physical Journal C",
   "bibo:volume": "24",
-  "bibo:pages": "639"
+  "bibo:pages": "639",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0112110"
 }

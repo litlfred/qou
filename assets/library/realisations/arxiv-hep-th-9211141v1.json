@@ -21,5 +21,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Level-Spacing Distributions and the Airy Kernel",
+  "reference": "tracy-widom1994",
+  "authors": [
+   "Craig A. Tracy",
+   "Harold Widom"
+  ],
+  "issued": "1994",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://arxiv.org/abs/hep-th/9211141"
  }
 }

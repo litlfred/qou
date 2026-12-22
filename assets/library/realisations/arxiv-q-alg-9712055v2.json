@@ -21,5 +21,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "The $q$-Fourier transform of $q$-distributions",
+  "reference": "olshanetsky-rogov1997",
+  "authors": [
+   "M. Olshanetsky",
+   "V. Rogov"
+  ],
+  "issued": "1997",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/q-alg/9712055"
  }
 }

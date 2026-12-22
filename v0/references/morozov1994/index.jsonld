@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/morozov1994",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Integrability and Matrix Models",
+  "dcterms:creator": [
+    "Morozov, A."
+  ],
+  "dcterms:issued": "1994",
+  "dcterms:isPartOf": "Physics-Uspekhi",
+  "bibo:volume": "37",
+  "bibo:pages": "1-55",
+  "bibo:doi": "10.1070/PU1994v037n01ABEH000001",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-th/9303139"
+}

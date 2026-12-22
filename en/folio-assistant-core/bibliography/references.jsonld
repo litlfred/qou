@@ -614,6 +614,22 @@
       "dcterms:identifier": "https://doi.org/10.3233/FI-222133"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/abbott-nguyen-rasmussen2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Largest hyperbolic actions of 3-manifold groups",
+      "dcterms:creator": [
+        "Abbott, Carolyn",
+        "Nguyen, Hoang Thanh",
+        "Rasmussen, Alexander J."
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2305.07425"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/abdo2009",
       "@type": [
         "fabio:Work",
@@ -1167,6 +1183,64 @@
         "Aitken, A. C."
       ],
       "dcterms:issued": "1956"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/akemann-etal1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Universality of random matrices in the microscopic limit and the Dirac operator spectrum",
+      "dcterms:creator": [
+        "Akemann, G.",
+        "Damgaard, P. H.",
+        "Magnea, U.",
+        "Nishigaki, S."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "487",
+      "bibo:pages": "721-738",
+      "bibo:doi": "10.1016/S0550-3213(96)00713-4",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9609174"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/akemann-gorski-kieburg2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk",
+      "dcterms:creator": [
+        "Akemann, G.",
+        "Gorski, V.",
+        "Kieburg, M."
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "55",
+      "bibo:pages": "194002",
+      "bibo:doi": "10.1088/1751-8121/ac5f16",
+      "dcterms:identifier": "https://doi.org/10.1088/1751-8121/ac5f16"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/akemann-nagao2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Random Matrix Theory for the Hermitian Wilson Dirac Operator and the chGUE-GUE Transition",
+      "dcterms:creator": [
+        "Akemann, Gernot",
+        "Nagao, Taro"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2011",
+      "bibo:issue": "10",
+      "bibo:pages": "060",
+      "bibo:doi": "10.1007/JHEP10(2011)060",
+      "dcterms:identifier": "https://arxiv.org/abs/1108.3035"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9609174v2",
@@ -2175,6 +2249,26 @@
       "dcterms:issued": "2004",
       "dcterms:publisher": "Société Mathématique de France",
       "bibo:volume": "17"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/andreoli-etal2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Relativistic corrections for lepton-nucleus scattering in the short-time approximation",
+      "dcterms:creator": [
+        "Andreoli, Lorenzo",
+        "Weiss, Ronen",
+        "Chambers-Wall, Graham",
+        "Gnech, Alex",
+        "Pastore, Saori",
+        "Piarulli, Maria",
+        "Gandolfi, Stefano"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2510.21576"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2510.21576v1",
@@ -4303,6 +4397,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2501.00914v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/baldwin-sivek2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "L-spaces and knot traces",
+      "dcterms:creator": [
+        "Baldwin, John A.",
+        "Sivek, Steven"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2501.00914"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2401.04019v1",
       "@type": [
         "fabio:Work",
@@ -5183,6 +5292,25 @@
       "dcterms:issued": "2007"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bazhanov-mangazeev-sergeev2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+      "dcterms:creator": [
+        "Bazhanov, Vladimir V.",
+        "Mangazeev, Vladimir V.",
+        "Sergeev, Sergey M."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "784",
+      "bibo:pages": "234-258",
+      "bibo:doi": "10.1016/j.nuclphysb.2007.05.013",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/0703041"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bazhanov-mangazeev-sergeev2008fv",
       "@type": [
         "fabio:Work",
@@ -5644,6 +5772,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/1801.00321"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/belin-etal2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A universal sum over topologies in 3d gravity",
+      "dcterms:creator": [
+        "Belin, Alexandre",
+        "Collier, Scott",
+        "Eberhardt, Lorenz",
+        "Liska, Diego",
+        "Post, Boris"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "SciPost Physics",
+      "bibo:volume": "21",
+      "bibo:pages": "017",
+      "bibo:doi": "10.21468/SciPostPhys.21.1.017",
+      "dcterms:identifier": "https://arxiv.org/abs/2601.07906"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2601.07906v2",
       "@type": [
         "fabio:Work",
@@ -5852,6 +6001,28 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2406.05311v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/benedetti-etal2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A quantum Murnaghan–Nakayama rule for the flag manifold",
+      "dcterms:creator": [
+        "Benedetti, Carolina",
+        "Bergeron, Nantel",
+        "Colmenarejo, Laura",
+        "Saliola, Franco",
+        "Sottile, Frank"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Algebraic Combinatorics",
+      "bibo:volume": "8",
+      "bibo:issue": "3",
+      "bibo:pages": "619-653",
+      "bibo:doi": "10.5802/alco.427",
+      "dcterms:identifier": "https://arxiv.org/abs/2406.05311"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/benedetti-petronio",
       "@type": [
         "fabio:Work",
@@ -5882,6 +6053,21 @@
       "dcterms:abstract": "We propose that chiral two-dimensional Yang-Mills theory on a Riemann surface X is dual to a deformed stationary subsector of the Gromov-Witten theory of X. Firstly, we argue that the algebraic structure that underlies the large N limit of the chiral gauge theory is a partial permutation Frobenius algebra of observables which codes covering maps of all degrees simultaneously. Secondly, we exploit the Gromov-Witten/Hurwitz correspondence to interpret chiral Yang-Mills theory as a finite deformation of a Gromov- Witten theory by an area-dependent transposition interaction and an operator that codes a compactification of Hurwitz space. The proposed string dual manifestly includes an integral over the moduli space of Riemann surfaces as well as the identification of closed string states as completed cycles. arXiv:2502.02662v1 [hep-th] 4 Feb 2025",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2502.02662v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2502.02662v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/benizri-troost2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The String Dual to Two-dimensional Yang-Mills Theory Revisited",
+      "dcterms:creator": [
+        "Benizri, Lior",
+        "Troost, Jan"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2502.02662"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/benkart-et-al2011",
@@ -6130,6 +6316,21 @@
       "bibo:pages": "27-55",
       "bibo:doi": "10.1016/0377-0427(95)00099-2",
       "dcterms:identifier": "https://doi.org/10.1016/0377-0427(95)00099-2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bergh-schnurer2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Decompositions of derived categories of gerbes and of families of Brauer-Severi varieties",
+      "dcterms:creator": [
+        "Bergh, Daniel",
+        "Schnürer, Olaf M."
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1901.08945"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bergman1978",
@@ -6418,6 +6619,21 @@
       "bibo:issue": "4",
       "bibo:pages": "339-341",
       "bibo:doi": "10.1103/PhysRev.72.339"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bethesalpeter1957",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Quantum Mechanics of One- and Two-Electron Atoms",
+      "dcterms:creator": [
+        "Bethe, Hans A.",
+        "Salpeter, Edwin E."
+      ],
+      "dcterms:issued": "1957",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-3-662-12869-5"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1905.02045v3",
@@ -7492,6 +7708,20 @@
       "dcterms:identifier": "http://www.numdam.org/item/AST_1992__205__1_0/"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bjorkendrell1964",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Relativistic Quantum Mechanics",
+      "dcterms:creator": [
+        "Bjorken, James D.",
+        "Drell, Sidney D."
+      ],
+      "dcterms:issued": "1964",
+      "dcterms:publisher": "McGraw-Hill"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bjorner-brenti2005",
       "@type": [
         "fabio:Work",
@@ -7834,6 +8064,23 @@
       "dcterms:identifier": "https://doi.org/10.1007/s00526-018-1443-6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/blatt-etal2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Stability of knot equivalence at low regularity, and symmetric critical knots for the Möbius energy",
+      "dcterms:creator": [
+        "Blatt, Simon",
+        "Gilsbach, Alexandra",
+        "Reiter, Philipp",
+        "von der Mosel, Heiko"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2512.02998"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1202.5426v2",
       "@type": [
         "fabio:Work",
@@ -8134,6 +8381,39 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0011062v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/boalch2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Stokes Matrices and Poisson Lie Groups",
+      "dcterms:creator": [
+        "Boalch, Philip"
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "146",
+      "bibo:pages": "479-506",
+      "bibo:doi": "10.1007/s002220100170",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0011062"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/boalch2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "G-bundles, isomonodromy and quantum Weyl groups",
+      "dcterms:creator": [
+        "Boalch, Philip"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "International Mathematics Research Notices",
+      "bibo:issue": "22",
+      "bibo:pages": "1129-1166",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0108152"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/boas1954",
       "@type": [
         "fabio:Work",
@@ -8145,6 +8425,25 @@
       ],
       "dcterms:issued": "1954",
       "dcterms:publisher": "Academic Press"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bobkov-gotze2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Concentration of empirical distribution functions with applications to non-i.i.d. models",
+      "dcterms:creator": [
+        "Bobkov, S. G.",
+        "Götze, F."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Bernoulli",
+      "bibo:volume": "16",
+      "bibo:issue": "4",
+      "bibo:pages": "1385-1414",
+      "bibo:doi": "10.3150/10-BEJ254",
+      "dcterms:identifier": "https://doi.org/10.3150/10-BEJ254"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/download",
@@ -8714,6 +9013,45 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0607416v6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/borcea-branden-liggett2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Negative dependence and the geometry of polynomials",
+      "dcterms:creator": [
+        "Borcea, Julius",
+        "Brändén, Petter",
+        "Liggett, Thomas M."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "22",
+      "bibo:issue": "2",
+      "bibo:pages": "521-567",
+      "bibo:doi": "10.1090/S0894-0347-08-00618-8",
+      "dcterms:identifier": "https://arxiv.org/abs/0707.2340"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/borcea-branden2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Polya-Schur master theorems for circular domains and their boundaries",
+      "dcterms:creator": [
+        "Borcea, Julius",
+        "Brändén, Petter"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "170",
+      "bibo:issue": "1",
+      "bibo:pages": "465-492",
+      "bibo:doi": "10.4007/annals.2009.170.465",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0607416"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/borel1974",
       "@type": [
         "fabio:Work",
@@ -8814,6 +9152,23 @@
       "dcterms:abstract": "We present a rational version of the classical Landen transfor- mation for elliptic integrals. This is employed to obtain explicit closed-form expressions for a large class of integrals of even rational functions and to de- velop an algorithm for numerical integration of these functions.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0707.3910v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0707.3910v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/boros-moll2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Landen transformations and the integration of rational functions",
+      "dcterms:creator": [
+        "Boros, George",
+        "Moll, Victor H."
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Mathematics of Computation",
+      "bibo:volume": "71",
+      "bibo:pages": "649-668",
+      "dcterms:identifier": "https://arxiv.org/abs/0707.3910"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/borsanyi-et-al-2015",
@@ -8924,6 +9279,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/2608.15898",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2608.15898v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2608.15898v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/boughezal-etal2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes",
+      "dcterms:creator": [
+        "Boughezal, Radja",
+        "Cao, Haotian",
+        "Kang, Zhong-Bo",
+        "Liu, Xiaohui",
+        "Mantry, Sonny",
+        "Petriello, Frank"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2608.15898"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ropke-et-al2014-bound-clusters",
@@ -9171,7 +9545,7 @@
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "137",
       "bibo:pages": "519-531",
-      "bibo:doi": "10.1007/BF02100489"
+      "bibo:doi": "10.1007/BF02100275"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/braaten2003",
@@ -9730,6 +10104,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/1312.3086",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1312.3086v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1312.3086v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/brion-etal2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum repeater with Rydberg blocked atomic ensembles in fiber-coupled cavities",
+      "dcterms:creator": [
+        "Brion, E.",
+        "Carlier, F.",
+        "Akulin, V. M.",
+        "Moelmer, K."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Physical Review A",
+      "bibo:volume": "85",
+      "bibo:pages": "042324",
+      "bibo:doi": "10.1103/PhysRevA.85.042324",
+      "dcterms:identifier": "https://arxiv.org/abs/1312.3086"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds",
@@ -10968,7 +11362,8 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "European Physical Journal C",
       "bibo:volume": "24",
-      "bibo:pages": "639"
+      "bibo:pages": "639",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0112110"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9806462v1",
@@ -11336,6 +11731,22 @@
       "dcterms:isPartOf": "Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen",
       "bibo:volume": "51",
       "bibo:pages": "793-795"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/caspers-isono-wasilewski2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "$L_2$-cohomology, derivations and quantum Markov semi-groups on $q$-Gaussian algebras",
+      "dcterms:creator": [
+        "Caspers, Martijn",
+        "Isono, Yusuke",
+        "Wasilewski, Mateusz"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1905.11619"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/casselman1994",
@@ -12065,6 +12476,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1909.06797v5"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/chatzidakis-hardouin-singer2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On the Definitions of Difference Galois Groups",
+      "dcterms:creator": [
+        "Chatzidakis, Zoé",
+        "Hardouin, Charlotte",
+        "Singer, Michael F."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/0705.2975"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0705.2975v1",
       "@type": [
         "fabio:Work",
@@ -12612,6 +13039,27 @@
       "bibo:pages": "358-365",
       "bibo:doi": "10.1007/BF02940687",
       "dcterms:identifier": "https://doi.org/10.1007/BF02940687"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chhaibi-etal2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Mod-$\\phi$ convergence: Approximation of discrete measures and harmonic analysis on the torus",
+      "dcterms:creator": [
+        "Chhaibi, Reda",
+        "Delbaen, Freddy",
+        "Méliot, Pierre-Loïc",
+        "Nikeghbali, Ashkan"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Annales de l'Institut Fourier",
+      "bibo:volume": "70",
+      "bibo:issue": "3",
+      "bibo:pages": "1115-1197",
+      "bibo:doi": "10.5802/aif.3332",
+      "dcterms:identifier": "https://doi.org/10.5802/aif.3332"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/chinta-jorgenson-karlsson-smajlovic2025",
@@ -14475,6 +14923,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0803.1227v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/creignou-diet2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Linear programming bounds for unitary space time codes",
+      "dcterms:creator": [
+        "Creignou, Jean",
+        "Diet, Hervé"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/0803.1227"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/creutzig-milas2014",
       "@type": [
         "fabio:Work",
@@ -14975,6 +15438,63 @@
       "dcterms:issued": "1999",
       "bibo:doi": "10.1103/RevModPhys.71.463",
       "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9806038"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/damgaard-etal2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Low-lying Eigenvalues of the QCD Dirac Operator at Finite Temperature",
+      "dcterms:creator": [
+        "Damgaard, P. H.",
+        "Heller, U. M.",
+        "Niclasen, R.",
+        "Rummukainen, K."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "583",
+      "bibo:pages": "347-367",
+      "bibo:doi": "10.1016/S0550-3213(00)00345-X",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-lat/0003021"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/damgaard-nishigaki2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Distribution of the k-th smallest Dirac operator eigenvalue",
+      "dcterms:creator": [
+        "Damgaard, P. H.",
+        "Nishigaki, S. M."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "63",
+      "bibo:pages": "045012",
+      "bibo:doi": "10.1103/PhysRevD.63.045012",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/0006111"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/damgaard-splittorff-verbaarschot2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Microscopic Spectrum of the Wilson Dirac Operator",
+      "dcterms:creator": [
+        "Damgaard, P. H.",
+        "Splittorff, K.",
+        "Verbaarschot, J. J. M."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "105",
+      "bibo:pages": "162002",
+      "bibo:doi": "10.1103/PhysRevLett.105.162002",
+      "dcterms:identifier": "https://arxiv.org/abs/1001.2937"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1001.2937v3",
@@ -15481,6 +16001,46 @@
       "bibo:pages": "22-128",
       "bibo:doi": "10.1051/anphys/192510030022",
       "dcterms:identifier": "https://doi.org/10.1051/anphys/192510030022"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/deloera-etal2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Integer Polynomial Optimization in Fixed Dimension",
+      "dcterms:creator": [
+        "De Loera, Jesús A.",
+        "Hemmecke, Raymond",
+        "Köppe, Matthias",
+        "Weismantel, Robert"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Mathematics of Operations Research",
+      "bibo:volume": "31",
+      "bibo:issue": "1",
+      "bibo:pages": "147-153",
+      "bibo:doi": "10.1287/moor.1050.0169",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0410111"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/deloera-etal2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "N-Fold Integer Programming",
+      "dcterms:creator": [
+        "De Loera, Jesús A.",
+        "Hemmecke, Raymond",
+        "Onn, Shmuel",
+        "Weismantel, Robert"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Discrete Optimization",
+      "bibo:volume": "5",
+      "bibo:pages": "231-241",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0605242"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/deloera-hemmecke-koeppe2013",
@@ -16593,6 +17153,21 @@
       "dcterms:abstract": "We analyze in detail projective modules over two-dimensional noncom- mutative tori and complex structures on these modules.We concentrate our attention on properties of holomorphic vectors in these modules; the theory of these vectors generalizes the theory of theta-functions. The pa- per is self-contained; it can be used also as an introduction to the theory of noncommutative spaces with simplest space of this kind thoroughly analyzed as a basic example.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0203160v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0203160v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dieng-schwarz2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Differential and complex geometry of two-dimensional noncommutative tori",
+      "dcterms:creator": [
+        "Dieng, Momar",
+        "Schwarz, Albert"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0203160"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dietrich-buchecker-sauvage1989",
@@ -17719,6 +18294,25 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2208.13448v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dreyfus-poulet2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the computation of the difference Galois groups of order three equations",
+      "dcterms:creator": [
+        "Dreyfus, Thomas",
+        "Poulet, Marina"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Bulletin de la Société Mathématique de France",
+      "bibo:volume": "153",
+      "bibo:issue": "1",
+      "bibo:pages": "143-186",
+      "bibo:doi": "10.24033/bsmf.2898",
+      "dcterms:identifier": "https://arxiv.org/abs/2208.13448"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/drinfeld1983",
       "@type": [
         "fabio:Work",
@@ -18245,6 +18839,27 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/s00453-026-01372-w"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/duppala-etal2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Concentration of Submodular Functions and Read-k Families Under Negative Dependence",
+      "dcterms:creator": [
+        "Duppala, Sharmila",
+        "Li, George Z.",
+        "Luque, Juan",
+        "Srinivasan, Aravind",
+        "Valieva, Renata"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "Algorithmica",
+      "bibo:volume": "88",
+      "bibo:pages": "21",
+      "bibo:doi": "10.1007/s00453-026-01372-w",
+      "dcterms:identifier": "https://doi.org/10.1007/s00453-026-01372-w"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dupuis-girelli2013",
       "@type": [
         "fabio:Work",
@@ -18351,6 +18966,24 @@
         "Lee, Kang-Ju",
         "Martin, Jeremy L."
       ]
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dvali-funcke2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Small neutrino masses from gravitational $\\theta$-term",
+      "dcterms:creator": [
+        "Dvali, Gia",
+        "Funcke, Lena"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "93",
+      "bibo:pages": "113002",
+      "bibo:doi": "10.1103/PhysRevD.93.113002",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.03191"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dvorak-kolmogorov2024",
@@ -18781,6 +19414,22 @@
       "bibo:doi": "10.2307/2007103"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ekbatani-natura-vegh2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Circuit imbalance measures and linear programming",
+      "dcterms:creator": [
+        "Ekbatani, Farbod",
+        "Natura, Bento",
+        "Végh, László A."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2108.03616"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/elrifai-morton1994",
       "@type": [
         "fabio:Work",
@@ -18821,6 +19470,24 @@
       "bibo:pages": "025022",
       "bibo:doi": "10.1103/PhysRevD.86.025022",
       "dcterms:identifier": "https://arxiv.org/abs/1203.6064"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/eldan-shamir2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Log concavity and concentration of Lipschitz functions on the Boolean hypercube",
+      "dcterms:creator": [
+        "Eldan, Ronen",
+        "Shamir, Omer"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "Journal of Functional Analysis",
+      "bibo:volume": "282",
+      "bibo:pages": "109392",
+      "bibo:doi": "10.1016/j.jfa.2022.109392",
+      "dcterms:identifier": "https://arxiv.org/abs/2007.13108"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1905.03522v1",
@@ -18933,6 +19600,24 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1801.00191"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/elias-etal2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Introduction to Soergel Bimodules",
+      "dcterms:creator": [
+        "Elias, Ben",
+        "Makisumi, Shotaro",
+        "Thiel, Ulrich",
+        "Williamson, Geordie"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-3-030-48826-0",
+      "dcterms:identifier": "https://doi.org/10.1007/978-3-030-48826-0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/07243231",
@@ -19736,6 +20421,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2012.12159v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/faifman2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Funk perspective on billiards, projective geometry and Mahler volume",
+      "dcterms:creator": [
+        "Faifman, Dmitry"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2012.12159"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1412.4711v1",
       "@type": [
         "fabio:Work",
@@ -19817,6 +20516,22 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.48.307"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/fang2023helium",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Application of the correlated B-spline basis functions to the leading relativistic and QED corrections of helium",
+      "dcterms:creator": [
+        "Fang, Hao",
+        "Zhang, Yong-Hui",
+        "Zhang, Pei-Pei",
+        "Shi, Ting-Yun"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:identifier": "https://arxiv.org/abs/2301.05442"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2410.20973v1",
       "@type": [
         "fabio:Work",
@@ -19864,6 +20579,28 @@
       "dcterms:identifier": "https://arxiv.org/abs/2410.20973"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/faraday-etal2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "From Lead to Helium: Potential for a Measurement of Jet Quenching in the Smallest Collision Systems",
+      "dcterms:creator": [
+        "Faraday, Coleridge",
+        "Bert, Ben",
+        "Brand, Jack",
+        "Vogelsang, Werner",
+        "Horowitz, W. A."
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "137",
+      "bibo:issue": "21",
+      "bibo:pages": "212301",
+      "bibo:doi": "10.1103/ykmp-fy57",
+      "dcterms:identifier": "https://arxiv.org/abs/2512.17832"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2108.03616v2",
       "@type": [
         "fabio:Work",
@@ -19894,6 +20631,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-lat/9912004",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9912004v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9912004v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/farchioni-etal2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Microscopic Universality and the Chiral Phase Transition in two Flavor QCD",
+      "dcterms:creator": [
+        "Farchioni, F.",
+        "de Forcrand, Ph.",
+        "Hip, I.",
+        "Lang, C. B.",
+        "Splittorff, K."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "62",
+      "bibo:pages": "014503",
+      "bibo:doi": "10.1103/PhysRevD.62.014503",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-lat/9912004"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/martins-picken2010-two-dimensional-holonomy",
@@ -20243,6 +21001,23 @@
       "bibo:volume": "152",
       "bibo:pages": "589-624",
       "bibo:doi": "10.1007/s00440-010-0331-6"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/feray-meliot-nikeghbali2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Mod-phi convergence I: Normality zones and precise deviations",
+      "dcterms:creator": [
+        "Féray, Valentin",
+        "Méliot, Pierre-Loïc",
+        "Nikeghbali, Ashkan"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "arXiv",
+      "bibo:doi": "10.1007/978-3-319-46822-8_3",
+      "dcterms:identifier": "https://arxiv.org/abs/1304.2934"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/feray-meliot-nikeghbali2019",
@@ -20959,6 +21734,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2212.04436v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/fore-etal2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Dilute neutron star matter from neural-network quantum states",
+      "dcterms:creator": [
+        "Fore, Bryce",
+        "Kim, Jane M.",
+        "Carleo, Giuseppe",
+        "Hjorth-Jensen, Morten",
+        "Lovato, Alessandro"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2212.04436"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-q-alg-9608020v2",
       "@type": [
         "fabio:Work",
@@ -20989,6 +21782,25 @@
       "dcterms:issued": "D:20190711",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/cd2018-045/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cd2018-045"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/forrester-nagao-honner1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Correlations for the orthogonal-unitary and symplectic-unitary transitions at the hard and soft edges",
+      "dcterms:creator": [
+        "Forrester, P. J.",
+        "Nagao, T.",
+        "Honner, G."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "553",
+      "bibo:pages": "601-643",
+      "bibo:doi": "10.1016/S0550-3213(99)00272-2",
+      "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9811142"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-cond-mat-9811142v1",
@@ -21282,6 +22094,23 @@
       "bibo:pages": "97-108",
       "bibo:doi": "10.1090/S0002-9947-1987-0896009-2",
       "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1987-0896009-2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/freches-etal2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On the Palais-Smale condition in geometric knot theory",
+      "dcterms:creator": [
+        "Freches, Nicolas",
+        "Schumacher, Henrik",
+        "Steenebrügge, Daniel",
+        "von der Mosel, Heiko"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2505.02719"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/frechet-shohat1931",
@@ -22115,6 +22944,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0305423"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/fulman2005-inductive",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "An Inductive Proof of the Berry-Esseen Theorem for Character Ratios",
+      "dcterms:creator": [
+        "Fulman, Jason"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0503227"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/fulman2005",
       "@type": [
         "fabio:Work",
@@ -22191,6 +23034,24 @@
       "dcterms:abstract": "In this paper, we study the Le´vy-Milman concentration phenomenon of 1-Lipschitz maps from mm-spaces to R-trees. Our main theorems assert that the concentration to R-trees is equivalent to the concentration to the real line.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/download-1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/download-1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/funano2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Central and $L^p$-concentration of 1-Lipschitz maps into $\\mathbb{R}$-trees",
+      "dcterms:creator": [
+        "Funano, Kei"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Journal of the Mathematical Society of Japan",
+      "bibo:volume": "61",
+      "bibo:issue": "2",
+      "bibo:pages": "483-506",
+      "bibo:doi": "10.2969/jmsj/06120483",
+      "dcterms:identifier": "https://doi.org/10.2969/jmsj/06120483"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9805023v1",
@@ -22539,6 +23400,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0612138"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/futer-kalfagianni-purcell2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Cusp areas of Farey manifolds and applications to knot theory",
+      "dcterms:creator": [
+        "Futer, David",
+        "Kalfagianni, Efstratia",
+        "Purcell, Jessica S."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "International Mathematics Research Notices",
+      "bibo:volume": "2010",
+      "bibo:issue": "23",
+      "bibo:pages": "4434-4497",
+      "bibo:doi": "10.1093/imrn/rnq037",
+      "dcterms:identifier": "https://arxiv.org/abs/0808.2716"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gabrielov1974dynkin",
       "@type": [
         "fabio:Work",
@@ -22845,6 +23726,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/2408.04921"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/garbaczewski-kondrat-olkiewicz1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Burgers' Flows as Markovian Diffusion Processes",
+      "dcterms:creator": [
+        "Garbaczewski, P.",
+        "Kondrat, G.",
+        "Olkiewicz, R."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Physical Review E",
+      "bibo:volume": "55",
+      "bibo:pages": "1401-1412",
+      "bibo:doi": "10.1103/PhysRevE.55.1401",
+      "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9802013"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-cond-mat-9802013v1",
       "@type": [
         "fabio:Work",
@@ -22879,6 +23779,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1804.10084v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/garbe-vondrak2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Concentration of Lipschitz Functions of Negatively Dependent Variables",
+      "dcterms:creator": [
+        "Garbe, Kevin",
+        "Vondrak, Jan"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1804.10084"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1202.0461v1",
       "@type": [
         "fabio:Work",
@@ -22900,6 +23815,32 @@
       "dcterms:abstract": "High-ﬁeld magnetic white dwarfs have been long suspected to be the result of stellar mergers. However, the nature of the coalescing stars and the precise mechanism that produces the magnetic ﬁeld are still unknown. Here we show that the hot, convective, diﬀerentially rotating corona present in the outer layers of the remnant of the merger of two degenerate cores is able to produce magnetic ﬁelds of the required strength that do not decay for long timescales. We also show, using an state-of-the-art Monte Carlo simulator, that the expected number of high-ﬁeld magnetic white dwarfs produced in this way is consistent with that found in the Solar neighborhood. Subject headings: stars: interiors — stars: evolution — stars: white dwarfs — stars: rotation — stars: magnetic ﬁeld — stars: binaries",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1202.0461v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1202.0461v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/garciaberro-etal2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Double degenerate mergers as progenitors of high-field magnetic white dwarfs",
+      "dcterms:creator": [
+        "García-Berro, E.",
+        "Lorén-Aguilar, P.",
+        "Aznar-Siguán, G.",
+        "Torres, S.",
+        "Camacho, J.",
+        "Althaus, L. G.",
+        "Córsco, A. H.",
+        "Külebi, B.",
+        "Isern, J."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "The Astrophysical Journal",
+      "bibo:volume": "749",
+      "bibo:issue": "1",
+      "bibo:pages": "25",
+      "bibo:doi": "10.1088/0004-637X/749/1/25",
+      "dcterms:identifier": "https://arxiv.org/abs/1202.0461"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garciaetxebarria2018",
@@ -23339,6 +24280,20 @@
       "bibo:pages": "1253-1293",
       "bibo:doi": "10.2140/gt.2005.9.1253",
       "dcterms:identifier": "https://doi.org/10.2140/gt.2005.9.1253"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The degree of a $q$-holonomic sequence is a quadratic quasi-polynomial",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1005.4580"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-le-2011",
@@ -25777,6 +26732,25 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0603444v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/granger-schulze2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quasihomogeneity of isolated singularities and logarithmic cohomology",
+      "dcterms:creator": [
+        "Granger, Michel",
+        "Schulze, Mathias"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Manuscripta Mathematica",
+      "bibo:volume": "212",
+      "bibo:issue": "4",
+      "bibo:pages": "411-416",
+      "bibo:doi": "10.1007/s00229-006-0037-3",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0603444"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/granssamuelsson2020",
       "@type": [
         "fabio:Work",
@@ -26653,6 +27627,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0406242"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/guhr-etal1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Statistical analysis and the equivalent of a Thouless energy in lattice QCD Dirac spectra",
+      "dcterms:creator": [
+        "Guhr, T.",
+        "Ma, J. -Z.",
+        "Meyer, S.",
+        "Wilke, T."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "59",
+      "bibo:pages": "054501",
+      "bibo:doi": "10.1103/PhysRevD.59.054501",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-lat/9806003"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-lat-9806003v2",
       "@type": [
         "fabio:Work",
@@ -26669,6 +27663,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-lat/9806003",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9806003v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9806003v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/guilhot-lecouvey-tarrago2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantum cohomology of the Grassmannian and unitary Dyson Brownian motion",
+      "dcterms:creator": [
+        "Guilhot, Jérémie",
+        "Lecouvey, Cédric",
+        "Tarrago, Pierre"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2211.12836"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/guillera-sondow2008-double-integrals-lerch",
@@ -27341,6 +28351,25 @@
       "dcterms:abstract": "For integers n, q = 1, 2, 3, . . ., let Poln,q denote the C-linear space of polynomials in z and ¯z, of degree ≤n −1 in z and of degree ≤q −1 in ¯z. We supply Poln,q with the inner product structure of L2 \u0010 C, e−m|z|2dA \u0011 , where dA(z) = dxdy π , z = x + iy; the resulting Hilbert space is denoted by Polm,n,q. Here, it is assumed that m is a positive real. We let Km,n,q denote the reproducing kernel of Polm,n,q, and study the associated determinantal process, in the limit as m, n →+∞while n = m + O(1); the number q, the degree of polyanalyticity, is kept ﬁxed. We call these processes polyanalytic Ginibre ensembles, because they generalize the Ginibre ensemble – the eigenvalue process of random (normal) matrices with Gaussian weight. A possible interpretation is that we permit a few higher Landau levels. We consider local blow-ups of the polyanalytic Ginibre ensem- bles around points in the spectral droplet, which is here the closed unit disk ¯D := {z ∈C : |z| ≤1}. We obtain asymptotics for the blow-up process, using a blow-up to characteristic distance m−1/2; the typical distance is the same both for interior and for boundary points of ¯D. This amounts to obtaining the asymp- totical behavior of the generating kernel Km,n,q. Following [2], the asymptotics of the Km,n,q is rather conveniently expressed in terms of the Berezin measure (and density) dB⟨z⟩ m,n,q(w) := B⟨z⟩ m,n,q(w)dA(w), B⟨z⟩ m,n,q(w) = |Km,n,q(z, w)|2 Km,n,q(z, z) e−m|z|2. For interior points |z| < 1, we obtain that dB⟨z⟩ m,n,q(w) →dδz in the weak-star sense, where δz denotes the unit point mass at z. Moreover, if we blow up to the scale of m−1/2 around z, we get convergence to a measure which is Gaussian for q = 1, but exhibits more complicated Fresnel zone behavior for q > 1. In contrast, for exterior points |z| > 1, we have instead that dB⟨z⟩ m,n,q(w) →dω(w, z, De), where dω(w, z, De) is the harmonic measure at z with respect to the exterior disk De := {w ∈C : |w| > 1}. For boundary points, |z| = 1,",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1106.2975v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1106.2975v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/haimi-hedenmalm2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The polyanalytic Ginibre ensembles",
+      "dcterms:creator": [
+        "Haimi, Antti",
+        "Hedenmalm, Haakan"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Journal of Statistical Physics",
+      "bibo:volume": "153",
+      "bibo:issue": "1",
+      "bibo:pages": "10-47",
+      "bibo:doi": "10.1007/s10955-013-0813-x",
+      "dcterms:identifier": "https://arxiv.org/abs/1106.2975"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-alg-geom-9512001v2",
@@ -28187,6 +29216,24 @@
       "dcterms:identifier": "https://www.numdam.org/item/CM_1987__64_3_329_0"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hedenmalm-haimi2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Asymptotic expansion of polyanalytic Bergman kernels",
+      "dcterms:creator": [
+        "Hedenmalm, Haakan",
+        "Haimi, Antti"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Journal of Functional Analysis",
+      "bibo:volume": "267",
+      "bibo:pages": "4667-4731",
+      "bibo:doi": "10.1016/j.jfa.2014.09.002",
+      "dcterms:identifier": "https://arxiv.org/abs/1303.0720"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/heidenreich2018",
       "@type": [
         "fabio:Work",
@@ -28760,6 +29807,35 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0203079"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hill-etal2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The extreme r-element rich, iron-poor halo giant CS31082-001: Implications for the r-process site(s) and radioactive cosmochronology",
+      "dcterms:creator": [
+        "Hill, V.",
+        "Plez, B.",
+        "Cayrel, R.",
+        "Beers, T. C.",
+        "Nordström, B.",
+        "Andersen, J.",
+        "Spite, M.",
+        "Spite, F.",
+        "Barbuy, B.",
+        "Bonifacio, P.",
+        "Depagne, E.",
+        "François, P.",
+        "Primas, F."
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Astronomy & Astrophysics",
+      "bibo:volume": "387",
+      "bibo:pages": "560-579",
+      "bibo:doi": "10.1051/0004-6361:20020434",
+      "dcterms:identifier": "https://arxiv.org/abs/astro-ph/0203462"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hirani2003",
       "@type": [
         "fabio:Work",
@@ -29316,6 +30392,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2301.00125v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hossein-starr2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Generating Function for Pinsky's Combinatorial Second Moment Formula for the Generalized Ulam Problem",
+      "dcterms:creator": [
+        "Hossein, Samen",
+        "Starr, Shannon"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2301.00125"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1809.03383v2",
       "@type": [
         "fabio:Work",
@@ -29613,6 +30704,22 @@
       "dcterms:issued": "1690",
       "dcterms:publisher": "Pieter van der Aa",
       "dcterms:identifier": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hylleraas1929",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium",
+      "dcterms:creator": [
+        "Hylleraas, Egil A."
+      ],
+      "dcterms:issued": "1929",
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "54",
+      "bibo:pages": "347-366",
+      "bibo:doi": "10.1007/BF01375457"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/celebratio-mathematica-neumann-hyperbolic-3-manifolds",
@@ -30011,6 +31118,27 @@
       "dcterms:abstract": "We show by explicit construction that for every solution of the incompressible Navier-Stokes equation in p + 1 dimensions, there is a uniquely associated “dual” solution of the vacuum Einstein equations in p + 2 dimensions. The dual geometry has an intrinsically ﬂat timelike boundary segment Σ c whose extrinsic curvature is given by the stress tensor of the Navier-Stokes ﬂuid. We consider a “near-horizon” limit in which Σ c becomes highly accelerated. The near-horizon expansion in gravity is shown to be mathematically equivalent to the hydrodynamic expansion in ﬂuid dynamics, and the Einstein equation reduces to the incompressible Navier-Stokes equation. For p = 2, we show that the full dual geometry is algebraically special Petrov type II. The construction is a mathematically precise realization of suggestions of a holographic duality relating ﬂuids and horizons which began with the membrane paradigm in the 70’s and resurfaced recently in studies of the AdS/CFT correspondence. arXiv:1101.2451v2 [hep-th] 14 Jan 2011",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1101.2451v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1101.2451v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/isaacson-etal2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A quantum Monte Carlo based approach to intranuclear cascades",
+      "dcterms:creator": [
+        "Isaacson, Joshua",
+        "Jay, William I.",
+        "Lovato, Alessandro",
+        "Machado, Pedro A. N.",
+        "Rocco, Noemi"
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Physical Review C",
+      "bibo:volume": "103",
+      "bibo:pages": "015502",
+      "bibo:doi": "10.1103/PhysRevC.103.015502",
+      "dcterms:identifier": "https://arxiv.org/abs/2007.15570"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/isaev-ogievetsky2005",
@@ -30920,6 +32048,20 @@
       "dcterms:identifier": "https://doi.org/10.4310/jdg/1214440849"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/jesusvalls2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "ADoNIS: A Differentiable generatOr of Neutrino Interaction Samples",
+      "dcterms:creator": [
+        "Jesús-Valls, César"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2608.25107"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2104.07437v4",
       "@type": [
         "fabio:Work",
@@ -31636,6 +32778,26 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kandula2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Extreme Ultraviolet Frequency Comb Metrology",
+      "dcterms:creator": [
+        "Kandula, Dominik Z.",
+        "Gohle, Christoph",
+        "Pinkert, Tjeerd J.",
+        "Ubachs, Wim",
+        "Eikema, Kjeld S. E."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "105",
+      "bibo:pages": "063001",
+      "bibo:doi": "10.1103/PhysRevLett.105.063001"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kaneko-kurokawa-wakayama2002",
       "@type": [
         "fabio:Work",
@@ -32252,6 +33414,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2011.13340v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kathuria2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Matrix Bernstein Inequality for Strong Rayleigh Distributions",
+      "dcterms:creator": [
+        "Kathuria, Tarun"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2011.13340"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kato1950",
       "@type": [
         "fabio:Work",
@@ -32284,6 +33460,23 @@
       "dcterms:abstract": "We derive two upper bounds for the probability of deviation of a vector-valued Lipschitz function of a collection of random variables from its expected value. The resulting upper bounds can be tighter than bounds obtained by a direct application of a classical theorem due to Bobkov and G¨otze.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2103.00651v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2103.00651v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/katselis-etal2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On Concentration Inequalities for Vector-Valued Lipschitz Functions",
+      "dcterms:creator": [
+        "Katselis, Dimitrios",
+        "Xie, Xiaotian",
+        "Beck, Carolyn L.",
+        "Srikant, R."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2103.00651"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kattan2024",
@@ -32788,6 +33981,23 @@
       "bibo:pages": "409-439",
       "bibo:doi": "10.1007/s00222-002-0249-4",
       "dcterms:identifier": "https://arxiv.org/abs/math-ph/0202018"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kenyon-schlenker2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Rhombic embeddings of planar graphs with faces of degree 4",
+      "dcterms:creator": [
+        "Kenyon, Richard",
+        "Schlenker, Jean-Marc"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+      "bibo:volume": "357",
+      "bibo:pages": "3443-3458",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0305057"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kenyon2012",
@@ -34344,6 +35554,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/72-4-841"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kondo1984",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Euclidean Quantum Gravity on a Flat Lattice",
+      "dcterms:creator": [
+        "Kondo, Kei-ichi"
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Progress of Theoretical Physics",
+      "bibo:volume": "72",
+      "bibo:issue": "4",
+      "bibo:pages": "841-852",
+      "bibo:doi": "10.1143/PTP.72.841",
+      "dcterms:identifier": "https://doi.org/10.1143/PTP.72.841"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-q-alg-9709040v1",
       "@type": [
         "fabio:Work",
@@ -34728,6 +35956,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1208.3475v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kovacs-pittler2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Poisson to Random Matrix Transition in the QCD Dirac Spectrum",
+      "dcterms:creator": [
+        "Kovacs, Tamas G.",
+        "Pittler, Ferenc"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "86",
+      "bibo:pages": "114515",
+      "bibo:doi": "10.1103/PhysRevD.86.114515",
+      "dcterms:identifier": "https://arxiv.org/abs/1208.3475"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kragh2002vortexatom",
       "@type": [
         "fabio:Work",
@@ -35057,6 +36303,123 @@
       "bibo:pages": "049",
       "bibo:doi": "10.3842/SIGMA.2013.049",
       "dcterms:identifier": "https://arxiv.org/abs/1302.6298"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-maruyama-okado2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Multispecies TASEP and combinatorial $R$",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "48",
+      "bibo:issue": "34",
+      "bibo:pages": "34FT02",
+      "bibo:doi": "10.1088/1751-8113/48/34/34FT02",
+      "dcterms:identifier": "https://arxiv.org/abs/1506.04490"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-maruyama-okado2016-inhomogeneous",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Inhomogeneous generalization of multispecies totally asymmetric zero range process",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Journal of Statistical Physics",
+      "bibo:pages": "952-968",
+      "bibo:doi": "10.1007/s10955-016-1555-3",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.00764"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-maruyama-okado2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Multispecies TASEP and the tetrahedron equation",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "49",
+      "bibo:issue": "11",
+      "bibo:pages": "114001",
+      "bibo:doi": "10.1088/1751-8113/49/11/114001",
+      "dcterms:identifier": "https://arxiv.org/abs/1509.09018"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-maruyama-okado2016-multispecies",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Multispecies totally asymmetric zero range process: I. Multiline process and combinatorial $R$",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Journal of Integrable Systems",
+      "bibo:volume": "1",
+      "bibo:issue": "1",
+      "bibo:pages": "xyw002",
+      "bibo:doi": "10.1093/integr/xyw002",
+      "dcterms:identifier": "https://arxiv.org/abs/1511.09168"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-maruyama-okado2016-multispecies-totally",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Multispecies totally asymmetric zero range process: II. Hat relation and tetrahedron equation",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Journal of Integrable Systems",
+      "bibo:volume": "1",
+      "bibo:issue": "1",
+      "bibo:pages": "xyw008",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.04574"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-etal2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Stochastic $R$ matrix for $U_q(A^{(1)}_n)$",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Mangazeev, Vladimir V.",
+        "Maruyama, Shouya",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "913",
+      "bibo:pages": "248-277",
+      "bibo:doi": "10.1016/j.nuclphysb.2016.09.016",
+      "dcterms:identifier": "https://arxiv.org/abs/1604.08304"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0309426v2",
@@ -36160,6 +37523,20 @@
       "dcterms:identifier": "https://doi.org/10.1016/0003-4916(59)90023-4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lazag2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Explicit description of Christoffel deformations and Palm measures of the Plancherel measure, the $z$-measures and the Gamma process",
+      "dcterms:creator": [
+        "Lazag, Pierre"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1907.03683"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lazard1955",
       "@type": [
         "fabio:Work",
@@ -36282,6 +37659,23 @@
       "dcterms:abstract": "In 2009, Borcea and Br¨and´en characterized all linear operators on multivariate polynomials which preserve the property of being non-vanishing (stable) on products of prescribed open circular regions. We give a representation theoretic interpretation of their ﬁndings, which generalizes and simpliﬁes their result and leads to a conceptual uniﬁcation of many related results in polynomial stability theory. At the heart of this uniﬁcation is a generalized Grace’s theorem which addresses polynomials whose roots are all contained in some real interval or ray. This generalization allows us to extend the Borcea-Br¨and´en result to characterize a certain subclass of the linear operators which preserve such polynomials.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1706.06168v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1706.06168v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/leake2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A representation theoretic explanation of the Borcea–Brändén characterization",
+      "dcterms:creator": [
+        "Leake, Jonathan"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "Mathematische Zeitschrift",
+      "bibo:volume": "300",
+      "bibo:pages": "1359-1400",
+      "bibo:doi": "10.1007/s00209-021-02825-4",
+      "dcterms:identifier": "https://arxiv.org/abs/1706.06168"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lebed2013-braided-systems",
@@ -37378,6 +38772,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2208.12678v4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lipton-nair2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Stationary curves under the Möbius-Plateau energy",
+      "dcterms:creator": [
+        "Lipton, Max",
+        "Nair, Gokul"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2208.12678"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/littelmann1995",
       "@type": [
         "fabio:Work",
@@ -37874,6 +39283,23 @@
       "dcterms:issued": "1999",
       "dcterms:isPartOf": "arXiv preprint",
       "dcterms:identifier": "https://arxiv.org/abs/math/9911033"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lubeck-malle2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Murnaghan–Nakayama rule for values of unipotent characters in classical groups",
+      "dcterms:creator": [
+        "Lübeck, Frank",
+        "Malle, Gunter"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Representation Theory",
+      "bibo:volume": "20",
+      "bibo:pages": "139-161",
+      "dcterms:identifier": "https://arxiv.org/abs/1508.01627"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/luck-schick1999",
@@ -40342,6 +41768,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2601.07042v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/meli-dillery2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Tannakian description of the local Kaletha gerbe",
+      "dcterms:creator": [
+        "Meli, Alexander Bertoloni",
+        "Dillery, Peter"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2601.07042"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1009.4034v1",
       "@type": [
         "fabio:Work",
@@ -40401,6 +41842,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/1105.0091"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/meliot-nikeghbali2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Mod-Gaussian convergence and its applications for models of statistical mechanics",
+      "dcterms:creator": [
+        "Méliot, Pierre-Loïc",
+        "Nikeghbali, Ashkan"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1409.2849"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2507.12454v1",
       "@type": [
         "fabio:Work",
@@ -40414,6 +41870,20 @@
       "dcterms:abstract": "In this talk I give an introduction and present some recent progress towards understanding the cohomology rings of character varieties of Riemann surfaces, such as the proof of the P = W conjecture and the computation of the zero-dimensional COHA. In the case of punctured sphere I present an explicit description relating the cohomology rings to the Hilbert scheme of C2, refining conjectures of Hausel-Letellier-Rodriguez-Villegas and Chuang-Diaconescu-Donagi-Pantev. I explain how the general case should be related to the symplectic geometry of the Hilbert scheme. 1. Classical motivation One way character varieties naturally arise is as follows. Suppose we have a linear ODE (1.1) ∂ ∂t⃗φ(t) = A(t)⃗φ(t) (t ∈C). Here A(t) is an n × n matrix-valued meromorphic function of one complex variable t, and we are looking for vector-valued solutions⃗φ(t). Let t1, . . . , tk be the poles of A(t) (including ∞if necessary), which we call punctures. Choose a basepoint ∗, away from the poles of A(t). In a neighborhood of ∗, we have an n-dimensional vector space of solutions of the ODE (1.1). For any loop γ based at ∗avoiding the punctures, solving the ODE along γ produces a linear transformation of the space of solutions. Choosing a basis, we obtain the monodromy representation of the fundamental group ρ : π1(∗, P1(C) \\ {t1, . . . , tk}) →GLn(C). A different choice of basis produces an equivalent representation. Another way to think about this is that local solutions to the ODE form a locally constant sheaf on P1(C) \\ {t1, . . . , tk}. Locally constant sheaves are also called local systems, and they are in a natural bijection with equivalence classes of monodromy representations. More explicitly, the fundamental group of P1(C) \\ {t1, . . . , tk} is the free group on k −1 generators. Drawing loops around the punctures as shown on Figure 1, one obtains the Date: July 17, 2025. 1 arXiv:2507.12454v1 [math.AG] 16 Jul 2025",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2507.12454v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2507.12454v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mellit2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Cohomology rings of character varieties",
+      "dcterms:creator": [
+        "Mellit, Anton"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2507.12454"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/0110001v3",
@@ -40866,6 +42336,26 @@
       "bibo:issue": "2",
       "bibo:pages": "715-716",
       "bibo:doi": "10.1103/PhysRevD.41.715"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mingo-sniady-speicher2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Second Order Freeness and Fluctuations of Random Matrices: II. Unitary Random Matrices",
+      "dcterms:creator": [
+        "Mingo, James A.",
+        "Sniady, Piotr",
+        "Speicher, Roland"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "209",
+      "bibo:issue": "1",
+      "bibo:pages": "212-240",
+      "bibo:doi": "10.1016/j.aim.2006.05.003",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0405258"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-9605013v1",
@@ -41519,6 +43009,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1404.2541v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/morozov1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Integrability and Matrix Models",
+      "dcterms:creator": [
+        "Morozov, A."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Physics-Uspekhi",
+      "bibo:volume": "37",
+      "bibo:pages": "1-55",
+      "bibo:doi": "10.1070/PU1994v037n01ABEH000001",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9303139"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/morrison2007-thesis",
       "@type": [
         "fabio:Work",
@@ -41943,6 +43450,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1603.06017",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1603.06017v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1603.06017v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mousavi2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Automatic Theorem Proving in Walnut",
+      "dcterms:creator": [
+        "Mousavi, Hamoon"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1603.06017"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/mueger-roberts-tuset2002",
@@ -43563,6 +45084,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1208.0031"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/nishigaki-damgaard-wettig1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Smallest Dirac Eigenvalue Distribution from Random Matrix Theory",
+      "dcterms:creator": [
+        "Nishigaki, S. M.",
+        "Damgaard, P. H.",
+        "Wettig, T."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "58",
+      "bibo:pages": "087704",
+      "bibo:doi": "10.1103/PhysRevD.58.087704",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9803007"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9803007v2",
       "@type": [
         "fabio:Work",
@@ -44230,6 +45770,21 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1705.03608"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/olshanetsky-rogov1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The $q$-Fourier transform of $q$-distributions",
+      "dcterms:creator": [
+        "Olshanetsky, M.",
+        "Rogov, V."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9712055"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dlmf-ch10",
@@ -45329,6 +46884,37 @@
       "bibo:issue": "3",
       "bibo:pages": "289-307",
       "dcterms:identifier": "https://www.sciencedirect.com/science/article/pii/S0021904585711227"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pekeris1959",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "$1\\,{}^1S$ and $2\\,{}^3S$ States of Helium",
+      "dcterms:creator": [
+        "Pekeris, Chaim L."
+      ],
+      "dcterms:issued": "1959",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "115",
+      "bibo:pages": "1216-1221",
+      "bibo:doi": "10.1103/PhysRev.115.1216"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pemantle-peres2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures",
+      "dcterms:creator": [
+        "Pemantle, Robin",
+        "Peres, Yuval"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1108.0687"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pemantle-wilson-melczer2024",
@@ -46608,6 +48194,66 @@
       "dcterms:identifier": "https://arxiv.org/abs/2002.12652"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/pushpa-etal2012-quaternion",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quaternion Octonion Reformulation of Grand Unified Theories",
+      "dcterms:creator": [
+        "Pushpa",
+        "Bisht, P. S.",
+        "Li, Tianjun",
+        "Negi, O. P. S."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "International Journal of Theoretical Physics",
+      "bibo:volume": "51",
+      "bibo:pages": "3228-3235",
+      "bibo:doi": "10.1007/s10773-012-1204-9",
+      "dcterms:identifier": "https://arxiv.org/abs/1205.4617"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pushpa-etal2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quaternion-Octonion SU(3) Flavor Symmetry",
+      "dcterms:creator": [
+        "Pushpa",
+        "Bisht, P. S.",
+        "Li, Tianjun",
+        "Negi, O. P. S."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "International Journal of Theoretical Physics",
+      "bibo:volume": "51",
+      "bibo:pages": "1866-1875",
+      "bibo:doi": "10.1007/s10773-011-1062-x",
+      "dcterms:identifier": "https://arxiv.org/abs/1107.1559"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pushpa-etal2012-quaternionoctonion",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quaternion-Octonion Unitary Symmetries and Analogous Casimir Operators",
+      "dcterms:creator": [
+        "Pushpa",
+        "Bisht, P. S.",
+        "Li, Tianjun",
+        "Negi, O. P. S."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "International Journal of Theoretical Physics",
+      "bibo:volume": "51",
+      "bibo:pages": "3741-3756",
+      "bibo:doi": "10.1007/s10773-012-1258-8",
+      "dcterms:identifier": "https://arxiv.org/abs/1205.4619"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1107.1559v1",
       "@type": [
         "fabio:Work",
@@ -46783,6 +48429,22 @@
       "dcterms:abstract": "The utility of a Markov chain Monte Carlo algorithm is, in large part, determined by the size of the spectral gap of the corresponding Markov operator. However, calculating (and even approximating) the spectral gaps of practical Monte Carlo Markov chains in statistics has proven to be an extremely difﬁcult and often insurmountable task, especially when these chains move on continuous state spaces. In this paper, a method for accurate estimation of the spectral gap is developed for general state space Markov chains whose operators are non-negative and trace-class. The method is based on the fact that the second largest eigenvalue (and hence the spectral gap) of such operators can be bounded above and below by simple functions of the power sums of the eigenvalues. These power sums often have nice integral representations. A classical Monte Carlo method is proposed to estimate these integrals, and a simple sufﬁcient condition for ﬁnite variance is provided. This leads to asymptotically valid conﬁdence intervals for the second largest eigenvalue (and the spectral gap) of the Markov operator. In contrast with previously existing techniques, our method is not based on a near-stationary version of the Markov chain, which, paradoxically, cannot be obtained in a principled manner without bounds on the spectral gap. On the other hand, it can be quite expensive from a computational standpoint. The efﬁciency of the method is studied both theoretically and empirically.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1704.00850v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1704.00850v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/qin-hobert-khare2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Estimating the spectral gap of a trace-class Markov operator",
+      "dcterms:creator": [
+        "Qin, Qian",
+        "Hobert, James P.",
+        "Khare, Kshitij"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1704.00850"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pr1602",
@@ -48606,6 +50268,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0503226"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/roy2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Bounds for codes and designs in complex subspaces",
+      "dcterms:creator": [
+        "Roy, Aidan"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/0806.2317"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0806.2317v1",
       "@type": [
         "fabio:Work",
@@ -48873,6 +50549,20 @@
       "bibo:isbn": "978-0-387-95067-9"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/sahai2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Extreme plasmons",
+      "dcterms:creator": [
+        "Sahai, Aakash A."
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2404.02087"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/saito-regular-weights",
       "@type": [
         "fabio:Work",
@@ -48965,6 +50655,20 @@
       "dcterms:abstract": "In this paper, we consider a concentration of measure problem on Riemannian manifolds with boundary. We study con- centration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition around zero, which is called bound- ary concentration phenomena. We ﬁrst examine relation between boundary concentration phenomena and large spectral gap phe- nomena of Dirichlet eigenvalues of Laplacian. We will obtain ana- logue of the Gromov-V. D. Milman theorem and the Funano-Shioya theorem for closed manifolds. Furthermore, to capture boundary concentration phenomena, we introduce a new invariant called the observable inscribed radius. We will formulate comparison theo- rems for such invariant under a lower Ricci curvature bound, and a lower mean curvature bound for the boundary. Based on such com- parison theorems, we investigate various boundary concentration phenomena of sequences of manifolds with boundary. In the present paper, we consider a concentration of measure problem on manifolds with boundary. We study concentration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition. 1.1. Motivations. Let us recall the following well-known fact: The normalized volume measure on the n-dimensional unit sphere concen- trates around the equator when n is large. One can rephrase this fact as follows: The normalized volume measure on the n-dimensional unit hemisphere concentrates around the boundary when n is large. We call a triple X = (X, dX, µX) a (smooth) metric measure space with boundary when X is a connected complete Riemannian manifold Date: August 16, 2018.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1712.04212v4/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1712.04212v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/sakurai2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Concentration of $1$-Lipschitz functions on manifolds with boundary with Dirichlet boundary condition",
+      "dcterms:creator": [
+        "Sakurai, Yohei"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1712.04212"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/salasnich2007",
@@ -49236,6 +50940,20 @@
       "dcterms:abstract": "We investigate links between the so-called Stein’s density approach in dimension one and some functional and concentration inequalities. We show that measures having a ﬁnite ﬁrst moment and a density with connected support satisfy a weighted Poincar´e inequality with the weight being the Stein kernel, that indeed exists and is unique in this case. Furthermore, we prove weighted log-Sobolev and asymmetric Brascamp-Lieb type inequalities related to Stein kernels. We also show that existence of a uniformly bounded Stein kernel is suﬃcient to ensure a positive Cheeger isoperimetric constant. Then we derive new concentration inequalities. In particular, we prove generalized Mills’ type inequalities when a Stein kernel is uniformly bounded and sub-gamma concentration for Lipschitz functions of a variable with a sub-linear Stein kernel. When some exponential moments are ﬁnite, a general concentration inequality is then expressed in terms of Legendre-Fenchel transform of the Laplace transform of the Stein kernel. Along the way, we prove a general lemma for bounding the Laplace transform of a random variable, that should be useful in many other contexts when deriving concentration inequalities. Finally, we provide density and tail formulas as well as tail bounds, generalizing previous results that where obtained in the context of Malliavin calculus.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1804.03926v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1804.03926v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/saumard2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Weighted Poincaré inequalities, concentration inequalities and tail bounds related to the Stein kernels in dimension one",
+      "dcterms:creator": [
+        "Saumard, Adrien"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1804.03926"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1405.0356v1",
@@ -49809,6 +51527,19 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "International Journal of Modern Physics E",
       "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0310033"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/schwartz2006helium",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Further Computations of the He Atom Ground State",
+      "dcterms:creator": [
+        "Schwartz, Charles"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0605018"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-0507033v2",
@@ -50656,6 +52387,24 @@
       "bibo:pages": "57-110"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/shuryak-verbaarschot1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Random matrix theory and spectral sum rules for the Dirac operator in QCD",
+      "dcterms:creator": [
+        "Shuryak, E. V.",
+        "Verbaarschot, J. J. M."
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Nuclear Physics A",
+      "bibo:volume": "560",
+      "bibo:pages": "306-320",
+      "bibo:doi": "10.1016/0375-9474(93)90098-I",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9212088"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9212088v1",
       "@type": [
         "fabio:Work",
@@ -51355,6 +53104,21 @@
       "dcterms:issued": "2023"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/sossinsky2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Mechanical Normal Forms of Knots and Flat Knots",
+      "dcterms:creator": [
+        "Sossinsky, A. B."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "arXiv",
+      "bibo:doi": "10.1134/S1061920811020105",
+      "dcterms:identifier": "https://arxiv.org/abs/1011.4891"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2512.18642v1",
       "@type": [
         "fabio:Work",
@@ -51383,6 +53147,36 @@
       "dcterms:abstract": "We develop a symmetry action framework for hidden quantum Markov models (HQMMs) tailored to one-dimensional quantum spin systems and symmetry-protected topological (SPT) phases. In our setting, a symmetry group G acts projectively on the hidden (virtual) degrees of freedom and linearly on the physical observation space, yielding a global HQMM state that is invariant under the combined action of G for both conventional and causal (input– output) structures. We show that such symmetry actions are naturally classified by a group- cohomology 2-cocycle [ω] ∈H2(G, U(1)), in direct analogy with the standard cohomological classification of one-dimensional bosonic SPT phases via projective edge representations. As an explicit example, we apply this construction to the Affleck–Kennedy–Lieb–Tasaki (AKLT) chain, where the hidden layer carries a nontrivial class [ω] ∈H2(SO(3), U(1)) encoding its SPT order. In this case the HQMM formalism reproduces the known SPT properties of the AKLT state while providing a stochastic, Markovian description of the underlying virtual dynamics. Our results establish HQMMs as a natural bridge between quantum stochas- tic processes, tensor-network descriptions of many-body systems, and symmetry-protected topological order.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2605.09605v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2605.09605v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/souissi-andolsi2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Hidden Quantum Markov model framework for Entanglement and Topological Order in the AKLT Chain",
+      "dcterms:creator": [
+        "Souissi, Abdessatar",
+        "Andolsi, Amenallah"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2512.18642"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/souissi-barhoumi2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Cocycle Actions on Hidden Quantum Markov Models: Symmetry Protection and Topological Order",
+      "dcterms:creator": [
+        "Souissi, Abdessatar",
+        "Barhoumi, Abdessatar"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2605.09605"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/souriau1997-structure",
@@ -51842,6 +53636,20 @@
       "dcterms:isPartOf": "Mathematische Annalen",
       "bibo:volume": "37",
       "bibo:pages": "321-367"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/stocks2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Iterated filtering methods for Markov process epidemic models",
+      "dcterms:creator": [
+        "Stocks, Theresa"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1712.03058"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1712.03058v3",
@@ -53676,6 +55484,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2604.05244v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/tierz2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Edge universality in Floquet sideband spectra",
+      "dcterms:creator": [
+        "Tierz, Miguel"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2604.05244"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/codata2018",
       "@type": [
         "fabio:Work",
@@ -53723,6 +55545,20 @@
       "dcterms:publisher": "Academic Press",
       "dcterms:isPartOf": "Symposia Mathematica, Vol. 1 (INDAM, Rome, 1967/68)",
       "bibo:pages": "175-185"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tlas2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Concentration of Measure Phenomenon in Lattice Yang-Mills",
+      "dcterms:creator": [
+        "Tlas, Tamer"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2603.25236"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ft-dpm-quaternion-kernel-ieee-tit-2014",
@@ -53815,6 +55651,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1806.09450"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/todorov-drenska2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octonions, exceptional Jordan algebra and the role of the group $F_4$ in particle physics",
+      "dcterms:creator": [
+        "Todorov, Ivan",
+        "Drenska, Svetla"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Advances in Applied Clifford Algebras",
+      "bibo:volume": "28",
+      "bibo:pages": "82",
+      "bibo:doi": "10.1007/s00006-018-0899-y",
+      "dcterms:identifier": "https://arxiv.org/abs/1805.06739"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/toen-vaquie2009",
       "@type": [
         "fabio:Work",
@@ -53862,6 +55716,37 @@
       "dcterms:issued": "2000",
       "dcterms:isPartOf": "arXiv",
       "dcterms:identifier": "https://arxiv.org/abs/math/0009181"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/toledanolaredo-xu2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Stokes phenomena, Poisson-Lie groups and quantum groups",
+      "dcterms:creator": [
+        "Toledano-Laredo, V.",
+        "Xu, X."
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2202.10298"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/toledanolaredo2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Flat Connections and Quantum Groups",
+      "dcterms:creator": [
+        "Toledano-Laredo, Valerio"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Acta Applicandae Mathematicae",
+      "bibo:volume": "73",
+      "bibo:pages": "155-173",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0205185"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tolmachov-zhylinskyi2025",
@@ -54112,6 +55997,42 @@
       "bibo:doi": "10.1126/sciadv.abc8662"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/tracy-widom1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Level-Spacing Distributions and the Airy Kernel",
+      "dcterms:creator": [
+        "Tracy, Craig A.",
+        "Widom, Harold"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "159",
+      "bibo:pages": "151-174",
+      "bibo:doi": "10.1007/BF02100489",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9211141"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tracy-widom1994-levelspacing",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Level-Spacing Distributions and the Bessel Kernel",
+      "dcterms:creator": [
+        "Tracy, Craig A.",
+        "Widom, Harold"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "161",
+      "bibo:pages": "289-310",
+      "bibo:doi": "10.1007/BF02099779",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9304063"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/traczyk1991",
       "@type": [
         "fabio:Work",
@@ -54319,6 +56240,25 @@
       "dcterms:issued": "1999",
       "dcterms:isPartOf": "arXiv",
       "dcterms:identifier": "https://arxiv.org/abs/math/9912013"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tubbenhauer-vaz-wedrich2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Super $q$-Howe duality and web categories",
+      "dcterms:creator": [
+        "Tubbenhauer, Daniel",
+        "Vaz, Pedro",
+        "Wedrich, Paul"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Algebraic & Geometric Topology",
+      "bibo:volume": "17",
+      "bibo:pages": "3703-3749",
+      "bibo:doi": "10.2140/agt.2017.17.3703",
+      "dcterms:identifier": "https://arxiv.org/abs/1504.05069"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tubbenhauer-vaz-2023",
@@ -54712,7 +56652,8 @@
       "dcterms:isPartOf": "Living Reviews in Relativity",
       "bibo:volume": "14",
       "bibo:pages": "2",
-      "bibo:doi": "10.12942/lrr-2011-2"
+      "bibo:doi": "10.12942/lrr-2011-2",
+      "dcterms:identifier": "https://arxiv.org/abs/1009.5514"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vafa-witten1984",
@@ -55322,6 +57263,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1608.07234"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/verbaarschot-wettig2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Random Matrix Theory and Chiral Symmetry in QCD",
+      "dcterms:creator": [
+        "Verbaarschot, J. J. M.",
+        "Wettig, T."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Annual Review of Nuclear and Particle Science",
+      "bibo:volume": "50",
+      "bibo:pages": "343-410",
+      "bibo:doi": "10.1146/annurev.nucl.50.1.343",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0003017"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-0003017v2",
       "@type": [
         "fabio:Work",
@@ -55534,6 +57493,19 @@
       "bibo:issue": "5",
       "bibo:pages": "492-494",
       "bibo:doi": "10.1090/noti1116"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/virelizier2003-kirby-elements",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Kirby elements and quantum invariants",
+      "dcterms:creator": [
+        "Virelizier, Alexis"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0312337"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/viro2001",
@@ -55766,6 +57738,20 @@
       "dcterms:abstract": "Univariate polynomials with only real roots – while special – do occur often enough that their properties can lead to interesting conclusions in diverse areas. Due mainly to the recent work of two young mathematicians, Julius Borcea and Petter Br¨and´en, a very successful multivariate generaliza- tion of this method has been developed. The ﬁrst part of this paper surveys some of the main results of this theory of “multivariate stable” polynomials – the most central of these results is the characterization of linear transfor- mations preserving stability of polynomials. The second part presents various applications of this theory in complex analysis, matrix theory, probability and statistical mechanics, and combinatorics.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0911.3569v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0911.3569v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wagner2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Multivariate stable polynomials: theory and applications",
+      "dcterms:creator": [
+        "Wagner, David G."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/0911.3569"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2510.04782v2",
@@ -56070,6 +58056,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1508.05448v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/walters2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Concentration of Measure Techniques and Applications",
+      "dcterms:creator": [
+        "Walters, Meg"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1508.05448"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/walton-wang2016",
       "@type": [
         "fabio:Work",
@@ -56087,6 +58087,20 @@
       "bibo:pages": "543-574",
       "bibo:doi": "10.1007/s00209-016-1666-1",
       "dcterms:identifier": "https://arxiv.org/abs/1503.09185"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wang2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Family Puzzle, Framing Topology, $c_-=24$ and 3(E8)$_1$ Conformal Field Theories: 48/16 = 45/15 = 24/8 =3",
+      "dcterms:creator": [
+        "Wang, Juven"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.14928"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ame2020tables",
@@ -56793,6 +58807,25 @@
       "bibo:pages": "443-551",
       "bibo:doi": "10.2307/2118559",
       "dcterms:identifier": "https://doi.org/10.2307/2118559"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wilke-guhr-wettig1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The microscopic spectrum of the QCD Dirac operator with finite quark masses",
+      "dcterms:creator": [
+        "Wilke, T.",
+        "Guhr, T.",
+        "Wettig, T."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "57",
+      "bibo:pages": "6486-6495",
+      "bibo:doi": "10.1103/PhysRevD.57.6486",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9711057"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9711057v2",
@@ -57608,6 +59641,22 @@
         "Yao, Olivia X.M."
       ],
       "bibo:doi": "10.1016/j.jcta.2024.105903"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ye-wong-lim2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Optimization on flag manifolds",
+      "dcterms:creator": [
+        "Ye, Ke",
+        "Wong, Ken Sze-Wai",
+        "Lim, Lek-Heng"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1907.00949"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0505170v2",
@@ -58480,6 +60529,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0010012v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/zelditch2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "From Random Polynomials to Symplectic Geometry",
+      "dcterms:creator": [
+        "Zelditch, Steve"
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0010012"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/connes-consani-moscovici2023",
       "@type": [
         "fabio:Work",
@@ -58734,6 +60797,26 @@
       "bibo:volume": "89",
       "bibo:pages": "1146-1157",
       "bibo:doi": "10.1007/BF01015906"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zhu-etal2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Soft and Supersoft X-ray Sources in Symbiotic Stars",
+      "dcterms:creator": [
+        "Zhu, Chunhua",
+        "Lu, Guoliang",
+        "Wang, Zhaojun",
+        "Zhang, Jun"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "New Astronomy",
+      "bibo:volume": "15",
+      "bibo:pages": "144-149",
+      "bibo:doi": "10.1016/j.newast.2009.07.002",
+      "dcterms:identifier": "https://arxiv.org/abs/0907.4143"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zickert2009",

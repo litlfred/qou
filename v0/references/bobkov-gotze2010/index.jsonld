@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bobkov-gotze2010",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Concentration of empirical distribution functions with applications to non-i.i.d. models",
+  "dcterms:creator": [
+    "Bobkov, S. G.",
+    "Götze, F."
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:isPartOf": "Bernoulli",
+  "bibo:volume": "16",
+  "bibo:issue": "4",
+  "bibo:pages": "1385-1414",
+  "bibo:doi": "10.3150/10-BEJ254",
+  "dcterms:identifier": "https://doi.org/10.3150/10-BEJ254"
+}

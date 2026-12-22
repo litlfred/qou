@@ -46,5 +46,16 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures",
+  "reference": "pemantle-peres2011",
+  "authors": [
+   "Robin Pemantle",
+   "Yuval Peres"
+  ],
+  "issued": "2011",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/1108.0687"
  }
 }

@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-hroi",
   "dcterms:title": "q-Gamma: full proof with the four continuation places strangled (T1/T2/T3)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-22T11:22:17Z",
   "dcterms:modified": "2026-12-22T13:15:00Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hroi--q-gamma-full-proof-with-the-four-continuation-plac.md"
   },
-  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11976 (#11976). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## Claimed 2026-12-22 (Bragg/FCC thread)\n\nState per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md: place 1 done (PR #11992), place 4a folds, 4b is a no-go. Open: place 3 (Jackson sum = product, q-binomial tower in z) and T1 (q-Wielandt, q→1⁻). Working place 3 first.\n\n## 2026-12-22: PR #17257 merged QOU/Core/QRothe.lean (Rothe finite q-binomial theorem, division-free). Open: the limit n→∞ (Euler series, T3) and T1 (q-Wielandt, q→1⁻). Released."
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11976 (#11976). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## Claimed 2026-12-22 (Bragg/FCC thread)\n\nState per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md: place 1 done (PR #11992), place 4a folds, 4b is a no-go. Open: place 3 (Jackson sum = product, q-binomial tower in z) and T1 (q-Wielandt, q→1⁻). Working place 3 first.\n\n## 2026-12-22: PR #17257 merged QOU/Core/QRothe.lean (Rothe finite q-binomial theorem, division-free). Open: the limit n→∞ (Euler series, T3) and T1 (q-Wielandt, q→1⁻). Released.\n\n\n## Claimed 2026-12-22T18:16Z (backlog lane 3 thread): the limit n→∞ (Euler series), then T1\n\n## 2026-12-22 (lane 3): all remaining places proved in Lean, waiting for the owner card on a PR\nEuler series and Jackson sum (`MathlibExt.QEulerSeries`), q-Wielandt (`MathlibExt.QGamma.q_wielandt`), q→1⁻ for real x > 0 (`MathlibExt.QGammaClassicalLimit.tendsto_qGammaReal`), and the analytic Jacobi triple product. Local branch, patch at /mnt/project-files/backlog-lanes-2026-12-22-lane3/q-gamma-jtp.patch. Not done: the q→1⁻ limit for complex argument."
 }

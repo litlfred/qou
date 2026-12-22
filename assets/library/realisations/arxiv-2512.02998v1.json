@@ -30,5 +30,18 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Stability of knot equivalence at low regularity, and symmetric critical knots for the Möbius energy",
+  "reference": "blatt-etal2025",
+  "authors": [
+   "Simon Blatt",
+   "Alexandra Gilsbach",
+   "Philipp Reiter",
+   "Heiko von der Mosel"
+  ],
+  "issued": "2025",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/2512.02998"
  }
 }

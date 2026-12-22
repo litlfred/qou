@@ -149,5 +149,15 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Flat Connections and Quantum Groups",
+  "reference": "toledanolaredo2002",
+  "authors": [
+   "Valerio Toledano-Laredo"
+  ],
+  "issued": "2002",
+  "container": "Acta Applicandae Mathematicae",
+  "url": "https://arxiv.org/abs/math/0205185"
  }
 }

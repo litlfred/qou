@@ -149,5 +149,17 @@
    "files": 0,
    "places": []
   }
+ },
+ "source": {
+  "title": "Multispecies TASEP and the tetrahedron equation",
+  "reference": "kuniba-maruyama-okado2016",
+  "authors": [
+   "Atsuo Kuniba",
+   "Shouya Maruyama",
+   "Masato Okado"
+  ],
+  "issued": "2016",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "url": "https://arxiv.org/abs/1509.09018"
  }
 }
