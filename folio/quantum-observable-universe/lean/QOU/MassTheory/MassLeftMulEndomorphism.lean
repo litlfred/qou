@@ -35,9 +35,11 @@ The surjectivity is no longer only asserted in prose: `QOU.MathlibExt`'s
 `heckeToTL_surjective` proves `H_n(v^2) ↠ TL_n(δ)` sorry-free at general index
 type, and `heckeTLEquiv` identifies `TL_n(δ)` with `H_n(v^2)` modulo one named
 family of relators.  **Read the scope exactly**: that is the *presentation*
-leg, `H ↠ TL`.  The remaining leg `TL_n(q) = End_{U_q 𝔰𝔩₂}(V^⊗ⁿ)` is *stated*
-in `TraceBlindSector` and is not proved anywhere in this corpus, so the
-Schur–Weyl surjection is not yet closed end to end in Lean.
+leg, `H ↠ TL`.  The other leg is proved for `U_q(𝔤𝔩₂)` at generic `q`:
+`QOU.SchurWeyl.tlEquivCommutantGL2` (`BraidKnotOctonion/TemperleyLiebCommutantGL2`)
+gives `TL_{m+1}(q + q⁻¹) ≃ₐ End_{U_q 𝔤𝔩₂}(V^⊗(m+1))` over a characteristic-zero
+field with `q` transcendental.  The `𝔰𝔩₂` form (same commutant, since `K₁K₂` acts
+as a scalar on `V^⊗(m+1)`) is argued in that file's docstring and not formalised.
 
 > **Trace caveat (NOT proved here — deliberately).**  The Markov trace
 > `tr_M : A → R` is the **quantum** trace (Ocneanu weights / ribbon twist),
