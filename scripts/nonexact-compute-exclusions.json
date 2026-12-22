@@ -640,6 +640,9 @@
   },
   "computations/em_linking_zero_mean_closes_c0_probe.py": {
    "rootfind": "transcendental equation pi (sinh 2R - 2R) = V (three ball-radius inversions): each secant solve is kept but bracketed in a rational interval with a sign change and a positive derivative proved in Arb ball arithmetic (rational_bracket.h3_ball_radius_bracket), and the refined value is required to lie in it (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/probes/gap3_ngen3_bring_prym_riemann_roch/gap3_ngen3_bring_prym_riemann_roch_probe.py": {
+   "rootfind": "inverts the j-invariant on the line Re tau = -1/2 at j = -121945/32, a non-CM value, so tau0 is transcendental (Schneider); no closed form exists, and the 80-dps root is checked against j(tau0) and j(5 tau0) to 1e-72 (work item qou-k455)"
   }
  },
  "rust": {
