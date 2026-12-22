@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-g0novz/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-g0novz/_build-record.json"
+      },
+      "slug": "claude-project-thread-g0novz",
+      "branch": "claude/project-thread-g0novz",
+      "commit": "fcadd703c70d2548554bb90a70f9548d808e7f05",
+      "builtAt": "2026-12-22T23:10:45Z",
+      "pr": 17695,
+      "title": "Prove eight more cited results in Lean"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -22,54 +38,6 @@
       "title": "Prove twenty-three cited or conjectured results in Lean"
     },
     {
-      "@id": "./claude-project-thread-e5cdx0/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-e5cdx0/_build-record.json"
-      },
-      "slug": "claude-project-thread-e5cdx0",
-      "branch": "claude/project-thread-e5cdx0",
-      "commit": "0139b21ef74dda3ac5d5077aa5359084d5cfa889",
-      "builtAt": "2026-12-22T22:45:19Z",
-      "pr": 17515,
-      "title": "Replace two disproved mass-theory conjectures by the proved propositions"
-    },
-    {
-      "@id": "./claude-finished-proofs-batch/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-finished-proofs-batch/_build-record.json"
-      },
-      "slug": "claude-finished-proofs-batch",
-      "branch": "claude/finished-proofs-batch",
-      "commit": "1c6372734df5b8a1f51e19567f081b34ab0efbec",
-      "builtAt": "2026-12-22T22:35:22Z",
-      "pr": 17611,
-      "title": "Prove Ehrhart's theorem, four Hecke trace results and existence statements in Lean"
-    },
-    {
-      "@id": "./claude-biane-characters-concentrate/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-biane-characters-concentrate/_build-record.json"
-      },
-      "slug": "claude-biane-characters-concentrate",
-      "branch": "claude/biane-characters-concentrate",
-      "commit": "fedf385759684f6b2ca8ac089725734d838cdd1c",
-      "builtAt": "2026-12-22T22:28:24Z",
-      "pr": 17653,
-      "title": "Prove Biane's Theorems 1 and 2, Johansson's Lemma 3.9 and Watson's FCC integral"
-    },
-    {
       "@id": "./claude-project-thread-6o5ijh/",
       "@type": [
         "prov:Entity",
@@ -84,22 +52,6 @@
       "builtAt": "2026-12-22T22:12:26Z",
       "pr": 17623,
       "title": "Prove Theorem 1.0.1 of the Leitner thesis in Lean; flatness, PBW freeness and Theorem 3.7 on letters"
-    },
-    {
-      "@id": "./claude-project-thread-8unp5j/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-8unp5j/_build-record.json"
-      },
-      "slug": "claude-project-thread-8unp5j",
-      "branch": "claude/project-thread-8unp5j",
-      "commit": "382ab239f1fb50752080d8c8f8302850a10bd635",
-      "builtAt": "2026-12-22T21:54:02Z",
-      "pr": 17675,
-      "title": "Declare schemas/ in qou.json; give the evidence process its own id"
     },
     {
       "@id": "./claude-slim-preview-test-uipv/",

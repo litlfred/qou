@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-biane-characters-concentrate",
+  "branch": "claude/biane-characters-concentrate",
+  "pr": 17653,
+  "prClosedAt": "2026-12-22T23:13:37Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T22:28:24Z",
+    "commit": "fedf385759684f6b2ca8ac089725734d838cdd1c",
+    "base": "e279a1d3e180b506851966669de2410ea370c43d",
+    "builder": "agent"
+  }
+}

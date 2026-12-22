@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-finished-proofs-batch",
+  "branch": "claude/finished-proofs-batch",
+  "pr": 17611,
+  "prClosedAt": "2026-12-22T23:14:36Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T22:35:22Z",
+    "commit": "1c6372734df5b8a1f51e19567f081b34ab0efbec",
+    "base": "e279a1d3e180b506851966669de2410ea370c43d",
+    "builder": "agent"
+  }
+}
