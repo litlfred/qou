@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1083",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1083"
+      "ref": "docs/coordination/owner-rulings.md#L1089",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1089"
     }
   ],
   "effects": [
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1083"
+      "note": "from owner-rulings.md line 1089"
     }
   ],
   "summary": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1083",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1089",
   "tags": {
     "roles": [
       "adjudicator",

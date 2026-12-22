@@ -11,7 +11,7 @@ export default lemma({
     "Pair commutation at the traced-volume level: $\\hat V_i \\hat V_j = \\hat V_j \\hat V_i$ in $\\mathbb{Z}[q^{\\pm 1/2}, z]$",
   lean: {
     ref: "qou:QOU.MassTheory.Backing.VhatPairCommutationTrace.vhat_pair_commutation_trace",
-    validation: "not_checked",
+    validation: "trivial",
   },
   cites: [
     "kassel1995",
@@ -26,6 +26,7 @@ export default lemma({
     "narrative-replacement",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-22", body: "The statement is commutativity of a commutative coefficient ring plus tr(c·1) = c; the Lean proof is mul_comm and linearity. Marked trivial after a hand check of the RT-3 blind-audit flag (owner card 2026-12-22, bean qou-da6d)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration VhatPairCommutationTrace proves commutativity of two elements of a commutative ring; the trace statement $\\mathrm{tr}_M(\\hat V_i \\hat V_j) = z^2$ is not formalised." },
     {
       kind: "status",

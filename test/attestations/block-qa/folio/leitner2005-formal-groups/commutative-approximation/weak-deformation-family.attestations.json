@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/commutative-approximation/weak-deformation-family",
+    "path": "folio/leitner2005-formal-groups/commutative-approximation/weak-deformation-family"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "767089a7d466",
+          "ts": "7613af11c26a",
+          "lean": "ab9917815acf",
+          "lean_statement": "e6359f002825"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:43:59.066Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "evidence": "Independent text-against-Lean reading: corrected items 1-4 match DistWeakFamily.weak_deformation_family; corrected proof checked and follows the Lean. Not compiled by the reviewer."
+      }
+    ]
+  }
+}

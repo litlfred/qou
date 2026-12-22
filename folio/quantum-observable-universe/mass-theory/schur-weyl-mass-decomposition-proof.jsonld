@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
-    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
     "references/jimbo1986",

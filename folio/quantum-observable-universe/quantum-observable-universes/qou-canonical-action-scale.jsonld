@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-qou-canonical-action-scale",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qou-canonical-action-scale",
+  "kind": "proposition",
+  "title": "The canonical action and the scale of the Frobenius form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+    "papers/quantum-observable-universe/blocks/sec-categorical-action-notation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-canonical-action-scale"
+  ],
+  "tags": [
+    "action",
+    "canonical",
+    "uniqueness",
+    "normalisation"
+  ],
+  "leanRef": "qou:QOU.CanonicalAction.proportional_iff",
+  "text": "qou-canonical-action-scale.md",
+  "provenance": "authored"
+}

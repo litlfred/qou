@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:08:25.584592+00:00",
+  "computedAt": "2026-12-22T17:01:07.608497+00:00",
   "computation": "zhabiro-physical-z-pin",
   "scriptFile": "zhabiro_physical_z_pin.py",
-  "scriptHash": "bf58f4acffb2",
+  "scriptHash": "0af4ac22f800",
   "contentBlock": "ident:mass-endomorphism-tower",
   "description": "Pins the physical brane-tower variable z = |V\u0302_i^full| (additive Wedderburn traced volume per generator) from production witnesses and compares the SUPERSEDED compact q-dilog \u03a6_q (brane-legacy) against the PRODUCTION symmetric \u2212Li\u2082^q(\u2212z) (li2q) at each physical z_i. At every z_i (all < 1) \u03a6_q is convergent-but-enormous (10\u00b2\u201310\u2076) while \u2212Li\u2082^q(\u2212z) is O(1): wiring per-generator \u03a6_q regresses the mass table (the \u2212737 MeV isospin pathology); the production li2q form is bounded. The z-Habiro / \u03a6_q bridge has no non-regressing production continuation \u2014 the n\u22c6 level-selection rule is refuted across all six probed families.",
   "parameters": {
@@ -213,7 +213,7 @@
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
-  "commitSha": "f0a56b14fea235927b31a5cad30fee56390704dd",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "durationMs": 0
 }

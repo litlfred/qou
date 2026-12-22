@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L969",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L969",
+      "ref": "docs/coordination/owner-rulings.md#L973",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L973",
       "quote": "Reversed strand (dual), as N30 … Record both, adopt none"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 969"
+      "note": "from owner-rulings.md line 973"
     }
   ],
   "summary": "Meson antiquark strand: both readings recorded, none adopted",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L969",
+  "targetLabel": "docs/coordination/owner-rulings.md#L973",
   "tags": {
     "roles": [
       "adjudicator",

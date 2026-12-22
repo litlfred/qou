@@ -80,13 +80,13 @@
       "ratio_log_phi_rescaled": "2.920938847037059765477579620008235214020942575179561480018133853964262"
     }
   },
-  "timestamp": "2026-12-15T13:19:34+00:00",
+  "timestamp": "2026-12-22T17:11:01+00:00",
   "scriptFile": "xi_ell_phi_q_probe.py",
-  "scriptHash": "4150f57a11a9",
-  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
-  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
+  "scriptHash": "032d79aea13c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
-  "computedAt": "2026-12-15T13:19:34.233425+00:00",
+  "computedAt": "2026-12-22T17:11:01.496530+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",

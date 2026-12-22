@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1297",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1297",
+      "ref": "docs/coordination/owner-rulings.md#L1303",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1303",
       "quote": "Derive sinh part from a trace … Adopt, citing MFW … lean prove"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1297"
+      "note": "from owner-rulings.md line 1303"
     }
   ],
   "summary": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1297",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1303",
   "tags": {
     "roles": [
       "adjudicator",

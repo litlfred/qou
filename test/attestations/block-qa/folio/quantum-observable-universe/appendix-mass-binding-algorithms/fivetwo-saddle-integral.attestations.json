@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral",
+    "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "bbbc1f8a0de8"
+        },
+        "result": "pass",
+        "evidence": "sum_re_cLiTwoExt_eq_integral takes the roots through their symmetric functions 2, 3, 1 with integrability at each, which is the text's hypothesis and holds at the actual roots; the integral, the closed value and the dilogarithm sum agree to 20 digits.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read.",
+        "reviewed_at": "2026-12-22T18:34:54.000Z",
+        "reviewed_sha": "f4ce1e15abdab79344c047b4b173b0a41e18d718",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a535bfd6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "bbbc1f8a0de8"
+        },
+        "result": "pass",
+        "evidence": "sum_re_cLiTwoExt_eq_integral takes the roots through their symmetric functions 2, 3, 1 with integrability at each, which is the text's hypothesis and holds at the actual roots; the integral, the closed value and the dilogarithm sum agree to 20 digits.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read.",
+        "reviewed_at": "2026-12-22T18:34:54.000Z",
+        "reviewed_sha": "f4ce1e15abdab79344c047b4b173b0a41e18d718",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a535bfd6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
