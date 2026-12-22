@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-22T21:33:00Z
+updated_at: 2026-12-22T22:41:00Z
 parent: qou-r9ih
 ---
 
@@ -124,3 +124,13 @@ _2026-12-22T21:21:26Z_ — Claimed by dss-local — pushed to cat/cat-harness/be
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 First brick PROVED in Lean, issue #17669, owner card posted 2026-12-22. GaussianSaddle.norm_integral_sub_le = Ohtsuki Prop 3.1 on any C^1 path, explicit error exp(-N Re A^2)/(2N|Re A|)+exp(-N Re B^2)/(2N Re B). Next: Prop 3.2 (perturbed Gaussian, full expansion), then the multivariable form. Bean stays open.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Ohtsuki's Proposition 3.2 is proved in Lean, with an analytic amplitude added; it waits for an owner card (issue #17720; patch `open-conjectures-lane/branch-frame-cech-saddle.patch` in the project files).
+
+- `WatsonLemma.norm_integral_dilate_sub_le`: Watson's lemma for a dilated kernel on a real space of any finite dimension, with an explicit error. This is also the real step of Proposition 3.5.
+- `GaussianSaddle.exists_coordinate`: the holomorphic Morse lemma in one variable.
+- `GaussianSaddle.exists_saddle_expansion`: the full expansion for every path near the critical point between the two components.
+
+Open: formula (16) for the coefficients; Propositions 3.4 and 3.5 (several variables, which need the holomorphic Morse lemma in n variables); sections 5.3 and 5.4, the hypotheses for the potential of 5_2.
