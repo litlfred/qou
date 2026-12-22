@@ -2,13 +2,13 @@
 # qou-s5qs
 $schema: bean/1.0.0
 title: '5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-22T18:04:15Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-dk7p
 ---
 
@@ -64,3 +64,6 @@ Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the r
 
 ## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Merged to main in PR #17456 (owner approved the merge on a card, 2026-12-22 18:09Z; merged). Closing.

@@ -2,11 +2,11 @@
 # qou-xs4g
 $schema: bean/1.0.0
 title: 'Koide''s relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:49Z
-updated_at: 2026-12-22T17:55:12Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-8lxd
 ---
 
@@ -29,3 +29,6 @@ LeptonWordPermutationOrbit.lean (commit a124211726): the muon and tau words have
 
 ## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Merged to main in PR #17456 (owner approved the merge on a card, 2026-12-22 18:09Z; merged). Closing.

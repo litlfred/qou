@@ -2,14 +2,14 @@
 # qou-wka6
 $schema: bean/1.0.0
 title: DP-7 Chen iterated sums and GRT exponential over R
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - constructive
     - divided-powers
 created_at: 2026-11-29T14:24:43Z
-updated_at: 2026-12-22T18:04:15Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-ifwe
 ---
 
@@ -37,3 +37,6 @@ Claimed and settled in the negative, on branch claude/project-thread-khtbm3 at 3
 
 ## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Merged to main in PR #17456 (owner approved the merge on a card, 2026-12-22 18:09Z; merged). Closing.

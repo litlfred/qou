@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T19:35:15Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-swrm
 ---
 
@@ -604,3 +604,6 @@ PRs #17375 and #17409 merged; #17535 (batch 3: s12u, 7aum, zymu, h0v1, w3dm, c3 
 2026-12-22 19:20Z, thread "Prove cited information and knot results in Lean": on branch claude/project-thread-g0novz (head 57ce757402), waiting for owner cards: twelve Lean links (qou-lnk7), Klein's icosahedral quotient (qou-kle5), Khesin's Theorem 2.2 (qou-hgi3), DeTurck and Gluck's Theorem 7 on R^3 (qou-dtg7). Next: qou-76q6, every knot unknots by crossing changes.
 
 ## 2026-12-22 — R5-N1: coproduct of the quantum Weyl element (Lusztig 5.3.4) proved over commutative rings (local)
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.

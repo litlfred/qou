@@ -6,7 +6,7 @@ status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-05T00:40:00Z
-updated_at: 2026-12-22T18:04:15Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-3fdg
 ---
 
@@ -34,3 +34,6 @@ Step 1 done, one degree further than asked, on branch claude/project-thread-khtb
 
 ## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
