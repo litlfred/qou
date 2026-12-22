@@ -1,13 +1,13 @@
 ---
 # qou-btk8
 title: 'opt1-KEYSTONE: H4 Hoefsmit/seminormal reps rho_lambda + Markov weights ⇒ tr_M = sum w_lambda chi_lambda'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T17:37:14Z
-updated_at: 2026-12-22T16:16:09Z
+updated_at: 2026-12-22T16:17:17Z
 parent: qou-rtxm
 ---
 
@@ -22,3 +22,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed o
 
 
 - 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), self-serve pool. Verifying on main first.
+
+
+- 2026-12-22 drum thread: closed with evidence. On main (0db4d45d673), BraidKnotOctonion/MarkovTraceInstance.lean has `ocneanuMarkovTrace` (the Ocneanu-weighted seminormal trace wtrace is a MarkovTraceFamily at z_D = q³/(q²+1)) and `eq_wtrace_of_markov`: every Markov trace at z_D equals Σ_λ w_λ χ_λ over the seminormal (Hoefsmit) representations, for every n, over a field with q ≠ 0, q not a root of unity, q²+1 ≠ 0. `markov_trace_unique_wenzl` bundles the two. That is this keystone at general n, not just H_4.

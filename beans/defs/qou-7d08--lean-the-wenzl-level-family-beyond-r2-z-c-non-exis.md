@@ -1,7 +1,7 @@
 ---
 # qou-7d08
 title: 'Lean the Wenzl level family beyond r=2: z_C non-existence and general-r lemmas'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - qbeta
     - hecke
 created_at: 2026-08-16T12:55:47Z
-updated_at: 2026-12-22T16:16:10Z
+updated_at: 2026-12-22T16:17:18Z
 parent: qou-rtxm
 ---
 
@@ -109,3 +109,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed o
 
 
 - 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), self-serve pool. Verifying on main first.
+
+
+- 2026-12-22 drum thread: closed with evidence. Task 1 (z_C verdict) is moot: convention C was excised (z_C is quoted only as 'the excised z_C' in HeckeTemperleyLieb/JonesNormalisation.lean and MarkovZClassicalCoincidence.lean), so there is nothing to formalise. Task 2: `level_unique_of_markovParameter` (HeckeTemperleyLieb/WenzlWeightVanishing.lean:359) already takes the target level as a parameter (hs), so 'level r = s given z at level s' is that lemma itself, and no copy-paste corollaries are needed. Task 3: the row cap at every r is `SchurWeyl.wenzlWeight_eq_zero_iff`. Every Markov trace at Wenzl's level-r parameter has weights schurPrincipal r Q/[r]_Q^{|μ|} (`wenzlMarkovTrace`, `JimboGL.markov_tr_blockE`, `normaliser_eq`), as recorded in that file's section 'The weights themselves: proved, not assumed'. Task 4 is speculative and conditional on #5229 evidence; nothing was written.
