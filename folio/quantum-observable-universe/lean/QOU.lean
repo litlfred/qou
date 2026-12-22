@@ -481,6 +481,7 @@ import MathlibExt.SchenstedCascadeRightInverse
 import MathlibExt.SchenstedDescent
 import MathlibExt.SchenstedGrowth
 import MathlibExt.SchenstedRestrict
+import MathlibExt.SchenstedSymmetry
 import MathlibExt.SchenstedInsertion
 import MathlibExt.SchenstedRSKInjective
 import MathlibExt.SchenstedReadback
