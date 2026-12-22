@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9907032v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9907032v1#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-3",
+    "block": "prop-sec-000-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 9,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c/folio/quantum-observable-universe/lean/ToricConicOpt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c/folio/quantum-observable-universe/lean/QOU/Observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Combinatorial optimization in geometry",
+  "reference": "rivin2003",
+  "authors": [
+   "Igor Rivin"
+  ],
+  "issued": "2003",
+  "container": "Advances in Applied Mathematics",
+  "url": "https://doi.org/10.1016/S0196-8858(03)00093-9"
+ }
+}
