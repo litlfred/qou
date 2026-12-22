@@ -69,3 +69,10 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   Ω is an F-line (Riemann count), canonical divisor = largest A with ω ∈ Ω(A). 17 files, ~2,040 lines,
   copies in the project folder weil-riemann-roch/ (R1–R16, T1). Not yet in the repo: waits for #17603.
   Next: Frobenius and Bombieri's upper bound, then constant field extensions and the zeta function.
+
+- 2026-12-22 23:00Z: Bombieri's bound proved in scratch (B1–B10, no sorry, standard axioms):
+  `RiemannRoch.bombieri` (q₀² = card k > (g+1)⁴ ⇒ #degree-1 places ≤ Q + (2g+1)q₀) and
+  `bombieri_twisted` (τ-twisted, weighted by degree, for the Galois lower bound). RH1/RH2: bounded
+  power sums ⇒ ‖αᵢ‖² ≤ q given N_r = q^r + 1 − Σαᵢ^r and two-sided bounds for even r. Siblings:
+  constant field extensions done (C1–C8, bean qou-cfe3); zeta (Z*) and Galois lower bound (G*)
+  in progress. Plan and file map: project folder weil-riemann-roch/PLAN.md.
