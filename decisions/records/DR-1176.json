@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1174",
+  "id": "DR-1176",
   "status": "decided",
   "kind": "change-set",
   "title": "Reword prose that names Lean or says we, and warn on new lines",

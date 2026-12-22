@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1175",
+  "id": "DR-1177",
   "status": "decided",
   "kind": "change-set",
   "title": "List Lean files with no block on a generated page",
