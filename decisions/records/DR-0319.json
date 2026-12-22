@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L492",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L492",
+      "ref": "docs/coordination/owner-rulings.md#L685",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L685",
       "quote": "use quantum-group colored traces (Reshetikhin–Turaev with V_λ), … those related to current traces? … Colour tower (Recommended)"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 492"
+      "note": "from owner-rulings.md line 685"
     }
   ],
   "summary": "Slot sum from quantum-group coloured traces: the colour tower Σ_k f(Ĵ_k/Ĵ_{k−1}), telescoping ratios along the Jones–Wenzl colour tower",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L492",
+  "targetLabel": "docs/coordination/owner-rulings.md#L685",
   "tags": {
     "roles": [
       "adjudicator",

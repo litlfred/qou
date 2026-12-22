@@ -41,7 +41,7 @@ By Borel's theorem, $\mathrm{rk}\,K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q} = \math
 
 **Observation 1.** The figure-8 trace field $\mathbb{Q}(\zeta_3)$ is not a subfield of $\mathbb{Q}(\zeta_5)$. The field $\mathbb{Q}(\zeta_5)$ contains no real quadratic imaginary subfield other than $\mathbb{Q}$. A decomposition inside $B(\mathbb{Q}(\zeta_5))$ cannot include the figure-8 knot.
 
-**Observation 2.** The Borromean rings expand the natural compositum ([`recursive-atom-atlas`](../appendix-knot-periodic-table/recursive-atom-atlas.md)). Two ideal regular octahedra of shape parameter $i$ define the geometry ([`binding-scale-catalan`](../mass-theory/binding-scale-catalan.md)). The volume is $\mathrm{Vol}(\mathcal{B}_3) = 8G = 8\,\mathrm{Cl}_2(\pi/4)$. The trace field of $\mathcal{B}_3$ is $\mathbb{Q}(i) = \mathbb{Q}(\zeta_4)$. Combining the figure-8, Borromean, and Bring fields produces the compositum $\mathbb{Q}(\zeta_{60}) = \mathbb{Q}(\zeta_3, \zeta_4, \zeta_5)$. This field has degree 16 over $\mathbb{Q}$ and Bloch-group rank $r_2(\mathbb{Q}(\zeta_{60})) = 8$. The figure-8 and Borromean contributions occupy two distinct 1-dimensional lines. The remaining 6 dimensions remain available for the decomposition.
+**Observation 2.** The Borromean rings expand the natural compositum ([`recursive-atom-atlas`](../appendix-knot-periodic-table/recursive-atom-atlas.md)). Two ideal regular octahedra of shape parameter $i$ define the geometry ([`binding-scale-catalan`](../mass-theory/binding-scale-catalan.md)). The volume is $\mathrm{Vol}(\mathcal{B}_3) = 8G = 8\,\mathrm{Cl}_2(\pi/2)$. The trace field of $\mathcal{B}_3$ is $\mathbb{Q}(i) = \mathbb{Q}(\zeta_4)$. Combining the figure-8, Borromean, and Bring fields produces the compositum $\mathbb{Q}(\zeta_{60}) = \mathbb{Q}(\zeta_3, \zeta_4, \zeta_5)$. This field has degree 16 over $\mathbb{Q}$ and Bloch-group rank $r_2(\mathbb{Q}(\zeta_{60})) = 8$. The figure-8 and Borromean contributions occupy two distinct 1-dimensional lines. The remaining 6 dimensions remain available for the decomposition.
 
 **Observation 3.** The mass-bearing spectrum supplies a finite enumeration of hyperbolic knots ([`recursive-atom-atlas`](../appendix-knot-periodic-table/recursive-atom-atlas.md)).
 
@@ -151,7 +151,7 @@ The algebraic constraints are as follows:
 - $2/(3\pi)$ is positive, hence nonzero.
 - The existence of the finite multi-set $\{(K_i, n_i)\}$ is taken as a hypothesis; it is not established.
 - Conditional on that decomposition, the Bloch-group class realising the zero mode exists.
-- The linear independence of $\{2/(3\pi), \mathrm{Cl}_2(\pi/3), \mathrm{Cl}_2(\pi/4)\}$ over $\mathbb{Q}$ is taken as a hypothesis; it is not established.
+- The linear independence of $\{2/(3\pi), \mathrm{Cl}_2(\pi/3), \mathrm{Cl}_2(\pi/2)\}$ over $\mathbb{Q}$ is taken as a hypothesis; it is not established.
 - Conditional on that independence hypothesis, no $\mathbb{Z}$-linear combination of $D[Z_{4_1}]$ and $D[Z_{\mathcal{B}_3}]$ equals $2/(3\pi)$.
 
 The decomposition requires at least one hyperbolic knot beyond the figure-8 and Borromean rings. The remaining task identifies $\mathcal{K}_{\mathrm{Bring}}$ and confirms the integer relation across the remaining cyclotomic-sector values.

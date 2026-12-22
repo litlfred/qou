@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L488",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L488",
+      "ref": "docs/coordination/owner-rulings.md#L681",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L681",
       "quote": "Carry both until F3d (Recommended)"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 488"
+      "note": "from owner-rulings.md line 681"
     }
   ],
   "summary": "Slot chart: carry both h·ln Z (Z = ∏1/R_k = \\ | τx\\ | ²/τ(x†x), the pairing fidelity) and Σg(1/R_k) as research columns until F3d's radial pexp decides ln vs polylog",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L488",
+  "targetLabel": "docs/coordination/owner-rulings.md#L681",
   "tags": {
     "roles": [
       "adjudicator",

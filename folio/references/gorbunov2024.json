@@ -5,9 +5,9 @@
     "docId": "sm10137-eng",
     "dir": "library/sm10137-eng",
     "pdf": "library/sm10137-eng/sm10137_eng.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 26,
-    "sections": 43
+    "sections": 10
   },
   "type": "article-journal",
   "title": "Rate of convergence in the central limit theorem for the determinantal point process with Bessel kernel",

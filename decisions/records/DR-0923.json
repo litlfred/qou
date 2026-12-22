@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L31",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L31",
+      "ref": "docs/coordination/owner-rulings.md#L218",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L218",
       "quote": "fix so it is correctlt stated/proved … Re-tag structural (Recommended)"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 31"
+      "note": "from owner-rulings.md line 218"
     }
   ],
   "summary": "`thm:wedderburn-mass-formula` is restated and reproved so the statement claims exactly what the narrative proof and the Lean prove; `prop:three-parameters-wedderburn` is re-tagged…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L31",
+  "targetLabel": "docs/coordination/owner-rulings.md#L218",
   "tags": {
     "roles": [
       "adjudicator",

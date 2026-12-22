@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2ec5b96c573a",
+          "ts": "4e5b251fe7f5",
+          "lean": "a9d7c7f06d10",
+          "lean_statement": "6ce9594a0f69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:54.066Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Scope sentence and narrower title added (owner card 2026-12-22): the statement now says the Lean proves the Hecke normal form of the Borromean word only, which is what exists_in_hecke proves."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:09:54.066Z"
+}

@@ -1,5 +1,14 @@
 # Φ_8 universality across all 10 pair-differences — PROTON-CONDITIONAL (2026-06-01)
 
+> **Update 2026-12-22.** The table below was computed from the convention-C
+> Habiro coefficients. Re-run on the committed convention-D coefficients
+> (`computations/habiro-coefficients-*.witness.json`), no partial sum $S_M$ is
+> divisible by $\Phi_8$ in the available range for any of the ten pairs, and
+> $\Delta a_7(\zeta_8)$ no longer cancels $S_6$. The boundaries 7, 12 and 15
+> are therefore statements about convention C only. The number-theoretic part
+> (`[4]_q = [8]_q = 0` at $\zeta_8$, the $\Phi_8$ content of $(u;u)_M$) is
+> unchanged. Witnesses: `computations/qbeta/qbeta-habiro-*.witness.json`.
+
 > Tests whether the universal M_first_Φ_8 = 7 boundary (PR #1625
 > Tracks 1 + 2) extends from the 3 atomic-step pairs to all 10
 > pair-differences among {p, n, D, ³He, ⁴He}.

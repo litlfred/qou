@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-26T22:54:16.412477+00:00",
-  "commitSha": "d16131a23bb465e1a44afaef90ece0c739966cce",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:10:46.520933+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "over_row_weights_are_EXACTLY_zero_at_every_n_tested",
@@ -27,24 +27,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 26,
   "computation": "qbeta-two-row-zeros-exact-computed-route",
   "scriptFile": "qbeta_two_row_zeros_exact_on_computed_route_probe.py",
-  "scriptHash": "856eab15d809",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "6c60131f93dc",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -60,56 +65,56 @@
         "shapes": 2,
         "over_row_shapes": 0,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "1.00000000000000000000000000000000000000000000000000000000000"
+        "sum_of_kept_weights_times_dim": "1.00000000000000000000000000000000000000000000000000267276471"
       },
       {
         "n": 3,
         "shapes": 3,
         "over_row_shapes": 1,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.752702113251965401593779351620236137830175598874906408058882"
+        "sum_of_kept_weights_times_dim": "0.752702113251965401593779351620236137830175598874903735294172"
       },
       {
         "n": 4,
         "shapes": 5,
         "over_row_shapes": 2,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.566560471293974549428549134840957935233064331645055143720860"
+        "sum_of_kept_weights_times_dim": "0.566560471293974549428549134840957935233064331645052470956149"
       },
       {
         "n": 5,
         "shapes": 7,
         "over_row_shapes": 4,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.380418829335983697263318918061679732635953064415203211191660"
+        "sum_of_kept_weights_times_dim": "0.380418829335983697263318918061679732635953064415201206618127"
       },
       {
         "n": 6,
         "shapes": 11,
         "over_row_shapes": 7,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.255433432168036591339079132882887189611554931080596279030266"
+        "sum_of_kept_weights_times_dim": "0.255433432168036591339079132882887189611554931080594274456733"
       },
       {
         "n": 7,
         "shapes": 15,
         "over_row_shapes": 11,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.161356659594086593046889223676772076013077290812287568880743"
+        "sum_of_kept_weights_times_dim": "0.161356659594086593046889223676772076013077290812285898402799"
       },
       {
         "n": 8,
         "shapes": 22,
         "over_row_shapes": 17,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.101928597890953455242494498691082097592865023866484814997578"
+        "sum_of_kept_weights_times_dim": "0.101928597890953455242494498691082097592865023866483478615223"
       },
       {
         "n": 9,
         "shapes": 30,
         "over_row_shapes": 25,
         "all_exactly_zero": true,
-        "sum_of_kept_weights_times_dim": "0.0620254369606138586214246801119131392775218098287154634417752"
+        "sum_of_kept_weights_times_dim": "0.0620254369606138586214246801119131392775218098287142105833173"
       }
     ],
     "N_variables": 2,

@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1661",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
+  "decides": "How should the 4 MathlibExt Hopf and comodule files from 14117 be handled?",
+  "statement": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the same unbundling as 4748383dee (coactions `M → A ⊗ M`, convolution of `C →ₗ B` maps, `ConvDual := A →ₗ K`, the comodule structure on `L →ₗ L`), in the same PR as the VariationalBicomplex files, keeping declaration names, meaning, generality and the Mathlib-style namespaces; a file that cannot be unbundled without changing its meaning is held and the reason reported.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Unbundle them too",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1527",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1527",
+      "quote": "Unbundle them too"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMWRjpV6grTU2NidQVHrNnVW"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/MathlibExt/`"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1527"
+    }
+  ],
+  "summary": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1527",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
