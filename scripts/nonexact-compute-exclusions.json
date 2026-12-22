@@ -38,7 +38,7 @@
    "truncation": "test name: asserts the f64 is correctly rounded from the exact value"
   },
   "computations/exact_algebraic.py": {
-   "rootfind": "_self_test line 311: mp.findroot is the independent numeric cross-check of the exact CRootOf cut real_root_in([1,-2,3,-1],0,1); the exact value is produced by the cut, not by findroot"
+   "rootfind": "_self_test line 311: mp.findroot is the independent numeric cross-check of the exact CRootOf cut real_root_in([1,-2,3,-1],0,1); the exact value is produced by the cut, not by findroot | _self_test line 311: mp.findroot is the independent numeric cross-check of the exact CRootOf cut real_root_in([1,-2,3,-1],0,1); the exact value is produced by the cut, not by findroot; certified_poly_roots calls mp.polyroots for approximations only and certifies every root by disjoint Braess-Hadeler inclusion discs enclosed in interval arithmetic (raises otherwise), so the value is a cut with a proved remainder"
   },
   "qou-mass/src/qou_mass/_internal/exact_algebraic.py": {
    "rootfind": "generated mirror of computations/exact_algebraic.py (scripts/sync-qou-mass-vendor.py); its self-test uses mp.findroot only as a cross-check of the exact CRootOf cut"
@@ -518,6 +518,51 @@
   },
   "computations/probes/junction_word_long_search/analyse.py": {
    "identify": "identify prints candidate closed forms beside the decimals of searched weights; numerically identified only, no check passes on it (qou-k455)"
+  },
+  "computations/probes/leray_dss_logphase_search.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): Newton on a Galerkin truncation of the backward self-similar Navier-Stokes profile system; transcendental, labelled \"numerical exploration, NOT a proof\" in its docstring; no value enters the paper"
+  },
+  "computations/probes/metallic_ladder_regime_test_probe.py": {
+   "fit": "Slice qou-n4ne (sdx8): the float LP is the object under test (does the LP solution regime change at the metallic rungs); conclusions are qualitative and no value is cited"
+  },
+  "computations/probes/mn_dpn_xq_habiro_element_probe.py": {
+   "identify": "Slice qou-n4ne (sdx8): a PSLQ diagnostic by design; results are printed as \"numerically identified by PSLQ, not proved\"; writes no witness"
+  },
+  "computations/probes/morita_ramanujan_qairy_connection_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): zeros of Re A(w, z) for the q-Airy function, transcendental; used only to place test points for the Morita connection check"
+  },
+  "computations/probes/nfold_ip_coupling_duality_gap_probe.py": {
+   "fit": "Slice qou-n4ne (sdx8): the LP relaxation and its coupling duality gap are the object of study (n-fold IP reformulation of the atom LP)"
+  },
+  "computations/probes/normalised_law_residual_shape_probe.py": {
+   "fit": "Slice qou-n4ne (sdx8): least-squares fit of the residual against AME 2020 (measured data) is the object of study: a residual-shape diagnostic, not a derivation"
+  },
+  "computations/probes/nucleon_pair_window_q_scan_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): bisects a boolean confinement predicate for window edges; q_N cross-checks the exact edge h^2 = sqrt(3) - 1 stated in the docstring, q_D has no closed form"
+  },
+  "computations/probes/nz_gluing_from_braid_monodromy_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): solves the cusped gluing equations numerically from many starts and keeps the geometric solution, checked by developing the holonomy; the shapes are not cited"
+  },
+  "computations/probes/positive_sector_operator_selection_probe.py": {
+   "fit": "Slice qou-n4ne (sdx8): the float LP is what this probe studied; superseded by the exact certificate computations/probes/sprt_exact_optimal_partition (docstring CORRECTION 2026-12-15)"
+  },
+  "computations/probes/positive_sector_q_stability_probe.py": {
+   "fit": "Slice qou-n4ne (sdx8): the float LP is what this probe studied; superseded by the exact certificate computations/probes/sprt_exact_optimal_partition (docstring CORRECTION 2026-12-15)"
+  },
+  "computations/probes/qbeta_5two_one_instanton_nodd_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): zero of a transcendental phase function of q, located as a diagnostic"
+  },
+  "computations/probes/qbeta_5two_route21_cut_avoidance_proved_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): phi + theta(phi) = pi is transcendental in phi (theta = arg of a root of the reduced cubic); the crossing is located numerically for the vacuity gate; the cubic roots themselves are certified"
+  },
+  "computations/probes/qbeta_5two_route36_vside_nonvacuity_probe.py": {
+   "rootfind": "Slice qou-n4ne (sdx8): sign-change bisection (solver=bisect) on brackets found by a sweep, for a symmetric function of the cubic roots, transcendental in phi; the cubic roots and phi_0 are exact or certified"
+  },
+  "computations/probes/qbeta_5two_route24_integral_evaluation_probe.py": {
+   "identify": "Slice qou-n4ne (sdx8): PSLQ relations are labelled in the witness (identification_status: numerical, not proved); the sum rule is recorded as \"verified to 80 dps, unproved\""
+  },
+  "computations/probes/qbeta_5two_route25_rogers_trace_probe.py": {
+   "identify": "Slice qou-n4ne (sdx8): PSLQ relations are labelled in the witness (identification_status: numerical, not proved); the sum rule is recorded as \"verified to 80 dps, unproved\""
   }
  },
  "rust": {
