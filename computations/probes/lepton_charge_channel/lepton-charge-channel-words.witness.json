@@ -297,5 +297,10 @@
   }
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1; never reads q0"
+ "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1; never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:58:41.046569+00:00",
+ "scriptFile": "lepton_charge_channel_words_probe.py",
+ "scriptHash": "4bcb3d0e9d44",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

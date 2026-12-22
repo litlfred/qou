@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Algebraic-geometric dilogarithm equivalence: $\\Phi_n(x; q)$ poles map to ideal-tetrahedron cusps",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit",
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
     "papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume",
     "papers/quantum-observable-universe/blocks/prop-phi-b-unitary-bar-odd"
   ],

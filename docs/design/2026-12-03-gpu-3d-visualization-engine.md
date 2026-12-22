@@ -514,6 +514,7 @@ computation. To be measured before any claim.
 2. Run (a) the existing exact `fmpq` sweep at q = 3/2; (b) a new Rust CPU
    sweep mod p for 4–8 primes, then Chinese remaindering and rational
    reconstruction. Pass: the two rationals are **identical**, byte for byte.
+   *Done 2026-12-22, passed:* `computations/probes/tower_mod_p_gate/RESULT.md`.
 3. Port step (b)'s kernel to WGSL and run it with `wgpu` on a software GPU
    (no hardware needed). Pass: residues identical to (b) for every prime.
 4. Only then time (b) and (c) on real hardware at ¹²C size, and report time
@@ -581,6 +582,9 @@ standard answer:
 - **Fractional powers of q.** The eigenvalues are q^{c(c+2)/4}, so work in the
   variable s = q^{1/4}. Then every matrix entry is a rational function of s
   with integer coefficients.
+  *Checked 2026-12-22:* s is not needed. The labels c in V_k ⊗ V_k are even, so
+  c(c+2)/4 is an integer and every entry is rational in q itself
+  (`computations/probes/tower_mod_p_gate/RESULT.md`).
 
 Then each trace J_k(W) is a Laurent polynomial (or rational function) in s
 with integer coefficients. Computed **mod p** at many sample values s ∈ F_p,

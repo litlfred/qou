@@ -38,10 +38,10 @@ This is a **consistency theorem**, not the proof of
 `QuantumObservableUniverse.exists_instance`.  The witness does not see `q`:
 the braiding is the symmetric flip and `θ = 𝟙`, i.e. it sits at the classical
 point `q = 1` that `CategoricalFoundations` describes as a member of the class.
-The owner chose to keep the `exists_instance` sorry until a q-faithful witness
-exists (Rep(U_q(sl₂))).  Note for that witness: the snake identities make `A`
-dualizable, so `A` must be a finite object; `O_q(SU(2))` itself cannot serve,
-and the natural candidate is `A = End(V)`.
+The q-faithful witness is `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`, which
+proves `exists_instance`.  In any witness the snake identities make `A`
+dualizable, so `A` is a finite object and `O_q(SU(2))` itself cannot serve; that
+one takes `A = End(U)`.
 
 Pure algebra: no empirical value, no field, no analytic input.
 -/

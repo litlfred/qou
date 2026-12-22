@@ -19,7 +19,8 @@ theorem coord_zero_outside_face (f : Fin nF) (x : S.Surf)
     (ha : x ∈ S.openStar (S.fA f)) (hb : x ∈ S.openStar (S.fB f)) (hc : x ∈ S.openStar (S.fC f)) :
     (∀ w : Fin nV, w ∉ S.face f → x.1 w = 0) ∧
       x.1 (S.fA f) + x.1 (S.fB f) + x.1 (S.fC f) = 1 := by
-  obtain ⟨hp0, hp1, g, hg⟩ := x.2
+  obtain ⟨hp0, hp1, _, hgF, hg⟩ := x.2
+  obtain ⟨g, -, rfl⟩ := Finset.mem_image.1 hgF
   have hsub : S.face f ⊆ S.face g := by
     intro v hv
     simp only [TriSurface.face, Finset.mem_insert, Finset.mem_singleton] at hv
