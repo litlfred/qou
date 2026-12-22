@@ -377,3 +377,6 @@ Lane C progress (thread "Drain the exposition backlog lane"): 20 beans closed as
 ## 2026-12-22 drain lane D3 (part 2) progress
 
 All 209 items in D3-10v9-part2.tsv swept on main 11ee557d6c2. 8 closed with quoted evidence (qou-0w42, qou-g7f6, qou-nmpr, qou-2pnv, qou-04ub, qou-l2ob and two earlier). 1 precision fix prepared (qou-hgm6, mpmath patch in /mnt/project-files/drain-d3-2026-12-22/). 3 released with notes. 7 are claimed by other threads and were skipped. Three content items (parameter-locality block, idt1 supersede, qou-na7x Lean port) are on one owner card in thread "Prove the 3D binding network conjectures". The rest are open research items, last touched within the past week, with nothing to close mechanically.
+
+## 2026-12-22 resurgence lane — afternoon
+#17089 merged (qou-fh47 completed). #17106 renumbered to DR-1166..1169 (head 951c3b2f71). #17129 (25169ce2fb) and #17137 (110307a9f9) queued with the steward. qou-l4t2 scoping audit done; owner card for the next step. qou-tr5s stage 2 built, owner card before PR.
