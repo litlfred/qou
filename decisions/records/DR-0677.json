@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L836",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L836",
+      "ref": "docs/coordination/owner-rulings.md#L1024",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1024",
       "quote": "Upgrade all to AME2020 … use on ame2020 soruce for all infra"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 836"
+      "note": "from owner-rulings.md line 1024"
     }
   ],
   "summary": "AME2020 is the one source for every nuclear mass and binding value in compute (Python and Rust): the AME2020_* named inputs are computed from…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L836",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1024",
   "tags": {
     "roles": [
       "adjudicator",

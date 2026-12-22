@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L42",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L42",
+      "ref": "docs/coordination/owner-rulings.md#L225",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L225",
       "quote": "Lean and wording together"
     },
     {
@@ -87,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 42"
+      "note": "from owner-rulings.md line 225"
     }
   ],
   "summary": "knots-particles-confinement agreement fails: fix the Lean and the wording together, in one math PR",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L42",
+  "targetLabel": "docs/coordination/owner-rulings.md#L225",
   "tags": {
     "roles": [
       "adjudicator",

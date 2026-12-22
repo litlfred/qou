@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1280",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "decides": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "statement": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Departure from classical (h-order)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1257",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1257",
+      "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14068",
+      "url": "https://github.com/litlfred/qou/pull/14068"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ase8"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1257"
+    }
+  ],
+  "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1257",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14068",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

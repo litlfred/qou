@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1655",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "decides": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "statement": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1535",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1535",
+      "quote": "Restate chart too, admit probes … I rewrite the Lerch and harmonic stages with explicit inverses and drop the Mathlib hypergeometric link; only the probes are admitted. A few more hours."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1535"
+    }
+  ],
+  "summary": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1535",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L124",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L124",
+      "ref": "docs/coordination/owner-rulings.md#L307",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L307",
       "quote": "Wire c = q₀² (PR, no merge)"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 124"
+      "note": "from owner-rulings.md line 307"
     }
   ],
   "summary": "Production Coulomb uses the cell c = q₀² (was the selected c = 1)",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L124",
+  "targetLabel": "docs/coordination/owner-rulings.md#L307",
   "tags": {
     "roles": [
       "adjudicator",

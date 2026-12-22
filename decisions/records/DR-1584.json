@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1584",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
+  "decides": "Restate the Hodge-dual CKM premise as a CP-odd holomorphic coupling map?",
+  "statement": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and CP-odd (anticommutes with the real structure of Bring's curve), and non-zero. By the proved CP-parity reduction (R9) this is equivalent to the up coupling being the Hodge dual of the down coupling, and it names what is assumed.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate as CP-odd map",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1462",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1462",
+      "quote": "Restate as CP-odd map"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
+    },
+    {
+      "kind": "file",
+      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `CpOddHolomorphicCouplingMap`, `cpOddCouplingMap_iff_hodgeDualSpurionBridge` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6d; PR #15461"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1462"
+    }
+  ],
+  "summary": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1462",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

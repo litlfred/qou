@@ -1,0 +1,138 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1436",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "decides": "Keep building the rest of P4 without waiting for review?",
+  "statement": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR #14587.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep going on P4",
+      "chosen": true
+    },
+    {
+      "label": "Pause for my review",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L128",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L128",
+      "quote": "Keep going on P4"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSCs7itLeTQ598wcQnXrQrr"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14587",
+      "url": "https://github.com/litlfred/qou/pull/14587"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14395",
+      "url": "https://github.com/litlfred/qou/pull/14395"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14576",
+      "url": "https://github.com/litlfred/qou/pull/14576"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #14395; PRs #14576, #14587"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 128"
+    }
+  ],
+  "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L128",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14587",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14395",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14576",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

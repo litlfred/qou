@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L91",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L91",
+      "ref": "docs/coordination/owner-rulings.md#L274",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L274",
       "quote": "Do all of these, C first … Can we compute charge? Not as a difference but more directly?"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 91"
+      "note": "from owner-rulings.md line 274"
     }
   ],
   "summary": "Direct β⁻ Q: run route C first (charge-symmetric per-conversion strong step, preregistered probe), then route B (the tritium 15-strand decay word generalised to a nucleon inside…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L91",
+  "targetLabel": "docs/coordination/owner-rulings.md#L274",
   "tags": {
     "roles": [
       "adjudicator",

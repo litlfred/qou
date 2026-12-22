@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L728",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L728",
+      "ref": "docs/coordination/owner-rulings.md#L914",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L914",
       "quote": "Record x2 as a reading"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 728"
+      "note": "from owner-rulings.md line 914"
     }
   ],
   "summary": "The two-body ×2 reading of the n−p strong unit is recorded as a reading only; no Lean class, no row",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L728",
+  "targetLabel": "docs/coordination/owner-rulings.md#L914",
   "tags": {
     "roles": [
       "adjudicator",

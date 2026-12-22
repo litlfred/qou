@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1749",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
+  "decides": "Place the signed collision-network figure in the paper?",
+  "statement": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own PR.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Place after that result",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L24",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L24",
+      "quote": "Place after that result"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`fig:collision-network-class` (`quantum-networks-and-entanglement/collision-network-class-figure.ts`); `figures/collision-network-class.provenance.json`; generator `computations/figures/collision_network_class/`"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 24"
+    }
+  ],
+  "summary": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L24",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L463",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L463",
+      "ref": "docs/coordination/owner-rulings.md#L649",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L649",
       "quote": "C: adopt it, pre-register tie-break"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 463"
+      "note": "from owner-rulings.md line 649"
     }
   ],
   "summary": "Linking number = generation is adopted as the lepton flavour grading; τ is a T(2,6) closure with lk 3, chosen between two classes by a pre-registered tie-break",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L463",
+  "targetLabel": "docs/coordination/owner-rulings.md#L649",
   "tags": {
     "roles": [
       "adjudicator",

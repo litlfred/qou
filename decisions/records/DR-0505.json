@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L678",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L678",
+      "ref": "docs/coordination/owner-rulings.md#L864",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L864",
       "quote": "Palatini identity,B3 parity + traces,Bring Schur no-go,Photon closure"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 678"
+      "note": "from owner-rulings.md line 864"
     }
   ],
   "summary": "Four notebook items become small Lean files, with no physics claims attached",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L678",
+  "targetLabel": "docs/coordination/owner-rulings.md#L864",
   "tags": {
     "roles": [
       "adjudicator",

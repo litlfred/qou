@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L161",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L161",
+      "ref": "docs/coordination/owner-rulings.md#L344",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L344",
       "quote": "do your best at resolving. if slavable do so. if not relevant to paper/not used downstream/not needed for expostion than maybe retired/deprecated. if revoverable restarte and bean up to fix as needed"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 161"
+      "note": "from owner-rulings.md line 344"
     }
   ],
   "summary": "Owner items from the narrative-proof review are resolved by agents: salvage, restate (with a bean), or retire if unused",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L161",
+  "targetLabel": "docs/coordination/owner-rulings.md#L344",
   "tags": {
     "roles": [
       "adjudicator",

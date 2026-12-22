@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L327",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L327",
+      "ref": "docs/coordination/owner-rulings.md#L513",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L513",
       "quote": "Drop nucleon energy is sum"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 327"
+      "note": "from owner-rulings.md line 513"
     }
   ],
   "summary": "Drop the reading \"nucleon energy = linear sum of crossing trace values\"",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L327",
+  "targetLabel": "docs/coordination/owner-rulings.md#L513",
   "tags": {
     "roles": [
       "adjudicator",

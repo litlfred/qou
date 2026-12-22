@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1312",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a…",
+  "decides": "Close mixed-sign homogeneous MFW equality how?",
+  "statement": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a backup, and a concrete Lean HOMFLY (Ocneanu) trace instance is built to discharge the Markov-trace hypotheses.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "named-choices",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do both 1 and 2",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1291",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1291",
+      "quote": "Do both 1 and 2 … also 3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14190",
+      "url": "https://github.com/litlfred/qou/pull/14190"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7lyl"
+    },
+    {
+      "kind": "file",
+      "ref": "Owner"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1291"
+    }
+  ],
+  "summary": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1291",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14190",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

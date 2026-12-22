@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L173",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L173",
+      "ref": "docs/coordination/owner-rulings.md#L356",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L356",
       "quote": "When quoting the paper with a mistake, make sure that it is indicated somewhere with the nature of the mistake and the deviation reason for that from what was in the paper to what is in qou. May be added to the bibliographic data/ provenance data"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 173"
+      "note": "from owner-rulings.md line 356"
     }
   ],
   "summary": "When QOU quotes a source that contains a mistake, record the mistake and the deviation",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L173",
+  "targetLabel": "docs/coordination/owner-rulings.md#L356",
   "tags": {
     "roles": [
       "adjudicator",

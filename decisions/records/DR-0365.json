@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L538",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L538",
+      "ref": "docs/coordination/owner-rulings.md#L724",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L724",
       "quote": "lean assertions/citations to start from papers as neede. point linkages (e.g. Lam-Ply... KKS)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 538"
+      "note": "from owner-rulings.md line 724"
     }
   ],
   "summary": "Lean the cited results from the ingested papers as needed, and make the linkages between them explicit (e.g",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L538",
+  "targetLabel": "docs/coordination/owner-rulings.md#L724",
   "tags": {
     "roles": [
       "adjudicator",

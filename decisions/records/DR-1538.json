@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1538",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge steward and platform-repin standing grant, 11:09Z 2026-12-16 to about 23:10Z 2026-12-16: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to…",
+  "decides": "Merge steward and platform-repin standing grant, 11:09Z 2026-12-16 to about 23:10Z 2026-12-16: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to…",
+  "statement": "Merge steward and platform-repin standing grant, 11:09Z 2026-12-16 to about 23:10Z 2026-12-16: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to ready once its work is done and has passed an independent agent check, and repin qou's platform layers (`index.config.json` / `index.lock.json`) as upstream platform commits land.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
+    "transcendental",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L97",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L97",
+      "quote": "+12 hrs merge + reping window … work more beans milestonses epics /launch sibings"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-swm2"
+    },
+    {
+      "kind": "file",
+      "ref": "session `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (`qou-swm2`); `index.config.json`"
+    }
+  ],
+  "decidedAt": "2026-12-16",
+  "raisedAt": "2026-12-16",
+  "history": [
+    {
+      "at": "2026-12-16",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 97"
+    }
+  ],
+  "summary": "Merge steward and platform-repin standing grant, 11:09Z 2026-12-16 to about 23:10Z 2026-12-16: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to…",
+  "createdAt": "2026-12-16",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L97",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

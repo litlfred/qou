@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1360",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
+  "decides": "How should the all-generators PR pass the new Matrix-to-End check?",
+  "statement": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is `LinearMap.trace`, and the Markov, tower and Jones–Wenzl proofs use the entry lemmas. The matrix-use ratchet shows no crossing; `AetherTLCellMarkovJW` and `AetherTLCellTower` drain to T2, `AetherTLCellModule` and `AetherTLCellMarkov` to T3.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Full End restatement",
+      "chosen": true
+    },
+    {
+      "label": "Matrix only in the cell module file",
+      "chosen": false
+    },
+    {
+      "label": "Admit all 4 files as coordinates",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1302",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1302",
+      "quote": "Full End restatement"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyNdCJdWPPRShi6vrpvXDC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13152",
+      "url": "https://github.com/litlfred/qou/pull/13152"
+    },
+    {
+      "kind": "file",
+      "ref": "#13152"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1302"
+    }
+  ],
+  "summary": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13152",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

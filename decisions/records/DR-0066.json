@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L249",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L249",
+      "ref": "docs/coordination/owner-rulings.md#L432",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L432",
       "quote": "Ok. Document this is a dead end."
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 249"
+      "note": "from owner-rulings.md line 432"
     }
   ],
   "summary": "The Galerkin route to a backward DSS Leray profile is closed as a dead end (scope a)",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L249",
+  "targetLabel": "docs/coordination/owner-rulings.md#L432",
   "tags": {
     "roles": [
       "adjudicator",

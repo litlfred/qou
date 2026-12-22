@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L631",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L631",
+      "ref": "docs/coordination/owner-rulings.md#L817",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L817",
       "quote": "formalize first.... only reduce fittings from here on out.. do not add … and how do we exploiit pathexp/formal groups in mass tower derivation?"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 631"
+      "note": "from owner-rulings.md line 817"
     }
   ],
   "summary": "Formalise first; from now on only reduce fittings, never add one",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L631",
+  "targetLabel": "docs/coordination/owner-rulings.md#L817",
   "tags": {
     "roles": [
       "adjudicator",

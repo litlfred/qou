@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L294",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L294",
+      "ref": "docs/coordination/owner-rulings.md#L480",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L480",
       "quote": "how can coding agent avoid before sending to merge PR - day's photon PRs left 11 knowledge-graph nodes stale or missing,? improive process"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 294"
+      "note": "from owner-rulings.md line 480"
     }
   ],
   "summary": "Stale or missing block knowledge-graph nodes must be caught before a PR goes to merge",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L294",
+  "targetLabel": "docs/coordination/owner-rulings.md#L480",
   "tags": {
     "roles": [
       "adjudicator",

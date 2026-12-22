@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1494",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "decides": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "statement": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add proposition, fix mu_n",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1381",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1381",
+      "quote": "Add proposition, fix mu_n"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14986",
+      "url": "https://github.com/litlfred/qou/pull/14986"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14986, `prop:nucleon-q-tensor-element`, `conj:shared-spin-isospin-element`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1381"
+    }
+  ],
+  "summary": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1381",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14986",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

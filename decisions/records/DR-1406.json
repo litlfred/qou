@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1406",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
+  "decides": "Which Bohr and Zeeman work should I start as a draft math PR?",
+  "statement": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman algebra), then C (g = 2 from the U(1)-twisted categorical Dirac square); a Bohr-model subsection is added and every gap is stated formally.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A, B, then C (g = 2 from Dirac)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L53",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L53",
+      "quote": "A, B, then C (g = 2 from Dirac) … add in subsection on Bohr model and derive what we can.. formal state gaps. … The natural route to g = 2 is to square the categorical Dirac operator with a U(1) twist--> should we be using this all over?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/bohr-zeeman-2026-12-15/report.md`; branch `claude/bohr-model-zeeman-2026-12-15`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 53"
+    }
+  ],
+  "summary": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L53",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

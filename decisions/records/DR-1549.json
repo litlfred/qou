@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1549",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "decides": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "statement": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and gate agentic/lecturer second-person imperatives (`Notice what has (not )?happened`, `Notice how`, `Pause and`, `Stop and`, `Ask yourself`) in `L3` of `folio/pipeline/voice-leak-audit.ts`.",
+  "topics": [],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L89",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L89",
+      "quote": "remove \\\"Notice what has not happened yet: nothing has been counted.\\\" from the intro.. that's a one-voice audit failure... agentic language"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15407",
+      "url": "https://github.com/litlfred/qou/pull/15407"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #15407; `folio/quantum-observable-universe/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 89"
+    }
+  ],
+  "summary": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L89",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15407",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

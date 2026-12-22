@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L535",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L535",
+      "ref": "docs/coordination/owner-rulings.md#L721",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L721",
       "quote": "work - f10 is done, so the radial-trace conjecture becomes a proposition: proved, conditional on the symmetric [n]_q. The remaining open part is why the categorical definition picks M(−ρ). F9 also adds F10b's ladder log-determinant."
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 535"
+      "note": "from owner-rulings.md line 721"
     }
   ],
   "summary": "Work the remaining open part: why the categorical definition picks M(−ρ), i.e",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L535",
+  "targetLabel": "docs/coordination/owner-rulings.md#L721",
   "tags": {
     "roles": [
       "adjudicator",

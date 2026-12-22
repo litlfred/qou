@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L230",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L230"
+      "ref": "docs/coordination/owner-rulings.md#L413",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L413"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 230"
+      "note": "from owner-rulings.md line 413"
     }
   ],
   "summary": "The two-term Lagrangian trace also covers the β-decay half-life rate",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L230",
+  "targetLabel": "docs/coordination/owner-rulings.md#L413",
   "tags": {
     "roles": [
       "adjudicator",

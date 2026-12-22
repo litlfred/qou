@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L215",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L215"
+      "ref": "docs/coordination/owner-rulings.md#L398",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L398"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 215"
+      "note": "from owner-rulings.md line 398"
     }
   ],
   "summary": "The canonical α_em form stays open (qou-aemx); no form is chosen by its residual",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L215",
+  "targetLabel": "docs/coordination/owner-rulings.md#L398",
   "tags": {
     "roles": [
       "adjudicator",

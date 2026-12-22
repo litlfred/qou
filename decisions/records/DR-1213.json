@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1213",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "decides": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "statement": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter overview, the math-results table showing the standard state against the QOU state, the Named choices register back in For physicists, and a brief reason for the 36-row Standard Model table.",
+  "topics": [
+    "paper",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1180",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1180",
+      "quote": "please make sure intro is updated... key results are too long.. need to be more punchy., also they dont say anything on SM; new results have come in may need to tweak philos ramblings. also there SU2 is introduced before G. which is weid.; abstract needs update; chapter overviews need refersh; PBS Spacetime audience … PBS SpaceTime = dont get hung up in jargon. … also need that the N table comes int he physics section. the math resutlts table donest explain well current state vs new qou state … the intro should give a very brief explaination why SM has 36 terms"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/intro-refresh-2026-12-11`"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1180"
+    }
+  ],
+  "summary": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

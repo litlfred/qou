@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1238",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
+  "decides": "Reword N17 now that the logarithm in the slot functional is proved?",
+  "statement": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence of the levels remains chosen.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reword N17 (log derived)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1450",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1450",
+      "quote": "Reword N17 (log derived)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive the remaining mass-tower named choices\" (M5)"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1450"
+    }
+  ],
+  "summary": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1450",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

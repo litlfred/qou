@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L894",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L894",
+      "ref": "docs/coordination/owner-rulings.md#L1084",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1084",
       "quote": "Both, scored on full table first"
     },
     {
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 894"
+      "note": "from owner-rulings.md line 1084"
     }
   ],
   "summary": "Wire both odd-odd N = Z fixes (charge-symmetric strong labelling; the Pauli ladder counts the SU(4) label P, not T), each only after a preregistered full-table score",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L894",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1084",
   "tags": {
     "roles": [
       "adjudicator",

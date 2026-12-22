@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L904",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L904",
+      "ref": "docs/coordination/owner-rulings.md#L1094",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1094",
       "quote": "Surface braids on Bring"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 904"
+      "note": "from owner-rulings.md line 1094"
     }
   ],
   "summary": "pzsi (braid word to curve on Bring) takes the surface-braid route: σ₀, σ₁ to Dehn twists on Bring, research first and preregistered, no paper text",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L904",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1094",
   "tags": {
     "roles": [
       "adjudicator",

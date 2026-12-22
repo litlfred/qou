@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L29",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L29",
+      "ref": "docs/coordination/owner-rulings.md#L209",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L209",
       "quote": "One combined arm (Recommended) … #13354 arm_4: 0.556% / 9.63% / 18.4%; declare it production"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 29"
+      "note": "from owner-rulings.md line 209"
     }
   ],
   "summary": "The headline nuclear rows (binding, composite Q_β⁻, derived Q_α) report one combined arm, #13354 `arm_4_combined_ln_shared_hf_pauli_y1` (Lipkin–Nogami projection + shared-A-core…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L29",
+  "targetLabel": "docs/coordination/owner-rulings.md#L209",
   "tags": {
     "roles": [
       "adjudicator",

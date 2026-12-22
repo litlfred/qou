@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L410",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L410",
+      "ref": "docs/coordination/owner-rulings.md#L596",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L596",
       "quote": "for what cannot be moved to algenraic side, i would rather have one non-constructivist axiom that the other results dervice from … Adopt, strangler migration"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 410"
+      "note": "from owner-rulings.md line 596"
     }
   ],
   "summary": "One non-constructive axiom, migrated strangler-style: Lawvere `coev = 0` (locatedness)",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L410",
+  "targetLabel": "docs/coordination/owner-rulings.md#L596",
   "tags": {
     "roles": [
       "adjudicator",

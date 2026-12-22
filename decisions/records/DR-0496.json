@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L669",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L669",
+      "ref": "docs/coordination/owner-rulings.md#L855",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L855",
       "quote": "Wire twist, regenerate (Rec.) … Fix all to rulings (Rec.) … Keep open (Rec.) … ill try to find and put... … only ipload into qou-private!!! … can we use those pdfs... can get requested- not open acess"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 669"
+      "note": "from owner-rulings.md line 855"
     }
   ],
   "summary": "β-stability line, dictionary alignment, meson, Turaev upload; uploaded PDFs private",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L669",
+  "targetLabel": "docs/coordination/owner-rulings.md#L855",
   "tags": {
     "roles": [
       "adjudicator",

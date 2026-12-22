@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L806",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L806",
+      "ref": "docs/coordination/owner-rulings.md#L994",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L994",
       "quote": "Centre average per prime piece … I think we need one that is has multiplicative or at least search for one."
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 806"
+      "note": "from owner-rulings.md line 994"
     }
   ],
   "summary": "The averaged mass-tower chart is taken per prime piece and multiplied: R̂_k(L₁ # L₂) = R̂_k(L₁)·R̂_k(L₂) on the canonical decomposition",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L806",
+  "targetLabel": "docs/coordination/owner-rulings.md#L994",
   "tags": {
     "roles": [
       "adjudicator",

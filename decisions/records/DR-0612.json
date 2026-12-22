@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L749",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L749",
+      "ref": "docs/coordination/owner-rulings.md#L936",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L936",
       "quote": "Erratum: false as stated (Rec.)"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 749"
+      "note": "from owner-rulings.md line 936"
     }
   ],
   "summary": "Foth–Leitner Lemma 3.6 (rank of a quatrisson 4-vector divisible by 4) is false as stated",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L749",
+  "targetLabel": "docs/coordination/owner-rulings.md#L936",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L382",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L382",
+      "ref": "docs/coordination/owner-rulings.md#L568",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L568",
       "quote": "D1, D3 … pursue photon/cone speed, but it may be definitional, related to Reeb time step … somewhere something normalizes to 1 that forces c_q, or a trace is 0"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 382"
+      "note": "from owner-rulings.md line 568"
     }
   ],
   "summary": "Photon cone speed: record the identity, change no definition (D1), and search for a two-sided Reeb step (D3)",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L382",
+  "targetLabel": "docs/coordination/owner-rulings.md#L568",
   "tags": {
     "roles": [
       "adjudicator",

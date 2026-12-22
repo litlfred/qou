@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L437",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L437",
+      "ref": "docs/coordination/owner-rulings.md#L623",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L623",
       "quote": "Don't need to redirects from old old. Breaking changes are okay. Clean break"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 437"
+      "note": "from owner-rulings.md line 623"
     }
   ],
   "summary": "Site moves need no redirect from the old address: a clean break",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L437",
+  "targetLabel": "docs/coordination/owner-rulings.md#L623",
   "tags": {
     "roles": [
       "adjudicator",

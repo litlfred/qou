@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L395",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L395",
+      "ref": "docs/coordination/owner-rulings.md#L581",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L581",
       "quote": "Add the \\\"applies only at a root of unity\\\" remark to the paper (bean qou-r4ky)."
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 395"
+      "note": "from owner-rulings.md line 581"
     }
   ],
   "summary": "Add the \"applies only at a root of unity\" remark to the paper",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L395",
+  "targetLabel": "docs/coordination/owner-rulings.md#L581",
   "tags": {
     "roles": [
       "adjudicator",

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L750",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L750",
+      "ref": "docs/coordination/owner-rulings.md#L937",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L937",
       "quote": "Prop 4.2 is right (Rec.)"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 750"
+      "note": "from owner-rulings.md line 937"
     }
   ],
   "summary": "Foth–Leitner erratum E4.2: Proposition 4.2 is right; the sentence before it is corrected to g(ρ) = (1+ρ²)(1+3ρ⁴)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L750",
+  "targetLabel": "docs/coordination/owner-rulings.md#L937",
   "tags": {
     "roles": [
       "adjudicator",

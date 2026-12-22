@@ -2,13 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1166",
   "status": "decided",
-  "kind": "change-set",
-  "title": "C1 q-difference operator beans: close the answered one, park the programme",
-  "decides": "What should happen to the 12 C1-operator beans?",
-  "statement": "qou-vnik completed (answered on main by ThetaSlopeArithmetic); one preregistered exact probe of C1 at x = q^-2 (qou-qbe9x); 10 beans parked.",
+  "kind": "ruling",
+  "title": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
+  "decides": "Which vertical weight should fix the chart, and therefore ν_q?",
+  "statement": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with c_q = 1. Draft wording for `def:q-navier-stokes` and a corrected `rem:planck-reynolds` (single chart: Re(N) = 2N, independent of q) go on PR #13091 for block-by-block review.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "resurgence"
+    "swarm"
   ],
   "participants": [
     {
@@ -18,56 +19,76 @@
       "role": "decider"
     },
     {
-      "id": "agent:resurgence-lane-thread",
-      "name": "Resurgence and alien-calculus lane thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Close W7, probe x=q^-2, park 10",
+      "label": "q-connection: Reeb step weight ħ_q",
       "chosen": true
     },
     {
-      "label": "Staff the whole programme now",
+      "label": "Exterior derivative: weight 1",
       "chosen": false
     },
     {
-      "label": "Park all 12",
-      "chosen": false
-    },
-    {
-      "label": "Scrap the C1-to-curve bridge",
+      "label": "Record only, change nothing",
       "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCUDMT9NY5n36f88rEMQJeD"
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L182",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L182",
+      "quote": "q-connection: Reeb step weight ħ_q"
     }
   ],
-  "effects": [],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-15",
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13091",
+      "url": "https://github.com/litlfred/qou/pull/13091"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0nqs"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md` §8–§9; PR #13091; bean `qou-0nqs`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 182"
     }
   ],
-  "summary": "C1 q-difference operator beans: close the answered one, park the programme",
-  "createdAt": "2026-12-15",
-  "priority": "normal",
+  "summary": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L182",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -81,11 +102,18 @@
       },
       {
         "provider": "agent",
-        "id": "resurgence-lane-thread",
-        "displayName": "Resurgence and alien-calculus lane thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

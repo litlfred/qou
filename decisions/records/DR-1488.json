@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1488",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "decides": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "statement": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2, qou-gdvu) are scrapped with a note, because the citation is their status. The eight internal Lean gaps stay as one Lean tranche.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1375",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1375"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-76q6"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-aguv"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w8z3"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-xes2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gdvu"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1375"
+    }
+  ],
+  "summary": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1375",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

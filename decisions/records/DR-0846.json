@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L909",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L909",
+      "ref": "docs/coordination/owner-rulings.md#L1099",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1099",
       "quote": "Open the PR"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 909"
+      "note": "from owner-rulings.md line 1099"
     }
   ],
   "summary": "The Conditional gl₃ colour action (Jimbo half of Schur–Weyl for colour, under `LeviColourGl3Braiding`, no instance) goes in as a Lean-only PR; no prose change",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L909",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1099",
   "tags": {
     "roles": [
       "adjudicator",

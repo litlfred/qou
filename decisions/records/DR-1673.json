@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1673",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Each volume page on the site shows a one-paragraph scope (`partSummary` on the chapter reference that opens the volume; the front matter's on `introduction`), worded from the…",
+  "decides": "Use these four scope paragraphs on the volume pages?",
+  "statement": "Each volume page on the site shows a one-paragraph scope (`partSummary` on the chapter reference that opens the volume; the front matter's on `introduction`), worded from the 2026-12-18 three-volume ruling: Front matter \"Says where the results and key formulas are, and gives reading paths for physicists and for mathematicians.\"; I Mechanics \"The vacuum, braid interactions, models and three-dimensional quantum geometry, built from the categorical axioms; no particle is named.\"; II Elements \"Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.\"; III Empirics \"Sets the model's results beside experimental data, taking R = ℝ; each comparison cites the lemma or definition that defines the model and shows the result.\" Site only; not printed in the PDF; no block changes.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "site",
+    "mass",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Use the drafts as written",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L29",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L29",
+      "quote": "Use the drafts as written"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15149",
+      "url": "https://github.com/litlfred/qou/pull/15149"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uivm"
+    },
+    {
+      "kind": "file",
+      "ref": "paper manifest `quantum-observable-universe.ts`; bean qou-uivm; issue #15149; litlfred/folio-assistant-core#992, litlfred/cat-harness-tools#2687"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 29"
+    }
+  ],
+  "summary": "Each volume page on the site shows a one-paragraph scope (`partSummary` on the chapter reference that opens the volume; the front matter's on `introduction`), worded from the…",
+  "createdAt": "2026-12-20",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L29",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15149",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

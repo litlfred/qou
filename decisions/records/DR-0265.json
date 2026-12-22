@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L448",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L448",
+      "ref": "docs/coordination/owner-rulings.md#L634",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L634",
       "quote": "Not in use, retire (rec.)"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 448"
+      "note": "from owner-rulings.md line 634"
     }
   ],
   "summary": "The Hetzner folio / remote-MCP server is not in use; its deployment is retired to fsh-guts",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L448",
+  "targetLabel": "docs/coordination/owner-rulings.md#L634",
   "tags": {
     "roles": [
       "adjudicator",

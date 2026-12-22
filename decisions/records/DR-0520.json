@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L693",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L693",
+      "ref": "docs/coordination/owner-rulings.md#L879",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L879",
       "quote": "(non open access on qou-private is ok. there are sources out there,... fair use in ingest KG on qou/ is ok) / fair use = directly cited result / then get the snapshot around that result from pdf (in skills)"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 693"
+      "note": "from owner-rulings.md line 879"
     }
   ],
   "summary": "Non-open-access PDFs stay on `qou-private`; scholarly fair-use excerpts / cited-result snapshots in `qou/` KG are permitted",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L693",
+  "targetLabel": "docs/coordination/owner-rulings.md#L879",
   "tags": {
     "roles": [
       "adjudicator",

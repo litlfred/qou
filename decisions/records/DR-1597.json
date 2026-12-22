@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1597",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "decides": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "statement": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order hypothesis on the vacuum ring stated so that the time sign bit χ stays open.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Semifield, then named hypothesis",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1478",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1478",
+      "quote": "Semifield, then named hypothesis"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAxBGQoudSrf8HLPSfTBYxP"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1478"
+    }
+  ],
+  "summary": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1478",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

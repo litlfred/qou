@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L21",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L21",
+      "ref": "docs/coordination/owner-rulings.md#L201",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L201",
       "quote": "Formalise general n (Recommended) … Yes, V := ⊕ H_n (Recommended) … yes... fix the issues. get PRs green and ready for merge."
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 21"
+      "note": "from owner-rulings.md line 201"
     }
   ],
   "summary": "PR #13373 review findings: `prop:braid-action-tensor` is formalised for every n (far commutation and the braid relation for all adjacent generators of V^{⊗n}, and the homomorphism…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L21",
+  "targetLabel": "docs/coordination/owner-rulings.md#L201",
   "tags": {
     "roles": [
       "adjudicator",

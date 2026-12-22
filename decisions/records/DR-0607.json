@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L744",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L744",
+      "ref": "docs/coordination/owner-rulings.md#L931",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L931",
       "quote": "The skill declares no I/O contract --> these are a problem and needs QA check and then backfill across all harneses"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 744"
+      "note": "from owner-rulings.md line 931"
     }
   ],
   "summary": "Every skill declares an I/O contract (`input:` and `output:` in its front matter); a skill without one is a defect, found by a QA check and backfilled across all harnesses",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L744",
+  "targetLabel": "docs/coordination/owner-rulings.md#L931",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L368",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L368",
+      "ref": "docs/coordination/owner-rulings.md#L554",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L554",
       "quote": "separate qou, UGB and Fred2005 into own lean sub-KGs"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 368"
+      "note": "from owner-rulings.md line 554"
     }
   ],
   "summary": "Separate qou, UGB and Fred2005 into their own Lean sub-KGs",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L368",
+  "targetLabel": "docs/coordination/owner-rulings.md#L554",
   "tags": {
     "roles": [
       "adjudicator",

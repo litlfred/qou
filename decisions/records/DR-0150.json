@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L388",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L388",
+      "ref": "docs/coordination/owner-rulings.md#L574",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L574",
       "quote": "1y, 2y, 3y sibling, review downstream compute impact and refresh impacted witness dependecy cone, update subkungs, audits, rulings"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 388"
+      "note": "from owner-rulings.md line 574"
     }
   ],
   "summary": "The log form is the canonical binding functional; formalise its uniqueness; investigate the deuteron overshoot in a sibling",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L388",
+  "targetLabel": "docs/coordination/owner-rulings.md#L574",
   "tags": {
     "roles": [
       "adjudicator",

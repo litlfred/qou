@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L128",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L128",
+      "ref": "docs/coordination/owner-rulings.md#L311",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L311",
       "quote": "Confirm T(2,6), σ₀⁶σ₁⁻¹"
     }
   ],
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 128"
+      "note": "from owner-rulings.md line 311"
     }
   ],
   "summary": "Confirmed: τ is the T(2,6) link class, word σ₀⁶σ₁⁻¹",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L128",
+  "targetLabel": "docs/coordination/owner-rulings.md#L311",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1590",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "decides": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "statement": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\".",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1468",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1468",
+      "quote": "Vacuum algebra Vac(V)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "def:quantum-observable-universe 3(b), def:fundamental-object; branch claude/vacuum-algebra-qu-sweep-2026-12-18"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1468"
+    }
+  ],
+  "summary": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1468",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

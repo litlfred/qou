@@ -1,0 +1,130 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1450",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
+  "decides": "How far should the sl3 any-ring faithfulness proof go in this thread?",
+  "statement": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is not split off as a tracked bean.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep going to the full proof",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1336",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1336",
+      "quote": "Keep going to the full proof"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14408",
+      "url": "https://github.com/litlfred/qou/pull/14408"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14505",
+      "url": "https://github.com/litlfred/qou/pull/14505"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13014",
+      "url": "https://github.com/litlfred/qou/pull/13014"
+    },
+    {
+      "kind": "file",
+      "ref": "Sl3JimboFaithful, MurphyFirstRowIdeal"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1336"
+    }
+  ],
+  "summary": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14408",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14505",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13014",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

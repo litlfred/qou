@@ -2,13 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1164",
   "status": "decided",
-  "kind": "change-set",
-  "title": "Restate the Higgs linking conjecture to fit the photon ruling",
-  "decides": "Restate the Higgs linking conjecture to fit your photon ruling?",
-  "statement": "conj:categorical-higgs-mechanism says the photon is not a link, counts the three massive vector bosons as the linked ones, leaves the Higgs scalar out of the count, and keeps the Goldstone reading and the mass formula as the conjecture.",
+  "kind": "ruling",
+  "title": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "decides": "How should the entropy and phase-transition formulas be fixed?",
+  "statement": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition −tr_Ad∮ω_F∧*η_q and its surface-independence remark go to fsh-guts; the phase-transition boundary action is written with tr_M and labelled an ansatz whose integrand is not constructed.",
   "topics": [
     "decision-cards",
-    "electroweak"
+    "swarm"
   ],
   "participants": [
     {
@@ -18,52 +18,71 @@
       "role": "decider"
     },
     {
-      "id": "agent:backlog-lane-3-thread",
-      "name": "Backlog lane 3 thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Restate it",
+      "label": "Thermodynamic entropy; flag boundary",
       "chosen": true
     },
     {
-      "label": "Fix the photon sentence only",
+      "label": "Swap to tr_M, add caveats",
       "chosen": false
     },
     {
-      "label": "Leave it",
+      "label": "Keep tr_Ad, add caveats",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
       "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJdngqNCiBav76vJHMbZUnB"
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L180",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L180",
+      "quote": "Thermodynamic entropy; flag boundary"
     }
   ],
-  "effects": [],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-22",
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`information-theory/quantum-entropy.md`, `phase-transition-boundary.md`; Lean `QOU/Transcendental/Information/QuantumEntropyThermo.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 180"
     }
   ],
-  "summary": "Restate the Higgs linking conjecture to fit the photon ruling",
-  "createdAt": "2026-12-22",
+  "summary": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L180",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -77,8 +96,8 @@
       },
       {
         "provider": "agent",
-        "id": "backlog-lane-3-thread",
-        "displayName": "Backlog lane 3 thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],

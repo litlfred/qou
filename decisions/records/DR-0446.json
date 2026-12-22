@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L618",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L618",
+      "ref": "docs/coordination/owner-rulings.md#L804",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L804",
       "quote": "Use as drafted (Recommended) … All in ramblings"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 618"
+      "note": "from owner-rulings.md line 804"
     }
   ],
   "summary": "Introduction: the six key results go in as drafted; the whole former Overview opening is the Philosophical Ramblings",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L618",
+  "targetLabel": "docs/coordination/owner-rulings.md#L804",
   "tags": {
     "roles": [
       "adjudicator",

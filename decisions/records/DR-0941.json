@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L982",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L982",
+      "ref": "docs/coordination/owner-rulings.md#L1184",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1184",
       "quote": "Broken producers + B4 closure (Recommended) … C3 + C5 … Retire to fsh-guts (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 982"
+      "note": "from owner-rulings.md line 1184"
     }
   ],
   "summary": "Fix the broken producers and close B4; take C5 next; retire the he4 SDP probe to fsh-guts",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L982",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1184",
   "tags": {
     "roles": [
       "adjudicator",

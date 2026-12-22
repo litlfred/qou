@@ -3,7 +3,6 @@
   "id": "DR-1153",
   "status": "decided",
   "kind": "ruling",
-  "milestone": "qou-nt00",
   "title": "N-table Tier-1 drain enacted (19 -> 16 active counted choices): retire N65 and N50 as derived, merge N24 into N18, narrow N5 cutoff g in {1,2,3}, and narrow F3 & F12",
   "decides": "Which Tier-1 N-table reductions and free-factor narrowings should be enacted in the named-choices register?",
   "statement": "Enact all four Tier-1 N-table reductions reducing active counted choices from 19 to 16 (active IDs 21 -> 18, dependents 12 -> 9 under the 7 top-level roots): (1) retire N65 as derived from N64 and row-34 lattice Helmholtz-Yukawa Green's pole q = e^{a/xi}; (2) retire N50 as derived from N43 clauses (b) and (d) zero-fit raw Thomas orbit-orbit coefficient D_Thomas(q) = (q - 1)/(4q^2); (3) merge N24 into N18 via non-negative mass-excitation passivity above the unknot disjoint-union vacuum; (4) narrow N5 in-place with generation cutoff g in {1, 2, 3} derived via Bring Sigma_4 sub-saturation and Chebyshev-Adams cabling indecomposability; and update free-factor rows F3 (4 = [2]_1^2 from [2]_q^2 - h^2 = 4) and F12 (tree-level g_0 = 2 and C2 tower-height invariance).",
@@ -30,44 +29,33 @@
       "role": "relayer"
     },
     {
-      "id": "agent:w4-named-choices",
-      "name": "Named-choices enactment agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "enactor"
-    }
-  ],
-  "options": [
-    {
-      "label": "Enact all four Tier-1 N-table reductions (19 -> 16 counted: retire N65 & N50, merge N24 -> N18, narrow N5, update F3 & F12)",
-      "chosen": true
+      "role": "triager"
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/docs/coordination/owner-rulings.md#L17"
-    },
-    {
-      "kind": "issue",
-      "ref": "#15349",
-      "url": "https://github.com/litlfred/qou/issues/15349"
+      "ref": "docs/coordination/owner-rulings.md#L94",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L94"
     }
   ],
   "effects": [
     {
-      "kind": "issue",
+      "kind": "pull-request",
       "ref": "#15349",
-      "url": "https://github.com/litlfred/qou/issues/15349"
+      "url": "https://github.com/litlfred/qou/pull/15349"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nt00"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-    },
-    {
-      "kind": "file",
-      "ref": "scripts/named-choices-baseline.json"
+      "ref": "issue #15349; `decisions/records/DR-1153.json`; `introduction/intro-named-choices.md`; `scripts/named-choices-baseline.json`; `QOU/StandardModel/LatticeGreensPoleAndCorrelationLengthN65.lean`; `QOU/StandardModel/LeptonLadderSeifertRibbonGenusCutoffN5.lean`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -92,11 +80,11 @@
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L94",
   "tags": {
     "roles": [
       "adjudicator",
-      "authoring-agent",
+      "review-coordinator",
       "session-coordinator"
     ],
     "processes": [
@@ -116,11 +104,18 @@
       },
       {
         "provider": "agent",
-        "id": "w4-named-choices",
-        "displayName": "Named-choices enactment agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15349",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

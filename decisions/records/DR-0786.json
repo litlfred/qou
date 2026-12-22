@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L94",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L94",
+      "ref": "docs/coordination/owner-rulings.md#L277",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L277",
       "quote": "Do all of these"
     },
     {
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 94"
+      "note": "from owner-rulings.md line 277"
     }
   ],
   "summary": "Exposition milestone (qou-lpep): after the validator fix, do all three next items: check the ten mathematical errors reported by the 2026-11-29 proof review, move the last…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L94",
+  "targetLabel": "docs/coordination/owner-rulings.md#L277",
   "tags": {
     "roles": [
       "adjudicator",

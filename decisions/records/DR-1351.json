@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1351",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "decides": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "statement": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit both at T3",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1293",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1293",
+      "quote": "Admit both at T3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14240",
+      "url": "https://github.com/litlfred/qou/pull/14240"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1293"
+    }
+  ],
+  "summary": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1293",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14240",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

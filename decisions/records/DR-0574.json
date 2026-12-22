@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L731",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L731",
+      "ref": "docs/coordination/owner-rulings.md#L917",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L917",
       "quote": "A: eigenvalue route"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 731"
+      "note": "from owner-rulings.md line 917"
     }
   ],
   "summary": "Triple-collision residues (P2 condition (c), n ≥ 4) are proved by the eigenvalue route first",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L731",
+  "targetLabel": "docs/coordination/owner-rulings.md#L917",
   "tags": {
     "roles": [
       "adjudicator",

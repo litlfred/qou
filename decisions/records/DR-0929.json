@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L38",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L38",
+      "ref": "docs/coordination/owner-rulings.md#L218",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L218",
       "quote": "fix categorical durac issues - dispatch agent … i guess there is no natural pullnack of G=Aut(\\tau) to A.... A may be much bigger/more complicated. … Accept the re-base (Recommended) … Follow-up PR now (Recommended) … Networks, after electrical network (Recommended) … if salvable, add to expostion as explaing where dirac comes from … more for analyssi and salvage : … Add ι field + constraint to Lean (Recommended)"
     }
   ],
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 38"
+      "note": "from owner-rulings.md line 218"
     }
   ],
   "summary": "Fix the categorical Dirac problem: the Dirac operator is available at the braided-monoidal / ring level (Volume 1), before the transcription functor τ, with no step through G =…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L38",
+  "targetLabel": "docs/coordination/owner-rulings.md#L218",
   "tags": {
     "roles": [
       "adjudicator",

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L789",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L789",
+      "ref": "docs/coordination/owner-rulings.md#L977",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L977",
       "quote": "Explore both, decide later"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 789"
+      "note": "from owner-rulings.md line 977"
     }
   ],
   "summary": "Clause A's heat kernel: explore both q-deformations, decide later",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L789",
+  "targetLabel": "docs/coordination/owner-rulings.md#L977",
   "tags": {
     "roles": [
       "adjudicator",

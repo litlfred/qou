@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1276",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
+  "decides": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
+  "statement": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale, 𝔇_π (f_π) ↔ strong scale. It is a reading, not derived; the strong leg needs a derived Λ_QCD/f_π.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "alpha-em"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep fact, add force-scale reading",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1253",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1253",
+      "quote": "CAL 123 should be pretty directly associated to alpha_i's... … corpus language can be adjusted / improved if more consistent … Keep fact, add force-scale reading"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3Rjrd41FFjZDb5DaoZfLLX"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14065",
+      "url": "https://github.com/litlfred/qou/pull/14065"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jpyb"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Derive weak-mixing running period (Opus)\", PR #14065, bean qou-jpyb, audit 2026-12-13-cal-to-force-scale-map"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1253"
+    }
+  ],
+  "summary": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1253",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14065",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

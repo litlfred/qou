@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L756",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L756",
+      "ref": "docs/coordination/owner-rulings.md#L943",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L943",
       "quote": "Keep open, research more"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 756"
+      "note": "from owner-rulings.md line 943"
     }
   ],
   "summary": "Neutrino lepton number stays open; keep researching",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L756",
+  "targetLabel": "docs/coordination/owner-rulings.md#L943",
   "tags": {
     "roles": [
       "adjudicator",

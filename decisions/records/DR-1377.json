@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1377",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
+  "decides": "How should the paper state the last fusion-rule hypothesis?",
+  "statement": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription object of def:quantum-observable-universe, with V = τ(V₀)), plus a citation of Podleś (1995) inside the proof.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "V0 simple + cite Podleś",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1319",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1319",
+      "quote": "V0 simple + cite Podleś"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the fusion rule with semisimplicity\""
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1319"
+    }
+  ],
+  "summary": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1319",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

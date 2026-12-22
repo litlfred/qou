@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L187",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L187",
+      "ref": "docs/coordination/owner-rulings.md#L370",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L370",
       "quote": "Derive the reading first"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 187"
+      "note": "from owner-rulings.md line 370"
     }
   ],
   "summary": "The mass reading of the lepton closure ∪ axis operator (PR #9847) is derived before anything is scored",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L187",
+  "targetLabel": "docs/coordination/owner-rulings.md#L370",
   "tags": {
     "roles": [
       "adjudicator",

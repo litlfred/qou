@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1639",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "decides": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "statement": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words (`QOU/Core/HeckeWordAction.lean`), spans are explicit combinations, and faithfulness comes from each Jones word evaluating to a single basis vector (no Orzech). Files: `QOU/Core/HeckeNormalFormBasis.lean`, `QOU/Core/HeckeWedderburnData.lean`, `QOU/Core/HeckeWedderburnSymbolic.lean`.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit the three files as T3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1515",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1515",
+      "quote": "Full t2 rewrite … Admit the three files as T3"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRTW9FapfMRPcTEy8gVcW4e"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuF5fjHGyhFTCsNzzubmbu4Q"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ja3t"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5vkl"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-ja3t`, `qou-5vkl`; thread \"Close Lean backing gaps and formalise gists\""
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1515"
+    }
+  ],
+  "summary": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1515",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

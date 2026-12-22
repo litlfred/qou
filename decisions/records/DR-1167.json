@@ -2,13 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1167",
   "status": "decided",
-  "kind": "change-set",
-  "title": "Knot-side Stokes, DT and Habiro beans: what to work here",
-  "decides": "Which knot-side Stokes and Habiro beans should this lane work?",
-  "statement": "Work qou-28qh step P6.2b (twist knots at every colour via Masbaum 2003 Theorem 5.1) in Lean, shown before a math PR; hand qou-gfsr and qou-h7yk to the hyperbolic library thread (which declined them, so they stay parked here).",
+  "kind": "ruling",
+  "title": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
+  "decides": "Open a PR for the ν_q result, and how far should it go?",
+  "statement": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed. Result: given ν = D, the ½ is derived (D·m/ℏ = ½ in every normalisation) and ν_q = 1/(2c), c = fluid time per Reeb unit; ν_q = ℏ_q/2 is the reading c = t_P = 1/ℏ_q, a chart choice, not m = 1. The spinor q-half q⁻¹/[2]_q of #13051 is a different ½ (the Hecke coin).",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "resurgence"
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -18,56 +20,80 @@
       "role": "decider"
     },
     {
-      "id": "agent:resurgence-lane-thread",
-      "name": "Resurgence and alien-calculus lane thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Twist knots via Masbaum + hand off",
+      "label": "Memo and probe only (draft PR)",
       "chosen": true
     },
     {
-      "label": "Also check S(0) = 3 S(pi) via GGM",
+      "label": "Memo plus block wording",
       "chosen": false
     },
     {
-      "label": "Hand off dilog only",
+      "label": "Next: derive the chart",
       "chosen": false
     },
     {
-      "label": "Park all 10",
+      "label": "Stop here",
       "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XEq6tT8dXg5d95oci6gjo"
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L183",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L183",
+      "quote": "Memo and probe only (draft PR)"
     }
   ],
-  "effects": [],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-15",
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13051",
+      "url": "https://github.com/litlfred/qou/pull/13051"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0nqs"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md`; `computations/probes/nu_q_which_half/`; bean `qou-0nqs`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 183"
     }
   ],
-  "summary": "Knot-side Stokes, DT and Habiro beans: what to work here",
-  "createdAt": "2026-12-15",
-  "priority": "normal",
+  "summary": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
+  "createdAt": "2026-12-07",
+  "priority": "high",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L183",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -81,11 +107,18 @@
       },
       {
         "provider": "agent",
-        "id": "resurgence-lane-thread",
-        "displayName": "Resurgence and alien-calculus lane thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13051",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

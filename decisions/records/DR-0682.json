@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L883",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L883"
+      "ref": "docs/coordination/owner-rulings.md#L1071",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1071"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 883"
+      "note": "from owner-rulings.md line 1071"
     }
   ],
   "summary": "Agent-developed content gets blind round-trip QA; mechanical QA must have RUN before adjudication; messages are actionable; long lists get \"Show more\"; mockups are clean…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L883",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1071",
   "tags": {
     "roles": [
       "adjudicator",

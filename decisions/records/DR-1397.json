@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1397",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
+  "decides": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
+  "statement": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of normal-form coefficients, and the γγ lepton channel `φ₀₁ψ₀ + φ₁ψ₀₁` are re-expressed through the class-function split `y_λ χ_λ` (`λ ⊢ 3`); old wording goes to fsh-guts.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: character channels",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1436",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1436",
+      "quote": "A: character channels … Choose how to replace basis-coefficient electron channels (c_e, net)"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1436"
+    }
+  ],
+  "summary": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1436",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

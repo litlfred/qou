@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1591",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
+  "decides": "Lean confirms one q↔q⁻¹ bit for N5, N32, N66. Restate them?",
+  "statement": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR and reword the three rows",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1469",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1469",
+      "quote": "PR and reword the three rows … Check it in Lean first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N-table thread; audit docs/audits/2026-12-18-deck-involution-one-bit.md"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1469"
+    }
+  ],
+  "summary": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1469",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

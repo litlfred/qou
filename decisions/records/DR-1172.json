@@ -2,13 +2,18 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1172",
   "status": "decided",
-  "kind": "change-set",
-  "title": "Open one pull request for the seven proved QOU-chapter conjectures",
-  "decides": "Open a draft PR turning seven conjectures into proved results?",
-  "statement": "Open one draft pull request that restates seven conjectures as proved results, two of them with corrected statements; the old wording is kept in the Recycle Bin.",
+  "kind": "standing-rule",
+  "title": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "decides": "How should I land the proton, density and cleanup results?",
+  "statement": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup).",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "lean"
+    "nuclear",
+    "mass",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -18,58 +23,75 @@
       "role": "decider"
     },
     {
-      "id": "agent:exposition-backlog-lane",
-      "name": "Exposition backlog lane thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Open one PR with all seven",
+      "label": "One draft PR per bean",
       "chosen": true
-    },
-    {
-      "label": "Open only the five unchanged",
-      "chosen": false
-    },
-    {
-      "label": "Do not open a PR yet",
-      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1161",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1161",
+      "quote": "One draft PR per bean"
+    },
+    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg34oC7axnFfbAeMjwRxkmoj"
     }
   ],
   "effects": [
     {
-      "kind": "issue",
-      "ref": "#17141",
-      "url": "https://github.com/litlfred/qou/issues/17141"
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-djv9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fjpw"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-kpja, qou-djv9, qou-fjpw"
     }
   ],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-22",
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1161"
     }
   ],
-  "summary": "Open one pull request for the seven proved QOU-chapter conjectures",
-  "createdAt": "2026-12-22",
+  "summary": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1161",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -83,8 +105,8 @@
       },
       {
         "provider": "agent",
-        "id": "exposition-backlog-lane",
-        "displayName": "Exposition backlog lane thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],

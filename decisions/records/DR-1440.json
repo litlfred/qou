@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1440",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "decides": "Open a draft math PR for the proved photon mode norm 1/(2ω)?",
+  "statement": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon section of Bring's surface (moved with the other photon blocks to the section \"The photon\" of Particles defined): statement, narrative proof, Lean link. The density of photon modes stays a named premise.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Also add a proposition block",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L133",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L133",
+      "quote": "Also add a proposition block"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14607",
+      "url": "https://github.com/litlfred/qou/pull/14607"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #14607; `QOU/StandardModel/PhotonModeNorm.lean`; `computations/probes/photon_mode_norm/`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 133"
+    }
+  ],
+  "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L133",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14607",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

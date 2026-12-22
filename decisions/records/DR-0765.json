@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L73",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L73",
+      "ref": "docs/coordination/owner-rulings.md#L256",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L256",
       "quote": "Only N29 and N31"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 73"
+      "note": "from owner-rulings.md line 256"
     }
   ],
   "summary": "N29 retired as a gauge (every primitive root gives the same neutral sector) and N31 retired as a definition (the annular label is the universal trace); the other four proposed…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L73",
+  "targetLabel": "docs/coordination/owner-rulings.md#L256",
   "tags": {
     "roles": [
       "adjudicator",

@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L773",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L773",
+      "ref": "docs/coordination/owner-rulings.md#L961",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L961",
       "quote": "Named conditional beside mass … Record only, keep open … Prefer colour N30 only"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 773"
+      "note": "from owner-rulings.md line 961"
     }
   ],
   "summary": "The annular class of a braid closure goes in beside def:mass-identity as a named conditional; reading a particle's label as this class is named choice N31",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L773",
+  "targetLabel": "docs/coordination/owner-rulings.md#L961",
   "tags": {
     "roles": [
       "adjudicator",

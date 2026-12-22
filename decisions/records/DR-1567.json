@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1567",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "decides": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "statement": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Fixes, citations and restatements",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L78",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L78",
+      "quote": "Fixes, citations and restatements"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFtk1qkaRam5Jm5cS9LMvUp"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-quark-mass-premise-attacks.md`; heavy-quark block triple; `scripts/generate-accuracy-scorecard.py`; ACCURACY.md; `intro-sm-26-parameters.md` rows 25/26; `intro-named-choices.md` F2/F11/F19"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 78"
+    }
+  ],
+  "summary": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L78",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

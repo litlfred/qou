@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1476",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections…",
+  "decides": "Open a draft math PR for a_e = α/2π via the derivative GDH sum rule?",
+  "statement": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections, Pascalutsa–Holstein–Vanderhaeghen 2004), not by the virtual-photon Schwinger loop; a draft math PR opens with the probe, the Lean and a proposition block, `prop:electron-anomalous-moment-sum-rule`.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open PR, add a proposition block",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1362",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1362",
+      "quote": "Open PR, add a proposition block"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`prop:electron-anomalous-moment-sum-rule`; `computations/probes/anomalous_moment_dgdh/`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1362"
+    }
+  ],
+  "summary": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1362",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

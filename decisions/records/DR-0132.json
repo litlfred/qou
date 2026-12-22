@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L201",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L201",
+      "ref": "docs/coordination/owner-rulings.md#L384",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L384",
       "quote": "Review the discussion below for incorporation. Critical analysis. Lean prove and formalize all assertions. ... Send to appropriate siblings and have them respond there and incorporate them into their existing work plan."
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 201"
+      "note": "from owner-rulings.md line 384"
     }
   ],
   "summary": "Review the second photon / holography discussion for incorporation: critical analysis, Lean-prove and formalise every assertion, and route the parts to the right siblings",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L201",
+  "targetLabel": "docs/coordination/owner-rulings.md#L384",
   "tags": {
     "roles": [
       "adjudicator",

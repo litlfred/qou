@@ -1,0 +1,131 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1348",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
+  "decides": "Restate the torus chain conjecture on which braid word?",
+  "statement": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in Lean (`prop:canonical-nuclear-word-components`) and b = 2A+1, 2pi(2A+1) from cited theorems. The (2,odd)-torus-knot chain form holds only for the grouped word superseded on 2026-09-05; that wording goes to fsh-guts.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Live Borromean word (Rec.)",
+      "chosen": true
+    },
+    {
+      "label": "Grouped word, named non-canonical",
+      "chosen": false
+    },
+    {
+      "label": "Retire the block to fsh-guts",
+      "chosen": false
+    },
+    {
+      "label": "Findings only, no PR yet",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1262",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1262",
+      "quote": "Live Borromean word (Rec.)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGHBJa1FMHUvxeKARDsZL3P"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14291",
+      "url": "https://github.com/litlfred/qou/pull/14291"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-72du"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #14291; bean qou-72du; `QOU/MassTheory/CanonicalNuclearWordComponents.lean`; `docs/audits/2026-12-14-torus-chain-live-word-prereg.md`"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1262"
+    }
+  ],
+  "summary": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1262",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14291",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

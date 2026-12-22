@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1223",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
+  "decides": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
+  "statement": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module), a trace-compatible conditional expectation and the Markov values on blocks.",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Promote, conditional on matrix units",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1219",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1219",
+      "quote": "Promote, conditional on matrix units … how reoslve matrix units? can we do in End()?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSBYrAJkRjdZNVfrtQpKdTf"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13570",
+      "url": "https://github.com/litlfred/qou/pull/13570"
+    },
+    {
+      "kind": "file",
+      "ref": "#13570"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1219"
+    }
+  ],
+  "summary": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1219",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13570",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L983",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L983",
+      "ref": "docs/coordination/owner-rulings.md#L1186",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1186",
       "quote": "D1 Wigner from full twist (Recommended)"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 983"
+      "note": "from owner-rulings.md line 1186"
     }
   ],
   "summary": "D1: derive the Wigner SU(4) term from the full twist",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L983",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1186",
   "tags": {
     "roles": [
       "adjudicator",

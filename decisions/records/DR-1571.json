@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1571",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
+  "decides": "The V_ud conjecture forces V_ub = 0 and J = 0. How to scope its Cabibbo clause?",
+  "statement": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to `conj:common-scale-skew-cayley-ckm-texture`.",
+  "topics": [
+    "decision-cards",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate as two-generation, leading order",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1441",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1441",
+      "quote": "Restate as two-generation, leading order"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6YDQgY13udYgj7xybhb8cT"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-wk5c"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1441"
+    }
+  ],
+  "summary": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1441",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

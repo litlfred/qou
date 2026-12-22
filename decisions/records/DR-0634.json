@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L771",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L771",
+      "ref": "docs/coordination/owner-rulings.md#L959",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L959",
       "quote": "Apply all three"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 771"
+      "note": "from owner-rulings.md line 959"
     }
   ],
   "summary": "Mass-tower register: N16 (one-row colour tower) and N19 (cluster decomposition) retired as derived; N21 (binding unit Q_β(n)) merged into the ruled energy unit U-1 = m_e/f; N17…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L771",
+  "targetLabel": "docs/coordination/owner-rulings.md#L959",
   "tags": {
     "roles": [
       "adjudicator",

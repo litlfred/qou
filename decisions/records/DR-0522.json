@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L695",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L695",
+      "ref": "docs/coordination/owner-rulings.md#L881",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L881",
       "quote": "this is SUPER clunky and unapproachable. need better editor/voice... nobody reading that as an intro would have ANY IDEA what's going on … particle words, states, etc... thats supposed to be in the physcis sections, not the 0.0 intro!!!! and key resutls statrted before key results section... need editor. please propose detailed options"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 695"
+      "note": "from owner-rulings.md line 881"
     }
   ],
   "summary": "Chapter 0 Introduction structural overhaul (`A1–A3`) + `Vol(K)ρ(K)/ℏ_q²` formula guardrail cleanup (`A4`)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L695",
+  "targetLabel": "docs/coordination/owner-rulings.md#L881",
   "tags": {
     "roles": [
       "adjudicator",

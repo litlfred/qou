@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L115",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L115",
+      "ref": "docs/coordination/owner-rulings.md#L298",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L298",
       "quote": "A. Ring R with unit q, tower in q−1"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 115"
+      "note": "from owner-rulings.md line 298"
     }
   ],
   "summary": "The photon's colour weights lie in a commutative ring R with a chosen unit q (a photon base); every other coefficient ring is a base change of the universal base ℤ[q, q⁻¹][φ₀, φ₁…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L115",
+  "targetLabel": "docs/coordination/owner-rulings.md#L298",
   "tags": {
     "roles": [
       "adjudicator",

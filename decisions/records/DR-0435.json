@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L617",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L617",
+      "ref": "docs/coordination/owner-rulings.md#L803",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L803",
       "quote": "I also want the introduction to be updated a little bit. First of all, it is weird when it shows then table of contents as two subsections with each their own two subsections. They should all be one. … I want a section proceeding the physics and math intro section to that's called philosophical ramblings. It comes after a very, very brief introduction to the paper and section 0.0 and in that 0.0 it says the philosophical ramblings are. What are I used to motivate the acts of miatic definitions and choice of mathematical tools. … 0.0 is 'Overview' 0.1 is 'Philosophical Ramblings ' ... … I think"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 617"
+      "note": "from owner-rulings.md line 803"
     }
   ],
   "summary": "Introduction restructured: one level of sections; §0.0 Overview and key results, §0.1 Philosophical Ramblings, §0.2 Physics, §0.3 Mathematics",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L617",
+  "targetLabel": "docs/coordination/owner-rulings.md#L803",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L896",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L896",
+      "ref": "docs/coordination/owner-rulings.md#L1086",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1086",
       "quote": "A: Report D beside, switch nothing"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 896"
+      "note": "from owner-rulings.md line 1086"
     }
   ],
   "summary": "The eight V̂ producers keep the pre-convention-D mixture; convention D is reported beside it; nothing switches",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L896",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1086",
   "tags": {
     "roles": [
       "adjudicator",

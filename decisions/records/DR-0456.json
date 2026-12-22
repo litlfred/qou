@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L629",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L629",
+      "ref": "docs/coordination/owner-rulings.md#L815",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L815",
       "quote": "Extend Molien to the slot (Recommended) … explore two queions - pros/cons/options/reocmmendations/derivation paths/"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 629"
+      "note": "from owner-rulings.md line 815"
     }
   ],
   "summary": "Extend the Molien ruling to the slot: (a-0) derived; explore the Q_β and τ questions",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L629",
+  "targetLabel": "docs/coordination/owner-rulings.md#L815",
   "tags": {
     "roles": [
       "adjudicator",

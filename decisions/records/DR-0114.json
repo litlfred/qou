@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L257",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L257",
+      "ref": "docs/coordination/owner-rulings.md#L440",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L440",
       "quote": "A: revert, fail honestly"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 257"
+      "note": "from owner-rulings.md line 440"
     }
   ],
   "summary": "Revert the widened tolerance of `B_sym_E0_within_1p25x_T_3He` (0.60 → 0.25) and let it fail honestly",
   "createdAt": "2026-11-24",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L257",
+  "targetLabel": "docs/coordination/owner-rulings.md#L440",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1774",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
+  "decides": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
+  "statement": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1607",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1607",
+      "quote": "Draft PR: both results"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDKFAs5q1Wfaso7UBZtYdgS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-89sw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cfkj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jyhx"
+    },
+    {
+      "kind": "file",
+      "ref": "`appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane`, `ckm-bridge-one-no-go`, `ckm-hodge-dual-coupling`; `lean/QOU/StandardModel/BringMultiplicityPlane.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1607"
+    }
+  ],
+  "summary": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1607",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1631",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
+  "decides": "How should the 8 Lie-cohomology and comodule files from 14117 reach T2?",
+  "statement": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with explicit additivity and homogeneity hypotheses; a perfect pairing `L ≃ L^*` becomes a bilinear `B` with an explicit inverse `Binv` and its two inverse laws; statements stay equivalent and general (arbitrary modules), declaration names are kept; a file whose statement cannot be unbundled without changing its meaning is held and the reason reported.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Unbundle maps, as in 4748383dee",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1507",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1507",
+      "quote": "Unbundle maps, as in 4748383dee"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKEy6d6qnHqLXLdvWqiJqqS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/VariationalBicomplex/`"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1507"
+    }
+  ],
+  "summary": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1507",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

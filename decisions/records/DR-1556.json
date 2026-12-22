@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1556",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "decides": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "statement": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1432",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1432",
+      "quote": "Do you want me to change that statement to \\\"units of a commutative ring\\\" in a follow-up PR? … y … and keep going"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15414",
+      "url": "https://github.com/litlfred/qou/pull/15414"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"vacuum strangler worker (W8 takeover)\", session_01EucfRoSvKFzH2GwGT1vKdZ"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1432"
+    }
+  ],
+  "summary": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "createdAt": "2026-12-17",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15414",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

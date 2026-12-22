@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L212",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L212",
+      "ref": "docs/coordination/owner-rulings.md#L395",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L395",
       "quote": "Minimization of energy is okay as a selection rule."
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 212"
+      "note": "from owner-rulings.md line 395"
     }
   ],
   "summary": "Minimising crossing energy is an acceptable selection rule",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L212",
+  "targetLabel": "docs/coordination/owner-rulings.md#L395",
   "tags": {
     "roles": [
       "adjudicator",

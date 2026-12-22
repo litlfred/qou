@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L692",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L692",
+      "ref": "docs/coordination/owner-rulings.md#L878",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L878",
       "quote": "Skill update. It doesn't necessarily count as fitting if a constant is determined from an appropriate mathematical object that 'is natural' Or 'beautiful' which includes some notion of canonicity and fitting for the description of the problem, not contrived … What does NOT count as fitting — Canonical / Appropriate Mathematical Objects (owner directive, 2026-12-01)"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 692"
+      "note": "from owner-rulings.md line 878"
     }
   ],
   "summary": "Skill update (`calibration-and-fitting.md`): constants/invariants determined from canonical, natural, appropriate mathematical objects do NOT count as fitting",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L692",
+  "targetLabel": "docs/coordination/owner-rulings.md#L878",
   "tags": {
     "roles": [
       "adjudicator",

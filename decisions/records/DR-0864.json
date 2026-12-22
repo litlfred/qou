@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L929",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L929",
+      "ref": "docs/coordination/owner-rulings.md#L1119",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1119",
       "quote": "All recommended"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 929"
+      "note": "from owner-rulings.md line 1119"
     }
   ],
   "summary": "Fluid dynamics: apply all recommended resolutions of the 10 unproved statements",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L929",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1119",
   "tags": {
     "roles": [
       "adjudicator",

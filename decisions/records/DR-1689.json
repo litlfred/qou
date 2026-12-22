@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1689",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Vortex filament q-Laplacian is the square of the q-Euler operator",
+  "decides": "Vortex filament q-Laplacian is the square of the q-Euler operator",
+  "statement": "Vortex filament q-Laplacian is the square of the q-Euler operator.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1561",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1561"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEs9dAo57Rhkd6rJhJTqTkF"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-kp44"
+    },
+    {
+      "kind": "file",
+      "ref": "`fluid-dynamics/vortex-filament-q-laplacian.{ts,md}` (prop:vortex-filament-q-laplacian); `QOU/FluidDynamics/VortexFilamentQLaplacian.lean`; `fluid-dynamics/discrete-vortex-spectrum.md`"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1561"
+    }
+  ],
+  "summary": "Vortex filament q-Laplacian is the square of the q-Euler operator",
+  "createdAt": "2026-12-20",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1561",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

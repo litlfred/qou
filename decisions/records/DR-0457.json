@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L630",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L630",
+      "ref": "docs/coordination/owner-rulings.md#L816",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L816",
       "quote": "Record reason, stay Conditional … can we prove open strand hilbeert trace? … fix - paper has no Koide or generation-trace definition, was some work Koide"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 630"
+      "note": "from owner-rulings.md line 816"
     }
   ],
   "summary": "τ row: record the reason, stay Conditional; open-strand trace question",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L630",
+  "targetLabel": "docs/coordination/owner-rulings.md#L816",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L703",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L703",
+      "ref": "docs/coordination/owner-rulings.md#L889",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L889",
       "quote": "Hybrid: B built on the grading … Add N29 to the named-choice list … The orientation should depend on the time ordering I think"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 703"
+      "note": "from owner-rulings.md line 889"
     }
   ],
   "summary": "The Reeb data is built on the weight grading (hybrid of option B), and the choice of root ζ is named choice N29",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L703",
+  "targetLabel": "docs/coordination/owner-rulings.md#L889",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L821",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L821",
+      "ref": "docs/coordination/owner-rulings.md#L1009",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1009",
       "quote": "Leave it undefined, marked open"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 821"
+      "note": "from owner-rulings.md line 1009"
     }
   ],
   "summary": "The graviton stays undefined in Lean and is marked open",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L821",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1009",
   "tags": {
     "roles": [
       "adjudicator",

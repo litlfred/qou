@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L955",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L955",
+      "ref": "docs/coordination/owner-rulings.md#L1147",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1147",
       "quote": "Make it a remark"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 955"
+      "note": "from owner-rulings.md line 1147"
     }
   ],
   "summary": "`prop:confinement-universality` becomes a remark, `rem:confinement-universality` (`renamedFrom` kept); its proof block stays and explains it; the Conditional Lean…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L955",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1147",
   "tags": {
     "roles": [
       "adjudicator",

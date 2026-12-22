@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L634",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L634",
+      "ref": "docs/coordination/owner-rulings.md#L820",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L820",
       "quote": "Record reduction, stay Conditional"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 634"
+      "note": "from owner-rulings.md line 820"
     }
   ],
   "summary": "τ: record the reduction, stay Conditional",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L634",
+  "targetLabel": "docs/coordination/owner-rulings.md#L820",
   "tags": {
     "roles": [
       "adjudicator",

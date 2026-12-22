@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L127",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L127",
+      "ref": "docs/coordination/owner-rulings.md#L310",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L310",
       "quote": "A , explore B as probe to see what happens"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 127"
+      "note": "from owner-rulings.md line 310"
     }
   ],
   "summary": "The reading-3 ILP pick is the ground state; the q-partition function Z(q₀) = Σ q₀^(−cost) over allowed states gives its spread (uncertainty), not a replacement",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L127",
+  "targetLabel": "docs/coordination/owner-rulings.md#L310",
   "tags": {
     "roles": [
       "adjudicator",

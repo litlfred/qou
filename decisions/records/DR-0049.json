@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L314",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L314",
+      "ref": "docs/coordination/owner-rulings.md#L500",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L500",
       "quote": "Try and prove"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 314"
+      "note": "from owner-rulings.md line 500"
     }
   ],
   "summary": "Self-assuming LP carriers: try to prove before demoting",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L314",
+  "targetLabel": "docs/coordination/owner-rulings.md#L500",
   "tags": {
     "roles": [
       "adjudicator",

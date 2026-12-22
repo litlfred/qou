@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L165",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L165",
+      "ref": "docs/coordination/owner-rulings.md#L348",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L348",
       "quote": "A. Keep it as a test of how the τ word factors."
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 165"
+      "note": "from owner-rulings.md line 348"
     }
   ],
   "summary": "The τ energy-balance test is kept as a test of how the τ word factors",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L165",
+  "targetLabel": "docs/coordination/owner-rulings.md#L348",
   "tags": {
     "roles": [
       "adjudicator",

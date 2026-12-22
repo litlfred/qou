@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L970",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L970",
+      "ref": "docs/coordination/owner-rulings.md#L1164",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1164",
       "quote": "incorporate / lean prove category stuff. as part of strangulation stragey of pre-transcription … End(𝟙) commutative + Hom action, Trace/dimension independent of dual, Pivotal torsor (when one exists), Closure = trace + iso-invariance … \"vacuum ring\" / \"vacuum monoid\" (Recommended) … Fix the End(𝟙) mismatch (Recommended) … def:observation: abstract probe, photon to remark (Recommended)"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 970"
+      "note": "from owner-rulings.md line 1164"
     }
   ],
   "summary": "Category-theory foundations go into Volume I as proved pre-transcription blocks with Lean (strangler strategy): the vacuum monoid End_C(𝟏) commutative with its action on hom-sets…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L970",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1164",
   "tags": {
     "roles": [
       "adjudicator",

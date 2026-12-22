@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L528",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L528",
+      "ref": "docs/coordination/owner-rulings.md#L714",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L714",
       "quote": "Keep chain (Recommended)"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 528"
+      "note": "from owner-rulings.md line 714"
     }
   ],
   "summary": "FCC network: keep the chain; record the exact FCC counts as structural only",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L528",
+  "targetLabel": "docs/coordination/owner-rulings.md#L714",
   "tags": {
     "roles": [
       "adjudicator",

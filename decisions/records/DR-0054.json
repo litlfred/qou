@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L321",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L321"
+      "ref": "docs/coordination/owner-rulings.md#L507",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L507"
     }
   ],
   "effects": [
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 321"
+      "note": "from owner-rulings.md line 507"
     }
   ],
   "summary": "Long runs go in the cloud, now",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L321",
+  "targetLabel": "docs/coordination/owner-rulings.md#L507",
   "tags": {
     "roles": [
       "adjudicator",

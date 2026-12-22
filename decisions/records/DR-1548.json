@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1548",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "decides": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "statement": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of the cited transcription admitted for #10504: baseline entries matrix-use `type: 1` and pre-transcription stage 4, each with a `Strangler-admit:` line in the PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit as transcription (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Restate without Matrix",
+      "chosen": false
+    },
+    {
+      "label": "Drop it",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L88",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L88",
+      "quote": "Admit as transcription (Recommended) … The Lean file showing Riera–Rodríguez's H1 action has character 2ψ crosses the matrix-use and pre-transcription ratchets. What should I do with it?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10504",
+      "url": "https://github.com/litlfred/qou/pull/10504"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sscx"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-sscx`; branch `claude/rr-character-bridge-2026-12-17`"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 88"
+    }
+  ],
+  "summary": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10504",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

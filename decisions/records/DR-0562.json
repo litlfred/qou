@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L719",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L719",
+      "ref": "docs/coordination/owner-rulings.md#L905",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L905",
       "quote": "Keep as candidate, no adoption"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 719"
+      "note": "from owner-rulings.md line 905"
     }
   ],
   "summary": "Touching-ball sizes for the nucleon and its strands are kept as a candidate, not adopted",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L719",
+  "targetLabel": "docs/coordination/owner-rulings.md#L905",
   "tags": {
     "roles": [
       "adjudicator",

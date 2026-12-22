@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L807",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L807",
+      "ref": "docs/coordination/owner-rulings.md#L995",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L995",
       "quote": "Restate as not split-multiplicative"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 807"
+      "note": "from owner-rulings.md line 995"
     }
   ],
   "summary": "The Δ_λ value-vs-magnitude note no longer calls the weighted block sum intensive; it states the proved fact that the sum does not factor on split words",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L807",
+  "targetLabel": "docs/coordination/owner-rulings.md#L995",
   "tags": {
     "roles": [
       "adjudicator",

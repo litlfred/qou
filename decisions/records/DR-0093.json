@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L339",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L339"
+      "ref": "docs/coordination/owner-rulings.md#L525",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L525"
     }
   ],
   "effects": [
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 339"
+      "note": "from owner-rulings.md line 525"
     }
   ],
   "summary": "S₅-equivariance of T(2,n): state both tests side by side",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L339",
+  "targetLabel": "docs/coordination/owner-rulings.md#L525",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L846",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L846",
+      "ref": "docs/coordination/owner-rulings.md#L1034",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1034",
       "quote": "A: named choice N42"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 846"
+      "note": "from owner-rulings.md line 1034"
     }
   ],
   "summary": "The neutral-lepton input of the hypercharge is named choice N42: electric charge vanishes on one line of V (equivalently, the level-one Z/6 glue)",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L846",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1034",
   "tags": {
     "roles": [
       "adjudicator",

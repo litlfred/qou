@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1545",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
+  "decides": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
+  "statement": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged).",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "B Narrow, keep counted (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L85",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L85",
+      "quote": "B Narrow, keep counted (Recommended) … work snake identity"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md` (row N68); Lean `QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean`; `docs/audits/2026-12-17-n68-chirality-observable-quotient.md`; PR 15411"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 85"
+    }
+  ],
+  "summary": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L85",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

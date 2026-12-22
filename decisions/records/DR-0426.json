@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L599",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L599",
+      "ref": "docs/coordination/owner-rulings.md#L785",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L785",
       "quote": "And can you also make the work in progress a maroon color that matches the draft banner on the website. … I also want the introduction to be updated a little bit. First of all, it is weird when it shows then table of contents as two subsections with each their own two subsections. They should all be one. I don't know what that's about. Also, on the card table of contents it shows both the opening closing triangles as well as a b and it's hard to see because they're overlaid on top of each other so it looks weird. Regardless of all of those UI issues, I do want to make some sleep editorial chan"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 599"
+      "note": "from owner-rulings.md line 785"
     }
   ],
   "summary": "Abstract WIP in banner maroon; introduction restructure and a \"Philosophical ramblings\" section",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L599",
+  "targetLabel": "docs/coordination/owner-rulings.md#L785",
   "tags": {
     "roles": [
       "adjudicator",

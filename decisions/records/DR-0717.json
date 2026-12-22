@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L842",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L842",
+      "ref": "docs/coordination/owner-rulings.md#L1030",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1030",
       "quote": "Yes, all batches … Go ahead with dropping redundant noncomputable keywords (PR 11797)?"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 842"
+      "note": "from owner-rulings.md line 1030"
     }
   ],
   "summary": "Redundant `noncomputable` keywords are dropped in every batch without asking again: remove the keyword, compile with lean-direct, restore it only where Lean reports a…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L842",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1030",
   "tags": {
     "roles": [
       "adjudicator",

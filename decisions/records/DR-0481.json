@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L654",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L654",
+      "ref": "docs/coordination/owner-rulings.md#L840",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L840",
       "quote": "Dedupe all (Rec.)"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 654"
+      "note": "from owner-rulings.md line 840"
     }
   ],
   "summary": "Dedupe the Q_β CAL-2 cross-check prose",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L654",
+  "targetLabel": "docs/coordination/owner-rulings.md#L840",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L818",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L818",
+      "ref": "docs/coordination/owner-rulings.md#L1006",
+      "url": "https://github.com/litlfred/qou/blob/25651c4f3/docs/coordination/owner-rulings.md#L1006",
       "quote": "Add remark after braid action"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 818"
+      "note": "from owner-rulings.md line 1006"
     }
   ],
   "summary": "Add a remark on braid relations as structure laws (Leibniz, associativity, counit vs trace, weak counits) beside the braid action",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L818",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1006",
   "tags": {
     "roles": [
       "adjudicator",
