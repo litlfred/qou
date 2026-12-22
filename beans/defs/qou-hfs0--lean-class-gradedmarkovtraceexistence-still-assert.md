@@ -2,14 +2,14 @@
 # qou-hfs0
 $schema: bean/1.0.0
 title: Lean class GradedMarkovTraceExistence still asserts a trace at every filtration level
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - lean
     - exposition-drain
 created_at: 2026-12-15T13:09:12Z
-updated_at: 2026-12-15T13:09:12Z
+updated_at: 2026-12-22T12:10:00Z
 parent: qou-uisz
 ---
 
@@ -23,3 +23,6 @@ Done when: the class carries the descent hypothesis per level, or exposes only t
 
 ## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
 Owner tapped "Correct both" 09:52Z. PR #17133 (issue #17111), head a12b3092c7. Close when it merges.
+
+## 2026-12-22: closed
+PR #17133 merged 11:21Z (ae726d323e), with the owner's OK on a card; content checked on main.

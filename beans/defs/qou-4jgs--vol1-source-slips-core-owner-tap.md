@@ -2,14 +2,14 @@
 # qou-4jgs
 $schema: bean/1.0.0
 title: 'Vol I source slips that touch a core definition or q0 (owner tap needed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - source-slip
     - owner-tap
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T12:10:00Z
 related: [qou-h0v1]
 parent: qou-q4oa
 ---
@@ -46,3 +46,6 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 
 ## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
 "Involutive" left the definition with #17002. PR #17133 (issue #16996) rewrites the example with the ribbon twist, S∘S = θ_A (owner tap 2026-12-22 02:04Z). Close when it merges.
+
+## 2026-12-22: closed
+PR #17133 merged 11:21Z (ae726d323e), with the owner's OK on a card; content checked on main.
