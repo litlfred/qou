@@ -365,3 +365,11 @@ qou-qbe9x completed: PR #17129 (issue #17128), head e3832c70e8, handed to the me
 ## 2026-12-22T10:14Z thread "Drain the exposition backlog lane"
 
 Lane C progress (thread "Drain the exposition backlog lane"): 20 beans closed as settled on main with quoted evidence. Seven conjecture beans proved in Lean on branch claude/project-thread-1nclwx (qou-pbgp, 1byl, 3e6u, fps7, m3ui, vor4, 3ovr); vor4 and 3ovr were false as stated and are corrected. Owner card posted in the thread asking to open the PR. Re-check of the rest continues.
+- 2026-12-20 22:34-23:45Z (stability lane): PR #16634 merged (preregistered q-beta re-test, exact), #16670 and #16680 merged (refresh batches 3-4, 99 witnesses), #16711 merged (q-beta harnesses on the current braid word, stale Lean comments fixed; owner card "Move scripts, fix Lean comments"). Work item qou-w3dm.
+
+- 2026-12-22 09:25Z manager, round 4 (owner 09:15Z "Keep sibling queues filled"): open beans 2062. Untouched todo (since 12-19) 1,516, split into lanes in /mnt/project-files/milestone-drain-2026-12-22/ (BRIEF.md): A Lean 269 → knot-theory thread; B conjectures 386 → carriers thread; C exposition 223 → new thread requested; D stability/physics 638 → stability thread. Claim-before-work rule.
+
+## 2026-12-22 — lane D1 progress (thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+- Closed with evidence: completed qou-6t49, qou-2srd (all children done), qou-k6is, qou-ccst, qou-gl32, qou-qs5m, qou-nq50; scrapped as superseded by the 2026-12-18 three-volume ruling: qou-vwu9, qou-akee, qou-ywsk, qou-dlet, qou-65xt.
+- In progress: qou-nq51, qou-nq54 (complete when PR #17162 merges; owner tapped "Merge PR 17162").
+- Remaining D1 items are research or derivation; next step is an owner card on which cluster to probe first.
