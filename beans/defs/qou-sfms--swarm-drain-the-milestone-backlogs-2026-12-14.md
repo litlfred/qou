@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T15:26:23Z
+updated_at: 2026-12-22T16:20:00Z
 parent: qou-swrm
 ---
 
@@ -471,3 +471,7 @@ Measured on main 0145027731. Of the 21 blocks with provedIn, a lean.ref and vali
 ## 2026-12-22, lane R5-N7 ("Prove cited information and knot results in Lean")
 
 Claimed qou-oudp, qou-t3wz and qou-t3cf. qou-xa8x was already closed as a duplicate of qou-12h1.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: PR #17306 open with the merge steward. qou-e1uf proved and qou-zx5l disproved in Lean, both waiting on one owner card.

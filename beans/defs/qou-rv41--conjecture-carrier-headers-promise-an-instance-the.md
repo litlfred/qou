@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T04:11:52Z
-updated_at: 2026-11-29T10:25:35Z
+updated_at: 2026-12-22T16:20:00Z
 parent: qou-5p7n
 ---
 
@@ -54,3 +54,7 @@ Was in-progress with no bean update since 2026-09-03 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Rechecked on main 405be43a81. The three files moved (MassTheory/BorelZagierQouVolumes, MassTheory/SingleVolumeIrrationality, Core/GActionOnSubstrate); their headers are correct, and the b9cj ledger has the DiophantineBirthday correction. One stale comment was left in BorelZagierQouVolumes ("The `sorry` represents the open conjecture", in a file with no sorry); fixed in the same patch as qou-zx5l. Complete this bean when that merges.
