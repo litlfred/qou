@@ -20,8 +20,11 @@ strands.
 * `descent` and `perm_step_quadratic`: on `Equiv.Perm (Fin n)`, the letter for the
   transposition of positions `i ≠ j` with weight `[g j < g i]` satisfies `T² = 1 + h T`.
 * `perm_step_braid`: for distinct positions `i, j, k`, the letters for `(i j)` and `(j k)`
-  satisfy the braid relation. With `j = i + 1`, `k = i + 2` these are adjacent generators, so
-  the steps give an action of the Iwahori–Hecke algebra `H_n(q)` on `Perm (Fin n) → R`.
+  satisfy the braid relation.
+* `perm_step_comm`: for disjoint pairs `{i, j}`, `{k, l}`, the letters commute.
+
+With adjacent positions these are the quadratic, braid and far-commutation relations of the
+Iwahori–Hecke algebra `H_n(q)`, so the steps give an action of `H_n(q)` on `Perm (Fin n) → R`.
 
 The descent weight `[g j < g i]` is the right descent of `g` at the pair `(i, j)`: for adjacent
 positions, `g · (i j)` is shorter than `g` exactly when `g j < g i`.
@@ -132,5 +135,23 @@ theorem perm_step_braid (h : R) (i j k : Fin n) (hij : i ≠ j) (hjk : j ≠ k) 
     apply key g; intro h1 h2 h3
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rcases h3 with h3 | h3 <;>
       simp [h1, h2, h3, not_lt.mpr h1.le, not_lt.mpr h2.le, not_lt.mpr h3.le] <;> omega
+
+/-- **Far commutation on `Perm (Fin n)`.** For disjoint pairs `{i, j}` and `{k, l}`, the letters
+for `(i j)` and `(k l)` commute. -/
+theorem perm_step_comm (h : R) (i j k l : Fin n)
+    (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
+    (x : Equiv.Perm (Fin n) → R) (g : Equiv.Perm (Fin n)) :
+    step h (descent i j) (step h (descent k l) x) g =
+      step h (descent k l) (step h (descent i j) x) g := by
+  have hc : Equiv.swap i j * Equiv.swap k l = Equiv.swap k l * Equiv.swap i j := by
+    ext m
+    simp only [Equiv.Perm.mul_apply, Equiv.swap_apply_def]
+    split_ifs <;> simp_all
+  have a1 := Equiv.swap_apply_of_ne_of_ne hik.symm hjk.symm
+  have a2 := Equiv.swap_apply_of_ne_of_ne hil.symm hjl.symm
+  have a3 := Equiv.swap_apply_of_ne_of_ne hik hil
+  have a4 := Equiv.swap_apply_of_ne_of_ne hjk hjl
+  simp only [step, descent, Equiv.Perm.mul_apply, a1, a2, a3, a4, mul_assoc, hc]
+  ring
 
 end QOU.BraidsAndKnots.HeckeWordTransferBraid
