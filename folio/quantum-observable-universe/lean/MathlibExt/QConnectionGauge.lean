@@ -3,13 +3,13 @@ import Mathlib.RingTheory.Derivation.Basic
 /-!
 # MathlibExt.QConnectionGauge — gauge inheritance of `∇ ↦ ∇_q`, commutative model
 
-Serves `conj:categorical-q-connection-gauge-inheritance` and the bean asking for
+Serves `prop:categorical-q-connection-gauge-inheritance` and the bean asking for
 gauge equivariance of `prop:categorical-q-connection-unique`.
 
-The conjecture asks that `∇ ↦ ∇_q = q⁻¹ ∇ + (1 − q⁻¹) (ι_ξ ∇) Θ_A` carry a
+The block asks when `∇ ↦ ∇_q = q⁻¹ ∇ + (1 − q⁻¹) (ι_ξ ∇) Θ_A` carries a
 translation of `∇` by a derivation to a translation of `∇_q` by a derivation.
-The difference is `q⁻¹ δ + (1 − q⁻¹) (ι_ξ δ) Θ_A` for `δ = ∇₂ − ∇₁`, and the open
-point is that the second term obeys the Leibniz rule.
+The difference is `q⁻¹ δ + (1 − q⁻¹) (ι_ξ δ) Θ_A` for `δ = ∇₂ − ∇₁`, and the
+point is whether the second term obeys the Leibniz rule.
 
 This file proves it in the **commutative model**, ring-first: `R` a commutative
 ring, `A` a commutative `R`-algebra, `Ω` an `A`-module (the one-forms, a
@@ -29,7 +29,7 @@ used). A connection term is an `R`-linear map `A → Ω`.
 
 The noncommutative case: when `A` is not commutative, or `Ω` not a symmetric
 bimodule, `ω ↦ ι_ξ(ω) Θ_A` need not be a bimodule map (it needs `Θ_A` to commute
-with `A`), and the conjecture stays open there.
+with `A`). That case is `QOU.QConnectionGauge.FormBimodule.gauge_inheritance`.
 -/
 
 namespace MathlibExt.QConnectionGauge
