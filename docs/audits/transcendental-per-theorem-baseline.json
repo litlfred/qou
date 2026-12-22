@@ -349,7 +349,7 @@
   "QOU/Transcendental/MathlibExt/RothIntegerChain.lean": 2,
   "QOU/Transcendental/MathlibExt/RothNormalisation.lean": 8,
   "QOU/Transcendental/MathlibExt/RpowAlgebra.lean": 2,
-  "QOU/Transcendental/MathlibExt/SelectionBound.lean": 2,
+  "QOU/Transcendental/MathlibExt/SelectionBound.lean": 0,
   "QOU/Transcendental/MathlibExt/SerreCubePairBridge.lean": 25,
   "QOU/Transcendental/MathlibExt/SinCubeBounds.lean": 2,
   "QOU/Transcendental/MathlibExt/StirlingUpperBound.lean": 1,
