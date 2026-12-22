@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lr5x",
+  "dcterms:title": "Littlewood-Richardson rule for restricted Hecke representations, all shapes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-22T18:03:03Z",
+  "dcterms:modified": "2026-12-22T18:03:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lr5x.md"
+  },
+  "dcterms:description": "Lean on branch claude/hecke-littlewood-richardson (QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff): the multiplicity of a pair of blocks in a restricted block equals the tableau count, for q not a root of unity. Follows qou-kolg and qou-qpzc, which are completed but left general shapes cited. Decision card open; the PR waits for the owner and for lane 2 files on main.\n\n## Done when\n\nThe PR is merged and prop:lr-coefficient-hecke no longer cites the result.\n\n## 2026-12-22 — claimed by thread \"Work the backlog, lane 1 of 3 (evening)\""
+}

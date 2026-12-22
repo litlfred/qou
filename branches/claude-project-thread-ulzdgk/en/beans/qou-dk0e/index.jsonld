@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dk0e",
+  "dcterms:title": "Formalise geckpfeiffer2000 in Lean (cor:lr-tensor-character-bridge, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-22T18:35:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dk0e--formalise-geckpfeiffer2000-in-lean-lr-tensor-character-b.md"
+  },
+  "dcterms:description": "`cor:lr-tensor-character-bridge` (`folio/quantum-observable-universe/mass-theory/lr-tensor-character-bridge.ts`) is provedIn **geckpfeiffer2000**: Ch. 7 and Ch. 9 (parabolic restriction of Iwahori–Hecke characters along H_{n_1} ⊗ ⋯ ⊗ H_{n_k} ↪ H_n and q-invariance of Littlewood–Richardson multiplicities; iterated LR character rule in macdonald1995, Ch. I, §9).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:QOU.BraidsAndKnots.lr_tensor_character_bridge`\n- Block caveat: The Lean declaration `lr_tensor_character_bridge` derives the displayed Littlewood–Richardson factorisation from the assumed sum-over-copies decomposition of the tensor character (a class field); that decomposition, the restriction of $V_\\nu$ along the parabolic chain, is not formalised.\n\nBeans the block already names: qou-d4kh (todo); none of them is an open bean for this formalisation.\n\n## Done when\n\nLean proves the statement geckpfeiffer2000 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nClaimed: the character of a product of parabolic factors as a sum of products of characters, from matrix units.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nLane 2: proved in Lean over any field with q not a root of unity (BraidKnotOctonion/HeckeParabolicCharacter.lean: hecke_char_parabolic, _unique, _consecutive; MathlibExt/SplitRestriction.lean, any commutative ring). Axioms propext, Classical.choice, Quot.sound only. Block lr-tensor-character-bridge has a written proof and no longer cites. On branch lane2-markov-weights, waiting for a pull request; stays in progress until merged.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nPR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of cor:lr-tensor-character-bridge is `QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed."
+}

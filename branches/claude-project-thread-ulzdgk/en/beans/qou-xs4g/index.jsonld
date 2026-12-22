@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xs4g",
+  "dcterms:title": "Koide's relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T16:44:49Z",
+  "dcterms:modified": "2026-12-22T17:55:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xs4g--koides-relation-in-qou-state-the-cv-and-power-mean.md"
+  },
+  "dcterms:description": "First pass (pre-registered). The angle/equipartition/circulant forms are already proved over a CommRing; the CV and power-mean forms are one-line corollaries not yet stated. In the Hecke (2,1) block the e→μ connector is a rotation but every step into τ is a reflection, so the ruled words do not form Brannen's Z3 orbit without a chosen axis (a selection, not a derivation).\n\nSource: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n2026-12-15: CV and power-mean forms proved in Lean (koide_iff_variance_eq_mean_sq, koide_iff_power_mean) in PR #14658 / issue #14657. The Z3-orbit vs reflection record is not done here. Complete on merge only if that part is judged covered.\n\n2026-12-15: PR #14658 merged (CV and power-mean forms). The Z3-orbit vs reflection record remains, so the bean stays open.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22T16:04:25Z (\"Complete the Standard Model and isotope results\", round-5 lane F5)\nClaimed. Working on the remaining part: the Z3-orbit versus reflection record in Lean.\n\n## 2026-12-22T16:32:47Z (\"Complete the Standard Model and isotope results\", round-5 lane F5)\nLeptonWordPermutationOrbit.lean (commit a124211726): the muon and tau words have the same S3 image, so the three words are not one cyclic orbit. This corrects the first line of this bean, which used the retired tau word: with the ruled word every connector is a rotation, not a reflection. Close when the PR merges; it waits on an owner card.\n\n## 2026-12-22T17:55:12Z (\"Complete the Standard Model and isotope results\", round-5 lane F5)\nDraft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped \"Open one PR\", 2026-12-22T17:51Z). Merging waits on its own card."
+}

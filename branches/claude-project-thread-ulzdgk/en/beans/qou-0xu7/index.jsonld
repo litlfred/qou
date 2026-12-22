@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0xu7",
+  "dcterms:title": "Prove conj:cosimplicial-crossed-groupoid (jet/descent maps form a cosimplicial crossed groupoid)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:35:46Z",
+  "dcterms:modified": "2026-12-15T12:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0xu7--prove-conj-cosimplicial-crossed-groupoid.md"
+  },
+  "dcterms:description": "Owner standing rule 2026-12-11 (verbatim \"Yes, standing rule (Recommended)\"), rule 1: no real proof -> conjecture with a tracking bean. prop:cosimplicial-crossed-groupoid is now conj:cosimplicial-crossed-groupoid (folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.ts, branch claude/rc-drain-oth3-2026-12-11). The Lean cosimplicial_crossed_groupoid_exists only inhabits a structure with PUnit crossed modules; the narrative argument shows the crossed module at each level and sigma^j delta^j = id (from r o l = id), but not the coface-coface and mixed identities (composites of two prolongation steps have no comparison), and descent is multiplicative only on the block-diagonal subalgebra, so the codegeneracies are not yet shown to be morphisms of crossed groupoids. Note: rem:ccg-cosimplicial-identities-remark asserts every identity reduces to disjoint-support commutation or r o l = id; reconcile it with the proof block.\n\n## Task\n\nDefine jet prolongation and the brane tower in Lean (or on paper first), prove the cosimplicial identities for the composite cofaces/codegeneracies, and that they respect the crossed structure; build the object with Mathlib's CosimplicialObject.\n\n## Done when\n\nThe conjecture is proved with a narrative proof and non-vacuous Lean, and returns to a proposition by owner card.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: PR #14476 (merged) moved the block's definition ccg-cosimplicial-identities next to the conjecture; the conjecture itself is unchanged.\nTheme: structural carriers and constructions (card G2).\n\n## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nRe-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread \"Derive the binding slope across the α step\" rather than done as a chore.\n\n2026-12-22 (thread \"Prove cited descent and Bring results in Lean\"): claimed. The tangent tower is now constructed in Lean (qou-nfn4), so the identities can be tested on its actual maps.\n\n2026-12-22: obstruction found, on the branch of this thread (owner cards pending). `MathlibExt/TangentComonad.lean`: with cofaces acting on the tower by l and codegeneracies by r, the mixed identity sigma^1 delta^0 = delta^0 sigma^0 on level one reads r_2 l_2 = l_1 r_1 and holds iff Omega^1 = 0 (`tower_mixed_identity_iff`), whatever the Cech component (`no_cosimplicial_of_kaehler`). So the conjecture as worded fails for every A with nonzero differentials. What holds instead: T is a comonad on commutative Hopf algebras with counit r and d a -> d(l a) + l(d a) (`retr_comp_lift₂`, `map_retr_comp_lift₂`, `lift₂_coassoc`, `lift₂Hom`), so [n] -> T^{n+1}G is a cosimplicial group with zero sections as cofaces and T^2G -> TG (sum of the two projections) as codegeneracies. Independently reviewed. Next: owner decides whether to restate the conjecture with these maps.\n\n2026-12-22, later: `MathlibExt/TangentSimplicial.lean`: `TangentAlgebra.tangentComonad` is a comonad on commutative Hopf algebras, its iterates are the tower, and all six families of simplicial identities are proved for the iterates of any comonad.\n\n2026-12-22: draft PR #17438 (issue #17437) opened after the owner card \"Open PR, correct the metric\". Merging needs its own card.\n\n2026-12-22: owner card \"Restate with the working maps\". In draft PR #17438: prop:tangent-cosimplicial-group proved; the lift to gerbes stays conjectural (triple at level 0 given, higher ones chosen), so this bean stays open. A reviewer suggests that for commutative A, pushing the level-0 cocycle along zero sections may prove the lift: try next."
+}

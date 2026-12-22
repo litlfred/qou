@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-md0e",
+  "dcterms:title": "Formalise weibel1994 in Lean (cor:hecke-length-limit-page-vanishing, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-22T18:35:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-md0e--formalise-weibel1994-in-lean-hecke-length-limit-page-van.md"
+  },
+  "dcterms:description": "`cor:hecke-length-limit-page-vanishing` (`folio/quantum-observable-universe/mass-endomorphism/hecke-length-limit-page-vanishing.ts`) is provedIn **weibel1994**: §9.2 (separable algebras have HH^k = 0 for k >= 1) and §5.5 (bounded-filtration spectral-sequence convergence), with semisimplicity of H_n(R, q) from dipper-james1986, Thm. 4.3.\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n\nBeans the block already names: qou-6qbv (completed); none of them is an open bean for this formalisation.\n\n## Done when\n\nLean proves the statement weibel1994 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"): claimed, worked together with qou-tjpl.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"): Proved on the same branch for q not a root of unity: `hecke_generic_limit_page`. Still open: q a root of unity with [k]_q nonzero for all k <= n, which needs the seminormal representation with only the units it uses at size n.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nPR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). `hecke_generic_limit_page` is on main and is the lean.ref. Stays open for q a root of unity."
+}

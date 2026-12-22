@@ -1,0 +1,26 @@
+{
+  "branch": "claude/project-thread-ulzdgk",
+  "sha": "40db9f8",
+  "built": "2026-12-22T19:51:32Z (built locally by an agent)",
+  "pr": "17416",
+  "prUrl": "https://github.com/litlfred/qou/pull/17416",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-ulzdgk",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/40db9f87585b0db5a410297e3c842207fc5683c3",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-cw7h/index.html",
+    "en/beans/qou-hc2l/index.html",
+    "en/beans/qou-ihy2/index.html",
+    "en/beans/qou-kle5/index.html",
+    "en/beans/qou-lnk7/index.html",
+    "en/beans/qou-lr5x/index.html",
+    "en/beans/qou-tfb3/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-q-beta-cos-resummation-comparison/index.html",
+    "v0/papers/quantum-observable-universe/blocks/tbl-q-beta-cos-resummation-table-data/index.html"
+  ]
+}

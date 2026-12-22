@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jh7o",
+  "dcterms:title": "Formalise triviality of principal SU(2)-bundles over S^2 (lem:mi-sw-abelianisation-cartan item 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:22:55Z",
+  "dcterms:modified": "2026-12-14T23:39:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jh7o--formalise-triviality-of-principal-su2-bundles-over.md"
+  },
+  "dcterms:description": "Owner ruling 2026-12-11 (formalise now). lem:mi-sw-abelianisation-cartan items 2-3 are formalised on sl2-valued forms (QOU.ArchimedeanUniverse.mi_sw_cartan_reduction_sl2 in folio/quantum-observable-universe/lean/QOU/MassTheory/mi_sw_cartan_reduction.lean). Remaining gap: item 1, every principal SU(2)-bundle over S^2 = P^1(C) is trivial because pi_1(SU(2)) = 0 (clutching classification). Mathlib has no principal-bundle classification; needs fibre-bundle clutching infrastructure. Also open: A^0 purely imaginary when A comes from su(2).\n\n- 2026-12-22 claimed by thread \"Work the backlog, lane 3 of 3 (evening)\": Lean for item 1. Plan: a principal bundle over a square has a section (cell by cell), a map from the circle to SU(2) = S^3 extends over the disc, so the two hemisphere sections glue to a global section over S^2. No PR before an owner card.\n\n- 2026-12-22 (lane 3): item 1 proved, sorry-free, standard axioms: `PrincipalBundle.trivial_of_group_sphere` (`lean/QOU/Transcendental/MathlibExt/PrincipalBundle/`): over P^1(C) = OnePoint C every principal G-bundle has a global section and is trivial, for G homeomorphic to a unit sphere in dimension > 2 (SU(2) = S^3). New block `prop:su2-bundle-sphere-trivial`. A^0 purely imaginary is `mi_sw_cartan_weight_split`. Continuous category only; smoothing a continuous section is not formalised. The SU(2) matrix version also compiled (copy SU2BundleOverSphere.lean in the project files) but the matrix ratchet keeps it out. Waits for the owner card; close after the merge.\n\n- 2026-12-22 (lane 3): in PR #17443 (owner card \"Open the PR\", DR-1894). Close after the merge."
+}
