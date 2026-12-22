@@ -95,6 +95,24 @@
         "reviewed_sha": "3968246c1b3f02154943119d47183249fc06017d",
         "evidence": "Read item by item against QOU.MassCore.CellDepthTruncation.cell_depth_truncation. Items 1-3 are the three conjuncts on kStar and depthIdem for an additive trace with tau(c x) = c tau(x) and tau(xy) = tau(yx); item 4 is the conjunct over every signed word in the generators, which covers T_w and images of braids; item 5 is phiTrunc_succ_ne with no_stable_phi_tower, stated for a separate field. Lean assumes a commutative ring where the generic units and the differences of content power sums are invertible; the paper states the field case, characteristic 0 with q not a root of unity, where both hold. The narrative proof is the same argument as the Lean. Axioms: propext, Classical.choice, Quot.sound.",
         "notes": "The reviewer also wrote the change; an independent second reading is asked for in the PR."
+      },
+      {
+        "field_hash": {
+          "md": "7ea59058576e",
+          "ts": "593ec8e0fdd6",
+          "lean": "8a297cfb6c42",
+          "lean_statement": "212dcc43f995"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:30:29.345Z",
+        "reviewed_sha": "23af8071085576922f39f5b647d930b8aa1d44ff",
+        "evidence": "Items 1-5 are the five parts of QOU.MassCore.CellDepthTruncation.cell_depth_truncation; item 4 covers every signed word in the generators. Its two ring hypotheses hold for a field of characteristic 0 with q nonzero and not a root of unity. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The numbered statement was also read independently by the thread \"Register the missing library papers\" on PR 17515 at 23af807108 (verdict: matches, read and not compiled); only text outside it changed since."
       }
     ]
   }

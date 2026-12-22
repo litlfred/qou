@@ -25,6 +25,24 @@
         "reviewed_sha": "3968246c1b3f02154943119d47183249fc06017d",
         "evidence": "Read item by item against QOU.MassTheory.Backing.PartitionShadowPrice.partition_shadow_prices. Item 1 = conjunct 1 (optimal iff, zero price, lower bound N m proved without g x >= 0, attained by a point that satisfies it); item 2 = conjunct 2, with the solution p of g p = g - m a hypothesis in Lean that is automatic over the ordered field of the statement; item 3 = conjunct 3 and the bound u <= 1 in conjunct 4; item 4 = conjunct 4 with coefficients = 2[2][7], 2[4]^2, 3[2][7], [3][7] and q > 0. The free price on a block of weight 0 is read from the iff, since there m = 0. Not in Lean: that these two dual feasible sets are the LP duals of the stated programs, which is the definition in the text. Axioms: propext, Classical.choice, Quot.sound.",
         "notes": "The reviewer also wrote the change; an independent second reading is asked for in the PR."
+      },
+      {
+        "field_hash": {
+          "md": "4e9e5a1ff621",
+          "ts": "71921898a175",
+          "lean": "d0ec010c781e",
+          "lean_statement": "88be3981c03f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:30:30.408Z",
+        "reviewed_sha": "23af8071085576922f39f5b647d930b8aa1d44ff",
+        "evidence": "Items 1-4 are the four conjuncts of QOU.MassTheory.Backing.PartitionShadowPrice.partition_shadow_prices. The solution p of g p = g - m, a hypothesis in Lean, exists over the ordered field of the statement: (g-m)/g, or 0 where g = 0, since then m = 0. That the two dual feasible sets are the LP duals is the definition in the text. The remark on the constraint written x >= 0 is outside the numbered statement and not in Lean. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The numbered statement was also read independently by the thread \"Register the missing library papers\" on PR 17515 at 23af807108 (verdict: matches, read and not compiled); only text outside it changed since."
       }
     ]
   }

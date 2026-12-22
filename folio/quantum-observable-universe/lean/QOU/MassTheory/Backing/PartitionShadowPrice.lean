@@ -30,7 +30,7 @@ and any weights, over an ordered commutative ring.
 * In both forms the optimal set does not mention `N`, so it is the same for every positive target
   (`optimal_target_independent`, `optimalEq_target_independent`).
 
-No other datum enters the program, so its prices cannot depend on `(Z, N, A)`.
+No other datum enters the program, so for a fixed index set and fixed weights its prices are fixed.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/partition-shadow-prices.md
 -/

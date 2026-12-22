@@ -5,7 +5,8 @@ import QOU.Core.Basic
 # QOU.BraidKnot.KnotOperatorEnergy — knot operator energy
 
 E(λ, q) := |y_λ(q)| where y_λ(q) = w_λ(q)/d_λ(q) - 1/[k]_q! is the
-shifted block weight; it is not a shadow price (`prop:partition-shadow-prices`).
+reduced cost of the partition-indexed program: the price of `x_λ ≥ 0`, not of the
+Frobenius constraint `g_λ x_λ ≥ 0` (`prop:partition-shadow-prices`).
 
 LaTeX: `\label{def:knot-operator-energy}`
 -/
