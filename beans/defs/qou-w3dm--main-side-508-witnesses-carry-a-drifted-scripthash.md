@@ -2,14 +2,14 @@
 # qou-w3dm
 $schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-20T12:40:00Z
+updated_at: 2026-12-22T16:41:51Z
 parent: qou-5vkl
 ---
 
@@ -176,3 +176,7 @@ Open follow-up for the owner: the q-beta §4a physical-weight harness (qbeta_jac
 ## 2026-12-20 evening: q-beta re-test and the unchanged-record refresh
 - Owner card "Preregistered re-test first": preregistration docs/preregistrations/2026-12-20-qbeta-21-current-word-retest.md committed (449d489d06) before the probe; PR #16634. Both readings (classical Bessel; Hahn-Exton at p = q0^-2) fail the 1% single-x gate at both anchors (residuals 42-412%); all three predictions held. Follow-up card posted: move the q-beta scripts and census probe to the current word and correct three stale comments in QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean (the definition itself is already current-word, per qou-eddc).
 - Owner card "Sweep, refresh unchanged only": read-only sweep log /mnt/project-files/backlog-lanes-2026-12-20/selfstale-sweep.jsonl (resumable, /tmp/sweep/sweep.py). Refresh batches re-verify each record on main (values identical with provenance set aside, no other file changed). Batch 1: PR #16654 (issue #16653), 50 records, self-stale 1,123 -> 1,073. Movers are listed in the sweep log and are not committed.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+518 producers whose own script changed are being re-run; witnesses whose values do not move are refreshed, the rest go on qou-5glq. Thread 'Close the nuclear named-choice gaps' agreed to leave this class here.

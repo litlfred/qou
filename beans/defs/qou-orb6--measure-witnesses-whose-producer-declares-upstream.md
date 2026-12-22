@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T16:15:24Z
-updated_at: 2026-12-22T16:05:18Z
+updated_at: 2026-12-22T16:21:58Z
 parent: qou-5vkl
 ---
 
@@ -339,3 +339,7 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
 
 PR #17375: attach-order fixed in 16 producers; audit ATTACHED_TOO_EARLY 16 -> 0, NEVER_ATTACHED 2 -> 0 (both were hand-assembled witnesses that do carry the key). Open remainder: qbeta-transfer-eigenvalue-proof fails c3_subleading on the current N=3 witness (c3_empirical = -974.12 against J - hbar^2 = -2.0098), committed witness left unchanged; qbeta_c_k_recursion_depth_sweep reads a null c_k from qbeta-decay-sdp-extended-ck.
+
+Correction: the audit still lists 1 ATTACHED_TOO_EARLY, qbeta_transfer_eigenvalue_proof.py. It judges by line order; at run time the __main__ block now loads before it saves, so the edge is recorded.
+
+c_3 finding belongs to qou-00ot / qou-1g6q (c_k claims against the current witness): on the committed N=3 witness the additive c_3 needed is -974.12, while rem:q-beta-gamma-gamma-canonical-derivation says c_3 = -2 is empirically validated at a 112x residual reduction. No text changed here.
