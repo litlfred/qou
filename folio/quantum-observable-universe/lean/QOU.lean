@@ -1902,6 +1902,7 @@ import QOU.LiftingDescent.EulerCharStabilityPivotal
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.HomologicalCondensation
+import QOU.LiftingDescent.JetProlongationTheorem
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
