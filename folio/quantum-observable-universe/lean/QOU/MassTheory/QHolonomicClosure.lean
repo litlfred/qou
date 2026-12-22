@@ -133,9 +133,9 @@ section SumClosure
 
 variable {K : Type*} [CommRing K] [IsDomain K]
 
+omit [IsDomain K] in
 /-- **Normal form.** An annihilating operator can be cut at its top nonzero coefficient:
 `∑_{j ≤ t} a_j(q^n) J(n+j) = 0` for all `n`, with `a_t ≠ 0` (here `t = 0` is allowed). -/
-omit [IsDomain K] in
 theorem exists_top_recurrence {q : K} {J : ℕ → K} (P : QDiffOp K) (hP : P.Annihilates q J) :
     ∃ t : ℕ, ∃ a : ℕ → K[X], a t ≠ 0 ∧
       ∀ n, ∑ j ∈ Finset.range (t + 1), (a j).eval (q ^ n) * J (n + j) = 0 := by
