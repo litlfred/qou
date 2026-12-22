@@ -2,14 +2,14 @@
 # qou-aycj
 $schema: bean/1.0.0
 title: 'G3.4-DJ: Dipper–James route — q-Schur standard basis, triangularity, generation, image = commutant'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
     - schur-weyl
 created_at: 2026-11-15T11:05:14Z
-updated_at: 2026-11-29T10:23:58Z
+updated_at: `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. 
 parent: qou-qs0e
 ---
 
@@ -27,3 +27,7 @@ Parent set to `qou-qs0e`: old parent `qou-gl34` is not an epic/milestone/feature
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; the re-scoped goal, G3.4 for any field with q not a root of unity, is proved on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. The Dipper-James route was not needed. Close when merged.

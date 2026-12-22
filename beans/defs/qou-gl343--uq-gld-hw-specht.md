@@ -2,14 +2,14 @@
 # qou-gl343
 $schema: bean/1.0.0
 title: 'G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
     - schur-weyl
 created_at: 2026-11-15T10:20:00Z
-updated_at: 2026-11-29T10:25:51Z
+updated_at: `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. 
 parent: qou-qs0e
 ---
 
@@ -54,3 +54,7 @@ Parent set to `qou-qs0e`: old parent `qou-gl34` is not an epic/milestone/feature
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; dim HW_mu = f^mu and density now hold over any field, HW_mu = S_lambda(mu) in characteristic 0 (was: ordered field), on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. Still open: that identification in characteristic p.
