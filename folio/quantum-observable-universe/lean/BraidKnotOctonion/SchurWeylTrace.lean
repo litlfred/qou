@@ -79,7 +79,6 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
     (hc : φ ∘ₗ X = X' ∘ₗ φ) (hK : ∀ v ∈ LinearMap.ker φ, X v ∈ LinearMap.ker φ) :
     LinearMap.trace K V X
       = LinearMap.trace K (LinearMap.ker φ) (X.restrict hK) + LinearMap.trace K V' X' := by
-  classical
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.ker φ)
   set pK := (LinearMap.ker φ).linearProjOfIsCompl C hC
   set pC := C.linearProjOfIsCompl (LinearMap.ker φ) hC.symm
@@ -350,7 +349,6 @@ noncomputable def Dg (q : R) {N : ℕ} (b : Fin N → Fin 2) : R :=
 theorem mul_Fm_apply (q : R) {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R)
     (a b : Fin (n + 1) → Fin 2) :
     (X * Fm q n) a b = ∑ k, if b k = 1 then X a (Function.update b k 0) * psi q k b else 0 := by
-  classical
   rw [Matrix.mul_apply]
   simp only [Fm, Matrix.of_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -365,7 +363,6 @@ theorem prod_cond_update {N : ℕ} (w : Fin 2 → R) (c : Fin N → Prop) [Decid
     (b : Fin N → Fin 2) (j : Fin N) (y : Fin 2) :
     (∏ l, if c l then w (Function.update b j y l) else 1) * (if c j then w (b j) else 1)
       = (∏ l, if c l then w (b l) else 1) * (if c j then w y else 1) := by
-  classical
   rw [← Finset.mul_prod_erase Finset.univ (fun l => if c l then w (Function.update b j y l) else 1)
       (Finset.mem_univ j),
     ← Finset.mul_prod_erase Finset.univ (fun l => if c l then w (b l) else 1) (Finset.mem_univ j)]
@@ -423,7 +420,6 @@ theorem Fm_apply (q : R) {n : ℕ} (a w : Fin (n + 1) → Fin 2) :
 /-- **`[E, F]` is diagonal**, with entries `Dg`. -/
 theorem Em_Fm_comm (hq : q ≠ 0) (n : ℕ) :
     Em q n * Fm q n - Fm q n * Em q n = Matrix.diagonal (Dg q) := by
-  classical
   ext a b
   rw [Matrix.sub_apply, mul_Fm_apply, mul_Em_apply, Matrix.diagonal_apply]
   simp only [Em_apply', Fm_apply, phi_eq_phiN]
@@ -537,7 +533,6 @@ theorem Dg_snoc (q : R) {N : ℕ} (c : Fin N → Fin 2) (x : Fin 2) :
 
 theorem prod_kin (q : R) {N : ℕ} (c : Fin N → Fin 2) :
     (∏ l, kin q (c l)) = q ^ (N - ones c) * q⁻¹ ^ ones c := by
-  classical
   have h : ∀ x : Fin 2, kin q x = if x = 1 then q⁻¹ else q := by
     intro x; rcases Fin.exists_fin_two.mp ⟨x, rfl⟩ with h | h <;> simp [h, kin]
   simp only [h]
@@ -570,7 +565,6 @@ open Matrix
 /-- `F` lowers the weight by one. -/
 theorem Fm_weight (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) (h : Fm q n a b ≠ 0) :
     ones a + 1 = ones b := by
-  classical
   rw [Fm_apply] at h
   obtain ⟨k, -, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   by_cases hb : b k = 1
@@ -741,7 +735,6 @@ theorem phiN_inv_cmp (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) :
 /-- **`Eᵀ` at `q` is `E` at `q⁻¹` on complemented states.** -/
 theorem Em_transpose (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) :
     Em q n b a = Em q⁻¹ n (cmp a) (cmp b) := by
-  classical
   rw [Em_apply', Em_apply']
   refine Finset.sum_congr rfl fun k _ => ?_
   -- `a k = 0 ∧ b = a[k ↦ 1]`  iff  `b k = 1 ∧ a = b[k ↦ 0]`
@@ -798,7 +791,6 @@ def WP {n : ℕ} (M : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) 
 
 theorem sum_over_weight {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (m : ℕ)
     (hf : ∀ v, ones v ≠ m → f v = 0) : ∑ v, f v = ∑ v : St n m, f v.1 := by
-  classical
   rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.filter fun v => ones v = m))
     (fun v _ hv => hf v (by simpa using hv))]
   exact Finset.sum_subtype _ (by simp) f
@@ -870,7 +862,6 @@ theorem ones_le' {n : ℕ} (b : Fin (n + 1) → Fin 2) : ones b ≤ n + 1 := one
 `r ≤ 2m + 1`. -/
 theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
     (hm : n + 1 ≤ 2 * m + 1) : Function.Surjective (El q n m) := by
-  classical
   by_cases hmn : n + 1 < m + 1
   · intro y
     refine ⟨0, funext fun x => ?_⟩
@@ -968,7 +959,6 @@ theorem trace_upper (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
 /-- `E` is injective from weight `m` when `2m < r`. -/
 theorem El_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ) (hm : 2 * m < n + 1) :
     Function.Injective (El q n m) := by
-  classical
   rw [← LinearMap.ker_eq_bot, eq_bot_iff]
   intro u hu
   rw [LinearMap.mem_ker] at hu
@@ -1111,7 +1101,6 @@ theorem ext0_eq_zero {n m : ℕ} {u : St n m → R} (h : ext0 m u = 0) : u = 0 :
 
 theorem ext0_El (q : R) {n m : ℕ} (u : St n m → R) :
     ext0 (m + 1) (El q n m u) = Em q n *ᵥ ext0 m u := by
-  classical
   funext a
   by_cases ha : ones a = m + 1
   · simp only [ext0, ha, dif_pos, El, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, blk,
@@ -1143,7 +1132,6 @@ theorem Ec_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m k : ℕ
   funext c; simp [ext0]
 
 theorem card_St (n m : ℕ) : Fintype.card (St n m) = (n + 1).choose m := by
-  classical
   rw [Fintype.card_subtype, card_ones_eq]
 
 /-- `E^{r−2m} : V_m → V_{r−m}` is bijective for `2m ≤ r`. -/
@@ -1194,7 +1182,6 @@ theorem trace_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
 /-- The weight-space trace of `RossoJonesGeneral` is the trace of the block. -/
 theorem T_eq_trace_blk {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R)
     (m : ℕ) : T X m = (blk X m m).trace := by
-  classical
   rw [T, Matrix.trace]
   exact Finset.sum_subtype _ (by simp) (fun u => X u u)
 
@@ -1301,7 +1288,6 @@ theorem rot_iterate_self {n : ℕ} (b : Fin (n + 1) → Fin 2) : rot^[n + 1] b =
 /-- **`ρ^r` is the scalar `twistScalar` on `V_j`.** -/
 theorem rho_pow_mulVec (q : R) {n j : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp j v) :
     rho q n ^ (n + 1) *ᵥ v = twistScalar q n j • v := by
-  classical
   funext a
   rw [rho_eq_wRot, Pi.smul_apply, smul_eq_mul]
   simp only [Matrix.mulVec, dotProduct, wRot, rotMat_pow_apply, rot_iterate_self, ite_mul,
@@ -1405,7 +1391,6 @@ theorem Epow_comm {n : ℕ} (q : R) {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n 
 theorem fullTwist_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (j : ℕ)
     (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
     (hE : Em q n *ᵥ w = 0) : gam q n ^ (n + 1) *ᵥ w = twistScalar q n j • w := by
-  classical
   set k := n + 1 - 2 * j with hk
   -- write `w = E^k v` with `v` of weight `j`
   have hwk : Supp (j + k) w := by rwa [show j + k = n + 1 - j by omega]
@@ -1466,7 +1451,6 @@ theorem fullTwist_pow_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 
 
 theorem ext0_Xl {n : ℕ} {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
     (m : ℕ) (u : St n m → R) : ext0 m (Xl X m u) = X *ᵥ ext0 m u := by
-  classical
   funext a
   by_cases ha : ones a = m
   · simp only [ext0, ha, dif_pos, Xl, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, blk,

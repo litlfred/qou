@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e6ce3889839f",
+          "ts": "78b25935e552",
+          "lean": "f0d7cb8f9c70",
+          "lean_statement": "4bb179b28369"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-lamb-helium",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:56:13.953Z",
+        "reviewed_sha": "a9f6ee65cb93875a2a15c88c66cc9248f2fac24a",
+        "evidence": "Checked items 1-3 of the statement against propagator_two_sided, oddPropagator_two_sided (with odd_mass_sq) and grading_sq/oddDirac_massive_sq in MathlibExt/DiracPropagator.lean: hypotheses match one-to-one, existence of G is an explicit unit hypothesis in both, no sorry, and the narrative proof explains the commuting and odd-cross-term cancellations.",
+        "notes": "Lean instantiates item 3 only at the square identity; the two-sided inverse in End follows from the generic ring theorem, as the statement says."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:56:13.953Z"
+}

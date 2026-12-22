@@ -18,6 +18,8 @@ $$
   K_{0_1}^{\sigma}.
 $$
 
+The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right, so the emitted lepton needs strand creation, a coevaluation, beyond the inserted braid.
+
 A $\beta^+$ transition is the mirror operation. It inserts the conjugate $T_{3,5}^{\sigma}$ braid with $q \leftrightarrow q^{-1}$:
 
 $$

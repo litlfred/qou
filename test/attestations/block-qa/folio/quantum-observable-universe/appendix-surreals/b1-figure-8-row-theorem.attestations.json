@@ -39,6 +39,24 @@
         "severity": "major",
         "evidence": "appendix-surreals/b1-figure-8-row-theorem.md:5 '\\ \\text{generates}\\ [\\mathrm{Vol}(4_1)] = [2\\,\\mathrm{Cl}_2(\\pi/3)] \\in \\mathcal{P}_2 / \\mathcal{P}_1.' vs lean/QOU/Observations/B1Figure8RowTheorem.lean:27-29 'theorem b1_figure_8_row [ctx : B1Figure8RowContext R] : ctx.depth_4_1 = 2 ∧ ctx.bloch_wigner_4_1 ≠ 0 := ⟨ctx.depth_eq_2, ctx.bloch_wigner_ne_zero⟩'",
         "notes": "Lean b1_figure_8_row (QOU/Observations/B1Figure8RowTheorem.lean:27, sorry-free) only returns two fields of an uninstantiated class B1Figure8RowContext over an arbitrary [Zero R] (depth = 2, a carrier element ≠ 0); it is hypothesis-assumes-conclusion and says nothing about tau_arch(e_(2,2)·Li_2^q(zeta_6)) generating [Vol(4_1)] in P_2/P_1. Fix: either formalise the generation statement (depth-2 quotient over Q(zeta_6) is 1-dim, element = 2·D(zeta_6) ≠ 0 with D(zeta_6)=Cl_2(pi/3) proved, e.g. over ℝ), or demote the block to a conjecture/provedIn citation with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "1e73167324e4",
+          "ts": "e2687887c253",
+          "lean": "71a4e579d54f",
+          "lean_statement": "5f347ad1a818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T10:04:45.554Z",
+        "reviewed_sha": "5334d07c84882d4236aadb5f0ea9adcc1ef44ad6",
+        "evidence": "Independent reader checked the diagram products, Gram matrix, idempotent, trace, term bound and limit against FigureEightTraceEvaluation.trace_evaluation and MathlibExt.TLTwoTwo; conclusions match, and the theorem was instantiated on the rank-two model. Lean assumes the loop counts and cyclicity of the trace, which the proof now names.",
+        "notes": "Four minor wording points on the proof and the companion remark were applied after the review as the reviewer proposed; the statement did not change."
       }
     ],
     "proof-statement-integrity": [
