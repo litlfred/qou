@@ -2,13 +2,13 @@
 # qou-8mmq
 $schema: bean/1.0.0
 title: He4 two-row signed sum is suppressed 29,000x — exact identity at some q, or coincidence?
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T09:56:22Z
-updated_at: 2026-12-22T10:59:12Z
+updated_at: 2026-12-22T11:08:12Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 Scope: He4 two-row signed sum is suppressed 29,000x — exact identity at some q, or coincidence?. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
 
 _2026-12-22T10:59:12Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open research, released.** No work on main since its last recorded wall or since its batch PR was closed on 2026-11-20; what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
+Checked against qou `main` at `9f00384e0b`.
