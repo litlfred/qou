@@ -4033,6 +4033,8 @@ import QOU.Transcendental.Bridges.Exponential.Trig
 import QOU.Transcendental.Bridges.Gamma.GammaAtlas
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Transcendental.Bridges.Gamma.GammaRat.AbsGammaSubStageLe
+import QOU.Transcendental.Bridges.Gamma.GammaRat.GammaAddOneOfCuts
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
 import QOU.Transcendental.Bridges.Liouville.Liouville

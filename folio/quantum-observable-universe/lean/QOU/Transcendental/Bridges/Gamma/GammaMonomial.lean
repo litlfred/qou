@@ -1,6 +1,7 @@
 import QOU.Core.GammaMonomialCuts
 import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
 import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Transcendental.Bridges.Gamma.GammaRat.GammaAddOneOfCuts
 import QOU.Transcendental.Bridges.Periods.Pi
 import Mathlib.RingTheory.Algebraic.Integral
 
