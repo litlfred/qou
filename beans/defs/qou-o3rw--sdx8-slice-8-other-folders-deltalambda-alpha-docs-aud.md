@@ -1,0 +1,77 @@
+---
+# qou-o3rw
+$schema: bean/1.0.0
+title: 'sdx8 slice 8/8: exact roots, fits and identifications in other folders (deltalambda, alpha, docs/audits/scripts, …) (43 files)'
+status: todo
+type: task
+priority: normal
+tags:
+    - nonexact-compute
+    - strangler
+    - stabilization
+created_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T17:40:00Z
+parent: qou-sdx8
+---
+
+Slice 8 of qou-sdx8, carved 2026-12-22 by measuring `python3 scripts/nonexact-compute-audit.py --json` on main 63191e01e9 (clusters rootfind, fit, identify only). This slice: 43 files, rootfind 35, fit 24, identify 19.
+
+## What to do, per call site
+- **Root found by iteration** (findroot, brentq, nsolve, np.roots, …): replace it with a named root of an explicit ℤ-polynomial plus a root selector (an isolating rational interval), computed exactly (template: qou-sdx2, FiveTwoCollisionExact). If the equation is transcendental, keep the numeric solve but bracket the root in a rational interval with a proved sign change, and label it so.
+- **Fit / optimiser** (minimize, curve_fit, lstsq, linprog, cvxpy, …): replace it with the exact solution (normal equations over ℚ, an exact LP/SDP certificate checked in rationals), or record it with a reason in `scripts/nonexact-compute-exclusions.json` when the fit is itself the object of study, e.g. a probe testing a fit. A fit to measured data must stay labelled as such: no fitting except CAL-1/2/3.
+- **PSLQ / identify**: prove the identification (an exact check, or Lean), or label it "numerically identified" in the producer, the witness and any block that cites it.
+- **Dead or retired producer**: retire it with `scripts/retire-to-fsh-guts.sh`; never delete it.
+
+## Done when
+Every file below is either at zero for rootfind/fit/identify in `nonexact-compute-audit.py`, or listed with a reason in the exclusions file. `python3 scripts/nonexact-compute-audit.py --check` passes. Then `--rebaseline` is run (a drain only, never `--admit`).
+
+## How to check that no committed value moves
+For each producer you change, re-run it from the repo root on your branch and compare each witness it writes against main's copy with metadata dropped (commitSha, computedAt, durationMs, scriptHash, environment, engineVersion, provenance/headSha, gitCommit, guard_digits, compute_dps). Numbers must agree to the witness's own printed precision.
+- **Any value that moves is reported, not re-baselined:** list it on this bean with the old value, the new value and the relative move, and post it on the beans or blocks that cite the witness before committing.
+- An exact value that replaces a float should agree with the old float to the float's digits.
+- Compute chores go straight to the merge steward. No owner card is needed unless a value moves.
+
+## Files
+- `computations/a_operator/A_operator_extract_at_level.py`: fit 1
+- `computations/a_operator/A_operator_extract_general.py`: fit 1
+- `computations/a_operator/A_operator_extract_kron.py`: fit 2
+- `computations/alpha/alpha_em_4pi_b4_pslq.py`: identify 1
+- `computations/alpha/alpha_em_4pi_bring_cm_modular_pslq.py`: identify 1
+- `computations/alpha/alpha_em_4pi_q_hyperbolic_b3_pslq.py`: identify 1
+- `computations/alpha/alpha_em_pslq_uniqueness.py`: identify 1
+- `computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.py`: rootfind 1
+- `computations/alpha/bring_schwinger_normalization_derivation_probe.py`: rootfind 1
+- `computations/alpha_em/alpha_em_b2_cm_weierstrass_scale_probe.py`: rootfind 2
+- `computations/alpha_em/alpha_em_period_qdeformation_probe.py`: rootfind 1
+- `computations/audits/chunk_s_li3_zeta5.py`: identify 7
+- `computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py`: rootfind 6
+- `computations/deltalambda/deuteron_wall_qborel_resummation_probe.py`: rootfind 2
+- `computations/deltalambda/magnus_omega2_markov_window_scan_probe.py`: rootfind 1
+- `computations/deltalambda/magnus_tr_decay_kerov_olshanski_probe.py`: fit 1
+- `computations/deltalambda/rev_exact_maximiser_small_n_probe.py`: fit 9
+- `computations/deltalambda/s5so3_geometric_wlambda_a4_helium_probe.py`: fit 3
+- `computations/deltalambda/threerow_isospin_parity_probe.py`: rootfind 1
+- `computations/deltalambda/threerow_n12_isospin_control.py`: rootfind 1
+- `computations/deltalambda/threerow_qcross_trend_probe.py`: rootfind 1
+- `computations/deltalambda/wlambda_covariance_qinv_series_coefficients.py`: rootfind 1
+- `computations/figures/braid_closures/draw_braids.py`: fit 1
+- `computations/habiro/habiro_coefficients_interpolate.py`: fit 1
+- `computations/habiro/habiro_neutron_cross_check.py`: identify 1
+- `computations/habiro/habiro_sub_ppm_third_factor.py`: identify 1
+- `computations/knots/five_two_volume_chord_reduction_probe.py`: rootfind 3
+- `computations/meson/determinacy_filter_calibration_probe.py`: fit 3
+- `computations/meson/deuteron_negative_occupation_locality_probe.py`: fit 2
+- `computations/mesons/meson_kaon_pion_derivation_probe.py`: rootfind 3
+- `computations/ptolemy/ptolemy_duality_hermitian_form.py`: rootfind 1
+- `computations/ptolemy/test_guard_rejects_spurious.py`: rootfind 1
+- `computations/substrate/lever1_color_eq_lambda_sw_rapidity.py`: rootfind 1
+- `computations/substrate/z2bn_tau_derivation_probe.py`: rootfind 1
+- `docs/audits/scripts/c4_mu_p_tension_pin_dependence_probe.py`: rootfind 3
+- `docs/audits/scripts/qbeta_action_qsqrt3_saddle_probe.py`: identify 1
+- `docs/audits/scripts/qbeta_borel_pade_action.py`: rootfind 1
+- `docs/audits/scripts/qbeta_hopf_cubic_complex_roots.py`: rootfind 1
+- `docs/audits/scripts/qbeta_ohtsuki_deformed_meridian_rungs.py`: rootfind 1
+- `docs/audits/scripts/qbeta_ohtsuki_higher_rungs.py`: identify 1
+- `docs/audits/scripts/qbeta_ohtsuki_kappa1_extract.py`: identify 3
+- `docs/audits/scripts/qbeta_ohtsuki_kappa5_exact.py`: identify 1
+- `tools/pyhecke/python/pyhecke/regime_scanner.py`: rootfind 1

@@ -9,8 +9,11 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-04T19:20:00Z
+updated_at: 2026-12-22T17:40:00Z
 parent: qou-sdx0
 ---
 
 612 root-finder calls (338 files), 134 fit/optimizer calls (69), 127 PSLQ/identify calls (74); concentrated in computations/probes and computations/qbeta (5₂ routes, Ohtsuki κ). A root found by iteration becomes a named root of an explicit Z-polynomial with a selector (template: qou-sdx2, FiveTwoCollisionExact); a PSLQ identification becomes a proof or stays labelled 'numerically identified' in a named hypothesis. Fits are not allowed in derivations at all (standing rule).
+
+## 2026-12-22 17:40Z carved into 8 slices (lattice-stiffness thread)
+Measured on main 63191e01e9: 381 python files, rootfind 479, fit 165, identify 108. The slices are child beans of this one and are listed in /mnt/project-files/milestone-drain-2026-12-22/round5/SELF-SERVE-POOL.txt. The lattice-stiffness thread claimed slice 1.
