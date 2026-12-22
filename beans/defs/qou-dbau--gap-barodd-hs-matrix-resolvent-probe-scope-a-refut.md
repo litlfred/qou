@@ -2,13 +2,13 @@
 # qou-dbau
 $schema: bean/1.0.0
 title: 'GAP: barodd HS matrix-resolvent probe — scope-(a) refutation was derived from the buggy TR_M[5]; bar-parity argument needs redoing'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:46:31Z
-updated_at: 2026-11-15T17:33:10Z
+updated_at: 2026-12-22T10:32:47Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -151,3 +151,5 @@ Evidence: `computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py`: the
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+_2026-12-22T10:32:47Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
