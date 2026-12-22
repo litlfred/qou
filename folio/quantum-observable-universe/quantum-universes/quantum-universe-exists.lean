@@ -38,7 +38,8 @@ universe w
 
     This does **not** extend to `QuantumObservableUniverse`: at `A = 𝟙` the
     augmentation ideal vanishes, so `adjoint_nontrivial` fails.  QOU existence
-    still rests on its own cited `sorry`. -/
+    is a separate theorem, `QuantumObservableUniverse.exists_instance`, proved
+    from a `q`-faithful witness. -/
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 theorem QuantumUniverse.exists_instance (R : Type w) [CommRing R] :
     Nonempty (QuantumUniverse.{w + 1, w, w} R) :=

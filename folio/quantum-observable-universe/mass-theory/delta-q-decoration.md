@@ -9,3 +9,5 @@ $$
 $$
 
 *Its codomain is the $q$-dimension layer.*
+
+*If $q$ and every $1 - q^m$, $m \neq 0$, are units of $R$, then $\delta_q$ is onto and its kernel is the span of the commutators. So every linear form $\tau$ on $H_n(q)$ with $\tau(ab) = \tau(ba)$ is $\tau = \sum_\lambda c_\lambda \chi_\lambda$ for exactly one family $(c_\lambda)$.*

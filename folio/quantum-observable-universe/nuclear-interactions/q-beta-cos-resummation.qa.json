@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T15:06:03.451Z",
         "reviewed_sha": "8cc4edf9e3daee858a5e2e4db79c166a798be2fc",
         "evidence": "Only change: removed a sentence linking the retired cos-resummation comparison block; statement, proof and Lean ref unchanged. Reviewed 2026-12-22."
+      },
+      {
+        "field_hash": {
+          "md": "b02f8bb58a20",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19",
+          "lean_statement": "d2f70bb0296c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.779Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Commentary restricted to q > 0, as the proof already argues; Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ]
   },
-  "updated_at": "2026-12-22T15:06:03.451Z"
+  "updated_at": "2026-12-22T20:13:45.779Z"
 }

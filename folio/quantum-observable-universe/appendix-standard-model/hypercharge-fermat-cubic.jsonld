@@ -29,7 +29,8 @@
     "standard-model",
     "hypercharge",
     "anomaly",
-    "number-theory"
+    "number-theory",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.gaugeAnomalyFree_iff_rat",
   "text": "hypercharge-fermat-cubic.md",

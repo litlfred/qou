@@ -500,5 +500,10 @@
       "15": "-22.243",
       "16": "-24.882"
     }
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T18:58:33.634840+00:00",
+  "scriptFile": "light_band_overbinding_probe.py",
+  "scriptHash": "be02f7c6aba8",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

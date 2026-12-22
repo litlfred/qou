@@ -7,9 +7,9 @@ import Mathlib.Algebra.Category.ModuleCat.Kernels
 /-!
 # The trivial quantum universe — `R`-Mod with `A = 𝟙`
 
-`quantum-universe-exists.lean` asserts `Nonempty (QuantumUniverse R)` as an
-**axiom**, with the note *"Trivial witness: R-Mod with A = R."*  This file
-builds that witness, so the claim becomes a theorem.
+This file builds the trivial witness of `Nonempty (QuantumUniverse R)`:
+`R`-Mod with `A = R`.  `quantum-universe-exists.lean` states the theorem and
+takes its proof from here.
 
 `C := ModuleCat R`, `A := 𝟙`, one block.  Every obligation is discharged; there
 is no `sorry` and no new axiom.
@@ -18,15 +18,16 @@ is no `sorry` and no new axiom.
 
 It settles that `QuantumUniverse` is **inhabited**, hence that its axioms are
 mutually consistent, and it exercises the fields added under bean `qou-w1g8`
-(`Preadditive`, `Linear R`, `IsUnit`, `centralIdem_complete`, `unitEndEquiv`) —
-which until now nothing constructed, so nothing could falsify.
+(`Preadditive`, `Linear R`, `IsUnit`, `centralIdem_complete`, `unitEndEquiv`).
+A field added to `QuantumUniverse` must be supplied here, or this file fails to
+compile.
 
 It does **not** produce a `QuantumObservableUniverse`.  At `A = 𝟙` the
 augmentation ideal is zero, so `adjoint_nontrivial` (bean `qou-fav8`) cannot be
 satisfied.  That is the intended behaviour: before that field existed, this same
 trivial witness would have satisfied the observability axiom via
-`adjointObj := 0`.  QOU existence still requires a non-trivial `A`, which is what
-its `[kassel1995]` §IX citation was always about.
+`adjointObj := 0`.  QOU existence requires a non-trivial `A`; that witness is
+`QOU.QFaithfulWitness.nonempty_qFaithfulQOU`.
 
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 -/
@@ -137,8 +138,8 @@ def trivialSemisimpleBlockData :
     dimQ := fun _ => 1
     dimQ_isUnit := fun _ => isUnit_one }
 
-/-- **`QuantumUniverse` is inhabited** — the claim `quantum-universe-exists.lean`
-    carries as an `axiom`, now a theorem. -/
+/-- **`QuantumUniverse` is inhabited** over every commutative ring; stated for the
+    paper in `quantum-universe-exists.lean`. -/
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 theorem nonempty_quantumUniverse :
     Nonempty (QOU.QuantumUniverse.{w + 1, w, w} R) :=
