@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-braids-and-knots",
+    "sha": "9e7384a4f38ba5a897e08129138125c956c4acc0",
+    "pr": "claude/voice-braids-and-knots",
+    "run": "51097302747"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/fluid-dynamics/q-bkm-criterion",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/fluid-dynamics/q-bkm-criterion (folio/quantum-observable-universe/fluid-dynamics/q-bkm-criterion), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

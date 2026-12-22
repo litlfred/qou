@@ -1,0 +1,211 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1811.05376v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1811.05376v4#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
+      "line": 84
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "description": {
+      "layer": "L2",
+      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X) + 2πiℤ`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:ohtsuki-tower-bar-parity",
+       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd $S$)",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/rem-ohtsuki-tower-bar-parity.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:ohtsuki-tower-bar-parity"
+      }
+     ]
+    }
+   ],
+   "pages": "1-5",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-02",
+   "excerpt": {
+    "text": "There are uniquely determined polynomials Zθ = Zθ(X) for θ ∈CS∗ C(X)} of degree at most n −3 and a formal power series Z0 = Z0(X) ∈x−1 2 C[[x−1]] giving the full asymptotic expansion in the Poincare sense eZk(X) ∼k→∞ X θ∈CSC(X) e2πikθ Zθ(k). (3) The series Z0 is a normalization of the Ohtsuki series of X (see Equation (18)) whose Borel transform B(Z0) is the resurgent function B(Z0)(ζ) = κ πi√ζ G ",
+    "truncated": true,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1811.05376v4/theorem-2.png",
+    "page": 2,
+    "width": 944,
+    "height": 476,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1811.05376v4#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-6",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "18-19",
+    "block": "conj-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#proposition:11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11",
+    "pages": "18-19",
+    "block": "prop-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#corollary:12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "12",
+    "pages": "20-26",
+    "block": "cor-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "26-27",
+    "block": "conj-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#proposition:13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "13",
+    "pages": "31-33",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#proposition:14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "14",
+    "pages": "31-33",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "36-40",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#theorem:15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "15",
+    "pages": "36-40",
+    "block": "thm-sec-014-02"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-5",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#theorem:2",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "2",
+    "pages": "1-5",
+    "block": "thm-sec-front-matter-02",
+    "lean": [
+     {
+      "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1811.05376v4#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "1-5",
+    "block": "thm-sec-front-matter-04"
+   },
+   {
+    "claim": "arxiv-1811.05376v4#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "1-5",
+    "block": "thm-sec-front-matter-05"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 12
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9e7384a4f38ba5a897e08129138125c956c4acc0/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9e7384a4f38ba5a897e08129138125c956c4acc0/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Resurgence analysis of quantum invariants of Seifert fibered homology spheres",
+  "reference": "andersen-mistegard2020",
+  "authors": [
+   "Jorgen Ellegaard Andersen",
+   "William Elbaek Mistegard"
+  ],
+  "issued": "2020",
+  "url": "https://arxiv.org/abs/1811.05376"
+ }
+}
