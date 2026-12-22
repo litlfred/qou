@@ -26,7 +26,7 @@ These are the algebraic half of flatness. They are proved here in any
 associative ring `A` containing elements `x i j` that satisfy the `𝔤𝔩_n`
 commutation relations `[x_{ij}, x_{kl}] = δ_{jk} x_{il} − δ_{li} x_{kj}`, and
 the elementary endomorphisms of `Rⁿ` satisfy them
-(`Conf.unitEnd_relations`, in `CasimirConnectionFlat`).
+(`Conf.unitOp_relations`, in `CasimirConnectionFlat`).
 
 The proof of the `A₂` relation: `K_{ij} + K_{jk} + K_{ik}` is the Casimir of the
 copy of `𝔤𝔩_3` on the indices `{i, j, k}` minus its diagonal part

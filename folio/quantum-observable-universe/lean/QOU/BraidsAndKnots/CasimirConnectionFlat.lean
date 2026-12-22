@@ -5,20 +5,20 @@ import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 /-!
 # The type-A Casimir connection is flat, for every number of strands
 
-Let `R` be a commutative ring and `h ∈ R` (for the formal connection, `R = ℂ[[h]]`). Let `S` be a
-commutative `R`-algebra with elements `z_i`, inverses `u_{ij} = (z_i − z_j)⁻¹` for `i ≠ j`, and
-commuting derivations `∂_i` with `∂_i z_j = δ_{ij}`: the functions on the configuration space of
-`n` distinct points. Let `M` be a module over an `R`-algebra `A` containing elements `x_{ij}` with
-the `𝔤𝔩_n` commutation relations, and `K_{ij} = x_{ij} x_{ji} + x_{ji} x_{ij}`. The Casimir
-connection on `S ⊗ M` is
+Let `S` be a commutative ring of functions with elements `z_i`, inverses
+`u_{ij} = (z_i − z_j)⁻¹` for `i ≠ j`, and derivations `∂_i` with `∂_i z_j = δ_{ij}`: the functions
+on the configuration space of `n` distinct points. Let `E` be a ring of operators containing `S`,
+operators `d_i` with `d_i s = s d_i + ∂_i(s)` that commute with each other, a central parameter
+`h`, and elements `x_{ij}` that commute with `S` and with the `d_i` and satisfy the `𝔤𝔩_n`
+commutation relations. For an `𝔤𝔩_n`-module `V` this is `E = End(S ⊗ V)`, and for the formal
+connection the base ring contains `h`. With `K_{ij} = x_{ij} x_{ji} + x_{ji} x_{ij}` the Casimir
+connection is
 
-  `∇_i = ∂_i − h Σ_{j ≠ i} (z_i − z_j)⁻¹ K_{ij}`.
+  `∇_i = d_i − h Σ_{j ≠ i} (z_i − z_j)⁻¹ K_{ij}`.
 
 `nabla_commute` proves `∇_i ∇_j = ∇_j ∇_i` for all `i, j`: the connection is flat. The proof has
 two halves. The terms of first order in `h` cancel because `∂_i u_{ji} = u_{ij}² = ∂_j u_{ij}`
@@ -27,7 +27,8 @@ two halves. The terms of first order in `h` cancel because `∂_i u_{ji} = u_{ij
 holonomy relations `casimirK_commute_A2` and `casimirK_commute_of_disjoint`.
 
 `Conf R n` is the universal such `S`, the localisation of `R[z_1,…,z_n]` at `∏ (z_i − z_j)`, with
-its derivations `Conf.der` (`Conf.nabla_commute`).
+its derivations `Conf.der`; `Conf.nabla_commute_defining` is the connection on `Rⁿ`-valued functions
+on it, so the hypotheses above are met for every `n`.
 
 What is not here: parallel transport and the monodromy representation of the braid group, and
 Toledano Laredo's theorem comparing it with the quantum Weyl group. Bean `qou-t3cm`.
@@ -37,7 +38,7 @@ Toledano Laredo's theorem comparing it with the quantum Weyl group. Bean `qou-t3
 
 namespace QOU.BraidsAndKnots.CasimirFlatness
 
-open Finset TensorProduct
+open Finset
 
 /-! ### The commutator computation in a ring -/
 
@@ -143,52 +144,22 @@ end Abstract
 
 section Connection
 
-variable {ι R S A M : Type*} [DecidableEq ι] [Fintype ι] [CommRing R] [CommRing S] [Algebra R S]
-  [Ring A] [Algebra R A] [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+variable {ι R S E : Type*} [DecidableEq ι] [Fintype ι] [CommRing R] [CommRing S] [Algebra R S]
+  [Ring E]
 
-/-- `s ⊗ m ↦ t s ⊗ m`. -/
-def scal (t : S) : Module.End R (S ⊗[R] M) := TensorProduct.map (LinearMap.mulLeft R t) 1
-
-/-- `s ⊗ m ↦ s ⊗ a m`. -/
-def act (a : A) : Module.End R (S ⊗[R] M) := TensorProduct.map 1 (Algebra.lsmul R R M a)
-
-/-- `∂ ⊗ 1`. -/
-def partialD (D : Derivation R S S) : Module.End R (S ⊗[R] M) := TensorProduct.map D.toLinearMap 1
-
-/-- The Casimir connection `∇_i = ∂_i − h Σ_{j ≠ i} u_{ij} K_{ij}` on `S ⊗ M`. -/
-def nabla (D : ι → Derivation R S S) (u : ι → ι → S) (x : ι → ι → A) (h : R) (i : ι) :
-    Module.End R (S ⊗[R] M) :=
-  partialD (D i) - algebraMap R (Module.End R (S ⊗[R] M)) h *
-    ∑ j ∈ univ.erase i, scal (u i j) * act (casimirK x i j)
-
-lemma act_mul (a b : A) : (act (a * b) : Module.End R (S ⊗[R] M)) = act a * act b := by
-  ext s m; simp [act]
-
-lemma act_add (a b : A) : (act (a + b) : Module.End R (S ⊗[R] M)) = act a + act b := by
-  ext s m; simp [act, tmul_add]
-
-lemma act_commute {a b : A} (h : Commute a b) :
-    Commute (act a : Module.End R (S ⊗[R] M)) (act b) := by
-  rw [Commute, SemiconjBy, ← act_mul, ← act_mul, h.eq]
-
-lemma scal_mul (a b : S) : (scal (a * b) : Module.End R (S ⊗[R] M)) = scal a * scal b := by
-  ext s m; simp [scal]
-
-lemma scal_add (a b : S) : (scal (a + b) : Module.End R (S ⊗[R] M)) = scal a + scal b := by
-  ext s m; simp [scal, add_mul, add_tmul]
-
-lemma scal_zero : (scal (0 : S) : Module.End R (S ⊗[R] M)) = 0 := by
-  ext s m; simp [scal]
-
-lemma scal_neg (a : S) : (scal (-a) : Module.End R (S ⊗[R] M)) = -scal a := by
-  rw [eq_neg_iff_add_eq_zero, ← scal_add, neg_add_cancel, scal_zero]
+/-- The Casimir connection `∇_i = d_i − h Σ_{j ≠ i} u_{ij} K_{ij}` in a ring of operators `E`. -/
+def nabla (σ : S →+* E) (d : ι → E) (u : ι → ι → S) (x : ι → ι → E) (h : E) (i : ι) : E :=
+  d i - h * ∑ j ∈ univ.erase i, σ (u i j) * casimirK x i j
 
 /-- **The Casimir connection is flat**, for every number of strands: `[∇_i, ∇_j] = 0`. -/
-theorem nabla_commute {D : ι → Derivation R S S} {z : ι → S} {u : ι → ι → S} {x : ι → ι → A}
+theorem nabla_commute {σ : S →+* E} {d : ι → E} {D : ι → Derivation R S S} {z : ι → S}
+    {u : ι → ι → S} {x : ι → ι → E} {h : E}
     (hx : GLRelations x) (hu : ∀ i j, i ≠ j → u i j * (z i - z j) = 1)
     (hz : ∀ i j, D i (z j) = if i = j then 1 else 0)
-    (hD : ∀ i j s, D i (D j s) = D j (D i s)) (h : R) (i j : ι) :
-    Commute (nabla D u x h i : Module.End R (S ⊗[R] M)) (nabla D u x h j) := by
+    (hdσ : ∀ i s, d i * σ s = σ s * d i + σ (D i s)) (hdd : ∀ i j, Commute (d i) (d j))
+    (hσx : ∀ s i j, Commute (σ s) (x i j)) (hdx : ∀ i j k, Commute (d i) (x j k))
+    (hhd : ∀ i, Commute h (d i)) (hhσ : ∀ s, Commute h (σ s)) (hhx : ∀ i j, Commute h (x i j))
+    (i j : ι) : Commute (nabla σ d u x h i) (nabla σ d u x h j) := by
   have hanti : ∀ i j, i ≠ j → u j i = -u i j := fun i j hij => by
     linear_combination (-u j i) * hu i j hij - u i j * hu j i hij.symm
   have hDu : ∀ i j l, i ≠ j → j ≠ l → D i (u j l) = if l = i then u j l * u j l else 0 := by
@@ -201,42 +172,23 @@ theorem nabla_commute {D : ι → Derivation R S S} {z : ι → S} {u : ι → �
       linear_combination u j l * h1 - D l (u j l) * hu j l hjl
     · rw [if_neg (Ne.symm hl)] at h1
       linear_combination u j l * h1 - D i (u j l) * hu j l hjl
-  refine connection_commute (U := fun i j => scal (u i j)) (K := fun i j => act (casimirK x i j))
-    (d := fun i => partialD (D i)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ i j
-  · intro i j k l
-    rw [Commute, SemiconjBy, ← scal_mul, ← scal_mul, mul_comm]
-  · intro i j k l
-    change _ = _
-    ext s m; simp [scal, act]
-  · intro i j; dsimp only; rw [casimirK_symm]
-  · intro i j hij; dsimp only; rw [hanti i j hij, scal_neg]
+  have hcK : ∀ {a : E}, (∀ i j, Commute a (x i j)) → ∀ i j, Commute a (casimirK x i j) :=
+    fun ha i j => ((ha i j).mul_right (ha j i)).add_right ((ha j i).mul_right (ha i j))
+  refine connection_commute (U := fun i j => σ (u i j)) (K := casimirK x) ?_
+    (fun i j => hcK (hσx _)) (casimirK_symm x) ?_ ?_
+    (fun i j k l => casimirK_commute_of_disjoint hx) (fun i j k => casimirK_commute_A2 hx)
+    hdd (fun i => hcK (hdx i)) ?_ hhd (fun i j => hhσ _) (hcK hhx) i j
+  · exact fun i j k l => (Commute.all (u i j) (u k l)).map σ
+  · intro i j hij; dsimp only; rw [hanti i j hij, map_neg]
   · intro i j m hij him hjm
-    dsimp only
-    rw [← scal_mul, ← scal_mul, ← scal_mul, sub_eq_add_neg, ← scal_neg, ← scal_add, ← scal_add,
-      ← scal_zero (R := R)]
+    simp only [← map_mul, ← map_add, ← map_sub]
+    rw [← map_zero σ, hanti i j hij]
     congr 1
-    rw [hanti i j hij]
     linear_combination (-(u i j * u j m)) * hu i m him + u i m * u j m * hu i j hij +
       u i m * u i j * hu j m hjm
-  · intro i j k l hik hil hjk hjl
-    exact act_commute (casimirK_commute_of_disjoint hx hik hil hjk hjl)
-  · intro i j k hij hik hjk
-    simp only [← act_add]
-    exact act_commute (casimirK_commute_A2 hx hij hik hjk)
-  · intro i j
-    change _ = _
-    ext s m; simp [partialD, hD i j]
-  · intro i j k
-    change _ = _
-    ext s m; simp [partialD, act]
   · intro i j l hij hjl
     dsimp only
-    rw [← scal_mul, ← scal_zero (R := R), ← apply_ite scal, ← hDu i j l hij hjl, Ring.lie_def]
-    ext s m
-    simp [partialD, scal, add_tmul, mul_comm]
-  · intro i; exact Algebra.commutes _ _
-  · intro i j; exact Algebra.commutes _ _
-  · intro i j; exact Algebra.commutes _ _
+    rw [Ring.lie_def, hdσ, add_sub_cancel_left, hDu i j l hij hjl, apply_ite σ, map_mul, map_zero]
 
 end Connection
 
@@ -334,48 +286,88 @@ lemma der_ext {D D' : Derivation R (Conf R n) (Conf R n)} (h : ∀ j, D (z R n j
 lemma der_comm (i j : Fin n) (s : Conf R n) :
     der R n i (der R n j s) = der R n j (der R n i s) := by
   let B : Derivation R (Conf R n) (Conf R n) :=
-    Derivation.mk' ((der R n i).toLinearMap ∘ₗ (der R n j).toLinearMap -
-      (der R n j).toLinearMap ∘ₗ (der R n i).toLinearMap) fun a b => by
-        simp [Derivation.leibniz]; ring
+    Derivation.mk'
+      { toFun := fun s => der R n i (der R n j s) - der R n j (der R n i s)
+        map_add' := fun a b => by simp only [map_add]; ring
+        map_smul' := fun r a => by simp [smul_sub] }
+      fun a b => by simp [Derivation.leibniz]; ring
   have : B = 0 := der_ext R n fun k => by
     change der R n i (der R n j (z R n k)) - der R n j (der R n i (z R n k)) = 0
     rw [der_z, der_z]
     split_ifs <;> simp
   exact sub_eq_zero.mp (DFunLike.congr_fun this s)
 
-variable {R n} {A M : Type*} [Ring A] [Algebra R A] [AddCommGroup M] [Module R M] [Module A M]
-  [IsScalarTower R A M]
+/-! #### `Rⁿ`-valued functions on configuration space -/
 
-/-- **The Casimir connection on the configuration space of `n` distinct points is flat**
-(Kohno's lemma, type A, every `n`). -/
-theorem nabla_commute {x : Fin n → Fin n → A} (hx : GLRelations x) (h : R) (i j : Fin n) :
-    Commute (nabla (der R n) (u R n) x h i : Module.End R (Conf R n ⊗[R] M))
-      (nabla (der R n) (u R n) x h j) :=
-  CasimirFlatness.nabla_commute hx
-    (fun _ _ hij => Ring.inverse_mul_cancel _ (isUnit_sub R n hij)) (der_z R n) (der_comm R n) h i j
+variable {R n}
 
-/-- The elementary endomorphism `e_{ij} = (single i) ∘ (proj j)` of `Rⁿ`. -/
-def unitEnd (i j : Fin n) : Module.End R (Fin n → R) :=
-  LinearMap.single R (fun _ => R) i ∘ₗ LinearMap.proj j
+/-- Operators on `Rⁿ`-valued functions on configuration space. -/
+abbrev Op (R : Type*) [CommRing R] (n : ℕ) := AddMonoid.End (Fin n → Conf R n)
 
-lemma unitEnd_mul (i j k l : Fin n) :
-    unitEnd i j * unitEnd k l = if j = k then unitEnd (R := R) i l else 0 := by
-  ext v m
-  by_cases hjk : j = k
-  · subst hjk; simp [unitEnd, Pi.single_apply]
-  · simp [unitEnd, Pi.single_apply, hjk]
+/-- Multiplication by a function. -/
+noncomputable def mulOp : Conf R n →+* Op R n where
+  toFun s := { toFun := fun v k => s * v k
+               map_zero' := by ext; simp
+               map_add' := fun v w => by ext; simp [mul_add] }
+  map_one' := AddMonoidHom.ext fun v => funext fun k => one_mul (v k)
+  map_mul' a b := AddMonoidHom.ext fun v => funext fun k => mul_assoc a b (v k)
+  map_zero' := AddMonoidHom.ext fun v => funext fun k => zero_mul (v k)
+  map_add' a b := AddMonoidHom.ext fun v => funext fun k => add_mul a b (v k)
 
-/-- The hypotheses are met: `e_{ij}` satisfy the `𝔤𝔩_n` relations. -/
-theorem unitEnd_relations : GLRelations (unitEnd (R := R) (n := n)) := by
+/-- `∂_i` applied to each component. -/
+noncomputable def derOp (i : Fin n) : Op R n where
+  toFun v k := der R n i (v k)
+  map_zero' := by ext; simp
+  map_add' v w := by ext; simp
+
+/-- The elementary endomorphism `e_{ij}` of `Rⁿ`, applied pointwise. -/
+noncomputable def unitOp (i j : Fin n) : Op R n where
+  toFun v := Pi.single i (v j)
+  map_zero' := by simp
+  map_add' v w := by simp [Pi.single_add]
+
+/-- The pointwise `e_{ij}` satisfy the `𝔤𝔩_n` relations. -/
+theorem unitOp_relations : GLRelations (unitOp (R := R) (n := n)) := by
+  have hm : ∀ i j k l : Fin n,
+      unitOp i j * unitOp k l = if j = k then unitOp (R := R) i l else 0 := by
+    intro i j k l
+    refine AddMonoidHom.ext fun v => ?_
+    change (Pi.single i ((Pi.single k (v l) : Fin n → Conf R n) j) : Fin n → Conf R n) = _
+    by_cases hjk : j = k
+    · subst hjk; rw [Pi.single_eq_same, if_pos rfl]; rfl
+    · rw [Pi.single_eq_of_ne hjk, if_neg hjk, Pi.single_zero]; rfl
   intro i j k l
-  rw [unitEnd_mul, unitEnd_mul]
+  rw [hm, hm]
 
-/-- The connection on functions with values in the defining representation `Rⁿ`. -/
+/-- **The Casimir connection on the configuration space of `n` distinct points is flat**, on
+functions with values in the defining representation `Rⁿ` of `𝔤𝔩_n`, for every parameter `h ∈ R`. -/
 theorem nabla_commute_defining (h : R) (i j : Fin n) :
-    Commute (nabla (der R n) (u R n) (unitEnd (R := R)) h i :
-        Module.End R (Conf R n ⊗[R] (Fin n → R)))
-      (nabla (der R n) (u R n) (unitEnd (R := R)) h j) :=
-  nabla_commute unitEnd_relations h i j
+    Commute (nabla mulOp derOp (u R n) unitOp (mulOp (algebraMap R (Conf R n) h)) i)
+      (nabla mulOp derOp (u R n) unitOp (mulOp (algebraMap R (Conf R n) h)) j) := by
+  have hσx : ∀ (s : Conf R n) i j, Commute (mulOp s) (unitOp i j) := by
+    intro s i j
+    refine AddMonoidHom.ext fun v => funext fun k => ?_
+    change s * (Pi.single i (v j) : Fin n → Conf R n) k =
+      (Pi.single i (s * v j) : Fin n → Conf R n) k
+    simp only [Pi.single_apply]; split_ifs <;> simp
+  have hdσ : ∀ i (s : Conf R n), derOp i * mulOp s = mulOp s * derOp i + mulOp (der R n i s) := by
+    intro i s
+    refine AddMonoidHom.ext fun v => funext fun k => ?_
+    change der R n i (s * v k) = s * der R n i (v k) + der R n i s * v k
+    rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, mul_comm (v k)]
+  refine CasimirFlatness.nabla_commute (D := der R n) unitOp_relations
+    (fun _ _ hij => Ring.inverse_mul_cancel _ (isUnit_sub R n hij)) (der_z R n) hdσ ?_ hσx ?_ ?_
+    (fun s => (Commute.all _ s).map mulOp) (hσx _) i j
+  · exact fun i j => AddMonoidHom.ext fun v => funext fun k => der_comm R n i j (v k)
+  · intro i j k
+    refine AddMonoidHom.ext fun v => funext fun l => ?_
+    change der R n i ((Pi.single j (v k) : Fin n → Conf R n) l) =
+      (Pi.single j (der R n i (v k)) : Fin n → Conf R n) l
+    simp only [Pi.single_apply]; split_ifs <;> simp
+  · intro i
+    refine AddMonoidHom.ext fun v => funext fun k => ?_
+    change algebraMap R (Conf R n) h * der R n i (v k) = der R n i (algebraMap R (Conf R n) h * v k)
+    rw [Derivation.leibniz, Derivation.map_algebraMap, smul_zero, add_zero, smul_eq_mul]
 
 end Conf
 
