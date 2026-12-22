@@ -34,3 +34,7 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+
+## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/bring-schur-q1-91dt9i)
+Claimed (coordinator pick). Plan: Lean only, ring-first. At q = 1 the Hoefsmit (4,1) block is the S₅ standard representation; an explicit integer intertwiner to the χ₆ basis of #17097 carries its invariant (Markov) form to a multiple of the Hodge form P, by the invariant-form uniqueness `BringSiegelFixedLine.fixed_iff`. No q₀ numerics, no paper change; owner card before any PR.
