@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/topological-field-ansatz.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/biane-characters-concentrate",
+    "sha": "fedf385759684f6b2ca8ac089725734d838cdd1c",
+    "pr": "claude/biane-characters-concentrate",
+    "run": "51173783597"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/topological-field-ansatz",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/topological-field-ansatz",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/topological-field-ansatz (folio/quantum-observable-universe/mass-theory/topological-field-ansatz), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/topological-field-ansatz.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

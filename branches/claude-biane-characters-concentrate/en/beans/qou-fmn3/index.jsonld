@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fmn3",
+  "dcterms:title": "Prove the Féray–Méliot–Nikeghbali Berry–Esseen bound (Corollary 30) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T21:50:00Z",
+  "dcterms:modified": "2026-12-22T21:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fpjy/",
+    "dcterms:identifier": "qou-fpjy",
+    "dcterms:title": "Class-carried external inputs are invisible to #print axioms and the vacuity audit"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fmn3--prove-feray-meliot-nikeghbali-corollary-30.md"
+  },
+  "dcterms:description": "`FMNCorollary30` (arxiv-1705.10485v2, Corollary 30, constant 76.36) was a named hypothesis in `QOU/Transcendental/Observations/QCltBerryEsseenCited.lean`.\n\nClaimed and proved 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/berry-esseen-from-cumulants`: `QOU.Observations.QCltFMN.fmnCorollary30`, standard axioms only. The Temperley–Lieb bounds that took it as a hypothesis are restated without it (`QCltFMN/`)."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z1z1",
+  "dcterms:title": "FLR 7: staged-conjecture log stages (conjectured/attempted/proved/refuted-scope-a/refuted-structural-b)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-25T16:33:21Z",
+  "dcterms:modified": "2026-12-22T21:30:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d61a/",
+    "dcterms:identifier": "qou-d61a",
+    "dcterms:title": "Epic: formalise-literature-result process (litlfred/folio-assistant-sci)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z1z1--flr-7-staged-conjecture-log-stages-conjecturedatte.md"
+  },
+  "dcterms:description": "## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 claimed\nBuilding the strict schema for the staged-conjecture log (stages and attempt log of the skill formalise-literature-result) in litlfred/folio-assistant-sci, beside PR 328 (the verdict node). No open PR or issue there covered it.\n\n## 2026-12-22 built\nlitlfred/folio-assistant-sci PR 332 (issue 331): `schemas/staged-conjecture-log.ts` with test and feature file; 8 tests pass. Close when it merges. Follow-up once PR 328 is also merged: type the verdict node's `attempts` with `StagedAttemptSchema`.\n\n## 2026-12-22 merged\nfolio-assistant-sci PR 332 merged as 2a48a9c. qou picks it up with its next re-pin of that layer."
+}

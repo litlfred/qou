@@ -1,0 +1,56 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1203.3404v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1203.3404v1#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "9-10",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1203.3404v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "15-19",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-1203.3404v1#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "15-19",
+    "block": "lem-sec-012-02"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On local solutions of the Ramanujan equation and their connection formulae",
+  "reference": "morita2012",
+  "authors": [
+   "Takeshi MORITA"
+  ],
+  "url": "https://arxiv.org/abs/1203.3404"
+ }
+}

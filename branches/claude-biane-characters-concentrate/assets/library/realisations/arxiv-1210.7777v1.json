@@ -1,0 +1,116 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1210.7777v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "arxiv-1210.7777v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Cottingham formula for the electromagnetic self-energy contribution to Mp − Mn",
+  "reference": "walker-loud-carlson-miller-2012",
+  "authors": [
+   "André Walker-Loud",
+   "Carl E. Carlson",
+   "Gerald A. Miller"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1210.7777"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1111.2828v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1111.2828v2#proposition:11.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11.1",
+    "pages": "39-40",
+    "block": "prop-sec-025-01"
+   },
+   {
+    "claim": "arxiv-1111.2828v2#corollary:11.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11.2",
+    "pages": "39-40",
+    "block": "cor-sec-025-02"
+   },
+   {
+    "claim": "arxiv-1111.2828v2#theorem:11.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11.3",
+    "pages": "39-40",
+    "block": "thm-sec-025-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/speculative-open-problems/q-geometric-langlands"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fedf385759684f6b2ca8ac089725734d838cdd1c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The complex volume of SL(n,C)-representations of 3-manifolds",
+  "reference": "garoufalidis-thurston-zickert2011",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Dylan P. Thurston",
+   "Christian K. Zickert"
+  ],
+  "issued": "2015",
+  "container": "Duke Mathematical Journal",
+  "url": "https://arxiv.org/abs/1111.2828"
+ }
+}
