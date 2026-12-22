@@ -55,7 +55,7 @@ lemma ht_wtOf {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (l : 
 
 omit [CharZero k] in
 /-- The weight of a nonzero weight vector is one of the finitely many weights. -/
-lemma mem_S {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : μ ∈ ρ.S := by
+lemma mem_S {q : kˣ} {ρ : QWt q a d (Module.End k M)} {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : μ ∈ ρ.S := by
   by_contra h
   rw [ρ.P_eq_zero h] at hw
   exact h0 hw.symm
@@ -112,7 +112,7 @@ lemma dominant {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (ha 
 
 omit [CharZero k] in
 /-- A nonzero stable submodule contains a weight vector killed by all `E_i`. -/
-lemma exists_primitive {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {L : Submodule k M}
+lemma exists_primitive {q : kˣ} {ρ : QWt q a d (Module.End k M)} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {L : Submodule k M}
     (hL : ρ.Stable L) (h : L ≠ ⊥) :
     ∃ μ, ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w ∧ ∀ i, ρ.E i w = 0 := by
   classical
@@ -137,6 +137,78 @@ lemma exists_primitive {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a 
   have := hht i
   rw [map_add] at h2
   omega
+
+omit [CharZero k] in
+/-- A vector of weight `μ` is a combination of the words of weight `μ`. -/
+lemma mem_span_weight {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) :
+    w ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
+  have : ∀ x ∈ Submodule.span k (Set.range (ρ.word v)),
+      ρ.P μ x ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
+    intro x hx
+    induction hx using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨l, rfl⟩ := hx
+      rw [P_word' hv.P_v]
+      split_ifs with h
+      · exact Submodule.subset_span ⟨l, h, rfl⟩
+      · exact Submodule.zero_mem _
+    | zero => rw [map_zero]; exact Submodule.zero_mem _
+    | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
+    | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ c hx
+  rw [← hw]
+  exact this w (hv.span ▸ Submodule.mem_top)
+
+omit [CharZero k] in
+/-- Every weight of a highest-weight module is the weight of a word. -/
+lemma exists_word {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {μ : I → ℤ} {w : M} (hw : ρ.P μ w = w) (h0 : w ≠ 0) : ∃ l, μ = wtOf a lam l := by
+  by_contra h
+  push_neg at h
+  have h1 := mem_span_weight hv hw
+  rw [show {l | μ = wtOf a lam l} = ∅ from Set.eq_empty_iff_forall_notMem.mpr h, Set.image_empty,
+    Submodule.span_empty] at h1
+  exact h0 ((Submodule.mem_bot k).mp h1)
+
+omit [CharZero k] in
+/-- The highest-weight vector of a nonzero module is not zero. -/
+lemma IsHighest.ne_zero {q : kˣ} {ρ : QWt q a d (Module.End k M)} (hv : ρ.IsHighest lam v)
+    {w : M} (hw : w ≠ 0) : v ≠ 0 := by
+  rintro rfl
+  have h1 : ∀ l, ρ.word 0 l = 0 := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons i l ih => rw [word, ih, map_zero]
+  have h2 : (⊤ : Submodule k M) = ⊥ := by
+    rw [← hv.span, Submodule.span_eq_bot]
+    rintro _ ⟨l, rfl⟩
+    exact h1 l
+  exact hw ((Submodule.mem_bot k).mp (h2 ▸ Submodule.mem_top))
+
+omit [CharZero k] in
+/-- A stable submodule with a nonzero vector of the highest weight is the whole module. -/
+lemma eq_top_of_mem {q : kˣ} {ρ : QWt q a d (Module.End k M)} {ht : (I → ℤ) →+ ℤ}
+    (hht : ∀ i, 0 < ht (root a i)) (hv : ρ.IsHighest lam v) {L : Submodule k M}
+    (hL : ρ.Stable L) {w : M} (hwL : w ∈ L) (hw : ρ.P lam w = w) (h0 : w ≠ 0) : L = ⊤ := by
+  have hvL : v ∈ L := by
+    have hset : ρ.word v '' {l | lam = wtOf a lam l} ⊆ {v} := by
+      rintro _ ⟨l, hl, rfl⟩
+      have h1 := ht_wtOf (lam := lam) hht l
+      have hl : lam = wtOf a lam l := hl
+      rw [← hl] at h1
+      have h2 : l = [] := List.eq_nil_of_length_eq_zero (by omega)
+      rw [h2]; rfl
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp
+      (Submodule.span_mono hset (mem_span_weight hv hw))
+    have hc0 : c ≠ 0 := by rintro rfl; exact h0 (by rw [← hc, zero_smul])
+    rw [← inv_smul_smul₀ hc0 v, hc]
+    exact L.smul_mem _ hwL
+  rw [eq_top_iff, ← hv.span, Submodule.span_le]
+  rintro _ ⟨l, rfl⟩
+  induction l with
+  | nil => exact hvL
+  | cons i l ih => exact hL.F i _ ih
 
 /-- The eigenvalue of `Y` on `F_{i_1} ⋯ F_{i_r} v`. -/
 def cas (a : I → I → ℤ) (d : I → ℕ) (lam : I → ℤ) : List I → ℤ
@@ -180,37 +252,10 @@ theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (ro
   intro L hL
   refine or_iff_not_imp_left.mpr fun hbot => ?_
   obtain ⟨μ, w, hwL, hw0, hPw, hEw⟩ := exists_primitive hht hL hbot
-  have hv0 : v ≠ 0 := by
-    rintro rfl
-    have h1 : ∀ l, ρ.word 0 l = 0 := by
-      intro l
-      induction l with
-      | nil => rfl
-      | cons i l ih => rw [word, ih, map_zero]
-    have h2 : (⊤ : Submodule k M) = ⊥ := by
-      rw [← hv.span, Submodule.span_eq_bot]
-      rintro _ ⟨l, rfl⟩
-      exact h1 l
-    exact hw0 ((Submodule.mem_bot k).mp (h2 ▸ Submodule.mem_top))
+  have hv0 : v ≠ 0 := hv.ne_zero hw0
   have hlam := dominant hht ha hv.P_v hv.E_v hv0
   have hmu := dominant hht ha hPw hEw hw0
-  -- `w` is a combination of the words of weight `μ`
-  have hspan : w ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
-    have : ∀ x ∈ Submodule.span k (Set.range (ρ.word v)),
-        ρ.P μ x ∈ Submodule.span k (ρ.word v '' {l | μ = wtOf a lam l}) := by
-      intro x hx
-      induction hx using Submodule.span_induction with
-      | mem x hx =>
-        obtain ⟨l, rfl⟩ := hx
-        rw [P_word' hv.P_v]
-        split_ifs with h
-        · exact Submodule.subset_span ⟨l, h, rfl⟩
-        · exact Submodule.zero_mem _
-      | zero => rw [map_zero]; exact Submodule.zero_mem _
-      | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
-      | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ c hx
-    rw [← hPw]
-    exact this w (hv.span ▸ Submodule.mem_top)
+  have hspan := mem_span_weight hv hPw
   have hY : ∀ l, Y (ρ.word v l) = ((cas a d lam l : ℤ) : k) • ρ.word v l := by
     intro l
     induction l with
@@ -219,23 +264,7 @@ theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (ro
       change Y (ρ.F i (ρ.word v l)) = _ • ρ.F i (ρ.word v l)
       rw [hYF i _ _ (P_word hv.P_v l), ih, map_smul, ← add_smul, cas, Int.cast_add]
   by_cases hμ : μ = lam
-  · have hvL : v ∈ L := by
-      have hset : ρ.word v '' {l | μ = wtOf a lam l} ⊆ {v} := by
-        rintro _ ⟨l, hl, rfl⟩
-        have h1 := ht_wtOf (lam := lam) hht l
-        have hl : μ = wtOf a lam l := hl
-        rw [← hl, hμ] at h1
-        have h2 : l = [] := List.eq_nil_of_length_eq_zero (by omega)
-        rw [h2]; rfl
-      obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp (Submodule.span_mono hset hspan)
-      have hc0 : c ≠ 0 := by rintro rfl; exact hw0 (by rw [← hc, zero_smul])
-      rw [← inv_smul_smul₀ hc0 v, hc]
-      exact L.smul_mem _ hwL
-    rw [eq_top_iff, ← hv.span, Submodule.span_le]
-    rintro _ ⟨l, rfl⟩
-    induction l with
-    | nil => exact hvL
-    | cons i l ih => exact hL.F i _ ih
+  · exact eq_top_of_mem hht hv hL hwL (hμ ▸ hPw) hw0
   · exfalso
     refine hw0 ?_
     have h1 : w ∈ Module.End.eigenspace Y 0 := by
