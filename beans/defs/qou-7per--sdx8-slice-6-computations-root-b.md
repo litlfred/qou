@@ -2,7 +2,7 @@
 # qou-7per
 $schema: bean/1.0.0
 title: 'sdx8 slice 6/8: exact roots, fits and identifications in computations root B (34 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T18:20:00Z
 parent: qou-sdx8
 ---
 
@@ -66,3 +66,6 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/whitehead_p_extend.py`: fit 1
 - `computations/whitehead_saddle.py`: fit 1
 - `computations/yekutieli_borromean_h2_extraction.py`: identify 1
+
+## 2026-12-22 18:20Z claimed for thread "Make the conjecture carriers honest statements"
+That thread cannot write to the bean store, so the lattice-stiffness thread set this claim on its behalf (coordinator assignment, 17:33Z). Close this bean when that thread's PR for the slice merges.
