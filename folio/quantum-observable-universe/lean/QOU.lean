@@ -983,6 +983,7 @@ import QOU.Core.Cech.OpenCover
 import QOU.Core.Cech.SimplicialCohomology
 import QOU.Core.Cech.SplitFamily
 import QOU.Core.Cech.TetrahedronNerve
+import QOU.Core.Cech.EdgeSubdivComplex
 import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.CharPDenominatorCountermodels
@@ -1277,6 +1278,7 @@ import QOU.Core.OpenProblemQSeries
 import QOU.Core.OperatorAndMultipoleCompleteness
 import QOU.Core.PL.LinkPositions
 import QOU.Core.PL.LinkShape
+import QOU.Core.PL.UniformBarycenter
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
 import QOU.Core.PL.VertexFunction
