@@ -261,6 +261,15 @@
   "computations/probes/helium_breit_pauli/compare.py": {
    "*": "Comparison with measured values only (NIST, CODATA); never an input to a proof."
   },
+  "computations/probes/helium_bethe_log/bethe.py": {
+   "precision": "Proposes the generalised eigenvalues and eigenvectors of exact rational 1P Hylleraas matrices (S, H, dipole vector exact in Q) at 80 digits; every pseudostate energy is certified as an exact rational interval by Sylvester inertia (exact LDL^T) in certify_pseudostates.py, recorded in the witness. ln k0 is a variational pseudostate sum and inherently approximate; no proof uses the digits."
+  },
+  "computations/probes/helium_bethe_log/certify_pseudostates.py": {
+   "precision": "Reads 80-digit mpmath eigenvalue proposals only to place rational intervals; the certificate itself is exact LDL^T over Q."
+  },
+  "computations/probes/helium_bethe_log/compare.py": {
+   "*": "Comparison with literature values only (hydrogenic and helium Bethe logarithms); never an input to a proof or to bethe.py."
+  },
   "computations/probes/fourone_eps_jet/rich.py": {
    "precision": "Exploratory probe: reads the exact Q(sqrt3) jet coefficients (jet60.txt from jetfast.py, exact Fractions) and checks their large-order growth against 3/(2pi) numerically; the coefficients themselves are exact (Lean: Core/FourOneEpsJet), and no proof uses the digits"
   },
