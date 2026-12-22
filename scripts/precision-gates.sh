@@ -227,7 +227,7 @@ GATES=(
   # (main bef0c2941d). BLOCKING as a draining ratchet at the count measured on
   # main, so it is green on arrival and a NEW one fails. Lower --max here in
   # the commit that drains one; it never rises.
-  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 23|yes|yes"
+  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 11|yes|yes"
   # Vacuous-green witnesses: `allPassed: true` with no assertion at all (bean
   # qou-srvu). The audit and its baseline landed 2026-08-30 but were in no
   # array, so nothing ran them; on main bef0c2941d it reads 395 live, 65 NEW
