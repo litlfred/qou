@@ -1050,6 +1050,7 @@ import QOU.Core.ClassicalLogBindingCycleCount
 import QOU.Core.ClosureNormalisationDefectAlgebra
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.ComplexCutDomains
+import QOU.Core.ComplexDilogDomains
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Core.ConditionalCorollaries
 import QOU.Core.ConfigurationDiscriminant
