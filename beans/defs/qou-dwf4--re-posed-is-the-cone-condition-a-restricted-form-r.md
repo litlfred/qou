@@ -488,3 +488,7 @@ Tracked under carrier M8 (qou-n1dj) of epic `qou-d8c7` "Mass endomorphism" (issu
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d. Nothing new lands on the open part since the last entry; status stays todo, no claim taken.

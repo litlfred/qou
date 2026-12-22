@@ -22,3 +22,7 @@ Reading 3 is now in the repo: `computations/probes/three_particle_exact_lp/` (PR
 preregistered. All three pass rules hold: dual feasible on 1944 states with zero gap; g* = 18.5246380954…
 identical rational (and duals, basis) to the 2026-11-29 scratch run; ILP = 30 at (3,3,3;1,2) and (3,3,3;2,1).
 Float-free port. Still open: the physical reading, the 1.874093 threshold and the four-particle case.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d. Nothing new lands on the open part since the last entry; status stays todo, no claim taken.

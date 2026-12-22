@@ -2,13 +2,13 @@
 # qou-2pnv
 $schema: bean/1.0.0
 title: 'DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T18:53:53Z
-updated_at: 2026-11-29T10:26:45Z
+updated_at: 2026-12-22T11:20:00Z
 parent: qou-10v9
 ---
 
@@ -105,3 +105,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-22 drain lane D3: closed with evidence
+
+Both halves are closed by this item's own record: "The derive half ... closed 2026-09-04 (derivation, Lean, full-table measurement); the scale half closed 2026-09-05 with the tower ruling (`qou-qkbp`). Full record: `docs/audits/2026-09-05-binding-law-arc-synthesis.md`" (file present on main 34df18fb90d). The Lean is on main, moved to `HeckeTemperleyLieb/BindingExtensivity.lean` (0 `sorry`; `additive_is_linear_multiplicative_is_not`, `bondSum_le_linear`, ...). PR #8198 (the round-54 prefactor extras) closed unmerged; those extras were not part of the derive-or-retract question.

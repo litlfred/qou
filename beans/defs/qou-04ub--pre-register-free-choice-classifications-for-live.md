@@ -2,13 +2,13 @@
 # qou-04ub
 $schema: bean/1.0.0
 title: Pre-register free-choice classifications for live open binding candidates, before outcomes
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-27T06:16:28Z
-updated_at: 2026-11-29T10:26:42Z
+updated_at: 2026-12-22T11:20:00Z
 parent: qou-v2om
 ---
 
@@ -29,3 +29,7 @@ Registry untouched, outcome still null, guard still green. PR #5877.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 drain lane D3: closed with evidence
+
+The registration this item asks for is on main 34df18fb90d: `docs/audits/prereg-free-choice-2026-08-27.json` (5 candidates, `anti_peek`, `registry_level_predictions`) with its amendment record `docs/audits/2026-08-27-prereg-free-choice-live-candidates.md` (PR #5877, merged). Scoring a candidate is the job of the item that owns it. PR #8311 closed unmerged and is not needed for the registration.
