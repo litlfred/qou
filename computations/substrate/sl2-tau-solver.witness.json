@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:11:21.815941+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:21:42.557032+00:00",
+  "commitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "assertions": [
     {
       "name": "torus_tau_eq_2cosh2eta",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 16,
   "computation": "sl2-tau-solver",
   "scriptFile": "sl2_tau_solver.py",
-  "scriptHash": "b4ae20b77621",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "7b049155e554",
+  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,15 +32,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-12T19:26:53.581696+00:00",
-  "commitSha": "7af29f260fb7d9cf51ad3e2e229abbcd73bb5f09",
+  "computedAt": "2026-12-22T22:21:43.456382+00:00",
+  "commitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "assertions": [
     {
       "name": "L6a4_hyperbolic_vol_eq_8G",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 53,
   "computation": "sw-hyperbolicity-gate",
   "scriptFile": "sw_hyperbolicity_gate.py",
-  "scriptHash": "de1ca13e4494",
-  "scriptCommitSha": "91ec507378a633aa41664fb1ba12f71fec15e6fb",
+  "scriptHash": "d659348bced1",
+  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,9 +46,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/substrate/sw_hyperbolicity_gate.py"
+    ],
+    "reproduce": "python3 -u computations/substrate/sw_hyperbolicity_gate.py"
   },
   "auditOnly": "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md",
   "data": {
@@ -56,6 +65,26 @@
       "0_1": {
         "hyperbolic": false,
         "vol_component": "0.0"
+      },
+      "10_17": {
+        "hyperbolic": true,
+        "vol_component": "8.536755599193235"
+      },
+      "10_33": {
+        "hyperbolic": true,
+        "vol_component": "11.53567393228233"
+      },
+      "10_37": {
+        "hyperbolic": true,
+        "vol_component": "10.96581053242464"
+      },
+      "10_43": {
+        "hyperbolic": true,
+        "vol_component": "12.60259611426208"
+      },
+      "10_45": {
+        "hyperbolic": true,
+        "vol_component": "13.71607598475273"
       },
       "3_1": {
         "hyperbolic": false,
@@ -73,13 +102,25 @@
         "hyperbolic": true,
         "vol_component": "2.828122088330783"
       },
+      "6_1": {
+        "hyperbolic": true,
+        "vol_component": "3.163963228883144"
+      },
       "6_2": {
         "hyperbolic": true,
         "vol_component": "4.400832516123046"
       },
+      "6_3": {
+        "hyperbolic": true,
+        "vol_component": "5.693021091281301"
+      },
       "7^2_1": {
         "hyperbolic": true,
         "vol_component": "4.749499981874439"
+      },
+      "7_4": {
+        "hyperbolic": true,
+        "vol_component": "5.137941201873418"
       },
       "7_sq_1": {
         "hyperbolic": true,
@@ -89,9 +130,33 @@
         "hyperbolic": true,
         "vol_component": "8.286316817806593"
       },
+      "8_12": {
+        "hyperbolic": true,
+        "vol_component": "8.935856927486689"
+      },
+      "8_17": {
+        "hyperbolic": true,
+        "vol_component": "10.98590760628482"
+      },
+      "8_18": {
+        "hyperbolic": true,
+        "vol_component": "12.3509062091582"
+      },
+      "8_3": {
+        "hyperbolic": true,
+        "vol_component": "5.23868410079844"
+      },
+      "8_9": {
+        "hyperbolic": true,
+        "vol_component": "7.588180223641627"
+      },
       "L6a4": {
         "hyperbolic": true,
         "vol_component": "7.327724753417752"
+      },
+      "L7a6": {
+        "hyperbolic": true,
+        "vol_component": "4.749499981874439"
       },
       "T(2,3)": {
         "hyperbolic": false,
