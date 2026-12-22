@@ -24,6 +24,7 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
@@ -188,7 +189,7 @@ def p2() -> dict:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    set_compute_dps(50)
     r1, r2 = p1(), p2()
     q0 = mp.mpf(q_at())
     me = mp.mpf(str(M_E_MEV))
