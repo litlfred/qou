@@ -56,3 +56,4 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 3. `scripts/lib/lean-env.sh`: the platform copy was dead (nothing sourced it; it named qou's old content/ path). Merged both into one copy configured by REPO_ROOT/LEAN_DIR: cat-harness-tools PR #2712 (issue #2710), needs the owner's merge. Then qou's copy becomes a wrapper; first resolve that lean-build-bg.sh sources it at SessionStart before the platform mount.
 
 4. 2026-12-22: qou side of lean-env in PR #17237 (issue #17236), draft. Wrapper over the platform copy; SessionStart mounts the platform first; the two Lean workflows run .github/mount-from-lock.sh. Fork copied to fsh-guts 4288da87482a. Waits on owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg8RHBaQwfdWDic6AJc7KrdZ (platform copy only vs keep qou copy).
+   Coordinator chose platform copy only (tooling, revertible); #17237 handed to the steward 2026-12-22. Revert: git revert 9722a91.
