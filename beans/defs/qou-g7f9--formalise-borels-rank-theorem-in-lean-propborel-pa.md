@@ -1,5 +1,6 @@
 ---
 # qou-g7f9
+$schema: bean/1.0.0
 title: Formalise Borel's rank theorem in Lean (prop:borel-partial-resolution, provedIn borel1974)
 status: todo
 type: task

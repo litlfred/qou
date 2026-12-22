@@ -1,5 +1,6 @@
 ---
 # qou-8e6n
+$schema: bean/1.0.0
 title: Formalise Weil's bound for curves over finite fields in Lean (thm:hasse-weil-bound, provedIn weil1948)
 status: todo
 type: task

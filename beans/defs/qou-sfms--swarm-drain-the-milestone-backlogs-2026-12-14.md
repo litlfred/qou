@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:20:00Z
+updated_at: 2026-12-22T15:32:19Z
 parent: qou-swrm
 ---
 
@@ -475,3 +475,6 @@ Claimed qou-oudp, qou-t3wz and qou-t3cf. qou-xa8x was already closed as a duplic
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 B1 lane: PR #17306 open with the merge steward. qou-e1uf proved and qou-zx5l disproved in Lean, both waiting on one owner card.
+
+## 2026-12-22 16:00Z — D4 / R5 progress (thread "Drain the stability backlog chores")
+Closed with evidence: qou-wv8g (all 12 salvage modules on main), qou-ng5n (17 retired-pin live hits all legitimate), qou-vexw (938/0 content-sibling sweep supersedes the 382 list). PRs to the steward: #17343 (decision log back-fill, 620 rulings, qou-ijse), #17347 (references library re-sync, 423 entries, qou-4ads). Since this morning: #17156, #17166, #17187, #17205 merged.

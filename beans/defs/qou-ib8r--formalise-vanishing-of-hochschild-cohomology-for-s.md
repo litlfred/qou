@@ -1,5 +1,6 @@
 ---
 # qou-ib8r
+$schema: bean/1.0.0
 title: Formalise vanishing of Hochschild cohomology for separable algebras in Lean (prop:gb-spectral-sequence, provedIn weibel1994)
 status: in-progress
 type: task
