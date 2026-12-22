@@ -23,7 +23,7 @@ It holds with `s = 1` for division rings and principal ideal domains.
 
 * `UnimodularPair.acyclic_pairs`: if `pairs A B` contains a simplex of length `2 s n + 1`, then its
   complex is acyclic in length `n`.
-* `UnimodularPair.exists_swap_eq`: under a similar bound, products of swaps act transitively on the
+* `UnimodularPair.exists_swaps_smul_eq`: under a similar bound, products of swaps act transitively on the
   simplices of a given length.
 
 This plays the part of the connectivity theorem of W. van der Kallen, *Homology stability for

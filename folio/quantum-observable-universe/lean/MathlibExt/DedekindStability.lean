@@ -12,6 +12,10 @@ import MathlibExt.GeneralLinearStability
   bijective for `n ≥ 4 (q + 1)`.
 * `KTheory.homologyMap_levelGL_ringOfIntegers_bijective`: the case of the ring of integers of a
   number field, with `GL_n → GL`.
+
+Stability for Dedekind domains is due to R. Charney, *Homology stability for `GL_n` of a Dedekind
+domain*, Invent. Math. 56 (1980), and W. van der Kallen, *Homology stability for linear groups*,
+Invent. Math. 60 (1980), proves it for rings of finite stable rank with a better range.
 -/
 
 /-- A criterion for `KillsUnimodular 2`: whenever `a ≠ 0`, some `t` makes `c` a combination of `a`
