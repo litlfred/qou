@@ -50,3 +50,5 @@ Session: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu
 
 ## 2026-12-22
 Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o). Plan: a Lean proof of the p = 2 case of the family above, so the remark rests on a proof and not on a survey paragraph.
+
+2026-12-22: proved in `Leitner2005.Thesis.PBWFreeness` (`iota_not_injective`; axioms propext, Classical.choice, Quot.sound): over F_2[y1,y2,y3]/(y_i^2) a class-two nilpotent Lie algebra does not embed in its enveloping algebra. Remark rem:pbw-freeness written after cor:pbw. The survey is not needed as evidence. Not yet on GitHub; waits for the owner's card. It also supports proposed erratum (b) of the UGB PBW corollary (owner call).
