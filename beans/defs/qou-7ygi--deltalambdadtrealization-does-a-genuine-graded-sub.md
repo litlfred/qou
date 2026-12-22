@@ -2,13 +2,13 @@
 # qou-7ygi
 $schema: bean/1.0.0
 title: "DeltaLambdaDTRealization: does a genuine GRADED substrate structure force single-degree (top-cohomology) concentration of Δ_λ into H^top(\U0001D4D1_λ)?"
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T14:06:09Z
-updated_at: 2026-12-22T10:47:37Z
+updated_at: 2026-12-22T10:55:14Z
 parent: qou-v2om
 ---
 
@@ -46,3 +46,7 @@ Was in-progress with no bean update since 2026-08-02 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8296, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 _2026-12-22T10:47:37Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open research, released.** No work on main since its batch PR was closed on 2026-11-20; what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
+Checked against qou `main` at `9f00384e0b`.
