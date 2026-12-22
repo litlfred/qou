@@ -48,6 +48,7 @@ def trw(p):
 def tr(x): return sp.simplify(sum(c*trw(w) for w,c in x.items()))
 
 import mpmath as mpm
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 mpm.mp.dps = 70
 zD = q**3/(q**2+1)
 qf3 = (q**2+1+q**-2)*(q+1/q)
@@ -73,7 +74,7 @@ print("F_Bor series in (q-1):", h2coef(Fbor)); print("F_e series in (q-1):", h2c
 trV3A = (q**12-3*q**10+3*q**8-5*q**6+3*q**4-3*q**2+1)/q**6
 print("C3: q*tr(V3_A) at q=1:", sp.limit(q*trV3A,q,1), " series:", h2coef(q*trV3A))
 # numbers at q0 (muon pin, CODATA 2022)
-me = mpm.mpf('0.51099895069'); r_mu = mpm.mpf('206.7682827'); r_p = mpm.mpf('1836.152673426')
+me = mpm.mpf('0.51099895069'); r_mu = mpm.mpf('206.7682827'); r_p = mpm.mpf(_codata_value("proton-electron mass ratio"))
 Vol = 2*mpm.clsin(2, mpm.pi/3)
 q0 = mpm.findroot(lambda x: Vol/(1-1/x)**2 - r_mu, mpm.mpf('1.11'))
 Fb0 = sp.lambdify(q, Fbor, 'mpmath')(q0); Fe0 = sp.lambdify(q, Fe, 'mpmath')(q0)
