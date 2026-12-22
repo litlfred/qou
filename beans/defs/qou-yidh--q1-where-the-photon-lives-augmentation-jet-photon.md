@@ -28,3 +28,5 @@ parent: qou-y2o9
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 ## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+- 2026-12-22: the open item 'gr H3 quadratic, dim R = 7 (measured)' is now exact over Z[h]. The preregistered probe photon_quadratic_presentation (PR #17172) gives the relations a²=ab=av=b²=vb=0, va=bv+h·ba, v²=ba. Degree 3 is 0 over every commutative ring, since xb=0 for every generator. Still open: the six-weight factorisation (8 points, §11.2), the continuous symmetry and its signature (needs an ordered field), the Gassmann counts, and a categorical reason for γγ.
