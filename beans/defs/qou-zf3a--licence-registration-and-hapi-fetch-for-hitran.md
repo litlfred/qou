@@ -2,13 +2,13 @@
 # qou-zf3a
 $schema: bean/1.0.0
 title: Licence, registration and HAPI fetch for HITRAN
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:30Z
+updated_at: 2026-12-22T11:58:12Z
 parent: qou-zfe3
 ---
 
@@ -23,3 +23,5 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Narrowed 2026-12-19
 See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.
+
+_2026-12-22T11:58:12Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
