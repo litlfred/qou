@@ -87,7 +87,7 @@ def main() -> int:
     # Reference values at the live pins and the live registry Q_β. History:
     # the muon target was +0.00968298 at the CODATA-2018 muon pin and became
     # +0.01002290 at the CODATA-2022 pin (fca08de7d2, bean qou-iax1). The
-    # registry Q_β then moved from 0.78233341 to the CODATA-2022 0.78233355931
+    # registry Q_β then moved from the superseded 0.78233341 to the CODATA-2022 0.78233355931
     # MeV (8bebfd5ad, ruled 2026-11-20, qou-0e2p). A relative move of 1.9e-7
     # in Q_β shifts c_3 by about 1.9e-7/u^3 = +0.309 at both pins alike, so the
     # targets were −0.03945936 / +0.01002290 and are now the values below.

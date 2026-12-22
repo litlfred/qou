@@ -7,6 +7,18 @@ export default remark({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body:
+        "Table 5 (BW mass table) and the sentence \"All beta-stable nuclei " +
+        "satisfy |Delta/M| < 0.04 %; Z = N odd-odd nuclei 0.05 %\" moved to " +
+        "fsh-guts (retired-blocks/observations/2026-12-22-mass-table5) on the " +
+        "owner's card of 2026-12-22 (option A, \"Bin producers and table\"): " +
+        "no producer in the tree can make the table. The binding-denominator " +
+        "table stays.",
+      see: "bean qou-lvx7",
+    },
+    {
+      kind: "status",
       date: "2026-09-03",
       body:
         "**No producer regenerates this block's tables.** The `computation` " +

@@ -69,7 +69,7 @@ sys.path[:0] = [str(_COMPUTATIONS), str(_COMPUTATIONS / "substrate"),
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 import mass_at_3A_proper as M  # noqa: E402
 import tr_m_wenzl_bridge_mpfr as B  # noqa: E402
