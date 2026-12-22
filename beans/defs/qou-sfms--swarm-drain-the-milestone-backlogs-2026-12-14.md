@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:26:00Z
+updated_at: 2026-12-22T17:28:06Z
 parent: qou-swrm
 ---
 
@@ -560,3 +560,8 @@ Lane B1: qou-rlkw, qou-dizz, qou-r1si, qou-58rx completed with evidence.
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: qou-j1ld released with a size estimate; qou-lx8f left to its owner decision.
+
+## 2026-12-22T17:28Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 merge-queue warning on main
+PR 17305 (warn on new Lean names, ids and first person; rulings DR-1176 and DR-1177) is merged. Issue 17303 stays open for the 24 rewording PRs 17350-17373 and the em-coupling-projection leftover.
