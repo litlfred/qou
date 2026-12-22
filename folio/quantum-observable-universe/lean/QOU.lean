@@ -410,6 +410,7 @@ import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
 import MathlibExt.Electrical.KronGroebnerElimination
+import MathlibExt.Electrical.MatrixTree
 import MathlibExt.Electrical.TopologicalFoldingRebound
 import MathlibExt.EndSemisimple
 import MathlibExt.FiveTwoFiveTermArguments
