@@ -2,7 +2,7 @@
 # qou-w14u
 $schema: bean/1.0.0
 title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading'
-status: completed
+status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
 updated_at: 2026-12-22T21:12:00Z
@@ -24,3 +24,7 @@ State-only Lean statement of Thm 2.
 - 2026-12-22 17:45Z: Theorem 2 stated (not proved) in QOU/Transcendental/Analysis/BlitvicTwoParameterClt.lean, branch claude/blitvic-thm2-statement-2026-12-22 (2ece4a7350); compiles, standard axioms, strangler clean. Owner card posted before the PR. Definition 2 text read from library sec-005 l. 76-92.
 
 - 2026-12-22 21:12Z: closed. PR #17529 merged; the statement is on main (QOU/Transcendental/Analysis/BlitvicTwoParameterClt.lean, `Statement`). The misreading fix was already on main. A proof stays out of reach and is not claimed.
+
+## 2026-12-22 23:55Z reopened: proof of Theorem 2
+Owner 2026-12-22 22:52Z: approved results "really need to be fully lien proved and not cited". Claimed by thread "Prove cited information and knot results in Lean".
+Plan: (A) reordering a word gives a product of commutation coefficients times the block moments; (B) words that are not pair partitions contribute O(N^(-1/2)); (C) almost-sure law for sums over injections of products of i.i.d. edge weights with a first moment only: truncate, second moments plus Borel-Cantelli for the bounded part, and a maximal inequality for averages over injections (exchangeability) for the tail. The statement on main assumes only E mu^2 finite, which is enough for (C).
