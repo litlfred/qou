@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T20:48:53.887457+00:00",
-  "commitSha": "15424b7fb986aa7bbcd5762dcf433bfed3eb4620",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:10:56.526044+00:00",
+  "commitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "assertions": [
     {
       "name": "tower1_dyadic_blindness_resolution_and_monotone_classes",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 54,
   "computation": "ontological-transcription-counting-tower-probe",
   "scriptFile": "ontological_transcription_counting_tower_probe.py",
-  "scriptHash": "61d210195188",
-  "scriptCommitSha": "15424b7fb986aa7bbcd5762dcf433bfed3eb4620",
+  "scriptHash": "60971db6ae77",
+  "scriptCommitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -494,6 +491,6 @@
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation.",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation."
 }

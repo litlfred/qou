@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:01:02.847560+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:11:13.260989+00:00",
+  "commitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "assertions": [
     {
       "name": "the CS-tower row the block publishes reproduces at the proton pin",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 21,
   "computation": "alpha_em_form_comparison_probe",
   "scriptFile": "alpha_em_form_comparison_probe.py",
-  "scriptHash": "f73369b891cd",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "aa30f800b959",
+  "scriptCommitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -57,7 +55,7 @@
       "bare  q[9][10] [ppb vs CODATA2022]": "-1552806.0",
       "bare + 2/(3pi) [ppb vs CODATA2022]": "-4259.7028",
       "CS tower resummed [ppb vs CODATA2022]": "-467.63642",
-      "45[3](1+d+8qd^2) [ppb vs CODATA2022]": "2.5884932"
+      "45[3](1+d+8qd^2) [ppb vs CODATA2022]": "2.5884933"
     },
     "forms_at_muon_pin": {
       "q0": "1.1099785956427390467",
@@ -68,7 +66,7 @@
       "bare  q[9][10] [ppb vs CODATA2022]": "-1552726.6",
       "bare + 2/(3pi) [ppb vs CODATA2022]": "-4180.339",
       "CS tower resummed [ppb vs CODATA2022]": "-387.94155",
-      "45[3](1+d+8qd^2) [ppb vs CODATA2022]": "6.0159503"
+      "45[3](1+d+8qd^2) [ppb vs CODATA2022]": "6.0159504"
     },
     "published_intermediates": {
       "delta_CS_at_proton_pin": "0.00155060213285",
