@@ -53,6 +53,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402 — dps must rise before module constants
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -180,8 +181,7 @@ def main() -> int:
     npade = 40
     p_num, p_den = mp.pade([mp.mpf(c) for c in reg[:npade]],
                            npade // 2, npade // 2 - 1)
-    poles = mp.polyroots([p_den[i] for i in range(len(p_den) - 1, -1, -1)],
-                         maxsteps=200, extraprec=100)
+    poles = certified_poly_roots([p_den[i] for i in range(len(p_den) - 1, -1, -1)])
     target = -q0
     best = min(poles, key=lambda p: abs(p - target))
     dev4 = abs(best - target) / abs(target)
