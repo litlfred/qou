@@ -6,7 +6,7 @@ export default proposition({
     "General Jonquière Tate-rationality: wrong-parity part of $\\mathrm{Li}_n(\\zeta_K)$ has closed form $-(2\\pi i)^n / n! \\cdot B_n(1/K)$ at every depth",
   lean: {
     ref: "qou:QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal.jonquiere_tate_rationality_complex",
-    validation: "not_checked",
+    validation: "leanok",
   },
   computation: {
     engine: "mpmath",
