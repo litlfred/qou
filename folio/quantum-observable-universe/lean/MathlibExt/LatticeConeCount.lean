@@ -73,6 +73,32 @@ theorem comb_vec (a : Fin n → ℚ) :
   · simp [comb, vec, Prod.fst_sum, Finset.sum_apply]
   · simp [comb, vec, Prod.snd_sum]
 
+/-- If the generators do not span, the integral points `s i` lie on a common hyperplane. -/
+theorem exists_hyperplane (hns : ¬ Spans (vec s) univ) :
+    ∃ (c : Fin d → ℚ) (e : ℚ), ¬ (c = 0 ∧ e = 0) ∧ ∀ i, ∑ j, (s i j : ℚ) * c j = -e := by
+  have hlt : spanOn (vec s) univ < ⊤ := lt_top_iff_ne_top.2 fun h => hns fun x => by
+    have : x ∈ spanOn (vec s) univ := h ▸ Submodule.mem_top
+    exact this
+  obtain ⟨φ, hφ, hker⟩ := Submodule.exists_le_ker_of_lt_top _ hlt
+  have hv : ∀ i, φ (vec s i) = 0 := fun i => hker ⟨Pi.single i 1, fun j hj =>
+    absurd (mem_univ j) hj, by simp [comb, Pi.single_apply]⟩
+  have hφc : ∀ y : (Fin d → ℚ) × ℚ,
+      φ y = ∑ j, y.1 j * φ (Pi.single j 1, 0) + y.2 * φ (0, 1) := fun y => by
+    have h1 : y = ∑ j, y.1 j • ((Pi.single j 1 : Fin d → ℚ), (0 : ℚ)) + y.2 • (0, 1) := by
+      ext j
+      · simp [Prod.fst_sum, Finset.sum_apply, Pi.single_apply]
+      · simp [Prod.snd_sum]
+    conv_lhs => rw [h1]
+    rw [map_add, map_sum, map_smul]
+    exact congrArg₂ _ (sum_congr rfl fun j _ => map_smul φ _ _) rfl
+  refine ⟨fun j => φ (Pi.single j 1, 0), φ (0, 1), fun h => hφ ?_, fun i => ?_⟩
+  · refine LinearMap.ext fun y => ?_
+    rw [hφc, h.2]
+    simp [fun j => congrFun h.1 j]
+  · have := hv i
+    rw [hφc] at this
+    simpa [vec, add_eq_zero_iff_eq_neg] using this
+
 /-- The coordinate vectors of the integral points of the cone, in a basis `F`. -/
 def coordLattice (F : Finset (Fin n)) : AddSubgroup (F → ℚ) where
   carrier := {a | (∀ j, ∃ z : ℤ, ∑ i, a i * s i j = z) ∧ ∃ q : ℤ, ∑ i, a i = q}

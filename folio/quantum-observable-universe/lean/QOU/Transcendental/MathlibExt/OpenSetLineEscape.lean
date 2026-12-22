@@ -17,7 +17,7 @@ the one topological input of Ehrhart's theorem and of Ehrhart–Macdonald recipr
 
 set_option autoImplicit false
 
-namespace QOU.OpenSetLineEscape
+namespace MathlibExt.OpenSetLineEscape
 
 theorem exists_forall_step_mem_of_isOpen {E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {U : Set E}
@@ -32,4 +32,4 @@ theorem exists_forall_step_mem_of_isOpen {E : Type*} [AddCommGroup E] [Module �
   rw [h2] at h1
   exact Filter.eventually_atTop.1 (h1.eventually (hU.mem_nhds hx))
 
-end QOU.OpenSetLineEscape
+end MathlibExt.OpenSetLineEscape

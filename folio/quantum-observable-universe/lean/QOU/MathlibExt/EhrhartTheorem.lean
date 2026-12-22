@@ -20,7 +20,7 @@ counted by `LatticeConeCount.exists_poly`.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.Ehrhart
+namespace MathlibExt.Ehrhart
 
 open Finset MathlibExt.CitedLattice MathlibExt.LexMinimalCone MathlibExt.GenericConeDecomposition
   MathlibExt.LatticeConeCount MathlibExt.RationalConvexHull
@@ -50,22 +50,7 @@ theorem step_mem_iff (z : Fin d → ℤ) {t : ℕ} (c : Fin n → ℚ) {ε : ℚ
 /-- The generators span when the polytope has an interior point. -/
 theorem spans_of_interior (h : (interior (polytope s)).Nonempty) : Spans (vec s) univ := by
   by_contra hns
-  have hlt : spanOn (vec s) univ < ⊤ := lt_top_iff_ne_top.2 fun h => hns fun x => by
-    have : x ∈ spanOn (vec s) univ := h ▸ Submodule.mem_top
-    exact this
-  obtain ⟨φ, hφ, hker⟩ := Submodule.exists_le_ker_of_lt_top _ hlt
-  have hv : ∀ i, φ (vec s i) = 0 := fun i => hker ⟨Pi.single i 1, fun j hj =>
-    absurd (mem_univ j) hj, by simp [comb, Pi.single_apply]⟩
-  let c : Fin d → ℚ := fun j => φ (Pi.single j 1, 0)
-  let e : ℚ := φ (0, 1)
-  have hφc : ∀ y : (Fin d → ℚ) × ℚ, φ y = ∑ j, y.1 j * c j + y.2 * e := fun y => by
-    have h1 : y = ∑ j, y.1 j • ((Pi.single j 1 : Fin d → ℚ), (0 : ℚ)) + y.2 • (0, 1) := by
-      ext j
-      · simp [Prod.fst_sum, Finset.sum_apply, Pi.single_apply]
-      · simp [Prod.snd_sum]
-    conv_lhs => rw [h1]
-    rw [map_add, map_sum, map_smul]
-    exact congrArg₂ _ (sum_congr rfl fun j _ => map_smul φ _ _) rfl
+  obtain ⟨c, e, hne, hv⟩ := exists_hyperplane s hns
   let ℓ : (Fin d → ℝ) → ℝ := fun y => ∑ j, y j * (c j : ℝ)
   have hℓ : IsLinearMap ℝ ℓ :=
     ⟨fun x y => by simp [ℓ, add_mul, sum_add_distrib], fun a x => by
@@ -73,16 +58,12 @@ theorem spans_of_interior (h : (interior (polytope s)).Nonempty) : Spans (vec s)
   have hP : polytope s ⊆ {y | ℓ y = -(e : ℝ)} := by
     refine convexHull_min ?_ (convex_hyperplane hℓ _)
     rintro _ ⟨i, rfl⟩
-    have := hv i
-    rw [hφc] at this
-    have h2 : ∑ j, (s i j : ℚ) * c j = -e := by
-      simpa [vec, add_eq_zero_iff_eq_neg] using this
-    have h3 := congrArg (fun q : ℚ => (q : ℝ)) h2
+    have h3 := congrArg (fun q : ℚ => (q : ℝ)) (hv i)
     push_cast at h3
     exact h3
   obtain ⟨x, hx⟩ := h
   have hc : ∀ j, c j = 0 := fun j => by
-    obtain ⟨N, hN⟩ := OpenSetLineEscape.exists_forall_step_mem_of_isOpen isOpen_interior hx
+    obtain ⟨N, hN⟩ := MathlibExt.OpenSetLineEscape.exists_forall_step_mem_of_isOpen isOpen_interior hx
       (Pi.single j (1 : ℝ)) 0
     have h1 := hP (interior_subset (hN N le_rfl))
     have h2 : ℓ x = -(e : ℝ) := hP (interior_subset hx)
@@ -102,7 +83,7 @@ theorem spans_of_interior (h : (interior (polytope s)).Nonempty) : Spans (vec s)
     have h3 : ℓ x = 0 := by simp [ℓ, hc]
     rw [h3] at h2
     exact_mod_cast (neg_eq_zero.1 h2.symm)
-  exact hφ (LinearMap.ext fun y => by rw [hφc]; simp [hc, he])
+  exact hne ⟨funext hc, he⟩
 
 /-- A point of the polytope is a convex combination of the given points. -/
 theorem exists_weights {y : Fin d → ℝ} (hy : y ∈ polytope s) :
@@ -131,7 +112,7 @@ theorem mem_interior_iff (hP : (interior (polytope s)).Nonempty) {c : Fin n → 
     have := hN₀ m hm; linarith
   constructor
   · intro hz
-    obtain ⟨N, hN⟩ := OpenSetLineEscape.exists_forall_step_mem_of_isOpen isOpen_interior hz
+    obtain ⟨N, hN⟩ := MathlibExt.OpenSetLineEscape.exists_forall_step_mem_of_isOpen isOpen_interior hz
       (fun j => ((∑ i, c i * s i j : ℚ) : ℝ)) (((∑ i, c i : ℚ) : ℝ) / t)
     refine ⟨max N N₀, fun m hm => ?_⟩
     have hp := hpos m ((le_max_right _ _).trans hm)
@@ -264,4 +245,4 @@ theorem ehrhartMacdonaldReciprocity (d : ℕ) : EhrhartMacdonaldReciprocity d :=
         exact (hp _ (by omega)).symm.trans (h1 _ (by omega))
     exact this ▸ h2
 
-end QOU.MathlibExt.Ehrhart
+end MathlibExt.Ehrhart
