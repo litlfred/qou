@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bch8",
+  "dcterms:title": "Prove Bost-Connes Prop. 18 for the rational Hecke algebra, the named Prop BostConnesProp18",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T21:00:00Z",
+  "dcterms:modified": "2026-12-22T21:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bch8--prove-bost-connes-prop-18.md"
+  },
+  "dcterms:description": "Self-serve pool line \"cited-proof BostConnesProp18\". Construct the Hecke algebra of (P_Q^+, P_Z^+), prove the relations, and show the reduced monomials are a basis.\n\n## Done when\n\nBostConnesProp18 is a theorem for the Hecke algebra of the rational ax+b group, with the three standard axioms, on main.\n\nClaimed 2026-12-22 by thread \"Prove cited descent and Bring results in Lean\", session https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc\n\n2026-12-22: proved, `BostConnes.bostConnesProp18_heckeQ` (standard axioms only), local branch claude/bost-connes-prop18-1766438 on top of PR #17597, patch /mnt/project-files/milestone-drain-2026-12-22/round5/bost-connes-prop18/. `rowEquiv`, `row_mul_eq_sum`, `row_star` identify the algebra with finitely supported functions on the double cosets under convolution, with the inversion twisted by the modular character (this replaces the factor n^{-1/2} in mu_n, so no real numbers are used). Waits for the owner's card."
+}

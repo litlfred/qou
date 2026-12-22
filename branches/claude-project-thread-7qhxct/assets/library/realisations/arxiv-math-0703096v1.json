@@ -1,0 +1,135 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0703096v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "12-24"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "12-24"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "12-24"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "12-24"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   },
+   {
+    "claim": "arxiv-math-0703096v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "28-53"
+   }
+  ],
+  "tally": {
+   "none": 17
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/knots-particles-confinement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "History of Knot Theory",
+  "reference": "przytycki2007knothistory",
+  "authors": [
+   "Józef H. Przytycki"
+  ],
+  "issued": "2007",
+  "url": "https://arxiv.org/abs/math/0703096"
+ }
+}

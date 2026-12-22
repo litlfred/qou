@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-peter-weyl-sketch</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quantum-peter-weyl-sketch",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-peter-weyl-sketch",
+  "kind": "proof",
+  "title": "Quantum Peter--Weyl theorem for $\\mathrm{SU}_q(2)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
+  "text": "quantum-peter-weyl-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-quantum-peter-weyl-sketch/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-peter-weyl-sketch</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-quantum-peter-weyl-sketch</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:quantum-peter-weyl-sketch">en/quantum-observable-universe/#prf:quantum-peter-weyl-sketch</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Quantum Peter--Weyl theorem for <code class="language-math math-inline">\mathrm{SU}_q(2)</code>.</strong> The mechanism is Schur's lemma. The coefficients of <code class="language-math math-inline">V_j</code> are obtained from one element, the power <code class="language-math math-inline">\alpha^{2j}</code> of the corner entry of the fundamental matrix, by lowering operators, and this shows both that they form a unitary matrix and which monomials they contain. An invariant pairing between two spins is a map that commutes with the coaction, so it is zero or a multiple of the identity, and this gives orthogonality with one constant for each column. Counting monomials then shows that nothing in <code class="language-math math-inline">A</code> is missed.</p>
+<p>Write <code class="language-math math-inline">n = 2j</code> and number the weight basis of <code class="language-math math-inline">V_j</code> by <code class="language-math math-inline">i = j - m = 0, \dots, n</code>, starting from the highest weight. The fundamental matrix is <code class="language-math math-inline">\begin{pmatrix}\alpha &#x26; \beta\\ \gamma &#x26; \delta\end{pmatrix}</code> with <code class="language-math math-inline">\beta = -q\gamma^\dagger</code> and <code class="language-math math-inline">\delta = \alpha^\dagger</code>.</p>
+<p><em>Step 1: the coefficients.</em> The highest weight coefficient of <code class="language-math math-inline">V_j</code> is <code class="language-math math-inline">\alpha^n</code>. Two lowering operators act on <code class="language-math math-inline">A</code>: <code class="language-math math-inline">F</code> moves along a row and <code class="language-math math-inline">F'</code> along a column. Set <code class="language-math math-inline">D_{ik} = \mu_i^{-1} F'^iF^k\alpha^n</code>, where <code class="language-math math-inline">\mu_i</code> is the scalar with <code class="language-math math-inline">E^iF^i\alpha^n = \mu_i\alpha^n</code>. The number <code class="language-math math-inline">\mu_i</code> is a product of quantum integers <code class="language-math math-inline">[1], \dots, [n]</code> and powers of <code class="language-math math-inline">q</code>, so it is positive. The coproduct of <code class="language-math math-inline">\alpha^n</code> is computed by the quantum binomial theorem, because <code class="language-math math-inline">\Delta\alpha = \alpha\otimes\alpha + \beta\otimes\gamma</code> and these two terms <code class="language-math math-inline">q^{-2}</code>-commute:</p>
+<pre><code class="language-math math-display">\Delta\alpha^n = \sum_k \mu_k^{-1}\,F^k\alpha^n \otimes F'^k\alpha^n .</code></pre>
+<p>Since <code class="language-math math-inline">F'</code> acts on the left factor and <code class="language-math math-inline">F</code> on the right factor, applying them to both sides gives <code class="language-math math-inline">\Delta D_{il} = \sum_k D_{ik}\otimes D_{kl}</code> for all entries. The star is the antipode after the exchange <code class="language-math math-inline">\beta \leftrightarrow \gamma</code>, and this exchange swaps <code class="language-math math-inline">F</code> and <code class="language-math math-inline">F'</code>. Hence <code class="language-math math-inline">D_{ik}^\dagger = (\mu_k/\mu_i)\,S(D_{ki})</code>: the basis is orthogonal, with squared lengths <code class="language-math math-inline">\mu_i^{-1}</code>. Dividing by the lengths replaces <code class="language-math math-inline">D_{ik}</code> by <code class="language-math math-inline">(\mu_i/\mu_k)^{1/2}D_{ik}</code>, which is the matrix in the statement.</p>
+<p><em>Step 2: Schur's lemma.</em> Let <code class="language-math math-inline">T</code> be a linear map from <code class="language-math math-inline">V_{j'}</code> to <code class="language-math math-inline">V_j</code> that commutes with the coaction. Then it commutes with every linear functional applied to the matrix entries. The two functionals <code class="language-math math-inline">\varepsilon\circ E</code> and <code class="language-math math-inline">\varepsilon\circ F</code> shift the weight index by one, so <code class="language-math math-inline">T</code> is determined by its entry at the highest weights and is that number times the identity. A character of the torus takes the values <code class="language-math math-inline">q^{n}</code> and <code class="language-math math-inline">q^{n'}</code> on the two highest weight coefficients. These differ when <code class="language-math math-inline">j \ne j'</code>, because <code class="language-math math-inline">q</code> is not a root of unity, so then <code class="language-math math-inline">T = 0</code>.</p>
+<p><em>Step 3: orthogonality.</em> For fixed columns <code class="language-math math-inline">k</code> and <code class="language-math math-inline">l</code> the numbers <code class="language-math math-inline">\int_A D^j_{ak}\,S(D^{j'}_{lb})</code> are the entries of such a map <code class="language-math math-inline">T</code>, because <code class="language-math math-inline">\int_A</code> is invariant. So they vanish unless <code class="language-math math-inline">j = j'</code> and <code class="language-math math-inline">a = b</code>, and otherwise they equal a constant <code class="language-math math-inline">c_{kl}</code>. Invariance under the torus gives <code class="language-math math-inline">c_{kl} = 0</code> for <code class="language-math math-inline">k \ne l</code>. For <code class="language-math math-inline">c_k = c_{kk}</code>, the identity <code class="language-math math-inline">\int_A F(x) = 0</code> applied to <code class="language-math math-inline">x = D_{0k}S(D_{k+1,0})</code> gives <code class="language-math math-inline">c_{k+1} = q^2c_k</code>. Finally <code class="language-math math-inline">\sum_k D_{0k}S(D_{k0}) = 1</code> gives <code class="language-math math-inline">\sum_k c_k = 1</code>, so</p>
+<pre><code class="language-math math-display">c_k = \frac{q^{2k}}{1 + q^2 + \cdots + q^{2n}} .</code></pre>
+<p>Part (a) has the factors in the other order. The Haar state satisfies <code class="language-math math-inline">\int_A xy = \int_A y\,\sigma(x)</code>, where <code class="language-math math-inline">\sigma</code> is the modular automorphism, which multiplies each <code class="language-math math-inline">D_{ik}</code> and each <code class="language-math math-inline">S(D_{ik})</code> by a power of <code class="language-math math-inline">q</code>. Exchanging the factors turns the weight of the column into the weight of the row, and the result is <code class="language-math math-inline">q^{2(n-i)}/(1 + q^2 + \cdots + q^{2n}) = q^{n-2i}/[n+1]_q</code>. With <code class="language-math math-inline">n - 2i = 2m</code> this is the formula in (a).</p>
+<p><em>Step 4: completeness.</em> The ordered monomials <code class="language-math math-inline">\alpha^a\beta^b\gamma^c</code> and <code class="language-math math-inline">\delta^a\beta^b\gamma^c</code> are a basis of <code class="language-math math-inline">A</code>. By induction on <code class="language-math math-inline">k</code>, starting from <code class="language-math math-inline">D_{i0}</code>, which is a multiple of <code class="language-math math-inline">\alpha^{n-i}\gamma^i</code>, the operator <code class="language-math math-inline">F</code> shows that <code class="language-math math-inline">D_{ik}</code> is a non-zero multiple of one monomial of degree <code class="language-math math-inline">n</code> plus monomials of lower degree. That monomial is <code class="language-math math-inline">\alpha^{n-i-k}\beta^k\gamma^i</code> if <code class="language-math math-inline">i + k \le n</code>, and <code class="language-math math-inline">\delta^{i+k-n}\beta^{n-i}\gamma^{n-k}</code> otherwise. Every monomial of degree <code class="language-math math-inline">n</code> occurs for exactly one pair <code class="language-math math-inline">(i, k)</code>. By induction on the degree, every monomial is a combination of the coefficients, so they span <code class="language-math math-inline">A</code>. They are linearly independent, because by Step 3 pairing a vanishing combination with <code class="language-math math-inline">S(D_{ki})</code> isolates each of its coefficients. This proves (b).</p>
+<p><em>Step 5: the Hilbert space.</em> Expand <code class="language-math math-inline">x \in A</code> in the basis. By (a), <code class="language-math math-inline">\int_A x^\dagger x</code> is the sum of the squares of its coordinates times the positive weights <code class="language-math math-inline">q^{2m}/[2j+1]_q</code>, so it is positive for <code class="language-math math-inline">x \ne 0</code> and the form is an inner product. The rescaled coefficients have length <code class="language-math math-inline">1</code> and are pairwise orthogonal. Their span is <code class="language-math math-inline">A</code>, which is dense in <code class="language-math math-inline">L^2(A)</code>, so they are an orthonormal basis. <code class="language-math math-inline">\square</code></p>
+<p><em>The case <code class="language-math math-inline">j = \tfrac12</code>.</em> The formula gives <code class="language-math math-inline">\int_A a^\dagger a = q/[2]_q</code> and <code class="language-math math-inline">\int_A c^\dagger c = q^{-1}/[2]_q</code>. These differ, so the untwisted value <code class="language-math math-inline">1/[2]_q</code> is false.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-peter-weyl-sketch</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Quantum Peter--Weyl theorem for $\mathrm{SU}_q(2)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>text</dt><dd>quantum-peter-weyl-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

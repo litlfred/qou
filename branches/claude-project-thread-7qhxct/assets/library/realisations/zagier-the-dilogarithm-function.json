@@ -1,0 +1,135 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "zagier-the-dilogarithm-function",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "zagier-the-dilogarithm-function#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "20-31",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "20-31",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "20-31",
+    "block": "prop-sec-008-03"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "31-39",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#conj-sec-010-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "39-56",
+    "block": "conj-sec-010-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "39-56",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function#lem-sec-010-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "39-56",
+    "block": "lem-sec-010-04"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 20,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/speculative-open-problems/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/speculative-open-problems/introduction"
+    },
+    {
+     "path": "folio/speculative-open-problems/vol41-transcendence-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/speculative-open-problems/vol41-transcendence-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The dilogarithm function",
+  "reference": "zagier-dilogarithm",
+  "authors": [
+   "Don Zagier"
+  ],
+  "issued": "2007",
+  "container": "Frontiers in Number Theory, Physics, and Geometry II",
+  "url": "https://doi.org/10.1007/978-3-540-30308-4_1"
+ }
+}
