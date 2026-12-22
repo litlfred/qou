@@ -78,3 +78,7 @@ Literature: the model's EM objects match only the elastic Born term of the Cotti
 Lean `QOU/Nuclear/NPSplittingSignOrientation.lean`, audit `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md`. Convention D cannot fix which flavour sits on the `K = q` line: `K` and `K⁻¹` give the same `z_D` (scope b). In the refined labelled trace and in the pair skein with `μ_a = μ·w_a`, `m_n − m_p` carries the factor `w_d − w_u`. On the γγ base (`1 < q ≤ 23/20`), `m_n > m_p` ⟺ `d`/`e⁻` on `K = q` ⟺ the β⁻ vertex is a positive crossing. The corpus label gives `m_n < m_p` together with a negative-crossing β⁻, and these are one bit, not two. It is a row of the C / isospin-order bit (qou-pm7s), not a new bit. μ_u, μ_d reduce to one scale plus the bit, with ratio q^{∓2} = 1.232 at q₀ (literature ≈ 2.2, comparison only), so the reading is not adopted. Value of the bit: owner's card.
 ## 2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")
 Blocked; no change. Owning thread "Derive the n–p break" is blocked. Open levers unchanged since 2026-12-04: a derivation of the energy scale E (cell +0.411 MeV under def:mass-identity, 3.15× short) and the #9767 orientation (n−p and Δ−N take opposite signs for any electron unit). The cell c stays on the owner's two labelled arms. Stays todo.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

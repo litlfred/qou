@@ -9091,3 +9091,8 @@ CORRECTION 2026-12-04 (26527974a): the 'Q_β = 0' above is wrong for the scoring
 
 ## 2026-12-04 — PR #11270 (issue #11257): octet test of the flavour cell
 The n−p flavour cell 2E₀ ln q₀ fails on the baryon octet at ×1 and ×2 (scope a). Any f(K)·tr(w) with the isospin Cartan q^{H1} gives Ξ/N = 1 exactly; lattice QCDSF 2016 gives 1.59(17), 3.6σ away. Σ:N:Ξ = [2]_q:1:1 is Selected (needs q^{H1} and a linear Cartan difference). A flavour rule needs an operator that sees which strand carries s. computations/probes/np_qbeta_strangle/octet_unit/.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
+Still an owner call. The item is over 1,000 lines; a decision card needs its own brief first, which this drain lane did not write.

@@ -39,3 +39,7 @@ Status in-progress -> todo. No update since 2026-11-30 or earlier and no live ow
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). The false Rydberg sentence is corrected on main (shell-structure-eigenvalues-proof.md now says the ladder is geometric, not Rydberg). Open items left: derive the reciprocal law / ratio 2 (#10351). Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

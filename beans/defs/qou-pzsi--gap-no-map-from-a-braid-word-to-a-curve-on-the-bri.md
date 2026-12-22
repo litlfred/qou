@@ -457,3 +457,7 @@ Owner follow-up (09:19Z, q-geodesics respecting q-triangles): scoped in `computa
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Open as stated. Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

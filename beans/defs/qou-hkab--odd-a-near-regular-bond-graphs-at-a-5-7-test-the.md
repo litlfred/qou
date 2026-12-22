@@ -16,3 +16,8 @@ Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map
 
 ## Done when
 Exact traces at A=5,7 and the prediction marked held or failed.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
+P-C3 is preregistered in `/mnt/project-files/accuracy-gap-problems-2026-11-29/nucleus-3d-probes/PREREG-route-A.md` (item 5) and still untested; its runner (`run.py`) pins an old q0 literal, so a run needs the current pin and the odd-A candidate graphs written down first.

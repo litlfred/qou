@@ -1743,3 +1743,7 @@ Probe `computations/probes/heavy_atoms/convention_d_tower_heavy_atoms.py` (owner
 - Under convention D the H_{3A} slot volumes have an O(A) closed form (`_V_hat_3A_jones_wenzl_exact`), matching the character sum to 3.7e-16 at A ≤ 3. 56Fe, 208Pb and 238U run in seconds. The p(3A) wall in this bean's title applies only to the retired non-Markov weight schemes.
 - On D volumes the paper's tower (−Li₂^q(−x), the default `tower_term`) is finite: p 3.2517, n 2.9397, 2H 5.4340, 4He 10.697. Only the historical Φ_q form diverges (about 1e7). So the pole that gated the 2026-11-20 ruling ("keep the mixture until the Φ_q pole is resolved") is absent on the paper's tower.
 - Not resolved: whether mass context may use the Li₂^q tower (the `_li_2_q_util` rule reserves Li₂^q for binding). Under every weight scheme the paper tower gives n/p ≈ 0.90–0.91, so the tower puts the neutron below the proton. Switching the eight labelled producers is an owner decision.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

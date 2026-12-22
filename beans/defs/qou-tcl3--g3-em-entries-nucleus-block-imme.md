@@ -50,3 +50,7 @@ EM ranks derived (#9691, #9839); open item unchanged: the cell c / r_rms (owner:
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Open item unchanged since PR #11758: the cell c / r_rms; site-sum Coulomb branch is the live route. Grouped under Theme C (Coulomb radius and shape).
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

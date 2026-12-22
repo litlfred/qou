@@ -103,3 +103,7 @@ Connected channel of tr_D on the torus word c^(A+1) with scale E+(A), rule prere
 ## 2026-12-05 — Pauli/Wigner SU(4) cap (PR #11828, issue #11815)
 
 Preregistered Pauli/Wigner SU(4) cap (Young blocks with λ₁ ≤ 4) on the #11772 connected channel. A = 5, 6 come out unbound (−51.8, −4.5 MeV): scope-(a) negative. At every A = 2..6 the one-row symmetric block is positive and all others negative, so the #11772 runaway is binding in a Pauli-forbidden channel. Next: a rule fixed before comparing. Audit: docs/audits/2026-12-05-a3-pauli-column-cap.md. Status stays todo.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

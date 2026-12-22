@@ -34,3 +34,7 @@ Claimed by the kaon-selection thread (session https://claude.ai/code/session_015
 
 ## 2026-12-13 - literature and dependency check, released
 Literature (Sirlin; Marciano-Sirlin 2006; Seng et al. 2018; Cirigliano et al. 2022) checked against the 12-05 and 12-04 audits (neutron-inner-gamma-w-box, gamma-w-box-scope). Finding: the leading log 3 ln(M_Z/m_p) needs the weak scale as a ratio to m_p; v_weak is itself reduced to one premise in docs/audits/2026-11-28-vewd-and-mk-mpi-scorecard-audit.md (bean qou-vewd), so this bean depends on that premise. The non-log pieces (C_Born, A_g, hadronic box) have no model counterpart; importing them is fitting (qou-jbnv). No new derivation was possible without a new input; no PR. Released to todo; blocked on qou-vewd premise and a hadronic-box definition.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

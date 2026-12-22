@@ -370,3 +370,7 @@ content arrived while the Python fix (`99b305e60`) and the beans did not, and
 nobody reviewed the loss, because no merge of #7218 ever happened to notice it
 in. Same commit `8530ca74206` is also the last to touch
 `he4_magnus_mpfr_probe.py`, leaving the hardcode in place.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

@@ -543,3 +543,7 @@ still runs — which is exactly why it survived the rename. Left alone under
 count is a dynamic `CHECKS` counter (27 top-level `check(` calls on main, some in
 loops), and running it needs the `folio/`, `docs/` and Lean trees, which was not
 done today. Treat `23/23` as a snapshot of its own date, not a current figure.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
