@@ -16,8 +16,23 @@
         "reviewed_at": "2026-12-22T19:17:42.299Z",
         "reviewed_sha": "6b13adc42c67bdc65c1af113d9f970aa967a5416",
         "evidence": "hecke_centre_and_separability has the three parts of the statement; narrative steps match Lean: heckeMap (specialisation), exists_dual_trace_generic/_laurent (part 1), centreEquivTrace (part 2), DualBases.avg_eq_one, jmProd_eq_unit, exists_content_ne, exists_avg_laurent (part 3)."
+      },
+      {
+        "field_hash": {
+          "md": "e6a5bdd62db7",
+          "ts": "51fa17afb771"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:40:05.526Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "Same argument as HeckeSpecialization, SymmetricCasimir and HeckeSeparable; four sentences reworded since the last review."
       }
     ]
   },
-  "updated_at": "2026-12-22T19:17:42.299Z"
+  "updated_at": "2026-12-22T19:40:05.526Z"
 }
