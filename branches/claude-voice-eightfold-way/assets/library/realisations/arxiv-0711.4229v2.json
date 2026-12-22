@@ -1,0 +1,254 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0711.4229v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0711.4229v2#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#example:8",
+    "kind": "example",
+    "status": "none",
+    "number": "8",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#corollary:14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "14",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#corollary:17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "17",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "19",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "20",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "22",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "23",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "24",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:25",
+    "kind": "lemma",
+    "status": "none",
+    "number": "25",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#corollary:26",
+    "kind": "corollary",
+    "status": "none",
+    "number": "26",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "27",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "30",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#corollary:31",
+    "kind": "corollary",
+    "status": "none",
+    "number": "31",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:32",
+    "kind": "lemma",
+    "status": "none",
+    "number": "32",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:33",
+    "kind": "lemma",
+    "status": "none",
+    "number": "33",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#lemma:34",
+    "kind": "lemma",
+    "status": "none",
+    "number": "34",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#proposition:35",
+    "kind": "proposition",
+    "status": "none",
+    "number": "35",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-0711.4229v2#theorem:36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "36",
+    "pages": "11-15"
+   }
+  ],
+  "tally": {
+   "none": 31
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1ffe64500fb25f669a5cc11b65395b7c1aa9f494/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Modified quantum dimensions and re-normalized link invariants",
+  "reference": "geer-patureau-mirand-turaev-2013",
+  "authors": [
+   "Nathan Geer",
+   "Bertrand Patureau-Mirand",
+   "Vladimir Turaev"
+  ],
+  "issued": "2013",
+  "url": "https://arxiv.org/abs/0711.4229"
+ }
+}

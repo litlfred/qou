@@ -1,0 +1,118 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-alg-geom-9408004v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-alg-geom-9408004v1#theorem:1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "4-4",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#lemma:1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "6-6",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#theorem:2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "6-6",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "11-11",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#lemma:2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "13-13",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#lemma:3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "15-15",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#theorem:4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "16-16",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#cor-sec-017-01",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "18-18",
+    "block": "cor-sec-017-01"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#theorem:5",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "18-18",
+    "block": "thm-sec-017-02"
+   },
+   {
+    "claim": "arxiv-alg-geom-9408004v1#cor-sec-018-01",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "19-19",
+    "block": "cor-sec-018-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 10
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1ffe64500fb25f669a5cc11b65395b7c1aa9f494/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1ffe64500fb25f669a5cc11b65395b7c1aa9f494/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Cubics, Integrable Systems, and Calabi-Yau Threefolds",
+  "reference": "donagi-markman1994",
+  "authors": [
+   "Ron Donagi",
+   "Eyal Markman"
+  ],
+  "url": "https://arxiv.org/abs/alg-geom/9408004"
+ }
+}

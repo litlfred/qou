@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fst6",
+  "dcterms:title": "Transfer step: braid relation on S_n, and tie to the concrete H3 engine",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-22T15:47:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fst0/",
+    "dcterms:identifier": "qou-fst0",
+    "dcterms:title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst6--transfer-step-braid-relation-and-hecke-engine-tie.md"
+  },
+  "dcterms:description": "HeckeWordTransferAllLengths proves the quadratic relation for the abstract step. Prove the braid relation for the symmetric-group descent weights and identify the step with QOU.Confinement.HeckeEngine / MarkovPeelH3 on H3.\n\n\n## 2026-12-22 claimed\nClaimed by thread \"Prove the Wulff stiffness limit\" (lane B2 research, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA). Plan: abstract braid relation for the transfer step from five descent-weight identities, then the symmetric-group instance on Perm (Fin n), branch claude/fst6-step-braid-2026-12-22.\n\n\n## 2026-12-22 proved on branch\nBranch claude/fst6-step-braid-2026-12-22 (head f227e69): HeckeWordTransferBraid.lean (step_braid from five exchange identities; perm_step_quadratic, perm_step_braid on Perm (Fin n), any distinct i j k) and HeckeWordTransferEngine.lean (mul_right_s0_eq_step, mul_right_s1_eq_step, engine_braid, engine_quadratic_s0 at h = HA). Axioms propext, Classical.choice, Quot.sound only; strangler diff clean. PR waits on the owner card in thread \"Prove the Wulff stiffness limit\".\n\n\n## 2026-12-22 — completed\nPR #17301 merged to main 2026-12-22 (owner card \"Merge it\"): HeckeWordTransferBraid.lean (step_braid, perm_step_quadratic, perm_step_braid, perm_step_comm) and HeckeWordTransferEngine.lean (mul_right_s0_eq_step, mul_right_s1_eq_step, engine_braid, engine_quadratic_s0/s1, toCoeff_unit, toCoeff_mul_right_s1_inv)."
+}

@@ -1,0 +1,189 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1906.12122v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-3",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-002-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-3",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-021-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "17-17",
+    "block": "prop-sec-021-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-033-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "22-23",
+    "block": "prop-sec-033-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-034-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "23-24",
+    "block": "prop-sec-034-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-040-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "29-30",
+    "block": "prop-sec-040-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-043-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-33",
+    "block": "prop-sec-043-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-043-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-33",
+    "block": "prop-sec-043-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-043-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-33",
+    "block": "prop-sec-043-03"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-043-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-33",
+    "block": "prop-sec-043-04"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-044-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "33-35",
+    "block": "prop-sec-044-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-045-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "35-36",
+    "block": "prop-sec-045-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-045-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "35-36",
+    "block": "prop-sec-045-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-046-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-36",
+    "block": "prop-sec-046-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-048-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "37-39",
+    "block": "prop-sec-048-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-066-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "53-54",
+    "block": "prop-sec-066-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-066-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "53-54",
+    "block": "prop-sec-066-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-067-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "54-56",
+    "block": "prop-sec-067-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-067-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "54-56",
+    "block": "prop-sec-067-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-072-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "57-58",
+    "block": "prop-sec-072-01"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-072-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "57-58",
+    "block": "prop-sec-072-02"
+   },
+   {
+    "claim": "arxiv-1906.12122v2#prop-sec-074-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "59-59",
+    "block": "prop-sec-074-01"
+   }
+  ],
+  "tally": {
+   "none": 22
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1ffe64500fb25f669a5cc11b65395b7c1aa9f494/folio/quantum-observable-universe/observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Nuclear effective field theory: status and perspectives",
+  "reference": "hammer2019",
+  "authors": [
+   "H.-W. Hammer",
+   "Sebastian König",
+   "U. van Kolck"
+  ],
+  "issued": "2019",
+  "url": "https://arxiv.org/abs/1906.12122"
+ }
+}

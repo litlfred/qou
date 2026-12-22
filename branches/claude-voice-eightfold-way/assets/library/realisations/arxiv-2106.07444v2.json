@@ -1,0 +1,113 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2106.07444v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2106.07444v2#lem-sec-011-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "71-78",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#lem-sec-011-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "71-78",
+    "block": "lem-sec-011-03"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "prop-sec-011-04"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "ex-sec-011-05"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "lem-sec-011-06"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#corollary:A",
+    "kind": "corollary",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "cor-sec-011-07"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "thm-sec-011-08"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "71-78",
+    "block": "ex-sec-011-10"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#example:B",
+    "kind": "example",
+    "status": "none",
+    "number": "B",
+    "pages": "78-82",
+    "block": "ex-sec-012-01"
+   },
+   {
+    "claim": "arxiv-2106.07444v2#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "78-82",
+    "block": "prop-sec-012-02"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1ffe64500fb25f669a5cc11b65395b7c1aa9f494/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "From the Hecke category to the unipotent locus",
+  "reference": "trinh-2021",
+  "authors": [
+   "Minh-Tâm Quang Trinh"
+  ],
+  "issued": "2021",
+  "url": "https://arxiv.org/abs/2106.07444"
+ }
+}
