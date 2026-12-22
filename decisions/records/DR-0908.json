@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L967",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L967",
+      "ref": "docs/coordination/owner-rulings.md#L1167",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1167",
       "quote": "Mixed: bundle, narrow, or conjecture … Lean-only bundling for 8, narrowed statements for 11, 5 restated as conjectures with beans. Two math PRs (one per chapter), each re-reviewed independently."
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 967"
+      "note": "from owner-rulings.md line 1167"
     }
   ],
   "summary": "Fluid-dynamics and quantum-networks results whose Lean proves less than the statement are fixed by the mixed route: bundle existing Lean lemmas into one theorem where they exist…",
   "createdAt": "2026-12-08",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L967",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1167",
   "tags": {
     "roles": [
       "adjudicator",

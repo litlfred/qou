@@ -160,7 +160,7 @@ and shows `—` for a chapter that has not been published.
 | 1 | Deformation Theory | [`deformation-theory/`](folio/leitner2005-formal-groups/deformation-theory/) | [deformation-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/deformation-theory.pdf) |
 | 2 | Gröbner–Shirshov Bases | [`groebner-shirshov-bases/`](folio/leitner2005-formal-groups/groebner-shirshov-bases/) | [groebner-shirshov-bases.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/groebner-shirshov-bases.pdf) |
 | 3 | Formal Groups | [`formal-groups/`](folio/leitner2005-formal-groups/formal-groups/) | [formal-groups.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/formal-groups.pdf) |
-| 4 | Deformations and $\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | — |
+| 4 | Deformations and $\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | [deformations-and-ga.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/deformations-and-ga.pdf) |
 | 5 | Commutative Approximation | [`commutative-approximation/`](folio/leitner2005-formal-groups/commutative-approximation/) | [commutative-approximation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/commutative-approximation.pdf) |
 | 6 | Concluding Remarks | [`concluding-remarks/`](folio/leitner2005-formal-groups/concluding-remarks/) | [concluding-remarks.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/concluding-remarks.pdf) |
 | 7 | Errata | [`errata/`](folio/leitner2005-formal-groups/errata/) | [errata.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/errata.pdf) |
@@ -174,7 +174,7 @@ and shows `—` for a chapter that has not been published.
 | 0 | Introduction | [`introduction/`](folio/fothleitner2003-quaternionic-flags/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/introduction.pdf) |
 | 1 | Quaternionic matrices and flags | [`quaternionic-matrices/`](folio/fothleitner2003-quaternionic-flags/quaternionic-matrices/) | [quaternionic-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quaternionic-matrices.pdf) |
 | 2 | Quatrisson and tetraplectic structures | [`quatrisson-structures/`](folio/fothleitner2003-quaternionic-flags/quatrisson-structures/) | [quatrisson-structures.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-structures.pdf) |
-| 3 | Quatrisson structures on $\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | — |
+| 3 | Quatrisson structures on $\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | [hp1.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/hp1.pdf) |
 | 4 | Quatrisson structures on flag manifolds | [`flag-manifolds/`](folio/fothleitner2003-quaternionic-flags/flag-manifolds/) | [flag-manifolds.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/flag-manifolds.pdf) |
 | 5 | Quatrisson action and intrinsic derivative | [`quatrisson-action/`](folio/fothleitner2003-quaternionic-flags/quatrisson-action/) | [quatrisson-action.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-action.pdf) |
 | 6 | Dressing action | [`dressing-action/`](folio/fothleitner2003-quaternionic-flags/dressing-action/) | [dressing-action.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/dressing-action.pdf) |
@@ -211,11 +211,11 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1058 | 1041 | **1041 sorry-free (98.4%)** |
-| | Conjectures (open) | 387 | 326 | **243 class-axiomatised (62.8%)** |
-| | Definitions | 348 | 344 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1077 | 1057 | **1057 sorry-free (98.1%)** |
+| | Conjectures (open) | 375 | 320 | **241 class-axiomatised (64.3%)** |
+| | Definitions | 350 | 345 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 4 | **4 sorry-free (80%)** |
-| | Conjectures (open) | 1 | 0 | **0 class-axiomatised (0%)** |
+| | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 11 | 11 | — |
 | Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 21 | 11 | **11 sorry-free (52.4%)** |
 | | Conjectures (open) | 2 | 1 | **0 class-axiomatised (0%)** |
@@ -574,6 +574,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.SurfaceGroupCocycles` | `SurfaceGroupCocycles.lean` |
 | `MathlibExt.SymmetricGroupPoincare` | `SymmetricGroupPoincare.lean` |
+| `MathlibExt.SymplecticLefschetz` | `SymplecticLefschetz.lean` |
 | `MathlibExt.TannakaCoendOneObject` | `TannakaCoendOneObject.lean` |
 | `MathlibExt.TannakaFibreFunctor` | `TannakaFibreFunctor.lean` |
 | `MathlibExt.TannakianTorsorStatement` | `TannakianTorsorStatement.lean` |
@@ -645,7 +646,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.Electrical.*` | `51 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
-| `MathlibExt.KZHolonomy.*` | `3 files` |
+| `MathlibExt.KZHolonomy.*` | `4 files` |
 | `MathlibExt.LRSymmetry.*` | `10 files` |
 | `MathlibExt.Polylog.*` | `1 files` |
 | `MathlibExt.QuantumSixJ.*` | `3 files` |
@@ -660,7 +661,7 @@ by Lean modulo a single, named, axiomatised input.
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
 | `UGB.GrobnerShirshov.*` | `8 files` |
-| `UGB.UnitalGroebner.*` | `7 files` |
+| `UGB.UnitalGroebner.*` | `8 files` |
 
 **Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic**
 

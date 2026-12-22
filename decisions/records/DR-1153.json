@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/docs/coordination/owner-rulings.md#L17"
+      "ref": "docs/coordination/owner-rulings.md#L101",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L101"
     },
     {
       "kind": "issue",
@@ -92,7 +92,7 @@
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L101",
   "tags": {
     "roles": [
       "adjudicator",

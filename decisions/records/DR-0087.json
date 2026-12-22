@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L332",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L332"
+      "ref": "docs/coordination/owner-rulings.md#L525",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L525"
     }
   ],
   "effects": [
@@ -65,7 +65,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 332"
+      "note": "from owner-rulings.md line 525"
     }
   ],
   "duplicateOf": "DR-0085",
@@ -73,7 +73,7 @@
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L332",
+  "targetLabel": "docs/coordination/owner-rulings.md#L525",
   "tags": {
     "roles": [
       "adjudicator",
