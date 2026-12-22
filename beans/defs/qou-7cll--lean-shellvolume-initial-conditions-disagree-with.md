@@ -18,3 +18,7 @@ From the narrative-proof owner-items pass, 2026-11-29.
 ## 2026-12-21, backlog lane 2 (evening)
 
 Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. `shellVolume` starts at `markovZ q = q^3/(q^2+1)` and `z h + 1`; `shellVolume_eq_shellVolumeD` proves it equals z (T^n)_11 + (T^n)_21.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.

@@ -24,3 +24,7 @@ Ring-first Lean: hochschildDiff (QOU.BraidKnot.LengthFiltration) squares to zero
 ## 2026-12-21, backlog lane 2 (evening)
 
 Branch `claude/project-thread-7qhxct` (commit 079ceebec5), pull request waiting for the owner's card. `QOU.BraidKnot.gb_spectral_sequence_converges`: d o d = 0 for H_{n+1}(R, q); pages of any filtered cochain complex with E_{r+2} = H(E_{r+1}); for r >= (k+2)N, E_{r+1}^{p,k} = F^p HH^k / F^{p+1} HH^k; HH^0 = centre. Quotient-free, standard axioms only. Still cited: HH^k = 0 for k >= 1 for a separable algebra (weibel1994 9.2).
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.

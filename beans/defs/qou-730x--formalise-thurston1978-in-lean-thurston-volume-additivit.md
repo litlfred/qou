@@ -29,3 +29,7 @@ Lean proves the statement thurston1978 gives at the locator above, in the form t
 ## 2026-12-21, backlog lane 2 (evening)
 
 Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. `QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity`: volume = sum of D over an ideal tiling, equal sums for two tilings, Kummer formula, vanishing on real shapes, strict regular maximum, figure-eight tiling. Standard axioms only. Still cited: existence of a geometric triangulation, Francaviglia signed sums, torus knots, Cao-Meyerhoff.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.

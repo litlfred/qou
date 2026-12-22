@@ -41,3 +41,7 @@ Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-2
 ## 2026-12-21, backlog lane 2 (evening)
 
 Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Fixed: 2 (jet tower is Sym of Omega^1, also in jet-tower-convergence), 3 (Frobenius relation), 7 (table title). Items 9 and 11 read as fixed on main. Open, need the author: 1, 4, 5, 6, 8, 10.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward.

@@ -35,3 +35,7 @@ Re-checked on main a2f8728695: items 2, 3 and 4 no longer appear in the text. It
 ## 2026-12-21, backlog lane 2 (evening)
 
 Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Antipode no longer "involutive"; "four axioms" in the definition; axiom-independence says "first three". Items 2 and 4 were already fixed on main.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward. The involutive-structure example is left to lane 1 (issue #16996): its S o S = id wording is under question by the owner.
