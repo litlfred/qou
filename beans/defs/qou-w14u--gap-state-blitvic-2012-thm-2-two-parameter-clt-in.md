@@ -5,7 +5,7 @@ title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-sat
 status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T16:55:00Z
+updated_at: 2026-12-22T17:45:00Z
 parent: qou-5tog
 ---
 
@@ -20,3 +20,5 @@ Owner chose "Fix wording", but on origin/main the wording is already fixed: heck
 
 ## 2026-12-22 16:55Z claimed (lattice-stiffness thread, session https://claude.ai/code/session_01Qmmkt98jnw6dur6iqd22BB)
 State-only Lean statement of Thm 2.
+
+- 2026-12-22 17:45Z: Theorem 2 stated (not proved) in QOU/Transcendental/Analysis/BlitvicTwoParameterClt.lean, branch claude/blitvic-thm2-statement-2026-12-22 (2ece4a7350); compiles, standard axioms, strangler clean. Owner card posted before the PR. Definition 2 text read from library sec-005 l. 76-92.
