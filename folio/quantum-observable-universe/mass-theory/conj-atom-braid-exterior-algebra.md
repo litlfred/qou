@@ -15,5 +15,3 @@ Let $H_n(q)$ be the Iwahori--Hecke algebra over a commutative ring $R \neq 0$ wi
 (c) $T_i$ and $T_{i+1}$ do not commute, since $T_i T_{i+1} = T_{s_i s_{i+1}}$ and $T_{i+1} T_i = T_{s_{i+1} s_i}$ are distinct basis elements. A set of indices in $\{1, \dots, n-1\}$ with no two consecutive meets each pair $\{2j-1, 2j\}$ at most once, so it has at most $\lceil (n-1)/2 \rceil$ elements. For $n = 12$ that is $6 < 10$. $\square$
 
 The truncated polynomial algebra of (b) has the same ranks as the exterior algebra, which is why the binomial shape appears. It is commutative, so for $m \ge 2$ the two agree only when $2 = 0$ in $R$.
-
-**What the Lean covers.** `QOU.BraidKnot.AtomBraidWord` proves that a one-generator subalgebra is commutative (`adjoin_singleton_mul_comm`), the count $\binom{m}{k}$ of $k$-subsets (`card_subsets_eq_choose`), and the bound for indices with no two consecutive (`card_le_of_no_consecutive`, and the case $n = 12$). The non-commutativity of $\Lambda^*(R^m)$, the multiplication rule of $\mathrm{gr}\,H_n$, the linear independence of the $t_{w_S}$, the non-commutation of $T_i$ and $T_{i+1}$, and the total rank $2^m$ are argued in the prose only.

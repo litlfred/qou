@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-12T12:05:06.197720+00:00",
-  "commitSha": "ad645f313de23c8ddca7e42f9ce77f36bef70722",
+  "computedAt": "2026-12-22T17:54:31.439122+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "habiro_tail_double_root_bareven_noncyclotomic",
@@ -14,21 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 29,
   "computation": "lever1-habiro-tail-closed-form",
   "scriptFile": "lever1_habiro_tail_closed_form.py",
   "scriptHash": "e0cf658ae94a",
-  "scriptCommitSha": "2f35057ad052f818e28b8b4e54477e246205678f",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/lever1_habiro_tail_closed_form.py"
+    ],
+    "reproduce": "python3 -u computations/lever1_habiro_tail_closed_form.py"
   },
   "description": "Exact closed forms of the binding q-deformation Habiro tail D(n)=S(n)−S(n−1)−[n−1]_q S(n−2), n=4..9 (extends corpus D(4)=(q−1)²Φ₃). Derived invariants: (H1) universal (q−1)² double root at q=1 (Habiro signature) for all n≥4; (H2) bar-even D(1/q)=D(q) for all n; (H3) cyclotomic head × cofactor that is fully cyclotomic for n≤5 (D(5)=2(q−1)²Φ₂²Φ₃Φ₆/q) but NON-cyclotomic bar-even for n≥6 (deg 8,10,14,28…). No finite general closed form — the non-cyclotomic cofactor is non-q-holonomic, why S(n) forks from any fixed-order recurrence. Binding recurrence D(n), NOT the Q_β ladder c_k; nothing wired. Scope-(a)."
 }

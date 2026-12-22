@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-08T23:31:49.140236+00:00",
-  "commitSha": "fb8844fcc2738e086751aa0117d79a88e1e5239e",
+  "computedAt": "2026-12-22T18:09:45.761922+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "multiterm_cost_cannot_rescue_6_2",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 23,
   "computation": "multiterm-cost-deuteron-psd-gate",
   "scriptFile": "multiterm_cost_deuteron_psd_gate_probe.py",
   "scriptHash": "9c2a27a98463",
-  "scriptCommitSha": "cd848e8020f857e259b8d626c8fedf6f7d33f4b9",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/multiterm_cost_deuteron_psd_gate_probe.py"
+    ],
+    "reproduce": "python3 -u computations/multiterm_cost_deuteron_psd_gate_probe.py"
   },
   "description": "Refutes the audit hypothesis that wiring T2-T6 into the SDP cost makes deuteron 6_2 the winner. The cost is alpha_gap + 0.25·rel_resid; multi-term only affects rel_resid (secondary). 6_2's alpha_gap=0.89 (intrinsic PSD-infeasibility) floors its cost at 0.89 >> winner's max 0.25 — for ANY binding formula. The deuteron SDP blocker is 6_2 PSD-infeasibility, not the cost.",
   "data": {
@@ -43,7 +51,7 @@
     "lean_uniqueness_ref": {
       "nucleus": "deuteron (²H)",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   }

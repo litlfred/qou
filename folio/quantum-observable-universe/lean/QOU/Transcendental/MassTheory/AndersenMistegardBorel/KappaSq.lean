@@ -71,18 +71,25 @@ def PoleClause : Prop :=
   {ζ : ℂ | ∃ w ≠ 0, ζ = (w / X.κ) ^ 2 ∧ meromorphicOrderAt (borelCore X.p) w < 0} =
     {ζ : ℂ | ∃ θ ∈ X.csStar, ∃ k : ℤ, ζ = -2 * π * I * θ + 2 * π * I * k}
 
+/-- No irreducible flat connection has integral Chern–Simons value: `m²/(4P) ∉ ℤ` for every
+`m ≠ 0` divisible by at most `n − 3` of the `p_j`. It fails for `Σ(9, 25, 49)` (`m = 210`,
+`4P = 210²`), and holds whenever every `p_j` is square-free. -/
+def NoIntegralCS : Prop :=
+  ∀ m : ℤ, m ≠ 0 → divCount X.p m + 3 ≤ X.n → ¬ (4 * (X.P : ℤ)) ∣ m ^ 2
+
 end SeifertWRTData
 
 open SeifertWRTData in
--- Erratum (a) applies to clause 2 (`BorelClause`); clauses 1 and 3 are as printed.
+-- Erratum (a) applies to clause 2 (`BorelClause`); erratum (b) adds `NoIntegralCS`.
 /-- **Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree
 `≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel
 transform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is
-`−2πi CS*_ℂ(X) + 2πiℤ`.
+`−2πi CS*_ℂ(X) + 2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,
+misses a pole.
 
 Cited result: arxiv-1811.05376v4#theorem:2 -/
 def AndersenMistegardThm2 (X : SeifertWRTData) : Prop :=
-  ∃! Zc : (X.csStar → Polynomial ℂ) × (ℕ → ℂ),
+  X.NoIntegralCS → ∃! Zc : (X.csStar → Polynomial ℂ) × (ℕ → ℂ),
     ((∀ θ, (Zc.1 θ).natDegree ≤ X.n - 3) ∧ X.HasAsymptoticExpansion Zc.1 Zc.2) ∧
       X.BorelClause Zc.2 ∧ X.PoleClause
 

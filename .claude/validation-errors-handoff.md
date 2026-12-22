@@ -17,15 +17,15 @@ Expected 'definition' | 'theorem' | ... | 'diagram'
 ```
 
 **Root cause**: `chapter` is not in the Zod discriminated union in
-`folio-assistant/cat-harness/schemas/types.ts`. The `chapter()` builder exists but the
+`cat-harness-tools/schemas/types.ts`. The `chapter()` builder exists but the
 schema's block-level discriminator doesn't include it.
 
 **Fix**: Either add `'chapter'` to the block kind discriminator, or
 restructure chapter manifests to use a separate schema (they're not
 really "blocks" — they're containers).
 
-**Files**: `folio-assistant/cat-harness/schemas/types.ts` (discriminator union),
-`folio-assistant/cat-harness/schemas/constraints.ts` (Zod schemas)
+**Files**: `cat-harness-tools/schemas/types.ts` (discriminator union),
+`cat-harness-tools/schemas/constraints.ts` (Zod schemas)
 
 #### 2. Unresolved cross-chapter references (~80 errors)
 
@@ -96,7 +96,7 @@ These are warnings, not errors. Lower priority.
 
 ### Files to Read First
 
-- `folio-assistant/cat-harness/schemas/types.ts` — block kind discriminator
-- `folio-assistant/cat-harness/schemas/constraints.ts` — Zod validation schemas
+- `cat-harness-tools/schemas/types.ts` — block kind discriminator
+- `cat-harness-tools/schemas/constraints.ts` — Zod validation schemas
 - `content/pipeline/validate.ts` — validation pipeline
 - `folio/quantum-observable-universe/lean/QOU/Torsion.lean` — existing torsion formalizations

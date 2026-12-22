@@ -12,22 +12,16 @@
   ],
   "label": "def:ccg-cosimplicial-identities",
   "kind": "definition",
-  "title": "Cosimplicial identities for the jet/descent face and degeneracy maps",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/lem-descent"
-  ],
+  "title": "Cosimplicial identities",
   "tags": [
     "cosimplicial",
     "face",
-    "degeneracy",
-    "ascent",
-    "descent",
-    "retraction"
+    "degeneracy"
   ],
   "defines": [
     "ccg-cosimplicial-identities"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.ccg_cosimplicial_identities",
+  "leanRef": "qou:CosimplicialIdentities",
   "text": "ccg-cosimplicial-identities.md",
   "leanSource": "ccg-cosimplicial-identities.lean",
   "provenance": "authored"

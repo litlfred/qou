@@ -7,8 +7,14 @@ export default remark({
   uses: ["thm:equatorial-polar-kinetic-and-simplicial-hodge"],
   cites: ["eckmann1944", "horak-jost2013"],
   tags: ["simplicial-hodge", "fluid-dynamics"],
+  lean: { ref: "qou:MathlibExt.SimplicialHodgeLaplacian.trace_laplacian_succ" },
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: The trace identities are cited here and are not part of the Lean formalisation, which proves the linear identities under the incidence relations only." },
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Formalised (bean qou-hd2t). The Lean module `MathlibExt.SimplicialHodgeLaplacian` defines the signed coboundary of a finite simplicial complex over any commutative ring, proves $\\delta\\delta = 0$ and the adjointness of the codifferential, and computes the diagonal entries (`laplacian_zero_diagonal`, `laplacian_succ_diagonal`) and the traces (`trace_laplacian_zero`, `trace_laplacian_succ`, with $3F + 4N_\\alpha$ and the hollow $3F$ as cases). This supersedes the 2026-12-18 note.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

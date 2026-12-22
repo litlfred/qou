@@ -28,10 +28,11 @@ character matrix on the representatives `1, σ₀, σ₀σ₁` has determinant
 `[2]_q [3]_q ≠ 0`, i.e. away from the roots of unity of order 4, 3 and 6 —
 which is what "generic `q`" means here (`alpha_k_derivation_procedure_h3`).
 The table is the one stated and used in
-`QOU.BraidsAndKnots.MarkovTraceTLUniqueness`. **General `n` is still carried
-as a hypothesis**: it follows from semisimplicity of `H_n(q)` at generic `q`
-and Tits deformation [geckpfeiffer2000, tits1969], which this file does not
-formalise. The ground ring is now a generic field (§7c); it was `ℝ`.
+`QOU.BraidsAndKnots.MarkovTraceTLUniqueness`. **General `n`
+(2026-12-22):** the character matrix of `H_n(q)` is invertible for every `n`,
+over a field of characteristic `0` with `q ≠ 0` not a root of unity:
+`QOU.SchurWeyl.heckeCharTable_bijective` in
+`BraidKnotOctonion/HeckeCharacterTableInvertible.lean`. The ground ring is now a generic field (§7c); it was `ℝ`.
 
 The core mathematical content of the proposition is exactly this:
 *for an invertible square matrix `A` and any right-hand side `b`, the

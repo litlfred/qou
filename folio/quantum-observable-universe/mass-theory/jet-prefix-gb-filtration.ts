@@ -21,6 +21,7 @@ export default definition({
     "term-6",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.MassTheory.JetPrefixBlockIdempotent` proves, for pairwise orthogonal idempotents in any ring, that their sum $\\varepsilon$ is idempotent (`sum_idempotent`), that $x \\mapsto x\\varepsilon$ is a projection (`mul_eps_idem`), and that the sums over disjoint level sets are orthogonal (`mul_eps_of_disjoint`)." },
     { kind: "status", date: "2026-12-15", body: "Restated in block idempotent form by owner card tap 17:27:58Z 2026-12-15, option \"Block idempotent form\" (thread \"Define and report the T3 braid conjectures\", issue #14939). The confinement filtration is ascending by whole blocks, so the graded piece is cut out by a central idempotent and nothing is Groebner-Shirshov; the denominator uses restriction multiplicities, since dim Res V = dim V. The prefix formula is now a definition. The old Lean ref qou:BraidKnotOctonion.jet_prefix_gb_filtration is superseded. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     {
       kind: "caveat",

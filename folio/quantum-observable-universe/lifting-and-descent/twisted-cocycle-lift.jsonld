@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-cocycle-lift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-cocycle-lift",
+  "kind": "proposition",
+  "title": "Twisted cocycles lift to the iterated tangent groups",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-cocycle-lift"
+  ],
+  "tags": [
+    "cosimplicial",
+    "gerbe",
+    "cocycle",
+    "tangent-algebra"
+  ],
+  "leanRef": "qou:TangentAlgebra.exists_cosimplicial_lift",
+  "text": "twisted-cocycle-lift.md",
+  "provenance": "authored"
+}
