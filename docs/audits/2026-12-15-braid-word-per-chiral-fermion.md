@@ -205,3 +205,13 @@ Setting: `H_4(q)` with `T_s² = (q − q⁻¹)T_s + 1`, the Markov trace with `t
 | A3 | `L_L`: among the 122 words of Part 3 that carry the electron's colour part, the dequantised action is minimal exactly on the 12 length-3 words, all with a free weak strand (unique up to colour-strand conjugation). | holds |
 
 Outcomes: all hold — under the least-action conjecture (still a conjecture), least action selects the spectator word for both doublets, so "unlinked weak strand" becomes a consequence of least action rather than a separate choice. A2 failing would mean that degree and length differ on `B_4`: report it, and A3 is then read off the computed degrees. No measured value; nothing fitted.
+
+### Results (part 4)
+
+Probe `computations/probes/braid_word_doublet_least_action_probe.py`, witness `braid-word-doublet-least-action.witness.json`: **all three claims hold** (`allPassed: true`).
+
+- **A1.** `Q_L`: `deg_q tr(T^{2m}) = 0, 2, 4, 6` for `m = 0..3`, and the trace increases strictly at `q = 11/10, 3/2, 2`. This agrees with item 6 of the even-twist convexity, which is proved for every real `q > 1`. The least-action word is `m = 0`, the spectator.
+- **A2.** On all 1,093 positive words of `B_4` up to length 6, `deg_q tr_M(T_w) = ℓ(w)` exactly (offset `0`), extending the corpus's `B_3` check.
+- **A3.** `L_L`: among the 122 words with the electron's colour part, the least dequantised action is 3. It is attained exactly by the 12 length-3 words, all with a free weak strand, which are the spectator `Δ₃ ⊔ 1` up to colour-strand conjugation.
+
+**What this means.** Under the least-action conjecture, minimising the categorical action selects the unlinked weak strand for both left-handed doublets. The unlinked strand then follows from least action and is not a separate choice. This is conditional on that conjecture, which is still open, and on its positive scope. No word is adopted (owner card 2026-12-22, "PR, record both, adopt nothing").
