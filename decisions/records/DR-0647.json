@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L784",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L784",
+      "ref": "docs/coordination/owner-rulings.md#L979",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L979",
       "quote": "Restate (iii) as rank ≤ 4"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 784"
+      "note": "from owner-rulings.md line 979"
     }
   ],
   "summary": "`prop:cohomological-embedding` (iii) is restated as the proved rank bound: the torus-knot evaluation matrix has rank ≤ 4, so the six knots do not span the five irreducibles",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L784",
+  "targetLabel": "docs/coordination/owner-rulings.md#L979",
   "tags": {
     "roles": [
       "adjudicator",

@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
+  "cites": [
+    "references/karapetiants-samko2001",
+    "references/yudovich1991"
+  ],
   "tags": [
     "bar-invariance",
     "involutive-operators",

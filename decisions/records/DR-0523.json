@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L696",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L696",
+      "ref": "docs/coordination/owner-rulings.md#L889",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L889",
       "quote": "nobody cares: improving on an earlier one-dimensional chain that under-predicted heavy binding by $69\\%$), ---> this is one voice failure. dont need to know about older fialures of current paper (external failure different - can remark) fix voice skills"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 696"
+      "note": "from owner-rulings.md line 889"
     }
   ],
   "summary": "One-Voice timeless-present rule: never narrate older/superseded prototypes or failures of this paper (external literature distinct)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L696",
+  "targetLabel": "docs/coordination/owner-rulings.md#L889",
   "tags": {
     "roles": [
       "adjudicator",

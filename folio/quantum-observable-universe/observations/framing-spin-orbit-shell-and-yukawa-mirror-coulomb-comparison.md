@@ -1,8 +1,8 @@
-*Archimedean comparison boundary.* Evaluating [the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb) at the proton-calibrated modulus $q_0 = 1.10997858275\dots$ ($\hbar_{q_0} = q_0 - q_0^{-1} = 0.20906030\dots$, $[2]_{q_0} = 2.01089687\dots$) with $m_e$ [@codata2022], predicted nucleon mass $m_{\mathfrak{p}} = 938.2720894\;\mathrm{MeV}$, pion Compton wavelength $\bar\lambda_\pi = \hbar c / m_{\pi^\pm} = 1.41381693\;\mathrm{fm}$ [@pdg2024], and Form-B $\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.035999127$ yields two zero-parameter nuclear benchmark suites against the 2020 Atomic Mass Evaluation [@ame2020] under the framing spin--orbit and Yukawa mirror-Coulomb conjecture:
+*Archimedean comparison boundary.* Evaluating [the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb) at the proton-calibrated modulus $q_0 = 1.10997858275\dots$ ($h(q_0) = q_0 - q_0^{-1} = 0.20906030\dots$, $[2]_{q_0} = 2.01089687\dots$) with $m_e$ [@codata2022], predicted nucleon mass $m_{\mathfrak{p}} = 938.2720894\;\mathrm{MeV}$, pion Compton wavelength $\bar\lambda_\pi = \hbar c / m_{\pi^\pm} = 1.41381693\;\mathrm{fm}$ [@pdg2024], and Form-B $\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.035999127$ yields two zero-parameter nuclear benchmark suites against the 2020 Atomic Mass Evaluation [@ame2020] under the framing spin--orbit and Yukawa mirror-Coulomb conjecture:
 
 1. *Strand-framing Thomas--Dirac spin--orbit magic closures across $2{,}542$ nuclides and `A10` mirror symmetry.* The dimensionless framing Thomas--Dirac coupling and energy carrier evaluate to
    $$
-     \eta_{\mathrm{TD}}(q_0) = \frac{\hbar_{q_0}^2 (\hbar c)^2}{2 m_{\mathfrak{p}}^2 \bar\lambda_\pi^2} = 4.83550823 \times 10^{-4},
+     \eta_{\mathrm{TD}}(q_0) = \frac{h(q_0)^2 (\hbar c)^2}{2 m_{\mathfrak{p}}^2 \bar\lambda_\pi^2} = 4.83550823 \times 10^{-4},
      \qquad
      E_{\mathrm{TD}}(q_0) = m_{\mathfrak{p}}\,\eta_{\mathrm{TD}}(q_0) = 0.45370224\;\mathrm{MeV}.
    $$
