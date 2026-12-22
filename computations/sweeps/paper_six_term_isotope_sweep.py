@@ -1198,7 +1198,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
 
 E_0_BETA_DECAY_MEV_DERIV = Q_NEUTRON_MEV             # free-neutron β-decay Q (CODATA)
 M_E_MEV_DERIV            = M_E_MEV                   # CODATA electron rest mass
-ALPHA_BORROMEAN_MEV      = 3.74446989    # m_e · 8G  (`prop:binding-scale-catalan`)
+ALPHA_BORROMEAN_MEV      = float(M_E_MEV * 8 * mp.catalan)  # m_e · 8G  (`prop:binding-scale-catalan`)
 
 
 def q_beta_substrate_cos_tightened_MeV() -> float:
