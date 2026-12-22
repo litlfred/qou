@@ -89,3 +89,20 @@ For each producer you change, re-run it from the repo root on your branch and co
 
 
 - 2026-12-22 17:35Z claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), branch claude/sdx8-n4ne-probes-b.
+
+## 2026-12-22 drum thread: done on branch claude/sdx8-n4ne-probes-b (commit 8764babbd1c)
+All 54 files are at zero for rootfind/fit/identify, or excluded with a reason. `nonexact-compute-audit.py --check` is green and the baseline is rebaselined (a drain only).
+
+- **New helper:** `exact_algebraic.certified_poly_roots` certifies roots with Braess–Hadeler inclusion discs.
+- **Integer-polynomial roots** are now exact, via `real_root_in`.
+- **Closed forms:** per_channel level_of, the proton_twelve q0, and the Kashaev N (Lambert W).
+- **CODATA pins** are marked `# measured-inverse:`.
+- **PSLQ** results are labelled numerical, not proved.
+- **15 files** are excluded with reasons: transcendental solves, LP and least-squares probes, and predicate bisections.
+
+**Values that moved.** All 44 changed probes were rerun against main 599fcbdcc0. Printed output is identical. These witness diagnostics moved; no block or work item cites them:
+- route36 G2 `real_roots_where_naive_Im_test_would_misattribute`: 2 → 0, and `worst_spurious_Im_magnitude`: 2.59e-86 → 0. Certified real roots are exactly real, so the polyroots artefact this gate measured is gone.
+- route36 G11 `cross_check_agreement`: 5.68e-31 → 8.04e-87, because phi_0 is now exact (cos phi_0 is a root of 16c⁴−48c³+28c²+12c−31).
+- route19 G1/G2 `max_dev_from_(minus_)log_x`: 7.59e-71 / 7.64e-71 → 1.55e-70 / 1.39e-70. This is round-off noise at dps 70, a relative move of about 1.
+
+Not checked, because snappy is not in the container: one_loop_ambiguity_group_probe and nz_gluing fail on main too. In one_loop, plastic is now exact; nz_gluing is excluded and unchanged. proton_twelve fails on main as well (qou_substrate import); its q0 closed form agrees with findroot to 7e-42.
