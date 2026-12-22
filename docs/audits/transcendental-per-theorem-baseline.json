@@ -338,7 +338,7 @@
   "QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean": 7,
   "QOU/Transcendental/MathlibExt/ParallelogramContour.lean": 4,
   "QOU/Transcendental/MathlibExt/PathLebesgue.lean": 3,
-  "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": 2,
+  "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": 0,
   "QOU/Transcendental/MathlibExt/QGevreyOrder.lean": 4,
   "QOU/Transcendental/MathlibExt/QPochhammerTheta.lean": 6,
   "QOU/Transcendental/MathlibExt/RigidityReductionScope.lean": 1,
