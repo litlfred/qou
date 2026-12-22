@@ -1,6 +1,5 @@
 ---
 # qou-l4t2
-$schema: bean/1.0.0
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-22T10:12:02Z
+updated_at: 2026-12-22T11:01:42Z
 parent: qou-3l2l
 ---
 
@@ -159,3 +158,6 @@ Naive row extended to s = 64, 128, 256 (prereg A2, commit 7ae737f5f, before the 
 
 ## 2026-12-22 — scoping audit (owner card R4 option B)
 docs/audits/2026-12-22-two-loop-c2-resummation-scoping.md, PR #17137 (issue #17136). One live resummation (thermal Bose line, already derived up to the slot-identification and Bose-statistics premises); Mellin double-pole filter at s = -2 for any other; resurgence does not apply. Next step goes to the owner on a card.
+
+## 2026-12-22 10:53Z — owner picked 'Bose statistics via PBW' (card)
+Next: ring-first Lean, the photon line's Fock space as the q-symmetric algebra of the braiding's q-eigenspace; PBW graded dimension = classical, giving the Bose log-trace Σ e^{−nE}/n. Show the owner before a math PR.
