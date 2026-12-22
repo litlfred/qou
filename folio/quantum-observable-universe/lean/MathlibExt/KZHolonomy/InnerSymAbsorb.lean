@@ -1,6 +1,5 @@
 import MathlibExt.KZHolonomy.InnerPerm
 import MathlibExt.IdemCorner
-import Mathlib.Algebra.Group.Invertible.Basic
 
 /-!
 # The block symmetriser absorbs in-block permutations; the in-block residue is a scalar there
@@ -8,30 +7,33 @@ import Mathlib.Algebra.Group.Invertible.Basic
 Step 2b, part 2, of the higher-spin Drinfeld–Kohno plan
 (`docs/audits/2026-12-20-drinfeld-kohno-higher-spin-plan.md`, bean `qou-86jb`).
 
-When the `bl` strands of a block collide, the KZ connection of the strands has a regular
-singularity whose residue is the sum of the strand residues inside the block,
-`blockSum Ω P P = Σ_{i,j} Ω_{(P,i),(P,j)}`. The plan's step 2 needs that this residue is a
-scalar on the symmetric corner. This file proves it for the permutation residues
+When the `bl` strands of a block collide, the KZ connection has a regular singularity whose
+residue is the sum of the strand residues over distinct pairs in the block (`Σ_{a<b}`, or
+`Σ_{a≠b}` in the ordered-pair convention of `kzFormOf`). This file proves that every such
+in-block sum acts on the symmetric corner as a scalar, for the permutation residues
 `Ω_xy = ρ(s_xy) − c`, for any representation `ρ` and any `c`:
 
 * `innerPerm_mul_innerSym`, `innerSym_mul_innerPerm`: `ρ(innerPerm τ) · S = S = S · ρ(innerPerm τ)`
   for the block symmetriser `S = innerSym ρ` (reindexing the sum over `τ`).
 * `swap_eq_innerPerm`: a transposition of two strands of one block is an in-block permutation.
-* `blockSum_self_mul_innerSym`, `innerSym_mul_blockSum_self`: on the corner the in-block residue
-  is the scalar `bl² (1 − c)`:
-  `(Σ_{i,j} (ρ(s_{(P,i),(P,j)}) − c)) · S = bl² (1 − c) · S`, and the same on the right.
-  The `bl` diagonal terms (`s_xx = 1`) contribute `bl (1 − c)`; the off-diagonal ones, each
-  unordered pair twice, contribute `bl (bl − 1)(1 − c)`.
-
-* `innerSymNorm`, `isIdempotentElem_innerSymNorm`: where `(bl!)^m` is invertible, the
-  normalised symmetriser `e = (bl!)^{-m} · innerSym ρ` is an idempotent.
+* `sum_innerPerm_sub_mul_innerSym`: any finite sum of terms `ρ(innerPerm τ_a) − c` acts on the
+  corner as `#s · (1 − c)`.
+* `offDiag_mul_innerSym`: the collision residue `Σ_{i≠j}(ρ(s_{(P,i),(P,j)}) − c)` acts as
+  `bl(bl − 1)(1 − c)`.
+* `blockSum_self_mul_innerSym`, `innerSym_mul_blockSum_self`: the full in-block sum
+  `blockSum Ω P P`, which also contains the `bl` diagonal terms `Ω_xx = 1 − c` (not residues),
+  acts as `bl²(1 − c)`.
+* `innerSymNorm`, `isIdempotentElem_innerSymNorm`: given a named unit `u` with
+  `u · (bl!)^m = 1` (the hypothesis `hu`, discharged over a `ℚ`-algebra where the corner is
+  used), the normalised symmetriser `e = u · innerSym ρ` is an idempotent. No `⅟` or fraction
+  appears; every fraction-free fact above is stated without the unit.
 * `innerSymCornerHom`: a group representation that commutes with `innerSym ρ` restricts to the
-  corner `e R e` (`IdemCorner.cornerHom`, `MathlibExt.IdemCorner`). With
+  corner `e R e` (`IsIdempotentElem.cornerUnitsHom`, `MathlibExt.IdemCorner`). With
   `kzBraidRepBlock_comm_innerSym` this is the spin-`j` braid representation on the symmetric
-  corner.
+  corner (`m + 1` blocks there).
 
-Any ring (an algebra over a commutative ring `k` for the residue scalar); no division beyond the
-assumed inverse of `(bl!)^m`, no analysis, no measured values.
+Any ring (an algebra over a commutative ring `k` for the residue scalar); no division, no
+analysis, no measured values.
 -/
 
 set_option autoImplicit false
@@ -71,7 +73,26 @@ theorem swap_eq_innerPerm (P : Fin m) (i j : Fin bl) :
     · simp only [innerPerm_apply, Equiv.swap_apply_def, Prod.mk.injEq, hQ, false_and,
         if_false, Function.update_of_ne hQ, Pi.one_apply, Equiv.Perm.one_apply]
 
-/-- **On the symmetric corner the in-block residue is the scalar `bl² (1 − c)`** (left action). -/
+/-- Any finite sum of in-block permutation residues acts on the symmetric corner by its count. -/
+theorem sum_innerPerm_sub_mul_innerSym {ι : Type*} (s : Finset ι)
+    (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (τ : ι → Fin m → Equiv.Perm (Fin bl)) (c : k) :
+    (∑ a ∈ s, (ρ (innerPerm (τ a)) - algebraMap k R c)) * innerSym ρ =
+      (s.card : R) * (1 - algebraMap k R c) * innerSym ρ := by
+  simp only [Finset.sum_mul, sub_mul, innerPerm_mul_innerSym, Finset.sum_const, nsmul_eq_mul,
+    ← one_sub_mul, mul_assoc]
+
+/-- **The collision residue proper**: over distinct ordered strand pairs of block `P`, it acts on
+the symmetric corner as the scalar `bl (bl − 1)(1 − c)`. -/
+theorem offDiag_mul_innerSym (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (c : k) (P : Fin m) :
+    (∑ ij ∈ (Finset.univ : Finset (Fin bl)).offDiag,
+        (ρ (Equiv.swap (P, ij.1) (P, ij.2)) - algebraMap k R c)) * innerSym ρ =
+      ((bl * (bl - 1) : ℕ) : R) * (1 - algebraMap k R c) * innerSym ρ := by
+  simp only [swap_eq_innerPerm]
+  rw [sum_innerPerm_sub_mul_innerSym, Finset.offDiag_card, Finset.card_univ, Fintype.card_fin,
+    Nat.mul_sub_one]
+
+/-- **The full in-block sum `blockSum Ω P P` (diagonal included) acts on the corner as the
+scalar `bl² (1 − c)`** (left action). -/
 theorem blockSum_self_mul_innerSym (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (c : k) (P : Fin m) :
     blockSum (fun x y => ρ (Equiv.swap x y) - algebraMap k R c) P P * innerSym ρ =
       ((bl ^ 2 : ℕ) : R) * (1 - algebraMap k R c) * innerSym ρ := by
@@ -80,7 +101,8 @@ theorem blockSum_self_mul_innerSym (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (c
   push_cast
   rw [← mul_assoc, ← sq, ← mul_assoc]
 
-/-- **On the symmetric corner the in-block residue is the scalar `bl² (1 − c)`** (right action). -/
+/-- **The full in-block sum `blockSum Ω P P` (diagonal included) acts on the corner as the
+scalar `bl² (1 − c)`** (right action). -/
 theorem innerSym_mul_blockSum_self (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (c : k) (P : Fin m) :
     innerSym ρ * blockSum (fun x y => ρ (Equiv.swap x y) - algebraMap k R c) P P =
       ((bl ^ 2 : ℕ) : R) * (1 - algebraMap k R c) * innerSym ρ := by
@@ -99,40 +121,41 @@ namespace KZHolonomy.General
 
 variable {R : Type*} [Ring R] {m bl : ℕ}
 
-/-- The normalised block symmetriser `e = (bl!)^{-m} · innerSym ρ`, where `(bl!)^m` is
-invertible in `R` (for example over any `ℚ`-algebra). -/
-def innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
-    [Invertible ((bl.factorial ^ m : ℕ) : R)] : R :=
-  ⅟((bl.factorial ^ m : ℕ) : R) * innerSym ρ
+/-- The normalised block symmetriser `e = u · innerSym ρ`, for a named unit `u` with
+`u · (bl!)^m = 1`. -/
+def innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (u : R) : R := u * innerSym ρ
 
-/-- **The normalised block symmetriser is an idempotent.** -/
-theorem isIdempotentElem_innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
-    [Invertible ((bl.factorial ^ m : ℕ) : R)] : IsIdempotentElem (innerSymNorm ρ) := by
+/-- **The normalised block symmetriser is an idempotent**, given `u · (bl!)^m = 1`. -/
+theorem isIdempotentElem_innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R) {u : R}
+    (hu : u * ((bl.factorial ^ m : ℕ) : R) = 1) : IsIdempotentElem (innerSymNorm ρ u) := by
   unfold IsIdempotentElem innerSymNorm
-  have hc : Commute (⅟((bl.factorial ^ m : ℕ) : R)) (innerSym ρ) :=
-    (Nat.cast_commute _ _).invOf_left
-  rw [mul_assoc, ← mul_assoc (innerSym ρ), ← hc.eq, mul_assoc _ (innerSym ρ) (innerSym ρ),
-    innerSym_mul_self, ← mul_assoc (⅟((bl.factorial ^ m : ℕ) : R)) ((bl.factorial ^ m : ℕ) : R),
-    invOf_mul_self, one_mul]
+  have hc : Commute u (innerSym ρ) := by
+    have hcu : Commute u ((bl.factorial ^ m : ℕ) : R) := (Nat.cast_commute _ u).symm
+    have hN : ((bl.factorial ^ m : ℕ) : R) * u = 1 := hcu.eq ▸ hu
+    calc u * innerSym ρ = u * innerSym ρ * (((bl.factorial ^ m : ℕ) : R) * u) := by rw [hN, mul_one]
+      _ = u * (((bl.factorial ^ m : ℕ) : R) * innerSym ρ) * u := by
+          rw [mul_assoc u (innerSym ρ), ← mul_assoc (innerSym ρ),
+            ← (Nat.cast_commute _ (innerSym ρ)).eq]
+          simp only [mul_assoc]
+      _ = innerSym ρ * u := by rw [← mul_assoc, hu, one_mul]
+  rw [mul_assoc, ← mul_assoc (innerSym ρ), ← hc.eq, mul_assoc u (innerSym ρ) (innerSym ρ),
+    innerSym_mul_self, ← mul_assoc u ((bl.factorial ^ m : ℕ) : R), hu, one_mul]
 
-/-- Anything that commutes with `innerSym ρ` commutes with its normalisation. -/
-theorem Commute.innerSymNorm {ρ : Equiv.Perm (Fin m × Fin bl) →* R}
-    [Invertible ((bl.factorial ^ m : ℕ) : R)] {x : R} (hx : Commute (innerSym ρ) x) :
-    Commute (innerSymNorm ρ) x :=
-  ((Nat.cast_commute _ x).invOf_left).mul_left hx
+/-- Anything that commutes with `innerSym ρ` and with `u` commutes with `u · innerSym ρ`. -/
+theorem Commute.innerSymNorm {ρ : Equiv.Perm (Fin m × Fin bl) →* R} {u x : R}
+    (hu : Commute u x) (hx : Commute (innerSym ρ) x) : Commute (innerSymNorm ρ u) x :=
+  hu.mul_left hx
 
-instance fact_isIdempotentElem_innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
-    [Invertible ((bl.factorial ^ m : ℕ) : R)] : Fact (IsIdempotentElem (innerSymNorm ρ)) :=
-  ⟨isIdempotentElem_innerSymNorm ρ⟩
-
-/-- **Restriction to the symmetric corner.** A representation `f` of a group that commutes with
-the block symmetriser restricts to the corner `e R e` of its normalisation `e`:
-`g ↦ f(g) e`. For `f = kzBraidRepBlock ρ c κ` the hypothesis is
-`kzBraidRepBlock_comm_innerSym`, and this is the spin-`j` braid representation on the
-symmetric corner. -/
-noncomputable def innerSymCornerHom {G : Type*} [Group G] (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
-    [Invertible ((bl.factorial ^ m : ℕ) : R)] (f : G →* Rˣ)
-    (hf : ∀ g, Commute (innerSym ρ) (f g : R)) : G →* (IdemCorner (innerSymNorm ρ))ˣ :=
-  IdemCorner.cornerHom f fun g => Commute.innerSymNorm (hf g)
+/-- **Restriction to the symmetric corner.** A group representation `f` that commutes with the
+block symmetriser restricts to the corner `e R e` of `e = u · innerSym ρ`: `g ↦ f(g) e`. For
+`f = kzBraidRepBlock ρ c κ` the hypothesis is `kzBraidRepBlock_comm_innerSym`, and this is the
+spin-`j` braid representation on the symmetric corner. The unit `u` must commute with every
+`f g`; a central `u`, such as the inverse of `(bl!)^m` in a `ℚ`-algebra, does. -/
+def innerSymCornerHom {G : Type*} [Group G] (ρ : Equiv.Perm (Fin m × Fin bl) →* R) {u : R}
+    (hu : u * ((bl.factorial ^ m : ℕ) : R) = 1) (f : G →* Rˣ)
+    (huf : ∀ g, Commute u (f g : R)) (hf : ∀ g, Commute (innerSym ρ) (f g : R)) :
+    G →* (isIdempotentElem_innerSymNorm ρ hu).Cornerˣ :=
+  (isIdempotentElem_innerSymNorm ρ hu).cornerUnitsHom f fun g =>
+    Commute.innerSymNorm (huf g) (hf g)
 
 end KZHolonomy.General
