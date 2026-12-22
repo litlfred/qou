@@ -7,14 +7,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
 sys.path.insert(0, str(ROOT / "computations" / "probes"))
+sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 import alpha_em_two_term_q0_pull_probe as P  # noqa: E402  (sets dps 70)
 from per_observable_100x_status import _alpha_em_inv_form_c_at as ainv_C  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 
 def main() -> int:
-    mp.mp.dps = 70
+    set_compute_dps(70)
     q_ref = mp.mpf(P.Q_50_DIGIT_STR)
     q1 = P.solve(P.mp_one_term, P.MP_ME, q_ref)
     q2 = P.solve(P.mp_two_term, P.MP_ME, q1)
