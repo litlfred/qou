@@ -478,6 +478,7 @@ import MathlibExt.RothTaylorBound
 import MathlibExt.RothVariableSplit
 import MathlibExt.SL2ChebyshevTrace
 import MathlibExt.SchenstedCascadeRightInverse
+import MathlibExt.SchenstedDescent
 import MathlibExt.SchenstedInsertion
 import MathlibExt.SchenstedRSKInjective
 import MathlibExt.SchenstedReadback
