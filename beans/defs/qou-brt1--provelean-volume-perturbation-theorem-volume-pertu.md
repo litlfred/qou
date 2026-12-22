@@ -1,8 +1,7 @@
 ---
 # qou-brt1
-$schema: bean/1.0.0
 title: 'PROVE(lean): volume_perturbation — theorem volume_perturbation [ctx : VolumePerturbationContext] : ∀ k : ℕ, 4 ≤ k → ctx.δΦ k  [cited manuscript]'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:04Z
-updated_at: 2026-12-22T15:55:41Z
+updated_at: 2026-12-22T16:51:10Z
 parent: qou-t5uj
 ---
 
@@ -40,3 +39,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope: a compute identity over a context class (Vol_41 is a parameter there). P5 makes Vol(4_1) itself unconditional but does not touch this identity. Stays open.
+
+
+2026-12-22 16:51Z: PR #17391 merged (lean.ref corrected to QOU.BraidKnot.volume_perturbation; markov_peel_factor and strand_amplitude_eq labelled assumed). The open content, deriving either field, stays on this bean.
