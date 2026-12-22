@@ -450,6 +450,8 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.SimplicialHomotopyChain
+import MathlibExt.SingularHomotopyInvariance
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
