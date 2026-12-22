@@ -1,10 +1,5 @@
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Dirac-Coulomb level formula as an algebraic reduction to the Coulomb ladder
@@ -121,144 +116,74 @@ theorem X_22 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) :
 
 /-! ### The squared radial system, derived from the first-order pair
 
-The differentiation step of Addendum 3. Let `d` be a derivation of `R`, `t` an element with
-`d t = -t^2` (the reading `t = 1/r`), and `M` a constant matrix pencil. If a column `y` satisfies the
-first-order pair `d y = (t N + C) y`, then `d (d y) = (t^2 (N^2 - N) + t (N C + C N) + C^2) y`. For the
-Dirac-Coulomb pencil `N = [[-kappa, alpha], [-alpha, kappa]]`, `C = [[0, E + 1], [-(E - 1), 0]]` the last
-two coefficients are scalars: `N C + C N = -2 alpha E` and `C^2 = 1 - E^2`. So only the inverse-square
-coefficient `N^2 - N` is a matrix, and its eigenvalues are `nu (nu -+ 1)` by `X_11` to `X_22`. -/
+The differentiation step of Addendum 3, written on the two components (no matrices). Let `d` be a
+derivation of `R`, `t` an element with `d t = -t^2` (the reading `t = 1/r`), and `kappa`, `alpha`, `E`
+constants. The first-order Dirac-Coulomb pair is
+`d y0 = t (-kappa y0 + alpha y1) + (E + 1) y1`, `d y1 = t (-alpha y0 + kappa y1) - (E - 1) y0`,
+i.e. `d y = (t N + C) y` with `N = [[-kappa, alpha], [-alpha, kappa]]`, `C = [[0, E + 1], [-(E - 1), 0]]`.
+Differentiating once more gives `d (d y) = (t^2 (N^2 - N) - 2 alpha E t + (1 - E^2)) y`: the cross term
+`N C + C N = -2 alpha E` and the constant term `C^2 = 1 - E^2` are scalars, so only the inverse-square
+coefficient `N^2 - N` mixes the components. -/
 
 section Squared
 
-open Matrix
+variable (d : Derivation ℤ R R) (t kappa alpha E y0 y1 : R)
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+/-- First component of the squared Dirac-Coulomb system. -/
+theorem squared_fst (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    d (d y0) = t ^ 2 * ((kappa ^ 2 - alpha ^ 2 + kappa) * y0 - alpha * y1)
+      - 2 * alpha * E * t * y0 + (1 - E ^ 2) * y0 := by
+  have h1' : d (1 : R) = 0 := Derivation.map_one_eq_zero d
+  rw [h0]
+  simp only [map_add, map_neg, Derivation.leibniz, smul_eq_mul, h0, h1, ht, hk, ha, hE, h1']
+  ring
 
-/-- Entrywise derivative of a column. -/
-def dv (d : Derivation ℤ R R) (y : n → R) : n → R := fun i => d (y i)
-
-omit [DecidableEq n] in
-/-- Leibniz for a matrix times a column, when the matrix entries are constants scaled by `s`. -/
-theorem dv_smul_mulVec (d : Derivation ℤ R R) (s : R) (M : Matrix n n R)
-    (hM : ∀ i j, d (M i j) = 0) (y : n → R) :
-    dv d ((s • M) *ᵥ y) = (d s • M) *ᵥ y + (s • M) *ᵥ dv d y := by
-  funext i
-  simp only [dv, mulVec, dotProduct, Matrix.smul_apply, smul_eq_mul, Pi.add_apply, map_sum,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Derivation.leibniz, Derivation.leibniz, hM i j]
-  simp only [smul_eq_mul]; ring
-
-omit [DecidableEq n] in
-theorem dv_mulVec (d : Derivation ℤ R R) (M : Matrix n n R)
-    (hM : ∀ i j, d (M i j) = 0) (y : n → R) :
-    dv d (M *ᵥ y) = M *ᵥ dv d y := by
-  have := dv_smul_mulVec d 1 M hM y
-  simpa [one_smul, Derivation.map_one_eq_zero, zero_smul, zero_mulVec] using this
-
-omit [Fintype n] [DecidableEq n] in
-theorem dv_add (d : Derivation ℤ R R) (y z : n → R) : dv d (y + z) = dv d y + dv d z := by
-  funext i; simp [dv]
-
-omit [DecidableEq n] in
-/-- **The squared first-order system.** If `d t = -t^2`, `N`, `C` are constant and
-`d y = (t N + C) y`, then `d (d y) = (t^2 (N^2 - N) + t (N C + C N) + C^2) y`. -/
-theorem squared_system (d : Derivation ℤ R R) (t : R) (ht : d t = -(t ^ 2))
-    (N C : Matrix n n R) (hN : ∀ i j, d (N i j) = 0) (hC : ∀ i j, d (C i j) = 0)
-    (y : n → R) (hy : dv d y = (t • N + C) *ᵥ y) :
-    dv d (dv d y) = (t ^ 2 • (N * N - N) + t • (N * C + C * N) + C * C) *ᵥ y := by
-  rw [hy, add_mulVec, dv_add, dv_smul_mulVec d t N hN, dv_mulVec d C hC, hy, ht]
-  simp only [mulVec_mulVec, ← add_mulVec]
-  congr 1
-  simp only [mul_add, smul_mul_assoc, mul_smul_comm, smul_smul, smul_add, sub_eq_add_neg,
-    neg_smul, smul_neg]
-  rw [show t * t = t ^ 2 by ring]
-  abel
-
-/-- The Dirac-Coulomb pencil: the `1/r` part. -/
-def pencilN (kappa alpha : R) : Matrix (Fin 2) (Fin 2) R := !![-kappa, alpha; (-alpha), kappa]
-
-/-- The Dirac-Coulomb pencil: the constant part (units `m c^2 = 1`). -/
-def pencilC (E : R) : Matrix (Fin 2) (Fin 2) R := !![0, E + 1; (-(E - 1)), 0]
-
-/-- The cross term is the scalar Coulomb coupling `-2 alpha E`. -/
-theorem pencil_cross (kappa alpha E : R) :
-    pencilN kappa alpha * pencilC E + pencilC E * pencilN kappa alpha
-      = (-2 * alpha * E) • (1 : Matrix (Fin 2) (Fin 2) R) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [pencilN, pencilC] <;> ring
-
-/-- The constant term is the scalar `1 - E^2`. -/
-theorem pencil_const (E : R) :
-    pencilC E * pencilC E = (1 - E ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [pencilC, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-
-/-- **H1 from the first-order pair.** For the Dirac-Coulomb pencil the squared system is
-`d (d y) = (t^2 (N^2 - N) - 2 alpha E t + (1 - E^2)) y`: a Coulomb equation whose only matrix
-coefficient is the inverse-square one. -/
-theorem dirac_coulomb_squared (d : Derivation ℤ R R) (t kappa alpha E : R) (ht : d t = -(t ^ 2))
-    (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
-    (y : Fin 2 → R) (hy : dv d y = (t • pencilN kappa alpha + pencilC E) *ᵥ y) :
-    dv d (dv d y) = (t ^ 2 • (pencilN kappa alpha * pencilN kappa alpha - pencilN kappa alpha)
-      + (-2 * alpha * E * t + (1 - E ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ y := by
-  have hN : ∀ i j, d (pencilN kappa alpha i j) = 0 := by
-    intro i j; fin_cases i <;> fin_cases j <;> simp [pencilN, hk, ha]
-  have hC : ∀ i j, d (pencilC E i j) = 0 := by
-    have h1 : d (1 : R) = 0 := Derivation.map_one_eq_zero d
-    intro i j; fin_cases i <;> fin_cases j <;> simp [pencilC, hE, h1]
-  rw [squared_system d t ht _ _ hN hC y hy, pencil_cross, pencil_const, smul_smul, add_assoc,
-    ← add_smul]
-  congr 3; ring
+/-- Second component of the squared Dirac-Coulomb system. -/
+theorem squared_snd (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    d (d y1) = t ^ 2 * ((kappa ^ 2 - alpha ^ 2 - kappa) * y1 + alpha * y0)
+      - 2 * alpha * E * t * y1 + (1 - E ^ 2) * y1 := by
+  have h1' : d (1 : R) = 0 := Derivation.map_one_eq_zero d
+  rw [h1]
+  simp only [map_add, map_sub, map_neg, Derivation.leibniz, smul_eq_mul, h0, h1, ht, hk, ha, hE, h1']
+  ring
 
 /-! ### The Johnson-Lippmann rotation
 
-With `nu^2 = kappa^2 - alpha^2`, the constant matrix `P = [[alpha, alpha], [kappa + nu, kappa - nu]]`
-diagonalises the pencil: `N P = P diag(nu, -nu)`, and `det P = -2 alpha nu`. So with `y = P z` the
-squared system becomes two scalar Coulomb equations with inverse-square coefficients `nu (nu - 1)` and
-`nu (nu + 1)`, written below without dividing by `det P`. -/
+With `nu^2 = kappa^2 - alpha^2`, the constant change of components
+`y0 = alpha (z0 + z1)`, `y1 = (kappa + nu) z0 + (kappa - nu) z1` (determinant `-2 alpha nu`) diagonalises
+`N`, with eigenvalues `nu` and `-nu`. The squared system then becomes two scalar Coulomb equations with
+inverse-square coefficients `nu (nu - 1)` and `nu (nu + 1)`; they are stated below multiplied back by
+the rotation, so nothing is divided by `-2 alpha nu`. -/
 
-/-- The rotation matrix. -/
-def rotP (kappa alpha nu : R) : Matrix (Fin 2) (Fin 2) R := !![alpha, alpha; kappa + nu, kappa - nu]
-
-theorem rotP_det (kappa alpha nu : R) : (rotP kappa alpha nu).det = -2 * alpha * nu := by
-  simp [rotP, Matrix.det_fin_two]; ring
-
-/-- `N P = P diag(nu, -nu)`. -/
-theorem pencilN_mul_rotP (kappa alpha nu : R) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) :
-    pencilN kappa alpha * rotP kappa alpha nu
-      = rotP kappa alpha nu * Matrix.diagonal ![nu, -nu] := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [pencilN, rotP, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first | ring1 | linear_combination h | linear_combination (-1 : R) * h
-
-/-- `(N^2 - N) P = P diag(nu (nu - 1), nu (nu + 1))`. -/
-theorem inverseSquare_mul_rotP (kappa alpha nu : R) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) :
-    (pencilN kappa alpha * pencilN kappa alpha - pencilN kappa alpha) * rotP kappa alpha nu
-      = rotP kappa alpha nu * Matrix.diagonal ![nu * (nu - 1), nu * (nu + 1)] := by
-  have h1 := pencilN_mul_rotP kappa alpha nu h
-  rw [sub_mul, mul_assoc, h1, ← mul_assoc, h1, mul_assoc, Matrix.diagonal_mul_diagonal, ← mul_sub]
-  congr 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> ring
-
-/-- **The decoupled radial equations.** If `y = P z` with `z` a column and `y` solves the first-order
-Dirac-Coulomb pair, then `P (d (d z)) = P ((t^2 diag(nu (nu - 1), nu (nu + 1)) - 2 alpha E t + 1 - E^2) z)`.
-When `-2 alpha nu` is not a zero divisor, the two components are separate Coulomb equations. -/
-theorem dirac_coulomb_decoupled (d : Derivation ℤ R R) (t kappa alpha E nu : R)
-    (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0) (hnu : d nu = 0)
-    (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) (z : Fin 2 → R)
-    (hy : dv d (rotP kappa alpha nu *ᵥ z)
-      = (t • pencilN kappa alpha + pencilC E) *ᵥ (rotP kappa alpha nu *ᵥ z)) :
-    rotP kappa alpha nu *ᵥ dv d (dv d z)
-      = rotP kappa alpha nu *ᵥ ((t ^ 2 • Matrix.diagonal ![nu * (nu - 1), nu * (nu + 1)]
-          + (-2 * alpha * E * t + (1 - E ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ z) := by
-  have hP : ∀ i j, d (rotP kappa alpha nu i j) = 0 := by
-    intro i j; fin_cases i <;> fin_cases j <;> simp [rotP, hk, ha, hnu]
-  have h2 := dirac_coulomb_squared d t kappa alpha E ht hk ha hE _ hy
-  rw [dv_mulVec d _ hP, dv_mulVec d _ hP] at h2
-  rw [h2, mulVec_mulVec, mulVec_mulVec, add_mul, mul_add, smul_mul_assoc, smul_mul_assoc,
-    mul_smul_comm, mul_smul_comm, inverseSquare_mul_rotP kappa alpha nu h, Matrix.one_mul,
-    Matrix.mul_one]
+/-- **The decoupled radial equations.** With `D0 = d (d z0) - (t^2 nu (nu - 1) - 2 alpha E t + 1 - E^2) z0`
+and `D1 = d (d z1) - (t^2 nu (nu + 1) - 2 alpha E t + 1 - E^2) z1`, the rotated pair satisfies
+`alpha (D0 + D1) = 0` and `(kappa + nu) D0 + (kappa - nu) D1 = 0`. When `-2 alpha nu` is not a zero
+divisor this forces `D0 = D1 = 0`. -/
+theorem dirac_coulomb_decoupled (nu z0 z1 : R) (ht : d t = -(t ^ 2)) (hk : d kappa = 0)
+    (ha : d alpha = 0) (hE : d E = 0) (hnu : d nu = 0) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2)
+    (hy0 : y0 = alpha * (z0 + z1)) (hy1 : y1 = (kappa + nu) * z0 + (kappa - nu) * z1)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    alpha * ((d (d z0) - (t ^ 2 * (nu * (nu - 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z0)
+        + (d (d z1) - (t ^ 2 * (nu * (nu + 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z1)) = 0 ∧
+    (kappa + nu) * (d (d z0) - (t ^ 2 * (nu * (nu - 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z0)
+      + (kappa - nu) * (d (d z1) - (t ^ 2 * (nu * (nu + 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z1)
+      = 0 := by
+  have s0 := squared_fst d t kappa alpha E y0 y1 ht hk ha hE h0 h1
+  have s1 := squared_snd d t kappa alpha E y0 y1 ht hk ha hE h0 h1
+  have e0 : d (d y0) = alpha * (d (d z0) + d (d z1)) := by
+    rw [hy0]; simp only [map_add, map_zero, Derivation.leibniz, smul_eq_mul, ha]; ring
+  have e1 : d (d y1) = (kappa + nu) * d (d z0) + (kappa - nu) * d (d z1) := by
+    rw [hy1]; simp only [map_add, map_sub, map_zero, Derivation.leibniz, smul_eq_mul, hk, hnu]; ring
+  rw [e0, hy0, hy1] at s0
+  rw [e1, hy0, hy1] at s1
+  constructor
+  · linear_combination s0 + (-alpha * t ^ 2 * (z0 + z1)) * h
+  · linear_combination s1 + (-t ^ 2 * (kappa * z0 + kappa * z1 + nu * z0 - nu * z1 - z0 - z1)) * h
 
 end Squared
 
