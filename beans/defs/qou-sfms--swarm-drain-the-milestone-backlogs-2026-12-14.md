@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:24:00Z
+updated_at: 2026-12-22T17:26:00Z
 parent: qou-swrm
 ---
 
@@ -556,3 +556,7 @@ Correction: qou-4k93 is reopened (content block missing). qou-wv2b stays complet
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: qou-rlkw, qou-dizz, qou-r1si, qou-58rx completed with evidence.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-j1ld released with a size estimate; qou-lx8f left to its owner decision.
