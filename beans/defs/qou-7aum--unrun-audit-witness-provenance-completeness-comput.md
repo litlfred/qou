@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-22T18:34:25Z
+updated_at: 2026-12-22T21:44:54Z
 parent: qou-trd0
 ---
 
@@ -137,3 +137,6 @@ Baseline on main is 68. Re-running each producer that writes its witness; those 
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 14 witnesses drained in the third PR, including 8 that were new on main; the producers now stamp their output. Left: 61 baseline entries that move, exceed 240 s, or whose producer does not write the witness, plus ground-state-exact-maximum, one-valence-second-order and sodium-like-second-order (producer fixed or already stamping, long re-run needed).
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+14 witnesses drained on main. Left as in the note above.

@@ -2,13 +2,13 @@
 # qou-zymu
 $schema: bean/1.0.0
 title: Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:03:00Z
-updated_at: 2026-12-22T18:34:25Z
+updated_at: 2026-12-22T21:44:54Z
 parent: qou-5vkl
 ---
 
@@ -72,3 +72,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 354 witnesses made before the li_2_q fix re-run: 175 unchanged, about 20 more differ only in noise; refreshed in the third PR. 105 moved in the raw comparison; the 87 that stay after noise is removed are in witness-sweep/zymu-moved.txt, and 72 failed, timed out or wrote nothing (zymu-failed-timeout.tsv). The moves read so far come from later changes (convention D, the 2022 pins), not from the series. 48 older ones had already been re-run under qou-w3dm.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+Done. 354 witnesses made before the li_2_q fix were re-run and 195 refreshed on main. The 87 that moved for other reasons, and the 72 that failed or timed out, are tracked by qou-5glq (witness-sweep/zymu-moved.txt, zymu-failed-timeout.tsv).

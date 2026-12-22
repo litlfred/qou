@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:43:57Z
+updated_at: 2026-12-22T21:44:54Z
 parent: qou-swrm
 ---
 
@@ -644,3 +644,6 @@ B1 lane: PRs 3-5 (issues #17633, #17575, #17606) are finished and wait for the s
 ## 2026-12-22T21:43Z thread "Drain the exposition backlog lane"
 
 Stock "Archimedean specialisation" paragraph ("What follows sits on the archimedean side of ... wall"): 79 blocks carry it with no block-specific sentence; in 75 it is the last paragraph, so nothing follows, and in `particles-defined/categorical-neutron-exists` and `particles-defined/hadron` only a Scope note does. Owner card posted 2026-12-22 21:55Z (remove / replace with one exact line / leave). List and script: `/mnt/project-files/exposition-lane/arch.json`, `arch.py`, `arch2.py`. No edit before the answer.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+Batches 1 to 3 are merged. Next: the schemas/ declaration (qou-pjfi).

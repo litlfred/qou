@@ -7,7 +7,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-22T17:24:15Z
+updated_at: 2026-12-22T21:44:54Z
 parent: qou-n4r9
 ---
 
@@ -40,3 +40,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
 Working: skills, docs and scripts that still name `folio-assistant/<layer>/...` are repointed to the root mounts. Creating the shim stays until the running swarm, whose handoffs use the old path, is done.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+Skills, docs and scripts on main name the root-mounted platform. Left: stop creating the folio-assistant/ link, once the swarm's handoffs no longer use the old path.

@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-22T20:25:00Z
+updated_at: 2026-12-22T21:44:54Z
 parent: qou-ufju
 ---
 
@@ -25,3 +25,6 @@ Issue #17614. Every full-site preview fails after more than an hour of runner ti
 
 ## Done when
 A full-site preview of a qou content PR publishes again, well under 200 MB.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+The qou-side fix is on main. A branch gets it by merging main. Waiting for the real preview build 51161128633 to confirm the size.

@@ -2,7 +2,7 @@
 # qou-h0v1
 $schema: bean/1.0.0
 title: '2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue'
-status: in-progress
+status: completed
 type: task
 parent: qou-swrm
 priority: high
@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-11T14:05:00Z
-updated_at: 2026-12-22T17:54:08Z
+updated_at: 2026-12-22T21:44:54Z
 related: [qou-n72n, qou-0wma, qou-dn2m, qou-9t44, qou-w1dk]
 ---
 
@@ -370,3 +370,6 @@ Of the 25 PRs this handover lists under "Open, ready" and "Open drafts", 16 are 
 
 ## 2026-12-22 (thread "Clear the stabilization platform chores")
 Owner card tap 17:52:26Z: "Close layouts, save test results". #13378, #13382, #13416 closed. #13401 redone against the current files (bin: retired-probes/2026-12-22-he4-sdp). The five nuclear arms #13422-#13426 go to main in this lane's third PR; their drafts and this bean close when it merges.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+Done. The five refuted nuclear arms are on main in computations/nuclear/ (RESULTS_combined_winners_arm.md); drafts #13401 and #13422 to #13426 are closed, their branches kept.
