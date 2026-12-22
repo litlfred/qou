@@ -11,11 +11,11 @@ import QOU.RealAlgebraic.Definable
 `QOU.RealAlgebraic.Definable` proves the Tarski–Seidenberg theorem over an ordered commutative ring
 with the properties `OrderedLine`. This file supplies them for `ℝ`: the intermediate value theorem,
 the monotonicity criterion, and the piecewise linear moves (`bend`). The consequence is that a
-definable subset of the real line has a finite frontier.
+definable subset of the real line is open and closed up to finitely many points.
 
 Source: Bochnak, Coste, Roy, *Real Algebraic Geometry*, Proposition 2.1.7.
 
-Archimedean step: T3 `finite_frontier`
+Archimedean step: T3 `exists_finite_isOpen_diff`
 -/
 
 open Polynomial
@@ -109,24 +109,26 @@ instance realLine : Fact (OrderedLine ℝ) := by
     · simp [bend, not_le.2 (hu.trans hu' |>.trans_le hx), not_le.2 (hu'.trans_le hx),
         not_lt.2 hx]
 
-/-- **A definable subset of the real line has a finite frontier.** -/
-theorem finite_frontier {S : (ℝ[X] →+* ℝ) → (Empty → ℝ) → Prop} (hS : IsDefinable Empty S) :
-    (frontier {q : ℝ | S (evalRingHom q) Empty.elim}).Finite := by
+/-- **A definable subset of the real line is open and closed up to finitely many points.** -/
+theorem exists_finite_isOpen_diff {S : (ℝ[X] →+* ℝ) → (Empty → ℝ) → Prop} (hS : IsDefinable Empty S) :
+    ∃ B : Set ℝ, B.Finite ∧ IsOpen ({q : ℝ | S (evalRingHom q) Empty.elim} \ B) ∧
+      IsOpen ({q : ℝ | ¬ S (evalRingHom q) Empty.elim} \ B) := by
   obtain ⟨B, hB, h⟩ := exists_finite_boundary realLine.out hS
-  refine hB.subset fun q hq => ?_
-  by_contra hqB
-  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.1 hB.isClosed.isOpen_compl q hqB
-  have hc : ∀ x ∈ Metric.ball q ε, (S (evalRingHom x) Empty.elim ↔ S (evalRingHom q) Empty.elim) := fun x hx =>
-    h x q fun t ht h1 => hb (by
-      have hx' := Metric.mem_ball.1 hx
-      rw [Real.dist_eq, abs_lt] at hx'
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      rcases le_total x q with h2 | h2
-      · rw [min_eq_left h2, max_eq_right h2] at h1; constructor <;> linarith [h1.1, h1.2]
-      · rw [min_eq_right h2, max_eq_left h2] at h1; constructor <;> linarith [h1.1, h1.2]) ht
-  rw [frontier_eq_closure_inter_closure] at hq
-  obtain ⟨x, hx, hxS⟩ := Metric.mem_closure_iff.1 hq.1 ε hε
-  obtain ⟨y, hy, hyS⟩ := Metric.mem_closure_iff.1 hq.2 ε hε
-  exact hy ((hc y (Metric.mem_ball'.2 hyS)).2 ((hc x (Metric.mem_ball'.2 hxS)).1 hx))
+  have key : ∀ q ∉ B, ∃ ε > 0, ∀ x ∈ Metric.ball q ε, x ∉ B ∧
+      (S (evalRingHom x) Empty.elim ↔ S (evalRingHom q) Empty.elim) := by
+    intro q hqB
+    obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.1 hB.isClosed.isOpen_compl q hqB
+    refine ⟨ε, hε, fun x hx => ⟨hb hx, h x q fun t ht h1 => hb ?_ ht⟩⟩
+    rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hx ⊢
+    rcases le_total x q with h2 | h2
+    · rw [min_eq_left h2, max_eq_right h2] at h1; constructor <;> linarith [h1.1, h1.2]
+    · rw [min_eq_right h2, max_eq_left h2] at h1; constructor <;> linarith [h1.1, h1.2]
+  refine ⟨B, hB, Metric.isOpen_iff.2 ?_, Metric.isOpen_iff.2 ?_⟩ <;>
+  · rintro q ⟨hq, hqB⟩
+    obtain ⟨ε, hε, hk⟩ := key q hqB
+    refine ⟨ε, hε, fun x hx => ⟨?_, (hk x hx).1⟩⟩
+    have := (hk x hx).2
+    simp only [Set.mem_setOf_eq] at hq ⊢
+    tauto
 
 end QOU.RealAlgebraic

@@ -13,11 +13,11 @@ import QOU.InformationTheory.SuspensionFlow
 
 `QOU.InformationTheory.SuspensionFlow` builds the suspension of a permutation `F` over an ordered
 ring `R` of times. Here `K` is a space, `F` is a homeomorphism (`IsHomeoPerm`) and `R` is an ordered
-topological ring. The quotient map `K × R → Suspension R F` is open (`isOpenQuotientMap_mk`), the
+topological ring. The quotient map `K × R → Suspension R F` is continuous and open (`continuous_isOpenMap_mk`), the
 translations form a continuous flow (`Suspension.flow`), and the suspension of a compact Hausdorff
 second countable space is again compact, Hausdorff and second countable.
 
-Archimedean step: T3 `Suspension.isOpenQuotientMap_mk`
+Archimedean step: T3 `Suspension.continuous_isOpenMap_mk`
 -/
 
 namespace QOU.InformationTheory
@@ -90,19 +90,20 @@ instance : TopologicalSpace (Suspension R F) :=
 
 variable [IsTopologicalRing R] [IsHomeoPerm F]
 
-/-- The projection from `K × R` is an open quotient map. -/
-theorem isOpenQuotientMap_mk : IsOpenQuotientMap fun p : K × R => mk F p.1 p.2 :=
-  ⟨Quotient.mk_surjective, continuous_quotient_mk',
-    isOpenMap_quotient_mk'_add (Γ := ℤ) (T := SuspensionCover R F)⟩
+/-- The projection from `K × R` is continuous and open. -/
+theorem continuous_isOpenMap_mk : Continuous (fun p : K × R => mk F p.1 p.2) ∧
+    IsOpenMap fun p : K × R => mk F p.1 p.2 :=
+  ⟨continuous_quotient_mk', isOpenMap_quotient_mk'_add (Γ := ℤ) (T := SuspensionCover R F)⟩
 
 variable (F) in
 /-- **The suspension flow.** -/
 def flow : Flow R (Suspension R F) where
   toFun := translate
   cont' := by
-    have hq := (IsOpenQuotientMap.id (X := R)).prodMap (isOpenQuotientMap_mk (R := R) (F := F))
+    have hq := (IsOpenQuotientMap.id (X := R)).prodMap (⟨Quotient.mk_surjective, continuous_isOpenMap_mk.1,
+        continuous_isOpenMap_mk.2⟩ : IsOpenQuotientMap fun p : K × R => mk F p.1 p.2)
     refine hq.isQuotientMap.continuous_iff.2 ?_
-    exact isOpenQuotientMap_mk.continuous.comp ((continuous_fst.comp continuous_snd).prodMk
+    exact continuous_isOpenMap_mk.1.comp ((continuous_fst.comp continuous_snd).prodMk
       ((continuous_snd.comp continuous_snd).add continuous_fst))
   map_add' := translate_add
   map_zero' := translate_zero
@@ -118,7 +119,7 @@ instance [T2Space K] [LocallyCompactSpace K] [LocallyCompactSpace R] : T2Space (
 instance [CompactSpace K] [CompactIccSpace R] : CompactSpace (Suspension R F) := by
   refine ⟨?_⟩
   have hc : IsCompact ((fun p : K × R => mk F p.1 p.2) '' (Set.univ ×ˢ Set.Icc 0 1)) :=
-    (isCompact_univ.prod isCompact_Icc).image isOpenQuotientMap_mk.continuous
+    (isCompact_univ.prod isCompact_Icc).image continuous_isOpenMap_mk.1
   convert hc
   refine (Set.eq_univ_of_forall (ind fun k s => ?_)).symm
   obtain ⟨n, hn, -⟩ := existsUnique_zsmul_near_of_pos (zero_lt_one' R) s

@@ -18,7 +18,7 @@ A condition `S φ y` on an evaluation `φ : A →+* K` of the parameters and a p
   condition is constant on every interval that avoids a finite set.
 
 Everything is over an ordered commutative ring that satisfies `OrderedLine`. The real case, and the
-statement that a definable subset of the real line has a finite frontier, are in
+statement that a definable subset of the real line is open and closed up to finitely many points, are in
 `QOU.Transcendental.RealAlgebraic.RealLine`.
 
 Sources: Bochnak, Coste, Roy, *Real Algebraic Geometry*, Theorem 2.2.1 and Proposition 2.1.7.

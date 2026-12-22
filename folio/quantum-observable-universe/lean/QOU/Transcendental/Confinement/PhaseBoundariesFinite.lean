@@ -30,10 +30,15 @@ theorem finite_frontier_strictlyFeasible {Λ W J : Type} [Finite Λ] [Fintype W]
         (StrictlyFeasible ρ e a ↔ StrictlyFeasible ρ e b) := by
   refine ⟨?_, exists_finite_phaseBoundaries realLine.out N d hd hρ e⟩
   obtain ⟨S, hS, h⟩ := exists_isDefinable realLine.out N d hd hρ e
-  refine (finite_frontier hS).subset ?_
-  have : {q ∈ G | StrictlyFeasible ρ e q} = {q | S (evalRingHom q) Empty.elim} ∩ G := by
-    ext q; exact ⟨fun ⟨h1, h2⟩ => ⟨(h q h1).1 h2, h1⟩, fun ⟨h1, h2⟩ => ⟨h2, (h q h2).2 h1⟩⟩
-  rw [this, frontier_inter_open_inter hG]
-  exact Set.inter_subset_left
+  obtain ⟨B, hB, h1, h2⟩ := exists_finite_isOpen_diff hS
+  refine hB.subset ?_
+  rintro q ⟨hq, hqG⟩
+  by_contra hqB
+  rw [frontier_eq_closure_inter_closure] at hq
+  by_cases hs : S (evalRingHom q) Empty.elim
+  · obtain ⟨x, ⟨⟨hx, -⟩, hxG⟩, hx'⟩ := mem_closure_iff.1 hq.2 _ (h1.inter hG) ⟨⟨hs, hqB⟩, hqG⟩
+    exact hx' ⟨hxG, (h x hxG).2 hx⟩
+  · obtain ⟨x, ⟨hx, -⟩, hxG, hx'⟩ := mem_closure_iff.1 hq.1 _ h2 ⟨hs, hqB⟩
+    exact hx ((h x hxG).1 hx')
 
 end QOU.Confinement

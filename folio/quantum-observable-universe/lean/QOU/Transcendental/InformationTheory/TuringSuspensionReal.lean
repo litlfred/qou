@@ -85,12 +85,12 @@ theorem turing_complete_flow :
   have h4 : T4Space (Suspension ℝ (machinePerm M)) := ⟨⟩
   have hc : IsClopen (haltedSet a b) := (isClopen_discrete ({0} : Set (Fin (a + 2)))).preimage
     (continuous_fst.comp (continuous_apply 0))
-  have hq := Suspension.isOpenQuotientMap_mk (R := ℝ) (F := machinePerm M)
+  have hq := Suspension.continuous_isOpenMap_mk (R := ℝ) (F := machinePerm M)
   exact ⟨a, b, M, w, hK, TopologicalSpace.metrizableSpace_of_t3_secondCountable _,
     fun t h₀ h₁ x => Suspension.translate_ne_self h₀ h₁ x,
-    (hq.continuous.comp (continuous_id.prodMk continuous_const)).isClosedEmbedding
+    (hq.1.comp (continuous_id.prodMk continuous_const)).isClosedEmbedding
       Suspension.section_injective,
     Suspension.translate_one_section, Suspension.translate_section_mem_iff,
-    hq.isOpenMap _ (hc.isOpen.prod isOpen_Ioo), reaches_haltRegion_iff ℝ M, hw, h⟩
+    hq.2 _ (hc.isOpen.prod isOpen_Ioo), reaches_haltRegion_iff ℝ M, hw, h⟩
 
 end QOU.InformationTheory
