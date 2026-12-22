@@ -1,0 +1,12 @@
+# Retired to the Recycle Bin: retired-producers/2026-12-22-fitted-e0
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-22 | `computations/binding-depth-stratified-lr.witness.json` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
+| 2026-12-22 | `computations/binding-depth-stratified-rust.witness.json` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
+| 2026-12-22 | `computations/binding_depth_stratified_lr.py` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
+| 2026-12-22 | `computations/binding_depth_stratified_rust.py` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
+| 2026-12-22 | `computations/script-qa/binding_depth_stratified_lr.script-qa.json` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
+| 2026-12-22 | `computations/script-qa/binding_depth_stratified_rust.script-qa.json` | 83e49a0cd3 | Depth-stratified binding producers built on the fitted E_0_CALIBRATION with a 17-digit q; no paper block cites them | Owner card 2026-12-22, option A: "Bin producers and table" on "Move these fitted or unreproducible leftovers to the recycle bin?" | kept |
