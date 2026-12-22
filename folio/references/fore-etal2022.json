@@ -1,0 +1,48 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fore-etal2022",
+  "library": {
+    "docId": "arxiv-2212.04436v1",
+    "dir": "library/arxiv-2212.04436v1",
+    "pdf": "library/arxiv-2212.04436v1/2212.04436v1.pdf",
+    "stage": "candidates",
+    "pages": 6,
+    "sections": 6,
+    "arxiv": "2212.04436v1"
+  },
+  "type": "article",
+  "title": "Dilute neutron star matter from neural-network quantum states",
+  "author": [
+    {
+      "family": "Fore",
+      "given": "Bryce"
+    },
+    {
+      "family": "Kim",
+      "given": "Jane M."
+    },
+    {
+      "family": "Carleo",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Hjorth-Jensen",
+      "given": "Morten"
+    },
+    {
+      "family": "Lovato",
+      "given": "Alessandro"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "number": "arXiv:2212.04436",
+  "URL": "https://arxiv.org/abs/2212.04436",
+  "note": "PDF library/arxiv-2212.04436v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

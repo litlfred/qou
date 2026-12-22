@@ -18,8 +18,10 @@ What is proved, for every number of strands `n = m + 1` and over any commutative
   lengths `λ₁ ≥ λ₂ ≥ 0` with `λ₁ + λ₂ = n`, and there are exactly `⌊n/2⌋ + 1` of them,
   one for each `λ₂ = 0, …, ⌊n/2⌋`, with spin `2j = λ₁ − λ₂ = n − 2λ₂`.
 
-Cited, not formalised (Jimbo 1986): for `q` not a root of unity each image is the full
-centraliser of the other, so `V^{⊗n} ≅ ⊕_{λ ⊢ n, ℓ(λ) ≤ 2} V_λ ⊗ S_λ`.
+The rest of the lemma, that for `q` not a root of unity each image is the full centraliser of the
+other and `V^{⊗n} ≅ ⊕_{λ ⊢ n, ℓ(λ) ≤ 2} V_λ ⊗ S_λ` with `V_λ` of spin `(λ₁ − λ₂)/2`, is in
+`BraidKnotOctonion.QuantumSl2NotRootOfUnity` (`quantum_schur_weyl_duality_sl2`) and
+`BraidKnotOctonion.QuantumGLHighestWeight` (`mult_spin`).
 -/
 
 set_option autoImplicit false

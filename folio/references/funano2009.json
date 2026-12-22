@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "funano2009",
+  "library": {
+    "docId": "download-1",
+    "dir": "library/download-1",
+    "pdf": "library/download-1/Download (1).pdf",
+    "stage": "candidates",
+    "pages": 24,
+    "sections": 14
+  },
+  "type": "article-journal",
+  "title": "Central and $L^p$-concentration of 1-Lipschitz maps into $\\mathbb{R}$-trees",
+  "author": [
+    {
+      "family": "Funano",
+      "given": "Kei"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "volume": "61",
+  "issue": "2",
+  "page": "483-506",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0801.1371",
+  "DOI": "10.2969/jmsj/06120483",
+  "URL": "https://doi.org/10.2969/jmsj/06120483",
+  "note": "PDF library/download-1/ — bibliographic data read from the title page of the held published version and the J-STAGE record on 2026-12-22."
+}

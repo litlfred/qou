@@ -1,8 +1,8 @@
 {
   "engine": "python+scipy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T00:13:24.105369+00:00",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:36:37.206518+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "ambient_lp_degenerate_under_D",
@@ -45,8 +45,8 @@
   "durationMs": 0,
   "computation": "ak-lp-dual-quotient-probe",
   "scriptFile": "ak_lp_dual_quotient_probe.py",
-  "scriptHash": "0f0f7a740957",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "e6064145247b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -54,15 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

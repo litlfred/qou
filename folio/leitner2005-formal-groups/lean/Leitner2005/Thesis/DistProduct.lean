@@ -21,7 +21,7 @@ that of `Y^J` in `F^{K|_{Sᶜ}}`. By the unit axioms these are `[K|_S = I]` and 
 
 namespace Leitner2005.Thesis.DistProduct
 
-open MvPowerSeries QOU.FormalGroups Leitner2005.Thesis.DistFiltration
+open MvPowerSeries FormalGroups Leitner2005.Thesis.DistFiltration
 
 set_option linter.unusedSectionVars false
 
