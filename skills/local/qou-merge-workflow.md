@@ -44,6 +44,13 @@ workflow WAY TOO SLOW"*). Recorded in
   copy and no recorded owner consent: name it in the merge report so the owner
   sees it, and retire the files to the bin in a follow-up. See
   [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+- **The merging agent also runs the voice-leak diff, as a WARNING, not a merge
+  block** (owner card 2026-12-22, *"Reword, and warn on new ones"*).
+  `bun run folio/pipeline/voice-leak-diff.ts --base origin/main` on the PR head
+  takes seconds. It lists each prose line the PR adds that names Lean or one of
+  its declarations, or speaks in the first person. Name the findings in the
+  merge report and send them to the PR's thread for a follow-up. Exit 2 means
+  the PR is unchecked, not clean.
 - **Third merge-queue block: NEW strangler crossings** (owner card 2026-12-04,
   *"Block on merge queue only"*). The merging agent runs
   `python3 scripts/strangler-ratchet-diff.py` on the PR head. Exit 1 (the PR

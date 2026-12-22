@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1174",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Reword prose that names Lean or says we, and warn on new lines",
+  "decides": "Reword the 369 prose lines that name Lean or say \"we\"?",
+  "statement": "Reword the lines, one pull request per chapter, and have the merge queue warn about new ones without blocking; merging the chapter pull requests is asked once more.",
+  "topics": [
+    "voice",
+    "merge-queue"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:exposition-backlog-lane",
+      "name": "Exposition backlog lane thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reword, and warn on new ones",
+      "chosen": true
+    },
+    {
+      "label": "Reword only",
+      "chosen": false
+    },
+    {
+      "label": "Only warn on new ones",
+      "chosen": false
+    },
+    {
+      "label": "Leave the prose as it is",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3TuovCV8hdvbHrnT4UNozS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17303",
+      "url": "https://github.com/litlfred/qou/issues/17303"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Reword prose that names Lean or says we, and warn on new lines",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "exposition-backlog-lane",
+        "displayName": "Exposition backlog lane thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
