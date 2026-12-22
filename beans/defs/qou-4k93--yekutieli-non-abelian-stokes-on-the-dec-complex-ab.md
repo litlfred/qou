@@ -2,11 +2,11 @@
 # qou-4k93
 $schema: bean/1.0.0
 title: 'Yekutieli non-abelian Stokes on the DEC complex: abelian DEC vorticity as its specialisation'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:40Z
-updated_at: 2026-12-22T17:13:29Z
+updated_at: 2026-12-22T17:13:00Z
 parent: qou-i6e2
 ---
 
@@ -20,3 +20,7 @@ Owner 2026-11-25: 'is the discrete Stokes, discrete na-Stokes per yektieli? do w
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
 
 _2026-12-22T17:13:29Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: parts (1)-(3) were done on 2026-11-25; the item listed as REMAINING is on main. `bring_yekutieli_nonabelian_stokes` (`QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean`, on main): for every group G and every edge connection on the 60 edges, the ordered product of the 24 kite holonomies equals [a1,b1][a2,b2][a3,b3][a4,b4]. Recompiled 2026-12-22, standard axioms. See qou-wv2b.

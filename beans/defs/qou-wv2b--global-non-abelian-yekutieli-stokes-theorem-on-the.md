@@ -2,10 +2,10 @@
 # qou-wv2b
 $schema: bean/1.0.0
 title: 'Global non-abelian (Yekutieli) Stokes theorem on the Bring {5,4} map: spanning tree + face order in Lean'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-25T16:40:47Z
-updated_at: 2026-12-22T17:12:24Z
+updated_at: 2026-12-22T17:13:00Z
 parent: qou-i6e2
 ---
 
@@ -21,3 +21,7 @@ Base: QOU/FluidDynamics/DECYekutieliStokes.lean (faceHolonomy, faceHolonomy_eq_v
 Done when: sorry-free Lean of the surface relation on Bring for arbitrary Group G, plus its abelian specialisation to total_circulation_zero. Generic G (§7c), lean-direct -DautoImplicit=false.
 
 _2026-12-22T17:12:24Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: already on main and equal to "Done when". `bring_yekutieli_nonabelian_stokes` (`QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean`, on main): for every group G and every edge connection on the 60 edges, the ordered product of the 24 kite holonomies equals [a1,b1][a2,b2][a3,b3][a4,b4]. With it: `bring_spanning_tree_verified` (29 edges, reaching all 30 vertices), `kiteFace_bijective` (each face once), `yekutieliKiteHol_eq_conj_treeKiteHol` (each kite is a conjugate of the tree-rooted face holonomy), `bring_nonabelian_stokes_nonflat_perm3` (both sides differ from 1 for a connection in S3), `bring_discrete_stokes_vort_sum_eq_zero` (abelian case). Recompiled from source 2026-12-22, no sorry, no native_decide, axioms propext, Classical.choice, Quot.sound.

@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:12:00Z
+updated_at: 2026-12-22T17:13:00Z
 parent: qou-swrm
 ---
 
@@ -537,3 +537,7 @@ qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved lo
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: qou-kifs and qou-ic22 completed with evidence. Next candidate: qou-wv2b (surface relation on the Bring map for any group).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-wv2b and qou-4k93 completed with evidence (already proved on main).
