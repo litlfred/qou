@@ -2,11 +2,11 @@
 # qou-1o8n
 $schema: bean/1.0.0
 title: 'T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)'
-status: todo
+status: in-progress
 type: epic
 priority: normal
 created_at: 2026-08-03T15:06:36Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-22T16:35:00Z
 parent: qou-rtxm
 ---
 
@@ -40,3 +40,6 @@ General-n completeness is already on main: UGB/GrobnerShirshov/HeckeCompletion.l
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
+
+## 2026-12-22
+Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o).
