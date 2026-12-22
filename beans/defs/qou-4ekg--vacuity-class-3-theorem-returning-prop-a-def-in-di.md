@@ -2,7 +2,7 @@
 # qou-4ekg
 $schema: bean/1.0.0
 title: 'VACUITY class 3: theorem-returning-Prop — a def in disguise that proves nothing'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -104,3 +104,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-19 — detector half done in PR litlfred/qou#15877 (issue #15876)
 Pattern `theorem-returning-prop` (criterion `proof-no-trivial-type-mismatch`) in folio/pipeline/lean-vacuity-axiom-audit.ts, with a calibration test. 0 hits on main. Bean can complete when the PR merges; the class-promotion follow-up for conj:dispersion-suppression-scale stays an owner call.
+
+## 2026-12-22 closed (lane 1 of 3, evening)
+The closing condition recorded on 2026-12-19 is met: PR litlfred/qou#15877 ("Vacuity audit: flag a theorem whose type is Prop") is merged. Both instances are defs, 0 hits on main. The class promotion for conj:dispersion-suppression-scale stays an owner call, as recorded.
