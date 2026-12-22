@@ -12,22 +12,21 @@ import Mathlib.Topology.MetricSpace.IsometricSMul
 Bean `qou-vyjx`. The transcendental end of the selection rule: `C_{abc} = ∫ φ_a φ_b φ_c` over a
 compact metric space on which `S₅` acts by isometries and which carries one more isometry `c`.
 
-* `tripleIntegral`: `(u, v, w) ↦ ∫ u v w`, trilinear on continuous functions.
+* `integralLinear`: `u ↦ ∫ u`, linear on continuous functions.
 * `functionRep`: the action `(g · u)(x) = u(g⁻¹ x)` on continuous functions.
-* `tripleIntegral_comp`: the triple integral is invariant under a measure-preserving map.
-* `integralDatum`: the typed Schur datum of the triple integral. Both facts that
-  `BringSunsetSchur.lean` assumes are proved: invariance of the integral here, and the absence of
-  invariants for `N = 0` in `no_invariants_of_character`, for any domain of characteristic zero
-  in which `120` is a unit.
-* `bring_selection_integral`: **the selection rule**, for the two-dimensional Hausdorff measure,
-  which on a Riemannian surface is the area up to a constant, and which every isometry preserves.
+* `integralDatum`: the typed Schur datum of `∫ u v w`. Both facts that `BringSunsetSchur.lean`
+  assumes are proved: the integral is invariant under measure-preserving maps, and a type triple
+  with `N = 0` has no invariants (`MathlibExt.InvariantsFromCharacter`).
+* `spectral_sunset_statement_integral`: **the statement of the block**, for the two-dimensional
+  Hausdorff measure, which on a Riemannian surface is the area up to a constant, and which every
+  isometry preserves.
+
+Archimedean step: T3 spectral_sunset_statement_integral
 
 A type `t` is any finite-dimensional real representation whose character is row `t` of the
 character table of `S₅`. The modes are assumed to be typed: each lies in the isotypic piece of its
 type and is an eigenvector of the reflection. That a Laplace eigenbasis can be chosen so is not
 proved here.
-
-* `spectral_sunset_statement_integral`: the statement of the block, for the integral itself.
 -/
 
 namespace QOU.Transcendental.Brings.SunsetIntegral
@@ -35,75 +34,28 @@ namespace QOU.Transcendental.Brings.SunsetIntegral
 open MeasureTheory Equiv MathlibExt.InvariantTrilinearSchur QOU.Brings.S5Char
   QOU.Brings.HarmonicTypes QOU.Brings.S5CharacterDerivation QOU.Brings.TripleSelection
 
-section Character
-
-variable {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-
-/-- **`N = 0` means no invariants.** -/
-theorem no_invariants_of_character {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module R V₁]
-    [Module.Free R V₁] [Module.Finite R V₁] [AddCommGroup V₂] [Module R V₂]
-    [Module.Free R V₂] [Module.Finite R V₂] [AddCommGroup V₃] [Module R V₃]
-    [Module.Free R V₃] [Module.Finite R V₃]
-    (ρ₁ : Representation R (Perm (Fin 5)) V₁) (ρ₂ : Representation R (Perm (Fin 5)) V₂)
-    (ρ₃ : Representation R (Perm (Fin 5)) V₃)
-    (hG : IsUnit (Fintype.card (Perm (Fin 5)) : R)) {a b c : Fin 7}
-    (h₁ : ∀ g, LinearMap.trace R V₁ (ρ₁ g) = (irr a (classOf g) : R))
-    (h₂ : ∀ g, LinearMap.trace R V₂ (ρ₂ g) = (irr b (classOf g) : R))
-    (h₃ : ∀ g, LinearMap.trace R V₃ (ρ₃ g) = (irr c (classOf g) : R))
-    (hN : tripleMult a b c = 0) :
-    ∀ w ∈ (ρ₁.tprod (ρ₂.tprod ρ₃)).invariants, w = 0 := by
-  refine MathlibExt.InvariantsFromCharacter.invariants_tprod_eq_zero ρ₁ ρ₂ ρ₃ hG ?_
-  simp only [h₁, h₂, h₃]
-  have := congrArg (Int.cast : ℤ → R) (QOU.Core.BringSunsetCharacter.sum_triple_character a b c)
-  rw [hN, mul_zero, Int.cast_zero] at this
-  rw [← this]
-  push_cast
-  rfl
-
-end Character
-
 noncomputable section
 
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
 
-theorem integrable_continuousMap (μ : Measure X) [IsFiniteMeasure μ] (u : C(X, ℝ)) :
-    Integrable (fun x => u x) μ :=
-  Integrable.of_bound u.continuous.measurable.aestronglyMeasurable ‖u‖
-    (Filter.Eventually.of_forall u.norm_coe_le_norm)
-
 /-- `u ↦ ∫ u`, linear on continuous functions. -/
-def integralLinear (μ : Measure X) [IsFiniteMeasure μ] : C(X, ℝ) →ₗ[ℝ] ℝ where
-  toFun u := ∫ x, u x ∂μ
-  map_add' u v := integral_add (integrable_continuousMap μ u) (integrable_continuousMap μ v)
-  map_smul' r u := integral_const_mul r _
+def integralLinear (μ : Measure X) [IsFiniteMeasure μ] : C(X, ℝ) →ₗ[ℝ] ℝ :=
+  have hi (u : C(X, ℝ)) : Integrable (fun x => u x) μ :=
+    Integrable.of_bound u.continuous.measurable.aestronglyMeasurable ‖u‖
+      (Filter.Eventually.of_forall u.norm_coe_le_norm)
+  { toFun := fun u => ∫ x, u x ∂μ
+    map_add' := fun u v => integral_add (hi u) (hi v)
+    map_smul' := fun r _ => integral_const_mul r _ }
 
-/-- **The triple integral** `(u, v, w) ↦ ∫ u v w`. -/
-def tripleIntegral (μ : Measure X) [IsFiniteMeasure μ] :
-    C(X, ℝ) →ₗ[ℝ] C(X, ℝ) →ₗ[ℝ] C(X, ℝ) →ₗ[ℝ] ℝ :=
-  ((LinearMap.mul ℝ C(X, ℝ)).compr₂ (LinearMap.mul ℝ C(X, ℝ))).compr₂
-    (LinearMap.llcomp ℝ C(X, ℝ) C(X, ℝ) ℝ (integralLinear μ))
-
-theorem tripleIntegral_apply (μ : Measure X) [IsFiniteMeasure μ] (u v w : C(X, ℝ)) :
-    tripleIntegral μ u v w = ∫ x, u x * v x * w x ∂μ := rfl
-
-/-- **The triple integral is invariant under a measure-preserving homeomorphism.** -/
-theorem tripleIntegral_comp (μ : Measure X) [IsFiniteMeasure μ] (f : X ≃ₜ X)
-    (hf : MeasurePreserving f μ μ) (u v w : C(X, ℝ)) :
-    tripleIntegral μ (u.comp f) (v.comp f) (w.comp f) = tripleIntegral μ u v w :=
-  hf.integral_comp f.measurableEmbedding fun x => u x * v x * w x
-
-/-- Composition with a continuous map, linear on functions. -/
-def compLinear (f : C(X, X)) : C(X, ℝ) →ₗ[ℝ] C(X, ℝ) where
-  toFun u := u.comp f
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
+/-- Composition with a continuous map, an algebra endomorphism of the functions. -/
+def compAlg (f : C(X, X)) : C(X, ℝ) →ₐ[ℝ] C(X, ℝ) := ContinuousMap.compRightAlgHom ℝ ℝ f
 
 variable {G : Type} [Group G] [MulAction G X] [ContinuousConstSMul G X]
 
 /-- **The action on functions**, `(g · u)(x) = u(g⁻¹ x)`. -/
 def functionRep (G : Type) [Group G] [MulAction G X] [ContinuousConstSMul G X] :
     Representation ℝ G C(X, ℝ) where
-  toFun g := compLinear (Homeomorph.smul g⁻¹ : X ≃ₜ X)
+  toFun g := (compAlg (Homeomorph.smul g⁻¹ : X ≃ₜ X)).toLinearMap
   map_one' := by
     ext u x
     show u ((1 : G)⁻¹ • x) = u x
@@ -143,21 +95,26 @@ def integralDatum (μ : Measure X) [IsFiniteMeasure μ] (c : X ≃ₜ X) (hc : M
   V := D.V
   ρV := D.ρV
   ρ := functionRep (Perm (Fin 5))
-  refl := compLinear c
-  T := tripleIntegral μ
+  refl := (compAlg (c : C(X, X))).toLinearMap
+  T := productForm (integralLinear μ)
   card_unit := isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
   two_unit := isUnit_iff_ne_zero.2 two_ne_zero
-  invariant g u v w := tripleIntegral_comp μ (Homeomorph.smul g⁻¹) (hS g⁻¹) u v w
-  refl_invariant u v w := tripleIntegral_comp μ c hc u v w
+  invariant g u v w := productForm_invariant (integralLinear μ)
+    (compAlg (Homeomorph.smul g⁻¹ : X ≃ₜ X)) (fun u => (hS g⁻¹).integral_comp
+      (Homeomorph.smul g⁻¹ : X ≃ₜ X).measurableEmbedding fun x => u x) u v w
+  refl_invariant u v w := productForm_invariant (integralLinear μ) (compAlg (c : C(X, X)))
+    (fun u => hc.integral_comp c.measurableEmbedding fun x => u x) u v w
   type := D.type
   parity := D.parity
   φ := D.φ
   mem_isotypic := D.mem_isotypic
   refl_eigen a := by ext x; exact D.reflection a x
-  no_invariants ta tb tc hN :=
-    no_invariants_of_character (D.ρV ta) (D.ρV tb) (D.ρV tc)
-      (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 Fintype.card_ne_zero))
-      (D.character ta) (D.character tb) (D.character tc) hN
+  no_invariants ta tb tc hN := by
+    refine MathlibExt.InvariantsFromCharacter.invariants_tprod_eq_zero _ _ _
+      (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 Fintype.card_ne_zero)) ?_
+    simp only [D.character]
+    exact_mod_cast (QOU.Core.BringSunsetCharacter.sum_triple_character ta tb tc).trans
+      (by rw [hN, mul_zero])
 
 end
 
@@ -165,17 +122,6 @@ noncomputable section Isometry
 
 variable {X : Type} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
   [MulAction (Perm (Fin 5)) X] [IsIsometricSMul (Perm (Fin 5)) X] {Λ : Type}
-
-/-- **The selection rule for the triple integral.** Let `S₅` act by isometries on a compact metric
-space `X` of finite area, let `c` be an isometry of `X`, and let `φ_a` be typed modes. Then
-`∫ φ_a φ_b φ_c = 0` unless `N ≠ 0` on the three types and an even number of the modes are odd. -/
-theorem bring_selection_integral [IsFiniteMeasure (μH[2] : Measure X)] (c : X ≃ᵢ X)
-    (D : TypedModes X Λ c.toHomeomorph) (i j k : Λ)
-    (h : allowedParity (D.type i) (D.type j) (D.type k) (D.parity i) (D.parity j) (D.parity k)
-      = false) : ∫ x, D.φ i x * D.φ j x * D.φ k x ∂(μH[2] : Measure X) = 0 :=
-  QOU.Core.BringSunsetSchur.bring_selection
-    (integralDatum (μH[2] : Measure X) c.toHomeomorph (c.measurePreserving_hausdorffMeasure 2)
-      (fun g => (IsometryEquiv.constSMul g).measurePreserving_hausdorffMeasure 2) D) i j k h
 
 /-- **`prop:bring-spectral-sunset-selection`, for the integral itself.** Let `S₅` act by isometries
 on a compact metric space `X` of finite area, let `c` be an isometry, and let `φ_a` be typed modes.
@@ -200,10 +146,14 @@ theorem spectral_sunset_statement_integral [DecidableEq Λ] [IsFiniteMeasure (μ
     ∧ ((triples.filter (fun t => tripleMult t.1 t.2.1 t.2.2 = 0)).length = 200
         ∧ triples.length = 343)
     ∧ (∀ a b c : Fin 7, 0 ≤ tripleMult a b c ∧ tripleMult a b c ≤ 2)
-    ∧ tripleMult 3 3 3 = 0 :=
+    ∧ tripleMult 3 3 3 = 0 := by
   have h := QOU.Core.BringSunsetSchur.spectral_sunset_statement_of_schur
     (Λ := Λ) (R := ℝ) (G := Perm (Fin 5))
-  ⟨bring_selection_integral c D, fun cut w => (h.1 _ cut w).2, h.2⟩
+  let Δ := integralDatum (μH[2] : Measure X) c.toHomeomorph
+    (c.measurePreserving_hausdorffMeasure 2)
+    (fun g => (IsometryEquiv.constSMul g).measurePreserving_hausdorffMeasure 2) D
+  refine ⟨fun i j k hij => ?_, fun cut w => (h.1 Δ cut w).2, h.2⟩
+  exact QOU.Core.BringSunsetSchur.bring_selection Δ i j k hij
 
 end Isometry
 
