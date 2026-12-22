@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L144",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L144",
+      "ref": "docs/coordination/owner-rulings.md#L148",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L148",
       "quote": "Close 3 as they are, list the 4"
     }
   ],
@@ -92,14 +92,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 144"
+      "note": "from owner-rulings.md line 148"
     }
   ],
   "summary": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L144",
+  "targetLabel": "docs/coordination/owner-rulings.md#L148",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T04:11:06.518918+00:00",
-  "commitSha": "92ad0c0c9c60eb0dd4c9c8c8088182a0b2d27ceb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:56:52.163829+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "n=1 identity 2/(3pi) = b_1/Area (b_1=8, Area=12pi) [PROVEN #2114]",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 19,
   "computation": "rt-identity-chain-consolidation",
   "scriptFile": "rt_identity_chain_consolidation.py",
-  "scriptHash": "2d08d1b3e9c2",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "5858fb6faa3b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

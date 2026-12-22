@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1641",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1641",
+      "ref": "docs/coordination/owner-rulings.md#L1660",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1660",
       "quote": "Open it, merge when checked"
     },
     {
@@ -90,14 +90,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1641"
+      "note": "from owner-rulings.md line 1660"
     }
   ],
   "summary": "Open one PR with four Lean results and merge it when checked; no paper text changes",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1641",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1660",
   "tags": {
     "roles": [
       "adjudicator",

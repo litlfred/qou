@@ -25,7 +25,7 @@
   "defines": [
     "observed-value"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringsSurfaceRoot.observedValue",
+  "leanRef": "qou:QOU.BringsSurface.observedValue",
   "text": "glossary-observed-value.md",
   "leanSource": "glossary-observed-value.lean",
   "provenance": "authored"

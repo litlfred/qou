@@ -1,24 +1,17 @@
 Let $\mathcal{B}_K$ be the canonical :refterm[atomic braid]{#atomic-braid} of a :refterm[nucleus]{#stable-nucleus} with $A$
 nucleons — each nucleon a $3$-strand block, assembled by
-the canonical atomic braid word — and equip $H_{3A}(q)$ with the Gröbner--Shirshov
-filtration by Coxeter length $\ell(w)$
-([Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$](#prop:gb-spectral-sequence)) read off through
-the jet-prefix order
-([Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)](#conj:jet-prefix-gb-filtration)). Then the
+the canonical atomic braid word — and equip $H_{3A}(q)$ with the confinement filtration by Wedderburn blocks, with graded pieces cut out by the block idempotents $\varepsilon_j$ of the
+[jet-level prefix](#def:jet-prefix-block-idempotent). Then the
 body-order decomposition of the binding coincides, term by term, with the
-jet-order filtration,
+filtration: there is a level map $n \mapsto j(n)$ such that
 
 $$
-\sum_{n} (\text{$n$-body term}) \;=\; \sum_{n}\mathrm{gr}_n ,
+V_n \;=\; \mathrm{tr}_M\bigl(T_w\,\varepsilon_{j(n)}\bigr), \qquad 1 \le n \le A,
 $$
 
-where:
+where $V_n$ is the [$n$-body term](#def:cluster-n-body-term), the cluster (Möbius) expansion of the Markov traces of the sub-braids, and $T_w$ is the image of $\mathcal{B}_K$. In words: the sub-braid spanning an $n$-nucleon cluster contributes only at confinement level $j(n)$, and the graded piece at that level carries exactly the $n$-body term. Summed over $n$ the identity says only that both sides add up to the total trace; the content is in the single terms.
 
-1. the sub-braid spanning an $n$-nucleon cluster lies in **jet vertical
-   degree $n$** — its Gröbner--Shirshov normal form has filtration degree
-   $n$; and
-2. the associated-graded component $\mathrm{gr}_n$ of the filtration is
-   exactly the **$n$-body cluster contribution**.
+Both sides are defined; the level map $j(n)$ is part of the conjecture. For each nucleus the statement is finite, to be tested exactly for the deuteron and ${}^4\mathrm{He}$.
 
 The obligation-(C) identification, the exhaustiveness of the cluster
 decomposition, and the physical framing are collected in

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1480",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1480",
+      "ref": "docs/coordination/owner-rulings.md#L1495",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1495",
       "quote": "Name both, keep attacking"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1480"
+      "note": "from owner-rulings.md line 1495"
     }
   ],
   "summary": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1480",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1495",
   "tags": {
     "roles": [
       "adjudicator",

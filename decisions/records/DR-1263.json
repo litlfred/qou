@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1250",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1250",
+      "ref": "docs/coordination/owner-rulings.md#L1256",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1256",
       "quote": "can add NIST data to litlfred/qou"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1250"
+      "note": "from owner-rulings.md line 1256"
     }
   ],
   "summary": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1250",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1256",
   "tags": {
     "roles": [
       "adjudicator",

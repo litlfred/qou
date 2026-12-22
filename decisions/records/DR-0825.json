@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1061",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1061",
+      "ref": "docs/coordination/owner-rulings.md#L1065",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1065",
       "quote": "Do all of these"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1061"
+      "note": "from owner-rulings.md line 1065"
     }
   ],
   "summary": "Deuteron and light band: run all three follow-ups",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1061",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1065",
   "tags": {
     "roles": [
       "adjudicator",

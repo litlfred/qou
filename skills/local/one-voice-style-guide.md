@@ -679,7 +679,7 @@ and voice across all chapters:
 
 | Element | Notation | First introduced |
 |---------|----------|-----------------|
-| Category | $\mathbf{Rep}(\mathrm{SU}(2))$ | Ch 1 |
+| Category | $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 1 |
 | Frobenius-Hopf object | $A = \mathcal{O}(\mathrm{SU}(2))$ | Ch 1 |
 | Fundamental rep | $V = V_{1/2} \cong \mathbb{C}^2$ | Ch 1 |
 | Basis | $\{e_1, e_2\}$ for $V$ | Ch 1 |

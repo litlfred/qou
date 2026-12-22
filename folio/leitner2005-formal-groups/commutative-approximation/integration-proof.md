@@ -31,14 +31,11 @@ form a $k$-basis of $D$, indexed like the basis of $\mathrm{Dist}(H) = \bigotime
 
 *Step 2: the coproduct descends.* This is the computation printed above. $\Delta$ is the algebra map $TX\to TX\otimes TX$ extending the coproducts of the $\mathrm{Dist}(H_i)$. It kills $F_\eta$ because $\mathrm{Dist}(H_i)$ is a sub-bialgebra, and it kills $G_{\eta,\zeta}$ by the displayed congruences together with strong multiplicativity.
 
-*Step 3: the counit descends.* Let $\varepsilon$ be the algebra map $TX\to k$ with $\varepsilon(\eta) = 0$ for $\eta\in X$. It kills $F_\eta$, because $\varepsilon(R_<(\eta)) = 0$ in $\mathrm{Dist}(H_i)$. For $G_{\eta,\zeta}$ it remains to show that $c := \varepsilon\circ\tilde\star_1$ vanishes on $X\times X$.
-
-- By the bi-derivation law, $c(ab, z) = \varepsilon(a)\,c(b,z) + c(a,z)\,\varepsilon(b)$, and likewise in the second slot. So $c$ vanishes whenever one argument is a product of two elements of the augmentation ideal.
-- Apply $\varepsilon\otimes\varepsilon$ to strong multiplicativity, with $\Delta\eta = \eta\otimes1 + 1\otimes\eta + \sum\eta'\otimes\eta''$ and likewise for $\zeta$, the sum running over the proper splittings. The terms $\star_1\otimes\cdot$ and $\cdot\otimes\star_1$ each give $c(\eta,\zeta)$, so $c(\eta,\zeta) = 2c(\eta,\zeta) + \sum c(\eta',\zeta')\,c(\eta'',\zeta'')$, that is, $c(\eta,\zeta) = -\sum c(\eta',\zeta')\,c(\eta'',\zeta'')$.
-- The $\eta',\eta''$ in proper splittings are divided powers $\delta_{x_i^a}$ with $0 < a < p^r$. By Proposition 5.2.2 these are polynomials without constant term in the letters of degree below $p^r$.
-- Induct on $\deg\eta + \deg\zeta$. For letters of degree $1$ (the primitive $\delta_{x_i}$) the sum is empty and $c = 0$. In the inductive step, each $c(\eta',\zeta')$ is, by the first point, a combination of values of $c$ on letters of lower degree, so it vanishes. Hence $c(\eta,\zeta) = 0$.
-
-So $D$ is a bialgebra with counit $\varepsilon$.
+*Step 3: the counit.* Let $\varepsilon\colon D\to k$ be the linear map with $\varepsilon(\delta_I) = 1$ for $I = 0$ and $0$ otherwise, in the basis of Step 1. By the formula for $\Delta(\delta_I)$ in Step 4, which does not use $\varepsilon$, it is a counit for $\Delta$. It is also multiplicative, with no further condition on $\star_1$. Put $m(A,B) = \varepsilon(\delta_A\delta_B)$. Since $\varepsilon = (\varepsilon\otimes\varepsilon)\circ\Delta$ and $\Delta$ is multiplicative,
+$$
+m(A,B) = \sum_{A'+A''=A,\ B'+B''=B} m(A',B')\,m(A'',B'').
+$$
+We show that $m(A,B) = 0$ when $A$ and $B$ are not both $0$, by induction on $|A| + |B|$. If one of $A$, $B$ is $0$, this is the definition of $\varepsilon$. Otherwise the terms with $(A',B') = (0,0)$ and with $(A'',B'') = (0,0)$ each give $m(A,B)$, and every other term vanishes by induction. So $m(A,B) = 2\,m(A,B)$, that is, $m(A,B) = 0$. Hence $D$ is a bialgebra with counit $\varepsilon$.
 
 *Step 4: the divided power sequence.* $\Delta$ is an algebra map and $\Delta(\delta_{x_i^a}) = \sum_{b+c=a}\delta_{x_i^b}\otimes\delta_{x_i^c}$ in the sub-bialgebra $\mathrm{Dist}(H_i)$. So
 $$

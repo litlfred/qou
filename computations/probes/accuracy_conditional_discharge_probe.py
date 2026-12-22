@@ -41,6 +41,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from exact_algebraic import certified_real_root  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 80
@@ -431,9 +432,9 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
 
     # --- (A) Electroweak VEV v_weak & N_v ---
     t_ew = q0 * (qbal_mp(2, q0) / mp.mpf(2)) * qbal_mp(4, q0) * qbal_mp(6, q0) * qbal_mp(8, q0) + mp.mpf(1) / mp.pi
-    nv_ew = mp.findroot(
-        lambda n: n**3 - t_ew * (n**2) + hab_norm * n - (h**2) * hab_norm,
-        mp.mpf("262.4181688"),
+    e = mp.mpf(1) / 100  # certified isolating brackets around the perturbative T
+    nv_ew = certified_real_root(
+        [1, -t_ew, hab_norm, -(h**2) * hab_norm], (1 - e) * t_ew, (1 + e) * t_ew
     )
     alpha_v = mp.mpf(1) / nv_ew
     ew_fp_resid = (mp.mpf(1) / alpha_v) - (t_ew - alpha_v * hab_norm * (mp.mpf(1) - (h**2) * alpha_v))
@@ -447,9 +448,8 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
 
     # --- (B) Electromagnetic alpha_EM^-1 Form B & Form C ---
     t0_em = q0 * qbal_mp(9, q0) * qbal_mp(10, q0) + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-    alpha_inv_fb = mp.findroot(
-        lambda a: a**3 - t0_em * (a**2) - hab_norm * a + (h**2) * hab_norm,
-        t0_em,
+    alpha_inv_fb = certified_real_root(
+        [1, -t0_em, -hab_norm, (h**2) * hab_norm], (1 - e) * t0_em, (1 + e) * t0_em
     )
     alpha_fb = mp.mpf(1) / alpha_inv_fb
     alpha_fb_ppb = ((alpha_inv_fb - alpha_inv_exp) / alpha_inv_exp) * mp.mpf("1e9")
@@ -458,9 +458,10 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
     # Form C (`FormCPinned`: deltaB3 q0 = deltaReq q0 alpha_fc)
     delta_b3 = mp.zeta(3) - mp.polylog(3, q0 ** (-2))
     c2_bloch_b3 = hab_norm * delta_b3 / (mp.mpf(8) * mp.pi)
-    alpha_fc = mp.findroot(
-        lambda a: (t0_em + hab_norm * a * (mp.mpf(1) - (h**2) * a) + c2_bloch_b3 * (a**2)) * a - mp.mpf(1),
-        mp.mpf(1) / t0_em,
+    # (T + H a (1 - h^2 a) + c2 a^2) a - 1 = (c2 - H h^2) a^3 + H a^2 + T a - 1
+    alpha_fc = certified_real_root(
+        [c2_bloch_b3 - hab_norm * h**2, hab_norm, t0_em, -1],
+        (1 - e) / t0_em, (1 + e) / t0_em,
     )
     alpha_inv_fc = mp.mpf(1) / alpha_fc
     alpha_fc_ppb = ((alpha_inv_fc - alpha_inv_exp) / alpha_inv_exp) * mp.mpf("1e9")
