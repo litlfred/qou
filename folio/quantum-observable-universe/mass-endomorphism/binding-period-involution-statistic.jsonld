@@ -20,6 +20,7 @@
     "references/stanley1999",
     "references/sagan2001"
   ],
+  "leanRef": "qou:QOU.Mass.InvolutionStatistic.binding_period_involution_statistic",
   "text": "binding-period-involution-statistic.md",
   "leanSource": "binding-period-involution-statistic.lean",
   "provenance": "authored"
