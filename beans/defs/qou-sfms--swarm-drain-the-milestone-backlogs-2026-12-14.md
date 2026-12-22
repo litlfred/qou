@@ -392,3 +392,9 @@ Lane C progress: 28 beans closed so far. PR #17149 (seven conjectures proved) pa
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1 (older half of the open conjectures). Lean proved, waiting on one owner card: qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9 (branch `claude/project-thread-b1d7sm`, commit 444b8e376a). Closed with evidence from main: qou-1v16, qou-gcwm, qou-4hbq. Released: qou-1t4i (needs litlfred/qou-private). Nothing merged by this lane yet.
+
+## 2026-12-22 A2-lean-part2 (Bragg/FCC thread)
+
+- qou-v62n + qou-93to: lem:generator-choice proved in Lean (`UGB.UnitalGroebner.GeneratorChoice.generator_choice`), PR #17213, owner card OK, with the steward.
+- qou-lz3i follow-on: corner balance for every rotation system, PR #17189, owner card OK, with the steward.
+- Triaged the rest: Leitner Ch. 6 (l625/l629/l631-633), formal-groups, Seifert genus (t0no), RSK (bjov), Milnor, Rosso-Jones, Markov/Alexander are multi-week (no Mathlib base). qou-bk8c (Buchberger converse) needs a modelling call: Def. 5.3 constructibility uses LT(u.LT(g).v), which can differ from LT(u.g.v) without a no-quasi-zeros hypothesis.
