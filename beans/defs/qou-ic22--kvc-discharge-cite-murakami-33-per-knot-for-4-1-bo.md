@@ -2,13 +2,13 @@
 # qou-ic22
 $schema: bean/1.0.0
 title: 'KVC DISCHARGE: cite Murakami 3.3 per-knot for 4_1 Borromean 5_2 6_2 torus/Hopf - the anchors are all PROVED, this is bookkeeping'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:12Z
-updated_at: 2026-12-22T16:54:51Z
+updated_at: 2026-12-22T17:12:00Z
 parent: qou-r9ih
 ---
 
@@ -36,3 +36,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
 
 _2026-12-22T16:54:51Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: the bookkeeping is on main. `mass-theory/kashaev-volume-conjecture.md` cites a proof per knot: 4_1 (andersen-hansen2006), Borromean rings (garoufalidis-le-2011, vanderveen2008), 5_2 (ohtsuki2016), 6_1, 6_2, 6_3 (ohtsuki-yokota2018), torus knots (kashaev-tirkkonen2014, subexponential growth). The Hopf link, also in the title, is a torus link and not hyperbolic; that page does not name it. Beyond citation, two of these limits are proved in Lean without hypotheses, recompiled 2026-12-22, standard axioms: `tendsto_log_kashaev_vol` (4_1) and `tendsto_log_borromeanKashaev_vol`. In Lean 5_2 stays conditional; 6_2 and the torus knots rest on the citations.

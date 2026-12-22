@@ -2,13 +2,13 @@
 # qou-kifs
 $schema: bean/1.0.0
 title: 'Kummer identity: corpus D := Lambda-sum is NOT the standard Bloch-Wigner (Im Li_2 + log|z|arg(1-z))'
-status: in-progress
+status: completed
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T19:20:00Z
-updated_at: 2026-12-22T16:54:35Z
+updated_at: 2026-12-22T17:12:00Z
 parent: qou-r9ih
 ---
 
@@ -125,3 +125,7 @@ PR #9189 (`bdb0f07969a`) merged `BlochWignerLobachevskyLowerHalf.lean` (`D(z) = 
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:54:35Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: the identity the bean asks for is proved on main, recompiled from source 2026-12-22 with standard axioms. `QOU.Knot.KummerRadial.kummer`: for Im z > 0, `BlochWigner_lob z = (cLiTwoExt z).im + log|z| * arg(1-z)`. `blochD_eq_lob_signed` (`BlochWignerLobachevskyLowerHalf.lean`) covers Im z < 0 with the sign, which is the documentation half of the 2026-11-22 rescope. The geometric factor Vol(S(z)) = D(z) is not part of this bean; it is tracked in qou-5gai and qou-w3eg. Renaming `BlochWigner_lob` is optional and is the owner's call.
