@@ -31,3 +31,6 @@ r5full_anchor_gate_divisibility_probe repaired on a local branch (patch: /mnt/pr
 
 ## 2026-12-22: PR #17241 opened (issue #17240)
 Carries the fix described above; handed to the merge steward.
+
+## 2026-12-22
+PR #17241 merged with the r5full probe. Still open here: `forward_vs_average_step/tables` does not start.

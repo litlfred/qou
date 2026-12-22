@@ -30,3 +30,5 @@ What Lean still needs: the splitting of `ExteriorAlgebra R (M x R x R)` into fou
 
 ## 2026-12-22T12:30Z claimed (thread "Work the backlog, lane 1 of 3")
 Shorter route: only the relation [Λ, L] = n − degree is needed, with Λ built from contractions, so no splitting of the exterior algebra.
+
+Proved: `MathlibExt.SymplecticLefschetz.Darboux.omega_pow_mul_injective` and `QOU.dq_squared_operator_converse_of_degree` (standard axioms). Patch lane1-lefschetz.patch in project files; waits for the owner card.

@@ -2,11 +2,11 @@
 # qou-4wlw
 $schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
-updated_at: 2026-12-21T13:11:00Z
+updated_at: 2026-12-22T12:50:00Z
 parent: qou-9nnz
 ---
 
@@ -44,3 +44,6 @@ collision_lagrangian_height solved exactly: certified primal = dual to better th
 
 ## 2026-12-22: PR #17241 opened (issue #17240)
 Carries the fix described above; handed to the merge steward.
+
+## 2026-12-22: closed
+PR #17241 merged.

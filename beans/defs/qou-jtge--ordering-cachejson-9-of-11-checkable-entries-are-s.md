@@ -2,13 +2,13 @@
 # qou-jtge
 $schema: bean/1.0.0
 title: 'ordering-cache.json: 9 of 11 checkable entries are stale, and a plain re-run TRUNCATES it 270 to 11'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T02:59:18Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T12:50:00Z
 parent: qou-5vkl
 ---
 
@@ -62,3 +62,6 @@ Explained and fixed in the lane 1 maintenance PR. The committed cache is not sta
 
 ## 2026-12-22: PR #17241 opened (issue #17240)
 Carries the fix described above; handed to the merge steward.
+
+## 2026-12-22: closed
+PR #17241 merged.

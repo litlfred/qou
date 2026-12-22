@@ -2,14 +2,14 @@
 # qou-2t9y
 $schema: bean/1.0.0
 title: 'GAP: the cross-anchor Stage B probe panics in the Rust engine — its committed PASS is 70 days old and records the mu-p separation 0.719% wrong'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T07:02:45Z
-updated_at: 2026-12-22T11:40:00Z
+updated_at: 2026-12-22T12:50:00Z
 parent: qou-2002
 ---
 
@@ -119,3 +119,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22: PR #17241 opened (issue #17240)
 Carries the fix described above; handed to the merge steward.
+
+## 2026-12-22: closed
+PR #17241 merged.
