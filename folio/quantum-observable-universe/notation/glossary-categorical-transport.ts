@@ -12,4 +12,9 @@ export default remark({
   defines: ["categorical-transport"],
   lean: { ref: "qou:QOU.CategoricalTransport",
     validation: "leanok",
-  },});
+  },
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/glossary-categorical-transport-0.svg", blockIndex: 0, hash: "ac5214d41dae" },
+    { mime: "image/svg+xml", url: "rendered/glossary-categorical-transport-1.svg", blockIndex: 1, hash: "64f2738a4159" },
+  ],
+});

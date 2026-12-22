@@ -484,7 +484,7 @@ per the coordination note on that PR: `MarkovTrace` does not index on `z`, so
 a `MarkovTrace` instance currently cannot be given without inventing a value.
 `IsConventionD` is the missing side condition — with it, `z` is not invented but
 determined, by `conventionD_unique_nontrivial` below. -/
-def IsConventionD {R : Type*} [Field R] (q z : R) : Prop :=
+def IsConventionD {R : Type*} [CommRing R] (q z : R) : Prop :=
   z * (q ^ 2 + 1) = q ^ 3
 
 /-- The divided form, for reading off the value. -/

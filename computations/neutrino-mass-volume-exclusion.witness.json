@@ -1,7 +1,7 @@
 {
   "schema": "witness/v1-informal",
   "description": "neutrino_mass_volume_exclusion: min-hyperbolic-volume theorem excludes the volume-density chain at the neutrino mass scale.",
-  "producer": "computations/neutrino_mass_volume_exclusion.py",
+  "scriptFile": "computations/neutrino_mass_volume_exclusion.py",
   "consumes": [
     "def:neutrino-knot"
   ],
@@ -13,5 +13,13 @@
     "gap": 5198291818.944409
   },
   "verdict": "scope-(b) EXCLUSION (cite: 4_1 is the minimum-volume hyperbolic knot, Vol=2*Cl_2(pi/3)~2.0299; Cao-Meyerhoff). Any hyperbolic-carrier volume-density mass is >= ~260 MeV with O(1) density, ~10^10 above the ~0.05 eV neutrino scale. The unknot carrier is trivial (Vol=CS=0). Neutrino masses need a mechanism OUTSIDE the volume-density chain; the corpus has none. m_nu OPEN, mechanism class narrowed.",
-  "scope": "(b) structural: proved minimum-volume invariant, density O(1)."
+  "scope": "(b) structural: proved minimum-volume invariant, density O(1).",
+  "scriptHash": "6d54310fa774",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "ebc17f7ea89606d90452e9f69f64f32eeff1722f",
+  "engine": "python",
+  "computedAt": "2026-12-19T09:52:46.658618+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

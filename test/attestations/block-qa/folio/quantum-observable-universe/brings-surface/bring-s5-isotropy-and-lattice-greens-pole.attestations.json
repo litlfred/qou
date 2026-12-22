@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "748e24db407c",
+          "ts": "2ded5c938360",
+          "lean": "03eae2ceb259"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ntable-monograph-wiring-w8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T06:42:58.412Z",
+        "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
+        "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/BringS5HyperplaneSchurQuadraticIsotropyN64.lean and LatticeGreensPoleAndCorrelationLengthN65.lean: Item 1 matches five_coord_newton_polarization_identity, s5_invariant_quadratic_unique_on_w4, parity_eliminates_cubic_s5_invariant, parity_on_w4_forces_cubic_coeff_zero, and a4_root_lattice_quadratic_and_quartic_moments_on_w4; Item 2 matches axis_projected_4d_laplacian_reduces_to_1d, lattice_greens_function_homogeneous_and_wronskian_origin, bernoulli_linear_lower_bound_on_growing_mode, decaying_greens_mode_step_ratio_and_uniqueness, and joint_n64_n65_w4_isotropic_dispersion_and_pole."
+      }
+    ]
+  }
+}

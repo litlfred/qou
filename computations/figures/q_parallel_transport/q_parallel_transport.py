@@ -63,7 +63,8 @@ def main():
                 print(f"q={mine['q']}: area/turn differ: {a} {theirs['areaDeg']} {theirs['transportedTurnDeg']}"); bad += 1
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
-    witness = {"$schema": "qou-figure-witness/v1", "figure": "fig:q-parallel-transport",
+    witness = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "illustrative rational q in 1/phi < q < phi; q0 is not read", "figure": "fig:q-parallel-transport",
                "generator": "computations/figures/q_parallel_transport/q_parallel_transport.py",
                "construction": "regular geodesic triangle in H^2 with interior angle pi - theta(q); holonomy = area (Gauss-Bonnet, cited)",
                "illustrative": "every q is an illustrative rational in 1/phi < q < phi; q0 is not used",

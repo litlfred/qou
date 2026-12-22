@@ -43,6 +43,26 @@
         "reviewed_at": "2026-12-08T01:25:13.631Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "all_orders_saddle_and_knot_cut_separation (QOU/Core/AllOrdersSaddleAndGenericKnotCuts.lean:803) now states the reflection split over any CommRing R (Type 0), plus the tier implications, uniqueness of V, c0, omega_k, 4_1 Galois parity and 288 w1^2=121 w2, the slope-gap obstruction and five-cut non-isomorphism, by the narrative's routes; checks sorry-free with propext/Classical.choice/Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "1fcf6afa1ed4",
+          "ts": "b7b4960a5bdd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview-2026-12-08 at 2026-12-08T01:25:13.631Z (md hash 78682c6bd4f8) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-rereview-2026-12-08",
+          "reviewed_at": "2026-12-08T01:25:13.631Z",
+          "md": "78682c6bd4f8"
+        }
       }
     ]
   }

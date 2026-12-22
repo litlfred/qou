@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:gibbs-vertex-state",
-  title: "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs",
+  title: "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs (conditional)",
   lean: { ref: "qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs" },
   tags: ["beta-decay", "neutron-mass", "gibbs"],
   uses: ["conj:one-sided-vertex-normalisation"],

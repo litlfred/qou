@@ -1,0 +1,1164 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists",
+    "path": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. \"The block therefore sits on the archimedean side of the substrate wall\" -> \"What follows therefore sits on the archimedean side of the substrate wall\", matching the sibling blocks carrying the same standing paragraph. The authoring pipeline's unit no longer appears.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "aa6135e1459c",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "aa6135e1459c",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is correctly placed in an archimedean chapter."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof matches the archimedean regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb",
+          "lean": "30f9806388c4",
+          "lean_statement": "69f2217ae359"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:00.002Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Same pattern: sibling `.lean:39` `Nonempty CategoricalProton` witnessed by zeros (degenerate proton). Proof (prf:2): \"LP-dual feasibility verifies Gx[γ] ≥ 0 at every intermediate step\" is asserted, not shown; Frobenius stability, the actual content of the statement (md:7), is never argued"
+      },
+      {
+        "field_hash": {
+          "md": "30eda8e2a59f",
+          "ts": "66a28c441cc9",
+          "lean": "416cf357d2d7",
+          "lean_statement": "69f2217ae359"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:10:15.978Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a sentence pointing to the uniqueness proposition removed, and the word 'Hopf' removed from a Lean comment. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Same pattern: sibling `.lean:39` `Nonempty CategoricalProton` witnessed by zeros (degenerate proton). Proof (prf:2): \"LP-dual feasibility verifies Gx[γ] ≥ 0 at every intermediate step\" is asserted, not shown; Frobenius stability, the actual content of the statement (md:7), is never argued"
+      },
+      {
+        "field_hash": {
+          "md": "ead70ed0841b",
+          "ts": "9604f26d3b38",
+          "lean": "416cf357d2d7",
+          "lean_statement": "69f2217ae359"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:36.019Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "Gap: lean.ref CategoricalProton.exists is Nonempty of a two-real structure witnessed by zeros; it carries no H3(q) element. Needs the structure to carry its Hecke word; not added."
+      },
+      {
+        "field_hash": {
+          "md": "01a29edc6859",
+          "ts": "04615522c032",
+          "lean": "6b847a8436d3",
+          "lean_statement": "5ba0c5c7c176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.190Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "categorical-proton-exists.lean:53 exists_in_hecke: exists v : Coord R such that in every R-algebra with s1,s2 Hecke (h = q - q^-1) and braid relation, s2(s2-h) = (s2-h)s2 = 1 and eval v = (s1(s2-h))^3. Statement 'Precisely: ...' says exactly this; LP/Frobenius stability explicitly not claimed. Proof .md explains invertibility and the left-multiplication reduction. Compiled with a scratch olean of QOU.MassTheory.BorromeanNormalForm (missing from the restored cache); axioms propext, Quot.sound. Nit for author: proof .md 'The strand weights (\\mathfrak{u}, \\mathfrak{u}, \\mathfrak{d})' is outside math mode; the 'Archimedean specialisation' paragraph says 'What follows' but nothing follows."
+      },
+      {
+        "field_hash": {
+          "md": "01a29edc6859",
+          "ts": "04615522c032",
+          "lean": "6b847a8436d3",
+          "lean_statement": "5ba0c5c7c176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.261Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: only change is math-mode fix of the strand-weight tuple in -proof.md:3. Lean exists_in_hecke recompiled (scratch BorromeanNormalForm olean): exists v, for every Hecke algebra s2 invertible with inverse s2-h and eval v = (s1(s2-h))^3; axioms propext, Quot.sound. Matches statement."
+      },
+      {
+        "field_hash": {
+          "md": "1e79623cf020",
+          "ts": "a42673c3eee1",
+          "lean": "4d5b1ee7d981",
+          "lean_statement": "bf810d1875b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lp-stability-author-review-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:43:37.340Z",
+        "reviewed_sha": "11074c8aa9068630701c4d26bc71da5681059384",
+        "evidence": "Authoring agent's review (not independent). Existence paragraph unchanged; lean.ref exists_in_hecke states it exactly (earlier independent pass 2026-12-11). Stability paragraph checked against the sibling lpStable_at_zD (standard axioms only): stable at 11/10 and not at q=2 follow from the Q bounds 31/20 and 311/200 (also borromean_lpStable_at_eleven_tenths, borromean_not_lpStable_at_two); 'stable exactly for 1<q<=q*' = part 1 (iff sigmaPoly<=0, any ordered comm ring, so R) + part 2 (initial segment) + part 3 (strict: at most one root >1) + bounds. The one step not in Lean is existence of the real root q* between the bounds (intermediate value theorem), stated as such in the proof prose. Weighted-strand stability is not claimed.",
+        "notes": "PR #14704, issue #14703"
+      },
+      {
+        "field_hash": {
+          "md": "1e79623cf020",
+          "ts": "a42673c3eee1",
+          "lean": "4d5b1ee7d981",
+          "lean_statement": "bf810d1875b6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-14704-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:00:16.852Z",
+        "reviewed_sha": "6ec53c69e1b7d8f4f31b19ca2b746d1c8594d702",
+        "severity": "minor",
+        "evidence": "Independent review of PR 14704 at 6ec53c69e. Verified with an independent sympy model of H3 (T_w basis, Markov trace): Lean gramMatrix equals tr_M(b_i b_j); borromeanPow h 3 equals (s0(s1-h))^3; all six cleared channels, the B-P identity, the s=q^2-1 form, P(31/20)<0, P(311/200)>0, q=2 channels -1301/400 and -6091/800, and d(P/s^3)/ds>0 all check. Sibling lpStable_at_zD and exists_in_hecke compile; axioms propext, Classical.choice, Quot.sound only; hypotheses satisfiable (Q). Drift (statement says more than Lean): md:9 'LP-stable exactly for 1<q<=q*, where q*~1.5548 is the only root >1' needs existence of a real root (IVT), which no Lean declaration proves; the Lean only brackets the end in [31/20, 311/200), so the value 1.5548 is not formalised either. md:9 'at q=2 the channels of 1 and sigma_0 are negative': only the sigma_0 channel is in Lean (BorromeanLPStability.lean:50-55, h 1); the channel of 1 at q=2 is not. Fix: add a real-number lemma (exists q* in (31/20,311/200) with sigmaPoly q*=0 and stable iff q<=q*) via intermediate_value, and a channel-0 check at q=2, or narrow md:9 to the iff plus the bracket. Narrative proof is correct and explanatory."
+      },
+      {
+        "field_hash": {
+          "md": "5ea7ba94e3a3",
+          "ts": "038b5921f2de",
+          "lean": "e7573738f106",
+          "lean_statement": "90f3d1a94796"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-14704-r2-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:15:25.940Z",
+        "reviewed_sha": "65b345f472935968a6a393d9cdfcde168862ed3d",
+        "severity": "minor",
+        "evidence": "r2 review of 65b345f47. Covered: well-definedness and two-sided inverse by CategoricalProton.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, unstable for q>=311/200 (so not for every q>1), iff sigmaPoly<=0, root q* in (31/20,311/200) with stability exactly q<=q*, and uniqueness of the root (conjuncts 3+6) by CategoricalProton.lpStable_at_zD. All files compile (LEAN_NUM_THREADS=1); lpStable_at_zD and borromean_lpStable_zD_real use propext, Classical.choice, Quot.sound only; exists_in_hecke propext, Quot.sound. Decimal 1.5548 checked (root 1.554751), labelled numerically next to the proved bracket: acceptable. Proof narrative correct and explanatory; rank-5 singular Gram at z_D verified with sympy (simple det factor vanishes identically, 5-fold factor -(q^4+q^2+1)/(q^2+1)^2 nonzero); right-multiplication wording matches rs1/rs2inv. Defects (minor): (1) proton-exists.md:9 'at q = 2 the sigma_0 channel of Gx is negative' is not in exists_in_hecke or lpStable_at_zD; only the imported borromean_not_lpStable_at_two (BorromeanLPStability.lean:50) proves it and the sibling does not restate it. Add it as a conjunct or say only 'at q = 2 it is not LP-stable'. (2) proton-exists.ts 2026-08-08 caveat is not marked superseded and says stability is unstatable and blocked on the NF infrastructure, contradicting the statement. (3) Sibling .lean module header line 10 and CategoricalProton.exists docstring still claim unconditional LP/Frobenius stability."
+      },
+      {
+        "field_hash": {
+          "md": "3b9abf4e3203",
+          "ts": "47eacb8d5d4a",
+          "lean": "a93f8f096765",
+          "lean_statement": "90f3d1a94796"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-14704-r3-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:20:39.155Z",
+        "reviewed_sha": "8b350aedbeb0c62d3f58ca2a25557af06540b8d3",
+        "evidence": "r3 review of 8b350aedb. Every claim of categorical-proton-exists.md maps to Lean: well-definedness and two-sided inverse (md:7) to CategoricalProton.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, not stable at q=2 and for q>=311/200 (conjuncts 4,5), stable iff sigmaPoly<=0 (1), real root q* in (31/20,311/200) with stability exactly q<=q* (6), only root >1 (3) to CategoricalProton.lpStable_at_zD; LP-stable matches def:lp-stable (Gx>=0, G=tr_M(b_i b_j)) via BorromeanLPStableAt on borromeanPow h 3, the witness of borromean_word_well_defined. 1.5548 labelled numerically (sympy root 1.554751). Compiled with LEAN_NUM_THREADS=1: BorromeanLPStability.lean, BorromeanLPStabilityReal.lean and the sibling, rc=0; axioms of lpStable_at_zD propext, Classical.choice, Quot.sound; exists_in_hecke propext, Quot.sound. Proof narrative correct and explanatory: q=2 channels -1301/400, -6091/800, channel-0 root 1.6588, rank 5 at z_D (det 0), cleared channels, B-P identity and s=q^2-1 monotonicity all check against channel*_zD, borromean_lpStable_zD_iff, sigmaPoly_neg_of_lt and the IVT step. All five r2 fixes confirmed. Nits, not blocking: sibling .lean body comment of CategoricalProton.exists still says the Borromean witness needs the Hecke NF infrastructure, which exists_in_hecke now supplies; md:9 'it is not LP-stable for every q > 1:' reads ambiguously (intended: not for all q>1)."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The mathematical claims in 'Existence of the categorical proton' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:31:3: error: invalid {...} notation, expected type is not of the form (C ...).",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No vacuous proofs detected. Sibling Lean file does not contain sorry, though it fails compilation on modules.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Existence of the categorical proton'.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The prose presents 'Existence of the categorical proton' as verified, but the sibling Lean file fails to compile.",
+        "severity": "minor",
+        "evidence": "The prose presents 'Existence of the categorical proton' as verified, but the sibling Lean file fails to compile."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Existence of the categorical proton'.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean fails compilation, causing divergence from the narrative.",
+        "severity": "minor",
+        "evidence": "The Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean fails compilation, causing divergence from the narrative."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No citations are present in 'Existence of the categorical proton', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Key terms and symbols in 'Existence of the categorical proton' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The empirical claims in 'Existence of the categorical proton' are structurally anchored to the QOU mass framework and are stable.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The physical concepts described in 'Existence of the categorical proton' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean fails compilation, indicating a reproducibility failure.",
+        "severity": "minor",
+        "evidence": "categorical-proton-exists.lean:1 — folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:31:3: error: invalid {...} notation, expected type is not of the form (C ...)"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean fails compilation: folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:31:3: error: invalid {...} notation, expected type is not of the form (C ...)",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean contains compilation errors: folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:31:3: error: invalid {...} notation, expected type is not of the form (C ...), invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean fails compilation: folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:31:3: error: invalid {...} notation, expected type is not of the form (C ...)"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote prose blocks to adhere to Milnor standards. Improved economy, preserved all math.",
+        "reviewed_at": "2026-07-07T14:26:56.370033Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.370033Z"
+        },
+        "field_hash": {
+          "md": "9bc4f67d99e9",
+          "ts": "e630c6809289",
+          "lean": "77c0d28b93c5"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:30.994Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.042Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.419Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "One unspaced em-dash: 'invokes these constructs—real-valued physical observables, ...'. It introduces an appositive enumeration (colon-equivalent), not an appended afterthought; single instance, no density.",
+        "notes": "Corpus-wide banner boilerplate; the same sentence appears with ' — ', ' --- ', ':' and '(...)' in sibling variants. Normalise at the banner-template level, not per block."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.090Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.204Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.250Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.458Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Banner closer 'What follows therefore sits on the archimedean side of the substrate wall.' repeats the scope already given by 'What follows invokes these constructs—...'. Judged boilerplate bookkeeping rather than manufactured emphasis.",
+        "notes": "This exact 4-sentence banner variant is unique in the corpus (1/130 banner-bearing blocks); 23 blocks carry a tighter 3-sentence variant. Proposed: converge on the majority wording, which drops the redundant closer. Not fixed in isolation to avoid adding a 20th variant."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.302Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.342Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "186e7281e7fa",
+          "ts": "290e67feddcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:21:31.381Z",
+        "reviewed_sha": "c89553933bdb17d728a43497564e0be1907ddd88",
+        "evidence": "Full read: 2 prose sentences + display math + 4-sentence 'Archimedean specialisation' banner."
+      }
+    ]
+  }
+}

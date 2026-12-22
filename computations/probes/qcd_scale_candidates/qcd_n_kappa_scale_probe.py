@@ -11,6 +11,13 @@ family variable; q0 is never solved for (forever gate).  No gluon is selected.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 
@@ -325,7 +332,6 @@ OUT["readout_q0"] = {
 OUT["checks"] = CHECKS
 OUT["n_checks"] = len(CHECKS)
 OUT["n_pass"] = sum(c["pass"] for c in CHECKS)
-with open(os.path.join(HERE, "qcd_n_kappa_scale_probe.out.json"), "w") as fh:
-    json.dump(OUT, fh, indent=1, ensure_ascii=False)
-print(json.dumps({kk: v for kk, v in OUT.items() if kk != "checks"}, indent=1, ensure_ascii=False))
+atomic_write_json(os.path.join(HERE, "qcd_n_kappa_scale_probe.out.json"), OUT, indent=1, ensure_ascii=False)
+print(json.dumps({kk: v for kk, v in OUT.items() if kk != "checks"}, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
 print(f"{OUT['n_pass']}/{OUT['n_checks']} checks pass")

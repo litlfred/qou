@@ -5,7 +5,7 @@ export default definition({
   defines: ["tannaka-dual"],
   title: "Tannaka dual (emergent gauge group)",
   lean: { ref: "qou:QOU.TannakaDual", validation: "not_checked" },
-  uses: ["def:quantum-universe"],
+  uses: ["def:quantum-universe", "def:quantum-universe-model"],
   examples: ["ex:tannaka-dual-su2"],
   cites: ["saavedra-rivano1972", "deligne1990"],
   tags: [

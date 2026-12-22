@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-quantum-characteristic-classes-gerbe",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-characteristic-classes-gerbe",
+  "kind": "remark",
+  "title": "The characteristic classes of the brane tower in gerbe form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-exists",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-exists",
+  "cites": [
+    "references/yekutieli2010"
+  ],
+  "text": "quantum-characteristic-classes-gerbe.md",
+  "provenance": "authored"
+}

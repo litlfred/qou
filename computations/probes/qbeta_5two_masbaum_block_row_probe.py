@@ -362,7 +362,7 @@ def main() -> int:
 
     wb.add_assertion("truncated_series_matches_fconv",
                      computed=dev_num, expected=0.0,
-                     tolerance=float(trunc_bound),
+                     tolerance=trunc_bound,  # mpf, not float64 (qou-hytc)
                      source="exact-series truncation vs committed F_conv "
                             "within the truncation bound")
     wb.add_assertion("printed_tables_regated",

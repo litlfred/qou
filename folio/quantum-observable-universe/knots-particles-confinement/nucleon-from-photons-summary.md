@@ -21,7 +21,7 @@ $$
 
 Baryon number, :refterm[lepton number]{#lepton-number-categorical}, and electric charge remain conserved at every step.
 
-1. **Confinement is derived**: Minimum action selects $\mathcal{B}_3$ among operators matching the physical nucleon net.
-2. **:refterm[Beta decay]{#beta-decay-skein} channel**: The $e^-$ coefficient in the confined nucleon normal form defines the categorical beta decay channel.
+1. **Confinement operator**: Minimum action selects $\mathcal{B}_3$ among the candidate confinement operators.
+2. **Neutron and proton**: The symmetric characters of the confined neutron and proton differ by exactly $q^{-2}$; the two-dimensional character $\chi_{(2,1)}$ carries the rest of the difference.
 3. **Confinement universality**: The nucleon normal form depends solely on $q_0$ and quark flavors.
 4. **Shell closure**: Shell configuration deficits dictate stability.

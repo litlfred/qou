@@ -98,120 +98,71 @@ The **cross-sector correction** the corpus's naive block-diagonal measure drops 
 the multiplicative factor `(A − t)/A` on the even (bar-even / mass / C1) face, where
 `t` is the cross-term.  Its magnitude is the A=3 factor `r*` under test. -/
 
-/-- The Berezinian **cross-term** `t = B·D⁻¹·C` — the first even↔odd mixing order
-    (grade-reversing off-blocks `B, C` bridged by the odd block inverse `D⁻¹`).
-    Vanishes exactly at block-diagonal / single-trace order (`B = 0` or `C = 0`). -/
-def crossTerm {R : Type*} [Field R] (B C D : R) : R := B * D⁻¹ * C
+/-- The Berezinian **cross-term** `t = B·D⁻¹·C` over any `[CommRing R]` with unit odd block `D : Rˣ`. -/
+def crossTerm {R : Type*} [CommRing R] (B C : R) (D : Rˣ) : R := B * (↑D⁻¹ : R) * C
 
-/-- The multiplicative **even-face correction** the cross-term supplies to the
-    bar-even (mass / C1) face: `(A − t)/A` where `t` is the cross-term.  Equals `1`
-    exactly when there is no mixing (`t = 0`); the A=3 magnitude claim is that this
-    correction equals `r* ≈ 1.585`. -/
-def evenFaceCorrection {R : Type*} [Field R] (A t : R) : R := (A - t) / A
+/-- The multiplicative **even-face correction** `(A − t) · A⁻¹` over `[CommRing R]` (`A : Rˣ`). -/
+def evenFaceCorrection {R : Type*} [CommRing R] (A : Rˣ) (t : R) : R := ((A : R) - t) * (↑A⁻¹ : R)
 
-/-- **No mixing ⇒ no lift (sorry-free).**  With the off-block `B = 0` the cross-term
-    vanishes and the even-face correction is identically `1` (for `A ≠ 0`): a
-    block-diagonal / single-trace ingredient supplies **no** magnitude lift.  This
-    is the structural reason every single-Markov-trace A=3 ingredient is bracketed
-    at the same coefficient — none of them can move it.  The lift must come from the
-    cross-term, which is off-diagonal by construction. -/
-theorem evenFaceCorrection_no_mixing {R : Type*} [Field R] (A C D : R) (hA : A ≠ 0) :
+/-- **No mixing ⇒ no lift (sorry-free).** -/
+theorem evenFaceCorrection_no_mixing {R : Type*} [CommRing R] (A : Rˣ) (C : R) (D : Rˣ) :
     evenFaceCorrection A (crossTerm 0 C D) = 1 := by
-  simp [evenFaceCorrection, crossTerm, div_self hA]
+  simp [evenFaceCorrection, crossTerm]
 
-/-- **A lift requires a nonzero cross-term (sorry-free).**  For `A ≠ 0`, the
-    even-face correction equals `1` **iff** the cross-term vanishes.  So any
-    magnitude coefficient `≠ 1` (in particular `r* ≈ 1.585`) is possible ONLY through
-    a nonzero even↔odd mixing term — never from the diagonal (single-trace) data. -/
-theorem evenFaceCorrection_eq_one_iff {R : Type*} [Field R] (A t : R) (hA : A ≠ 0) :
+/-- **A lift requires a nonzero cross-term (sorry-free).** -/
+theorem evenFaceCorrection_eq_one_iff {R : Type*} [CommRing R] (A : Rˣ) (t : R) :
     evenFaceCorrection A t = 1 ↔ t = 0 := by
   unfold evenFaceCorrection
-  rw [div_eq_iff hA, one_mul]
   constructor
-  · intro h; linear_combination -h
-  · intro h; rw [h, sub_zero]
+  · intro h
+    have hmul : ((A : R) - t) * (↑A⁻¹ : R) * (A : R) = 1 * (A : R) := congrArg (· * (A : R)) h
+    rw [mul_assoc, A.inv_mul, mul_one, one_mul] at hmul
+    linear_combination -hmul
+  · intro h
+    rw [h, sub_zero, A.mul_inv]
 
-/-- **THE DECISIVE INVARIANT — the cross-term magnitude is a FREE parameter
-    (sorry-free).**  For fixed nonzero even/odd blocks `A, C, D`, the map
-    `B ↦ evenFaceCorrection A (crossTerm B C D)` is **surjective** onto `R`: for
-    *any* target value `r` there is an off-block `B` realizing it.  Concretely the
-    witness is `B = A·(1 − r)·D·C⁻¹`, which drives the cross-term to `A·(1 − r)` and
-    the correction to `r`.
-
-    **Consequence (the honest verdict).**  The A=3 magnitude factor `r*` is not
-    *derived* by the Berezinian cross-term — it is one real constraint on an
-    unconstrained off-block, i.e. a **fit**.  Bar-oddness already forces the two
-    off-blocks `B, C` to be independent (`BerezinianSelfAdjointCrossTerm`), so the
-    route carries ≥ 2 free amplitudes and can hit any sign *and* any magnitude.
-    Deriving `B, C` from the DM q-cubic period datum (`qou-jqof`) is the open wall;
-    absent it, `r*` is a hidden DOF. -/
-theorem crossTerm_magnitude_surjective {R : Type*} [Field R] (A C D r : R)
-    (hA : A ≠ 0) (hC : C ≠ 0) (hD : D ≠ 0) :
-    ∃ B : R, evenFaceCorrection A (crossTerm B C D) = r := by
-  refine ⟨A * (1 - r) * D * C⁻¹, ?_⟩
+/-- **THE DECISIVE INVARIANT — the cross-term magnitude is a FREE parameter (sorry-free).** -/
+theorem crossTerm_magnitude_surjective {R : Type*} [CommRing R] (A C D : Rˣ) (r : R) :
+    ∃ B : R, evenFaceCorrection A (crossTerm B (C : R) D) = r := by
+  refine ⟨(A : R) * (1 - r) * (D : R) * (↑C⁻¹ : R), ?_⟩
   unfold evenFaceCorrection crossTerm
-  field_simp
-  ring
+  linear_combination
+    (r - 1) * (A : R) * (↑A⁻¹ : R) * ((D : R) * (↑D⁻¹ : R)) * C.inv_mul +
+    (r - 1) * (A : R) * (↑A⁻¹ : R) * D.mul_inv +
+    r * A.mul_inv
 
-/-! ### The open closure — a *derived* (not fitted) off-block, as an honest carrier
-
-The only way the cross-term supplies `r*` as a *prediction* is if the off-block is
-pinned by an independent geometric datum (the DM q-cubic period matrix, `qou-jqof`)
-rather than tuned to the target.  We record that open state as a §3b-tax **dependent
-conjecture class with NO instance** — content-bearing, never self-assuming, never a
-fit. -/
-
-/-- **§3b dependent target conjecture — the A=3 magnitude closes via a DERIVED
-    off-block.**
-
-    `@conjecture: dependent` (its content depends on the open DM-cubic derivation of
-    the off-blocks — `conj:qdifference-kernel-prolongation-symbol` / the `qou-jqof`
-    wall — supplying `B_geom`).
-
-    The claim: the off-block value `B_geom` **supplied by the geometry** (the DM
-    q-cubic period datum, an INPUT independent of the physical target) yields exactly
-    the physical cross-sector magnitude `κ_phys` on the even face, and `κ_phys ≠ 1`
-    (a genuine lift, matching `r* ≈ 1.585 ≠ 1`).
-
-    **Why this is content-bearing and NOT the fit.**  In a *fit*, `B` is solved from
-    `κ_phys` (`crossTerm_magnitude_surjective`).  Here `B_geom` is a *given*
-    (geometric) input and the equation `evenFaceCorrection A (crossTerm B_geom C D) =
-    κ_phys` is a nontrivial *check* that the geometry lands the physics — false for a
-    generic `B_geom`.  **No instance is supplied**: the framework does not yet derive
-    `B_geom` (that derivation IS the open keystone).  Discharging this by *choosing*
-    `B_geom` to hit `κ_phys` would be the forbidden fit and is explicitly not done. -/
+/-- **§3b dependent target conjecture — the A=3 magnitude closes via a DERIVED off-block.**
+    `@conjecture: dependent` -/
 -- Ref: [donagi-markman1994] https://arxiv.org/abs/alg-geom/9408004 §1
 -- Ref: [leitner2026] conj:qdifference-kernel-prolongation-symbol;
 --      QOU.Brings.SuperDMBerezinian (qCubicGradedSplit); qou-jqof;
 --      docs/audits/2026-08-01-a3-magnitude-super-berezinian-cross-sector.md
-class A3CrossTermMagnitudeClosed {R : Type*} [Field R]
-    (A C D B_geom κ_phys : R) : Prop where
-  /-- The geometrically-derived off-block `B_geom` (an input from the DM q-cubic,
-      NOT tuned to the target) drives the even-face correction to the physical
-      cross-sector magnitude `κ_phys`, which is a genuine lift (`≠ 1`). -/
+class A3CrossTermMagnitudeClosed {R : Type*} [CommRing R]
+    (A : Rˣ) (C : R) (D : Rˣ) (B_geom κ_phys : R) : Prop where
+  /-- The geometrically-derived off-block `B_geom` drives the even-face correction to `κ_phys ≠ 1`. -/
   geom_offblock_gives_magnitude :
     evenFaceCorrection A (crossTerm B_geom C D) = κ_phys ∧ κ_phys ≠ 1
 
-
 /-! ### Inverse recovery and gauge-scale invariance of the even-face correction (`qou-6r6d`) -/
 
-/-- **Exact left-inverse recovery of the off-block (`qou-6r6d`).** For nonzero blocks `A, C, D`,
-the off-block `B` is uniquely recovered from `evenFaceCorrection A (crossTerm B C D)` by
-`A * (1 - evenFaceCorrection A (crossTerm B C D)) * D * C⁻¹ = B`. -/
-theorem crossTerm_inverse_recovery {R : Type*} [Field R] (A B C D : R)
-    (hA : A ≠ 0) (hC : C ≠ 0) (hD : D ≠ 0) :
-    A * (1 - evenFaceCorrection A (crossTerm B C D)) * D * C⁻¹ = B := by
+/-- **Exact left-inverse recovery of the off-block (`qou-6r6d`).** -/
+theorem crossTerm_inverse_recovery {R : Type*} [CommRing R] (A : Rˣ) (B : R) (C D : Rˣ) :
+    (A : R) * (1 - evenFaceCorrection A (crossTerm B (C : R) D)) * (D : R) * (↑C⁻¹ : R) = B := by
   unfold evenFaceCorrection crossTerm
-  field_simp
-  ring
+  calc (A : R) * (1 - ((A : R) - B * (↑D⁻¹ : R) * (C : R)) * (↑A⁻¹ : R)) * (D : R) * (↑C⁻¹ : R)
+      = ((A : R) * (D : R) * (↑C⁻¹ : R)) * (1 - (A : R) * (↑A⁻¹ : R)) +
+          B * ((A : R) * (↑A⁻¹ : R)) * ((D : R) * (↑D⁻¹ : R)) * ((C : R) * (↑C⁻¹ : R)) := by ring
+    _ = B := by rw [A.mul_inv, D.mul_inv, C.mul_inv]; ring
 
-/-- **Block-rescaling invariance (`qou-6r6d`).** Rescaling `(A, B)` by `α ≠ 0` and
-`(C, D)` by `β ≠ 0` leaves `evenFaceCorrection` unchanged. -/
-theorem evenFaceCorrection_scale_invariant {R : Type*} [Field R]
-    (A B C D α β : R) (hA : A ≠ 0) (hD : D ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0) :
-    evenFaceCorrection (α * A) (crossTerm (α * B) (β * C) (β * D)) =
+/-- **Block-rescaling invariance (`qou-6r6d`).** -/
+theorem evenFaceCorrection_scale_invariant {R : Type*} [CommRing R]
+    (A : Rˣ) (B C : R) (D α β : Rˣ) :
+    evenFaceCorrection (α * A) (crossTerm ((α : R) * B) ((β : R) * C) (β * D)) =
       evenFaceCorrection A (crossTerm B C D) := by
   unfold evenFaceCorrection crossTerm
-  field_simp
+  simp only [Units.val_mul, mul_inv_rev]
+  linear_combination
+    (-B * C * (↑D⁻¹ : R) * (↑A⁻¹ : R) * ((α : R) * (↑α⁻¹ : R))) * β.mul_inv +
+    (((A : R) - B * (↑D⁻¹ : R) * C) * (↑A⁻¹ : R)) * α.mul_inv
 
 end QOU.QBeta.SuperBerezinianA3Magnitude

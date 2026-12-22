@@ -83,6 +83,7 @@
   -- Ref: [ratcliffe] §8 (fundamental domains and the volume of a quotient)
 -/
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
+import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure.IntegralIoiHemisphereStrictMono
 import QOU.Core.HorizontalTranslationGroup
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 
@@ -96,7 +97,11 @@ open QOU.Archimedean.HyperbolicVolume
 A translation of `ℝ³` is an isometry of `H³` exactly when it leaves the height
 coordinate alone. The subgroup `horizontal`, the class `IsHorizontal`, and the
 translation lemmas hold over any commutative ring; they live in
-`QOU.Core.HorizontalTranslationGroup` and are re-exported here at `R = ℝ`. -/
+`QOU.Core.HorizontalTranslationGroup` and are re-exported here at `R = ℝ`. 
+
+Archimedean step: T3 `hypVolume_eq_of_isAddFundamentalDomain`. The remaining 2 statement(s) of this file are one per module in the `HyperbolicQuotient/` chain; import `QOU.Transcendental.MassTheory.HyperbolicQuotient.HypVolumeEqSlabOfIsAddFundamentalDomain` for all of them.
+
+-/
 
 export QOU.Core.HorizontalTranslationGroup (horizontal mem_horizontal IsHorizontal
   height_eq_zero vadd_def vadd_height vadd_right_injective eq_zero_of_vadd_eq
@@ -153,47 +158,5 @@ def slab : Set (Fin 3 → ℝ) := {p | p 0 ∈ Set.Ico (0 : ℝ) 1}
 theorem measurableSet_slab : MeasurableSet slab :=
   measurableSet_Ico.preimage (measurable_pi_apply 0)
 
-/-- **The slab is a fundamental domain for the rank-1 lattice.**
-
-Existence and uniqueness of the representative are the two halves of `Int.fract`: the
-translate landing in the slab is `-⌊x 0⌋`, and two integers whose difference is less
-than `1` in absolute value are equal. -/
-theorem isAddFundamentalDomain_slab :
-    IsAddFundamentalDomain (latticeE₀ : AddSubgroup (Fin 3 → ℝ)) slab hypVolume := by
-  refine IsAddFundamentalDomain.mk' measurableSet_slab.nullMeasurableSet ?_
-  intro x
-  -- the first coordinate of `g +ᵥ x`, for `g` the integer multiple `n • e₀`
-  have coord : ∀ n : ℤ, (ofInt (R := ℝ) n +ᵥ x) 0 = (n : ℝ) + x 0 := by
-    intro n
-    rw [vadd_def, Pi.add_apply, coe_ofInt, zsmul_e₀_apply_zero]
-  refine ⟨ofInt (R := ℝ) (-⌊x 0⌋), ?_, ?_⟩
-  · -- existence: `-⌊x 0⌋ + x 0` is the fractional part, which lies in `[0, 1)`
-    simp only [slab, Set.mem_setOf_eq, coord, Int.cast_neg]
-    constructor
-    · have := Int.floor_le (x 0); linarith
-    · have := Int.lt_floor_add_one (x 0); linarith
-  · -- uniqueness: the slab condition pins `⌊x 0⌋`, via `Int.floor_eq_iff`
-    rintro g hg
-    obtain ⟨m, hm⟩ := exists_zsmul_of_mem_latticeE₀ g
-    have hgx : (g +ᵥ x) 0 = (m : ℝ) + x 0 := by
-      rw [vadd_def, Pi.add_apply, hm, zsmul_e₀_apply_zero]
-    simp only [slab, Set.mem_setOf_eq, hgx, Set.mem_Ico] at hg
-    have hfloor : ⌊x 0⌋ = -m := by
-      rw [Int.floor_eq_iff]
-      constructor
-      · push_cast; linarith [hg.1]
-      · push_cast; linarith [hg.2]
-    apply Subtype.ext
-    rw [hm, coe_ofInt, hfloor, neg_neg]
-
-/-- **The volume of `H³ / latticeE₀` is well defined and computed by the slab.**
-
-Instantiates §4 at the fundamental domain of §6: any other fundamental domain for this
-lattice carries the same hyperbolic volume. Nothing here is assumed — the invariance
-came from `hypDensity`, and the domain was exhibited. -/
-theorem hypVolume_eq_slab_of_isAddFundamentalDomain
-    {D : Set (Fin 3 → ℝ)} (hD : IsAddFundamentalDomain (latticeE₀ : AddSubgroup (Fin 3 → ℝ)) D hypVolume) :
-    hypVolume D = hypVolume slab :=
-  hypVolume_eq_of_isAddFundamentalDomain (latticeE₀ : AddSubgroup (Fin 3 → ℝ)) hD isAddFundamentalDomain_slab
 
 end QOU.Archimedean.HyperbolicQuotient

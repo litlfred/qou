@@ -1,0 +1,4 @@
+single generator  : -(q - 1)**2*(q + 1)**2/q**2  = -h^2: True
+photon vertex pair: -(q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4  ratio to -h^2: q**2 + 1 + q**(-2)  = [3]_q: True
+photon cross pair : (q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4  ratio to -h^2: -q**2 - 1 - 1/q**2
+1-dim irreps: v = s0 s1^-1 = 1 = vbar, so the join is 0 there (not -h^2 and not [3]-multiple).

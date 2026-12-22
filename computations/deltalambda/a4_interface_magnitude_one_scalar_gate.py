@@ -106,22 +106,32 @@ import time  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
+
 from qou_substrate.constants import Q as Q0_PROTON, Q_50_DIGIT_STR as Q0_PROTON_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-from codata_constants import AME_B_HE4_MEV_VALIDATION
+from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
 
-set_compute_dps(50)
-
-LEAN = ("folio/quantum-observable-universe/lean/QOU/MassTheory/"
+LEAN = ("folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/"
         "A4InterfaceMagnitude.lean")
+LEAN_ALGEBRA = ("folio/quantum-observable-universe/lean/QOU/Core/"
+                "A4InterfaceMagnitudeAlgebra.lean")
+LEAN_SUBDIR = ("folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/"
+               "A4InterfaceMagnitude")
 
 # The three targets the witness documents. Read ONLY to demonstrate
 # reachability, never inverted into any production quantity.
+TARGET_SIG = {
+    "b4_1four_connected_cumulant": 4,
+    "mu4_simplex_residual_abs": 7,
+    "B_4He_AME": 9,
+}
 TARGETS = {
     "b4_1four_connected_cumulant": mp.mpf("9.243"),
     "mu4_simplex_residual_abs": mp.mpf("4.591048"),
-    "B_4He_AME": AME_B_HE4_MEV_VALIDATION,
+    "B_4He_AME": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
 }
 
 
@@ -273,7 +283,7 @@ def main() -> int:
         res = abs(b4(ms) - t) / t
         ok = (0 < ms < ceiling)
         target_rows[name] = {
-            "target": fmt(t), "m_star": fmt(ms),
+            "target": fmt_datum(t, TARGET_SIG[name]), "m_star": fmt(ms),
             "ceiling_minus_m_star": fmt(ceiling - ms),
             "roundtrip_rel_residual": fmt(res),
             "m_star_in_open_interval": bool(ok),
@@ -307,7 +317,8 @@ def main() -> int:
 
     # ── 6 · every cited Lean declaration must exist ──────────────────────
     print("\n6 · cited Lean declarations exist in the file")
-    src = _Path(LEAN).read_text()
+    lean_paths = [_Path(LEAN), _Path(LEAN_ALGEBRA), *sorted(_Path(LEAN_SUBDIR).glob("*.lean"))]
+    src = "\n".join(p.read_text() for p in lean_paths if p.exists())
     decls = set(re.findall(
         r"^(?:noncomputable )?(?:theorem|lemma|def) ([A-Za-z_][A-Za-z0-9_']*)",
         src, re.M))
@@ -360,7 +371,7 @@ def main() -> int:
         "det_form": "det(I+G) = (1+m sqrt5)(1-m sqrt5)(1+m)(1-m) = (1-5m^2)(1-m^2)",
         "b4_form": "b4(m) = -ln det(I+G)  (attractive branch)",
         "writhe_ceiling": fmt(ceiling),
-        "documented_targets_MeV": {k: fmt(v) for k, v in TARGETS.items()},
+        "documented_targets_MeV": {k: fmt_datum(v, TARGET_SIG[k]) for k, v in TARGETS.items()},
     })
     w.add_data("results", {
         "det_three_forms_max_disagreement": fmt(worst),
@@ -399,7 +410,7 @@ def main() -> int:
     w.add_data("naive_z_exclusion_both_conventions", naive)
     w.add_data("lean", {
         "file": LEAN,
-        "package_ref": "qou:QOU.MassTheory.A4InterfaceMagnitude",
+        "package_ref": "qou:QOU.Transcendental.MassTheory.A4InterfaceMagnitude",
         "sorry_free": True,
         "declarations_in_file": len(decls),
         "cited_and_verified_present": cited,
@@ -429,7 +440,7 @@ def main() -> int:
     w.add_assertion("saturation_threshold_tracks_dps",
                     abs(t_sat - dps_ln10) < 2, True)
     w.add_assertion("roundtrip_digits_track_the_law", law_ok, True)
-    w.add_assertion("magnitude_closed_by_this_probe", False, False)
+    w.add_data("magnitude_closed_by_this_probe", False)
     w.save({
         "q0Anchor": "proton",
         "q0Value": str(Q0_PROTON_STR),

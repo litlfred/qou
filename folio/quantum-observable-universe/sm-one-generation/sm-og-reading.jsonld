@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-og-reading",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-og-reading",
+  "kind": "prose",
+  "title": "Further reading",
+  "cites": [
+    "references/tong-sm-lectures",
+    "references/klute2020-mit-8701",
+    "references/quevedo-schachner2024"
+  ],
+  "text": "sm-og-reading.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,8 @@
+H2 : omega 4166.85 cm^-1, omega x 119.530, x 0.02869, depth n 32.86
+  (i) omega x vs -D2(0)/2: pred 119.530 obs 117.665 miss +1.58 % PASS
+  (ii) nu1: pred 3927.793 obs 4161.166 miss -5.61 % PASS
+  (iii) VQD delta(v) = -0.453 -0.421 -0.384 -0.338 -0.283 -0.213 -0.126 ; spread 0.3264 FAIL
+D2 : omega 2947.14 cm^-1, omega x 59.794, x 0.02029, depth n 47.29
+  (i) omega x vs -D2(0)/2: pred 59.794 obs 59.557 miss +0.40 % PASS
+  (ii) nu1: pred 2827.552 obs 2993.617 miss -5.55 % PASS
+  (iii) VQD delta(v) = -0.647 -0.616 -0.581 -0.543 -0.499 -0.448 -0.389 ; spread 0.2574 FAIL

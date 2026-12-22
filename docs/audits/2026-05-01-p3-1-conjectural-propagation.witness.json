@@ -719,7 +719,7 @@
         "conj:palindromicity-orbital-type",
         "conj:shell-closure-nf-term-count"
       ],
-      "file": "content/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts"
+      "file": "content/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts"
     },
     {
       "label": "prop:b1-figure-8-row-theorem",
@@ -891,7 +891,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.ts"
+      "file": "content/quantum-observable-universe/particles-defined/categorical-neutron-exists.ts"
     },
     {
       "label": "prop:categorical-neutron-unique",
@@ -899,7 +899,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.ts"
+      "file": "content/quantum-observable-universe/particles-defined/categorical-neutron-unique.ts"
     },
     {
       "label": "prop:categorical-proton-exists",
@@ -907,7 +907,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/categorical-proton-exists.ts"
+      "file": "content/quantum-observable-universe/particles-defined/categorical-proton-exists.ts"
     },
     {
       "label": "prop:categorical-proton-unique",
@@ -915,7 +915,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/categorical-proton-unique.ts"
+      "file": "content/quantum-observable-universe/particles-defined/categorical-proton-unique.ts"
     },
     {
       "label": "prop:ch4-lp-dual-binding",
@@ -963,7 +963,7 @@
         "conj:kazhdan-lusztig-classical-limit",
         "conj:hecke-anyonic-substrate"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.ts"
+      "file": "content/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.ts"
     },
     {
       "label": "prop:co-lp-dual-binding",
@@ -1209,7 +1209,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/hadron-half-life.ts"
+      "file": "content/quantum-observable-universe/nuclear-interactions/hadron-half-life.ts"
     },
     {
       "label": "prop:hadron-q-self-correction",
@@ -1217,7 +1217,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.ts"
+      "file": "content/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.ts"
     },
     {
       "label": "prop:hecke-1d-irrep-closed-form-character",
@@ -1280,7 +1280,7 @@
       "conj": [
         "conj:borromean-quark"
       ],
-      "file": "content/quantum-observable-universe/predicted-spectra/integer-stability.ts"
+      "file": "content/quantum-observable-universe/nuclear-interactions/integer-stability.ts"
     },
     {
       "label": "prop:isovector-chiral-residue",

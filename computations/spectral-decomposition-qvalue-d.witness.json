@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T18:07:36.031840+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-21T12:13:18.768983+00:00",
+  "commitSha": "70dc0d584e4d5fb5e5d57a518d20c949efc2192d",
   "assertions": [
     {
       "name": "tr_M^D(e_(1^3)) = 0 (Ocneanu weight of (1^3) vanishes under D)",
@@ -81,8 +81,8 @@
   "durationMs": 3,
   "computation": "spectral-decomposition-qvalue-d",
   "scriptFile": "spectral_decomposition_qvalue_d.py",
-  "scriptHash": "66e3dcf2441a",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "1f9d46945bea",
+  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -97,7 +97,7 @@
     "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -247,13 +247,13 @@
         "N_magic": false,
         "delta_ln_P_D": "0.528803400796493478155455775961251951638729889496192136789765",
         "Q_bare_D_MeV": "0.0855327986126192356890167951581676181208458090399338585852204",
-        "Q_bare_D_err_pct": "-73.1172647915833561652522880352743444948154103026891728996384",
+        "Q_bare_D_err_pct": "-96.9699368404082478614357106975560409390952148022391813639741",
         "Q_bare_D_ln_normalisation_MeV": "0.0900726609761038925229554460716331577953685331656312782167330",
         "Q_combined_D_MeV": "0.315139115488356434462062079380137259747508240847704457836757",
-        "Q_combined_D_err_pct": "-0.952599085911168726761769060521966323818008973911915693887784",
+        "Q_combined_D_err_pct": "-88.8359618827353821342558499993114205820496670069296138672821",
         "combined_rule": "degree-2 shell: Q_bare * F_deg2^D",
-        "Q_exp_MeV": "0.31817",
-        "Q_exp_err_MeV": "0.00013",
+        "Q_exp_MeV": "2.8228058",
+        "Q_exp_err_MeV": "0.0002124",
         "Q_bare_C_HISTORICAL_ln_normalisation_MeV": "0.0230930269481705258884754941858566286947740904584696658946931",
         "Q_bare_C_HISTORICAL_published_formula_MeV": "0.0219290870493731544148798639375636106446654043098502294994842",
         "chain_diagnostics_D": {
@@ -295,13 +295,13 @@
         "N_magic": true,
         "delta_ln_P_D": "0.946776734155148524121411482136603141954136863912798819300110",
         "Q_bare_D_MeV": "0.153139075148971024038483289286908513152117106406043998393084",
-        "Q_bare_D_err_pct": "-70.2064056130406568018515001387337523050355824112754866939526",
+        "Q_bare_D_err_pct": "-86.9738548232735916117648313827957970436989996069299103931996",
         "Q_bare_D_ln_normalisation_MeV": "0.161267305896995326495714473844507294926507017854695841441142",
         "Q_combined_D_MeV": "0.0",
         "Q_combined_D_err_pct": "-100.000000000000000000000000000000000000000000000000000000000",
         "combined_rule": "Pauli (magic N, shell>=5): F_Pauli^D = 0 => Q = 0",
-        "Q_exp_MeV": "0.51400",
-        "Q_exp_err_MeV": "0.00021",
+        "Q_exp_MeV": "1.1756285",
+        "Q_exp_err_MeV": "0.0001723",
         "Q_bare_C_HISTORICAL_ln_normalisation_MeV": "0.190974193280988928551141235810164773470291749715357719482186",
         "Q_bare_C_HISTORICAL_published_formula_MeV": "0.181348669364212242869936226992982362379697270733623373387448",
         "chain_diagnostics_D": {

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "kind": "proof",
+  "title": "Exhaustive freely-reduced $B_3$ linking census, Garside $\\Delta_3$ conjugacy, $2 \\times 2$ Burau Cayley--Hamilton trace contraction, and palindromic Laurent cone positivity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26.zero_linking_pure_len_six_iff",
+  "leanVerified": true,
+  "text": "borromean-pure-braid-uniqueness-and-neutron-orientation-proof.md",
+  "provenance": "authored"
+}

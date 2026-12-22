@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0608400v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "The arXiv abstract page https://arxiv.org/abs/math/0608400 links the licence http://arxiv.org/licenses/assumed-1991-2003/. It grants arXiv a distribution right only and gives no right to republish, so the text is withheld (referenced kind). The PDF is not committed to public qou; it goes to litlfred/qou-private uploads (owner ruling 2026-11-25: 'pdfs stay in qou-private, derived KG is fair use').",
+    "searched": [
+      {
+        "where": "https://arxiv.org/abs/math/0608400",
+        "result": "licence link http://arxiv.org/licenses/assumed-1991-2003/",
+        "on": "2026-12-19"
+      }
+    ],
+    "written_by": "agent (claude-opus-5-5), bean qou-wtgy"
+  },
+  "meta": {
+    "doc_id": "arxiv-math-0608400v3",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-math-0608400v3.pdf",
+    "source_sha256": "5b9a036c167ccac2d04063066d77011e3bec5b0484c187b376559edd72280f87",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

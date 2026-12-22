@@ -41,11 +41,10 @@ section Orthogonality
 
 variable {G R : Type*} [AddCommGroup G] [Fintype G] [CommRing R] [IsDomain R]
 
-open scoped Classical in
-theorem sum_subgroup (H : AddSubgroup G) (χ : AddChar G R) :
+theorem sum_subgroup (H : AddSubgroup G) [DecidablePred (· ∈ H)] [DecidableEq R]
+    (χ : AddChar G R) :
     ∑ x ∈ univ.filter (· ∈ H), χ x =
       if ∀ x ∈ H, χ x = 1 then (Fintype.card H : R) else 0 := by
-  classical
   rw [Finset.sum_subtype (p := (· ∈ H)) _ (by simp)]
   have := AddChar.sum_eq_ite (χ.compAddMonoidHom H.subtype)
   simp only [compAddMonoidHom_apply, AddSubgroup.coe_subtype] at this
@@ -73,14 +72,14 @@ variable {N : ℕ} [NeZero N] {R : Type*} [CommRing R] [IsDomain R]
 def fourier (ψ : AddChar (ZMod N) R) (f : ZMod N → R) (ξ : ZMod N) : R :=
   ∑ x, f x * ψ (x * ξ)
 
-open scoped Classical in
 /-- The indicator function of a subgroup. -/
-noncomputable def ind (H : AddSubgroup (ZMod N)) : ZMod N → R := fun x => if x ∈ H then 1 else 0
+def ind (H : AddSubgroup (ZMod N)) [DecidablePred (· ∈ H)] : ZMod N → R :=
+  fun x => if x ∈ H then 1 else 0
 
-open scoped Classical in
 /-- **The Fourier transform of a subgroup indicator** is `|H|` times the indicator of its
 annihilator `H^⊥ = {ξ | ψ(xξ) = 1 for all x ∈ H}`. A finite character-sum identity. -/
-theorem fourier_ind (ψ : AddChar (ZMod N) R) (H : AddSubgroup (ZMod N)) (ξ : ZMod N) :
+theorem fourier_ind [DecidableEq R] (ψ : AddChar (ZMod N) R) (H : AddSubgroup (ZMod N))
+    [DecidablePred (· ∈ H)] (ξ : ZMod N) :
     fourier ψ (ind H) ξ =
       if ∀ x ∈ H, ψ (x * ξ) = 1 then (Fintype.card H : R) else 0 := by
   have h := sum_subgroup H (ψ.mulShift ξ)
@@ -94,6 +93,9 @@ theorem fourier_ind (ψ : AddChar (ZMod N) R) (H : AddSubgroup (ZMod N)) (ξ : Z
 def lattice (c : ZMod N) : AddSubgroup (ZMod N) := (AddMonoidHom.mulLeft c).range
 
 theorem mem_lattice {c x : ZMod N} : x ∈ lattice c ↔ ∃ y, c * y = x := Iff.rfl
+
+instance instDecidableMemLattice (c : ZMod N) : DecidablePred (· ∈ lattice c) :=
+  fun _ => Fintype.decidableExistsFintype
 
 /-- **The annihilator of a lattice, for a primitive character:** `ψ(xξ) = 1` on all
 multiples `x` of `c` iff `c ξ = 0`. -/
@@ -133,11 +135,10 @@ theorem pow_mul_eq_zero_iff (p n a : ℕ) [NeZero (p ^ n)] (hp : 0 < p) (ha : a 
     push_cast at this
     rw [this, zero_mul]
 
-open scoped Classical in
 /-- **`|H| · |H^⊥| = N`** for a primitive character, from summing `fourier_ind` over `ξ` and
 the orthogonality `Σ_ξ ψ(xξ) = N·[x = 0]`. -/
-theorem card_mul_card_annihilator [CharZero R] {ψ : AddChar (ZMod N) R} (hψ : ψ.IsPrimitive)
-    (H : AddSubgroup (ZMod N)) :
+theorem card_mul_card_annihilator [CharZero R] [DecidableEq R] {ψ : AddChar (ZMod N) R}
+    (hψ : ψ.IsPrimitive) (H : AddSubgroup (ZMod N)) [DecidablePred (· ∈ H)] :
     Fintype.card H * (univ.filter (fun ξ : ZMod N => ∀ x ∈ H, ψ (x * ξ) = 1)).card = N := by
   have key : ∑ ξ, fourier ψ (ind H) ξ = (N : R) := by
     simp only [fourier]
@@ -156,12 +157,11 @@ theorem card_mul_card_annihilator [CharZero R] {ψ : AddChar (ZMod N) R} (hψ : 
   rw [mul_comm] at key
   exact_mod_cast key
 
-open scoped Classical in
 /-- **The lattice family is self-dual at every level:** with `ψ` primitive on `ℤ/p^n` and
 `a ≤ n`, `|p^a ℤ/p^n| · |p^{n−a} ℤ/p^n| = p^n`, and the Fourier transform of `1_{(p^a)}` is
 `|(p^a)|·1_{(p^{n−a})}`. Normalised by the counting measure `1/p^n`, this is
 `(1_{p^a ℤ_p})^ = p^{−a}·1_{p^{−a} ℤ_p}`; at `a = 0` it says `1_{ℤ_p}` is self-dual. -/
-theorem fourier_ind_lattice {p n a : ℕ} [NeZero (p ^ n)] (hp : 0 < p) (ha : a ≤ n)
+theorem fourier_ind_lattice [DecidableEq R] {p n a : ℕ} [NeZero (p ^ n)] (hp : 0 < p) (ha : a ≤ n)
     {ψ : AddChar (ZMod (p ^ n)) R} (hψ : ψ.IsPrimitive) (ξ : ZMod (p ^ n)) :
     fourier ψ (ind (lattice (p ^ a : ZMod (p ^ n)))) ξ =
       (Fintype.card (lattice (p ^ a : ZMod (p ^ n))) : R) *
@@ -170,9 +170,8 @@ theorem fourier_ind_lattice {p n a : ℕ} [NeZero (p ^ n)] (hp : 0 < p) (ha : a 
   simp only [annihilator_lattice hψ, pow_mul_eq_zero_iff p n a hp ha, ind]
   split_ifs <;> simp
 
-open scoped Classical in
-theorem card_lattice_mul_card_lattice [CharZero R] {p n a : ℕ} [NeZero (p ^ n)] (hp : 0 < p)
-    (ha : a ≤ n) {ψ : AddChar (ZMod (p ^ n)) R} (hψ : ψ.IsPrimitive) :
+theorem card_lattice_mul_card_lattice [CharZero R] [DecidableEq R] {p n a : ℕ} [NeZero (p ^ n)]
+    (hp : 0 < p) (ha : a ≤ n) {ψ : AddChar (ZMod (p ^ n)) R} (hψ : ψ.IsPrimitive) :
     Fintype.card (lattice (p ^ a : ZMod (p ^ n))) *
       Fintype.card (lattice (p ^ (n - a) : ZMod (p ^ n))) = p ^ n := by
   have h := card_mul_card_annihilator hψ (lattice (p ^ a : ZMod (p ^ n)))

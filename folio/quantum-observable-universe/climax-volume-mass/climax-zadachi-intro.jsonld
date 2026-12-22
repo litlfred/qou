@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-climax-zadachi-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:climax-zadachi-intro",
+  "kind": "prose",
+  "title": "ÐÐ°Ð´Ð°ÑÐ¸: trefoil crossing energy and building-block $q$-momenta",
+  "text": "climax-zadachi-intro.md",
+  "provenance": "authored"
+}

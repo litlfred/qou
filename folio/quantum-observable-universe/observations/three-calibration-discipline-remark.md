@@ -1,4 +1,4 @@
-## Homogeneity of the chain
+**Homogeneity of the chain**
 
 Induction along the 19-link derivation chain. At each step:
 
@@ -20,13 +20,13 @@ Induction along the 19-link derivation chain. At each step:
 * **Markov trace.** $\mathrm{tr}_M : H_n(q) \to \mathbb{Q}(q)$
   ([jones-markov-trace](#thm:jones-markov-trace)).
 * **Tower.** The mass-tower formula
-  ([mass-endomorphism-tower](#conj:mass-endomorphism-tower)) is
+  ([mass-endomorphism-tower](#ident:mass-endomorphism-tower)) is
   built from Markov-trace expressions, $\Phi_q$-tower terms, and
   rational coefficients in $z$ — all in $\mathbb{Q}(q)$.
 * **Meson sector.** The orthogonal $\mathrm{Vol}(\mathrm{Hopf}) = 0$
   class supplies the single meson scale $m_\pi$, independent of
   $(m_e, q_0)$ (the Hopf-link complement has zero hyperbolic volume).
-  $\mathfrak{Q}_\beta$, the CAL-2 proxy, is reproduced from $m_e$ and the
+  $\mathfrak{Q}_\beta$, the $\mathrm{Cal}_q$ proxy, is reproduced from $m_e$ and the
   already-pinned $q_0$ only as a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). That cross-check uses only fixed scales,
   so the :refterm[descent]{#descent} obstruction
   class

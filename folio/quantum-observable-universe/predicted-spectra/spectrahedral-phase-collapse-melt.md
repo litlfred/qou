@@ -1,4 +1,4 @@
-## The Cosmological Melt
+**The Cosmological Melt**
 
 The rigid algebraic bounds of the Hecke representations govern the stability of matter. This section investigates the topological hierarchy determining when physical structures dissolve as a function of the aether parameter $q$. This hierarchical decay constitutes the cosmological melt.
 

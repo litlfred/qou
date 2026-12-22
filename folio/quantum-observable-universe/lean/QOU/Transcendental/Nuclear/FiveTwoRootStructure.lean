@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
+import QOU.Transcendental.Nuclear.FiveTwoArgSector.BranchIntEqZeroOfRoots
 import QOU.Nuclear.FiveTwoUnitCubic
 import Mathlib.Topology.Order.IntermediateValue
 

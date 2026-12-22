@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bhowmick-mukhopadhyay2019",
+  "type": "article",
+  "title": "Covariant connections on bicovariant differential calculus",
+  "author": [
+    {
+      "family": "Bhowmick",
+      "given": "Jyotishman"
+    },
+    {
+      "family": "Mukhopadhyay",
+      "given": "Sugato"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1912.04689",
+  "note": "arXiv:1912.04689. Left-connection metric compatibility (eq. 25thnov20192) and Prop. 25thnov20191 read from the arXiv TeX source 2026-12-19. ACCESS: arXiv preprint, no full text held (light ingest). UNVERIFIED: journal publication details."
+}

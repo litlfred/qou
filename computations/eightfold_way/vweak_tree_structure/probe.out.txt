@@ -1,0 +1,8 @@
+variants 300
+within 1 sigma: 1
+  a,S,D = (1, (4, 6, 8), '[2]/2') -2.767e-8
+within 1e-4: 1
+  a,S,D = (1, (4, 6, 8), '[2]/2') -2.767e-8
+within 0.100 11
+within 0.0100 3
+within 0.00100 1

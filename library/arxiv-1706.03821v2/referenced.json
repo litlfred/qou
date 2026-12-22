@@ -1,0 +1,145 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The strong coupling from a nonperturbative determination of the $Λ$ parameter in three-flavor QCD",
+    "version": "v2",
+    "document_number": "arXiv:1706.03821v2",
+    "date": "2017-07-12",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1706.03821v2.pdf",
+    "sha256": "e41e01642d69d9bf5bdbb7395043f4f50b128ac9d8956450d0aecd612c7b0d5a",
+    "bytes": 1006340,
+    "mtime": "2026-12-18T15:43:53Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "The strong coupling from a nonperturbative determination of the  parameter in three-flavor QCD",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "Abstract",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "Introduction",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "Strategy",
+      "page": 2
+    },
+    {
+      "level": 3,
+      "title": "Challenge",
+      "page": 2
+    },
+    {
+      "level": 3,
+      "title": "Finite-size schemes",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Running coupling in the three-flavor theory between 200MeV and 100GeV",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Connection to the hadronic world",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "parameters and coupling of five- and six-flavor theories",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "Summary and Conclusions",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgments",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "App: Supplementary material",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "(I) ahad vs. g0 in finite volume",
+      "page": 6
+    },
+    {
+      "level": 3,
+      "title": "Lines of constant physics",
+      "page": 6
+    },
+    {
+      "level": 3,
+      "title": "Simulations and results for ahad",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "(II) aref vs. 0 in large volume",
+      "page": 8
+    },
+    {
+      "level": 3,
+      "title": "Improved coupling in CLS simulations",
+      "page": 8
+    },
+    {
+      "level": 3,
+      "title": "Simulation at the symmetric point and 6/g02=3.85",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "(III) Determination of ref/had",
+      "page": 9
+    },
+    {
+      "level": 3,
+      "title": "Interpolation of ahad and aref",
+      "page": 9
+    },
+    {
+      "level": 3,
+      "title": "Continuum extrapolation of ref/had",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "References",
+      "page": 9
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1706.03821"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the abs page 2026-12-18) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

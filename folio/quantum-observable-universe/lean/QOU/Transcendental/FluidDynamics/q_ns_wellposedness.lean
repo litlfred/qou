@@ -59,6 +59,9 @@ solution exists, is unique, and is smooth.
 
 - [leitner2026] quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.md
   (`thm:q-ns-wellposedness`)
+
+Archimedean step: T3 `q_ns_energy_inequality`. The remaining 4 statement(s) of this file are one per module in the `q_ns_wellposedness/` chain; import `QOU.Transcendental.FluidDynamics.q_ns_wellposedness.CanonicalQNsWellposedness` for all of them.
+
 -/
 
 namespace QOU.FluidDynamics
@@ -206,104 +209,5 @@ theorem q_ns_energy_inequality [ctx : QNsWellposednessContext]
   rw [← ctx.initial_datum sol hsol]
   exact key
 
-/-- **`Δ_q`-spectral decay for transfer-free flows**
-    ([`thm:q-ns-wellposedness`] property (iii), as weakened 2026-11-27):
-    if the nonlinear transfer into mode `k` is nonpositive along the
-    solution, then `|v̂_k(t)| ≤ |v̂_k(0)| · exp(−ν_q [k]_q² t)`.
-
-    **Proved**, from the modal balance.  The hypothesis `hnt` holds for the
-    linear Stokes flow and for Beltrami eigenfields; it does **not** hold
-    for the nonlinear flow in general, where triads move energy between
-    modes. -/
-theorem q_ns_spectral_decay_of_no_transfer [ctx : QNsWellposednessContext]
-    (sol : ℝ → ctx.Velocity × ctx.Pressure) (hsol : ctx.IsSolution sol)
-    (k : ℕ) (hnt : ∀ s, 0 ≤ s → ctx.transfer k (fun s => (sol s).1) s ≤ 0)
-    (t : ℝ) (ht : 0 ≤ t) :
-    ctx.v_hat k (sol t).1
-      ≤ ctx.v_hat k ctx.v₀ * Real.exp (-(ctx.ν_q * (ctx.q_int k) ^ 2) * t) := by
-  have key :=
-    modal_decay_of_deriv_le
-      (a := fun s => ctx.v_hat k (sol s).1)
-      (a' := fun s => ctx.modalRate k (fun s => (sol s).1) s)
-      (c := ctx.ν_q * (ctx.q_int k) ^ 2) (T := t)
-      (ctx.modal_continuousOn sol hsol k t)
-      (fun s hs => ctx.modal_hasDeriv sol hsol k t s hs)
-      (fun s hs => by
-        have h1 := ctx.modal_balance sol hsol k s hs.1
-        have h2 := hnt s hs.1
-        linarith)
-      t ⟨ht, le_rfl⟩
-  rw [← ctx.initial_datum sol hsol]
-  exact key
-
-/-- **Global regularity of the q-deformed Navier--Stokes equation**
-    ([`thm:q-ns-wellposedness`]).
-
-    The block's claim, assembled.  Existence, uniqueness and smoothness
-    are the class's open inputs; the energy inequality is **derived** from
-    the energy balance.  Per-mode spectral decay is no longer a conjunct
-    (owner ruling 2026-11-27): it holds only for transfer-free flows and
-    is stated separately as `q_ns_spectral_decay_of_no_transfer`. -/
-theorem q_ns_wellposedness [ctx : QNsWellposednessContext] :
-    (∃! sol : ℝ → ctx.Velocity × ctx.Pressure, ctx.IsSolution sol) ∧
-    (∀ sol : ℝ → ctx.Velocity × ctx.Pressure, ctx.IsSolution sol →
-      ctx.Smooth (fun t => (sol t).1) ∧
-      (∀ t : ℝ, 0 ≤ t →
-        ctx.norm_sq (sol t).1
-          + 2 * ctx.ν_q * ctx.dissipation (fun s => (sol s).1) t
-          ≤ ctx.norm_sq ctx.v₀)) :=
-  ⟨ctx.existence_uniqueness, fun sol hsol =>
-    ⟨ctx.smooth_of_isSolution sol hsol,
-     fun t ht => q_ns_energy_inequality sol hsol t ht⟩⟩
-
-/-- Canonical resting-fluid instance of `QNsWellposednessContext` at substrate
-    parameter `q = 2` (`ν_q = 1/4 > 0`), with `Velocity = Unit`, `Pressure = Unit`,
-    and unique stationary equilibrium trajectory `sol = fun _ => ((), ())`.
-    Witnesses that all fields and differential hypotheses of
-    `QNsWellposednessContext` are mutually consistent and non-vacuous. -/
-noncomputable def canonicalQNsWellposednessContext : QNsWellposednessContext where
-  q := 2
-  q_gt_one := by norm_num
-  ν_q := (1 - (2 : ℝ)⁻¹) / 2
-  ν_q_eq := rfl
-  ν_q_pos := by norm_num
-  Velocity := Unit
-  Pressure := Unit
-  v₀ := ()
-  norm_sq := fun _ => 0
-  dissipation := fun _ _ => 0
-  v_hat := fun _ _ => 0
-  q_int := fun k => k
-  Smooth := fun _ => True
-  IsSolution := fun sol => sol = fun _ => ((), ())
-  energyRate := fun _ _ => 0
-  dissipationRate := fun _ _ => 0
-  modalRate := fun _ _ _ => 0
-  transfer := fun _ _ _ => 0
-  existence_uniqueness := ⟨fun _ => ((), ()), rfl, fun _ h => h⟩
-  smooth_of_isSolution := fun _ _ => trivial
-  initial_datum := fun _ _ => rfl
-  dissipation_zero := fun _ _ => rfl
-  energy_continuousOn := fun _ _ _ => continuousOn_const
-  energy_hasDeriv := fun _ _ _ t _ => by
-    simpa using (hasDerivWithinAt_const t (Ici t) (0 : ℝ))
-  energy_balance := fun _ _ _ _ => by norm_num
-  modal_continuousOn := fun _ _ _ _ => continuousOn_const
-  modal_hasDeriv := fun _ _ _ _ t _ => by
-    simpa using (hasDerivWithinAt_const t (Ici t) (0 : ℝ))
-  modal_balance := fun _ _ _ _ _ => by norm_num
-
-/-- `QNsWellposednessContext` is non-vacuously inhabitable. -/
-theorem nonempty_qNsWellposednessContext : Nonempty QNsWellposednessContext :=
-  ⟨canonicalQNsWellposednessContext⟩
-
-/-- Concrete evaluation of `q_ns_wellposedness` in `canonicalQNsWellposednessContext`. -/
-theorem canonical_q_ns_wellposedness :
-    letI := canonicalQNsWellposednessContext
-    (∃! sol : ℝ → canonicalQNsWellposednessContext.Velocity ×
-        canonicalQNsWellposednessContext.Pressure,
-      canonicalQNsWellposednessContext.IsSolution sol) :=
-  letI := canonicalQNsWellposednessContext
-  q_ns_wellposedness.1
 
 end QOU.FluidDynamics

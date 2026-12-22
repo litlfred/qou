@@ -1,28 +1,31 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-15T23:05:37.873993+00:00",
-  "commitSha": "a3de2b63555ed5a5181878dd98c1312b17f80b42",
+  "computedAt": "2026-12-20T12:00:03.156131+00:00",
+  "commitSha": "8febf18dd152d0dfff3ecde325a5113d8ccf962e",
   "assertions": [
     {
       "name": "T0_restriction_matches_3_strand",
-      "computed": "1",
-      "expected": "1",
+      "computed": "4.72448e-15",
+      "expected": "0",
       "passed": true,
-      "source": "gg-two-orientations.witness.json"
+      "tolerance": "1e-12",
+      "source": "gg-two-orientations.witness.json (max |character difference|)"
     }
   ],
   "allPassed": true,
   "durationMs": 4,
   "computation": "gg-four-strand",
   "scriptFile": "gg_four_strand_probe.py",
-  "scriptHash": "671fc16e3717",
-  "scriptCommitSha": "68477d08ea6d9e4413cf706009e340df8e894b61",
+  "scriptHash": "b3ccc18ac29f",
+  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
@@ -33,7 +36,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -28343,5 +28346,6 @@
       "chi31": "2.97677705669",
       "min_char": "0.99425702"
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

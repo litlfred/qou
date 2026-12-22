@@ -67,7 +67,7 @@ def main():
             r["symmetric"] = bool(sp.simplify(rat - 1) == 0)
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False), flush=True)
-    res = {"producer": "computations/probes/gg_twist_channel_np_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/gg_twist_channel_np_probe.py", "bean": "qou-99qc",
            "preregistration": "ε-L1", "arithmetic": "exact (sympy over Q(q)); q0 only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

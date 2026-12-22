@@ -17,6 +17,9 @@
     "papers/leitner2005-formal-groups/blocks/def-multiplicative-basis",
     "papers/leitner2005-formal-groups/blocks/def-additive-basis"
   ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-change-of-basis"
+  ],
   "cites": [
     "references/leitner2005",
     "references/dieudonne1973"

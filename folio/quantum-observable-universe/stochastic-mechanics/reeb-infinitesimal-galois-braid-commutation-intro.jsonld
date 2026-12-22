@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-reeb-infinitesimal-galois-braid-commutation-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:reeb-infinitesimal-galois-braid-commutation-intro",
+  "kind": "prose",
+  "title": "The Reeb infinitesimal and motivic-Galois braid commutation",
+  "text": "reeb-infinitesimal-galois-braid-commutation-intro.md",
+  "provenance": "authored"
+}

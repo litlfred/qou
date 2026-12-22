@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner"
   ],
   "leanRef": "qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner",
+  "leanVerified": true,
   "text": "folded-walk-jet-cutoff-and-interval-pruner-proof.md",
   "provenance": "authored"
 }

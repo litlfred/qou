@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T01:40:03.766954+00:00",
-  "commitSha": "b592952fd42fb7beef15ee3a6f8338ed088acd8b",
+  "computedAt": "2026-12-16T21:40:16.926597+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "yekutieli_hinge_and_kite_identities_exact_80dps",
@@ -38,15 +38,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "high-energy-folding-rebound",
   "scriptFile": "high_energy_folding_rebound_probe.py",
   "scriptHash": "c3c85d4a66bf",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "f5d2cd960dc2b9a6b859f0459b8151af4eb04971",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -58,7 +58,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -248,10 +248,10 @@
       "pp_to_pp_pi0_threshold_comparison": {
         "m_pi0_PDG2024_MeV": "134.9768",
         "m_pi0_PDG2024_unc_MeV": "0.0005",
-        "T_lab_threshold_MeV": "279.662263799915372486409312587837189290227313374982276062313",
+        "T_lab_threshold_MeV": "279.662263799915372486409312587837189290227313374982270466704",
         "subthreshold_elasticity_pred": "1 (eta = 1, e_fold^2 = 1 for T_lab < T_lab^th)",
-        "e_fold_sq_at_Tlab_400_MeV": "0.290887765970170229969057104678587155403643141613711199964815",
-        "e_fold_sq_at_Tlab_600_MeV": "0.516603553285563984533800473876314984840884033531505514035925",
+        "e_fold_sq_at_Tlab_400_MeV": "0.290887765970170229969057104678587155403643141613711218783947",
+        "e_fold_sq_at_Tlab_600_MeV": "0.516603553285563984533800473876314984840884033531505532079167",
         "exp_source": "PDG 2024 & Nijmegen NN PWA (elastic eta = 1 below 279.66 MeV; sharp inelastic onset + repulsive core)"
       }
     }

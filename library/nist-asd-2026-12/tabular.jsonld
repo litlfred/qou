@@ -1,0 +1,461 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/nist-asd-2026-12/tabular",
+  "format": "csv",
+  "source": {
+    "file": "library/nist-asd-2026-12/source/source.json",
+    "sha256": "cac99c288b5a745c393a3934290f5efe860d214e045d6fb04be7f22935a12821",
+    "bytes": 13104,
+    "edition": "ASD ver. 5.12",
+    "publisher": "National Institute of Standards and Technology",
+    "primaryUrl": "https://physics.nist.gov/PhysRefData/ASD/levels_form.html",
+    "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12). National Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.18434/T4W30F",
+    "access": {
+      "$schema": "folio-remote-access/v1",
+      "authority": {
+        "name": "NIST Physical Measurement Laboratory",
+        "homepage": "https://physics.nist.gov/asd"
+      },
+      "edition": {
+        "label": "ASD ver. 5.12",
+        "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12). National Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.18434/T4W30F"
+      },
+      "locator": {
+        "primaryUrl": "https://physics.nist.gov/PhysRefData/ASD/levels_form.html",
+        "transport": "direct"
+      },
+      "retrieval": {
+        "retrievedAt": "2026-12-19",
+        "tool": "HTTPS GET of the per-spectrum URLs listed in source/source.json"
+      },
+      "integrity": {
+        "sha256": "cac99c288b5a745c393a3934290f5efe860d214e045d6fb04be7f22935a12821",
+        "bytes": 13104
+      },
+      "terms": {
+        "file": "library/nist-asd-2026-12/licence.json",
+        "status": "stated",
+        "citationRequirement": "cite the NIST ASD as in source/source.json (DOI 10.18434/T4W30F) and acknowledge NIST"
+      },
+      "format": {
+        "id": "csv",
+        "layoutKind": "header-row",
+        "layout": "NIST ASD energy1.pl format=2 CSV; each cell is written =\"...\" by NIST and read as its text"
+      },
+      "selection": {
+        "language": "all",
+        "expectedRows": 2709,
+        "rationale": "every level row NIST returned for the twenty spectra in source/source.json"
+      },
+      "transform": {
+        "tool": "scripts/ingest-reference-datasets.py",
+        "valueRule": "decimal-strings"
+      },
+      "output": {
+        "values": "library/nist-asd-2026-12/values.json",
+        "tabular": "library/nist-asd-2026-12/tabular.jsonld",
+        "rows": 2709
+      },
+      "checks": [
+        {
+          "id": "hash-matches-source",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "sha256 of each CSV equals its entry in source/source.json, and source.sha256 is that index's sha256 (recomputed on every ingest run)"
+        },
+        {
+          "id": "rerun-reproduces-record",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "python3 scripts/ingest-reference-datasets.py --check regenerates every file of the entry from the source and compares byte for byte"
+        },
+        {
+          "id": "row-count-matches-selection",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "2709 rows parsed from the source equal the 2709 in values.json and in the tabular sheet"
+        },
+        {
+          "id": "terms-recorded",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "licence.json present and in check-source-licence's shape"
+        },
+        {
+          "id": "no-float-in-values",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "every value is a decimal string as the source prints it; the ingest script never constructs a float for a value"
+        },
+        {
+          "id": "record-schema-valid",
+          "ran": false,
+          "evidence": "folio-tabular-records/v1 and folio-remote-access/v1 validators need the composed checkout; folio-remote-access/v1 was validated with its own test copy only"
+        },
+        {
+          "id": "blind-round-trip",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "a blind checker given only the entry directory reconstructed the source, route, selection, terms and field meanings; see the audit doc for round 1 (gaps found) and round 2"
+        }
+      ]
+    },
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
+  },
+  "sheets": [
+    {
+      "name": "Al III",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 84,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Ar VIII",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 72,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "B III",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 150,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Be II",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 258,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "C IV",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 107,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Ca II",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 72,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Ca X",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 52,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Cl VII",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 47,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "F VII",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 77,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "K I",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 299,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "K IX",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 42,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Li I",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 182,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Mg II",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 149,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "N V",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 151,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Na I",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 430,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Ne VIII",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 178,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "O VI",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 148,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "P V",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 68,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "S VI",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 88,
+      "columns": 8,
+      "shape_source": "counted"
+    },
+    {
+      "name": "Si IV",
+      "headers": [
+        "Configuration",
+        "Term",
+        "J",
+        "Prefix",
+        "Level (cm-1)",
+        "Suffix",
+        "Uncertainty (cm-1)",
+        "Reference"
+      ],
+      "rows": 55,
+      "columns": 8,
+      "shape_source": "counted"
+    }
+  ],
+  "n_sheets": 20,
+  "header_vocabulary": [
+    "Configuration",
+    "Term",
+    "J",
+    "Prefix",
+    "Level (cm-1)",
+    "Suffix",
+    "Uncertainty (cm-1)",
+    "Reference"
+  ],
+  "narrative": [
+    {
+      "text": "NIST Atomic Spectra Database (ver. 5.12) energy-level tables for twenty one-valence spectra, one sheet per spectrum, as NIST's CSV output (format=2) prints them: Configuration, Term, J, Prefix, Level (cm-1), Suffix, Uncertainty (cm-1), Reference. The raw CSVs and the owner's line-list extracts are kept under source/, indexed with their URLs and sha256 in source/source.json. values.json is the parsed copy keyed by spectrum (decimal strings, never floats). Comparison data only: no value enters a derivation or a proof.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
+}

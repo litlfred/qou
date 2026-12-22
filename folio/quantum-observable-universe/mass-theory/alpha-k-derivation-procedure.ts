@@ -2,13 +2,15 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:alpha-k-derivation-procedure",
+  proofs: ["prf:alpha-k-derivation-procedure-sketch"],
   title:
-    "Linear-system procedure for Jones--Markov weights $y_\\lambda$ and stratum prefactors $\\alpha_k$ at $H_n(R, q)$",
+    "Stratum prefactors $\\alpha_k$ as Markov pairings of the Jones--Markov weights at $H_n(R, q)$",
   lean: {
     ref: "qou:QOU.BraidKnot.alpha_k_derivation_procedure",
     validation: "not_checked",
   },
   uses: [
+    "prop:jones-markov-weights-unique",
     "conj:mass-tower-coefficient-stratification",
     "prop:spectral-sequence-h3-explicit",
   ],
@@ -22,6 +24,11 @@ export default conjecture({
     "parameterised",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body: "**Split (owner card tap 2026-12-15T17:59:29Z, verbatim option \"Split: proposition plus conjecture\" on \"Choose how to record the proved part of the alpha-k procedure\").** The unique-weights half is now prop:jones-markov-weights-unique (Lean n <= 5, cited for all n); this conjecture keeps only the alpha_k step, which is what depends on the depth-k representatives. The old wording is in fsh-guts (superseded-wording/2026-12-15-braid-pullback-c).",
+    },
     {
       kind: "status",
       date: "2026-11-20",

@@ -1,0 +1,15 @@
+{
+ "url": "https://arxiv.org/e-print/2307.13670v1",
+ "content_type": "application/gzip",
+ "sha256": "e3fc8cda57e5ab662d3867760bae0aa58797078e74c83975c9dc2b60341c6319",
+ "bytes": 28386,
+ "fetched": "2026-12-19T14:41:18+00:00",
+ "files": [
+  {
+   "path": "files/main.tex",
+   "role": "tex",
+   "sha256": "81e0d5e5876007326d728ea905d01096f5e5ea527af5a108cc101a3e3d2c489a",
+   "bytes": 64946
+  }
+ ]
+}

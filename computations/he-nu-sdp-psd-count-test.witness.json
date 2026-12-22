@@ -214,12 +214,12 @@
     "computations/lp_dual_solver.py (operator-selection SDP)"
   ],
   "discipline": "EXPLORATORY — derive-or-refute, no fit, no forced ⁴He number.",
-  "scriptHash": "b54ecdb30a74",
-  "scriptCommitSha": "df5a7ee4e5afd270a076f40e49f4f5dc78d65bfe",
-  "commitSha": "13ede8b3ca7bd8ee65ebec337018a0e9607ebd98",
-  "computedAt": "2026-08-30T11:37:37.427125+00:00",
+  "scriptFile": "he_nu_sdp_psd_count_test.py",
+  "scriptHash": "a0fc99d067a2",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-20T21:52:04.681940+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "he_nu_sdp_psd_count_test.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

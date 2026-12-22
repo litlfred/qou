@@ -5,17 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/sec-categorical-dirac-operator-intro",
+  "@id": "papers/quantum-observable-universe/blocks/prose-categorical-dirac-operator-intro",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"
   ],
-  "label": "sec:categorical-dirac-operator-intro",
+  "label": "prose:categorical-dirac-operator-intro",
   "kind": "prose",
-  "cites": [
-    "references/chakraborty-pal2003",
-    "references/dabrowski-landi-sitarz-vansuijlekom-varilly2005"
-  ],
+  "title": "Uniqueness of the Dirac operator",
   "text": "categorical-dirac-operator-intro.md",
   "provenance": "authored"
 }

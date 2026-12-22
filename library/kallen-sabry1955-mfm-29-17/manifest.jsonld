@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/kallen-sabry1955-mfm-29-17",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Fourth order vacuum polarization",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2020-29/MFM%2029-17.pdf",
+        "result": "no licence statement found; copyrighted by default, so fair use only",
+        "on": "2026-12-18"
+      },
+      {
+        "where": "gymarkiv.sdu.dk (Royal Danish Academy archive scan)",
+        "result": "no licence statement on the PDF or hosting page; copyrighted by default, so fair use only",
+        "on": "2026-12-19"
+      }
+    ],
+    "note": "Licence not established: recorded by reference under fair use (owner 2026-12-04, light ingest). No PDF committed. The PDF was fetched from gymarkiv.sdu.dk (Royal Danish Academy archive scan) on 2026-12-19 and read once by referenced-source.py to write referenced.json (sha256 5bca1382aac4b61c568296488872149da5e98d9c1a3d9da4db8b1e662a2b427d); manifest.jsonld written by gen-library-jsonld.ts --entry.",
+    "written_by": "alpha-em prior-art intake (decision card tapped 2026-12-18 14:33Z, 'Add all and ingest top five')"
+  },
+  "meta": {
+    "doc_id": "kallen-sabry1955-mfm-29-17",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "kallen-sabry1955-mfm-29-17.pdf",
+    "source_sha256": "5bca1382aac4b61c568296488872149da5e98d9c1a3d9da4db8b1e662a2b427d",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

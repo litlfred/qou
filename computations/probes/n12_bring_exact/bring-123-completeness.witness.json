@@ -1,0 +1,100 @@
+{
+ "C1_ch1_all_Q": {
+  "ideal_degree_with_mult": 324,
+  "distinct": 174,
+  "ms": 130837
+ },
+ "C1_ch1_33_Q": {
+  "ideal_degree_with_mult": 150,
+  "distinct": 150,
+  "ms": 23445
+ },
+ "C1_ch2_all_modp": {
+  "ideal_degree_with_mult": 324,
+  "distinct": 174,
+  "ms": 17197
+ },
+ "C1_ch2_33_modp": {
+  "ideal_degree_with_mult": 150,
+  "distinct": 150,
+  "ms": 1869
+ },
+ "C1_ch1_all_Q_factors": {
+  "squarefree": true,
+  "factor_degrees": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4,
+   8,
+   8,
+   8,
+   12,
+   12,
+   24,
+   24,
+   24,
+   24
+  ]
+ },
+ "C1_ch1_33_Q_factors": {
+  "squarefree": true,
+  "factor_degrees": [
+   2,
+   4,
+   8,
+   8,
+   8,
+   12,
+   12,
+   24,
+   24,
+   24,
+   24
+  ]
+ },
+ "C2": {
+  "ch1_loci_in_ch2:h.R:p=1073741827": true,
+  "ch1_loci_in_ch2:h.R:p=0": true,
+  "ch1_loci_in_ch2:h.Q:p=1073741827": true,
+  "ch1_loci_in_ch2:h.Q:p=0": true,
+  "ch1_loci_in_ch2:Z.R:p=1073741827": true,
+  "ch1_loci_in_ch2:Z.R:p=0": true,
+  "ch1_loci_in_ch2:Z.Q:p=1073741827": true,
+  "ch1_loci_in_ch2:Z.Q:p=0": true,
+  "ch1_loci_in_ch2:g.(R-Q):p=1073741827": true,
+  "ch1_loci_in_ch2:g.(R-Q):p=0": true,
+  "ch2_loci_in_ch1:h.R:p=1073741827": true,
+  "ch2_loci_in_ch1:h.R:p=0": true,
+  "ch2_loci_in_ch1:h.Q:p=1073741827": true,
+  "ch2_loci_in_ch1:h.Q:p=0": true,
+  "ch2_loci_in_ch1:Z.R:p=1073741827": true,
+  "ch2_loci_in_ch1:Z.R:p=0": true,
+  "ch2_loci_in_ch1:Z.Q:p=1073741827": true,
+  "ch2_loci_in_ch1:Z.Q:p=0": true,
+  "ch2_loci_in_ch1:g.(R-Q):p=1073741827": true,
+  "ch2_loci_in_ch1:g.(R-Q):p=0": true
+ },
+ "C2_all_empty": true,
+ "C3_number_of_distinct_eigen_pairs": 24,
+ "C3_eigen_pairs_solve_system_exactly": true,
+ "C3_eigen_pairs_avoid_chart1_exclusions": true,
+ "C4_roots": 174,
+ "C4_eigen": 24,
+ "C4_33": 150,
+ "C4_33_planes": 75,
+ "C4_33_S5_orbit_sizes": [
+  15,
+  60
+ ],
+ "pass": "True",
+ "conclusion": "the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; there are 75 canonical divisors of profile {3,3}"
+}

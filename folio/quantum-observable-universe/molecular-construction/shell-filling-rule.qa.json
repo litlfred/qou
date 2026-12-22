@@ -1,0 +1,56 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1e0fa34fe747",
+          "ts": "5902a5acb68b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-shell-filling-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:24:18.379Z",
+        "reviewed_sha": "3ecb56c673f822ba09957e5cbeb87398b32651e5",
+        "evidence": "Program, free multipliers y_0/y_n, dual form, zero gap Z*y_0 and per-site complementary slackness match shell_filling_lp_fill_to_level, but the statement says 'any primal optimum fills sites up to the level of the dual optimum' (fixed y* from x*: exists-y forall-x), whereas the Lean proves only, for the recorded optimum x, the existence of a dual optimum l with complementary slackness (forall-x exists-l); the proof narrative likewise treats only x* with its own y*.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "94c0cd57b9dc",
+          "ts": "5902a5acb68b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-shell-filling-4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:25:12.997Z",
+        "reviewed_sha": "3ecb56c673f822ba09957e5cbeb87398b32651e5",
+        "evidence": "Statement, title, dual form, free multipliers, hypotheses and the forall-x* exists-y* order match shell_filling_lp_fill_to_level; but the proof's closing sentence 'The multiplier y_0^* sets the level, and the optimum fills sites up to that level' claims sites with Phi_1^(s) > y_0^* are empty, whereas Lean only proves emptiness above the site-dependent penalised level sum_i l_i A_{is} = y_0^* + sum_n G_{n,s} y_n^*.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "94c0cd57b9dc",
+          "ts": "5902a5acb68b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-shell-filling-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:26:05.851Z",
+        "reviewed_sha": "3ecb56c673f822ba09957e5cbeb87398b32651e5",
+        "evidence": "Statement, title and proof match shell_filling_lp_fill_to_level over ElectronAssignmentLP: real x>=0, all-ones count row with rhs Z, zero-rhs penalty rows, free multipliers, dual max Z*y_0 s.t. y_0+sum_n G_{n,s} y_n <= Phi_1^(s), and for the optimum x* there is a dual optimum y* (forall-x exists-y) with zero gap and complementary slackness at the site-dependent penalised level. Ground state = LP optimum is an explicit modelling assumption; the proof's weak-duality, strong-duality and CS steps mirror lp_weak_duality, lp_strong_duality_uncond and shell_filling_complementary_slackness.",
+        "notes": "fresh reviewer 2026-12-19"
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T01:26:05.851Z"
+}

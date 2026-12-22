@@ -39,7 +39,7 @@ theorem thm_muon_n5_connector_and_frechet
      (B.σ₀ ^ 2)⁻¹ * B.muonElectronConnector * B.σ₀ ^ 2 = B.pseudoAnosovV ∧
      (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 2) * B.σ₀ ^ 2 = B.figureEightBraid ∧
      (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 3) * B.σ₀ ^ 2 = B.borromeanCoreBraid ∧
-     B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV) ∧
+     B.tauMuonConnector = B.σ₀ ^ 2) ∧
     (qv * (qv - 1) * dmMu = -(2 * mMu * dq) ∧
      mMu * cP = rpe + k12 ∧
      (2 * cP - qv * (qv - 1) * cPDeriv) * dmMu = 2 * dk12 ∧

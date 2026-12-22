@@ -86,7 +86,9 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 # Reused machinery from the Occam baseline (do NOT modify upstream).
 from rho_k_h3a_refinement import (  # noqa: E402
     chi_numeric,
@@ -103,8 +105,6 @@ from experimental_constants import m_n_derived_3input  # noqa: E402
 from crystal_basis import crystal_B  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from partition_utils import hook_lengths_with_cells as hook_lengths  # noqa: E402
-
-set_compute_dps()
 
 
 # ---------------------------------------------------------------------
@@ -200,6 +200,7 @@ def selftest_crystal_dim(n: int = 6) -> list[dict]:
 
 
 def main() -> int:
+    set_compute_dps(85)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--symbolic", action="store_true",
@@ -493,24 +494,24 @@ def main() -> int:
             "n_crossings": len(crossings),
             "n_partitions": len(parts),
             "compute_status": "deuteron",
-            "M_codata_MeV": str(M_D_MEV),
-            "m_e_MeV": str(M_E_MEV),
-            "m_p_MeV": str(M_P_MEV),
-            "m_n_MeV": str(m_n_derived_3input),
+            "M_codata_MeV": fmt_datum(M_D_MEV, 10),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(m_n_derived_3input, 11),
         },
         "data": {
-            "abs_tr_M_at_q0_50dps": str(abs_tr_M),
-            "rho_K_LO": str(rho_K_LO),
-            "rho_K_codata": str(rho_K_codata),
-            "delta_rho_residual": str(delta_rho),
-            "M_LO_pred_MeV": str(M_pred_LO),
-            "M_LO_err_pct": str(err_pct_LO),
-            "binding_gap_MeV": str(M_pred_LO - M_D_MEV),
-            "target_sum_y_chi_Delta": str(target),
+            "abs_tr_M_at_q0_50dps": fmt(abs_tr_M),
+            "rho_K_LO": fmt(rho_K_LO),
+            "rho_K_codata": fmt(rho_K_codata),
+            "delta_rho_residual": fmt(delta_rho),
+            "M_LO_pred_MeV": fmt(M_pred_LO),
+            "M_LO_err_pct": fmt(err_pct_LO),
+            "binding_gap_MeV": fmt(M_pred_LO - M_D_MEV),
+            "target_sum_y_chi_Delta": fmt(target),
             "schur_weyl_check": {
-                "sum_y_chi": str(sw_sum),
-                "tr_M": str(tr_M),
-                "abs_residual": str(sw_err),
+                "sum_y_chi": fmt(sw_sum),
+                "tr_M": fmt(tr_M),
+                "abs_residual": fmt(sw_err),
                 "match_at_1e_40": bool(sw_match),
             },
             "crystal_self_test": {
@@ -635,7 +636,8 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
+    atomic_write_json(out, witness, indent=2)
     print(f"\n  Wrote {out.name} ({out.stat().st_size} bytes).")
     print("=" * 96)
     return 0 if sw_match else 2

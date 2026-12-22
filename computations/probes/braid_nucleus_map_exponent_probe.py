@@ -111,7 +111,8 @@ mp.dps = 40
 
 # CODATA, MeV. Used only to put the extensive coefficient in energy units;
 # no fit enters through it.
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 
 # Strands per nucleon. Not a free parameter: the corpus's ⁴He braid words carry
 # n_strands = 12 at A = 4 (`computations/atom_braid_words.py`), and

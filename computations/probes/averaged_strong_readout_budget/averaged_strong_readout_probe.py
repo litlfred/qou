@@ -271,6 +271,9 @@ def main() -> int:
     }
     name = "averaged-strong-readout" + ("-ame-full" if args.ame_full else "") + (
         "" if args.max_a >= 10**6 else f"-maxA{args.max_a}") + ".witness.json"
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at mtc.q_at, the proton default"})
     (HERE / name).write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     print(f"wrote {name}  ({time.time()-t0:.0f}s)", flush=True)
     return 0

@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/nucleus_bond_valence/compare_ame.py",
+ "scriptFile": "computations/probes/nucleus_bond_valence/compare_ame.py",
  "comparison_only": true,
  "q0Anchor": "proton",
  "reads_AME": true,

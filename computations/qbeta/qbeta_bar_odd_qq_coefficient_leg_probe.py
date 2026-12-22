@@ -81,11 +81,12 @@ for _s in (str(_HERE), str(_HERE.parent), str(_HERE.parent / "substrate")):
         sys.path.insert(0, _s)
 import _path_bridge  # noqa: F401, E402
 from mpmath import mp, mpf  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV, Q_BETA_MEV_ERR  # noqa: E402
 from codata_2022_source import (  # noqa: E402
     M_N_MEV_AME_DERIVED, M_N_MINUS_P_MEV, M_P_MEV, M_E_MEV as M_E_SRC, Q_BETA_MEV_AME,
+    Q_BETA_MEV_AME_ERR,
 )
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import Q_NEUTRON_MEV  # noqa: E402
@@ -243,7 +244,10 @@ def main() -> int:
     Q_odd = mpf(str(sp.N(val, mp.dps + 5))) * me
     a_at = mpf(str(sp.N(a_n.subs(q, q0), 30)))
     b_at = mpf(str(sp.N(b_n.subs(q, q0), 30)))
-    Q_ame = mpf(str(Q_BETA_MEV))
+    # AME-2020 is named explicitly: since owner ruling 2026-11-20 ("CODATA 2022",
+    # qou-0e2p) codata_constants.Q_BETA_MEV carries the CODATA-2022 registry value,
+    # so reading it here made every AME-vs-CODATA comparison below compare CODATA with itself.
+    Q_ame = mpf(str(Q_BETA_MEV_AME))
     err_ame = Q_odd / Q_ame - 1
     print(f"    (a, b) at the proton pin = ({mp.nstr(a_at, 12)}, {mp.nstr(b_at, 12)})")
     print(f"    Q_beta[eps_odd, Delta_L] = {mp.nstr(Q_odd, 20)} MeV   residual vs AME = {mp.nstr(100*err_ame, 8)} %")
@@ -275,8 +279,8 @@ def main() -> int:
           abs(dropped - mpf("0.69e-9")) < mpf("1e-14")
           and abs(rel_7118 - dropped / Q_ame) < mpf("1e-12"),
           f"dropped/Q = {mp.nstr(dropped/Q_ame, 4)} = witness-vs-AME rel {mp.nstr(rel_7118, 4)}")
-    check("Q_BETA_MEV is σ-limited (quoted to σ/6), not truncated",
-          abs(mpf(str(Q_BETA_MEV_ERR)) / mpf("1e-8") - 61) < mpf("1e-9"),
+    check("Q_BETA_MEV_AME is σ-limited (quoted to σ/6), not truncated",
+          abs(mpf(str(Q_BETA_MEV_AME_ERR)) / mpf("1e-8") - 61) < mpf("1e-9"),
           f"0.78233341(61): last quoted digit 1e-8 = σ/61 — a truncated value would carry digits below σ")
     check("the witness's own reference is a float64 path (NO-FLOAT64 defect lives THERE)",
           isinstance(Q_NEUTRON_MEV, float),
@@ -287,7 +291,7 @@ def main() -> int:
     q_reg = mpf(row.value_str) - mpf(row_e.value_str)
     q_reg_err = mp.sqrt(mpf(row.uncertainty_str)**2 + mpf(row_e.uncertainty_str)**2)
     shift_ppb = (q_reg / Q_ame - 1) * mpf(10)**9
-    sigma_comb = mp.sqrt(q_reg_err**2 + mpf(str(Q_BETA_MEV_ERR))**2)
+    sigma_comb = mp.sqrt(q_reg_err**2 + mpf(str(Q_BETA_MEV_AME_ERR))**2)
     print(f"    registry (m_n−m_p) − m_e = {mp.nstr(q_reg, 14)} ± {mp.nstr(q_reg_err, 3)} MeV;  vs AME {mp.nstr(shift_ppb, 6)} ppb = {mp.nstr((q_reg-Q_ame)/sigma_comb, 3)} σ")
     # expected value DERIVED from the corpus's own registry-checked literal
     # (codata_2022_source.M_N_MINUS_P_MEV, audited by codata_table_vintage_audit), not copied
@@ -295,6 +299,10 @@ def main() -> int:
     check("CODATA-2022 registry Q_beta = (m_n - m_p) - m_e = codata_2022_source.M_N_MINUS_P_MEV - M_E_MEV, +191 ppb from AME, 0.2σ combined",
           abs(q_reg - q_reg_corpus) < mpf("1e-14") and abs(shift_ppb - 191) < 1,
           f"{mp.nstr(shift_ppb, 6)} ppb, {mp.nstr((q_reg-Q_ame)/sigma_comb, 3)} σ — consistent, DIFFERENT dataset")
+
+    check("codata_constants.Q_BETA_MEV is the CODATA-2022 registry value (owner 2026-11-20, qou-0e2p)",
+          abs(mpf(str(Q_BETA_MEV)) - q_reg) < mpf("1e-14"),
+          f"Q_BETA_MEV = {Q_BETA_MEV} MeV")
 
     # what adopting it would do to c_3 through the 1/u³ ladder-extraction divisor
     q0m = Q_MP
@@ -304,7 +312,7 @@ def main() -> int:
     u = bm * hbar**2
     dc3 = (q_reg / Q_ame - 1) / u**3
     print(f"    u = {mp.nstr(u, 10)};  Δc_3 ≈ (ΔQ/Q)/u³ = {mp.nstr(dc3, 8)}  on c_3 ≈ −2.069 (≈ {mp.nstr(100*dc3/mpf('2.0693'), 4)} %)")
-    check("adopting the registry Q_beta moves c_3 by ≈ +0.31 (≈ 15 %) — a blast radius, put to the owner",
+    check("adopting the registry Q_beta moves c_3 by ≈ +0.31 (≈ 15 %) — adopted (owner 2026-11-20; c_3 re-derived 2026-12-06, PRs #12428/#12448)",
           mpf("0.25") < dc3 < mpf("0.40"), f"Δc_3 = {mp.nstr(dc3, 8)} to leading order in u")
 
     # ---- witness ----------------------------------------------------------
@@ -323,7 +331,9 @@ def main() -> int:
         "0.78233341(61) is sigma-limited, not truncated; the 8.8e-10 is the rounding of the "
         "derived m_n literal inside the witness's own float64 reference Q_NEUTRON_MEV. The "
         "CODATA-2022 registry gives Q_beta = 0.78233355931(38), +191 ppb (0.3 sigma), which "
-        "would move c_3 by ~+0.31 through 1/u^3 — a dataset choice put to the owner, not made.")
+        "moves c_3 by ~+0.31 through 1/u^3. The owner adopted it on 2026-11-20 (qou-0e2p) and c_3 "
+        "was re-derived on it on 2026-12-06 (PRs #12428, #12448); codata_constants.Q_BETA_MEV now "
+        "carries it, and the AME value is read from codata_2022_source.Q_BETA_MEV_AME.")
     wb.add_parameter("q0_pin", "proton (q_parameter.Q_50_DIGIT_STR), exact Rational at readout")
     wb.add_parameter("convention", "D: z_D = q^3/(q^2+1); augmentation z = q")
     wb.add_parameter("tower_status", "ORDER-ZERO-ONLY at n=3 (H_3), the algebra D7 names for the decay channel")
@@ -340,7 +350,7 @@ def main() -> int:
         "status": "diagnostic readout; not proposed, not wired (NO FITTING)",
     })
     wb.add_data("q_beta_references", {
-        "codata_constants_Q_BETA_MEV": str(Q_BETA_MEV), "err": str(Q_BETA_MEV_ERR),
+        "codata_constants_Q_BETA_MEV": fmt_datum(Q_BETA_MEV, 8), "err": fmt_datum(Q_BETA_MEV_ERR, 2),  # data, qou-rj7d
         "precision_status": "sigma-limited (quoted to sigma/6), NOT truncated — #7118 §5 corrected",
         "witness_reference_Q_NEUTRON_MEV": repr(Q_NEUTRON_MEV),
         "witness_reference_type": type(Q_NEUTRON_MEV).__name__,
