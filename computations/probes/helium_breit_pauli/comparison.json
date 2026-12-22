@@ -1,0 +1,53 @@
+{
+ "comparison_only": true,
+ "inputs": {
+  "alpha": "CODATA 2022",
+  "hartree_cm": "CODATA 2022",
+  "me_over_malpha": "CODATA 2022",
+  "IE_measured_cm": "198310.66637"
+ },
+ "rows": [
+  {
+   "omega": 4,
+   "alpha2_coulomb_part": "-2.4872653188",
+   "alpha2_breit_part": "0.533654059222",
+   "alpha2_total": "-1.95361125958",
+   "IE_cm_nonrel_inf": "198342.241477",
+   "gap_cm_nonrel_inf": "31.5751",
+   "IE_cm_+mass": "198310.2684",
+   "gap_cm_+mass": "-0.39797",
+   "IE_cm_+mass+coulomb_a2": "198315.963226",
+   "gap_cm_+mass+coulomb_a2": "5.29686",
+   "IE_cm_+mass+coulomb_a2+breit": "198309.72624",
+   "gap_cm_+mass+coulomb_a2+breit": "-0.94013"
+  },
+  {
+   "omega": 6,
+   "alpha2_coulomb_part": "-2.48139332514",
+   "alpha2_breit_part": "0.530237753011",
+   "alpha2_total": "-1.95115557213",
+   "IE_cm_nonrel_inf": "198344.42529",
+   "gap_cm_nonrel_inf": "33.7589",
+   "IE_cm_+mass": "198312.45243",
+   "gap_cm_+mass": "1.78606",
+   "IE_cm_+mass+coulomb_a2": "198318.078628",
+   "gap_cm_+mass+coulomb_a2": "7.41226",
+   "IE_cm_+mass+coulomb_a2+breit": "198311.881569",
+   "gap_cm_+mass+coulomb_a2+breit": "1.2152"
+  },
+  {
+   "omega": 8,
+   "alpha2_coulomb_part": "-2.48085614862",
+   "alpha2_breit_part": "0.529446081927",
+   "alpha2_total": "-1.95141006669",
+   "IE_cm_nonrel_inf": "198344.558732",
+   "gap_cm_nonrel_inf": "33.8924",
+   "IE_cm_+mass": "198312.585883",
+   "gap_cm_+mass": "1.91951",
+   "IE_cm_+mass+coulomb_a2": "198318.205803",
+   "gap_cm_+mass+coulomb_a2": "7.53943",
+   "IE_cm_+mass+coulomb_a2+breit": "198312.017997",
+   "gap_cm_+mass+coulomb_a2+breit": "1.35163"
+  }
+ ]
+}

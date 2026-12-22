@@ -11,6 +11,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -56,6 +57,7 @@ o3 = dict(C="normal (3P0 lowest)" if min(LV["C"]["P"], key=LV["C"]["P"].get) == 
           O="inverted (3P2 lowest)" if min(LV["O"]["P"], key=LV["O"]["P"].get) == 2 else "normal", route="none (unscored)")
 out = dict(bean="qou-zf1c", preregistration="computations/benchmarks/PREREGISTRATION_p_shell_ratio_zf1c.md", blind=False,
            rows=rows, O3=o3)
-(HERE / "p-shell-ratio-zf1c.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "p-shell-ratio-zf1c.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: route-Z closed forms in integer square roots"), indent=2) + "\n")
 for r in rows: print(r)
 print(o3)

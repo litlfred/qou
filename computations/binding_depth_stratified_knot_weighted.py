@@ -61,8 +61,14 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV)
 from mass_at_3A_proper import dim_q, qfac
-from q_parameter import Q as Q0
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+# q is read as the 50-digit string and made an mpf at the working precision
+# (bean qou-09lg). Both names used to be the Python float Q (17 digits), so
+# dim_q and qfac returned float64 however high dps was set.
+
+
+def _q0() -> mp.mpf:
+    return mp.mpf(Q_50_DIGIT_STR)
 
 
 B_AME = {
@@ -77,6 +83,7 @@ ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 def alpha_k(k: int) -> mp.mpf:
     """α_0 = α_1 = α_3 = 1; α_2 = z²; α_{k≥4} = m_e · 8G."""
+    Q0 = _q0()
     z_mark = Q0**3 / (Q0**2 + 1)
     G = mp.catalan
     if k in (0, 1, 3):
@@ -98,6 +105,7 @@ def phi_k_knot_weighted(
     Z(β, K) ensures Σ ~w_λ^{knot} = Σ ~w_λ within each depth k stratum
     (renormalisation, not absolute reweighting).
     """
+    Q0_PROTON = _q0()
     qfact = qfac(n_strands, Q0_PROTON)
     closure_chi_map = {tuple(c["partition"]): mp.mpf(str(c["chi_lambda"]))
                        for c in closure_chi}
@@ -213,7 +221,7 @@ def main() -> int:
             B_emp = B_AME[atom]
             ratio = B_pred / B_emp if B_emp > 0 else mp.mpf("nan")
             r["B_AME_MeV"] = fmt(B_emp)
-            r["ratio_pred_over_AME"] = float(ratio)
+            r["ratio_pred_over_AME"] = ratio
             results[atom] = r
             print(f"  {atom:<6} {r['A']:>3} "
                   f"{float(B_pred):>10.4f} {float(B_emp):>10.4f} "
@@ -221,26 +229,32 @@ def main() -> int:
 
         ratios = [abs(r["ratio_pred_over_AME"]) for r in results.values()]
         rmin, rmax = (min(ratios), max(ratios)) if ratios else (0, 0)
-        mom = rmax / rmin if rmin > 0 else float("inf")
+        mom = rmax / rmin if rmin > 0 else mp.inf
         signs_correct = all(r["B_pred_sign"] == "+" for r in results.values())
-        print(f"  max/min = {mom:.4f}, signs +: {signs_correct}")
+        print(f"  max/min = {mp.nstr(mom, 6)}, signs +: {signs_correct}")
         all_results[f"beta_{beta}"] = {
             "per_atom": results,
-            "max_over_min": float(mom),
+            "max_over_min": mom,
             "all_signs_correct": signs_correct,
         }
 
-    builder.add_data("per_beta", all_results)
+    def _ser(o):
+        if isinstance(o, mp.mpf):
+            return fmt(o)
+        if isinstance(o, dict):
+            return {k: _ser(v) for k, v in o.items()}
+        return o
+    builder.add_data("per_beta", _ser(all_results))
     # Find best β by variance
     best_beta = min(
         all_results.keys(),
         key=lambda k: all_results[k]["max_over_min"]
-        if all_results[k]["all_signs_correct"] else float("inf"))
+        if all_results[k]["all_signs_correct"] else mp.inf)
     builder.add_data("best_beta", best_beta)
     builder.add_data("best_max_over_min",
-                      all_results[best_beta]["max_over_min"])
+                      fmt(all_results[best_beta]["max_over_min"]))
     print(f"\n  Best β: {best_beta} (max/min = "
-          f"{all_results[best_beta]['max_over_min']:.4f})")
+          f"{mp.nstr(all_results[best_beta]["max_over_min"], 6)})")
 
     builder.add_assertion(
         "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,

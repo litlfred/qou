@@ -217,6 +217,20 @@ inside the radius?
 argument `√(|V̂|·|V̂_bar|)` is `0.360` (proton σ₀), deep inside the radius.
 So a bar-symmetric tower **converges** (proton 2.70772, neutron 2.70775).
 
+> **Correction 2026-12-22 (bean `qou-b7vr`, owner card "Fix the three defects, keep rest").**
+> The figures in this section were taken on a bar image that was only half
+> barred: `convergence_safe_vhat_tower.py` rebuilt `z` at `1/q` but reused
+> the crossing chains built with the unbarred `h`, so each evaluation carried
+> `h` at both signs. With the chains rebuilt at `h(1/q) = q⁻¹ − q` (the full
+> bar image, convention D, 60 dps), candidate 3 converges with towers
+> proton 3.31498564122170, neutron 3.14599162444388, and
+> **p/n = +5.372 %** (witness `convergence-safe-vhat-tower.witness.json`,
+> `pn_signal_per_candidate.cand3_bar_sym`). Before the fix, under D, the
+> committed figure was +0.995 %. So the ground given below for refuting
+> candidate 3, that bar-symmetrising "washes" the p/n signal to −0.001 %,
+> no longer holds: the signal survives. This note does not accept
+> candidate 3; it only removes that reason for rejecting it.
+
 **But it DESTROYS the p/n signal:** `p/n = −0.001 %` (versus +14 % in the
 std channel). Bar-symmetrising the argument averages V̂ against its
 `q→q⁻¹` image, and the proton/neutron asymmetry — which lives in the
