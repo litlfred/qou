@@ -1,34 +1,26 @@
-import QOU.Transcendental.QCalculus.QExponentialAsymptotics.QDilogBound
 import QOU.Transcendental.QCalculus.QExponentialAsymptotics.DoubleSeries
+import QCalculus.QExponential
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 /-!
-# `QExponentialAsymptotics`, step 4 of 5: `tprod_eq_exp_qDilog`
+# `QExponentialAsymptotics`, step 4 of 5: `tprod_eq_exp_tsum`
 
 `log (1 + q^{2a+1} x) = -Σ_{n≥1} (-q^{2a+1} x)ⁿ/n`. Summing over `a` first turns the coefficient of
 `(-x)ⁿ/n` into `-qⁿ/(1 - q^{2n}) = 1/(qⁿ - q⁻ⁿ)`.
 
-Archimedean step: T3 tprod_eq_exp_qDilog
+Archimedean step: T3 tprod_eq_exp_tsum
 -/
 
 namespace QOU.QCalculus.QExponentialAsymptotics
 
-/-- `qⁿ/(1 - q^{2n}) = -1/(qⁿ - q⁻ⁿ)`, in any field. -/
-theorem coeff_identity {K : Type*} [Field K] {u c : K} (m : K) (hu : u ≠ 0) :
-    (1 - u * u)⁻¹ * (u * c / m) = -(c / (m * (u - u⁻¹))) := by
-  have key : (1 - u * u)⁻¹ * u = -(u - u⁻¹)⁻¹ := by
-    have h3 : u - u⁻¹ = -(u⁻¹ * (1 - u * u)) := by
-      have := inv_mul_cancel₀ hu
-      linear_combination -u * this
-    rw [h3, inv_neg, neg_neg, mul_inv, inv_inv, mul_comm]
-  calc (1 - u * u)⁻¹ * (u * c / m) = ((1 - u * u)⁻¹ * u) * (c / m) := by ring
-    _ = _ := by rw [key, div_mul_eq_div_div, div_eq_mul_inv (c / m)]; ring
-
 /-- **The product is the exponential of the `q`-dilogarithm:** for complex `q ≠ 0` with `‖q‖ < 1`
-and `‖x‖ ≤ 1`, `Π_{a≥1} (1 + q^{2a-1} x) = exp (L₂(-x; q))`. Hence `log Ψ_q(x) = -L₂(-x; q)`. -/
-theorem tprod_eq_exp_qDilog {q x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hx : ‖x‖ ≤ 1) :
-    ∏' a : ℕ, (1 + q ^ (2 * a + 1) * x) = Complex.exp (qDilog q (-x)) := by
+and `‖x‖ ≤ 1`, `Π_{a≥1} (1 + q^{2a-1} x) = exp (L₂(-x; q))`. Here
+`L₂(x; q) = Σ_{n≥1} xⁿ/(n (qⁿ - q⁻ⁿ))`, and the term `n = 0` is `0`. Hence
+`log Ψ_q(x) = -L₂(-x; q)`. -/
+theorem tprod_eq_exp_tsum {q x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hx : ‖x‖ ≤ 1) :
+    ∏' a : ℕ, (1 + q ^ (2 * a + 1) * x) =
+      Complex.exp (∑' n : ℕ, (-x) ^ n / (n * (q ^ n - (q⁻¹) ^ n))) := by
   obtain ⟨z, hz⟩ : ∃ z : ℕ → ℂ, ∀ a, z a = q ^ (2 * a + 1) * -x := ⟨_, fun _ => rfl⟩
   have hr0 : 0 ≤ ‖q‖ := norm_nonneg q
   have hzn : ∀ a, ‖z a‖ ≤ ‖q‖ ^ (2 * a + 1) := fun a => by
@@ -57,8 +49,9 @@ theorem tprod_eq_exp_qDilog {q x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hx :
       ring
     rw [e, tsum_mul_right, tsum_geometric_of_norm_lt_one hq2]
     rw [inv_pow, two_mul, pow_add]
-    exact coeff_identity _ (pow_ne_zero n hq0)
-  have hsum : ∑' a, Complex.log (1 - z a) = qDilog q (-x) := by
+    exact QCalculus.QExponential.coeff_identity _ (pow_ne_zero n hq0)
+  have hsum : ∑' a, Complex.log (1 - z a) =
+      ∑' n : ℕ, (-x) ^ n / (n * (q ^ n - (q⁻¹) ^ n)) := by
     have h1 : ∑' a, -Complex.log (1 - z a) = ∑' a, ∑' n, F (a, n) :=
       tsum_congr fun a => (hrow a).tsum_eq.symm
     have h2 : ∑' a, ∑' n, F (a, n) = ∑' n, ∑' a, F (a, n) :=

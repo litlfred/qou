@@ -4,27 +4,25 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# `QExponentialAsymptotics`, step 2 of 5: `norm_qDilog_sub_le`
+# `QExponentialAsymptotics`, step 2 of 5: `norm_tsum_sub_cLiTwo_le`
 
 With `h = -log q > 0`, the coefficient `1/(qⁿ - q⁻ⁿ)` is `-1/(2 sinh (nh))`, and `1/(n log q²)` is
 `-1/(2nh)`. By step 1 they differ by at most `nh/4`, so the two series differ by at most
 `(h/4) Σ ‖y‖ⁿ`.
 
-Archimedean step: T3 norm_qDilog_sub_le
+Archimedean step: T3 norm_tsum_sub_cLiTwo_le
 -/
 
 namespace QOU.QCalculus.QExponentialAsymptotics
 
 open QOU.MathlibExt (cLiTwo)
 
-/-- The `q`-dilogarithm power series `L₂(x; q) = Σ_{n≥1} xⁿ/(n (qⁿ - q⁻ⁿ))` of Fock–Goncharov. The
-term `n = 0` is `0`. -/
-noncomputable def qDilog (q x : ℂ) : ℂ := ∑' n : ℕ, x ^ n / (n * (q ^ n - (q⁻¹) ^ n))
-
 /-- **The `q`-dilogarithm near `q = 1`, with an explicit error:** for `0 < q < 1` and `‖y‖ < 1`,
-`‖L₂(y; q) - Li₂(y)/log q²‖ ≤ (-log q)/(4(1 - ‖y‖))`. -/
-theorem norm_qDilog_sub_le {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) {y : ℂ} (hy : ‖y‖ < 1) :
-    ‖qDilog q y - cLiTwo y / (Real.log (q ^ 2) : ℂ)‖ ≤ -Real.log q / (4 * (1 - ‖y‖)) := by
+`‖L₂(y; q) - Li₂(y)/log q²‖ ≤ (-log q)/(4(1 - ‖y‖))`. Here `L₂(x; q) = Σ_{n≥1} xⁿ/(n (qⁿ - q⁻ⁿ))` is
+the `q`-dilogarithm series of Fock–Goncharov; the term `n = 0` is `0`. -/
+theorem norm_tsum_sub_cLiTwo_le {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) {y : ℂ} (hy : ‖y‖ < 1) :
+    ‖∑' n : ℕ, y ^ n / (n * ((q : ℂ) ^ n - ((q : ℂ)⁻¹) ^ n)) - cLiTwo y / (Real.log (q ^ 2) : ℂ)‖ ≤
+      -Real.log q / (4 * (1 - ‖y‖)) := by
   obtain ⟨h, hh⟩ : ∃ h : ℝ, h = -Real.log q := ⟨_, rfl⟩
   rw [← hh]
   have hpos : 0 < h := by rw [hh]; linarith [Real.log_neg hq0 hq1]
@@ -78,8 +76,8 @@ theorem norm_qDilog_sub_le {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) {y : ℂ} (hy :
   have hgs : Summable g := hs.div_const _
   have hds : Summable fun n => f n - g n := Summable.of_norm_bounded hgeo hterm
   have hfs : Summable f := by simpa using hds.add hgs
-  have e : qDilog q y - cLiTwo y / (Real.log (q ^ 2) : ℂ) = ∑' n, (f n - g n) := by
-    rw [hfs.tsum_sub hgs, qDilog, hL, ← tsum_div_const]
+  have e : ∑' n, f n - cLiTwo y / (Real.log (q ^ 2) : ℂ) = ∑' n, (f n - g n) := by
+    rw [hfs.tsum_sub hgs, hL, ← tsum_div_const]
   rw [e]
   refine (tsum_of_norm_bounded (hgeo.hasSum) hterm).trans (le_of_eq ?_)
   rw [tsum_mul_left, tsum_geometric_of_lt_one (norm_nonneg y) hy]

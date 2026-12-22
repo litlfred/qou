@@ -193,16 +193,15 @@ theorem coeff_coe (p : R⟦X⟧) (k : ℤ) :
       have hk' : (k : ℤ) = -(n : ℤ) := hk
       omega
 
-open Classical in
 /-- The sum of a sequence of Laurent series, coefficient by coefficient. It is defined when the
 exponents that occur are bounded below and each exponent occurs in finitely many terms (a
 `SummableFamily`), and is `0` otherwise. -/
 noncomputable def fsum (f : ℕ → R⸨X⸩) : R⸨X⸩ :=
-  if h : ∃ s : SummableFamily ℤ R ℕ, ⇑s = f then h.choose.hsum else 0
+  Function.extend (fun s : SummableFamily ℤ R ℕ => ⇑s) SummableFamily.hsum 0 f
 
 theorem fsum_eq {f : ℕ → R⸨X⸩} (s : SummableFamily ℤ R ℕ) (h : ⇑s = f) : fsum f = s.hsum := by
-  have hex : ∃ s : SummableFamily ℤ R ℕ, ⇑s = f := ⟨s, h⟩
-  rw [fsum, dif_pos hex, SummableFamily.coe_injective (hex.choose_spec.trans h.symm)]
+  rw [← h]
+  exact SummableFamily.coe_injective.extend_apply _ _ s
 
 /-- A sequence `q^{B+n} p_n` with power series `p_n` is summable. -/
 theorem exists_family {f : ℕ → R⸨X⸩} (B : ℤ)

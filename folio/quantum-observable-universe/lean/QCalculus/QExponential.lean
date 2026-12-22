@@ -400,6 +400,19 @@ theorem prod_mul_coeff_psi {q : Aˣ} (h : Generic (q : A)) (n : ℕ) :
 
 end Inverse
 
+/-! ### A coefficient identity over a field -/
+
+/-- `qⁿ/(1 - q^{2n}) = -1/(qⁿ - q⁻ⁿ)`, in any field. -/
+theorem coeff_identity {K : Type*} [Field K] {u c : K} (m : K) (hu : u ≠ 0) :
+    (1 - u * u)⁻¹ * (u * c / m) = -(c / (m * (u - u⁻¹))) := by
+  have key : (1 - u * u)⁻¹ * u = -(u - u⁻¹)⁻¹ := by
+    have h3 : u - u⁻¹ = -(u⁻¹ * (1 - u * u)) := by
+      have := inv_mul_cancel₀ hu
+      linear_combination -u * this
+    rw [h3, inv_neg, neg_neg, mul_inv, inv_inv, mul_comm]
+  calc (1 - u * u)⁻¹ * (u * c / m) = ((1 - u * u)⁻¹ * u) * (c / m) := by ring
+    _ = _ := by rw [key, div_mul_eq_div_div, div_eq_mul_inv (c / m)]; ring
+
 /-! ### The ring `R⟦q⟧` -/
 
 section Formal
