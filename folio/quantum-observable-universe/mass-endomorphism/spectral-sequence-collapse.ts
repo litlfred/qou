@@ -6,7 +6,7 @@ export default proposition({
   uses: ["prop:gb-spectral-sequence"],
   cites: ["weibel1994"],
   lean: {
-    ref: "qou:MathlibExt.HochschildSeparableVanishing.separable_hochschild",
+    ref: "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_limit_page",
     validation: "leanok",
   },
   provedIn: {
@@ -15,6 +15,11 @@ export default proposition({
       "§9.2 (HH^k(A, M) = 0 for k >= 1 on separable algebras), §9.1 (HH^0(A, A) = Z(A)), and §5.5 (bounded-filtration spectral-sequence limit page)",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` now points at `hecke_limit_page` (`lean/QOU/BraidsAndKnots/GBSpectralSequenceLimitPage.lean`), which proves the whole statement for the length filtration, over any commutative ring $R$ in which $H_n(R, q)$ has a separability element: every positive-degree cocycle of the filtered Hochschild complex is a coboundary, the late pages are zero in every positive total degree, and in total degree $0$ they are $(Z(A) \\cap F^p)/(Z(A) \\cap F^{p+1})$. `exists_isSeparabilityFamily_hecke` proves separability when $q$ and every $1 - q^m$, $m \\neq 0$, are units and the content power sums of different partitions differ by a unit; over a field of characteristic $0$ with $q \\neq 0$ not a root of unity the last condition is `contentPowSum_separates`. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. The statement is corrected: it had put the whole centre in the single bidegree $(0, 0)$, but total degree $0$ is spread over the bidegrees $(p, -p)$ (at $n = 3$ the three central classes have filtration degrees $0, -2, -3$), and only the associated graded of $Z(A)$ appears. Bean qou-tjpl. This supersedes the scope in the notes below.",
+    },
     {
       kind: "note",
       date: "2026-12-15",
