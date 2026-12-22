@@ -2167,8 +2167,7 @@
 },
 "computations/probes/alpha_em_dyson_chain_probe.py": {
 "precision": 1,
-"quadrature": 4,
-"rootfind": 1
+"quadrature": 4
 },
 "computations/probes/alpha_em_two_term_q0_pull_probe.py": {
 "measured_inverse": 1,
@@ -2422,20 +2421,17 @@
 "precision": 1
 },
 "computations/probes/bring_cubic_monodromy_probe.py": {
-"precision": 1,
-"rootfind": 2
+"precision": 1
 },
 "computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py": {
 "precision": 2,
 "truncation": 6
 },
 "computations/probes/bring_monodromy_braid_lift_probe.py": {
-"precision": 1,
-"rootfind": 2
+"precision": 1
 },
 "computations/probes/bring_monodromy_full_twist_probe.py": {
-"precision": 1,
-"rootfind": 2
+"precision": 1
 },
 "computations/probes/bring_reeb_layered_nastokes_probe.py": {
 "precision": 2,
@@ -2617,8 +2613,7 @@
 "rootfind": 3
 },
 "computations/probes/colour_cubic_branch_monodromy_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/colourdisc_fixedratio_comptrace_zeroslope_equidcap_probe.py": {
 "precision": 1
@@ -2766,8 +2761,7 @@
 "precision": 1
 },
 "computations/probes/electrical_collision_network_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/electron_mass_origin_probe.py": {
 "precision": 1
@@ -2837,8 +2831,7 @@
 "precision": 1
 },
 "computations/probes/ew_vev_fixed_point_slot_sensitivity_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/ew_vev_gaps_probe.py": {
 "measured_inverse": 2,
@@ -3457,8 +3450,7 @@
 "precision": 2
 },
 "computations/probes/lepton_bundle_nahm_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/lepton_two_colour/two_colour_probe.py": {
 "precision": 1
