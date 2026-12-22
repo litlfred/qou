@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.Defs
 
 /-!
-# `QGammaClassicalLimit`, step 1 of 19: `norm_lt`
+# `QGammaClassicalLimit`, step 1 of 18: `norm_lt`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

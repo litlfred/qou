@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.QGammaRealAddOne
 
 /-!
-# `QGammaClassicalLimit`, step 8 of 19: `hasSum_real`
+# `QGammaClassicalLimit`, step 8 of 18: `hasSum_real`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

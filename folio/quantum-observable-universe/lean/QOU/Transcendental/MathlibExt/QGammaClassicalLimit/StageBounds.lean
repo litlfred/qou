@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.QGammaRealAddNat
 
 /-!
-# `QGammaClassicalLimit`, step 11 of 19: `stage_bounds`
+# `QGammaClassicalLimit`, step 11 of 18: `stage_bounds`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

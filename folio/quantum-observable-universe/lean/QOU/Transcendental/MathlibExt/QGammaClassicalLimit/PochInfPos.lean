@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.RpowNormLt
 
 /-!
-# `QGammaClassicalLimit`, step 3 of 19: `pochInf_pos`
+# `QGammaClassicalLimit`, step 3 of 18: `pochInf_pos`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

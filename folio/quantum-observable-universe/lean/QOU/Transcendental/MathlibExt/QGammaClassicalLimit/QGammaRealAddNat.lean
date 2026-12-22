@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.QGammaRealLogConvex
 
 /-!
-# `QGammaClassicalLimit`, step 10 of 19: `qGammaReal_add_nat`
+# `QGammaClassicalLimit`, step 10 of 18: `qGammaReal_add_nat`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

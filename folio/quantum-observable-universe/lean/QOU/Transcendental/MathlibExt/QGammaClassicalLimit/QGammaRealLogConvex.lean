@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.HasSumReal
 
 /-!
-# `QGammaClassicalLimit`, step 9 of 19: `qGammaReal_logConvex`
+# `QGammaClassicalLimit`, step 9 of 18: `qGammaReal_logConvex`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

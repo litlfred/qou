@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.QGammaRealPos
 
 /-!
-# `QGammaClassicalLimit`, step 5 of 19: `qBracket_pos`
+# `QGammaClassicalLimit`, step 5 of 18: `qBracket_pos`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

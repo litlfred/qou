@@ -32,6 +32,8 @@ variable {q : ℝ}
 /-- **The classical limit**: `Γ_q(x) → Γ(x)` as `q → 1⁻`, for every real `x > 0`. -/
 theorem tendsto_qGammaReal {x : ℝ} (hx : 0 < x) :
     Tendsto (fun q => qGammaReal q x) (𝓝[<] 1) (𝓝 (Real.Gamma x)) := by
+  have hunit : ∀ᶠ q : ℝ in 𝓝[<] 1, 0 < q ∧ q < 1 :=
+    (eventually_nhdsWithin_of_eventually_nhds (lt_mem_nhds one_pos)).and self_mem_nhdsWithin
   have step : ∀ (n : ℕ) (y : ℝ), 0 < y → y ≤ 1 →
       Tendsto (fun q => qGammaReal q (y + n)) (𝓝[<] 1) (𝓝 (Real.Gamma (y + n))) := by
     intro n y hy hy1
@@ -41,12 +43,12 @@ theorem tendsto_qGammaReal {x : ℝ} (hx : 0 < x) :
       · simpa using tendsto_qGammaReal_of_lt_one hy h
       · simp only [Nat.cast_zero, add_zero, Real.Gamma_one]
         refine tendsto_const_nhds.congr' ?_
-        filter_upwards [eventually_unit] with q h using (qGammaReal_one h.1 h.2).symm
+        filter_upwards [hunit] with q h using (qGammaReal_one h.1 h.2).symm
     | succ n ih =>
       have hp : 0 < y + n := by positivity
       rw [Nat.cast_succ, ← add_assoc, Real.Gamma_add_one hp.ne']
       refine ((tendsto_qBracket (y + n)).mul ih).congr' ?_
-      filter_upwards [eventually_unit] with q h using (qGammaReal_add_one h.1 h.2 hp).symm
+      filter_upwards [hunit] with q h using (qGammaReal_add_one h.1 h.2 hp).symm
   have hc : 0 < ⌈x⌉₊ := Nat.ceil_pos.mpr hx
   have h1 := Nat.le_ceil x
   have h2 := Nat.ceil_lt_add_one hx.le

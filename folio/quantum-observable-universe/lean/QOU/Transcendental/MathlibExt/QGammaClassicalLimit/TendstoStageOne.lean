@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoRatio
 
 /-!
-# `QGammaClassicalLimit`, step 15 of 19: `tendsto_stageOne`
+# `QGammaClassicalLimit`, step 15 of 18: `tendsto_stageOne`
 
 One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
 

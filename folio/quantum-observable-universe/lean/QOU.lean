@@ -5706,7 +5706,6 @@ import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoStage
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoRatio
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoStageOne
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoStageOneBounds
-import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.EventuallyUnit
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoQGammaRealOfLtOne
 import QOU.Transcendental.MathlibExt.QGammaClassicalLimit
 import QOU.Transcendental.MathlibExt.QGevreyOrder
