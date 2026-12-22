@@ -640,9 +640,9 @@ import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.BraidsAndKnots.HeckeAlgebra
 import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
 import QOU.BraidsAndKnots.HeckeCanonicalTypeABridge
+import QOU.BraidsAndKnots.HeckeFourStrandBrunnian
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
-import QOU.BraidsAndKnots.HeckeFourStrandBrunnian
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
 import QOU.BraidsAndKnots.HeckeWordTransferBraid

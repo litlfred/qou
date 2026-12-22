@@ -25,7 +25,7 @@ filtration of the Hecke algebra.
   is where the word `s₁s₂s₃` sends `δ_1` (`quot4_symbol`), and `h` is not a zero divisor in
   `ℤ[h]`.
 
-Not done here: the order of the Ocneanu trace deficit `τ(β₄) - 1` (measured `h⁶`).
+Not done here: the order of the Ocneanu trace deficit `τ(β₄) - 1` (open; tracked by bean `qou-fst7`).
 
 This is the four-strand case of "an `n`-strand Brunnian braid lies in `F^{n-1}`", checked on the
 standard Brunnian word without Stanford's theorem.
