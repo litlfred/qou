@@ -3277,6 +3277,7 @@ import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.ClosureCompDe
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.ClosureLinkCompDeltaEquivUnknot
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.Basic
+import QOU.Transcendental.BraidKnotOctonion.GenBraid.Closure
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
