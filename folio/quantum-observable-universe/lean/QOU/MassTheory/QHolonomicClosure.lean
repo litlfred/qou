@@ -1,4 +1,6 @@
 import QOU.MassTheory.ColouredJonesQHolonomic
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Monic
 
 /-!
 # Closure properties of `q`-holonomic sequences — first bricks
@@ -13,6 +15,7 @@ trefoil. This file starts the closure layer with the elementary closures:
 * `isQHolonomic_smul`: `n ↦ c · J n`.
 * `isQHolonomic_shift`: `n ↦ J (n + 1)`, for `q` a non-zero-divisor.
 * `isQHolonomic_mul_qpow`: `n ↦ q^n · J n`, for `q` a non-zero-divisor.
+* `isQHolonomic_of_eventually`: an operator that annihilates `J` from some `n` on suffices.
 
 Closure under sums and products, which need linear algebra over the field `K(Q)` of rational
 functions, is the next step and is not done here.
@@ -96,5 +99,29 @@ theorem isQHolonomic_mul_qpow {q : R} (hq : IsRegular q) {J : ℕ → R}
         rw [← pow_add]; congr 1; omega
       linear_combination ((P.coeff j).eval (q ^ n) * J (n + j.val)) * this
     rw [Finset.sum_congr rfl fun j _ => key j, ← Finset.mul_sum, h, mul_zero]
+
+/-- **Eventual annihilation suffices.** If a nontrivial operator annihilates `J` from some `N` on,
+then `J` is `q`-holonomic: multiply every coefficient by the monic polynomial
+`∏_{k<N} (Q − q^k)`, which vanishes at `Q = q^n` for each `n < N`. This is what lets closure
+arguments clear denominators that vanish at finitely many `n`. -/
+theorem isQHolonomic_of_eventually (q : R) {J : ℕ → R} (P : QDiffOp R) (N : ℕ)
+    (hP : ∀ n, N ≤ n → P.act q J n = 0) : IsQHolonomic R q J := by
+  classical
+  set m : R[X] := ∏ k ∈ Finset.range N, (X - C (q ^ k)) with hm
+  have hmon : m.Monic := monic_prod_of_monic _ _ fun k _ => monic_X_sub_C _
+  obtain ⟨j₀, hj₀⟩ := P.nontrivial
+  refine ⟨⟨P.order, P.order_pos, fun j => m * P.coeff j, ⟨j₀, ?_⟩⟩, fun n => ?_⟩
+  · intro h
+    exact hj₀ (hmon.mul_right_eq_zero_iff.mp h)
+  · simp only [QDiffOp.act, eval_mul]
+    by_cases hn : N ≤ n
+    · have h := hP n hn
+      simp only [QDiffOp.act] at h
+      rw [← Finset.sum_congr rfl fun j _ => (mul_assoc (m.eval (q ^ n)) _ _).symm,
+        ← Finset.mul_sum, h, mul_zero]
+    · have hz : m.eval (q ^ n) = 0 := by
+        rw [hm, eval_prod]
+        exact Finset.prod_eq_zero (Finset.mem_range.mpr (not_le.mp hn)) (by simp)
+      simp [hz]
 
 end QOU.MassTheory.ColouredJonesQHolonomic
