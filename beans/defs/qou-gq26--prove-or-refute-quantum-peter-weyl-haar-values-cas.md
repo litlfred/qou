@@ -1,15 +1,14 @@
 ---
 # qou-gq26
-$schema: bean/1.0.0
 title: 'Prove or refute: quantum Peter-Weyl (Haar values, Casimir eigenvalue) for SU_q(2) on the fluid state space'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-22T16:14:16Z
+updated_at: 2026-12-22T22:28:56Z
 parent: b9cj
 ---
 
@@ -39,3 +38,8 @@ Claimed by backlog lane 2 (evening), assigned by the drain manager: Haar values 
 ## 2026-12-22, backlog lane 2 (evening)
 
 Proved in Lean on the local branch lane2-next (not on main yet; it follows PR #17382 and needs the owner's card). `OqSU2SpinCorep.lean` builds the spin-n/2 corepresentation for every n. `OqSU2PeterWeyl.lean`: `haarState_spinCoeff_antipode`, `haarState_antipode_spinCoeff` (twisted orthogonality), `spinBasis` (the coefficients are a basis). `OqSU2PeterWeylStar.lean`: `haarState_star_spinCoeff`, `haarState_star_mul_self_pos` (the Haar state is faithful). `OqSU2PeterWeylL2.lean`: `peterWeylHilbertBasis`. `OqSU2Casimir.lean`: `casimir_spinCoeff`, `casimirEigenvalue_eq` ([j][j+1]), `casimir_eigen_iff`, `finrank_eigenspace` ((2j+1)^2). Standard axioms, no sorry. Open: the block text, then the PR.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). On main: `casimir_spinCoeff`, `casimir_eigen_iff` (OqSU2Casimir.lean), `haarState_star_mul_self_pos` (OqSU2PeterWeylStar.lean), the twisted orthogonality and the Hilbert basis (OqSU2PeterWeyl.lean, OqSU2PeterWeylL2.lean). The conjecture block became a proposition with a narrative proof. The case is SU_q(2), as in the title. Closed.

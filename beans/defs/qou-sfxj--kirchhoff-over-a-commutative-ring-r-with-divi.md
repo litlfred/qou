@@ -1,12 +1,11 @@
 ---
 # qou-sfxj
-$schema: bean/1.0.0
 title: Kirchhoff over a commutative ring R with divided powers (algebraic half)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-12-22T16:14:16Z
+updated_at: 2026-12-22T22:28:56Z
 parent: qou-tpzf
 ---
 
@@ -31,3 +30,8 @@ Theme: Bring graph theory (card G1).
 ## 2026-12-22, backlog lane 2 (evening)
 
 The remaining item, the matrix-tree identification, is proved: `MathlibExt/Electrical/MatrixTree.lean`, `det_redLap_eq_sum_trees` (det of the reduced Laplacian = sum over spanning trees of the product of conductances, over any commutative ring), `isUnit_redLap_iff`, `foster_of_isUnit_treePoly`. Standard axioms, no sorry. On the local branch lane2-next, not on main yet; close when it merges.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). The last remaining item, the matrix-tree identification, is on main: `RNetwork.det_redLap_eq_trees` (MathlibExt/Electrical/MatrixTree.lean:342), with `isUnit_redLap_iff` and `foster_of_isUnit_treePoly` (SpanningTreeCount.lean). Closed.

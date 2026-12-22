@@ -1,14 +1,13 @@
 ---
 # qou-ognw
-$schema: bean/1.0.0
 title: 'GAP(x4zl): prove addable-box hook identity (B) in Lean -- two-row/one-row brick first'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T07:46:36Z
-updated_at: 2026-12-22T15:47:17Z
+updated_at: 2026-12-22T22:28:55Z
 parent: qou-59vq
 ---
 
@@ -36,3 +35,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed o
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (evening): the addable-box hook identity (B) for every Young diagram, over a commutative ring where the hook lengths are units.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). BraidKnotOctonion/HookProductAddBox.lean is on main: identity (B) for every Young diagram, `sum_balanced` (balanced quantum integers), `sum_row`, `sum_col`, and the cleared forms over every commutative ring. Closed.

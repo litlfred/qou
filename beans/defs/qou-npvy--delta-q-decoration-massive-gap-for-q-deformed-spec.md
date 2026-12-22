@@ -1,14 +1,13 @@
 ---
 # qou-npvy
-$schema: bean/1.0.0
 title: 'delta-q-decoration: Massive gap for q-deformed Specht module construction'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:22Z
-updated_at: 2026-12-22T17:19:15Z
+updated_at: 2026-12-22T22:28:57Z
 parent: qou-rtxm
 ---
 
@@ -30,3 +29,8 @@ Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDg
 ## 2026-12-22, backlog lane 2 (evening)
 
 Now at lane2-next 963eed5939, basis-free: HeckeDeltaQ.lean (deltaQ_surjective, ker_deltaQ, existsUnique_trace_eq). Waits for the owner card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). def:delta-q-decoration points to the real map: `deltaQ_surjective`, `ker_deltaQ` (BraidKnotOctonion/HeckeCharacterTable.lean:203, 255) on the seminormal representations of every shape. The placeholder class is in the recycle bin. Closed.

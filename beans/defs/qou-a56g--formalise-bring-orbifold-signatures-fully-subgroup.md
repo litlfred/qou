@@ -1,6 +1,5 @@
 ---
 # qou-a56g
-$schema: bean/1.0.0
 title: 'Formalise bring-orbifold-signatures fully: subgroup class distributions, Burnside/orbit-stabiliser to cone points, item (ii) quotient complexes'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:06:17Z
-updated_at: 2026-12-22T15:33:44Z
+updated_at: 2026-12-22T22:28:59Z
 parent: qou-rtxm
 ---
 
@@ -33,3 +32,8 @@ Item (b) done on branch lane2-markov-weights, waiting for the owner card: QOU.Br
 ## 2026-12-22, backlog lane 2 (evening)
 
 Every subgroup of S5 is conjugate to exactly one of 19 (SubgroupsS5.existsUnique_conj_rep), and quotient_signature derives the surface and cone points of B/H for every H; axioms propext, Classical.choice, Quot.sound. Local branch lane2-bring-quotients, waiting for the owner card. Still open: the table of the reflecting quotients (sigRefl).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `cone_points` and `quotient_signature` (every subgroup of S5) are on main. Kept open for the table of the reflecting quotients (sigRefl) only.

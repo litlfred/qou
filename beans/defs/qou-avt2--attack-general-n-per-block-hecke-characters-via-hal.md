@@ -1,6 +1,5 @@
 ---
 # qou-avt2
-$schema: bean/1.0.0
 title: 'ATTACK 2: general-n per-block Hecke characters via Halverson-Ram / Jing-Liu'
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-12-22T17:19:15Z
+updated_at: 2026-12-22T22:28:58Z
 parent: qou-59vq
 ---
 
@@ -137,3 +136,8 @@ Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDg
 ## 2026-12-22, backlog lane 2 (evening)
 
 Now at lane2-next 963eed5939. HeckeMurnaghanNakayama.lean (murnaghan_nakayama), and HeckeCharacterTable.lean: the character table on cycle-type words is invertible for every n (table_bijective, existsUnique_weights) over any commutative ring with q and the 1 - q^m units. The cyclotomic case H_{m,n}(q,u) is not covered. Waits for the owner card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `murnaghan_nakayama` (HeckeMurnaghanNakayama.lean) and `table_bijective` (HeckeCharacterTable.lean) are on main. Kept open for the cyclotomic case H_{m,n}(q,u) only.

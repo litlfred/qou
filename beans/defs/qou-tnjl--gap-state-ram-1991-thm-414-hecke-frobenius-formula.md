@@ -1,12 +1,11 @@
 ---
 # qou-tnjl
-$schema: bean/1.0.0
 title: 'GAP: state Ram 1991 Thm 4.14 (Hecke Frobenius formula) in Lean; exponent illegible in OCR'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T17:19:15Z
+updated_at: 2026-12-22T22:28:57Z
 parent: qou-5tog
 ---
 
@@ -35,3 +34,8 @@ Proved in Lean on branch lane2-next (bundle /mnt/project-files/lane2-on-main.bun
 ## 2026-12-22, backlog lane 2 (evening)
 
 Now stated without matrices, for the operator trace of the seminormal representation: lane2-next 963eed5939, HeckeFrobeniusFormula.lean (frobenius_formula_blocks). Compiles; standard axioms only. Waits for the owner card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). Ram 1991 Thm 4.14 is stated and proved: `frobenius_formula_blocks` (BraidKnotOctonion/HeckeFrobeniusFormula.lean:549), every n, over a commutative ring with q and the 1 - q^m units. Closed.

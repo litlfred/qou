@@ -1,15 +1,14 @@
 ---
 # qou-iicg
-$schema: bean/1.0.0
 title: Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited fulton-harris1991/macdonald1995)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T17:00:00Z
-updated_at: 2026-12-22T15:45:13Z
+updated_at: 2026-12-22T22:28:55Z
 parent: qou-rtxm
 ---
 
@@ -36,3 +35,8 @@ Claimed by backlog lane 2. First step: isobaric divided differences on MvPolynom
 ## 2026-12-22, backlog lane 2 (evening)
 
 Proved: Demazure.fiber_trace (HeckeTemperleyLieb/DemazureFiberTrace.lean) on DemazureCharacter.lean and MathlibExt/DemazureOperator.lean. Demazure operators on MvPolynomial (Fin (n+1)) Z, braid relations, independence of the reduced word (Matsumoto), Weyl character formula at w0, and the sum over semistandard tableaux; axioms propext, Classical.choice, Quot.sound. Text of prop:demazure-fiber-markov-trace updated; fulton-harris1991 is no longer cited there, so its locators need no check. Local branch lane2-demazure (31c0a93ee7), waiting for the owner card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `Demazure.fiber_trace` (HeckeTemperleyLieb/DemazureFiberTrace.lean:54) is on main: Demazure operators on MvPolynomial (Fin (n+1)) Z, the Weyl character formula at w0 and the sum over semistandard tableaux. This is the bean's "Done when"; prop:demazure-fiber-markov-trace points to it. Closed.
