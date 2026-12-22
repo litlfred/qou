@@ -2,7 +2,7 @@
 # qou-c76x
 $schema: bean/1.0.0
 title: 'The ³He pair-knot probe''s ''31% covered'' Coulomb claim is stale: upstream coverage is now 5.91%'
-status: in-progress
+status: completed
 type: bug
 parent: qou-10v9
 priority: normal
@@ -33,3 +33,6 @@ Filed under milestone qou-10v9 (Compute & accuracy) in the round-3 unfiled sweep
 
 ## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
 PR #16971: probe prose, assertion and the f10j brief restated for the ruled word. Coverage 5.91%: partial, not closed. The former 10% floor is reported as meets_10pct_floor: false and no longer asserted. Close on merge.
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 merged 09:57Z. The restatement this bean asked for is on main; the 5.91% coverage is a recorded partial result, not a closure.

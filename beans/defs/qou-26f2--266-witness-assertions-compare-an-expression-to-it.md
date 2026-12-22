@@ -580,3 +580,6 @@ PR #16971: census 21 -> 12, ratchet --max 23 -> 12. Left: heavy_isotope anatomy,
 
 ## 2026-12-21T22:28Z (thread "Work the backlog, lane 1 of 3 (evening)")
 Later in PR #16971: deuteron_deficit_off_gate also done; census 11, ratchet --max 11.
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 merged: ratchet 11 on main.

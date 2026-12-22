@@ -20,3 +20,6 @@ The prose of conj:gs-graded-markov-trace-existence now assumes tr_M(J^{l+1}) = 0
 Done when: the class carries the descent hypothesis per level, or exposes only the levels where it holds, and the conjecture's prose and Lean agree. It is a Lean statement change, so ask the owner first.
 
 ## 2026-12-22T10:20Z claimed, card posted (thread "Work the backlog, lane 1 of 3 (evening)")
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Owner tapped "Correct both" 09:52Z. PR #17133 (issue #17111), head a12b3092c7. Close when it merges.

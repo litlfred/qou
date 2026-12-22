@@ -43,3 +43,6 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22: PR #17002 is merged into main at 2ac0bf9141. All four items are fixed on main. The involutive-structure example stays with lane 1 (issue #16996).
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+"Involutive" left the definition with #17002. PR #17133 (issue #16996) rewrites the example with the ribbon twist, S∘S = θ_A (owner tap 2026-12-22 02:04Z). Close when it merges.

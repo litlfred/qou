@@ -44,3 +44,6 @@ PR #16971 (issue #16970): 15 relative links to moved blocks repaired; 0 broken r
 
 ## 2026-12-21T22:21Z (thread "Work the backlog, lane 1 of 3 (evening)")
 Correction to the note above: PR #16971 carries 9 of the 15 link fixes. The other 6 sit in 4 result blocks (quark-top-row-from-weight-symmetry, quark-word-mass-determinant, cpt-d6-d7-d8-closure, p-from-braid-mirror); editing them makes the narrative-Lean agreement verdict stale, so apply them the next time those blocks get an independent agreement review. Targets: particles-defined/{up,down}-quark.md and nuclear-interactions/c-from-color-flavor-swap.md.
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 merged: 9 link fixes on main.
