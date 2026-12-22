@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/lean-modules-page",
+    "sha": "b13a5d4826df3cd6ae05506409224e59437cc094",
+    "pr": "claude/lean-modules-page",
+    "run": "51098668219"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro (folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/fluid-dynamics/vortex-spectrum-intro.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

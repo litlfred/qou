@@ -1,0 +1,531 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-9408113v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-hep-th-9408113v2#theorem:I",
+   "kind": "theorem",
+   "number": "I",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.lean",
+      "line": 113
+     },
+     "package": "folio",
+     "module": "folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane",
+     "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+     "description": {
+      "layer": "L2",
+      "text": "**The Faddeev–Kashaev pentagon for the rescaled pair.** With `ab = p·ba` and every\n`1 - p^(i+1)` a unit, for every `c : K`,\n\n  `e_p(ca) e_p(cb) = e_p(cb) e_p(-(cb)(ca)) e_p(ca)`\n\nin the completed quantum plane. At `c = p`, `a = v`, `b = u` this is the corpus form\n`Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-vu) Φ_q(v)` with `uv = q·vu`, `p = q⁻¹` (module docstring).\nProof: apply the multiplicative rescaling to both sides of Kirillov's Theorem I."
+     },
+     "usedBy": [
+      {
+       "label": "def:quantum-bloch-group",
+       "title": "Quantum Bloch group and the pentagon identity",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#def:quantum-bloch-group"
+      },
+      {
+       "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
+       "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:faddeev-kashaev-pentagon-quantum-plane"
+      },
+      {
+       "label": "prop:faddeev-kashaev-pentagon-quantum-plane",
+       "title": "The Faddeev–Kashaev pentagon for $\\\\Phi_q$ in the quantum plane",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:faddeev-kashaev-pentagon-quantum-plane"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QCalculus.KirillovPentagon.kirillov_theorem_I",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/KirillovPentagon.lean",
+      "line": 406
+     },
+     "package": "qou",
+     "module": "QCalculus.KirillovPentagon",
+     "href": "en/lean/qou/#/m/QCalculus.KirillovPentagon/QCalculus.KirillovPentagon.kirillov_theorem_I",
+     "description": {
+      "layer": "L2",
+      "text": "**Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed\nquantum plane over a commutative ring, with `ab = q·ba` (`gen_a_mul_gen_b`) and every\n`1 − q^(i+1)` a unit (over a field: `q` not a root of unity),\n`e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved."
+     },
+     "usedBy": [
+      {
+       "label": "def:quantum-bloch-group",
+       "title": "Quantum Bloch group and the pentagon identity",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#def:quantum-bloch-group"
+      },
+      {
+       "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
+       "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:faddeev-kashaev-pentagon-quantum-plane"
+      },
+      {
+       "label": "prop:faddeev-kashaev-pentagon-quantum-plane",
+       "title": "The Faddeev–Kashaev pentagon for $\\\\Phi_q$ in the quantum plane",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:faddeev-kashaev-pentagon-quantum-plane"
+      }
+     ]
+    }
+   ],
+   "name": "L.D. Faddeev and R.M. Kashaev, [FK]",
+   "pages": "79-89",
+   "section": "Quantum dilogarithm.",
+   "sectionFile": "sections/sec-010-25-quantum-dilogarithm.md",
+   "block": "thm-sec-010-05",
+   "excerpt": {
+    "text": "The ﬁve term or ”pentagon” relation (ab = qba) eq(a)eq(b) = eq(b)eq(−ba)eq(a) (2.60) is a quantum analog of the Rogers ﬁve-term relation (1.4) or (2.56), i.e. an appropriate limit q →1 in (2.60) reduces the last to the relation (2.56). Let us rewrite the relations (2.57), (2.59) and (2.60) using the quantum dilogarithm. For this purpose we need the Baker-Campbell-Hausdorﬀseries. Namely, for any Li",
+    "truncated": true,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9408113v2/theorem-I.png",
+    "page": 82,
+    "width": 1033,
+    "height": 487,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:B",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "3-10",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#proposition:C",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "C",
+    "pages": "3-10",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "10-23",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "23-26",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:1",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "23-26",
+    "block": "cor-sec-004-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#ex-sec-005-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "26-31",
+    "block": "ex-sec-005-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "26-31",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "26-31",
+    "block": "thm-sec-005-03"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:5",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "26-31",
+    "block": "thm-sec-005-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6",
+    "pages": "26-31",
+    "block": "thm-sec-005-05"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "26-31",
+    "block": "cor-sec-005-06"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "26-31",
+    "block": "cor-sec-005-07"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "7",
+    "pages": "26-31",
+    "block": "thm-sec-005-08"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "34-53",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "34-53",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "34-53",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "34-53",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:D",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "D",
+    "pages": "34-53",
+    "block": "thm-sec-007-05"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#ex-sec-007-07",
+    "kind": "example",
+    "status": "none",
+    "pages": "34-53",
+    "block": "ex-sec-007-07"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "34-53",
+    "block": "cor-sec-007-08"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "34-53",
+    "block": "conj-sec-007-09"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#thm-sec-007-10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "pages": "34-53",
+    "block": "thm-sec-007-10"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:9",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "9",
+    "pages": "34-53",
+    "block": "thm-sec-007-12"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#thm-sec-007-13",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "pages": "34-53",
+    "block": "thm-sec-007-13"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:E",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "E",
+    "pages": "53-60",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:5",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5",
+    "pages": "53-60",
+    "block": "cor-sec-008-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:F",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "F",
+    "pages": "53-60",
+    "block": "thm-sec-008-03"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#conjecture:3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3",
+    "pages": "53-60",
+    "block": "conj-sec-008-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#proposition:F",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "F",
+    "pages": "60-79",
+    "block": "prop-sec-009-03"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#proposition:G",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "G",
+    "pages": "60-79",
+    "block": "prop-sec-009-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:13",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "13",
+    "pages": "60-79",
+    "block": "thm-sec-009-05"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:8",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "8",
+    "pages": "60-79",
+    "block": "cor-sec-009-06"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:14",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "14",
+    "pages": "60-79",
+    "block": "thm-sec-009-07"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:9",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "9",
+    "pages": "60-79",
+    "block": "cor-sec-009-08"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#conjecture:4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4",
+    "pages": "60-79",
+    "block": "conj-sec-009-09"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "8",
+    "pages": "79-89",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#proposition:H",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "H",
+    "pages": "79-89",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "9",
+    "pages": "79-89",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#lemma:10",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "10",
+    "pages": "79-89",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#theorem:I",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "I",
+    "pages": "79-89",
+    "block": "thm-sec-010-05",
+    "lean": [
+     {
+      "name": "QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+      "status": "proved",
+      "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled"
+     },
+     {
+      "name": "QCalculus.KirillovPentagon.kirillov_theorem_I",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.KirillovPentagon/QCalculus.KirillovPentagon.kirillov_theorem_I"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#proposition:2",
+    "kind": "proposition",
+    "status": "ingest-linked",
+    "number": "2",
+    "pages": "79-89",
+    "block": "prop-sec-010-06",
+    "lean": [
+     {
+      "name": "li2q_at_zero",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#corollary:11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "11",
+    "pages": "79-89",
+    "block": "cor-sec-010-07"
+   },
+   {
+    "claim": "arxiv-hep-th-9408113v2#cor-sec-010-08",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "79-89",
+    "block": "cor-sec-010-08"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "ingest-linked": 1,
+   "paper-cited": 36,
+   "none": 5
+  },
+  "notListed": {
+   "remark": 8
+  },
+  "citedBy": {
+   "files": 7,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/b13a5d4826df3cd6ae05506409224e59437cc094/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b13a5d4826df3cd6ae05506409224e59437cc094/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b13a5d4826df3cd6ae05506409224e59437cc094/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b13a5d4826df3cd6ae05506409224e59437cc094/folio/quantum-observable-universe/mass-endomorphism"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Dilogarithm identities",
+  "reference": "kirillov1995",
+  "authors": [
+   "Anatol N. Kirillov"
+  ],
+  "issued": "1995",
+  "container": "Progress of Theoretical Physics Supplement",
+  "url": "https://doi.org/10.1143/PTPS.118.61"
+ }
+}

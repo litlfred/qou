@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ou7a",
+  "dcterms:title": "Ingest full text of the dilog-salvage sources into library/ (located, not fetched)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-10T19:20:00Z",
+  "dcterms:modified": "2026-12-22T16:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ou7a--ingest-full-text-of-dilog-salvage-sources.md"
+  },
+  "dcterms:description": "Owner card selection (2026-12-10, relayed): *\"Ingest the cited sources\"*. Bibliographic nodes were created in PR #13377 from metadata checked through arxiv.org and the authors' publication list: `kashaev1996-heisenberg-double` (q-alg/9503005), `gangl2016-weight4` (arXiv 1609.05557), `chen-zhu-twist-knots-ii-2023` (arXiv 2307.13670), `ohtsuki2017-seven-crossings` (IJM 28 (2017) 1750096), and `ohtsuki-yokota2018` (MPCPS 2018). `garoufalidis-yoon-2024` (2411.03801) already existed.\n\n**Located but unavailable:** in session 01EucfRpNM1Dk25meq51giGy, shell egress to export.arxiv.org and api.crossref.org was refused (HTTP 403), so no PDF was downloaded and no `library/<doc-id>/` entry was made. Nothing was fabricated.\n\n**To do:** where egress allows, fetch the three arXiv PDFs (open access) into uploads/ and ingest them per document-intake / evidence-gathering-and-provenance. The two journal papers are not open access: put them in qou-private only, or ingest the cited theorem under fair use. Then link `library` in each reference JSON (`sync-references-library.py`).\n\n## 2026-12-19 — the three arXiv sources ingested (PR #15982)\n\nThread \"Finish library ingests and translations\" (claimed under qou-nr6r).\n- `arxiv-2307.13670v1` (Chen–Zhu II): CC BY 4.0 on the arXiv abstract page, full ingest (14 sections from the LaTeX source, 24 candidates, blocks, manifest, licence).\n- `arxiv-q-alg-9503005v1` (Kashaev, assumed 1991-2003) and `arxiv-1609.05557v1` (Gangl, non-exclusive distribution): recorded by reference, no text, paraphrased result index.\n- PDFs in litlfred/qou-private branch `claude/dilog-salvage-pdfs-2026-12-19` (needs merging there).\n- Still open: the two Ohtsuki journal papers, no open copy reachable. Owner decides qou-private copy or fair-use snapshot of the cited theorem. Bean stays open until #15982 merges and those two are settled.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first."
+}
