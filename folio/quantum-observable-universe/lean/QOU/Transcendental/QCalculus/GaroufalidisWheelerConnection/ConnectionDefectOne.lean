@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LaplaceNumOne
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaSplit
 
 /-!
-# `GaroufalidisWheelerConnection`, step 96 of 109: `connectionDefect_one`
+# `GaroufalidisWheelerConnection`, step 97 of 111: `connectionDefect_one`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

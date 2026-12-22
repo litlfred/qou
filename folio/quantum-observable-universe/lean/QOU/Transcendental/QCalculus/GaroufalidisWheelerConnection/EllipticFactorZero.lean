@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.PochInfEqZero
 
 /-!
-# `GaroufalidisWheelerConnection`, step 91 of 109: `ellipticFactor_zero`
+# `GaroufalidisWheelerConnection`, step 92 of 111: `ellipticFactor_zero`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

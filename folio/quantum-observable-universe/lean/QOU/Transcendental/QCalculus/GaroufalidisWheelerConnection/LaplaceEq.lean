@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BcontEq
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EllipticFactorShift
 
 /-!
-# `GaroufalidisWheelerConnection`, step 103 of 109: `laplace_eq`
+# `GaroufalidisWheelerConnection`, step 104 of 111: `laplace_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

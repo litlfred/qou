@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 49 of 109: `tendsto_of_parity`
+# `GaroufalidisWheelerConnection`, step 49 of 111: `tendsto_of_parity`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

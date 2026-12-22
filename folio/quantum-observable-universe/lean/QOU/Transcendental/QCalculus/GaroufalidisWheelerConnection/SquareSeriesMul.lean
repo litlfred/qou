@@ -6,7 +6,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SquareSeriesCo
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SquareSeriesEq
 
 /-!
-# `GaroufalidisWheelerConnection`, step 32 of 109: `squareSeries_mul`
+# `GaroufalidisWheelerConnection`, step 32 of 111: `squareSeries_mul`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

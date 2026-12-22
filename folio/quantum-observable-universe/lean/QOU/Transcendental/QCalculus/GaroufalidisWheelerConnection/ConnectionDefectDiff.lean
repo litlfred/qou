@@ -6,7 +6,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LogSeriesDiff
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.InverseSquareSeriesDiff
 
 /-!
-# `GaroufalidisWheelerConnection`, step 100 of 109: `connectionDefect_diff`
+# `GaroufalidisWheelerConnection`, step 101 of 111: `connectionDefect_diff`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

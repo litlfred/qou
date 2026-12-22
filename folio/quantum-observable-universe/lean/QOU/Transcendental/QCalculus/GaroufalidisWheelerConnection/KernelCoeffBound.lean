@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.CCoefBound
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 16 of 109: `kernelCoeff_bound`
+# `GaroufalidisWheelerConnection`, step 16 of 111: `kernelCoeff_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

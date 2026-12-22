@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormELt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DenFour
 
 /-!
-# `GaroufalidisWheelerConnection`, step 107 of 109: `ellipticFactor_ne_of_den`
+# `GaroufalidisWheelerConnection`, step 108 of 111: `ellipticFactor_ne_of_den`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -25,7 +25,8 @@ open QOU.Core.QPochhammerConvolution
 theorem ellipticFactor_ne_of_den {τ : ℂ} (hτ : 0 < τ.im) (z u : ℂ) (hD : M21Den z u τ ≠ 0) :
     ellipticFactor (e (τ / 4) ^ 4) (e (τ / 4) ^ 2 * (e z * e u) ^ 2) ≠ 0 := by
   have e_neg' : ∀ x : ℂ, e (-x) = (e x)⁻¹ := AddChar.map_neg_eq_inv eChar
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
   have hr := norm_e_lt hτ
   have hr0 : e (τ / 4) ≠ 0 := e_ne_zero _
   intro h0

@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableNpow
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BilateralTermSummable
 
 /-!
-# `GaroufalidisWheelerConnection`, step 71 of 109: `bilateralSum_asymp`
+# `GaroufalidisWheelerConnection`, step 71 of 111: `bilateralSum_asymp`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

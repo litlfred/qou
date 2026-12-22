@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LaplaceNumTerm
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DifferentiableE
 
 /-!
-# `GaroufalidisWheelerConnection`, step 83 of 109: `laplaceNum_diff`
+# `GaroufalidisWheelerConnection`, step 84 of 111: `laplaceNum_diff`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

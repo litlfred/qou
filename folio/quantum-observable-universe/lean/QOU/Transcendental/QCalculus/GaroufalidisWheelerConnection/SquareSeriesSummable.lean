@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SquareCoeffSummable
 
 /-!
-# `GaroufalidisWheelerConnection`, step 29 of 109: `squareSeries_summable`
+# `GaroufalidisWheelerConnection`, step 29 of 111: `squareSeries_summable`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

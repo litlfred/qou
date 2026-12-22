@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ExistsInvBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 10 of 109: `cCoef_bound`
+# `GaroufalidisWheelerConnection`, step 10 of 111: `cCoef_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -25,7 +25,11 @@ variable {q : ℂ}
 /-- `cCoef q k` grows at most linearly in `k`. -/
 theorem cCoef_bound (hq : ‖q‖ < 1) : ∃ K : ℝ, 0 ≤ K ∧ ∀ k, ‖cCoef q k‖ ≤ K * (k + 1) := by
   have cCoef_eq : ∀ (q : ℂ) (k : ℕ), cCoef q k =
-      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := sum_range_inv_eq_antidiagonal
+      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := by
+    intro q k
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => (qPoch q a)⁻¹ * (qPoch q b)⁻¹)]
+    refine sum_congr rfl fun i _ => ?_
+    rw [← prod_one_sub_mul_pow, ← prod_one_sub_mul_pow, one_div, mul_inv]; rfl
   obtain ⟨K, h1, hK⟩ := exists_inv_bound hq
   have h0 : 0 ≤ K := by linarith
   refine ⟨K * K, by positivity, fun k => ?_⟩

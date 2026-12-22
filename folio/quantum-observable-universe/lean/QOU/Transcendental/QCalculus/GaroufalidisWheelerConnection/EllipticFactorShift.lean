@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EllipticFactorMulQ
 
 /-!
-# `GaroufalidisWheelerConnection`, step 46 of 109: `ellipticFactor_shift`
+# `GaroufalidisWheelerConnection`, step 46 of 111: `ellipticFactor_shift`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

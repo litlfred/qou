@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 2 of 109: `exists_entire_div`
+# `GaroufalidisWheelerConnection`, step 2 of 111: `exists_entire_div`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.M21Shift
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.F1Eq
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SeriesLocated
 
 /-!
 # QCalculus.GaroufalidisWheelerConnection — the connection formula of Theorem 1.7(a)
@@ -42,10 +43,12 @@ open MathlibExt.QPochhammerTheta (jacobiTheta jacobiThetaTerm jacobiTheta_div_q 
   jacobiTheta_one)
 open QOU.Core.QGammaTower (qPoch)
 open QOU.Core.QPochhammerConvolution
+open Matrix
 
 /-- **Theorem 1.7(a), (30)–(31)** -/
 theorem connection_formula (z u τ : ℂ) (h : Valid z u τ) : (V z u τ)⁻¹ * U z u τ = Mmat z u τ := by
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := addChar_half_eq_quarter_sq eChar
+  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   obtain ⟨hτ, hD, hD', ht, ht', hl, -, -, hV⟩ := h
   have a1 := f1_eq hτ z u hD ht hl
   have a2 := f1_eq hτ (z + τ) u hD' ht' hl
@@ -56,7 +59,7 @@ theorem connection_formula (z u τ : ℂ) (h : Valid z u τ) : (V z u τ)⁻¹ *
     unfold U V Mmat
     rw [a1, a2, b1, b2, c]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-  rw [this, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hV, Matrix.one_mul]
+    fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_two] <;> ring
+  rw [this, ← mul_assoc, nonsing_inv_mul _ hV, one_mul]
 
 end QOU.QCalculus.GaroufalidisWheelerConnection

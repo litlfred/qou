@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.GaussGrowth
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 80 of 109: `pochInf_growth`
+# `GaroufalidisWheelerConnection`, step 80 of 111: `pochInf_growth`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

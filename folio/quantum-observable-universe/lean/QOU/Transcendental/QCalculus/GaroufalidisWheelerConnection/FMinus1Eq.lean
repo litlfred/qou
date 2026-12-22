@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaInv
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.FMinus1SeriesEq
 
 /-!
-# `GaroufalidisWheelerConnection`, step 78 of 109: `fMinus1_eq`
+# `GaroufalidisWheelerConnection`, step 78 of 111: `fMinus1_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -25,7 +25,8 @@ open QOU.Core.QPochhammerConvolution
 /-- The solution at `t = 0` divided by its theta factor is the logarithmic solution at `t = ∞`. -/
 theorem fMinus1_eq {z τ : ℂ} (hτ : 0 < τ.im) (h : jacobiTheta (e z)⁻¹ (e τ) ≠ 0) :
     fMinus1 z τ = g01 z τ := by
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
   have hr := norm_e_lt hτ
   have hr0 : e (τ / 4) ≠ 0 := e_ne_zero _
   have ht := e_ne_zero z

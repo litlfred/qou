@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelSeriesEq
 
 /-!
-# `GaroufalidisWheelerConnection`, step 37 of 109: `kernelSeries_poles`
+# `GaroufalidisWheelerConnection`, step 37 of 111: `kernelSeries_poles`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

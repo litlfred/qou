@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormZpowLe
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.PochInfGrowth
 
 /-!
-# `GaroufalidisWheelerConnection`, step 81 of 109: `laplaceNumTerm_bound`
+# `GaroufalidisWheelerConnection`, step 81 of 111: `laplaceNumTerm_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

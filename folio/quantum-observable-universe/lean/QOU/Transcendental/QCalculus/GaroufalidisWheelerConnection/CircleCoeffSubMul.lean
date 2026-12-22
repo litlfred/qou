@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 5 of 109: `circleCoeff_sub_mul`
+# `GaroufalidisWheelerConnection`, step 5 of 111: `circleCoeff_sub_mul`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

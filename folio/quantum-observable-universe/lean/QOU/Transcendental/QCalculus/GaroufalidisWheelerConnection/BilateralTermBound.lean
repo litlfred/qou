@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ExistsInvBound
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LogWeightBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 68 of 109: `bilateralTerm_bound`
+# `GaroufalidisWheelerConnection`, step 68 of 111: `bilateralTerm_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

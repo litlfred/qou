@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelSeriesPo
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelSeriesFirstPole
 
 /-!
-# `GaroufalidisWheelerConnection`, step 85 of 109: `laplaceNum_pole`
+# `GaroufalidisWheelerConnection`, step 86 of 111: `laplaceNum_pole`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

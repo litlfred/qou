@@ -6,7 +6,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DurfeeSumRec
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DurfeeSumTendsto
 
 /-!
-# `GaroufalidisWheelerConnection`, step 57 of 109: `kernelSeries_pow`
+# `GaroufalidisWheelerConnection`, step 57 of 111: `kernelSeries_pow`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 3 of 109: `integral_shift`
+# `GaroufalidisWheelerConnection`, step 3 of 111: `integral_shift`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

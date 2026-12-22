@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.GaussDifferent
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 99 of 109: `inverseSquareSeries_diff`
+# `GaroufalidisWheelerConnection`, step 100 of 111: `inverseSquareSeries_diff`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

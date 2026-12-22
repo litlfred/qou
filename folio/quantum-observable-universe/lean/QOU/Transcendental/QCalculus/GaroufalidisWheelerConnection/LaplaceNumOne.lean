@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TsumMulTsumShi
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableTheta
 
 /-!
-# `GaroufalidisWheelerConnection`, step 86 of 109: `laplaceNum_one`
+# `GaroufalidisWheelerConnection`, step 87 of 111: `laplaceNum_one`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

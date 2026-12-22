@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaProduct
 
 /-!
-# `GaroufalidisWheelerConnection`, step 104 of 109: `den_four`
+# `GaroufalidisWheelerConnection`, step 105 of 111: `den_four`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

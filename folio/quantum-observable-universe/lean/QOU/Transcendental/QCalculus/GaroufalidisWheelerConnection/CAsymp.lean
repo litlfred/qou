@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SumEps
 
 /-!
-# `GaroufalidisWheelerConnection`, step 64 of 109: `c_asymp`
+# `GaroufalidisWheelerConnection`, step 64 of 111: `c_asymp`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -26,7 +26,11 @@ variable {q : ℂ}
 theorem c_asymp (hq : ‖q‖ < 1) :
     Tendsto (fun m : ℕ => pochInf q q ^ 2 * cCoef q m - (m + 1 - 2 * lambertSum q)) atTop (𝓝 0) := by
   have cCoef_eq : ∀ (q : ℂ) (k : ℕ), cCoef q k =
-      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := sum_range_inv_eq_antidiagonal
+      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := by
+    intro q k
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => (qPoch q a)⁻¹ * (qPoch q b)⁻¹)]
+    refine sum_congr rfl fun i _ => ?_
+    rw [← prod_one_sub_mul_pow, ← prod_one_sub_mul_pow, one_div, mul_inv]; rfl
   obtain ⟨K, h0, hK⟩ := eps_bound hq
   have h1 := (tendsto_add_atTop_iff_nat 1).2 (sum_eps hq).tendsto_sum_nat
   have h2 : Tendsto (fun m : ℕ => ∑ x ∈ antidiagonal m, (1 - tailPoch q x.1) * (1 - tailPoch q x.2)) atTop (𝓝 0) := by

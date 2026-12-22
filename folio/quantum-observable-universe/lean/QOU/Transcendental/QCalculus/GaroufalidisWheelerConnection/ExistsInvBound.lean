@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 9 of 109: `exists_inv_bound`
+# `GaroufalidisWheelerConnection`, step 9 of 111: `exists_inv_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

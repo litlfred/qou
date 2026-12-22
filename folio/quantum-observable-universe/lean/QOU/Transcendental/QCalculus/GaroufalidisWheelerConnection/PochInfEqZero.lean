@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 90 of 109: `pochInf_eq_zero`
+# `GaroufalidisWheelerConnection`, step 91 of 111: `pochInf_eq_zero`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

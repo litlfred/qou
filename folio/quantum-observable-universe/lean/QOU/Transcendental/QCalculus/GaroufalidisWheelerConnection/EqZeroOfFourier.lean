@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 4 of 109: `eq_zero_of_fourier`
+# `GaroufalidisWheelerConnection`, step 4 of 111: `eq_zero_of_fourier`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

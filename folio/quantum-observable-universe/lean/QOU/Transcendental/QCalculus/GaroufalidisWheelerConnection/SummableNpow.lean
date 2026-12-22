@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 62 of 109: `summable_npow`
+# `GaroufalidisWheelerConnection`, step 62 of 111: `summable_npow`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

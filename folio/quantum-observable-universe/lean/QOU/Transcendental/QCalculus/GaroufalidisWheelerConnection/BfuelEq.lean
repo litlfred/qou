@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BserEq
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormELt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 35 of 109: `Bfuel_eq`
+# `GaroufalidisWheelerConnection`, step 35 of 111: `Bfuel_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -26,8 +26,10 @@ open QOU.Core.QPochhammerConvolution
 theorem Bfuel_eq {τ : ℂ} (hτ : 0 < τ.im) (n : ℕ) : ∀ ξ : ℂ, ‖ξ‖ * ‖e (τ / 4)‖ ^ (2 * n) < 1 →
     pochInf (e (τ / 4) ^ 4) (e (τ / 4) ^ 2 * ξ ^ 2) ≠ 0 →
     Bfuel τ n ξ = kernelSeries (e (τ / 4)) ξ / pochInf (e (τ / 4) ^ 4) (e (τ / 4) ^ 2 * ξ ^ 2) := by
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := addChar_half_eq_quarter_sq eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
+  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   have hr := norm_e_lt hτ
   have hr0 : e (τ / 4) ≠ 0 := e_ne_zero _
   have base : ∀ ξ : ℂ, ‖ξ‖ < 1 → pochInf (e (τ / 4) ^ 4) (e (τ / 4) ^ 2 * ξ ^ 2) ≠ 0 →

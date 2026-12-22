@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaShift
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DenFour
 
 /-!
-# `GaroufalidisWheelerConnection`, step 105 of 109: `M21_mul`
+# `GaroufalidisWheelerConnection`, step 106 of 111: `M21_mul`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -31,8 +31,10 @@ theorem M21_mul {τ : ℂ} (hτ : 0 < τ.im) (z u : ℂ) (hD : M21Den z u τ ≠
       e z * jacobiTheta (e z) (e (τ / 4) ^ 4) * (jacobiTheta (e z * e u) (e (τ / 4) ^ 2) *
         jacobiTheta (e z * e u ^ 2 * (e (τ / 4) ^ 2)⁻¹) (e (τ / 4) ^ 4)) := by
   have e_neg' : ∀ x : ℂ, e (-x) = (e x)⁻¹ := AddChar.map_neg_eq_inv eChar
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := addChar_half_eq_quarter_sq eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
+  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   have hr := norm_e_lt hτ
   have hr0 : e (τ / 4) ≠ 0 := e_ne_zero _
   have h4 := e_four τ

@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 75 of 109: `tsum_mul_tsum_shift`
+# `GaroufalidisWheelerConnection`, step 75 of 111: `tsum_mul_tsum_shift`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

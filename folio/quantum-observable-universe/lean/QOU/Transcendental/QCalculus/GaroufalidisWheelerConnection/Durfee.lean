@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ExistsInvBound
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TendstoInvQPoch
 
 /-!
-# `GaroufalidisWheelerConnection`, step 40 of 109: `durfee`
+# `GaroufalidisWheelerConnection`, step 40 of 111: `durfee`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

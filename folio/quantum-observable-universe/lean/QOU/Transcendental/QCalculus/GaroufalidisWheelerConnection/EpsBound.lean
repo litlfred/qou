@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TailPochTendst
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TailPochBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 61 of 109: `eps_bound`
+# `GaroufalidisWheelerConnection`, step 61 of 111: `eps_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

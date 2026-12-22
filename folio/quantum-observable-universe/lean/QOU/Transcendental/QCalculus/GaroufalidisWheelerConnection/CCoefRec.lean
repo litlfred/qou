@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.InvQPochStep
 
 /-!
-# `GaroufalidisWheelerConnection`, step 8 of 109: `cCoef_rec`
+# `GaroufalidisWheelerConnection`, step 8 of 111: `cCoef_rec`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -28,7 +28,11 @@ theorem cCoef_rec (hq : ‖q‖ < 1) (k : ℕ) :
     cCoef q (k + 2) - 2 * cCoef q (k + 1) + cCoef q k = q ^ (k + 2) * cCoef q (k + 2) ∧
       cCoef q 1 - 2 * cCoef q 0 = q * cCoef q 1 := by
   have cCoef_eq : ∀ (q : ℂ) (k : ℕ), cCoef q k =
-      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := sum_range_inv_eq_antidiagonal
+      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := by
+    intro q k
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => (qPoch q a)⁻¹ * (qPoch q b)⁻¹)]
+    refine sum_congr rfl fun i _ => ?_
+    rw [← prod_one_sub_mul_pow, ← prod_one_sub_mul_pow, one_div, mul_inv]; rfl
   set R : PowerSeries ℂ := PowerSeries.mk fun k => (qPoch q k)⁻¹ with hR
   have h1 : (1 - X) * R = rescale q R := by
     ext n

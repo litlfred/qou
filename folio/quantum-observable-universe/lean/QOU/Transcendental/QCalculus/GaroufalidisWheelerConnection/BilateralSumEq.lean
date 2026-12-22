@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BilateralSumAs
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SecondOrderZero
 
 /-!
-# `GaroufalidisWheelerConnection`, step 73 of 109: `bilateralSum_eq`
+# `GaroufalidisWheelerConnection`, step 73 of 111: `bilateralSum_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

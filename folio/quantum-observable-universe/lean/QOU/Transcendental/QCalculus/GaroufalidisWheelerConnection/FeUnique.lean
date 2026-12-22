@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SeqEqZero
 
 /-!
-# `GaroufalidisWheelerConnection`, step 24 of 109: `fe_unique`
+# `GaroufalidisWheelerConnection`, step 24 of 111: `fe_unique`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

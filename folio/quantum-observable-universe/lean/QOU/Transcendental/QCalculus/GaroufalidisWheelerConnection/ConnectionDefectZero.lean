@@ -9,7 +9,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ConnectionDefe
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaNegOne
 
 /-!
-# `GaroufalidisWheelerConnection`, step 102 of 109: `connectionDefect_zero`
+# `GaroufalidisWheelerConnection`, step 103 of 111: `connectionDefect_zero`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -31,7 +31,8 @@ open QOU.Core.QPochhammerConvolution
 /-- `connectionDefect` is zero: the connection formula, cleared of denominators. -/
 theorem connectionDefect_zero {τ : ℂ} (hτ : 0 < τ.im) (z u : ℂ) : connectionDefect (e (τ / 4)) (e z) (e u) = 0 := by
   have e_neg' : ∀ x : ℂ, e (-x) = (e x)⁻¹ := AddChar.map_neg_eq_inv eChar
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := addChar_half_eq_quarter_sq eChar
+  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   have hr := norm_e_lt hτ
   have hr0 : e (τ / 4) ≠ 0 := e_ne_zero _
   have h2 := e_two τ

@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ExistsInvBound
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 27 of 109: `squareCoeff_bound`
+# `GaroufalidisWheelerConnection`, step 27 of 111: `squareCoeff_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

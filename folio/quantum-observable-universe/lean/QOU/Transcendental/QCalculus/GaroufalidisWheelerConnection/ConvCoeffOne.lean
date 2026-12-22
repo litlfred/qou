@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.InvQPochStep
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 26 of 109: `convCoeff_one`
+# `GaroufalidisWheelerConnection`, step 26 of 111: `convCoeff_one`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

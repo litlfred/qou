@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TsumAntidiag
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TsumDiag
 
 /-!
-# `GaroufalidisWheelerConnection`, step 43 of 109: `kernelSeries_first_pole`
+# `GaroufalidisWheelerConnection`, step 43 of 111: `kernelSeries_first_pole`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -30,7 +30,11 @@ variable {r : ℂ}
 theorem kernelSeries_first_pole (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {ε : ℂ} (hε : ε ^ 2 = 1) :
     kernelSeries r (ε * r⁻¹) * pochInf (r ^ 4) (r ^ 4) = jacobiTheta (ε * r⁻¹) (r ^ 2) := by
   have cCoef_eq : ∀ (q : ℂ) (k : ℕ), cCoef q k =
-      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := sum_range_inv_eq_antidiagonal
+      ∑ x ∈ antidiagonal k, (qPoch q x.1)⁻¹ * (qPoch q x.2)⁻¹ := by
+    intro q k
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => (qPoch q a)⁻¹ * (qPoch q b)⁻¹)]
+    refine sum_congr rfl fun i _ => ?_
+    rw [← prod_one_sub_mul_pow, ← prod_one_sub_mul_pow, one_div, mul_inv]; rfl
   have hq := norm_pow_four_lt hr
   obtain ⟨K, h1, hK⟩ := exists_inv_bound hq
   have hK0 : 0 ≤ K := by linarith

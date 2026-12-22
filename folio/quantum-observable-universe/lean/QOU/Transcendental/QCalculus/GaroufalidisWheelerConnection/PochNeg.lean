@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormSqLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 51 of 109: `poch_neg`
+# `GaroufalidisWheelerConnection`, step 51 of 111: `poch_neg`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

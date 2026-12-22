@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BfuelEq
 
 /-!
-# `GaroufalidisWheelerConnection`, step 36 of 109: `Bcont_eq`
+# `GaroufalidisWheelerConnection`, step 36 of 111: `Bcont_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.InvQPochStep
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.DurfeeTermBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 55 of 109: `durfeeSum_rec`
+# `GaroufalidisWheelerConnection`, step 55 of 111: `durfeeSum_rec`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

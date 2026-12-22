@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 89 of 109: `ellipticFactor_diff`
+# `GaroufalidisWheelerConnection`, step 90 of 111: `ellipticFactor_diff`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

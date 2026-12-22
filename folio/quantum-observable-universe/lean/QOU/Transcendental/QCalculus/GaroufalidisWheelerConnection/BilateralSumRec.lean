@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.InvQPochStep
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.BilateralTermSummable
 
 /-!
-# `GaroufalidisWheelerConnection`, step 70 of 109: `bilateralSum_rec`
+# `GaroufalidisWheelerConnection`, step 70 of 111: `bilateralSum_rec`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -27,7 +27,8 @@ variable {r : ℂ}
 theorem bilateralSum_rec (hr0 : r ≠ 0) (hr : ‖r‖ < 1) (m : ℤ) :
     (1 - r ^ (4 * m)) * bilateralSum r m = 2 * bilateralSum r (m - 1) - bilateralSum r (m - 2) := by
   have harm_succ : ∀ (q : ℂ) (k : ℕ),
-      harm q (k + 1) = harm q k + (1 + q ^ (k + 1)) / (1 - q ^ (k + 1)) := sum_Icc_ratio_succ
+      harm q (k + 1) = harm q k + (1 + q ^ (k + 1)) / (1 - q ^ (k + 1)) :=
+    fun q k => sum_Icc_succ_top (by omega) _
   have hs := fun m => (bilateralTerm_summable hr0 hr m).of_norm
   set T : ℕ → ℂ := fun k => ((qPoch (r ^ 4) k)⁻¹) ^ 2 * r ^ (4 * (k : ℤ) ^ 2 - 4 * k + 4 * m * k) *
     (logWeight r m k * (1 - (r ^ 4) ^ k) ^ 2 - 2 * (1 - (r ^ 4) ^ k)) with hT

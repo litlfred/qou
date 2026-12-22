@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.GaussDifferent
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelCoeffBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 98 of 109: `logSeries_diff`
+# `GaroufalidisWheelerConnection`, step 99 of 111: `logSeries_diff`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

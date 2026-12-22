@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 52 of 109: `tsum_int_parity`
+# `GaroufalidisWheelerConnection`, step 52 of 111: `tsum_int_parity`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableGaussInt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 47 of 109: `summable_quad`
+# `GaroufalidisWheelerConnection`, step 47 of 111: `summable_quad`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

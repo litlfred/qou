@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 65 of 109: `harm_bound`
+# `GaroufalidisWheelerConnection`, step 65 of 111: `harm_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -25,7 +25,8 @@ variable {q : ℂ}
 /-- `harm q k` grows at most linearly in `k`. -/
 theorem harm_bound (hq : ‖q‖ < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ k : ℕ, ‖harm q k‖ ≤ C * k := by
   have harm_succ : ∀ (q : ℂ) (k : ℕ),
-      harm q (k + 1) = harm q k + (1 + q ^ (k + 1)) / (1 - q ^ (k + 1)) := sum_Icc_ratio_succ
+      harm q (k + 1) = harm q k + (1 + q ^ (k + 1)) / (1 - q ^ (k + 1)) :=
+    fun q k => sum_Icc_succ_top (by omega) _
   have h1 : 0 < 1 - ‖q‖ := by linarith
   refine ⟨2 * (1 - ‖q‖)⁻¹, by positivity, fun k => ?_⟩
   induction k with

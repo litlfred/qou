@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 93 of 109: `entire_cancel`
+# `GaroufalidisWheelerConnection`, step 94 of 111: `entire_cancel`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

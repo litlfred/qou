@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 84 of 109: `laplaceNum_quasi`
+# `GaroufalidisWheelerConnection`, step 85 of 111: `laplaceNum_quasi`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

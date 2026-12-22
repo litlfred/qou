@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EqZeroOfFourie
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.CircleCoeffSubMul
 
 /-!
-# `GaroufalidisWheelerConnection`, step 6 of 109: `theta_unique`
+# `GaroufalidisWheelerConnection`, step 6 of 111: `theta_unique`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LaplaceNumQuas
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaShift
 
 /-!
-# `GaroufalidisWheelerConnection`, step 95 of 109: `connectionDefect_quasi`
+# `GaroufalidisWheelerConnection`, step 96 of 111: `connectionDefect_quasi`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

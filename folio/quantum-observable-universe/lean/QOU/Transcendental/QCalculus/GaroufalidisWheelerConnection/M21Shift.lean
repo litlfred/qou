@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EllipticFactor
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.M21Mul
 
 /-!
-# `GaroufalidisWheelerConnection`, step 106 of 109: `M21_shift`
+# `GaroufalidisWheelerConnection`, step 107 of 111: `M21_shift`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -26,7 +26,8 @@ theorem M21_shift {τ : ℂ} (hτ : 0 < τ.im) (z u : ℂ) (hD : M21Den z u τ �
     (hl : jacobiTheta (e u) (e (τ / 4) ^ 2) ≠ 0)
     (hE : ellipticFactor (e (τ / 4) ^ 4) (e (τ / 4) ^ 2 * (e z * e u) ^ 2) ≠ 0) :
     M21 (z + τ) u τ = M21 z u τ := by
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
   have a := M21_mul hτ z u hD
   have b := M21_mul hτ (z + τ) u hD'
   have hr := norm_e_lt hτ

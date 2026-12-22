@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.GaussGrowth
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelCoeffBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 17 of 109: `kernelSeries_summable`
+# `GaroufalidisWheelerConnection`, step 17 of 111: `kernelSeries_summable`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

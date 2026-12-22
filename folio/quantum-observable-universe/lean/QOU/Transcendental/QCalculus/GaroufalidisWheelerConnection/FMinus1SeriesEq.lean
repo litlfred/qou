@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TsumMulTsumShi
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableTheta
 
 /-!
-# `GaroufalidisWheelerConnection`, step 77 of 109: `fMinus1_series_eq`
+# `GaroufalidisWheelerConnection`, step 77 of 111: `fMinus1_series_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

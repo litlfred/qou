@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 79 of 109: `norm_zpow_le`
+# `GaroufalidisWheelerConnection`, step 79 of 111: `norm_zpow_le`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

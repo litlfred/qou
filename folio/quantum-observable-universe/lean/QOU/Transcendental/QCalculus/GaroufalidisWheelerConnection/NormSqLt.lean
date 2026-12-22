@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 50 of 109: `norm_sq_lt`
+# `GaroufalidisWheelerConnection`, step 50 of 111: `norm_sq_lt`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

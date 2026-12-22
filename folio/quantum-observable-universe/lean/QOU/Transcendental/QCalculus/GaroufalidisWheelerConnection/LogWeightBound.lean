@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.HarmBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 66 of 109: `logWeight_bound`
+# `GaroufalidisWheelerConnection`, step 66 of 111: `logWeight_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

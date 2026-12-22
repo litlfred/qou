@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.M21Mul
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EllipticFactorNeOfDen
 
 /-!
-# `GaroufalidisWheelerConnection`, step 108 of 109: `f1_eq`
+# `GaroufalidisWheelerConnection`, step 109 of 111: `f1_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
@@ -29,8 +29,10 @@ theorem f1_eq {τ : ℂ} (hτ : 0 < τ.im) (z u : ℂ) (hD : M21Den z u τ ≠ 0
     (ht : jacobiTheta (e z)⁻¹ (e τ) ≠ 0) (hl : jacobiTheta (e u) (e (τ / 2)) ≠ 0) :
     f1 z u τ = -g00 z τ + M21 z u τ * g01 z τ := by
   have qPochFin_eq : ∀ (q : ℂ) (k : ℕ), qPochFin q q k = qPoch q k := prod_one_sub_mul_pow
-  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := addChar_eq_quarter_pow eChar
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := addChar_half_eq_quarter_sq eChar
+  have e_four : ∀ τ : ℂ, e τ = e (τ / 4) ^ 4 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 4).trans (congrArg e (by push_cast; ring))).symm
+  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
+    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   have hE := ellipticFactor_ne_of_den hτ z u hD
   have h1 := laplace_eq hτ z u hE
   have h2 := M21_mul hτ z u hD

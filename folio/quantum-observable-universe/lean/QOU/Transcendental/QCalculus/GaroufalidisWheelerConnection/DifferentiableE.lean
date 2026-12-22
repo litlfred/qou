@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.Defs
 
 /-!
-# `GaroufalidisWheelerConnection`, step 82 of 109: `differentiable_e`
+# `GaroufalidisWheelerConnection`, step 83 of 111: `differentiable_e`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaProduct
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormSqLt
 
 /-!
-# `GaroufalidisWheelerConnection`, step 87 of 109: `theta_split`
+# `GaroufalidisWheelerConnection`, step 88 of 111: `theta_split`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

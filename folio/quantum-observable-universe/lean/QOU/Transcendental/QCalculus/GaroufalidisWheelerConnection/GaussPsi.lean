@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.PochNeg
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TsumIntParity
 
 /-!
-# `GaroufalidisWheelerConnection`, step 53 of 109: `gauss_psi`
+# `GaroufalidisWheelerConnection`, step 53 of 111: `gauss_psi`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

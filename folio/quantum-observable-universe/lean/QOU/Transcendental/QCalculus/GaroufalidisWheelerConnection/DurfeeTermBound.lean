@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.NormPowFourLt
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableQuad
 
 /-!
-# `GaroufalidisWheelerConnection`, step 54 of 109: `durfeeTerm_bound`
+# `GaroufalidisWheelerConnection`, step 54 of 111: `durfeeTerm_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

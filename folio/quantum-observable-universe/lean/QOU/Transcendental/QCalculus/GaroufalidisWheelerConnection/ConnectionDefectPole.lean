@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.LaplaceNumPole
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ConnectionDefectQuasi
 
 /-!
-# `GaroufalidisWheelerConnection`, step 97 of 109: `connectionDefect_pole`
+# `GaroufalidisWheelerConnection`, step 98 of 111: `connectionDefect_pole`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

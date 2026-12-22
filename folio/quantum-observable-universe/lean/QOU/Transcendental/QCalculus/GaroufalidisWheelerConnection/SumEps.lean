@@ -2,7 +2,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.EpsBound
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.SummableNpow
 
 /-!
-# `GaroufalidisWheelerConnection`, step 63 of 109: `sum_eps`
+# `GaroufalidisWheelerConnection`, step 63 of 111: `sum_eps`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

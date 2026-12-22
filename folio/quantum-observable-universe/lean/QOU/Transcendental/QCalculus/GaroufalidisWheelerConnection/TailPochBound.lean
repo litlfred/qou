@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ExistsInvBound
 
 /-!
-# `GaroufalidisWheelerConnection`, step 60 of 109: `tailPoch_bound`
+# `GaroufalidisWheelerConnection`, step 60 of 111: `tailPoch_bound`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

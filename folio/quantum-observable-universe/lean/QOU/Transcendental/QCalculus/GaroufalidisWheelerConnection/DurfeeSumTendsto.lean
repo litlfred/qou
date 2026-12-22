@@ -3,7 +3,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.TendstoOfParit
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.GaussPsi
 
 /-!
-# `GaroufalidisWheelerConnection`, step 56 of 109: `durfeeSum_tendsto`
+# `GaroufalidisWheelerConnection`, step 56 of 111: `durfeeSum_tendsto`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 

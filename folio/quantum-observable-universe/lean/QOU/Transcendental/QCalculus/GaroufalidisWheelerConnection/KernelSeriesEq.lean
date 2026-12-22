@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelCoeffRec
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.KernelCoeffRecOne
 
 /-!
-# `GaroufalidisWheelerConnection`, step 23 of 109: `kernelSeries_eq`
+# `GaroufalidisWheelerConnection`, step 23 of 111: `kernelSeries_eq`
 
 One archimedean step per module; the overview is in `GaroufalidisWheelerConnection.lean`.
 
