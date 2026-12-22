@@ -700,6 +700,7 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.DrinfeldKohnoThree
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpLogTrunc
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpTrunc
 import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
+import QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.FourStrand
 import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
 import QOU.BraidsAndKnots.HAdicDrinfeld.Hexagon
@@ -5929,6 +5930,8 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoLogbConst
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
+import QOU.Transcendental.MathlibExt.FaddeevIntegral
+import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
@@ -6643,6 +6646,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Gen
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.OmegaSModularHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
 import QOU.Transcendental.QCalculus.HadamardApplicability
@@ -6826,6 +6830,7 @@ import QOU.Transcendental.Zeta.GammaMultiplication.OneSubExpTwoMul
 import QOU.Transcendental.Zeta.GammaMultiplication.PPos
 import QOU.Transcendental.Zeta.HasseDifferenceNonneg
 import QOU.Transcendental.Zeta.HasseFractionalDividedPower.InjOnSub
+import QOU.Transcendental.Zeta.HasseFractionalDividedPower.RamanujanMasterTheoremHolds
 import QOU.Transcendental.Zeta.HasseGeometricCut
 import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
