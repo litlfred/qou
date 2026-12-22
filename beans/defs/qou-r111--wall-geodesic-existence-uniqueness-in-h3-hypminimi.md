@@ -2,13 +2,13 @@
 # qou-r111
 $schema: bean/1.0.0
 title: 'WALL: geodesic existence + uniqueness in H3 (HypMinimizerUnique conjecture)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:11:36Z
-updated_at: 2026-11-29T10:25:44Z
+updated_at: 2026-12-22T13:41:59Z
 parent: qou-n4nr
 ---
 
@@ -35,3 +35,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 library-adjacent: Geodesic existence/uniqueness in H3 uses the same upper-half-space model (Core PoincareDistanceInvariant, PR #14576) but is not a P1-P5 milestone. Candidate follow-up; stays open.
+
+_2026-12-22T13:41:59Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
