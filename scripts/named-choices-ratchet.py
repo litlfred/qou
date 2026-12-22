@@ -37,6 +37,10 @@ def active_ids(text):
             group = cells[0]
         if group and group.startswith("Retired"):
             continue
+        # Only rows of the N table define an N label (with :defterm). Rows of
+        # the F table that merely mention an N label in prose do not count.
+        if ":defterm[N" not in cells[1]:
+            continue
         for a, b in re.findall(r"N(\d+)(?:\s*[–-]\s*N(\d+))?", cells[1]):
             lo, hi = int(a), int(b or a)
             for n in range(lo, hi + 1):
