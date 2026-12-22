@@ -5876,6 +5876,8 @@ import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification.ExtendEqReCRogersL
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification.ExtendEqReCRogersL
 import QOU.Transcendental.Nuclear.FiveTwoFlattenedPentagon
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly
+import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly.ReDeformedVNegOne
+import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly.SumReDeformedVAtNegOne
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge.LogRelOfRoot
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge.LogOfRealPos
