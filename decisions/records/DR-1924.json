@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1685",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1685",
+      "ref": "docs/coordination/owner-rulings.md#L1682",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1682",
       "quote": "Add the new example"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1685"
+      "note": "from owner-rulings.md line 1682"
     }
   ],
   "summary": "Add the example k[t, t⁻¹], t group-like, to the jet prolongation proposition beside k[X], because k[X] with X primitive has no normalised Haar integral",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1685",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1682",
   "tags": {
     "roles": [
       "adjudicator",

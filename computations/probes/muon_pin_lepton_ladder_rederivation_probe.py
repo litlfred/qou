@@ -48,6 +48,7 @@ for _p in (COMP / "substrate", COMP):
         sys.path.insert(0, str(_p))
 
 import _path_bridge  # noqa: E402, F401
+from exact_algebraic import real_root_in  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -301,7 +302,9 @@ def main() -> int:
     p14_at_109_100 = _fulltwist_cofactor_p14(mp.mpf(109) / mp.mpf(100))
     p14_at_11_10 = _fulltwist_cofactor_p14(mp.mpf(11) / mp.mpf(10))
     p14_at_q0 = _fulltwist_cofactor_p14(q0)
-    q_star = mp.findroot(_fulltwist_cofactor_p14, mp.mpf("1.096"))
+    # exact: the root of the integer cofactor in (109/100, 11/10) (minpoly + interval)
+    q_star = real_root_in([1, 0, 0, 0, 1, 0, -2, 0, 1, 0, -2, 0, 1, 0, -2],
+                          "109/100", "11/10").approx()
 
     # Framed zero-writhe Convention-D GNS norms ||W~||_D^2 at q_0^{(p)}
     y3_d = (q0 ** 4 + one) / ((q0 ** 2 + one) ** 2)
