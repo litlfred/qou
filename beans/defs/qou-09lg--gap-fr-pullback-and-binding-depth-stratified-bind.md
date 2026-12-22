@@ -85,3 +85,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - Still float-q: binding_depth_stratified_knot_weighted, _lr and _rust import qou_substrate.constants.Q (a Python float, 1.1099785827513808) and pass it to mass_at_3A_proper's dim_q/qfac. _lr and _rust also use E_0_CALIBRATION_MEV, a fitted calibration. Raising q's precision in producers built on a fitted constant has little value; whether to retire these three to fsh-guts or upgrade them is an owner question. Not claimed.
 
 - 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (precision drain).
+
+## 2026-12-22 — knot_weighted done (PR #17211)
+binding_depth_stratified_knot_weighted now carries q as a 50-digit mpf; values move <= 1.2e-15. _lr and _rust (built on the fitted E_0_CALIBRATION) still bind the float Q: upgrade vs retire is on an owner card in thread "Probe lattice stiffness and anisotropy". Stays in-progress until that is answered.

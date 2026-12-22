@@ -2,7 +2,7 @@
 # qou-zfex
 $schema: bean/1.0.0
 title: 'wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -120,3 +120,6 @@ Verdict: no live site reads a string-valued field, so the crash class seen in wa
 - Still open: re-run the unreached producers; long-budget runs of _habiro_coefficient_extract and extend_even_a_mirror_pair_test.
 
 - 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (long-budget runs).
+
+## 2026-12-22 — long-budget runs done (PR #17209)
+_habiro_coefficient_extract: rc 0 in 392 s, FAILURES 0; 27 witnesses, all numbers identical to the committed ones. extend_even_a_mirror_pair_test: rc 0 in 190 s; under convention D the Phi_8 multiplicities are 9/21/25 (A = 6/12/14), so the refined 2floor((A-1)/2) law matches 0/3 (the committed C-frame witness said 3/3); audit-cited only. The "~25 unreached producers" of the 2026-08 wave have no list on record and every later regen wave (162-producer wave5, the 2026-12 precision batches) has run past them; nothing left to do under this bean.
