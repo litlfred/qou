@@ -179,6 +179,29 @@ theorem n44_aether_split_forced {K : Type*} [CommRing K] [LinearOrder K] [IsStri
     rintro rfl; rw [pow_zero, mul_one] at hO'; rw [hO'] at hOlt; exact lt_irrefl _ hOlt
   omega
 
+open Polynomial LaurentPolynomial in
+/-- **No colour twist in the aether ring.**  The colour twists need a cube root of `q = s²`
+(`θ_3 = q^{8/3}`, `θ_8/(θ_3 θ_3̄) = q^{2/3}`).  No element of the aether ring `ℤ[s, s⁻¹]` has cube
+`s^{2k}` with `3 ∤ 2k`; in particular none is `q^{1/3}` or `q^{2/3}`.  So a cell factor in the aether
+ring carries no fractional colour twist. -/
+theorem n44_no_colour_twist (x : LaurentPolynomial ℤ) (k : ℤ) (hk : ¬ (3 : ℤ) ∣ 2 * k)
+    (hx : x ^ 3 = T (2 * k)) : False := by
+  have hfac : x * x ^ 2 = T (2 * k) := by rw [← hx]; ring
+  obtain ⟨a, ha | ha⟩ := n44_aether_factor_monomial x (x ^ 2) (2 * k) hfac
+  · rw [ha, T_pow] at hx
+    have := congrArg (fun f : LaurentPolynomial ℤ => f (2 * k)) hx
+    simp only [T, Finsupp.single_apply] at this
+    split_ifs at this with h
+    · exact hk ⟨a, by push_cast at h; rw [← h]⟩
+    · exact absurd this (by norm_num)
+  · have hx6 : (T ((6 : ℕ) * a) : LaurentPolynomial ℤ) = T ((2 : ℕ) * (2 * k)) := by
+      rw [← T_pow, ← T_pow, ← hx, ha]; ring
+    have := congrArg (fun f : LaurentPolynomial ℤ => f ((2 : ℕ) * (2 * k))) hx6
+    simp only [T, Finsupp.single_apply] at this
+    split_ifs at this with h
+    · exact hk ⟨a, by push_cast at h; omega⟩
+    · exact absurd this (by norm_num)
+
 end N44
 
 /-! ### 4. The Markov deck is `N` thermal steps -/
@@ -204,4 +227,5 @@ end QOU.PreTranscription.T2ThermalStepRegister
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n44_open_eq_thermal_closed
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n44_aether_factor_monomial
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n44_aether_split_forced
+#print axioms QOU.PreTranscription.T2ThermalStepRegister.n44_no_colour_twist
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.markov_deck_thermal
