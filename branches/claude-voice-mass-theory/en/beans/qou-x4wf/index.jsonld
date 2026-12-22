@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x4wf",
+  "dcterms:title": "Formalise milnor1950 in Lean (prop:milnor-total-curvature-bridge, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-11T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4wf--formalise-milnor1950-in-lean-milnor-total-curvature-brid.md"
+  },
+  "dcterms:description": "`prop:milnor-total-curvature-bridge` (`folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.ts`) is provedIn **milnor1950**: §3–§4, Thm. 3.3 and Cor..\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat: Lean pending: needs braid-closure and Markov-move types (F14) together with total curvature of space curves and the bridge number. Tracked in bean x4wf.\n\nThe block's caveat already says \"Tracked in bean x4wf\", but no such bean existed. This bean takes that id so the reference resolves.\n\n## Done when\n\nLean proves the statement milnor1950 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-22 — scrapped as a duplicate of qou-63xn (thread \"Probe lattice stiffness and anisotropy\")\nSame block and same cited source as qou-63xn; work continues there."
+}

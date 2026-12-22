@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bgn4",
+  "dcterms:title": "Speculative: K4 cut-port Cayley S-matrix for sub-keV D(d,p)T vs D(d,n)3He branching (feasibility)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-22T11:22:25Z",
+  "dcterms:modified": "2026-12-22T11:22:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bgn4--speculative-k4-cut-port-cayley-s-matrix-for-sub-ke.md"
+  },
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11860 (#11860). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## 2026-12-22 — landed (thread \"Probe lattice stiffness and anisotropy\", landed sweep)\nThe issue was a feasibility audit of a pasted proposal; merged PR #11861 documents the negative at P0 row 1 (no corpus definition of an energy-dependent edge admittance). Issue #11860 closed with this evidence."
+}

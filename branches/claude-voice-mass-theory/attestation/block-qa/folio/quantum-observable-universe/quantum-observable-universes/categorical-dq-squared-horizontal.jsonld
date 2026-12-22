@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-mass-theory",
+    "sha": "01317293271ec91efb4c1300222adb3dbfc5c1b7",
+    "pr": "claude/voice-mass-theory",
+    "run": "51098907145"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal (folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-horizontal.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

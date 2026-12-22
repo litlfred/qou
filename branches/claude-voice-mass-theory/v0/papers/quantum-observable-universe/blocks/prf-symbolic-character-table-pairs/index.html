@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:symbolic-character-table-pairs</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-symbolic-character-table-pairs",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:symbolic-character-table-pairs",
+  "kind": "proof",
+  "title": "Proof of the $[3,1,1]$ pair and triple characters",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-symbolic-character-table-pairs",
+    "papers/quantum-observable-universe/blocks/prop-symbolic-character-table"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/hoefsmit1974"
+  ],
+  "text": "symbolic-character-table-pairs-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-symbolic-character-table-pairs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:symbolic-character-table-pairs</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-symbolic-character-table-pairs</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:symbolic-character-table-pairs">en/quantum-observable-universe/#prf:symbolic-character-table-pairs</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the <code class="language-math math-inline">[3,1,1]</code> pair and triple characters.</strong> Throughout, <code class="language-math math-inline">H_5</code> is the Hecke algebra with <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> and <code class="language-math math-inline">h = q - q^{-1}</code>. The proof uses the seminormal form of <a href="../../../../../en/quantum-observable-universe/#prf:symbolic-character-table">the single-generator proof</a>, over any commutative ring with seminormal data: a unit <code class="language-math math-inline">q</code> with inverse <code class="language-math math-inline">q^{-1}</code>, and weights <code class="language-math math-inline">a_\rho</code> with <code class="language-math math-inline">a_1 = q</code>, <code class="language-math math-inline">a_\rho + a_{-\rho} = h</code> for <code class="language-math math-inline">\rho\ne0</code>, and the Yang–Baxter relation <code class="language-math math-inline">a_x a_y = a_{x+y}(a_x + a_y - h)</code> for <code class="language-math math-inline">x, y, x+y \ne 0</code>. (Seminormal data also include off-diagonal weights <code class="language-math math-inline">c_\rho</code> and Jucys–Murphy eigenvalues <code class="language-math math-inline">e_x</code> with their relations; the argument below uses no relation among them.) Hoefsmit's values <code class="language-math math-inline">a_\rho = h/(1-q^{-2\rho})</code> are one such choice. The generator <code class="language-math math-inline">\sigma_i</code> sends the basis vector <code class="language-math math-inline">v_T</code> of a standard tableau <code class="language-math math-inline">T</code> to <code class="language-math math-inline">a_{\rho_T(i)}v_T + c_{\rho_T(i)}v_{s_iT}</code>, where <code class="language-math math-inline">\rho_T(i)</code> is the axial distance (content of <code class="language-math math-inline">i+1</code> minus content of <code class="language-math math-inline">i</code>) and the second term is present only when the tableau <code class="language-math math-inline">s_iT</code>, with <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> swapped, is standard.</p>
+<p><em>Step 1 (products of distinct generators).</em> Let <code class="language-math math-inline">i_1,\dots,i_r</code> be pairwise distinct with <code class="language-math math-inline">r\in\{2,3\}</code>. Expanding <code class="language-math math-inline">\sigma_{i_1}\cdots\sigma_{i_r}v_T</code> term by term, each term follows a path that at each factor either stays (weight <code class="language-math math-inline">a</code>) or swaps. A path contributes to the coefficient of <code class="language-math math-inline">v_T</code> only if the composite of its swaps fixes <code class="language-math math-inline">T</code>. A standard tableau is an injective filling, so this composite must be the identity permutation. A single transposition is not the identity. Two distinct adjacent transpositions do not compose to the identity: if <code class="language-math math-inline">i&#x3C;k</code>, then <code class="language-math math-inline">s_is_k</code> moves <code class="language-math math-inline">i</code>, and if <code class="language-math math-inline">i>k</code> it moves <code class="language-math math-inline">i+1</code>. Three transpositions compose to an odd permutation. So only the path that never swaps returns to <code class="language-math math-inline">T</code>, and</p>
+<pre><code class="language-math math-display">\operatorname{tr}(\sigma_{i_1}\cdots\sigma_{i_r})=\sum_T a_{\rho_T(i_1)}\cdots a_{\rho_T(i_r)} .</code></pre>
+<p><em>Step 2 (the six tableaux).</em> A standard tableau of shape <code class="language-math math-inline">[3,1,1]</code> has <code class="language-math math-inline">1</code> in the corner, and it is determined by the two of <code class="language-math math-inline">2,3,4,5</code> that lie in the first row. In the first row these two have contents <code class="language-math math-inline">1,2</code> in order, and in the first column the other two have <code class="language-math math-inline">-1,-2</code>. The six choices of first-row pair <code class="language-math math-inline">\{2,3\},\{2,4\},\{2,5\},\{3,4\},\{3,5\},\{4,5\}</code> give the axial-distance sequences <code class="language-math math-inline">(\rho(1),\rho(2),\rho(3),\rho(4))</code></p>
+<pre><code class="language-math math-display">(1,1,-3,-1),\ (1,-2,3,-4),\ (1,-2,-1,4),\ (-1,2,1,-4),\ (-1,2,-3,4),\ (-1,-1,3,1).</code></pre>
+<p><em>Step 3 (the scalar relations).</em> Write <code class="language-math math-inline">a_{-\rho} = h - a_\rho</code>, so in particular <code class="language-math math-inline">a_{-1} = -q^{-1}</code>. Yang–Baxter at <code class="language-math math-inline">(1,1)</code>, <code class="language-math math-inline">(2,1)</code> and <code class="language-math math-inline">(3,1)</code> gives</p>
+<pre><code class="language-math math-display">a_2(q+q^{-1}) = q^2,\qquad a_3(a_2+q^{-1}) = q\,a_2,\qquad a_4(a_3+q^{-1}) = q\,a_3 .</code></pre>
+<p><em>Step 4 (the values).</em> Apply Step 1 to the list of Step 2. For <code class="language-math math-inline">\sigma_1\sigma_3</code> the pairs <code class="language-math math-inline">(\rho(1),\rho(3))</code> are <code class="language-math math-inline">(1,-3),(1,3),(1,-1),(-1,1),(-1,-3),(-1,3)</code>, so</p>
+<pre><code class="language-math math-display">\chi(\sigma_1\sigma_3) = q\,(a_3+a_{-3}+a_{-1}) - q^{-1}(a_3+a_{-3}+a_1) = q(h-q^{-1}) - q^{-1}(h+q) = h^2-2 .</code></pre>
+<p>The same computation gives <code class="language-math math-inline">h^2-2</code> for <code class="language-math math-inline">\sigma_1\sigma_4</code> (pairs with <code class="language-math math-inline">\pm4</code>, using <code class="language-math math-inline">a_4+a_{-4}=h</code>) and for <code class="language-math math-inline">\sigma_2\sigma_4</code>, where <code class="language-math math-inline">a_{\pm2}</code> also pair up. For <code class="language-math math-inline">\sigma_1\sigma_2</code> the pairs are <code class="language-math math-inline">(1,1),(1,-2)^2,(-1,2)^2,(-1,-1)</code>, so</p>
+<pre><code class="language-math math-display">\chi(\sigma_1\sigma_2)=q^2+q^{-2}+2q(h-a_2)-2q^{-1}a_2 = q^2+q^{-2}+2qh-2a_2(q+q^{-1}) = q^2-2+q^{-2} = h^2 ,</code></pre>
+<p>by <code class="language-math math-inline">qq^{-1}=1</code> and the first relation of Step 3. For <code class="language-math math-inline">\sigma_2\sigma_3</code> the same expansion reduces to <code class="language-math math-inline">h^2</code> with the second relation, and for <code class="language-math math-inline">\sigma_3\sigma_4</code> with the third. For the triple <code class="language-math math-inline">\sigma_1\sigma_2\sigma_3</code> the sum of the six products <code class="language-math math-inline">a_{\rho(1)}a_{\rho(2)}a_{\rho(3)}</code> is a polynomial in <code class="language-math math-inline">q, q^{-1}, a_2, a_3</code>, and it equals</p>
+<pre><code class="language-math math-display">-h + (q^{-1}-q)\bigl[(qq^{-1}-1) + (a_2(q+q^{-1})-q^2) + (a_3(a_2+q^{-1})-q a_2)\bigr],</code></pre>
+<p>so it is <code class="language-math math-inline">-h</code>. For <code class="language-math math-inline">\sigma_2\sigma_3\sigma_4</code> the same identity holds with the second and third relations of Step 3 in place of the first and second. This proves all eight values, for every admissible <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>.</p>
+<p><strong>Second argument (parabolic restriction).</strong> The same values follow from restricting <code class="language-math math-inline">S^{[3,1,1]}</code> to parabolic subalgebras. By Tits deformation, at generic <code class="language-math math-inline">q</code> the restriction of <code class="language-math math-inline">S^\lambda</code> to a parabolic subalgebra <code class="language-math math-inline">H_\nu</code> decomposes with the same multiplicities as the restriction of the Specht module of <code class="language-math math-inline">S_n</code> to <code class="language-math math-inline">S_\nu</code> <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>, Ch. 9]</span>. Write <code class="language-math math-inline">V=S^{[3,1,1]}</code>; at <code class="language-math math-inline">q=1</code> it is <code class="language-math math-inline">\Lambda^2</code> of the four-dimensional standard representation of <code class="language-math math-inline">S_5</code>.</p>
+<p><em>(i) <code class="language-math math-inline">\sigma_i\sigma_j</code> with <code class="language-math math-inline">|i-j|\ge2</code>.</em> Take <code class="language-math math-inline">\sigma_1,\sigma_3</code>. They commute and generate <code class="language-math math-inline">H_2\otimes H_2</code>, whose irreducibles are the four characters <code class="language-math math-inline">\sigma_1\mapsto\epsilon_1</code>, <code class="language-math math-inline">\sigma_3\mapsto\epsilon_3</code> with <code class="language-math math-inline">\epsilon\in\{q,-q^{-1}\}</code>. At <code class="language-math math-inline">q=1</code> the character of <code class="language-math math-inline">V</code> is <code class="language-math math-inline">6</code> at the identity, <code class="language-math math-inline">0</code> at <code class="language-math math-inline">s_1</code> and <code class="language-math math-inline">s_3</code> (for <code class="language-math math-inline">\Lambda^2</code>, <code class="language-math math-inline">\chi(g)=\tfrac12(\chi_{\mathrm{std}}(g)^2-\chi_{\mathrm{std}}(g^2))=\tfrac12(4-4)</code>), and <code class="language-math math-inline">-2</code> at <code class="language-math math-inline">s_1s_3</code> (<code class="language-math math-inline">\tfrac12(0-4)</code>). Solving for the multiplicities <code class="language-math math-inline">m_{\epsilon_1\epsilon_3}</code> of the four sign characters of <code class="language-math math-inline">S_2\times S_2</code> gives <code class="language-math math-inline">m_{++}=m_{--}=1</code> and <code class="language-math math-inline">m_{+-}=m_{-+}=2</code>. Hence</p>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_1\sigma_3)=q^2+q^{-2}-4=h^2-2 .</code></pre>
+<p><em>(ii) <code class="language-math math-inline">\sigma_i\sigma_{i+1}</code>.</em> Take <code class="language-math math-inline">\sigma_1\sigma_2\in H_3</code>. Two applications of the branching rule give <code class="language-math math-inline">V\!\downarrow_{H_3}=[3]\oplus2[2,1]\oplus[1^3]</code>. On these, <code class="language-math math-inline">\sigma_1\sigma_2</code> has trace <code class="language-math math-inline">q^2</code>, <code class="language-math math-inline">-1</code> and <code class="language-math math-inline">q^{-2}</code>. (On <code class="language-math math-inline">[2,1]</code>, Step 1 gives the matrices of <code class="language-math math-inline">\sigma_1,\sigma_2</code>, and the trace of their product is <code class="language-math math-inline">-1</code>; it is <code class="language-math math-inline">-1</code> at <code class="language-math math-inline">q=1</code> too, the character of a <code class="language-math math-inline">3</code>-cycle.) So</p>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_1\sigma_2)=q^2-2+q^{-2}=h^2 .</code></pre>
+<p><em>(iii) <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_{i+2}</code>.</em> Take the Coxeter element <code class="language-math math-inline">c=\sigma_1\sigma_2\sigma_3\in H_4</code>, so that <code class="language-math math-inline">V\!\downarrow_{H_4}=[3,1]\oplus[2,1,1]</code>. With the standard generators <code class="language-math math-inline">T_i=q\sigma_i</code>, which satisfy <code class="language-math math-inline">T_i^2=(q^2-1)T_i+q^2</code>, a Coxeter element of <code class="language-math math-inline">H_4</code> has character <code class="language-math math-inline">0</code> on non-hook irreducibles and <code class="language-math math-inline">(-1)^kq^{2(3-k)}</code> on the hook <code class="language-math math-inline">(4-k,1^k)</code> <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>, Ch. 8]</span>. Dividing by <code class="language-math math-inline">q^3</code> gives <code class="language-math math-inline">\chi_{(4-k,1^k)}(c)=(-1)^kq^{3-2k}</code>, so</p>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_1\sigma_2\sigma_3)=-q+q^{-1}=-h .</code></pre>
+<p><em>Cross-check.</em> An exact symbolic computation builds the six <code class="language-math math-inline">6\times6</code> seminormal matrices of <code class="language-math math-inline">\sigma_1,\dots,\sigma_4</code> on <code class="language-math math-inline">S^{[3,1,1]}</code>. It verifies the quadratic, braid and far-commutation relations, and it gives the same three values for every <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>, together with <code class="language-math math-inline">\chi(\sigma_i)=3h</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/symbolic-character-table-pairs-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/symbolic-character-table-pairs-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:symbolic-character-table-pairs</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the $[3,1,1]$ pair and triple characters</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-symbolic-character-table-pairs</li><li>papers/quantum-observable-universe/blocks/prop-symbolic-character-table</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/hoefsmit1974</li></ul></dd>
+<dt>text</dt><dd>symbolic-character-table-pairs-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

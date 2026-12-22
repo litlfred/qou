@@ -1,0 +1,175 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-0040938385900047-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-0040938385900047-main#theorem:1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "1-1",
+    "block": "thm-page-001-01"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#theorem:1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#cor-page-002-02",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "2-2",
+    "block": "cor-page-002-02"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#lemma:2.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.1",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#theorem:2.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.2",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#corollary:2.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.4",
+    "pages": "9-9",
+    "block": "cor-page-009-01"
+   },
+   {
+    "claim": "1-s20-0040938385900047-main#proposition:4.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.3",
+    "pages": "17-17",
+    "block": "prop-page-017-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 71,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/particles-defined",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/quantum-observable-universe/particles-defined"
+    },
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/01317293271ec91efb4c1300222adb3dbfc5c1b7/folio/speculative-open-problems/q-geometric-langlands"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Volumes of hyperbolic three-manifolds",
+  "reference": "neumann-zagier1985",
+  "authors": [
+   "Walter D. Neumann",
+   "Don Zagier"
+  ],
+  "issued": "1985",
+  "container": "Topology",
+  "url": "https://doi.org/10.1016/0040-9383(85)90004-7"
+ }
+}
