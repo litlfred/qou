@@ -126,4 +126,44 @@ theorem IsSiegel.sqLen_zero_pow_le [IsStrictOrderedRing K] {t u : K} (ht : 1 ≤
     fun i _ => H.sqLen_le_of_le hB ht (Fin.zero_le i)
   simpa [Finset.prod_mul_distrib] using h1
 
+omit hB' hc h in
+/-- Changing the signs of the vectors of a frame does not move it in or out of a Siegel set:
+the orthogonalised vectors change sign with them, the torus coordinates do not change, and the
+unipotent coordinates change sign. -/
+theorem isSiegel_sign [IsStrictOrderedRing K] {b : Fin n → V} (hb : LinearIndependent K b) {s : Fin n → K}
+    (hs : ∀ i, s i * s i = 1) {t u : K} :
+    IsSiegel B t u (fun i => s i • b i) ↔ IsSiegel B t u b := by
+  have hsum (i : Fin n) : s i • b i = s i • orth B b i +
+      ∑ j, if j < i then (s i * s j * coeff B b i j) • (s j • orth B b j) else 0 := by
+    conv_lhs => rw [eq_orth_add B b i, smul_add, Finset.smul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs
+    · rw [smul_smul, smul_smul]
+      congr 1
+      linear_combination (-(s i * coeff B b i j)) * hs j
+    · rw [smul_zero]
+  have ho (i j : Fin n) (hij : i ≠ j) : B (s i • orth B b i) (s j • orth B b j) = 0 := by
+    simp only [map_smul, LinearMap.smul_apply]
+    rw [orth_orthogonal hB b hij, smul_zero, smul_zero]
+  have hd (i : Fin n) : B (s i • orth B b i) (s i • orth B b i) = sqLen B b i := by
+    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    rw [← mul_assoc, hs, one_mul, sqLen]
+  have hd' (i : Fin n) : B (s i • orth B b i) (s i • orth B b i) ≠ 0 := by
+    rw [hd]; exact (sqLen_pos hB hb i).ne'
+  have hsq (i : Fin n) : sqLen B (fun i => s i • b i) i = sqLen B b i := by
+    rw [sqLen, orth_unique _ hsum ho hd' i, hd]
+  have habs (i : Fin n) : |s i| = 1 := by
+    rcases mul_self_eq_one_iff.mp (hs i) with h | h <;> rw [h] <;> simp
+  have hco (i j : Fin n) (hj : j < i) :
+      |coeff B (fun i => s i • b i) i j| = |coeff B b i j| := by
+    rw [coeff_unique _ hsum ho hd' hj, abs_mul, abs_mul, habs, habs, one_mul, one_mul]
+  constructor
+  · intro H
+    exact ⟨fun i j hj => hco i j hj ▸ H.coeff_le i j hj,
+      fun i j hj => by rw [← hsq, ← hsq]; exact H.sqLen_le i j hj⟩
+  · intro H
+    exact ⟨fun i j hj => (hco i j hj).symm ▸ H.coeff_le i j hj,
+      fun i j hj => by rw [hsq, hsq]; exact H.sqLen_le i j hj⟩
+
 end LatticeReduction
