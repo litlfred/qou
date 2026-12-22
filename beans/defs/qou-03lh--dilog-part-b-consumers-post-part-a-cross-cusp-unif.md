@@ -2,13 +2,13 @@
 # qou-03lh
 $schema: bean/1.0.0
 title: 'Dilog Part B + consumers (post-Part-A): cross-cusp uniformity, Kashaev pairing, consumer wiring'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T20:47:13Z
-updated_at: 2026-12-22T20:35:00Z
+updated_at: 2026-12-22T22:31:00Z
 parent: qou-r9ih
 ---
 
@@ -45,3 +45,7 @@ Owner approved (card tap 17:51:27Z 2026-12-22, "Open it, make it a theorem"). Th
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17630 open (issue #17545), owner approved; complete when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: PR #17630 merged 2026-12-22T22:20Z (merge commit 5de19e5b9c).

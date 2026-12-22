@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T16:45:00Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T22:31:00Z
 parent: qou-pcit
 ---
 
@@ -31,3 +31,12 @@ A Lean statement over a site derives H²(M, O^×) = 0 from the exponential seque
 Open: the bands of smooth and of holomorphic functions; Radó's theorem (every closed surface can be triangulated); the comparison of this Čech group with derived-functor cohomology.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). Released. Open: the smooth and holomorphic bands, triangulability of closed surfaces, and the comparison with derived-functor cohomology.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The smooth band is proved in Lean, waiting for an owner card (issue #17720; patch `open-conjectures-lane/branch-frame-cech.patch` in the project files).
+
+- `CentralExtension.Cech.exists_primitive` and `class_eq_one` (lean/MathlibExt/CechGermClass.lean, CechGermBand.lean): the vanishing for any class of functions given by a condition on germs, with a partition of unity preserving it.
+- `CechBand.smooth_class_eq_one` (QOU/Transcendental/LiftingDescent/CechH2SmoothBand.lean): nowhere-zero C^n functions, n <= infinity, on a sigma-compact Hausdorff smooth manifold, with the topological hypothesis on logarithms.
+
+Open: the holomorphic band, triangulability of closed surfaces, and the comparison with derived-functor cohomology.

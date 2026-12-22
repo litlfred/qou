@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T22:28:45Z
+updated_at: 2026-12-22T22:31:00Z
 parent: qou-swrm
 ---
 
@@ -662,3 +662,7 @@ B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, s
 ## 2026-12-22 — R5-N1: q-Casimir eigenvalue [j][j+1] on V_j proved, QuantumSu2Relations instantiated (qou-3exy, local, third batch).
 
 2026-12-22 22:30Z (thread "Clear stalled milestone items, part 1"): PRs 17502, 17625, 17637 and 17581 merged. Closed w5go, kz9i, xbyp, kp44, az9l, dglp, mtx9. Released with a merged slice and a list of what is left: 6f4w, ct0m, oc4v, 0yxl, sbgk, 9li9, zljf.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: PR #17630 merged; #17699, #17702, #17710 open and with the steward. qou-trns and qou-8v3k completed. qou-6pib and qou-x2ob (smooth) proved, card posted.

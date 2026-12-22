@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:39:57Z
-updated_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T22:31:00Z
 parent: qou-6qbv
 ---
 
@@ -98,3 +98,7 @@ Both remaining steps are proved in Lean, in general form; they wait for an owner
 
 - `BranchLocus.mem_branchLocus_iff`: for any map p of topological spaces, homeomorphisms phi and g with p phi = g p match the points that p does not evenly cover. No condition on the spaces or on p. `exists_pow_eq_one`: a scaling that lifts, with a finite branch locus, is a root of unity.
 - `ProjectiveFrame.exists_smul_of_mem_ker`: over any commutative ring, a linear automorphism that fixes the lines of a frame is a scalar; `index_ker_dvd`: the scalars have index dividing |B|! in Stab(B).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Issue #17720; owner card posted.
