@@ -29,3 +29,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8356, closed o
 
 ## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
 Rank two proved, ring-first (commit 7340239402b, branch claude/project-thread-fw5x6e, QOU/PreTranscription/T2HeckeTwoSeparable.lean): in H_2(q) = R[T]/(T^2 - hT - 1), f'(T)^2 = [2]_q^2, so f' is a unit iff [2]_q is; with HH_1 = Omega = H_2/(f') for a commutative monogenic algebra (Loday 1.1.10, cited), HH_1(H_2) = 0 iff [2]_q is a unit. General n stays cited (Wenzl semisimplicity + Morita invariance): Mathlib has no Hochschild complex, so a Lean proof for all n needs that infrastructure first. Part (2) (HH_1 of Bring) not touched.
+
+Correction 2026-12-22 (Bohr thread): the note above says a Hochschild complex is missing. Main already has one in MathlibExt/HochschildChainComplexAndHKR.lean (HochschildChain, hochschildDiff, HH R A n) and HochschildSeparableVanishing.lean (cohomology). The general case of (1) is being built on those by the Hochschild-separable thread (session_01Qmmkt5ZMWZazqDu6gwQaua), and waits on an owner card before any PR.
