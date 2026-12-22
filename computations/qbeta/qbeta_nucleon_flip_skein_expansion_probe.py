@@ -93,7 +93,6 @@ mp = _order.mp
 # flags an inherited dps as fragile and it is right to: a later edit to the
 # parent would silently drop this probe to mpmath's default 15.
 set_compute_dps(60)
-mp.mp.dps = 60
 H0, ZD, E0, QB, TARGET = _order.H0, _order.ZD, _order.E0, _order.QB, _order.TARGET
 Q_50_DIGIT_STR = _order.Q_50_DIGIT_STR
 

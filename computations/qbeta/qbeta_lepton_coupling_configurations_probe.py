@@ -44,7 +44,6 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 70
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 WITNESS = HERE / "qbeta-lepton-coupling-configurations.witness.json"
@@ -101,6 +100,11 @@ def rules_for(n):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     import sys
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import q_at

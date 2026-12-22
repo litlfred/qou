@@ -68,7 +68,11 @@ def build(q):
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.symbols("q", positive=True)
     out, commutes = build(q)
     print(f"[{'PASS' if commutes else 'FAIL'}] Delta(E) = sum E_k with K on the right commutes with s1, s2 (Jimbo)")

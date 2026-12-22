@@ -76,7 +76,6 @@ from pathlib import Path
 
 from mpmath import mp, mpf, log, sqrt
 
-mp.dps = 60
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parent.parent
@@ -130,6 +129,11 @@ def bar_even(q: mpf) -> mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
 
     q_mu = _read_muon_q0()

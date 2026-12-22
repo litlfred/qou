@@ -179,8 +179,12 @@ def totient(n: int) -> int:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = _time.time()
-    mp.dps = DPS
 
     q = q_at(DPS)
     h = q - 1 / q

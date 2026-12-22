@@ -114,7 +114,7 @@ def taylor_c2_c3(F: Callable[[mpf], mpf], step: mpf = mpf("1e-7")) -> tuple[mpf,
     """Return (c_2, c_3) of F at u=0 via central finite differences.
 
     c_2 = F''(0)/2!,  c_3 = F'''(0)/3!.  Central differences are
-    even/odd-symmetric so the leading error is O(step²); at mp.dps=70
+    even/odd-symmetric so the leading error is O(step²); at 70 dps
     with step 1e-7 this resolves c_2, c_3 to ample precision.
     """
     # 2nd derivative: F(h) - 2F(0) + F(-h) = F''(0)·h² + O(h⁴)

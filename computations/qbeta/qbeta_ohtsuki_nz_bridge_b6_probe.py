@@ -56,7 +56,7 @@ _probes = str(Path(__file__).resolve().parent.parent / "probes")
 sys.path.insert(0, _probes)
 import sdeformed_channel_signflip_probe as t2  # noqa: E402
 
-set_compute_dps()  # mp.mp.dps = COMPUTE_DPS (70)
+set_compute_dps()  # compute precision COMPUTE_DPS (70)
 
 KAPPA1 = 11 * mp.sqrt(3) * mp.pi / 108
 KAPPA2 = 2 * mp.pi ** 2 / 27

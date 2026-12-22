@@ -114,7 +114,6 @@ def _closure_topology(word: list[tuple[int, int]], n: int) -> dict[str, object]:
 
 def run_probe() -> dict[str, object]:
     set_compute_dps(WORK_DPS + 5)
-    mp.dps = WORK_DPS + 5
 
     q0 = q_at(WORK_DPS + 5)
     ln_q0 = mp.log(q0)

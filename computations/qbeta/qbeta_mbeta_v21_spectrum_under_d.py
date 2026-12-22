@@ -271,77 +271,77 @@ def main() -> int:
     # ---- numerics at the proton pin (exact mpmath, no float64)
     q0 = q_at()
     import mpmath as mp
-    mp.mp.dps = 50
-    q0m = mp.mpf(str(q0))
-    hm = q0m - 1 / q0m
-    numeric = {
-        "q0_proton_pin": mp.nstr(q0m, 30),
-        "h_at_q0": mp.nstr(hm, 30),
-        "det_T_mix_at_q0": mp.nstr(-(1 + hm**2 / 4), 30),
-        "det_delta_beta_at_q0": mp.nstr(hm**2 / 4, 30),
-        "delta_beta_eigenvalue_at_q0": mp.nstr(hm / 2, 30),
-        "trace_sigma1_sigma2inv_at_q0": mp.nstr(-1 - hm**2, 30),
-        "elliptic_eigenphase_rad_at_q0": mp.nstr(
-            mp.acos((-1 - hm**2) / 2), 30),
-        "ladder_alpha_D_at_q0": mp.nstr(
-            (q0m**3 / (q0m**2 + 1) - 1) * hm / 2, 30),
-        "ladder_alpha_C_at_q0": mp.nstr(
-            (mp.sqrt(q0m) / (q0m + 1) - 1) * hm / 2, 30),
-    }
-    checks.append((
-        "substrate_is_elliptic_for_sigma1_sigma2inv",
-        bool(hm**2 <= 1),
-        "h^2 = %s <= 1 at the proton pin" % mp.nstr(hm**2, 12),
-    ))
-    checks.append((
-        "elliptic_phase_far_from_ladder_phase_at_q0",
-        bool(abs(mp.acos((-1 - hm**2) / 2)
-                 - (q0m**3 / (q0m**2 + 1) - 1) * hm / 2) > mp.mpf("2")),
-        "the two phases differ by more than 2 rad at the substrate",
-    ))
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0m = mp.mpf(str(q0))
+        hm = q0m - 1 / q0m
+        numeric = {
+            "q0_proton_pin": mp.nstr(q0m, 30),
+            "h_at_q0": mp.nstr(hm, 30),
+            "det_T_mix_at_q0": mp.nstr(-(1 + hm**2 / 4), 30),
+            "det_delta_beta_at_q0": mp.nstr(hm**2 / 4, 30),
+            "delta_beta_eigenvalue_at_q0": mp.nstr(hm / 2, 30),
+            "trace_sigma1_sigma2inv_at_q0": mp.nstr(-1 - hm**2, 30),
+            "elliptic_eigenphase_rad_at_q0": mp.nstr(
+                mp.acos((-1 - hm**2) / 2), 30),
+            "ladder_alpha_D_at_q0": mp.nstr(
+                (q0m**3 / (q0m**2 + 1) - 1) * hm / 2, 30),
+            "ladder_alpha_C_at_q0": mp.nstr(
+                (mp.sqrt(q0m) / (q0m + 1) - 1) * hm / 2, 30),
+        }
+        checks.append((
+            "substrate_is_elliptic_for_sigma1_sigma2inv",
+            bool(hm**2 <= 1),
+            "h^2 = %s <= 1 at the proton pin" % mp.nstr(hm**2, 12),
+        ))
+        checks.append((
+            "elliptic_phase_far_from_ladder_phase_at_q0",
+            bool(abs(mp.acos((-1 - hm**2) / 2)
+                     - (q0m**3 / (q0m**2 + 1) - 1) * hm / 2) > mp.mpf("2")),
+            "the two phases differ by more than 2 rad at the substrate",
+        ))
 
-    npass = sum(1 for _, ok, _ in checks if ok)
-    for name, ok, why in checks:
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {why}")
-    print(f"\n{npass}/{len(checks)} assertions pass")
-    for k, v in numeric.items():
-        print(f"  {k} = {v}")
+        npass = sum(1 for _, ok, _ in checks if ok)
+        for name, ok, why in checks:
+            print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {why}")
+        print(f"\n{npass}/{len(checks)} assertions pass")
+        for k, v in numeric.items():
+            print(f"  {k} = {v}")
 
-    w = WitnessBuilder("qbeta-mbeta-v21-spectrum-under-d",
-                       engine="python+sympy+mpmath", output_dir=HERE,
-                       _script_path=__file__)
-    w.set_description(
-        "The M_beta spectrum on V_(2,1) under the convention-D trace. "
-        "M_beta is undefined in the corpus (2 occurrences, both inside the "
-        "claim); the only universal beta-decay matrix the conditional-on "
-        "block defines is Delta_beta = (h/2)*I, whose spectrum is the "
-        "REPEATED REAL eigenvalue h/2 - a scalar matrix has no eigenphase. "
-        "None of the four named transfer matrices has det = 1, which is "
-        "necessary for a spectrum {e^{+-i.alpha}}, so all four are excluded "
-        "by determinant rather than by the qou-pdix rationality invariant "
-        "(which covers only the braid image). Separately: z_D = q^3/(q^2+1) "
-        "IS a seminormal sigma_2 diagonal entry identically, so "
-        "z_D + d2 = h splits the Hecke differential across the V_(2,1) "
-        "diagonal - convention C does not do this.")
-    w.set_content_block("prop:q-beta-cos-resummation")
-    w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_parameter("convention", "D (z = q^3/(q^2+1))")
-    w.add_data("assertions_passed", npass)
-    w.add_data("assertions_total", len(checks))
-    w.add_data("checks", [{"name": n, "pass": ok, "why": why}
-                          for n, ok, why in checks])
-    w.add_data("determinants", {k: str(v) for k, v in dets.items()})
-    w.add_data("numeric_at_proton_pin", numeric)
-    w.add_data("verdict", (
-        "DERIVED. Delta_beta = (h/2)I has spectrum {h/2, h/2}: a repeated real "
-        "eigenvalue, no eigenphase. All four named transfer matrices fail "
-        "det = 1. The spectrum claim of prop:q-beta-cos-resummation is not a "
-        "property of any matrix the corpus defines. Scope-(b) for the four "
-        "named matrices, invariant = determinant."))
-    for n, ok, _ in checks:
-        w.add_assertion(n, "pass" if ok else "fail", "pass")
-    w.save()
-    return 0 if npass == len(checks) else 1
+        w = WitnessBuilder("qbeta-mbeta-v21-spectrum-under-d",
+                           engine="python+sympy+mpmath", output_dir=HERE,
+                           _script_path=__file__)
+        w.set_description(
+            "The M_beta spectrum on V_(2,1) under the convention-D trace. "
+            "M_beta is undefined in the corpus (2 occurrences, both inside the "
+            "claim); the only universal beta-decay matrix the conditional-on "
+            "block defines is Delta_beta = (h/2)*I, whose spectrum is the "
+            "REPEATED REAL eigenvalue h/2 - a scalar matrix has no eigenphase. "
+            "None of the four named transfer matrices has det = 1, which is "
+            "necessary for a spectrum {e^{+-i.alpha}}, so all four are excluded "
+            "by determinant rather than by the qou-pdix rationality invariant "
+            "(which covers only the braid image). Separately: z_D = q^3/(q^2+1) "
+            "IS a seminormal sigma_2 diagonal entry identically, so "
+            "z_D + d2 = h splits the Hecke differential across the V_(2,1) "
+            "diagonal - convention C does not do this.")
+        w.set_content_block("prop:q-beta-cos-resummation")
+        w.add_parameter("q0_anchor", "proton (physical_proton pin)")
+        w.add_parameter("convention", "D (z = q^3/(q^2+1))")
+        w.add_data("assertions_passed", npass)
+        w.add_data("assertions_total", len(checks))
+        w.add_data("checks", [{"name": n, "pass": ok, "why": why}
+                              for n, ok, why in checks])
+        w.add_data("determinants", {k: str(v) for k, v in dets.items()})
+        w.add_data("numeric_at_proton_pin", numeric)
+        w.add_data("verdict", (
+            "DERIVED. Delta_beta = (h/2)I has spectrum {h/2, h/2}: a repeated real "
+            "eigenvalue, no eigenphase. All four named transfer matrices fail "
+            "det = 1. The spectrum claim of prop:q-beta-cos-resummation is not a "
+            "property of any matrix the corpus defines. Scope-(b) for the four "
+            "named matrices, invariant = determinant."))
+        for n, ok, _ in checks:
+            w.add_assertion(n, "pass" if ok else "fail", "pass")
+        w.save()
+        return 0 if npass == len(checks) else 1
 
 
 if __name__ == "__main__":

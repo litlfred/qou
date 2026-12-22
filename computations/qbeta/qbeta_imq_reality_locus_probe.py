@@ -143,7 +143,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 x, y = sp.symbols("x y", real=True)
 q = x + sp.I * y
@@ -158,6 +157,11 @@ def im_condition(expr):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" Q_beta real with Im(q) != 0 -- where?  (bean qou-c66b, conj:im-q-physical-role)")
     print("=" * 78)
