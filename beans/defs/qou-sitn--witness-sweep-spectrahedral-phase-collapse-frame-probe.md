@@ -9,7 +9,7 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:45:49Z
+updated_at: 2026-12-22T18:36:16Z
 parent: qou-5glq
 ---
 
@@ -30,3 +30,5 @@ Related: qou-zf9n (convention-D migration of the H_3 Gram Lean file).
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
 
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).
+
+_2026-12-22T18:36:16Z_ — READY PR #17538 (issue #17537, head `191a6420fc5a`): fixed moved Lean path (`QOU/Interactions` -> `QOU/Confinement`), witness regenerated (7/7 pass, conventionC/D payloads 100% identical to main, KG-UPDATE PASS). Ready for merge manager.

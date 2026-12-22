@@ -9,7 +9,7 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:45:49Z
+updated_at: 2026-12-22T18:36:16Z
 parent: qou-5glq
 ---
 
@@ -30,3 +30,5 @@ ModuleNotFoundError: No module named 'proton_mass_tower_derivation'
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
 
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).
+
+_2026-12-22T18:36:16Z_ — READY PR #17538 (issue #17537, head `191a6420fc5a`): replaced retired imports with live `computations/mass_endomorphism.py` helpers, witness regenerated (3/3 pass, agrees with main to <2e-14, KG-UPDATE PASS). Ready for merge manager.
