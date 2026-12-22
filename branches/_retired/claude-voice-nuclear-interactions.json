@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-nuclear-interactions",
+  "branch": "claude/voice-nuclear-interactions",
+  "pr": 17367,
+  "prClosedAt": "2026-12-22T19:33:05Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:56:54Z",
+    "commit": "9163cccf1597b34192c337faa59732c258b0b6e0",
+    "base": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+    "builder": "agent"
+  }
+}

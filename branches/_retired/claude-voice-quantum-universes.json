@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-quantum-universes",
+  "branch": "claude/voice-quantum-universes",
+  "pr": 17373,
+  "prClosedAt": "2026-12-22T19:33:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:45:58Z",
+    "commit": "e8f08e522681da6b6830149009db4f55aad8041e",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

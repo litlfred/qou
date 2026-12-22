@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-predicted-spectra",
+  "branch": "claude/voice-predicted-spectra",
+  "pr": 17370,
+  "prClosedAt": "2026-12-22T19:33:16Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:52:14Z",
+    "commit": "00ec231df2f3034e32db0dc8989690fd0e3ed279",
+    "base": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+    "builder": "agent"
+  }
+}

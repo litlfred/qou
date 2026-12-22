@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-quantum-networks-and-entanglement",
+  "branch": "claude/voice-quantum-networks-and-entanglement",
+  "pr": 17371,
+  "prClosedAt": "2026-12-22T19:33:19Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:41:59Z",
+    "commit": "d49e772cca8fdd68f7bda46a0a1245eb81713581",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}
