@@ -2,21 +2,39 @@
   "schema": "witness/v1",
   "producer": "computations/deltalambda/mu3_target_frame_robustness_probe.py",
   "computation": "mu3-target-frame-robustness",
-  "description": "Frame-robustness of the \u03bc\u2083 (A=3 magnitude) target. \u03bc\u2083 = \u03c1_strong(3) \u2212 \u03c1_grad(3) is a small residual (\u22480.47) that is a difference of two O(3.5) numbers, so \u2014 like g\u2082=1+r \u2014 it inherits an \u22487\u00d7 amplified sensitivity to the subtracted baseline. Measured across three legitimate deuteron-normalized A-scaling baselines (graded coinvariant dimension = CORPUS #4300, balanced quantum dimension, classical q\u21921) the SIGNS (\u03bc\u2083>0, \u03bc\u2084<0) are robust but \u03bc\u2083's MAGNITUDE swings by a factor comparable to / exceeding the 1.6\u00d7 gap the closure attempts target. Hence the '1.6\u00d7 A=3 magnitude gap' is baseline-CLASS-relative, not absolute. scope-(a) CAVEAT (not a refutation of the principled graded-dimension route): closure attempts must state their baseline. Anti-fit STRICT; nothing wired; exact (mpmath).",
+  "description": "Frame-robustness of the μ₃ (A=3 magnitude) target. μ₃ = ρ_strong(3) − ρ_grad(3) is a small residual (≈0.47) that is a difference of two O(3.5) numbers, so — like g₂=1+r — it inherits an ≈7× amplified sensitivity to the subtracted baseline. Measured across three legitimate deuteron-normalized A-scaling baselines (graded coinvariant dimension = CORPUS #4300, balanced quantum dimension, classical q→1) the SIGNS (μ₃>0, μ₄<0) are robust and μ₃'s MAGNITUDE swings by 1.727×. The cluster c₃ = 0.19153 MeV is now computed live on the signed cyclic Markov trace tr_M = Σ y_λ χ_λ, convention D (z = z_D), replacing the legacy |χ| literal 0.297; the corpus gap factor is 2.458× (legacy 1.585×), which now EXCEEDS the baseline spread, so by the preregistered rule the gap is not explained away by the baseline choice (scope-(a); closure attempts must still state their baseline). Anti-fit STRICT; nothing wired; exact (mpmath).",
   "audit_only": true,
-  "tier": "scope-(a) frame-robustness measurement (baseline-class spread of the \u03bc\u2083 target); no fit; nothing wired",
-  "scriptHash": "68c256ae3b8c",
+  "tier": "scope-(a) frame-robustness measurement (baseline-class spread of the μ₃ target); no fit; nothing wired",
+  "scriptHash": "65bf5a92f802",
   "result": {
     "substrate": {
       "q0": "1.109978582751380807591669095610768879874",
       "source": "jet-filtration witness (deltalambda-jet-filtration-magnitude), q0Anchor=proton. Label corrected 2026-09-04 from 'muon-canonical' (bean qou-9ugp): the upstream resolves to the proton pin 1.1099785827513808..., so this witness named a layer it does not evaluate at while stamping q0Anchor=proton one field away."
     },
-    "c3_cluster_prediction_MeV": "0.297",
+    "c3_cluster_prediction_MeV": "0.19152882449155428204",
+    "c3_cluster_by_isotope_MeV": {
+      "T": "0.17040060967419706243",
+      "3He": "0.21265703930891150165"
+    },
+    "c3_cluster_abs_D_reference_MeV": "0.19152882449155428204",
+    "c3_production_tr_M_ok": true,
+    "legacy_c3_cluster_MeV": "0.297",
+    "trace": {
+      "trace_object": "signed cyclic tr_M",
+      "trace_formula": "tr_M(w) = sum_{lambda |- 9} y_lambda(q0) * chi_lambda(w)  (bare chi, no abs)",
+      "trace_convention": "D",
+      "z_D": "0.612688037146465251595829863946",
+      "weight_helper": "schur_principal_mpmath.y_lambda_at_q0_mpmath",
+      "z_helper": "closed_form_tau_M.markov_z",
+      "production_cross_check": "tr_m_wenzl_bridge_mpfr.tr_M_via_wenzl_bridge_mpfr",
+      "ruling": "owner 2026-12-22 18:07Z 'Signed cyclic, rerun under D' (bean qou-8jq2)",
+      "preregistration": "computations/deltalambda/mu3-signed-trace-rerun.prereg.md"
+    },
     "corrected_rho_strong": {
       "rho_strong_convention": "isospin/Coulomb-corrected (#3986/#3990)",
       "per_baseline": {
         "G_graded_coinvariant": {
-          "desc": "\u220f[k]_q, [k]=1+q+\u2026+q^{k-1}  (CORPUS, #4300 graded dim)",
+          "desc": "∏[k]_q, [k]=1+q+…+q^{k-1}  (CORPUS, #4300 graded dim)",
           "rho_grad3": "3.342031037",
           "rho_grad4": "15.73957214",
           "mu2": "0.0",
@@ -25,12 +43,13 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.63088271",
-          "gap_factor_mu3_over_c3": "1.5850807",
+          "gap_ratio_c3_over_mu3": "0.40684251",
+          "gap_factor_mu3_over_c3": "2.4579536",
+          "legacy_gap_factor_mu3_over_c3_0p297": "1.5850807",
           "amplification_rhograd3_over_mu3": "7.0990896"
         },
         "Q_balanced_quantum": {
-          "desc": "\u220f[k]_q^bal, [k]=q^{k-1}+\u2026+q^{-(k-1)}  (quantum dim)",
+          "desc": "∏[k]_q^bal, [k]=q^{k-1}+…+q^{-(k-1)}  (quantum dim)",
           "rho_grad3": "3.043706209",
           "rho_grad4": "12.50866587",
           "mu2": "0.0",
@@ -39,12 +58,13 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.38616877",
-          "gap_factor_mu3_over_c3": "2.5895414",
+          "gap_ratio_c3_over_mu3": "0.24903182",
+          "gap_factor_mu3_over_c3": "4.0155512",
+          "legacy_gap_factor_mu3_over_c3_0p297": "2.5895414",
           "amplification_rhograd3_over_mu3": "3.9575228"
         },
         "C_classical": {
-          "desc": "\u220fk  (q\u21921 classical dim)",
+          "desc": "∏k  (q→1 classical dim)",
           "rho_grad3": "3.0",
           "rho_grad4": "12.0",
           "mu2": "0.0",
@@ -53,8 +73,9 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.36540354",
-          "gap_factor_mu3_over_c3": "2.7367003",
+          "gap_ratio_c3_over_mu3": "0.23564078",
+          "gap_factor_mu3_over_c3": "4.2437477",
+          "legacy_gap_factor_mu3_over_c3_0p297": "2.7367003",
           "amplification_rhograd3_over_mu3": "3.6909449"
         }
       },
@@ -64,16 +85,16 @@
       "mu4_min": "-4.591048",
       "mu4_max": "-2.2196",
       "mu4_spread_factor": "2.06841",
-      "gap_factor_min": "1.58508",
-      "gap_factor_max": "2.7367",
+      "gap_factor_min": "2.45795",
+      "gap_factor_max": "4.24375",
       "signs_robust_mu3pos_mu4neg": true,
-      "mu3_spread_exceeds_corpus_gap": true
+      "mu3_spread_exceeds_corpus_gap": false
     },
     "raw_rho_strong": {
-      "rho_strong_convention": "raw AME B(A)/B(\u00b2H)",
+      "rho_strong_convention": "raw AME B(A)/B(²H)",
       "per_baseline": {
         "G_graded_coinvariant": {
-          "desc": "\u220f[k]_q, [k]=1+q+\u2026+q^{k-1}  (CORPUS, #4300 graded dim)",
+          "desc": "∏[k]_q, [k]=1+q+…+q^{k-1}  (CORPUS, #4300 graded dim)",
           "rho_grad3": "3.342031037",
           "rho_grad4": "15.73957214",
           "mu2": "0.0",
@@ -82,12 +103,13 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.62948017",
-          "gap_factor_mu3_over_c3": "1.5886124",
+          "gap_ratio_c3_over_mu3": "0.40593803",
+          "gap_factor_mu3_over_c3": "2.4634302",
+          "legacy_gap_factor_mu3_over_c3_0p297": "1.5886124",
           "amplification_rhograd3_over_mu3": "7.0833072"
         },
         "Q_balanced_quantum": {
-          "desc": "\u220f[k]_q^bal, [k]=q^{k-1}+\u2026+q^{-(k-1)}  (quantum dim)",
+          "desc": "∏[k]_q^bal, [k]=q^{k-1}+…+q^{-(k-1)}  (quantum dim)",
           "rho_grad3": "3.043706209",
           "rho_grad4": "12.50866587",
           "mu2": "0.0",
@@ -96,12 +118,13 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.38564281",
-          "gap_factor_mu3_over_c3": "2.5930731",
+          "gap_ratio_c3_over_mu3": "0.24869264",
+          "gap_factor_mu3_over_c3": "4.0210277",
+          "legacy_gap_factor_mu3_over_c3_0p297": "2.5930731",
           "amplification_rhograd3_over_mu3": "3.9521327"
         },
         "C_classical": {
-          "desc": "\u220fk  (q\u21921 classical dim)",
+          "desc": "∏k  (q→1 classical dim)",
           "rho_grad3": "3.0",
           "rho_grad4": "12.0",
           "mu2": "0.0",
@@ -110,8 +133,9 @@
           "mu2_is_zero": true,
           "mu3_sign_pos": true,
           "mu4_sign_neg": true,
-          "gap_ratio_c3_over_mu3": "0.3649326",
-          "gap_factor_mu3_over_c3": "2.7402321",
+          "gap_ratio_c3_over_mu3": "0.23533707",
+          "gap_factor_mu3_over_c3": "4.2492242",
+          "legacy_gap_factor_mu3_over_c3_0p297": "2.7402321",
           "amplification_rhograd3_over_mu3": "3.6861878"
         }
       },
@@ -121,41 +145,50 @@
       "mu4_min": "-4.9038221",
       "mu4_max": "-2.5323741",
       "mu4_spread_factor": "1.93645",
-      "gap_factor_min": "1.58861",
-      "gap_factor_max": "2.74023",
+      "gap_factor_min": "2.46343",
+      "gap_factor_max": "4.24922",
       "signs_robust_mu3pos_mu4neg": true,
-      "mu3_spread_exceeds_corpus_gap": true
+      "mu3_spread_exceeds_corpus_gap": false
     },
     "frame_independent_full_ratio": {
-      "physical_observable": "B(\u00b3H)/B(\u00b2H) = \u03c1_strong(3)",
+      "physical_observable": "B(³H)/B(²H) = ρ_strong(3)",
       "rho_strong3": "3.8128",
-      "model_prediction_rho_grad_plus_c3": "3.639031",
-      "absolute_miss_delta": "0.17376896",
-      "miss_pct_of_physical_ratio": "4.55752",
-      "miss_pct_of_residual_mu3": "36.9117",
+      "model_prediction_rho_grad_plus_c3": "3.5335599",
+      "absolute_miss_delta": "0.27924014",
+      "miss_pct_of_physical_ratio": "7.32376",
+      "miss_pct_of_residual_mu3": "59.3157",
       "framing_amplification_rho3_over_mu3": "8.09909",
-      "reading": "the '1.6\u00d7 gap on \u03bc\u2083' (model reaches 0.63\u00b7\u03bc\u2083) is the SAME absolute miss \u0394 as a ~4.6% shortfall on the physical ratio B(\u00b3H)/B(\u00b2H); the residual framing amplifies \u0394 by \u03c1_strong(3)/\u03bc\u2083 \u2248 8\u00d7. The frame-INDEPENDENT accuracy statement is the % on the physical ratio, not the multiplicative gap on the small residual."
+      "reading": "the 2.46× gap on μ₃ (model reaches 0.407·μ₃) is the SAME absolute miss Δ as a 7.32% shortfall on the physical ratio B(³H)/B(²H); the residual framing amplifies Δ by ρ_strong(3)/μ₃ ≈ 8.1×. The frame-INDEPENDENT accuracy statement is the % on the physical ratio, not the multiplicative gap on the small residual.",
+      "legacy_c3_0p297": {
+        "model_prediction_rho_grad_plus_c3": "3.639031",
+        "absolute_miss_delta": "0.17376896",
+        "miss_pct_of_physical_ratio": "4.55752"
+      }
     },
     "verdict": {
       "mu3_baseline_class_spread_factor": "1.72654",
-      "the_1p6x_gap_factor_corpus_G": "1.58508",
-      "baseline_spread_exceeds_the_gap": true,
+      "gap_factor_corpus_G": "2.45795",
+      "legacy_the_1p6x_gap_factor_corpus_G_c3_0p297": "1.58508",
+      "legacy_baseline_spread_exceeds_the_1p6x_gap": true,
+      "baseline_spread_exceeds_the_gap": false,
       "rho_strong_correction_knob_pct_of_mu3": "0.2228",
       "signs_robust": true,
-      "classification": "scope-(a) CAVEAT (not a refutation): \u03bc\u2083 (hence the '1.6\u00d7 A=3 magnitude gap') is baseline-CLASS-relative. The SIGNS (\u03bc\u2083>0, \u03bc\u2084<0) are robust across the graded / quantum / classical A-scalings, but the MAGNITUDE \u03bc\u2083 swings by the reported spread factor \u2014 comparable to or exceeding the 1.6\u00d7 gap itself. Because \u03bc\u2083 = \u03c1_strong(3) \u2212 \u03c1_grad(3) is a small difference of two O(3.5) numbers, it inherits an \u22487\u00d7 amplified sensitivity to the subtracted baseline (the same fragility as g\u2082=1+r). The corpus baseline (G) is the more-motivated one (it IS the graded coinvariant dimension, #4300), so this does NOT refute the (G) route \u2014 it flags that closure attempts must state they close the gap to the graded-dimension-referenced \u03bc\u2083; a reviewer picking the quantum-dimension (Q) reference sees a different gap.",
-      "anti_fit": "\u03c1_strong / c\u2083 / AME / CODATA consumed only as fixed targets; no q, no baseline inverted. \u03bc\u2082=0 (deuteron self-ref) preserved by every baseline. Nothing wired."
+      "classification": "scope-(a) +: on the signed-D c₃ the corpus gap is 2.46×, LARGER than the μ₃ baseline-class spread 1.73×, so by this probe's preregistered rule the gap is not explained away by the baseline choice (under the legacy c₃ = 0.297 the 1.6× gap sat BELOW the spread and read as baseline-relative). The SIGNS (μ₃>0, μ₄<0) are robust across the graded / quantum / classical A-scalings; the MAGNITUDE μ₃ still swings by the spread factor. Because μ₃ = ρ_strong(3) − ρ_grad(3) is a small difference of two O(3.5) numbers, it inherits an ≈7× amplified sensitivity to the subtracted baseline (the same fragility as g₂=1+r). The corpus baseline (G) is the more-motivated one (it IS the graded coinvariant dimension, #4300), so this does NOT refute the (G) route — it flags that closure attempts must state they close the gap to the graded-dimension-referenced μ₃; a reviewer picking the quantum-dimension (Q) reference sees a different gap.",
+      "anti_fit": "ρ_strong / c₃ / AME / CODATA consumed only as fixed targets; no q, no baseline inverted. μ₂=0 (deuteron self-ref) preserved by every baseline. Nothing wired."
     }
   },
   "context": {
-    "axis": "\u0394_\u03bb / A=3 magnitude gate \u2014 is the target frame-robust?",
-    "builds_on": "#4320 (simplex \u03bc\u2083), #4364 (c\u2083=0.63\u03bc\u2083 lift), #4300 (graded dim), damping-wall (sign robustness), the g\u2082/r frame-artifact thread (#4319)",
+    "axis": "Δ_λ / A=3 magnitude gate — is the target frame-robust?",
+    "builds_on": "#4320 (simplex μ₃), #4364 (H₉ Borromean c₃ lift; recomputed live on the signed-D trace), #4300 (graded dim), damping-wall (sign robustness), the g₂/r frame-artifact thread (#4319)",
     "no_fit": true
   },
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "trace_object": "signed cyclic tr_M",
+  "trace_convention": "D",
+  "scriptCommitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
   "scriptFile": "mu3_target_frame_robustness_probe.py",
-  "commitSha": "852e64fb4e36adc86768b2e30ce554e97b1e065b",
+  "commitSha": "9f3a35ac9ede45ab56f31ed225fb966a7cca8d9c",
   "engine": "python",
-  "computedAt": "2026-09-04T03:11:12.467360+00:00",
+  "computedAt": "2026-12-22T20:26:43.740317+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

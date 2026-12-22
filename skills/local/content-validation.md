@@ -16,8 +16,8 @@ for structural integrity, constraint compliance, and LaTeX AST correctness.
 
 | Path | Purpose |
 |------|---------|
-| `folio-assistant/cat-harness/schemas/types.ts` | TypeScript types for all block kinds |
-| `folio-assistant/cat-harness/schemas/constraints.ts` | Zod schemas + constraint rules |
+| `cat-harness-tools/schemas/types.ts` | TypeScript types for all block kinds |
+| `cat-harness-tools/schemas/constraints.ts` | Zod schemas + constraint rules |
 | `folio/schema/builders.ts` | Builder functions (`definition()`, `theorem()`, etc.) |
 | `content/pipeline/validate.ts` | Validation pipeline (schema + constraints + AST) |
 | `content/pipeline/render-latex.ts` | Block → LaTeX rendering + AST validation |
@@ -183,7 +183,7 @@ output, **do not hand-edit the failing block** — run the script.
 
 ## Adding custom constraints
 
-Add rules to `CONSTRAINT_RULES` array in `folio-assistant/cat-harness/schemas/constraints.ts`:
+Add rules to `CONSTRAINT_RULES` array in `cat-harness-tools/schemas/constraints.ts`:
 
 ```typescript
 CONSTRAINT_RULES.push({

@@ -1,8 +1,8 @@
-import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue.ContinuousHybrid
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 
 /-!
-# `PLMoveVertexGlue`, step 11 of 11: `eventually_reaches_polyOf`
+# `PLMoveVertexGlue`, step 2 of 2: `eventually_reaches_polyOf`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which
@@ -34,15 +34,15 @@ be the union of segments `[s j x, t j x]`, continuous in `x` and clear of the co
 `x₀`. For `x` near `x₀`, any link whose component `m` is `polyOf (V x₀)` and whose rest is
 `⋃ j, [s j x, t j x]` reaches the component `polyOf (V x)`. -/
 theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous V)
-    (hP : (polyOf (V x₀)).IsSimple)
+    (hP : (polyOf ℝ (V x₀)).IsSimple)
     {J : Type*} [Finite J] {s t : J → X → E} (hs : ∀ j, Continuous (s j))
     (ht : ∀ j, Continuous (t j))
-    (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf (V x₀)).carrier) :
-    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (m : Fin L.k), L.comp m = polyOf (V x₀) →
-      L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) → L.Reaches m (polyOf (V x)) := by
+    (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf ℝ (V x₀)).carrier) :
+    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (m : Fin L.k), L.comp m = polyOf ℝ (V x₀) →
+      L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) → L.Reaches m (polyOf ℝ (V x)) := by
   -- one application of `eventually_moveConds` per vertex
   have step : ∀ k : Fin (N + 3), ∃ r : ℝ, ∀ᶠ x in 𝓝 x₀,
-      MoveConds (coreSet (rotFn (hybrid V x₀ k.val x) (k + 1)) ∪ ⋃ j, segment ℝ (s j x) (t j x))
+      MoveConds ℝ (coreSet ℝ (rotFn (hybrid V x₀ k.val x) (k + 1)) ∪ ⋃ j, segment ℝ (s j x) (t j x))
         (rotFn (hybrid V x₀ k.val x) (k + 1) (iA N)) (rotFn (hybrid V x₀ k.val x) (k + 1) 0)
         (rotFn (hybrid V x₀ k.val x) (k + 1) (Fin.last (N + 2))) (V x k)
         (ratioPt r (rotFn (hybrid V x₀ k.val x) (k + 1) (Fin.last (N + 2)))
@@ -66,8 +66,8 @@ theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous
   filter_upwards [Filter.eventually_all.mpr hr] with x hx
   -- induction over the number of vertices already moved
   have key : ∀ k, k ≤ N + 3 → ∀ (L : PolygonalLink ℝ E) (m : Fin L.k),
-      L.comp m = polyOf (V x₀) → L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) →
-      L.Reaches m (polyOf (hybrid V x₀ k x)) := by
+      L.comp m = polyOf ℝ (V x₀) → L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) →
+      L.Reaches m (polyOf ℝ (hybrid V x₀ k x)) := by
     intro k
     induction k with
     | zero =>

@@ -44,6 +44,23 @@
           "reviewed_at": "2026-12-07T23:54:38.912Z",
           "md": "f508d0775209"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b25e4d7714f4",
+          "ts": "a679590659e1",
+          "lean": "5595aa76af8a",
+          "lean_statement": "10dd87fe08c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-appendix-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:00:21.476Z",
+        "reviewed_sha": "f0736c288f98455e2228d424f1bee2dae7f00622",
+        "notes": "Re-read after the auxiliary garoufalidis_den_dvd_1925 was strengthened: the bundled theorem is unchanged and agrees with the statement and narrative proof. Compiles; standard axioms only."
       }
     ]
   }
