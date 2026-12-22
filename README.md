@@ -729,6 +729,8 @@ by Lean modulo a single, named, axiomatised input.
 | Module | Source |
 |--------|--------|
 | `FothLeitner2003.Bruhat` | `Bruhat.lean` |
+| `FothLeitner2003.BruhatQuatrisson` | `BruhatQuatrisson.lean` |
+| `FothLeitner2003.BruhatQuatrissonBlocks` | `BruhatQuatrissonBlocks.lean` |
 | `FothLeitner2003.Cited` | `Cited.lean` |
 | `FothLeitner2003.HP1` | `HP1.lean` |
 | `FothLeitner2003.Iwasawa` | `Iwasawa.lean` |
@@ -738,6 +740,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.RankClassification` | `RankClassification.lean` |
 | `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
+| `FothLeitner2003.SchoutenLie` | `SchoutenLie.lean` |
 | `FothLeitner2003.Sp2Basis` | `Sp2Basis.lean` |
 
 <!-- folio:lean-modules:end -->
