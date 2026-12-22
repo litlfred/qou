@@ -1494,6 +1494,8 @@ import QOU.Core.FibreRankChirality
 import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
+import QOU.Core.TaitEdgeWeight
+import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
 import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
