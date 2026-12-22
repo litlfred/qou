@@ -1,5 +1,5 @@
 import BraidKnotOctonion.QuantumWeightNotRootOfUnity
-import MathlibExt.QuantumWeightIntertwiner
+import MathlibExt.QuantumWeightQuotient
 
 /-!
 # The tensor product rule of `U_q(𝔰𝔩_{r+1})` for every `q` that is not a root of unity
@@ -42,10 +42,6 @@ lemma snoc_intertwines (n : ℕ) :
   ⟨fun i x => (transport_E _ _ i x).symm, fun i x => (transport_F _ _ i x).symm,
     fun μ x => (transport_P _ _ μ x).symm⟩
 
-lemma id_intertwines {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ} {M : Type*}
-    [AddCommGroup M] [Module K M] (ρ : QWt q a d (Module.End K M)) :
-    Intertwines ρ ρ LinearMap.id := ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
-
 lemma tens_zero_Kz (i : Fin r) (z : ℤ) (y : Tensor K (r + 1) 0) : (tens r q 0).Kz i z y = y := by
   funext a
   rw [tens_Kz, show content a = 0 from funext fun x => by simp [content], slWt_zero]
@@ -86,11 +82,11 @@ theorem exists_append (a b : ℕ) :
         rw [h0, Pi.zero_apply, zero_smul, map_zero]
   | succ b ih =>
     obtain ⟨f, hf, hi⟩ := ih
-    have h1 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (id_intertwines q (tens r q a))
+    have h1 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (Intertwines.id (ρ := tens r q a))
       (snoc_intertwines (r := r) q b).symm
     have h2 := (intertwines_assoc (ρ := tens r q a) (σ := tens r q b) (τ := vec r q)
       cartanA_symm cartanA_diag cartanA_off).symm
-    have h3 := Intertwines.map cartanA_symm cartanA_diag cartanA_off hf (id_intertwines q (vec r q))
+    have h3 := Intertwines.map cartanA_symm cartanA_diag cartanA_off hf (Intertwines.id (ρ := vec r q))
     have h4 := snoc_intertwines (r := r) q (a + b)
     refine ⟨_, ((h1.comp h2).comp h3).comp h4, ?_⟩
     have i1 := map_injective (f := (LinearMap.id : Tensor K (r + 1) a →ₗ[K] _))
@@ -142,6 +138,25 @@ theorem tensor_reducible_notRoot (hq : GenericParameter.NotRootOfUnity (q : L))
   exact ((hf.map cartanA_symm cartanA_diag cartanA_off hg).comp hh).reducible
     (hhi.comp (map_injective hfi hgi)) (tens_reducible q hq (m + 1 + n))
 
+/-- The simple modules at `q` and the highest-weight modules of `𝔰𝔩_{r+1}` have the same weight
+multiplicities, as functions of the highest weight. -/
+lemma exists_char_classical [CharZero L] [CharZero k]
+    (hq : GenericParameter.NotRootOfUnity (q : L)) {f : (Fin r → ℤ) → (Fin r → ℤ) → ℕ}
+    (hf : ∀ (ν : Fin r → ℤ) (M : Type) [AddCommGroup M] [Module L M]
+      (τ : QWt q (cartanA r) (fun _ => 1) (Module.End L M)) (x : M), τ.IsHighest ν x → x ≠ 0 →
+      τ.IsSimple → ∀ μ, Module.finrank L (LinearMap.range (τ.P μ)) = f ν μ)
+    (κ : Fin r → ℤ) (N : Type) [AddCommGroup N] [Module k N]
+    (τ : QWt (1 : kˣ) (cartanA r) (fun _ => 1) (Module.End k N)) (x : N) (hx : τ.IsHighest κ x)
+    (hx0 : x ≠ 0) (_ : τ.IsSimple) (μ : Fin r → ℤ) :
+    Module.finrank k (LinearMap.range (τ.P μ)) = f κ μ := by
+  have hdom := dominant_of_generic htA_pos cartanA_diag
+    (fun i n hn => by rw [pow_one, qIntZ_one]; exact_mod_cast hn) hx.P_v hx.E_v hx0
+  obtain ⟨κ, rfl⟩ : ∃ κ' : Fin r → ℕ, κ = fun i => (κ' i : ℤ) :=
+    ⟨fun i => (κ i).toNat, funext fun i => (Int.toNat_of_nonneg (hdom i)).symm⟩
+  obtain ⟨M, _, _, _, τ', y, hy0, hy, hs⟩ := (classification_notRoot hq).1 κ
+  rw [← hf _ M τ' y hy hy0 hs μ]
+  exact (finrank_notRoot hq hy hy0 hs hx hx0 μ).symm
+
 /-- **The tensor product rule at every `q` that is not a root of unity.** Let `V₁, V₂` be simple
 modules of `U_q(𝔰𝔩_{r+1})` over `L`, and `N₁, N₂` highest-weight modules of `𝔰𝔩_{r+1}` over `k`,
 with the same highest weights. For every `ν` the vectors of weight `ν` killed by all `E_i` have the
@@ -163,21 +178,14 @@ theorem tensor_rule_notRoot [CharZero L] [CharZero k]
   haveI := hx₁.finiteDimensional htA_pos
   haveI := hx₂.finiteDimensional htA_pos
   obtain ⟨f, hf⟩ := exists_char (d := fun _ => 1) (htA_pos (n := r)) q
-  refine prim_eq_of_reducible htA_pos hf (fun κ N _ _ τ x hx hx0 _ μ => ?_)
+  refine prim_eq_of_reducible htA_pos hf (exists_char_classical hq hf)
     (tensor_reducible_notRoot hq hv hw hv0 hw0 hρ hσ)
     (fun N hN => exists_isCompl htA_pos (fun _ _ _ _ _ _ h => isSimple_typeA h) _ hN)
     (fun μ => ?_) ν
-  · have hdom := dominant_of_generic htA_pos cartanA_diag
-      (fun i n hn => by rw [pow_one, qIntZ_one]; exact_mod_cast hn) hx.P_v hx.E_v hx0
-    obtain ⟨κ, rfl⟩ : ∃ κ' : Fin r → ℕ, κ = fun i => (κ' i : ℤ) :=
-      ⟨fun i => (κ i).toNat, funext fun i => (Int.toNat_of_nonneg (hdom i)).symm⟩
-    obtain ⟨M, _, _, _, τ', y, hy0, hy, hs⟩ := (classification_notRoot hq).1 κ
-    rw [← hf _ M τ' y hy hy0 hs μ]
-    exact (finrank_notRoot hq hy hy0 hs hx hx0 μ).symm
-  · rw [finrank_tensor ρ σ _ _ _ μ (S := ρ.S ∪ σ₁.S) Finset.subset_union_left,
-      finrank_tensor σ₁ σ₂ _ _ _ μ (S := ρ.S ∪ σ₁.S) Finset.subset_union_right]
-    exact Finset.sum_congr rfl fun κ _ => by
-      rw [finrank_notRoot hq hv hv0 hρ hx₁ hx₁0, finrank_notRoot hq hw hw0 hσ hx₂ hx₂0]
+  rw [finrank_tensor ρ σ _ _ _ μ (S := ρ.S ∪ σ₁.S) Finset.subset_union_left,
+    finrank_tensor σ₁ σ₂ _ _ _ μ (S := ρ.S ∪ σ₁.S) Finset.subset_union_right]
+  exact Finset.sum_congr rfl fun κ _ => by
+    rw [finrank_notRoot hq hv hv0 hρ hx₁ hx₁0, finrank_notRoot hq hw hw0 hσ hx₂ hx₂0]
 
 end QWt
 

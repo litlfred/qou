@@ -73,6 +73,20 @@ lemma tensor_Kz (i : I) (z : ℤ) :
     (ρ.tensor σ hs hd hl).Kz i z = TensorProduct.map (ρ.Kz i z) (σ.Kz i z) :=
   TensorProduct.ext' fun x y => by rw [Kz_tmul, map_tmul]
 
+lemma slide_E_of_E {c : M ⊗[A] N} {i : I} (hc : (ρ.tensor σ hs hd hl).E i c = 0) :
+    (ρ.E i).rTensor N c = -((σ.Kz i (-1) ∘ₗ σ.E i).lTensor M c) := by
+  have h : TensorProduct.map (ρ.E i) (σ.Kz i 1) c + (σ.E i).lTensor M c = 0 := hc
+  have h1 := congrArg ((σ.Kz i (-1)).lTensor M) h
+  rw [map_add, map_zero] at h1
+  rw [eq_neg_iff_add_eq_zero, ← h1]
+  congr 1
+  · change _ = TensorProduct.map _ _ _
+    rw [← LinearMap.comp_apply, ← TensorProduct.map_comp]
+    congr 1
+    refine TensorProduct.ext' fun x y => ?_
+    rw [LinearMap.rTensor_tmul, map_tmul, LinearMap.id_comp, LinearMap.comp_apply, Kz_neg_Kz]
+  · rw [LinearMap.lTensor_comp]; rfl
+
 section Slide
 
 variable {c : M ⊗[A] N} (hc : (ρ.tensor σ hs hd hl).Invt c)
@@ -112,18 +126,8 @@ lemma slide_K (i : I) (z : ℤ) : (ρ.Kz i z).rTensor N c = (σ.Kz i (-z)).lTens
   rw [LinearMap.rTensor_tmul, map_tmul, LinearMap.id_comp, LinearMap.comp_apply, Kz_neg_Kz]
 
 lemma slide_E (i : I) :
-    (ρ.E i).rTensor N c = -((σ.Kz i (-1) ∘ₗ σ.E i).lTensor M c) := by
-  have h : TensorProduct.map (ρ.E i) (σ.Kz i 1) c + (σ.E i).lTensor M c = 0 := hc.E i
-  have h1 := congrArg ((σ.Kz i (-1)).lTensor M) h
-  rw [map_add, map_zero] at h1
-  rw [eq_neg_iff_add_eq_zero, ← h1]
-  congr 1
-  · change _ = TensorProduct.map _ _ _
-    rw [← LinearMap.comp_apply, ← TensorProduct.map_comp]
-    congr 1
-    refine TensorProduct.ext' fun x y => ?_
-    rw [LinearMap.rTensor_tmul, map_tmul, LinearMap.id_comp, LinearMap.comp_apply, Kz_neg_Kz]
-  · rw [LinearMap.lTensor_comp]; rfl
+    (ρ.E i).rTensor N c = -((σ.Kz i (-1) ∘ₗ σ.E i).lTensor M c) :=
+  slide_E_of_E hs hd hl (hc.E i)
 
 lemma slide_F (i : I) :
     (ρ.F i).rTensor N c = -((σ.F i ∘ₗ σ.Kz i 1).lTensor M c) := by

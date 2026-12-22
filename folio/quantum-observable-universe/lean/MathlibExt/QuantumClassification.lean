@@ -45,13 +45,13 @@ lemma _root_.QuantumWeight.qIntZ_step {A : Type*} [CommRing A] (q : Aˣ) (m : �
 variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
   {K : Type u} [Field K] {q : Kˣ}
 
-/-- Weights of vectors killed by all `E_i` are dominant, if no `[m]_{q_i}` with `m ≠ 0` is zero. -/
-lemma dominant_of_generic {M : Type*} [AddCommGroup M] [Module K M]
-    {ρ : QWt q a d (Module.End K M)} {lam : I → ℤ} {v : M} {ht : (I → ℤ) →+ ℤ}
-    (hht : ∀ i, 0 < ht (root a i)) (ha : ∀ i, a i i = 2)
-    (hq : ∀ i (m : ℤ), m ≠ 0 → qIntZ (q ^ d i) m ≠ 0)
-    (hv : ρ.P lam v = v) (hE : ∀ i, ρ.E i v = 0) (h0 : v ≠ 0) (i : I) : 0 ≤ lam i := by
-  by_contra hneg
+/-- If `E_i v = 0` and `v` has weight `λ`, then `F_i^n v ≠ 0` as long as `λ_i ∉ {0, …, n − 1}`: the
+number `[n+1] [λ_i − n]` in `E_i F_i^{n+1} v = [n+1] [λ_i − n] F_i^n v` is not zero. -/
+lemma word_replicate_ne_zero {M : Type*} [AddCommGroup M] [Module K M]
+    {ρ : QWt q a d (Module.End K M)} {lam : I → ℤ} {v : M} (ha : ∀ i, a i i = 2)
+    (hq : ∀ i (m : ℤ), m ≠ 0 → qIntZ (q ^ d i) m ≠ 0) (hv : ρ.P lam v = v) {i : I}
+    (hE : ρ.E i v = 0) (h0 : v ≠ 0) :
+    ∀ n : ℕ, (∀ m : ℕ, m < n → lam i ≠ m) → ρ.word v (List.replicate n i) ≠ 0 := by
   have hwt : ∀ n : ℕ, wtOf a lam (List.replicate n i) i = lam i - 2 * n := by
     intro n
     induction n with
@@ -79,18 +79,27 @@ lemma dominant_of_generic {M : Type*} [AddCommGroup M] [Module K M]
       change _ • ρ.word v (List.replicate (n + 1) i) + _ = _
       rw [← add_smul, qIntZ_step]
       push_cast; rfl
-  have hne : ∀ n : ℕ, ρ.word v (List.replicate n i) ≠ 0 := by
-    intro n
-    induction n with
-    | zero => exact h0
-    | succ n ih =>
-      intro h
-      have h1 := hEF n
-      rw [h, map_zero, eq_comm, smul_eq_zero] at h1
-      refine h1.elim (fun h2 => ?_) ih
-      rcases mul_eq_zero.mp h2 with h3 | h3
-      · exact hq i _ (by omega) h3
-      · exact hq i _ (by omega) h3
+  intro n
+  induction n with
+  | zero => exact fun _ => h0
+  | succ n ih =>
+    intro hn h
+    have h1 := hEF n
+    rw [h, map_zero, eq_comm, smul_eq_zero] at h1
+    refine h1.elim (fun h2 => ?_) (ih fun m hm => hn m (by omega))
+    rcases mul_eq_zero.mp h2 with h3 | h3
+    · exact hq i _ (by omega) h3
+    · exact hq i _ (sub_ne_zero.mpr (hn n (by omega))) h3
+
+/-- Weights of vectors killed by all `E_i` are dominant, if no `[m]_{q_i}` with `m ≠ 0` is zero. -/
+lemma dominant_of_generic {M : Type*} [AddCommGroup M] [Module K M]
+    {ρ : QWt q a d (Module.End K M)} {lam : I → ℤ} {v : M} {ht : (I → ℤ) →+ ℤ}
+    (hht : ∀ i, 0 < ht (root a i)) (ha : ∀ i, a i i = 2)
+    (hq : ∀ i (m : ℤ), m ≠ 0 → qIntZ (q ^ d i) m ≠ 0)
+    (hv : ρ.P lam v = v) (hE : ∀ i, ρ.E i v = 0) (h0 : v ≠ 0) (i : I) : 0 ≤ lam i := by
+  by_contra hneg
+  have hne : ∀ n : ℕ, ρ.word v (List.replicate n i) ≠ 0 := fun n =>
+    word_replicate_ne_zero ha hq hv (hE i) h0 n fun m _ => by omega
   obtain ⟨B, hB⟩ := (ρ.S.image fun ν => -ht ν).exists_le
   have h1 := hB _ (Finset.mem_image_of_mem (fun ν => -ht ν)
     (mem_S (P_word hv _) (hne (ht lam + B + 1).toNat)))

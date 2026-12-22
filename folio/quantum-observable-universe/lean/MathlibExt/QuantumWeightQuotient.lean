@@ -98,10 +98,14 @@ lemma quot_intertwines {L : Submodule A M} (hL : ρ.Stable L) :
 lemma Intertwines.id : Intertwines ρ ρ LinearMap.id :=
   ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
 
-lemma Stable.Kz {L : Submodule A M} (hL : ρ.Stable L) (i : I) (z : ℤ) {x : M} (hx : x ∈ L) :
-    ρ.Kz i z x ∈ L := by
+/-- A submodule that is stable under the projections to the weights is stable under the `K_i`. -/
+lemma Kz_mem {L : Submodule A M} (hL : ∀ μ, ∀ x ∈ L, ρ.P μ x ∈ L) (i : I) (z : ℤ) {x : M}
+    (hx : x ∈ L) : ρ.Kz i z x ∈ L := by
   rw [QWt.Kz, LinearMap.sum_apply]
-  exact L.sum_mem fun μ _ => L.smul_mem _ (hL.P μ x hx)
+  exact L.sum_mem fun μ _ => L.smul_mem _ (hL μ x hx)
+
+lemma Stable.Kz {L : Submodule A M} (hL : ρ.Stable L) (i : I) (z : ℤ) {x : M} (hx : x ∈ L) :
+    ρ.Kz i z x ∈ L := Kz_mem hL.P i z hx
 
 /-- A map that is zero on the kernel of a surjective map factors through it. -/
 lemma Intertwines.exists_factor {f : M →ₗ[A] N} (hf : Intertwines ρ σ f)

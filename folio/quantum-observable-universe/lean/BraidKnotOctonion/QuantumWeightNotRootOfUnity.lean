@@ -31,7 +31,8 @@ Compare `q` with the variable `t` of the field `L(t)`, which is transcendental.
 * Since `f_q ≤ f_t` and the two sums agree, `f_q(ν, μ) = f_t(ν, μ)` whenever `N_ν ≠ 0`. Every
   dominant weight occurs in some tensor power (`prim_tens_pos`).
 
-Not proved here: that every finite-dimensional weight module at an algebraic `q` is semisimple.
+`BraidKnotOctonion/QuantumReducibleNotRoot.lean` proves that every finite-dimensional weight module
+at such a `q` is semisimple.
 
 -- Ref: [chari1994guide] Chari–Pressley, "A Guide to Quantum Groups", §10.1
 -/
@@ -142,30 +143,6 @@ lemma qIntZ_ne_zero_of_notRoot (hq : GenericParameter.NotRootOfUnity (q : L)) {m
     · rw [h5, zpow_natCast] at h2; exact h2
     · rw [h5, zpow_neg, inv_eq_one, zpow_natCast] at h2; exact h2
   exact hq (2 * m).natAbs (Int.natAbs_pos.mpr (by omega)) (by rw [← Units.val_pow_eq_pow_val, h4, Units.val_one])
-
-omit [CharZero L] in
-/-- There is a function `f` that gives the weight multiplicities of the simple highest-weight
-modules. -/
-lemma exists_char {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
-    {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (q : Lˣ) :
-    ∃ f : (I → ℤ) → (I → ℤ) → ℕ, ∀ (ν : I → ℤ) (M : Type) [AddCommGroup M] [Module L M]
-      (τ : QWt q a d (Module.End L M)) (x : M), τ.IsHighest ν x → x ≠ 0 → τ.IsSimple →
-      ∀ μ, Module.finrank L (LinearMap.range (τ.P μ)) = f ν μ := by
-  have h : ∀ ν : I → ℤ, ∃ g : (I → ℤ) → ℕ, ∀ (M : Type) [AddCommGroup M] [Module L M]
-      (τ : QWt q a d (Module.End L M)) (x : M), τ.IsHighest ν x → x ≠ 0 → τ.IsSimple →
-      ∀ μ, Module.finrank L (LinearMap.range (τ.P μ)) = g μ := by
-    intro ν
-    by_cases h : ∃ (M : Type) (_ : AddCommGroup M) (_ : Module L M)
-        (τ : QWt q a d (Module.End L M)) (x : M), τ.IsHighest ν x ∧ x ≠ 0 ∧ τ.IsSimple
-    · obtain ⟨M, _, _, τ, x, hx, hx0, hs⟩ := h
-      refine ⟨fun μ => Module.finrank L (LinearMap.range (τ.P μ)), ?_⟩
-      intro M' _ _ τ' x' hx' hx0' hs' μ
-      obtain ⟨e, -⟩ := iso_of_simple hht hx' hx hx0' hx0 hs' hs
-      exact e.finrank_eq μ
-    · refine ⟨0, fun M _ _ τ x hx hx0 hs => ?_⟩
-      exact absurd ⟨M, inferInstance, inferInstance, τ, x, hx, hx0, hs⟩ h
-  choose f hf using h
-  exact ⟨f, hf⟩
 
 lemma ne_bot_of_finrank_pos {F M : Type*} [Field F] [AddCommGroup M] [Module F M]
     {N : Submodule F M} (h : 0 < Module.finrank F N) : N ≠ ⊥ := by

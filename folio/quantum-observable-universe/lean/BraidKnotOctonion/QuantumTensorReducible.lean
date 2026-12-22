@@ -1,6 +1,6 @@
 import BraidKnotOctonion.QuantumTensorWeightModule
 import BraidKnotOctonion.QuantumGLHWDimEq
-import MathlibExt.QuantumWeightCounting
+import MathlibExt.QuantumWeightQuotient
 
 /-!
 # Tensor space of `U_q(𝔰𝔩_{r+1})` when `q` is not a root of unity
@@ -55,13 +55,6 @@ lemma weightEnd_eq_zero (n : ℕ) (μ : Fin (r + 1) → ℕ) (h : ∑ x, μ x �
   · rintro rfl
     exact h (sum_content b)
 
-lemma Stable.Kz {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
-    {A : Type*} [CommRing A] {q : Aˣ} {M : Type*} [AddCommGroup M] [Module A M]
-    {ρ : QWt q a d (Module.End A M)} {N : Submodule A M} (hN : ∀ μ, ∀ x ∈ N, ρ.P μ x ∈ N) (i : I)
-    (z : ℤ) {x : M} (hx : x ∈ N) : ρ.Kz i z x ∈ N := by
-  rw [QWt.Kz, LinearMap.sum_apply]
-  exact N.sum_mem fun μ _ => N.smul_mem _ (hN μ x hx)
-
 lemma Kz_Kz (n : ℕ) (i : Fin r) (v : Tensor K (r + 1) n) :
     (tens r q n).Kz i (-1) ((tens r q n).Kz i 1 v) = v := by
   funext a
@@ -90,7 +83,7 @@ lemma stable_iff_invariant (m : ℕ) (N : Submodule K (Tensor K (r + 1) (m + 1))
             = (q : K)⁻¹ • (tens r q (m + 1)).F k ((tens r q (m + 1)).Kz k 1 v) := by
           rw [h1, smul_smul, inv_mul_cancel₀ q.ne_zero, one_smul]
         rw [h2]
-        exact N.smul_mem _ (h.F k _ (Stable.Kz h.P k 1 hv))
+        exact N.smul_mem _ (h.F k _ (h.Kz k 1 hv))
     · have h1 := LinearMap.congr_fun (sum_weightEnd_eq_one (R := K) (d := r + 1) (n := m + 1)) v
       rw [Module.End.one_apply, LinearMap.sum_apply] at h1
       rw [← h1, map_sum]
@@ -107,7 +100,7 @@ lemma stable_iff_invariant (m : ℕ) (N : Submodule K (Tensor K (r + 1) (m + 1))
     · rw [tens_E, Units.val_inv_eq_inv_val]
       exact h _ (raiseEnd_mem_uqGens _ _ m (by simp)) v hv
     · rw [tens_F, Units.val_inv_eq_inv_val]
-      exact N.smul_mem _ (h _ (lowerEnd_mem_uqGens _ _ m (by simp)) _ (Stable.Kz hP i (-1) hv))
+      exact N.smul_mem _ (h _ (lowerEnd_mem_uqGens _ _ m (by simp)) _ (Kz_mem hP i (-1) hv))
 
 variable (hq : GenericParameter.NotRootOfUnity (q : K))
 include hq

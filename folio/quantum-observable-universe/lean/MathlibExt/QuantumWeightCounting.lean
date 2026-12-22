@@ -110,6 +110,28 @@ theorem iso_of_simple (hht : ∀ i, 0 < ht (root a i)) {M N : Type*} [AddCommGro
   · obtain ⟨y, hy, h⟩ := h1 ▸ Submodule.mem_top (x := v)
     exact Or.inr (key y hy (Or.inl h))
 
+/-- There is a function `f` that gives the weight multiplicities of the simple highest-weight
+modules. -/
+lemma exists_char (hht : ∀ i, 0 < ht (root a i)) (q : Kˣ) :
+    ∃ f : (I → ℤ) → (I → ℤ) → ℕ, ∀ (ν : I → ℤ) (M : Type u) [AddCommGroup M] [Module K M]
+      (τ : QWt q a d (Module.End K M)) (x : M), τ.IsHighest ν x → x ≠ 0 → τ.IsSimple →
+      ∀ μ, Module.finrank K (LinearMap.range (τ.P μ)) = f ν μ := by
+  have h : ∀ ν : I → ℤ, ∃ g : (I → ℤ) → ℕ, ∀ (M : Type u) [AddCommGroup M] [Module K M]
+      (τ : QWt q a d (Module.End K M)) (x : M), τ.IsHighest ν x → x ≠ 0 → τ.IsSimple →
+      ∀ μ, Module.finrank K (LinearMap.range (τ.P μ)) = g μ := by
+    intro ν
+    by_cases h : ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module K M)
+        (τ : QWt q a d (Module.End K M)) (x : M), τ.IsHighest ν x ∧ x ≠ 0 ∧ τ.IsSimple
+    · obtain ⟨M, _, _, τ, x, hx, hx0, hs⟩ := h
+      refine ⟨fun μ => Module.finrank K (LinearMap.range (τ.P μ)), ?_⟩
+      intro M' _ _ τ' x' hx' hx0' hs' μ
+      obtain ⟨e, -⟩ := iso_of_simple hht hx' hx hx0' hx0 hs' hs
+      exact e.finrank_eq μ
+    · refine ⟨0, fun M _ _ τ x hx hx0 hs => ?_⟩
+      exact absurd ⟨M, inferInstance, inferInstance, τ, x, hx, hx0, hs⟩ h
+  choose f hf using h
+  exact ⟨f, hf⟩
+
 /-- Every stable submodule has a stable complement. -/
 def Reducible {A : Type*} [CommRing A] {q : Aˣ} {M : Type*} [AddCommGroup M] [Module A M]
     (ρ : QWt q a d (Module.End A M)) : Prop :=
