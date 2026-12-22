@@ -42,9 +42,10 @@ gauge, is `BraidKnotOctonion/TensorMarkovModel.lean` (`trace_markov`). The XXZ
 anisotropy is `QOU/Confinement/TLIsXXZChain.lean` (`xxzAnisotropy_eq`). New here:
 the stochastic (ASEP) gauge, the converse in item 4, and the `ℏ_q²` gap.
 
-The braid relation on three sites, the Markov property on `H_3, H_4`, the blocking
-measure, the `N`-independence of the gap, self-duality and the type-B boundary
-relation are exact sympy checks in the probe (A1–A10). They are not restated here.
+The braid relation on three sites, the forced weights for `m` states and the blocking
+measure are proved in `HeckeASEPMultiState`. The Markov property on `H_3, H_4`, the
+`N`-independence of the gap, self-duality and the type-B boundary relation are exact
+sympy checks in the probe (A1–A10). They are not restated here.
 -/
 
 namespace QOU.BraidsAndKnots.HeckeASEP

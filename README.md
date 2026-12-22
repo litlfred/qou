@@ -1,6 +1,7 @@
 # Quantum Observable Universe
 
-[![Build site](https://github.com/litlfred/qou/actions/workflows/build.yml/badge.svg)](https://github.com/litlfred/qou/actions/workflows/build.yml)
+[![Site](https://github.com/litlfred/qou/actions/workflows/site-publish.yml/badge.svg?branch=main)](https://github.com/litlfred/qou/actions/workflows/site-publish.yml)
+[![Paper PDF](https://github.com/litlfred/qou/actions/workflows/paper-pdf.yml/badge.svg?branch=main)](https://github.com/litlfred/qou/actions/workflows/paper-pdf.yml)
 
 A formal mathematics paper exploring the Quantum Observable Universe (QOU)
 with machine-checked **Lean 4** formalization, **content-object architecture**
@@ -37,7 +38,7 @@ Content is organized as **atomic knowledge units** — each definition,
 theorem, remark, or proof is a self-contained file triple:
 
 ```
-content/<paper>/<chapter>/
+folio/<paper>/<chapter>/
   <block>.ts    ← Typed manifest (kind, label, dependencies, metadata)
   <block>.md    ← Narrative content (Markdown + TeX snippets)
   <block>.lean  ← Lean 4 formalization (when required by block kind)
@@ -45,7 +46,7 @@ content/<paper>/<chapter>/
 
 The pipeline validates content objects against Zod schemas, checks
 cross-references, renders LaTeX, and runs AST validation before
-producing `chapters/*.tex` output. LaTeX is a **rendering target**,
+producing the LaTeX chapters. LaTeX is a **rendering target**,
 not the source of truth.
 
 ## Contents
@@ -54,8 +55,8 @@ One section per paper in the folio.  The **Source** column links to the
 content objects; the **PDF** column links to the published standalone build,
 and shows `—` for a chapter that has not been published.
 
-<!-- Generated — regenerate with `readme_sync` (MCP) or, from the platform
-     checkout, `bun run readme:sync`.  Edits between any `folio:*:begin` /
+<!-- Generated — `.github/workflows/readme-sync.yml` regenerates every
+     marked section after each paper build. By hand: `bun run cat readme:sync`.  Edits between any `folio:*:begin` /
      `folio:*:end` pair in this file are lost; everything else is authored
      prose and is never touched. -->
 
@@ -77,7 +78,7 @@ and shows `—` for a chapter that has not been published.
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
 | I.1 | Quantum Universes | [`quantum-universes/`](folio/quantum-observable-universe/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-universes.pdf) |
-| I.2 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/quantum-observable-universe/dynamics-of-the-vacuum/) | — |
+| I.2 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/quantum-observable-universe/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/dynamics-of-the-vacuum.pdf) |
 | I.3 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/quantum-observable-universe/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-observable-universes.pdf) |
 | I.4 | Models of QOUs | [`models-of-qous/`](folio/quantum-observable-universe/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/models-of-qous.pdf) |
 | I.5 | Lifting and Descent | [`lifting-and-descent/`](folio/quantum-observable-universe/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
@@ -86,18 +87,18 @@ and shows `—` for a chapter that has not been published.
 | I.8 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
 | I.9 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
 | I.10 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
-| I.11 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | — |
+| I.11 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
 
 #### Vol II · Elements
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| II.1 | Particles | [`particles-defined/`](folio/quantum-observable-universe/particles-defined/) | — |
-| II.2 | Forces and Charges | [`sm-forces-and-charges/`](folio/quantum-observable-universe/sm-forces-and-charges/) | — |
-| II.3 | QED | [`sm-qed/`](folio/quantum-observable-universe/sm-qed/) | — |
-| II.4 | QCD | [`sm-qcd/`](folio/quantum-observable-universe/sm-qcd/) | — |
-| II.5 | The Weak Force | [`sm-weak-force/`](folio/quantum-observable-universe/sm-weak-force/) | — |
-| II.6 | One Generation | [`sm-one-generation/`](folio/quantum-observable-universe/sm-one-generation/) | — |
+| II.1 | Particles | [`particles-defined/`](folio/quantum-observable-universe/particles-defined/) | [particles-defined.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/particles-defined.pdf) |
+| II.2 | Forces and Charges | [`sm-forces-and-charges/`](folio/quantum-observable-universe/sm-forces-and-charges/) | [sm-forces-and-charges.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-forces-and-charges.pdf) |
+| II.3 | QED | [`sm-qed/`](folio/quantum-observable-universe/sm-qed/) | [sm-qed.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qed.pdf) |
+| II.4 | QCD | [`sm-qcd/`](folio/quantum-observable-universe/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qcd.pdf) |
+| II.5 | The Weak Force | [`sm-weak-force/`](folio/quantum-observable-universe/sm-weak-force/) | [sm-weak-force.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-weak-force.pdf) |
+| II.6 | One Generation | [`sm-one-generation/`](folio/quantum-observable-universe/sm-one-generation/) | [sm-one-generation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-one-generation.pdf) |
 | II.7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/quantum-observable-universe/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
 | II.8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/quantum-observable-universe/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
 | II.9 | Mass Analysis | [`mass-theory/`](folio/quantum-observable-universe/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
@@ -159,7 +160,7 @@ and shows `—` for a chapter that has not been published.
 | 1 | Deformation Theory | [`deformation-theory/`](folio/leitner2005-formal-groups/deformation-theory/) | [deformation-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/deformation-theory.pdf) |
 | 2 | Gröbner–Shirshov Bases | [`groebner-shirshov-bases/`](folio/leitner2005-formal-groups/groebner-shirshov-bases/) | [groebner-shirshov-bases.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/groebner-shirshov-bases.pdf) |
 | 3 | Formal Groups | [`formal-groups/`](folio/leitner2005-formal-groups/formal-groups/) | [formal-groups.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/formal-groups.pdf) |
-| 4 | Deformations and $\\\\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | — |
+| 4 | Deformations and $\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | — |
 | 5 | Commutative Approximation | [`commutative-approximation/`](folio/leitner2005-formal-groups/commutative-approximation/) | [commutative-approximation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/commutative-approximation.pdf) |
 | 6 | Concluding Remarks | [`concluding-remarks/`](folio/leitner2005-formal-groups/concluding-remarks/) | [concluding-remarks.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/concluding-remarks.pdf) |
 | 7 | Errata | [`errata/`](folio/leitner2005-formal-groups/errata/) | [errata.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/leitner2005-formal-groups/chapters/errata.pdf) |
@@ -170,14 +171,14 @@ and shows `—` for a chapter that has not been published.
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Introduction | [`introduction/`](folio/fothleitner2003-quaternionic-flags/introduction/) | — |
+| 0 | Introduction | [`introduction/`](folio/fothleitner2003-quaternionic-flags/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/introduction.pdf) |
 | 1 | Quaternionic matrices and flags | [`quaternionic-matrices/`](folio/fothleitner2003-quaternionic-flags/quaternionic-matrices/) | [quaternionic-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quaternionic-matrices.pdf) |
 | 2 | Quatrisson and tetraplectic structures | [`quatrisson-structures/`](folio/fothleitner2003-quaternionic-flags/quatrisson-structures/) | [quatrisson-structures.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-structures.pdf) |
-| 3 | Quatrisson structures on $\\\\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | — |
-| 4 | Quatrisson structures on flag manifolds | [`flag-manifolds/`](folio/fothleitner2003-quaternionic-flags/flag-manifolds/) | — |
-| 5 | Quatrisson action and intrinsic derivative | [`quatrisson-action/`](folio/fothleitner2003-quaternionic-flags/quatrisson-action/) | — |
-| 6 | Dressing action | [`dressing-action/`](folio/fothleitner2003-quaternionic-flags/dressing-action/) | — |
-| 7 | Further remarks | [`further-remarks/`](folio/fothleitner2003-quaternionic-flags/further-remarks/) | — |
+| 3 | Quatrisson structures on $\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | — |
+| 4 | Quatrisson structures on flag manifolds | [`flag-manifolds/`](folio/fothleitner2003-quaternionic-flags/flag-manifolds/) | [flag-manifolds.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/flag-manifolds.pdf) |
+| 5 | Quatrisson action and intrinsic derivative | [`quatrisson-action/`](folio/fothleitner2003-quaternionic-flags/quatrisson-action/) | [quatrisson-action.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-action.pdf) |
+| 6 | Dressing action | [`dressing-action/`](folio/fothleitner2003-quaternionic-flags/dressing-action/) | [dressing-action.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/dressing-action.pdf) |
+| 7 | Further remarks | [`further-remarks/`](folio/fothleitner2003-quaternionic-flags/further-remarks/) | [further-remarks.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/further-remarks.pdf) |
 | 8 | Errata | [`errata/`](folio/fothleitner2003-quaternionic-flags/errata/) | [errata.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/errata.pdf) |
 
 ### QOU Visualizer
@@ -210,10 +211,10 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1048 | 1031 | **1031 sorry-free (98.4%)** |
-| | Conjectures (open) | 388 | 327 | **244 class-axiomatised (62.9%)** |
-| | Definitions | 347 | 343 | — |
-| Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 3 | **3 sorry-free (60%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1058 | 1041 | **1041 sorry-free (98.4%)** |
+| | Conjectures (open) | 387 | 326 | **243 class-axiomatised (62.8%)** |
+| | Definitions | 348 | 344 | — |
+| Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 4 | **4 sorry-free (80%)** |
 | | Conjectures (open) | 1 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 11 | 11 | — |
 | Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 21 | 11 | **11 sorry-free (52.4%)** |
@@ -275,6 +276,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BraidModularKernel` | `BraidModularKernel.lean` |
 | `MathlibExt.BraidPeriodConjecture` | `BraidPeriodConjecture.lean` |
 | `MathlibExt.BringPolarizationForm` | `BringPolarizationForm.lean` |
+| `MathlibExt.BringSiegelFixedLine` | `BringSiegelFixedLine.lean` |
 | `MathlibExt.BringSymmetricLocus` | `BringSymmetricLocus.lean` |
 | `MathlibExt.BringSymmetricLocusPositivity` | `BringSymmetricLocusPositivity.lean` |
 | `MathlibExt.CarrierCrossingQuantisation` | `CarrierCrossingQuantisation.lean` |
@@ -321,6 +323,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DeckInvolution` | `DeckInvolution.lean` |
 | `MathlibExt.DerivationConnection` | `DerivationConnection.lean` |
 | `MathlibExt.DetFin` | `DetFin.lean` |
+| `MathlibExt.DiracPropagator` | `DiracPropagator.lean` |
 | `MathlibExt.DirectionalWronskian` | `DirectionalWronskian.lean` |
 | `MathlibExt.DirichletInverseSystem` | `DirichletInverseSystem.lean` |
 | `MathlibExt.DividedPowerHurwitzRing` | `DividedPowerHurwitzRing.lean` |
@@ -337,6 +340,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ExteriorContactProjection` | `ExteriorContactProjection.lean` |
 | `MathlibExt.FibreBraidingRankOne` | `FibreBraidingRankOne.lean` |
 | `MathlibExt.FibreLoopScalar` | `FibreLoopScalar.lean` |
+| `MathlibExt.FibreTorsionFree` | `FibreTorsionFree.lean` |
 | `MathlibExt.FilteredComplexSpectralSequence` | `FilteredComplexSpectralSequence.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
 | `MathlibExt.FiveTwoFiveTermArguments` | `FiveTwoFiveTermArguments.lean` |
@@ -364,6 +368,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HasseNewtonZeta` | `HasseNewtonZeta.lean` |
 | `MathlibExt.HasseSchmidtAndQDividedPowerRMatrix` | `HasseSchmidtAndQDividedPowerRMatrix.lean` |
 | `MathlibExt.HbarQCanonical` | `HbarQCanonical.lean` |
+| `MathlibExt.HeckeBraidingSelfDual` | `HeckeBraidingSelfDual.lean` |
 | `MathlibExt.HiggsZOrdering` | `HiggsZOrdering.lean` |
 | `MathlibExt.HochschildChainComplexAndHKR` | `HochschildChainComplexAndHKR.lean` |
 | `MathlibExt.HochschildCochainCupAndGerstenhaber` | `HochschildCochainCupAndGerstenhaber.lean` |
@@ -373,6 +378,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HomotopyGroupFunctor` | `HomotopyGroupFunctor.lean` |
 | `MathlibExt.HomotopyLifting` | `HomotopyLifting.lean` |
 | `MathlibExt.HopfAntipodeAntimul` | `HopfAntipodeAntimul.lean` |
+| `MathlibExt.HopfGroupLikeAntipode` | `HopfGroupLikeAntipode.lean` |
 | `MathlibExt.HurwitzBessel` | `HurwitzBessel.lean` |
 | `MathlibExt.HurwitzExpLog` | `HurwitzExpLog.lean` |
 | `MathlibExt.HurwitzInversionMirror` | `HurwitzInversionMirror.lean` |
@@ -573,6 +579,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TannakianTorsorStatement` | `TannakianTorsorStatement.lean` |
 | `MathlibExt.TateLocalFiniteFourier` | `TateLocalFiniteFourier.lean` |
 | `MathlibExt.TauRhoHodgeLiftInterface` | `TauRhoHodgeLiftInterface.lean` |
+| `MathlibExt.TemperleyLiebTwoTwoIdempotent` | `TemperleyLiebTwoTwoIdempotent.lean` |
 | `MathlibExt.TensorTraceCharacter` | `TensorTraceCharacter.lean` |
 | `MathlibExt.ThetaCharacteristicCount` | `ThetaCharacteristicCount.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
@@ -634,11 +641,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ZetaInvolutionParity` | `ZetaInvolutionParity.lean` |
 | `MathlibExt.ZetaTwoCusps` | `ZetaTwoCusps.lean` |
 | `MathlibExt.AlgebraicComplexity.*` | `2 files` |
-| `MathlibExt.CategoryTheory.*` | `2 files` |
+| `MathlibExt.CategoryTheory.*` | `3 files` |
 | `MathlibExt.Electrical.*` | `51 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
-| `MathlibExt.KZHolonomy.*` | `2 files` |
+| `MathlibExt.KZHolonomy.*` | `3 files` |
 | `MathlibExt.LRSymmetry.*` | `10 files` |
 | `MathlibExt.Polylog.*` | `1 files` |
 | `MathlibExt.QuantumSixJ.*` | `3 files` |
@@ -653,7 +660,7 @@ by Lean modulo a single, named, axiomatised input.
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
 | `UGB.GrobnerShirshov.*` | `8 files` |
-| `UGB.UnitalGroebner.*` | `6 files` |
+| `UGB.UnitalGroebner.*` | `7 files` |
 
 **Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic**
 
@@ -681,18 +688,42 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:end -->
 
-### Knot Registry
+### Particles as braids
 
-Every knot in the formalization carries an Alexander-Briggs index, a QOU
-physical identity, a SnapPy-verified hyperbolic volume, and a persistent
-link to [The Knot Atlas](http://katlas.org/).
+Generated from the [particle catalogue](crates/qou-particles/catalogue.json),
+which the paper, the Lean formalisation and the Python and Rust packages share.
+A quark is a single strand with a weight, so it has no word of its own.
 
-| A-B Index | QOU Identity | Hyperbolic Volume | Knot Atlas |
-|-----------|-------------|-------------------|------------|
-| 0₁ | Neutrino (SU(2) vacuum) | 0 | [0_1](http://katlas.org/wiki/0_1) |
-| 3₁ | Electron (Gen 1, B₃ monodromy) | 0 (torus knot) | [3_1](http://katlas.org/wiki/3_1) |
-| 4₁ | Muon (Gen 2, mass residue) | 2.0298832128 | [4_1](http://katlas.org/wiki/4_1) |
-| 0₁ | Photon (exceptional divisor) | 0 | [0_1](http://katlas.org/wiki/0_1) |
+<!-- qou:particles:begin -->
+
+| Particle | Braid word or element | Closure | Status | Defined in |
+|---|---|---|---|---|
+| electron e⁻ | σ₀σ₁σ₀ ∈ B₃ | Hopf link T(2,2) | Ruled | [`def:electron-knot`](folio/quantum-observable-universe/particles-defined/electron-knot.md) |
+| positron e⁺ | σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃ | Hopf link T(2,2), mirror image | Ruled | [`def:positron-knot`](folio/quantum-observable-universe/particles-defined/positron-knot.md) |
+| muon μ⁻ | σ₀⁴σ₁⁻¹ ∈ B₃ | T(2,4) | Ruled | [`def:muon`](folio/quantum-observable-universe/particles-defined/muon.md) |
+| tau lepton τ⁻ | σ₀⁶σ₁⁻¹ ∈ B₃ | T(2,6) | Ruled | [`def:tau-lepton`](folio/quantum-observable-universe/particles-defined/tau-lepton.md) |
+| neutrino ν | σ₀ ∈ B₂ | unknot | Ruled | [`def:neutrino-knot`](folio/quantum-observable-universe/particles-defined/neutrino-knot.md) |
+| antineutrino ν̄ | σ₀⁻¹ ∈ B₂ | unknot | Ruled | [`def:antineutrino-knot`](folio/quantum-observable-universe/particles-defined/antineutrino-knot.md) |
+| photon γ | 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ | — | Ruled | [`def:photon`](folio/quantum-observable-universe/particles-defined/photon.md) |
+| W boson W⁺ | σ₀⁴ ∈ B₂ | T(2,4) | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
+| W⁻ boson | σ₀⁻⁴ ∈ B₂ | T(2,4), mirror image | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
+| Z boson | σ₀⁶ ∈ B₂ | T(2,6) | Conditional | [`def:z-boson`](folio/quantum-observable-universe/particles-defined/z-boson.md) |
+| Higgs boson | σ₀⁸ ∈ B₂ | T(2,8) | Open | [`def:higgs-boson`](folio/quantum-observable-universe/particles-defined/higgs-boson.md) |
+| Higgs field Φ | σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | figure-eight 4₁ | Open | [`def:higgs-field`](folio/quantum-observable-universe/particles-defined/higgs-field.md) |
+| pion π⁺ | σ₀² ∈ B₂ | Hopf link T(2,2) | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
+| pion π⁻ | σ₀⁻² ∈ B₂ | Hopf link T(2,2), mirror image | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
+| proton | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Ruled | [`def:categorical-proton`](folio/quantum-observable-universe/particles-defined/categorical-proton.md) |
+| neutron | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Defined | [`def:categorical-neutron`](folio/quantum-observable-universe/particles-defined/categorical-neutron.md) |
+| antimuon μ⁺ | σ₀⁻⁴σ₁ ∈ B₃ | T(2,4), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antitau τ⁺ | σ₀⁻⁶σ₁ ∈ B₃ | T(2,6), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antiproton p̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antineutron n̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| gluon octet | a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q) | — | Open | [`def:gluon`](folio/quantum-observable-universe/particles-defined/gluon.md) |
+| graviton G | — | — | Open | [`def:graviton`](folio/quantum-observable-universe/knots-particles-confinement/graviton.md) |
+
+Status: **Ruled**, an owner ruling (a working conjecture); **Defined**, a definition block of the paper; **Conditional**, on a named conjecture or choice; **Open**, not identified.
+
+<!-- qou:particles:end -->
 
 Every `sorry` in the Lean source is preceded by a `-- Ref: [key] url` comment
 linking to the foundational reference that would resolve the gap.
@@ -753,54 +784,23 @@ repository**, and the link column resolves for anyone with repository access
 blob/tree URLs rather than `litlfred.github.io` ones.  GitHub renders PDFs,
 SVGs and JSON inline.
 
-> **The rendered GitHub Pages site is DEPRECATED (owner, 2026-09-27), and the
-> `litlfred.github.io/qou/` column has been dropped from this table.** It was
-> not a working surface: measured on 2026-09-27, the `gh-pages` head is
-> **2026-07-08** (*"deploy: update PDF with \pm error formatting"*), so the
-> rendered column advertised an 81-day-old snapshot as though it were current.
->
-> **It is dormant rather than unrefreshable, and an earlier draft of this note
-> got that wrong.** The paper build still has a live producer: the platform's
-> `publish.yml`, reached from `.github/workflows/build.yml` and pinned to
-> `.folio-assistant-pin`. It is `workflow_dispatch`-only and nobody has
-> dispatched it since 2026-06-30. What genuinely has no producer left is the
-> `lean/` subtree — `doc-gen4.yml` (461 runs, last conclusion `failure`,
-> 2026-06-30) is deprecated to `fsh-guts/deprecated/workflows/`.
->
-> **The branch itself is NOT removed and the links below still work.** It stays
-> as a file store: ~3,000 files under `lean/` (the doc-gen4 render), ~7,300 under `drafts/`, plus the
-> paper PDFs and manifests.  Deleting it would break every chapter-PDF link in
-> the table further up this README, which is why the deprecation stops at the
-> rendering.
+The same branch is served as the site,
+[litlfred.github.io/qou](https://litlfred.github.io/qou/), which
+`site-publish.yml` and `paper-pdf.yml` rebuild from `main` every hour when it
+changed.
 
 | Artefact | On `gh-pages` (any collaborator) |
 |----------|----------------------------------|
 | Folio landing page | [index.html](https://github.com/litlfred/qou/blob/gh-pages/index.html) |
-| Paper viewer | [papers/quantum-observable-universe/](https://github.com/litlfred/qou/tree/gh-pages/papers/quantum-observable-universe) |
-| Paper (PDF) | [quantum-observable-universe.pdf](https://github.com/litlfred/qou/blob/gh-pages/quantum-observable-universe.pdf) |
-| Lean interactive docs | [lean/](https://github.com/litlfred/qou/tree/gh-pages/lean) |
-| Schema docs (TypeDoc) | [schema-docs/](https://github.com/litlfred/qou/tree/gh-pages/schema-docs) |
-| Python API docs | [python-api/](https://github.com/litlfred/qou/tree/gh-pages/python-api) |
-| Rust API docs | [rust-api/](https://github.com/litlfred/qou/tree/gh-pages/rust-api) |
-| Axiom / Gap Report | [axiom-report.txt](https://github.com/litlfred/qou/blob/gh-pages/axiom-report.txt) |
-| Dependency Graph | [dependency-graph.svg](https://github.com/litlfred/qou/blob/gh-pages/dependency-graph.svg) |
-| Proof Objects Manifest | [proof-objects.json](https://github.com/litlfred/qou/blob/gh-pages/proof-objects.json) |
-| Glossary | [glossary.json](https://github.com/litlfred/qou/blob/gh-pages/glossary.json) |
-| Feature branch drafts | [drafts/](https://github.com/litlfred/qou/tree/gh-pages/drafts) |
-
-> The **Blueprint** row and the `docs/` row that used to sit here have been
-> removed: neither `blueprint/` nor `docs/` exists on `gh-pages`, so both
-> links were dead in either column.  The Lean docs are published at
-> `lean/` (index `lean/index.html`), which is what the row above points at. They
-> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Leitner2005
-> modules and wrapped in the harness navbar; until then they sat at `lean/docs/`
-> and covered only 27 of those modules.
->
-> `docs/` is still absent, and now deliberately so — `docs-site.yml` builds the
-> Jekyll docs site and uploads it as a **workflow artifact**; its gh-pages
-> write step was removed with this deprecation.  It had never fired: the step
-> was gated `if: inputs.publish` with `default: false`, and across all 5 runs
-> of that workflow no `docs/` directory was ever created on the branch.
+| Papers: PDF, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
+| PDF build status | [papers/status.json](https://github.com/litlfred/qou/blob/gh-pages/papers/status.json) |
+| Glossary (PDF) | [glossary.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/glossary.pdf) |
+| Lean library | [en/lean/](https://github.com/litlfred/qou/tree/gh-pages/en/lean) |
+| Python API docs | [en/python-api/](https://github.com/litlfred/qou/tree/gh-pages/en/python-api) |
+| Rust API docs | [en/rust-api/](https://github.com/litlfred/qou/tree/gh-pages/en/rust-api) |
+| Accuracy pages | [en/accuracy/](https://github.com/litlfred/qou/tree/gh-pages/en/accuracy) |
+| Simulators | [simulators/](https://github.com/litlfred/qou/tree/gh-pages/simulators) |
+| Previews of open pull requests | [branches/](https://github.com/litlfred/qou/tree/gh-pages/branches) |
 
 ## Libraries
 
@@ -812,7 +812,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 |---|---|---|
 | [`qou-substrate`](tools/qou-substrate/) | `tools/qou-substrate/` | Substrate parameter `q_0`, mpmath 50-dps precision discipline, `WitnessBuilder`. The 1.1k-LOC foundation — 7 in-repo direct importers (≈67 % transitive, via `pyhecke`). |
 | [`pyhecke`](tools/pyhecke/) | `tools/pyhecke/` | Hecke algebra, Gram matrix, Markov trace, tower binding. Primary domain library — 19 in-repo direct importers. |
-| [`pyhecke-native`](tools/pyhecke-native/) | `tools/pyhecke-native/` | PyO3 bindings into `hecke-engine` for Rust-accelerated Markov trace. 15 in-repo direct importers. |
+| [`pyhecke-native`](crates/pyhecke-native/) | `crates/pyhecke-native/` | PyO3 bindings into `hecke-engine` for Rust-accelerated Markov trace. 15 in-repo direct importers. |
 | [`qou-mass`](qou-mass/) | `qou-mass/` | High-level facade: `predict("4He")`, `compute_tr_M(Z, N)`, `canonical_braid(Z, N)`. Ships vendored per-Z shards; alpha (`v0.1.0a1`). Canonical wiring example: [`computations/qou_mass_canonical_wiring_example.py`](computations/qou_mass_canonical_wiring_example.py). |
 | [`witness-schema`](schemas/witness-schema/) | `schemas/witness-schema/` | Pydantic v2 models for the `*.witness.json` interchange format (Python). Also JSON Schema + Zod (TypeScript). |
 
@@ -821,36 +821,35 @@ The compute pipeline is layered into reusable packages so external researchers c
 | Package | Source | Role |
 |---|---|---|
 | `@litlfred/witness-schema` | `schemas/witness-schema/js/` | Zod schemas + JSON Schema for `*.witness.json` (Node, Deno, Bun, browser). |
-| `@litlfred/hecke-engine-node` | `tools/hecke-engine-node/` | napi-rs native bindings into `hecke-engine` (Node.js, server-side). |
-| `@litlfred/hecke-engine-wasm` | `tools/hecke-engine-wasm/` | wasm-bindgen build of `hecke-engine` for in-browser symbolic compute. |
+| `@litlfred/hecke-engine-node` | `crates/hecke-engine-node/` | napi-rs native bindings into `hecke-engine` (Node.js, server-side). |
+| `@litlfred/hecke-engine-wasm` | `crates/hecke-engine-wasm/` | wasm-bindgen build of `hecke-engine` for in-browser symbolic compute. |
 
 ### Rust (crates)
 
 | Crate | Source | Role |
 |---|---|---|
-| `hecke-engine` | `tools/hecke-engine/` | Gröbner-Shirshov reducer, Gram matrix, Hoefsmit seminormal, Markov-trace, Wenzl LR, Clarabel SDP backend (opt-in). Currently path-only (not on crates.io due to Clarabel fork + MPFR system deps). |
-| `pyhecke-native` | `tools/pyhecke-native/` | PyO3 binding crate (built into the `pyhecke-native` PyPI wheel). |
-| `hecke-engine-wasm` | `tools/hecke-engine-wasm/` | WASM-bindgen crate, MPFR-free surface. |
+| `hecke-engine` | `crates/hecke-engine/` | Gröbner-Shirshov reducer, Gram matrix, Hoefsmit seminormal, Markov-trace, Wenzl LR, Clarabel SDP backend (opt-in). Currently path-only (not on crates.io due to Clarabel fork + MPFR system deps). |
+| `pyhecke-native` | `crates/pyhecke-native/` | PyO3 binding crate (built into the `pyhecke-native` PyPI wheel). |
+| `hecke-engine-wasm` | `crates/hecke-engine-wasm/` | WASM-bindgen crate, MPFR-free surface. |
 
 ## Project Structure
 
 | Path | Description |
 |------|-------------|
-| `content/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
+| `folio/<paper>/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
 | `folio/schema/` | Type system, Zod schemas, builder functions |
-| `content/pipeline/` | Validation, rendering, build pipelines |
+| `folio/pipeline/` | Folio-specific audits; validation, rendering and build pipelines come from the platform |
 | `folio/quantum-observable-universe/` | Main paper — chapters, appendices, Lean |
 | `folio/quantum-observable-universe/lean/` | Lean 4 formalization (`lakefile.toml`, `QOU/`) |
 | `folio-assistant/` | Platform: MCP server, auth, viewer, chat UI |
-| `folio-assistant/viewer/` | Paper viewer SPA + Pyodide cache |
 | `fsh-guts/deprecated/` | PARKED pre-Skills/Tools client-side rendering: the 11 interactive HTML/WebGL simulators and `ruby-3d-viewer.html`. Moved 2026-09-26 on owner ruling (static just-the-docs render instead); kept, not deleted — "we can pull out later if we need". |
 | `computations/` | Python compute scripts + `*.witness.json` (in-repo Layer 3) |
 | `qou-mass/` | `qou-mass` PyPI package — external-researcher facade (Layer 3 alt.) |
 | `tools/qou-substrate/` | `qou-substrate` PyPI package — q₀, precision, WitnessBuilder (Layer 2a) |
 | `tools/pyhecke/` | `pyhecke` PyPI package — Hecke/Gram/trace (Layer 2b) |
-| `tools/pyhecke-native/` | `pyhecke-native` PyPI wheel — PyO3 → hecke-engine |
-| `tools/hecke-engine/` | `hecke-engine` Rust crate — canonical compute core (Layer 1) |
-| `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` |
+| `crates/pyhecke-native/` | `pyhecke-native` PyPI wheel — PyO3 → hecke-engine |
+| `crates/hecke-engine/` | `hecke-engine` Rust crate — canonical compute core (Layer 1) |
+| `crates/hecke-engine-{wasm,node,jvm,c}/`, `tools/hecke-engine-r/` | Multi-language bindings of `hecke-engine` |
 | `schemas/witness-schema/` | `witness-schema` PyPI + npm — cross-language `*.witness.json` schemas |
 | `blueprint/src/` | LeanBlueprint source (dependency graph) |
 | `deploy/` | Only the two owner-protected OAuth whitelists; the Hetzner deployment was retired 2026-11-29 to `fsh-guts/deprecated/hetzner-deploy/` |
@@ -858,7 +857,6 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `.claude/skills/` | AI skill definitions (local + synced packages) |
 | `scripts/` | Build, setup, and utility scripts |
 | `main.tex` | LaTeX preamble (rendering target, not source of truth) |
-| `chapters/*.tex` | Generated LaTeX chapters (from content pipeline) |
 | `references.bib` | Auto-generated BibTeX (source: `folio/schema/references.ts`) |
 | `home_page/` | Jekyll landing page for GitHub Pages |
 
@@ -891,6 +889,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `publish-health.yml` | Publish health |
 | `pyhecke-native-wheel.yml` | pyhecke-native-wheel |
 | `ratchet-shrink.yml` | ratchet-shrink |
+| `readme-sync.yml` | README sync |
 | `site-publish.yml` | Site publish |
 | `witness-refresh.yml` | Witness refresh (commit-back to main) |
 | `witness-staleness.yml` | witness-staleness |
@@ -900,18 +899,12 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 ## Building
 
-### Content validation and LaTeX generation
+### Content validation and paper build
 
 ```bash
-bun install                          # Install dependencies (root + content/)
+bun install                          # Install dependencies (root + mounted platform layers)
 bun run scripts/run-validate.ts folio/quantum-observable-universe   # Validate content objects
-bun run build:content                # Generate chapters/*.tex from content objects
-```
-
-### Paper compilation
-
-```bash
-latexmk -pdf main.tex               # Compile PDF from generated LaTeX
+bash scripts/build-paper-pdf.sh       # Render LaTeX from the content objects and build the PDF
 ```
 
 ### Lean formalization
