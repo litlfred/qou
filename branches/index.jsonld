@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-stock-paragraph/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-stock-paragraph/_build-record.json"
+      },
+      "slug": "claude-stock-paragraph",
+      "branch": "claude/stock-paragraph",
+      "commit": "366441450d2b168a0f123f53dfbee049474a9a41",
+      "builtAt": "2026-12-22T23:17:34Z",
+      "pr": 17697,
+      "title": "Remove the stock \"Archimedean specialisation\" paragraph from 72 blocks"
+    },
+    {
+      "@id": "./claude-project-thread-b1d7sm/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-b1d7sm/_build-record.json"
+      },
+      "slug": "claude-project-thread-b1d7sm",
+      "branch": "claude/project-thread-b1d7sm",
+      "commit": "15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f",
+      "builtAt": "2026-12-22T23:15:08Z",
+      "pr": 17739,
+      "title": "Lean: five backlog results (self-similar singular sets, Gaussian saddle point, hydrodynamic scaling, horizon viscosity, product recursion)"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
