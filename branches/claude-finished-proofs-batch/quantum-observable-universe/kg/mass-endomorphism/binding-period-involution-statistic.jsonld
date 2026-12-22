@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binding-period-involution-statistic",
+  "kind": "proposition",
+  "title": "The balanced dimension sum is the involution generating function for $2\\,\\mathrm{maj} + \\mathrm{content} \\circ \\mathrm{RSK}$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-binding-period-involution-statistic"
+  ],
+  "cites": [
+    "references/stanley1999",
+    "references/sagan2001"
+  ],
+  "leanRef": "qou:QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general",
+  "text": "binding-period-involution-statistic.md",
+  "leanSource": "binding-period-involution-statistic.lean",
+  "provenance": "authored"
+}

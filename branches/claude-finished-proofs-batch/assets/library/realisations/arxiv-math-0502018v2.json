@@ -1,0 +1,207 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0502018v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0502018v2#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "5-7"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "5-7"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.11",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:3.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.13",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#lemma:4.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.8",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#lemma:4.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.9",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:4.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.11",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#corollary:5.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.4",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:5.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.5",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#corollary:5.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.8",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#corollary:5.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.9",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:5.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.5",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#corollary:5.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.10",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "18-22"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "18-22"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#proposition:6.2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.6",
+    "pages": "18-22"
+   },
+   {
+    "claim": "arxiv-math-0502018v2#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "18-22"
+   }
+  ],
+  "tally": {
+   "none": 22
+  },
+  "notListed": {
+   "remark": 14
+  },
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1c6372734df5b8a1f51e19567f081b34ab0efbec/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1c6372734df5b8a1f51e19567f081b34ab0efbec/folio/quantum-observable-universe/introduction"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1c6372734df5b8a1f51e19567f081b34ab0efbec/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/speculative-open-problems/yang-mills-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1c6372734df5b8a1f51e19567f081b34ab0efbec/folio/speculative-open-problems/yang-mills-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups",
+  "reference": "bichon-derijdt-vaes2006",
+  "authors": [
+   "Julien Bichon",
+   "An De Rijdt",
+   "Stefaan Vaes"
+  ],
+  "issued": "2006",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://arxiv.org/abs/math/0502018"
+ }
+}

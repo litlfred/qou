@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gw7a",
+  "dcterms:title": "Garoufalidis–Wheeler Theorem 1.7: prove the modular laws of the monodromy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T20:12:00Z",
+  "dcterms:modified": "2026-12-22T20:26:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gw7a--garoufalidis-wheeler-theorem-17-modular-laws.md"
+  },
+  "dcterms:description": "Thread \"Complete the universe chapter, blocks A–M\", session_01Qmmkt4rWNKiWgFepCMM6CW.\n\n- [x] The laws (32) for STS and TST, and M₂₁ odd in (z, u).\n- [x] Av(M) modular for all of SL(2, Z); Ω_{Av(U)} = Ω_V.\n- [ ] Merge `claude/gw-theorem17-modular` (commit d7eb56894404939225a7f8404409c93c1f12e790; needs an owner card).\n- [ ] Still cited: the connection formula V⁻¹U = M (`GWTheorem17a_iff_monodromy`), and modularity of the cocycle of V (`GWTheorem17b_iff_isModular_V`).\n- [x] Same branch: `youngSym3_eigenvalue` proved for every representation of H_3(q); the typeclass `YoungSym3Eigenvalue` is gone.\n\n## 2026-12-22 21:22Z also Theorem 1.4, the modular law of (18)\nBranch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claude/gw-theorem17-modular` and PR 17615 for the Jacobi triple product, so it lands after both). `Mexp_modular`: law (6) for the explicit matrix (18), every γ in SL(2,ℤ), every parameter vector; standard axioms only. `euler_cube_S`: inversion law of (q;q)³. Of `GWTheorem14`, the connection formula and the cocycle's modularity stay cited. Next: merge main once 17615 has merged, run the ratchets, one owner card.\n\n- 2026-12-22T21:25Z owner tapped \"Open it, merge when checks pass\". PR litlfred/qou#17655 (issue #17654), head 6033ac33b3, with the merge steward."
+}

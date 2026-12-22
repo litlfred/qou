@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/latex-build-cache.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/finished-proofs-batch",
+    "sha": "1c6372734df5b8a1f51e19567f081b34ab0efbec",
+    "pr": "claude/finished-proofs-batch",
+    "run": "51171107424"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/latex-build-cache",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "latex-build-cache",
+      "title": "LaTeX build performance (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `latex-build-cache` skill (LaTeX build performance: the iterative loop, and why there is no preamble or diagram cache). Holds only qou's measurements, CI image and history; read the sci skill first.",
+      "instructionsPath": "skills/local/latex-build-cache.md",
+      "instructionLines": 56,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
