@@ -289,11 +289,13 @@ open HeckeTemperleyLieb.YangBaxterBraidAction QOU.MathlibExt.Braid
 
 universe u
 
+variable {𝕜 : Type u} [Field 𝕜] {s si : 𝕜}
+
 /-- **The braid representation on finite-dimensional type-1 modules**: for every such `M` and
 every `n`, `σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid group on
 `n + 2` strands to `GL(M^{⊗(n+2)})`, and `Ř` is a map of `U_q(sl₂)`-modules
 [kassel1995, Ch. X.6 and XVII]. -/
-theorem finiteDim_braiding {𝕜 : Type u} [Field 𝕜] {s si : 𝕜} {M : Type u} [AddCommGroup M]
+theorem finiteDim_braiding {M : Type u} [AddCommGroup M]
     [Module 𝕜 M] [FiniteDimensional 𝕜 M] (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
     (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)) (hρ : IsTypeOne ρ) :
     ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧ ρ'.Nil k ∧
@@ -319,7 +321,7 @@ the element `R` of the completed tensor square of `U_q(sl₂)` is invertible, sa
 quasitriangularity axioms and `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`; and on every finite-dimensional type-1
 module `M`, `σ_i ↦ Ř = P R` represents the braid group on `n + 2` strands on `M^{⊗(n+2)}`
 [kassel1995, §VIII.2, Ch. X.6, XVII]. -/
-theorem rMatrix_braiding_structure {𝕜 : Type u} [Field 𝕜] {s si : 𝕜} (h2 : (2 : 𝕜) ≠ 0)
+theorem rMatrix_braiding_structure (h2 : (2 : 𝕜) ≠ 0)
     (hs : Generic s) (hsi : s * si = 1) :
     (IsUnit (universalR hsi) ∧
       (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
