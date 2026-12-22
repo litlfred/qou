@@ -2,7 +2,7 @@
 # qou-eao2
 $schema: bean/1.0.0
 title: 'M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation & Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ)'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - polylogarithm
     - bloch-suslin
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-12-22T22:17:25Z
+updated_at: 2026-12-22T22:48:38Z
 parent: qou-dxbw
 ---
 
@@ -128,3 +128,6 @@ Owner chose "Open a draft PR" (2026-12-22 20:14Z). Draft PR #17587, issue #17586
 
 ## 2026-12-22T22:17:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 PR #17587 merged. Restatement PR #17704 (issue #17676), head 66ca9d8ec8; checks clean; waits for an owner merge card. Refutation part of eao2 done; Li2/B3/Goncharov infrastructure stays todo.
+
+## 2026-12-22T22:48:38Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17704 merged 22:47Z: RamakrishnanRigidity restated (D(ξ)=0 ⇒ ξ−ξ̄ torsion), D-only form kept as DOnlyRigidity with not_dOnlyRigidity. Refutation and restatement part of eao2 complete; remaining scope (complex Li2 identities, B3, Goncharov carriers) is multi-week infrastructure, left for a future claimant.
