@@ -2218,6 +2218,11 @@ import QOU.MathlibExt.Antipode
 import QOU.MathlibExt.Comodule
 import QOU.MathlibExt.ConvolutionDual
 import QOU.MathlibExt.EndComodule
+import QOU.MathlibExt.HasseWeil.CoprimeForms
+import QOU.MathlibExt.HasseWeil.DegreeRecurrence
+import QOU.MathlibExt.HasseWeil.HasseBound
+import QOU.MathlibExt.HasseWeil.PointCount
+import QOU.MathlibExt.HasseWeil.QuadraticBound
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower
