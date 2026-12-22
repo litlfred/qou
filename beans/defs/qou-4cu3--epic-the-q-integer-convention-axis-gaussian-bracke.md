@@ -2,13 +2,13 @@
 # qou-4cu3
 $schema: bean/1.0.0
 title: 'EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both'
-status: todo
+status: in-progress
 type: epic
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-10-10T07:55:43Z
-updated_at: 2026-11-27T14:18:17Z
+updated_at: 2026-12-22T11:37:46Z
 parent: qou-10v9
 ---
 
@@ -62,3 +62,5 @@ plans work off it.
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+_2026-12-22T11:37:46Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
