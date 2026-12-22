@@ -150,6 +150,7 @@ import BraidKnotOctonion.HeckeParabolicCharacter
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
+import BraidKnotOctonion.TensorTowerDecomposition
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
 import BraidKnotOctonion.RamificationParityMonodromy
