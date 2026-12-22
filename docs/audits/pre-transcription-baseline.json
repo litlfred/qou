@@ -2731,6 +2731,9 @@
   "QOU/MassTheory/QGaugeSpectralRigidity.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/QHolonomicClosure.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/QOneFlipSymmetry.lean": {
    "stage": 4
   },
