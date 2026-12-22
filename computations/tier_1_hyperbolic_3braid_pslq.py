@@ -118,6 +118,7 @@ def main() -> None:
         "Vol(7_4)",
     ]
 
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(basis, tol=mpf("1e-50"), maxcoeff=10**6)
 
     result = {
