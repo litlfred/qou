@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1375",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
+  "decides": "Who should be the single merge steward for qou?",
+  "statement": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\".",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "This thread",
+      "chosen": true
+    },
+    {
+      "label": "The other project's steward",
+      "chosen": false
+    },
+    {
+      "label": "Both, split by PR",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1307",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1307",
+      "quote": "This thread"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "skill swarm-sibling-launch §1 (exactly one merge steward)"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1307"
+    }
+  ],
+  "summary": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

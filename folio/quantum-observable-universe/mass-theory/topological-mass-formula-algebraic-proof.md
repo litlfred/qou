@@ -21,8 +21,10 @@
    the subring, and the sum does too, by induction over the sum.
 2. **The specialisation.** $\tau_{\mathrm{arch}}$ evaluates this element at
    $q = q_0$, which is defined because $q_0^{2} + 1 \neq 0$. Only then are the
-   archimedean operations applied: the absolute value and, since $\mathrm{Vol}_{q_0}(\beta)\neq0$ by hypothesis, the logarithm give
-   $\Phi_1(\beta) = \ln\lvert\mathrm{Vol}_{q_0}(\beta)\rvert$, and dividing by
+   archimedean readout applied: $\Phi_1(\beta)$ is the regulator readout of the
+   Bloch class of $\beta$ (for $4_1$ the class $2[\zeta]$, which reads out
+   $\mathrm{Vol}(4_1)$, as in the [muon premise](#prop:muon-lepton-relation-pre-archimedean));
+   no absolute value or logarithm is taken. Dividing by
    $\hbar_{q_0}^{2}$ gives $\mathfrak{m}_{\mathrm{alg}}(\beta)$.
 
 For item 2, if $\hbar_q^2$ is a unit then multiplying $\mathfrak{m}\,\hbar_q^{2} = \Phi_1$ by its inverse gives $\mathfrak{m} = \Phi_1 \hbar_q^{-2}$, and conversely; so the closed form is the only solution. The displayed identity is thus a well-defined definition of

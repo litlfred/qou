@@ -55,6 +55,7 @@ exclude = [
   "crates/hecke-engine-node",
   "crates/hecke-engine-wasm",
   "crates/qou-mesh-wasm",
+  "crates/qou-shaders-native",
   "tools/hecke-engine-r/src/rust",
 ]
 

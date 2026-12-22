@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L613",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L613",
+      "ref": "docs/coordination/owner-rulings.md#L806",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L806",
       "quote": "Adopt cluster decomposition (Recommended)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 613"
+      "note": "from owner-rulings.md line 806"
     }
   ],
   "summary": "Adopt cluster decomposition: M(A⊔B) = M(A) + M(B)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L613",
+  "targetLabel": "docs/coordination/owner-rulings.md#L806",
   "tags": {
     "roles": [
       "adjudicator",

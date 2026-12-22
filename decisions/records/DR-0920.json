@@ -48,8 +48,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L26",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L26",
+      "ref": "docs/coordination/owner-rulings.md#L213",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L213",
       "quote": "And how quickly can we get to E equals MCQ squared … Do the Eagles MCQ squared move … Information core early … Add ring-level form (Recommended) … New statement + Lean, ring-first; the ℝ version becomes its realisation … Accept (Recommended)"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 26"
+      "note": "from owner-rulings.md line 213"
     }
   ],
   "summary": "Bring E = m c_q² as early as the dependencies allow, with a ring-level energy–momentum relation",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L26",
+  "targetLabel": "docs/coordination/owner-rulings.md#L213",
   "tags": {
     "roles": [
       "adjudicator",

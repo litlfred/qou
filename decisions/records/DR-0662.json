@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L799",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L799",
+      "ref": "docs/coordination/owner-rulings.md#L994",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L994",
       "quote": "Yes, retire with bin copy (Rec.)"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 799"
+      "note": "from owner-rulings.md line 994"
     }
   ],
   "summary": "Kashaev Lean lemmas that Core now proves are retired to the Recycle Bin, with a bin copy",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L799",
+  "targetLabel": "docs/coordination/owner-rulings.md#L994",
   "tags": {
     "roles": [
       "adjudicator",

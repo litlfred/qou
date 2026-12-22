@@ -69,7 +69,7 @@ from codata_constants import (  # noqa: E402
 )
 
 # Small-knot volumes (50-dps from `substrate/knot_volumes.py`):
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_6_2 = mp.mpf("4.40083251612304610144120386564092803398348541851650")
 # VOL_8_11: literature anchor is only 13 digits (SnapPy HP, Adams 1985);
 # the trailing zeros are PADDING to the 50-dps storage convention used by

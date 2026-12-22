@@ -1,0 +1,125 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1647",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "decides": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "statement": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain bean `qou-jmwy` (under `qou-pt00`) lists each file and ratchet.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, admit and merge 14117",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1525",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1525",
+      "quote": "Yes, admit and merge 14117 … Only temporary admittance. Do fix them"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeb6J9DJnxhyzwWVWo21g6"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3JuKi8hdK1JFzHx51TpRfH"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pt00"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14117; bean `qou-jmwy`; skill `strangler-guard`"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1525"
+    }
+  ],
+  "summary": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1525",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

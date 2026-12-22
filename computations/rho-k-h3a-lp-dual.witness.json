@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:31:21.090906+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2026-12-22T16:53:20.237373+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "durationMs": 0,
   "computation": "rho-k-h3a-lp-dual",
   "scriptFile": "rho_k_h3a_lp_dual.py",
-  "scriptHash": "e164bf831102",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "63ef1df762e3",
+  "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -32,7 +32,7 @@
     "reproduce": "python3 -u computations/rho_k_h3a_lp_dual.py"
   },
   "description": "Δ_λ option D: LP-dual shadow-price selection for the H_{3A} Wedderburn refinement of ρ_K (deuteron, n=6, 11 partitions). Reformulates the underdetermined mass equation as an operator-selection LP per prop:operator-selection-lp; the dual variables y0_star / y_star are the *derived* per-irrep binding-energy shadow prices, replacing the arbitrary single-support / smallest-|Δ| heuristic of the Occam baseline. Cost vector is plancherel (Plancherel = 1/dim_q(λ); Frobenius = |χ^λ(β_D)|). Both costs reported. Sibling of PR #600 derivation race (A=Occam, B=co-Casimir, C=Demazure, D=this LP-dual, E=crystal).",
-  "engineDetail": "mpmath numeric Hoefsmit at q_0 (50 dps), multiprocessing.Pool(8); closed-form LP optimum + verified dual certificate (exact_lp, mpmath)",
+  "engineDetail": "mpmath numeric Hoefsmit at q_0 (50 dps), multiprocessing.Pool(4); closed-form LP optimum + verified dual certificate (exact_lp, mpmath)",
   "tags": [
     "lp-dual",
     "operator-selection-lp",

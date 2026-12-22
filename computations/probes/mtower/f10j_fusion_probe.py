@@ -26,7 +26,8 @@ mp, X, M = F2C.mp, F2C.X, F2C.M
 q, h = F2C.q, F2C.h
 f = M.tower_term_li2q
 ONE = mp.mpf(1)
-QB = mp.mpf("0.78233340931")   # Q_beta(n), CAL-2 proxy (MeV); diagnostic only
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+QB = mp.mpf(_Q_N_STR)   # Q_beta(n), CAL-2 proxy (MeV); diagnostic only
 
 
 def e(v, d=12):
