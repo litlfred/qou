@@ -687,8 +687,9 @@ theorem isoscelesStep {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
   have key := h c t t hr
   rw [show t * t = t ^ 2 by ring] at key
   have ht2 : (t : ℝ) ^ 2 ≠ 0 := by positivity
-  field_simp at key
-  linarith [key]
+  have e : t ^ 4 * ((1 / t ^ 2) * (1 / t ^ 2)) = 1 := by
+    rw [show t ^ 4 = t ^ 2 * t ^ 2 by ring, mul_mul_mul_comm, mul_one_div_cancel ht2, one_mul]
+  rw [← key, mul_assoc (f _), mul_left_comm, e, mul_one]
 
 
 /-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
@@ -732,12 +733,11 @@ theorem mobiusInvariant_forces_inverse_square
   -- Evaluate the invariance law at chord `1`, with the inversion centre placed
   -- so that `da * db = 1 / d`; the transformed chord is then exactly `d`.
   have h := hf 1 (1 / d) 1 one_pos (by positivity) one_pos
-  have hrw : (1 : ℝ) / (1 / d * 1) = d := by field_simp
+  have hrw : (1 : ℝ) / (1 / d * 1) = d := by rw [mul_one, one_div_one_div]
   rw [hrw] at h
   -- `h : f d * (1 / (1 / d) ^ 2) * (1 / 1 ^ 2) = f 1`, i.e. `f d * d ^ 2 = f 1`.
-  field_simp at h
-  field_simp
-  linarith [h]
+  simp only [one_div_pow, one_div_one_div, one_pow, div_one, mul_one] at h
+  rw [← h, mul_div_assoc, div_self (pow_ne_zero 2 hd'), mul_one]
 
 
 /-- The converse: the inverse-square kernel really is Möbius invariant, so the
@@ -749,7 +749,13 @@ theorem inverse_square_mobiusInvariant :
   have hd' : d ≠ 0 := ne_of_gt hd
   have hda' : da ≠ 0 := ne_of_gt hda
   have hdb' : db ≠ 0 := ne_of_gt hdb
-  field_simp
+  show 1 / (d / (da * db)) ^ 2 * (1 / da ^ 2) * (1 / db ^ 2) = 1 / d ^ 2
+  rw [div_pow, one_div_div, mul_pow]
+  calc (da ^ 2 * db ^ 2) / d ^ 2 * (1 / da ^ 2) * (1 / db ^ 2)
+      = 1 / d ^ 2 * ((da ^ 2 * (1 / da ^ 2)) * (db ^ 2 * (1 / db ^ 2))) := by ring
+    _ = 1 / d ^ 2 := by
+      rw [mul_one_div_cancel (pow_ne_zero 2 hda'), mul_one_div_cancel (pow_ne_zero 2 hdb'),
+        mul_one, mul_one]
 
 
 end MobiusMutualChannel
