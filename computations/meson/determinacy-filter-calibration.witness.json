@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T18:37:10.826987+00:00",
-  "commitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
+  "computedAt": "2026-12-22T21:30:34.199973+00:00",
+  "commitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
   "assertions": [
     {
       "name": "A1",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 73,
+  "durationMs": 115,
   "computation": "determinacy-filter-calibration",
   "scriptFile": "determinacy_filter_calibration_probe.py",
-  "scriptHash": "f6edf06c76f9",
-  "scriptCommitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
+  "scriptHash": "a6ede80d4b8c",
+  "scriptCommitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
