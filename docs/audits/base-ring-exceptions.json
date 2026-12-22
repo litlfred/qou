@@ -25,7 +25,7 @@
    "field-class": 1,
    "pr": "branch claude/biane-characters-concentrate (bean qou-bia2)",
    "reason": "Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
-   },
+  },
   "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
    "field-class": 1,
    "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
