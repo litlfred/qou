@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 TOOLBOX = HERE.parent / "chemistry" / "organic-toolbox-95dps.witness.json"
@@ -105,7 +106,7 @@ out = dict(bean="qou-zf4b", preregistration="computations/benchmarks/PREREGISTRA
            O3_held_out=f"{sum(o3[n]['passed'] for n in HELD_OUT)}/{len(HELD_OUT)}",
            O1_in_sample=f"{sum(r['O1_pass'] for r in rows if not r['held_out'])}/{sum(1 for r in rows if not r['held_out'])}",
            O3=o3, rows=rows)
-(HERE / "alkane-isomers-zf4b.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "alkane-isomers-zf4b.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 for r in rows:
     print(r["isomer"], r["dP_gem"], r["dG"], r["pred_kJmol"], r["nist_kJmol"], r["resid_kJmol"], r["O1_pass"])

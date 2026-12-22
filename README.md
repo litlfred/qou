@@ -65,39 +65,64 @@ and shows `—` for a chapter that has not been published.
 
 [`folio/quantum-observable-universe/`](folio/quantum-observable-universe/) · [full PDF](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf)
 
+#### Vol 0 · Front matter
+
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Introduction | [`introduction/`](folio/quantum-observable-universe/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/introduction.pdf) |
-| 1 | Authors' Note | [`authors-note/`](folio/quantum-observable-universe/authors-note/) | [authors-note.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/authors-note.pdf) |
-| 2 | Quantum Universes | [`quantum-universes/`](folio/quantum-observable-universe/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-universes.pdf) |
-| 3 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/quantum-observable-universe/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-observable-universes.pdf) |
-| 4 | Models of QOUs | [`models-of-qous/`](folio/quantum-observable-universe/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/models-of-qous.pdf) |
-| 5 | Lifting and Descent | [`lifting-and-descent/`](folio/quantum-observable-universe/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
-| 6 | Braids and Knots | [`braids-and-knots/`](folio/quantum-observable-universe/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/braids-and-knots.pdf) |
-| 7 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/quantum-observable-universe/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-networks-and-entanglement.pdf) |
-| 8 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
-| 9 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/quantum-observable-universe/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
-| 10 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/quantum-observable-universe/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
-| 11 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
-| 12 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
-| 13 | Mass Analysis | [`mass-theory/`](folio/quantum-observable-universe/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
-| 14 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/quantum-observable-universe/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/nuclear-interactions.pdf) |
-| 15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/quantum-observable-universe/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/gravity-spacetime.pdf) |
-| 16 | Predicted Particle Spectra | [`predicted-spectra/`](folio/quantum-observable-universe/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predicted-spectra.pdf) |
-| 17 | Physical Observations | [`observations/`](folio/quantum-observable-universe/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/observations.pdf) |
-| 18 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/quantum-observable-universe/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/molecular-construction.pdf) |
-| 19 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/quantum-observable-universe/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/organic-chemistry.pdf) |
-| 20 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/quantum-observable-universe/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/fluid-dynamics.pdf) |
-| 21 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/quantum-observable-universe/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/stochastic-mechanics.pdf) |
-| 22 | Information-Theoretic Perspectives | [`information-theory/`](folio/quantum-observable-universe/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/information-theory.pdf) |
-| 23 | Measurement and Observation | [`measurement-observation/`](folio/quantum-observable-universe/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/measurement-observation.pdf) |
-| App | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/quantum-observable-universe/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-periodic-table.pdf) |
-| App | Computational, Dual-Certificate, and Transfer-Matrix Algorithms | [`appendix-mass-binding-algorithms/`](folio/quantum-observable-universe/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-mass-binding-algorithms.pdf) |
-| App | Standard Model Parameter and Categorical Gauge Ledger | [`appendix-standard-model/`](folio/quantum-observable-universe/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-standard-model.pdf) |
-| App | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | [`appendix-surreals/`](folio/quantum-observable-universe/appendix-surreals/) | [appendix-surreals.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-surreals.pdf) |
-| App | Lean 4 Formalization Architecture and Reusable Community Libraries | [`appendix-formalisation-notes/`](folio/quantum-observable-universe/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-formalisation-notes.pdf) |
-| 24 | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/quantum-observable-universe/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/notation.pdf) |
-| App | Classical Results Used by Reference | [`appendix-classical-results/`](folio/quantum-observable-universe/appendix-classical-results/) | [appendix-classical-results.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-classical-results.pdf) |
+| — | Introduction | [`introduction/`](folio/quantum-observable-universe/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/introduction.pdf) |
+| — | Author's Note | [`authors-note/`](folio/quantum-observable-universe/authors-note/) | [authors-note.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/authors-note.pdf) |
+
+#### Vol I · Mechanics
+
+| # | Chapter | Source | PDF |
+|---|---------|--------|-----|
+| I.1 | Quantum Universes | [`quantum-universes/`](folio/quantum-observable-universe/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-universes.pdf) |
+| I.2 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/quantum-observable-universe/dynamics-of-the-vacuum/) | — |
+| I.3 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/quantum-observable-universe/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-observable-universes.pdf) |
+| I.4 | Models of QOUs | [`models-of-qous/`](folio/quantum-observable-universe/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/models-of-qous.pdf) |
+| I.5 | Lifting and Descent | [`lifting-and-descent/`](folio/quantum-observable-universe/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
+| I.6 | Braids and Knots | [`braids-and-knots/`](folio/quantum-observable-universe/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/braids-and-knots.pdf) |
+| I.7 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/quantum-observable-universe/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-networks-and-entanglement.pdf) |
+| I.8 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
+| I.9 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
+| I.10 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
+| I.11 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | — |
+
+#### Vol II · Elements
+
+| # | Chapter | Source | PDF |
+|---|---------|--------|-----|
+| II.1 | Particles | [`particles-defined/`](folio/quantum-observable-universe/particles-defined/) | — |
+| II.2 | Forces and Charges | [`sm-forces-and-charges/`](folio/quantum-observable-universe/sm-forces-and-charges/) | — |
+| II.3 | QED | [`sm-qed/`](folio/quantum-observable-universe/sm-qed/) | — |
+| II.4 | QCD | [`sm-qcd/`](folio/quantum-observable-universe/sm-qcd/) | — |
+| II.5 | The Weak Force | [`sm-weak-force/`](folio/quantum-observable-universe/sm-weak-force/) | — |
+| II.6 | One Generation | [`sm-one-generation/`](folio/quantum-observable-universe/sm-one-generation/) | — |
+| II.7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/quantum-observable-universe/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
+| II.8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/quantum-observable-universe/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
+| II.9 | Mass Analysis | [`mass-theory/`](folio/quantum-observable-universe/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
+| II.10 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/quantum-observable-universe/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/nuclear-interactions.pdf) |
+| II.11 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/quantum-observable-universe/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/molecular-construction.pdf) |
+| II.12 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/quantum-observable-universe/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/organic-chemistry.pdf) |
+| II.13 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/quantum-observable-universe/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/gravity-spacetime.pdf) |
+| II.14 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/quantum-observable-universe/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/fluid-dynamics.pdf) |
+| II.15 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/quantum-observable-universe/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/stochastic-mechanics.pdf) |
+| II.16 | Information-Theoretic Perspectives | [`information-theory/`](folio/quantum-observable-universe/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/information-theory.pdf) |
+| II.17 | Measurement and Observation | [`measurement-observation/`](folio/quantum-observable-universe/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/measurement-observation.pdf) |
+
+#### Vol III · Empirics
+
+| # | Chapter | Source | PDF |
+|---|---------|--------|-----|
+| III.1 | Predicted Particle Spectra | [`predicted-spectra/`](folio/quantum-observable-universe/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predicted-spectra.pdf) |
+| III.2 | Physical Observations | [`observations/`](folio/quantum-observable-universe/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/observations.pdf) |
+| A | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/quantum-observable-universe/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-periodic-table.pdf) |
+| B | Computational, Dual-Certificate, and Transfer-Matrix Algorithms | [`appendix-mass-binding-algorithms/`](folio/quantum-observable-universe/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-mass-binding-algorithms.pdf) |
+| C | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`appendix-standard-model/`](folio/quantum-observable-universe/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-standard-model.pdf) |
+| D | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`appendix-surreals/`](folio/quantum-observable-universe/appendix-surreals/) | [appendix-surreals.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-surreals.pdf) |
+| E | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`appendix-formalisation-notes/`](folio/quantum-observable-universe/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-formalisation-notes.pdf) |
+| F | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/quantum-observable-universe/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/notation.pdf) |
+| G | Classical Results Used by Reference | [`appendix-classical-results/`](folio/quantum-observable-universe/appendix-classical-results/) | [appendix-classical-results.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-classical-results.pdf) |
 
 ### Speculative Formulations of Classical Open Problems in the Quantum Observable Universe
 
@@ -105,15 +130,15 @@ and shows `—` for a chapter that has not been published.
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Introduction | [`introduction/`](folio/speculative-open-problems/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/introduction.pdf) |
-| 1 | Yang--Mills Mass Gap Framing | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
-| 2 | Riemann Hypothesis Framing | [`riemann-hypothesis-framing/`](folio/speculative-open-problems/riemann-hypothesis-framing/) | [riemann-hypothesis-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/riemann-hypothesis-framing.pdf) |
-| 3 | Birch and Swinnerton-Dyer Framing | [`birch-swinnerton-dyer-framing/`](folio/speculative-open-problems/birch-swinnerton-dyer-framing/) | [birch-swinnerton-dyer-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/birch-swinnerton-dyer-framing.pdf) |
-| 4 | P versus NP Framing | [`p-vs-np-framing/`](folio/speculative-open-problems/p-vs-np-framing/) | [p-vs-np-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/p-vs-np-framing.pdf) |
-| 5 | Collatz Problem Framing | [`collatz-framing/`](folio/speculative-open-problems/collatz-framing/) | [collatz-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/collatz-framing.pdf) |
+| 0 | Introduction and the Causal--Logical Horizon Root (Rung 0) | [`introduction/`](folio/speculative-open-problems/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/introduction.pdf) |
+| 1 | Collatz Problem Framing (Rung 1a) | [`collatz-framing/`](folio/speculative-open-problems/collatz-framing/) | [collatz-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/collatz-framing.pdf) |
+| 2 | P versus NP Framing (Rung 1b) | [`p-vs-np-framing/`](folio/speculative-open-problems/p-vs-np-framing/) | [p-vs-np-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/p-vs-np-framing.pdf) |
+| 3 | Riemann Hypothesis Framing (Rung 2a) | [`riemann-hypothesis-framing/`](folio/speculative-open-problems/riemann-hypothesis-framing/) | [riemann-hypothesis-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/riemann-hypothesis-framing.pdf) |
+| 4 | Birch and Swinnerton-Dyer Framing (Rung 2b) | [`birch-swinnerton-dyer-framing/`](folio/speculative-open-problems/birch-swinnerton-dyer-framing/) | [birch-swinnerton-dyer-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/birch-swinnerton-dyer-framing.pdf) |
+| 5 | Transcendence of the Figure-Eight Volume | [`vol41-transcendence-framing/`](folio/speculative-open-problems/vol41-transcendence-framing/) | [vol41-transcendence-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/vol41-transcendence-framing.pdf) |
 | 6 | $q$-Geometric Langlands Correspondence | [`q-geometric-langlands/`](folio/speculative-open-problems/q-geometric-langlands/) | [q-geometric-langlands.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/q-geometric-langlands.pdf) |
-| 7 | Transcendence of the Figure-Eight Volume | [`vol41-transcendence-framing/`](folio/speculative-open-problems/vol41-transcendence-framing/) | [vol41-transcendence-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/vol41-transcendence-framing.pdf) |
-| 8 | Cross-Problem Speculative Tables and Analogies | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
+| 7 | Yang--Mills Mass Gap Framing (Rung 3a) | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
+| 8 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
 
 ### Unital Gröbner Bases over Arbitrary Commutative Ground Rings
 
@@ -145,10 +170,15 @@ and shows `—` for a chapter that has not been published.
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Quaternionic matrices and flags | [`quaternionic-matrices/`](folio/fothleitner2003-quaternionic-flags/quaternionic-matrices/) | [quaternionic-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quaternionic-matrices.pdf) |
-| 1 | Quatrisson and tetraplectic structures | [`quatrisson-structures/`](folio/fothleitner2003-quaternionic-flags/quatrisson-structures/) | [quatrisson-structures.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-structures.pdf) |
-| 2 | Quatrisson structures on $\\\\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | — |
-| 3 | Errata | [`errata/`](folio/fothleitner2003-quaternionic-flags/errata/) | [errata.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/errata.pdf) |
+| 0 | Introduction | [`introduction/`](folio/fothleitner2003-quaternionic-flags/introduction/) | — |
+| 1 | Quaternionic matrices and flags | [`quaternionic-matrices/`](folio/fothleitner2003-quaternionic-flags/quaternionic-matrices/) | [quaternionic-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quaternionic-matrices.pdf) |
+| 2 | Quatrisson and tetraplectic structures | [`quatrisson-structures/`](folio/fothleitner2003-quaternionic-flags/quatrisson-structures/) | [quatrisson-structures.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/quatrisson-structures.pdf) |
+| 3 | Quatrisson structures on $\\\\mathbb{HP}^1$ | [`hp1/`](folio/fothleitner2003-quaternionic-flags/hp1/) | — |
+| 4 | Quatrisson structures on flag manifolds | [`flag-manifolds/`](folio/fothleitner2003-quaternionic-flags/flag-manifolds/) | — |
+| 5 | Quatrisson action and intrinsic derivative | [`quatrisson-action/`](folio/fothleitner2003-quaternionic-flags/quatrisson-action/) | — |
+| 6 | Dressing action | [`dressing-action/`](folio/fothleitner2003-quaternionic-flags/dressing-action/) | — |
+| 7 | Further remarks | [`further-remarks/`](folio/fothleitner2003-quaternionic-flags/further-remarks/) | — |
+| 8 | Errata | [`errata/`](folio/fothleitner2003-quaternionic-flags/errata/) | [errata.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/fothleitner2003-quaternionic-flags/chapters/errata.pdf) |
 
 ### QOU Visualizer
 
@@ -180,18 +210,18 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 893 | 876 | **876 sorry-free (98.1%)** |
-| | Conjectures (open) | 291 | 268 | **214 class-axiomatised (73.5%)** |
-| | Definitions | 310 | 310 | — |
-| Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 1 | **1 sorry-free (20%)** |
-| | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1048 | 1031 | **1031 sorry-free (98.4%)** |
+| | Conjectures (open) | 388 | 327 | **244 class-axiomatised (62.9%)** |
+| | Definitions | 347 | 343 | — |
+| Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 3 | **3 sorry-free (60%)** |
+| | Conjectures (open) | 1 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 11 | 11 | — |
-| Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 23 | 4 | **3 sorry-free (13%)** |
-| | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
+| Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 21 | 11 | **11 sorry-free (52.4%)** |
+| | Conjectures (open) | 2 | 1 | **0 class-axiomatised (0%)** |
 | | Definitions | 21 | 21 | — |
-| Geometry of Four-Vector Fields on Quaternionic Flag Manifolds | Provable claims | 1 | 1 | **0 sorry-free (0%)** |
+| Geometry of Four-Vector Fields on Quaternionic Flag Manifolds | Provable claims | 12 | 3 | **3 sorry-free (25%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
-| | Definitions | 0 | 0 | — |
+| | Definitions | 6 | 0 | — |
 
 <!-- folio:lean-coverage:end -->
 
@@ -209,16 +239,20 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
+| `MathlibExt.A5OrbitBound` | `A5OrbitBound.lean` |
 | `MathlibExt.AffineGroupPoints` | `AffineGroupPoints.lean` |
 | `MathlibExt.AffineGroupTorsors` | `AffineGroupTorsors.lean` |
+| `MathlibExt.AlexandrovConeSheaf` | `AlexandrovConeSheaf.lean` |
 | `MathlibExt.AlgebraTowerColimit` | `AlgebraTowerColimit.lean` |
 | `MathlibExt.AlienBridgeEquation` | `AlienBridgeEquation.lean` |
 | `MathlibExt.AlienDerivation` | `AlienDerivation.lean` |
 | `MathlibExt.AntiInvolutionPalindrome` | `AntiInvolutionPalindrome.lean` |
 | `MathlibExt.AssociatorGammaRelations` | `AssociatorGammaRelations.lean` |
 | `MathlibExt.AtomWordShadow` | `AtomWordShadow.lean` |
+| `MathlibExt.BalancedFullTwist` | `BalancedFullTwist.lean` |
 | `MathlibExt.BalancedQuantumTwist` | `BalancedQuantumTwist.lean` |
 | `MathlibExt.BarGradedCollapse` | `BarGradedCollapse.lean` |
+| `MathlibExt.BarParityCoupling` | `BarParityCoupling.lean` |
 | `MathlibExt.BarParityZeta4Swap` | `BarParityZeta4Swap.lean` |
 | `MathlibExt.BBorWeightTrace` | `BBorWeightTrace.lean` |
 | `MathlibExt.BesselAiry` | `BesselAiry.lean` |
@@ -227,6 +261,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BilinearTraceRepBasis` | `BilinearTraceRepBasis.lean` |
 | `MathlibExt.BindingQHermiteOscillator` | `BindingQHermiteOscillator.lean` |
 | `MathlibExt.BlochSuslinAndGoncharovB3` | `BlochSuslinAndGoncharovB3.lean` |
+| `MathlibExt.BlockCentreScalar` | `BlockCentreScalar.lean` |
+| `MathlibExt.BlockSchurDirichlet` | `BlockSchurDirichlet.lean` |
 | `MathlibExt.BorelRank` | `BorelRank.lean` |
 | `MathlibExt.BorelStateIntegralSummability` | `BorelStateIntegralSummability.lean` |
 | `MathlibExt.BorelWatsonBoundary` | `BorelWatsonBoundary.lean` |
@@ -234,9 +270,13 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BostConnesCited` | `BostConnesCited.lean` |
 | `MathlibExt.BostConnesHecke` | `BostConnesHecke.lean` |
 | `MathlibExt.BoundedOrderWronskian` | `BoundedOrderWronskian.lean` |
+| `MathlibExt.BraidedEventJoin` | `BraidedEventJoin.lean` |
 | `MathlibExt.BraidModular` | `BraidModular.lean` |
 | `MathlibExt.BraidModularKernel` | `BraidModularKernel.lean` |
 | `MathlibExt.BraidPeriodConjecture` | `BraidPeriodConjecture.lean` |
+| `MathlibExt.BringPolarizationForm` | `BringPolarizationForm.lean` |
+| `MathlibExt.BringSymmetricLocus` | `BringSymmetricLocus.lean` |
+| `MathlibExt.BringSymmetricLocusPositivity` | `BringSymmetricLocusPositivity.lean` |
 | `MathlibExt.CarrierCrossingQuantisation` | `CarrierCrossingQuantisation.lean` |
 | `MathlibExt.CategoricalPolyJets` | `CategoricalPolyJets.lean` |
 | `MathlibExt.CauchyBinet` | `CauchyBinet.lean` |
@@ -269,23 +309,35 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CoproductDescent` | `CoproductDescent.lean` |
 | `MathlibExt.Core` | `Core.lean` |
 | `MathlibExt.CrossingModelPairLocality` | `CrossingModelPairLocality.lean` |
+| `MathlibExt.CupAlgebraNotNoetherian` | `CupAlgebraNotNoetherian.lean` |
+| `MathlibExt.CupAlgebraNotNoetherianAll` | `CupAlgebraNotNoetherianAll.lean` |
+| `MathlibExt.CupEigenspace` | `CupEigenspace.lean` |
 | `MathlibExt.CuspShapeBarParity` | `CuspShapeBarParity.lean` |
 | `MathlibExt.CuspWindingLattice` | `CuspWindingLattice.lean` |
 | `MathlibExt.CycleCountSwap` | `CycleCountSwap.lean` |
 | `MathlibExt.CyclicQuantumDilog` | `CyclicQuantumDilog.lean` |
 | `MathlibExt.CyclotomicDilogCollapse` | `CyclotomicDilogCollapse.lean` |
 | `MathlibExt.CyclotomicValueTruncates` | `CyclotomicValueTruncates.lean` |
+| `MathlibExt.DeckInvolution` | `DeckInvolution.lean` |
+| `MathlibExt.DerivationConnection` | `DerivationConnection.lean` |
 | `MathlibExt.DetFin` | `DetFin.lean` |
 | `MathlibExt.DirectionalWronskian` | `DirectionalWronskian.lean` |
+| `MathlibExt.DirichletInverseSystem` | `DirichletInverseSystem.lean` |
 | `MathlibExt.DividedPowerHurwitzRing` | `DividedPowerHurwitzRing.lean` |
 | `MathlibExt.DividedPowerSL2Tower` | `DividedPowerSL2Tower.lean` |
+| `MathlibExt.DomainWallZeroMode` | `DomainWallZeroMode.lean` |
 | `MathlibExt.DoublyPeriodicLiouville` | `DoublyPeriodicLiouville.lean` |
 | `MathlibExt.EDCoherentLocality` | `EDCoherentLocality.lean` |
 | `MathlibExt.EndBaseChange` | `EndBaseChange.lean` |
 | `MathlibExt.EndSemisimple` | `EndSemisimple.lean` |
 | `MathlibExt.EndSemisimpleGeneral` | `EndSemisimpleGeneral.lean` |
+| `MathlibExt.EquivariantReducibleImages` | `EquivariantReducibleImages.lean` |
 | `MathlibExt.EulerCharacteristic` | `EulerCharacteristic.lean` |
 | `MathlibExt.ExtensionClass` | `ExtensionClass.lean` |
+| `MathlibExt.ExteriorContactProjection` | `ExteriorContactProjection.lean` |
+| `MathlibExt.FibreBraidingRankOne` | `FibreBraidingRankOne.lean` |
+| `MathlibExt.FibreLoopScalar` | `FibreLoopScalar.lean` |
+| `MathlibExt.FilteredComplexSpectralSequence` | `FilteredComplexSpectralSequence.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
 | `MathlibExt.FiveTwoFiveTermArguments` | `FiveTwoFiveTermArguments.lean` |
 | `MathlibExt.FiveTwoLevelSevenLadder` | `FiveTwoLevelSevenLadder.lean` |
@@ -305,14 +357,17 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GramNondegenerate` | `GramNondegenerate.lean` |
 | `MathlibExt.GroundRingCore` | `GroundRingCore.lean` |
 | `MathlibExt.GroupAlgebraCenter` | `GroupAlgebraCenter.lean` |
+| `MathlibExt.GroupLikeQuantumPressure` | `GroupLikeQuantumPressure.lean` |
 | `MathlibExt.H4VertexEnergy` | `H4VertexEnergy.lean` |
 | `MathlibExt.HasseDavenportTwo` | `HasseDavenportTwo.lean` |
 | `MathlibExt.HasseDividedPower` | `HasseDividedPower.lean` |
 | `MathlibExt.HasseNewtonZeta` | `HasseNewtonZeta.lean` |
 | `MathlibExt.HasseSchmidtAndQDividedPowerRMatrix` | `HasseSchmidtAndQDividedPowerRMatrix.lean` |
 | `MathlibExt.HbarQCanonical` | `HbarQCanonical.lean` |
+| `MathlibExt.HiggsZOrdering` | `HiggsZOrdering.lean` |
 | `MathlibExt.HochschildChainComplexAndHKR` | `HochschildChainComplexAndHKR.lean` |
 | `MathlibExt.HochschildCochainCupAndGerstenhaber` | `HochschildCochainCupAndGerstenhaber.lean` |
+| `MathlibExt.HochschildSeparableVanishing` | `HochschildSeparableVanishing.lean` |
 | `MathlibExt.HodgeGramLift` | `HodgeGramLift.lean` |
 | `MathlibExt.HomogeneousCoordinates` | `HomogeneousCoordinates.lean` |
 | `MathlibExt.HomotopyGroupFunctor` | `HomotopyGroupFunctor.lean` |
@@ -320,8 +375,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HopfAntipodeAntimul` | `HopfAntipodeAntimul.lean` |
 | `MathlibExt.HurwitzBessel` | `HurwitzBessel.lean` |
 | `MathlibExt.HurwitzExpLog` | `HurwitzExpLog.lean` |
+| `MathlibExt.HurwitzInversionMirror` | `HurwitzInversionMirror.lean` |
+| `MathlibExt.HyperellipticOnePointRiemannRoch` | `HyperellipticOnePointRiemannRoch.lean` |
 | `MathlibExt.HypermapEuler` | `HypermapEuler.lean` |
 | `MathlibExt.IdempotentBaseChange` | `IdempotentBaseChange.lean` |
+| `MathlibExt.InvariantTrilinearSchur` | `InvariantTrilinearSchur.lean` |
 | `MathlibExt.InvMonomialDet` | `InvMonomialDet.lean` |
 | `MathlibExt.InvolutionNumbers` | `InvolutionNumbers.lean` |
 | `MathlibExt.JacobiTripleProduct` | `JacobiTripleProduct.lean` |
@@ -360,18 +418,27 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MeromorphicPuncturedBounded` | `MeromorphicPuncturedBounded.lean` |
 | `MathlibExt.MertensConvolutionBound` | `MertensConvolutionBound.lean` |
 | `MathlibExt.MertensEpsZero` | `MertensEpsZero.lean` |
+| `MathlibExt.MirrorLiftSqrtNegOne` | `MirrorLiftSqrtNegOne.lean` |
 | `MathlibExt.MonoidalCalcVar` | `MonoidalCalcVar.lean` |
+| `MathlibExt.MonomialBraidWitness` | `MonomialBraidWitness.lean` |
 | `MathlibExt.MoritaGamma` | `MoritaGamma.lean` |
 | `MathlibExt.MotivicPeriodFiltration` | `MotivicPeriodFiltration.lean` |
+| `MathlibExt.MugerCentre` | `MugerCentre.lean` |
+| `MathlibExt.MugerCentreExample` | `MugerCentreExample.lean` |
 | `MathlibExt.MulOppositeSemisimple` | `MulOppositeSemisimple.lean` |
+| `MathlibExt.MultilinearBundleCore` | `MultilinearBundleCore.lean` |
 | `MathlibExt.MultipleZeta` | `MultipleZeta.lean` |
 | `MathlibExt.MvGenWronskian` | `MvGenWronskian.lean` |
 | `MathlibExt.MvPolynomialHeight` | `MvPolynomialHeight.lean` |
 | `MathlibExt.NegativePolylogRational` | `NegativePolylogRational.lean` |
+| `MathlibExt.NegligibleMorphisms` | `NegligibleMorphisms.lean` |
+| `MathlibExt.NoetherianRetract` | `NoetherianRetract.lean` |
 | `MathlibExt.NonAbelianStokes` | `NonAbelianStokes.lean` |
 | `MathlibExt.OfModuleAsModule` | `OfModuleAsModule.lean` |
 | `MathlibExt.OrbitCount` | `OrbitCount.lean` |
 | `MathlibExt.OrbitQuotientCount` | `OrbitQuotientCount.lean` |
+| `MathlibExt.OrbitStabiliserCount` | `OrbitStabiliserCount.lean` |
+| `MathlibExt.OreExtensionNoetherian` | `OreExtensionNoetherian.lean` |
 | `MathlibExt.PadicZetaKummer` | `PadicZetaKummer.lean` |
 | `MathlibExt.PagedSpectralSequence` | `PagedSpectralSequence.lean` |
 | `MathlibExt.PairedTraceStepBound` | `PairedTraceStepBound.lean` |
@@ -379,12 +446,16 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PeriodicDense` | `PeriodicDense.lean` |
 | `MathlibExt.PeriodLatticeBasis` | `PeriodLatticeBasis.lean` |
 | `MathlibExt.PeriodPolynomialPairing` | `PeriodPolynomialPairing.lean` |
+| `MathlibExt.PermFiveAutInner` | `PermFiveAutInner.lean` |
+| `MathlibExt.PermFiveCode` | `PermFiveCode.lean` |
 | `MathlibExt.PermInversion` | `PermInversion.lean` |
 | `MathlibExt.PermRestrict` | `PermRestrict.lean` |
 | `MathlibExt.PermutationEnumeration` | `PermutationEnumeration.lean` |
 | `MathlibExt.PhiQPiece` | `PhiQPiece.lean` |
 | `MathlibExt.PiTensorMonomialBasis` | `PiTensorMonomialBasis.lean` |
 | `MathlibExt.PivotalCategory` | `PivotalCategory.lean` |
+| `MathlibExt.PivotalDuality` | `PivotalDuality.lean` |
+| `MathlibExt.PivotalTrace` | `PivotalTrace.lean` |
 | `MathlibExt.PNeqNpEquivalence` | `PNeqNpEquivalence.lean` |
 | `MathlibExt.Polylogarithm` | `Polylogarithm.lean` |
 | `MathlibExt.PosSemidefDiagZero` | `PosSemidefDiagZero.lean` |
@@ -394,17 +465,28 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QAlienBridgeEquation` | `QAlienBridgeEquation.lean` |
 | `MathlibExt.QBesselContiguityRecurrence` | `QBesselContiguityRecurrence.lean` |
 | `MathlibExt.QCharacter` | `QCharacter.lean` |
+| `MathlibExt.QConnectionGauge` | `QConnectionGauge.lean` |
 | `MathlibExt.QGevreyTaming` | `QGevreyTaming.lean` |
 | `MathlibExt.QOper` | `QOper.lean` |
 | `MathlibExt.QPochhammer` | `QPochhammer.lean` |
 | `MathlibExt.QStep` | `QStep.lean` |
+| `MathlibExt.QuadraticClassIndependence` | `QuadraticClassIndependence.lean` |
 | `MathlibExt.QuadraticIrrationalBadlyApproximable` | `QuadraticIrrationalBadlyApproximable.lean` |
+| `MathlibExt.QuadraticRootSheafTorsor` | `QuadraticRootSheafTorsor.lean` |
+| `MathlibExt.QuadraticRootTorsor` | `QuadraticRootTorsor.lean` |
+| `MathlibExt.QuantumAffinePBW` | `QuantumAffinePBW.lean` |
+| `MathlibExt.QuantumAffineSpace` | `QuantumAffineSpace.lean` |
 | `MathlibExt.QuantumModularCech` | `QuantumModularCech.lean` |
 | `MathlibExt.QuantumModularCocycle` | `QuantumModularCocycle.lean` |
 | `MathlibExt.QuantumModularTower` | `QuantumModularTower.lean` |
 | `MathlibExt.QuantumModularTowerEnergy` | `QuantumModularTowerEnergy.lean` |
+| `MathlibExt.QuantumPlaneNoetherian` | `QuantumPlaneNoetherian.lean` |
+| `MathlibExt.QuantumPlaneOpposite` | `QuantumPlaneOpposite.lean` |
+| `MathlibExt.QuantumPlanePBW` | `QuantumPlanePBW.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
+| `MathlibExt.QuasitriangularYangBaxter` | `QuasitriangularYangBaxter.lean` |
 | `MathlibExt.RankMinor` | `RankMinor.lean` |
+| `MathlibExt.ReebVector` | `ReebVector.lean` |
 | `MathlibExt.RegTraceGram` | `RegTraceGram.lean` |
 | `MathlibExt.RegTraceGramBasisChange` | `RegTraceGramBasisChange.lean` |
 | `MathlibExt.RegTraceGramNondegenerate` | `RegTraceGramNondegenerate.lean` |
@@ -413,6 +495,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RegularHom` | `RegularHom.lean` |
 | `MathlibExt.RepresentationCharacter` | `RepresentationCharacter.lean` |
 | `MathlibExt.Ribbon` | `Ribbon.lean` |
+| `MathlibExt.RibbonClosure` | `RibbonClosure.lean` |
+| `MathlibExt.RibbonHopfLink` | `RibbonHopfLink.lean` |
+| `MathlibExt.RibbonTrace` | `RibbonTrace.lean` |
 | `MathlibExt.RiemannRochRationalAndGlobalResidueZero` | `RiemannRochRationalAndGlobalResidueZero.lean` |
 | `MathlibExt.RightDualIsoUnique` | `RightDualIsoUnique.lean` |
 | `MathlibExt.RigidTensorDual` | `RigidTensorDual.lean` |
@@ -460,14 +545,23 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SeparatedIndex` | `SeparatedIndex.lean` |
 | `MathlibExt.SeparatedRepresentation` | `SeparatedRepresentation.lean` |
 | `MathlibExt.SeparatedWronskian` | `SeparatedWronskian.lean` |
+| `MathlibExt.SiegelUpperHalfSpace` | `SiegelUpperHalfSpace.lean` |
 | `MathlibExt.Sigma235FalseThetaExponent` | `Sigma235FalseThetaExponent.lean` |
 | `MathlibExt.SignProdComm` | `SignProdComm.lean` |
+| `MathlibExt.SkewMonomialNoetherian` | `SkewMonomialNoetherian.lean` |
 | `MathlibExt.SL2ChebyshevTrace` | `SL2ChebyshevTrace.lean` |
+| `MathlibExt.Sl2Classification` | `Sl2Classification.lean` |
+| `MathlibExt.Sl2ClebschGordan` | `Sl2ClebschGordan.lean` |
+| `MathlibExt.Sl2HighestWeight` | `Sl2HighestWeight.lean` |
+| `MathlibExt.Sl2Modules` | `Sl2Modules.lean` |
+| `MathlibExt.Sl2SymSquareSpinOne` | `Sl2SymSquareSpinOne.lean` |
 | `MathlibExt.SL2ZPositiveWords` | `SL2ZPositiveWords.lean` |
+| `MathlibExt.SlotFockTrace` | `SlotFockTrace.lean` |
 | `MathlibExt.SolutionTorsor` | `SolutionTorsor.lean` |
 | `MathlibExt.SolutionTorsorMathlib` | `SolutionTorsorMathlib.lean` |
 | `MathlibExt.SpectralCollapseCriteria` | `SpectralCollapseCriteria.lean` |
 | `MathlibExt.SpectralSequence` | `SpectralSequence.lean` |
+| `MathlibExt.SpinLabelsClassification` | `SpinLabelsClassification.lean` |
 | `MathlibExt.SplayPoisson` | `SplayPoisson.lean` |
 | `MathlibExt.SplitIsotypic` | `SplitIsotypic.lean` |
 | `MathlibExt.StackGerbe` | `StackGerbe.lean` |
@@ -480,10 +574,14 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TateLocalFiniteFourier` | `TateLocalFiniteFourier.lean` |
 | `MathlibExt.TauRhoHodgeLiftInterface` | `TauRhoHodgeLiftInterface.lean` |
 | `MathlibExt.TensorTraceCharacter` | `TensorTraceCharacter.lean` |
+| `MathlibExt.ThetaCharacteristicCount` | `ThetaCharacteristicCount.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
+| `MathlibExt.TorsionGeneratedToTorsionFree` | `TorsionGeneratedToTorsionFree.lean` |
+| `MathlibExt.TorsorClassification` | `TorsorClassification.lean` |
 | `MathlibExt.TorsorDescent` | `TorsorDescent.lean` |
 | `MathlibExt.TorsorLift` | `TorsorLift.lean` |
 | `MathlibExt.TorsorObstruction` | `TorsorObstruction.lean` |
+| `MathlibExt.TowerColimitStates` | `TowerColimitStates.lean` |
 | `MathlibExt.TowerMittagLeffler` | `TowerMittagLeffler.lean` |
 | `MathlibExt.TraceFormSemisimple` | `TraceFormSemisimple.lean` |
 | `MathlibExt.TraceIsWeighted` | `TraceIsWeighted.lean` |
@@ -492,6 +590,14 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TracePi` | `TracePi.lean` |
 | `MathlibExt.TraceWeightsOfAlgEquiv` | `TraceWeightsOfAlgEquiv.lean` |
 | `MathlibExt.TriangularBasis` | `TriangularBasis.lean` |
+| `MathlibExt.TwistedNormEquivariantVanishing` | `TwistedNormEquivariantVanishing.lean` |
+| `MathlibExt.UnitGtOneDichotomy` | `UnitGtOneDichotomy.lean` |
+| `MathlibExt.UqSl2Classification` | `UqSl2Classification.lean` |
+| `MathlibExt.UqSl2Modules` | `UqSl2Modules.lean` |
+| `MathlibExt.UqSl2TensorInvariants` | `UqSl2TensorInvariants.lean` |
+| `MathlibExt.VacuumAlgebra` | `VacuumAlgebra.lean` |
+| `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |
+| `MathlibExt.VacuumAlgebraRankTwo` | `VacuumAlgebraRankTwo.lean` |
 | `MathlibExt.VandermondeUpdateRatio` | `VandermondeUpdateRatio.lean` |
 | `MathlibExt.VoltageCells` | `VoltageCells.lean` |
 | `MathlibExt.VoltageCount` | `VoltageCount.lean` |
@@ -528,11 +634,14 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ZetaInvolutionParity` | `ZetaInvolutionParity.lean` |
 | `MathlibExt.ZetaTwoCusps` | `ZetaTwoCusps.lean` |
 | `MathlibExt.AlgebraicComplexity.*` | `2 files` |
-| `MathlibExt.Electrical.*` | `36 files` |
+| `MathlibExt.CategoryTheory.*` | `2 files` |
+| `MathlibExt.Electrical.*` | `51 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.KZHolonomy.*` | `2 files` |
+| `MathlibExt.LRSymmetry.*` | `10 files` |
 | `MathlibExt.Polylog.*` | `1 files` |
+| `MathlibExt.QuantumSixJ.*` | `3 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.RingTheory.*` | `0 files` |
 | `MathlibExt.Tetrahedron.*` | `1 files` |
@@ -544,7 +653,7 @@ by Lean modulo a single, named, axiomatised input.
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
 | `UGB.GrobnerShirshov.*` | `8 files` |
-| `UGB.UnitalGroebner.*` | `5 files` |
+| `UGB.UnitalGroebner.*` | `6 files` |
 
 **Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic**
 
@@ -552,15 +661,21 @@ by Lean modulo a single, named, axiomatised input.
 |--------|--------|
 | `Leitner2005.Algebra.*` | `0 files` |
 | `Leitner2005.RingTheory.*` | `0 files` |
-| `Leitner2005.Thesis.*` | `8 files` |
+| `Leitner2005.Thesis.*` | `14 files` |
 
 **Geometry of Four-Vector Fields on Quaternionic Flag Manifolds**
 
 | Module | Source |
 |--------|--------|
+| `FothLeitner2003.Bruhat` | `Bruhat.lean` |
 | `FothLeitner2003.Cited` | `Cited.lean` |
 | `FothLeitner2003.HP1` | `HP1.lean` |
+| `FothLeitner2003.Iwasawa` | `Iwasawa.lean` |
+| `FothLeitner2003.KappaMultiplicative` | `KappaMultiplicative.lean` |
+| `FothLeitner2003.LeavesErratum` | `LeavesErratum.lean` |
 | `FothLeitner2003.QuaternionicMatrices` | `QuaternionicMatrices.lean` |
+| `FothLeitner2003.RankClassification` | `RankClassification.lean` |
+| `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
 | `FothLeitner2003.Sp2Basis` | `Sp2Basis.lean` |
 
@@ -603,19 +718,29 @@ To build on the simulators (embed them, drive them from Node or a shell, read th
 
 | Simulator | File |
 |-----------|------|
+| Affine Causal Cone | [`simulators/affine_causal_cone.html`](simulators/affine_causal_cone.html) |
 | Beta Decay Braid | [`simulators/beta_decay_braid.html`](simulators/beta_decay_braid.html) |
 | Beta Decay Halflife | [`simulators/beta_decay_halflife.html`](simulators/beta_decay_halflife.html) |
 | Braid Closure | [`simulators/braid_closure.html`](simulators/braid_closure.html) |
+| Bring Branch Point | [`simulators/bring_branch_point.html`](simulators/bring_branch_point.html) |
 | Brings Surface | [`simulators/brings_surface.html`](simulators/brings_surface.html) |
 | Double Slit Simulator | [`simulators/double_slit_simulator.html`](simulators/double_slit_simulator.html) |
 | Facet Split Net | [`simulators/facet_split_net.html`](simulators/facet_split_net.html) |
+| Gs Graph Moves | [`simulators/gs_graph_moves.html`](simulators/gs_graph_moves.html) |
 | Hadron Fold Stepper | [`simulators/hadron_fold_stepper.html`](simulators/hadron_fold_stepper.html) |
+| Jet Tower | [`simulators/jet_tower.html`](simulators/jet_tower.html) |
 | Knot Atom Diagrams | [`simulators/knot_atom_diagrams.html`](simulators/knot_atom_diagrams.html) |
+| Knot Exceptional Divisor | [`simulators/knot_exceptional_divisor.html`](simulators/knot_exceptional_divisor.html) |
 | Knot Periodic Table | [`simulators/knot_periodic_table.html`](simulators/knot_periodic_table.html) |
+| Lrd Throat | [`simulators/lrd_throat.html`](simulators/lrd_throat.html) |
 | Q Double Slit | [`simulators/q_double_slit.html`](simulators/q_double_slit.html) |
+| Q Double Slit Pattern | [`simulators/q_double_slit_pattern.html`](simulators/q_double_slit_pattern.html) |
+| Q Parallel Transport | [`simulators/q_parallel_transport.html`](simulators/q_parallel_transport.html) |
 | Q Tetrahedra | [`simulators/q_tetrahedra.html`](simulators/q_tetrahedra.html) |
+| Q Triangle Orbit | [`simulators/q_triangle_orbit.html`](simulators/q_triangle_orbit.html) |
 | Qou Ring Mesh | [`simulators/qou_ring_mesh.html`](simulators/qou_ring_mesh.html) |
 | Quantum Brings Surface | [`simulators/quantum_brings_surface.html`](simulators/quantum_brings_surface.html) |
+| Torus At Q | [`simulators/torus_at_q.html`](simulators/torus_at_q.html) |
 | Valley Stability | [`simulators/valley_stability.html`](simulators/valley_stability.html) |
 
 <!-- folio:simulators:end -->
@@ -759,9 +884,13 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `lp-dual-gate.yml` | lp-dual-gate |
 | `paper-builder-image.yml` | Build paper-builder Docker image |
 | `paper-pdf.yml` | Paper PDF |
+| `paper-preflight.yml` | Paper preflight |
+| `preview-index.yml` | Preview index |
 | `preview-on-label.yml` | Preview on label |
 | `probe-float64-gate.yml` | probe-float64-gate |
+| `publish-health.yml` | Publish health |
 | `pyhecke-native-wheel.yml` | pyhecke-native-wheel |
+| `ratchet-shrink.yml` | ratchet-shrink |
 | `site-publish.yml` | Site publish |
 | `witness-refresh.yml` | Witness refresh (commit-back to main) |
 | `witness-staleness.yml` | witness-staleness |

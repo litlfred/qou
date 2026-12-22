@@ -1,0 +1,62 @@
+{
+  "probe": "c1_third_site_apparent",
+  "prereg": "docs/audits/2026-12-22-c1-third-site-apparent-PREREGISTRATION.md",
+  "H2": [
+    {
+      "q": "11/10",
+      "D": "-39/100",
+      "N": 60,
+      "residual_exact": true,
+      "S_abs2_float": 156048799.3710482,
+      "T2_float": 17731.537880196134,
+      "ell_nonzero": true,
+      "decided": true
+    },
+    {
+      "q": "3/2",
+      "D": "-7/4",
+      "N": 60,
+      "residual_exact": true,
+      "S_abs2_float": 49.676787682652495,
+      "T2_float": 7.349070502687722e-20,
+      "ell_nonzero": true,
+      "decided": true
+    },
+    {
+      "q": "2",
+      "D": "-3",
+      "N": 60,
+      "residual_exact": true,
+      "S_abs2_float": 4.029232565302004,
+      "T2_float": 3.0312576759434874e-36,
+      "ell_nonzero": true,
+      "decided": true
+    },
+    {
+      "q": "3",
+      "D": "-4",
+      "N": 60,
+      "residual_exact": true,
+      "S_abs2_float": 0.7073140826981666,
+      "T2_float": 1.968030129632109e-58,
+      "ell_nonzero": true,
+      "decided": true
+    }
+  ],
+  "H1": [
+    {
+      "q": "1/2",
+      "n": 40,
+      "ratio_upper": 3.722312756493703e-24,
+      "ratio_to_zero": true
+    },
+    {
+      "q": "1/3",
+      "n": 40,
+      "ratio_upper": 3.1572313272198426e-38,
+      "ratio_to_zero": true
+    }
+  ],
+  "allPassed": true,
+  "scriptHash": "56b19ba64221"
+}
