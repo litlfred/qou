@@ -29,3 +29,7 @@ Branch claude/tnz5-kz-1797965854 (624ff62b15): per-theorem splits of Drinfeld He
 ## 2026-12-22 21:24Z owner chose "Restate laws, move to Core"
 
 Design note: /mnt/project-files/qou-tnz5-associator-restatement/design.md (Route 1: Associator parametrised by the carrier structure K the analytic instance needs; ePi and naturality as fields). Slices 1-4 there. Second card open: move the Drinfeld modules as matrices with a Matrix-rule exception, or rewrite over linear maps.
+
+## 2026-12-22 21:55Z slice 1 written (thread "Restate the Drinfeld associator laws")
+
+Final form: laws over every algebra finitely generated as a module over a CommRing k (`QOU/BraidsAndKnots/FiniteAssociator.lean`, no Matrix), replacing both the carrier-parameter and the matrix sketches. KZ instance and norm-independence in `QOU/Transcendental/BraidsAndKnots/FiniteAssociator/`. Branch claude/project-thread-7sr0th (3af0bfdc36), compiles, sorry-free. Trial port of Drinfeld/Whisker and Drinfeld/Assoc compiles with header and instance edits only. Owner card on the changed statement is open; no PR before the tap. Matrix-exception card still open and needed only for slices 2-4.
