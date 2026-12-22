@@ -2664,6 +2664,7 @@ import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.ConditionalRowConjectures
 import QOU.Observations.ConfinementLayerMullikenStoichiometry
+import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
@@ -2996,6 +2997,8 @@ import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.CharmStrangeLabelCollapse
+import QOU.StandardModel.GaugeSelfCouplingValue
+import QOU.StandardModel.LeptonWordPermutationOrbit
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
