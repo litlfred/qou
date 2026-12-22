@@ -31,9 +31,11 @@ def test_proton_mass():
 def test_proton_is_the_nucleon_not_the_hydrogen_atom():
     """`predict("p", "mass")` is the atomic (hydrogen) mass; the nucleon
     accessor must not carry the electron."""
+    from qou_mass._internal.codata_constants import M_E_MEV
+
     electron = (qm.predict("p", observable="mass").value
                 - qm.predict_nucleon("p").value)
-    assert abs(float(electron) - 0.51099895) < 1e-6
+    assert abs(electron - Decimal(str(M_E_MEV))) < Decimal("1e-6")
 
 
 def test_neutron_mass():
