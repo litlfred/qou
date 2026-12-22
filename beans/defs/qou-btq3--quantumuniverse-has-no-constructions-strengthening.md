@@ -110,3 +110,6 @@ The title no longer holds. Two constructions are on main, both with the standard
 So a new field now fails to compile unless the witnesses supply it.
 
 Left to do here: the copies of the structures in `quantum-universes/quantum-universe.lean` and `quantum-observable-universes/quantum-observable-universe.lean` are weaker than the library ones the theorems are about. Missing: 11 algebra, coalgebra and antipode laws of `FrobeniusHopfData` (both files), and `coform`, `coform_snake_left`, `coform_snake_right`, `vacuumNoetherian` of `QuantumObservableUniverse` (second file). Also four docstrings that still say the existence theorem is an axiom or a sorry.
+
+### 2026-12-22 change ready, waiting for the owner's card
+Branch `claude/universe-definition-lean-sync`, head 6dfa601e2a: the two definition files now carry all fields of the library structures; the comments in `quantum-universe-exists.lean`, `TrivialWitness`, `WitnessObstruction` and `Z2Witness` name the proofs. Six files compile; KG check passes. Card: "Open and merge the completed Lean for the two universe definitions?". Not changed: one line in `CategoricalFoundations.lean` ("of which this tree still has none") is also out of date; editing that file rebuilds everything that imports it, so fix it with the next real change there.
