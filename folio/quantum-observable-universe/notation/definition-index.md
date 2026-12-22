@@ -297,6 +297,7 @@
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
+| [thm:dilogarithm-archimedean-limit](#thm:dilogarithm-archimedean-limit) | The rescaled logarithm of the $q$-Pochhammer partial product tends to $\mathrm{Li}_2$ | Ch 12 | [`QOU.Archimedean.dilogarithm_limit`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.DilogarithmLimitTheorem/QOU.Archimedean.dilogarithm_limit) |
 | [thm:q-bkm](#thm:q-bkm) | $q$-deformed Beale--Kato--Majda criterion | Ch 19 | [`QOU.FluidDynamics.q_bkm_criterion`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.q_bkm_criterion) |
 | [thm:flat-tetrahedron-zero-volume](#thm:flat-tetrahedron-zero-volume) | A flat ideal tetrahedron has zero volume: $D(x) = 0$ for every real $x$ | Ch 12 | [`QOU.Knot.FlatTet.BlochWigner_lob_ofReal`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.FlatTetrahedra.BlochWignerLobOfReal/QOU.Knot.FlatTet.BlochWigner_lob_ofReal) |
 | [thm:averaging-resonance-rule](#thm:averaging-resonance-rule) | Averaging-resonant rung selection: $k_{\mathrm{res}}(n_{\mathrm{total}}) = \lfloor n_{\mathrm{total}}/2 \rfloor + \mathbb{1}_{\mathrm{wrap}}$ | Ch 12 | [`QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.AveragingResonanceRule/QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule) |
@@ -1076,7 +1077,6 @@
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
-| [conj:dilogarithm-archimedean-limit](#conj:dilogarithm-archimedean-limit) | $(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$ | Ch 12 | [`QPochhammer.ArchimedeanLimit`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit/QPochhammer.ArchimedeanLimit) |
 | [ident:electroweak-higgs-torus-link-triplet](#ident:electroweak-higgs-torus-link-triplet) | $(W^\pm, Z, H) \leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet | Ch 8 | [`QOU.ParticleInteractions.EWHiggsTorusLinkTriplet`](https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ElectroweakHiggsTorusLinkTriplet/QOU.ParticleInteractions.EWHiggsTorusLinkTriplet) |
 | [prop:cp-character-ratio-writhe](#prop:cp-character-ratio-writhe) | The alternating-to-symmetric character ratio of a braid depends only on its length and writhe | Ch 16 | [`QOU.Observations.CPWritheRatio`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.CPWritheRatio) |
 | [conj:q-beta-radius-of-convergence-gate](#conj:q-beta-radius-of-convergence-gate) | $\mathfrak{Q}_\beta$ precision-ladder $\S 4(a)$ gate — the log-correction generating function $g(u) = \sum_{k \ge 2} c_k u^k$ has a unique dominant simple pole at $u_{\text{aether}}$ | Ch 12 | [`QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QBetaRadiusOfConvergenceGate/QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate) |
