@@ -166,6 +166,7 @@ import BraidKnotOctonion.SchenstedWordSurjectivity
 import BraidKnotOctonion.SecondMomentKernelVanishes
 import BraidKnotOctonion.SeminormalContentCasimir
 import BraidKnotOctonion.SeminormalRangeTop
+import BraidKnotOctonion.SeminormalRestriction
 import BraidKnotOctonion.SixOneCertified
 import BraidKnotOctonion.SkeinDatum
 import BraidKnotOctonion.SkewBranchingSum
@@ -186,6 +187,7 @@ import BraidKnotOctonion.StandardYoungCountInstance
 import BraidKnotOctonion.SumSYTEqInvolution
 import BraidKnotOctonion.SymmetricOptimum
 import BraidKnotOctonion.ThreeRowSignCrossing
+import BraidKnotOctonion.ThreeStrandCharacters
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
 import BraidKnotOctonion.Topology.PL.GeneralPosition
 import BraidKnotOctonion.Topology.PL.LinkingWellDefined
