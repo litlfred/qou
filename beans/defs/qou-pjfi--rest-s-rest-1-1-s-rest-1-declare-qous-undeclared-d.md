@@ -10,7 +10,7 @@ tags:
     - rest
     - upstream-fa
 created_at: 2026-10-04T16:35:58Z
-updated_at: 2026-12-22T20:35:30Z
+updated_at: 2026-12-22T23:19:49Z
 parent: qou-n4r9
 ---
 
@@ -52,3 +52,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 — schemas/ declared (thread "Clear the stabilization platform chores")
 qou.json declares schemas/ (typology `schemas`), with schemas/schemas.json naming no concern group and the two TypeScript modules marked as not schema documents. check-declared-dirs goes 168 → 169 with the same 8 findings; check-concern-groups reports nothing new. It goes into the lane's next PR, after #17535 merges. Patch kept in milestone-drain-2026-12-22/patches/. Left: docs/, which the owner ruled must be split first (2026-10-04).
+
+## 2026-12-22 — schemas/ half merged (PR #17675, 1f70d40258)
+Left: docs/, which must be split first (owner, 2026-10-04).
