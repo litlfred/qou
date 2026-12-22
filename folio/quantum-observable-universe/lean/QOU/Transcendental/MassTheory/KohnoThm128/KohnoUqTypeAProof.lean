@@ -1,12 +1,12 @@
 import QOU.Transcendental.MassTheory.KohnoThm128
-import QOU.Core.KohnoUqTypeAAlgebra
+import BraidKnotOctonion.KohnoUqTypeAAlgebra
 
 /-!
 # `KohnoThm128`: the `U_q` clause in type A, proved for every `d` and `N`
 
 `KohnoUqTypeA d N`: Kohno's `T_{j,j+1}(q)`, `q = s²`, commutes with `Δ^{(n)}(e_i)`,
 `Δ^{(n)}(f_i)` and `Δ^{(n)}(q^{h_i/2})` of `U_q(sl_d)` on `(ℂ^d)^{⊗(N+1)}`. The proof is
-algebraic and lives over a commutative ring in `QOU.Core.KohnoUqTypeAAlgebra`
+algebraic and lives over a commutative ring in `BraidKnotOctonion.KohnoUqTypeAAlgebra`
 (`kohnoUq_commute`); this module reads it at `R = ℂ`, `t = s⁻¹`, through
 `T(q) = q · Ř^{rev}(q⁻¹)` (`kohnoT_eq_rCheckN`).
 
