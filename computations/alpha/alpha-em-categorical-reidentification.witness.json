@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:35.882739+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:06.781739+00:00",
+  "commitSha": "618a7f6a4e27c949ebbf3aa7f01b963a32a50469",
   "assertions": [
     {
       "name": "bring_shift_closes_bare_to_4ppm",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "alpha-em-categorical-reidentification",
   "scriptFile": "alpha_em_categorical_reidentification.py",
-  "scriptHash": "d4388426f86a",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "e8047ebe6606",
+  "scriptCommitSha": "68eec2f9201f5ad623f9fbceceaf4fdf582fdf21",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -46,31 +46,31 @@
   "data": {
     "inputs": {
       "q0": "1.10997858275138080759166909561",
-      "CODATA_alpha_inv": "137.035999084",
+      "CODATA_alpha_inv": "137.035999177",
       "CODATA_sigma_ppb": 0.15,
       "g_Bring": 4
     },
     "A_bare_tree": {
       "formula": "q · [9]_q · [10]_q",
       "value": "136.82320885358",
-      "residual_ppm": -1552.8053346550205
+      "residual_ppm": -1552.8060122549916
     },
     "B_tree_plus_bring": {
       "formula": "A + 2g/(4π(g−1))  at g=4 = 2/(3π)",
       "bring_shift": "0.21220659078919",
       "value": "137.03541544437",
-      "residual_ppm": -4.259024140541004,
-      "residual_ppb": -4259.024140541004,
+      "residual_ppm": -4.259702791439084,
+      "residual_ppb": -4259.702791439084,
       "hodge_gb_check": "0.21220659078919",
       "sphere_vol_check": "0.21220659078919"
     },
     "C_full_tentative": {
       "formula": "B + α/(4π)  with α taken from CODATA (next-order is OPEN)",
-      "alpha_over_4pi": "0.00058070486644293",
+      "alpha_over_4pi": "0.00058070486604883",
       "candidate_inv_2pi_bra2": "0.079146248485888",
       "ratio_check": "0.0073371117",
       "value": "137.03599614924",
-      "residual_ppb": -21.415991408083972,
+      "residual_ppb": -22.094648057901573,
       "experimental_sigma_ppb": 0.15
     },
     "conclusion": {

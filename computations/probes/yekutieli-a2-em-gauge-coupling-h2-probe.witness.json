@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:47.403730+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:43:53.168935+00:00",
+  "commitSha": "0302c2d65e7b7f8e3abf02f470cfcb0c1664e58a",
   "assertions": [
     {
       "name": "shape_match_target_recovered",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "yekutieli-a2-em-gauge-coupling-h2-probe",
   "scriptFile": "yekutieli_a2_em_gauge_coupling_h2_probe.py",
   "scriptHash": "68dac3bbc8da",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "7413f4aa761cc731ff818ebd95281762220563a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -48,12 +48,12 @@
     "q_proton": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "h": "0.2090602987956393154308462131296749438597574952630245553816960544589759",
     "G": "0.915965594177219015054603514932384110774149374281672134266498119621763",
-    "alpha_em": "0.007297352569283800997285105472380663567972560701296488531390171157603818",
+    "alpha_em": "0.007297352564331425030245795264691683228066021313365360495779880381993356",
     "n_cells": 8,
     "dim_H3": 6,
-    "target_per_cell_weight": "0.00004839207220357748179685481771048321687419202663980449249258385479480461",
-    "u1_ansatz_h0_weight": "0.00004839207220357748179685481771048321687419202663980449249258385479480461",
-    "u1_ansatz_h2_weight": "0.000002115033999050418324664792650063312577740393856232611490367031924253548",
+    "target_per_cell_weight": "0.00004839207217073601866336266991011298068239101409454564224702902574330046",
+    "u1_ansatz_h0_weight": "0.00004839207217073601866336266991011298068239101409454564224702902574330046",
+    "u1_ansatz_h2_weight": "0.000002115033997615042488439251789213274303597325105323345234580530587988445",
     "ratio_h0_to_target": 1.0,
     "ratio_h2_to_target": 0.04370620853252199,
     "verdict": "U(1) abelian h⁰ ansatz MATCHES the target structure: α_em / (48π) gives the per-cell weight that sums over 8 ideal octahedra to (α_em/π)/dim H_3. This means the τ_q EM coupling enters at h⁰ (leading order), and the (α_em/π)/6 correction is a clean per-cell abelian U(1) gauge holonomy.",

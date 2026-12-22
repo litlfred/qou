@@ -110,7 +110,13 @@ inductive Rel : FreeAlgebra R B → FreeAlgebra R B → Prop
 /-! ## The algebra -/
 
 /-- **The Iwahori–Hecke algebra** of the Coxeter matrix `M` over `R` at parameter `q`,
-in the Iwahori normalisation `(T_i − q)(T_i + 1) = 0`. -/
+in the Iwahori normalisation `(T_i − q)(T_i + 1) = 0`.
+
+**Not the only `HeckeAlgebra`.** The class `QOU.Hecke.HeckeAlgebra`
+(`HeckeTemperleyLieb/Algebra.lean`) is the σ-form `σ² = (q − q⁻¹)σ + 1` of the
+Hecke–skein convention; with this file's parameter written `Q`, the two match at
+`Q = q²`, `σ = q⁻¹T`. Cite this one as `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra`
+(bean `qou-csgy`). -/
 def HeckeAlgebra : Type max u v := RingQuot (Rel R q M)
 
 noncomputable instance : Ring (HeckeAlgebra R q M) :=

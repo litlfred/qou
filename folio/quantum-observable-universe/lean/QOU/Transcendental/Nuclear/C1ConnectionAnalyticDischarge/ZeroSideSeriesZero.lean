@@ -6,6 +6,7 @@ import QOU.Transcendental.Nuclear.C1ThetaZeroLocus.QThetaCAnalyticOrderAtNegZpow
 import QOU.Transcendental.Nuclear.C1SeriesConvergence
 import QOU.Transcendental.Nuclear.C1SeriesConvergence.SummableZeroSideCoeff
 import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities
+import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities.LacunarySlopeKCoeffOrderLESharp
 
 /-!
 # `C1ConnectionAnalyticDischarge`, step 1 of 33: `zeroSideSeries_zero`

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:08:20.495138+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2026-12-22T12:43:17.446744+00:00",
+  "commitSha": "04d097c402ea664830ddafa73e663a0329bd62a7",
   "assertions": [
     {
       "name": "genus-4 coprime torus-knot sector is UNIQUE: {(2,9),(3,5)} (crossings 9,10) -- so the force-carrier complexity cplx is the only one (no molecular-vs-free distinction; LEG 1 discharged)",
@@ -30,14 +30,14 @@
   "computation": "e-hartree-round24-molecular-reuse",
   "scriptFile": "e_hartree_round24_molecular_reuse.py",
   "scriptHash": "97ffe9f15a59",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "enumeration": "exact integer arithmetic (Diophantine; no rounding)",
     "cplx_eval": "float64 reference value; structural check tol=1.0",
     "stdlib_only": true
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "stdlib_only": true,
     "note": "no sympy/mpmath/qou_substrate required (integer enumeration + float64 reference eval)"
   },
@@ -60,7 +60,7 @@
     "force_carrier_sector_unique": true,
     "cplx_eq_inv_alpha_bare": "136.823208853582584308046105404441478494929995179747360063530",
     "alpha_bare": "0.00730870156005565689142038063941223560626764615167775333384305",
-    "rel_gap_vs_codata": "-0.00155280533465502042162565531515530060533188486774750047670924",
+    "rel_gap_vs_codata": "-0.00155280601225499168130821644878122276202568050293189373874431",
     "finding": "Round 23's 'molecular-reuse assumption' is not a free, separable input.  LEG 1 (reuse the bare complexity) is forced by Bring uniqueness -- genus-4 gives the UNIQUE pair {(2,9),(3,5)}, so the force-carrier complexity cplx = q[9]_q[10]_q (= 1/alpha_EM, the -0.155% bare value) is the only one the theory has, a ring-invariant with no molecular-vs-free version.  LEG 2 (the molecular (2,2) exchange costs cplx, two exchanges => cplx^2) is the conjecture's own (2,2)=EM identification plus the covalent Pauli-2 count, not an extra assumption.  Intertwining- correspondence cannot close LEG 2 (it is e-hartree-conditional -- circular).  Residual = (a) (2,2)=EM dressed identification + (b) m_e c^2 CAL-1; the molecular-reuse dissolves into these."
   },
   "q0Anchor": "proton",

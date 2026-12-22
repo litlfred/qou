@@ -1,0 +1,35 @@
+{
+ "id": "collision-network-class",
+ "ruling": "owner card 2026-12-22 09:47Z: 'Signed network, class level' (replaces the word-level current-crowding figure)",
+ "need": {
+  "audience": "a mathematician reading the collision chapter, who knows braids and Kirchhoff networks but not this model",
+  "purpose": "show the two-nucleon collision as one electrical network whose numbers depend only on the braid, not on the word written",
+  "point": "With Goldman-Kauffman signed conductances (crossing sign times shading side) the Tait network of W(3,3;m) has an effective resistance that is the same on every tested representative of the braid: -322, -145/81, -838/905 for m = 1, 2, 3. The values are negative, so there is no Thomson energy principle and no power share to draw.",
+  "placement": "collision / electrical-network section (not inserted: insertion needs separate owner consent)",
+  "medium": "static figure (SVG/PDF/PNG) generated from the probe",
+  "kind": "exact-computation figure (not a schematic)"
+ },
+ "spec": {
+  "sources": [
+   "computations/probes/collision_network_class_level/class_level_probe.py (network, signed conductance rule)",
+   "computations/probes/electrical_collision_network_probe.py: make_two_nucleon_letters, build_tait_black_network, eff_res_fraction",
+   "computations/probes/collision_network_class_level/RESULTS.md"
+  ],
+  "parameters": {"strands": 6, "k0": 3, "k1": 3, "m": [1, 2, 3], "conductance": "c = s*k, s = crossing sign, k = +1 across a white strip, -1 inside a black strip", "source": "bot_terminals[1]", "sink": "bot_terminals[5]"},
+  "mustShow": [
+   "the braid word as a diagram, read bottom to top, with nucleon 0, nucleon 1 and the bond identifiable",
+   "the shaded regions = network nodes; source and sink marked",
+   "each edge through the crossing it comes from, with its signed conductance +1 or -1 told apart by colour AND line style",
+   "signed R_eff for each m as an exact rational, computed",
+   "the invariance: number of braid representatives tested and the single value they all give",
+   "a plain statement that currents and power shares are not drawn because negative conductances have no energy principle"
+  ],
+  "mustNotShow": ["edge width by current", "power or current-crowding percentages", "q0 or any calibrated value"],
+  "invariants": [
+   "R_eff values equal class_level_probe.out.json signed R_eff_word exactly",
+   "no measured or calibrated input: all conductances are +1 or -1"
+  ],
+  "claims": ["the signed R_eff is a braid-level quantity on the tested representatives"],
+  "notClaimed": ["no physical reading of a negative resistance", "which sign rule is right for closed links (Goeritz) is not tested"]
+ }
+}
