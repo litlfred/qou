@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T18:28:27Z
+updated_at: 2026-12-22T18:41:13Z
 parent: qou-sdx8
 ---
 
@@ -79,3 +79,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 4 — branch antigravity/sdx8-slice8-batch1-2026-12-22).
 
 _2026-12-22T18:28:27Z_ — Batch 1 READY PR #17528 (issue #17527, head `dcf5655f2359`, 8 probes / 12 call sites -> 0, all 6 witnesses 100% identical to main, KG-UPDATE PASS). Ready for merge manager.
+
+_2026-12-22T18:41:13Z_ — Batch 2 READY PR #17543 (Refs #17527, head `ddafae4b137b`, 10 probes / 25 call sites -> 0; cumulative 18/43 files drained, 37 call sites eliminated, KG-UPDATE PASS). Rolling into Batch 3.
