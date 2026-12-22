@@ -2,10 +2,10 @@
 # qou-avva
 $schema: bean/1.0.0
 title: 'Estimate status: two axes (how made × how well it agrees) in qou''s accuracy tables'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-22T11:59:00Z
+updated_at: 2026-12-22T15:23:38Z
 parent: qou-myts
 ---
 
@@ -21,3 +21,5 @@ _2026-12-22T11:57:58Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — re-check (lane D2-10v9-part1, new queue; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Still waiting on the owner, released.** `docs/coordination/owner-rulings.md` on main has no row for the A/B/C card on two-axis estimate status (only the 2026-12-13 Identification-status row, a different question). The qou PR cannot be written without that answer. Raised again with the coordinator today.
 Checked against qou `main` at `2a1c31ee84`.
+
+_2026-12-22T15:23:38Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
