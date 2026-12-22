@@ -1,14 +1,14 @@
 ---
 # qou-ib8r
-$schema: bean/1.0.0
 title: Formalise vanishing of Hochschild cohomology for separable algebras in Lean (prop:gb-spectral-sequence, provedIn weibel1994)
-status: in-progress
+status: completed
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T15:18:38Z
+updated_at: 2026-12-22T20:49:22Z
 parent: qou-pcit
 ---
 
@@ -22,3 +22,6 @@ A ring-first Lean theorem proves that the Hochschild cohomology of an algebra wi
 
 ## 2026-12-22T17:33:31Z — superseded: already on main
 MathlibExt/HochschildSeparableVanishing.lean (separable_hochschild) proved this before the bean was filed; my coordinate version duplicated it and was dropped. PR #17426 points prop:gb-spectral-sequence at it and adds hecke_hhCohom_succ_subsingleton for H_{n+1}(q). Completed when #17426 merges.
+
+## 2026-12-22 — completed
+PR https://github.com/litlfred/qou/pull/17426 merged 20:48Z: HH_n(H_n(q)) = 0 for n ≥ 1 over a commutative ring (hecke_hh_succ_subsingleton), and gb-spectral-sequence repointed at the cohomology proof. (session_01Qmmkt5ZMWZazqDu6gwQaua)

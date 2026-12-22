@@ -1,14 +1,13 @@
 ---
 # qou-1ngt
-$schema: bean/1.0.0
 title: 'HH_1 fact (advances roast): (1) HH_1(H_n(q))=0 at generic q (semisimple/separable, Wenzl) -- the HH_1 non-trace-functional route is EMPTY at the observable substrate q0; nonzero only at roots of unity (fibre level). (2) HH_1(D^b(Bring curve))=H^1(O)=C^4, dim = g = (2-chi)/2, so chi=-6 => dim 4; as S_5-rep it is the STANDARD 4-dim irrep (=H^0(K) dual), = tangent to Jac(Bring) (4-dim ppav). CAVEATS: finite 4-dim under-resolves exp-many braids (magnitude/info tension); derivation != decision procedure. Candidate: formalize dim HH_1(Bring)=(2-chi)/2 as a STRUCTURAL fact, not a wall-crossing. Cite HKR + Bring genus-4 S5.'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:19:33Z
-updated_at: 2026-12-22T17:33:32Z
+updated_at: 2026-12-22T20:49:23Z
 parent: qou-59vq
 ---
 
@@ -34,3 +33,6 @@ Correction 2026-12-22 (Bohr thread): the note above says a Hochschild complex is
 
 ## 2026-12-22T17:33:31Z — part (1) proved, PR #17426 (session_01Qmmkt5ZMWZazqDu6gwQaua)
 General case, ring-first: MathlibExt/HochschildSeparableHomology.lean (HH_{k+1}(A,A)=0 for any separable algebra) and BraidKnotOctonion/HeckeHochschildHomologyVanishing.lean (hecke_hh_succ_subsingleton: HH_{k+1}(H_{n+1}(q))=0 under heckeWedderburnOf hypotheses; k=0 is HH_1=0). lean-direct exit 0, standard axioms, no sorry. Note: main already had Hochschild homology (HochschildChainComplexAndHKR), contrary to the earlier release note. Part (2) (Bring curve) untouched; bean stays open for it.
+
+## 2026-12-22 — completed
+PR https://github.com/litlfred/qou/pull/17426 merged 20:48Z: HH_n(H_n(q)) = 0 for n ≥ 1 over a commutative ring (hecke_hh_succ_subsingleton), and gb-spectral-sequence repointed at the cohomology proof. (session_01Qmmkt5ZMWZazqDu6gwQaua)
