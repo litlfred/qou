@@ -13,6 +13,8 @@ Preregistration: `computations/nuclear/PREREGISTRATION_combined_winners_arm.md` 
 
 The `T(T+4)` variant inside PR #13413 (`PREREGISTRATION_wigner_kappa_w_three_arms.md`) is a different preregistration and a different arm. The rule names the #13406 arm only, so it is not substituted.
 
+The C1 producer `c1_qalpha_b2b4gamma_energy_min_probe.py` is in the Recycle Bin (`cat/cat-harness/fsh-guts`, `fsh-guts/retired-probes/2026-12-22-c1-qalpha/`), because the exactness ratchet on main refuses its truncated oscillator basis, the same truncation that refuted the arm. Its preregistration, library and witness stay here.
+
 ## The combined arm
 
 With no winner, `arm_combined_winners` = arm_4 plus nothing. By §2 that is **identical to production arm_4**: binding 0.5561 %, `Q_β⁻` 1,009 9.631 %, `Q_α` 1,051 18.436 %, as in `lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. No producer was written and nothing was run. A witness would only restate arm_4. The `b` variants, including C1's c1b (`Q_α` 180–209 17.64 %), are diagnostics and never enter by §1.

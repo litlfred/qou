@@ -49,7 +49,7 @@ Categorical-chain reading of the $c_k$ coefficients from [$\mathfrak{Q}_\beta$ c
 
 **Resolving the ambiguity: fitted versus categorical reading**
 
-At the auxiliary loop parameter $z_{\mathrm{aux}} = \sqrt q/(q+1)$, the extracted $c_3$ is close to the Hopf value $J_{\text{Hopf}}(q{=}1) = -2$. At the canonical parameter $z = q^3/(q^2+1)$, where the ladder is [the D-frame $c_k$ ladder](#def:qbeta-d-frame-ck-ladder), it is not, so the identification is not established there.
+At the auxiliary loop parameter $z_{\mathrm{aux}} > 0$ with $z_{\mathrm{aux}}^2 = q/(q+1)^2$, the extracted $c_3$ is close to the Hopf value $J_{\text{Hopf}}(q{=}1) = -2$. At the canonical parameter $z = q^3/(q^2+1)$, where the ladder is [the D-frame $c_k$ ladder](#def:qbeta-d-frame-ck-ladder), it is not, so the identification is not established there.
 
 The fitted reading, in which $c_2$ is chosen to match the data, provides no structural derivation of the 1.7% deviation. The categorical reading — Kashiwara $c_2 = b^2$ together with Hopf $c_3 = -2$ — provides structural content: each rung's coefficient is derived from aether-only data via the categorical chain.
 
