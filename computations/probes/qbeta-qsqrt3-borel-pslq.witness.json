@@ -3,13 +3,13 @@
   "description": "C2 (Borel/alien-calculus audit): re-run of the refuted \u211a(\u221a\u22123) saddle-coefficient PSLQ on Borel-transformed b_m = c_m/m! (bounded, PSLQ-tractable) with per-coefficient entropy budgets and second-extraction cross-checks.",
   "auditOnly": true,
   "tier": "numerical (hypothesis-class test; no value fit)",
-  "computedAt": "2026-07-12T15:33:55.756759+00:00",
-  "commitSha": "28d2f19afeb4ea5015138af71c1071b330ab24f6",
+  "computedAt": "2026-12-22T16:00:41.269396+00:00",
+  "commitSha": "b2e331ad1082a8f1694f26b2a18f11885fe06b10",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_qsqrt3_borel_pslq_probe.py",
-  "scriptHash": "c61135887003",
-  "durationMs": 4948,
+  "scriptHash": "70b3617425ec",
+  "durationMs": 0,
   "precisionMetadata": {
     "extraction_dps": 220,
     "extraction_A": {
@@ -222,5 +222,8 @@
     "audit_item": "docs/audits/2026-07-12-borel-alien-calculus-utilization-audit.md \u00a71.C2",
     "predecessor": "docs/audits/scripts/qbeta_action_qsqrt3_saddle_probe.py (REFUTED scope-(a): m!-rescale entropy blocked)",
     "exact_rungs": "\u03ba\u2081=(11/108)\u221a3\u03c0, \u03ba\u2082=(2/27)\u03c0\u00b2, \u03ba\u2083=(1081/21870)\u221a3\u03c0\u00b3, \u03ba\u2084=(98/729)\u03c0\u2074 (#3606/#3628, main)"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,7 +1,7 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-06T14:43:41.943477+00:00",
+  "computedAt": "2026-12-22T16:31:03.764187+00:00",
   "computation": "qbeta-c3-hopf-habiro-profile",
   "scriptFile": "qbeta_c3_hopf_habiro_profile_probe.py",
   "tier": "NEGATIVE/exploratory",
@@ -142,9 +142,9 @@
     "productionC3": "c_3 = -2 (proven J_Hopf(1), 112\u00d7 tightening)"
   },
   "allPassed": true,
-  "scriptHash": "e187eba13afa",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "scriptHash": "a398f4416e39",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

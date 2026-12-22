@@ -3,12 +3,12 @@
   "description": "KC19 (eval-map affine kernel) and KC20 (degree-3 carrier cubic) both live in y=q\u00b2+q\u207b\u00b2; consistent (disjoint singularities), jointly sharpen the real-q/quadratic c\u2083 exclusion, and the C(3)=\u22122 flag is a wrong-anchor coincidence (c\u2083 q=1 shadow at y=2 gives C(2)=\u22124). No c_k value; nothing wired.",
   "auditOnly": "docs/audits/2026-07-11-qbeta-c3-kc19-kc20-consistency.md",
   "tier": "symbolic-exact (sympy; consistency cross-check of two proved-lean constraints)",
-  "computedAt": "2026-07-12T10:52:15.271913+00:00",
-  "commitSha": "1c227ec1909f6c0cdf381554b054d9a8d4523cb3",
+  "computedAt": "2026-12-22T16:31:05.596109+00:00",
+  "commitSha": "b2e331ad1082a8f1694f26b2a18f11885fe06b10",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_c3_kc19_kc20_consistency_probe.py",
-  "scriptHash": "c9aaf8442e9d",
+  "scriptHash": "de8b0510addd",
   "assertions": [
     {
       "name": "kc19_kc20_same_trace_variable",
@@ -54,5 +54,9 @@
     "bridge": "KC18 eval-map bar-decomposition (carrier feeds w affinely)",
     "does_not": "attempt a c\u2083 closure (discrete routes refuted #3536/#3567; survivor = analytic \u03a6_b state-integral, #3544/#3596)",
     "gate": "registry \u00a78 flip-flop guard \u2014 no c_k value, no wiring, no tier change"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

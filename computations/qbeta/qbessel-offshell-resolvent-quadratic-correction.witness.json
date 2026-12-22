@@ -58,11 +58,13 @@
   },
   "allPassed": true,
   "verdict": "OFF-SHELL FOLLOW-UP (formalize-first; no fit; nothing wired). The q-Bessel Green's-function kernel K(w,w')=g1(w_<)g2(w_>)/D(w') is a genuine 2-point propagator (A), and its q-Casoratian normalisation D(w)~(q^{-nu}-1)w^{-nu} (B). HEADLINE (C): the coincidence-limit propagator G(w)=g1(w)g2(w)/D(w) is REGULAR at the substrate origin (finite limit 1/(q^{-nu}-1)) -- the w^{-nu} singularity of the 2nd-kind g2 cancels against the w^{-nu} of the Casoratian D. So the QUADRATIC (bilinear) 2nd-kind object is origin-admissible even though the LINEAR g2 is not: the owner's 'quadratic action' names exactly the channel in which the 2nd kind survives on-shell, distinct from (not contradicting) the linear matrix-coefficient exclusion of PR #2530. (D) reports its bar-parity numerically. SCOPE: this is a STRUCTURAL identification of the admissible quadratic object, NOT a binding number -- a falsifiable correction still needs the physical source the propagator contracts against PLUS the cross-anchor gate (substrate-fixed coupling, no per-anchor refit). Those remain open; nothing wired; c_k/Delta_lambda stay cal-anchored. TIERED: (A)(B)(C) PROVED; the binding-correction claim is OPEN.",
-  "scriptHash": "02f3ea289c55",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-  "commitSha": "5fd004f3a5f1057cc20b55f89c1febcbeacdf28a",
+  "scriptFile": "qbessel_offshell_resolvent_quadratic_correction.py",
+  "scriptHash": "bcdc559ff0bb",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "python",
-  "computedAt": "2026-07-18T17:46:12.856385+00:00",
+  "computedAt": "2026-12-22T16:29:33.289553+00:00",
   "durationMs": 0,
-  "scriptFile": "qbessel_offshell_resolvent_quadratic_correction.py"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

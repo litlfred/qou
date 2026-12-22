@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:01:35.026474+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:29:40.760583+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "chi3_is_multiplicative_on_the_generators_CONTROL",
@@ -139,11 +139,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1557,
+  "durationMs": 1921,
   "computation": "qbeta-admissible-functionals-bracket",
   "scriptFile": "qbeta_admissible_functionals_bracket_probe.py",
-  "scriptHash": "4fcfc24bc455",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "3f86b9653ef1",
+  "scriptCommitSha": "c9de0d173036eb2d0cc0b44e425d0143c9738a0f",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -151,15 +151,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

@@ -3,12 +3,12 @@
   "description": "Re-scope: c_3 = -Vol(4_1)+u-(10/3)u^2 is a muon-anchor near-match (0.07% muon / 2.3% proton), anchor-blind vs a 2.4%-swinging c_3; fails the section-8 cross-anchor guard. Structural pieces (-Vol(4_1), 10/3 writhe ratio) kept; the 'exact/PROVEN' tier is corrected.",
   "auditOnly": true,
   "tier": "measurement-exact (high-precision anchor comparison; measures an existing fit)",
-  "computedAt": "2026-12-06T04:50:03.935998+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-22T16:31:06.746901+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath+sympy",
-  "engineVersion": "1.3.0",
+  "engineVersion": "1.4.1",
   "scriptFile": "qbeta_c3_keystone_anchor_blind_probe.py",
-  "scriptHash": "2963459bbcee",
+  "scriptHash": "813a2dc7ab07",
   "assertions": [
     {
       "name": "writhe_ratio_10_3_is_exact_identity",
@@ -59,7 +59,7 @@
     "c3_not_exact_verdict": "docs/audits/2026-07-06-c3-not-exact-cross-anchor-verdict.md",
     "even_part_solved": "docs/audits/2026-07-07-parity-chirality-dictionary-closed.md (#3487); #3474"
   },
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

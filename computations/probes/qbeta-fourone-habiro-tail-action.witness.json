@@ -3,12 +3,12 @@
   "description": "b3ix distinct route: the 4\u2081 Habiro cyclotomic tail is bar-even (no odd datum) and its archimedean resurgent action is exactly \u03c0\u00b2/5 (golden-ratio dilog), distinct from the geometric Vol/\u03c0 \u2014 the \u0127\u21942\u03c0i/N wall made exact. Odd b3ix needs the 5\u2082 chiral tail. scope-(b).",
   "audit_only": true,
   "tier": "symbolic-exact + numerical (resurgent action closed form)",
-  "computedAt": "2026-08-23T09:36:54.751629+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-22T15:59:49.062587+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_fourone_habiro_tail_action_probe.py",
-  "scriptHash": "9ca1e3c0944a",
+  "scriptHash": "11d9d436d247",
   "assertions": [
     {
       "name": "fourone_habiro_tail_is_bar_even",
@@ -56,5 +56,9 @@
     "closed_form": "A\u2080 = \u22124\u222b\u2080^{ln \u03c6} ln(2 sinh s) ds = \u03c0\u00b2/5; arcsinh\u00bd=ln \u03c6; Li\u2082(\u03c6\u207b\u00b2)=\u03c0\u00b2/15\u2212ln\u00b2\u03c6",
     "wall_ref": "#3938 \u0127\u21942\u03c0i/N (Habiro object vs archimedean \u03c1_\u221e eval)",
     "odd_channel_note": "4\u2081 tail bar-even \u21d2 odd b3ix needs 5\u2082 chiral tail"
-  }
+  },
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

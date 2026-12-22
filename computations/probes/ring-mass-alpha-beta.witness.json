@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T13:16:23.181450+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T16:02:33.022623+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "table_reproduced_1e-6_per_nucleon",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 16,
   "computation": "ring-mass-alpha-beta",
   "scriptFile": "ring_mass_alpha_beta_probe.py",
-  "scriptHash": "e7a76d0b952d",
-  "scriptCommitSha": "72c3b6022b5c0023982f2aa4eb95ca487b791649",
+  "scriptHash": "9b2473781605",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,11 +33,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

@@ -3,12 +3,12 @@
   "description": "Conformal-mapped Borel-Pade of the 4_1 Ohtsuki ladder: stabilize the instanton-action (Borel singularity) extraction that raw Borel-Pade loses to Froissart/branch-cut pole scatter; phase-resolve the f-map Stokes datum (audit item C1).",
   "audit_only": true,
   "tier": "structural-exact (kappa_1..kappa_4 closed forms) + numerical (conformal dlog-Borel-Pade singularity, order-limited)",
-  "computedAt": "2026-07-12T15:36:59.137991+00:00",
-  "commitSha": "b4730a61b0cf8362cdb819ddcefa7191f583eb36",
+  "computedAt": "2026-12-22T16:39:15.269919+00:00",
+  "commitSha": "b2e331ad1082a8f1694f26b2a18f11885fe06b10",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_borel_conformal_pade_probe.py",
-  "scriptHash": "91b9a2e688e7",
+  "scriptHash": "1b1a95cc1c59",
   "assertions": [
     {
       "name": "kappa_1_4_exact_match_witness",
@@ -309,5 +309,9 @@
     "sibling": "docs/audits/scripts/qbeta_even_borel_singularity.py (ratio-fit A=0.6177, flagged suggestive-not-identified)",
     "reality_argument": "Pringsheim (all b_n > 0) + amphichirality (CS(4_1)=0 => action real); predecessor discussion at its lines ~121-140",
     "next": "C3: Borel-Ecalle transseries anchored on the stabilized A to reach kappa_5/kappa_6 exactly; more exact rungs would shrink the band and settle Vol(4_1)/pi"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,7 +1,7 @@
 {
   "computation": "borromean-three-cusp-nz-hessian",
   "scriptFile": "borromean_three_cusp_nz_hessian_probe.py",
-  "computedAt": "2026-11-15T22:29:23.162903+00:00",
+  "computedAt": "2026-12-22T16:28:59.566738+00:00",
   "bean": "qou-ay84",
   "absorbed_beans": [
     "qou-mcus"
@@ -426,9 +426,9 @@
   "wired": false,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptHash": "8a5617428b30",
-  "scriptCommitSha": "unknown",
-  "commitSha": "86da82a3b9a5b39d716f2807cb043df6e5855837",
+  "scriptHash": "d6ce7ec3c324",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "durationMs": 0,
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

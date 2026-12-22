@@ -5,12 +5,12 @@
   "tier": "convention-provenance audit (exact symbolic + 60-dps measurement; no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-06T13:57:04.320212+00:00",
-  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
+  "computedAt": "2026-12-22T16:31:06.957742+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath+sympy",
   "engineVersion": "1.4.1",
   "scriptFile": "qbeta_c3_ladder_trace_convention_sensitivity_probe.py",
-  "scriptHash": "b10d62b27bd7",
+  "scriptHash": "77e931bca2ce",
   "assertions": [
     {
       "name": "C_frame_regression_matches_committed_corpus_values",
@@ -122,5 +122,5 @@
     "scope": "Scope-(a). No convention is adjudicated for the Q_beta channel; C's excision from mass/binding (owner 2026-08-09) is untouched; whether the two-row forcing transfers to the decay channel is an OPEN item (new bean). No c_k wired; no tier change."
   },
   "durationMs": 0,
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c"
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e"
 }
