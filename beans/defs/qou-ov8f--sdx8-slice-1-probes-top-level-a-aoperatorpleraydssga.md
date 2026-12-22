@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T18:10:00Z
 parent: qou-sdx8
 ---
 
@@ -86,3 +86,6 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/lambda_scale_homflypt_skein_recursion_probe.py`: identify 3
 - `computations/probes/lepton_bundle_nahm_probe.py`: rootfind 1
 - `computations/probes/leray_dss_galerkin_search.py`: rootfind 2
+
+## 2026-12-22 18:10Z batch 1 (PR #17427, issue #17425)
+5 files converted to exact_algebraic (gap_a4_T12, gap_a4_T14, bring_reeb_layered_nastokes, koide_topological_protection_whitehead, colour_cubic_abelian_twist_holonomy). Value moved: koide-topological-protection-whitehead-probe.witness.json vol_52 term, relative 4.99e-47 (old findroot iterate less exact); no block cites it.
