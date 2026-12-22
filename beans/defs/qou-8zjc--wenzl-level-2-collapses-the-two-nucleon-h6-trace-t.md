@@ -2,13 +2,13 @@
 # qou-8zjc
 $schema: bean/1.0.0
 title: 'Wenzl level-2 collapses the two-nucleon H6 trace to 4 blocks: 3 unbind, (3,3) sign-flips, and NO conjugate pair survives at n=6'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T12:43:11Z
-updated_at: 2026-11-22T21:54:19Z
+updated_at: 2026-12-22T11:36:33Z
 parent: qou-10v9
 ---
 
@@ -88,3 +88,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Wenzl level-2 collapses the two-nucleon H6 trace to 4 blocks: 3 unbind, (3,3) sign-flips, and NO conjugate pair survives at n=6. Status todo; last recorded section before today: "Claim reset 2026-11-22". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T11:36:33Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
