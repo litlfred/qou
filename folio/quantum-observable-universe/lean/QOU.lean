@@ -1766,7 +1766,6 @@ import QOU.LiftingDescent.EulerCharStabilityPivotal
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.HomologicalCondensation
-import QOU.LiftingDescent.JetProlongationItems
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
@@ -3981,6 +3980,9 @@ import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading.KashaevReadingExclud
 import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading.KashaevReadingExcluded41
 import QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
 import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence.ClosestPair
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence.SquareIntegral
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence.UniformContact
 import QOU.Transcendental.BraidsAndKnots.NsiQDeformedKernelReal
 import QOU.Transcendental.BraidsAndKnots.QBetaCategoricalPrecisionLadderReal
 import QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal
@@ -4033,6 +4035,8 @@ import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.Coe
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffFour
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffThreeOne
 import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio
+import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio.EqTanhLog
+import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio.TendstoAtTop
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.CoeffStep
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormCoeffLeSmall

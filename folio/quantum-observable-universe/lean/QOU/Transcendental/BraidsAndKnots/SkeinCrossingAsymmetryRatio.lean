@@ -1,6 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Order.Filter.AtTopBot.Field
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
+import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio.EqTanhLog
+import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio.TendstoAtTop
 
 /-!
 # `skein_crossing_asymmetry_ratio` — the full crossing-asymmetry statement
@@ -9,7 +9,9 @@ The content block `prop:skein-crossing-asymmetry` states the per-crossing correc
 positivity, the ratio of the antisymmetric to the symmetric skein weight as `tanh (ln q)`, its
 vanishing at `q = 1`, and its limit `1` as `q → ∞`. The first two come from
 `QOU/BraidsAndKnots/skein_crossing_asymmetry.lean`. The ratio and the limit use `Real.log` and a
-limit over `ℝ`, so they are proved here, behind the transcendental boundary.
+limit over `ℝ`, so they are proved behind the transcendental boundary, one per module.
+
+Archimedean step: skein_crossing_asymmetry_ratio (the four clauses together)
 -/
 
 set_option autoImplicit false
@@ -17,24 +19,6 @@ set_option autoImplicit false
 namespace QOU.Braiding
 
 open Filter Topology
-
-/-- For `q > 0` the ratio of the antisymmetric to the symmetric skein weight is `tanh (ln q)`. -/
-theorem skein_weight_ratio_eq_tanh_log {q : ℝ} (hq : 0 < q) :
-    (q - q⁻¹) / (q + q⁻¹) = Real.tanh (Real.log q) := by
-  rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, Real.exp_neg, Real.exp_log hq,
-    div_div_div_cancel_right₀ two_ne_zero]
-
-/-- The ratio of the antisymmetric to the symmetric skein weight tends to `1` as `q → ∞`. -/
-theorem tendsto_skein_weight_ratio_atTop :
-    Tendsto (fun q : ℝ => (q - q⁻¹) / (q + q⁻¹)) atTop (𝓝 1) := by
-  have hsq : Tendsto (fun q : ℝ => (q⁻¹) ^ 2) atTop (𝓝 0) := by
-    simpa using (tendsto_inv_atTop_zero (𝕜 := ℝ)).pow 2
-  have hlim : Tendsto (fun q : ℝ => (1 - (q⁻¹) ^ 2) / (1 + (q⁻¹) ^ 2)) atTop (𝓝 1) := by
-    simpa using (hsq.const_sub 1).div (hsq.const_add 1) (by norm_num)
-  refine hlim.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with q hq
-  have : q ≠ 0 := hq.ne'
-  field_simp
 
 /-- **Proposition (`prop:skein-crossing-asymmetry`).**
 
