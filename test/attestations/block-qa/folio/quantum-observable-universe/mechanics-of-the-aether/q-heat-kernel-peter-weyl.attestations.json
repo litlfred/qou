@@ -157,6 +157,23 @@
         "reviewed_sha": "1279d7a2d7c80a1f3f47e3dd998ee01aaed7bccb",
         "evidence": "Only change: the forward link to the heat-kernel conjecture becomes 'the Peter-Weyl heat-kernel conjecture, stated separately'. Statement unchanged.",
         "notes": "Re-review after PR #14453 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1f8305a692c3",
+          "ts": "700539ac940c",
+          "lean": "7bb7ebfe8dff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer-notr",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-22T18:33:30.565Z",
+        "reviewed_sha": "51b5a154bcb09c6f22a842877d3cb247ce1eca6e",
+        "evidence": "qHeatKernel_reebLaplacian_block_eigenvalue (K a char-0 field, q != 0, not a root of unity, q != q^{-1}, n = m+1 >= 1) proves the cleared sum of q L_k + q^{-1} L_k^{-1} - (q+q^{-1}) acts on the Wedderburn block of lambda by (q - q^{-1})^2 mu_lambda(q), with mu_lambda the symmetric-integer content sum; dividing by the nonzero (q - q^{-1})^2 gives the statement, and the narrative's seminormal per-cell computation is reeb_weight_summand_eq_symInt / cellCasimirVal_eq_symInt. Centrality is the stated consequence of being scalar on every block.",
+        "notes": "font-only change \\mathbf{Rep} -> \\mathrm{Rep}; re-reviewed"
       }
     ],
     "proof-statement-integrity": [

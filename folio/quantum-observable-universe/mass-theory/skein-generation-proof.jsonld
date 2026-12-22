@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-generation"
   ],
+  "cites": [
+    "references/birman1974",
+    "references/lickorish1997"
+  ],
   "text": "skein-generation-proof.md",
   "provenance": "authored"
 }
