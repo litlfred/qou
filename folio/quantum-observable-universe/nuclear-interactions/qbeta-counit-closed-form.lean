@@ -24,7 +24,8 @@ the Borromean core, the three typed quark-pair crossings (`uu ↦ 0`, `ud ↦ -h
 * `eps_delta` — the coordinate sum of `Δ = NF(n) - NF(p)` is
   `h(h⁶ + h⁵ - 5h³ - 9h² - 10h - 4)/4`, an identity in `h` over any commutative ring
   with `2` invertible;
-* `eps_in_q` — with `h = q - q⁻¹`, that is `(q-1)(q+1)P₁₂(q)/(4q⁷)`;
+* `trace_delta` — the Markov trace `tr_M(Δ)`, quadratic in `z`;
+* `eps_in_Q` — with `h = q - q⁻¹`, that is `(q-1)(q+1)P₁₂(q)/(4q⁷)`;
 * `qbeta_counit_closed_form` — `ε(Δ)·𝔈₀ = m_e (q+1) P₁₂(q)/(4q⁸)`.
 
 Ring-first: `R` a commutative ring with `2` invertible, `q : Rˣ`, `d = q - 1` a unit.
@@ -255,6 +256,21 @@ theorem eps_delta_t (h t : R) (h2 : (2 : R) * t = 1) :
   simp only [core_step0 h t, core_step1 h t, core_step2 h t, core_step3 h t, core_step4 h t, core_step5 h t, proton_step6 h t, proton_step7 h t, proton_step8 h t, proton_step9 h t, proton_step10 h t, proton_step11 h t, proton_step12 h t, proton_step13 h t, proton_step14 h t, neutron_step6 h t, neutron_step7 h t, neutron_step8 h t, neutron_step9 h t, neutron_step10 h t, neutron_step11 h t, neutron_step12 h t, neutron_step13 h t, neutron_step14 h t, epsV_v6]
   linear_combination (h^8*t - h^8 - h^7 - h^6 + h^5 + h^4*t + 5*h^4 + 4*h^3*t + 5*h^3 + 5*h^2*t + 4*h^2 + 2*h*t + h) * h2
 
+
+theorem trM_v6 (z h a b c d e f : R) :
+    trM z h (v6 a b c d e f)
+      = a + z * b + z * c + z ^ 2 * d + z ^ 2 * e + (h * z ^ 2 + z) * f := by
+  simp [trM, TRM, Fin.sum_univ_six, v6]; ring
+
+set_option maxHeartbeats 2000000 in
+/-- **`tr_M(Δ)` in `h` and `z`**, for any `t` with `2t = 1`: quadratic in `z`. -/
+theorem trace_delta_t (h t z : R) (h2 : (2 : R) * t = 1) :
+    trM z h (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (-h*t)) (stepV h (0, (-h*t)) (stepV h (1, (-h)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (0)) (v6 1 0 0 0 0 0)))))))))))))))) - trM z h (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (0)) (stepV h (0, (0)) (stepV h (1, (-h*t)) (stepV h (0, (-h*t)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (0)) (stepV h (1, (-h)) (stepV h (0, (0)) (v6 1 0 0 0 0 0))))))))))))))))
+      = h * (2 * h ^ 4 + h ^ 2 - 2 + (h ^ 5 - 5 * h ^ 3 - 10 * h) * z
+          - (h ^ 6 + 9 * h ^ 4 + 14 * h ^ 2 + 2) * z ^ 2) * t * t := by
+  simp only [core_step0 h t, core_step1 h t, core_step2 h t, core_step3 h t, core_step4 h t, core_step5 h t, proton_step6 h t, proton_step7 h t, proton_step8 h t, proton_step9 h t, proton_step10 h t, proton_step11 h t, proton_step12 h t, proton_step13 h t, proton_step14 h t, neutron_step6 h t, neutron_step7 h t, neutron_step8 h t, neutron_step9 h t, neutron_step10 h t, neutron_step11 h t, neutron_step12 h t, neutron_step13 h t, neutron_step14 h t, trM_v6]
+  linear_combination (h^8*t*z - h^8*z - h^7*t*z^2 + h^7*t + 2*h^7*z^2 - h^7 - h^6*z + 2*h^5*t*z^2 + 7*h^5*z^2 - 2*h^5 + h^4*t*z + 5*h^4*z + 7*h^3*t*z^2 - h^3*t + 5*h^3*z^2 + h^3 + 5*h^2*t*z + 4*h^2*z + h*t*z^2 + h*t + h) * h2
+
 variable [Invertible (2 : R)]
 
 /-- The coordinate sum on `H3A R h`. -/
@@ -269,6 +285,18 @@ theorem eps_delta (h : R) :
     intro x y; show ∑ i, (x.v - y.v) i = _; simp [epsV, Finset.sum_sub_distrib]
   rw [e, nucleon_v, nucleon_v]
   exact eps_delta_t h ⅟2 (mul_invOf_self 2)
+
+
+/-- **`tr_M(Δ)`** on `H3A R h`, quadratic in the Markov parameter `z`. -/
+theorem trace_delta (h z : R) :
+    H3A.trace z (nucleon h (-h * ⅟2) (-h * ⅟2) (-h) - nucleon h 0 (-h * ⅟2) (-h * ⅟2))
+      = h * (2 * h ^ 4 + h ^ 2 - 2 + (h ^ 5 - 5 * h ^ 3 - 10 * h) * z
+          - (h ^ 6 + 9 * h ^ 4 + 14 * h ^ 2 + 2) * z ^ 2) * ⅟2 * ⅟2 := by
+  have e : ∀ x y : H3A R h, H3A.trace z (x - y) = trM z h x.v - trM z h y.v := by
+    intro x y; show trM z h (x.v - y.v) = _
+    simp [trM, sub_mul, Finset.sum_sub_distrib]
+  rw [e, nucleon_v, nucleon_v]
+  exact trace_delta_t h ⅟2 z (mul_invOf_self 2)
 
 omit [Invertible (2 : R)] in
 /-- `h = Q - Qi` with `Q Qi = 1`: the `h`-polynomial in `Q`. -/
