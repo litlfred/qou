@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T13:34:21Z
+updated_at: 2026-12-22T09:32:41Z
 parent: qou-swrm
 ---
 
@@ -353,3 +352,6 @@ Merged #16129 and #16141. qou-pz4m completed.
 - 2026-12-20 22:34-23:45Z (stability lane): PR #16634 merged (preregistered q-beta re-test, exact), #16670 and #16680 merged (refresh batches 3-4, 99 witnesses), #16711 merged (q-beta harnesses on the current braid word, stale Lean comments fixed; owner card "Move scripts, fix Lean comments"). Work item qou-w3dm.
 
 - 2026-12-22 09:25Z manager, round 4 (owner 09:15Z "Keep sibling queues filled"): open beans 2062. Untouched todo (since 12-19) 1,516, split into lanes in /mnt/project-files/milestone-drain-2026-12-22/ (BRIEF.md): A Lean 269 → knot-theory thread; B conjectures 386 → carriers thread; C exposition 223 → new thread requested; D stability/physics 638 → stability thread. Claim-before-work rule.
+
+## 2026-12-22 09:40Z — resurgence lane resumed
+Cards R1-R4 still unanswered (owner-gated). Ungated follow-up done: qou-fh47 re-status of docs/picard-lefschetz-plan.md, PR #17089 (issue #17086), handed to the steward.
