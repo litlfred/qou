@@ -148,5 +148,74 @@ theorem qou_canonical_action (q a b : R) (X Y Rint : Module.End R A) (f : A →�
     trace_rankOne]
   ring
 
+/-!
+## How the canonical action depends on the scale of the Frobenius form
+
+LaTeX label: `prop:qou-canonical-action-scale`
+
+`total` is the canonical action as a function of the state `ψ`, with `s = S(ψ)` and `v = 𝒟ψ`.
+Replace the Frobenius form `f` by `lam • f` and its curvature `Rint` by any `Rint'`. The state
+coupling is multiplied by `lam` and `tr(𝒟²)` does not change. If the coupling takes a
+non-zero-divisor value at some state, the new action is a multiple of the old one, as functions of
+the state, exactly when
+
+  `q tr(Rint') + tr(𝒟²) = lam (q tr(Rint) + tr(𝒟²))`,
+
+and the multiple is then `lam`. When the curvature does not change, this says
+`(lam - 1) (q tr(Rint) + tr(𝒟²)) = 0`.
+-/
+
+/-- The canonical action at the state `ψ`, with antipode `S` and Dirac operator `a X + b Y`. -/
+noncomputable def total (q a b : R) (X Y Rint S : Module.End R A) (f : A →ₗ[R] R) (ψ : A) : R :=
+  action q a b X Y Rint f (S ψ) (twoTerm a b X Y ψ)
+
+/-- The part of the action that does not depend on the state: `q tr(R_∫) + tr(𝒟²)`. -/
+noncomputable def vacuum (q a b : R) (X Y Rint : Module.End R A) : R :=
+  q * LinearMap.trace R A Rint + LinearMap.trace R A (twoTerm a b X Y ^ 2)
+
+theorem total_eq (q a b : R) (X Y Rint S : Module.End R A) (f : A →ₗ[R] R) (ψ : A) :
+    total q a b X Y Rint S f ψ = vacuum q a b X Y Rint + f (S ψ * twoTerm a b X Y ψ) := by
+  rw [total, action, coupling, map_add, trace_rankOne, vacuum]
+  ring
+
+/-- **The canonical action and the scale of the Frobenius form.** -/
+theorem proportional_iff (q a b : R) (X Y Rint Rint' S : Module.End R A) (f : A →ₗ[R] R)
+    (lam : R) (hreg : ∃ ψ, f (S ψ * twoTerm a b X Y ψ) ∈ nonZeroDivisors R) (mu : R) :
+    (∀ ψ, total q a b X Y Rint' S (lam • f) ψ = mu * total q a b X Y Rint S f ψ) ↔
+      mu = lam ∧ vacuum q a b X Y Rint' = lam * vacuum q a b X Y Rint := by
+  simp only [total_eq, LinearMap.smul_apply, smul_eq_mul]
+  constructor
+  · intro h
+    have h0 : vacuum q a b X Y Rint' = mu * vacuum q a b X Y Rint := by simpa using h 0
+    obtain ⟨ψ, hψ⟩ := hreg
+    have hmu : mu = lam := by
+      refine sub_eq_zero.mp ((mem_nonZeroDivisors_iff_right.mp hψ) _ ?_)
+      linear_combination h0 - h ψ
+    exact ⟨hmu, hmu ▸ h0⟩
+  · rintro ⟨rfl, h⟩ ψ
+    rw [h]; ring
+
+/-- If the curvature of the form is unchanged, the rescaled action is a multiple of the old one only
+when `lam - 1` kills the state-independent part. -/
+theorem not_proportional (q a b : R) (X Y Rint S : Module.End R A) (f : A →ₗ[R] R)
+    (lam : R) (hreg : ∃ ψ, f (S ψ * twoTerm a b X Y ψ) ∈ nonZeroDivisors R)
+    (hv : (lam - 1) * vacuum q a b X Y Rint ≠ 0) :
+    ¬ ∃ mu : R, ∀ ψ, total q a b X Y Rint S (lam • f) ψ = mu * total q a b X Y Rint S f ψ := by
+  rintro ⟨mu, h⟩
+  have := ((proportional_iff q a b X Y Rint Rint S f lam hreg mu).mp h).2
+  exact hv (by linear_combination -this)
+
+/-- The hypotheses of `not_proportional` hold for `A = R = ℤ`, `X = S = f = id`, `Y = Rint = 0`,
+`a = 1` and `lam = 2`. -/
+theorem not_unique_up_to_scalar :
+    ¬ ∃ mu : ℤ, ∀ ψ : ℤ,
+      total (1 : ℤ) 1 0 LinearMap.id 0 0 LinearMap.id ((2 : ℤ) • LinearMap.id) ψ
+        = mu * total (1 : ℤ) 1 0 LinearMap.id 0 0 LinearMap.id LinearMap.id ψ := by
+  refine not_proportional _ _ _ _ _ _ _ _ _ ⟨1, ?_⟩ ?_
+  · simp [twoTerm]
+  · have : (twoTerm (1 : ℤ) 0 (LinearMap.id : Module.End ℤ ℤ) 0) = 1 := by
+      ext; simp [twoTerm]
+    simp [vacuum, this]
+
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-canonical-action.ts
 end QOU.CanonicalAction
