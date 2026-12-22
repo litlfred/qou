@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-stock-paragraph",
+  "branch": "claude/stock-paragraph",
+  "pr": 17697,
+  "prClosedAt": "2026-12-22T23:52:27Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T23:17:34Z",
+    "commit": "366441450d2b168a0f123f53dfbee049474a9a41",
+    "base": "a50fc9dc1ac2ff18a6b23505996f9ca415c733d7",
+    "builder": "agent"
+  }
+}

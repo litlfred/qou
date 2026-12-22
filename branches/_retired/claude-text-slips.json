@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-text-slips",
+  "branch": "claude/text-slips",
+  "pr": 17660,
+  "prClosedAt": "2026-12-22T22:21:04Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T23:47:33Z",
+    "commit": "fb145db1a9f030c59bb533e68831b604dc48042f",
+    "base": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "builder": "agent"
+  }
+}
