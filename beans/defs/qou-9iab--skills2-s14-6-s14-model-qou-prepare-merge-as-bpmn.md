@@ -2,7 +2,7 @@
 # qou-9iab
 $schema: bean/1.0.0
 title: '[SKILLS2 S14] Model qou-prepare-merge as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - skills2
     - compute-accuracy
 created_at: 2026-10-04T16:35:52Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-22T22:18:23Z
 parent: qou-7vh1
 ---
 
@@ -27,3 +27,7 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 ## Round-3 note 2026-12-15
 
 Platform work (BPMN model of prepare-merge), not qou content. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Writing processes/tools/prepare-merge.bpmn: one activity per step of .claude/commands/prepare-merge.md (§1 to §7), each bound to the skill it runs. A step-parity check compares the command headings with the activities. The command file is unchanged, so no text moves.
