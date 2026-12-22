@@ -1,12 +1,12 @@
 ---
 # qou-tpcm
-$schema: bean/1.0.0
-title: 'Build the n-p coordinate operators from the braid generator on a tensor power (drain the admitted T4 files of PRs 15489, 15821)'
+title: Build the n-p coordinate operators from the braid generator on a tensor power (drain the admitted T4 files of PRs 15489, 15821)
 status: todo
 type: task
 priority: low
 created_at: 2026-12-19T10:30:00Z
-updated_at: 2026-12-19T10:30:00Z
+updated_at: 2026-12-22T11:20:29Z
+parent: qou-rtxm
 ---
 
 Owner card tap 2026-12-19 10:22Z (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYBpHHnTQcnGokqANT6KnPt, card cmsg_011bkBLBMGfXd4kzKFRJBWKu6T5KqnxLp14KRivUsj27rV), option "Admit the coordinate files".

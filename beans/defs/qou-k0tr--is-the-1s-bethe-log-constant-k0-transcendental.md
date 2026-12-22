@@ -1,6 +1,5 @@
 ---
 # qou-k0tr
-$schema: bean/1.0.0
 title: 'OPEN: is the 1S Bethe-log constant k0 transcendental? (each truncation is, given Baker)'
 status: todo
 type: epic
@@ -10,7 +9,8 @@ tags:
     - transcendence
     - hydrogen
 created_at: 2026-12-19T15:30:00Z
-updated_at: 2026-12-19T17:35:00Z
+updated_at: 2026-12-22T11:20:25Z
+parent: b9cj
 ---
 
 Open conjecture. Do not complete this bean until the mathematics closes (AGENTS.md 13a).

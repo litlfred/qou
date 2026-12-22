@@ -1,6 +1,5 @@
 ---
 # qou-t3bo
-$schema: bean/1.0.0
 title: Exact test of body order equals jet degree for the deuteron and 4He
 status: todo
 type: task
@@ -8,7 +7,8 @@ priority: normal
 tags:
     - braid-pullback-t3
 created_at: 2026-12-15T20:30:00Z
-updated_at: 2026-12-22T11:10:00Z
+updated_at: 2026-12-22T11:20:20Z
+parent: qou-10v9
 ---
 
 conj:bond-order-eq-jet-degree now has a defined left side, the cluster n-body terms V_n of def:cluster-n-body-term (Mobius inversion of the Markov traces of the sub-braids). The right side gr_n needs the jet-prefix filtration fixed by card 13 (Wedderburn block idempotents, conj:jet-prefix-gb-filtration).

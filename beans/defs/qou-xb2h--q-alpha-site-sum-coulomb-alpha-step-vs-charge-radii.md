@@ -1,14 +1,15 @@
 ---
 # qou-xb2h
-$schema: bean/1.0.0
 title: 'Q_alpha: why the site-sum Coulomb alpha step overshoots by ~3 MeV (test against charge radii, no fit)'
 status: in-progress
 type: task
-created_at: 2026-12-22T09:30:00Z
-updated_at: 2026-12-22T09:30:00Z
+priority: normal
 tags:
     - nuclear
     - bulk-coefficients
+created_at: 2026-12-22T09:30:00Z
+updated_at: 2026-12-22T11:20:51Z
+parent: qou-0uga
 ---
 
 Claimed 2026-12-22 by thread "Re-derive the bulk binding terms" (session https://claude.ai/code/session_01Qmmkt5Q8PTYuwgBRYErQf3). This is the recommended option on the owner's open card ("Which Q_alpha lead should I chase next?").

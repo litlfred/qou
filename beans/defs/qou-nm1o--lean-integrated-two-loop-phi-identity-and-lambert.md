@@ -1,11 +1,12 @@
 ---
 # qou-nm1o
-$schema: bean/1.0.0
 title: 'Lean: integrated two-loop Phi identity and Lambert W inversion'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-18T18:51:10Z
-updated_at: 2026-12-18T18:51:10Z
+updated_at: 2026-12-22T11:20:28Z
+parent: qou-rtxm
 ---
 
 

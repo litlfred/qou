@@ -1,6 +1,5 @@
 ---
 # qou-jaqj
-$schema: bean/1.0.0
 title: 'Drain result-completeness: molecular-construction'
 status: in-progress
 type: task
@@ -9,7 +8,8 @@ tags:
     - result-completeness
     - proof-drain
 created_at: 2026-12-07T23:29:32Z
-updated_at: 2026-12-08T01:15:04Z
+updated_at: 2026-12-22T11:20:19Z
+parent: qou-lpep
 ---
 
 Claimed by thread 'Drain molecular and binding-algorithm proofs' (https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgNFvd5NCQDxfviCe7EXUEbz), 2026-12-07.

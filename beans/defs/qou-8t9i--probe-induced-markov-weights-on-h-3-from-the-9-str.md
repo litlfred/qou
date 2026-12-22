@@ -1,12 +1,12 @@
 ---
 # qou-8t9i
-$schema: bean/1.0.0
 title: 'Probe: induced Markov weights on H_3 from the 9-strand Q_beta coupler via conditional expectation (pre-registered, no target)'
 status: draft
 type: task
 priority: normal
 created_at: 2026-12-03T13:02:43Z
-updated_at: 2026-12-03T13:11:46Z
+updated_at: 2026-12-22T11:20:20Z
+parent: qou-10v9
 ---
 
 From the 2026-12-03 review (thread 'Vet nine-gap closure proposals').

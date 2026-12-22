@@ -1,16 +1,16 @@
 ---
 # qou-5m3s
-$schema: bean/1.0.0
 title: 'Discharge FccBallSurfaceEnergySmall: surface-layer self-energy E(h,h) = o(A) for FCC ball fillings'
 status: in-progress
 type: task
-parent: qou-5m3c
+priority: normal
 tags:
     - lean
     - coulomb
     - number-theory
 created_at: 2026-12-15T20:30:00Z
-updated_at: 2026-12-15T21:40:00Z
+updated_at: 2026-12-22T11:20:47Z
+parent: qou-rtxm
 ---
 
 Tracks the one premise of fccBall_madelung (QOU/Transcendental/FccMadelung/MadelungAssembly.lean,
@@ -35,3 +35,7 @@ Progress 2026-12-15 (PR #15066, owner card 21:09Z "PR now, discharge as follow-u
 
 ## Done when
 FccBallSurfaceEnergySmall is an instance proved in Lean, sorry-free, standard axioms, so fccBall_madelung is unconditional.
+
+
+
+Filing note 2026-12-22: its old parent qou-5m3c was a task, which beans does not accept as a parent, so it is now filed under milestone qou-rtxm. It still belongs with qou-5m3c (Madelung coefficient 5M/3).

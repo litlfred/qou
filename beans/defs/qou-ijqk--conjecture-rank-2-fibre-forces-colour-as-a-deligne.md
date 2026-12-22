@@ -1,11 +1,12 @@
 ---
 # qou-ijqk
-$schema: bean/1.0.0
 title: 'Conjecture: rank-2 fibre forces colour as a Deligne factor (flavour ⊠ Sp(A2))'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-18T19:23:54Z
-updated_at: 2026-12-18T19:23:54Z
+updated_at: 2026-12-22T11:20:25Z
+parent: b9cj
 ---
 
 
