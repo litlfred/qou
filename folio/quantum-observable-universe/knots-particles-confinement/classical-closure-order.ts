@@ -8,6 +8,7 @@ export default proposition({
   cites: ["jones1987"],
   tags: ["confinement", "ilp", "markov-trace", "symmetric-group", "classical-limit", "twist-cost"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The value t(pi) = z^cost(pi) at q = 1 is now proved, over any commutative ring and for every z: `QOU.ClassicalClosureOrder.tr_word` in `QOU/Confinement/ClassicalMarkovTrace.lean`. This supersedes the word \"cited\" in the 2026-12-14 note." },
     {
       kind: "note",
       date: "2026-12-14",
