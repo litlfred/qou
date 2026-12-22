@@ -25,8 +25,8 @@ ring, with `s` a unit, `s² − s⁻²` and `[2M]!` units:
 
 So the family `(R_{ρσ})` is the action of the universal R-matrix on pairs of modules: it is
 quasitriangular for the coproduct [kassel1995, Th. VIII.2.4 and XVII.4]. The element itself lies in
-a completion of `U_q ⊗ U_q`, which is not constructed; every finite-weight module sees only the
-truncated sum above.
+a completion of `U_q ⊗ U_q`, built in `QuantumSl2UniversalR`; every finite-weight module sees only
+the truncated sum above.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII–VIII, XVII
 -/

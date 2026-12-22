@@ -33,7 +33,7 @@
     "quantum-group",
     "braiding"
   ],
-  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.finiteDim_braiding",
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.rMatrix_braiding_structure",
   "text": "r-matrix-braiding-structure.md",
   "leanSource": "r-matrix-braiding-structure.lean",
   "provenance": "authored"

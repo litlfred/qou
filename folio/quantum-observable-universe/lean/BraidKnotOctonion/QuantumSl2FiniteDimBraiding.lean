@@ -1,4 +1,4 @@
-import BraidKnotOctonion.QuantumSl2WeightBraidAction
+import BraidKnotOctonion.QuantumSl2UniversalR
 import MathlibExt.UqSl2CompleteReducibility
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Data.Int.Interval
@@ -14,7 +14,9 @@ weight `−qⁿ`) is a weight module (`exists_wtRep`). The results of `QuantumSl
 * `finiteDim_yang_baxter`: `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂` on any three such modules;
 * `finiteDim_braiding`: `σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid
   group on `n + 2` strands to `GL(M^{⊗(n+2)})`, for every such `M` and every `n`
-  [kassel1995, Ch. X.6 and XVII]. Different factors are the case `M = M₁ ⊕ ⋯ ⊕ M_r` (`rOp_dsum`).
+  [kassel1995, Ch. X.6 and XVII]. Different factors are the case `M = M₁ ⊕ ⋯ ⊕ M_r` (`rOp_dsum`);
+* `rMatrix_braiding_structure`: the universal R-matrix, one element of the completed tensor square,
+  is quasitriangular and satisfies Yang–Baxter, and `Ř` above is the flip of its action.
 
 The field is used only here, to produce the weight decomposition that the ring theorems take as
 their hypothesis. Over `ℤ[q, q⁻¹]` it can fail: in `V_0 ⊕ V_2`, with weight vectors `v` and
@@ -311,6 +313,31 @@ theorem finiteDim_braiding {𝕜 : Type u} [Field 𝕜] {s si : 𝕜} {M : Type 
   exact ⟨ρ', k, rfl, hk,
     rCheckWt_intertwines ρ' ρ' hu hk.1 hk.2 fun j _ => isUnit_qfactOf hs hsi _,
     fun n => ⟨weightBraidAction ρ' hu hk hf n, weightBraidAction_σ ρ' hu hk hf n⟩⟩
+
+/-- **The braiding structure of the universal R-matrix.** For `q = s²`, `s` not a root of unity,
+the element `R` of the completed tensor square of `U_q(sl₂)` is invertible, satisfies the three
+quasitriangularity axioms and `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`; and on every finite-dimensional type-1
+module `M`, `σ_i ↦ Ř = P R` represents the braid group on `n + 2` strands on `M^{⊗(n+2)}`
+[kassel1995, §VIII.2, Ch. X.6, XVII]. -/
+theorem rMatrix_braiding_structure {𝕜 : Type u} [Field 𝕜] {s si : 𝕜} (h2 : (2 : 𝕜) ≠ 0)
+    (hs : Generic s) (hsi : s * si = 1) :
+    (IsUnit (universalR hsi) ∧
+      (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
+      comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) ∧
+      comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
+      leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
+        leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi)) ∧
+    ∀ (M : Type u) [AddCommGroup M] [Module 𝕜 M] [FiniteDimensional 𝕜 M]
+      (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)), IsTypeOne ρ →
+      ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧
+        rmat ρ' ρ' k = (universalR hsi).1 (⟨Module.End 𝕜 M, ρ'⟩, ⟨Module.End 𝕜 M, ρ'⟩) ∧
+        ∀ n, ∃ β : BraidGroup (n + 1) →* (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ,
+          ∀ i : Fin (n + 1), ((β (σ i) : (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ) :
+            Module.End 𝕜 (TPow 𝕜 M (n + 2))) = strand (rCheckWt ρ' ρ' k) n i := by
+  refine ⟨universalR_quasitriangular (isUnit_sub hs hsi) (isUnit_qfactOf hs hsi), ?_⟩
+  intro M _ _ _ ρ hρ
+  obtain ⟨ρ', k, h1, hk, -, h3⟩ := finiteDim_braiding h2 hs hsi ρ hρ
+  exact ⟨ρ', k, h1, (rAt_eq ⟨Module.End 𝕜 M, ρ'⟩ ⟨Module.End 𝕜 M, ρ'⟩ (Or.inl hk.1)).symm, h3⟩
 
 end Braid
 
