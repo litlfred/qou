@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:46:09Z
+updated_at: 2026-12-22T16:52:27Z
 parent: qou-swrm
 ---
 
@@ -514,3 +514,7 @@ Lane B1 (open conjectures, older half): qou-r111, qou-cons (PR #17306 merged) an
 Lane F5 (36 items): 7 closed as already on main. Five Lean results are on branch claude/project-thread-khtbm3 (81793316f7), waiting on an owner card to open one PR: gauge self-coupling values (cr2v, v1me, 5e3y), tangent-number top window (qc3e, conjecture C1), lepton words in S3 (xs4g), figure-eight Stokes integrality and determinant (s5qs), all-nuclei bond shadow (qqm4). Strangler diff clean on 14 ratchets, KG check PASS. p9vd is covered by PR 16421. The other items were read, not worked: they are open conjectures or named choices with no proof route recorded.
 
 2026-12-22 (thread "Complete the universe chapter, blocks A–M"): 19 of the 20 assigned items closed as already on main; ten agreement reviews in PR #17402, handed to the merge steward; two jet results on an owner card. Next: self-serve pool.
+
+## 2026-12-22T16:52Z thread "Drain the exposition backlog lane"
+
+Lane C (exposition): 40 of 223 closed (ga2n, sq0y with PR 17282). PR 17376 (page of Lean files without a block) merged. 24 rewording PRs, 17350 to 17373, wait on an owner merge card.

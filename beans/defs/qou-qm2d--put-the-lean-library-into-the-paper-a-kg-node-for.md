@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-28T20:57:55Z
-updated_at: 2026-12-22T16:15:07Z
+updated_at: 2026-12-22T16:52:27Z
 parent: qou-lpep
 ---
 
@@ -48,3 +48,7 @@ First pass, UGB + Leitner2005 (26 modules): only `UGB.GrobnerShirshov.AlgOps` is
 ## 2026-12-22T16:15Z thread "Drain the exposition backlog lane"
 
 Page listing the Lean files no block names: PR 17376 (issue #17304, DR-1177), 12,171 files in 42 subjects at /en/lean/without-blocks/. Generated at publish from scripts/lean-kg-coverage.py; a file leaves it once a block names it. Blocks are still written topic by topic when the owner asks.
+
+## 2026-12-22T16:52Z thread "Drain the exposition backlog lane"
+
+PR 17376 merged (8c763f7a9ba7108968b12ab6d6dd56dbf21acd92).

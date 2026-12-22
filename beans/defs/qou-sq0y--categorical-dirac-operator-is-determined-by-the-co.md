@@ -2,13 +2,13 @@
 # qou-sq0y
 $schema: bean/1.0.0
 title: Categorical Dirac operator is determined by the connection, q and the Reeb derivation
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
     - lean
 created_at: 2026-12-08T00:29:36Z
-updated_at: 2026-12-22T11:05:05Z
+updated_at: 2026-12-22T16:52:27Z
 parent: qou-u3jb
 ---
 
@@ -25,3 +25,7 @@ Lean proof ready, not yet in a PR: /mnt/project-files/exposition-lane/batch2/cat
 ## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
 
 Statement and narrative proof drafted beside the Lean in /mnt/project-files/exposition-lane/batch2/ (categorical-dirac-operator-unique*.md). Waiting for the owner's card on opening the PR (posted 2026-12-22).
+
+## 2026-12-22T16:52Z thread "Drain the exposition backlog lane"
+
+Done. PR 17282 merged to main (41b799307f, owner card 2026-12-22 14:46Z). The block is now a proposition with a compiled Lean proof, an explanatory narrative proof and a recorded agreement verdict.
