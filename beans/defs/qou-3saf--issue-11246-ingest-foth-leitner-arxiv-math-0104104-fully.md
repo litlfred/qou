@@ -55,3 +55,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 - Prop 5.6 and Thm 7.2: leaves do not fill Sp(n), since kappa has rank 7+8(n-2) at a rotation (E5.5, E7.1). Proved in the text only.
 - Thm 5.7: false for every n >= 3 (text; Lean pair for n = 3).
 Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds (the Lie algebra case is `SchoutenLie`: anti-symmetry and Leibniz; Jacobi not yet); Thm 6.1. Also: E5.1 says that Sp(n) "cannot act on the left" on Sigma\Sp(n); g.Sigma h = Sigma h g^-1 is a left action, so the sentence is too strong (wording change, needs the owner).
+
+2026-12-22 23:20Z: three of the open parts are now in Lean, on local branch fl-lean-2 (bundle /mnt/project-files/leitner-lean-2026-12-22/fl-lean-2.bundle, contains fl-lean): `LeafRank.rank_kappaR_rotG` (rank 7+8(n-2)), `LeafRank.rank_alephR_rotG` and `theorem_5_7_false` (every n >= 3), `SchoutenLie.prop_3_2` (existence, uniqueness, Jacobi for a finite free Lie algebra). Owner card asking whether they join the errata PR: posted 23:18Z, unanswered. Still open: Prop 3.2 on manifolds, Thm 6.1, the E5.1 wording.
