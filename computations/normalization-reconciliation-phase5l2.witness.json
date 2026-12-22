@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:47:27.309781+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T20:17:19.643093+00:00",
+  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
   "assertions": [
     {
       "name": "phase_5l_2_simple_reconciliation_refuted",
@@ -11,28 +11,39 @@
       "passed": true,
       "tolerance": "0.5",
       "unit": "dimensionless (refutation-confirmed boolean)",
-      "source": "Phase 5l.2 reconciliation probe: tested two simple hypotheses for relating Phase 5l.1's symbolic T(B_p, q) (Wenzl-bridge SYMBOLIC) to canonical tr_M^3(𝓑_p, q) (Phase 5l, mpfr-50-dps NUMERIC):\n  Hyp A: T evaluated at q — rel.spread = 5.9127e-02\n  Hyp B: T evaluated at q^2 — rel.spread = 8.0881e-01\nBoth spreads exceed 0.1% across the 5-point substrate window, refuting the simple-multiplicative-constant hypothesis for both q and q^2 interpretations.  The Wenzl-bridge symbolic implementation uses a deeper convention mismatch — likely a different normalization of y_λ that depends on partition structure as well as q.  Verdict: both-hypotheses-falsified.  Reconciliation now queued as a research task (no longer a simple normalization-constant fix)."
+      "source": "Phase 5l.2 reconciliation probe: tested two simple hypotheses for relating Phase 5l.1's symbolic T(B_p, q) (Wenzl-bridge SYMBOLIC) to canonical tr_M^3(𝓑_p, q) (Phase 5l, mpfr-50-dps NUMERIC):\n  Hyp A: T evaluated at q — rel.spread = 4.9692e-01\n  Hyp B: T evaluated at q^2 — rel.spread = 2.5684e-01\nBoth spreads exceed 0.1% across the 5-point substrate window, refuting the simple-multiplicative-constant hypothesis for both q and q^2 interpretations.  The Wenzl-bridge symbolic implementation uses a deeper convention mismatch — likely a different normalization of y_λ that depends on partition structure as well as q.  Verdict: both-hypotheses-falsified.  Reconciliation now queued as a research task (no longer a simple normalization-constant fix)."
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 68,
   "computation": "normalization-reconciliation-phase5l2",
   "scriptFile": "normalization_reconciliation_phase5l2.py",
   "scriptHash": "5a01e0153069",
-  "scriptCommitSha": "bd1bdfe0583787dcbaaaa0a6d7b40a50159cdfb6",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/normalization_reconciliation_phase5l2.py"
+    ],
+    "reproduce": "python3 -u computations/normalization_reconciliation_phase5l2.py"
   },
   "description": "Phase 5l.2: normalization reconciliation between the Phase 5l.1 structural T(B_p, q) (Wenzl-bridge symbolic) and the canonical Phase 5l tr_M^3(𝓑_p, q) (mpfr-50-dps numeric).  Tests two hypotheses: (A) the ratio tr_M^3(𝓑_p, q) / T(B_p, q) is q-independent (simple multiplicative constant); (B) the symbolic T uses Q = q^2 convention, so tr_M^3(𝓑_p, q) / T(B_p, q^2) is q-independent.  If either holds, gives the closed-form normalization for promoting Phase 5l.1's symbolic T to canonical tr_M^3.",
   "auditOnly": "docs/audits/2026-05-20-constit-factor-closure-chain.md",
@@ -40,61 +51,63 @@
     "hypothesis_A_ratios": [
       {
         "q": 1.05,
-        "ratio": 1.0919290455372799,
-        "ratio_str": "1.09192904553727983666321632802"
+        "ratio": 1.539052035353688,
+        "ratio_str": "1.53905203535368807448119745695"
       },
       {
         "q": 1.08,
-        "ratio": 1.1247095256063921,
-        "ratio_str": "1.12470952560639212742406167047"
+        "ratio": 1.8311787409895606,
+        "ratio_str": "1.83117874098956053518800294515"
       },
       {
         "q": 1.1099785827513808,
-        "ratio": 1.1455512501767808,
-        "ratio_str": "1.14555125017678092316104618904"
+        "ratio": 2.1000053066271867,
+        "ratio_str": "2.10000530662718672357950651007"
       },
       {
         "q": 1.13,
-        "ratio": 1.1538528475039436,
-        "ratio_str": "1.15385284750394349474341114791"
+        "ratio": 2.2660004334980974,
+        "ratio_str": "2.26600043349809724512234392074"
       },
       {
         "q": 1.17,
-        "ratio": 1.1590396208204772,
-        "ratio_str": "1.1590396208204771585820614363"
+        "ratio": 2.5625832624053966,
+        "ratio_str": "2.56258326240539658486864923983"
       }
     ],
-    "hypothesis_A_relative_spread": 0.059127402791719574,
-    "hypothesis_A_mean_ratio": 1.1350164579289748,
+    "hypothesis_A_relative_spread": 0.49691675795283274,
+    "hypothesis_A_mean_ratio": 2.0597639557747858,
     "hypothesis_B_ratios": [
       {
         "q": 1.05,
-        "ratio": 0.779541187065617,
-        "ratio_str": "0.77954118706561707635901643749"
+        "ratio": 1.3618727774206596,
+        "ratio_str": "1.36187277742065950988476901067"
       },
       {
         "q": 1.08,
-        "ratio": 0.6591026137908015,
-        "ratio_str": "0.659102613790801523829708115665"
+        "ratio": 1.4282997328557892,
+        "ratio_str": "1.42829973285578920171266417324"
       },
       {
         "q": 1.1099785827513808,
-        "ratio": 0.5388074796723878,
-        "ratio_str": "0.538807479672387842423234515076"
+        "ratio": 1.3864043198009484,
+        "ratio_str": "1.38640431980094825273291149841"
       },
       {
         "q": 1.13,
-        "ratio": 0.4628361746498429,
-        "ratio_str": "0.462836174649842876916824887261"
+        "ratio": 1.310589076326824,
+        "ratio_str": "1.31058907632682404004784301927"
       },
       {
         "q": 1.17,
-        "ratio": 0.33121532584476815,
-        "ratio_str": "0.331215325844768158503781528703"
+        "ratio": 1.090417598306188,
+        "ratio_str": "1.09041759830618800540638728065"
       }
     ],
-    "hypothesis_B_relative_spread": 0.8088136593088644,
-    "hypothesis_B_mean_ratio": 0.5543005562046835,
+    "hypothesis_B_relative_spread": 0.25684366782089,
+    "hypothesis_B_mean_ratio": 1.3155167009420818,
     "verdict": "both-hypotheses-falsified"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

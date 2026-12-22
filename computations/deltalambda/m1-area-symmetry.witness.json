@@ -181,5 +181,10 @@
  ],
  "passed": 5,
  "total": 5,
- "ms": 5841
+ "ms": 9222,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:30:47.452866+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_area_symmetry.py",
+ "scriptHash": "f540ee19978d",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

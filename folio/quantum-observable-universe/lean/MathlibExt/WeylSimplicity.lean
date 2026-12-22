@@ -523,7 +523,7 @@ of fractions `K`, `q ∈ Aˣ`, and `k` a field of characteristic `0` that is an 
 `𝔰𝔩_{n+1}`-module over `k` of the same highest weight have the same weight multiplicities. -/
 theorem weight_multiplicity_typeA {n : ℕ} {A K V N : Type u} [CommRing A] [IsDomain A]
     [IsPrincipalIdealRing A] {q : Aˣ} [CommRing K] [Algebra A K] [IsFractionRing A K]
-    [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower A K V]
+    [AddCommGroup V] [Module K V]
     [Algebra A k]
     (hq : Units.map (algebraMap A k).toMonoidHom q = 1) [AddCommGroup N] [Module k N]
     {lam : Fin n → ℤ}
@@ -531,8 +531,10 @@ theorem weight_multiplicity_typeA {n : ℕ} {A K V N : Type u} [CommRing A] [IsD
     {v : V} (hv : ρ.IsHighest lam v) (hv0 : v ≠ 0)
     {σ : QWt (1 : kˣ) (cartanA n) (fun _ => 1) (Module.End k N)} {w : N}
     (hw : σ.IsHighest lam w) (hw0 : w ≠ 0) (μ : Fin n → ℤ) :
-    Module.finrank K (LinearMap.range (ρ.P μ)) = Module.finrank k (LinearMap.range (σ.P μ)) :=
-  weight_multiplicity_classical hq (htA n) (fun i => by rw [htA_root]; norm_num)
+    Module.finrank K (LinearMap.range (ρ.P μ)) = Module.finrank k (LinearMap.range (σ.P μ)) := by
+  letI : Module A V := Module.compHom V (algebraMap A K)
+  haveI : IsScalarTower A K V := ⟨fun c x y => by rw [Algebra.smul_def, mul_smul]; rfl⟩
+  exact weight_multiplicity_classical hq (htA n) (fun i => by rw [htA_root]; norm_num)
     (fun _ _ _ _ _ h => isSimple_typeA h) hv hv0 hw hw0 μ
 
 end QWt

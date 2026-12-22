@@ -177,12 +177,6 @@ def main():
             "heine_terms": HEINE_TERMS,
             "tolerance": "1e-45",
         },
-        "assertions": {
-            "T1_shape": True, "T2_chi": True, "T3_antipodal": True,
-            "T4_toroidal_tower": True, "T5_elliptic_k_eq_2g": True,
-            "T6_neumann_mode_not_g": True, "T7_order": True,
-            "T8_classical_ceiling": True,
-        },
         "assumed_not_derived": [
             "A1: strand radial ratio r1/r2 = q0 (bar-conjugate pair v, 1/v)",
             "A2: axial separation d^2 = r1*r2 (maps to the derived pp-nn "
@@ -193,9 +187,23 @@ def main():
             "direction (r1+r2, d) = ([2]_v, 1) has tan = z, sin = g)",
         ],
     }
-    WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "probe_toroidal_reeb_deformation", witness, script_path=__file__
-    ).save()
+    )
+    tol = "1e-45"
+    wb.add_assertion("T1_Delta_eq_square_of_v_minus_inverse", n(Delta), n((v - 1 / v) ** 2), tol)
+    wb.add_assertion("T1_Delta_eq_2_cosh_minus_2", n(Delta), n(2 * (mp.cosh(eta0) - 1)), tol)
+    wb.add_assertion("T2_chi_eq_cosh_plus_half", n(chi), n(mp.cosh(eta0) + mp.mpf(1) / 2), tol)
+    wb.add_assertion("T3_antipodal_amplitude", n(mp.sqrt(r1 * r2) / d_max), n(g_landed), tol)
+    wb.add_assertion("T3_chord_square", n(d_max**2), n(1 + two_v**2), tol)
+    wb.add_assertion("T4_toroidal_tower", n(g_tower), n(g_landed), tol)
+    wb.add_assertion("T5_elliptic_form", n(Q_half), n(rhs), tol)
+    wb.add_assertion("T6_neumann_mode_not_g", abs(neumann_mode - g_landed) > mp.mpf("0.3"), True)
+    wb.add_assertion("T7_Delta_eq_eta_squared_to_order_4", abs(Delta - eta0**2) < eta0**4, True)
+    wb.add_assertion("T7_headroom_eq_tenth_Delta_to_order_2",
+                     abs(headroom - Delta / 10) < (Delta / 10) ** 2 * 20, True)
+    wb.add_assertion("T8_classical_ceiling", n(S_cl / mp.pi), n(g_cl), tol)
+    wb.save()
 
 
 if __name__ == "__main__":

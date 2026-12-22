@@ -103,5 +103,14 @@
     "PR #4707",
     "PR #4708"
   ],
-  "timestamp": "2026-08-07T23:59:40+00:00"
+  "timestamp": "2026-12-22T18:54:55+00:00",
+  "scriptFile": "one_loop_c_sigma_percusp_dissolution_probe.py",
+  "scriptHash": "0316c5f00105",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:54:55.606880+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
