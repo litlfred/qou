@@ -20,3 +20,10 @@ Task: formalise, ring-first, that the five factors of the corrected pentagon cor
 
 ## 2026-12-22 claimed
 Claimed by lane 3 of the citation drain (thread "Prove cited results in Lean"). Scope: ring-first cross-ratio form of the 2-3 move; no PR before an owner card.
+
+### Result (proved in Lean, not yet in a PR)
+- `QPlane q`: the completed quantum plane `ab = q·ba` is a ring (`qmul` is associative), a series with constant term 1 is a unit, and `e(a)b = b(1-a)e(a)`, `a e(b) = (1-b)e(b)a`, `a e(-ba) = (1+ba)e(-ba)a`.
+- Conjugating each factor's argument by the factors to its left gives `A = a, B = b(1-a)` on the left and `U = b, (1-b)C = -ba, (1-b)(1-C)T = a` on the right (`dressed_relations`).
+- The cross-ratios of the five tetrahedra of five points on the projective line satisfy the same three relations over any commutative ring (`shape_relations`), with left factors = the tetrahedra sharing the face 024 (omit 1, 3) and right factors = those around the axis 13 (omit 2, 0, 4). The relations determine B, C, T (`dressed_unique`) and every admissible pair is realised (`shape_points`).
+- Rogers form: with x = b, y = T the five arguments are x, y, xy, x(1-y)/(1-xy), y(1-x)/(1-xy), where C = xy/(xy-1). Checked by hand, not a Lean statement.
+- No -3/4 identification, no volume, no new block. Files: /mnt/project-files/backlog-lanes-2026-12-22-lane3/l71h/. Goes on the next grouped owner card of this thread.
