@@ -3,7 +3,7 @@
 
 Companion to ``QOU/Hecke/IsospinTwistFromBalancing.lean``.  Exact arithmetic only:
 ``fractions.Fraction`` for the identities and seminormal checks, ``mpmath`` at
-``mp.dps = 60`` at the proton-pinned ``q0`` (``q_parameter.Q_MP``) for the numbers.
+60-digit working precision at the proton-pinned ``q0`` (``q_parameter.Q_MP``) for the numbers.
 No float in any computation.  Emits no witness.
 
 Balancing on six strands: the twist on block lambda is  tau^6 * f_lambda,  f_lambda the
@@ -34,8 +34,6 @@ import mpmath as mp  # noqa: E402
 
 from framing_twist_channel_split_probe import (  # noqa: E402
     check_rep_and_twist, content_sum, eye, is_scalar, mm, standard_tableaux)
-
-mp.mp.dps = 60
 
 
 def classical_point_twist(lam, tv):
@@ -90,6 +88,11 @@ def determinant(q, t, sig, tau):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     print("1. full twist on seminormal (4,2), (3,3) at isospin parameter t")
     for tv in (Fraction(1), Fraction(-1), Fraction(11, 10), Fraction(-7, 5)):

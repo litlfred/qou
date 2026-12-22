@@ -83,62 +83,62 @@ def vol_component(name: str, dps: int | None = None) -> mp.mpf:
 def _emit_witness() -> None:
     from witness_base import WitnessBuilder
 
-    mp.mp.dps = COMPUTE_DPS
-    tol = mp.mpf(10) ** (-(COMPUTE_DPS - 5))
-    eight_G = 8 * kv.CATALAN_G_MPF  # Vol(L6a4) = 8·Catalan
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        tol = mp.mpf(10) ** (-(COMPUTE_DPS - 5))
+        eight_G = 8 * kv.CATALAN_G_MPF  # Vol(L6a4) = 8·Catalan
 
-    w = WitnessBuilder("sw-hyperbolicity-gate", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
-    )
-    # Record the gate decision + volume for every canonical knot/link.
-    table = {}
-    for nm in sorted(HYPERBOLIC | NON_HYPERBOLIC):
-        try:
-            hyp = is_hyperbolic(nm)
-            v = vol_component(nm)
-            table[nm] = {"hyperbolic": hyp, "vol_component": mp.nstr(v, 16)}
-        except Exception as e:  # noqa: BLE001
-            table[nm] = {"error": repr(e)}
-    w.add_data("hyperbolicity_gate", table)
+        w = WitnessBuilder("sw-hyperbolicity-gate", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
+        )
+        # Record the gate decision + volume for every canonical knot/link.
+        table = {}
+        for nm in sorted(HYPERBOLIC | NON_HYPERBOLIC):
+            try:
+                hyp = is_hyperbolic(nm)
+                v = vol_component(nm)
+                table[nm] = {"hyperbolic": hyp, "vol_component": mp.nstr(v, 16)}
+            except Exception as e:  # noqa: BLE001
+                table[nm] = {"error": repr(e)}
+        w.add_data("hyperbolicity_gate", table)
 
-    # Assertions encoding L4.
-    asserts = [
-        # Borromean L6a4 is hyperbolic and its gated volume is 8·G (the n=4
-        # magic-shell binding term Vol).
-        ("L6a4_hyperbolic_vol_eq_8G",
-         1 if (is_hyperbolic("L6a4")
-               and abs(vol_component("L6a4") - eight_G) < tol) else 0,
-         "Vol_component(L6a4) = 8·Catalan = magic-A n=4 term volume"),
-        # Trefoil (torus T(2,3)) is non-hyperbolic and gated to 0.
-        ("trefoil_nonhyperbolic_vol_zero",
-         1 if ((not is_hyperbolic("3_1"))
-               and vol_component("3_1") == 0) else 0,
-         "T(2,3) Seifert-fibered ⇒ D(z)=0 ⇒ Vol_component = 0"),
-        # Figure-eight is hyperbolic with positive volume.
-        ("fig8_hyperbolic_vol_positive",
-         1 if (is_hyperbolic("4_1") and vol_component("4_1") > 0) else 0,
-         "4_1 hyperbolic, Vol_component > 0"),
-        # The EW torus triplet is gated to 0 (VolDensity chain N/A there).
-        ("ew_torus_triplet_vol_zero",
-         1 if all(vol_component(t) == 0 for t in ("T(2,4)", "T(2,6)", "T(2,8)"))
-         else 0,
-         "W=T(2,4), Z=T(2,6), H=T(2,8) Seifert ⇒ Vol_component = 0"),
-    ]
-    for nm, computed, src in asserts:
-        w.add_assertion(nm, computed=computed, expected=1, source=src)
+        # Assertions encoding L4.
+        asserts = [
+            # Borromean L6a4 is hyperbolic and its gated volume is 8·G (the n=4
+            # magic-shell binding term Vol).
+            ("L6a4_hyperbolic_vol_eq_8G",
+             1 if (is_hyperbolic("L6a4")
+                   and abs(vol_component("L6a4") - eight_G) < tol) else 0,
+             "Vol_component(L6a4) = 8·Catalan = magic-A n=4 term volume"),
+            # Trefoil (torus T(2,3)) is non-hyperbolic and gated to 0.
+            ("trefoil_nonhyperbolic_vol_zero",
+             1 if ((not is_hyperbolic("3_1"))
+                   and vol_component("3_1") == 0) else 0,
+             "T(2,3) Seifert-fibered ⇒ D(z)=0 ⇒ Vol_component = 0"),
+            # Figure-eight is hyperbolic with positive volume.
+            ("fig8_hyperbolic_vol_positive",
+             1 if (is_hyperbolic("4_1") and vol_component("4_1") > 0) else 0,
+             "4_1 hyperbolic, Vol_component > 0"),
+            # The EW torus triplet is gated to 0 (VolDensity chain N/A there).
+            ("ew_torus_triplet_vol_zero",
+             1 if all(vol_component(t) == 0 for t in ("T(2,4)", "T(2,6)", "T(2,8)"))
+             else 0,
+             "W=T(2,4), Z=T(2,6), H=T(2,8) Seifert ⇒ Vol_component = 0"),
+        ]
+        for nm, computed, src in asserts:
+            w.add_assertion(nm, computed=computed, expected=1, source=src)
 
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    print("SW-residue hyperbolicity gate (L4)")
-    for nm in ("L6a4", "4_1", "6_2", "8_11", "3_1", "T(2,6)", "unknot"):
-        try:
-            print(f"  {nm:>8}: hyperbolic={is_hyperbolic(nm)!s:>5}  "
-                  f"Vol_component={mp.nstr(vol_component(nm), 10)}")
-        except ValueError as e:
-            print(f"  {nm:>8}: {e}")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        print("SW-residue hyperbolicity gate (L4)")
+        for nm in ("L6a4", "4_1", "6_2", "8_11", "3_1", "T(2,6)", "unknot"):
+            try:
+                print(f"  {nm:>8}: hyperbolic={is_hyperbolic(nm)!s:>5}  "
+                      f"Vol_component={mp.nstr(vol_component(nm), 10)}")
+            except ValueError as e:
+                print(f"  {nm:>8}: {e}")
+        _emit_witness()

@@ -55,19 +55,18 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 JET_WITNESS = HERE / "deltalambda-jet-filtration-magnitude.witness.json"
-Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
-RHO4 = mp.mpf("13.0316")         # ρ_strong(4) = B(⁴He)/B(²H), physical (frame-independent)
-C3 = mp.mpf("0.297")             # derived leading (h⁴) 3-body Borromean cluster, #4364
-COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, O(1) physical expectation
-# μ₄ across the three baselines G/Q/C (from mu3_target_frame_robustness_probe.py)
-MU4_BASELINES = [mp.mpf("-4.591"), mp.mpf("-2.554"), mp.mpf("-2.220")]
+    RHO4 = mp.mpf("13.0316")         # ρ_strong(4) = B(⁴He)/B(²H), physical (frame-independent)
+    C3 = mp.mpf("0.297")             # derived leading (h⁴) 3-body Borromean cluster, #4364
+    COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, O(1) physical expectation
+    # μ₄ across the three baselines G/Q/C (from mu3_target_frame_robustness_probe.py)
+    MU4_BASELINES = [mp.mpf("-4.591"), mp.mpf("-2.554"), mp.mpf("-2.220")]
 
 
 def qint(n):
@@ -75,6 +74,11 @@ def qint(n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = Q0 - 1 / Q0
     h2 = h * h
     rg4 = qint(3) * qint(4)                          # ρ_grad_G(4) = [3]_q·[4]_q, EXACT

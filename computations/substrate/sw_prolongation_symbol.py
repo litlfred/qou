@@ -88,55 +88,55 @@ def _emit_witness() -> None:
     from witness_base import WitnessBuilder
     from q_parameter import Q_50_DIGIT_STR as Qs
 
-    mp.mp.dps = COMPUTE_DPS
-    q = mp.mpf(Qs)
-    eta0 = mp.log(q)
-    tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        q = mp.mpf(Qs)
+        eta0 = mp.log(q)
+        tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
 
-    # Self-validation sequence: torus P_m, m = 1..7 (depth-2 Chebyshev).
-    torus = [_torus_P(m, eta0) for m in range(1, 8)]
-    rec = minimal_recurrence(torus)
-    self_ok = 0
-    detail = None
-    if rec is not None:
-        d, c = rec
-        expected_c1 = 2 * mp.cosh(2 * eta0)
-        # depth 2, kernel [-1, 2cosh(2η₀)]
-        if d == 2 and abs(c[0] + 1) < tol and abs(c[1] - expected_c1) < tol:
-            self_ok = 1
-        detail = {"depth": d, "c": [mp.nstr(x, 12) for x in c],
-                  "expected_c1_2cosh2eta": mp.nstr(expected_c1, 12)}
+        # Self-validation sequence: torus P_m, m = 1..7 (depth-2 Chebyshev).
+        torus = [_torus_P(m, eta0) for m in range(1, 8)]
+        rec = minimal_recurrence(torus)
+        self_ok = 0
+        detail = None
+        if rec is not None:
+            d, c = rec
+            expected_c1 = 2 * mp.cosh(2 * eta0)
+            # depth 2, kernel [-1, 2cosh(2η₀)]
+            if d == 2 and abs(c[0] + 1) < tol and abs(c[1] - expected_c1) < tol:
+                self_ok = 1
+            detail = {"depth": d, "c": [mp.nstr(x, 12) for x in c],
+                      "expected_c1_2cosh2eta": mp.nstr(expected_c1, 12)}
 
-    w = WitnessBuilder("sw-prolongation-symbol", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-05-keystone-prolongation-symbol-derivation.md"
-    )
-    w.add_parameter("q_0", Qs)
-    w.add_data("self_validation_torus_P", detail or {"recurrence": "none"})
-    w.add_data("binding_aD_status",
-               "only a_D^(4)=Family-A wired; a_D^(2),a_D^(3) gated on #1765 "
-               "per-knot λ(L) rule — test deferred until consumed")
-    w.add_assertion(
-        "machinery_recovers_chebyshev_depth2",
-        computed=self_ok, expected=1,
-        source="torus P_m → depth-2 recurrence c=[-1, 2cosh(2η₀)] recovered")
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        w = WitnessBuilder("sw-prolongation-symbol", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-05-keystone-prolongation-symbol-derivation.md"
+        )
+        w.add_parameter("q_0", Qs)
+        w.add_data("self_validation_torus_P", detail or {"recurrence": "none"})
+        w.add_data("binding_aD_status",
+                   "only a_D^(4)=Family-A wired; a_D^(2),a_D^(3) gated on #1765 "
+                   "per-knot λ(L) rule — test deferred until consumed")
+        w.add_assertion(
+            "machinery_recovers_chebyshev_depth2",
+            computed=self_ok, expected=1,
+            source="torus P_m → depth-2 recurrence c=[-1, 2cosh(2η₀)] recovered")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    from q_parameter import Q_50_DIGIT_STR as Qs
-    eta0 = mp.log(mp.mpf(Qs))
-    print("Keystone consistency tester (PR #1903)")
-    torus = [_torus_P(m, eta0) for m in range(1, 8)]
-    rec = minimal_recurrence(torus)
-    if rec:
-        d, c = rec
-        print(f"  self-test (torus P_m): depth {d}, kernel "
-              f"[{', '.join(mp.nstr(x, 10) for x in c)}]")
-        print(f"  expected depth 2, c=[-1, 2cosh(2η₀)={mp.nstr(2*mp.cosh(2*eta0),10)}]")
-    else:
-        print("  self-test FAILED to find a fixed-depth recurrence")
-    print("  binding a_D^(n): only n=4 wired; needs #1765 a_D^(2),a_D^(3)")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        from q_parameter import Q_50_DIGIT_STR as Qs
+        eta0 = mp.log(mp.mpf(Qs))
+        print("Keystone consistency tester (PR #1903)")
+        torus = [_torus_P(m, eta0) for m in range(1, 8)]
+        rec = minimal_recurrence(torus)
+        if rec:
+            d, c = rec
+            print(f"  self-test (torus P_m): depth {d}, kernel "
+                  f"[{', '.join(mp.nstr(x, 10) for x in c)}]")
+            print(f"  expected depth 2, c=[-1, 2cosh(2η₀)={mp.nstr(2*mp.cosh(2*eta0),10)}]")
+        else:
+            print("  self-test FAILED to find a fixed-depth recurrence")
+        print("  binding a_D^(n): only n=4 wired; needs #1765 a_D^(2),a_D^(3)")
+        _emit_witness()

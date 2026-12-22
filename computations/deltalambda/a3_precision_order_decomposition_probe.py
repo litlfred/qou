@@ -58,20 +58,24 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 JET_WITNESS = HERE / "deltalambda-jet-filtration-magnitude.witness.json"
-Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
-RHO3 = mp.mpf("3.8128")          # ρ_strong(3) = B(³H)/B(²H), physical (frame-independent)
-C3 = mp.mpf("0.297")             # derived leading (h⁴) Borromean 3-body cluster, #4364
-COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, the O(1) physical expectation for cluster coeffs
+    RHO3 = mp.mpf("3.8128")          # ρ_strong(3) = B(³H)/B(²H), physical (frame-independent)
+    C3 = mp.mpf("0.297")             # derived leading (h⁴) Borromean 3-body cluster, #4364
+    COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, the O(1) physical expectation for cluster coeffs
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = Q0 - 1 / Q0
     h2 = h * h
     rg3 = 1 + Q0 + Q0 ** 2                          # ρ_grad_G(3) = [3]_q, EXACT
