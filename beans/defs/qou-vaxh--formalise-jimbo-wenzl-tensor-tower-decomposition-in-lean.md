@@ -2,7 +2,7 @@
 # qou-vaxh
 $schema: bean/1.0.0
 title: Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -27,3 +27,4 @@ A ring-first Lean theorem: for q not a root of unity, H_n(q) is semisimple and V
 Backlog lane 2 (evening): the cited theorem is proved in Lean on branch lane2-markov-weights, for q not a root of unity (quantum Schur-Weyl duality for U_q(gl_N) with H_n(q), and its two-row case for U_q(sl2), QuantumSl2NotRootOfUnity.lean). Same theorem as qy9v. To be closed when that branch merges.
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).
+- 2026-12-22: claim released by "Build knot-theory Lean layer": backlog lane 2 holds the proof on branch lane2-markov-weights; close when that merges.
