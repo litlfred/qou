@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T19:46:31Z
+updated_at: 2026-12-22T19:56:41Z
 parent: qou-sdx0
 ---
 
@@ -37,3 +37,5 @@ _2026-12-22T19:01:57Z_ — Claimed by Antigravity swarm (Wave 3, Worker 2 — Ba
 _2026-12-22T19:23:21Z_ — Batch 1 READY PR #17567 (Refs #17565, head `b5dfdc3a8cda`, 8 probes / 17 quadrature/nsum sites -> 0 via exact analytical closed forms, KG-UPDATE PASS). Dispatched disjoint Batches 2 (`probes/`) and 3 (non-`probes/`).
 
 _2026-12-22T19:46:31Z_ — Batch 2 READY PR #17574 (Refs #17565, head `fe803180a5cf`, 10 `probes/` files / 15 quadrature sites -> 0; cumulative **18 probes, 32 quadrature sites** drained across #17567 + #17574, KG-UPDATE PASS). Rolling into Batch 4 (`probes/`).
+
+_2026-12-22T19:56:41Z_ — Batch 3 READY PR #17576 (Refs #17565, head `b09a84be8a2b`, 11 non-`probes/` scripts / 26 quadrature sites -> 0 via exact Mellin/Frullani/Gaussian closed forms + 4 token-collision renames; cumulative **29 scripts, 58 quadrature sites** drained across #17567, #17574, #17576, KG-UPDATE PASS). Rolling into Batch 5 (non-`probes/`).
