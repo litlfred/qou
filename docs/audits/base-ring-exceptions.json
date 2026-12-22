@@ -1621,6 +1621,11 @@
    "field-tactic": 5,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv K K ?m.57). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeWedderburnDecompInstance.lean": {
+   "field-class": 1,
+   "pr": "lane 2 batch of 2026-12-22 (bean qou-hah4)",
+   "reason": "Hand-reviewed 2026-12-22. The file puts AnyChar.heckeWedderburnF, seminormalRep and the Ocneanu trace into the class WedderburnDecomp; all three are defined over a field only. The split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] (for n = 2 the idempotent needs [2]_q to be a unit) and at roots of unity, so the statement has no version over a general ring. No characteristic hypothesis is made."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
