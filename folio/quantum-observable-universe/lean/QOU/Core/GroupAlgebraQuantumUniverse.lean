@@ -23,7 +23,7 @@ For `G` finite, `Σ_h e_h ⊗ e_{h⁻¹}` is dual to the pairing `∫ xy`, so `R
 object, and the left and right traces agree because `∫ xy = ∫ yx`. For `G ≠ 1` and `R ≠ 0`,
 `e_g - e_1` is non-zero and killed by the counit, so `A` is not the unit.
 
-Main result: `exists_nontrivial_model`, over every non-zero commutative ring. The braiding is the
+Main result: `model_nontrivial`, over every non-zero commutative ring. The braiding is the
 flip and the twist is the identity, so this is a model at the classical point; a model that sees
 `q` is `QOU.QFaithfulWitness`, under hypotheses on `q`.
 -/
@@ -540,22 +540,20 @@ def causal (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
   .ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab =>
     ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩
 
-/-- **A non-trivial quantum universe exists over every non-zero commutative ring.** The model is
-`model R G` for `G` of order two; the construction works for every finite group `G ≠ 1`. It has
-non-zero augmentation ideal, its aether object is not isomorphic to the unit, the aether object
-is a finite Frobenius truncation of itself on which the left and right traces agree, and the
-causal axioms hold on every causal prefix lattice (with any loop value, see `causal`). -/
-theorem exists_nontrivial_model [Nontrivial R] :
-    ∃ M : QUModel.{w + 1, w, w + 1, w, w} R,
-      HasAugmentation M.transcribedHopfHaar ∧
-      IsEmpty (M.transcribedHopfHaar.obj ≅ 𝟙_ M.D) ∧
-      Nonempty (PeterWeylFrobeniusTruncation M.transcribedHopfHaar) ∧
+/-- **The group algebra of a finite group is a non-trivial quantum universe** over every non-zero
+commutative ring. For a finite group `G ≠ 1`, the aether object of `model R G` has non-zero
+augmentation ideal and is not isomorphic to the unit, it is a finite Frobenius truncation of
+itself on which the left and right traces agree, and the causal axioms hold on every causal
+prefix lattice (with any loop value, see `causal`). -/
+theorem model_nontrivial [Nontrivial R] [Finite G] [Nontrivial G] :
+    HasAugmentation (model R G).transcribedHopfHaar ∧
+      IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
+      Nonempty (PeterWeylFrobeniusTruncation (model R G).transcribedHopfHaar) ∧
       ∀ (α : Type) [DistribLattice α] [OrderBot α],
-        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M α) := by
-  let G := Multiplicative (ZMod 2)
+        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α) := by
+  cases nonempty_fintype G
   have h := hasAugmentation R G
-  refine ⟨model R G, h, h.not_iso_unit fun a b => ?_, ⟨truncation R G⟩, fun α _ _ =>
-    ⟨causal R G α 0⟩⟩
+  refine ⟨h, h.not_iso_unit fun a b => ?_, ⟨truncation R G⟩, fun α _ _ => ⟨causal R G α 0⟩⟩
   apply (QOU.TrivialWitness.unitEndEquivModuleCat R).symm.injective
   rw [map_mul, map_mul, mul_comm]
 

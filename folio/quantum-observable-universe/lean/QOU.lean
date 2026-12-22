@@ -1466,6 +1466,7 @@ import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
+import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.IdealGluingCyclesMap
 import QOU.PreTranscription.T2CausalChiralitySheaf
 import QOU.PreTranscription.T0ChiralityPullback
