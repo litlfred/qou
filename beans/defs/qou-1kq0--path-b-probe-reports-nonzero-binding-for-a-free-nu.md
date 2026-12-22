@@ -2,14 +2,14 @@
 # qou-1kq0
 $schema: bean/1.0.0
 title: 'path_b probe reports nonzero binding for a FREE nucleon: B_AME(p) = 1.27e-06 MeV'
-status: in-progress
+status: todo
 pr: 8215
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T03:08:49Z
-updated_at: 2026-12-22T11:33:54Z
+updated_at: 2026-12-22T11:49:42Z
 parent: qou-v2om
 ---
 
@@ -96,3 +96,7 @@ regenerated, and attributes all of it to whatever you changed last.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 _2026-12-22T11:33:54Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Re-measured, still open, released.** The probe now takes `M_AME["p"]` from the registry H-1 atomic mass (`_M_H1_MEV_MP`, line 180), so the typed 11-digit literal is gone (reading 1 of the two in this bean). Rerun on main: `B_AME(p) = 1.528069e-5 MeV`, `B_err_pct = -100.0`. That residual is now the atomic-mass bookkeeping (H-1 atom vs m_p + m_e, about the 13.6 eV electron binding plus table offset), not a precision straddle. Whether the probe should zero it by definition (reading 2) is still the owner's call.
+Checked against qou `main` at `6395eb2455`.
