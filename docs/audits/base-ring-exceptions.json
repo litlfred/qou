@@ -1757,6 +1757,16 @@
    "field-class": 1,
    "pr": "lane 2 batch of 2026-12-22 (bean qou-hah4)",
    "reason": "Hand-reviewed 2026-12-22. The file puts AnyChar.heckeWedderburnF, seminormalRep and the Ocneanu trace into the class WedderburnDecomp; all three are defined over a field only. The split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] (for n = 2 the idempotent needs [2]_q to be a unit) and at roots of unity, so the statement has no version over a general ring. No characteristic hypothesis is made."
+  },
+  "MathlibExt/SL2BinaryForms.lean": {
+   "field-class": 2,
+   "pr": "lane 2, SU(2) representations (bean su2p)",
+   "reason": "Hand-reviewed 2026-12-22 (bean su2p). The group SL2 K, its product and its unipotents are over any commutative ring. A field is used for two things that fail over a general ring: the unipotents generate SL2 (an entry is divided by; false over general rings), and exp(t e) divides by factorials (characteristic 0)."
+  },
+  "MathlibExt/SL2ClebschGordan.lean": {
+   "field-class": 1,
+   "pr": "lane 2, SU(2) representations (bean su2p)",
+   "reason": "Hand-reviewed 2026-12-22 (bean su2p). Clebsch-Gordan for the group rests on the exponentials and on generation by unipotents of SL2BinaryForms; the ring-level statement for sl_2, with the units it needs, is Sl2Mod.su2_clebsch_gordan. Simplicity of V(n) is a statement about subspaces over a field."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
