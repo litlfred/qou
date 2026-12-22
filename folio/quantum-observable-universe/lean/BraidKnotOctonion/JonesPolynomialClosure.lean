@@ -592,7 +592,7 @@ end StateSum
 
 open QOU.Mathlib QOU.MathlibExt.TemperleyLieb QOU.QBeta.TemperleyLiebTower
 open QOU.SchurWeyl.TraceQuotGeneric QOU.SchurWeyl.JimboKernelGeneric QOU.SchurWeyl.MarkovWeights
-open QOU.IwahoriHecke.TLKernelEquality
+open QOU.IwahoriHecke.TLKernelEquality QOU.SchurWeyl.GenericParameter
 
 /-- **Jones (1987), for every number of strands, with the link polynomial.** The Markov trace at
 `z = q³/(q²+1)` exists and is unique, with the block weights, radical and Temperley–Lieb quotient of
@@ -626,5 +626,38 @@ theorem jones_markov_trace_closure [Nontrivial R] (q : Rˣ) (hq2 : GenericUnits 
   exact ⟨T, h₁, h₂, h₃, h₄,
     ⟨stateSum q, isJones_stateSum q (isUnit_two (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq2)⟩,
     fun V hV m w => jones_eq_trace hV hq2 T w⟩
+
+/-- **The complex case.** For `q ∈ ℂ^×` not a root of unity every hypothesis of
+`jones_markov_trace_closure` holds, the separation of the blocks included, so the radical is the sum
+of the blocks with three or more rows and the quotient is the Temperley–Lieb algebra. -/
+theorem jones_markov_trace_closure_complex (q : ℂˣ) (hq : NotRootOfUnity (q : ℂ)) :
+    ∃ T : HeckeCoset.MarkovTraceFamily ℂ (q : ℂ) (↑q⁻¹ : ℂ) ((q : ℂ) ^ 3 * Ring.inverse ((q : ℂ) ^ 2 + 1)),
+      (∀ (S : HeckeCoset.MarkovTraceFamily ℂ (q : ℂ) (↑q⁻¹ : ℂ) ((q : ℂ) ^ 3 * Ring.inverse ((q : ℂ) ^ 2 + 1)))
+        (n : ℕ) (x : Hecke ℂ (q : ℂ) (↑q⁻¹ : ℂ) n), S.tr n x = T.tr n x) ∧
+      (∀ (n : ℕ) (x : Hecke ℂ (q : ℂ) (↑q⁻¹ : ℂ) n),
+        T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
+          schurTwo (q : ℂ) (↑q⁻¹ : ℂ) ν.1 * Ring.inverse (((q : ℂ) + (↑q⁻¹ : ℂ)) ^ (n + 1))
+            * (SeminormalRep.seminormalRepOf (q : ℂ) (↑q⁻¹ : ℂ) (Units.mul_inv q) (notRootOfUnity_iff_genericUnits.1 hq) n ν.2 x).trace) ∧
+      (∀ (n : ℕ) (ν : YoungDiagram),
+        (0 < ν.rowLen 2 → schurTwo (q : ℂ) (↑q⁻¹ : ℂ) ν * Ring.inverse (((q : ℂ) + (↑q⁻¹ : ℂ)) ^ (n + 1)) = 0) ∧
+        (ν.rowLen 2 = 0 → IsUnit (schurTwo (q : ℂ) (↑q⁻¹ : ℂ) ν * Ring.inverse (((q : ℂ) + (↑q⁻¹ : ℂ)) ^ (n + 1))))) ∧
+      (∀ n : ℕ,
+        (∀ x : Hecke ℂ (q : ℂ) (↑q⁻¹ : ℂ) n, (∀ b, T.tr n (x * b) = 0) ↔
+          ∀ (ν : YoungDiagram) (hν : ν.cells.card = n + 1), ν.rowLen 2 = 0 →
+            SeminormalRep.seminormalRepOf (q : ℂ) (↑q⁻¹ : ℂ) (Units.mul_inv q) (notRootOfUnity_iff_genericUnits.1 hq) n hν x = 0) ∧
+        ∃ Φ : Hecke ℂ (q : ℂ) (↑q⁻¹ : ℂ) n →ₐ[ℂ] TLFin ℂ ((q : ℂ) + (↑q⁻¹ : ℂ)) n, Function.Surjective Φ ∧
+          (∀ i, Φ (Hecke.σ ℂ (q : ℂ) (↑q⁻¹ : ℂ) n i) = algebraMap ℂ _ (q : ℂ) - e ℂ ((q : ℂ) + (↑q⁻¹ : ℂ)) adjFin i) ∧
+          (∀ x, Φ x = 0 ↔ ∀ b, T.tr n (x * b) = 0) ∧
+          Module.finrank ℂ (TLFin ℂ ((q : ℂ) + (↑q⁻¹ : ℂ)) n) = catalan (n + 1)) ∧
+      (∃ V : Bundled.{0} → ℂ, IsJones q V) ∧
+      (∀ V : Bundled.{0} → ℂ, IsJones q V → ∀ (m : ℕ) (w : List (Fin m × Bool)),
+        V (bc w) = ((q : ℂ) + (↑q⁻¹ : ℂ)) ^ m * ((q ^ (-(2 * signedLength w)) : ℂˣ) : ℂ)
+          * T.tr m (heckeWord (q : ℂ) (↑q⁻¹ : ℂ) w)) := by
+  have hq2 := notRootOfUnity_iff_genericUnits.1 hq
+  obtain ⟨T, h₁, h₂, h₃, h₄, h₅, h₆⟩ := jones_markov_trace_closure q hq2
+  exact ⟨T, h₁, h₂, h₃, fun n => h₄ n fun lam lam' hne => by
+    obtain ⟨m, hm⟩ := QOU.SchurWeyl.contentPowSum_separates (q : ℂ) q.ne_zero hq n lam lam' hne
+    exact ⟨m, isUnit_iff_ne_zero.2 (sub_ne_zero.2 (by
+      simpa only [contentPowSumR, rzpow_eq_zpow] using hm))⟩, h₅, h₆⟩
 
 end QOU.SchurWeyl.JonesPolynomialClosure

@@ -1,6 +1,6 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ over a field of characteristic $0$ and $V$ the fundamental representation. Assume $q$ is not a root of unity.
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ over a field $\Bbbk$ of characteristic $0$ and $V$ the fundamental representation. Assume $q$ is not a root of unity.
 
-**Semisimplicity.** The Iwahori--Hecke algebra $H_n(R, q)$ is semisimple. It acts on $V^{\otimes n}$ through its Temperley--Lieb quotient, $H_n(R, q) \twoheadrightarrow \mathrm{TL}_n(q) \cong \mathrm{End}_{\mathrm{SU}_q(2)}(V^{\otimes n})$, and $V^{\otimes n}$ decomposes completely into irreducible $H_n(R, q)$-modules:
+**Semisimplicity.** The Iwahori--Hecke algebra $H_n(\Bbbk, q)$ is semisimple. It acts on $V^{\otimes n}$ through its Temperley--Lieb quotient, $H_n(\Bbbk, q) \twoheadrightarrow \mathrm{TL}_n(q) \cong \mathrm{End}_{\mathrm{SU}_q(2)}(V^{\otimes n})$, and $V^{\otimes n}$ decomposes completely into irreducible $H_n(\Bbbk, q)$-modules:
 
 $$
   V^{\otimes n}
@@ -9,6 +9,6 @@ $$
   V_\lambda \otimes S_\lambda.
 $$
 
-Here, $\lambda$ ranges over partitions of $n$ with at most two parts. $V_\lambda$ is the irreducible $\mathrm{SU}_q(2)$-module of spin $j = (\lambda_1 - \lambda_2)/2$, and $S_\lambda$ is the irreducible $H_n(R, q)$-module labelled by $\lambda$.
+Here, $\lambda$ ranges over partitions of $n$ with at most two parts. $V_\lambda$ is the irreducible $\mathrm{SU}_q(2)$-module of spin $j = (\lambda_1 - \lambda_2)/2$, and $S_\lambda$ is the irreducible $H_n(\Bbbk, q)$-module labelled by $\lambda$.
 
 A reading of this decomposition as a knot-type eigenbasis is given in [the knot-type tensor-tower basis remark](#rem:knot-eigenbasis-complete-reading).

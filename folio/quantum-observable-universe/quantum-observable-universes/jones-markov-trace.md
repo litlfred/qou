@@ -6,7 +6,7 @@ $$
   \mathrm{tr}_M(x \sigma_n) = z\,\mathrm{tr}_M(x), \qquad
   z = \frac{q^3}{q^2 + 1} = \frac{q^2}{[2]_q} = \mathrm{tr}_M(\sigma_i)
 $$
-the Markov-trace loop value, with $z(q_0) \approx 0.61268803714646525160$.
+the Markov-trace loop value.
 Under the quadratic relation $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$,
 the Temperley–Lieb generator is $e_i := q - \sigma_i$, satisfying
 $e_i^2 = [2]_q e_i$ with loop parameter $\delta = [2]_q = q + q^{-1}$.

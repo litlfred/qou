@@ -8,6 +8,8 @@ $$
 
 **Proof.** The idea is to write down one highest-weight vector for each summand; everything else is a count. The decomposition is classical \cite{fulton-harris1991}.
 
+*From the group to the Lie algebra.* Finite-dimensional representations of $\mathrm{SU}(2)$ and of $\mathfrak{sl}_2\mathbb{C}$ are the same, with the same tensor products, invariant subspaces and symmetry \cite{fulton-harris1991}. The rest of the proof is for $\mathfrak{sl}_2\mathbb{C}$.
+
 *The modules.* Write $m = 2j$, $n = 2j'$, and let $V(m)$ be the module with basis $v_0, \dots, v_m$ and
 $$
   h v_i = (m - 2i)\, v_i, \qquad f v_i = (i+1)\, v_{i+1}, \qquad e v_i = (m - i + 1)\, v_{i-1},

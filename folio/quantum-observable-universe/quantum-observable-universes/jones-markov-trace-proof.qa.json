@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-22T19:39:40.797Z",
         "reviewed_sha": "53f2add1240ec6533805cdd5b8b08a1c2a52296b",
         "evidence": "Same argument as jones_markov_trace_closure, clause by clause; one sentence reworded since the last review."
+      },
+      {
+        "field_hash": {
+          "md": "33df4b33e1db",
+          "ts": "7bc5aa6bb699",
+          "lean": "7a2063c07f15",
+          "lean_statement": "3d72c2c0634a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:30.505Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Lean reference is now the complex case, with block separation discharged from q not a root of unity; statement without the numerical value."
       }
     ]
   },
-  "updated_at": "2026-12-22T19:39:40.797Z"
+  "updated_at": "2026-12-22T20:27:30.505Z"
 }

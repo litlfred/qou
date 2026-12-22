@@ -2,5 +2,3 @@
 
 1. *the conclusions of [knot eigenbasis completeness for a Descartes universe](#cor:descartes-knot-eigenbasis) hold over $\Bbbk$: $V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le 2} V_\lambda \otimes S_\lambda$ with $V_\lambda = 0$ exactly when $\ell(\lambda) > 2$, each nonzero $V_\lambda$ simple and pairwise non-isomorphic over the $U_q(\mathfrak{gl}_2)$ image, every summand detected by the Markov trace at the identity braid, and the summands spanning the algebraic direct limit;*
 2. *the images of $U_q(\mathfrak{gl}_2)$ and $U_q(\mathfrak{sl}_2)$ in $\operatorname{End}(V^{\otimes n})$ coincide, so each nonzero $V_\lambda$ is a simple $U_q(\mathfrak{sl}_2)$-module, of highest weight $\lambda_1 - \lambda_2$, and different $\lambda$ give non-isomorphic $U_q(\mathfrak{sl}_2)$-modules.*
-
-The characteristic matters for detection. The component of the Markov trace at the identity braid is a nonzero multiple of $\dim S_\lambda$, and in characteristic $p$ this integer can vanish: $\dim S_{(2,1)} = 2$ is zero in characteristic $2$, although $V_{(2,1)} \neq 0$.

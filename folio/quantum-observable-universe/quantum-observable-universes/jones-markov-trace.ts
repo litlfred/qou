@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:jones-markov-trace",
   proofs: ["prf:jones-markov-trace"],
-  lean: { ref: "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure",
+  lean: { ref: "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure_complex",
     validation: "leanok",
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
