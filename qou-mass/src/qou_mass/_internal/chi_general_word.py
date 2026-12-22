@@ -68,6 +68,7 @@ if str(HERE) not in sys.path:
 
 
 import mpmath as mp  # noqa: E402
+from _dps_floor import dps_floor
 
 from chi_monotone_transfer import chi_all_lambda  # noqa: E402
 from reduced_block_kernel import chi_all_lambda_reduced_block  # noqa: E402
@@ -146,6 +147,7 @@ def _encode(word, h):
     return signed, shifts
 
 
+@dps_floor
 def chi_all_lambda_general(word, n: int, *, dps: int = 50, q=None):
     """`{λ ⊢ n: χ^λ(word)}` for an arbitrary word, via the general-word kernel.
 
@@ -154,8 +156,6 @@ def chi_all_lambda_general(word, n: int, *, dps: int = 50, q=None):
     """
     import pyhecke_native as pn
 
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     if _is_symbolic(q):
         raise ValueError(
             "general-word kernel is numeric only; a symbolic q needs the "

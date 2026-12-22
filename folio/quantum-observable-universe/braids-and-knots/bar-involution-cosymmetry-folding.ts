@@ -9,7 +9,7 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["def:bar-involution"],
-  citations: ["karapetiants-samko2001", "yudovich1991"],
+  cites: ["karapetiants-samko2001", "yudovich1991"],
   tags: [
     "bar-invariance",
     "involutive-operators",

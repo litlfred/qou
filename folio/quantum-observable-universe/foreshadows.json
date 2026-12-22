@@ -1265,15 +1265,6 @@
         "rem:q-beta-categorical-precision-ladder-context"
       ]
     },
-    "prop:q-beta-cos-resummation": {
-      "derived": [
-        "rem:q-beta-cos-resummation-comparison"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-cos-resummation-comparison"
-      ]
-    },
     "prop:q-beta-over-e0-classical-vanishing": {
       "derived": [
         "rem:q-beta-over-e0-classical-vanishing-ladder-reading"

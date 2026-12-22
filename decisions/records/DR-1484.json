@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1484",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "decides": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "statement": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the graded Markov trace conjecture asserts descent only at levels where tr_M vanishes on J^{ℓ+1} (its residue-at-root and truncation-bound dependants narrowed to match); the Lean q-Gaussian variance is 2nt/q².",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1360",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1360"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pvsb"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ngrm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rn0v"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-pvsb, qou-ngrm, qou-rn0v; thread \"File and reconcile unfiled and exposition beans\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1360"
+    }
+  ],
+  "summary": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

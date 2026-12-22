@@ -44,14 +44,14 @@
     "higher_corrections_vanish_at_q1": true
   },
   "verdict": "q-GAUSSIAN SKELETON + CYCLOTOMIC HABIRO DRESSING. The binding q-EGF \u015c(z)=\u03a3 S(m)z^m/[m]_q! has log \u015c = L_1 z + L_2 z\u00b2 + \u03a3_{m\u22653} L_m z^m with L_1,L_2 \u2192 1,1/2 at q=1 (the classical exp(x+x\u00b2/2) skeleton) and the higher L_{\u22653} ALL carrying a (q-1) factor (vanish at q=1) \u2014 a pure fibre/q-deformation correction in the Habiro ring. So the explicit binding-side object is a q-Gaussian dressed by a higher Habiro correction (the log-coefficient tower L_{\u22653}), constructed here in closed symbolic form. This is the binding analog of the gated Q_\u03b2 element F(q); it is NOT that element (the Q_\u03b2 F is gated on the SW-residue keystone, fitting \u03a6\u2082 forbidden), but it exhibits the SAME Habiro-ring habitat from exact, non-floor-limited data. (a)-scoped.",
-  "scriptHash": "b43478c979b5",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
-  "commitSha": "3b0517783c57197f726bc4f80f85c89d293fa74d",
+  "scriptFile": "lever1_binding_habiro_qexponential.py",
+  "scriptHash": "2cba9b5680e7",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "sympy",
-  "computedAt": "2026-08-14T19:49:31.250990+00:00",
+  "computedAt": "2026-12-22T16:58:16.460658+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "lever1_binding_habiro_qexponential.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

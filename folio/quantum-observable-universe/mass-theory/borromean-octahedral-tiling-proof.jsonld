@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borromean-octahedral-tiling",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borromean-octahedral-tiling",
+  "kind": "proof",
+  "title": "Proof of the octahedral tiling of the Borromean rings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling",
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "cites": [
+    "references/ratcliffe"
+  ],
+  "text": "borromean-octahedral-tiling-proof.md",
+  "provenance": "authored"
+}

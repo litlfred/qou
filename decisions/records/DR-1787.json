@@ -1,0 +1,137 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1787",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
+  "decides": "Merge the two volume-page platform PRs, then re-pin qou?",
+  "statement": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "site",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Merge both, then re-pin",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L34",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L34",
+      "quote": "Merge both, then re-pin"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#2687",
+      "url": "https://github.com/litlfred/qou/pull/2687"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#992",
+      "url": "https://github.com/litlfred/qou/pull/992"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16317",
+      "url": "https://github.com/litlfred/qou/pull/16317"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uivm"
+    },
+    {
+      "kind": "file",
+      "ref": "qou PR #16317; bean qou-uivm"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 34"
+    }
+  ],
+  "summary": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L34",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "2687",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "992",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16317",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
