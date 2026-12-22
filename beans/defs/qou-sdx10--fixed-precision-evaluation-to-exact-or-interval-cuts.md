@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T21:57:04Z
+updated_at: 2026-12-22T22:02:12Z
 parent: qou-sdx0
 ---
 
@@ -28,3 +28,5 @@ _2026-12-22T21:37:02Z_ — Batch 5 READY PR #17671 (Refs #17642, head `6333328bf
 _2026-12-22T21:39:49Z_ — Batch 4 READY PR #17672 (Refs #17642, head `328de1f338a8`, 20 pure-`precision` scripts [last `knots/` + 19 `qbeta/`] / **20 precision sites -> 0**, clearing `nuclear/` and `knots/` to 0; cumulative **84 scripts, 115 precision sites -> 0** across #17643, #17646, #17647, #17671, #17672, KG-UPDATE PASS). Rolling into Batch 7 (`qbeta/`).
 
 _2026-12-22T21:57:04Z_ — Batch 7 READY PR #17679 (Refs #17642, head `c24b37051254`, 25 pure-`precision` scripts in `computations/qbeta/` / **25 precision sites -> 0**; cumulative **109 scripts, 140 precision sites -> 0** across #17643, #17646, #17647, #17671, #17672, #17679, KG-UPDATE PASS). Rolling into Batch 8 (`qbeta/`).
+
+_2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a340817c2`, 20 pure-`precision` scripts [exhausting remaining fast `meson/` + 18 `deltalambda/`] / **20 precision sites -> 0**; cumulative **129 scripts, 160 precision sites -> 0** across 7 PRs, KG-UPDATE PASS). Rolling into Batch 9 (`deltalambda/` + `docs/audits/scripts/` + `computations/` root).
