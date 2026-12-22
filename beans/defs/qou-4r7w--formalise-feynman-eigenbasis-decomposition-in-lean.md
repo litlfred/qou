@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T18:35:39Z
+updated_at: 2026-12-22T18:39:13Z
 parent: qou-pcit
 ---
 
@@ -36,3 +36,8 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). All three parts are proved on main, but lean.ref names parts 1 and 3 only. A single theorem for lean.ref is next on lane2-wave3.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+What is left for one lean.ref: `decomposition_proved_part` uses Ř with q − q⁻¹ on e₁⊗e₀ (QuantumSchurWeylSl2.σop), the Schur–Weyl files use it on e₀⊗e₁ (rCheckN). Swapping the two letters intertwines them; that bridge, for σ_i, E, F and K, is not written yet.

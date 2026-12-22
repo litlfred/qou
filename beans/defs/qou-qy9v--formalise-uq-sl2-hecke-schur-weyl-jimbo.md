@@ -9,7 +9,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-22T18:35:38Z
+updated_at: 2026-12-22T18:39:13Z
 parent: qou-pcit
 ---
 
@@ -60,3 +60,8 @@ touched yet.
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). The general field is done (`quantum_schur_weyl_duality_sl2`). What is left is content: conj:descartes-knot-eigenbasis-general-q still reads as a conjecture and cor:descartes-knot-eigenbasis still names the real case. Next on local branch lane2-wave3, needs the owner's card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+The conjecture is settled in characteristic 0: `QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general` (BraidKnotOctonion/TensorTowerDetection.lean). As stated, over any field, it was false: in characteristic 2 the component at the identity braid is W_λ·dim S_λ = 0 for λ = (2,1). Block becomes prop:descartes-knot-eigenbasis-general-q on local branch lane2-wave3, waiting for the owner's card.
