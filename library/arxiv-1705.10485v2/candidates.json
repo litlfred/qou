@@ -124,8 +124,11 @@
    "section_title": "Cumulants, zone of control and Kolmogorov bound",
    "pages": "28-31",
    "external_refs": [],
-   "lean_decls": [],
-   "lean_status": "unformalized",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltBerryEsseenCited.lean:FMNCorollary30",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN/Corollary30.lean:fmnCorollary30"
+   ],
+   "lean_status": "proved-here",
    "kind": "corollary",
    "source_kind": "corollary",
    "number": "30",
@@ -136,10 +139,10 @@
    "evidence_locator": "Corollary 30 (label cor:Cumulants_Kol), proof via Lemma 29 and Theorems 19-20, sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md (p. 28-31)",
    "proof_excerpt": "We can apply Theorem [thm:kolmogorov], choosing gamma=1, and lambda=0.193. It yields a constant smaller than 77.911. ... The best constant is then obtained with rho=6.79 and lambda=0.185.",
    "formalization_candidate": true,
-   "formalization_note": "Hand-added 2026-11-29 (extraction missed it). Cited by QOU as a named Lean hypothesis (Cited result: arxiv-1705.10485v2#corollary:30).",
+   "formalization_note": "Hand-added 2026-11-29 (extraction missed it). Proved in Lean with the constant 76.36, one law at a time; the refinement of Remark 31 is not formalised.",
    "route_to": "formalizer",
    "claim_id": "arxiv-1705.10485v2#corollary:30",
-   "needs_lean_proof": true
+   "needs_lean_proof": false
   }
  ]
 }

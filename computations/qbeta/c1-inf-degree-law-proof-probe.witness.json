@@ -5,7 +5,7 @@
     "script": "qbeta/c1_inf_degree_law_proof_probe.py"
   },
   "witness": {
-    "scriptCommitSha": "uncommitted"
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77"
   },
   "recurrence": "c_{m+1} = c_m * (1 + (q-1) q^m + (q-1) q^{2m}), c_0 = 1",
   "claims": {
@@ -517,5 +517,14 @@
     }
   ],
   "wired_to_production": false,
-  "is_fit": false
+  "is_fit": false,
+  "scriptFile": "c1_inf_degree_law_proof_probe.py",
+  "scriptHash": "6c8ed2bdb53b",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:51.305511+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

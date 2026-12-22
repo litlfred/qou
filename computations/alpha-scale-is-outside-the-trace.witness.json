@@ -98,6 +98,10 @@
   ],
   "checks_passed": 6,
   "checks_total": 6,
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:26:56.141495+00:00",
+  "scriptFile": "alpha_scale_is_outside_the_trace_probe.py",
+  "scriptHash": "76da267909e8",
+  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }
