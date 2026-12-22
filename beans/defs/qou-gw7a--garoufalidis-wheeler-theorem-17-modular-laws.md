@@ -34,3 +34,5 @@ Branch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claud
 - 2026-12-22T22:21Z PR #17655 merged. PR #17686 (Theorem 1.4) now waits on #17615 only.
 
 - 2026-12-22T22:24Z lane 3 reports `connection_formula` (V⁻¹U = Mexp, every n, every parameter vector) and `GWTheorem17a_holds` proved on `claude/lane3-gw-connection-1797975600` (a35272c42f), owner card open; not re-checked here. Once it and PR #17686 are both on main, apply `cocycles_eq_of_connection` to it: clause 1 of Theorem 1.4 then holds with empty exceptional set. Expect a text conflict in the header of GaroufalidisWheelerHypergeometric.lean.
+
+- 2026-12-22T23:15Z PR #17615 merged; PR #17686 brought up to date (62c8dbce07), 14 ratchets clean, handed to the steward.
