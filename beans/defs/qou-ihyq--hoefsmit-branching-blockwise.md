@@ -2,7 +2,7 @@
 # qou-ihyq
 $schema: bean/1.0.0
 title: 'Formalise the Halverson–Ram branching rule for the Hoefsmit module (blockwise action hypotheses h₁, h₂)'
-status: in-progress
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-22T19:10:00Z
+updated_at: 2026-12-22T18:20:00Z
 related: [qou-h0v1]
 ---
 
@@ -35,3 +35,5 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 2026-12-22 17:30Z CLAIM (round-5 lane R5-portcap-hecke-cited), thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2. Plan: instantiate h1, h2 for m = 1 (second factor one strand) from SeminormalBlockTrace / SeminormalBlockEquality (block-preserving + compress); general m needs a skew seminormal module plus its LR decomposition (owner card pending on whether to split it into a new bean). Branch claude/ihyq-branching-m1-7rv0kw. ETA 2026-12-23 18:00Z; failure deadline 2026-12-24 12:00Z.
 
 2026-12-22 19:10Z m = 1 DONE on branch claude/ihyq-branching-m1-7rv0kw (PR waits on the owner card): HeckeTemperleyLieb/HoefsmitBranchingOneStrand.lean (branchedBasis: SYT λ ≃ Σ corners c, SYT(λ∖c) × Unit) and, in the block sibling, seminormal_heckeIncl_branched (h1), seminormal_scalar_branched (h2), hecke_branching_trace_decomposition_one_strand. Ring-first (CommRing, GenericUnits q), no sorry, standard axioms; 14 strangler ratchets clean (matrix-use baseline shrank 20 -> 19 on the sibling); paper preflight pass. Remaining for "Done when": m >= 2 needs a skew seminormal module and its LR decomposition.
+
+2026-12-22 18:20Z: owner card "PR; one-strand case now": m = 1 in PR #17491 (issue #17489); general m split to qou-ihy2. Closed.

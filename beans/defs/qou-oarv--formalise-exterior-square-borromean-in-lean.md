@@ -2,7 +2,7 @@
 # qou-oarv
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,5 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 2026-12-22 15:30Z RE-CLAIM (round-5 lane R5-portcap-hecke-cited; the 12-14 claim was quiet 8 days). Thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2. Plan: equivariant isomorphisms V_std ≅ S^(n-1,1) and Λ²V_std ≅ S^(n-2,1,1) onto the corpus SpechtSubmodule (HeckeTemperleyLieb/Specht.lean), via the hook tabloids, so the partition labels stop being cited. Branch claude/oarv-hook-specht-7rv0kw. ETA 2026-12-23 15:00Z; failure deadline 2026-12-23 20:00Z.
 
 2026-12-22 16:40Z DONE on branch claude/oarv-hook-specht-7rv0kw (not yet a PR; owner card first): QOU/MassTheory/ExteriorSquareSpechtHooks.lean proves V_std ≅ S^(n-1,1) and Λ²V_std ≅ S^(n-2,1,1) for every hook with leg 1 or 2 over a char-0 field (equivariant maps from the corpus polytabloid Specht modules, injective on S, onto), and exterior_square_borromean_S10 bundles the block. lean-verify exit 0, -DautoImplicit=false, axioms propext/Classical.choice/Quot.sound. Block lean.ref repointed; provedIn and tracking removed.
+
+2026-12-22 18:20Z: PR #17490 (issue #17488) opened on owner card; handed to the merge steward. Closed on PR open per lane practice; reopen if the PR is rejected.
