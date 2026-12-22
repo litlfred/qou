@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-1nclwx/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-1nclwx/_build-record.json"
+      },
+      "slug": "claude-project-thread-1nclwx",
+      "branch": "claude/project-thread-1nclwx",
+      "commit": "ca6a0faba69f5f74c57c425c5e7869bc972e80b4",
+      "builtAt": "2026-12-22T11:41:22Z",
+      "pr": 17149,
+      "title": "Prove seven conjectures of the quantum observable universes chapter (two corrected)"
+    },
+    {
       "@id": "./claude-collision-figure-placement-2026-12-22/",
       "@type": [
         "prov:Entity",
