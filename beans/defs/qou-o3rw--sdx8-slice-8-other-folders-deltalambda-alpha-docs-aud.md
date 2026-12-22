@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T18:41:13Z
+updated_at: 2026-12-22T19:00:35Z
 parent: qou-sdx8
 ---
 
@@ -81,3 +81,5 @@ _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 4 — br
 _2026-12-22T18:28:27Z_ — Batch 1 READY PR #17528 (issue #17527, head `dcf5655f2359`, 8 probes / 12 call sites -> 0, all 6 witnesses 100% identical to main, KG-UPDATE PASS). Ready for merge manager.
 
 _2026-12-22T18:41:13Z_ — Batch 2 READY PR #17543 (Refs #17527, head `ddafae4b137b`, 10 probes / 25 call sites -> 0; cumulative 18/43 files drained, 37 call sites eliminated, KG-UPDATE PASS). Rolling into Batch 3.
+
+_2026-12-22T19:00:35Z_ — Batch 3 READY PR #17557 (Refs #17527, head `a5e9eedc73ee`, 8 probes / 9 call sites -> 0; cumulative 26/43 files drained, 46 call sites eliminated, KG-UPDATE PASS). Remaining 17 triaged (6 slow/ladder, 8 genuine PSLQ/study, 3 conv-D/measured-inverse). Rolling into Batch 4.
