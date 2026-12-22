@@ -39,3 +39,6 @@ Owner card 11:01:22Z, option "Use the Markov trace tr_M". The pipeline word (can
 
 ## 2026-12-22 — owner: keep open, no test now
 Owner card 11:21:10Z, option "Keep open, no test now". Follow-up after PR #14997 merges: restate conj:operator-valued-combiner-convergence with cv(A) := tr_M(beta_atom) (card 11:01:22Z, "Use the Markov trace tr_M") and record the single-crossing finding in the block; no candidate is preregistered until one uses the actual join.
+
+## 2026-12-22 — restated (PR #17549)
+After PR #14997 merged, the block was restated with cv(A) := tr_M(beta_atom) and the single-crossing join recorded in its prose; the old candidate weight moved to a status authorNote. Kind stays conjecture; the recursion stays open. PR: https://github.com/litlfred/qou/pull/17549
