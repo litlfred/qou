@@ -454,6 +454,11 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "MathlibExt/Electrical/KenyonWilson.lean": {
+   "field-class": 3,
+   "pr": "issue #17776",
+   "reason": "The Laplacian identities are over a commutative ring (grove_response, grove_resistance). Only their connected-network form is field-bound: it divides grove sums that are positive by order, and uses effRes and the Kron reduction, which divide by arbitrary positive conductances."
+  },
   "MathlibExt/Electrical/Kirchhoff.lean": {
    "field-class": 1,
    "field-tactic": 3,
@@ -497,6 +502,11 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "MathlibExt/Electrical/Reactance.lean": {
+   "field-class": 1,
+   "pr": "issue #17776",
+   "reason": "Foster's canonical form A*w - B/w + sum rho*w/(p^2 - w^2) is a function on all regular frequencies w; its poles, slope and sign changes divide by every nonzero difference p^2 - w^2 and use the order."
+  },
   "MathlibExt/Electrical/RefinementTower.lean": {
    "field-class": 2,
    "pr": "#11432",
@@ -506,6 +516,11 @@
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/SeriesParallel.lean": {
+   "field-class": 1,
+   "pr": "issue #17776",
+   "reason": "Resistor-network statement over a strictly ordered field: series and parallel laws for effRes, which divides by arbitrary positive conductances; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "MathlibExt/Electrical/SeriesSubdivision.lean": {
    "field-class": 2,
