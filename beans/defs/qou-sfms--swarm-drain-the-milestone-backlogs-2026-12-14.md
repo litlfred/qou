@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:08:00Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-swrm
 ---
 
@@ -494,3 +494,5 @@ R5-N4 (thread "Clear the stabilization platform chores"): PR #17375 ready at 6cd
 B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit is proved on main, rebuilt from source). PR #17306 updated to main b8421f26e5.
 
 2026-12-22, thread "Prove cited descent and Bring results in Lean": k6ch, hd2t, vyjx cores proved, bqt0 algebraic core proved (curve facts stay cited), iext waits on branch lane2-markov-weights. Branch claude/project-thread-o8iu95 at 84619ba9cb; owner card posted for opening the PR. Lane has no further claimed items.
+
+- 2026-12-22 lane R5-N1: saiv proved, 07pq proved for sl2, t3cm flatness proved for all n (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388). PR and the leanok correction wait on two owner cards.

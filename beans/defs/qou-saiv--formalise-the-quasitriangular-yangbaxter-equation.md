@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:47Z
-updated_at: 2026-12-22T15:20:00Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-pcit
 ---
 
@@ -30,3 +30,7 @@ Lean proves Yang–Baxter from the three quasitriangularity axioms for a quasitr
 ## 2026-12-22 — claimed by thread "Prove cited quantum-group results in Lean"
 Measured on main 25651c4f38. Done: `Quasitriangular.yang_baxter`, `braid_relation` (V⊗V⊗V), and for the irreducibles V_(m+1) of U_q(sl2) `rMat_E/F/Kp/Km`, `hexagon_13_23`, `yangBaxter`, `rCheckRep : B_(n+1) → GL(V^(⊗(n+1)))` (BraidKnotOctonion/QuantumSl2*End.lean).
 Still open against the block's wording ("any tensor product of finite-dimensional modules"): R-matrix, hexagons and Yang–Baxter on M⊗N⊗P for three different modules, and the B_n action for a general quasitriangular (Δ, R) or a general finite-dimensional module. Plan: one R on M⊗N for any two weight modules with E, F nilpotent, ring-first.
+
+## 2026-12-22 — proved, waiting for the PR (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388)
+`QOU.Mass.QuantumSl2.Alg.finiteDim_braiding` and `finiteDim_yang_baxter` (BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean): R-matrix, hexagons and the braid group action on tensor powers of every finite-dimensional type-1 U_q(sl2)-module, q not a root of unity. Ring-level core: QuantumSl2WeightRMatrix.lean, QuantumSl2WeightBraidAction.lean. Standard axioms only.
+Still open: the universal R as an element of the completed tensor square (only its action on modules is built).

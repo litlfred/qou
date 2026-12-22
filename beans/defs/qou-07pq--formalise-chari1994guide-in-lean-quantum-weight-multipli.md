@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T15:20:00Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-pcit
 ---
 
@@ -35,3 +35,9 @@ Claimed by thread "Finish library ingests and translations" (coordinator assignm
 ## 2026-12-22 — taken over by thread "Prove cited quantum-group results in Lean" (quiet since 2026-12-19; lane R5-N1)
 Measured on main 25651c4f38: `quantum_weight_multiplicities_and_uq_casimir`, the block's lean.ref (validation leanok, bean qou-bfmq completed), takes `h_int_form : ∀ lam μ, qMult lam μ = clMult lam μ` as a hypothesis. That is the cited conclusion itself, so clause (iii) is not a proof of it; only the sl2 module identities and the Casimir value are proved. `MathlibExt.UqSl2Classification` does prove that every simple finite-dimensional U_q(sl2)-module is some V_(ε,n).
 Next: complete reducibility and the character statement for sl2, then type A. The leanok flag goes to the owner on a card.
+
+## 2026-12-22 — sl2 case proved (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388)
+- Complete reducibility: `UqSl2Mod.QRep.isSemisimpleModule` (MathlibExt/UqSl2CompleteReducibility.lean), q not a root of unity, 2 ≠ 0.
+- Tensor product rule: `UqSl2Mod.clebsch_gordan` (MathlibExt/UqSl2ClebschGordan.lean), over a commutative ring in which q^n − q^-n is a unit for n ≥ 1; same summands as `Sl2Mod.clebsch_gordan`. Weight spaces agree with sl2: `wt_V_iff`, `wt_cgDom_iff`.
+Not proved: any g of rank ≥ 2. Size of the gap: Lean has no U_q(g) for a general Cartan matrix, no Verma modules or integrable quotients, no Lusztig integral form, and no Weyl character formula to compare with. Type A by Schur–Weyl would need U_q(gl_n) acting on tensor powers and the double centraliser theorem.
+The misleading `leanok` on prop:quantum-weight-multiplicities is on an owner card (2026-12-22); not changed yet.

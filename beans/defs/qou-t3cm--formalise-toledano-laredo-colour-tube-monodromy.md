@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T15:20:00Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-pcit
 ---
 
@@ -46,3 +46,7 @@ Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-2
 
 ## 2026-12-22 — taken over by thread "Prove cited quantum-group results in Lean" (quiet since 2026-12-19; lane R5-N1)
 Queued after qou-saiv and qou-07pq.
+
+## 2026-12-22 — flatness proved for every number of strands (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388)
+`QOU.BraidsAndKnots.CasimirFlatness.nabla_commute` (QOU/BraidsAndKnots/CasimirConnectionFlat.lean): [∇_i, ∇_j] = 0 for the type-A Casimir connection in any ring of operators over functions on configuration space; `Conf.nabla_commute_defining` is the case of functions with values in R^n, for every n. Includes dω = 0 and the assembly for n > 3. The holonomy relations were brought over from claude/project-thread-jd15qb; `CasimirConnectionFlatnessUgl.lean` (U(gl_n) witness) stays there because it crosses the pre-transcription ratchet.
+Not proved: parallel transport and the monodromy representation over C[[h]], and Toledano Laredo's Theorem 7.1.
