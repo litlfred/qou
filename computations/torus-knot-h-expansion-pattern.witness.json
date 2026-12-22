@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-07T13:41:23.305157+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "computedAt": "2026-12-22T17:54:10.664084+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "torus_knot_h_expansion_unified_binomial_pattern_proved",
@@ -15,24 +15,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5113,
+  "durationMs": 18776,
   "computation": "torus-knot-h-expansion-pattern",
   "scriptFile": "torus_knot_h_expansion_pattern.py",
   "scriptHash": "354a51e265ec",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/torus_knot_h_expansion_pattern.py"
+    ],
+    "reproduce": "python3 -u computations/torus_knot_h_expansion_pattern.py"
   },
   "description": "Closed-form unified binomial pattern for h-expansion coefficients of the Markov trace on T(2, 2m) torus links in H_2(q).  Symbolically proves the UNIFIED formula c_{2j}(T(2, 2m)) = C(m+j, 2j) / 2 across m=1..9, j=0..5 (54 cells).  The previously-reported triangular (c_2 = m(m+1)/4) and tetrahedral (c_4 = C(m+2, 4)/2) patterns are the j=1, j=2 slices.  Odd h-coefficients c_{2j+1} vanish identically for even k.  For odd k = 2m+1, c_2 = (m+1)/4 (only c_2 derived here).  Extends q3 (torus_knot_markov_trace_closed_form.py).  Electroweak triplet (H=T(2,8), Z=T(2,6), W±=T(2,4)) c_2 ratio is 10:6:3 — does NOT match CODATA m² ratios; torus-knot mass needs the RT chain (q2 probe), not c_n alone.",
   "auditOnly": "docs/audits/2026-05-24-torus-knot-h-expansion-pattern.md",

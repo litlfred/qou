@@ -103,7 +103,7 @@ theorem wp1_faddeev_tendsto {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow hupp ?_ ?_
       · filter_upwards [hq1, hq_lt] with q hq hqlt
         have hxρ : x < 2 - q := by linarith
-        exact (nOfQ_mul_pow_gt hx0 hxρ hq).le
+        exact ((div_lt_iff₀ (one_pos.trans hq)).mpr (lt_nOfQ_mul_pow_mul hx0 hxρ hq)).le
       · filter_upwards [hq1, hq_lt] with q hq hqlt
         have hxρ : x < 2 - q := by linarith
         exact nOfQ_mul_pow_le hx0 hxρ hq

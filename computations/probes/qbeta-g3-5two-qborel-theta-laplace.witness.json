@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+exact-int",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-25T03:10:41.396029+00:00",
-  "commitSha": "aaa67f5d0d747bfb33f4a6aca6334335aa44df4f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:04:27.710847+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "borel_structure_derived",
@@ -30,24 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 10,
   "computation": "qbeta-g3-5two-qborel-theta-laplace",
   "scriptFile": "qbeta_g3_5two_qborel_theta_laplace.py",
   "scriptHash": "294ff08d52e8",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_5two_qborel_theta_laplace.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_5two_qborel_theta_laplace.py"
   },
   "description": "W9-parallel q-Borel/theta-Laplace resummation of the bar-side Masbaum series: exact quadratic transform (radius-1 Borel function, soft singularity at w=-1, derived tail cancellation), theta-kernel derived and exactly gated, resummed bar value with honest kernel band, first resummed bar-odd datum D_odd recorded scope-(a).",
   "contentBlock": "conj:im-q-physical-role",
