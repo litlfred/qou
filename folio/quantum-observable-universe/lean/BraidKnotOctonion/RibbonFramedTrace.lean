@@ -97,7 +97,7 @@ theorem trace_mul_fullTwist_zpow (y : {μ : YoungDiagram // μ.cells.card = n + 
           * twistPow q qi (w * contentSum μ.1) := by
   refine Finset.sum_congr rfl fun μ _ => ?_
   rw [map_mul, fullTwist_zpow_scalar q qi hqi hq2 n μ.2 u hu, mul_smul_comm, mul_one,
-    Matrix.trace_smul, smul_eq_mul, twistPow_eq_rzpow q qi hqi]
+    (seminormalRepOf q qi hqi hq2 n μ.2 β).trace_smul, smul_eq_mul, twistPow_eq_rzpow q qi hqi]
   ring
 
 /-- **The framed trace to first order in `h = q − q⁻¹`**, with the explicit second-order term

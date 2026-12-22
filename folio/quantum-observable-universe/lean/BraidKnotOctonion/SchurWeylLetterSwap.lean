@@ -82,20 +82,23 @@ theorem cartanEnd_swapLetters (q qi : R) (f : (Fin n → Fin 2) → R) :
 /-- The iterated coproduct `Σ_j 1 ⊗ X_j ⊗ φ^{⊗(l>j)}` corresponds to the one with the letters of
 `X` and `φ` swapped. -/
 theorem siteOp_swapLetters (X : Fin 2 → Fin 2 → R) (φ : Fin 2 → R)
-    (Y : Matrix (Fin 2) (Fin 2) R) (w : Fin 2 → R) (hX : ∀ u x, Y u x = X u.rev x.rev)
+    (Y : Fin 2 → Fin 2 → R) (w : Fin 2 → R) (hX : ∀ u x, Y u x = X u.rev x.rev)
     (hφ : ∀ u, w u = φ u.rev) (f : (Fin n → Fin 2) → R) :
     endOf R 2 n (QOU.SchurWeyl.QuantumGL.siteOp Y w) (swapLetters R n f)
       = swapLetters R n (suffixOp X φ f) := by
   funext a
   rw [endOf_apply, swapLetters_apply, suffixOp]
-  simp only [QuantumGL.siteOp, Matrix.sum_apply, Finset.sum_mul]
+  have h0 : ∀ b, QuantumGL.siteOp Y w a b = ∑ s, QuantumGL.siteTerm Y w s a b := fun b => by
+    rw [QuantumGL.siteOp]; exact (congrFun (Finset.sum_apply a _ _) b).trans
+      (Finset.sum_apply b _ _)
+  simp only [h0, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun s _ => ?_
   have h1 : ∀ b, QuantumGL.siteTerm Y w s a b * swapLetters R n f b
       = if (∀ k, k ≠ s → a k = b k)
         then Y (a s) (b s) * (∏ k ∈ Finset.Ioi s, w (b k)) * swapLetters R n f b else 0 := by
     intro b
-    rw [QuantumGL.siteTerm, Matrix.of_apply, ite_mul, zero_mul]
+    exact (ite_mul _ _ _ _).trans (by rw [zero_mul])
   simp only [h1]
   rw [sum_agree_off a s fun b =>
     Y (a s) (b s) * (∏ k ∈ Finset.Ioi s, w (b k)) * swapLetters R n f b, termAt, Finset.mul_sum]
@@ -112,7 +115,8 @@ theorem siteOp_swapLetters (X : Fin 2 → Fin 2 → R) (φ : Fin 2 → R)
 theorem raiseEnd_swapLetters (q qi : R) (f : (Fin n → Fin 2) → R) :
     raiseEnd q qi n 0 1 (swapLetters R n f) = swapLetters R n (Eop q qi f) :=
   siteOp_swapLetters eE (kq q qi) _ _
-    (fun u x => by fin_cases u <;> fin_cases x <;> simp [eE, Matrix.single])
+    (fun u x => if_congr (show (1 = u ∧ 0 = x) ↔ (u.rev = 0 ∧ x.rev = 1)
+      by revert u x; decide) rfl rfl)
     (fun u => by fin_cases u <;> simp [QuantumGL.kap, kq]) f
 
 /-- The two coproducts of `F` differ by `K⁻¹` and a scalar. -/
@@ -151,7 +155,8 @@ theorem lowerEnd_swapLetters (q qi : R) (hqi : q * qi = 1) (f : (Fin n → Fin 2
   have h : lowerEnd q qi n 0 1 (swapLetters R n f)
       = swapLetters R n (suffixOp eF (kq q qi) f) :=
     siteOp_swapLetters eF (kq q qi) _ _
-      (fun u x => by fin_cases u <;> fin_cases x <;> simp [eF, Matrix.single])
+      (fun u x => if_congr (show (0 = u ∧ 1 = x) ↔ (u.rev = 1 ∧ x.rev = 0)
+      by revert u x; decide) rfl rfl)
       (fun u => by fin_cases u <;> simp [QuantumGL.kap, kq]) f
   rw [h, cartanEnd_swapLetters, Fop_eq q qi hqi, map_smul]
 

@@ -3,7 +3,7 @@ The formula is a restriction argument: an irreducible representation of a larger
 **Restriction.** The braid $K$ lives in $H_3(R, q)$ (generators $T_1, T_2$). The
 representation $\rho_\lambda$ of $H_k(R, q)$ restricts to $H_3(R, q)$
 via the standard inclusion $H_3(R, q) \hookrightarrow H_k(R, q)$
-on the first two generators. Restricting one step at a time, from $H_j$ to $H_{j-1}$, removes one box of the diagram in every possible way (the Hoefsmit branching rule), so after $k-3$ steps the copies of $\rho_\mu$, $\mu \vdash 3$, are counted by the saturated chains from $\mu$ to $\lambda$ in Young's lattice:
+on the first two generators. Restricting one step at a time, from $H_j$ to $H_{j-1}$, removes one box of the diagram in every possible way. In [Hoefsmit's basis](#prop:hoefsmit-seminormal-form) this can be seen directly. The generators of $H_{j-1}$ exchange only entries smaller than $j$, so they never move the box that holds $j$. The tableaux with $j$ in a fixed corner therefore span a submodule; deleting that corner identifies them with the standard tableaux of the smaller shape, and the matrix entries do not change, because they depend only on the contents of the boxes being exchanged. So after $k-3$ steps the copies of $\rho_\mu$, $\mu \vdash 3$, are counted by the saturated chains from $\mu$ to $\lambda$ in Young's lattice:
 
 $$
   \rho_\lambda \!\downarrow_{H_3}

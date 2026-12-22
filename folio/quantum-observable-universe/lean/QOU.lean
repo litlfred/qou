@@ -73,6 +73,7 @@ import BraidKnotOctonion.IdentityIHLFBridge
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import BraidKnotOctonion.JonesMarkovTraceAllStrands
 import BraidKnotOctonion.JonesMobiusDiagonal
+import BraidKnotOctonion.HoefsmitSeminormalForm
 import BraidKnotOctonion.JucysMurphySpectrum
 import BraidKnotOctonion.KashaevWindowIndex
 import BraidKnotOctonion.KeystoneDefectGeneral

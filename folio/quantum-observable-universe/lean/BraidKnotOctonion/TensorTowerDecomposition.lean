@@ -65,7 +65,7 @@ theorem heckeToTLGeneric_surjective :
 
 /-- The Temperley–Lieb algebra acting on `V^{⊗(m+1)}`. -/
 noncomputable def tlEnd : TLFin K (q + q⁻¹) m →ₐ[K] Module.End K (TensorSpace K 2 m) :=
-  (Matrix.toLinAlgEquiv' (R := K) (n := Fin (m + 1) → Fin 2)).toAlgHom.comp
+  (LinearMap.toMatrixAlgEquiv' (R := K) (n := Fin (m + 1) → Fin 2)).symm.toAlgHom.comp
     (QOU.MathlibExt.TemperleyLiebDimCatalan.tlRep (R := K) q q⁻¹ m (mul_inv_cancel₀ hq))
 
 /-- **The Hecke action factors through the Temperley–Lieb quotient.** -/
@@ -77,7 +77,7 @@ theorem rho_eq_tlEnd_comp : rho 2 q hq m = (tlEnd q hq m).comp (heckeToTLGeneric
 include hq2 in
 /-- The Temperley–Lieb algebra acts faithfully on `V^{⊗(m+1)}`. -/
 theorem tlEnd_injective : Function.Injective (tlEnd q hq m) :=
-  (Matrix.toLinAlgEquiv' (R := K) (n := Fin (m + 1) → Fin 2)).injective.comp
+  (LinearMap.toMatrixAlgEquiv' (R := K) (n := Fin (m + 1) → Fin 2)).symm.injective.comp
     (tlRep_injective hq hq2 m)
 
 include hq2 in
@@ -104,7 +104,6 @@ theorem tlEquivCentralizer_heckeToTL (x : Hecke K q q⁻¹ m) :
   rw [rho_eq_tlEnd_comp q hq hq2 m]
   rfl
 
-open scoped Classical in
 /-- **The tensor tower decomposes completely** (`n = m + 1`, `V = K²`, `q` not a root of unity).
 -/
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247–252
