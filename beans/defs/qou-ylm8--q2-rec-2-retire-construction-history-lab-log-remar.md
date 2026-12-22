@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:57Z
-updated_at: 2026-12-22T22:35:30Z
+updated_at: 2026-12-22T22:36:29Z
 parent: qou-aajn
 ---
 
@@ -19,3 +19,7 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 ## 2026-12-22 — claimed: mass-theory first (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Starting the remark sweep under the 2026-12-09 approval, chapter by chapter, beginning with mass-theory. Only remarks that record how the paper was built, superseded drafts or status banners move to the bin. Anything with mathematical content, or any remark I am unsure of, stays, and so does any block an open PR is editing. Each sweep PR lists its remarks on an owner card before it merges.
+
+## 2026-12-22 — measured on main e279a1d3e1: the mechanical surface is nearly empty
+
+All 1,603 remark blocks were scanned, paragraph by paragraph, for construction-history wording: work-item ids or the word "bean", PR numbers, sessions, swarm, "earlier draft" or "previous version". Only **1 paragraph** in 1 remark matches: the status banner of mass-theory/proton-muon-subtraction-offset-twelve-instance, which says "its derivation is tracked in bean `qou-694w`". Remarks with a superseded, retired or status banner: **4**, all in mass-theory. Three of them (frobenius-packing-density, kashaev-volume-density, phi-q-tower-jsj-bridge) mark the scalar aether-density ansatz as superseded. They carry mathematics and have 2, 16 and 5 inbound references, so they stay. The earlier "no history of its own construction" drains (2026-12-07 ruling) already removed the rest. What remains of this story is reading each remark for judgement calls that no pattern finds.
