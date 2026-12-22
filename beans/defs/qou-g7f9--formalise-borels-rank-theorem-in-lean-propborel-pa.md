@@ -107,3 +107,9 @@ Four parts now have their own project threads. This bean's thread leads and has 
 - item 7, Milnor-Moore and the plus construction: "Prove Milnor–Moore and the plus construction"
 
 Not started: item 4 (de Rham for discrete groups on symmetric spaces), item 6 (Borel's stable range), item 8 (K_n(O_F) against K_n(F), after item 7).
+
+**2026-12-22, 23:15Z.** The normal-subgroup slice is PR #17764 (owner card 23:09Z, "Open it, merge when green"), after #17747 and #17749. A fifth thread, "Prove de Rham comparison for arithmetic groups", holds items 4 and 6 (bean qou-drmc). Reduction theory is on bean qou-rdgl.
+
+Correction to the plan for item 6. For the full group GL_N at the archimedean places, invariant forms -> H^*(Γ;ℝ) is not an isomorphism even stably: d log det Y is invariant but exact on Γ\X for Γ = GL_N(Z), and for O_F the invariant 1-forms have dimension r1+r2 while H^1 has dimension r1+r2-1. The stable theorem must be stated for G^1, cut out by prod |det g_v|^{e_v} = 1. Generators in degree at least 2 do not change.
+
+On `claude/k-one-any-ring-2026-12-22`, stacked on #17764, no PR until the owner answers a card: levelGL, stableGL, Whitehead's lemma, KOne, RationalK and their theorems for any ring R (they needed R commutative); and `groupHomology.map_conj`, conjugation acts trivially on H_n(G;A).
