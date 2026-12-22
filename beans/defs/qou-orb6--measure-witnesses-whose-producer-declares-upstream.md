@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T16:15:24Z
-updated_at: 2026-12-22T15:15:51Z
+updated_at: 2026-12-22T16:05:18Z
 parent: qou-5vkl
 ---
 
@@ -337,3 +337,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+PR #17375: attach-order fixed in 16 producers; audit ATTACHED_TOO_EARLY 16 -> 0, NEVER_ATTACHED 2 -> 0 (both were hand-assembled witnesses that do carry the key). Open remainder: qbeta-transfer-eigenvalue-proof fails c3_subleading on the current N=3 witness (c3_empirical = -974.12 against J - hbar^2 = -2.0098), committed witness left unchanged; qbeta_c_k_recursion_depth_sweep reads a null c_k from qbeta-decay-sdp-extended-ck.

@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:06:00Z
+updated_at: 2026-12-22T16:05:18Z
 parent: qou-swrm
 ---
 
@@ -486,3 +486,5 @@ Closed with evidence: qou-wv8g (all 12 salvage modules on main), qou-ng5n (17 re
 ## 2026-12-22T15:58:54Z, lane 3 of 3 (R5-N2)
 
 qou-tx5g, qou-n0wz, qou-vfmg and qou-dm62 are proved in Lean on a local branch; one owner card is posted. PR #17325 waits for its merge card. Filed qou-1tp7 (chi-minus-six chain, steps 4 and 5).
+
+R5-N4 (thread "Clear the stabilization platform chores"): PR #17375 ready at 6cd7e8e39278, covers qou-8089, qou-5788, qou-ip2a, qou-xx46, qou-orb6. qou-bb0i and qou-mt4n closed with evidence.
