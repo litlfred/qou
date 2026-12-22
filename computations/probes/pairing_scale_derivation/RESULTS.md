@@ -28,3 +28,14 @@ C = b_like·v₀ = 12.109 MeV·fm³. The model scattering length is **a = 0.0232
   (1.02 against 0.86, 0.72 against 0.68, 0.64 against 0.63). In that range the reading sits where the microscopic law
   does. Below A ≈ 50 the two laws part, and at A = 4 the gap is 5.09 against 2.52. That is where ⁴He's pairing sits.
 * **Verdict: the on-shell route with the model contact fails.** The pairing scale stays a reading. Nothing is wired.
+
+## Related result from another thread (noted 2026-12-22 11:00Z; not part of this preregistration)
+
+Bean qou-hkab, in the "Prove the 3D binding network conjectures" thread, computed exact Markov traces on odd-A bond
+graphs for A = 3–8. Their second differences give an odd-even staggering of about ±2.72, nearly constant from A = 4 to
+A = 7 (2.713, 2.719, 2.728, 2.730), in the units of that trace. It has no A^(−1/2) fall-off. Its preregistered ±3
+failed, while the A-independence check held. (Source: the project file drain-d3-2026-12-22/hkab/RESULTS.md, which is
+not in this repo.)
+That bears on the "odd-even from the cell count" route. It suggests the discrete light-sector count already carries
+its own staggering with exponent 0, separate from the 1/√A reading. That is a double-count question for the light
+sector, like the Coulomb one in bulk_coefficients_derived §16. It is not scored here.
