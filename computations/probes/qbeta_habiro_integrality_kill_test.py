@@ -136,15 +136,15 @@ c3s, c4s, c5s = sp.symbols("c3 c4 c5")
 SQRT3 = sp.sqrt(3)
 
 
-def trunc(e):
-    """Expand and truncate a polynomial/series expression to degree < N_ORD."""
+def mod_h_ord(e):
+    """Exact projection into the quotient ring Q(sqrt(3))[c3, c4, c5][h]/(h^N_ORD)."""
     e = sp.expand(e)
     return sp.Add(*[e.coeff(h, n) * h ** n for n in range(N_ORD)])
 
 
 def ser(expr):
-    """Exact sympy series of a closed-form expression, truncated to N_ORD."""
-    return trunc(sp.series(expr, h, 0, N_ORD).removeO())
+    """Exact sympy series of a closed-form expression mod h^N_ORD."""
+    return mod_h_ord(sp.series(expr, h, 0, N_ORD).removeO())
 
 
 print("=" * 92)
@@ -165,32 +165,32 @@ print("    ⇒ coefficient ring ℚ(√3); O_K = Z[√3]  (3 ≡ 3 mod 4)")
 
 b_series = ser(sp.sqrt(b2_rational.subs(qq, q)))
 hbar_series = ser((q - 1) / q)                 # = h/(1+h)
-u_series = trunc(b_series * hbar_series ** 2)  # u = b·ℏ_q², O(h²)
+u_series = mod_h_ord(b_series * hbar_series ** 2)  # u = b·ℏ_q², O(h²)
 
 # Ladder L(q) = Π (1 + c_k u^k), c_2 = −1 exact, c_3..c_5 symbolic
 u_pows = {1: u_series}
 for k in range(2, 6):
-    u_pows[k] = trunc(u_pows[k - 1] * u_series)
+    u_pows[k] = mod_h_ord(u_pows[k - 1] * u_series)
 
 CKS = {2: sp.Integer(-1), 3: c3s, 4: c4s, 5: c5s}
 L_series = sp.Integer(1)
 for k, ck in CKS.items():
-    L_series = trunc(L_series * (1 + ck * u_pows[k]))
+    L_series = mod_h_ord(L_series * (1 + ck * u_pows[k]))
 
 # Prefactor P(q) = (Q_A/m_e)·cos(α − u/2)   [dimensionless, q-dependent]
 QA_over_me = (1 + 2 * q - q ** 2) * (q + 1) / (2 * q ** 3)  # |q²−2q−1| = 1+2q−q² near q=1
 z_expr = q ** 3 / (q ** 2 + 1)   # convention D (was C: sqrt(q)/(q+1))
 alpha_expr = (z_expr - 1) * (q - 1 / q) / 2
-t_series = trunc(ser(alpha_expr) - u_series / 2)  # argument of cos, O(h)
-t_sq = trunc(t_series * t_series)
+t_series = mod_h_ord(ser(alpha_expr) - u_series / 2)  # argument of cos, O(h)
+t_sq = mod_h_ord(t_series * t_series)
 cos_series = sp.Integer(1)
-t_pow = sp.Integer(1)  # t^{2m}, iterated with truncation (no direct big powers)
+t_pow = sp.Integer(1)  # t^{2m}, iterated mod h^N_ORD
 for m in range(1, N_ORD // 2 + 1):
-    t_pow = trunc(t_pow * t_sq)
+    t_pow = mod_h_ord(t_pow * t_sq)
     cos_series += sp.Integer(-1) ** m * t_pow / sp.factorial(2 * m)
-cos_series = trunc(cos_series)
-P_series = trunc(ser(QA_over_me) * cos_series)
-F_series = trunc(P_series * L_series)  # normalization (b)
+cos_series = mod_h_ord(cos_series)
+P_series = mod_h_ord(ser(QA_over_me) * cos_series)
+F_series = mod_h_ord(P_series * L_series)  # normalization (b)
 
 print(f"[{time.time()-T0:6.1f}s] symbolic: L, P, F expanded to O(h^{N_ORD})")
 

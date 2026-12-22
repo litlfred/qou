@@ -85,8 +85,8 @@ def lcm_upto(n: int) -> int:
 # ---------------------------------------------------------------------------
 # 1. Exact 2-3 Pachner 5-Term & Duplication Truncation Error Bounds (N=1..60)
 # ---------------------------------------------------------------------------
-def measure_pachner_truncation_errors() -> dict[str, object]:
-    def l2_trunc_frac(n_max: int, z: Fraction) -> Fraction:
+def measure_pachner_partial_sum_defects() -> dict[str, object]:
+    def l2_partial_frac(n_max: int, z: Fraction) -> Fraction:
         total = Fraction(0, 1)
         zk = Fraction(1, 1)
         for k in range(1, n_max + 1):
@@ -94,7 +94,7 @@ def measure_pachner_truncation_errors() -> dict[str, object]:
             total += zk / (k * k)
         return total
 
-    def l1_trunc_frac(n_max: int, z: Fraction) -> Fraction:
+    def l1_partial_frac(n_max: int, z: Fraction) -> Fraction:
         total = Fraction(0, 1)
         zk = Fraction(1, 1)
         for k in range(1, n_max + 1):
@@ -113,12 +113,12 @@ def measure_pachner_truncation_errors() -> dict[str, object]:
     for n in range(1, 61):
         # Exact infinite limit is 0; at finite N, defect = -tail, so (-defect) > 0 for large N
         val = (
-            l2_trunc_frac(n, half)
-            + l2_trunc_frac(n, third)
-            - l2_trunc_frac(n, sixth)
-            - l2_trunc_frac(n, two_fifths)
-            - l2_trunc_frac(n, one_fifth)
-            - l1_trunc_frac(n, two_fifths) * l1_trunc_frac(n, one_fifth)
+            l2_partial_frac(n, half)
+            + l2_partial_frac(n, third)
+            - l2_partial_frac(n, sixth)
+            - l2_partial_frac(n, two_fifths)
+            - l2_partial_frac(n, one_fifth)
+            - l1_partial_frac(n, two_fifths) * l1_partial_frac(n, one_fifth)
         )
         pachner_defects[n] = val
 
@@ -134,7 +134,7 @@ def measure_pachner_truncation_errors() -> dict[str, object]:
     dup_bounds_verified = True
     for m in range(1, 31):
         n = 2 * m
-        defect = l2_trunc_frac(n, Fraction(1, 4)) - 2 * l2_trunc_frac(n, half) - 2 * l2_trunc_frac(n, -half)
+        defect = l2_partial_frac(n, Fraction(1, 4)) - 2 * l2_partial_frac(n, half) - 2 * l2_partial_frac(n, -half)
         # Note: L_{2m}(z^2) sums (z^2)^1..(z^2)^{2m}, while 2*L_{2m}(z)+2*L_{2m}(-z) = L_m(z^2),
         # so defect = sum_{j=m+1}^{2m} (1/4)^j / j^2!
         lower = Fraction(1, 4 ** (m + 1) * (m + 1) ** 2)
@@ -353,7 +353,7 @@ def measure_proton_scale_bridge(q0: mp.mpf) -> tuple[mp.mpf, dict[str, object]]:
 def main() -> None:
     q0 = q_at(WORK_DPS)
     vol_41, proton_bridge = measure_proton_scale_bridge(q0)
-    pachner_res = measure_pachner_truncation_errors()
+    pachner_res = measure_pachner_partial_sum_defects()
     kashaev_res = measure_kashaev_cyclotomic_heights(vol_41)
     wall_res = measure_weight1_vs_weight2_pade_wall(vol_41)
 

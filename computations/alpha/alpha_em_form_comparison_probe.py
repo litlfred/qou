@@ -165,9 +165,9 @@ def main() -> int:
     print("Truncation vs pin — which one owns the residual")
     print("=" * 76)
     for pin_name, q in pins:
-        trunc = _alpha_em_inv_derived(q, order=2)
+        order2 = _alpha_em_inv_derived(q, order=2)
         exact = _alpha_em_inv_derived(q)
-        dt = float((trunc - c22) / c22 * 10 ** 9)
+        dt = float((order2 - c22) / c22 * 10 ** 9)
         de = float((exact - c22) / c22 * 10 ** 9)
         print(f"  {pin_name:<7s} order-2 {dt:9.2f} ppb   exact {de:9.2f} ppb   "
               f"resummation shrinks |residual| by {abs(dt) - abs(de):.2f} ppb")
@@ -192,8 +192,8 @@ def main() -> int:
     # loop above holding the last iteration's (muon) values. They happen to
     # coincide -- the resummation gain is pin-invariant -- so the number was
     # right by luck while the sentence reported the proton residual beside it.
-    trunc_ppb = abs(float((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9))
-    gain = trunc_ppb - resid
+    order2_ppb = abs(float((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9))
+    gain = order2_ppb - resid
     print()
     print(f"  Higher orders are worth {gain:.2f} ppb against a {resid:.0f} ppb "
           f"residual — one part in {resid / gain:.0f} of")
