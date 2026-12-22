@@ -341,25 +341,26 @@ theorem commutant_preserves_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 <
   exact (DirectSum.decompose 𝒜 y m).2
 
 
-/-- **The antipode reverses weight.**  If `S` intertwines the Cartan step with its inverse,
-`S ∘ φ_q = φ_{q⁻¹} ∘ S` (the dual form of `S(K) = K⁻¹` for the group-like Cartan element `K`,
-which every Hopf antipode satisfies), then `S` sends weight `m` to weight `−m`.  This supplies
-the hypothesis of `antipode_charge_neg_one`. -/
-theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
+/-- **The antipode turns left weight into minus right weight.**  If `S` intertwines the left
+Cartan step with the inverse right one, `S ∘ φ^L_q = φ^R_{q⁻¹} ∘ S` (for a Hopf pairing,
+`S(K ▷ x) = S(x) ◁ K⁻¹`), then `S` sends left weight `m` (grading `𝒜`) to right weight `−m`
+(grading `ℬ`). -/
+theorem antipode_reverses_weight₂ [NoZeroSMulDivisors R A] (ℬ : ℤ → Submodule R A)
+    [GradedAlgebra ℬ] (qU : Rˣ) (hq : 1 < (qU : R))
     (S : A → A) (hsmul : ∀ (r : R) (a : A), S (r • a) = r • S a)
-    (hS : ∀ a, S (step 𝒜 qU a) = step 𝒜 qU⁻¹ (S a)) {m : ℤ} {x : A}
-    (hx : x ∈ 𝒜 m) : S x ∈ 𝒜 (-m) := by
+    (hS : ∀ a, S (step 𝒜 qU a) = step ℬ qU⁻¹ (S a)) {m : ℤ} {x : A}
+    (hx : x ∈ 𝒜 m) : S x ∈ ℬ (-m) := by
   set y := S x
-  have hy : stepMap 𝒜 qU⁻¹ y = (((qU ^ m : Rˣ)) : R) • y := by
+  have hy : stepMap ℬ qU⁻¹ y = (((qU ^ m : Rˣ)) : R) • y := by
     rw [← step_apply, ← hS, step_apply, stepMap_of_mem 𝒜 _ hx, hsmul]
-  have hcomp : ∀ k, k ≠ -m → (DirectSum.decompose 𝒜 y k : A) = 0 := by
+  have hcomp : ∀ k, k ≠ -m → (DirectSum.decompose ℬ y k : A) = 0 := by
     intro k hk
-    have h1 := decompose_weightMap 𝒜 (fun n => ((qU⁻¹ ^ n : Rˣ) : R)) y k
-    have h2 : (DirectSum.decompose 𝒜 (stepMap 𝒜 qU⁻¹ y) k : A)
-        = (((qU ^ m : Rˣ)) : R) • (DirectSum.decompose 𝒜 y k : A) := by
+    have h1 := decompose_weightMap ℬ (fun n => ((qU⁻¹ ^ n : Rˣ) : R)) y k
+    have h2 : (DirectSum.decompose ℬ (stepMap ℬ qU⁻¹ y) k : A)
+        = (((qU ^ m : Rˣ)) : R) • (DirectSum.decompose ℬ y k : A) := by
       rw [hy, DirectSum.decompose_smul]; rfl
     have h3 : ((((qU⁻¹ ^ k : Rˣ)) : R) - (((qU ^ m : Rˣ)) : R)) •
-        (DirectSum.decompose 𝒜 y k : A) = 0 := by
+        (DirectSum.decompose ℬ y k : A) = 0 := by
       rw [sub_smul, ← h2]
       exact sub_eq_zero.mpr h1.symm
     rcases smul_eq_zero.mp h3 with h4 | h4
@@ -369,18 +370,26 @@ theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (
       apply zpow_ne_one_of_one_lt hq hne
       rw [zpow_sub, zpow_neg, ← inv_zpow, hu, mul_inv_cancel]
     · exact h4
-  have hy' : DirectSum.decompose 𝒜 y
-      = DirectSum.of (fun i => ↥(𝒜 i)) (-m) (DirectSum.decompose 𝒜 y (-m)) := by
+  have hy' : DirectSum.decompose ℬ y
+      = DirectSum.of (fun i => ↥(ℬ i)) (-m) (DirectSum.decompose ℬ y (-m)) := by
     ext k
     by_cases hk : k = -m
     · subst hk; simp [DirectSum.of_eq_same]
     · simp only [DirectSum.of_apply, dif_neg (Ne.symm hk), ZeroMemClass.coe_zero]
       exact hcomp k hk
-  have : y = (DirectSum.decompose 𝒜 y (-m) : A) := by
-    conv_lhs => rw [← (DirectSum.decompose 𝒜).symm_apply_apply y, hy']
+  have : y = (DirectSum.decompose ℬ y (-m) : A) := by
+    conv_lhs => rw [← (DirectSum.decompose ℬ).symm_apply_apply y, hy']
     rw [DirectSum.decompose_symm_of]
   rw [this]
-  exact (DirectSum.decompose 𝒜 y (-m)).2
+  exact (DirectSum.decompose ℬ y (-m)).2
+
+/-- **The antipode reverses weight** (one grading).  If `S ∘ φ_q = φ_{q⁻¹} ∘ S`, then `S` sends
+weight `m` to weight `−m`. -/
+theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
+    (S : A → A) (hsmul : ∀ (r : R) (a : A), S (r • a) = r • S a)
+    (hS : ∀ a, S (step 𝒜 qU a) = step 𝒜 qU⁻¹ (S a)) {m : ℤ} {x : A}
+    (hx : x ∈ 𝒜 m) : S x ∈ 𝒜 (-m) :=
+  antipode_reverses_weight₂ 𝒜 𝒜 qU hq S hsmul hS hx
 
 end Ordered
 
@@ -388,55 +397,58 @@ section HopfPairing
 
 /-! ### From the Hopf pairing to weight reversal
 
-`U` is the quantum enveloping algebra, acting on the coordinate algebra `A` through the Hopf
-pairing, `act g x = x₍₁₎ ⟨x₍₂₎, g⟩`.  The fields of `HopfPairedTorus` are the consequences of the
-pairing that the argument uses: the action is multiplicative and unital, the Cartan group-like
-`K` acts as the torus step `φ_q`, and the antipodes are compatible,
-`S (g ▷ x) = S(g) ▷ S x`, which is `⟨S x, y⟩ = ⟨x, S y⟩` together with `Δ ∘ S = (S ⊗ S) ∘ Δ^op`
-(Klimyk–Schmüdgen, *Quantum Groups and Their Representations*, §1.2.5).  From these and
-`S(K) K = 1` (`HopfAlgebra.antipode_groupLike`), `S ∘ φ_q = φ_{q⁻¹} ∘ S`
-(`HopfPairedTorus.antipode_intertwines`), so the antipode reverses weight
-(`HopfPairedTorus.antipode_reverses`) and the conjugate of a unit charge has weight `−1`
-(`HopfPairedTorus.charge_conjugate_thermal`). -/
+`U` is the quantum enveloping algebra, acting on the coordinate algebra `A` through a Hopf
+pairing on both sides: `g ▷ x = x₍₁₎ ⟨g, x₍₂₎⟩` (left, grading `𝒜`) and
+`x ◁ g = ⟨g, x₍₁₎⟩ x₍₂₎` (right, grading `ℬ`).  The antipode turns one side into the other:
+`S(g ▷ x) = S(x) ◁ S⁻¹(g)`, from `⟨S g, x⟩ = ⟨g, S x⟩` and `Δ ∘ S = (S ⊗ S) ∘ Δ^op`
+(Klimyk–Schmüdgen, *Quantum Groups and Their Representations*, §1.2.5).  For the group-like
+Cartan element `K`, `S⁻¹(K) = K⁻¹ = S(K)` (`HopfAlgebra.antipode_groupLike`), which is the field
+`pairing_antipode_K`.  Then `S ∘ φ^L_q = φ^R_{q⁻¹} ∘ S` (`HopfPairedTorus.antipode_intertwines`),
+so `S` sends left weight `m` to right weight `−m` (`HopfPairedTorus.antipode_reverses`), and the
+conjugate of a unit left charge has right weight `−1` (`HopfPairedTorus.charge_conjugate_thermal`). -/
 
 variable {R A U : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A]
   [Algebra R A] [Ring U] [HopfAlgebra R U]
-variable (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
+variable (𝒜 ℬ : ℤ → Submodule R A) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
 structure HopfPairedTorus (qU : Rˣ) where
+  ract : U → A → A
+  ract_mul : ∀ (g h : U) (x : A), ract (g * h) x = ract h (ract g x)
+  ract_one : ∀ x : A, ract 1 x = x
   act : U → A → A
-  act_mul : ∀ (g h : U) (x : A), act (g * h) x = act g (act h x)
-  act_one : ∀ x : A, act 1 x = x
   K : U
   K_comul : Coalgebra.comul (R := R) K = K ⊗ₜ[R] K
   K_counit : Coalgebra.counit (R := R) K = 1
   K_step : ∀ x : A, act K x = step 𝒜 qU x
+  K_rstep : ∀ x : A, ract K x = step ℬ qU x
   S : A → A
   S_smul : ∀ (r : R) (a : A), S (r • a) = r • S a
-  pairing_antipode : ∀ (g : U) (x : A), S (act g x) = act (HopfAlgebra.antipode R g) (S x)
+  pairing_antipode_K : ∀ x : A, S (act K x) = ract (HopfAlgebra.antipode R K) (S x)
 
 namespace HopfPairedTorus
 
-variable {𝒜} {qU : Rˣ} (P : HopfPairedTorus (U := U) 𝒜 qU)
+variable {𝒜 ℬ} {qU : Rˣ} (P : HopfPairedTorus (U := U) 𝒜 ℬ qU)
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem antipode_K_acts_inverse (z : A) :
-    P.act (HopfAlgebra.antipode R P.K) z = step 𝒜 qU⁻¹ z := by
-  have hSK := (HopfAlgebra.antipode_groupLike (R := R) P.K P.K_comul P.K_counit).1
-  have hz : z = step 𝒜 qU (step 𝒜 qU⁻¹ z) := by
+    P.ract (HopfAlgebra.antipode R P.K) z = step ℬ qU⁻¹ z := by
+  have hKS := (HopfAlgebra.antipode_groupLike (R := R) P.K P.K_comul P.K_counit).2
+  have hz : z = step ℬ qU (step ℬ qU⁻¹ z) := by
     rw [step_comp, mul_inv_cancel, step_one_unit]
-  conv_lhs => rw [hz, ← P.K_step, ← P.act_mul, hSK, P.act_one]
+  conv_lhs => rw [hz, ← P.K_rstep, ← P.ract_mul, hKS, P.ract_one]
 
-theorem antipode_intertwines (x : A) : P.S (step 𝒜 qU x) = step 𝒜 qU⁻¹ (P.S x) := by
-  rw [← P.K_step, P.pairing_antipode, P.antipode_K_acts_inverse]
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+theorem antipode_intertwines (x : A) : P.S (step 𝒜 qU x) = step ℬ qU⁻¹ (P.S x) := by
+  rw [← P.K_step, P.pairing_antipode_K, P.antipode_K_acts_inverse]
 
 theorem antipode_reverses [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {m : ℤ} {x : A}
-    (hx : x ∈ 𝒜 m) : P.S x ∈ 𝒜 (-m) :=
-  antipode_reverses_weight 𝒜 qU hq P.S P.S_smul P.antipode_intertwines hx
+    (hx : x ∈ 𝒜 m) : P.S x ∈ ℬ (-m) :=
+  antipode_reverses_weight₂ 𝒜 ℬ qU hq P.S P.S_smul P.antipode_intertwines hx
 
 theorem charge_conjugate_thermal [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {e : A}
     (he : e ∈ 𝒜 1) :
-    P.S e ∈ 𝒜 (-1) ∧ thermalStep 𝒜 qU (P.S e) = ((qU : R) ^ 2) • P.S e :=
-  ⟨P.antipode_reverses hq he, thermalStep_weight_neg_one 𝒜 qU (P.antipode_reverses hq he)⟩
+    P.S e ∈ ℬ (-1) ∧ thermalStep ℬ qU (P.S e) = ((qU : R) ^ 2) • P.S e :=
+  ⟨P.antipode_reverses hq he, thermalStep_weight_neg_one ℬ qU (P.antipode_reverses hq he)⟩
 
 end HopfPairedTorus
 
