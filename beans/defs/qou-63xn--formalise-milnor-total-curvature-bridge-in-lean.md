@@ -22,3 +22,5 @@ The block has no lean.ref yet.
 A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.
 
 - (relayed by drain manager) 2026-12-20 qou-63xn (Milnor bridge): Fenchel κ ≥ 2π for closed polygons in PR #16355 (with steward); Crofton κ ≥ 2πμ in draft PR #16450 (independent review PASS; owner strangler admit pending). Statement stays cited: μ ≥ b(L), smooth curves, links, upper bound.
+
+- 2026-12-22: qou-x4wf (same block, same source) scrapped as a duplicate of this bean.

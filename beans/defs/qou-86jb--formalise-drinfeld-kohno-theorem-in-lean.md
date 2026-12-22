@@ -22,3 +22,5 @@ The block has no lean.ref yet.
 A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.
 
 - (relayed by drain manager) 2026-12-20 qou-86jb (Drinfeld–Kohno): status note in PR #16355, KZ flatness via KZHolonomy.kzOp_commute; monodromy ≅ R-matrix not started.
+
+- 2026-12-22: qou-rzug (same block, same source) scrapped as a duplicate of this bean.

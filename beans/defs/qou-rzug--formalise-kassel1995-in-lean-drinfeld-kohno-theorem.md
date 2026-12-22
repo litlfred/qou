@@ -2,7 +2,7 @@
 # qou-rzug
 $schema: bean/1.0.0
 title: 'Formalise kassel1995 in Lean (prop:drinfeld-kohno-theorem, provedIn)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -28,3 +28,6 @@ The block's caveat already says "Tracked in bean rzug", but no such bean existed
 ## Done when
 
 Lean proves the statement kassel1995 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-22 — scrapped as a duplicate of qou-86jb (thread "Probe lattice stiffness and anisotropy")
+Same block and same cited source as qou-86jb; work continues there.
