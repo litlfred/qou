@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ikc9",
+  "dcterms:title": "B2: first-factor estimate for the off-resonance limit above x = 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:10:00Z",
+  "dcterms:modified": "2026-12-22T12:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-adgd/",
+    "dcterms:identifier": "qou-adgd",
+    "dcterms:title": "GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ikc9--b2-first-factor-off-resonance-above-one.md"
+  },
+  "dcterms:description": "Prove `(1 − q)·|log(1 − q^θ)| → 0` as `q → 1⁻`, uniformly for `θ` bounded away from 0 (equivalently `|1 − x qᵏ| ≥ η(1 − q)` at the nearest resonance). This is where `η` of `OffResonanceArchimedeanLimit` enters.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.md` (proof route and progress table). Owner card 2026-12-07 14:16Z asked to state the off-resonance conjecture and try to prove it. Session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV.\n\n_2026-12-22T11:03:49Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).\n\n## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)\n\nProved on branch `claude/project-thread-b1d7sm`, commit 444b8e376a: `rescaled_log_factor_small` in `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceFirstFactor.lean`: for `c > 0`, `(1 - q) log t → 0` uniformly for `c(1 - q) ≤ t ≤ 1`. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges.\n\n## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)\n\nPR #17226 (issue #17221). Owner tapped \"Open it, merge when checked\" (DR-1171)."
+}

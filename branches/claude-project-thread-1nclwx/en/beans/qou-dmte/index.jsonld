@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T09:19:22Z",
-  "dcterms:modified": "2026-12-22T09:29:22Z",
+  "dcterms:modified": "2026-12-22T11:20:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dmte--dirac-twist-on-modules-land-prs-14764-and-14768-th.md"
   },

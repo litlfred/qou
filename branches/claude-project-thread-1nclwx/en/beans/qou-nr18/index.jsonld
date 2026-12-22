@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nr18",
+  "dcterms:title": "N-table root N18 and N20: Mass-tower extensivity",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T19:00:00Z",
+  "dcterms:modified": "2026-12-22T11:22:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nr18--epic-n-table-root-n18-and-n20.md"
+  },
+  "dcterms:description": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"Dependencies and independent choices\" (PR litlfred/qou#14071).\n\nDependents: N24 (tower term attractive), N44 (bond edge share).\n\nOlder group epics that covered these rows (kept, not removed; their numbering is superseded): qou-nt06.\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/14186 (#14186: N18/N20: totality does not select exclusion outside {exclusion, boson}), linked 2026-12-22 when the owner chose \"File all of them\"."
+}

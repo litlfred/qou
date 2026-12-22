@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n280",
+  "dcterms:title": "Drain temporary T3 admission: cup-algebra Hilbert files (PR 15926)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-19T13:44:13Z",
+  "dcterms:modified": "2026-12-22T11:20:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n280--drain-temporary-t3-admission-cup-algebra-hilbert-f.md"
+  },
+  "dcterms:description": "Owner 2026-12-19 13:38Z: 'Not permanent admit on strangulations. Need to fix once others land. Build on top'. Files admitted at T3 in docs/audits/pre-transcription-baseline.json: QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean, QOU/GrobnerShirshov/HomogeneousGrading.lean (and CupChangeOfGenerators.lean if admitted). Restate the finrank counts at T2 (or behind the transcription layer) once the other strangler work lands, then remove the baseline entries."
+}
