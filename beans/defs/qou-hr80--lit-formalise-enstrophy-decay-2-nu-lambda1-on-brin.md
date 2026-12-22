@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T10:27:52Z
+updated_at: 2026-12-22T10:49:51Z
 parent: qou-i6e2
 ---
 
@@ -15,3 +15,7 @@ Owner (2026-11-25): 'bean up to lean formalize and add'; desired = author reques
 RESUME STATE 2026-11-25T16:30Z: conditional lemma enstrophy_decay_of_spectral_gap proved (PR #9434). NEXT: build the Bring {5,4} complex in Lean (24x24 integer d1, reuse BringRegularMap.lean from #9430) and prove hgap with lambda=5-sqrt5 (PSD certificate), then content block. BLOCKERS: #9430 not merged. ROUTE: exact charpoly from computations/probes/bring54_cochain_complex_probe.py (#9428).
 
 _2026-12-22T10:27:52Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The gap is proved in Lean: `QOU/BringsSurface/BringEnstrophyGap.lean` (branch claude/project-thread-b1d7sm, commit f81747e27f). `bring_gap` (5 − s)|w|² ≤ ⟨w, Δ₂w⟩ for mean-zero w, `gap_attained` (best constant), `bring_enstrophy_decay` (no spectral hypothesis). Any linearly ordered commutative ring with s ≥ 0, s² = 5. No sorry; standard axioms. Left: the content block, which needs the owner.

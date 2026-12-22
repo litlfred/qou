@@ -2,13 +2,13 @@
 # qou-4hbq
 $schema: bean/1.0.0
 title: 'FINDING (corpus-grep): cwdx(#6 counting LB) + l525(#5 restrict-model) ALREADY substantially formalized -- SkeinHorizonLowerBound (query model treeSearch + no_horizon_cost algebrization flip), SkeinInfoLowerBound (entropy floor info=3^c), SkeinNPEncoding (NPSkeinReduction + decisionBudget + accepts<->observed), PhysicalIntractability (bandwidth model). Plus PNeqNpWallUnification unified them. DO NOT duplicate. cwdx/l525 are corpus-covered.'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T21:40:38Z
-updated_at: 2026-12-22T10:27:20Z
+updated_at: 2026-12-22T10:49:51Z
 parent: b9cj
 ---
 
@@ -28,3 +28,7 @@ Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
 
 _2026-12-22T10:27:20Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+This bean records a finding, not work, and the finding holds on main 11ee557d6c: `SkeinHorizonLowerBound.lean` (`treeSearch`, `no_horizon_cost_of_polyObservable`), `SkeinNPEncoding.lean` (`NPSkeinReduction`), `SkeinInfoLowerBound.lean`, `PhysicalIntractability.lean:226` (`qou_physical_intractability_unconditional`) and `PNeqNpWallUnification.lean` are all present. What is still open stays in its own beans: the arithmetic-circuit bound in qou-cwdx, the stronger models in qou-l525.

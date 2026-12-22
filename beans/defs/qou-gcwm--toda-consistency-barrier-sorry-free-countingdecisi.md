@@ -2,13 +2,13 @@
 # qou-gcwm
 $schema: bean/1.0.0
 title: 'Toda-consistency barrier: sorry-free CountingDecisionBarrier.lean (transfer not entailed by Toda)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T11:51:18Z
-updated_at: 2026-12-22T10:27:04Z
+updated_at: 2026-12-22T10:49:51Z
 parent: b9cj
 ---
 
@@ -28,3 +28,7 @@ Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
 
 _2026-12-22T10:27:04Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done on main. `QOU/InformationTheory/CountingDecisionBarrier.lean`: `transfer_not_entailed_by_toda : ∃ W : CountingDecisionWorld, ¬ W.Transfer`, and the companion `transfer_consistent_with_toda`. Recompiled on main 11ee557d6c: exit 0, no axioms. Scope is what the title asks: a propositional statement, not an oracle construction (the file says so). It leaves P vs NP untouched. The earlier note was held open only because PR #8259 closed unmerged; the file itself is on main.
