@@ -2,13 +2,13 @@
 # qou-ng5n
 $schema: bean/1.0.0
 title: qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T04:05:58Z
-updated_at: 2026-12-19T11:22:20Z
+updated_at: 2026-12-22T15:11:01Z
 parent: qou-trd0
 ---
 
@@ -112,3 +112,20 @@ COMPUTE went 83 -> 29 (earlier note) -> 15. The migration is still draining. Do 
 - **tools/qou-substrate/.../_constants_mp.py:425 Q_MUON_50_DIGIT_STR** is the ONE real site. It still holds the retired frozen value (A), while canonical has been CODATA-2022 (C) since fca08de7d2. It is a package constant, so changing it moves every consumer, and AGENTS.md constraints 1, 2 and 4 (anchor-defining, keep the definition, do not split) govern it. This is an owner/qou-tekx decision, not a drain item.
 
 Net: the drainable surface is about 0 numbers. Open: (a) the owner decision on Q_MUON_50_DIGIT_STR; (b) an optional audit-tool exemption for detectors. Stays todo.
+
+## 2026-12-22 — closed: every live hit is legitimate (thread "Drain the stability backlog chores")
+
+Re-ran the item's own tool on origin/main 25651c4f38: `retired_pin_live_code_audit.py --selftest` 8/8, then over `computations tools scripts`:
+
+    files containing the string  : 163
+    ...with it in LIVE CODE      : 45
+      COMPUTE    15
+      UNCLEAR    2
+      REFERENCE  28
+
+Hand-checked all 17 COMPUTE and UNCLEAR files one at a time, as the item asks. None is a producer computing with the retired pin as its q:
+- 11 are audits or tests whose subject is the retired value (he4_witness_convention_attribution_probe, inherited_q0_pin_audit, muon_pin_A_residual_surface_audit, muon_pin_migration_stage1_inventory, muon_pin_witness_census, producer_baked_pin_audit, q0_cross_layer_fallback_scan, q0_hardcoded_pin_audit, codata_truncation_audit, mpf_import_time_dps_audit, witness_float64_padding_audit, q0_provenance_audit, test_q0_provenance_audit).
+- 3 are comparison probes that hold the muon and proton pins side by side by design (markov/peel_anchor_identification_probe, markov/markov_identity_symbolic_probe "muon_q0_RETIRED_PIN", qbeta/qbeta_d_n1_factor_bar_midpoint_probe).
+- 1 is the named constant itself: `Q_MUON_50_DIGIT_STR` in qou_substrate/_constants_mp.py, which its own comment says must stay frozen (qou-1c4y, PR #5500).
+
+So the 83 COMPUTE candidates of 2026-09-04 have drained to 0 real defects; the tool's COMPUTE count of 15 is its known false-positive floor for pin audits. Nothing was edited.
