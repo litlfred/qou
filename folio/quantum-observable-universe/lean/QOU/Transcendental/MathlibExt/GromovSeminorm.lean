@@ -63,16 +63,41 @@ lemma l1_eq_of_subset {S : Type} (c : S →₀ ℝ) {T : Finset S} (h : c.suppor
     l1 c = ∑ s ∈ T, |c s| :=
   Finsupp.sum_of_support_subset c h (fun _ a => |a|) (fun _ _ => abs_zero)
 
+/-- The ℓ¹ norm of `single s b + e`, when `e` vanishes at `s`. -/
+lemma l1_single_add_of_eq_zero {S : Type} (s : S) (b : ℝ) (e : S →₀ ℝ) (hs : e s = 0) :
+    l1 (Finsupp.single s b + e) = |b| + l1 e := by
+  have hd : Disjoint (Finsupp.single s b).support e.support := by
+    rw [Finset.disjoint_left]
+    intro x hx hxe
+    have := Finsupp.support_single_subset hx
+    rw [Finset.mem_singleton] at this
+    subst this
+    exact (Finsupp.mem_support_iff.1 hxe) hs
+  rw [l1, Finsupp.sum_add_index_of_disjoint hd, ← l1, ← l1]
+  by_cases hb : b = 0
+  · simp [hb, l1]
+  · simp [l1, Finsupp.sum_single_index]
+
+lemma l1_single_add_le {S : Type} (s : S) (a : ℝ) (e : S →₀ ℝ) :
+    l1 (Finsupp.single s a + e) ≤ |a| + l1 e := by
+  have he : e = Finsupp.single s (e s) + e.erase s := (Finsupp.single_add_erase s e).symm
+  have h0 : (e.erase s) s = 0 := Finsupp.erase_same
+  calc l1 (Finsupp.single s a + e) = l1 (Finsupp.single s (a + e s) + e.erase s) := by
+        conv_lhs => rw [he]
+        rw [← add_assoc, ← Finsupp.single_add]
+    _ = |a + e s| + l1 (e.erase s) := l1_single_add_of_eq_zero _ _ _ h0
+    _ ≤ |a| + |e s| + l1 (e.erase s) := by gcongr; exact abs_add_le _ _
+    _ = |a| + l1 e := by
+        rw [add_assoc, ← l1_single_add_of_eq_zero _ _ _ h0, ← he]
+
 lemma l1_add_le {S : Type} (c d : S →₀ ℝ) : l1 (c + d) ≤ l1 c + l1 d := by
-  classical
-  have h1 : c.support ⊆ c.support ∪ d.support := Finset.subset_union_left
-  have h2 : d.support ⊆ c.support ∪ d.support := Finset.subset_union_right
-  rw [l1_eq_of_subset _ Finsupp.support_add, l1_eq_of_subset _ h1, l1_eq_of_subset _ h2,
-    ← Finset.sum_add_distrib]
-  exact Finset.sum_le_sum fun s _ => by simpa using abs_add_le (c s) (d s)
+  induction c using Finsupp.induction with
+  | zero => simp [l1]
+  | single_add s a c hs ha ih =>
+    rw [add_assoc, l1_single_add_of_eq_zero _ _ _ (Finsupp.notMem_support_iff.1 hs)]
+    linarith [l1_single_add_le s a (c + d)]
 
 lemma l1_smul {S : Type} (r : ℝ) (c : S →₀ ℝ) : l1 (r • c) = |r| * l1 c := by
-  classical
   rw [l1_eq_of_subset _ (Finsupp.support_smul), l1, Finsupp.sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun s _ => by simp [abs_mul]
 
@@ -81,7 +106,6 @@ lemma l1_neg {S : Type} (c : S →₀ ℝ) : l1 (-c) = l1 c := by
 
 lemma l1_mapDomain_le {S T : Type} (g : S → T) (c : S →₀ ℝ) :
     l1 (Finsupp.mapDomain g c) ≤ l1 c := by
-  classical
   induction c using Finsupp.induction with
   | zero => simp [l1]
   | single_add s a c hs ha ih =>
@@ -337,18 +361,16 @@ end Lifts
 
 
 lemma l1_single (S : Type) (s : S) (a : ℝ) : l1 (Finsupp.single s a) = |a| := by
-  classical
   by_cases ha : a = 0
   · simp [ha, l1]
   · simp [l1, Finsupp.sum_single_index]
 
 lemma l1_finset_sum_le {S ι : Type} (s : Finset ι) (f : ι → S →₀ ℝ) :
     l1 (∑ i ∈ s, f i) ≤ ∑ i ∈ s, l1 (f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [l1]
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
+  | cons i s hi ih =>
+    rw [Finset.sum_cons, Finset.sum_cons]
     exact (l1_add_le _ _).trans (by linarith)
 
 /-! ### The transfer of a finite covering -/
@@ -362,6 +384,10 @@ abbrev SS (Y : TopCat.{0}) (x : SimplexCategory) : Type := (TopCat.toSSet.obj Y)
 /-- The simplex `σ` as a continuous map. -/
 abbrev toMap {Y : TopCat.{0}} {x : SimplexCategory} : SS Y x ≃ C(x.toTopObj, Y) :=
   Y.toSSetObjEquiv (Opposite.op x)
+
+/-- The first vertex of the topological simplex. -/
+def vertex (x : SimplexCategory) : x.toTopObj :=
+  ⟨Pi.single 0 1, by simp [SimplexCategory.toTopObj]⟩
 
 /-- The lifts of a singular simplex `σ` of `X` through `p`. -/
 def liftSet {x : SimplexCategory} (σ : SS X x) : Set (SS E x) :=
@@ -402,8 +428,8 @@ lemma mem_liftFinset {x : SimplexCategory} (σ : SS X x) (τ : SS E x) :
     τ ∈ liftFinset p hp hfin σ ↔ τ ∈ liftSet p σ := Set.Finite.mem_toFinset _
 
 lemma card_liftFinset {x : SimplexCategory} (σ : SS X x) :
-    (liftFinset p hp hfin σ).card = Set.ncard (⇑p ⁻¹' {toMap σ (Classical.arbitrary _)}) := by
-  have h := liftSet_bijOn p hp σ (Classical.arbitrary _)
+    (liftFinset p hp hfin σ).card = Set.ncard (⇑p ⁻¹' {toMap σ (vertex x)}) := by
+  have h := liftSet_bijOn p hp σ (vertex x)
   rw [liftFinset, ← Set.ncard_eq_toFinset_card _ (liftSet_finite p hp hfin σ), ← h.image_eq,
     Set.ncard_image_of_injOn h.injOn]
 
@@ -423,7 +449,6 @@ lemma tr_single {x : SimplexCategory} (σ : SS X x) (a : ℝ) :
 lemma mapDomain_trSimplex {x y : SimplexCategory} (θ : y ⟶ x) (σ : SS X x) :
     Finsupp.mapDomain ((TopCat.toSSet.obj E).map θ.op) (trSimplex p hp hfin σ) =
       trSimplex p hp hfin ((TopCat.toSSet.obj X).map θ.op σ) := by
-  classical
   simp only [trSimplex, Finsupp.mapDomain_finset_sum, Finsupp.mapDomain_single]
   have hb := comp_bijOn hp (toMap σ) ⟨SimplexCategory.toTopMap θ, SimplexCategory.continuous_toTopMap θ⟩
   refine Finset.sum_nbij ((TopCat.toSSet.obj E).map θ.op) (fun τ hτ => ?_) (fun τ hτ τ' hτ' h => ?_)
@@ -501,12 +526,8 @@ lemma l1_tr_le (k : ℕ) (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) {x : Simp
   induction c using Finsupp.induction with
   | zero => simp [l1]
   | single_add σ a c hσ ha ih =>
-    have hsum : l1 (Finsupp.single σ a + c) = |a| + l1 c := by
-      classical
-      have hdisj : Disjoint (Finsupp.single σ a).support c.support := by
-        rw [Finsupp.support_single_ne_zero _ ha, Finset.disjoint_singleton_left]
-        exact hσ
-      rw [l1, Finsupp.sum_add_index_of_disjoint hdisj, ← l1, ← l1, l1_single]
+    have hsum : l1 (Finsupp.single σ a + c) = |a| + l1 c :=
+      l1_single_add_of_eq_zero _ _ _ (Finsupp.notMem_support_iff.1 hσ)
     rw [map_add, hsum, tr_single]
     refine (l1_add_le _ _).trans ?_
     rw [l1_smul]
