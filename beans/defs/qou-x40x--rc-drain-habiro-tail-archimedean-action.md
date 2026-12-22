@@ -7,7 +7,7 @@ type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:50:00Z
-updated_at: 2026-12-22T16:36:00Z
+updated_at: 2026-12-22T17:10:00Z
 parent: qou-vwtg
 ---
 
@@ -21,3 +21,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Complete the surreals appendix results" (round-5 lane R5-F4).
+
+## 2026-12-22 kept open
+0 findings on main 63191e01e9, but branch claude/project-thread-dj3ne9 changes the block: the three dilogarithm functional equations and the integral of ln(2 sinh s) are now proved, so A_0 = pi^2/5 has no hypotheses. An independent review found the proof correct and two wrong numbers in the remarks (6_1: 1.6433 -> 1.5732; 8_3: 0.9913 -> 0.9677), corrected on the branch. Close when that PR merges; it waits for the owner's card.

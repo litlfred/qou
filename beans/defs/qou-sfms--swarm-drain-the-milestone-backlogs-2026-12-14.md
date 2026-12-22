@@ -525,3 +525,6 @@ Lane B1: qou-gkco completed. qou-icx5 and qou-03lh proved (every regime of the d
 
 ## 2026-12-22 — R5-N1, thread "Prove cited quantum-group results in Lean"
 qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved locally (bundle in /mnt/project-files/quantum-group-lane/). Two owner cards open: the pull request, and the validation flag of prop:quantum-weight-multiplicities.
+
+## 2026-12-22 — R5-F4, thread "Complete the surreals appendix results"
+28 of 29 surreals-appendix result-completeness items closed on main evidence (0 findings, all linked Lean compiles, standard axioms only). qou-x40x stays open with new qou-dl5p: the 4_1 Habiro-tail action pi^2/5 is proved with no hypotheses on branch claude/project-thread-dj3ne9, and two wrong numbers in its remarks are corrected; both wait for an owner card. qou-si8d, qou-sdbm, qou-d61q (conjectures) and qou-g7f9 (Lean of a cited result) stay open.

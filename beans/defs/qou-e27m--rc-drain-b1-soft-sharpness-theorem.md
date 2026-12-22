@@ -2,12 +2,12 @@
 # qou-e27m
 $schema: bean/1.0.0
 title: 'RC drain: b1-soft-sharpness-theorem (agreement)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:50:00Z
-updated_at: 2026-12-22T16:36:00Z
+updated_at: 2026-12-22T17:10:00Z
 parent: qou-vwtg
 ---
 
@@ -21,3 +21,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Complete the surreals appendix results" (round-5 lane R5-F4).
+
+## 2026-12-22 closed with evidence
+`scripts/result-completeness-ratchet.py --paths folio/quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem.ts` (run with the 28 sibling blocks on main): "blocks: 29 (a) proved here 25, (b) conjecture 3, (c) proved elsewhere 1, none 0 ... new 0"; no appendix-surreals entry is in the baseline. This block: conjecture tracked by qou-sdbm (open).
