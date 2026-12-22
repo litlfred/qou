@@ -2,10 +2,10 @@
 # qou-dhdn
 $schema: bean/1.0.0
 title: 'GAP: state Morita 2011 Thm 1 (Hahn-Exton connection formula) in Lean'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T22:15:00Z
+updated_at: 2026-12-23T00:30:00Z
 parent: qou-5tog
 ---
 
@@ -20,3 +20,5 @@ Plan: prove it, not only state it. f(t) = sum a_n t^n converges, so Zhang's p-La
 2026-12-22, later: the first full ratchet run found four series without a rate (coev-routing). Fixed: `f_convergesTo`, `phi11_convergesTo`, `theta_convergesTo`, `U_convergesTo` give located cuts with rate 2^-n. The rerun of all 14 ratchets is clean.
 
 2026-12-22: owner card 22:28Z "Open it, merge when checks pass". PR #17715 (issue #17714), with the merge steward. Close when it merges.
+
+2026-12-23: closed. PR #17715 merged (07d8a0e320): QOU.HahnExtonConnection.connection_formula is on main.

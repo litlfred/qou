@@ -27,4 +27,6 @@ Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", se
 - Proposition 4.6: the splitting of the period torus. Missing: that the Jacobian is that torus.
 - Proposition 3.9 (and 3.8 in the canonical model): all fixed points of permutations of order 4 and 5. Missing: Aut = S5, and the identification with the vertices and face centres of the tessellation.
 - Proposition 3.3: the points where a plane has contact of order 4 are exactly 60, one S5-orbit. Missing: that the differentials are the linear forms, and Aut = S5.
-- Open: Theorems 2 and 3 of Riera-Rodriguez, Theorem 3.4.
+- Theorem 3: for the q-expansions, the Schottky relation is a polynomial in the one-variable theta constants at 5 tau and tau, and begins with -65536 q^20, so it is not trivial. Missing: convergence, the one zero modulo N.
+- Open: Theorem 2 of Riera-Rodriguez, Theorem 3.4.
+Library entries updated on the branch. KG check passes.
