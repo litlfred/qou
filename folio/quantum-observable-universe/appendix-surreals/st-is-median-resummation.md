@@ -2,8 +2,8 @@
 ([standard-part functor](#def:standard-part-functor)) and the median
 resummation $\mathcal{L}^{\mathrm{med}}$ of
 [Écalle–Borel resummation](#def:ecalle-borel-resummation) compute the
-same value wherever both are defined. We state the
-identification here; elsewhere it appears only in
+same value wherever both are defined. The identification
+is stated here; elsewhere it appears only in
 passing inside the [surreal Kashaev reformulation](#conj:kashaev-surreal).
 
 Concretely: let $\tilde f$ be a Gevrey-1 transseries whose Borel
