@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-22T13:44:07Z
+updated_at: 2026-12-22T13:44:23Z
 parent: qou-3l2l
 ---
 
@@ -44,3 +44,6 @@ _2026-12-22T11:54:57Z_ — Claimed by claude/project-thread-y44opg (drain round 
 Checked against qou `main` at `2a1c31ee84`.
 
 _2026-12-22T13:44:07Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — owner chose CODATA 2022 (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner card 12:40Z "Move to CODATA 2022". PR #17291 (issue #17290) moves ALPHA_EM_INV and re-runs its 63 producers. Close when it merges.
