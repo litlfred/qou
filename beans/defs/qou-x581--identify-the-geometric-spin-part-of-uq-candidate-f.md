@@ -33,3 +33,7 @@ Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milesto
 
 
 ## Triage 2026-12-22 (thread "Build Riemann-surface and Bring Lean layer"): the Bring Lean layer is now on main or in review (#14893 commutant + hyperboloid, #14927 positivity, #17097 S₅-fixed Siegel points = τP in an integral symplectic basis). This bean is not answered by that layer: what remains is an α_EM identification or a q₀ numeric pin, which needs an owner content ruling (card in that thread) before any Lean or content work. Not claimed.
+
+
+## Owner ruling 2026-12-22
+Owner tapped "Keep as tracked conjectures" on the card "Decide what happens to the four α_EM-linked Bring beans" (thread "Build Riemann-surface and Bring Lean layer"): l1je, m117, jlto and x581 stay open conjecture beans for the α lane, with no Lean or content work until a derivation route is ruled in.
