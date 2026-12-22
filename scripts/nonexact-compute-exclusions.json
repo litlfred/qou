@@ -362,6 +362,96 @@
   },
   "computations/standard_model/higgs_self_coupling_words/probe.py": {
    "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/meson_habiro_c3_pslq_search.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement."
+  },
+  "computations/mn_standard_channel_correction.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement."
+  },
+  "computations/mp_residual_exotic_basis_pslq.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Run result: NULL (no exotic-basis relation)."
+  },
+  "computations/n_sym_numerical_anchor.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement."
+  },
+  "computations/nv_pslq_extended_basis.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Witness conclusion: INCONCLUSIVE."
+  },
+  "computations/ocneanu_54ppb_residual_exploration.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement."
+  },
+  "computations/parabolic_cylinder_channel_mixing_probe.py": {
+   "rootfind": "qou-7per (sdx8 slice 6), 2026-12-22: transcendental equation (Gamma-function ratio = rho, monotone on (0,1)); the numeric solve is kept inside the stated bracket and the probe's outputs are numerical diagnostics."
+  },
+  "computations/path_b_open_questions.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: a least-squares R^2 test whose expected outcome is failure (assertion multivariate_R2_lt_0p2): the fit is the object of study."
+  },
+  "computations/proton_error_anatomy_1ppb.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. The searched value is a residual against a measured mass, so no exact identification is possible."
+  },
+  "computations/q0_figure_eight_phase_derivation.py": {
+   "rootfind": "qou-7per (sdx8 slice 6), 2026-12-22: probe testing whether q0 solves the transcendental equation theta(q) = Vol(4_1); the solve is the test itself and its answer is a numerical diagnostic, not a derivation."
+  },
+  "computations/qns_crow_efolds_probe.py": {
+   "rootfind": "qou-7per (sdx8 slice 6), 2026-12-22: stationary point of the transcendental Crow dispersion relation; the numeric solve is kept and the citing block states beta* as a computed number to a stated digit count."
+  },
+  "computations/qpochhammer_newton_seed_basin_probe.py": {
+   "rootfind": "qou-7per (sdx8 slice 6), 2026-12-22: the probe studies the basins of Newton's iteration itself; its hand-written `newton` step is the object of study, not a solver for a reported value."
+  },
+  "computations/sdp_cross_channel.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory float SDP/LP bounds (cvxpy); no bound from it enters a proof or block statement. A bound that is to be used must first get an exact rational certificate (qou-9l34)."
+  },
+  "computations/sdp_moment_lift.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory float moment-SDP/LP bounds (cvxpy, Clarabel); no bound from it enters a proof or block statement. A bound that is to be used must first get an exact rational certificate (qou-9l34)."
+  },
+  "computations/sigma_all_symbolic_decay.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: polyfit of log|Sigma| against A only sizes a printed precision schedule (how many digits a later run needs); no value is derived from it."
+  },
+  "computations/snappy_cusp_seeding.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: argmin picks the nearest SnapPy shape from a finite list (a nearest-candidate selector, not an optimiser); the distance is reported as a diagnostic."
+  },
+  "computations/sublemma_2_1_A_operator_extract_h12_nn.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: lstsq is a consistency test of an overdetermined linear system (is the character table in the span?); the residual is the object of study and is reported against a stated tolerance."
+  },
+  "computations/sublemma_2_1_A_operator_extract_h12_nn_streamed.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: streamed twin of the h12 extractor: lstsq is a consistency test of an overdetermined linear system; the residual is the object of study."
+  },
+  "computations/sublemma_2_1_A_operator_extract_h9.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: lstsq is a consistency test of an overdetermined linear system at H_9; the residual is the object of study."
+  },
+  "computations/tier_0_atlas_pslq_check.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Falsifiability test; witness: no relation found."
+  },
+  "computations/tier_1_hyperbolic_3braid_pslq.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Falsifiability test; witness: no relation found."
+  },
+  "computations/tier_2_higher_bridge_pslq.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Falsifiability test (negative)."
+  },
+  "computations/tier_2_hyperbolic_bridge3_pslq.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: exploratory PSLQ search whose outcome is the object of study; a reported relation is 'numerically identified' only (labelled at the call), and the committed run reports none used in a proof or block statement. Falsifiability test (negative)."
+  },
+  "computations/torus_knot_markov_trace_generalized.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: reads the low h-expansion coefficients numerically from float64 Rust samples as a cross-check catalogue; labelled a fit in the producer, not used in a proof."
+  },
+  "computations/whitehead_c0_tower.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: numerical extraction of asymptotic constants (exponent, constant term) of log J_N from exact values by least squares; the extracted constants are numerical estimates, labelled as such, and are not used in a proof."
+  },
+  "computations/whitehead_c0_tower_hi.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: numerical extraction of asymptotic constants (exponent, constant term) of log J_N from exact values by least squares; the extracted constants are numerical estimates, labelled as such, and are not used in a proof."
+  },
+  "computations/whitehead_c_sigma.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: numerical extraction of asymptotic constants (exponent, constant term) of log J_N from exact values by least squares; the extracted constants are numerical estimates, labelled as such, and are not used in a proof."
+  },
+  "computations/whitehead_p_extend.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: numerical extraction of asymptotic constants (exponent, constant term) of log J_N from exact values by least squares; the extracted constants are numerical estimates, labelled as such, and are not used in a proof."
+  },
+  "computations/whitehead_saddle.py": {
+   "fit": "qou-7per (sdx8 slice 6), 2026-12-22: argmax over a finite (n,k) grid locates the discrete saddle that the probe compares with the closed-form continuum value; a finite selection, not an optimiser."
+  },
+  "computations/yekutieli_borromean_h2_extraction.py": {
+   "identify": "qou-7per (sdx8 slice 6), 2026-12-22: mpmath.identify only prints a guess for a printed diagnostic; nothing is written to a witness or cited."
   }
  },
  "rust": {
