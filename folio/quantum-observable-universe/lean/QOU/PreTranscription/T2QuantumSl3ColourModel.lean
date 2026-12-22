@@ -10,6 +10,8 @@ On `W = R³` (basis `e₀, e₁, e₂`), with `q * qi = 1` and `h = q - qi`, the
 * satisfies the braid relation on `W ⊗ W ⊗ W` (`braid`);
 * is chiral: `Ř²` has off-diagonal coefficient `h` (`chiral_coeff`), so it is not a scalar
   wherever `h ≠ 0`;
+* one HOMFLYPT skein relation `X - X⁻¹ = q - qi` fixes the Hecke parameter up to the deck map
+  (`same_skein_same_q`);
 * its `-qi`-eigenvectors `eⱼ⊗eᵢ - q eᵢ⊗eⱼ` (`i < j`) are, up to units, the partial derivatives of
   the `q`-volume form `w = Σ_σ (-qi)^{ℓ(σ)} e_{σ₀}e_{σ₁}e_{σ₂}` (`partial_vol`), so the colour vacuum
   ring of clause 4 is the quantum polynomial ring `xⱼ xᵢ = q xᵢ xⱼ`.
@@ -19,6 +21,7 @@ Tensors are coefficient functions; ring-first; no `Matrix`, no fractions.
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 
@@ -86,5 +89,12 @@ theorem partial_vol (q qi : R) (hq : q * qi = 1) :
     vol qi 2 = (fun a b => -qi ^ 3 * rel q 0 1 a b) := by
   refine ⟨?_, ?_, ?_⟩ <;> funext a b <;> fin_cases a <;> fin_cases b <;>
     simp [vol, rel, basis2] <;> grind
+
+/-- **One skein relation fixes `q` up to the deck map.** If a strand's braiding satisfies the
+HOMFLYPT skein relation `X - X⁻¹ = z` with the same `z = q - qi` as the aether's, its own Hecke
+parameter `p` (with `p * pi = 1`) is `q` or `-qi`: `(p - q) * (1 + pi * qi) = 0`. -/
+theorem same_skein_same_q (q qi p pi : R) (hq : q * qi = 1) (hp : p * pi = 1)
+    (hz : p - pi = q - qi) : (p - q) * (1 + pi * qi) = 0 := by
+  linear_combination hz + qi * hp - pi * hq
 
 end QOU.PreTranscription.T2QuantumSl3ColourModel
