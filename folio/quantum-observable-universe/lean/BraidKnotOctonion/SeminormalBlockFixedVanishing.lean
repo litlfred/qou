@@ -145,4 +145,135 @@ theorem eq_zero_of_not_dominates [DecidableEq K] (blk : ℕ → ℕ) (hmono : Mo
   have := card_blk_lt_le T hmono hmove j
   omega
 
+/-! ### On the Hecke algebra: left-fixed elements act by zero -/
+
+/-- **An element of `H_{n+1}(q)` fixed on the left by the in-block generators acts by zero on
+the seminormal module `S(μ)` unless `μ ⊵ λ`.** Each column of its matrix is a vector fixed by
+the in-block `σ_k`, so `eq_zero_of_not_dominates` applies column by column. With `y = x_λ`, the
+`q`-symmetriser of the Young subgroup, this is the Kostka vanishing `x_λ · S(μ) = 0`. -/
+theorem seminormalRepOf_eq_zero_of_fixed [DecidableEq K] (qi : K) (hqi : q * qi = 1)
+    (hgu : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1)
+    (blk : ℕ → ℕ) (hmono : Monotone blk) (y : Hecke K q qi n)
+    (hy : ∀ i : Fin n, blk ((i : ℕ) + 1) = blk ((i : ℕ) + 1 + 1) →
+      Hecke.σ K q qi n i * y = q • y)
+    (hnzd : ∀ d : ℤ, d ≠ 1 → ∀ x : K, (seminormalParam q d - q) * x = 0 → x = 0)
+    {j : ℕ} (hj : (μ.cells.filter fun c => c.1 < j).card
+      < ((Finset.Icc 1 μ.cells.card).filter fun e => blk e < j).card) :
+    seminormalRepOf q qi hqi hgu n hN y = 0 := by
+  ext T' T
+  set ρ := seminormalRepOf q qi hqi hgu n hN with hρ
+  let v : StandardYoungTableau μ → K := fun S => ρ y S T
+  have hv : v = 0 := by
+    refine eq_zero_of_not_dominates q blk hmono (fun k hk hkn hb => ?_) hnzd hj
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    have hi : k' < n := by omega
+    have hg : genMat q (k' + 1) hk hkn = ρ (Hecke.σ K q qi n ⟨k', hi⟩) := by
+      rw [hρ, seminormalRepOf_σ]; rfl
+    have h := congrArg ρ (hy ⟨k', hi⟩ hb)
+    rw [map_mul, map_smul] at h
+    funext S
+    have hS := congrFun (congrFun h S) T
+    rw [hg]
+    exact hS
+  exact congrFun hv T'
+
+/-! ### The transposed form: vectors with in-block eigenvalue `c`, vanishing off `d = −1`
+
+For the image of the Murphy symmetriser in the `σ`-presentation the in-block generators act by
+`c = −q⁻¹`, the same-column eigenvalue. The argument is the one above with rows and columns
+exchanged: same-row pairs carry no weight, the support is swap-closed, and a tableau whose
+blocks move down puts the first `j` blocks in the first `j` columns. -/
+
+theorem row_eq_c (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) (c : K)
+    {v : StandardYoungTableau μ → K} (hfix : (genMat q k hk hkn).mulVec v = c • v)
+    (T' : StandardYoungTableau μ) :
+    ∑ T, genMat q k hk hkn T' T * v T = c * v T' :=
+  congrFun hfix T'
+
+/-- **In-block pairs in one row carry no weight** (eigenvalue `c`, `a(1) − c` cancelling). -/
+theorem eq_zero_of_sameRow (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) (c : K)
+    {v : StandardYoungTableau μ → K} (hfix : (genMat q k hk hkn).mulVec v = c • v)
+    (hnzd : ∀ d : ℤ, d ≠ -1 → ∀ x : K, (seminormalParam q d - c) * x = 0 → x = 0)
+    (T : StandardYoungTableau μ) (hrow : (cellOf T k).1 = (cellOf T (k + 1)).1) :
+    v T = 0 := by
+  have hin0 : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
+  have hin1 : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
+  obtain ⟨hm0, he0⟩ := cellOf_spec T hin0
+  obtain ⟨hm1, he1⟩ := cellOf_spec T hin1
+  rw [YoungDiagram.mem_cells] at hm0 hm1
+  have hm1' : ((cellOf T k).1, (cellOf T (k + 1)).2) ∈ μ := by rw [hrow]; exact hm1
+  have he1' : T.entry (cellOf T k).1 (cellOf T (k + 1)).2 = k + 1 := by rw [hrow]; exact he1
+  have hd : axialDist T k = 1 := axialDist_of_sameRow T hm0 hm1' he0 he1'
+  have hadm : ¬ SwapAdmissible T k := fun h => h.1 hrow
+  have h := row_eq_c q k hk hkn c hfix T
+  rw [row_sum, dif_neg hadm, add_zero, hd] at h
+  exact hnzd 1 (by decide) _ (by rw [sub_mul, h, sub_self])
+
+theorem swap_ne_zero_c (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) (c : K)
+    {v : StandardYoungTableau μ → K} (hfix : (genMat q k hk hkn).mulVec v = c • v)
+    (hnzd : ∀ d : ℤ, d ≠ -1 → ∀ x : K, (seminormalParam q d - c) * x = 0 → x = 0)
+    (T : StandardYoungTableau μ) (hadm : SwapAdmissible T k) (hv : v T ≠ 0) :
+    v (swapTableau T k hk hkn hadm) ≠ 0 := by
+  intro h0
+  have h := row_eq_c q k hk hkn c hfix T
+  rw [row_sum, dif_pos hadm, h0, mul_zero, add_zero] at h
+  have hd : axialDist T k ≠ -1 := by
+    have := two_le_natAbs_axialDist T ⟨hk, by omega⟩ ⟨by omega, hkn⟩ hadm
+    intro h1; rw [h1] at this; simp at this
+  exact hv (hnzd _ hd _ (by rw [sub_mul, h, sub_self]))
+
+/-- **Kostka vanishing, transposed.** A vector with in-block eigenvalue `c` is zero when, for
+some `j`, the first `j` blocks hold more entries than the first `j` columns of `μ` hold cells. -/
+theorem eq_zero_of_not_dominates_col [DecidableEq K] (c : K) (blk : ℕ → ℕ)
+    (hmono : Monotone blk) {v : StandardYoungTableau μ → K}
+    (hfix : ∀ k (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card), blk k = blk (k + 1) →
+      (genMat q k hk hkn).mulVec v = c • v)
+    (hnzd : ∀ d : ℤ, d ≠ -1 → ∀ x : K, (seminormalParam q d - c) * x = 0 → x = 0)
+    {j : ℕ} (hj : (μ.cells.filter fun x => x.2 < j).card
+      < ((Finset.Icc 1 μ.cells.card).filter fun e => blk e < j).card) :
+    v = 0 := by
+  funext T0
+  by_contra hT0
+  let S : Finset (StandardYoungTableau μ) := Finset.univ.filter fun T => v T ≠ 0
+  have hS : S.Nonempty := ⟨T0, by
+    simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact hT0⟩
+  obtain ⟨T, hT, hmove⟩ := exists_blocksMoveDown blk S hS
+    (fun T hT k hk hkn hb hadm => by
+      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hT ⊢
+      exact swap_ne_zero_c q k hk hkn c (hfix k hk hkn hb) hnzd T hadm hT)
+    (fun T hT k hk hkn hb hrow => by
+      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hT
+      exact hT (eq_zero_of_sameRow q k hk hkn c (hfix k hk hkn hb) hnzd T hrow))
+  have := card_blk_lt_le_col T hmono hmove j
+  omega
+
+/-- **On the Hecke algebra, transposed**: an element with in-block left eigenvalue `c` acts by
+zero on `S(μ)` when the first `j` blocks outnumber the first `j` columns of `μ`. -/
+theorem seminormalRepOf_eq_zero_of_eigen_col [DecidableEq K] (qi : K) (hqi : q * qi = 1)
+    (hgu : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) (c : K)
+    (blk : ℕ → ℕ) (hmono : Monotone blk) (y : Hecke K q qi n)
+    (hy : ∀ i : Fin n, blk ((i : ℕ) + 1) = blk ((i : ℕ) + 1 + 1) →
+      Hecke.σ K q qi n i * y = c • y)
+    (hnzd : ∀ d : ℤ, d ≠ -1 → ∀ x : K, (seminormalParam q d - c) * x = 0 → x = 0)
+    {j : ℕ} (hj : (μ.cells.filter fun x => x.2 < j).card
+      < ((Finset.Icc 1 μ.cells.card).filter fun e => blk e < j).card) :
+    seminormalRepOf q qi hqi hgu n hN y = 0 := by
+  ext T' T
+  set ρ := seminormalRepOf q qi hqi hgu n hN with hρ
+  let v : StandardYoungTableau μ → K := fun S => ρ y S T
+  have hv : v = 0 := by
+    refine eq_zero_of_not_dominates_col q c blk hmono (fun k hk hkn hb => ?_) hnzd hj
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    have hi : k' < n := by omega
+    have hg : genMat q (k' + 1) hk hkn = ρ (Hecke.σ K q qi n ⟨k', hi⟩) := by
+      rw [hρ, seminormalRepOf_σ]; rfl
+    have h := congrArg ρ (hy ⟨k', hi⟩ hb)
+    rw [map_mul, map_smul] at h
+    funext S
+    have hS := congrFun (congrFun h S) T
+    rw [hg]
+    exact hS
+  exact congrFun hv T'
+
 end QOU.BraidKnot.SeminormalBlockFixed
