@@ -2,7 +2,7 @@
 # qou-e6db
 $schema: bean/1.0.0
 title: Formalize HOMFLY + braid closure in Lean — the sole residue of MFW (split from qou-9ttb)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -792,3 +792,4 @@ Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`oc
 HOMFLY on braid classes is on main. Remaining: step 4 (MFW window on actual braids), scoped above. Status in-progress -> todo.
 
 - 2026-12-22: step 4 input (a) is built: Markov trace over any ring, incl. the Laurent ring, at any z (qou-r765, branch claude/project-thread-c0sy35-r765, `OcneanuTraceAnyRing.ocneanuTraceFamily`). No inverse of the unlink factor is needed for the trace itself.
+- 2026-12-22 15:10Z claimed by thread "Build knot-theory Lean layer" (step 4: MFW window on actual braids, using OcneanuTraceAnyRing).
