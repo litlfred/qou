@@ -165,8 +165,11 @@ def lambda_SW_k(z, k: int):
 
 def find_principal_pair():
     """Innermost conjugate pair of the color-tube discriminant."""
+    # An integer polynomial: its roots are exact CRootOf cuts with rational
+    # isolating rectangles (exact_algebraic, bean qou-y3xi; was mp.polyroots).
+    from exact_algebraic import all_roots_mp
     coeffs = [16, 24, 35, 50, 35, 24, 16]
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=2 * mp.mp.prec)
+    roots = all_roots_mp(coeffs)
     sorted_by_modulus = sorted(roots, key=lambda z: abs(z))
     return [mp.mpc(sorted_by_modulus[0]), mp.mpc(sorted_by_modulus[1])]
 
