@@ -38,6 +38,7 @@ import BraidKnotOctonion.G2FrameDimensions
 import BraidKnotOctonion.GBRewriteDifferential
 import BraidKnotOctonion.GBSpectralSequenceLimitPage
 import BraidKnotOctonion.GBSpectralSequenceSplit
+import BraidKnotOctonion.BraidActionSemisimple
 import BraidKnotOctonion.GeneratedCertified
 import BraidKnotOctonion.GeneratedCertifiedHigh
 import BraidKnotOctonion.GeneratedCusp
