@@ -2,14 +2,14 @@
 # qou-sitn
 $schema: bean/1.0.0
 title: 'Witness sweep: spectrahedral_phase_collapse_frame_probe.py fails on main (reads a Lean file that no longer exists)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T18:36:16Z
+updated_at: 2026-12-22T22:12:00Z
 parent: qou-5glq
 ---
 
@@ -32,3 +32,5 @@ Done when the producer runs on main and its witness is regenerated, or the produ
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).
 
 _2026-12-22T18:36:16Z_ — READY PR #17538 (issue #17537, head `191a6420fc5a`): fixed moved Lean path (`QOU/Interactions` -> `QOU/Confinement`), witness regenerated (7/7 pass, conventionC/D payloads 100% identical to main, KG-UPDATE PASS). Ready for merge manager.
+
+- **2026-12-22 (antigravity swarm):** Merged on main 2026-12-22T20:00:58Z via PR #17538.

@@ -2,14 +2,14 @@
 # qou-2pzj
 $schema: bean/1.0.0
 title: 'Witness sweep: qbeta_multiblock_ck_lambda_probe.py fails on main (ZeroDivisionError)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T18:41:36Z
+updated_at: 2026-12-22T22:12:00Z
 parent: qou-5glq
 ---
 
@@ -32,3 +32,5 @@ Done when the producer runs on main and its witness is regenerated, or the produ
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).
 
 _2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): fixed ZeroDivisionError under conv D (`(1,1,1)` zero weight), 80 dps, 0 raw float64 (drained 15 -> 0), q0Anchor=comparison, 4/4 pass, KG-UPDATE PASS. Ready for merge manager.
+
+- **2026-12-22 (antigravity swarm):** Merged on main 2026-12-22T20:00:55Z via PR #17544.
