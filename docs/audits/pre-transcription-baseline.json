@@ -1,6 +1,12 @@
 {
  "schema": "pre-transcription-audit/v1",
  "files": {
+  "QOU/Algebra/BlockDetProd.lean": {
+   "stage": 3
+  },
+  "QOU/Algebra/TwoTermTorsion.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/AJMinimality.lean": {
    "stage": 4
   },
@@ -2721,6 +2727,9 @@
   },
   "QOU/MassTheory/QGaugeSpectralRigidity.lean": {
    "stage": 4
+  },
+  "QOU/MassTheory/QHolonomicClosure.lean": {
+   "stage": 3
   },
   "QOU/MassTheory/QOneFlipSymmetry.lean": {
    "stage": 4

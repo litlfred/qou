@@ -17,6 +17,6 @@ $$
 
 **Step 4: the trace.** At $z = q^3/(q^2+1)$ the Markov trace is $\mathrm{tr}_M = y_{(3)}\chi_{(3)} + y_{(2,1)}\chi_{(2,1)}$ with $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$ and no sign term. This is checked on the six basis words: for example on $\sigma_0\sigma_1\sigma_0$ both sides give $hz^2 + z$, because $(q^2+1)^2(hz^2 + z) = q^7 + q^3 = (q^4+1)q^3$. Applying it to $n - p$ and using Steps 1 and 2 gives $\mathrm{tr}_M(n - p) = -\tfrac hq\,y_{(3)}\chi_{(3)}(p)$.
 
-**Step 5: the $Q$-value.** For $q > 1$ we have $h > 0$ and $\chi_{(3)}(p) = q(q - \tfrac h2) = \tfrac{q^2 + 1}{2} > 0$, so $|\mathrm{tr}_M(n-p)| = \tfrac hq\,y_{(3)}\chi_{(3)}(p)$, and multiplying by $E_0$ gives the stated form of $\mathfrak{Q}_\beta$. ∎
+**Step 5: the $Q$-value.** For $q > 1$ both $h > 0$ and $\chi_{(3)}(p) = q(q - \tfrac h2) = \tfrac{q^2 + 1}{2} > 0$, so $|\mathrm{tr}_M(n-p)| = \tfrac hq\,y_{(3)}\chi_{(3)}(p)$, and multiplying by $E_0$ gives the stated form of $\mathfrak{Q}_\beta$. ∎
 
-The Lean proofs state the nucleons doubled, $2p$ and $2n$, so that no $\tfrac12$ appears, and work over any commutative ring with $q\,q^{-1} = 1$ and $w\,(q^2+1) = 1$ (`QOU.MassTheory.NucleonCharacterChannels`).
+Stated for the doubled nucleons $2p$ and $2n$, so that no $\tfrac12$ appears, the algebraic steps hold over any commutative ring with $q\,q^{-1} = 1$ and $w\,(q^2+1) = 1$.

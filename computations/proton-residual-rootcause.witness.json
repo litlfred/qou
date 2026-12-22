@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:19:50.365770+00:00",
-  "commitSha": "e5efb391a2f9dd8b0f5e62c07e8ce507bce1383d",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T18:02:01.250901+00:00",
+  "commitSha": "4b8efde3ed9191301adca96753e454c137640ef6",
   "assertions": [
     {
       "name": "phi_V0_product_expansion_converged",
@@ -27,26 +27,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 25,
   "computation": "proton-residual-rootcause",
   "scriptFile": "proton_residual_rootcause.py",
-  "scriptHash": "9a0da6e98b7b",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "4697d1c288e4",
+  "scriptCommitSha": "4b8efde3ed9191301adca96753e454c137640ef6",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -60,50 +60,50 @@
     "q_0": 1.1099785827513808,
     "z_markov": 0.6126880371464652,
     "dps_mpfr_branches": 50,
-    "V_e": 0.6730159107881489,
-    "V_proton_g0": 1.080215192517655,
-    "V_proton_g1": 0.9469372320656944,
+    "V_e": 0.6730159107881487,
+    "V_proton_g0": 1.0802151925176546,
+    "V_proton_g1": 0.9469372320656942,
     "M_P_CODATA_MeV": 938.27208943,
     "M_E_CODATA_MeV": 0.51099895069,
-    "m_e_Hecke_legacy_f64": 1893.1908635298025
+    "m_e_Hecke_legacy_f64": 1893.190863529781
   },
   "data": {
     "branch_a_legacy_f64": {
-      "T1_abs_prod": "1.0228959844379794128097393751225958918135088565756",
-      "T2_phi_V0": "16728764.77716962013076411015260922160280539395499",
-      "T3_phi_V1": "240468.2049881502222029310833121731825925008744449",
-      "T4_z2_phi_V0V1": "656993.57566651828799700865363465310028314697866055",
-      "phi_V0V1": "1750178.4071456800779408634980159882913302370339509",
-      "m_Hecke": "17626227.580720273078943462699295423008276933621604",
-      "m_p_MeV": "4757.5677507644010846215675737843637902917255854347",
-      "ppb_vs_codata": "4070563010.8368906089901866535417995677677584324845"
+      "T1_abs_prod": "1.02289598443797884083137363436452029957515926258264455215064",
+      "T2_phi_V0": "16728764.7771691158704744087700967795137754647647455224507013",
+      "T3_phi_V1": "240468.204988147357994824661403317221580406556597963341837097",
+      "T4_z2_phi_V0V1": "656993.575666501780461718033675511335294155782832009426087767",
+      "phi_V0V1": "1750178.40714563610318541550392800256900838607937521924502206",
+      "m_Hecke": "17626227.5807197494469097922965492424351703266793348022118757",
+      "m_p_MeV": "4757.56775076431412476021293900993042735221446019050896855814",
+      "ppb_vs_codata": "4070563010.83679792813317910590929174683274523905445723451885"
     },
     "branch_b_legacy_mpfr": {
-      "T1_abs_prod": 1.0228959844379795,
-      "T2_phi_V0": "16728764.777169727168850083689377846746948381282683",
-      "T3_phi_V1": "240468.20498815135014617232759937239596002858769025",
-      "T4_z2_phi_V0V1": "656993.57566652168250102315297482416378509193088819",
-      "phi_V0V1": "1750178.4071456894053628209834577891761861507442972",
-      "m_Hecke": "17626227.58072038463947669197969141842928939361477",
-      "m_Hecke_mpf_str": "17626227.5807203846394766919797",
-      "m_p_MeV": "4757.5677507644311963850018693528847108230517607542",
-      "ppb_vs_codata": "4070563010.8369227017741173664924122486940080915226"
+      "T1_abs_prod": 1.0228959844379788,
+      "T2_phi_V0": "16728764.7771693562970060277281819246508765607229632460560568",
+      "T3_phi_V1": "240468.204988150351619584442108014646885836644647588450431055",
+      "T4_z2_phi_V0V1": "656993.575666510135593646436099693853555111682991859301380994",
+      "phi_V0V1": "1750178.40714565864532389740811144284497976636336907345458658",
+      "m_Hecke": "17626227.5807200012221980994377632675158378086257619500040490",
+      "m_Hecke_mpf_str": "17626227.5807200012221980994378",
+      "m_p_MeV": "4757.56775076438208246622824566253762801099765236975577522463",
+      "ppb_vs_codata": "4070563010.83687035670350628140663995282304776376636785940453"
     },
     "branch_c_euler_mpfr": {
-      "T1_abs_prod": "1.0228959844379794128097393751225958918135088565756",
-      "T2_phi_V0": "16728764.777169654386091885831532746933668186507482",
-      "T3_phi_V1": "4326730.958200405930503406903941881905148637373599",
-      "T4_z2_phi_V0V1": "656993.57566651944245863800769975217544449298965152",
-      "phi_V0V1": "1750178.4071456834380688339835733474519378474101512",
-      "m_Hecke": "21712490.333932564197033343552913756136857208684242",
-      "m_Hecke_mpf_str": "21712490.3339325641970333435529",
+      "T1_abs_prod": "1.02289598443797884083137363436452029957515926258264455215064",
+      "T2_phi_V0": "16728764.7771693562970060277281819246508765608718838973811444",
+      "T3_phi_V1": "4326730.95820038777886901188731788879662094774447033585136998",
+      "T4_z2_phi_V0V1": "656993.575666510135593646436099693853555111688530118736233323",
+      "phi_V0V1": "1750178.40714565864532389740811144284497976637812255185053177",
+      "m_Hecke": "21712490.3339322386494475268829731416655729198800436575606987",
+      "m_Hecke_mpf_str": "21712490.333932238649447526883",
       "fallback_to_product": [
         true,
         false,
         true
       ],
-      "m_p_MeV": "5860.507776178400124774952731777979654723560868833",
-      "ppb_vs_codata": "5246064273.0390251301274420898000084878465965100865"
+      "m_p_MeV": "5860.50777617837923657083443166640555998135866481699854160452",
+      "ppb_vs_codata": "5246064273.03900286771086419746493594681727360610592310703569"
     },
     "branch_d_per_block": {
       "m_sym": 216479815.2004587,
@@ -124,60 +124,60 @@
           1.375002851992555
         ]
       },
-      "m_p_MeV_via_m_e_ratio": "159364.29858544059731281054788269102573394775390625",
-      "ppb_vs_codata": "168848704209.30282463385770957333913682837039509341"
+      "m_p_MeV_via_m_e_ratio": "159364.298585442429631936960877779751551718565322115590592787",
+      "ppb_vs_codata": "168848704209.304777499286677121956337325597820561524374729883"
     },
     "pairwise_diffs_hecke": {
-      "B_minus_A": "0.00000011156053322928039599542101245999316618318241121463",
-      "C_minus_B": "4086262.7532121795575566515732223377075678150694712",
-      "C_minus_A": "4086262.7532122911180898808536183331285802750626373",
-      "D_minus_A": "572799709.0036850299224603458944545769917230663784"
+      "B_minus_A": "0.000000251775288307141214025080667481946427147792173314948134175243",
+      "C_minus_B": "4086262.75321223742724942744520987414973511125428170755664971",
+      "C_minus_A": "4086262.75321248920253773458642389923040259320070885534882302",
+      "D_minus_A": "572799709.003685553554494016297200757564829673320665108105023"
     },
     "branch_a_truncation_telemetry": {
       "phi_V0": {
-        "z": "1.0802151925176549728293910742273853603444152965989",
+        "z": "1.08021519251765457628831820889929077766603142045540177364204",
         "diverged_at_radius": false,
         "iters": 354,
-        "last_term": "9.8206946819594560685985621131463360658910316460168e-17",
-        "product": "16728764.77716962013076411015260922160280539395499",
+        "last_term": "0.0000000000000000982069468195945246347540476283306947334602276047138650177120",
+        "product": "16728764.7771692492589200541940360999664320531947170023666822",
         "converged_below_1e-16": true,
         "max_iter_hit": false
       },
       "phi_V1": {
-        "z": "0.94693723206569441181644994313718357411361388910176",
+        "z": "0.946937232065694229927821489976188315914594505764799298830758",
         "diverged_at_radius": false,
         "iters": 353,
-        "last_term": "9.5558147093743975136322278838180879067735839193498e-17",
-        "product": "240468.2049881502222029310833121731825925008744449",
+        "last_term": "0.0000000000000000955581470937439567814200489502662417634143258980476753183807",
+        "product": "240468.204988149223676343197825860301785016329362002179039166",
         "converged_below_1e-16": true,
         "max_iter_hit": false
       },
       "phi_V0V1": {
-        "z": "1.0228959844379794128097393751225958918135088565756",
+        "z": "1.02289598443797884083137363436452029957515926258264455215064",
         "diverged_at_radius": false,
         "iters": 354,
-        "last_term": "9.2995814390969724265845889335632594509147459754052e-17",
-        "product": "1750178.4071456800779408634980159882913302370339509",
+        "last_term": "0.0000000000000000929958143909696722648655889746377868649110728525050701362196",
+        "product": "1750178.40714564931790193992284531095190355586753260366620636",
         "converged_below_1e-16": true,
         "max_iter_hit": false
       }
     },
     "diagnosis_notes": [
-      "f64 mantissa is NOT the bottleneck: rel(B,A)=6.329e-15",
+      "f64 mantissa is NOT the bottleneck: rel(B,A)=1.428e-14",
       "EULER_SERIES_INADEQUATE_FOR_PROTON: max |v|=1.0802 >= 0.85; the Euler-series form converges too slowly here. Stay with the product form for proton-scale V_hat. Euler series only useful when |v| is well below 1 (e.g. deuteron level).",
       "PER_BLOCK_FORMULA_DIFFERS: rel(D,A)=32.5; per-block reformulation sums three block-masses rather than applying Phi_q to the aggregate V_hat.  Cannot be calibrated via the same m_e ratio — needs three E_0 scales (see per_block_phi_q.fit_three_E0).",
       "NAIVE_TOWER_RESIDUAL: Branch A m_p = 4757.6 MeV gives 4.0e+9 ppb error vs CODATA.  This is the *uncalibrated* mass-endomorphism tower (1.83% admitted in mass_endomorphism.py:26).  The 544k ppb in proton-mass-50dps.derivation.json is a DIFFERENT CHAIN that adds Terms 2-6 atop this base; the SCRIPT_CITED Terms 2-6 are where the residual 544k ppb actually lives."
     ],
     "finding": "Phase-1 root-cause finding: the 1.83% naive tower residual + the 544k ppb proton-mass-50dps residual are NOT in Phi_q precision (f64 == MPFR50 to ~1e-14) and NOT in product-vs-series convergence for |v| < 0.85.  The defect is structural: it lives in Terms 2-6 (SCRIPT_CITED frontier) of the unified mass formula.  T1 (n=6 Frobenius codim closure) and SCRIPT_CITED -> DERIVED migration of Terms 2-6 are the next levers.  Per-block reformulation (Branch D) is a structural reframe, not a precision fix.",
     "relative_diffs": {
-      "rel_B_A": "0.000000000000006329234813199979036533086200426659366870844488349",
-      "rel_C_B": "0.23182854836628484246096410707668918787970964625065",
-      "rel_D_A": "32.497010853883364409520159456546423469782338352064"
+      "rel_B_A": "0.0000000000000142841278517555723573717090669643746060937635086652820988053",
+      "rel_C_B": "0.231828548366293168505956914189944670541307052698687816415033",
+      "rel_D_A": "32.4970108538843595236383094201632991231721184304641215775422"
     },
     "lean_uniqueness_ref": {
       "nucleus": "proton",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

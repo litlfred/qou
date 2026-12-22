@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L854",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L854",
+      "ref": "docs/coordination/owner-rulings.md#L858",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L858",
       "quote": "Record derived (Rec.)"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 854"
+      "note": "from owner-rulings.md line 858"
     }
   ],
   "summary": "rank τ(V₁) = 2 is derived from unitarity; premise C is fully derived given P+",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L854",
+  "targetLabel": "docs/coordination/owner-rulings.md#L858",
   "tags": {
     "roles": [
       "adjudicator",

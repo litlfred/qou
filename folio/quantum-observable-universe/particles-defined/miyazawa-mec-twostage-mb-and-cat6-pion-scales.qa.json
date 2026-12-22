@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "164c5de4400a",
+          "ts": "abfc6546f87d",
+          "lean": "85efcffc9df7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:03:18.384Z",
+        "reviewed_sha": "1343235eb60ed9c732020a4a6cba2104af5f1cab",
+        "notes": "m_p g_A = 4 pi f_pi relabelled a model hypothesis, not Goldberger-Treiman (RT-3 pass 22, owner card 2026-12-22); the Lean takes it as a hypothesis, so agreement holds."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:03:18.384Z"
+}

@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1161",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1161",
+      "ref": "docs/coordination/owner-rulings.md#L1167",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1167",
       "quote": "Retire them to fsh-guts"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1161"
+      "note": "from owner-rulings.md line 1167"
     }
   ],
   "summary": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1161",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1167",
   "tags": {
     "roles": [
       "adjudicator",

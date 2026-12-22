@@ -49,13 +49,16 @@ Exit 0 + JSON artifact.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
-from mpmath import clsin, findroot, mp, mpf, nstr, pi
+from mpmath import clsin, mp, mpf, nstr, pi
 
 mp.dps = 60
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "computations"))
+from exact_algebraic import certified_real_root  # noqa: E402
 
 # ── Inlined constants (provenance) ─────────────────────────────────────
 # CODATA 2022 / repo experimental_constants + codata_constants, verbatim:
@@ -94,12 +97,19 @@ def exact_c4(q):
 
 
 def main():
-    # the two legitimate q₀ pins
-    q_muon = findroot(
-        lambda q: M_E * VOL_4_1 / ((q - 1) / q) ** 2 - M_MU,
-        mpf("1.10997859555733"),
-    )
-    q_proton = findroot(lambda q: base_and_u(q)[0] - M_P, mpf("1.109978"))
+    # the two legitimate q₀ pins (sdx8: closed form for q_muon; certified polynomial cut for q_proton)
+    # M_E * VOL_4_1 / ((q - 1)/q)^2 = M_MU  <=>  1 - 1/q = sqrt(M_E * VOL_4_1 / M_MU)
+    q_muon = mpf(1) / (mpf(1) - mp.sqrt(M_E * VOL_4_1 / M_MU))
+    # Clearing denominators of F(q)/((q-1)/q)^2 = (M_P + 12*M_E)/(2*M_E*VOL_4_1) = R gives
+    #   num(q) - R * den(q) = 0
+    # with exact integer coefficients:
+    #   num(q) = -q^18 + q^16 + 2q^14 + 5q^12 + 5q^10 + 5q^8 + 5q^6 + 2q^4 + q^2 - 1
+    #   den(q) = q^14 - 2q^13 + 3q^12 - 4q^11 + 3q^10 - 2q^9 + q^8
+    r_target = (M_P + 12 * M_E) / (2 * M_E * VOL_4_1)
+    num_c = [-1, 0, 1, 0, 2, 0, 5, 0, 5, 0, 5, 0, 5, 0, 2, 0, 1, 0, -1]
+    den_c = [0, 0, 0, 0, 1, -2, 3, -4, 3, -2, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    p_coeffs = [mpf(n) - r_target * mpf(d) for n, d in zip(num_c, den_c)]
+    q_proton = certified_real_root(p_coeffs, mpf("1.10"), mpf("1.12"))
     ppb = lambda x: (x / q_proton - 1) * mpf(10) ** 9  # noqa: E731
 
     c4_muon = exact_c4(q_muon)

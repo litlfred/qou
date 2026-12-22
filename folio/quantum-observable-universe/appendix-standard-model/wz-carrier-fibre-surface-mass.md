@@ -2,9 +2,9 @@ Let $q$ be the deformation parameter, $h = q - q^{-1}$ and $D = [2]_q/2 = \cosh\
 
 *Conjecture.* The masses of the $W$ and $Z$ carriers satisfy the three premises
 
-1. *Carrier mass on the fibre surface* (`CarrierMassOnFibreSurface`): the mass of the carrier $T(2,2k)$ is read on its fibre surface $F_k$ with the raw Euler weight $D^{-\chi(F_k)}$;
-2. *Step from the Hecke trace* (`StepFromHeckeTrace`): the trace factor of that carrier is $2P_k(h)$;
-3. *Mass linear in the weight* (`MassLinear`): $m_k = c\cdot 2P_k(h)\cdot D^{-\chi(F_k)}$, with one scale $c$ for every carrier.
+1. *Carrier mass on the fibre surface*: the mass of the carrier $T(2,2k)$ is read on its fibre surface $F_k$ with the raw Euler weight $D^{-\chi(F_k)}$;
+2. *Step from the Hecke trace*: the trace factor of that carrier is $2P_k(h)$;
+3. *Mass linear in the weight*: $m_k = c\cdot 2P_k(h)\cdot D^{-\chi(F_k)}$, with one scale $c$ for every carrier.
 
 *Consequence.* Under the three premises
 $$

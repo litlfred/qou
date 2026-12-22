@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1511",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1511",
+      "ref": "docs/coordination/owner-rulings.md#L1526",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1526",
       "quote": "Option B now + R2 as hypothesis"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1511"
+      "note": "from owner-rulings.md line 1526"
     }
   ],
   "summary": "The proton identity is recorded as a second mass functional (pole order two in ħ) with the constant 12 Selected; the tetrahedron-vacuum reading (one m_e per regular ideal…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1511",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1526",
   "tags": {
     "roles": [
       "adjudicator",

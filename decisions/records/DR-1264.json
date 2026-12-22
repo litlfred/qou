@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1251",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1251",
+      "ref": "docs/coordination/owner-rulings.md#L1257",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1257",
       "quote": "yes resolve that tension and reduce N table rows as you suggested"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1251"
+      "note": "from owner-rulings.md line 1257"
     }
   ],
   "summary": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1251",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1257",
   "tags": {
     "roles": [
       "adjudicator",
