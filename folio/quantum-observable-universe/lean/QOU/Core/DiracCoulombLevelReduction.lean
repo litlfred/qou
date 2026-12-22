@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -209,6 +210,55 @@ theorem dirac_coulomb_squared (d : Derivation ℤ R R) (t kappa alpha E : R) (ht
   rw [squared_system d t ht _ _ hN hC y hy, pencil_cross, pencil_const, smul_smul, add_assoc,
     ← add_smul]
   congr 3; ring
+
+/-! ### The Johnson-Lippmann rotation
+
+With `nu^2 = kappa^2 - alpha^2`, the constant matrix `P = [[alpha, alpha], [kappa + nu, kappa - nu]]`
+diagonalises the pencil: `N P = P diag(nu, -nu)`, and `det P = -2 alpha nu`. So with `y = P z` the
+squared system becomes two scalar Coulomb equations with inverse-square coefficients `nu (nu - 1)` and
+`nu (nu + 1)`, written below without dividing by `det P`. -/
+
+/-- The rotation matrix. -/
+def rotP (kappa alpha nu : R) : Matrix (Fin 2) (Fin 2) R := !![alpha, alpha; kappa + nu, kappa - nu]
+
+theorem rotP_det (kappa alpha nu : R) : (rotP kappa alpha nu).det = -2 * alpha * nu := by
+  simp [rotP, Matrix.det_fin_two]; ring
+
+/-- `N P = P diag(nu, -nu)`. -/
+theorem pencilN_mul_rotP (kappa alpha nu : R) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) :
+    pencilN kappa alpha * rotP kappa alpha nu
+      = rotP kappa alpha nu * Matrix.diagonal ![nu, -nu] := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [pencilN, rotP, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first | ring1 | linear_combination h | linear_combination (-1 : R) * h
+
+/-- `(N^2 - N) P = P diag(nu (nu - 1), nu (nu + 1))`. -/
+theorem inverseSquare_mul_rotP (kappa alpha nu : R) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) :
+    (pencilN kappa alpha * pencilN kappa alpha - pencilN kappa alpha) * rotP kappa alpha nu
+      = rotP kappa alpha nu * Matrix.diagonal ![nu * (nu - 1), nu * (nu + 1)] := by
+  have h1 := pencilN_mul_rotP kappa alpha nu h
+  rw [sub_mul, mul_assoc, h1, ← mul_assoc, h1, mul_assoc, Matrix.diagonal_mul_diagonal, ← mul_sub]
+  congr 1
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> ring
+
+/-- **The decoupled radial equations.** If `y = P z` with `z` a column and `y` solves the first-order
+Dirac-Coulomb pair, then `P (d (d z)) = P ((t^2 diag(nu (nu - 1), nu (nu + 1)) - 2 alpha E t + 1 - E^2) z)`.
+When `-2 alpha nu` is not a zero divisor, the two components are separate Coulomb equations. -/
+theorem dirac_coulomb_decoupled (d : Derivation ℤ R R) (t kappa alpha E nu : R)
+    (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0) (hnu : d nu = 0)
+    (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2) (z : Fin 2 → R)
+    (hy : dv d (rotP kappa alpha nu *ᵥ z)
+      = (t • pencilN kappa alpha + pencilC E) *ᵥ (rotP kappa alpha nu *ᵥ z)) :
+    rotP kappa alpha nu *ᵥ dv d (dv d z)
+      = rotP kappa alpha nu *ᵥ ((t ^ 2 • Matrix.diagonal ![nu * (nu - 1), nu * (nu + 1)]
+          + (-2 * alpha * E * t + (1 - E ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ z) := by
+  have hP : ∀ i j, d (rotP kappa alpha nu i j) = 0 := by
+    intro i j; fin_cases i <;> fin_cases j <;> simp [rotP, hk, ha, hnu]
+  have h2 := dirac_coulomb_squared d t kappa alpha E ht hk ha hE _ hy
+  rw [dv_mulVec d _ hP, dv_mulVec d _ hP] at h2
+  rw [h2, mulVec_mulVec, mulVec_mulVec, add_mul, mul_add, smul_mul_assoc, smul_mul_assoc,
+    mul_smul_comm, mul_smul_comm, inverseSquare_mul_rotP kappa alpha nu h, Matrix.one_mul,
+    Matrix.mul_one]
 
 end Squared
 
