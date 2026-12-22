@@ -923,6 +923,7 @@ import QOU.Core.BarWeightAlgebra
 import QOU.Core.Basic
 import QOU.Core.BetaRecoilEndpoint
 import QOU.Core.BetheLogSeriesAlgebra
+import QOU.Core.BetheLogTailAlgebra
 import QOU.Core.BianeTransitionMeasure
 import QOU.Core.BindingIntegerWeights
 import QOU.Core.BindingLawClassInvariants
@@ -6017,6 +6018,7 @@ import QOU.Transcendental.Observations.BetheLogSeries.TailEq
 import QOU.Transcendental.Observations.BetheLogSeries.TermwiseOnEps
 import QOU.Transcendental.Observations.BetheLogSeries.TruncationLogPartPos
 import QOU.Transcendental.Observations.BetheLogSeries.TruncationTranscendental
+import QOU.Transcendental.Observations.BetheLogTailExact
 import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm
