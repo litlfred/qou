@@ -22,22 +22,6 @@
       "title": "Prove seven conjectures of the quantum observable universes chapter (two corrected)"
     },
     {
-      "@id": "./claude-collision-figure-placement-2026-12-22/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-collision-figure-placement-2026-12-22/_build-record.json"
-      },
-      "slug": "claude-collision-figure-placement-2026-12-22",
-      "branch": "claude/collision-figure-placement-2026-12-22",
-      "commit": "8de17eefbd33d0907f9c0b85fc9750552ba29dd9",
-      "builtAt": "2026-12-22T11:33:45Z",
-      "pr": 17163,
-      "title": "Place the signed collision-network figure after the collision rewrite bridge"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
