@@ -14,14 +14,14 @@ Archimedean step: T3 `isResidue_deriv`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Filter Topology Finset
 
 /-- The derivative of a function that is meromorphic at `p` has residue `0` at `p`: the derivative of
 `(z - p)⁻ᵏ⁻¹` is a multiple of `(z - p)⁻ᵏ⁻²`, never of `(z - p)⁻¹`. -/
 theorem isResidue_deriv {g : ℂ → ℂ} {p : ℂ} (hg : MeromorphicAt g p) : IsResidue (deriv g) p 0 := by
-  obtain ⟨_, N, c, h, hh, -, he⟩ := exists_isResidue hg
+  obtain ⟨N, c, h, hh, he⟩ := exists_principal_part hg
   refine ⟨N + 1, fun k => -(k : ℂ) * c (k - 1), deriv h, hh.deriv, by simp, ?_⟩
   have hev : ∀ᶠ z in 𝓝[≠] p, ∀ᶠ w in 𝓝 z, g w = principal p N c w + h w := by
     have := eventually_eventually_nhdsWithin.mpr he
@@ -42,4 +42,4 @@ theorem isResidue_deriv {g : ℂ → ℂ} {p : ℂ} (hg : MeromorphicAt g p) : I
   rw [hd.deriv, principal, sum_range_succ' _ (N + 1)]
   simp
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem

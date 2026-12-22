@@ -13,7 +13,7 @@ Archimedean step: T3 `exists_decomposition`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Filter Topology
 
@@ -42,4 +42,4 @@ theorem exists_decomposition {f : ℂ → ℂ} {P : Finset ℂ} {r : ℂ → ℂ
         rw [hz, ← Finset.add_sum_erase P _ hq]; ring)
   exact ⟨N, c, G, hG, hc, hfG⟩
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem

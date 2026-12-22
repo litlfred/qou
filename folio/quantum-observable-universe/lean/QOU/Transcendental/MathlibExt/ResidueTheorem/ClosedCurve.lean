@@ -12,7 +12,7 @@ Archimedean step: T3 `IsClosedCurve.integral_deriv`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Set MeasureTheory intervalIntegral
 
@@ -47,4 +47,4 @@ theorem IsClosedCurve.integral_deriv {γ γ' : ℝ → ℂ} {a b : ℝ} {s : Set
     (fun t ht => (hF t (Ioo_subset_Icc_self ht.1)).comp t (h.deriv t ht)) hi]
   simp [h.closed]
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem

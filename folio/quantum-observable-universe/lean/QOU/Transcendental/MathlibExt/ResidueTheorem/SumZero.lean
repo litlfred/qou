@@ -15,7 +15,7 @@ Archimedean step: T3 `sum_residues_eq_zero`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Filter Topology
 
@@ -89,4 +89,4 @@ theorem sum_residues_eq_zero {f : ℂ → ℂ} {P : Finset ℂ} {r : ℂ → ℂ
   rw [Finset.sum_congr rfl hc] at this
   simpa using this
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem

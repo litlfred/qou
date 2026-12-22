@@ -12,7 +12,7 @@ Archimedean step: T3 `exists_entire`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Filter Topology
 
@@ -48,4 +48,4 @@ theorem exists_entire (P : Finset ℂ) : ∀ F : ℂ → ℂ, (∀ z ∉ P, Diff
     rw [Finset.mem_insert, not_or] at hz
     rw [← e z hz.2, Function.update_of_ne hz.1]
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem

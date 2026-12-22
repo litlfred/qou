@@ -25,7 +25,7 @@ Archimedean step: T3 `residue_theorem`
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ResidueTheorem
+namespace Complex.ResidueTheorem
 
 open Filter Topology Set intervalIntegral
 
@@ -106,4 +106,4 @@ theorem residue_theorem (h : IsClosedCurve γ γ' a b s) {f : ℂ → ℂ} {P : 
     rw [← this]; ring
   rw [e, h0, add_zero, Finset.sum_congr rfl hprin, Finset.mul_sum]
 
-end QOU.MathlibExt.ResidueTheorem
+end Complex.ResidueTheorem
