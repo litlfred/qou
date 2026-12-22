@@ -5,7 +5,7 @@ title: Small text slips found in the agreement reviews of 22 December
 status: in-progress
 type: task
 created_at: 2026-12-22T18:54:51Z
-updated_at: 2026-12-22T20:31:19Z
+updated_at: 2026-12-22T21:41:34Z
 parent: qou-qm2d
 ---
 
@@ -25,3 +25,7 @@ Fixes are on branch `claude/text-slips` (head 02a4d463af, on top of PR 17585's b
 - Item 4 needs no change: Lean has the character table for n = 3, 4, 5 only, so "cited, not formalised" is still true for general n.
 - Added from qou-sfms: em-coupling-projection ("lives in R"), reverse-limit (q = 1 cell, "GB filtration level"), and the counting barrier: its Lean now uses the statement's bound C n^k + C (`PolyBounded` is C n^k, which excludes n + 1 because of n = 0).
 - Not touched: the "Archimedean specialisation" paragraph. The same boilerplate stands in 80 blocks; it needs its own look and its own card.
+
+## 2026-12-22T21:41Z thread "Drain the exposition backlog lane"
+
+PR #17660 (issue #17656, head e16cb39c21) is ready and with the merge steward; owner card tap "Open it, merge when checks pass", 21:25Z (DR-2032). Paper preflight, KG check, 14 ratchets and result completeness pass at that head. It contains PR 17585's commits. Close this bean when it merges.
