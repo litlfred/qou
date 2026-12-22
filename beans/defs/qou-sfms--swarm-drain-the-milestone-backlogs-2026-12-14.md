@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T12:20:18Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-swrm
 ---
 
@@ -429,3 +429,5 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 
 
 2026-12-22 12:20Z heartbeat (round 4): 2,035 open (2,062 at 09:25Z; 92 filed at 12:10Z on the owner's 'File all of them'). Every open bean is under a milestone. Lane todo counts: A1 108, A2 99, B1 176, B2 185, C 173, D1 126, D2 175, D3 223, D4 66, E 83, G 16. D2 and D3 were refilled with chores and probes; the drum thread took qou-jyax. Closed as landed with main evidence: su6h, apwi (by me); yapk, jhfp, uffu, n0x8 (by siblings). Repaired 10 beans whose updated_at held Lean text.
+
+- 2026-12-22 ~12:30Z (D1 lane): completed qou-nq51, nq54 (PR #17162 merged), 0h5b (PR #16830), 47mt (PR #14093), 1lob (PR #14258; issue #14250 closed), vk9a (PR #12131; issue #12125 closed). PR #17235 (basis-free photon Cartan split, qou-ug27) is ready with a merge card. qou-yidh: gr H3 is quadratic over Z[h] (probe in #17172). qou-2djn released (no unfitted candidate). Triage notes on g6hv, 5fmu, x3zm, wrkp. Next: diatomic leads.
