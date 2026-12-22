@@ -45,7 +45,24 @@ def main():
     print(f"q0 = {e(q, 25)}  dps = {mp.mp.dps}")
 
     print("\n== (5a) w_k = tau(P_k) = [k+1]/[2]^k, Sum_k w_k = [2]^2 ==")
-    S = mp.nsum(lambda k: qi(k + 1, q) / qi(2, q) ** k, [0, mp.inf])
+    # Direct series evaluation with proved geometric tail bound:
+    # 0 < [j+1]_q / [2]_q^j < (q / (q - 1/q)) * (q / [2]_q)^j, so remainder past K is
+    # bounded by (q / (q - 1/q)) * r^{K+1} / (1 - r) where r = q / [2]_q < 1.
+    q2 = qi(2, q)
+    r = q / q2
+    pref = q / ((q - 1 / q) * (1 - r))
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    S = mp.mpf(0)
+    r_pow = mp.mpf(1)
+    q2_pow = mp.mpf(1)
+    k = 0
+    while True:
+        S += qi(k + 1, q) / q2_pow
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        q2_pow *= q2
+        k += 1
     print(f"  Sum w_k = {e(S, 30)}   [2]^2 = {e(qi(2, q) ** 2, 30)}   diff {e(S - qi(2, q) ** 2, 3)}")
     print(f"  bar-invariant: [k+1] and [2] are symmetric in q <-> 1/q (exact).")
 
