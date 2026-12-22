@@ -16,3 +16,7 @@ Drain the 37 open result-completeness findings (baseline docs/audits/result-comp
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-lpep` by the owner-approved 2026-11-22 rule (orphans get a topical epic): result-completeness drain (same as qou-hitc). Old parent: none.
+
+## 2026-12-22, lane R5-F2 (lifting-and-descent, climax-volume-mass)
+
+36 child beans re-measured on main 8e2a805994: 26 completed; 7 (gfdj, k6um, w5z6, k8zg, 9nkf, zbg6, p1xe) have fixes on claude/project-thread-r08moh waiting for the owner card; wuwr waits for its refreshed verdict; 9az8 and k1t9 belong to the lane 3 patch. New formalisation beans: h7tg, e4fb, x2ob.

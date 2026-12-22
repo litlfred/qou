@@ -2,12 +2,12 @@
 # qou-v7ns
 $schema: bean/1.0.0
 title: 'Result completeness: cor:jet-prolongation-C (stale)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:30:19Z
-updated_at: 2026-12-22T16:20:25Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-snrz
 ---
 
@@ -19,3 +19,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22 claimed (lane R5-F2)
 
 Claimed by project thread "Complete the lifting and climax-volume results".
+
+## 2026-12-22 (lane R5-F2, thread "Complete the lifting and climax-volume results")
+
+Complete on main 8e2a805994. `scripts/result-completeness-ratchet.py --report` gives no finding for `folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C.ts`. Linked Lean `MathlibExt.DerivationConnection.jet_prolongation_metric` compiled directly today, exit 0, no sorry, axioms within propext, Classical.choice, Quot.sound. Agreement: the independent pass recorded earlier today stands; not re-read here.

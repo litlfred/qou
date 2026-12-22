@@ -7,7 +7,7 @@ type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:30:21Z
-updated_at: 2026-12-22T16:20:25Z
+updated_at: 2026-12-22T16:45:00Z
 parent: qou-snrz
 ---
 
@@ -19,3 +19,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22 claimed (lane R5-F2)
 
 Claimed by project thread "Complete the lifting and climax-volume results".
+
+## 2026-12-22 (lane R5-F2, thread "Complete the lifting and climax-volume results")
+
+Statement and Lean did not cover the same claims on main. Fix prepared on branch claude/project-thread-r08moh (Lean compiles, axioms propext, Classical.choice, Quot.sound only); it waits for the owner card before a PR.
