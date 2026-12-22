@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1690",
-      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1690",
+      "ref": "docs/coordination/owner-rulings.md#L1721",
+      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1721",
       "quote": "Restate it on letters"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1690"
+      "note": "from owner-rulings.md line 1721"
     }
   ],
   "summary": "Restate Theorem 3.7 of Leitner 2006 (`prop:skew-poisson-integration`) with the bracket given on letters, as in Proposition 6.2.13 of the thesis, for one-dimensional subgroups, and…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1690",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1721",
   "tags": {
     "roles": [
       "adjudicator",

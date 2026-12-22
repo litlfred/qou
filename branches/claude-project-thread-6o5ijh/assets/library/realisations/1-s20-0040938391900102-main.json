@@ -80,22 +80,22 @@
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/2e6c1c86b940503fc8bef01c535a4c5a311dd067/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/2e6c1c86b940503fc8bef01c535a4c5a311dd067/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/2e6c1c86b940503fc8bef01c535a4c5a311dd067/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusMutualChannel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusMutualChannel"
+     "href": "https://github.com/litlfred/qou/tree/2e6c1c86b940503fc8bef01c535a4c5a311dd067/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusMutualChannel"
     }
    ]
   }

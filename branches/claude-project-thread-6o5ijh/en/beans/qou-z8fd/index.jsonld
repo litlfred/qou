@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z8fd",
+  "dcterms:title": "Witness sweep: proton_residual_rootcause.py fails on main (imports module 'proton_mass_tower_derivation', which is no l)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T17:20:00Z",
+  "dcterms:modified": "2026-12-22T22:12:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5glq/",
+    "dcterms:identifier": "qou-5glq",
+    "dcterms:title": "Witness staleness sweep on main (2026-12-22): refresh mechanical drift, bean every producer that fails"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z8fd--witness-sweep-proton-residual-rootcause.md"
+  },
+  "dcterms:description": "Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/proton_residual_rootcause.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: imports module 'proton_mass_tower_derivation', which is no longer on main.\n\nLast lines of the run:\n\n```\nTraceback (most recent call last):\n  File \"/tmp/ws02/computations/proton_residual_rootcause.py\", line 63, in <module>\n    from proton_mass_tower_derivation import (  # noqa: E402  — late path-insert\n    ...<5 lines>...\n    )\nModuleNotFoundError: No module named 'proton_mass_tower_derivation'\n```\n\n\nDone when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).\n\n_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).\n\n_2026-12-22T18:36:16Z_ — READY PR #17538 (issue #17537, head `191a6420fc5a`): replaced retired imports with live `computations/mass_endomorphism.py` helpers, witness regenerated (3/3 pass, agrees with main to <2e-14, KG-UPDATE PASS). Ready for merge manager.\n\n- **2026-12-22 (antigravity swarm):** Merged on main 2026-12-22T20:00:58Z via PR #17538."
+}

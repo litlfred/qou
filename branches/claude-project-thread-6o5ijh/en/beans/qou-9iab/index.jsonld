@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9iab",
+  "dcterms:title": "[SKILLS2 S14] Model qou-prepare-merge as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:52Z",
+  "dcterms:modified": "2026-12-22T22:18:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7vh1/",
+    "dcterms:identifier": "qou-7vh1",
+    "dcterms:title": "Migration: skills, processes, rulings and agent guidance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9iab--skills2-s14-6-s14-model-qou-prepare-merge-as-bpmn.md"
+  },
+  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S14. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n6. S14 Model `qou-prepare-merge` as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools. Done when: `workflow_next` walks every step of the 679-line command, and the old and new step lists match. Size M. Depends on GAP-3 and S12.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.\n\n## Round-3 note 2026-12-15\n\nPlatform work (BPMN model of prepare-merge), not qou content. Not drained in the round-3 sweep, thread \"Drain figure and chore backlogs\".\n\n## 2026-12-22 — claimed (thread \"Drain the stability backlog chores\", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)\n\nWriting processes/tools/prepare-merge.bpmn: one activity per step of .claude/commands/prepare-merge.md (§1 to §7), each bound to the skill it runs. A step-parity check compares the command headings with the activities. The command file is unchanged, so no text moves."
+}

@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6",
-  "sourceCommitSha": "163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6",
-  "sourceTree": "6ebc23af8eff6b92db2646f4cfbdf9a85bac4148",
-  "sourceCommitAt": "2026-12-22T20:41:42Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/2e6c1c86b940503fc8bef01c535a4c5a311dd067",
+  "sourceCommitSha": "2e6c1c86b940503fc8bef01c535a4c5a311dd067",
+  "sourceTree": "0f2d6b7ce0446598ee22e0a5131d39738084d51b",
+  "sourceCommitAt": "2026-12-22T21:25:52Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 214,
     "GraphTypology": 24,
-    "QaAttestation": 4515,
+    "QaAttestation": 4518,
     "Subgraph": 27,
     "Asset": 14,
     "Tool": 358
@@ -530,7 +530,7 @@
       "title": "QOU notation and naming",
       "description": "\"QOU's naming convention (LaTeX label to QOU.* declaration), glossary blocks and defterm/refterm, category-theory notation, the notation register and collision rules, and the Hecke-skein σᵢ convention.\"",
       "instructionsPath": "skills/local/qou-notation.md",
-      "instructionLines": 171,
+      "instructionLines": 173,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -11689,6 +11689,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder (folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral (folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-integral.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -24544,12 +24553,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line (folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection",
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection (folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-five-term-one-complex-argument",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/rogers-five-term-one-complex-argument",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/rogers-five-term-one-complex-argument (folio/quantum-observable-universe/mass-endomorphism/rogers-five-term-one-complex-argument), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/rogers-five-term-one-complex-argument.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -46840,7 +46867,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 36498,
+      "fileCount": 36596,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46906,7 +46933,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16270,
+      "fileCount": 16276,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -47003,7 +47030,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1879,
+      "fileCount": 1890,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -47038,7 +47065,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4515,
+      "fileCount": 4518,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -47212,7 +47239,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 13542,
+      "fileCount": 13616,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -59627,8 +59654,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-6o5ijh",
-    "sha": "163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6",
+    "sha": "2e6c1c86b940503fc8bef01c535a4c5a311dd067",
     "pr": "claude/project-thread-6o5ijh",
-    "run": "51164814870"
+    "run": "51175591284"
   }
 }

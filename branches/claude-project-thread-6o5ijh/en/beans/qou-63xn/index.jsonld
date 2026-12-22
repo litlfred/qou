@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-63xn",
+  "dcterms:title": "Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-22T15:40:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-63xn--formalise-milnor-total-curvature-bridge-in-lean.md"
+  },
+  "dcterms:description": "Block `prop:milnor-total-curvature-bridge` (folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.ts) is provedIn `milnor1950` (§3–§4, Thm. 3.3 and Cor.). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-63xn\"]`.\n\nThe block has no lean.ref yet.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.\n\n- (relayed by drain manager) 2026-12-20 qou-63xn (Milnor bridge): Fenchel κ ≥ 2π for closed polygons in PR #16355 (with steward); Crofton κ ≥ 2πμ in draft PR #16450 (independent review PASS; owner strangler admit pending). Statement stays cited: μ ≥ b(L), smooth curves, links, upper bound.\n\n- 2026-12-22: qou-x4wf (same block, same source) scrapped as a duplicate of this bean.\n\n## 2026-12-22: claimed by thread \"Fix the unit behind the linear spectral measure\"\nSize: merged #16355 and #16450 give κ ≥ 2πμ for closed polygons. Closing the block as stated (inf over smooth representatives = 2π·b(L), for links) needs bridge number, smooth closed curves with curvature, and Milnor's flattening upper bound. Mathlib has none of these, so the layer is estimated at several thousand lines. The plan is the polygon sub-steps first.\n- 2026-12-22: branch claude/milnor-unknot-sharp-1797954126 adds QOU/Transcendental/Knot/MilnorTriangleSharp(.lean, /IsLeastTwoPi.lean): cycCurv_triangle (any triangle has total curvature 2π) and isLeast_two_pi (2π is the least total curvature over closed polygons). This is the b = 1 polygon case. Lean-direct exit 0, ratchet clean, KG PASS. The PR waits on an owner card.\n- 2026-12-22: Lean for the sharp Milnor bound (cycCurv_triangle, isLeast_two_pi) in draft PR https://github.com/litlfred/qou/pull/17513 (issue #17473), opened on owner card; with the merge steward.\n- 2026-12-22: #17513 merged 20:45Z (b = 1 polygon case: cycCurv_triangle, isLeast_two_pi). Claim released, back to todo: the link case (bridge number, smooth curves, Milnor flattening) remains, several thousand lines."
+}
