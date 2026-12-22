@@ -388,7 +388,7 @@
   "QOU/Transcendental/Nuclear/EllipticRTheta.lean": 6,
   "QOU/Transcendental/Nuclear/FiveTwoArgSector.lean": 2,
   "QOU/Transcendental/Nuclear/FiveTwoBranchByArgument.lean": 3,
-  "QOU/Transcendental/Nuclear/FiveTwoCurveDeriv.lean": 2,
+  "QOU/Transcendental/Nuclear/FiveTwoCurveDeriv.lean": 0,
   "QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch.lean": 1,
   "QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal.lean": 1,
   "QOU/Transcendental/Nuclear/FiveTwoEnvelopeInstance.lean": 1,
