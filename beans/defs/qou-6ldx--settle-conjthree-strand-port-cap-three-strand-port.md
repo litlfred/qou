@@ -2,14 +2,14 @@
 # qou-6ldx
 $schema: bean/1.0.0
 title: 'Settle conj:three-strand-port-cap: Three-strand port cap of the production binding'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-13T22:58:47Z
+updated_at: 2026-12-22T09:25:00Z
 parent: qou-dtrs
 ---
 
@@ -35,3 +35,7 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 - Classical LP occupancy: correction, the first comparison used the RETIRED capped rule. Against live production it helps A<=16 and is about 20 points worse for A>=40.
 - Hybrid low-coordination cap (Addendum F, owner go 22:56Z): F1 reaches only 4He; F2 overbinds A>=16; both fail the prereg.
 PR 14202 head 74d695651. Audit section 2c.
+
+2026-12-15 (PR #14951, merged; issue #14950; owner ruling 2026-12-15). Restated as the budget cap: block states the placement (P1 one pair per bond, P2 min(3,d) pairs); proved for any budget b and nonnegative weights: shares in [0,1], total <= min(b,d), equal iff saturated, full weight when d <= b (PortCapBudget.lean, PortCapRestated.lean). Open: the budget b (3 vs W6's 6, bond-share thread), saturation from the trace, the split of min(3,d) among bonds, the edge rule (min vs product) and attainment of min for arbitrary marginals.
+
+2026-12-22 09:25Z CLAIM (thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2): Lean proof that min(c_u, c_v) is attained by a joint placement for any two marginal placements (comonotone coupling), ring-first, branch claude/port-cap-edge-min-7rv0kw. ETA 2026-12-22 12:00Z; if this note is not updated by 2026-12-22 16:00Z the claim has failed, take it over. Math PR waits for the owner's card.
