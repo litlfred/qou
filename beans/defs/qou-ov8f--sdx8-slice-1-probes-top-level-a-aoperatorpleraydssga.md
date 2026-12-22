@@ -2,7 +2,7 @@
 # qou-ov8f
 $schema: bean/1.0.0
 title: 'sdx8 slice 1/8: exact roots, fits and identifications in probes top-level A (A_operator_p…leray_dss_ga) (54 files)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T18:10:00Z
+updated_at: 2026-12-22T18:15:00Z
 parent: qou-sdx8
 ---
 
@@ -89,3 +89,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 
 ## 2026-12-22 18:10Z batch 1 (PR #17427, issue #17425)
 5 files converted to exact_algebraic (gap_a4_T12, gap_a4_T14, bring_reeb_layered_nastokes, koide_topological_protection_whitehead, colour_cubic_abelian_twist_holonomy). Value moved: koide-topological-protection-whitehead-probe.witness.json vol_52 term, relative 4.99e-47 (old findroot iterate less exact); no block cites it.
+
+Released to todo after batch 1 (lattice-stiffness thread is at its limit): 49 files remain. Next easy wins: the remaining mp.polyroots / findroot on rational polynomials (colour_cubic_branch_locus first call, gap files done); the lstsq/linprog probes probably need exclusions with reasons or exact Fraction solves. Build on branch claude/sdx8-slice1-ov8f-2026-12-22 or start fresh from main after PR 17427 merges.
