@@ -18,3 +18,7 @@ Tracking bean for the conjecture block conj:deformed-level-pairing-shell in the 
 
 The conjecture block is live on main, still `conjecture`, with no `provedIn` or `refutedBy`, and no merged PR settles it. Its statement is a modelling identification, not a statement the algebra alone decides, so it stays open; no claim taken.
 Possible duplicate: the block also names qou-dn2m (open) as its tracker.
+
+## 2026-12-22 duplicate check against qou-dn2m (thread "Prove the 3D binding network conjectures")
+
+Not a duplicate; both stay. The block `nuclear-interactions/deformed-level-pairing-shell-conjecture.ts` says "Tracked by bean qou-dn2m", but qou-dn2m is one compute route ("Done when. A preregistered arm with a converged (< 1 keV) shell correction is scored on all 1,051 Q_α, 2,548 B and 1,009 Q_β⁻ against arm_4"). This item tracks settling the conjecture itself (prove, refute or supersede). Related: qou-dn2m.
