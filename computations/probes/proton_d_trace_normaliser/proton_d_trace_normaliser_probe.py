@@ -60,7 +60,7 @@ rows = []
 for name, N in ARMS.items():
     g = lambda q: ratio(q, N) - mp_me
     grid = [mp.mpf(1) + mp.mpf(k) / 400 for k in range(1, 801)]
-    roots = [mp.findroot(g, (a, b), solver="anderson")
+    roots = [mp.findroot(g, (a, b), solver="anderson")  # measured-inverse: CODATA m_p/m_e
              for a, b in zip(grid, grid[1:]) if g(a) * g(b) < 0]
     row = {"arm": name, "N_at_q0": mp.nstr(N(q_prod), 12),
            "roots_in_(1,3)": [mp.nstr(r, 25) for r in roots]}
