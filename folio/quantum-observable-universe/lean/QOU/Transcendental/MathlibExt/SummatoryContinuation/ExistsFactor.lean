@@ -33,7 +33,12 @@ theorem exists_factor {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
       ∀ s : ℂ, 1 < s.re →
         Z s * LSeries (fun n => χ n * (ArithmeticFunction.moebius n : ℂ)) s = P s := by
   have hN : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
-  obtain ⟨κ, B, hB⟩ := exists_sum_sub_linear_le hN (f := fun n : ℕ => χ n) fun n => by simp
+  obtain ⟨κ, B, hB⟩ : ∃ (κ : ℂ) (B : ℝ), ∀ n : ℕ,
+      ‖∑ k ∈ Finset.Icc 1 n, χ k - κ * n‖ ≤ B := by
+    have hκ : N • ((∑ k ∈ Finset.Icc 1 N, χ k) / (N : ℂ)) = ∑ k ∈ Finset.Icc 1 N, χ k := by
+      rw [nsmul_eq_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hN.ne')]
+    obtain ⟨B, hB⟩ := exists_norm_sum_sub_nsmul_le hN (f := fun n : ℕ => χ n) (fun n => by simp) hκ
+    exact ⟨_, B, fun n => by rw [mul_comm, ← nsmul_eq_mul]; exact hB n⟩
   obtain ⟨E, hE, hEb, hEL⟩ := exists_continuation hB
   have hopen : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const continuous_re
   -- `(s - 1) L(s, χ) = κ + (s - 1) E(s)`, by the identity theorem
