@@ -13,7 +13,7 @@ Archimedean step: T2 map_eπ
 
 universe u
 
-namespace QOU.KZ.FiniteAssociator
+namespace QOU.KZ.AssociatorLaws
 
 open QOU.KZ.KZHexagon
 
@@ -23,4 +23,4 @@ theorem map_eπ {R S : Type u} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpa
   unfold eπ
   rw [NormedSpace.map_exp ℂ f hf, map_smul]
 
-end QOU.KZ.FiniteAssociator
+end QOU.KZ.AssociatorLaws
