@@ -29,3 +29,6 @@ Theme: structural carriers and constructions (card G2).
 Items 1-4 of `prop:cell-depth-truncation` are proved on H_n(q) itself in `QOU/MassTheory/Backing/CellDepthTruncationHecke.lean` (branch claude/project-thread-e5cdx0, commit b40d1c4cac, no PR yet). It is sorry-free with standard axioms, uses no Kazhdan-Lusztig theory, and adds no strangler finding. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgSD43cghUTvNrbNS5Qx3F7E asks whether to retire this conjecture to fsh-guts (recommended), also retire conj:mass-formula-regime-switching, add the proof only, or change nothing.
 
 2026-12-22: the earlier card was replaced by cmsg_01H9cBvdoT3vcjHkS7QAyTqgBu8g5vjLTfgvUTijndjf7S, which also covers qou-3f2n. The edited proposition needs a fresh agreement verdict before its PR.
+
+## 2026-12-22: approved by the owner, draft PR 17515
+The owner chose "Add proofs, replace both conjectures" (DR-1843). The conjecture is in `fsh-guts/retired-blocks/mass-theory-2026-12-22/` and its citations are re-pointed in https://github.com/litlfred/qou/pull/17515 (issue 17514). Remaining: the strangler gate, an independent agreement reading, and the owner's merge tap. Close when the PR merges.
