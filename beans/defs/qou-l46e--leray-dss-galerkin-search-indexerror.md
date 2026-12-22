@@ -2,7 +2,7 @@
 # qou-l46e
 $schema: bean/1.0.0
 title: leray-dss-galerkin-search producer crashes with IndexError
-status: in-progress
+status: scrapped
 type: bug
 priority: normal
 tags:
@@ -18,3 +18,6 @@ Found while tracing moved values for qou-agvb; details are in /mnt/project-files
 
 ## 2026-12-22 21:50Z claimed
 Claimed by the thread "Update the shape-of-a-drum work for the vacuum ring" (self-serve). This covers the producer fix only; the witness refresh waits for the owner card on moved values.
+
+## 2026-12-22 22:20Z not a bug
+The IndexError came from leray_dss_logphase_search.py, which reads leray-dss-galerkin-search.witness.json and needs a mode argument. The real producer is leray_dss_galerkin_search.py (about 40 minutes, see docs/audits/2026-11-21-leray-dss-galerkin-search.md). The trace had picked the wrong script.
