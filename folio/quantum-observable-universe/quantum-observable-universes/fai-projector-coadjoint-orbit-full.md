@@ -6,4 +6,4 @@ Let $V \in \mathbf{C}$ be the standard representation with the positive-definite
 4. *Lines.* Each rank-1 projector fixes exactly the vectors of one line in $V$, and each line is fixed by exactly one rank-1 projector. So the rank-1 projectors are the points of $\mathbb{P}(V)$.
 5. *Homogeneous space.* The stabiliser of $\mathrm{diag}(1, 0)$ in $G$ is the diagonal maximal torus $T$, and $uT \mapsto u\,\mathrm{diag}(1, 0)\,u^{\dagger}$ is a $G$-equivariant bijection from $G/T$ onto the rank-1 projectors.
 
-As a consequence of item 3 and [the orbit and observability proposition](#prop:fiber-adjoint-orbit-observability), $X \mapsto \operatorname{tr}(X\,\cdot)$ carries $\mathcal{O}$ bijectively onto the coadjoint orbit of $\operatorname{tr}(\sigma_0\,\cdot)$.
+Items 2 and 3 combine with [the orbit and observability proposition](#prop:fiber-adjoint-orbit-observability), in whose proof this consequence is derived (it is not part of the formal statement of this theorem): on the real space of traceless self-adjoint matrices, $X \mapsto \operatorname{tr}(X\,\cdot)$ carries $\mathcal{O}$ bijectively onto the coadjoint orbit of $\operatorname{tr}(\sigma_0\,\cdot)$.

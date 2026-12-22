@@ -24,6 +24,23 @@
           "id": "agent:independent-review-ae1608f6",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "586a26117bf9",
+          "ts": "a532d18fa6a6",
+          "lean": "3785ed352d0a"
+        },
+        "result": "pass",
+        "evidence": "Items 1-5 match the five conjuncts of projector_coadjoint_orbit; the narrative proof follows eq_kb_of_fix, exists_kb, exists_su, proj_line_correspondence, mem_stabilizer_base; trace step, phase correction, sphere equation and stabiliser rechecked by hand.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -41,6 +58,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-ae1608f6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "586a26117bf9",
+          "ts": "a532d18fa6a6",
+          "lean": "3785ed352d0a"
+        },
+        "result": "pass",
+        "evidence": "Hypotheses satisfiable and conclusion derived, not assumed. Items 1-5 match the five conjuncts of projector_coadjoint_orbit; the narrative proof follows eq_kb_of_fix, exists_kb, exists_su, proj_line_correspondence, mem_stabilizer_base; trace step, phase correction, sphere equation and stabiliser rechecked by hand.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }
