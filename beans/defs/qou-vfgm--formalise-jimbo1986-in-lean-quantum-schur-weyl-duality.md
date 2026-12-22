@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. 
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-pcit
 ---
 
@@ -34,3 +34,5 @@ Lean proves the statement jimbo1986 gives at the locator above, in the form the 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; proved on local branch lane2-markov-weights at c6d3c193cc (patch /mnt/project-files/schur-weyl-duality-2026-12-22/schur-weyl.patch), waiting for the owner card. Axioms propext, Classical.choice, Quot.sound. `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism. `mult_highestWeight` (characteristic 0): the highest weight of M_lambda is lambda. prop:quantum-schur-weyl-duality gets lean.ref and a written proof. Close when merged.
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/14129 (#14129: q-Schur–Weyl double commutant for U_q(sl₂) on V^{⊗n} in Lean), linked 2026-12-22 when the owner chose "File all of them".
+
+2026-12-22 (moved here from the front-matter field updated_at, which it had broken; text as written): `QuantumGL.quantum_schur_weyl_duality` (QuantumGLNotRootOfUnity.lean): any field, q nonzero and not a root of unity: images of U_q(gl_d) and H_n(q) are each other's commutants, the decomposition, M_lambda = 0 iff more than d rows, simplicity and non-isomorphism.
