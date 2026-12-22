@@ -2,6 +2,7 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
+import QOU.Transcendental.MathlibExt.FaddeevIntegral.LeftStepsLe
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.Defs
 
 /-!
@@ -21,11 +22,8 @@ variable {b w : ℂ}
 /-- Off the poles the factors of the least number of steps do not vanish. -/
 theorem exists_steps_ne_zero (hb : 0 < b.re) (hw : ∀ m n : ℕ, w * b ≠ -(m + n * (b * b))) :
     ∃ m : ℕ, 0 < (w + m * b).re ∧ ∀ j < m, 1 - expMul b (w + j * b) ≠ 0 := by
-  classical
-  have h := exists_steps_left hb w
-  refine ⟨Nat.find h, Nat.find_spec h, fun j hj h1 => ?_⟩
-  have h2 := Nat.find_min h hj
-  push_neg at h2
+  refine ⟨leftSteps b w, (leftSteps_le_iff hb _).1 le_rfl, fun j hj h1 => ?_⟩
+  have h2 := not_lt.1 fun h => absurd ((leftSteps_le_iff hb j).2 h) (not_le.2 hj)
   obtain ⟨k, hk⟩ := exp_eq_one_iff.1 (sub_eq_zero.1 h1).symm
   have hb0 : b ≠ 0 := by rintro rfl; simp at hb
   have hn := normSq_pos.2 hb0

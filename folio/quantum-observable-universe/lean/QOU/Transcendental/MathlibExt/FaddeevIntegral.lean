@@ -2,6 +2,8 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
+import QOU.Transcendental.MathlibExt.FaddeevIntegral.LeftStepsLe
+import QOU.Transcendental.MathlibExt.FaddeevIntegral.LineBelowHeight
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.Defs
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.AnalyticAtExtension
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.MeromorphicAtExtension
@@ -23,6 +25,8 @@ open MeasureTheory Set Filter Topology Metric
 open MathlibExt.QPochhammerTheta (qPochInf qPochInf_eq_mul_shift)
 
 namespace Complex.Faddeev
+
+attribute [local irreducible] extension
 
 /-- `e(x) = e^{2πix}`. -/
 local notation "e" => fun x : ℂ => Complex.exp (2 * Real.pi * Complex.I * x)

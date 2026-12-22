@@ -78,9 +78,11 @@ noncomputable def nome (b : ℂ) : ℂ := exp (2 * Real.pi * I * (b * b))
 /-- `q̃ = e^{-2πi/b²}` -/
 noncomputable def dualNome (b : ℂ) : ℂ := exp (-(2 * Real.pi * I * (b⁻¹ * b⁻¹)))
 
-open Classical in
+/-- A height admissible for `b` and `1/b` when `0 < Re b` -/
+noncomputable def height (b : ℂ) : ℝ := Real.pi * min (b.re / normSq b) (b⁻¹.re / normSq b⁻¹)
+
 /-- `e^{-faddeevIntegral}` at an admissible height -/
-noncomputable def stripValue (b w : ℂ) : ℂ := if h : ∃ c, LineBelow c b ∧ LineBelow c b⁻¹ then expNegIntegral h.choose b w else 0
+noncomputable def stripValue (b w : ℂ) : ℂ := expNegIntegral (height b) b w
 
 /-- `n` steps to the right -/
 noncomputable def shiftRight (n : ℕ) (b w : ℂ) : ℂ :=
@@ -96,9 +98,11 @@ def shear (r : ℂ) (p : ℂ × ℂ) : ℂ × ℂ := (p.1 + r * p.2, p.2)
 noncomputable def shiftLeft (m : ℕ) (b w : ℂ) : ℂ :=
   halfPlaneValue b (w + m * b) / ∏ j ∈ Finset.range m, (1 - expMul b (w + j * b))
 
-open Classical in
+/-- The least `m` with `0 < Re (w + m b)` when `0 < Re b` -/
+noncomputable def leftSteps (b w : ℂ) : ℕ := (⌊-w.re / b.re⌋ + 1).toNat
+
 /-- **The extension**: the least number of steps to the left -/
-noncomputable def extension (b w : ℂ) : ℂ := if h : ∃ m : ℕ, 0 < (w + m * b).re then shiftLeft (Nat.find h) b w else 0
+noncomputable def extension (b w : ℂ) : ℂ := shiftLeft (leftSteps b w) b w
 
 /-- The principal square root -/
 noncomputable def sqrtBranch (τ : ℂ) : ℂ := τ ^ (1 / 2 : ℂ)
