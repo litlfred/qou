@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T11:48:57Z
 parent: qou-swrm
 ---
 
@@ -402,3 +401,6 @@ Lane B1 (older half of the open conjectures). Lean proved, waiting on one owner 
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: PR #17226 opened (owner tap 11:28Z, DR-1171), going to the merge steward. Also closed on evidence from main: qou-cqup, qou-ylma, qou-a0li.
+
+
+- 2026-12-22 drum thread: qou-yapk closed (already landed in PR #17110); qou-jhfp note added (21 matrix-form importers left as is).
