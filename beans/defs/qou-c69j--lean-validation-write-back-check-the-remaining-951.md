@@ -2,10 +2,10 @@
 # qou-c69j
 $schema: bean/1.0.0
 title: 'Lean validation write-back: check the remaining 951 not_checked blocks'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-22T11:07:41Z
-updated_at: 2026-12-22T11:07:41Z
+updated_at: 2026-12-22T15:15:51Z
 parent: qou-5vkl
 ---
 
@@ -15,3 +15,5 @@ After a fresh `lake build QOU QOUBlocks` (or a reseeded lake-cache branch built 
 
 ## Done when
 `not_checked` counts only blocks whose Lean has `sorryAx`, and each unresolvable ref is repointed or listed for the owner.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)

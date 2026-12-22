@@ -2,13 +2,13 @@
 # qou-381n
 $schema: bean/1.0.0
 title: 'SCREEN: 46 Lean files carry numeric literals citing a producer whose witness no longer matches its source — 1 confirmed (JetOrderIndependence), 45 unverified'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T20:56:23Z
-updated_at: 2026-12-19T03:55:24Z
+updated_at: 2026-12-22T15:15:52Z
 parent: qou-5vkl
 ---
 
@@ -576,3 +576,5 @@ Every stage-2 producer was re-run. **30 of 34 are current**: a second run confir
 No Lean file changes. Ledger: `docs/audits/lean-literal-provenance-ledger.json`; write-up: `docs/audits/2026-12-19-lean-literal-provenance-triage.md`.
 
 Still open: whether to wire the screen into a gate (option B) or leave it unwired (option C). That is the owner's call. The evidence now favours C, since every pair that could be run was a false alarm (30 of 30).
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)

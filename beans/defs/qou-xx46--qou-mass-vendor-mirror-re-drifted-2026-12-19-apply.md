@@ -2,10 +2,10 @@
 # qou-xx46
 $schema: bean/1.0.0
 title: 'qou-mass vendor mirror re-drifted 2026-12-19: --apply touches 21 modules and 125 witnesses'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-19T06:25:50Z
-updated_at: 2026-12-19T06:25:50Z
+updated_at: 2026-12-22T15:15:51Z
 parent: qou-5vkl
 ---
 
@@ -13,3 +13,5 @@ Measured on main 342af87df4 (thread Run zero-fit benchmarks, 2026-12-19): script
 
 ## 2026-12-19 13:15Z measured on main 26f05be493 (thread Drain process and tooling beans)
 --apply: 54 modules regenerated, 147 files changed (+42694/-42301), 2 new modules (hecke_exact, named_inputs); --check then clean (54 modules, 26 witness JSON, 122 package-data witness JSON). qou-mass tests: the same 9 of 23 fail before and after the sync (test_p2_integration mass/tr_M asserts), so the sync neither fixes nor breaks them; those 9 are a separate pre-existing defect. PR to follow when this thread's branch frees up (after PR 15798 merges).
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)

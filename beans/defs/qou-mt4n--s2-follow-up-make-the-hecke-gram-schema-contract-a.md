@@ -2,13 +2,13 @@
 # qou-mt4n
 $schema: bean/1.0.0
 title: 'S2 follow-up: make the hecke-gram schema contract actually execute'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:42Z
-updated_at: 2026-12-19T11:18:58Z
+updated_at: 2026-12-22T15:15:50Z
 parent: qou-5vkl
 ---
 
@@ -107,3 +107,6 @@ tools/pyhecke/tests/conftest.py: STRUCTURAL SKIP terminal section (count + build
 Side finding: 10 failures in tools/pyhecke/tests in this container, the same with or without the conftest (test_lp_dual_provenance x7, test_gram_transfer_borromean x2, test_accel_gap1b mass table x1). Not investigated.
 
 Follow-up: those 10 failures were all a missing scipy in this container; with scipy installed, 31/31 pass in those three files.
+
+## 2026-12-22 — completed (thread "Clear the stabilization platform chores", lane R5-N4)
+PR #15791 merged, which was the last condition. On main 25651c4f38: tools/pyhecke/tests/conftest.py prints the STRUCTURAL SKIP section and honours PYHECKE_REQUIRE_NATIVE=1, and test_rust_gram.py has the three unconditional contract tests. PR #8248 was closed unmerged; its content is on main by the other route.
