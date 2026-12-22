@@ -185,6 +185,25 @@ theorem dirac_coulomb_decoupled (nu z0 z1 : R) (ht : d t = -(t ^ 2)) (hk : d kap
   · linear_combination s0 + (-alpha * t ^ 2 * (z0 + z1)) * h
   · linear_combination s1 + (-t ^ 2 * (kappa * z0 + kappa * z1 + nu * z0 - nu * z1 - z0 - z1)) * h
 
+/-! ### Where the pencil comes from: the free radial pair with the Coulomb shift
+
+The Dirac-Coulomb pencil is the free radial pair of the vacuum operator in channel `kappa`
+(Addendum 2: superpotential `kappa t`, no coupling) with the energy shifted by the Coulomb term,
+`E ↦ E + alpha t`, i.e. minimal coupling `E ↦ E - V` to `V = -alpha / r`. The two forms are the same
+equations, component by component. -/
+
+/-- The first component of the Coulomb pair is the free pair at energy `E + alpha t`. -/
+theorem pencil_fst_eq_shift (y0 y1 dy0 : R) :
+    (dy0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1) ↔
+      (dy0 = -kappa * t * y0 + ((E + alpha * t) + 1) * y1) := by
+  constructor <;> intro h <;> rw [h] <;> ring
+
+/-- The second component of the Coulomb pair is the free pair at energy `E + alpha t`. -/
+theorem pencil_snd_eq_shift (y0 y1 dy1 : R) :
+    (dy1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) ↔
+      (dy1 = kappa * t * y1 - ((E + alpha * t) - 1) * y0) := by
+  constructor <;> intro h <;> rw [h] <;> ring
+
 end Squared
 
 end QOU.Core.DiracCoulombLevelReduction
