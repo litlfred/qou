@@ -75,11 +75,11 @@ def _from_rust(rows, d):
 def check_family(gens, d):
     """Return (quadratic_defect, braid_defect, commuting_defect)."""
     ident = [[mp.mpf(1) if i == j else mp.mpf(0) for j in range(d)] for i in range(d)]
-    quad = braid = comm = mp.mpf(0)
+    quad_err = braid = comm = mp.mpf(0)
     for s in gens:
         lhs = _mul(s, s, d)
         rhs = [[H_Q * s[i][j] + ident[i][j] for j in range(d)] for i in range(d)]
-        quad = max(quad, _dev(lhs, rhs, d))
+        quad_err = max(quad_err, _dev(lhs, rhs, d))
     for i in range(len(gens) - 1):
         a, b = gens[i], gens[i + 1]
         braid = max(braid, _dev(_mul(_mul(a, b, d), a, d),
@@ -88,7 +88,7 @@ def check_family(gens, d):
         for j in range(i + 2, len(gens)):
             a, b = gens[i], gens[j]
             comm = max(comm, _dev(_mul(a, b, d), _mul(b, a, d), d))
-    return quad, braid, comm
+    return quad_err, braid, comm
 
 
 def main():

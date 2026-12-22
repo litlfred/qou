@@ -46,7 +46,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
-from mpmath import mp, mpf, quad, exp  # noqa: E402
+from mpmath import mp, mpf, exp, log  # noqa: E402
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -129,16 +129,20 @@ def main() -> int:
     for n in range(4, 11):
         Ck2 = n * (n - 1) // 2
         fact = math.factorial(n)
-        W = [(mpf(dim(l) ** 2) / fact, mpf(C2(l) - Ck2), [mpf(h) for h in hooks(l)])
-             for l in partitions_of(n)]
-
-        def CovH(s):
-            return sum(pw * w * sum(exp(-s * h) for h in hl) for (pw, w, hl) in W)
-
-        integ = float(quad(lambda s: CovH(s) / s, [0, mpf('0.5'), 1, 2, 5, mpf('inf')]))
+        # Exact rational hook-count covariances ν_h = Cov(N_h, ω₃)
+        nu_h: dict[int, Fr] = {}
+        for l in partitions_of(n):
+            wt = Fr(dim(l) ** 2, fact) * (C2(l) - Ck2)
+            for h in hooks(l):
+                nu_h[h] = nu_h.get(h, Fr(0)) + wt
+        # Exact Frullani convergence condition: Σ_h ν_h = n · E[ω₃] == 0
+        frullani_zero = sum(nu_h.values(), Fr(0)) == 0
+        # Exact Frullani closed form: ∫_0^∞ (1/s) Σ_h ν_h e^{-s h} ds = −Σ_h ν_h ln h
+        integ = float(-sum((mpf(v.numerator) / mpf(v.denominator)) * log(mpf(h))
+                           for h, v in nu_h.items()))
         direct = sum((dim(l) ** 2 / fact) * math.log(dim(l)) * (C2(l) - Ck2)
                      for l in partitions_of(n))
-        ok = abs(integ - direct) < 1e-4
+        ok = frullani_zero and abs(integ - direct) < 1e-12
         recon_ok &= ok
         if n <= 7:
             print(f"     n={n}: ∫ = {integ:+.5f}  vs Cov(ln f,ω₃) = {direct:+.5f}  ({ok})")
@@ -150,9 +154,14 @@ def main() -> int:
     for n in range(4, NMAX_SIGN + 1):
         Ck2 = n * (n - 1) // 2
         fact = math.factorial(n)
-        W = [(mpf(dim(l) ** 2) / fact, mpf(C2(l) - Ck2), [mpf(h) for h in hooks(l)])
-             for l in partitions_of(n)]
-        vals = [sum(pw * w * sum(exp(-(mpf(x) / 40) * h) for h in hl) for (pw, w, hl) in W)
+        nu_h: dict[int, Fr] = {}
+        for l in partitions_of(n):
+            wt = Fr(dim(l) ** 2, fact) * (C2(l) - Ck2)
+            for h in hooks(l):
+                nu_h[h] = nu_h.get(h, Fr(0)) + wt
+        nu_items = [(mpf(h), mpf(v.numerator) / mpf(v.denominator))
+                    for h, v in nu_h.items() if v != 0]
+        vals = [sum(wv * exp(-(mpf(x) / 40) * hv) for hv, wv in nu_items)
                 for x in range(1, 600)]
         mx = float(max(vals))
         ok = mx < 0

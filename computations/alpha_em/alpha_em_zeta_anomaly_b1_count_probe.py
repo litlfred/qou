@@ -70,20 +70,82 @@ def theta_pi_1(t: mp.mpf, M: int = 40) -> mp.mpf:
     return s
 
 
+def _cubic_theta_counts(d: int, k_max: int) -> list[int]:
+    """Exact integer counts r_d(k) = #{m in Z^d : |m|^2 = k} for 0 <= k <= k_max."""
+    base = [0] * (k_max + 1)
+    base[0] = 1
+    n = 1
+    while n * n <= k_max:
+        base[n * n] = 2
+        n += 1
+    acc = [0] * (k_max + 1)
+    acc[0] = 1
+    for _ in range(d):
+        nxt = [0] * (k_max + 1)
+        for i, ci in enumerate(acc):
+            if ci == 0:
+                continue
+            lim = k_max - i
+            for j, cj in enumerate(base):
+                if j > lim:
+                    break
+                if cj:
+                    nxt[i + j] += ci * cj
+        acc = nxt
+    return acc
+
+
 def epstein_zero_cubic(d: int, s: mp.mpf = mp.mpf("1e-8")) -> mp.mpf:
     """Z_{ℤ^d}(0) via the completed-zeta heat-kernel split (self-dual ℤ^d).
 
     With the π-normalized θ_d(t)=θ(t)^d=t^{-d/2}θ_d(1/t) (Jacobi),
       π^{-s}Γ(s)Z(s) = ∫₁^∞ (t^{s-1}+t^{d/2-s-1})(θ_d(t)-1) dt + 1/(s-d/2) - 1/s.
+    Each shell r_d(k) e^{-π k t} integrates analytically via incomplete Gamma.
     The −1/s pole (killed by π^s/Γ(s) ~ s) gives Z(0) = −1, covolume-free.
     Evaluated at a small s>0 (all terms analytic there) to confirm →−1.
     """
-    def theta_d(t):
-        return theta_pi_1(t) ** d
-    I = mp.quad(lambda t: (t ** (s - 1) + t ** (mp.mpf(d) / 2 - s - 1)) * (theta_d(t) - 1),
-                [1, mp.inf])
+    k_max = int(mp.ceil((mp.mp.dps * mp.log(10) + 40) / mp.pi))
+    counts = _cubic_theta_counts(d, k_max)
+    b = mp.mpf(d) / 2 - s
+    terms = []
+    for k in range(1, k_max + 1):
+        rk = counts[k]
+        if rk == 0:
+            continue
+        a = mp.pi * k
+        terms.append(rk * (a ** (-s) * mp.gammainc(s, a) + a ** (-b) * mp.gammainc(b, a)))
+    I = mp.fsum(terms)
     F = I + 1 / (s - mp.mpf(d) / 2) - 1 / s          # = π^{-s} Γ(s) Z(s)
     return mp.pi ** s / mp.gamma(s) * F
+
+
+def _gram2_mellin(gram, alpha: mp.mpf) -> mp.mpf:
+    """Exact term-by-term Mellin integral ∫₁^∞ t^{α-1} (θ_gram(t) - 1) dt
+    = Σ_{m≠0} (π Q(m))^{-α} Γ(α, π Q(m)), with proved tail bound < 10^{-dps-15}."""
+    a00, a01, a11 = gram
+    tr = a00 + a11
+    disc = mp.sqrt((a00 - a11) ** 2 + 4 * a01 * a01)
+    lam_min = (tr - disc) / 2
+    q_max = (mp.mp.dps * mp.log(10) + 40) / mp.pi
+    bound = int(mp.ceil(mp.sqrt(q_max / lam_min)))
+    buckets: dict[str, list] = {}
+    key_dps = max(20, mp.mp.dps - 5)
+    for a in range(-bound, bound + 1):
+        for b in range(-bound, bound + 1):
+            if a == 0 and b == 0:
+                continue
+            q = a00 * a * a + 2 * a01 * a * b + a11 * b * b
+            if q <= q_max:
+                k = mp.nstr(q, key_dps)
+                if k in buckets:
+                    buckets[k][1] += 1
+                else:
+                    buckets[k] = [q, 1]
+    terms = []
+    for q, mult in buckets.values():
+        arg = mp.pi * q
+        terms.append(mult * arg ** (-alpha) * mp.gammainc(alpha, arg))
+    return mp.fsum(terms)
 
 
 def epstein_zero_gram(G, d: int = 2, s: mp.mpf = mp.mpf("1e-8")) -> mp.mpf:
@@ -94,19 +156,10 @@ def epstein_zero_gram(G, d: int = 2, s: mp.mpf = mp.mpf("1e-8")) -> mp.mpf:
     det = g00 * g11 - g01 * g01
     sq = mp.sqrt(det)
     Gi = (g11 / det, -g01 / det, g00 / det)          # dual (inverse) Gram
-
-    def theta_of(gram, t, M=24):
-        a00, a01, a11 = gram
-        tot = mp.mpf(0)
-        for a in range(-M, M + 1):
-            for b in range(-M, M + 1):
-                q = a00 * a * a + 2 * a01 * a * b + a11 * b * b
-                tot += mp.e ** (-mp.pi * t * q)
-        return tot
     # π^{-s}Γ(s)Z_Λ(s) = ∫₁^∞ t^{s-1}(θ_Λ-1)dt
     #   + (1/√det)[ ∫₁^∞ u^{d/2-s-1}(θ_{Λ*}-1)du + 1/(s-d/2) ] - 1/s
-    I1 = mp.quad(lambda t: t ** (s - 1) * (theta_of(G, t) - 1), [1, mp.inf])
-    I2 = mp.quad(lambda u: u ** (mp.mpf(d) / 2 - s - 1) * (theta_of(Gi, u) - 1), [1, mp.inf])
+    I1 = _gram2_mellin(G, s)
+    I2 = _gram2_mellin(Gi, mp.mpf(d) / 2 - s)
     F = I1 + (I2 + 1 / (s - mp.mpf(d) / 2)) / sq - 1 / s
     return mp.pi ** s / mp.gamma(s) * F
 

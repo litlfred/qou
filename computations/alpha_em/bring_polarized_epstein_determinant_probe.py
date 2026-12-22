@@ -66,12 +66,22 @@ def _theta_m1(H, t, P):
     return float(np.sum(np.exp(-np.pi * t * q)))
 
 
+import math
+from scipy.special import exp1 as _exp1, gammaincc as _gammaincc
+
+
 def _zeta_prime0(H, n, R):
     dH = np.linalg.det(H)
     Hi = np.linalg.inv(H)
     P = _pts(n, R)
-    I1 = float(mp.quad(lambda t: _theta_m1(H, float(t), P) / t, [1, mp.inf]))
-    I2 = float(mp.quad(lambda u: _theta_m1(Hi, float(u), P) * float(u) ** (n / 2 - 1), [1, mp.inf]))
+    # Exact term-by-term Mellin transforms over the enumerated lattice points:
+    #   ∫₁^∞ e^{-a t} t^{-1} dt = E_1(a),
+    #   ∫₁^∞ e^{-a u} u^{n/2-1} du = a^{-n/2} Γ(n/2, a).
+    a1 = np.pi * np.einsum('ij,jk,ik->i', P, H, P)
+    a2 = np.pi * np.einsum('ij,jk,ik->i', P, Hi, P)
+    I1 = float(np.sum(_exp1(a1)))
+    half_n = n / 2.0
+    I2 = float(np.sum(a2 ** (-half_n) * _gammaincc(half_n, a2) * math.gamma(half_n)))
     return -np.log(np.pi) - np.euler_gamma - (2.0 / n) * dH ** -0.5 + I1 + dH ** -0.5 * I2
 
 

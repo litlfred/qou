@@ -107,16 +107,49 @@ B1 = 8  # dim H¹(M_Bring) = b₁ (Jac(Bring) ~ E⁴, T^8; proven Lean PR #2114)
 #             − 2/d,                                                           #
 #  i.e.  E'(0) = ∫₁^∞ (1/t + t^{d/2-1})(θ_d(t)-1) dt − 2/d − γ − log π.        #
 # --------------------------------------------------------------------------- #
+def _cubic_theta_counts(d: int, k_max: int) -> list[int]:
+    """Exact integer counts r_d(k) = #{m in Z^d : |m|^2 = k} for 0 <= k <= k_max."""
+    base = [0] * (k_max + 1)
+    base[0] = 1
+    n = 1
+    while n * n <= k_max:
+        base[n * n] = 2
+        n += 1
+    acc = [0] * (k_max + 1)
+    acc[0] = 1
+    for _ in range(d):
+        nxt = [0] * (k_max + 1)
+        for i, ci in enumerate(acc):
+            if ci == 0:
+                continue
+            lim = k_max - i
+            for j, cj in enumerate(base):
+                if j > lim:
+                    break
+                if cj:
+                    nxt[i + j] += ci * cj
+        acc = nxt
+    return acc
+
+
 def epstein_deriv_zero_cubic(d: int, M: int = 60) -> mp.mpf:
     """E'_{ℤ^d}(0) via the completed-zeta heat-kernel split (self-dual ℤ^d).
 
+    Each shell r_d(k) e^{-π k t} integrates analytically to
+      r_d(k) [ E_1(π k) + (π k)^{-d/2} Γ(d/2, π k) ].
     Closed-form check (d=1): E_{ℤ}(s) = 2 ζ_R(2s) ⇒ E'(0) = 4 ζ_R'(0) = −2 log(2π).
     """
-    def theta_d(t):
-        return theta_pi_1(t, M) ** d
-
-    I = mp.quad(lambda t: (1 / t + t ** (mp.mpf(d) / 2 - 1)) * (theta_d(t) - 1),
-                [1, mp.inf])
+    k_max = int(mp.ceil((mp.mp.dps * mp.log(10) + 40) / mp.pi))
+    counts = _cubic_theta_counts(d, k_max)
+    half_d = mp.mpf(d) / 2
+    terms = []
+    for k in range(1, k_max + 1):
+        rk = counts[k]
+        if rk == 0:
+            continue
+        a = mp.pi * k
+        terms.append(rk * (mp.e1(a) + a ** (-half_d) * mp.gammainc(half_d, a)))
+    I = mp.fsum(terms)
     return I - 2 / mp.mpf(d) - mp.euler - mp.log(mp.pi)
 
 
