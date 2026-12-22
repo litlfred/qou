@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "0616abffb3d1fd0ea48dcb07e03c3362bc852d89",
+          "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-18",
-              "ref": "0616abffb3d1fd0ea48dcb07e03c3362bc852d89",
-              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
+              "on": "2026-12-20",
+              "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
+              "evidence": "litlfred tapped \"Yes, re-pin core to b89835a\" at 2026-12-20 15:41Z on the decision card \"Approve re-pinning qou to folio-assistant-core b89835a, recording your consent?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgGvgRyX1ocGYe6gitpHFiKF) in the QOU project thread \"Catch unresolved value tokens in rendering\": re-pin qou to folio-assistant-core b89835a (core PR 1000, the site stale-proof fix)."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "8c78cedeec817055a07e803ae92356fb96295f13",
+          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-18",
-              "ref": "8c78cedeec817055a07e803ae92356fb96295f13",
-              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus) and at 18:35Z wrote \"merge all green and ready\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMEteeavqr8U2EHdzn38x6X6): merge the ready harness PRs, then repin qou to the new heads."
+              "on": "2026-12-21",
+              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
             }
           }
         }

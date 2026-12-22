@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nelson1984-naturally-weak-cp",
+  "type": "article-journal",
+  "title": "Naturally weak CP violation",
+  "author": [
+    {
+      "family": "Nelson",
+      "given": "A. E."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "volume": "136",
+  "page": "387-391",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: DOI (10.1016/0370-2693(84)92025-2 is the expected DOI but was not shown on the fetched record, so it is left out). Verdict: spontaneous CP violation in a heavy sector with arg det M = 0 at tree level and an O(1) CKM phase (Nelson-Barr). Prior art for the conclusion of quark-word-mass-determinant, which names Nelson-Barr without citing it. Not used by QOU; nothing wired."
+}

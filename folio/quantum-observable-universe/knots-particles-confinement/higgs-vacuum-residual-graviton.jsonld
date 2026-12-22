@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent",
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
-    "papers/quantum-observable-universe/blocks/conj-g-action-on-aether"
+    "papers/quantum-observable-universe/blocks/conj-g-action-on-aether",
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent",
   "tags": [

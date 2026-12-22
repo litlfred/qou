@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-first-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-coulomb-first-order",
+  "kind": "proposition",
+  "title": "The order-1/c² Hamiltonian: mass-velocity, Darwin and spin-orbit terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-large-component",
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-spin-factor"
+  ],
+  "cites": [
+    "references/foldy-wouthuysen1950",
+    "references/dirac1928"
+  ],
+  "tags": [
+    "dirac",
+    "fine-structure",
+    "relativistic-correction",
+    "darwin-term",
+    "spin-orbit",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.DiracCoulombReduction.first_order_hamiltonian",
+  "text": "dirac-coulomb-first-order.md",
+  "provenance": "authored"
+}

@@ -40,7 +40,7 @@ theorem hasDerivAt_hypVol (R : ℝ) : HasDerivAt hypVol (hypArea R) R := by
 a boundary term counted by the singular locus (one dimension down). Read as functions of the mass
 number, the singular count is a **genuine surface term** iff it grows without bound while vanishing
 as a fraction of the kite count — the same conjunction as `HasBulk`. -/
-noncomputable def StokesSurfaceTerm (cells sing : ℝ → ℝ) : Prop :=
+def StokesSurfaceTerm (cells sing : ℝ → ℝ) : Prop :=
   Tendsto sing atTop atTop ∧ Tendsto (fun A => sing A / cells A) atTop (nhds 0)
 
 

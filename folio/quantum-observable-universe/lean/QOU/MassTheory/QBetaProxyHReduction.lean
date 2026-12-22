@@ -17,7 +17,7 @@ With the bandwidth `h = q − q⁻¹`, the categorical scale `E₀ = 1/(q(q−1)
 `Q_β = m_e·|q²−2q−1|(q+1)/(2q³)` — whose numerator resolves to
 `2q − q² + 1` on the substrate branch `1 < q < 1+√2` — the following is an
 **algebraic identity in the fraction field** (sympy-proved in ℚ(q); here
-proved over a generic `[Field R]` per AGENTS.md §7c, no `ℝ`-specific
+proved over a generic `[CommRing R]` per AGENTS.md §7c, no `ℝ`-specific
 construct):
 
 ```

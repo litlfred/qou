@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-15T20:11:25.671914+00:00",
+  "computedAt": "2026-12-19T12:48:48.554006+00:00",
   "computation": "option-e-q-reeb-phase-probe-v4",
   "description": "Option E v4: canonical q-Reeb phase \u0394_\u03bb = arccos(\u03c7^\u03bb/d_\u03bb) per docs/canonical-derivation-cheat-sheet.md item 4 (A\u22653 binding campaign, PR #1417). Tests on D, T, \u00b3He.",
   "scriptFile": "option_e_q_reeb_phase_probe_v4.py",
@@ -389,9 +389,9 @@
       "rel_err_pct": "99.57598469976054"
     }
   ],
-  "scriptHash": "f29a5b4c4a3b",
-  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
+  "scriptHash": "e82f0387ddc5",
+  "scriptCommitSha": "58ccb9427224ba9cfbc4b8a8c2f9314f93a84d4e",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

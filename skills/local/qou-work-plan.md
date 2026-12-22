@@ -31,7 +31,7 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 Every session must run from a **prioritized work-plan** maintained
 as **beans** — the [`beans`](https://github.com/hmans/beans) CLI
 flat-file issue tracker (data under `beans/defs/`; install via
-[`scripts/install-beans.sh`](../../scripts/install-beans.sh)). See
+[`cat-harness-tools/scripts/install-beans.sh`](https://github.com/litlfred/cat-harness-tools/blob/main/scripts/install-beans.sh)). See
 [`.claude/skills/local/todo-manager.md`](todo-manager.md)
 and [`.claude/skills/local/bean-coordination.md`](bean-coordination.md).
 The plan is the agent's source of truth for "what next" — not the

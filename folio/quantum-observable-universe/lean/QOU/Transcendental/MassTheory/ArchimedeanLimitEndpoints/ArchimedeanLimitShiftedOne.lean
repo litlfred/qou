@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints.ArchimedeanLimitNegOne
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
+import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative.ArchimedeanLimitNegIoo
 
 /-!
 # `ArchimedeanLimitEndpoints`, step 4 of 5: `archimedeanLimit_shifted_one`

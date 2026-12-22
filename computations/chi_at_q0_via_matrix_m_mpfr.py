@@ -211,6 +211,8 @@ def build_chi_cache_at_q0_matrix_m(
     # Filename + payload keys parameterised by dps so --dps=70 doesn't
     # collide with the 50dps cache.
     out_path = HERE / f"chi-{atom_name}-h{n}-at-q0-{dps}dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out_path, __file__)  # bean qou-s5ik
     # Reuse existing cache if present (incremental resume) — but ONLY when it
     # was computed at this same q₀, and only when not explicitly discarded.
     #

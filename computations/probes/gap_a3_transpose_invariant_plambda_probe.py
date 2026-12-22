@@ -73,7 +73,8 @@ COMPUTE_DIR = HERE.parent
 
 Q_0_50DPS = Q_50_DIGIT_STR
 VOL_HYP_D = mp.mpf("12.776")
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 B_D_MEV = mp.mpf("2.2245")
 
 

@@ -1,0 +1,85 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Quantum and classical spin network algorithms for $q$-deformed Kogut-Susskind gauge theories",
+    "version": "v2",
+    "document_number": "arXiv:2304.02527v2",
+    "date": "2023-05-06",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-2304.02527v2.pdf",
+    "sha256": "8f3b2dc8a1f218f0d87ff568a406f00b25811c12287627d356d377b3dff7e126",
+    "bytes": 1163481,
+    "mtime": "2026-12-18T15:43:53Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Quantum and classical spin network algorithms  for q-deformed Kogut-Susskind gauge theories",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "Abstract",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "References",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "Supplemental Material to ``Quantum and classical spin network algorithms for q-deformed Kogut-Susskind gauge theories''",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "Spin network basis for SU(2)",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "Facts about SU(2)k",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "Diagonalization of an elementary plaquette operator",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "Single Plaquette",
+      "page": 11
+    },
+    {
+      "level": 2,
+      "title": "Calculation of the mean energy in the iPEPS ansatz",
+      "page": 11
+    },
+    {
+      "level": 2,
+      "title": "Explicit gate decompositions",
+      "page": 12
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2304.02527"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the abs page 2026-12-18) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

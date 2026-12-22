@@ -2,22 +2,22 @@
  "C1_ch1_all_Q": {
   "ideal_degree_with_mult": 324,
   "distinct": 174,
-  "sec": 28.1
+  "ms": 130837
  },
  "C1_ch1_33_Q": {
   "ideal_degree_with_mult": 150,
   "distinct": 150,
-  "sec": 0.5
+  "ms": 23445
  },
  "C1_ch2_all_modp": {
   "ideal_degree_with_mult": 324,
   "distinct": 174,
-  "sec": 0.0
+  "ms": 17197
  },
  "C1_ch2_33_modp": {
   "ideal_degree_with_mult": 150,
   "distinct": 150,
-  "sec": 0.0
+  "ms": 1869
  },
  "C1_ch1_all_Q_factors": {
   "squarefree": true,

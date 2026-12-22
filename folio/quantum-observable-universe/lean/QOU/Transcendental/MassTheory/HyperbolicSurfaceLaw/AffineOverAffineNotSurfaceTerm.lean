@@ -43,13 +43,5 @@ theorem affine_over_affine_not_surfaceTerm (αc βc αs βs : ℝ) (hαc : 0 < �
   simp at this
   exact hαs (div_eq_zero_iff.mp this.symm |>.resolve_right hαc.ne')
 
-/-! ## Finite-volume neutrality offset and sign-change obstruction (`bean qou-17mq`)
-
-On a finite-volume quotient, a kernel shifted by its volume-weighted average
-`μ = (w₁ * K₁ + w₂ * K₂) / (w₁ + w₂)` has weighted sum identically zero, and whenever
-`K₁ < K₂` with positive volume weights `0 < w₁`, `0 < w₂`, the subtracted kernel
-takes both signs (`K₁ - μ < 0 < K₂ - μ`), whereas an unsubtracted strictly positive
-kernel has strictly positive weighted sum (`0 < w₁ * K₁ + w₂ * K₂`). -/
-
 
 end QOU.Mass.HyperbolicSurfaceLaw

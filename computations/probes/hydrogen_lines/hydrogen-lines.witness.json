@@ -51,5 +51,7 @@
  ],
  "rydberg_rel_err": "7.349e-11",
  "pred3_holds": true,
- "status": "diagnostic, scope (a), nothing wired"
+ "status": "diagnostic, scope (a), nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

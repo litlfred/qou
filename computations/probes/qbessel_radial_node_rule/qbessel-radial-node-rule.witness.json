@@ -84,5 +84,7 @@
    "N1_node_beats_ball": true,
    "N2_sigma_within_15pct": false
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

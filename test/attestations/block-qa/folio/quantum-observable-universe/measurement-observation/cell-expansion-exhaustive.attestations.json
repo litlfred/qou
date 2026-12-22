@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/measurement-observation/cell-expansion-exhaustive",
+    "path": "folio/quantum-observable-universe/measurement-observation/cell-expansion-exhaustive"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d43c34b260fb",
+          "ts": "71dd4a78e3b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:narrative-lean-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:09:54.000Z",
+        "reviewed_sha": "c89b223da8c5646a99b6c7be6305bd6ae60bd0d8",
+        "evidence": "Statement part 1 is QOU.Core.CellExpansion.sum_cellTerm (O X = sum of cellTerm O S over S in X.powerset); part 2 is cellTerm_unique (any psi reproducing O on every cluster equals cellTerm O); part 3 is cellTerm_cellSum (a model summing w over P has cell terms w on P, 0 off P) with cellTerm_residual_off_family (off P the residual's cell term equals O's). Hypotheses match: values in an abelian group (AddCommGroup M), finite clusters (Finset). lean-direct exit 0, sorry-free; #print axioms on all four shows only propext, Classical.choice, Quot.sound. The narrative's 'Mobius inversion on the subset lattice' matches the proofs via sum_sign_upper/lower.",
+        "notes": "Review for PR #13520, read against QOU/Core/CellExpansion.lean."
+      }
+    ]
+  }
+}

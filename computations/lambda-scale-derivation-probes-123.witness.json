@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T13:50:01.726393+00:00",
-  "commitSha": "3c0052b28af9ec6597fc154e94379717f0eecd0d",
+  "computedAt": "2026-12-20T21:52:37.205641+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "probe_3_lobachevsky_matches_Vol_B3_within_1e-25",
@@ -15,15 +15,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 27,
   "computation": "lambda-scale-derivation-probes-123",
   "scriptFile": "lambda_scale_derivation_probes_123.py",
-  "scriptHash": "a0d669330b12",
-  "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
+  "scriptHash": "bdb31109112f",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {

@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ferrante1981tm",
+  "library": {
+    "docId": "nasa-tm-82706",
+    "dir": "library/nasa-tm-82706",
+    "stage": "candidates"
+  },
+  "type": "report",
+  "title": "Universal Binding Energy Relations in Metallic Adhesion",
+  "author": [
+    {
+      "family": "Ferrante",
+      "given": "J."
+    },
+    {
+      "family": "Smith",
+      "given": "J. R."
+    },
+    {
+      "family": "Rose",
+      "given": "J. H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "publisher": "NASA Lewis Research Center",
+  "number": "NASA TM-82706",
+  "genre": "NASA Technical Memorandum",
+  "URL": "https://ntrs.nasa.gov/citations/19820003310",
+  "note": "Ingested at library/nasa-tm-82706/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/nasa-tm-82706/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

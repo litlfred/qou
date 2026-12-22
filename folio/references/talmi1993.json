@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "talmi1993",
+  "type": "book",
+  "title": "Simple Models of Complex Nuclei: The Shell Model and Interacting Boson Model",
+  "author": [
+    {
+      "family": "Talmi",
+      "given": "Igal"
+    }
+  ],
+  "collection-title": "Contemporary Concepts in Physics",
+  "publisher": "Harwood Academic Publishers",
+  "publisher-place": "Chur",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "ISBN": "9783718605507",
+  "note": "Chapters 19-20 (seniority and pairing in a j-shell) requested 2026-12-19 for the SM-36 pairing thread. ACCESS: not open access; current edition sold by Routledge (https://www.routledge.com/Simple-Models-of-Complex-Nuclei/Talmi/p/book/9783718605507). Chapter numbering for 19-20 not verified against the book here. No full text held; light ingest (owner 2026-12-04); gap for owner if a chapter snapshot is needed.",
+  "collection-number": "7"
+}

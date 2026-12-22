@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "searched": [
+    {
+      "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+      "result": "no licence shown to the agent; most arXiv pages were refused (robots_disallowed) on 2026-12-11",
+      "on": "2026-12-11"
+    }
+  ],
+  "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-2203.12080v1/arxiv-2203.12080v1.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only. Private copy: litlfred/qou-private at library/arxiv-2203.12080v1/arxiv-2203.12080v1.pdf (sha256 02d395ec40137c96f4a7783015a3cbb13751c9a5d38cd3c3e9c688059e9f6797, 549025 bytes, from https://arxiv.org/abs/2203.12080, retrieved 2026-12-11T20:05:10Z). Recorded here because check:l1-complete does not accept a private-copy.json child.",
+  "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+}
