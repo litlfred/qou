@@ -2,14 +2,14 @@
 # qou-gq09
 $schema: bean/1.0.0
 title: 'Witness sweep shard-02: 9 producers write a witness but fail their own assertions'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T18:37:17Z
 parent: qou-5glq
 ---
 
@@ -24,3 +24,5 @@ Witness sweep shard-02, main 8e2a805994. Each exits 1 after writing a witness wi
 - `computations/qbeta/qbeta_c3_measurement_proposal_budget.py`: `witness -> /tmp/ws02/computations/qbeta/qbeta-c3-measurement-proposal-budget.witness.json`
 - `computations/qbeta/qbeta_c4qz_fourone_operator_q1_shadow_probe.py`: `witness -> /tmp/ws02/computations/qbeta/qbeta-c4qz-fourone-operator-q1-shadow.witness.json`
 - `computations/qbeta/qbeta_chain_closed_form_probe.py`: `  witness -> computations/qbeta/qbeta-chain-closed-form.witness.json`
+
+_2026-12-22T18:37:17Z_ — Claimed by Antigravity swarm (Wave 2, Worker 2 — branch antigravity/fix-gq09-witness-assertions-2026-12-22).
