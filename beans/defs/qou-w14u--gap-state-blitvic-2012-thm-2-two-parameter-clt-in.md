@@ -2,10 +2,10 @@
 # qou-w14u
 $schema: bean/1.0.0
 title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-11-29T10:14:01Z
+updated_at: 2026-12-22T16:55:00Z
 parent: qou-5tog
 ---
 
@@ -17,3 +17,6 @@ Full triage: /mnt/project-files/cited-results-lean-2026-11-28/triage-group0.md s
 
 ## 2026-12-13 check (thread "Test Hahn-Exton Morita connection")
 Owner chose "Fix wording", but on origin/main the wording is already fixed: hecke-satisfies-blitvic-hypothesis.md/-proof.md argue from Condition 2(1) only, the Lean file header and hecke-satisfies-blitvic-commutation-and-odd-moments.md say eq. (12) is a conclusion about S_N and give Condition 5 (commutation) as the second failure. grep for the "odd moments must vanish" reason finds none in the three named files. No PR needed; the state-only Lean statement of Thm 2 remains open.
+
+## 2026-12-22 16:55Z claimed (lattice-stiffness thread, session https://claude.ai/code/session_01Qmmkt98jnw6dur6iqd22BB)
+State-only Lean statement of Thm 2.
