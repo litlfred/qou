@@ -23,5 +23,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p): re-measuring on main.
 
 ## 2026-12-22: done, already on main
-Measured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). koide-fibre-generation-weight: case (a), proved here. Agreement verdict current and `pass` (agreement-rereview-14401, 2026-12-14). Re-read today: the statement and `lean.ref` say the same thing. The Lean was recompiled today with lean-direct and rests only on the standard axioms (propext, Classical.choice, Quot.sound).
+Measured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). koide-fibre-generation-weight: case (a), proved here. Agreement verdict current and `pass` (agreement-rereview-14401, 2026-12-14). Re-read today: the statement and `lean.ref` say the same thing. The Lean was checked today (recompiled with lean-direct, or a restored olean whose source stamp matches main; `#print axioms` run on it) and rests only on the standard axioms (propext, Classical.choice, Quot.sound).
 Closed by thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p).

@@ -23,5 +23,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p): re-measuring on main.
 
 ## 2026-12-22: done, already on main
-Measured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). plancherel-weight-boundedness: case (c): `provedIn` geckpfeiffer2000, and its Lean bean qou-1cyn is completed; `lean.ref` is `QOU.SchurWeyl.plancherel_weight_boundedness_hecke`, over the ring Wedderburn split. The Lean was recompiled today with lean-direct and rests only on the standard axioms (propext, Classical.choice, Quot.sound).
+Measured on main 9bb6519967 (`scripts/result-completeness-ratchet.py`: no finding for this block). plancherel-weight-boundedness: case (c): `provedIn` geckpfeiffer2000, and its Lean bean qou-1cyn is completed; `lean.ref` is `QOU.SchurWeyl.plancherel_weight_boundedness_hecke`, over the ring Wedderburn split. The Lean was checked today (recompiled with lean-direct, or a restored olean whose source stamp matches main; `#print axioms` run on it) and rests only on the standard axioms (propext, Classical.choice, Quot.sound).
 Closed by thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p).

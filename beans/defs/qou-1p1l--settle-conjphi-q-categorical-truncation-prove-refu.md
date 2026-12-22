@@ -2,14 +2,14 @@
 # qou-1p1l
 $schema: bean/1.0.0
 title: 'Settle conj:phi-q-categorical-truncation: prove, refute, or narrow'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:39Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T16:40:06Z
 parent: b9cj
 ---
 
@@ -21,3 +21,6 @@ The conjecture is proved (narrative proof plus consistent Lean), refuted, or res
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+## 2026-12-22: claimed by thread "Complete the mass theory results, I–P"
+(https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Re-measured on main 9bb6519967. The conjecture says two things. The centre-projection half is `prop:cell-depth-truncation` items 1-3. The level-wise Phi_q equality together with stabilisation is false (item 5, Lean `no_stable_phi_tower`). So the block has nothing left to settle: a card will ask the owner to retire it to fsh-guts. Alongside, this thread is formalising items 1-4 of `prop:cell-depth-truncation` on the real Hecke algebra, since its Lean covers only abstract weighted strata.
