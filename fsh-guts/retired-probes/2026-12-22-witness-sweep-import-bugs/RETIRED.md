@@ -1,0 +1,10 @@
+# Retired to the Recycle Bin: retired-probes/2026-12-22-witness-sweep-import-bugs
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-22 | `computations/probes/tower-walk-magic-replication.witness.json` | 75e40b695 | Witness sweep import/domain retirement (qou-1fci: retired level_k_binding dependency + 65m float64 point-eval superseded by symbolic_nf_q_degree_magic_probe; qou-dndr/qou-dchz: convention-C exploratory determinant probe refuses by design under canonical convention D; zero live folio/producer citations) | none recorded | kept |
+| 2026-12-22 | `computations/probes/tower_walk_magic_replication_probe.py` | 75e40b695 | Witness sweep import/domain retirement (qou-1fci: retired level_k_binding dependency + 65m float64 point-eval superseded by symbolic_nf_q_degree_magic_probe; qou-dndr/qou-dchz: convention-C exploratory determinant probe refuses by design under canonical convention D; zero live folio/producer citations) | none recorded | kept |
+| 2026-12-22 | `computations/probes/wlambda-cumulant-specification.witness.json` | 75e40b695 | Witness sweep import/domain retirement (qou-1fci: retired level_k_binding dependency + 65m float64 point-eval superseded by symbolic_nf_q_degree_magic_probe; qou-dndr/qou-dchz: convention-C exploratory determinant probe refuses by design under canonical convention D; zero live folio/producer citations) | none recorded | kept |
+| 2026-12-22 | `computations/probes/wlambda_cumulant_specification.py` | 75e40b695 | Witness sweep import/domain retirement (qou-1fci: retired level_k_binding dependency + 65m float64 point-eval superseded by symbolic_nf_q_degree_magic_probe; qou-dndr/qou-dchz: convention-C exploratory determinant probe refuses by design under canonical convention D; zero live folio/producer citations) | none recorded | kept |
