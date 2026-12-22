@@ -2,7 +2,7 @@
 # qou-bk8c
 $schema: bean/1.0.0
 title: 'Formalise in Lean the converse of Theorem 8 (Buchberger) of unital-groebner-bases (conj:buchberger-converse)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - unital-groebner-bases
 created_at: 2026-12-18T17:00:00Z
-updated_at: 2026-12-22T12:15:00Z
+updated_at: 2026-12-22T14:08:00Z
 parent: qou-pcit
 ---
 
@@ -27,3 +27,5 @@ A sorry-free, ring-first Lean theorem states the converse as conj:buchberger-con
 ## Claimed 2026-12-22 (Bragg/FCC thread)
 
 Route: S-polynomials of pairs of sandwiches u.g.v, u'.g'.v' with equal leading monomial have a standard representation (lowSpan below their LM) => Def. 5.1, by well-founded induction on the top monomial of a representation. Relation to Def. 5.3 (LT(u.LT(g).v)) needs a no-quasi-zeros hypothesis; stated separately. Owner card before any PR.
+
+## Completed 2026-12-22: PR #17269 merged. thm:buchberger restored as the equivalence (lean.ref isGroebnerBasis_iff_sPolysReduce); S-polynomials and the division test use LT(u.g.v), correcting Defs. 3.6/5.3 as printed (counterexamples in the block); conj:buchberger-converse retired to fsh-guts. Owner card "Restore Theorem 8 as the iff".
