@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "georgi-glashow1974",
+  "type": "article-journal",
+  "title": "Unity of all elementary particle forces",
+  "author": [
+    {
+      "family": "Georgi",
+      "given": "Howard"
+    },
+    {
+      "family": "Glashow",
+      "given": "Sheldon L."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "32",
+  "page": "438-441",
+  "DOI": "10.1103/PhysRevLett.32.438",
+  "URL": "https://doi.org/10.1103/PhysRevLett.32.438",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

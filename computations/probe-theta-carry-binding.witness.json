@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T13:29:33.613429+00:00",
-  "commitSha": "51df708da4e07b2caaa8fc81c9241eb230fd2e30",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T22:11:37.933162+00:00",
+  "commitSha": "89e41621c09243b86d9ea3754d24e0433ae4acb1",
   "assertions": [
     {
       "name": "theta_carry_does_not_close_all_four_zero_or_one_param",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "probe-theta-carry-binding",
   "scriptFile": "probe_theta_carry_binding.py",
-  "scriptHash": "bacc07d3f21d",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "f22892c2451c",
+  "scriptCommitSha": "unknown",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,17 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
-      "computations/probe_theta_carry_binding.py"
+      "probe_theta_carry_binding.py"
     ],
-    "reproduce": "python3 -u computations/probe_theta_carry_binding.py"
+    "reproduce": "python3 -u probe_theta_carry_binding.py"
   },
   "description": "EXPLORATORY: per-block q-Reeb phase CARRY (preserve info until observation). B(K) = E·Σ_λ y_λ |Δθ_λ| over rotation channels (|χ/d|≤1), collapsed via the y_λ-weighted observation instead of the scalar tr_M. Tested with derived μ₀ (0 fit) + one global scale (1 param) on D/T/³He/⁴He. Δ_λ remains open (GAP-A-3/A-4).",
   "parameters": {

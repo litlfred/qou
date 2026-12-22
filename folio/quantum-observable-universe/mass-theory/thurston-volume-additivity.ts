@@ -18,12 +18,13 @@ export default proposition({
     "dilogarithm",
     "crossing",
   ],
-  lean: { ref: "qou:QOU.ParticleInteractions.thurstonVolumeAdditivity",
+  lean: { ref: "qou:QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity",
     validation: "not_checked",
   },
   uses: ["thm:wedderburn-mass-formula"],
   proofs: ["prf:thurston-volume-additivity"],
   cites: ["francaviglia2003", "thurston1978", "milnor1982", "gromov1982"],
+  tracking: ["qou-9xlm", "qou-6cbt", "qou-730x"],
   provedIn: {
     cite: "thurston1978",
     locator:
@@ -32,8 +33,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "Hyperbolic ideal-tetrahedron volume additivity, Bloch–Wigner formula, maximality at $e^{i\\pi/3}$, and $\\mathrm{Vol}(S^3\\setminus 4_1)=2v_3$ are cited (`provedIn`) to Thurston Ch. 4 and Ch. 7 (Milnor's appendix) and Francaviglia §2; the Lean declaration `thurstonVolumeAdditivity` encodes only the finite-sum skeleton.",
+      date: "2026-12-21",
+      body: "Lean proves, for a discrete group with a given ideal tiling: volume $=\\sum D(z_i)$, equality of the sums of any two tilings, Kummer's formula for $D$, vanishing on real shapes, the strict maximum at $e^{i\\pi/3}$, and an ideal tiling of the figure-eight group by two regular tetrahedra, of volume $2D(e^{i\\pi/3})$. A gluing that satisfies the edge and cusp conditions gives such a tiling. Still cited (`provedIn`): that a hyperbolic knot complement has a geometric ideal triangulation, Francaviglia's independence for signed sums, the vanishing for torus knots, and the Cao–Meyerhoff minimum.",
     },
   ],
 });

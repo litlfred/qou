@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 

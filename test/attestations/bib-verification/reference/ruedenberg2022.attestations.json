@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "ruedenberg2022",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 558,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/ruedenberg2022-jcp-5-0124417/ruedenberg2022-jcp-5-0124417.pdf"
+        },
+        "id": "ruedenberg2022",
+        "status": "unreviewed",
+        "note": "Examined: library/ruedenberg2022-jcp-5-0124417. Source: https://doi.org/10.1063/5.0124417. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/ruedenberg2022-jcp-5-0124417/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Quasi-atomic (QUAO) energy decomposition of molecular wave functions. Covalent binding is driven by the kinetic part of the interference energy between quasi-atomic orbitals; the potential interference is antibonding. This is the physics behind the ladder thread's quantum-pressure route (R9) and its 'kinetic wall' readings; it is exposition and gives no number to derive.",
+          "keyResults": [
+            {
+              "locator": "Secs. 4-5, eqs. (8), (16)-(18)",
+              "statement": "Energy of formation = intra-atomic promotion + quasi-classical Coulomb + penetration + charge transfer + interference, all from one wave function."
+            },
+            {
+              "locator": "Sec. 7, Table 2",
+              "statement": "Covalent bonding comes from kinetic interference between quasi-atomic orbitals; the potential part of the interference is antibonding (worked for C2)."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Exposition for the ladder thread's quantum-pressure reading (R9): covalent binding driven by kinetic interference."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

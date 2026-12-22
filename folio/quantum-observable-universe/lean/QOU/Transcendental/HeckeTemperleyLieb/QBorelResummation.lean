@@ -38,6 +38,8 @@ import QOU.Core.WeightedBorelCoeff
 
 namespace QOU.Mathlib.QBorel
 
+/-! Archimedean step: T3 `summable_abs_qBorel_of_qGevrey1`. The remaining 1 statement(s) of this file are one per module in the `QBorelResummation/` chain; import `QOU.Transcendental.HeckeTemperleyLieb.QBorelResummation.SummableQBorelOfQGevrey1` for all of them. -/
+
 open scoped Nat
 open QOU.Archimedean.QHookBound QOU.Core.WeightedBorelCoeff
 
@@ -76,11 +78,5 @@ theorem summable_abs_qBorel_of_qGevrey1 {q : ℝ} (hq : q > 1)
       (fun n => (qFactReal_pos q hq n).ne'.isUnit) h z n) ?_
   exact (summable_geometric_of_lt_one hr hz).mul_left C
 
-/-- q-Gevrey-1 ⇒ summability of the q-Borel series on the disc. -/
-theorem summable_qBorel_of_qGevrey1 {q : ℝ} (hq : q > 1)
-    {a : ℕ → ℝ} {C A z : ℝ} (h : QGevrey1 q a C A)
-    (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    Summable (fun n => qBorelCoeff q a n * z ^ n) :=
-  (summable_abs_qBorel_of_qGevrey1 hq h hA hz).of_abs
 
 end QOU.Mathlib.QBorel

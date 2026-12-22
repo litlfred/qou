@@ -1,9 +1,20 @@
+import QOU.Transcendental.MathlibExt.ParallelogramContour.ImLogSuccSubLog
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+/-!
+
+This file is split into a chain under `ParallelogramContour/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 parallelogramIntegral_eq_zero_of_differentiable
+-/
 
 open Complex
 open MeasureTheory
@@ -17,79 +28,6 @@ def parallelogramIntegral (f : ℂ → ℂ) (ω₁ ω₂ z₀ : ℂ) : ℂ :=
   (∫ t in (0:ℝ)..1, ω₂ * f (z₀ + ω₁ + t * ω₂)) -
   (∫ t in (0:ℝ)..1, ω₁ * f (z₀ + ω₂ + t * ω₁)) -
   (∫ t in (0:ℝ)..1, ω₂ * f (z₀ + t * ω₂))
-
-/-! ## Cauchy for the parallelogram — proved, not axiomatised
-
-This was an `axiom`, and the comment above it read:
-
-> **BLOCKED**: Proving Cauchy-Goursat for parallelograms from scratch in Lean 4 is currently
-> infeasible.  Mathlib only has `integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`
-> which applies strictly to axis-aligned rectangles.  We cannot use an affine transformation to pull
-> back a generic parallelogram to an axis-aligned rectangle because such a transformation is
-> ℝ-linear, not ℂ-linear …  the standard proof involves decomposing the parallelogram into two
-> triangles and proving Goursat's lemma for triangles.  However, Mathlib currently completely lacks
-> integrals over triangles and Goursat's lemma for simplices.
-
-**Every sentence of that is true and the conclusion does not follow**, because it answers a harder
-question than the one the statement asks.  Goursat is what you need to prove Cauchy *from scratch*
-for a merely-differentiable function.  The 2026-08-24 soundness fix had already added
-`Differentiable ℂ f` — **entire** — and an entire function has a primitive.  With a primitive the
-contour integral is a telescoping sum and the shape of the contour is irrelevant: no triangles, no
-Goursat, no rectangles, no affine pullback.
-
-Concretely, if `F' = f` then each edge integrates by the fundamental theorem of calculus,
-
-  ∫₀¹ ω · f(a + tω) dt = F(a + ω) − F(a),
-
-and the four edges of the parallelogram telescope:
-
-  [F(z₀+ω₁) − F(z₀)] + [F(z₀+ω₁+ω₂) − F(z₀+ω₁)]
-    − [F(z₀+ω₂+ω₁) − F(z₀+ω₂)] − [F(z₀+ω₂) − F(z₀)] = 0.
-
-The primitive comes from Mathlib's `DifferentiableOn.isExactOn_ball` (Morera for a disk,
-`Mathlib/Analysis/Complex/HasPrimitives.lean`), applied on any ball large enough to contain the four
-edges — `‖z₀‖ + ‖ω₁‖ + ‖ω₂‖ + 1` does.
-
-The one thing genuinely given up is sharpness, and it was given up in 2026-08-24 rather than here:
-Cauchy needs only differentiability on a neighbourhood of the closed parallelogram, and `Differentiable`
-is strictly stronger.  Sharpening the hypothesis still wants Goursat, so that half of the comment
-above stands and is left open.
--/
-
-/-- Every point of the segment `t ↦ a + t·ω`, `t ∈ [0,1]`, lies in the ball of radius
-`‖a‖ + ‖ω‖ + ε` about the origin. -/
-theorem segment_mem_ball {a ω : ℂ} {R : ℝ} (hR : ‖a‖ + ‖ω‖ < R) {t : ℝ}
-    (ht : t ∈ Set.uIcc (0 : ℝ) 1) : a + (t : ℂ) * ω ∈ Metric.ball (0 : ℂ) R := by
-  rw [Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)] at ht
-  have ht0 : |t| ≤ 1 := by rw [abs_le]; constructor <;> [linarith [ht.1]; linarith [ht.2]]
-  have : ‖a + (t : ℂ) * ω‖ ≤ ‖a‖ + ‖ω‖ := by
-    refine (norm_add_le _ _).trans ?_
-    have : ‖(t : ℂ) * ω‖ ≤ ‖ω‖ := by
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-      nlinarith [norm_nonneg ω, abs_nonneg t]
-    linarith
-  simpa [Metric.mem_ball, dist_eq_norm] using lt_of_le_of_lt this hR
-
-/-- **One edge integrates to a difference of primitive values.**
-
-`∫₀¹ ω · f(a + tω) dt = F(a + ω) − F(a)` whenever `F` is a primitive of `f` on a ball containing
-the segment.  The chain rule supplies `HasDerivAt (fun s : ℝ => F (a + s·ω)) (ω · f (a + tω)) t`;
-the fundamental theorem of calculus does the rest. -/
-theorem edge_integral_eq_sub {f F : ℂ → ℂ} {a ω : ℂ} {R : ℝ}
-    (hF : ∀ z ∈ Metric.ball (0 : ℂ) R, HasDerivAt F (f z) z)
-    (hf : Continuous f) (hR : ‖a‖ + ‖ω‖ < R) :
-    (∫ t in (0:ℝ)..1, ω * f (a + (t : ℂ) * ω)) = F (a + ω) - F a := by
-  have hderiv : ∀ t ∈ Set.uIcc (0:ℝ) 1,
-      HasDerivAt (fun s : ℝ => F (a + (s : ℂ) * ω)) (ω * f (a + (t : ℂ) * ω)) t := by
-    intro t ht
-    have hu : HasDerivAt (fun s : ℝ => a + (s : ℂ) * ω) ω t := by
-      simpa using ((Complex.ofRealCLM.hasDerivAt (x := t)).mul_const ω).const_add a
-    have := (hF _ (segment_mem_ball hR ht)).scomp t hu
-    simpa [mul_comm] using this
-  have hint : IntervalIntegrable (fun t : ℝ => ω * f (a + (t : ℂ) * ω)) volume 0 1 :=
-    (Continuous.intervalIntegrable (by fun_prop) 0 1)
-  have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
-  simpa using this
 
 /-- **Cauchy's theorem for the fundamental parallelogram (PROVED).**
 
@@ -116,67 +54,6 @@ theorem parallelogramIntegral_eq_zero_of_differentiable (f : ℂ → ℂ) (ω₁
   have h : z₀ + ω₁ + ω₂ = z₀ + ω₂ + ω₁ := by ring
   rw [h]
   ring
-
-/-! ## The bare pole integral — proved by edge-wise logarithms
-
-No residue theorem or winding number is needed (Mathlib v4.24.0 has neither). Each edge of the
-parallelogram, rescaled by its own direction, is a horizontal segment `t ↦ u + t`, `t ∈ [0,1]`, off
-the real axis, so the principal logarithm is a primitive of `(z - w)⁻¹` along it. -/
-
-/-- **One edge of the pole integral.** If `u = (s - w)/ω` is off the real axis, the segment
-`t ↦ u + t` stays in `slitPlane`, and `∫₀¹ ω (s + tω − w)⁻¹ dt = log (u + 1) − log u` by the
-fundamental theorem of calculus. -/
-theorem edge_integral_inv_sub_eq_log_sub {s ω w : ℂ} (hω : ω ≠ 0)
-    (him : ((s - w) / ω).im ≠ 0) :
-    (∫ t in (0:ℝ)..1, ω * (s + (t : ℂ) * ω - w)⁻¹) =
-      log ((s - w) / ω + 1) - log ((s - w) / ω) := by
-  set u := (s - w) / ω with hu
-  have hne : ∀ t : ℝ, u + (t : ℂ) ≠ 0 := by
-    intro t h
-    have := congrArg Complex.im h
-    simp at this
-    exact him this
-  have hcongr : ∀ t : ℝ, ω * (s + (t : ℂ) * ω - w)⁻¹ = (u + (t : ℂ))⁻¹ := by
-    intro t
-    have : s + (t : ℂ) * ω - w = (u + t) * ω := by
-      rw [hu]; field_simp; ring
-    rw [this, mul_inv, ← mul_assoc, mul_comm ω, mul_assoc, mul_inv_cancel₀ hω, mul_one]
-  simp_rw [hcongr]
-  have hderiv : ∀ t ∈ Set.uIcc (0:ℝ) 1,
-      HasDerivAt (fun x : ℝ => log (u + (x : ℂ))) (u + (t : ℂ))⁻¹ t := by
-    intro t _
-    have h1 : HasDerivAt (fun x : ℝ => u + (x : ℂ)) 1 t := by
-      simpa using (Complex.ofRealCLM.hasDerivAt (x := t)).const_add u
-    have h2 : u + (t : ℂ) ∈ slitPlane := by
-      rw [mem_slitPlane_iff]; right; simpa using him
-    simpa [one_div] using HasDerivAt.clog_real h1 h2
-  have hcont : Continuous (fun t : ℝ => (u + (t : ℂ))⁻¹) :=
-    Continuous.inv₀ (by fun_prop) hne
-  have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable 0 1)
-  simpa using this
-
-/-- For `u` off the real axis, `Im (log (u+1) − log u) = arg ((u+1)/u)`. -/
-theorem im_log_succ_sub_log {u : ℂ} (h : u.im ≠ 0) :
-    (log (u + 1) - log u).im = arg ((u + 1) / u) := by
-  have hu : u ≠ 0 := fun h0 => h (by simp [h0])
-  have hu1 : u + 1 ≠ 0 := fun h0 => h (by have := congrArg Complex.im h0; simpa using this)
-  rw [sub_im, log_im, log_im]
-  have hrange : -Real.pi < arg (u + 1) - arg u ∧ arg (u + 1) - arg u ≤ Real.pi := by
-    have h1im : (u + 1).im = u.im := by simp
-    rcases lt_or_gt_of_ne h with hneg | hpos
-    · have a1 := arg_neg_iff.mpr hneg
-      have a2 := arg_neg_iff.mpr (h1im ▸ hneg)
-      have b1 := neg_pi_lt_arg u
-      have b2 := neg_pi_lt_arg (u + 1)
-      constructor <;> linarith
-    · have a1 := arg_nonneg_iff.mpr hpos.le
-      have a2 := arg_nonneg_iff.mpr (h1im ▸ hpos.le)
-      have b1 := arg_lt_pi_iff.mpr (Or.inr h)
-      have b2 := arg_lt_pi_iff.mpr (Or.inr (h1im ▸ h))
-      constructor <;> linarith
-  rw [← Real.Angle.toReal_coe_eq_self_iff.mpr hrange,
-    ← Real.Angle.toReal_coe_eq_self_iff.mpr ⟨neg_pi_lt_arg ((u + 1) / u), arg_le_pi _⟩,
-    Real.Angle.coe_sub, arg_div_coe_angle hu1 hu]
 
 /-- `Im ((u+1)/u) = Im (u⁻¹)`. -/
 theorem im_div_succ (u : ℂ) (hu : u ≠ 0) : ((u + 1) / u).im = -u.im / normSq u := by

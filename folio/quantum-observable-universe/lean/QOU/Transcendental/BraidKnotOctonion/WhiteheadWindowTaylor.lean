@@ -8,7 +8,8 @@ Second-order Taylor control of `log(2 sin θ)` on `[π/6, 5π/6]`.
 The earlier steps of this file are a chain of modules under `WhiteheadWindowTaylor/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T3 Dw_window
+Archimedean step: T3 `stepErr_nonneg`. The remaining 1 statement(s) of this file are one per module in the `WhiteheadWindowTaylor/` chain; import `QOU.Transcendental.BraidKnotOctonion.WhiteheadWindowTaylor.DwWindow` for all of them.
+
 -/
 
 namespace QOU.Knot.WhiteheadInner
@@ -81,41 +82,5 @@ theorem abs_between_le {a b i : ℕ} {c M : ℝ} (ha : |(a : ℝ) - c| ≤ M) (h
     · rw [max_eq_right h] at h2'; linarith
     · rw [max_eq_left h] at h2'; linarith
 
-/-- **Window brick (vdV Lemma 2a, signed, quantitative).**  On the window
-`|n − N/2| ≤ R`, `|k − N/4| ≤ R` with `24(R+2) ≤ N`,
-`|D(n,k) − D(⌊N/2⌋,⌊N/4⌋)| ≤ (2R+2)·(2π/N + 40π²(R+2)²/N²)`. -/
-theorem Dw_window {N n k : ℕ} {R : ℝ} (hN : 0 < N) (hR : 0 ≤ R) (hRN : 24 * (R + 2) ≤ N)
-    (hx : |(n : ℝ) - N / 2| ≤ R) (hy : |(k : ℝ) - N / 4| ≤ R) :
-    |Dw N n k - Dw N (N / 2) (N / 4)| ≤ stepErr N (R + 2) * (2 * R + 2) := by
-  have hε := stepErr_nonneg N (R + 2)
-  have hk0 := abs_div_four_sub_le N
-  have hn0 := abs_div_two_sub_le N
-  -- k-leg at row n
-  have hK : |Dw N n k - Dw N n (N / 4)| ≤ stepErr N (R + 2) * |(k : ℝ) - ((N / 4 : ℕ) : ℝ)| := by
-    refine abs_sub_le_steps (fun i => Dw N n i) (N / 4) k _ (fun i h1 h2 => ?_)
-    refine Dw_kstep hN hRN (by linarith) ?_
-    exact abs_between_le (by linarith) (by linarith) h1 h2.le
-  -- n-leg at column ⌊N/4⌋
-  have hNl : |Dw N n (N / 4) - Dw N (N / 2) (N / 4)|
-      ≤ stepErr N (R + 2) * |(n : ℝ) - ((N / 2 : ℕ) : ℝ)| := by
-    refine abs_sub_le_steps (fun i => Dw N i (N / 4)) (N / 2) n _ (fun i h1 h2 => ?_)
-    refine Dw_nstep hN hRN ?_ (by linarith)
-    exact abs_between_le (by linarith) (by linarith) h1 h2.le
-  have hdk : |(k : ℝ) - ((N / 4 : ℕ) : ℝ)| ≤ R + 1 := by
-    calc |(k : ℝ) - ((N / 4 : ℕ) : ℝ)| = |((k : ℝ) - N / 4) - (((N / 4 : ℕ) : ℝ) - N / 4)| := by
-          congr 1; ring
-      _ ≤ |(k : ℝ) - N / 4| + |((N / 4 : ℕ) : ℝ) - N / 4| := abs_sub _ _
-      _ ≤ R + 1 := by linarith
-  have hdn : |(n : ℝ) - ((N / 2 : ℕ) : ℝ)| ≤ R + 1 := by
-    calc |(n : ℝ) - ((N / 2 : ℕ) : ℝ)| = |((n : ℝ) - N / 2) - (((N / 2 : ℕ) : ℝ) - N / 2)| := by
-          congr 1; ring
-      _ ≤ |(n : ℝ) - N / 2| + |((N / 2 : ℕ) : ℝ) - N / 2| := abs_sub _ _
-      _ ≤ R + 1 := by linarith
-  have h1 := mul_le_mul_of_nonneg_left hdk hε
-  have h2 := mul_le_mul_of_nonneg_left hdn hε
-  calc |Dw N n k - Dw N (N / 2) (N / 4)|
-      ≤ |Dw N n k - Dw N n (N / 4)| + |Dw N n (N / 4) - Dw N (N / 2) (N / 4)| := abs_sub_le _ _ _
-    _ ≤ stepErr N (R + 2) * (R + 1) + stepErr N (R + 2) * (R + 1) := by linarith
-    _ = stepErr N (R + 2) * (2 * R + 2) := by ring
 
 end QOU.Knot.WhiteheadInner

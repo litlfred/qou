@@ -157,6 +157,18 @@ for _lb in "${QOU_LIBS[@]}"; do
   fi
 done
 
+# UGB too: once a UGB module is rebuilt into $SHADOW/UGB, the shadow answers
+# for the WHOLE UGB package (first root holding the package dir wins), so it
+# must start as a complete copy.  Same hardlink discipline as above.
+UGB_OLEANS="${UGB_OLEANS:-$ROOT/folio/unital-groebner-bases/lean/.lake/build/lib/lean}"
+if [ -d "$UGB_OLEANS/UGB" ] && [ ! -d "$SHADOW/UGB" ]; then
+  cp -al "$UGB_OLEANS/UGB" "$SHADOW/UGB" 2>/dev/null ||
+    { rm -rf "$SHADOW/UGB"; cp -a "$UGB_OLEANS/UGB" "$SHADOW/UGB"; }
+  [ -f "$UGB_OLEANS/UGB.olean" ] && { ln "$UGB_OLEANS/UGB.olean" "$SHADOW/UGB.olean" 2>/dev/null ||
+    cp -a "$UGB_OLEANS/UGB.olean" "$SHADOW/UGB.olean"; }
+fi
+export UGB_OLEANS
+
 # Every paper package's build dir, not just qou's: a file may import across
 # packages (`folio/.../lean/QOU.lean` imports `UGB`), and a missing entry
 # shows up as `unknown module prefix`, which reads exactly like a real error.
@@ -230,7 +242,7 @@ if [ -n "$_mlfirst" ] && [ -n "$_mlbest" ] && [ "$_mlfirst" -lt "$_mlbest" ]; th
 fi
 LP="$SHADOW:$PKGROOTS$SIBLINGS$OLEANS"
 
-ORDER=$(OLEANS="$OLEANS" ROOT="$ROOT" QOU_LIBS_STR="${QOU_LIBS[*]}" python3 - "$@" <<'PY'
+ORDER=$(SHADOW="$SHADOW" OLEANS="$OLEANS" ROOT="$ROOT" QOU_LIBS_STR="${QOU_LIBS[*]}" python3 - "$@" <<'PY'
 import os, re, pathlib, subprocess, sys
 root = pathlib.Path(os.environ["ROOT"])
 pkg = root / "folio/quantum-observable-universe/lean"
@@ -241,6 +253,41 @@ for lb in libs:
     for p in [*pkg.glob(f"{lb}/**/*.lean"), *pkg.glob(f"{lb}.lean")]:
         if p.is_file():
             mod2path[str(p.relative_to(pkg).with_suffix("")).replace("/", ".")] = p
+# Where each module's prebuilt olean would be, and what KIND it is.  QOU-package
+# modules are compared against $OLEANS; the rest are added below.
+olean_root = {m: oleans for m in mod2path}
+kind = {m: "lib" for m in mod2path}
+
+# UGB package modules.  The UGB oleans in the restored cache can predate a
+# module rename (measured 2026-12-19: the cache held `UGB/UnitalGroebner/
+# buchberger.olean` etc. and no `Definitions.olean`), so three UGB content
+# blocks failed with "object file ... does not exist" -- unverifiable, not red.
+# Treat UGB like QOU: anything whose olean is missing or older than its source
+# is rebuilt into the shadow.  Bean qou-vexw.
+ugb_pkg = root / "folio/unital-groebner-bases/lean"
+ugb_oleans = pathlib.Path(os.environ.get("UGB_OLEANS") or (ugb_pkg / ".lake/build/lib/lean"))
+for p in [*ugb_pkg.glob("UGB/**/*.lean"), *ugb_pkg.glob("UGB.lean")]:
+    if p.is_file() and ".lake" not in p.parts:
+        m = str(p.relative_to(ugb_pkg).with_suffix("")).replace("/", ".")
+        mod2path.setdefault(m, p); olean_root.setdefault(m, ugb_oleans); kind.setdefault(m, "lib")
+
+# Content-block modules (`import MassEndomorphism.MarkovTraceHeckeFunctional`).
+# A content block may import another content block through the generated
+# `<Paper>Blocks` libraries (scripts/gen-lean-blocks-shadow.py).  No restored
+# cache holds those oleans, so before this every such importer failed with
+# "unknown module prefix" -- 6 files on 2026-12-19, all of which compile clean
+# once their two upstream blocks are built.  They are rebuilt from source
+# whenever they are in a target's import cone.  Bean qou-vexw.
+lst = subprocess.run([sys.executable, str(root / "scripts/gen-lean-blocks-shadow.py"), "--list"],
+                     cwd=root, capture_output=True, text=True)
+for line in lst.stdout.splitlines():
+    parts = line.split("\t")
+    if len(parts) != 3: continue
+    _, m, src = parts
+    if m in mod2path:
+        continue                      # a library module of the same name wins
+    mod2path[m] = root / src; olean_root[m] = None; kind[m] = "block"
+
 imports = {m: [i for i in re.findall(r"^import\s+(\S+)", p.read_text(), re.M) if i in mod2path]
            for m, p in mod2path.items()}
 
@@ -248,6 +295,8 @@ lastcommit, ts = {}, None
 git_paths = [str(pkg / lb) for lb in libs if (pkg / lb).exists()] + [
     str(pkg / f"{lb}.lean") for lb in libs if (pkg / f"{lb}.lean").exists()
 ]
+if (ugb_pkg / "UGB").exists():
+    git_paths += [str(ugb_pkg / "UGB"), str(ugb_pkg / "UGB.lean")]
 log = subprocess.run(["git", "log", "--format=%ct", "--name-only", "--",
                       *git_paths], cwd=root, capture_output=True, text=True).stdout
 for line in log.splitlines():
@@ -260,7 +309,10 @@ for line in log.splitlines():
 
 changed = set()
 for m, p in mod2path.items():
-    o = oleans / (m.replace(".", "/") + ".olean")
+    if olean_root[m] is None:
+        changed.add(m)                     # content block: never prebuilt
+        continue
+    o = olean_root[m] / (m.replace(".", "/") + ".olean")
     if not o.exists():
         changed.add(m)                     # never built
         continue
@@ -307,6 +359,11 @@ while len(done) < len(need):
         print("CYCLE", file=sys.stderr); sys.exit(1)
     levels.append(ready)
     done.update(ready)
+# module -> kind -> source, for rebuild_one (which used to assume every
+# module lived in the QOU package).
+srcmap = pathlib.Path(os.environ["SHADOW"]) / ".rb" / "srcmap.tsv"
+srcmap.parent.mkdir(parents=True, exist_ok=True)
+srcmap.write_text("".join(f"{m}\t{kind[m]}\t{mod2path[m]}\n" for m in need))
 print(f"# cone={len(cone)} changed_since_snapshot={len(changed)} rebuild={len(need)} "
       f"levels={len(levels)} widest={max((len(l) for l in levels), default=0)}",
       file=sys.stderr)
@@ -371,14 +428,29 @@ LNT=$(( _np / REBUILD_JOBS )); [ "$LNT" -ge 1 ] || LNT=1
 
 rebuild_one() {
   local m="$1"
-  local src="$PKG/${m//./\/}.lean"
+  local src="$PKG/${m//./\/}.lean" kind=lib row
+  row=$(awk -F'\t' -v m="$m" '$1==m {print $2"\t"$3; exit}' "$SHADOW/.rb/srcmap.tsv" 2>/dev/null)
+  if [ -n "$row" ]; then kind=${row%%$'\t'*}; src=${row#*$'\t'}; fi
   local out="$SHADOW/${m//./\/}.olean"
   local log="$SHADOW/.rb/$m.log"
   mkdir -p "$(dirname "$out")" "$SHADOW/.rb"
   # See property 1 above -- do not hoist, do not drop.
   rm -f "$out" "${out%.olean}.olean.hash" "${out%.olean}.ilean"
-  if ! (cd "$PKG" && LEAN_PATH="$LP" LEAN_NUM_THREADS="$LNT" \
-          lean $LEAN_OPTS "${src#$PKG/}" -o "$out") > "$log" 2>&1; then
+  # Lean refuses an input outside its working directory ("must be contained in
+  # root directory"), so a module from outside the QOU package compiles from
+  # its own directory.
+  local wd="$PKG" rel="${src#$PKG/}"
+  if [ "$rel" = "$src" ]; then wd=$(dirname "$src"); rel=$(basename "$src"); fi
+  if ! (cd "$wd" && LEAN_PATH="$LP" LEAN_NUM_THREADS="$LNT" \
+          lean $LEAN_OPTS "$rel" -o "$out") > "$log" 2>&1; then
+    if [ "$kind" = block ]; then
+      # A content block that fails is itself a sweep TARGET and is reported
+      # red there; its importers then fail naming its missing olean.  Aborting
+      # the whole rebuild on it would turn one red block into zero coverage.
+      rm -f "$out"
+      echo "  REBUILD FAILED (content block, non-fatal) $m -- see $log"
+      return 0
+    fi
     echo "REBUILD FAILED $m"
     grep -v '^note:' "$log" | head -30
     return 1

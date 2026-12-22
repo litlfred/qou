@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bring-equivariant-braid-labellings",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bring-equivariant-braid-labellings",
+  "kind": "conjecture",
+  "title": "Symmetric braid labellings of Bring's surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "cites": [
+    "references/ivanov1992",
+    "references/birman-lubotzky-mccarthy1983",
+    "references/paris-rolfsen2000",
+    "references/gonzalez-meneses-wiest2004",
+    "references/birman-gebhardt-gonzalez-meneses2007"
+  ],
+  "tags": [
+    "bring-surface",
+    "braid-group",
+    "equivariance",
+    "conjectural-framing"
+  ],
+  "text": "bring-equivariant-braid-labellings.md",
+  "provenance": "authored"
+}

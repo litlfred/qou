@@ -8,6 +8,11 @@ way every other reading does (T −61.7 %, ³He −55.1 %). Recorded as a
 negative result so the per-block / superselection theorem is NOT formalized
 (it would be false for A≥3).
 
+2026-12-20 re-run: the figures above were computed with convention-C Markov
+weights. Under convention D (the registry convention since 2026-08-09) the
+per-block form no longer closes A=2 either (d −92.6 %, T −96.7 %, ³He
+−95.3 %); the A=3 verdict (NO) stands. The witness records the current run.
+
 Two parameter-free readings of `B = E_0·(tr_M(W_free) − tr_M(W_atom))`
 differ only in where |·| sits relative to the Wedderburn sum:
 
@@ -111,10 +116,14 @@ def main() -> int:
     wb.data["E0_MeV"] = float(E0)
     wb.data["results"] = results
     wb.data["chi_source"] = "atom-chi-rust-{d,t,3he}.witness.json (Rust kernel)"
+    # The percentages are read from this run. The figures first recorded
+    # (A=2 +3.6 %, T -61.7 %, 3He -55.1 %) came from convention-C Markov
+    # weights; y_lambda_at is convention D since 2026-08-09 (owner ruling).
+    pct = {k: f"{results[k]['err_perblock'] * 100:+.1f}%" for k in results}
     wb.data["verdict"] = (
-        "per-block magnitude closes A=2 (+3.6%) but FAILS A=3 "
-        "(T -61.7%, 3He -55.1%) — same ~-60% as all other readings. "
-        "Operator-valued blockwise |.| is NOT the A>=3 closure. Negative result.")
+        f"per-block magnitude: d {pct['d']}, T {pct['t']}, 3He {pct['3he']} "
+        "against AME. It FAILS A=3. Operator-valued blockwise |.| is NOT the "
+        "A>=3 closure. Negative result.")
     # Assertion encodes the verdict: A=3 per-block stays badly off (>20%),
     # so the per-block-closes-A3 hypothesis is recorded as FALSE.
     wb.add_assertion("a3_perblock_does_not_close",
@@ -122,7 +131,7 @@ def main() -> int:
                      expected=1, tolerance=0)
     wb.save()
     print("\n✓ Witness: binding-per-block-magnitude-a3.witness.json")
-    print("  VERDICT: per-block magnitude closes A=2 only; A=3 stays ~−60%.")
+    print("  VERDICT:", wb.data["verdict"])
     return 0
 
 

@@ -12,7 +12,7 @@ Archimedean step: T2 kernel_tendsto_zero
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-- **Locality**: for a fixed angle `0 < |γ| ≤ π`, `K_n(γ) → 0` as `n → ∞`. -/

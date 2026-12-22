@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import Mathlib.Analysis.Real.Pi.Bounds
 import QOU.Core.AlphaEmFormBFormCAlgebra
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 
 /-!
 # Comparison with the QED β-function (2026-12-04 follow-up)

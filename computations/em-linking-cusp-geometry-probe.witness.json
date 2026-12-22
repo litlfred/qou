@@ -1,8 +1,8 @@
 {
   "engine": "snappy",
   "engineVersion": "snappy 3.3.2",
-  "computedAt": "2026-08-22T10:54:32.364843+00:00",
-  "commitSha": "7ea24fabc1b7d895aae16572ca593ae740a0bf31",
+  "computedAt": "2026-12-20T21:49:56.295140+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "borromean_cusps_identical_S3_symmetric",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 41,
+  "durationMs": 17,
   "computation": "em-linking-cusp-geometry-probe",
   "scriptFile": "em_linking_cusp_geometry_probe.py",
-  "scriptHash": "08ee5ad35081",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptHash": "3d2c5bfa04ef",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

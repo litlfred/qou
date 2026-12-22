@@ -6,6 +6,7 @@ not inputs. Exact: inputs are rationals, ln q stays symbolic (sympy); sp.N(x, 60
 import json, os
 import sympy as sp
 from mpmath import mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 Q0 = sp.Rational("1.1099785827513808")  # proton pin (qou_substrate unavailable in this container)
 M_P = sp.Rational("938.27208943")       # MeV, CODATA 2022 (CAL-2 proxy unit)
@@ -44,8 +45,8 @@ def main():
            "rows": rows, "selected": None, "wired": False,
            "status": "reading; identification f_pi <-> FGL coordinate unproved; unit chosen"}
     with open(os.path.join(os.path.dirname(__file__), "fgl_fpi_lambda_qcd_probe.out.json"), "w") as fh:
-        json.dump(out, fh, indent=1)
-    print(json.dumps(out, indent=1))
+        json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

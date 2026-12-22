@@ -12,11 +12,11 @@
   ],
   "label": "conj:linear-spectral-measure",
   "kind": "conjecture",
-  "title": "Linear spectral measure of the production pair weight",
+  "title": "The generator mode carries the electron unit",
   "tags": [
     "nuclear-binding"
   ],
-  "leanRef": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+  "leanRef": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
   "text": "linear-spectral-measure.md",
   "provenance": "authored"
 }

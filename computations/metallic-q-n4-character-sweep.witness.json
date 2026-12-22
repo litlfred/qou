@@ -5,7 +5,7 @@
     "metallic-q-jones-sign-sweep.witness.json",
     "metallic-q-quark-bifurcation.witness.json"
   ],
-  "computed_at": "2026-12-15T13:24:01.913091+00:00",
+  "computed_at": "2026-12-20T21:53:16.819163+00:00",
   "precision_dps": 70,
   "anchors": {
     "q_0_substrate": "1.10997858275138081",
@@ -5260,11 +5260,11 @@
     "Characters for the (3,1) and (2,1,1) reps on \u03c3_i use the standard A_\u03bb + B_\u03bb = dim \u03bb formula; this is exact for single generators and the disjoint-product factorisation is exact for the (2,2) rep where \u03c3_1, \u03c3_3 simultaneously diagonalise.  Other reps may have small approximation error from the factorisation."
   ],
   "scriptFile": "metallic_q_n4_character_sweep.py",
-  "scriptHash": "d306a4be7f3c",
-  "scriptCommitSha": "e05d5e2b31cc9c0583f555b848bea0d90c0d965e",
-  "commitSha": "6d0a15878a0fffb88ef45d28be5aa36e7abd1bfa",
+  "scriptHash": "e68c83ea9479",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "engine": "python",
-  "computedAt": "2026-12-15T13:24:01.956885+00:00",
+  "computedAt": "2026-12-20T21:53:17.135782+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

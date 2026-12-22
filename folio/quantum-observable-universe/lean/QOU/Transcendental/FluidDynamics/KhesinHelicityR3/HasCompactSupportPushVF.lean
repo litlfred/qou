@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T1 hasCompactSupport_pushVF
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 open MeasureTheory
 namespace VolDiffeo

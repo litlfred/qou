@@ -1,0 +1,97 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1604.08082v5",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "d14351349b433fa38f9ad6f2de0ce1553bad6b8841019df7ce6f7bf062006854",
+  "file": "1604.08082v5.pdf"
+ },
+ "provenance": {
+  "title": "The QCD Running Coupling",
+  "authors": "Alexandre Deur",
+  "arxiv": {
+   "id": "1604.08082",
+   "version": "5",
+   "primary_class": "hep-ph",
+   "stamp_date": "4 May 2023"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "example": 1,
+   "remark": 3
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": null,
+   "name": null,
+   "statement": "s of approximate values of \u039b in di\ufb00erent renormalization schemes or",
+   "section_file": "sections/sec-009-37-improvement-of-the-perturbative-series.md",
+   "section_title": "Improvement of the perturbative series",
+   "pages": "29-29",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, one also \ufb01nds that the same modi\ufb01cation of the AdS5 action also de-",
+   "section_file": "sections/sec-029-42-adscft-and-holographic-qcd.md",
+   "section_title": "AdS/CFT and Holographic QCD",
+   "pages": "68-73",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "able progress has been made in the last decade determining the QCD cou-",
+   "section_file": "sections/sec-061-6-conclusions.md",
+   "section_title": "Conclusions",
+   "pages": "133-137",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, all of the measurements of \u03b1g1(Q2) for Q2 < 1 GeV 2 are consistent",
+   "section_file": "sections/sec-061-6-conclusions.md",
+   "section_title": "Conclusions",
+   "pages": "133-137",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

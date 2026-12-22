@@ -66,7 +66,7 @@ mp.dps = 60
 
 from qou_substrate.constants import (  # noqa: E402
     M_E_MEV,
-    Q_50_DIGIT_STR,
+    Q_MP,
     Q_NEUTRON_MEV,
 )
 
@@ -95,7 +95,7 @@ def check(ok: bool, label: str, detail: str = "") -> None:
 # `Q` is a float64; `mpf(str(Q))` would launder 17 digits into a 60-dps
 # computation and the f64-into-mpmath gate correctly flags it.  `Q_50_DIGIT_STR`
 # is the exact decimal the corpus publishes for the proton pin.
-q = mp.mpf(Q_50_DIGIT_STR)
+q = Q_MP  # 70 digits, derived by q_at; mpf(Q_50_DIGIT_STR) caps at 50
 m_e = mp.mpf(str(M_E_MEV))
 hbar_q = 1 - 1 / q
 h = q - 1 / q

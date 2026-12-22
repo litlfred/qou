@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/moller2016-epjconf-131-03002",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The limits of the nuclear chart set by fission and alpha decay",
+  "contains": [
+    "library/moller2016-epjconf-131-03002/sections/sec-front-matter",
+    "library/moller2016-epjconf-131-03002/sections/sec-000",
+    "library/moller2016-epjconf-131-03002/sections/sec-001",
+    "library/moller2016-epjconf-131-03002/sections/sec-002",
+    "library/moller2016-epjconf-131-03002/sections/sec-003",
+    "library/moller2016-epjconf-131-03002/sections/sec-004"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "CC-BY-4.0",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "CC-BY-4.0",
+    "basis": "Article page 1: 'The Authors, published by EDP Sciences. This is an Open Access article distributed under the terms of the Creative Commons Attribution License 4.0'. Open: full public ingest.",
+    "attribution": "Peter Möller, The limits of the nuclear chart set by fission and alpha decay, EPJ Web of Conferences 131, 03002 (2016), Nobel Symposium NS160, https://doi.org/10.1051/epjconf/201613103002, CC BY 4.0.",
+    "note": "Owner upload 2026-12-11 20:23Z (sent twice, identical bytes). PDF committed publicly because the licence is open.",
+    "written_by": "thread 'Ingest the H2 binding papers' (2026-12-11)"
+  },
+  "meta": {
+    "doc_id": "moller2016-epjconf-131-03002",
+    "title_source": "pdf-info",
+    "title_from": "structure.json metadata.docinfo.Title",
+    "source_file": "moller2016-epjconf-131-03002.pdf",
+    "source_sha256": "6d861bdb855136cbdc812e93ecbf922d4aa318032cc9a4701f5fe1f694a45f61",
+    "pages": 8,
+    "arxiv": null,
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

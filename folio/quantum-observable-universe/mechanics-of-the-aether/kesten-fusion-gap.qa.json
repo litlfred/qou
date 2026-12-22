@@ -1,0 +1,169 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2a9d2ab509a",
+          "ts": "fa4ccd5c5dbc",
+          "lean": "6d17ccdac233",
+          "lean_statement": "e561c61139ad"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:38:15.096Z",
+        "reviewed_sha": "0eb38d3a79e345668b6c063487e410ae875feb73",
+        "severity": "major",
+        "evidence": "Lean compiles (lean-direct exit 0, no sorry). Three mismatches vs kesten_fusion_gap (KestenFusionGap.lean:172-190). (1) Part (a): md:7 'Then for every vector $x$ on $S$' but Lean :177 quantifies only vectors of form y a * d a over an ordered ring with hd: 0 <= d. Reduction to all x needs d_A>0 and y=x/d (a field); md:23 'Write $x_A = y_A d_A$ ... No division is needed' hides that step; Lean docstring :54 says it, prose does not. Bundle does not prove the all-x form. (2) Part (b): md:15 displays the sharp form with '+ x_0^2 + x_n^2'; the lean.ref bundle (:179-180) carries only path_rayleigh_le_two (no boundary terms); the sharp form is path_rayleigh_sharp (:103), not in the bundle. 'norm exactly 2' rests on the limit 2/(n+1)->0, not stated in Lean (only the constant deficit identity :126). (3) Part (c) 'The gap equals -Q_n' (md:19): Lean conjunct :185 '(q + qi) - 2 = -(2 - (q + qi))' is a ring tautology with no link to prop:discrete-quantum-pressure's Q_n; the real content is cited from part (f) there, so it is a citation, not a Lean proof.",
+        "notes": "To clear: (a) state in md that the inequality is proved for x = y d, and add one sentence (or a Lean corollary over a field with d>0, y = x/d) giving every x; (b) put path_rayleigh_sharp in the bundle or drop boundary terms from md:15, and say the limit step is prose-only; (c) drop the tautology conjunct or mark the -Q_n identification as cited from prop:discrete-quantum-pressure (f). Amenable-iff-equality is correctly marked cited. Narrative proof is explanatory; otherwise faithful. (d) matches."
+      },
+      {
+        "field_hash": {
+          "md": "a6d5bc089359",
+          "ts": "3adcf1cecaa1",
+          "lean": "d9101f4656c8",
+          "lean_statement": "3b722bad424a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:44:42.371Z",
+        "reviewed_sha": "f587dce6fb9317846c240e11b31ff1151eabf0e2",
+        "severity": "minor",
+        "evidence": "Core statements (a)-(d) match the Lean, which is substantive and sorry-free: (a) md L7-10 = schur_rayleigh L57-61 (hyps N>=0, symmetric, d>=0, supersolution on s); (b) md L13-16 = path_rayleigh_sharp L103-105, constant-vector deficit 2 = path_rayleigh_const L125-126; (c) md L19 = kesten_gap_mul L134-136 and kesten_gap_pos L140-141 (Lean over ordered ring, more general than md's ordered field); (d) md L21 = kesten_ratio_sq_add L154-155; bundle kesten_fusion_gap L173-190. -Q_n identification is cited to part (f) of prop:discrete-quantum-pressure (md L19, L23). Overstatements: (1) md L23 says the limit n->inf is 'the one step not stated in the Lean', but also unstated are the division step of (a) (x=y*d with y=x/d, md L11), the quotient 2n/(n+1) (md L17, needs division), and the passage from finite-support quadratic-form bounds to an l2 operator-norm statement (md L11 'l2 norm of N is at most d_X', md L17 'norm is exactly 2'). (2) md L25 ends '(a) to (d) are proved', which covers those norm conclusions though Lean proves only the finite quadratic-form inequalities. (3) md L25 'By (a), the half-line bound of (b) is strictly sharper than d_X whenever q!=1' cites the wrong part (this is (b)+(c)) and asserts '[2]_q is an eigenvalue of the half-line for the vector d' with no Lean or block reference. (4) md L27 plane-wave claims (2cos k <= 2, symbol q+q^{-1} at k=-i ln q, rho=1/cosh(ln q), o=tanh(ln q)) are not in the Lean and not marked prose-only. Minor Lean note: kesten_gap_eq_neg_pressure L160-161 is a ring tautology whose docstring names Q_n; it is not in the bundle, so harmless. Fix: mark the norm/limit/division passages and L27 as unformalised, change 'By (a)' to 'By (c)'."
+      },
+      {
+        "field_hash": {
+          "md": "cdd0c15346d0",
+          "ts": "3adcf1cecaa1",
+          "lean": "36471096d6c3",
+          "lean_statement": "7f47d470ed7d"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:45:45.934Z",
+        "reviewed_sha": "f587dce6fb9317846c240e11b31ff1151eabf0e2",
+        "severity": "minor",
+        "evidence": "Lean (KestenFusionGap.lean) non-vacuous, no sorry/True/axiom; bundle kesten_fusion_gap (L168-185) states (a)-(d). (a) md L7 matches schur_rayleigh L57-61 (hyps N>=0, symmetric, d>=0, supersolution on S; vectors x=y*d); md L11 correctly marks division to arbitrary x and sup over S as not formalised. (b) md L13-17 matches path_rayleigh_sharp L103-105 and path_rayleigh_const L125-126; quotient 2n/(n+1), limit, and ell2-norm=2 marked not formalised. (c) md L19 matches kesten_gap_mul L134 and kesten_gap_pos L140 (ordered ring suffices); identification gap=-Q_n rests on prop:discrete-quantum-pressure part (f), referenced but not explicitly labelled 'cited'. Minor: (d) md L21 asserts rho^2+o^2=1 for rho=2/[2]_q, o=(q-q^-1)/(q+q^-1); Lean kesten_ratio_sq_add L154 proves only the ring identity 2^2+(q-qi)^2=(q+qi)^2; the division by [2]_q (needs [2]_q invertible) is not formalised and not marked as such, unlike (a)/(b). Minor: Lean docstrings overclaim relative to the theorems: module doc L27-29 and path_rayleigh_const doc L124 say 'so the ell2 norm of A_inf is 2', which no theorem proves (md L17/L25 correctly say it is not formalised). Fix: add to (d) that the division step is not formalised, and trim the two docstring norm claims. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "2b88c6f55e42",
+          "ts": "3adcf1cecaa1",
+          "lean": "5ee3c770f662",
+          "lean_statement": "7f47d470ed7d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13d",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:46:43.561Z",
+        "reviewed_sha": "f587dce6fb9317846c240e11b31ff1151eabf0e2",
+        "severity": "minor",
+        "evidence": "Theorems sound and non-vacuous (no sorry/True; kesten_fusion_gap bundles schur_rayleigh, path_rayleigh_sharp, path_rayleigh_const, kesten_gap_mul, kesten_gap_pos, kesten_ratio_sq_add with matching hypotheses; Lean hyps weaker than .md: d>=0, ordered ring not field). The .md (a)-(d) is careful: md:11,17,21,25,27 mark division, limit, l2 norm, amenability equivalence (cited) and plane-wave reading as not formalised. FAILS on Lean docstrings claiming beyond the theorems: (1) KestenFusionGap.lean:22-23 module doc says 'This file proves the inequality half for every such category, the norm of the half-line A_inf' -- neither the operator inequality ||N||<=dX nor the half-line norm 2 is proved (contradicted by its own L29-30). (2) L25-26 'every Rayleigh quotient of N is at most d X' -- schur_rayleigh only covers vectors of the form y*d (theorem doc L55-57 is correct). (3) L32-33 'So the gap ... is the quantum pressure -Q of prop:discrete-quantum-pressure (f)' stated without marking it cited. Minor narrative points: md:1 'it shows that this distance is the quantum pressure' -- the identification is cited from part (f), not shown here (correctly marked at md:19); md:17 'the constant vector' should say the all-ones vector (path_rayleigh_const is for x=1; a constant c gives deficit 2c^2); md:17 comma splice '= 2, The'. Fix: reword module docstring L22-26,32-33 to the restricted, cited statements."
+      },
+      {
+        "field_hash": {
+          "md": "3ef04889d6d7",
+          "ts": "3adcf1cecaa1",
+          "lean": "b711c0fed742",
+          "lean_statement": "7f47d470ed7d"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13e",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:48:12.597Z",
+        "reviewed_sha": "15e08b777c8710b91452cfc91fe0fd446cf3859f",
+        "severity": "minor",
+        "evidence": "Parts (a)-(d) match the Lean (kesten_fusion_gap bundling schur_rayleigh L59, path_rayleigh_sharp L105, path_rayleigh_const L127, kesten_gap_mul L136, kesten_gap_pos L142, kesten_ratio_sq_add L156) with the same or weaker hypotheses (Lean: ordered comm ring, d>=0, N>=0 and symmetric explicit). Every unformalised step (y=x/d division, quotient 2n/(n+1), limit, l2 norm, division by [2]_q^2, -Q_n identification, amenability equivalence, plane-wave reading) is explicitly marked cited/not formalised (md L11, L17, L19, L21, L25, L27). No sorry, True, or tautology; Lean is non-vacuous. One scope slip: md L25 'By (b) and (c), the half-line bound 2 is strictly below d_X = [2]_q whenever q != 1' drops the hypothesis 0 < q that kesten_gap_pos (L142-143) and md (c) L19 require; for q < 0 the claim is false. Fix: 'whenever q > 0, q != 1'. Minor docstring/citation inconsistency: Lean module doc L17 cites Banica 1999 Thm 6.1 and Prop 6.1, md cites banica1998 Thm 6.1 / Cor 6.2 (citation only, no proof claim)."
+      },
+      {
+        "field_hash": {
+          "md": "95119c53d38a",
+          "ts": "3adcf1cecaa1",
+          "lean": "0789971c8472",
+          "lean_statement": "7f47d470ed7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13f",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:48:59.574Z",
+        "reviewed_sha": "15e08b777c8710b91452cfc91fe0fd446cf3859f",
+        "evidence": "Read .md (27 lines) and KestenFusionGap.lean (191 lines) in full. (a) md L7-11 vs schur_rayleigh L59-63: same hypotheses (N>=0, symmetric, d>=0, supersolution on finite s) and same conclusion on vectors x=y*d; md L11 and proof L23 mark the y=x/d passage and the sup/l2-norm step as not formalised. (b) md L13-17 vs path_rayleigh_sharp L105-107 and path_rayleigh_const L127-128: inequality and all-ones deficit 2 match exactly; quotient 2n/(n+1), limit and norm=2 marked not formalised (L17, L23). (c) md L19 vs kesten_gap_mul L136-138 and kesten_gap_pos L142-143: identity under q*qi=1 and positivity for 0<q, q!=1 match (md says ordered field, Lean proves the more general ordered ring); identification with -Q_n cited from prop:discrete-quantum-pressure (f). (d) md L21 vs kesten_ratio_sq_add L156-157: ring identity matches; division by [2]_q^2 marked not formalised. L25 states only the bound 2 vs [2]_q from (b),(c), cites Kesten/Popa/Banica for amenable-iff-equal and says norm statements are not proved; L27 explicitly a reading. Bundle kesten_fusion_gap L170-187 carries all parts, no sorry/axiom, non-vacuous (real inequalities and identities). Docstrings: module doc L17-19 describes Kesten's theorem as background, L24/L40 say the l2 norm statements and the amenability equivalence are not formalised. Cosmetic only: path_rayleigh_le_two docstring L114 says 'Rayleigh quotient is at most 2' while the theorem is the division-free numerator<=2*denominator form, and bundle restricts iota to Type (L172) vs Type* in schur_rayleigh; neither is an overclaim."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13g",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:14.388Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review g: maths matches, Lean non-vacuous; lean.ref bundle omitted schur_abs_rayleigh, |.| and lower half-line bounds and the unit form of (d); module and bundle docstrings stale on the norm; md (a) did not state N >= 0.",
+        "notes": "Fixed: bundle carries schur_abs_rayleigh, path_abs_rayleigh_le_two, kesten_ratio_unit; docstrings point to KestenNormRealisation; md states N >= 0, symmetric, d positive invertible."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:15.650Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review h: path_rayleigh_const docstring still said quotient and norm 2 not formalised; fusionNorm_le needs non-empty S, md silent; conj:fibre-preserves-fpdim unresolved on this branch.",
+        "notes": "Fixed docstring and md (non-empty S). The conj block lands from sibling PR 14108, which merges first."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:16.873Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review i: both modules compile (lean-direct, autoImplicit false), axioms propext/choice/Quot.sound only. (a) schur_abs_rayleigh KFG:197, fusionCut_upper_dX KNR:121, fusionNorm_le KNR:162; (b) path_rayleigh_sharp KFG:113, path_abs_rayleigh_le_two KFG:181, halfLineCut_lower KNR:68, halfLineCut_located KNR:78, halfLineCut_contains_two KNR:90, halfLineNorm_eq_two KNR:157; (c) kesten_gap_mul/pos KFG:220,226, -Q_n cited from prop:discrete-quantum-pressure (f); (d) kesten_ratio_sq_add/unit KFG:240,247. Readings and the numerical-radius = operator-norm identification cited. KNR re-verified after rebuilding the KFG olean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T14:19:16.873Z"
+}
