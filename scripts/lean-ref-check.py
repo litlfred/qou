@@ -327,7 +327,8 @@ class SourceIndex:
     @staticmethod
     def _find_req_dir() -> Path | None:
         env = os.environ.get("CAT_HARNESS_DIR")
-        for base in ([Path(env)] if env else []) + [ROOT / "folio-assistant" / "cat-harness",
+        for base in ([Path(env)] if env else []) + [ROOT / "cat-harness",
+                                                    ROOT / "folio-assistant" / "cat-harness",
                                                     ROOT.parent / "cat-harness"]:
             d = base / "skills" / "requirements"
             if d.is_dir():

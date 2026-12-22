@@ -355,6 +355,23 @@
         "reviewed_at": "2026-12-14T21:12:11.748Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) changed item 2 (groebner-shirshov-energy.md:12) from 'cited \\cite{bergman1978}; Lean statement pending' to 'cited from \\cite{bergman1978}' (the pending-Lean remark moved to a .ts author note). The prose still says confluence is the cited composition-diamond theorem, i.e. imported, not proved here, which matches the Lean: part 2 of groebner_shirshov_energy_statement (nuclear-interactions/groebner-shirshov-energy.lean:339) takes the common endpoint of the two paths as a hypothesis (docstring :320, :335 'confluence, cited'). Items 1, 3-5 unchanged and still match conjuncts 1, 3-5. Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "fdefccc95a94",
+          "ts": "12267afe8c41",
+          "lean": "eb31a401e6fe"
+        },
+        "result": "pass",
+        "evidence": "groebner_shirshov_energy_statement covers items 1-5: isolated length-preserving rewrites; telescoping along any path; for n >= 1 and real q > 0, q != 1 a complete reduction path exists and every complete path ends at the same normal form with change E(nf) - E(xi_0) (heckeCompleted_normalForm_unique, no confluence hypothesis); the Hecke step on an isolated term inside a longer element; skein and Markov evaluations with cyclicity as a hypothesis; E(p) - E(n) = -|h|. Proof Part 2 follows the Lean: diamond lemma for at most one normal form, induced well-founded order and leading coefficients +-1 for at least one. Compiled in an independent run; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Read by agents that did not write the text or the Lean; the last reading was at 2635684047, after which only the words 'w,' were added to Part 3 of the proof, as that reading suggested. The coefficient sums 1 + h and 1 in item 4 are proved in the narrative only. The imported Groebner-Shirshov modules were not re-reviewed.",
+        "reviewed_at": "2026-12-22T19:42:00.000Z",
+        "reviewed_sha": "3eea8b7ffef0856c6e88fa937dc8d599c91bc0a3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-lane-review",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

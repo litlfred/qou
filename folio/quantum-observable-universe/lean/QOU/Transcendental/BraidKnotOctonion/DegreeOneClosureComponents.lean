@@ -1,5 +1,5 @@
 -- mathlib-contrib candidate
-import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
+import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.ClosureLinkCompDeltaEquivUnknot
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-19T12:13:54.482076+00:00",
-  "commitSha": "8219243396917bc1516361878eb2ab5fd097f28a",
+  "computedAt": "2026-12-22T18:17:21.023751+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "radical_pairing_equals_sign_rep_value_on_every_word",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 23,
   "computation": "radical-pairing-sign-rep",
   "scriptFile": "radical_pairing_sign_rep_probe.py",
   "scriptHash": "d9b0dd22e099",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/radical_pairing_sign_rep_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/radical_pairing_sign_rep_probe.py"
   },
   "description": "The convention-D Gram radical (the q-antisymmetriser) pairs with any braid's H_3(q) normal form to give exactly that braid's value in the one-dimensional SIGN representation: <v, nf(beta)> = (-1/q)^writhe(beta), measured over 13 braid words spanning writhe -3..+3, exact to 1.3e-51 at 50 dps. `-1/q` is the antisymmetric eigenvalue of the Hecke relation and the q-antisymmetriser is its projector, so this is what the radical IS rather than a basis artefact. CONSEQUENCE: G is symmetric with kernel spanned by v, so G x = nf is solvable iff <v,nf> = 0, and a zpow of a nonzero base never vanishes — therefore G x = nf is UNSATISFIABLE FOR EVERY BRAID, not merely for the two anchors of qbeta_braid_nf_sdp_offset_probe whose premise ('G is invertible (rank 6)') this refutes. No other knot escapes it. Lean, sorry-free, generic Field: signRepValue_append (multiplicative, from writhe_append), signRepValue_inv (mirror inverts it, from writhe_inv, and needs no q != 0), signRepValue_ne_zero, and radical_pairing_ne_zero_of_sign_rep. The unreachable component is graded by WRITHE — precisely what the Ocneanu trace does not see (invariance needs a writhe prefactor outside the trace, Jones 1987 Sec. 5) and what convention D's pin kills outright (conventionD_kills_antisymmetriser). SCOPE: does NOT re-pose the SDP on the quotient and reports no offset angle; that would answer a question with no solution in the form asked. No value wired, no tier moved, D stays canonical.",
   "data": {
