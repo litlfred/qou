@@ -37,10 +37,9 @@
    "elsewhere": 2
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 8,
-   "proved-here": 1
+   "doc-cited-in-lean-unlinked-claim": 9
   },
-  "needs_lean_proof": 8
+  "needs_lean_proof": 9
  },
  "candidates": [
   {

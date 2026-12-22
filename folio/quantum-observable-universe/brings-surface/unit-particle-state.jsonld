@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "The unit particle state $\\mathrm{Li}_q(z)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-local-cohomology-group"
+    "papers/quantum-observable-universe/blocks/def-local-cohomology-group",
+    "papers/quantum-observable-universe/blocks/rem-local-cohomology-group-remark"
   ],
   "tags": [
     "unit-particle",
