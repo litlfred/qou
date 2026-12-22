@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T20:57:03.979883+00:00",
-  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
+  "computedAt": "2026-12-22T12:43:15.488581+00:00",
+  "commitSha": "61e97eb609cddb45eaadc89a4473df990e51a639",
   "assertions": [
     {
       "name": "pair_combinatorics_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 16,
   "computation": "mirror-split-continuum-em",
   "scriptFile": "mirror_split_continuum_em_probe.py",
   "scriptHash": "f3d59add7871",
-  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+  "scriptCommitSha": "578f189a635ddae1b6593dfc8c31883153efeb9b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -145,7 +145,7 @@
     "ratio_mean": 0.9852501763838712,
     "ratio_rms_scatter": 0.06933959865155917,
     "alpha_derived": 0.007308701560055657,
-    "alpha_rel_diff_vs_codata": 0.0015552202890163687,
+    "alpha_rel_diff_vs_codata": 0.0015552209687256138,
     "lambda_pi_fm": 1.4138169306541308,
     "scale_selection_required_coefficients": {
       "m_e (CAL-1)": 269.1037842245744,

@@ -609,7 +609,10 @@ fi
 
 echo "==> latexmk ($ENGINE)"
 set +e
-latexmk -"$ENGINE" -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
+# -f: carry on past an error. Without it one bad bibliography title stops the run
+# one pass early and every citation prints as "?". The errors are still counted
+# from main.log below, and the publish step still reads those counts.
+latexmk -"$ENGINE" -f -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
 rc=$?
 set -e
 
