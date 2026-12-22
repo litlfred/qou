@@ -119,4 +119,57 @@ def BraidedResidues.scale {B : Type*} [Ring B] (D : BraidedResidues m A) (f : A 
     show f (D.S j) * (c * f _) = c * f _ * f (D.S j)
     rw [← mul_assoc, ← (hc _).eq, mul_assoc, ← map_mul, D.carries j a b, map_mul, mul_assoc]
 
+/-- Weights for the data `D`: commuting elements `w_a` that commute with the residues and are
+relabelled by the lifts `S_j`. -/
+structure BraidedResidues.Weights (D : BraidedResidues m A) (w : Fin (m + 1) → A) : Prop where
+  comm : ∀ a b, Commute (w a) (w b)
+  res : ∀ c a b, Commute (w c) (D.Ω a b)
+  carries : ∀ j a, (D.S j : A) * w a = w (adjSwap j a) * D.S j
+
+/-- **Shift by weights**: the residues `Ω_ab + w_a + w_b`, with the same lifts. -/
+def BraidedResidues.addWeights (D : BraidedResidues m A) {w : Fin (m + 1) → A} (h : D.Weights w) :
+    BraidedResidues m A where
+  Ω a b := D.Ω a b + (w a + w b)
+  fourT := by
+    have hw : ∀ a b c d, Commute (w a + w b) (D.Ω c d) := fun a b c d =>
+      (h.res a c d).add_left (h.res b c d)
+    have hww : ∀ a b c d, Commute (w a + w b) (w c + w d) := fun a b c d =>
+      ((h.comm a c).add_right (h.comm a d)).add_left ((h.comm b c).add_right (h.comm b d))
+    refine ⟨fun a b => by rw [D.fourT.symm, add_comm (w a)], fun a b c d h1 h2 h3 h4 => ?_,
+      fun a b d h1 h2 h3 => ?_⟩
+    · exact ((D.fourT.disj a b c d h1 h2 h3 h4).add_right (hw c d a b).symm).add_left
+        ((hw a b c d).add_right (hww a b c d))
+    · rw [add_add_add_comm]
+      exact ((D.fourT.tri a b d h1 h2 h3).add_right
+        ((hw a d a b).symm.add_right (hw b d a b).symm)).add_left
+        (((hw a b a d).add_right (hw a b b d)).add_right
+          ((hww a b a d).add_right (hww a b b d)))
+  S := D.S
+  comm := D.comm
+  braid := D.braid
+  carries j a b := by
+    simp only [mul_add, add_mul, h.carries, D.carries j a b]
+
+/-- The diagonal elements `x_aa` are weights for the Casimir residues. -/
+theorem casimirResidues_weights {x : Fin (m + 1) → Fin (m + 1) → A} (hx : GLRelations x)
+    (S : Fin m → Aˣ) (comm) (braid) (ε) (h) :
+    (casimirResidues hx S comm braid ε h).Weights (fun a => x a a) where
+  comm a b := by
+    by_cases hab : a = b
+    · subst hab; exact Commute.refl _
+    · exact commute_of_ne hx hab (Ne.symm hab)
+  res c a b := by
+    show Commute _ (casimirK x a b)
+    by_cases hab : a = b
+    · subst hab
+      have hc : Commute (x c c) (x a a) := by
+        by_cases hca : c = a
+        · rw [hca]
+        · exact commute_of_ne hx hca (Ne.symm hca)
+      exact (hc.mul_right hc).add_right (hc.mul_right hc)
+    · exact diag_commute_casimirK hx c hab
+  carries j a := by
+    show (S j : A) * x a a = x (adjSwap j a) (adjSwap j a) * S j
+    rw [h, Int.units_mul_self, Units.val_one, one_smul]
+
 end KZHolonomy
