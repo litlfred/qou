@@ -3,9 +3,9 @@
   "id": "DR-1172",
   "status": "decided",
   "kind": "change-set",
-  "title": "Open a pull request for three newly proved cited results",
-  "decides": "Open a pull request for three newly proved cited results?",
-  "statement": "Open a pull request with the Lean proofs of the tensor-power braid action and the two-variable hook telescope, the corrected Lean reference of the division theorem, and the matching notes and proof text.",
+  "title": "Open one pull request for the seven proved QOU-chapter conjectures",
+  "decides": "Open a draft PR turning seven conjectures into proved results?",
+  "statement": "Open one draft pull request that restates seven conjectures as proved results, two of them with corrected statements; the old wording is kept in the Recycle Bin.",
   "topics": [
     "decision-cards",
     "lean"
@@ -18,23 +18,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:backlog-lane-2-evening",
-      "name": "Backlog lane 2 (evening) thread agent",
+      "id": "agent:exposition-backlog-lane",
+      "name": "Exposition backlog lane thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open it",
+      "label": "Open one PR with all seven",
       "chosen": true
     },
     {
-      "label": "Open it, Lean only",
+      "label": "Open only the five unchanged",
       "chosen": false
     },
     {
-      "label": "Do not open it yet",
+      "label": "Do not open a PR yet",
       "chosen": false
     }
   ],
@@ -42,14 +42,14 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
     }
   ],
   "effects": [
     {
       "kind": "issue",
-      "ref": "#17098",
-      "url": "https://github.com/litlfred/qou/issues/17098"
+      "ref": "#17141",
+      "url": "https://github.com/litlfred/qou/issues/17141"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -62,7 +62,7 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open a pull request for three newly proved cited results",
+  "summary": "Open one pull request for the seven proved QOU-chapter conjectures",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
@@ -83,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "backlog-lane-2-evening",
-        "displayName": "Backlog lane 2 (evening) thread agent"
+        "id": "exposition-backlog-lane",
+        "displayName": "Exposition backlog lane thread agent"
       }
     ],
     "references": [],

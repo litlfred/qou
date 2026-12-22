@@ -1,6 +1,6 @@
 **Conditional on [the aether flavor split identification](#ident:flavor-split-aether-mass).**
 
-*Let $\mu \colon \mathbf{Flavor} \to \mathbb{R}_{>0}$ be the :refterm[flavor dressing functor]{#flavor-dressing-functor}. Let $m_{\mathfrak{p}}, m_{\mathfrak{n}}$ be the nucleon masses, $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$, and $q > 1$ the :refterm[aether parameter]{#aether-parameter}. The down-up dressed mass splitting is exactly determined by the :refterm[aether]{#aether} flavor formula:*
+*Let $\mu \colon \mathbf{Flavor} \to \mathbb{R}_{>0}$ be the :refterm[flavor dressing functor]{#flavor-dressing-functor}. Let $m_{\mathfrak{p}}, m_{\mathfrak{n}}$ be the nucleon masses, $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$, and $q > 1$ the :refterm[aether parameter]{#aether-parameter}. The down-up dressed mass splitting is determined, to first order in $\Delta m / M_N$ with $\Delta m = m_{\mathfrak{n}} - m_{\mathfrak{p}}$, by the :refterm[aether]{#aether} flavor formula:*
 
 $$
   \mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}
@@ -24,7 +24,7 @@ $$
   \kappa = \frac{q^4 + 1}{q\,(q^2 + 1)}.
 $$
 
-The CODATA \cite{codata2022} neutron-proton mass difference is no longer an input. The functor extracts the splitting purely from $q_0$ and the scale $M_N$. The individual masses $\mu_{\mathfrak{u}}$ and $\mu_{\mathfrak{d}}$ are then pinned by the baryon-content sum-rule.
+The CODATA \cite{codata2022} neutron-proton mass difference is no longer an input once the flavour-split identification below is granted. The functor extracts the splitting purely from $q_0$ and the scale $M_N$. The individual masses $\mu_{\mathfrak{u}}$ and $\mu_{\mathfrak{d}}$ are then pinned by the baryon-content sum-rule.
 
 Here $\kappa = \mathrm{tr}_M(\sigma + \sigma^{-1})$ at the canonical Markov parameter $z = q^3/(q^2+1)$ is the sum of the two crossing weights of the [pair Skein formula](#lem:pair-skein-mass-formula). It satisfies $q\,\kappa = \mathrm{tr}_M(\sigma^2)$, the Hopf-link trace, and $1/\kappa \le 1$ for $q > 0$.
 
