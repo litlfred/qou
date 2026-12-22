@@ -2,7 +2,7 @@
 # qou-ckbv
 $schema: bean/1.0.0
 title: 'DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -472,3 +472,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+- 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (precision drain).
