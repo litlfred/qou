@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:47Z
-updated_at: 2026-12-14T23:39:14Z
+updated_at: 2026-12-22T15:20:00Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,7 @@ Lean proves Yang–Baxter from the three quasitriangularity axioms for a quasitr
 
 ## Log
 - 2026-12-15: merged in #14856 (QuasitriangularYangBaxter.lean: yang_baxter and braid_relation on V⊗V⊗V; lean.ref wired). Still open: the braid relation on V^{⊗n} for general n.
+
+## 2026-12-22 — claimed by thread "Prove cited quantum-group results in Lean"
+Measured on main 25651c4f38. Done: `Quasitriangular.yang_baxter`, `braid_relation` (V⊗V⊗V), and for the irreducibles V_(m+1) of U_q(sl2) `rMat_E/F/Kp/Km`, `hexagon_13_23`, `yangBaxter`, `rCheckRep : B_(n+1) → GL(V^(⊗(n+1)))` (BraidKnotOctonion/QuantumSl2*End.lean).
+Still open against the block's wording ("any tensor product of finite-dimensional modules"): R-matrix, hexagons and Yang–Baxter on M⊗N⊗P for three different modules, and the B_n action for a general quasitriangular (Δ, R) or a general finite-dimensional module. Plan: one R on M⊗N for any two weight modules with E, F nilpotent, ring-first.

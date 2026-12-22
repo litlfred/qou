@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T15:20:00Z
 parent: qou-pcit
 ---
 
@@ -43,3 +43,6 @@ Strangler: one crossing, Ugl file pre-transcription 0→3 (admit line in the PR 
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-22 rule (orphans get a topical epic): formalise a cited result (Kohno-Drinfeld). Old parent: none.
+
+## 2026-12-22 — taken over by thread "Prove cited quantum-group results in Lean" (quiet since 2026-12-19; lane R5-N1)
+Queued after qou-saiv and qou-07pq.

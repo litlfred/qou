@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-19T18:58:00Z
+updated_at: 2026-12-22T15:20:00Z
 parent: qou-pcit
 ---
 
@@ -31,3 +31,7 @@ Lean proves the statement chari1994guide gives at the locator above, in the form
 
 ## 2026-12-19 18:58Z claimed
 Claimed by thread "Finish library ingests and translations" (coordinator assignment). First step: read chari1994guide Ch. 10 locator and check what Mathlib has for U_q(g) highest-weight modules.
+
+## 2026-12-22 — taken over by thread "Prove cited quantum-group results in Lean" (quiet since 2026-12-19; lane R5-N1)
+Measured on main 25651c4f38: `quantum_weight_multiplicities_and_uq_casimir`, the block's lean.ref (validation leanok, bean qou-bfmq completed), takes `h_int_form : ∀ lam μ, qMult lam μ = clMult lam μ` as a hypothesis. That is the cited conclusion itself, so clause (iii) is not a proof of it; only the sl2 module identities and the Casimir value are proved. `MathlibExt.UqSl2Classification` does prove that every simple finite-dimensional U_q(sl2)-module is some V_(ε,n).
+Next: complete reducibility and the character statement for sl2, then type A. The leanok flag goes to the owner on a card.

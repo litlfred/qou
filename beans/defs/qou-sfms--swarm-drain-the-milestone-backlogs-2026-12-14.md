@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T14:35:00Z
+updated_at: 2026-12-22T15:20:00Z
 parent: qou-swrm
 ---
 
@@ -458,3 +458,5 @@ Lane B1: screened qou-r111, 524t, 085a, t28w, p494, y7o7, hrom, a6vt, cons, yl86
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: completed qou-q95i, qou-j3dk (issue #14218 closed) and qou-7795 (issue #13921 closed), all already settled on main. qou-7o3f is in draft PR #17282 (another thread).
+
+- 2026-12-22 lane R5-N1 (quantum groups): qou-ai99, qou-rzug, qou-6jw4 were already closed as duplicates. Claimed qou-saiv, qou-07pq, qou-t3cm. qou-86jb stays with "Make the conjecture carriers honest statements".
