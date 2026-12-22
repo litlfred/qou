@@ -2,7 +2,7 @@
 # qou-o3rw
 $schema: bean/1.0.0
 title: 'sdx8 slice 8/8: exact roots, fits and identifications in other folders (deltalambda, alpha, docs/audits/scripts, …) (43 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T17:45:49Z
 parent: qou-sdx8
 ---
 
@@ -75,3 +75,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `docs/audits/scripts/qbeta_ohtsuki_kappa1_extract.py`: identify 3
 - `docs/audits/scripts/qbeta_ohtsuki_kappa5_exact.py`: identify 1
 - `tools/pyhecke/python/pyhecke/regime_scanner.py`: rootfind 1
+
+_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 4 — branch antigravity/sdx8-slice8-batch1-2026-12-22).

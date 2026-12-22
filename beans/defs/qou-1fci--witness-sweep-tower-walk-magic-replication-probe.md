@@ -2,14 +2,14 @@
 # qou-1fci
 $schema: bean/1.0.0
 title: 'Witness sweep: tower_walk_magic_replication_probe.py fails on main (imports module ''hoefsmit_blocks_direct'', which is no longer )'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:45:49Z
 parent: qou-5glq
 ---
 
@@ -27,3 +27,5 @@ ModuleNotFoundError: No module named 'hoefsmit_blocks_direct'
 
 
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
+
+_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).

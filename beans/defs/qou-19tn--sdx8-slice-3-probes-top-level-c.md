@@ -2,7 +2,7 @@
 # qou-19tn
 $schema: bean/1.0.0
 title: 'sdx8 slice 3/8: exact roots, fits and identifications in probes top-level C (53 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T17:45:49Z
 parent: qou-sdx8
 ---
 
@@ -85,3 +85,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/xq_habiro_2param_probe.py`: identify 2
 - `computations/probes/xq_habiro_element_search_probe.py`: rootfind 1
 - `computations/probes/xq_habiro_multiblock_probe.py`: identify 1
+
+_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 3 — branch antigravity/sdx8-slice3-batch1-2026-12-22).

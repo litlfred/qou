@@ -2,14 +2,14 @@
 # qou-pz4t
 $schema: bean/1.0.0
 title: 'Witness sweep: the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py fails on main (KeyError ''predicted_bridge_ratio'')'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:45:49Z
 parent: qou-5glq
 ---
 
@@ -28,3 +28,5 @@ KeyError: 'predicted_bridge_ratio'
 
 
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
+
+_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).

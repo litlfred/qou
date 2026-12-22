@@ -2,14 +2,14 @@
 # qou-sitn
 $schema: bean/1.0.0
 title: 'Witness sweep: spectrahedral_phase_collapse_frame_probe.py fails on main (reads a Lean file that no longer exists)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-22T17:45:49Z
 parent: qou-5glq
 ---
 
@@ -28,3 +28,5 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ws02/folio/quantum
 
 Related: qou-zf9n (convention-D migration of the H_3 Gram Lean file).
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
+
+_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 2 — branch antigravity/fix-witness-sweep-imports-2026-12-22).
