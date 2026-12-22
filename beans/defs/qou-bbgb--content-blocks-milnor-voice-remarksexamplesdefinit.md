@@ -2,13 +2,13 @@
 # qou-bbgb
 $schema: bean/1.0.0
 title: 'Content blocks (Milnor voice): remarks/examples/definitions covering HH, HKR, distinguished triangles, ch, K_0, categorical trace = Markov trace, S^1, FM, Orlov, DG/Cech-de Rham'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T18:28:10Z
-updated_at: 2026-10-04T15:12:11Z
+updated_at: 2026-12-22T10:00:00Z
 parent: qou-mub3
 ---
 
