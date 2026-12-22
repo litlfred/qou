@@ -3,7 +3,8 @@ import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.TendstoQGammaRealOfLtO
 /-!
 # MathlibExt.QGammaClassicalLimit — `Γ_q(x) → Γ(x)` as `q → 1⁻`
 
-For real `x > 0` (place 4c of the `q`-Gamma plan, issue #11976).
+For real `x > 0` (place 4c of the `q`-Gamma plan, issue #11976); complex arguments
+are in `QGammaClassicalLimitComplex`.
 
 * `qGammaReal_logConvex`: `Γ_q` is log-convex, by Hölder's inequality on the Jackson sum, whose
   weights `(q^{n+1};q)_∞` are positive.
