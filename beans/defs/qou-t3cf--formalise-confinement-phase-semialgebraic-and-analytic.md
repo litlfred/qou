@@ -2,14 +2,14 @@
 # qou-t3cf
 $schema: bean/1.0.0
 title: Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-22T18:12:05Z
+updated_at: 2026-12-22T18:45:59Z
 parent: qou-pcit
 ---
 
@@ -43,3 +43,5 @@ Not formalised, and said on the block: that a sum of matrix blocks with the matr
 Overlaps PR 15844 (item 1 partial, now has merge conflicts). Opening the PR waits on the owner's card.
 
 - 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.
+
+- 2026-12-22 18:33Z: merged to main in PR litlfred/qou#17454 (63ede02c94). Done.

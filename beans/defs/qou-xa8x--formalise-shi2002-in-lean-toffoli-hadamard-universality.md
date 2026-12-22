@@ -2,7 +2,7 @@
 # qou-xa8x
 $schema: bean/1.0.0
 title: Formalise shi2002 in Lean (prop:toffoli-hadamard-universality, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:12:05Z
+updated_at: 2026-12-22T18:45:59Z
 parent: qou-pcit
 ---
 
@@ -64,3 +64,5 @@ Correction to the earlier note on m = 1: `THGate` allows equal controls, which i
 Pushed on `claude/project-thread-g0novz` at f4257de585. No PR yet: waits for the owner's card.
 
 - 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.
+
+- 2026-12-22 18:33Z: merged to main in PR litlfred/qou#17454 (63ede02c94). Done.
