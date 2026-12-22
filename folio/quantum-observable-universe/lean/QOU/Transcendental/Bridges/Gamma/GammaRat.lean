@@ -32,6 +32,9 @@ sequence: Euler's limit formula `Real.GammaSeq_tendsto_Gamma` along `n = (i+1)^q
 Archimedean step: T2 gamma_eq_value
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `gamma_eq_value`. The remaining 2 statement(s) of this file are one per module in the `GammaRat/` chain; import `QOU.Transcendental.Bridges.Gamma.GammaRat.GammaAddOneOfCuts` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Gamma.GammaRat
@@ -76,41 +79,5 @@ theorem gamma_eq_value (x : ℚ) (p q : ℕ) (hx : 0 < x) (hq : 0 < q)
   rw [hS] at h2
   exact tendsto_nhds_unique h1 h2
 
-/-- **Explicit error on `(0, 1]`.** For rational `0 < x = p/q ≤ 1`,
-`|Γ(x) − sᵢ| ≤ 1/(i+1)`, where `sᵢ` is the Gauss product at `n = (i+1)^q`. -/
-theorem abs_Gamma_sub_stage_le (x : ℚ) (p q : ℕ) (hx : 0 < x) (hx1 : x ≤ 1) (hq : 0 < q)
-    (hqx : (q : ℚ) * x = p) (i : ℕ) :
-    |Real.Gamma x - ((gammaStep x p q hx hq hqx).realStage i : ℝ)| ≤ 1 / ((i : ℝ) + 1) := by
-  set S := gammaStep x p q hx hq hqx
-  have hlim : Tendsto (fun j => |(S.realStage j : ℝ) - S.realStage i|) atTop
-      (nhds |Real.Gamma x - (S.realStage i : ℝ)|) := by
-    rw [gamma_eq_value x p q hx hq hqx]
-    exact ((tendsto_realise S).sub_const _).abs
-  refine le_of_tendsto hlim (eventually_atTop.mpr ⟨i, fun j hj => ?_⟩)
-  have := gammaStep_tail_unit hx hx1 hq hqx hj
-  have : |((S.realStage j - S.realStage i : ℚ) : ℝ)| ≤ ((1 / ((i : ℚ) + 1) : ℚ) : ℝ) := by
-    exact_mod_cast this
-  push_cast at this
-  exact this
-
-/-- **The functional equation, transported from cuts.** For rational `x = p/q > 0`,
-`Γ(x+1) = x·Γ(x)`, obtained from the cut statement `gammaStep_add_one_agree` and the
-two bridges (not from Mathlib's `Real.Gamma_add_one`). -/
-theorem Gamma_add_one_of_cuts (x : ℚ) (p q : ℕ) (hx : 0 < x) (hq : 0 < q)
-    (hqx : (q : ℚ) * x = p) : Real.Gamma ((x : ℝ) + 1) = x * Real.Gamma x := by
-  have hqx' : (q : ℚ) * (x + 1) = ((p + q : ℕ) : ℚ) := by push_cast; rw [mul_add, hqx]; ring
-  have hx1 : (0 : ℚ) < x + 1 := by linarith
-  have hA := gammaStep_add_one_agree hx hq hqx hqx'
-  have h1 := tendsto_of_agree (gammaStep (x + 1) (p + q) q hx1 hq hqx') hA.symm
-  have h2 := (tendsto_realise (gammaStep x p q hx hq hqx)).const_mul (x : ℝ)
-  have h3 : (fun n => (((x * (gammaStep x p q hx hq hqx).realStage n : ℚ)) : ℝ)) =
-      fun n => (x : ℝ) * ((gammaStep x p q hx hq hqx).realStage n : ℝ) := by
-    funext n; push_cast; rfl
-  rw [h3] at h1
-  have h4 := tendsto_nhds_unique h1 h2
-  rw [gamma_eq_value x p q hx hq hqx]
-  have h5 := gamma_eq_value (x + 1) (p + q) q hx1 hq hqx'
-  push_cast at h5
-  rw [h5, h4]
 
 end QOU.Transcendental.Bridges.Gamma.GammaRat
