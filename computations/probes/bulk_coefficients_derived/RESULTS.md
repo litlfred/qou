@@ -529,3 +529,23 @@ D5's demand has a ratio R* = 2.749.
   computed or used here.
 * Caveat: the window edge is close, and only the ratio matches. Whether a derived hinge change also has the right
   size is for that derivation to show.
+
+## 21. ⁴He's nuclear part by cell (a reading; no new code)
+
+At A = 4 every site has degree 3, so every cap is 1 and every edge share is 1. The K4 singlet is then a plain cell count.
+The weights are derive.json's, to 12 figures:
+
+| Cell | Count × weight | MeV |
+|---|---|---|
+| pn bonds | 4 b_pair | 9.1131 |
+| like bonds | 2 b_like | 3.5910 |
+| mixed faces | 4 w_face | 11.1214 |
+| 2p2n tetrahedron | w_tet | 3.3931 |
+| pairing, Kramers half | (3/4) w_tet | 2.5448 |
+| **total** | | **29.7634** (the stored nuclear part is 29.763) |
+
+The target is AME + J = 28.296 + 0.572 = 28.868 MeV, an excess of 0.895 MeV. Every one of these weights also enters the
+bulk, so changing one cell weight to fix ⁴He would move a_vol∞ too (D6's v_c column). The one entry that enters ⁴He only
+through the light sector is the pairing scale (3/4)·w_tet. The fit audit (`docs/audits/2026-12-17-stage-t2-fit-audit.md`,
+row L + U) lists its 3·w_tet/2 as "not derived here", picked from a menu with 4·w_tet. That makes it the first ⁴He lead
+to check against the corpus. No value is proposed here.
