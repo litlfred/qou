@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T10:20:59.120608+00:00",
-  "commitSha": "ed8dfce00333e94b151598c4c7be761bb6588b30",
+  "computedAt": "2026-12-22T11:44:11.352836+00:00",
+  "commitSha": "f43ffba5521c40251b0c84e6ccaab7a1f98f4f7b",
   "assertions": [
     {
       "name": "denominator_degree6_factor_is_exactly_the_numerator_of_J_62",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1,
+  "durationMs": 2,
   "computation": "r5full-anchor-gate-divisibility",
   "scriptFile": "r5full_anchor_gate_divisibility_probe.py",
   "scriptHash": "18cd2c4e6a27",
-  "scriptCommitSha": "3227980bf46fd1bfb01121ffa2d417785cadc065",
+  "scriptCommitSha": "4e3914b899ebb337669fef40344164b37bf329af",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

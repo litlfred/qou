@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T10:21:07.630924+00:00",
-  "commitSha": "ed8dfce00333e94b151598c4c7be761bb6588b30",
+  "computedAt": "2026-12-22T11:45:05.714940+00:00",
+  "commitSha": "f43ffba5521c40251b0c84e6ccaab7a1f98f4f7b",
   "assertions": [
     {
       "name": "A1_plancherel_is_not_a_markov_trace",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 20,
   "computation": "which_functional_the_substrate_extremises_probe",
   "scriptFile": "which_functional_the_substrate_extremises_probe.py",
   "scriptHash": "5e848b4da52d",

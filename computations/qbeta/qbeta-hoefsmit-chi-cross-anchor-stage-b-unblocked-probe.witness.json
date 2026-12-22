@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+pyhecke_native+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T11:12:21.585005+00:00",
-  "commitSha": "be40b6da65ad2777a01892702927857f606508b9",
+  "computedAt": "2026-12-22T11:44:13.867228+00:00",
+  "commitSha": "f43ffba5521c40251b0c84e6ccaab7a1f98f4f7b",
   "assertions": [
     {
       "name": "exact_characters_are_q3_0_minus_qinv3",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 338,
+  "durationMs": 729,
   "computation": "qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe",
   "scriptFile": "qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py",
   "scriptHash": "84e3d29b6ce6",
-  "scriptCommitSha": "be40b6da65ad2777a01892702927857f606508b9",
+  "scriptCommitSha": "74a6a295f3b6576e8005c3d65449be4b294d340a",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
