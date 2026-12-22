@@ -32,10 +32,10 @@
    "in-paper": 4
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 1,
-   "proved-here": 3
+   "doc-cited-in-lean-unlinked-claim": 3,
+   "stated": 1
   },
-  "needs_lean_proof": 1
+  "needs_lean_proof": 4
  },
  "candidates": [
   {
@@ -89,12 +89,14 @@
    "block_id": "thm-page-007-01",
    "block_iri": "library/pjm-v154-n1-p09-s/blocks/thm-page-007-01",
    "claim_id": "pjm-v154-n1-p09-s#theorem:1",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSiegelFixedLine.lean:siegel_fixed_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPolarizationForm.lean:smul_polEnd_mem_siegelSet_iff"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the S_5-fixed points of the Siegel space are the line Z = tau C with Im tau > 0. Not proved: the stabilizer of that line in Sp(8, Z). Earlier links withdrawn, not this result: `hauptmodul_sextic_root`, `trace_intMatrix_eq_intCast`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -117,11 +119,11 @@
    "block_id": "thm-page-009-01",
    "block_iri": "library/pjm-v154-n1-p09-s/blocks/thm-page-009-01",
    "claim_id": "pjm-v154-n1-p09-s#theorem:2",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -144,11 +146,11 @@
    "block_id": "thm-page-015-01",
    "block_iri": "library/pjm-v154-n1-p09-s/blocks/thm-page-015-01",
    "claim_id": "pjm-v154-n1-p09-s#theorem:3",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `neg_six_admissible`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

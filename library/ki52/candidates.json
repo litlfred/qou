@@ -37,10 +37,9 @@
    "both": 4
   },
   "by_lean_status": {
-   "proved-here": 1,
-   "doc-cited-in-lean-unlinked-claim": 28
+   "doc-cited-in-lean-unlinked-claim": 29
   },
-  "needs_lean_proof": 28
+  "needs_lean_proof": 29
  },
  "candidates": [
   {
@@ -64,12 +63,11 @@
    "block_id": "thm-sec-000-01",
    "block_iri": "library/ki52/blocks/thm-sec-000-01",
    "claim_id": "ki52#theorem:1.1",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/FiveTwoOhtsukiBridge.lean:cubic_ne_zero",
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoOhtsukiCriticalPoint.lean:ohtsuki_elim"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result: `cubic_ne_zero`, `ohtsuki_elim`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",

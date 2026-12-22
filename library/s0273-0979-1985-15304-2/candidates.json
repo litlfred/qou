@@ -38,10 +38,10 @@
    "elsewhere": 8
   },
   "by_lean_status": {
-   "proved-here": 13,
-   "doc-cited-in-lean-unlinked-claim": 11
+   "doc-cited-in-lean-unlinked-claim": 21,
+   "stated": 3
   },
-  "needs_lean_proof": 11
+  "needs_lean_proof": 24
  },
  "candidates": [
   {
@@ -65,11 +65,13 @@
    "block_id": "thm-sec-front-matter-01",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-01",
    "claim_id": "s0273-0979-1985-15304-2#theorem:1",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeCarrierMarkovInvariance.lean:heckeJones_markov_invariant"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the normalised trace is unchanged by both Markov moves. Not proved: Markov's theorem, which turns this into invariance of the closed braid. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "definition",
@@ -123,11 +125,11 @@
    "block_id": "thm-sec-front-matter-03",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-03",
    "claim_id": "s0273-0979-1985-15304-2#theorem:2",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -150,11 +152,13 @@
    "block_id": "thm-sec-front-matter-04",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-04",
    "claim_id": "s0273-0979-1985-15304-2#theorem:3",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceSymmetries.lean:normalised_mirror_law"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the mirror law for the normalised trace of a braid word. Not proved: the passage from braid words to links (Markov, Alexander). Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "conjecture",
@@ -202,11 +206,11 @@
    "block_id": "thm-sec-front-matter-06",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-06",
    "claim_id": "s0273-0979-1985-15304-2#theorem:5",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -232,11 +236,13 @@
    "block_id": "thm-sec-front-matter-07",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-07",
    "claim_id": "s0273-0979-1985-15304-2#theorem:6",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CitedBorromeanConnectedSumAndCoendRibbon.lean:jones_connected_sum_multiplicative"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved on an abstract skein carrier. Not proved: the statement for the Jones polynomial of links. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -259,11 +265,11 @@
    "block_id": "thm-sec-front-matter-08",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-08",
    "claim_id": "s0273-0979-1985-15304-2#theorem:7",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -288,11 +294,11 @@
    "block_id": "thm-sec-front-matter-09",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-09",
    "claim_id": "s0273-0979-1985-15304-2#theorem:8",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -348,11 +354,11 @@
    "block_id": "thm-sec-front-matter-11",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-11",
    "claim_id": "s0273-0979-1985-15304-2#theorem:10",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -409,11 +415,11 @@
    "block_id": "thm-sec-front-matter-13",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-13",
    "claim_id": "s0273-0979-1985-15304-2#theorem:12",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -467,11 +473,11 @@
    "block_id": "thm-sec-front-matter-15",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-15",
    "claim_id": "s0273-0979-1985-15304-2#theorem:14",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -494,11 +500,11 @@
    "block_id": "thm-sec-front-matter-16",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-16",
    "claim_id": "s0273-0979-1985-15304-2#theorem:15",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -521,11 +527,11 @@
    "block_id": "thm-sec-front-matter-17",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-17",
    "claim_id": "s0273-0979-1985-15304-2#theorem:16",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "definition",
@@ -612,11 +618,11 @@
    "block_id": "thm-sec-front-matter-20",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-20",
    "claim_id": "s0273-0979-1985-15304-2#theorem:19",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MmuR9V9Closure.lean:delta_V9_factors_via_habiroT25"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",

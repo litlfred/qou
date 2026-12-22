@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "In-paper proof in sections/sec-003-3-the-plancherel-measure-as-a-limit-of-the-charl.md (p. 12-27)",
     "claim_id": "arxiv-math-9906120v3#lemma:3.9",
-    "lean_status": "proved-here"
+    "lean_status": "stated"
   }
 }
