@@ -2,7 +2,7 @@
 # qou-3fxj
 $schema: bean/1.0.0
 title: Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -23,3 +23,7 @@ parent: qou-rtxm
 ## Done when
 
 The identification is proved (Lean or cited), or the owner confirms the narrowed statement on the branch (the paragraph now says it is outside the theorem) and the expectation is filed as a conjecture block.
+
+
+## 2026-12-22 — conjecture filed (thread "Define and report the T3 braid conjectures")
+Owner card tap 17:28:37Z, option "Conjecture + start q-holonomic layer". `conj:aether-classical-limit-canonical-ring` (lifting-and-descent/aether-classical-limit-canonical-ring.{md,ts}) on branch claude/project-thread-yo4myo-descent, linked from thm:quantum-gap-collapse and rem:quantum-gap-collapse-serre-duality. Closes when that PR merges; the conjecture then tracks the three open steps.
