@@ -5741,6 +5741,8 @@ import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ZeroSideIndicial
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ZeroSideSeriesNeg
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ZeroSideSeriesZero
 import QOU.Transcendental.Nuclear.C1RamifiedLeadingBlocksReal
+import QOU.Transcendental.Nuclear.C1RamifiedLeadingBlocksReal.BlocksDistinctIff
+import QOU.Transcendental.Nuclear.C1RamifiedLeadingBlocksReal.StokesSectorCount
 import QOU.Transcendental.Nuclear.ChannelMeridianIdentificationReal
 import QOU.Transcendental.Nuclear.CharacterDoubling
 import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable
