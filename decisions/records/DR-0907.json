@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1165",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1165",
+      "ref": "docs/coordination/owner-rulings.md#L1171",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1171",
       "quote": "Add Lean, then narrow the rest … Add Lean for the q-sum identity, Hecke scalar map and trace-field algebra; narrow Gröbner–Shirshov item 1; move the CO dative sentence to a remark. One draft PR."
     },
     {
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1165"
+      "note": "from owner-rulings.md line 1171"
     }
   ],
   "summary": "The five molecular and binding-algorithm blocks whose prose says more than their Lean get Lean added where it can reach, and are narrowed elsewhere, in one math PR",
   "createdAt": "2026-12-08",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1165",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1171",
   "tags": {
     "roles": [
       "adjudicator",

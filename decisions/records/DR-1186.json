@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1151",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1151",
+      "ref": "docs/coordination/owner-rulings.md#L1157",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1157",
       "quote": "Apply all six in a draft PR"
     },
     {
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1151"
+      "note": "from owner-rulings.md line 1157"
     }
   ],
   "summary": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1151",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1157",
   "tags": {
     "roles": [
       "adjudicator",

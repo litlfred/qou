@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L37",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L37",
+      "ref": "docs/coordination/owner-rulings.md#L41",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L41",
       "quote": "Yes, add Lean reading class"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 37"
+      "note": "from owner-rulings.md line 41"
     }
   ],
   "summary": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L37",
+  "targetLabel": "docs/coordination/owner-rulings.md#L41",
   "tags": {
     "roles": [
       "adjudicator",

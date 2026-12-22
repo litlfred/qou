@@ -244,11 +244,11 @@ print(f"  {'k':>3} {'n':>5} {'V_stair':>16} {'M_n (exact)':>16} {'e_k (exact)':>
 for k in range(1, K_MAX + 1):
     n = k * (k + 1) // 2
     t0 = time.time()
-    best, argmax, runner, visited = exact_max(n, PHII)
+    best, maximisers, runner, visited = exact_max(n, PHII)
     dt = time.time() - t0
     stair = tuple(range(k, 0, -1))
     v_stair = sum(PHII[h] * c for h, c in hook_multiset(stair).items())
-    mss = {tuple(sorted(hook_multiset(a).items())) for a in argmax}
+    mss = {tuple(sorted(hook_multiset(a).items())) for a in maximisers}
     e_k = mp.mpf(best - v_stair) / SCALE
     hmin = k * (k + 1) * (2 * k + 1) // 6
     # The displacement field.  The staircase's beta-set is an arithmetic progression of common
@@ -259,10 +259,10 @@ for k in range(1, K_MAX + 1):
     # NOT hypothetical: at k = 12 neither the maximiser nor its transpose fits k+1 rows.
     # Transposes carry the same hook multiset, so any representative will do; take the frame
     # of the NARROWEST, which recovers the AP frame whenever any maximiser fits it.
-    Lframe = max(k + 1, min(len(a) for a in argmax))
+    Lframe = max(k + 1, min(len(a) for a in maximisers))
     b0 = padded_beta(stair, Lframe)
     disp = []
-    for a in argmax:
+    for a in maximisers:
         if len(a) > Lframe:
             continue
         u = [x - y for x, y in zip(padded_beta(a, Lframe), b0)]
@@ -278,17 +278,17 @@ for k in range(1, K_MAX + 1):
         "V_stair": mp.nstr(mp.mpf(v_stair) / SCALE, 24),
         "M_n": mp.nstr(mp.mpf(best) / SCALE, 24),
         "excess_exact": mp.nstr(e_k, 24),
-        "n_argmax": len(argmax), "n_hook_multisets": len(mss),
-        "argmax": [list(a) for a in argmax],
-        "argmax_beta": [beta_set(a) for a in argmax],
+        "n_argmax": len(maximisers), "n_hook_multisets": len(mss),
+        "argmax": [list(a) for a in maximisers],
+        "argmax_beta": [beta_set(a) for a in maximisers],
         "staircase_beta_in_frame": b0,
         "displacements": disp,
-        "staircase_is_argmax": stair in set(argmax),
+        "staircase_is_argmax": stair in set(maximisers),
         "elapsed_sec": round(dt, 2),
     })
     print(f"  {k:3d} {n:5d} {mp.nstr(mp.mpf(v_stair) / SCALE, 12):>16} "
           f"{mp.nstr(mp.mpf(best) / SCALE, 12):>16} {mp.nstr(e_k, 12):>16} "
-          f"{len(argmax):8d} {len(mss):11d} {dt:7.2f}")
+          f"{len(maximisers):8d} {len(mss):11d} {dt:7.2f}")
     sys.stdout.flush()
 
 # --------------------------------------------------------------------------------------------

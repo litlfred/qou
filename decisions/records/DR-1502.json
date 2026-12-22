@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1378",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1378",
+      "ref": "docs/coordination/owner-rulings.md#L1384",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1384",
       "quote": "Switch both, record as negatives"
     }
   ],
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1378"
+      "note": "from owner-rulings.md line 1384"
     }
   ],
   "summary": "The last two hand-built grouped-word probes switch to the canonical intra-nucleon word and their grouped-only agreement with experiment is recorded as a negative: the mirror-slope…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1378",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1384",
   "tags": {
     "roles": [
       "adjudicator",

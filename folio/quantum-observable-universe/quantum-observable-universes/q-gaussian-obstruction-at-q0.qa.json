@@ -55,8 +55,25 @@
         "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
         "evidence": "Lean proves the 2-particle q-Fock positivity iff -1<=q<=1 with a negative-norm witness for q>1, positivity of the Jacobi coefficients and of the Hankel product for q>0, T_n >= q^{n(n-1)/2}, and (q^M)^n <= T_n; the matching=walk identification, Heilermann/Hankel identity and Favard/Hamburger existence are cited (B-S Thm 1-2, Simon 1998), and the finite-MGF exclusion is argued in Step 4 and marked not formalised.",
         "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "88b253b20a51",
+          "ts": "ebf003f971c6",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:52:04.599Z",
+        "reviewed_sha": "430fa1c968f9125bb876112b43236ff708a0592e",
+        "evidence": "Lean q_gaussian_obstruction, five parts for real q > 1, one per claim of the statement: no nonzero vacuum for two q-commuting modes; r^n eventually below T_n; det of the Hankel form = prod [k]^(n-k) > 0; an explicit probability measure with moments T(N) for every N; no measure with these moments has an exponential moment. T is defined as the sum of q^crossings over perfect matchings. The written proof follows the same steps; Step 4 describes the cut in one go where Lean moves one point at a time."
       }
     ]
   },
-  "updated_at": "2026-12-19T01:13:11.166Z"
+  "updated_at": "2026-12-22T12:52:04.599Z"
 }

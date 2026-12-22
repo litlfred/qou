@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 from itertools import combinations
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sympy as sp
 from sympy.physics.wigner import wigner_3j
 
@@ -119,4 +120,5 @@ report["Q2"] = {"case": "He-like: nucleus Z=2 with a hydrogenic 1s^2 density at 
                 "general": "For any spherical density with N_e(<r) < Z at every finite r, Q_enc > 0, so dV/dr > 0. "
                            "zeta_nl > 0 then needs the Pauli coefficient 1/(2 m^2 c^2) > 0, not in QOU."}
 print("Q2", report["Q2"])
-(HERE / "hund2-zeta-sign.witness.json").write_text(json.dumps(report, indent=1) + "\n")
+(HERE / "hund2-zeta-sign.witness.json").write_text(json.dumps(q0_stamped(report, "independent",
+    reason="reads no value of q0: exact symbolic Wigner 3j / Slater-Condon spin-orbit sign checks"), indent=1) + "\n")

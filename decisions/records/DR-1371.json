@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1303",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1303",
+      "ref": "docs/coordination/owner-rulings.md#L1309",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1309",
       "quote": "Spectra: line colours … Audit all four, you pick … lambda_C, L-beta, lambda_pi … CAL-2 length from the ruled z_D width (443.7 fm). Then I offer a math PR: one proposition with Lean for the two exact facts."
     },
     {
@@ -96,14 +96,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1303"
+      "note": "from owner-rulings.md line 1309"
     }
   ],
   "summary": "The three calibration lengths are (λ_C, L-β, λ̄_π): λ_C = ħ/(m_e c) (CAL-1), L-β = ħc/Q_β with Q_β the ruled convention-D Markov-trace cell at z_D = q³/(q²+1), so L-β/λ_C =…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1303",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1309",
   "tags": {
     "roles": [
       "adjudicator",

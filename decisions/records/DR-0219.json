@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L483",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L483",
+      "ref": "docs/coordination/owner-rulings.md#L487",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L487",
       "quote": "lean links dont need to be called out in narrative. linked in node metadata and on RHS grill (they SHOULD Be at least)"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 483"
+      "note": "from owner-rulings.md line 487"
     }
   ],
   "summary": "Narrative prose does not call out Lean declarations or files; the link lives on the node",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L483",
+  "targetLabel": "docs/coordination/owner-rulings.md#L487",
   "tags": {
     "roles": [
       "adjudicator",

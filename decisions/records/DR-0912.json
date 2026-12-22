@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L205",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L205",
+      "ref": "docs/coordination/owner-rulings.md#L209",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L209",
       "quote": "Yes, plan the SM volume (Recommended) … Draft PR(s) after the structural moves land … Approve the plan (Recommended) … SM-0 and SM-1 now, rest after #13362 lands (Recommended)"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 205"
+      "note": "from owner-rulings.md line 209"
     }
   ],
   "summary": "A standalone Standard Model volume, \"The Gauge Category and its Standard-Model Representations\", is inserted between Bring's surface and the particle chapters (new Volume IV; old…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L205",
+  "targetLabel": "docs/coordination/owner-rulings.md#L209",
   "tags": {
     "roles": [
       "adjudicator",

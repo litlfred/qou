@@ -53,8 +53,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L121",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L121",
+      "ref": "docs/coordination/owner-rulings.md#L125",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L125",
       "quote": "Form C canonical, B kept beside"
     },
     {
@@ -86,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 121"
+      "note": "from owner-rulings.md line 125"
     }
   ],
   "summary": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L121",
+  "targetLabel": "docs/coordination/owner-rulings.md#L125",
   "tags": {
     "roles": [
       "adjudicator",
