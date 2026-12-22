@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:16:30.602127+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:23:05.229012+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "trace_still_reproduces_the_corpus_h3_vector",
@@ -48,26 +48,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 255,
+  "durationMs": 459,
   "computation": "qbeta-sdp-minimality-is-degenerate",
   "scriptFile": "qbeta_sdp_minimality_is_degenerate_probe.py",
-  "scriptHash": "afb228edb3e9",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "79f1602ac7f1",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

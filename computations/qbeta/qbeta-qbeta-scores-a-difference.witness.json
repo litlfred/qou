@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:16:25.698146+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:22:52.525562+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "the_scored_value_is_a_DIFFERENCE_of_two_word_traces",
@@ -23,14 +23,14 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "all 15 pairs of the six-element feasible set run from -100.0 % to 79.39829 % -- they straddle the measurement rather than sitting above it, which is the opposite of what the retracted claim said. Reported in full; reporting only the closest would be selection against the target"
+      "source": "all 15 pairs of the six-element feasible set run from -100.0 % to 92.87379 % -- they straddle the measurement rather than sitting above it, which is the opposite of what the retracted claim said. Reported in full; reporting only the closest would be selection against the target"
     },
     {
       "name": "the_best_difference_is_the_same_ORDER_as_chance",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "11 distinct |differences| over the 15 pairs, 4 within +-50 % of the target, median spacing 0.0571821 -> expected best-by-chance 7.725 %. Observed best 5.14884 %. Better than chance but the same order, on a grid of 11 values -- not evidence for any pair, and the assertion deliberately tests ORDER rather than 'beats chance', because beating a coarse grid is what a coarse grid does"
+      "source": "11 distinct |differences| over the 15 pairs, 3 within +-50 % of the target, median spacing 0.0571821 -> expected best-by-chance 8.305 %. Observed best 13.0471 %. Better than chance but the same order, on a grid of 11 values -- not evidence for any pair, and the assertion deliberately tests ORDER rather than 'beats chance', because beating a coarse grid is what a coarse grid does"
     },
     {
       "name": "the_per_word_bound_itself_is_untouched",
@@ -48,26 +48,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 87,
+  "durationMs": 168,
   "computation": "qbeta-qbeta-scores-a-difference",
   "scriptFile": "qbeta_qbeta_scores_a_difference_probe.py",
-  "scriptHash": "a91f1cc6e259",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "71c6d1da81ee",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -108,85 +106,85 @@
         "a": "empty",
         "b": "(v0 v1)^2",
         "abs_diff": "0.03289775552466038302690193",
-        "Q_beta_MeV": "0.139074713918055",
-        "err_pct": "-82.223089"
+        "Q_beta_MeV": "0.149521343806923",
+        "err_pct": "-80.887776"
       },
       {
         "a": "empty",
         "b": "(v0 v1)^4",
         "abs_diff": "0.1374052091186774453794083",
-        "Q_beta_MeV": "0.580878234525935",
-        "err_pct": "-25.750553"
+        "Q_beta_MeV": "0.624511039912594",
+        "err_pct": "-20.173303"
       },
       {
         "a": "empty",
         "b": "sporadic A",
         "abs_diff": "0.07323880793572920852933038",
-        "Q_beta_MeV": "0.309615841534407",
-        "err_pct": "-60.424055"
+        "Q_beta_MeV": "0.332872708387617",
+        "err_pct": "-57.451306"
       },
       {
         "a": "empty",
         "b": "sporadic B",
         "abs_diff": "0.07323880793572920852933038",
-        "Q_beta_MeV": "0.309615841534407",
-        "err_pct": "-60.424055"
+        "Q_beta_MeV": "0.332872708387617",
+        "err_pct": "-57.451306"
       },
       {
         "a": "empty",
         "b": "(v0 v1)^6",
         "abs_diff": "0.3319924925734999694414756",
-        "Q_beta_MeV": "1.40349273654827",
-        "err_pct": "79.398287"
+        "Q_beta_MeV": "1.50891642398489",
+        "err_pct": "92.873795"
       },
       {
         "a": "(v0 v1)^2",
         "b": "(v0 v1)^4",
         "abs_diff": "0.1045074535940170623525064",
-        "Q_beta_MeV": "0.44180352060788",
-        "err_pct": "-43.527463"
+        "Q_beta_MeV": "0.474989696105671",
+        "err_pct": "-39.285527"
       },
       {
         "a": "(v0 v1)^2",
         "b": "sporadic A",
         "abs_diff": "0.04034105241106882550242846",
-        "Q_beta_MeV": "0.170541127616352",
-        "err_pct": "-78.200966"
+        "Q_beta_MeV": "0.183351364580693",
+        "err_pct": "-76.563531"
       },
       {
         "a": "(v0 v1)^2",
         "b": "sporadic B",
         "abs_diff": "0.04034105241106882550242846",
-        "Q_beta_MeV": "0.170541127616352",
-        "err_pct": "-78.200966"
+        "Q_beta_MeV": "0.183351364580693",
+        "err_pct": "-76.563531"
       },
       {
         "a": "(v0 v1)^2",
         "b": "(v0 v1)^6",
         "abs_diff": "0.2990947370488395864145736",
-        "Q_beta_MeV": "1.26441802263021",
-        "err_pct": "61.621376"
+        "Q_beta_MeV": "1.35939508017797",
+        "err_pct": "73.761571"
       },
       {
         "a": "(v0 v1)^4",
         "b": "sporadic A",
         "abs_diff": "0.06416640118294823685007796",
-        "Q_beta_MeV": "0.271262392991529",
-        "err_pct": "-65.326498"
+        "Q_beta_MeV": "0.291638331524978",
+        "err_pct": "-62.721997"
       },
       {
         "a": "(v0 v1)^4",
         "b": "sporadic B",
         "abs_diff": "0.06416640118294823685007796",
-        "Q_beta_MeV": "0.271262392991529",
-        "err_pct": "-65.326498"
+        "Q_beta_MeV": "0.291638331524978",
+        "err_pct": "-62.721997"
       },
       {
         "a": "(v0 v1)^4",
         "b": "(v0 v1)^6",
         "abs_diff": "0.1945872834548225240620672",
-        "Q_beta_MeV": "0.82261450202233",
-        "err_pct": "5.1488395"
+        "Q_beta_MeV": "0.884405384072295",
+        "err_pct": "13.047098"
       },
       {
         "a": "sporadic A",
@@ -199,23 +197,23 @@
         "a": "sporadic A",
         "b": "(v0 v1)^6",
         "abs_diff": "0.2587536846377707609121452",
-        "Q_beta_MeV": "1.09387689501386",
-        "err_pct": "39.822342"
+        "Q_beta_MeV": "1.17604371559727",
+        "err_pct": "50.325101"
       },
       {
         "a": "sporadic B",
         "b": "(v0 v1)^6",
         "abs_diff": "0.2587536846377707609121452",
-        "Q_beta_MeV": "1.09387689501386",
-        "err_pct": "39.822342"
+        "Q_beta_MeV": "1.17604371559727",
+        "err_pct": "50.325101"
       }
     ],
     "chance_control": {
       "distinct_differences": 11,
-      "within_50pct_of_target": 4,
+      "within_50pct_of_target": 3,
       "median_spacing": "0.057182074336145079",
-      "expected_best_pct": "7.724848",
-      "observed_best_pct": "5.1488395",
+      "expected_best_pct": "8.3051002",
+      "observed_best_pct": "13.047098",
       "verdict": "same order as chance on an 11-value grid; not evidence"
     },
     "scored_element_sdp_status": {

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T05:00:09.447783+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:22:39.941158+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "alpha_C_fails_log_doubling_identity",
@@ -51,23 +51,23 @@
   "durationMs": 0,
   "computation": "qbeta-phase-fails-log-functional-equation",
   "scriptFile": "qbeta_phase_fails_log_functional_equation_probe.py",
-  "scriptHash": "f205d6f26b8e",
-  "scriptCommitSha": "0ed8fcbc61f5d5d86819ffc68c73aee5dbd7abe2",
+  "scriptHash": "d01f6c23c4ad",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

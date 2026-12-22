@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T06:47:14.552406+00:00",
-  "commitSha": "7437fb0e029fb39e9fee7337adae7f6c374fc775",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:23:02.452852+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "hypB_prediction_is_q_squared_plus_q_minus_squared",
@@ -35,26 +35,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 323,
+  "durationMs": 565,
   "computation": "qbeta-rung2-hyp-b-wenzl-p3-probe",
   "scriptFile": "qbeta_rung2_hypB_wenzl_p3_probe.py",
-  "scriptHash": "13e7bbe79206",
-  "scriptCommitSha": "2d6e5ccf518f037cab0d4bc091c269d667a6412e",
+  "scriptHash": "3ca947bf7c1b",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

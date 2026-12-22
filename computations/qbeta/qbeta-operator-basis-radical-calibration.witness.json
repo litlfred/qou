@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:16:22.902712+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:22:28.405420+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "the_markov_parameter_is_convention_D_verified_by_value",
@@ -16,14 +16,14 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "<t_Hecke, v> = 1.33638e-51, zero to the working precision. This REPRODUCES the corpus's y_0 = 0 (y_0_eq_zero_of_radical, sorry-free; qou-8na1 exact in Q(q)) by an independent route: the cost vector is read off the trace's own definition in the normal-form basis, not taken from the LP literature. Agreement is evidence, not restatement"
+      "source": "<t_Hecke, v> = 4.00915e-51, zero to the working precision. This REPRODUCES the corpus's y_0 = 0 (y_0_eq_zero_of_radical, sorry-free; qou-8na1 exact in Q(q)) by an independent route: the cost vector is read off the trace's own definition in the normal-form basis, not taken from the LP literature. Agreement is evidence, not restatement"
     },
     {
       "name": "the_basis_ordering_and_radical_are_validated_by_the_closed_form",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "<1, v> = -0.12340409412061894061 against the corpus's published closed form -(q-1)(q^2-q+1) = -0.12340409412061894061, agreeing to 1.67048e-51. This is the assertion that validates the BASIS ORDERING: had my nf coordinates been permuted relative to the corpus's operator basis, this pairing would not hit the published value. It also confirms the Lean hypothesis <1, v> != 0 that dual_price_determined_by_radical carries"
+      "source": "<1, v> = -0.12340409412061894061 against the corpus's published closed form -(q-1)(q^2-q+1) = -0.12340409412061894061, agreeing to 3.00686e-51. This is the assertion that validates the BASIS ORDERING: had my nf coordinates been permuted relative to the corpus's operator basis, this pairing would not hit the published value. It also confirms the Lean hypothesis <1, v> != 0 that dual_price_determined_by_radical carries"
     },
     {
       "name": "orthogonality_is_codimension_one_here_not_structural",
@@ -41,26 +41,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 55,
   "computation": "qbeta-operator-basis-radical-calibration",
   "scriptFile": "qbeta_operator_basis_radical_calibration_probe.py",
-  "scriptHash": "7e0b39cca42f",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "2a8a9edeed59",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -88,7 +88,7 @@
         "1.0"
       ],
       "name": "q-antisymmetriser",
-      "t_dot_v": "1.33638235504609782307026823358e-51",
+      "t_dot_v": "4.00914706513829346921080470073e-51",
       "one_dot_v": "-0.12340409412061894061045319406",
       "one_dot_v_closed_form": "-(q-1)(q^2-q+1)"
     },
