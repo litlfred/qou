@@ -103,6 +103,7 @@ noncomputable def antipodeM : Ob R G ⟶ Ob R G := ModuleCat.ofHom (lift R G fun
 noncomputable def haarM : Ob R G ⟶ 𝟙_ (ModuleCat.{w} R) := ModuleCat.ofHom haarL
 
 variable {R G}
+omit [DecidableEq G] in
 theorem mulM_e (g k : G) : (mulM R G).hom (e g ⊗ₜ[R] e k) = e (g * k) :=
   (LinearMap.mul'_apply (R := R) (a := (e g : A R G)) (b := e k)).trans (e_mul g k)
 omit [DecidableEq G] in
@@ -229,6 +230,7 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
 
 variable (R G)
 
+omit [DecidableEq G] in
 /-- The frame coaction `x ↦ e₁ ⊗ x`. -/
 theorem unitCoaction_apply (X : ModuleCat.{w} R) (x : X) :
     ((RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X).hom x =
