@@ -2,13 +2,13 @@
 # qou-58rx
 $schema: bean/1.0.0
 title: 'SCOPE: axiom-discharged conjectures — 35 files total, 9+9 done, 17 remain (8 have consumers)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T12:26:23Z
-updated_at: 2026-11-29T10:24:24Z
+updated_at: 2026-12-22T17:22:46Z
 parent: qou-5p7n
 ---
 
@@ -94,3 +94,5 @@ laundered and it is not.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T17:22:46Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
