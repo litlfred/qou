@@ -5265,6 +5265,8 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGZero
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselJHasSum
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
 import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
+import QOU.Transcendental.MathlibExt.SchlafliBessel
+import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
@@ -6213,7 +6215,7 @@ import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Observations.BianeConcentration
 import QOU.Transcendental.Observations.BianeConcentration.SecondMomentBound
 import QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate
-import QOU.Transcendental.Observations.BianeConcentration.TransitionMomentCharacter
+import BraidKnotOctonion.TransitionMomentCharacter
 import QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm

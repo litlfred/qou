@@ -12,7 +12,6 @@ For `μ ⊢ q` the `l`-th moment of the transition measure is
 `m_l(μ) = Σ_{σ ∈ S_q} J^l(σ) χ^μ(σ)`, with `J` the last Jucys–Murphy element of `S_{q+1}` and `χ^μ`
 the normalised character. The coefficients `J^l(σ)` do not depend on `μ`.
 
-Archimedean step: T2 `transitionMoment_eq`
 -/
 
 set_option autoImplicit false
