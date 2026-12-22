@@ -52,7 +52,7 @@
   "QOU/Transcendental/BraidKnotOctonion/LinkingWellDefinedReal.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/LogFactorialStirling.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/LogSineSingularPart.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum.lean": 3,
+  "QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/M1DescentDPPConvergence.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/ManifoldVolumeBridge.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/MilnorVassilievGrading.lean": 1,
