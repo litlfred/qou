@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import BraidKnotOctonion.SpechtCentralC2Scalar
 import BraidKnotOctonion.SpechtWedderburnGeneral
+import BraidKnotOctonion.SymmetricGroupInclusion
 import BraidKnotOctonion.SytContentTuple
 import HeckeTemperleyLieb.RegularRepTrace
 import MathlibExt.RegTraceMatrix
@@ -179,5 +180,38 @@ theorem factorial_mul_coeff_one (n : ℕ) (z : MonoidAlgebra k (Perm (Fin n))) :
   exact h.symm.trans (trace_mulLeft_of_algEquiv
     (V := fun i : PartitionIndex n => SpechtSubmodule (k := k) i.1)
     (SpechtWedderburnGeneral.spechtEquiv (k := k) n) z)
+
+/-! ### A diagonal element that isolates one content vector -/
+
+theorem exists_separating (q : ℕ) (t : ℕ → ℤ) (S : List (ℕ → ℤ)) :
+    ∃ (y : MonoidAlgebra k (Perm (Fin q))) (φ : (ℕ → ℤ) → k), ActsBy q y φ ∧
+      ActsBy (q + 1) (inclAlg q y) φ ∧ φ t = 1 ∧ (∀ a b, (∀ i < q, a i = b i) → φ a = φ b) ∧
+      ∀ s ∈ S, (∃ i < q, s i ≠ t i) → φ s = 0 := by
+  induction S with
+  | nil =>
+    refine ⟨1, 1, actsBy_one q, ?_, rfl, fun _ _ _ => rfl, fun s hs => absurd hs List.not_mem_nil⟩
+    rw [map_one]; exact actsBy_one _
+  | cons s S ih =>
+    obtain ⟨y, φ, h1, h2, h3, h4, h5⟩ := ih
+    by_cases hs : ∃ i < q, s i ≠ t i
+    · obtain ⟨i, hi, hne⟩ := hs
+      have hne' : ((t i : k) - s i) ≠ 0 := by
+        rw [sub_ne_zero]; exact_mod_cast hne.symm
+      let a : k := ((t i : k) - s i)⁻¹
+      refine ⟨a • (jucysMurphy q ⟨i, hi⟩ - algebraMap k _ (s i : k)) * y,
+        (fun c => a * ((c i : k) - s i)) * φ, ((actsBy_jucysMurphy ⟨i, hi⟩).affine a _).mul h1,
+        ?_, ?_, fun b c hbc => ?_, fun r hr hrt => ?_⟩
+      · rw [map_mul, map_smul, map_sub, AlgHom.commutes, inclAlg_jucysMurphy]
+        exact ((actsBy_jucysMurphy (Fin.castSucc ⟨i, hi⟩)).affine a _).mul h2
+      · rw [Pi.mul_apply, h3, mul_one]; exact inv_mul_cancel₀ hne'
+      · rw [Pi.mul_apply, Pi.mul_apply, h4 b c hbc, hbc i hi]
+      · rw [Pi.mul_apply]
+        rcases List.mem_cons.1 hr with rfl | hr
+        · rw [sub_self, mul_zero, zero_mul]
+        · rw [h5 r hr hrt, mul_zero]
+    · refine ⟨y, φ, h1, h2, h3, h4, fun r hr hrt => ?_⟩
+      rcases List.mem_cons.1 hr with rfl | hr
+      · exact absurd hrt hs
+      · exact h5 r hr hrt
 
 end QOU.BraidKnot.GelfandZetlinTrace

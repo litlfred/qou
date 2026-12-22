@@ -2,7 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import QOU.Transcendental.Observations.BianeConcentration.JucysMurphyMoments
+import BraidKnotOctonion.JucysMurphyMoments
 import MathlibExt.PermutationLengthOverlap
 
 /-!
@@ -120,7 +120,7 @@ theorem sum_letters_le {q : ℕ} (hq : 0 < q) {r : ℚ} (hr : r * q = 1) : ∀ l
       _ = _ := by rw [Nat.factorial_succ]; push_cast; ring
 
 /-- `J^l` as a sum over words. -/
-theorem jucysMurphy_last_pow {k : Type} [Field k] (q : ℕ) : ∀ l : ℕ,
+theorem jucysMurphy_last_pow {k : Type} [CommRing k] (q : ℕ) : ∀ l : ℕ,
     jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l =
       ∑ w : Fin l → Fin q, single (starProd l w) 1
   | 0 => by simp only [pow_zero, starProd, univ_unique, sum_singleton]; rfl
@@ -149,5 +149,42 @@ theorem len_incl {q : ℕ} (σ : Perm (Fin q)) : len (incl q σ) = len σ := by
     rw [incl, Perm.viaEmbeddingHom_apply, Perm.viaEmbedding]
     convert Perm.cycleType_extendDomain (Equiv.ofInjective (Fin.castSuccEmb : Fin q ↪ Fin (q + 1)) (Fin.castSuccEmb : Fin q ↪ Fin (q + 1)).injective)
   rw [len, len, h1, h2]
+
+/-- The coefficient of `σ` in `J^l`. -/
+noncomputable def starCoeff (k : Type) [CommRing k] (q l : ℕ) (σ : Perm (Fin q)) : k :=
+  (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l) (incl q σ)
+
+/-- `J^l(σ)` counts the words whose product is `σ`. -/
+theorem starCoeff_eq (k : Type) [CommRing k] (q l : ℕ) (σ : Perm (Fin q)) :
+    starCoeff k q l σ = ((univ.filter fun w : Fin l → Fin q => starProd l w = incl q σ).card : k) := by
+  rw [starCoeff, jucysMurphy_last_pow, Finsupp.finset_sum_apply, card_filter]
+  push_cast
+  refine sum_congr rfl fun w _ => ?_
+  exact Finsupp.single_apply
+
+/-- Regrouping a sum over `S_q` with weights `J^l(σ)` as a sum over words. -/
+theorem sum_starCoeff_le {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q l : ℕ)
+    (a : Perm (Fin q) → R) (c : ℕ → R) (hc : ∀ m, 0 ≤ c m)
+    (hab : ∀ σ, len σ ≤ l →
+      a σ ≤ c (len σ)) :
+    ∑ σ : Perm (Fin q),
+        ((univ.filter fun w : Fin l → Fin q => starProd l w = incl q σ).card : R) * a σ ≤
+      ∑ w : Fin l → Fin q, c (len (starProd l w)) := by
+  have h1 : ∀ σ : Perm (Fin q),
+      ((univ.filter fun w : Fin l → Fin q => starProd l w = incl q σ).card : R) * a σ =
+        ∑ w : Fin l → Fin q, if starProd l w = incl q σ then a σ else 0 := fun σ => by
+    rw [← sum_filter, sum_const, nsmul_eq_mul]
+  simp only [h1]
+  rw [sum_comm]
+  refine sum_le_sum fun w _ => ?_
+  by_cases h : ∃ σ, starProd l w = incl q σ
+  · obtain ⟨σ, hσ⟩ := h
+    rw [sum_eq_single σ, if_pos hσ, hσ, len_incl]
+    · exact hab σ (by rw [← len_incl, ← hσ]; exact (two_mul_letters_le l w).2)
+    · exact fun τ _ hτ => if_neg fun h => hτ (incl_injective q (h.symm.trans hσ))
+    · exact fun h => absurd (mem_univ _) h
+  · push_neg at h
+    rw [sum_eq_zero fun σ _ => if_neg (h σ)]
+    exact hc _
 
 end QOU.BraidKnot.GelfandZetlinTrace

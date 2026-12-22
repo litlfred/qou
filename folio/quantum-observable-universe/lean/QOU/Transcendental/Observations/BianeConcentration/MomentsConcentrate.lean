@@ -39,10 +39,10 @@ theorem bianeTheorem1 : BianeTheorem1 := by
   have he0 : 0 ≤ e := Real.rpow_nonneg (add_nonneg hδ (inv_nonneg.2 hq0.le)) _
   -- moments through characters
   have hmom : ∀ ν ∈ p.support, (transitionMoment ν l : ℂ) =
-      ∑ σ : Perm (Fin q), starCoeff q l σ * normChar ν σ := fun ν hν => by
+      ∑ σ : Perm (Fin q), starCoeff ℂ q l σ * normChar ν σ := fun ν hν => by
     refine (transitionMoment_eq q l ⟨ν, hcard ν hν⟩).trans (sum_congr rfl fun σ _ => ?_)
     rw [normChar, dif_pos (hcard ν hν)]; rfl
-  have hψm : (psiMoment p l : ℂ) = ∑ σ : Perm (Fin q), starCoeff q l σ * ψ σ := by
+  have hψm : (psiMoment p l : ℂ) = ∑ σ : Perm (Fin q), starCoeff ℂ q l σ * ψ σ := by
     rw [psiMoment]; push_cast
     rw [sum_congr rfl fun ν hν => by rw [hmom ν hν, mul_sum], sum_comm]
     refine sum_congr rfl fun σ _ => ?_
@@ -67,7 +67,7 @@ theorem bianeTheorem1 : BianeTheorem1 := by
     nlinarith [not_le.1 h]
   -- the deviation as a sum over words
   have h1 : ((transitionMoment μ l - psiMoment p l : ℝ) : ℂ) =
-      ∑ σ : Perm (Fin q), starCoeff q l σ * (normChar μ σ - ψ σ) := by
+      ∑ σ : Perm (Fin q), starCoeff ℂ q l σ * (normChar μ σ - ψ σ) := by
     push_cast
     rw [hmom μ hμp, hψm, ← sum_sub_distrib]
     exact sum_congr rfl fun σ _ => by ring
