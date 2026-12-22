@@ -132,7 +132,7 @@ conjecture; one reading of it is removed. -/
 
 section BarTwist
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The bar-parity twist `z_m = (−1)^m y_m`. -/
 noncomputable def barTwist (y : ℕ → K) (m : ℕ) : K := (-1) ^ m * y m

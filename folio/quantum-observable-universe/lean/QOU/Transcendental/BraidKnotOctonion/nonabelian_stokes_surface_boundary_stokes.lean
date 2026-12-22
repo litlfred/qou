@@ -71,6 +71,9 @@ Archimedean step: T2 eigenphase_exists
 - Hoefsmit (1974), seminormal form for Hecke algebras of type A.
 - Jones (1987), Hecke-algebra Markov trace / Jones polynomial.
 - Kashaev (1997) / Murakami–Murakami (2001), Volume Conjecture.
+
+Archimedean step: T3 `eigenphase_exists`. The remaining 3 statement(s) of this file are one per module in the `nonabelian_stokes_surface_boundary_stokes/` chain; import `QOU.Transcendental.BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes.FigureEightEigenphase` for all of them.
+
 -/
 
 namespace QOU.BraidKnot.StokesSurfaceBoundary
@@ -104,66 +107,5 @@ theorem eigenphase_exists (M : Mat2 ℝ) (hdet : M.det = 1)
     have := abs_le.mp htr |>.2; linarith
   rw [Real.cos_arccos h1 h2]; ring
 
-/-- **Eigenvalue product = det (PROVED, compile-pending).**  Once
-    `2 cos θ = tr M` and `det M = 1`, the complex pair `e^{±iθ}` has
-    product `e^{iθ}·e^{−iθ} = 1 = det M`.  Proved over `ℂ` via
-    `Complex.exp_add`. -/
-theorem eigenvalue_prod_eq_det (M : Mat2 ℝ) (θ : ℝ) (hdet : M.det = 1) :
-    Complex.exp (θ * Complex.I) * Complex.exp (-(θ * Complex.I))
-      = (M.det : ℂ) := by
-  rw [← Complex.exp_add]
-  simp only [add_neg_cancel, Complex.exp_zero]
-  rw [hdet]; norm_num
-
-/-- **Eigenvalue sum = trace (PROVED, compile-pending).**  Once
-    `2 cos θ = tr M`, the complex pair `e^{±iθ}` has sum
-    `e^{iθ} + e^{−iθ} = 2 cos θ = tr M`.  Proved over `ℂ` from
-    `Complex.exp_mul_I` (Euler) and `Complex.cos`/`Complex.sin`
-    parity. -/
-theorem eigenvalue_sum_eq_trace (M : Mat2 ℝ) (θ : ℝ)
-    (hθ : 2 * Real.cos θ = M.trace) :
-    Complex.exp (θ * Complex.I) + Complex.exp (-(θ * Complex.I))
-      = (M.trace : ℂ) := by
-  -- Euler: `exp(±θ·I) = cos θ ± i sin θ`, so the sum is `2 cos θ`.
-  -- `Complex.exp_mul_I : exp (z * I) = cos z + sin z * I`.
-  have e₁ : Complex.exp ((θ : ℂ) * Complex.I)
-      = Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I :=
-    Complex.exp_mul_I (θ : ℂ)
-  have e₂ : Complex.exp (-((θ : ℂ) * Complex.I))
-      = Complex.cos (θ : ℂ) - Complex.sin (θ : ℂ) * Complex.I := by
-    have : (-((θ : ℂ) * Complex.I)) = ((-θ : ℝ) : ℂ) * Complex.I := by
-      push_cast; ring
-    rw [this, Complex.exp_mul_I]
-    push_cast
-    rw [Complex.cos_neg, Complex.sin_neg]
-    ring
-  rw [e₁, e₂]
-  -- (cos + i sin) + (cos − i sin) = 2 cos θ = ↑(M.trace)
-  have : Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I
-        + (Complex.cos (θ : ℂ) - Complex.sin (θ : ℂ) * Complex.I)
-      = 2 * Complex.cos (θ : ℂ) := by ring
-  rw [this, ← Complex.ofReal_cos]
-  rw [show (2 : ℂ) * ((Real.cos θ : ℝ) : ℂ) = (((2 * Real.cos θ : ℝ)) : ℂ) by
-        push_cast; ring]
-  rw [hθ]
-
-/-- **Full eigenphase certificate (PROVED, compile-pending).**  For the
-    figure-eight operator `M = M_{4₁}` on `V_(2,1)` with `|tr M| ≤ 2`,
-    there is a real q-Reeb phase `θ` whose unit-circle pair `e^{±iθ}` is
-    the eigenvalue pair of `M`: product = `det M = 1`, sum = `tr M`.
-    This is the rigorous form of the manuscript proof sketch
-    (figure-eight-reeb-rotation.md:1-36): det = 1, real trace ⇒
-    eigenvalues `e^{±iθ}`. -/
-theorem figureEight_eigenphase (σ₁ σ₂ : HoefsmitGen ℝ)
-    (htr : |(figureEightOp σ₁ σ₂).trace| ≤ 2) :
-    ∃ θ : ℝ,
-      Complex.exp (θ * Complex.I) * Complex.exp (-(θ * Complex.I)) = 1 ∧
-      Complex.exp (θ * Complex.I) + Complex.exp (-(θ * Complex.I))
-        = ((figureEightOp σ₁ σ₂).trace : ℂ) := by
-  have hdet : (figureEightOp σ₁ σ₂).det = 1 := figureEightOp_det_one σ₁ σ₂
-  obtain ⟨θ, hθ⟩ := eigenphase_exists (figureEightOp σ₁ σ₂) hdet htr
-  refine ⟨θ, ?_, eigenvalue_sum_eq_trace _ θ hθ⟩
-  have := eigenvalue_prod_eq_det (figureEightOp σ₁ σ₂) θ hdet
-  rw [this, hdet]; norm_num
 
 end QOU.BraidKnot.StokesSurfaceBoundary

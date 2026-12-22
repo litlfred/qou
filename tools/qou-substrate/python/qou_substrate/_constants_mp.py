@@ -84,9 +84,10 @@ def q_int(n: int) -> Mpf:
         # other fallbacks in this module (owner directive 2026-09-07,
         # AGENTS.md's own worked example of exemption 1).
         raise RuntimeError(
-            "q_int requires mpmath: the float64 route was excised "
+            "q_int requires mpmath and python-flint (either missing "
+            "disables this module): the float64 route was excised "
             "2026-09-19 (bean qou-oiz3) and there is no exact "
-            "alternative without it. `pip install mpmath`"
+            "alternative without them. `pip install mpmath python-flint`"
         )
     d = max(_mp.mp.dps, _Q_INT_DPS_FLOOR)
     key = (n, d)

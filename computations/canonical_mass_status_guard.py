@@ -69,9 +69,11 @@ ALLOWLIST_SUBSTR = (
 )
 
 # Deprecated absolute-mass magnitude tokens (the Vol(B3)*lambda_A / naive tr_M wrong forms).
+# 966 / 406 must stand alone: `\b966\b` also matched the decimal tail of
+# "92.966 MeV" (f_pi), a false positive found 2026-12-19 (bean qou-zjfs §2).
 DEPRECATED_MAGNITUDE = re.compile(
     r"(2\.89\s*%|2\.96\s*%|\+?\s*2\.9\d\s*%|-?\s*57\s*%|−57\s*%|"
-    r"\b966\b|\b406\b|per_knot_density_borromean|Vol\(\U0001d4d1₃\)|lambda_scale|λ_scale)"
+    r"(?<![\d.])966(?![\d.]?\d)|(?<![\d.])406(?![\d.]?\d)|per_knot_density_borromean|Vol\(\U0001d4d1₃\)|lambda_scale|λ_scale)"
 )
 # Context that makes it a *status* claim about absolute nucleon mass.
 # `m_p-pin` / `m_p pin` is EXCLUDED: there it names the q₀ anchor (the
@@ -146,10 +148,13 @@ def is_allowlisted(rel: str) -> bool:
 #: +1.35 ppb). A line that merely *mentions* the figure does not qualify —
 #: fix its prose instead.
 LINE_EXEMPTIONS: dict[str, str] = {
-    # docs/precision-goals.md:51 — a table of residual SCALES; "m_avg: 2.89 %
+    # docs/precision-goals.md:82 — a table of residual SCALES; "m_avg: 2.89 %
     # bare → 819 ppm spectral" is the bare categorical figure, correctly
-    # distinguished from the m_p 242 ppb μ-p floor in the same cell.
-    "a78f1225dba6": "precision-goals: bare-vs-anchored residual scale table",
+    # distinguished from the m_p 242 ppb μ-p floor in the same cell. The row
+    # later gained its "(2026-05-29 record; ... excised 2026-08-11, qou-exam
+    # ...)" scope note, which moved its hash (was a78f1225dba6) and makes the
+    # scope stronger. Re-reviewed and re-exempted 2026-12-19 (qou-zjfs).
+    "5c5fd5f5bee0": "precision-goals: residual scale table, dated-record wording",
     # docs/precision-goals.md:225 — explicitly contrasts the *bare* categorical
     # value with the live anchored +1.35 ppb two lines above it.
     "15319ed2998a": "precision-goals: bare categorical value, contrasted with +1.35 ppb",

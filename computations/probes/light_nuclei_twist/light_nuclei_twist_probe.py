@@ -43,6 +43,6 @@ for A in (2, 3):
               "F_framing": mm.nstr(F, 8), "F_vs_restore_pct": mm.nstr((F / restore - 1) * 100, 5), "words": rows}
     print(A, json.dumps(out[A], indent=1, default=J))
 Path(HERE / "light-nuclei-twist.witness.json").write_text(json.dumps(
-    {"schema": "witness/v1", "producer": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py", "audit_only": True,
+    {"schema": "witness/v1", "scriptFile": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py", "audit_only": True,
      "free_parameters": 0, "q0Anchor": "proton", "convention": "D", "reads_measured_values": "comparison column only", "result": out},
     indent=1, default=J) + "\n")

@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:observability-q-independent-sketch",
-  renamedFrom: ["prf:observability-q-independent"],
-  interprets: "conj:observability-q-independent",
-  title: "Argument sketch for the section-independence of observability",
+export default proof({
+  label: "prf:observability-q-independent-sketch",
+  sketch: true,
+  of: "conj:observability-q-independent",
+  renamedFrom: ["prf:observability-q-independent", "rem:observability-q-independent-sketch"],
+  title: "Section-independence of observability",
   uses: ["conj:observability-q-independent"],
 });

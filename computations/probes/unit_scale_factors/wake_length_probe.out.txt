@@ -1,0 +1,11 @@
+wake l = hbar_q/(2 kappa c_q) for each kappa candidate (step units):
+  kappa = m_e                             1.0  l = 0.0054484334
+  kappa = E0/m_e = c^2 hbar         8.1917612  l = 0.00066511135
+  kappa = U-1 unit m_e/f            8.8070872  l = 0.00061864192
+  kappa = c^2                        82.67682  l = 6.5900374e-5
+  kappa = class unit q^3/[4]       0.33276339  l = 0.016373296
+kappa needed for l to equal each corpus length: kappa = hbar_q/(2 c_q l)
+  l = l_I = 1 (Layer I)            kappa = 0.0054484334  ratio to each candidate: 0.0054484, 0.00066511, 0.00061864, 6.59e-5, 0.016373
+  l = l_I' = c t_I = q/(q-1)^2     kappa = 5.9370852e-5  ratio to each candidate: 5.9371e-5, 7.2476e-6, 6.7413e-6, 7.1811e-7, 0.00017842
+  l = l_G = sqrt q                 kappa = 0.005171474  ratio to each candidate: 0.0051715, 0.0006313, 0.00058719, 6.255e-5, 0.015541
+  l = hbar_q                       kappa = 0.054989291  ratio to each candidate: 0.054989, 0.0067128, 0.0062438, 0.00066511, 0.16525

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cb0fff0267d3",
+          "ts": "d96b4779e587",
+          "lean": "36212043c997",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-parity-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:53:29.403Z",
+        "reviewed_sha": "3fda348a40ad16ec531c12162982bc482a6d38fb",
+        "evidence": "git diff 5b123dac22 on the block .md and .ts shows a single change: link label conj:p-from-braid-mirror -> prop:p-from-braid-mirror on line 1 of the .md; the .ts is unchanged.",
+        "notes": "Label-only change; the earlier agreement verdict carries over."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:53:29.403Z"
+}

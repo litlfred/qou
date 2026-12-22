@@ -8,7 +8,7 @@ $$
 
 Each amplitude $c_w \in \mathbb{Z}[q^{1/2}, q^{-1/2}]$ is an exact Laurent polynomial in the :refterm[aether parameter]{#aether-parameter} $q$. The support $\mathrm{supp} \subset S_A$ consists of reduced words in the symmetric group.
 
-## Content of the NF
+**Content of the NF**
 
 Each reduced word $w$ of length $\ell(w)$ represents a configuration of $\ell(w)$ simultaneously active crossings in the nuclear braid. The amplitude of this configuration is $c_w$.
 
@@ -22,7 +22,7 @@ The weight distribution $W(\ell) = \sum_{|w| = \ell} |c_w|$ defines the total am
 - $W(0) + W(1)$. This is the amplitude in the optimal basis $\{\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}\}$. The transfer matrix computes this directly via traced volumes $\hat{V}_i$.
 - $W(\ell) / W(\ell - 1) \approx q^{c}$. The weight grows exponentially. Each Hecke reduction $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ transfers amplitude from degree $\ell$ to degrees $\ell - 1$ and $\ell - 2$. This scales by $q - q^{-1} \approx 0.209$.
 
-## Quotient ideals reduce $A!$ to $A$
+**Quotient ideals reduce $A!$ to $A$**
 
 The raw normal form contains up to $|S_A| = A!$ terms. For nuclei in the valley of stability with $N \geq Z - 1$, two quotient ideals reduce this to exactly $A$ terms. This forms the optimal Gröbner--Shirshov basis.
 
@@ -38,7 +38,7 @@ Each generator $\sigma_i$ contributes a transfer matrix chain $M_i = \prod_{j > 
 
 For proton–proton crossings, $d = 0$. Without the prefix, $I_9$ lacks an anchor for chain stripping. The condition $d \neq 0$ holds for neutron–neutron ($d = -(q - q^{-1})$) and proton–neutron ($d = -(q - q^{-1})/2$) crossings. The valley of stability condition $N \geq Z - 1$ ensures at least one $d \neq 0$ crossing at every generator.
 
-## The histogram is universal in $A$
+**The histogram is universal in $A$**
 
 The term-count histogram $h(\ell) = \#\{w : |w| = \ell\}$ tallies reduced words at each length. This is verified for $A \leq 8$. The histogram is identical for all $(Z, N)$ at the same $A$, such as ${}^8\mathrm{Be}(4,4)$ and ${}^8\mathrm{Li}(3,5)$.
 
@@ -48,58 +48,48 @@ See [Table 2](#tbl:groebner-nf-computation-table2-data).
 
 These are $q$-multinomial coefficients. The palindromicity of the histogram polynomial reflects the Poincaré duality of the Bruhat order on the support. This is verified up to $A \leq 7$.
 
-## The weight distribution carries the pairing energy
+**The weight distribution carries the pairing energy**
 
 The $A$-universal histogram depends only on $A$. The weight distribution $W(\ell)$ depends on $(Z, N)$. At constant $A$:
 
 - Even-even nuclei exhibit higher total weight. This reflects stronger coherence from nucleon pairing.
 - Odd-odd nuclei exhibit lower total weight. Unpaired crossings weaken the chain anchor.
 
-The ratio $\mathrm{net}(\text{even-even}) / \mathrm{net}(\text{odd-odd})$ quantifies the pairing energy. At $A = 6$, $\mathrm{net}({}^6\mathrm{He}(2,4)) / \mathrm{net}({}^6\mathrm{Li}(3,3)) = 6.64 / 4.96 = 1.34$. This represents a $34\%$ pairing enhancement.
+This even-odd contrast belongs to the projected normal form. On the nucleus element itself the symmetric character factors over the crossings, $\chi_{(A)} = q^{\binom{Z}{2} - \binom{N}{2}} \bigl(\tfrac{q + q^{-1}}{2}\bigr)^{ZN}$, so at $A = 6$ the ratio $\chi_{(6)}({}^6\mathrm{He}(2,4)) / \chi_{(6)}({}^6\mathrm{Li}(3,3)) = 2q^{-5}/(q + q^{-1}) \approx 0.590$ at $q_0$; it carries no pairing enhancement.
 
 In the normal form, adjacent same-type crossings (even occupancy) trigger the Hecke product $\sigma^2 = (q - q^{-1})\sigma + 1$. The generated $\mathbf{1}$ term anchors the $I_9$ chain. Unpaired crossings (odd occupancy) produce only the $\sigma$ term. This weakens the anchor and reduces the total amplitude.
 
-## The Pauli factor is a multi-generator phenomenon
+**The Pauli factor is a character ratio**
 
-The alternating trace $\mathrm{tr}_{\mathrm{alt}} = \sum_w c_w \cdot (-q^{-1})^{\ell(w)}$ evaluates each word at the alternating eigenvalue $-q^{-1}$. The ratio
+The two one-dimensional characters of $H_A(q)$ are the symmetric character $\chi_{(A)}$ ($\sigma_i \mapsto q$) and the alternating character $\chi_{(1^A)}$ ($\sigma_i \mapsto -q^{-1}$). On a normal form $\mathcal{N} = \sum_w c_w T_w$ they read $\chi_{(A)}(\mathcal{N}) = \sum_w c_w q^{\ell(w)}$ and $\chi_{(1^A)}(\mathcal{N}) = \sum_w c_w (-q^{-1})^{\ell(w)}$. The Pauli factor is their ratio,
 
 $$
   F_{\mathrm{Pauli}}^{(A)}
-  = 
-  \frac{|\mathrm{tr}_{\mathrm{alt}}(\mathcal{N})|}{|\mathrm{net}(\mathcal{N})|}
+  =
+  \frac{\chi_{(1^A)}(\mathcal{N})}{\chi_{(A)}(\mathcal{N})} .
 $$
 
-measures the normal form amplitude residing in the alternating irrep of $S_A$. This is the antisymmetric channel governed by Pauli exclusion.
-
-This quantity eludes the $2 \times 2$ transfer matrix. The per-generator transfer matrix has only eigenvalues $q$ and $-q^{-1}$. Both the symmetric and alternating irreps share these. Irrep separation demands the multi-generator interaction, determining how $\sigma_0$ and $\sigma_1$ act together. This requires the full Gröbner--Shirshov normal form.
-
-## The $6 \times 6$ transfer matrix provides no shortcut
-
-An enlarged $6 \times 6$ transfer matrix acting on the $H_3(q)$ basis might appear sufficient to separate the irreducible representations.
-
-Symbolic proof shows otherwise. The matrix $T_6(c, d) = c \cdot R(\sigma_0) + d \cdot I_6$ possesses exactly two distinct eigenvalues, each with multiplicity $3$:
+Both characters are ring maps, so on the nucleus element, a product of one crossing factor per pair of strands, they factor over the crossings. Each factor $c\,\sigma + d$ contributes the two eigenvalues
 
 $$
   \lambda_+ = c \cdot q + d,
   \qquad
-  \lambda_- = c \cdot (-q^{-1}) + d.
+  \lambda_- = c \cdot (-q^{-1}) + d,
 $$
 
-These match the $2 \times 2$ eigenvalues. The standard irrep contains both eigenvalues because $\sigma_0$ in the standard representation has a $2 \times 2$ matrix with both eigenvalues. The $6 \times 6$ matrix fails to separate the symmetric from the standard irrep, or the alternating from the standard irrep.
+which are the per-generator transfer-matrix eigenvalues. The ratio $\lambda_-/\lambda_+$ is $-q^{-2}$ for a proton pair, $-q^{2}$ for a neutron pair and $-1$ for a mixed pair, so
 
-The Pauli factor $F_{\mathrm{Pauli}}$ is irreducibly multi-generator. No per-generator transfer matrix can compute it.
+$$
+  F_{\mathrm{Pauli}}^{(A)} = (-1)^{\binom{A}{2}}\, q^{\,2\left(\binom{N}{2} - \binom{Z}{2}\right)} .
+$$
 
-The Pauli exclusion principle acts between pairs of fermions, not on individual crossings. Quarks inside a Borromean triplet embody this. The multi-generator structure encodes this inter-quark correlation.
+The per-generator transfer matrix therefore determines the Pauli factor. What it cannot do is separate the standard irreducible representation: the enlarged $6 \times 6$ matrix $T_6(c, d) = c \cdot R(\sigma_0) + d \cdot I_6$ has the same two eigenvalues, each with multiplicity $3$, because $\sigma_0$ in the standard representation has both eigenvalues. The two-dimensional character $\chi_{(2,1)}$ is the multi-generator quantity.
 
-Computed witnesses are exact in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$ for $A \leq 12$. They display at $q_0$:
+For every nucleus with $Z = N$ the proton and neutron pairs cancel and $F_{\mathrm{Pauli}} = (-1)^{\binom{A}{2}}$. The values at $q_0$ are listed in [Table 3](#tbl:groebner-nf-computation-table3-data).
 
-See [Table 3](#tbl:groebner-nf-computation-table3-data).
+The exact normal forms for $A \leq 12$ use the $I_8 + I_9$ projection to keep the support bounded. That projection does not commute with the characters, so the projected polynomials $\mathrm{net}(\check{q})$ and $\mathrm{tr}_{\mathrm{alt}}(\check{q})$ in the spinor information rate $\check{q} = q^{1/2}$ are data of the projected element, not character values of the nucleus element.
 
-For $A \leq 12$, the symbolic witnesses $\mathrm{tr}_{\mathrm{alt}}(\check{q})$, $\mathrm{net}(\check{q})$, $\mathrm{observable}(\check{q})$, and $\mathrm{color}(\check{q})$ are exact Laurent polynomials over $\mathbb{Z}$ in the spinor information rate $\check{q} = q^{1/2}$. The denominator $2^{p_n}$ is tracked separately.
-
-The $H_3(q)$ Pauli factor is $F_{\mathrm{Pauli}} = 0.6382$. The $A$-strand values differ because they capture the full multi-generator interaction, not the $3$-strand projection.
-
-## Streaming pattern discovery
+**Streaming pattern discovery**
 
 During inductive construction, the quotient ideals $I_8$ and $I_9$ strip terms at each strand boundary. The engine identifies the most frequent suffix patterns before stripping. This suggests candidates for new structural ideals.
 

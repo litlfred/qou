@@ -1,15 +1,13 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:19:34.569853+00:00",
-  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 4,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:57.214218+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 5,
   "computation": "sdp-gamma-gamma-to-qqbar",
   "scriptFile": "sdp_gamma_gamma_to_qqbar.py",
-  "scriptHash": "b85dcdbcfc33",
-  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
+  "scriptHash": "b82e5d9b5f70",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

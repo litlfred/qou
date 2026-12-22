@@ -57,7 +57,7 @@ import _path_bridge  # noqa: F401, E402
 from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
 from q_parameter import q_at  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 
 # ── Canonical lepton braid words (c, d, gen_idx) format ─────────
@@ -307,7 +307,7 @@ def main() -> int:
             "H_n": b["H_n"],
             "n_generators": b["n_generators"],
             "tr_M": str(b["tr_M"]),
-            "abs_tr_M": float(mp.fabs(b["tr_M"])),
+            "abs_tr_M": fmt(mp.fabs(b["tr_M"])),
             "mass_dim_li2q_dropped": str(b["mass_breakdown"]["total"]),
             "V_hats_estimate": [str(v) for v in b["mass_breakdown"]["V_hats_estimate"]],
             "single_sum": str(b["mass_breakdown"]["single_sum"]),
@@ -350,10 +350,18 @@ def main() -> int:
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "canonical-lepton-braid-words", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.setdefault("q0Anchor", "proton")
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out = atomic_write_json(_out_path, _payload)
     print(f"\nWitness: {out}")
     return 0
 

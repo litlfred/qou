@@ -153,6 +153,8 @@ def main():
                 "with further terms. No fit, no selection; AME not used.",
     }
     with open(os.path.join(HERE, "deuteron-closed-form.witness.json"), "w") as fh:
+        from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+        _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
         json.dump(out, fh, indent=1, ensure_ascii=False)
     print("wrote deuteron-closed-form.witness.json")
 

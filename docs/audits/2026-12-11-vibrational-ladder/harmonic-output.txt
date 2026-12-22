@@ -1,0 +1,7 @@
+H1 nu3 13C/12C: pred 0.97154 obs 0.97205 miss +0.053 % -> PASS (tol 0.3 %)
+H1 nu2 13C/12C: pred 0.97154 obs 0.97168 miss +0.014 % -> PASS (tol 0.3 %)
+H2a/H3a QOU 104.7195: nu3 D/H: pred 0.73278 obs 0.74222 miss +1.287 % -> PASS (tol 2 %)
+H2a/H3a QOU 104.7195: (nu1 nu2) D/H: pred 0.52760 obs 0.53981 miss +2.314 % -> FAIL (tol 2 %)
+H2b/H3b tetrahedral 109.47: nu3 D/H: pred 0.73424 obs 0.74222 miss +1.087 % -> PASS (tol 2 %)
+H2b/H3b tetrahedral 109.47: (nu1 nu2) D/H: pred 0.52760 obs 0.53981 miss +2.314 % -> FAIL (tol 2 %)
+H4 CO2 nu3/nu1 bare chain: pred 1.9146 obs(unperturbed nu1 1337) 1.7570 miss -8.23 %

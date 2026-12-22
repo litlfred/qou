@@ -96,6 +96,13 @@ nothing wired; gap qou-k5r5 stays OPEN. This probe cannot prove M_1 > 0 and
 does not claim to.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from collections import defaultdict
 from fractions import Fraction as F
 import json
@@ -411,8 +418,7 @@ def main():
     }
     out["q0Anchor"] = "independent"
     out["q0AnchorReason"] = "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1>0: the telescoping route -- exact S_opp / B_opp / w_opp rows."
-    Path(__file__).with_name("m1-telescoping-route.witness.json").write_text(
-        json.dumps(out, indent=1) + "\n")
+    atomic_write_json(Path(__file__).with_name("m1-telescoping-route.witness.json"), out, indent=1, ensure_ascii=True)
     print()
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])

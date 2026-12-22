@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "updated_at": "2026-12-18T16:04:36.000Z",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "765d063e244f",
+          "ts": "47d773d5aa70",
+          "lean": "54dc085848c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "human:litlfred",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:04:36.000Z",
+        "reviewed_sha": "6787d62d54cb3940a0ccfb866102aa42a17cfb42",
+        "evidence": "Owner card tap 2026-12-18T16:04:36Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDwTMUMHqx9jU2xqikdqYvc), verbatim option: \"You approve, I record it\" on \"Approve narrative matching Lean for the proton second-functional proposition (PR 15492)?\". Summary shown: items 2 and 3 are identity_split; item 1 cites ProtonTowerPoleOrder.identity_ne_tower_mass, whose hypothesis follows from q<=21/20 and v>=2; the 12 and tetrahedron sentences are status prose.",
+        "notes": "Recorded by the author thread on the owner's tap."
+      }
+    ]
+  }
+}

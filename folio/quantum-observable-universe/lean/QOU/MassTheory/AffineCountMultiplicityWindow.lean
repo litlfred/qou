@@ -55,7 +55,7 @@ neither the count channel nor affine models in general — `window_is_inhabited`
 model with `b₃ > 0`. What is measured is that the corpus's own crossing counts miss the required
 intercept ratio by 8.11×.
 
-Ground ring: generic `{R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]` where an
+Ground ring: generic `{R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` where an
 ordering is needed (§7c); the exact identities are ring-only.
 
 Beans `qou-brng`, `qou-6vu3`.
@@ -63,7 +63,9 @@ Beans `qou-brng`, `qou-6vu3`.
 
 namespace QOU.Mass.AffineCountMultiplicityWindow
 
-variable {R : Type*} [Field R]
+section Ring
+
+variable {R : Type*} [CommRing R]
 
 /-- An affine count multiplicity `μ(A) = α·A + β`. -/
 def mu (α β A : R) : R := α * A + β
@@ -83,20 +85,30 @@ theorem b3_affine_eq (α β : R) : b3 α β = -(3 * α + 2 * β) := by
 theorem b2_eq (α β : R) : b2 α β = 2 * α + β := by
   unfold b2 mu; ring
 
-/-- **The ratio depends only on the intercept-to-slope ratio.** Writing `β = r·α` with `α ≠ 0`,
-`b₃/b₂ = −(3 + 2r)/(2 + r)` — the slope cancels. So the search for a carrier reproducing `b₃` is
-one-dimensional. -/
-theorem b3_ratio_depends_only_on_intercept_ratio {α r : R} (hα : α ≠ 0)
-    (hb : 2 + r ≠ 0) :
-    b3 α (r * α) / b2 α (r * α) = -(3 + 2 * r) / (2 + r) := by
-  rw [b3_affine_eq, b2_eq]
-  field_simp
+/-- **The ratio depends only on the intercept-to-slope ratio.** Writing `β = r·α` with units
+`α : Rˣ` and `u : Rˣ` witnessing `2 + r` (so `b₂ = u·α` has unit `u * α`),
+`b₃ · (u·α)⁻¹ = −(3 + 2r) · u⁻¹` — the slope cancels. -/
+theorem b3_ratio_depends_only_on_intercept_ratio (α u : Rˣ) (r : R)
+    (_hu : (u : R) = 2 + r) :
+    b3 (α : R) (r * (α : R)) * (↑((u * α)⁻¹) : R) = -(3 + 2 * r) * (↑u⁻¹ : R) := by
+  rw [b3_affine_eq, mul_inv_rev, Units.val_mul]
+  calc (-(3 * (α : R) + 2 * (r * (α : R)))) * ((↑α⁻¹ : R) * (↑u⁻¹ : R))
+      = -(3 + 2 * r) * ((α : R) * (↑α⁻¹ : R)) * (↑u⁻¹ : R) := by ring
+    _ = -(3 + 2 * r) * (↑u⁻¹ : R) := by rw [α.mul_inv, mul_one]
 
-/-! ### The window, over an ordered field -/
+/-- Companion witnessing `(u * α : Rˣ) = b₂ α (r·α)`. -/
+theorem b2_unit_val (α u : Rˣ) (r : R) (hu : (u : R) = 2 + r) :
+    ((u * α : Rˣ) : R) = b2 (α : R) (r * (α : R)) := by
+  rw [Units.val_mul, hu, b2_eq]
+  ring
+
+end Ring
+
+/-! ### The window, over a strictly ordered commutative ring -/
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **A positive three-body cumulant is exactly a bound on the intercept**: `b₃ > 0` iff
 `2β < −3α`, with no further hypothesis. -/

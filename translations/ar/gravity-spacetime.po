@@ -13,10 +13,18 @@ msgstr "الجاذبية وانبثاق الزمكان"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
+msgstr "الكينماتيكا والتموضع إزاء برامج الجاذبية الكمومية القانونية"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
-msgstr "التموضع مقابل برامج الجاذبية الكمومية القانونية"
+msgid "Routes to a gravitational coupling"
+msgstr "مسارات نحو اقتران ثقالي"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "مقدمة"
+
+#~ msgctxt "title"
+#~ msgid "Positioning against canonical quantum-gravity programmes"
+#~ msgstr "التموضع مقابل برامج الجاذبية الكمومية القانونية"

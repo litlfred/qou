@@ -1,0 +1,28 @@
+{'eps_F_FCC': '35.0230565345', 'a_kin_FCC': '11.6743521782', 'eps_F_sphere': '24.0695234532', 'a_kin_sphere': '8.0231744844', 'pair_bonus_P': '1.27850292191', 'singlet_pair_bonus_P0': '6.2878035286'}
+shift in dB: {
+ "A3": {
+  "K-FCC": "0.0",
+  "K-sphere": "0.0",
+  "L": "0.0",
+  "L0": "0.0",
+  "L+P": "0.0",
+  "L0+P+P0": "0.0"
+ },
+ "A6": {
+  "K-FCC": "7.78290145211431",
+  "K-sphere": "5.34878298960263",
+  "L": "-7.78290145211431",
+  "L0": "0.0",
+  "L+P": "-9.06140437402831",
+  "L0+P+P0": "5.00930060668125"
+ }
+}
+S1 {'K-FCC': True, 'K-sphere': True, 'L': True, 'L0': True, 'L+P': True, 'L0+P+P0': True}
+S4 {'K-FCC': False, 'K-sphere': False, 'L': False, 'L0': False, 'L+P': False, 'L0+P+P0': False}
+diag {'A6_prism_positive_over_primary_site_sum': '12.50771', 'A6_prism_positive_over_primary_production_q0sq': '12.820545', 'A6_prism_negative_over_primary_site_sum': '12.447898', 'A6_prism_negative_over_primary_production_q0sq': '12.760733'}
+A3_over_primary_site_sum {'Q_base': '0.195200212275', 'K-FCC': '0.195200212275', 'K-sphere': '0.195200212275', 'L': '0.195200212275', 'L0': '0.195200212275', 'L+P': '0.195200212275', 'L0+P+P0': '0.195200212275'}
+A3_over_primary_production_q0sq {'Q_base': '0.0201001466237', 'K-FCC': '0.0201001466237', 'K-sphere': '0.0201001466237', 'L': '0.0201001466237', 'L0': '0.0201001466237', 'L+P': '0.0201001466237', 'L0+P+P0': '0.0201001466237'}
+A6_prism_positive_over_primary_site_sum {'Q_base': '-0.664136661074', 'K-FCC': '7.11876479104', 'K-sphere': '4.68464632853', 'L': '-8.44703811319', 'L0': '-0.664136661074', 'L+P': '-9.7255410351', 'L0+P+P0': '4.34516394561'}
+A6_prism_positive_over_primary_production_q0sq {'Q_base': '-0.768415086208', 'K-FCC': '7.01448636591', 'K-sphere': '4.58036790339', 'L': '-8.55131653832', 'L0': '-0.768415086208', 'L+P': '-9.82981946024', 'L0+P+P0': '4.24088552047'}
+A6_prism_negative_over_primary_site_sum {'Q_base': '-0.644199222167', 'K-FCC': '7.13870222995', 'K-sphere': '4.70458376744', 'L': '-8.42710067428', 'L0': '-0.644199222167', 'L+P': '-9.7056035962', 'L0+P+P0': '4.36510138451'}
+A6_prism_negative_over_primary_production_q0sq {'Q_base': '-0.7484776473', 'K-FCC': '7.03442380481', 'K-sphere': '4.6003053423', 'L': '-8.53137909941', 'L0': '-0.7484776473', 'L+P': '-9.80988202133', 'L0+P+P0': '4.26082295938'}

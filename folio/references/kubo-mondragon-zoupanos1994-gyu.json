@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kubo-mondragon-zoupanos1994-gyu",
+  "type": "article",
+  "title": "Gauge-Yukawa Unification: Going Beyond GUTs",
+  "author": [
+    {
+      "family": "Kubo",
+      "given": "Jisuke"
+    },
+    {
+      "family": "Mondragón",
+      "given": "Myriam"
+    },
+    {
+      "family": "Zoupanos",
+      "given": "George"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/9411222",
+  "note": "arXiv:hep-ph/9411222. Verified from arXiv abs page 2026-12-18 (T6-lit). Names y_t = g relations \"Gauge-Yukawa Unification\" -- closest prior art for P1. Venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

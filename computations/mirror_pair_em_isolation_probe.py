@@ -269,7 +269,9 @@ def main() -> int:
     print("A CONFLATION HAZARD — flagged so nobody 'notices' it later")
     print("-" * 78)
     qbeta_model = mp.mpf("0.7836")      # np-discrepancy-resolution.md
-    qbeta_codata = mp.mpf("0.7823334093099085")
+    # Registry Q_beta (CODATA 2022, cal-3-q-beta witness); was a typed
+    # CODATA-2018-era 0.7823334093099085 (bean qou-q5pf).
+    from codata_constants import Q_BETA_MEV as qbeta_codata
     print(f"  Q_beta (model, np-discrepancy-resolution)  = {fmt(qbeta_model, 6)} MeV")
     print(f"  Q_beta (CODATA)                            = "
           f"{fmt(qbeta_codata, 8)} MeV")

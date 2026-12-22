@@ -11,7 +11,7 @@ export default proposition({
   lean: { ref: "qou:QOU.VertexAlgebra.vertex_algebra_relations_proved",
     validation: "not_checked",
   },
-  title: "Observability and skein balance on Hecke generators",
+  title: "Centre and skein balance on Hecke generators",
   tags: [
     "vertex-operator", "hecke-algebra", "knot-coordinates",
     "quantum-universe", "relations", "generators",

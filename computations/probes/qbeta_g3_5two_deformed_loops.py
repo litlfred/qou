@@ -140,8 +140,20 @@ def main() -> int:
     print(f"\n[A] 4₁ (42) regression: max rel dev = {mp.nstr(devA, 4)}: "
           f"{okA}")
 
-    # Gate B: 5₂ u=0 trace-field snap against the printed (76)
-    xi = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=80)
+    # Gate B: 5₂ u=0 trace-field snap against the printed (76) via exact Cardano roots
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s69 = mp.sqrt(mp.mpf(69)) / 18
+        _up = (-mp.mpf(11) / 54 + _s69) ** _third
+        _um = -((mp.mpf(11) / 54 + _s69) ** _third)
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _r0 = mp.mpf(2) * _third + _up + _um
+        _r1 = mp.mpf(2) * _third + _om * _up + mp.conj(_om) * _um
+        _r2 = mp.conj(_r1)
+        for _r in (_r0, _r1, _r2):
+            assert abs(_r ** 3 - 2 * _r ** 2 + 3 * _r - 1) < mp.mpf("1e-70")
+    xi = [+mp.mpf(_r0), +mp.mpc(mp.re(_r1), mp.im(_r1)), +mp.mpc(mp.re(_r2), mp.im(_r2))]
     V3 = mp.matrix(3, 3)
     for i, r in enumerate(xi):
         V3[i, 0], V3[i, 1], V3[i, 2] = 1, r, r ** 2

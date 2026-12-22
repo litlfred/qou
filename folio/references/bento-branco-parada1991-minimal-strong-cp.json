@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bento-branco-parada1991-minimal-strong-cp",
+  "type": "article-journal",
+  "title": "A minimal model with natural suppression of strong CP violation",
+  "author": [
+    {
+      "family": "Bento",
+      "given": "L."
+    },
+    {
+      "family": "Branco",
+      "given": "G. C."
+    },
+    {
+      "family": "Parada",
+      "given": "P. A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "267",
+  "page": "95-99",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: DOI. Verdict: minimal Nelson-Barr model (one vector-like quark and a complex singlet) with real determinant and a CKM phase. Not used by QOU; nothing wired."
+}

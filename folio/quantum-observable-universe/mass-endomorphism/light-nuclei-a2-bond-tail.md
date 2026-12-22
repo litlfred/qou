@@ -29,20 +29,20 @@ $$
 *In particular both bond terms vanish when $z^2 - hz - 1 = 0$, that is at $z = q$ and
 $z = -q^{-1}$.*
 
-**Setting.** In the $A = 2$ $\gamma\gamma$ chain the first nucleon's block factors out of the
-trace ([Hecke Markov-trace functional](#prop:markov-trace-hecke-functional)), so the bond from nucleon $0$
-into nucleon $1$ acts on a four-strand tail: the receiving block's word on $\sigma_1, \sigma_2$,
-followed by $V^3_0 = (\sigma_0\sigma_1^{-1})^3$. The words $p$ and $n$ above are the production
-:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} blocks on that tail.
+**Setting.** In the $A = 2$ $\gamma\gamma$ chain the first block factors out of the
+trace ([Hecke Markov-trace functional](#prop:markov-trace-hecke-functional)), so the bond from block $0$
+into block $1$ acts on a four-strand tail: the receiving block's word on $\sigma_1, \sigma_2$,
+followed by $V^3_0 = (\sigma_0\sigma_1^{-1})^3$. The words $p$ and $n$ above are the two production
+three-strand blocks on that tail.
 
 **Consequence.** At $h = 0$ both free traces equal $z$. Dividing the bond terms by the free
-traces, the relative change starts at order $h^4$ for a bond into a proton, with coefficient
-$(1 - z^2)/2$, and at order $h^5$ for a bond into a neutron, with coefficient $(1 - z^2)/z$.
+traces, the relative change starts at order $h^4$ for a bond into $p$, with coefficient
+$(1 - z^2)/2$, and at order $h^5$ for a bond into $n$, with coefficient $(1 - z^2)/z$.
 At $z = 1/2$ these are $3/8$ and $3/2$.
 
 **Algebraic reduction.** Over any field of characteristic $\neq 2$, expanding inverse crossings via
 $\sigma_i^{-1} = \sigma_i - h$ reduces each four-strand tail word to a linear combination of positive
-words evaluated by the unique Markov-trace reducer. For any first nucleon $N_0 \in H_3(q)$, disjoint-strand
+words evaluated by the unique Markov-trace reducer. For any first block $N_0 \in H_3(q)$, disjoint-strand
 factorisation multiplies both the bonded chain and the unbonded product by $\mathrm{tr}_M(N_0)$, yielding
 the stated identities on the full $A = 2$ words.
 

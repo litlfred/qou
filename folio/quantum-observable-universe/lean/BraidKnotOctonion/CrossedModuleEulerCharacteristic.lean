@@ -1,4 +1,3 @@
-import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Complex.Basic
 
 /-!
@@ -15,7 +14,7 @@ of 6 quaternion matrices, sum, trace.
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
 -/
 
-open Matrix Complex
+open Complex
 
 -- ── Pure ℤ computation (avoids noncomputable ℂ) ──────────────────
 -- The Q₈ 2×2 matrices over ℤ[i] have entries in {0, ±1, ±i}.

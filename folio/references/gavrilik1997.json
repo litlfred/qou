@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gavrilik1997",
+  "type": "article",
+  "title": "Quantum Groups in Hadron Phenomenology",
+  "author": [
+    {
+      "family": "Gavrilik",
+      "given": "A. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/9712411",
+  "note": "arXiv:hep-ph/9712411. Read 2026-12-18 (T6-lit). q-deformed baryon/meson mass formulas with rigidly fixed q; venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

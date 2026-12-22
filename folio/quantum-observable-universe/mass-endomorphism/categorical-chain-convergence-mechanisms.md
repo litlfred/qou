@@ -2,7 +2,7 @@
 
 The categorical-derivation precision ladder $\mathfrak{Q}_\beta^{\text{cat}}$ is formally an **infinite product** in the :refterm[Habiro ring]{#habiro-ring} (cyclotomic-Pochhammer completion of $\mathbb{Z}[q]$). For any **single isolated knot**, this product reduces to a **finite truncation** at sub-CODATA \cite{codata2022} precision through two convergence mechanisms.
 
-## Mechanism 1: Per-knot c(K) brane-tower bound
+**Mechanism 1: Per-knot c(K) brane-tower bound**
 
 Under the hypothesis named in the opening banner, the truncation residual at depth $N$ satisfies:
 
@@ -12,9 +12,9 @@ $$
 
 where $\hbar_q = (q-1)/q$. At the aether $q_0 \approx 1.110$, $\hbar_q^2 \approx 9.8 \times 10^{-3}$, meaning each new rung tightens the prediction by approximately $100\times$ (see [Table](#tbl:categorical-chain-convergence-mechanisms-table-data)).
 
-The truncation depth this bound yields for free-neutron $\beta$-decay at $1\,\mathrm{ppb}$ is evaluated immediately after the convergence table.
+The truncation depth this bound yields for a $\beta$-decay at $1\,\mathrm{ppb}$ is [evaluated in Volume II](#rem:categorical-chain-convergence-mechanisms-neutron-truncation).
 
-## Mechanism 2: Inter-knot locality
+**Mechanism 2: Inter-knot locality**
 
 For the **full base-space sum** over all atomic knots, split knot pairs contribute no cross terms. If $K_1 \sqcup K_2$ is a split pair, presented by braid words $\alpha$ and $\beta$ on disjoint blocks of strands separated by an unused generator, the split form of the [recursive reducer](#prop:markov-trace-recursive-reducer) gives the factorisation of the trace of $\alpha \otimes \beta$
 
@@ -35,7 +35,7 @@ $$
 
 Cross-coupling correction terms enter only for pairs that are not split.
 
-## Combined picture
+**Combined picture**
 
 For a dense aether with numerous atomic-knot configurations, the full prediction factorises:
 
@@ -53,7 +53,7 @@ $$
 
 Here a linked cluster is a component of the relation "not split". The inner product (per linked cluster) is finite via Mechanism 1, while the outer product is finite when most pairs are split.
 
-## Mechanism in the QOU framework
+**Mechanism in the QOU framework**
 
 This constitutes the categorical analog of asymptotic freedom:
 - At high aether density (small $\hbar_q$), the per-knot tower truncates sharply.
@@ -61,7 +61,7 @@ This constitutes the categorical analog of asymptotic freedom:
 
 Both limits converge a formally-infinite Habiro-ring element to a finite-precision real-valued prediction.
 
-## Pre-archimedean home
+**Pre-archimedean home**
 
 In the Habiro ring $\widehat{\mathbb{Z}[q]}_{\text{Hab}}$:
 - Each $F_k = 1 + c_k \cdot b^k \cdot \hbar_q^{2k}$ constructs a Pochhammer-graded element at depth $k$.

@@ -78,6 +78,21 @@
         "reviewed_at": "2026-12-14T14:35:27.762Z",
         "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
         "notes": "Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q>1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q>1/abs only in the reading of item 2, as the proof says."
+      },
+      {
+        "field_hash": {
+          "md": "98eb935ae9b3",
+          "ts": "0b20a6b2d1a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:43:09.142510Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Statement items 1-4 vs lean/QOU/FluidDynamics/CalibrationLengths.lean calibration_lengths_statement (bundles length_exponents_two_masses, trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace). t = h^2-2hz is twice tr_M(Delta_S), so q^2(q^2+1)t = -(q^2-1)(q^4+1) is item 2; f_beta is carried by its defining equation f(q+1)(q^4+1)=2q^3(q^2+1) and the f|tr| and bar identities hold up to the factor (q+1)(q^4+1)q^2(q^2+1), nonzero for q>1 as the statement assumes. Checked f-1 factorisation by hand. Narrative proof explains each item (dimension count, substitution, factor q-1 and slope 6/4, q->1/q clearing). No measured value in Lean or proof (the 443.73 fm comparison is an author note only). Compiled lean-direct 2026-12-18 clean, no sorry; axioms propext/Classical.choice/Quot.sound."
       }
     ],
     "proof-substantive": [

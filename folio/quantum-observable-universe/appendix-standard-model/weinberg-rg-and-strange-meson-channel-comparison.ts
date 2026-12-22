@@ -9,7 +9,7 @@ export default remark({
     "thm:weinberg-rg-and-strange-meson-channel",
     "def:three-calibration-discipline",
     "prop:em-coupling-fixed-point",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
   ],
   cites: [
     "georgi-quinn-weinberg1974",

@@ -176,8 +176,8 @@ theorem tuple_contentless (C D : Prop) : Contentless (TupleContext C D) (C ∧ D
 /-- **The decoy-hypothesis shape.** A named premise, an assertion that it holds, and an
 implication into the conclusion. This is the shape of `B1TorusKnotRowsContext`,
 `AcousticHorizonConditionsContext`, `DiscreteVortexSpectrumContext`,
-`KelvinDispersionDerivationContext`, `QOUFluidUniverse`, `QuantumPeterWeylContext` and
-the rest of the `proof-decoy-hypothesis` cluster, with the names abstracted away. -/
+`KelvinDispersionDerivationContext`, `QOUFluidUniverse`, the retired
+`QuantumPeterWeylContext` and the rest of the `proof-decoy-hypothesis` cluster, with the names abstracted away. -/
 structure DecoyContext (C : Prop) where
   /-- The named premise — `bloch_suslin`, `acoustic_horizon_formed`, … -/
   premise : Prop

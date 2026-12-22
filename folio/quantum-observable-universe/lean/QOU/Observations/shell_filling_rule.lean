@@ -50,7 +50,7 @@ with a `strong_duality : primal_obj = dual_obj` field. It is carried by the
 explicit structure `ElectronAssignmentLP`: the standard-form primal
 `min Σ_s Φ₁^{(s)} x_s` s.t. `A x = a, x ≥ 0` whose dual is exactly the one
 `prop:shell-filling-rule` writes, `max Z·y₀` s.t.
-`y₀ + Σ_n G_{n,s} y_{n,s} ≤ Φ₁^{(s)}` — i.e. one electron-count row
+`y₀ + Σ_n G_{n,s} y_n ≤ Φ₁^{(s)}` — i.e. one electron-count row
 (all-ones, right-hand side `Z`, dual variable `y₀`) and further rows (the
 `G` rows) with right-hand side `0`, so they do not enter the dual objective.
 Claim (iii) is then a theorem, `shell_filling_lp_strong_duality`, derived

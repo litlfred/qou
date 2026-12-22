@@ -14,8 +14,9 @@
   "kind": "corollary",
   "title": "All fundamental Reeb modes lie on the critical line",
   "uses": [
-    "papers/speculative-open-problems/blocks/thm-hasse-weil-bound",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
+    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
+    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
   ],
   "tags": [
     "critical-line",
@@ -23,7 +24,7 @@
     "half-line",
     "reeb-spectrum"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.spectral_half_line",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.spectral_half_line_package",
   "text": "spectral-half-line.md",
   "leanSource": "spectral-half-line.lean",
   "provenance": "authored"

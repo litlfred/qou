@@ -20,6 +20,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9a865ef405d",
+          "ts": "44dd9d0e2d02",
+          "lean": "0024f2900313"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:28:39.197460Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "p-from-braid-mirror.lean:311-340 p_from_braid_mirror_package compiles (lean-direct, axioms propext/Classical.choice/Quot.sound only). Conjuncts match statement items 1-3: involution+writhe negation (corpus_mirror_involutive, writhe_mirror), tr(s0)=z / tr(s0^-1)=z-a and refutation of fixed-a trace symmetry for a≠0, normaliser inversion and mirror law t(mirror w)·mu^{e(w*)} = t'(w)·(mu^-1)^{e(w)} for any normalised Markov trace t' with data (-a,z-a) in any algebra. Lean law needs no mu^2 z = z-a hypothesis (stronger than statement; normaliser part is separate conjunct). N = number of generators = n-1. Proof .md explains each step (inverse family Hecke at -a, Markov property with z-a, Jones normal form uniqueness, normalisation). No hidden hypotheses, not vacuous."
       }
     ],
     "proof-statement-integrity": [

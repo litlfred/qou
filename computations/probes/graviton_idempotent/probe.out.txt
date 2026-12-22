@@ -1,0 +1,8 @@
+n=1 d=1 rank(g)=0 predicted=0 equations=all hold -> PASS
+n=2 d=2 rank(g)=2 predicted=2 equations=all hold -> PASS
+n=3 d=3 rank(g)=5 predicted=5 equations=all hold -> PASS
+n=4 d=4 rank(g)=9 predicted=9 equations=all hold -> PASS
+n=5 d=5 rank(g)=14 predicted=14 equations=all hold -> PASS
+G3 (d-1)(d+2)/2 - |Q|(|Q|+3)/2 simplifies to 0
+G3 |Q| = (q-1)^2/q: True
+G3 at q=1: tr g = 0 (rank-one residual, no graviton)

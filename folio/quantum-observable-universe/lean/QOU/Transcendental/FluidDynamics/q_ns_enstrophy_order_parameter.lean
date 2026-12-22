@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.QIntegerCanonical
 import QOU.Transcendental.FluidDynamics.q_ns_wellposedness
+import QOU.Transcendental.FluidDynamics.q_ns_wellposedness.CanonicalQNsWellposedness
 
 /-!
 # QOU.FluidDynamics.q_ns_enstrophy_order_parameter
@@ -82,6 +83,8 @@ remains open.  No empirical value enters any proof.
   (`conj:regularity-breakdown`, Part A)
 - [leitner2026] quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.md
   (`thm:q-ns-wellposedness`, property 3)
+
+Archimedean step: T3 `junkAmp_hasDerivAt`. The remaining 13 statement(s) of this file are one per module in the `q_ns_enstrophy_order_parameter/` chain; import `QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter.PartATrivialOverWeakenedClass` for all of them.
 -/
 
 namespace QOU.FluidDynamics.EnstrophyOrderParameter
@@ -208,125 +211,13 @@ theorem omega_term_mono {a : ℕ → ℝ} {q p : ℝ} (hq : 1 < q) (hqp : q ≤ 
   mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (qIntBal_nonneg hq k) (qIntBal_mono hq hqp k) 2) (sq_nonneg _)
 
-/-- **Monotonicity.**  If the enstrophy series converges at `q₀`, it converges
-    at every `q ∈ (1, q₀]` and its sum there is at most the sum at `q₀`. -/
-theorem omega_mono {a : ℕ → ℝ} {q q₀ : ℝ} (hq : 1 < q) (hqq₀ : q ≤ q₀)
-    (hsum : Summable fun k => qIntBal q₀ k ^ 2 * a k ^ 2) :
-    Summable (fun k => qIntBal q k ^ 2 * a k ^ 2) ∧ omega a q ≤ omega a q₀ := by
-  have hle := omega_term_mono (a := a) hq hqq₀
-  have hnn : ∀ k, 0 ≤ qIntBal q k ^ 2 * a k ^ 2 :=
-    fun k => mul_nonneg (sq_nonneg _) (sq_nonneg _)
-  have hs : Summable (fun k => qIntBal q k ^ 2 * a k ^ 2) :=
-    Summable.of_nonneg_of_le hnn hle hsum
-  exact ⟨hs, hs.tsum_le_tsum hle hsum⟩
-
-/-- **Part A fails for `q`-independent amplitudes.**  If the enstrophy is finite
-    at a single `q₀ > 1`, then `Ω(q)` does not tend to `+∞` as `q → 1⁺`. -/
-theorem omega_not_tendsto_atTop {a : ℕ → ℝ} {q₀ : ℝ} (hq₀ : 1 < q₀)
-    (hsum : Summable fun k => qIntBal q₀ k ^ 2 * a k ^ 2) :
-    ¬ Tendsto (omega a) (𝓝[>] 1) atTop := by
-  intro h
-  have hev : ∀ᶠ q in 𝓝[>] (1 : ℝ), omega a q₀ < omega a q ∧ q ∈ Ioc 1 q₀ :=
-    (h.eventually (eventually_gt_atTop (omega a q₀))).and (Ioc_mem_nhdsGT hq₀)
-  obtain ⟨q, hlt, hq1, hqq₀⟩ := hev.exists
-  exact absurd (omega_mono hq1 hqq₀ hsum).2 (not_le.mpr hlt)
-
 /-! ### Step 4: with `q`-dependent data, Part A says nothing -/
-
-theorem omega_single (c q : ℝ) (hq : 1 < q) :
-    omega (fun k => if k = 1 then c else 0) q = c ^ 2 := by
-  unfold omega
-  rw [tsum_eq_single 1]
-  · have h1 : qIntBal q 1 = 1 := by
-      simp [div_self (sub_inv_ne_zero hq)]
-    show qIntBal q 1 ^ 2 * (if (1 : ℕ) = 1 then c else 0) ^ 2 = c ^ 2
-    rw [h1, if_pos rfl]
-    ring
-  · intro k hk
-    simp [hk]
-
-/-- **Every nonnegative profile is realised.**  For any `f : ℝ → ℝ` with
-    `f ≥ 0` on `q > 1`, the `q`-dependent datum `a(q) = √(f q)·δ_{k,1}` has
-    `Ω(q) = f q`.  So "`Ω(q) ~ (q−1)^{−α}` for suitable data" holds for every
-    `α`, and for no divergence at all, depending only on how the data are chosen. -/
-theorem omega_realises_any (f : ℝ → ℝ) (hf : ∀ q, 1 < q → 0 ≤ f q) :
-    ∃ a : ℝ → ℕ → ℝ, ∀ q, 1 < q → omega (a q) q = f q :=
-  ⟨fun q k => if k = 1 then Real.sqrt (f q) else 0, fun q hq => by
-    rw [omega_single _ q hq, Real.sq_sqrt (hf q hq)]⟩
 
 /-! ### Step 2: inside `QNsWellposednessContext`, `Ω(q)` is the initial enstrophy -/
 
 /-- The enstrophy `∑_k [k]_q² |v̂_k|²` of a velocity, in a context. -/
 noncomputable def qnsEnstrophy [ctx : QNsWellposednessContext] (v : ctx.Velocity) : ℝ :=
   ∑' k, ctx.q_int k ^ 2 * ctx.v_hat k v ^ 2
-
-/-- **The enstrophy never exceeds its initial value, for transfer-free
-    flows.**  Uses `q_ns_spectral_decay_of_no_transfer`, and that `v̂_k` is
-    a magnitude, hence nonnegative. -/
-theorem q_ns_enstrophy_le_initial [ctx : QNsWellposednessContext]
-    (sol : ℝ → ctx.Velocity × ctx.Pressure) (hsol : ctx.IsSolution sol)
-    (hnt : ∀ k s, 0 ≤ s → ctx.transfer k (fun s => (sol s).1) s ≤ 0)
-    (hnn : ∀ k t, 0 ≤ t → 0 ≤ ctx.v_hat k (sol t).1)
-    (hsum : Summable fun k => ctx.q_int k ^ 2 * ctx.v_hat k ctx.v₀ ^ 2)
-    (t : ℝ) (ht : 0 ≤ t) :
-    Summable (fun k => ctx.q_int k ^ 2 * ctx.v_hat k (sol t).1 ^ 2) ∧
-      qnsEnstrophy (sol t).1 ≤ qnsEnstrophy ctx.v₀ := by
-  have h0 : ∀ k, 0 ≤ ctx.v_hat k ctx.v₀ := fun k => by
-    simpa [ctx.initial_datum sol hsol] using hnn k 0 le_rfl
-  have hpt : ∀ k, ctx.v_hat k (sol t).1 ≤ ctx.v_hat k ctx.v₀ := fun k => by
-    have hd := q_ns_spectral_decay_of_no_transfer sol hsol k (hnt k) t ht
-    have harg : -(ctx.ν_q * ctx.q_int k ^ 2) * t ≤ 0 := by
-      have : 0 ≤ ctx.ν_q * ctx.q_int k ^ 2 * t :=
-        mul_nonneg (mul_nonneg ctx.ν_q_pos.le (sq_nonneg _)) ht
-      linarith
-    have hexp : Real.exp (-(ctx.ν_q * ctx.q_int k ^ 2) * t) ≤ 1 :=
-      Real.exp_le_one_iff.mpr harg
-    calc ctx.v_hat k (sol t).1
-        ≤ ctx.v_hat k ctx.v₀ * Real.exp (-(ctx.ν_q * ctx.q_int k ^ 2) * t) := hd
-      _ ≤ ctx.v_hat k ctx.v₀ * 1 := mul_le_mul_of_nonneg_left hexp (h0 k)
-      _ = ctx.v_hat k ctx.v₀ := mul_one _
-  have hle : ∀ k, ctx.q_int k ^ 2 * ctx.v_hat k (sol t).1 ^ 2
-      ≤ ctx.q_int k ^ 2 * ctx.v_hat k ctx.v₀ ^ 2 := fun k =>
-    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hnn k t ht) (hpt k) 2) (sq_nonneg _)
-  have hs : Summable (fun k => ctx.q_int k ^ 2 * ctx.v_hat k (sol t).1 ^ 2) :=
-    Summable.of_nonneg_of_le (fun k => mul_nonneg (sq_nonneg _) (sq_nonneg _)) hle hsum
-  exact ⟨hs, hs.tsum_le_tsum hle hsum⟩
-
-/-- **`Ω(q)` is attained at `t = 0`.**  The set of enstrophies along the
-    solution, over `t ≥ 0`, has greatest element the initial enstrophy; so the
-    supremum in the definition of `Ω(q)` is the initial enstrophy.
-    Transfer-free flows only. -/
-theorem q_ns_enstrophy_isGreatest [ctx : QNsWellposednessContext]
-    (sol : ℝ → ctx.Velocity × ctx.Pressure) (hsol : ctx.IsSolution sol)
-    (hnt : ∀ k s, 0 ≤ s → ctx.transfer k (fun s => (sol s).1) s ≤ 0)
-    (hnn : ∀ k t, 0 ≤ t → 0 ≤ ctx.v_hat k (sol t).1)
-    (hsum : Summable fun k => ctx.q_int k ^ 2 * ctx.v_hat k ctx.v₀ ^ 2) :
-    IsGreatest ((fun t => qnsEnstrophy (sol t).1) '' Ici 0) (qnsEnstrophy ctx.v₀) := by
-  refine ⟨⟨0, left_mem_Ici, ?_⟩, ?_⟩
-  · simp [ctx.initial_datum sol hsol]
-  · rintro _ ⟨t, ht, rfl⟩
-    exact (q_ns_enstrophy_le_initial sol hsol hnt hnn hsum t ht).2
-
-/-- **The initial enstrophy of `q`-independent data stays bounded as
-    `q → 1⁺`.**  For transfer-free flows this is the order parameter
-    (`q_ns_enstrophy_isGreatest`), so Part A fails for them; for the
-    nonlinear flow it is only the `t = 0` value.  Let `C q` be a `QNsWellposednessContext` for each
-    `q > 1`, whose quantum integer is the canonical `[k]_q` and whose initial
-    amplitudes `|v̂_k(0)| = a_k` do not depend on `q`.  If the initial enstrophy
-    is finite at one `q₀ > 1`, the order parameter (which is the initial
-    enstrophy, by `q_ns_enstrophy_isGreatest`) does not tend to `+∞` as `q → 1⁺`. -/
-theorem partA_fails_for_q_independent_data (C : ℝ → QNsWellposednessContext)
-    (a : ℕ → ℝ)
-    (hqint : ∀ q, 1 < q → (C q).q_int = fun k => qIntBal q k)
-    (hdata : ∀ q, 1 < q → ∀ k, (C q).v_hat k (C q).v₀ = a k)
-    {q₀ : ℝ} (hq₀ : 1 < q₀)
-    (hsum : Summable fun k => qIntBal q₀ k ^ 2 * a k ^ 2) :
-    ¬ Tendsto (fun q => @qnsEnstrophy (C q) (C q).v₀) (𝓝[>] 1) atTop := by
-  intro h
-  have heq : (fun q => @qnsEnstrophy (C q) (C q).v₀) =ᶠ[𝓝[>] (1 : ℝ)] omega a := by
-    filter_upwards [self_mem_nhdsWithin] with q hq
-    simp only [qnsEnstrophy, omega, hqint q hq, hdata q hq]
-  exact omega_not_tendsto_atTop hq₀ hsum (h.congr' heq)
 
 /-! ### Non-vacuity: the linear Stokes flow satisfies every field -/
 
@@ -386,35 +277,9 @@ noncomputable def stokesContext (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ) :
     subst h
     simp
 
-/-- In `stokesContext`, the initial amplitudes are the given `a`, independent of `q`. -/
-theorem stokesContext_v_hat_v₀ (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ) (k : ℕ) :
-    (stokesContext q hq a).v_hat k (stokesContext q hq a).v₀ = a k := by
-  simp [stokesContext]
-
 /-- The family `q ↦ stokesContext q`, extended arbitrarily to `q ≤ 1`. -/
 noncomputable def stokesFamily (a : ℕ → ℝ) (q : ℝ) : QNsWellposednessContext :=
   if hq : 1 < q then stokesContext q hq a else stokesContext 2 one_lt_two a
-
-theorem stokesFamily_eq (a : ℕ → ℝ) {q : ℝ} (hq : 1 < q) :
-    stokesFamily a q = stokesContext q hq a := dif_pos hq
-
-/-- **Part A fails on the Stokes family, for every nonzero `q`-independent
-    amplitude sequence with finite enstrophy at some `q₀ > 1`.**  A concrete,
-    non-vacuous instance of `partA_fails_for_q_independent_data`. -/
-theorem partA_fails_stokes (a : ℕ → ℝ) {q₀ : ℝ} (hq₀ : 1 < q₀)
-    (hsum : Summable fun k => qIntBal q₀ k ^ 2 * a k ^ 2) :
-    ¬ Tendsto (fun q => @qnsEnstrophy (stokesFamily a q) (stokesFamily a q).v₀)
-      (𝓝[>] 1) atTop :=
-  partA_fails_for_q_independent_data (stokesFamily a) a
-    (fun q hq => by rw [stokesFamily_eq a hq]; rfl)
-    (fun q hq k => by rw [stokesFamily_eq a hq]; exact stokesContext_v_hat_v₀ q hq a k)
-    hq₀ hsum
-
-/-- A concrete nonzero datum: `a = δ_{k,1}` has `Ω(q) = 1` for every `q > 1`,
-    a constant, so certainly not divergent. -/
-theorem omega_delta_one (q : ℝ) (hq : 1 < q) :
-    omega (fun k => if k = 1 then 1 else 0) q = 1 := by
-  rw [omega_single 1 q hq]; norm_num
 
 /-! ### The physical-layer reading is a unit artifact
 
@@ -425,20 +290,6 @@ diverges like `(q − 1)^{−2}` by the conversion alone, whatever the dynamics.
 So that reading of Part A is satisfied with `α = 2` by unit conversion and
 carries no dynamical content; and the **substrate**-layer reading (data fixed
 there) is the one refuted above inside `QNsWellposednessContext`. -/
-
-/-- **Unit-artifact divergence.**  For fixed `Ω_phys > 0`,
-    `Ω_phys / (q − 1)² → +∞` as `q → 1⁺`. -/
-theorem physical_layer_conversion_diverges {Ωp : ℝ} (hΩ : 0 < Ωp) :
-    Tendsto (fun q : ℝ => Ωp / (q - 1) ^ 2) (𝓝[>] 1) atTop := by
-  have h0 : Tendsto (fun q : ℝ => (q - 1) ^ 2) (𝓝[>] 1) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-    · have : Tendsto (fun q : ℝ => (q - 1) ^ 2) (𝓝 1) (𝓝 ((1 - 1) ^ 2)) :=
-        ((continuous_id.sub continuous_const).pow 2).tendsto 1
-      simpa using this.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with q hq
-      exact pow_pos (sub_pos.mpr (show (1 : ℝ) < q from hq)) 2
-  refine (h0.inv_tendsto_nhdsGT_zero.const_mul_atTop hΩ).congr (fun q => ?_)
-  simp [div_eq_mul_inv]
 
 /-! ### The weakened class cannot carry Part A by itself
 
@@ -520,44 +371,5 @@ noncomputable def junkContext (q : ℝ) (hq : 1 < q) : QNsWellposednessContext w
     subst h
     apply le_of_eq
     ring
-
-/-- **Part A is trivially satisfiable over the weakened class.**  The
-    family `junkContext` has the `q`-independent initial datum `δ_{k,1}`,
-    yet for every bound `M` there are, for all `q` close to `1`, times at
-    which its enstrophy exceeds `M`.  Hence any Part A stated only over
-    `QNsWellposednessContext` would be vacuous. -/
-theorem partA_trivial_over_weakened_class (M : ℝ) :
-    ∀ᶠ q in 𝓝[>] (1 : ℝ), ∃ hq : 1 < q,
-      (∀ k, (junkContext q hq).v_hat k (junkContext q hq).v₀
-          = if k = 1 then 1 else 0) ∧
-      ∃ t : ℝ, 0 ≤ t ∧ M ≤ @qnsEnstrophy (junkContext q hq) (t : ℝ) := by
-  have hc : Tendsto (fun q : ℝ => 1 / (q - 1)) (𝓝[>] 1) atTop := by
-    have h1 : Tendsto (fun q : ℝ => q - 1) (𝓝[>] 1) (𝓝[>] 0) := by
-      refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-      · have := (Filter.tendsto_id (x := 𝓝 (1 : ℝ))).sub_const 1
-        simpa using this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [self_mem_nhdsWithin] with q hq
-        exact sub_pos.mpr (show (1 : ℝ) < q from hq)
-    simpa [one_div] using h1.inv_tendsto_nhdsGT_zero
-  filter_upwards [self_mem_nhdsWithin, hc.eventually (eventually_ge_atTop (2 * |M|))]
-    with q hq hcq
-  have hq' : (1 : ℝ) < q := hq
-  refine ⟨hq', fun k => ?_, Real.log 2, Real.log_nonneg (by norm_num), ?_⟩
-  · show (if k = 1 then junkAmp (1 / (q - 1)) 0 else 0) = if k = 1 then 1 else 0
-    simp [junkAmp]
-  · have hE : @qnsEnstrophy (junkContext q hq') (Real.log 2 : ℝ)
-        = junkAmp (1 / (q - 1)) (Real.log 2) ^ 2 := by
-      have := omega_single (junkAmp (1 / (q - 1)) (Real.log 2)) q hq'
-      unfold omega at this
-      exact this
-    rw [hE]
-    have hexp : Real.exp (-Real.log 2) = 1 / 2 := by
-      rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
-    have hval : junkAmp (1 / (q - 1)) (Real.log 2) = 1 + 1 / (q - 1) / 2 := by
-      unfold junkAmp; rw [hexp]; ring
-    rw [hval]
-    have hpos : 0 ≤ 1 / (q - 1) := le_of_lt (one_div_pos.mpr (sub_pos.mpr hq'))
-    have hM : M ≤ |M| := le_abs_self M
-    nlinarith [sq_nonneg (1 / (q - 1) / 2)]
 
 end QOU.FluidDynamics.EnstrophyOrderParameter

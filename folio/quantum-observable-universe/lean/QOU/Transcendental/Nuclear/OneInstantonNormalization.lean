@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.BarOddLadderShape.HasDerivAtSAtQstar
 
 set_option autoImplicit false
 

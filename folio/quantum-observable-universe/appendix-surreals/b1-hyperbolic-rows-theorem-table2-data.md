@@ -15,5 +15,5 @@ is the hyperbolic volume and the Chern–Simons invariant of the complement.
 each proving their Theorem 1.1 for the knot named, so the three are discharged
 individually rather than as a family.
 
-$6_2$ is the canonical $^2$H knot closure, so its row is load-bearing for the
-binding-scale identification rather than illustrative.
+$6_2$ is the canonical $^2$H knot closure, so the
+binding-scale identification depends on its row.

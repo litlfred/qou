@@ -143,7 +143,8 @@ def main() -> int:
     from qou_substrate import codata
 
     q0 = mp.mpf(str(q_at()))
-    me = mp.mpf(str(codata.M_E_MEV)) if hasattr(codata, "M_E_MEV") else mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = mp.mpf(str(codata.M_E_MEV)) if hasattr(codata, "M_E_MEV") else +_CODATA_M_E
     G = mp.catalan
     Lam_MeV = 8 * G * me
     hbar_MeV_s = mp.mpf("6.582119569e-22")          # exact SI-derived, CODATA 2018/2022

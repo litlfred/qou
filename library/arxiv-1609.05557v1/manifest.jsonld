@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1609.05557v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Multiple polylogarithms in weight 4",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "The arXiv abstract page https://arxiv.org/abs/1609.05557 links the licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/. It grants arXiv a distribution right only and gives no right to republish, so the text is withheld (referenced kind). The PDF is not committed to public qou; it goes to litlfred/qou-private uploads (owner ruling 2026-11-25: 'pdfs stay in qou-private, derived KG is fair use').",
+    "searched": [
+      {
+        "where": "https://arxiv.org/abs/1609.05557",
+        "result": "licence link http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "on": "2026-12-19"
+      }
+    ],
+    "written_by": "agent (claude-opus-5-5), bean qou-ou7a"
+  },
+  "meta": {
+    "doc_id": "arxiv-1609.05557v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-1609.05557v1.pdf",
+    "source_sha256": "1325aa9d300345c0f740250a9e6ed65d3d721e26ccbac02681107e58649a9569",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

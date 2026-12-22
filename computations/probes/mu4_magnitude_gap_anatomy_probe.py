@@ -90,7 +90,7 @@ from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HE4 = "computations/deltalambda/helium4-mu4-cluster-moment.witness.json"
 GATE = "computations/deltalambda/a4-interface-magnitude-one-scalar-gate.witness.json"
 
@@ -166,6 +166,8 @@ def main() -> int:
     print(f"    exclusion survives under D? {both_excluded}   "
           f"and is STRONGER under D? {d_more_negative}")
 
+    mu3_misses = abs(k3 - 1) > mp.mpf("1e-9")
+
     w = WitnessBuilder("mu4-magnitude-gap-anatomy", start_time=t0)
     w.set_description(
         "Anatomy of the 9.56x A=4 magnitude gap: it is a PRODUCT of two "
@@ -184,7 +186,7 @@ def main() -> int:
         "mu3_too_large_by": fmt(1 / k3),
         "mu4_too_small_by": fmt(k4),
         "ratio_of_ratios": fmt(rr),
-        "single_factor_on_mu4_suffices": False,
+        "single_factor_on_mu4_suffices": not mu3_misses,
         "geometric_per_order_law": ("UNDERDETERMINED — 2 parameters on 2 "
                                     "points; needs a mu2 target from the same "
                                     "simplex to become a test. r deliberately "
@@ -211,7 +213,9 @@ def main() -> int:
                    "branch's to regenerate and the exclusion it supports is "
                    "live and unaffected."),
     })
-    w.add_assertion("gap_is_not_single_factor_on_mu4", True, True)
+    # A single factor on mu4 would leave mu3 on target (k3 == 1); measured
+    # instead of asserted True == True (work item qou-26f2).
+    w.add_assertion("gap_is_not_single_factor_on_mu4", mu3_misses, True)
     w.add_assertion("cited_naive_z_is_convention_C", cited_is_C, True)
     w.add_assertion("scope_b_exclusion_survives_under_D", both_excluded, True)
     w.save()

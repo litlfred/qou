@@ -1,0 +1,6 @@
+2-butanol        invariant over 50 relabellings: True | enantiomers opposite parity: True | parity [-1, 1] /m [0, 1] | parity*(m sign) [-1, -1]
+alanine          invariant over 50 relabellings: True | enantiomers opposite parity: True | parity [-1, 1] /m [0, 1] | parity*(m sign) [-1, -1]
+1-phenylethanol  invariant over 50 relabellings: True | enantiomers opposite parity: True | parity [-1, 1] /m [0, 1] | parity*(m sign) [-1, -1]
+lactic           invariant over 50 relabellings: True | enantiomers opposite parity: True | parity [-1, 1] /m [0, 1] | parity*(m sign) [-1, -1]
+CHFClBr          invariant over 50 relabellings: True | enantiomers opposite parity: True | parity [-1, 1] /m [0, 1] | parity*(m sign) [-1, -1]
+P-S2 product constant across molecules and enantiomers: True [(-1, -1)]

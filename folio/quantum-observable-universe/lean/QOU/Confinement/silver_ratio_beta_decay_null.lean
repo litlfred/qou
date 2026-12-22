@@ -9,13 +9,12 @@ import QOU.Core.QStep
 /-!
 # QOU.ParticleInteractions.SilverRatioBetaDecayNull — Algebraic Silver-Ratio & Crossing-Energy Core
 
-Algebraic core of the silver-ratio β-decay null point (`q² - 2q - 1 = 0`):
+Algebraic facts at the silver mean (`q² - 2q - 1 = 0`, i.e. `h = q − q⁻¹ = 2`), used as a test
+point for the `c_k` closed forms:
 
 * Over any commutative ring `R` containing a square root `s` of `2` (`s * s = 2`), `1 ± s` are exact
   roots of `X² - 2X - 1 = 0` (`silver_ratio_polynomial_root_of_sq`) and the Hoefsmit squared
   coupling `(q⁴ + q² + 1) / (q² + 1)²` evaluates to `7 / 8` (`hoefsmit_b_squared_of_sq`).
-* `beta_decay_null_iff_h_zero_or_two` and `beta_decay_null_iff_crossing_energy_zero_or_one`:
-  `Δ(net) = h(h - 2)/2` vanishes iff `h ∈ {0, 2}`, equivalently crossing energy `∈ {0, 1}`.
 * `hbarQ_eq_zero_iff`: `ℏ_q = 1 - q⁻¹` vanishes iff `q = 1`.
 
 The `Real.sqrt 2` and `Filter.Tendsto` specializations (`silver_ratio_polynomial_root`,
@@ -81,44 +80,12 @@ end AlgebraicExtension
 /-- Hecke skein parameter `h = q - q⁻¹`. -/
 noncomputable def heckeSkein (q : ℝ) : ℝ := q - 1 / q
 
-/-- Symbolic `Δ(net) = h(h - 2)/2` from `prop:neutron-qvalue-symbolic`. -/
-noncomputable def deltaNet (q : ℝ) : ℝ :=
-  heckeSkein q * (heckeSkein q - 2) / 2
-
-/-- **β-decay null condition**: `Δ(net)` vanishes iff `h = 0` or `h = 2`. -/
-theorem beta_decay_null_iff_h_zero_or_two (q : ℝ) (_ : q > 0) :
-    deltaNet q = 0 ↔ heckeSkein q = 0 ∨ heckeSkein q = 2 := by
-  unfold deltaNet
-  constructor
-  · intro h
-    have h' : heckeSkein q * (heckeSkein q - 2) = 0 := by linarith
-    rcases mul_eq_zero.mp h' with h1 | h2
-    · left; exact h1
-    · right; linarith
-  · intro h
-    rcases h with h1 | h2
-    · simp [h1]
-    · rw [h2]; ring
-
 /-- Per-crossing energy `E_×(q) = ½(q - q⁻¹)`. -/
 noncomputable def crossingEnergy (q : ℝ) : ℝ := heckeSkein q / 2
 
 /-- `E_× = h/2`, definitionally. -/
 theorem crossingEnergy_eq_half_heckeSkein (q : ℝ) :
     crossingEnergy q = heckeSkein q / 2 := rfl
-
-/-- **The β-decay null is exactly zero-or-unit crossing energy.** -/
-theorem beta_decay_null_iff_crossing_energy_zero_or_one (q : ℝ) (hq : q > 0) :
-    deltaNet q = 0 ↔ crossingEnergy q = 0 ∨ crossingEnergy q = 1 := by
-  rw [beta_decay_null_iff_h_zero_or_two q hq]
-  unfold crossingEnergy
-  constructor
-  · rintro (h | h)
-    · left; rw [h]; norm_num
-    · right; rw [h]; norm_num
-  · rintro (h | h)
-    · left; linarith
-    · right; linarith
 
 /-- `ℏ_q = 1 - q⁻¹`, the quantity the mass formula divides by (`qou-6bla`). -/
 noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹

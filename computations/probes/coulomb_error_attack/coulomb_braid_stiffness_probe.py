@@ -58,7 +58,7 @@ med = {k: sorted(v)[len(v) // 2] for k, v in dev.items()}
 p14b = med["direct"] < mpf("0.1713")
 print("median", {k: mp.nstr(v, 4) for k, v in med.items()}, " P14b", p14b)
 (HERE / "coulomb-braid-stiffness.witness.json").write_text(json.dumps(q0_stamped({
-    "schema": "qou-probe-witness", "producer": "coulomb_braid_stiffness_probe.py", "issue": 10973,
+    "schema": "qou-probe-witness", "scriptFile": "coulomb_braid_stiffness_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": 30, "input": "coulomb-graph-pauli.witness.json (E12)",
     "data": {"c_free_rows": rows, "median_c_free": {k: mp.nstr(v, 12) for k, v in med.items()},
              "P14b_direct_below_E12": p14b, "P14c": "d not derived",

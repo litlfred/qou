@@ -1,0 +1,6 @@
+H2 (QOU depth): x=0.02895 delta(v)=-0.4532 -0.4308 -0.4032 -0.3678 -0.3218 -0.2622 -0.1855
+   V1 spread 0.2677 -> FAIL ; mean -0.3464 ; slope +0.0436 per quantum
+D2 (QOU depth): x=0.02048 delta(v)=-0.6454 -0.6238 -0.5992 -0.5705 -0.5363 -0.4953 -0.4460
+   V1 spread 0.1994 -> FAIL ; mean -0.5595 ; slope +0.0328 per quantum
+info H2 (Wang D_e): x=0.03444 spread 0.2532 mean -1.9244 slope -0.0431
+info D2 (Wang D_e): x=0.02436 spread 0.3158 mean -2.6645 slope -0.0530

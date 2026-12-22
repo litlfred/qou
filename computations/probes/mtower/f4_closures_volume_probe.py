@@ -246,7 +246,8 @@ def part1(use_snappy):
     print(f"  4_1   = 6 Л(π/3)        = {mp.nstr(v41, 30)}")
     print(f"  L6a4  = 16 Л(π/4) = 8 G = {mp.nstr(vbor, 30)}   (8·Catalan = {mp.nstr(8 * mp.catalan, 30)})")
     print(f"  brief values 2.029883212819307 / 7.327724753381770 agree to "
-          f"{mp.nstr(abs(v41 - mp.mpf('2.029883212819307')), 3)} / {mp.nstr(abs(vbor - mp.mpf('7.327724753381770')), 3)}")
+          f"{mp.nstr(abs(v41 - mp.mpf('2.029883212819307')), 3)} / "
+          f"{mp.nstr(abs(vbor - mp.mpf('7.327724753381770')), 3)}")  # vol-audit: quoted (brief's figure, off at digit 11)
     if use_snappy:
         import snappy
         print("  SnapPy (numerical, quad-double ManifoldHP; identification + volume, NOT an exact number):")

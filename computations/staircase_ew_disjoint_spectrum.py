@@ -31,18 +31,24 @@ from functools import lru_cache
 from pathlib import Path
 import sys
 
+import mpmath as mp
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from q_parameter import Q as q0, HA
+from _precision import set_compute_dps, fmt
+from qou_substrate.precision import f64_repr_strings
+from q_parameter import q_at
 from witness_base import WitnessBuilder
 # F6 (PR #582): wire numerical-q Hoefsmit through BlockCache.
 from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached
 
+set_compute_dps(85)
+q0 = q_at(85)
+ha = q0 - 1 / q0
 
 EW_EXPONENTS = (18, 10, 6, 2, -2, -6, -10, -18)
-_BLOCK_CACHE = BlockCache(q0, HA)
+_BLOCK_CACHE = BlockCache(float(q0), float(ha))
 
 
 def staircase_partition(k: int) -> tuple[int, ...]:
@@ -91,19 +97,22 @@ def eigen_bucket_counter(shape: tuple[int, ...]) -> tuple[int, Counter, list[flo
     counter = Counter(round(v, 12) for v in eigvals)
     sorted_vals = sorted(eigvals, reverse=True)
 
-    target = float(q0 ** (1 / (2 * len(shape) - 1)))
+    target_mp = q0 ** (mp.mpf(1) / (2 * len(shape) - 1))
+    target = float(target_mp)
     best = None
+    best_rel_err = None
     for i in range(len(sorted_vals)):
         for j in range(i + 1, len(sorted_vals)):
             if abs(sorted_vals[j]) < 1e-14:
                 continue
             ratio = sorted_vals[i] / sorted_vals[j]
             rel_err = abs(ratio - target) / target
-            if best is None or rel_err < best["relativeError"]:
+            if best_rel_err is None or rel_err < best_rel_err:
+                best_rel_err = float(rel_err)
                 best = {
-                    "relativeError": float(rel_err),
-                    "ratio": float(ratio),
-                    "target": target,
+                    "relativeError": repr(float(rel_err)),
+                    "ratio": repr(float(ratio)),
+                    "target": fmt(target_mp, strip_zeros=True),
                     "numeratorIndex": i,
                     "denominatorIndex": j,
                 }
@@ -179,7 +188,7 @@ def main() -> int:
         "Restored staircase EW probe for the disjoint braid β_EW = σ₁⁴σ₃⁶σ₅⁸ on ρ₃, ρ₄, and the diagonal sector of ρ₅."
     )
     w.set_audit_only("docs/audits/2026-05-07-staircase-ew-disjoint-spectrum.md")
-    w.add_parameter("q", float(q0))
+    w.add_parameter("q", fmt(q0, strip_zeros=True))
     w.add_parameter("betaEWWord", "σ₁^4 · σ₃^6 · σ₅^8")
 
     k3_dim, k3_counter, _, k3_best = eigen_bucket_counter(staircase_partition(3))

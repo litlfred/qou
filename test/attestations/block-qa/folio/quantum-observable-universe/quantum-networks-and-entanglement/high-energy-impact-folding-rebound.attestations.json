@@ -111,6 +111,22 @@
         "reviewed_at": "2026-12-14T17:04:25.373Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "8e74e849723d",
+          "ts": "693e885e22c1",
+          "lean": "43c93357e19f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:12.579293Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-5 vs high-energy-impact-folding-rebound.lean QOU.QuantumNetworks.high_energy_impact_folding_rebound (conjunction over QOU/Core/ElectricalFoldingRebound.lean and MathlibExt/Electrical/TopologicalFoldingRebound.lean): Yekutieli hinge relation, wing frustration identity, Frobenius Stokes bound and positivity, Cayley closed form 128h^2/[2]^4 and q=1 vanishing, kite product, ring telescoping, unit-K4 Kron weights (3*dinv=1), apex bound 1/12, pleat Dirichlet pullback, connectivity/Liouville, effRes/effCond monotonicity, anisotropy values 8/3->4, 2->8/3, 2, chiral [2]_q closed forms and >3/2, peak-force iff, Hecke split, restitution arithmetic and staircase, tail invariance, relative tail transport, amphichiral offset, KCL with common phi_eq, bipyramid 3/[2], (3+[2])/[2], >5/3, lens holonomy. hingeFoldEnergy/apexFoldEnergy definitions match the md's 1/2 and 1/4 sums. Dynamic remark is marked a reading with proof pending. Narrative proof explains each item. Compiled clean 2026-12-18 (overlay rebuild of 7 stale deps), axioms propext/Classical.choice/Quot.sound. Minor: the Pachner Euler count is checked as bare integer arithmetic."
       }
     ]
   }

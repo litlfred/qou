@@ -166,7 +166,8 @@ theorem markovParam_one : markovParam 1 q = q := by
   have hd : q ^ (2 * 1) - 1 ≠ 0 := ne_of_gt (denom_pos hq le_rfl)
   simp only [markovParam]
   rw [div_eq_iff hd]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q) * (mul_inv_cancel₀ h0)
 
 /-- **`z_2 = q³/(q²+1)` — this is convention D**, the corpus's canonical Markov
 parameter (owner ruling 2026-08-15 R1).  So the production trace is the rank-2
@@ -178,8 +179,8 @@ theorem markovParam_two : markovParam 2 q = q ^ 3 / (q ^ 2 + 1) := by
   have hs : q ^ 2 + 1 ≠ 0 := by positivity
   simp only [markovParam]
   rw [div_eq_div_iff hd hs]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q^2 + 1)) * (mul_inv_cancel₀ h0)
 
 /-- **`z_3 = q⁵/(q⁴+q²+1)`** — the value a flavour `SU(3)` trace on the same
 `H_n(q)` would have to carry.  `≈ 0.4493048091` at the substrate `q₀`.  A
@@ -190,8 +191,8 @@ theorem markovParam_three : markovParam 3 q = q ^ 5 / (q ^ 4 + q ^ 2 + 1) := by
   have hs : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
   simp only [markovParam]
   rw [div_eq_div_iff hd hs]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ h0)
 
 /-- **The excess over the Hecke coefficient is exactly the row cap.**
 `z_N − (q − q⁻¹) = (q − q⁻¹)/(q^{2N} − 1)`, strictly positive and strictly
@@ -200,9 +201,8 @@ finite rank sits strictly above it. -/
 theorem markovParam_sub_hecke {N : ℕ} (hN : 1 ≤ N) :
     markovParam N q - heckeCoeff q = heckeCoeff q / (q ^ (2 * N) - 1) := by
   have hd : q ^ (2 * N) - 1 ≠ 0 := ne_of_gt (denom_pos hq hN)
-  simp only [markovParam, heckeCoeff]
-  field_simp
-  ring
+  simp only [markovParam, heckeCoeff, QStep.stepTwo, div_eq_mul_inv]
+  linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hd)
 
 /-- Every member of the family lies strictly above the Hecke coefficient. -/
 theorem markovParam_gt_hecke {N : ℕ} (hN : 1 ≤ N) : heckeCoeff q < markovParam N q := by

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:photon-ir-zero-mode-bring",
+  proofs: ["prf:photon-ir-zero-mode-bring-sketch"],
   renamedFrom: ["prop:photon-ir-zero-mode-bring"],
   tracking: ["qou-u977"],
   title:
@@ -34,7 +35,7 @@ export default conjecture({
     "from-lagrangian",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-u977): the Lean photonZeroModeShiftP_eq unfolds the definitions betti1 g := 2g and areaP p g := 4p(g-1), so it restates its own definitions; the claim that the photon IR zero-mode contribution to 1/alpha_EM is dim H^1/Area is a physical identification, conditional on conj:archimedean-functor-uniqueness as the statement says. The classical inputs (b_1 = 2g by Hodge theory, Area = 4 pi (g-1) by Gauss-Bonnet) are not in doubt. The argument is kept as rem:photon-ir-zero-mode-bring-argument." },
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-u977): the Lean photonZeroModeShiftP_eq unfolds the definitions betti1 g := 2g and areaP p g := 4p(g-1), so it restates its own definitions; the claim that the photon IR zero-mode contribution to 1/alpha_EM is dim H^1/Area is a physical identification, conditional on conj:archimedean-functor-uniqueness as the statement says. The classical inputs (b_1 = 2g by Hodge theory, Area = 4 pi (g-1) by Gauss-Bonnet) are not in doubt. The argument is kept as prf:photon-ir-zero-mode-bring-sketch." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Lean sibling: `QOU.Archimedean.PhotonIRZeroMode`." },
     {
       kind: "status",

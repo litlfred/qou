@@ -524,6 +524,20 @@ def main():
     stale = {}
     forced = set(args.force) if args.force else set()
 
+    # A --force target that is not in the registry used to be ignored in
+    # silence, so a typo or an unregistered script read as "ran, nothing
+    # stale". Refuse it instead (coordinator report, 2026-12-19).
+    unknown = sorted(forced - set(order))
+    if unknown:
+        print("ERROR: --force names script(s) not in the pipeline registry:",
+              file=sys.stderr)
+        for name in unknown:
+            exists = (COMP_DIR / name).exists()
+            why = "file exists but is not registered" if exists else "no such file"
+            print(f"  {name}  ({why})", file=sys.stderr)
+        print("Run --list-deps to see the registered scripts.", file=sys.stderr)
+        sys.exit(2)
+
     # Check if any infra script has changed vs stored hashes
     infra_changed = _check_infra_staleness()
 
@@ -689,6 +703,11 @@ def main():
                         print(f"         {last_line}")
 
     print(f"\nDone: {successes} ok, {failures} failed, {total_time:.1f}s total")
+    # Exit non-zero on any failure, so a caller cannot report a run with
+    # failed producers as green (witness-refresh.yml run 50437182844 passed
+    # with 87 of 133 failed).
+    if failures:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

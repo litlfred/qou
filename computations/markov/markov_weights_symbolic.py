@@ -75,7 +75,6 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import json
 import sys
 import time
 from datetime import datetime, timezone
@@ -83,6 +82,7 @@ from math import factorial
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import atomic_write_json
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -404,7 +404,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print()
     print(f"witness: {out.relative_to(HERE.parent.parent)}")
     return 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cell-count variants for the share exponent (PREREGISTRATION_MARKOV_CELLS.md). Needs evaluator /tmp/ev (== main)."""
+"""Cell-count variants for the share exponent (PREREGISTRATION_MARKOV_CELLS.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *
@@ -28,4 +28,4 @@ byA={}
 for (Z,N),v in hold.items(): byA.setdefault(Z+N,[]).append(v)
 out["max_perA_band"]={r:mp.nstr(max(abs(statistics.median([x[r] for x in vs])) for A,vs in byA.items() if A>=7),4) for r in RULES}
 print(json.dumps(out,indent=1))
-(HERE/"markov-cells.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/markov_cells_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy_mev","result":out},"proton"),indent=1)+"\n")
+(HERE/"markov-cells.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/markov_cells_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy_mev","result":out},"proton"),indent=1)+"\n")

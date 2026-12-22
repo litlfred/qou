@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gs-diamond-lemma",
+  "kind": "proposition",
+  "title": "Diamond lemma for Gröbner--Shirshov bases over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/bokutchenli2011"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "diamond-lemma",
+    "normal-form",
+    "rewriting"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.Diamond.reductionUnique",
+  "text": "gs-diamond-lemma.md",
+  "provenance": "authored"
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-12T07:37:53.818691+00:00",
-  "commitSha": "f0fcd1630a4bb894b46311c5ce836880cb4c58ec",
+  "computedAt": "2026-12-19T12:46:25.441897+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "no_proved_sign_magnitude_hits_the3_differential",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "probe-chirality-delta-lambda-the3-diagnostic",
   "scriptFile": "probe_chirality_delta_lambda_the3_diagnostic.py",
-  "scriptHash": "325b9bf2b3f0",
-  "scriptCommitSha": "3b95e967cd8269dd2067a7db7a6961228a698f98",
+  "scriptHash": "b23c114903be",
+  "scriptCommitSha": "3f0013bd6adc83a0dc3d1ba05d27b05a90fb767d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

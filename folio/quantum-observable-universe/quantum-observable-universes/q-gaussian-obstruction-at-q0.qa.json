@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "46c5c414c15d",
+          "ts": "ddbb529b830d",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:10:55.662Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "The italic proposition and proof match the Lean declaration q_gaussian_obstruction_and_touchard_hankel_positivity (lower bound q^{n(n-1)/2} <= T_n, positive Jacobi coefficients and Hankel products for q>0, (q^M)^n <= T_n for q>1, a 2-particle Fock witness). The cited parts (full Fock iff, matching sum = Jacobi moments, Hankel det = product, Favard/Hamburger existence, no-MGF step) are attributed to bozejko-speicher1991/simon1998 or argued in prose without being presented as Lean. Residual issue: the unitalicised remark that the 'valid substitutes are' Perron-Frobenius and Feray-Meliot CLT is supported by neither the Lean nor the cited sources, and the 2026-12-09 author note still names the superseded declaration qGaussianObstructionAtQ0.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "c361d4b52189",
+          "ts": "2d1fe4b8ec08",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:11:59.106Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "Statement claims no representing measure has a finite MGF, but Lean proves neither that nor the (2n)!-moment estimate, and it is not cited; the .ts 2026-12-16 note (echoing the Lean docstring) says the geometric domination (q^M)^n <= T_n precludes a finite MGF, which is false since (2n)!-growth moments also dominate every geometric rate. The valid route is Lean clause 3 (q^{n(n-1)/2} <= T_n) plus an unformalised analytic step, and the rest (2-particle Fock non-positivity, walk-defined T_n, Jacobi/Hankel-product positivity, cited matching/Heilermann/Favard identifications) matches.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "c361d4b52189",
+          "ts": "1a528efe6739",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:13:11.166Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "Lean proves the 2-particle q-Fock positivity iff -1<=q<=1 with a negative-norm witness for q>1, positivity of the Jacobi coefficients and of the Hankel product for q>0, T_n >= q^{n(n-1)/2}, and (q^M)^n <= T_n; the matching=walk identification, Heilermann/Hankel identity and Favard/Hamburger existence are cited (B-S Thm 1-2, Simon 1998), and the finite-MGF exclusion is argued in Step 4 and marked not formalised.",
+        "notes": "fresh reviewer 2026-12-19"
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T01:13:11.166Z"
+}

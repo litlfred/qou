@@ -916,7 +916,7 @@ structural bond set), the natural job of the operator-valued combiner (#1698) �
 not a weight-fit. Tracking:
 [`2026-05-28-binding-endomorphism-analogy.md`](audits/2026-05-28-binding-endomorphism-analogy.md),
 Δ_λ gate context [`2026-05-18-delta-lambda-gating-context.md`](audits/2026-05-18-delta-lambda-gating-context.md),
-inter-nucleon bonds [`inter-nucleon-channel-color-tube.md`](../folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md).
+inter-nucleon bonds [`inter-nucleon-channel-color-tube.md`](../folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.md).
 
 **Update (2026-06-03) — the gate dissolves into a many-body series; the 4-body
 term EXISTS.** The pairwise bond-sum has a ceiling: the canonical braid is a

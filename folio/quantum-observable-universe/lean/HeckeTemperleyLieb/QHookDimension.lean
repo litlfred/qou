@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -80,7 +81,7 @@ theorem qInt_two (q : R) : qInt q 2 = q + q⁻¹ := by
 theorem qInt_three (q : R) (hq : q ≠ 0) : qInt q 3 = q ^ 2 + 1 + (q ^ 2)⁻¹ := by
   have h2 : (2 : ℤ) - 2 = 0 := by norm_num
   simp [qInt, Finset.sum_range_succ, zpow_neg]
-  field_simp
+  simp only [zpow_ofNat, ← inv_pow]
   ring
 
 /-- q-factorial `[n]_q! = ∏_{k=1}^{n} [k]_q`. -/
@@ -161,7 +162,8 @@ the `[3]` cancels and the `[1]`s are 1, leaving `[2]_q`. -/
 theorem dimQ_two_one (q : R) (h3 : qInt q 3 ≠ 0) :
     dimQ q [2, 1] = qInt q 2 := by
   simp [dimQ, hooks_two_one, qFact_three, qInt_one]
-  field_simp
+  rw [div_eq_iff h3]
+  ring
 
 /-! ## The selection rule, now resting on the formula
 
@@ -186,8 +188,11 @@ theorem selection_rule_c2_from_hooks (q : R) (hq : q ≠ 0)
       = (q + 1) ^ 2 / (3 * q) := by
   rw [dimQ_three q h2 h3, dimQ_one_one_one q h2 h3, dimQ_two_one q h3,
     qInt_two q]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, mul_inv]
+  generalize q⁻¹ = r at e ⊢
+  generalize (3 : R)⁻¹ = t
+  linear_combination (-(2 + q) * t) * e
 
 /-! ## Discharging the hypotheses at real `q > 0`
 
@@ -196,11 +201,15 @@ sum of positive powers and so is positive.  That is what makes the hypotheses
 above cost nothing in the regime the blocks use, while keeping the statements
 true over a general field. -/
 
-theorem qInt_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+section Ordered
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
+
+theorem qInt_pos {q : R} (hq : 0 < q)
     {n : ℕ} (hn : 0 < n) : 0 < qInt q n := by
   refine Finset.sum_pos (fun i _ => zpow_pos hq _) ⟨0, Finset.mem_range.mpr hn⟩
 
-theorem qInt_ne_zero {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+theorem qInt_ne_zero {q : R} (hq : 0 < q)
     {n : ℕ} (hn : 0 < n) : qInt q n ≠ 0 :=
   ne_of_gt (qInt_pos hq hn)
 
@@ -208,7 +217,7 @@ theorem qInt_ne_zero {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing 
 statement `prop:selection-rule-c2-prediction` describes: the q-dimensions are
 those of the partitions of 3, computed from their hook lengths, and the closed
 form follows. -/
-theorem selection_rule_c2_real {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
+theorem selection_rule_c2_real {q : R}
     (hq : 0 < q) :
     (dimQ q [3] + dimQ q [2, 1] + dimQ q [1, 1, 1]) / 3
       = (q + 1) ^ 2 / (3 * q) :=
@@ -216,10 +225,11 @@ theorem selection_rule_c2_real {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
     (qInt_ne_zero hq (by norm_num)) (qInt_ne_zero hq (by norm_num))
 
 /-- **The c=1 anchor over `ℝ_{>0}`, with nothing assumed.** -/
-theorem selection_rule_c1_real {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {q : K} (hq : 0 < q) :
+theorem selection_rule_c1_real {q : R} (hq : 0 < q) :
     (dimQ q [2] + dimQ q [1, 1]) / 2 = 1 :=
   selection_rule_c1_from_hooks q (qInt_ne_zero hq (by norm_num)) (by norm_num)
+
+end Ordered
 
 /-! ## c = 3: the partitions of 4
 
@@ -242,8 +252,10 @@ theorem hooks_one_four : hooks [1, 1, 1, 1] = [4, 3, 2, 1] := by decide
 theorem qInt_four_eq (q : R) (hq : q ≠ 0) :
     qInt q 4 = (q ^ 2 + (q ^ 2)⁻¹) * qInt q 2 := by
   simp [qInt, Finset.sum_range_succ, zpow_neg]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  simp only [zpow_ofNat, ← inv_pow]
+  generalize q⁻¹ = r at e ⊢
+  linear_combination (-(q + r)) * e
 
 theorem dimQ_four (q : R) (h2 : qInt q 2 ≠ 0) (h3 : qInt q 3 ≠ 0)
     (h4 : qInt q 4 ≠ 0) : dimQ q [4] = 1 := by
@@ -258,19 +270,22 @@ theorem dimQ_one_four (q : R) (h2 : qInt q 2 ≠ 0) (h3 : qInt q 3 ≠ 0)
 theorem dimQ_three_one (q : R) (h2 : qInt q 2 ≠ 0) (h4 : qInt q 4 ≠ 0) :
     dimQ q [3, 1] = qInt q 3 := by
   simp [dimQ, hooks_three_one, qFact_four, qInt_one]
-  field_simp
+  rw [div_eq_iff (mul_ne_zero h4 h2)]
+  ring
 
 theorem dimQ_two_one_one (q : R) (h2 : qInt q 2 ≠ 0) (h4 : qInt q 4 ≠ 0) :
     dimQ q [2, 1, 1] = qInt q 3 := by
   simp [dimQ, hooks_two_one_one, qFact_four, qInt_one]
-  field_simp
+  rw [div_eq_iff (mul_ne_zero h4 h2)]
+  ring
 
 /-- **`dim_q V_{(2,2)} = [4]_q/[2]_q = q² + q⁻²`** — the one H₄ dimension that is
 not `1` or `[3]_q`, and the reason the c=3 anchor has a `3/4 h²` in it. -/
 theorem dimQ_two_two (q : R) (hq : q ≠ 0) (h2 : qInt q 2 ≠ 0) (h3 : qInt q 3 ≠ 0) :
     dimQ q [2, 2] = q ^ 2 + (q ^ 2)⁻¹ := by
   simp [dimQ, hooks_two_two, qFact_four, qInt_one, qInt_four_eq q hq]
-  field_simp
+  rw [div_eq_iff (mul_ne_zero h3 (mul_ne_zero h2 h2))]
+  ring
 
 /-- **c = 3 anchor, derived.**  `(1/4) Σ_{λ⊢4} dim_q V_λ = 5/2 + (3/4)h²`, over
 the real q-dimensions of the five partitions of 4. -/
@@ -281,22 +296,32 @@ theorem selection_rule_c3_from_hooks (q : R) (hq : q ≠ 0) (h2 : qInt q 2 ≠ 0
       = 5 / 2 + (3 / 4) * (q - q⁻¹) ^ 2 := by
   rw [dimQ_four q h2 h3 h4, dimQ_one_four q h2 h3 h4, dimQ_three_one q h2 h4,
     dimQ_two_one_one q h2 h4, dimQ_two_two q hq h2 h3, qInt_three q hq]
-  -- `(2 : R) ≠ 0` is not free in a general field: without it `field_simp`
-  -- leaves a `2⁻¹` that `ring` cannot clear.  It follows from `four_ne`
-  -- because `4 = 2 * 2`.
+  -- `(2 : R) ≠ 0` is not free in a general field: the certificate clears a
+  -- `2⁻¹`.  It follows from `four_ne` because `4 = 2 * 2`.
   have two_ne : (2 : R) ≠ 0 := fun hc =>
     four_ne (by rw [show (4 : R) = 2 * 2 by norm_num, hc]; ring)
-  field_simp
-  ring
+  have h2i : (2 : R) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne
+  have h4 : (4 : R)⁻¹ = 2⁻¹ * 2⁻¹ := by
+    rw [show (4 : R) = 2 * 2 by norm_num, mul_inv]
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, h4, ← inv_pow]
+  generalize q⁻¹ = r at e ⊢
+  generalize (2 : R)⁻¹ = t at h2i ⊢
+  linear_combination (6 * t * t) * e + 5 * t * h2i
+
+section Ordered
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **The c=3 anchor over `ℝ_{>0}`, with nothing assumed.** -/
-theorem selection_rule_c3_real {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {q : K} (hq : 0 < q) :
+theorem selection_rule_c3_real {q : R} (hq : 0 < q) :
     (dimQ q [4] + dimQ q [3, 1] + dimQ q [2, 2] + dimQ q [2, 1, 1]
        + dimQ q [1, 1, 1, 1]) / 4
       = 5 / 2 + (3 / 4) * (q - q⁻¹) ^ 2 :=
   selection_rule_c3_from_hooks q (ne_of_gt hq)
     (qInt_ne_zero hq (by norm_num)) (qInt_ne_zero hq (by norm_num))
     (qInt_ne_zero hq (by norm_num)) (by norm_num)
+
+end Ordered
 
 end QOU.Mass

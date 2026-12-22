@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """Addendum 4 of PREREGISTRATION.md: nonlinear energy maps for the one-sided lepton factor."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, sys
 from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[3]
@@ -7,7 +14,7 @@ for _p in ("computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_ROOT / _p))
 import mpmath as mp
 import qou_substrate.constants as C
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(str(C.M_E_MEV))
 
 def eps(q):
@@ -44,5 +51,5 @@ print(f"{ok}/{len(checks)}")
 out = {"description": "Addendum 4: arbitrary energy maps g(eps) for the one-sided nucleon-rule lepton factor.",
        "q0Anchor": "proton", "q0": mp.nstr(q0, 20), "eps_p": mp.nstr(eP, 20), "eps_n": mp.nstr(eN, 20),
        "f": mp.nstr(f, 20), "maps": rows, "checks": [{"check": d, "pass": bool(c)} for d, c in checks]}
-(Path(__file__).parent / "qbeta-one-sided-nonlinear-maps.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+atomic_write_json(Path(__file__).parent / "qbeta-one-sided-nonlinear-maps.witness.json", out, indent=2, ensure_ascii=True)
 sys.exit(0 if ok == len(checks) else 1)

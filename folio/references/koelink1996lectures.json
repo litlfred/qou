@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koelink1996lectures",
+  "type": "article",
+  "title": "8 Lectures on quantum groups and q-special functions",
+  "author": [
+    {
+      "family": "Koelink",
+      "given": "Erik"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "number": "arXiv:q-alg/9608018",
+  "URL": "https://arxiv.org/abs/q-alg/9608018",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. *-structures on U_q(sl2): q real for compact su(2)/su(1,1), |q| = 1 for sl(2,R) (Thm 2.3.4 as read by the 2026-12-18 n–p thread). An involution acting as q ↦ q⁻¹ belongs to the |q| = 1 regime; cited for the tower self-pairing (SelfPairingForced)."
+}
