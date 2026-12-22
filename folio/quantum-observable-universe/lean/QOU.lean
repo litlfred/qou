@@ -6511,3 +6511,11 @@ import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.Mono
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.KzIsFlatOnRegion
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.GenPathMem
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.ContinuousOnGenCoeff
+import QOU.Confinement.KKTEntry
+import QOU.Transcendental.Analysis.AnalyticImplicit
+import QOU.Transcendental.Confinement.KKTKernel
+import QOU.Transcendental.Confinement.StabilityIndexAnalytic
+import QOU.Transcendental.RealAlgebraic.SignMatching
+import QOU.Transcendental.RealAlgebraic.SignFamilies
+import QOU.Transcendental.RealAlgebraic.Definable
+import QOU.Transcendental.Confinement.PhaseBoundariesFinite

@@ -206,6 +206,8 @@ theorem analyticAt_matrix {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     AnalyticAt ℝ M v :=
   analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.2 fun j => h i j
 
+omit [DecidableEq n] in
+/-- The optimality system is analytic in the parameter and the unknowns. -/
 theorem analyticAt_kktMap (P : Matrix n n ℝ →L[ℝ] 𝒮) {q₀ : ℝ} (e₀ : 𝒮 × (ι → ℝ) × 𝒮)
     (hA : ∀ k i j, AnalyticAt ℝ (fun q => A k q i j) q₀) (hb : ∀ k, AnalyticAt ℝ (b k) q₀)
     (hC : ∀ i j, AnalyticAt ℝ (fun q => C q i j) q₀) :
@@ -243,6 +245,7 @@ theorem analyticAt_kktMap (P : Matrix n n ℝ →L[ℝ] 𝒮) {q₀ : ℝ} (e₀
     exact ((Finset.univ.analyticAt_fun_sum fun k _ => (hy k).mul (hA' k i j)).add (hZ i j)).sub
       ((hC i j).comp_of_eq hq rfl)
 
+/-- `kktLin` is the partial derivative of the optimality system. -/
 theorem fderiv_kktMap (P : Matrix n n ℝ →L[ℝ] 𝒮) {q₀ : ℝ} (e₀ e : 𝒮 × (ι → ℝ) × 𝒮)
     (h : DifferentiableAt ℝ (kktMap 𝒮 A b C P) (q₀, e₀)) :
     fderiv ℝ (kktMap 𝒮 A b C P) (q₀, e₀) (0, e) =
