@@ -2,7 +2,7 @@
 # qou-ckbv
 $schema: bean/1.0.0
 title: 'DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -474,3 +474,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
 
 - 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (precision drain).
+
+## 2026-12-22 — closed on re-measure (main 7411057e3e, snappy installed)
+`python3 computations/hyperbolic_volume_literal_audit.py`: "hyperbolic-volume literals scanned: 183 / WRONG (0) / MISLABELLED (0) / OVER_CLAIMED (0) / OK (174) / UNRECOGNISED (2) / F64_EXACT (1) advisory / LABEL_ONLY (5) advisory / QUOTED (1) advisory". The two WRONG and 24 OVER_CLAIMED of 2026-08-21 are drained; nothing gates.
