@@ -2,14 +2,14 @@
 # qou-n2un
 $schema: bean/1.0.0
 title: 'GAP: statements behind removed True markers and false axioms (epic N2)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean-foundations
     - devacuify
 created_at: 2026-11-15T14:05:00Z
-updated_at: 2026-12-15T12:45:08Z
+updated_at: 2026-12-22T19:27:40Z
 parent: qou-6qbv
 ---
 
@@ -125,3 +125,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 No change: the table is a record of removed markers and open statements, each still open.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22T19:27:40Z — claimed: general-n path independence (thread 'Complete the universe chapter, blocks A–M')
+Working the open row `energy_path_independent` for every n. `heckeCompleted_normalForm_unique` (unconditional uniqueness of normal forms) is already on main, so the common-endpoint hypothesis in `thm:groebner-shirshov-energy` item 2 can be discharged. The Baer-* Hecke row is not part of this claim.
