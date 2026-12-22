@@ -6,6 +6,7 @@ import MathlibExt.MatrixCoefficientBialgebra
 import Mathlib.Algebra.RingQuot
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.Basis.Basic
+import MathlibExt.UqSl2Classification
 
 /-!
 # `U_q(sl₂)` as an algebra, its coproduct, and its matrix-coefficient form
@@ -441,6 +442,13 @@ def rep (hc : c * (qz q 1 - qz q (-1)) = 1) :
 @[simp] theorem rep_F (hc : c * (qz q 1 - qz q (-1)) = 1) : rep q c n hc (F q c) = Fend q c n := by
   simp [rep]
 
+@[simp] theorem rep_K (hc : c * (qz q 1 - qz q (-1)) = 1) : rep q c n hc (K q c) = Kend q n := by
+  simp [rep]
+
+@[simp] theorem rep_Kinv (hc : c * (qz q 1 - qz q (-1)) = 1) :
+    rep q c n hc (Kinv q c) = Kinvend q n := by
+  simp [rep]
+
 /-! ## Powers of `E` and `F` on the basis -/
 
 theorem Fend_pow_vec (p : ℕ) :
@@ -571,6 +579,166 @@ theorem rep_surjective (hc : c * (qz q 1 - qz q (-1)) = 1)
     exact Subalgebra.sum_mem _ fun a _ => Subalgebra.sum_mem _ fun b _ =>
       Subalgebra.smul_mem _ (hmem a b) _
   exact this
+
+
+/-! ## The bridge to operator data `UqSl2Mod.QRep`
+
+An algebra map `U_q(sl₂) → End_R(M)` is the same thing as operator data `e, f, k, k⁻¹` on `M`
+satisfying the relations (`UqSl2Mod.QRep q M`), once `c (q − q⁻¹) = 1` (`qrepEquiv`). The two
+notions of stable submodule agree (`stable_iff`), and `V_n` above is the module `V_{1,n}` of
+`MathlibExt.UqSl2Modules` (`toQRep_rep`). So the classification of simple finite-dimensional
+modules at generic `q` (`UqSl2Mod.QRep.exists_iso_of_isSimple`, `UqSl2Mod.QRep.isSimple_V`,
+[kassel1995, VI.3]) applies to `U_q(sl₂)`-modules as stated there.
+-/
+
+section Bridge
+
+theorem q2_eq_sq : q2 q = (q : R) ^ 2 := Units.val_pow_eq_pow_val q 2
+
+theorem kinvV_single (n : ℕ) (i : Fin (n + 1)) :
+    UqSl2Mod.kinvV q (1 : R) n (Pi.single i 1) =
+      (1 * ((q⁻¹ : Rˣ) : R) ^ (n - i.val) * (q : R) ^ i.val) • (Pi.single i 1 : Fin (n + 1) → R) := by
+  funext j
+  simp only [UqSl2Mod.kinvV_apply, Pi.single_apply, Pi.smul_apply, smul_eq_mul]
+  split_ifs with h <;> simp [h]
+
+theorem vec_eq_single (n p : ℕ) (h : p < n + 1) :
+    vec (R := R) n p = Pi.single (⟨p, h⟩ : Fin (n + 1)) 1 := by
+  simp [vec, h]
+
+variable (hc : c * (qz q 1 - qz q (-1)) = 1)
+variable {M : Type*} [AddCommGroup M] [Module R M]
+include hc
+
+
+theorem hc_units : c * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 1 := by simpa [qz] using hc
+
+/-- The operator data of a `U_q(sl₂)`-module. -/
+def toQRep (ρ : Uq q c →ₐ[R] Module.End R M) : UqSl2Mod.QRep q M where
+  e := ρ (E q c)
+  f := ρ (F q c)
+  k := ρ (K q c)
+  kinv := ρ (Kinv q c)
+  k_kinv := by rw [← map_mul, K_Kinv, map_one]
+  kinv_k := by rw [← map_mul, Kinv_K, map_one]
+  ke := by rw [← map_mul, K_E, map_smul, map_mul, q2_eq_sq]
+  kf := by rw [← map_mul, K_F, map_smul, map_mul, smul_smul, ← q2_eq_sq, q2_mul_q2i, one_smul]
+  ef := by
+    have h : E q c * F q c - F q c * E q c = c • (K q c - Kinv q c) := by rw [E_F]; abel
+    rw [← map_mul, ← map_mul, ← map_sub, h, map_smul, smul_smul, mul_comm, hc_units q c hc,
+      one_smul, map_sub]
+
+/-- The `U_q(sl₂)`-module of operator data. -/
+def ofQRep (σ : UqSl2Mod.QRep q M) : Uq q c →ₐ[R] Module.End R M :=
+  lift q c σ.e σ.f σ.k σ.kinv σ.k_kinv σ.kinv_k (by rw [σ.ke, q2_eq_sq])
+    (by
+      have h : q2i q * (q : R) ^ 2 = 1 := by rw [← Units.val_pow_eq_pow_val]; exact Units.inv_mul _
+      rw [← σ.kf, smul_smul, h, one_smul])
+    (by
+      have h : c • (σ.k - σ.kinv) = σ.e * σ.f - σ.f * σ.e := by
+        rw [← σ.ef, smul_smul, hc_units q c hc, one_smul]
+      rw [h]; abel)
+
+@[simp] theorem toQRep_e (ρ : Uq q c →ₐ[R] Module.End R M) : (toQRep q c hc ρ).e = ρ (E q c) := rfl
+@[simp] theorem toQRep_f (ρ : Uq q c →ₐ[R] Module.End R M) : (toQRep q c hc ρ).f = ρ (F q c) := rfl
+@[simp] theorem toQRep_k (ρ : Uq q c →ₐ[R] Module.End R M) : (toQRep q c hc ρ).k = ρ (K q c) := rfl
+@[simp] theorem toQRep_kinv (ρ : Uq q c →ₐ[R] Module.End R M) :
+    (toQRep q c hc ρ).kinv = ρ (Kinv q c) := rfl
+
+theorem toQRep_ofQRep (σ : UqSl2Mod.QRep q M) : toQRep q c hc (ofQRep q c hc σ) = σ := by
+  cases σ
+  simp [toQRep, ofQRep]
+
+theorem ofQRep_toQRep (ρ : Uq q c →ₐ[R] Module.End R M) : ofQRep q c hc (toQRep q c hc ρ) = ρ :=
+  hom_ext q c (by simp [ofQRep]) (by simp [ofQRep]) (by simp [ofQRep]) (by simp [ofQRep])
+
+/-- **Modules are operator data.** For `c (q − q⁻¹) = 1`, algebra maps `U_q(sl₂) → End_R(M)` are
+in bijection with `UqSl2Mod.QRep q M`. -/
+def qrepEquiv : (Uq q c →ₐ[R] Module.End R M) ≃ UqSl2Mod.QRep q M where
+  toFun := toQRep q c hc
+  invFun := ofQRep q c hc
+  left_inv := ofQRep_toQRep q c hc
+  right_inv := toQRep_ofQRep q c hc
+
+/-- A submodule is stable under the operator data iff it is stable under all of `U_q(sl₂)`. -/
+theorem stable_iff (ρ : Uq q c →ₐ[R] Module.End R M) (S : Submodule R M) :
+    (toQRep q c hc ρ).Stable S ↔ ∀ x, ∀ m ∈ S, ρ x m ∈ S := by
+  refine ⟨fun h x => ?_, fun h m hm => ⟨h _ m hm, h _ m hm, h _ m hm, h _ m hm⟩⟩
+  obtain ⟨a, rfl⟩ := RingQuot.mkAlgHom_surjective R (Rel q c) x
+  induction a using FreeAlgebra.induction with
+  | grade0 r =>
+    intro m hm
+    rw [AlgHom.commutes, AlgHom.commutes, Module.algebraMap_end_apply]
+    exact S.smul_mem r hm
+  | grade1 g =>
+    intro m hm
+    cases g
+    · exact (h m hm).1
+    · exact (h m hm).2.1
+    · exact (h m hm).2.2.1
+    · exact (h m hm).2.2.2
+  | mul a b ha hb =>
+    intro m hm
+    rw [map_mul, map_mul, Module.End.mul_apply]
+    exact ha _ (hb m hm)
+  | add a b ha hb =>
+    intro m hm
+    rw [map_add, map_add, LinearMap.add_apply]
+    exact S.add_mem (ha m hm) (hb m hm)
+
+theorem qint_natCast (m : ℕ) : qint q c (m : ℤ) = UqSl2Mod.qInt q m := by
+  have hm : qz q (m : ℤ) = (q : R) ^ m := by
+    rw [qz, zpow_natCast, Units.val_pow_eq_pow_val]
+  have hm' : qz q (-(m : ℤ)) = ((q⁻¹ : Rˣ) : R) ^ m := by
+    rw [qz, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+  rw [qint, hm, hm', ← UqSl2Mod.sub_mul_qInt, ← mul_assoc, hc_units q c hc, one_mul]
+
+/-- **`V_n` is `V_{1,n}`.** The operator data of `rep q c n hc` is the module `V_{1,n}` of
+`MathlibExt.UqSl2Modules`, on the same basis. -/
+theorem toQRep_rep (n : ℕ) :
+    toQRep q c hc (rep q c n hc) = UqSl2Mod.V q n (ε := (1 : R)) (one_mul 1) := by
+  have hK : ∀ p, p < n + 1 → qz q (wt n p) = (q : R) ^ (n - p) * ((q⁻¹ : Rˣ) : R) ^ p := by
+    intro p hp
+    have : (q ^ (n - p) * q⁻¹ ^ p : Rˣ) = q ^ wt n p := by
+      rw [← zpow_natCast, ← zpow_natCast, inv_zpow', ← zpow_add]
+      congr 1
+      unfold wt
+      push_cast [Nat.cast_sub (show p ≤ n by omega)]
+      ring
+    rw [qz, ← this, Units.val_mul, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
+  have hKi : ∀ p, p < n + 1 → qz q (-wt n p) = ((q⁻¹ : Rˣ) : R) ^ (n - p) * (q : R) ^ p := by
+    intro p hp
+    have : (q⁻¹ ^ (n - p) * q ^ p : Rˣ) = q ^ (-wt n p) := by
+      rw [← zpow_natCast, ← zpow_natCast, inv_zpow', ← zpow_add]
+      congr 1
+      unfold wt
+      push_cast [Nat.cast_sub (show p ≤ n by omega)]
+      ring
+    rw [qz, ← this, Units.val_mul, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
+  have key : ∀ (f g : Module.End R (Fin (n + 1) → R)),
+      (∀ p (hp : p < n + 1), f (vec n p) = g (Pi.single (⟨p, hp⟩ : Fin (n + 1)) 1)) → f = g := by
+    intro f g h
+    exact end_ext n fun p hp => by rw [h p hp, vec_eq_single n p hp]
+  simp only [toQRep, UqSl2Mod.V, UqSl2Mod.QRep.mk.injEq]
+  refine ⟨key _ _ fun p hp => ?_, key _ _ fun p hp => ?_, key _ _ fun p hp => ?_,
+    key _ _ fun p hp => ?_⟩
+  · rw [rep_E, UqSl2Mod.eV_single]
+    rcases p with _ | p
+    · simp [Eend_vec_zero]
+    · rw [Eend_vec_succ, dif_pos (Nat.succ_pos p), vec_eq_single n p (by omega), one_mul]
+      congr 1
+      rw [show n - (p + 1) + 1 = n - p by omega, ← qint_natCast q c hc,
+        Nat.cast_sub (show p ≤ n by omega)]
+  · rw [rep_F, UqSl2Mod.fV_single, Fend_vec]
+    by_cases hpn : p < n
+    · rw [dif_pos hpn, vec_eq_single n (p + 1) (by omega), ← qint_natCast q c hc]
+      push_cast
+      rfl
+    · rw [dif_neg hpn, vec_of_lt n (by omega), smul_zero]
+  · rw [rep_K, UqSl2Mod.kV_single, Kend_vec, hK p hp, vec_eq_single n p hp, one_mul]
+  · rw [rep_Kinv, kinvV_single q, Kinvend_vec, hKi p hp, vec_eq_single n p hp, one_mul]
+
+end Bridge
 
 end
 
