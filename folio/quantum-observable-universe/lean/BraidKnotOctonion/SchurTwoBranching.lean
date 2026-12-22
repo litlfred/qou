@@ -180,7 +180,8 @@ theorem wedderburn_trace_identity (q qi : R) (hqi : q * qi = 1) (n : ℕ) :
       ⟨_, SplitTraceWeights.hecke_trace_weights E τ hτ h1⟩,
     fun h2 => sum_numSYT_mul_weight_eq_one q qi h2 (n + 1), fun hq2 =>
     ⟨fun T x => markov_trace_eq_sum_schur q qi hqi hq2 T n x, fun ν => ?_⟩⟩
-  rw [map_one, Matrix.trace_one, numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
+  rw [map_one, numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
+  simp
 
 /-- **The weights recipe.** Put `Q = q²` and `S_λ = Q^{n(λ)} ∏ (1 - Q^{2+c})/(1 - Q^h)`, the
 hook-content product over the cells of `λ` (`schurPrincipal 2 Q λ`). When `q` is not a root of
