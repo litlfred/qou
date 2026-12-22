@@ -113,16 +113,23 @@ end BarParity
 
 /-! ## Section 2: the dressing exponent -/
 
-/-- The tree family `T_k(q) = q·([2]_q/2)^k·[4]_q[6]_q[8]_q` on `ℝ`; `k = 1` is the
-published tree (`treeK_one`). -/
-noncomputable def treeK (q : ℝ) (k : ℕ) : ℝ := ewBareCrossingComplexity q * (qIntBal q 2 / 2) ^ k
+section Dressing
 
-theorem treeK_one (q : ℝ) : treeK q 1 = ewDressedTreeComplexity q := by
+variable {K : Type*} [Field K]
+
+
+/-- The tree family `T_k(q) = q·([2]_q/2)^k·[4]_q[6]_q[8]_q` over an ordered field; `k = 1` is the
+published tree (`treeK_one`). -/
+noncomputable def treeK (q : K) (k : ℕ) : K := ewBareCrossingComplexity q * (qIntBal q 2 / 2) ^ k
+
+theorem treeK_one (q : K) : treeK q 1 = ewDressedTreeComplexity q := by
   unfold treeK ewDressedTreeComplexity
   rw [pow_one, Ring.inverse_eq_inv', ← div_eq_mul_inv]
 
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
 /-- For `q > 1`, `([2]_q/2) > 1`, written with `[2]_q = q + q⁻¹`. -/
-theorem dressing_gt_one (q : ℝ) (hq : 1 < q) : 1 < (q + q⁻¹) / 2 := by
+theorem dressing_gt_one (q : K) (hq : 1 < q) : 1 < (q + q⁻¹) / 2 := by
   have hq0 : 0 < q := by linarith
   have h : 2 < q + q⁻¹ := by
     have hinv : q⁻¹ = 1 / q := by rw [one_div]
@@ -134,15 +141,17 @@ theorem dressing_gt_one (q : ℝ) (hq : 1 < q) : 1 < (q + q⁻¹) / 2 := by
 
 /-- **The exponent is not inert.** With `D = [2]_q/2 > 1` and a positive bare product `B`,
 `k ↦ B·D^k` is strictly increasing; in particular `T_0 < T_1 < T_3`. -/
-theorem treeK_strictMono_of (B D : ℝ) (hB : 0 < B) (hD : 1 < D) :
+theorem treeK_strictMono_of (B D : K) (hB : 0 < B) (hD : 1 < D) :
     StrictMono (fun k : ℕ => B * D ^ k) := by
   intro m n hmn
   exact mul_lt_mul_of_pos_left (pow_lt_pow_right₀ hD hmn) hB
 
-theorem treeK_strictMono (q : ℝ) (hB : 0 < ewBareCrossingComplexity q)
+theorem treeK_strictMono (q : K) (hB : 0 < ewBareCrossingComplexity q)
     (hD : 1 < qIntBal q 2 / 2) : treeK q 0 < treeK q 1 ∧ treeK q 1 < treeK q 3 := by
   have hm := treeK_strictMono_of _ _ hB hD
   exact ⟨hm (by norm_num), hm (by norm_num)⟩
+
+end Dressing
 
 /-! ## Section 3: a uniform zero-mode counting rule -/
 
@@ -227,7 +236,8 @@ theorem loopShift_identity {R : Type*} [CommRing R] (T H c κ κ' : R) :
 is a gauge coupling `α₂ > 1/30` and also satisfies `α₂·N_v = 1` with `N_v > 100`, there is a
 contradiction. (`1/30 < α₂` and `100 < N_v` are physical inputs: `α₂ ≈ 0.0339` from `G_F` and
 `m_W`; `N_v = v/m_p ≈ 262.4`.) -/
-theorem su2_coupling_not_selfConsistent (α₂ Nv : ℝ) (h2 : 1 / 30 < α₂) (hN : 100 < Nv)
+theorem su2_coupling_not_selfConsistent {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (α₂ Nv : K) (h2 : 1 / 30 < α₂) (hN : 100 < Nv)
     (hsc : α₂ * Nv = 1) : False := by
   nlinarith
 
