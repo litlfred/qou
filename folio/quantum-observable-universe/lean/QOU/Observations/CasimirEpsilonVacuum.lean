@@ -1,4 +1,4 @@
-import QOU.Observations.VacuumEpsilon
+import Mathlib.Data.Real.Basic
 import QOU.Observations.StandardPart
 
 /-!

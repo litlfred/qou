@@ -50,6 +50,10 @@ The input still missing in Lean is the offset form of `archimedeanLimit_shifted_
 | brick | statement | status |
 |---|---|---|
 | B1 | `archimedeanLimit_band`: `(1 − q) log Φ_n(x; q) → π²/6` uniformly for `q² ≤ x ≤ q` (the offset products `∏(1 − q^(k+1+θ))`, `θ ∈ [0, 1]`) | **proved**, sorry-free, `ArchimedeanLimitBand.lean` |
-| B2 | first factor: `(1 − q)·|log(1 − q^θ)| → 0` for `θ` bounded away from `0` (this is where `η` enters) | open |
-| B3 | truncated half: `(1 − q)·Σ_{j<J} −log(1 − q^(j+θ)) → π²/6 − Li₂(1/x)` when `q^J ≈ 1/x` | open |
-| B4 | assembly: split at the resonance index, add the linear terms (`→ log²x/2`), and combine B1–B3 into an instance of `OffResonanceArchimedeanLimit x η` | open |
+| B2 | first factor: `(1 − q)·|log(1 − q^θ)| → 0` for `θ` bounded away from `0` (this is where `η` enters) | **proved** (2026-12-22), `rescaled_log_factor_small`, `ArchimedeanLimitAboveOne/OffResonanceFirstFactor.lean` |
+| B3 | truncated half: `(1 − q)·Σ_{j<J} −log(1 − q^(j+θ)) → π²/6 − Li₂(1/x)` when `q^J ≈ 1/x` | **not needed as a separate limit** (2026-12-22): see below |
+| B4 | assembly: split at the resonance index, add the linear terms (`→ log²x/2`), and combine B1–B3 into an instance of `OffResonanceArchimedeanLimit x η` | **proved** (2026-12-22), `offResonanceArchimedeanLimit`, for every `x > 1`, `η > 0`, `ArchimedeanLimitAboveOne/OffResonanceLimit.lean` |
+
+**How B3 was avoided (2026-12-22).** Let `K` be the last index with `x qᴷ > 1` and `w = (x qᴷ)⁻¹`. The lower half, in reversed order, is a monomial times `∏_{j≤K} (1 − w qʲ)`. Since `w q^(K+1) = q/x` exactly, this truncated product is a quotient of two products of full length: `(1 − w) ∏_{j<K+N} (1 − w q·qʲ) / ∏_{j<N} (1 − (q/x) qʲ)` for every `N` (`lower_complete` in `QOU/Core/QPochhammerResonanceSplit.lean`, over any commutative ring). The numerator is in the band of B1 and gives `π²/6`. The denominator is the limit already proved at `1/x < 1` and gives `Li₂(1/x)`. So no truncated `m`-series is needed.
+
+`#print axioms QOU.Archimedean.offResonanceArchimedeanLimit`: `[propext, Classical.choice, Quot.sound]`. The block `conj:dilogarithm-archimedean-limit` still lists this limit as open; changing its text is the owner's decision.

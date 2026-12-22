@@ -211,4 +211,63 @@ theorem alpha_norm_trace {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar 
       _ = 1 := by rw [hα, hαbar, ← map_mul, mul_comm, q_mul_qinv, map_one]
   · rw [mul_add, hα, hαbar, ← map_add, add_comm, q_add_qinv]
 
+/-! ### The `q⁻¹` of `α` is the `q`-deformed `ħ c`, and ev/coev fix only gauge-invariant ratios
+
+`def:q-step`: `ħ_q = Δ₋ = 1 − q⁻¹` and `c_q = 1/Δ₊` with `Δ₊ = q − 1 = q Δ₋`.  Then
+`ħ_q c_q = q⁻¹` (`hbar_q_mul_c_q`): the `q`-deformed `ħ c` is the chiral element `q⁻¹`, and
+`[9][10] α = q⁻¹ = ħ_q c_q` (`alpha_eq_vacuum_mul_hbar_c_q`), so
+`α = α₀ · ħ_q c_q` with `α₀ = 1/([9][10])` in the vacuum ring.  The chirality of `α` sits entirely
+in `ħ_q c_q`, consistent with `coulomb_vacuum_forces`, which forbids `ħ c` in the vacuum ring.
+
+Rescaling `coev` by `λ` forces `ev` to scale by `μ` with `λ μ = 1` (the zigzag identity), so a
+diagram with one `ev` and one `coev` is unchanged (`zigzag_gauge`): the loop `δ`, the ratio
+`Δ₊ / Δ₋ = q` and `ħ_q c_q` are gauge invariants, while a lone emission is not. -/
+
+theorem hbar_q_mul_c_q {K : Type*} [CommRing K] (qv qi c : K) (hqi : qv * qi = 1)
+    (hc : c * (qv - 1) = 1) : (1 - qi) * c = qi := by
+  linear_combination (-c) * hqi + qi * hc
+
+theorem alpha_eq_vacuum_mul_hbar_c_q {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α α₀ c : L)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1) :
+    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) *
+      (α - α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c)) = 0 := by
+  have hqi : algebraMap (Ks δ) L (q δ) * algebraMap (Ks δ) L (qinv δ) = 1 := by
+    rw [← map_mul, q_mul_qinv, map_one]
+  have h := hbar_q_mul_c_q _ _ c hqi hc
+  rw [mul_sub, hα, ← mul_assoc, hα₀, one_mul, h, sub_self]
+
+theorem zigzag_gauge {K : Type*} [CommRing K] (lam mu e c : K) (h : lam * mu = 1) :
+    (mu * e) * (lam * c) = e * c := by
+  linear_combination (e * c) * h
+
+/-! ### The Coulomb gap as a charge premise (owner card 2026-12-22)
+
+Under the pressure–Green reading (`QOU.Observations.RydbergPressureGreen`, completing the square),
+the Coulomb coefficient is the squared source charge: `κ = e²`.  The Green function fixes the
+shape `1/r` and the quadratic dependence on the charge, not the size of `e²`.  The remaining open
+fact is the size: `e² = α₀ ħ_q c_q ħc`.  Under `κ = e²`, the Coulomb gap is equivalent to it. -/
+
+/-- **Open (the charge premise).**  The squared charge of the Green-function source is
+`α₀ ħ_q c_q ħc`, with `α₀ = ([9]_q[10]_q)⁻¹`, `ħ_q = 1 − q⁻¹` and `c_q = 1/(q − 1)`. -/
+def ChargeNormalisation {L : Type*} [CommRing L] [Algebra (Ks δ) L] (e2 α₀ c : L) (hbarc : k) :
+    Prop :=
+  e2 = α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c) * algebraMap (Ks δ) L (ι δ hbarc)
+
+/-- **The Coulomb gap is the charge premise.**  If the Coulomb coefficient is the squared source
+charge, `κ = e²`, and `[9]_q[10]_q` is not a zero divisor, then `CoulombScaleGap` for
+`α = q⁻¹/([9][10])` holds exactly when `e² = α₀ ħ_q c_q ħc`. -/
+theorem coulombScaleGap_iff_chargeNormalisation {L : Type*} [CommRing L] [Algebra (Ks δ) L]
+    (D : CoulombData δ) (e2 α α₀ c : L) (hκ : algebraMap (Ks δ) L D.κ = e2)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1)
+    (hreg : ∀ x : L, algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * x = 0 → x = 0) :
+    CoulombScaleGap δ D α ↔ ChargeNormalisation δ e2 α₀ c D.hbarc := by
+  have hαeq : α = α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c) :=
+    sub_eq_zero.mp (hreg _ (alpha_eq_vacuum_mul_hbar_c_q δ α α₀ c hα hα₀ hc))
+  unfold CoulombScaleGap ChargeNormalisation
+  rw [hκ, hαeq]
+
 end QOU.Observations.CoulombReebReturn

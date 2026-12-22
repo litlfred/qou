@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
+Copyright (c) 2026 Frederick Leitner. Released under CC BY 4.0.
 
 # N43: the candidate weight `1/[2]_q` is the framed curl factor on the two-row fibre
 

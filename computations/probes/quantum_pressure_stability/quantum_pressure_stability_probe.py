@@ -8,7 +8,7 @@ AME / measured Q values are comparison only and never feed back.
 import json, os, re, sys
 import sympy as sp
 from mpmath import mp, mpf, pi
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import fmt  # noqa: E402

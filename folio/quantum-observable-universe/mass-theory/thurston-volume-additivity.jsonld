@@ -33,8 +33,7 @@
     "dilogarithm",
     "crossing"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.thurstonVolumeAdditivity",
+  "leanRef": "qou:QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity",
   "text": "thurston-volume-additivity.md",
-  "leanSource": "thurston-volume-additivity.lean",
   "provenance": "authored"
 }

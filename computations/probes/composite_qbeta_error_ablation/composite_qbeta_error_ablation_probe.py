@@ -24,7 +24,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 REPO = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).with_name("composite-qbeta-error-ablation.witness.json")
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
