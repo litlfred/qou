@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-21T19:47:08Z
-updated_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T23:28:00Z
 parent: qou-gwte
 ---
 
@@ -116,3 +116,7 @@ Correction: the curve-area theorem has its own issue, #17606 (not #17575). Owner
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17699 opened for the curve area (n = 5 is this bean's integral). The main question stays open.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The pi^2/(4n) curve area theorem is on main (PR #17699, merged 2026-12-22 23:25 UTC, issue #17606, DR-1915). The bean stays open for its other items.

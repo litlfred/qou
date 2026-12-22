@@ -2,13 +2,13 @@
 # qou-s8gi
 $schema: bean/1.0.0
 title: 'Takata A-polynomial for twist knots (0401068v1): A-poly from Masbaum recurrences — bridge to geometric rho_inf face'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T22:17:25Z
-updated_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T23:28:00Z
 parent: c7vs
 ---
 
@@ -48,3 +48,7 @@ Owner approved one PR with both results (issue #17575), 2026-12-22 20:15Z; opens
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17702 opened.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: the order-4 q-recursion of the coloured Jones tower of 6_1 is on main (PR #17702, merged 2026-12-22 23:26 UTC, issue #17575, DR-1914).
