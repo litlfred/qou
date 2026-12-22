@@ -6,7 +6,7 @@ status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-05T00:40:00Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-22T17:51:02Z
 parent: qou-3fdg
 ---
 
@@ -27,3 +27,7 @@ Claimed. Working on step 1, the degree-8 Lean certificate.
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** the pentagon, hexagon, inversion and group-likeness in Lean in degrees 7 and 8; degree 6 has only the pentagon, in a harness outside the library.
+
+## 2026-12-22T17:51:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Step 1 done, one degree further than asked, on branch claude/project-thread-khtbm3 at 37e49cf3df (owner card open, not on main). `KZLevelTen.lean`: `assocU4_ten` and `GL_ten`, a group-like rational associator modulo words of length 10 (degrees 7 and 8 checked, degree 9 free because the series is even). Every test is evaluated by the Lean kernel through the word-trie evaluator `WordTrie.lean` / `TrieAssociator.lean`; no native_decide. Consequences: the lifting step holds for 3 <= d <= 9 (`steps_expHalfTrunc_le_nine`), KZAssociatorExists reduces to N >= 11, and TowerBase holds for n <= 9.
+**Missing before this can close:** the lifting step at degrees d >= 10. The same evaluator needs about 70 s and 5 GB at degree 8, so degree 10 needs a cheaper test, and the general step needs the theorem, not a computation.
