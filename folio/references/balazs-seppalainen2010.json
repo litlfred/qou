@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "balazs-seppalainen2010",
+  "library": {
+    "docId": "arxiv-math-0608400v3",
+    "dir": "library/arxiv-math-0608400v3",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+  "author": [
+    {
+      "family": "Balázs",
+      "given": "Márton"
+    },
+    {
+      "family": "Seppäläinen",
+      "given": "Timo"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "171",
+  "issue": "2",
+  "page": "1237-1265",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0608400",
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-19, bean qou-wtgy. arXiv:math/0608400v3 (v1 2006-08-15, v3 2008-02-05); journal reference Ann. Math. 171 (2010), No. 2, 1237-1265 from the arXiv abstract page; DOI not verified here (doi.org unreachable), so omitted. Thm 2.2 and Cor. 2.3-2.4: for stationary 1-D ASEP with fixed asymmetry, the variance of the current across a characteristic is of order t^{2/3} and the diffusivity of order t^{1/3}, so a Green-Kubo transport coefficient diverges. Note the paper's q = 1 - p is the ASEP left-jump rate, not the substrate parameter. ACCESS: arXiv assumed 1991-2003 licence (distribution only); recorded by reference, held at library/arxiv-math-0608400v3/ with no text; PDF in litlfred/qou-private uploads (owner ruling 2026-11-25)."
+}

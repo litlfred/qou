@@ -198,7 +198,7 @@ PRODUCTION_WITNESSES = (
 PRODUCTION_BLOCKS = (
     "folio/quantum-observable-universe/particle-interactions/nucleon-from-photons-summary.md",
     "folio/quantum-observable-universe/predicted-spectra/gamma-gamma-generates-particles.md",
-    "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.md",
+    "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md",
     "folio/quantum-observable-universe/particle-interactions/four-term-pair-nucleon.md",
 )
 

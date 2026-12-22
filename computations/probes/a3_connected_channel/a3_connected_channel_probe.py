@@ -150,7 +150,7 @@ def main() -> int:
                                    "arm_b_pct": mm.nstr((Ep * Cev - B) / B * 100, 6)}
         out[A] = row
         print(A, json.dumps(row, indent=1, ensure_ascii=False, default=_mpf_json_default))
-    w = {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
+    w = {"schema": "witness/v1", "scriptFile": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
          "computation": "a3-connected-channel", "audit_only": True, "free_parameters": 0,
          "reads_measured_values": "comparison column only", "q0Anchor": "proton", "convention": "D",
          "result": out}

@@ -36,44 +36,55 @@ frames), and does not improve the ladder's accuracy — the cross-anchor
 instability is 2.3748 % in *both* frames, because it lives in the residual
 rather than the coordinate (`qbeta_h_vs_u_frame_stability_probe`).
 
-Base ring: a generic `Field`, per §7c. Pure algebra — no ordering, no
-`Real.sqrt`, no archimedean content — so it specialises to `ℝ` for free. Note
-`b` is left an arbitrary field element: the identities hold whatever `b` is,
-so nothing here depends on `b = √((h²+3)/(h²+4))`.
+Base ring: a generic `[CommRing R]` with unit deformation parameters `q, q1 : Rˣ`
+(`(q1 : R) = q + 1`), per §7c. Pure algebra — no ordering, no `Real.sqrt`, no
+archimedean or field content — so it specialises to `ℝ` for free. Note `b` is
+left an arbitrary ring element: the identities hold whatever `b` is, so nothing
+here depends on `b = √((h²+3)/(h²+4))`.
 
 -- Ref: [leitner2026] bean `qou-cwin` T1; `computations/qbeta/qbeta_utils.py`
 -- `substrate_ladder_quantities`; PR #5235 (T0/T0.5).
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **`ℏ_q · (q+1) = h`.**
 
 The substrate's two first-order quantities differ by exactly the factor
-`q + 1`: `ℏ_q = (q−1)/q` and `h = q − 1/q = (q²−1)/q`. This is what makes the
+`q + 1`: `ℏ_q = (q−1)·q⁻¹` and `h = q − q⁻¹ = (q²−1)·q⁻¹`. This is what makes the
 frame change exact rather than asymptotic. -/
-theorem hbar_mul_succ_eq_h (q : R) (hq : q ≠ 0) :
-    ((q - 1) / q) * (q + 1) = q - 1 / q := by
-  field_simp
-  ring
+theorem hbar_mul_succ_eq_h (q : Rˣ) :
+    (((q : R) - 1) * (↑q⁻¹ : R)) * ((q : R) + 1) = (q : R) - (↑q⁻¹ : R) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  linear_combination (q : R) * hq
 
-/-- **`u = b·h² / (q+1)²`** — the exact frame-change identity.
+/-- **`u = b·h² · (q+1)⁻²`** — the exact frame-change identity.
 
 `u ∼ h²` is not an approximation near `q = 1`; it holds at every `q`, with
-conversion factor `b/(q+1)²`. At the proton anchor that factor is ≈ 0.1949,
+conversion factor `b · (q+1)⁻²`. At the proton anchor that factor is ≈ 0.1949,
 which is why `u/h²` measures 0.194875 rather than the `√3/8 ≈ 0.2165` its
 `q → 1` limit would suggest. -/
-theorem u_eq_b_mul_h_sq_div (q b : R) (hq : q ≠ 0) (hq1 : q + 1 ≠ 0) :
-    b * ((q - 1) / q) ^ 2 = b * (q - 1 / q) ^ 2 / (q + 1) ^ 2 := by
-  rw [← hbar_mul_succ_eq_h q hq]
-  field_simp
+theorem u_eq_b_mul_h_sq_div (q q1 : Rˣ) (b : R) (hq1 : (q1 : R) = (q : R) + 1) :
+    b * (((q : R) - 1) * (↑q⁻¹ : R)) ^ 2
+      = b * ((q : R) - (↑q⁻¹ : R)) ^ 2 * (↑q1⁻¹ : R) ^ 2 := by
+  have hh : ((q : R) - 1) * (↑q⁻¹ : R) = ((q : R) - (↑q⁻¹ : R)) * (↑q1⁻¹ : R) := by
+    have h1 := hbar_mul_succ_eq_h q
+    rw [← hq1] at h1
+    calc ((q : R) - 1) * (↑q⁻¹ : R)
+        = (((q : R) - 1) * (↑q⁻¹ : R) * (q1 : R)) * (↑q1⁻¹ : R) := by
+          rw [mul_assoc, Units.mul_inv, mul_one]
+      _ = ((q : R) - (↑q⁻¹ : R)) * (↑q1⁻¹ : R) := by rw [h1]
+  rw [hh]
+  ring
 
-/-- **Every `u`-rung is an even `h`-rung: `uᵏ = (b/(q+1)²)ᵏ · h²ᵏ`.**
+/-- **Every `u`-rung is an even `h`-rung: `uᵏ = (b · (q+1)⁻²)ᵏ · h²ᵏ`.**
 
 A `u`-coefficient at order `k` contributes at `h`-order exactly `2k`. So the
 `u`-frame ladder places weight only on **even** `h`-orders, and odd ones are
@@ -83,11 +94,13 @@ unreachable — not unpopulated by choice, but outside the span of any
 This is the exact statement behind "the `u¹` rung is an artifact of expanding
 in a squared variable", and behind the half-integer powers seen when the
 `u`-expansion is pushed past its analytic range. -/
-theorem u_pow_eq_even_h_pow (q b : R) (hq : q ≠ 0) (hq1 : q + 1 ≠ 0) (k : ℕ) :
-    (b * ((q - 1) / q) ^ 2) ^ k
-      = (b / (q + 1) ^ 2) ^ k * (q - 1 / q) ^ (2 * k) := by
-  rw [u_eq_b_mul_h_sq_div q b hq hq1, pow_mul, div_pow, mul_pow, div_pow]
-  ring
+theorem u_pow_eq_even_h_pow (q q1 : Rˣ) (b : R) (hq1 : (q1 : R) = (q : R) + 1) (k : ℕ) :
+    (b * (((q : R) - 1) * (↑q⁻¹ : R)) ^ 2) ^ k
+      = (b * (↑q1⁻¹ : R) ^ 2) ^ k * ((q : R) - (↑q⁻¹ : R)) ^ (2 * k) := by
+  rw [u_eq_b_mul_h_sq_div q q1 b hq1,
+    show b * ((q : R) - (↑q⁻¹ : R)) ^ 2 * (↑q1⁻¹ : R) ^ 2
+      = (b * (↑q1⁻¹ : R) ^ 2) * ((q : R) - (↑q⁻¹ : R)) ^ 2 by ring,
+    mul_pow, ← pow_mul]
 
 /-- **An odd `h`-order cannot be produced by a `u`-rung.**
 

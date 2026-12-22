@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-09-03T04:44:37.114173+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "numpy 2.5.0",
+  "computedAt": "2026-12-16T02:01:23.239031+00:00",
+  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "assertions": [
     {
       "name": "psd_machinery_validated_against_recorded_witness",
@@ -54,26 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 9,
   "computation": "binding-k-convolution-sdp",
   "scriptFile": "binding_k_convolution_sdp_probe.py",
-  "scriptHash": "2b641b53ae48",
-  "scriptCommitSha": "9ed04c3a10dd9b345551c835720d5774e1ec679b",
+  "scriptHash": "22180aa8cd5f",
+  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -188,13 +189,13 @@
           "name": "proton",
           "psd_blocks": 1,
           "blocks": 3,
-          "worst_min_eig": "-0.739224"
+          "worst_min_eig": "-1.166999"
         },
         {
           "name": "neutron",
           "psd_blocks": 1,
           "blocks": 3,
-          "worst_min_eig": "-0.910762"
+          "worst_min_eig": "-1.234879"
         }
       ]
     },
@@ -205,8 +206,8 @@
         "blocks": 11,
         "atom_psd_blocks": 1,
         "K_psd_blocks": 1,
-        "worst_atom_min_eig": "-4.210318",
-        "worst_K_min_eig": "-1.595181",
+        "worst_atom_min_eig": "-1.737363",
+        "worst_K_min_eig": "-1.019699",
         "derived_K_components": 5
       },
       {
@@ -215,8 +216,8 @@
         "blocks": 30,
         "atom_psd_blocks": 1,
         "K_psd_blocks": 2,
-        "worst_atom_min_eig": "-9.531563",
-        "worst_K_min_eig": "-4.265691",
+        "worst_atom_min_eig": "-2.328407",
+        "worst_K_min_eig": "-1.151413",
         "derived_K_components": 7
       },
       {
@@ -225,8 +226,8 @@
         "blocks": 30,
         "atom_psd_blocks": 1,
         "K_psd_blocks": 2,
-        "worst_atom_min_eig": "-10.040628",
-        "worst_K_min_eig": "-3.646531",
+        "worst_atom_min_eig": "-2.666031",
+        "worst_K_min_eig": "-1.190270",
         "derived_K_components": 7
       }
     ]

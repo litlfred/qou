@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kolos1968",
+  "type": "article-journal",
+  "title": "Improved Theoretical Ground-State Energy of the Hydrogen Molecule",
+  "author": [
+    {
+      "family": "Kołos",
+      "given": "W."
+    },
+    {
+      "family": "Wolniewicz",
+      "given": "L."
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": "49",
+  "issue": "1",
+  "page": "404-410",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1669836",
+  "note": "Metadata only, no library copy. Cited by the anharmonic vibrational ladder work (bean qou-zf3c, PR #13600); added with the 2026-12-11 H2 intake."
+}

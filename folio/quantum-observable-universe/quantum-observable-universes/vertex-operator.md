@@ -1,6 +1,6 @@
 Let [$(\mathbf{C}, \varTheta, G, \mathcal{S})$](#ex:c-quantum-universe) be a QOU, let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a :refterm[brane]{#brane} point $p$, and let $\mathcal{R}_p$ be the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$.
 
-The **:defterm[vertex operator algebra]{#vertex-operator}** at $p$ is the triple $(V, Y, |0\rangle)$, with the vacuum state written in :refterm[categorical bra–ket notation]{#categorical-bra-ket} on the weight-zero level $V_0 \subseteq V$. The $\mathbb{Z}_{\geq 0}$-graded state space is the Hecke tower on which the modes below act:
+The **:defterm[vertex operator algebra]{#vertex-operator}** at $p$ is the triple $(V, Y, v_{\mathrm{vac}})$, with the vacuum vector $v_{\mathrm{vac}}$ in the weight-zero level $V_0 \subseteq V$. The $\mathbb{Z}_{\geq 0}$-graded state space is the Hecke tower on which the modes below act:
 
 $$
   V = \bigoplus_{n \geq 0} V_n, \qquad V_n = H_n,
@@ -22,4 +22,4 @@ $$
 
 for $m \in \mathbb{Z}$; negative powers are polynomials in $\sigma_n$, since $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$, so a mode with $m < 0$ is a combination of the modes with $m \geq 0$. Each mode is a right $H_n$-module map, and nothing makes it commute with left multiplication by $H_n$. The Hecke relation gives $a_{m+2} = (q - q^{-1})\, a_{m+1} + a_m$, so every mode is a combination of the two channel modes $a_0$ and $a_1$. The Markov trace of the insertion is the trace of its mode at the vacuum, $\mathrm{tr}_M\bigl(a\,\sigma_n^{m}\bigr) = \mathrm{tr}_n\bigl(a_m(1)\bigr)$; the scalar $\mathrm{tr}_M\bigl(\check{R}_{(a)} z^m\bigr)$ is a trace and not itself an operator.
 
-The vacuum is the unknot unit ket $|0\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \in H_0$. The translation operator $T = L_{-1} = \iota \colon V_n \to V_{n+1}$ advances one level in the tower.
+The vacuum vector is the unknot unit $v_{\mathrm{vac}} \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \in H_0$. The translation operator $T = L_{-1} = \iota \colon V_n \to V_{n+1}$ advances one level in the tower.

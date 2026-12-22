@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "64b6057cfdd7",
+          "ts": "cf9fa3a21d0f",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:24:26.503Z",
+        "reviewed_sha": "276af9ab3056ce19f7c6b32187aa386040dff89b",
+        "notes": "Independent agent review 2026-12-18 (not an author). Items 1-3 match gmor_n40_strange_law(+_of_regular, IsLeftRegular B = B non-zero-divisor), gmor_n40charged_strange_law, n40_p7_incompatible(_q)/obstruction_at_one in QOU/StandardModel/StrangeRatioFromKaonPionCore.lean. Hypotheses stated: LO GMOR flagged external, N40 Selected row named, core=QCD-ratio identification named, isospin-averaged vs charged reading, B regular only for the cancelled form; q*qinv=1 not needed (polynomial identities). All three linear_combination certificates re-derived with an independent sympy script; q=1 obstruction 27-23=4; witness (B=1,mu=md=1,ms=23, core 12) checked; field form (1+x)/2=r <=> x=2r-1. No empirical values in the proof (toy integers in the non-vacuity witness only). Minor fix applied by reviewer: closing remark claimed the retired postulate 'cannot hold ... unless B(m_u+m_d)=0' without the needed condition; added 'whenever 3[3]_q^2-2[3]_q[4]_q+1 is not a zero divisor (at q=1 it is 4)'. Scheme caveat (LO meson scheme, not MSbar) is honest. Lean NOT compiled: no Lean toolchain in the review container; validation stays not_checked."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T16:24:26.503Z"
+}

@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+import functools
 import json
 import sys
 from pathlib import Path
@@ -50,12 +51,11 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 
 import pyhecke_native  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
-from mass_at_3A_proper import dim_q, qfac  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 
 B_AME = {
@@ -64,6 +64,7 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
@@ -97,13 +98,54 @@ def alpha_k_base(k: int) -> mp.mpf:
     return mp.mpf(str(M_E_MEV)) * 8 * G
 
 
+def _hooks(shape: tuple[int, ...]) -> list[int]:
+    conj = [sum(1 for r in shape if r > c) for c in range(shape[0])]
+    return [shape[i] - j + conj[j] - i - 1
+            for i in range(len(shape)) for j in range(shape[i])]
+
+
+@functools.lru_cache(maxsize=None)
+def _qint_mp(k: int) -> mp.mpf:
+    return (Q0 ** k - (1 / Q0) ** k) / (Q0 - 1 / Q0)
+
+
+@functools.lru_cache(maxsize=None)
+def qfac(n: int, _q=None) -> mp.mpf:
+    out = mp.mpf(1)
+    for k in range(1, n + 1):
+        out *= _qint_mp(k)
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def dim_q(shape: tuple[int, ...], _q=None) -> mp.mpf:
+    shape = tuple(shape)
+    num = qfac(sum(shape))
+    den = mp.mpf(1)
+    for hk in _hooks(shape):
+        den *= _qint_mp(hk)
+    return num / den
+
+
+@functools.lru_cache(maxsize=None)
+def _chi_lambda_braid_mpfr_cached(
+    shape_t: tuple[int, ...],
+    word_t: tuple[tuple[int, int], ...],
+    q_str: str,
+    dps: int,
+) -> str:
+    return pyhecke_native.chi_lambda_braid_mpfr(
+        list(shape_t), [(int(s), int(g)) for (s, g) in word_t], q_str, dps
+    )
+
+
 def chi_lambda_braid_via_rust(shape, braid_word_signed, q_mp):
     """chi_lambda(beta) via the MPFR native entry (2026-11-21); was the f64
     `chi_lambda_braid` at float(q), which capped every B_MeV at ~1e-16."""
-    word = [(int(s), int(g)) for (s, g) in braid_word_signed]
+    word = tuple((int(s), int(g)) for (s, g) in braid_word_signed)
     dps = mp.mp.dps
-    return mp.mpf(pyhecke_native.chi_lambda_braid_mpfr(
-        list(shape), word, mp.nstr(q_mp, dps + 5), dps))
+    q_str = mp.nstr(q_mp, dps + 5)
+    return mp.mpf(_chi_lambda_braid_mpfr_cached(tuple(shape), word, q_str, dps))
 
 
 def fr_pullback_weights_k3(by_partition, n_strands, q_f64,
@@ -217,13 +259,13 @@ def compute_B_with_variant(atom, variant):
     return {
         # Full precision end to end since 2026-11-21: the characters come
         # from chi_lambda_braid_mpfr and dim_q/qfac take the mpf q.
-        "B_MeV": fmt(B_MeV), "B_AME_MeV": fmt(B_ame),
+        "B_MeV": fmt(B_MeV), "B_AME_MeV": fmt_datum(B_ame, AME_SIG[atom]),
         "ratio_pred_over_AME": B_MeV / B_ame,
     }
 
 
 def main() -> int:
-    set_compute_dps(30)
+    set_compute_dps(85)
     builder = WitnessBuilder("fr-pullback-cosh-h")
     builder.set_description(
         "Phase 5h: probe whether injecting Phase 5b's cosh(h) correction "
@@ -234,14 +276,14 @@ def main() -> int:
         "weight×cosh(h). K_3* = 4_1 fixed; baseline 1.551× (PR #826)."
     )
     builder.set_content_block("conj:alpha-cosh-h-z-step-correction")
-    builder.add_parameter("q_0", str(Q0))
+    builder.add_parameter("q_0", fmt(Q0))
     builder.add_parameter("K_3_star", "4_1")
 
-    q_mp = mp.mpf(str(Q0))
+    q_mp = Q0
     h_val = q_mp - 1 / q_mp
     cosh_h = mp.cosh(h_val)
-    builder.add_parameter("h", str(h_val))
-    builder.add_parameter("cosh_h", str(cosh_h))
+    builder.add_parameter("h", fmt(h_val))
+    builder.add_parameter("cosh_h", fmt(cosh_h))
     print(f"  q_0 = {float(Q0):.6f}, h = {float(h_val):.6f}, cosh(h) = {float(cosh_h):.6f}\n")
 
     variants = [
@@ -264,23 +306,23 @@ def main() -> int:
                 per_atom[atom] = r
                 ratios.append(r["ratio_pred_over_AME"])
         pos = [x for x in ratios if x > 0]
-        var = max(pos) / min(pos) if len(pos) >= 2 else float("inf")
+        var = max(pos) / min(pos) if len(pos) >= 2 else mp.inf
         results[variant] = {"per_atom": per_atom, "variance_max_min": var}
     # serialise the mpf ratios/variances with fmt only at the witness edge
     def _ser(o):
         if isinstance(o, mp.mpf):
-            return fmt(o)
+            return fmt(o) if mp.isfinite(o) else "inf"
         if isinstance(o, dict):
             return {k: _ser(v) for k, v in o.items()}
         return o
 
     baseline_var = results["baseline"]["variance_max_min"]
-    print(f"=== Variant comparison (vs K_3*=4_1 baseline, variance {baseline_var:.4f}×) ===\n")
+    print(f"=== Variant comparison (vs K_3*=4_1 baseline, variance {float(baseline_var):.4f}×) ===\n")
     print(f"  {'variant':<32} {'variance':>10}  vs baseline")
     for variant in variants:
         v = results[variant]["variance_max_min"]
-        delta = (baseline_var - v) / baseline_var * 100 if v != float("inf") else 0.0
-        print(f"  {variant:<32} {v:>10.4f}  ({delta:+.2f}%)")
+        delta = (baseline_var - v) / baseline_var * 100 if mp.isfinite(v) else mp.mpf(0)
+        print(f"  {variant:<32} {float(v):>10.4f}  ({float(delta):+.2f}%)")
 
     # Find best non-baseline variant
     non_baseline_variants = [v for v in variants if v != "baseline"]
@@ -290,15 +332,15 @@ def main() -> int:
     delta_pct = (baseline_var - best_var) / baseline_var * 100
 
     print(f"\n  BEST cosh(h)-injection variant: {best_variant}")
-    print(f"  Variance: {best_var:.4f}× (vs baseline {baseline_var:.4f}×, {delta_pct:+.2f}%)")
-    if delta_pct > 1.0:
-        verdict = f"cosh(h)-injection HELPS at {best_variant}; +{delta_pct:.1f}%"
-    elif delta_pct > -1.0:
+    print(f"  Variance: {float(best_var):.4f}× (vs baseline {float(baseline_var):.4f}×, {float(delta_pct):+.2f}%)")
+    if delta_pct > 1:
+        verdict = f"cosh(h)-injection HELPS at {best_variant}; +{float(delta_pct):.1f}%"
+    elif delta_pct > -1:
         verdict = (f"cosh(h)-injection is NEUTRAL (best variant {best_variant} "
-                   f"changes variance by {delta_pct:+.1f}% — within noise)")
+                   f"changes variance by {float(delta_pct):+.1f}% — within noise)")
     else:
         verdict = (f"cosh(h)-injection REGRESSES at every tested variant; "
-                   f"best is still {best_variant} at {delta_pct:+.1f}%")
+                   f"best is still {best_variant} at {float(delta_pct):+.1f}%")
     builder.add_data("verdict", verdict)
     builder.add_data("results", _ser(results))
     builder.add_data("best_variant", best_variant)
@@ -308,13 +350,13 @@ def main() -> int:
 
     builder.add_assertion(
         "best_variance_finite",
-        computed=best_var if best_var != float("inf") else mp.mpf(10) ** 9,
-        expected=mp.mpf(0),
-        tolerance=mp.mpf(10),
+        computed=fmt(best_var) if mp.isfinite(best_var) else fmt(mp.mpf(10) ** 9),
+        expected="0",
+        tolerance="10",
         unit="variance",
         source=(
             f"cosh(h) injection probe — all 6 variants completed; "
-            f"best variant '{best_variant}' at variance {best_var:.4f}×."
+            f"best variant '{best_variant}' at variance {float(best_var):.4f}×."
         ),
     )
 

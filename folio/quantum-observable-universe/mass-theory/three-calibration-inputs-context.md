@@ -1,8 +1,8 @@
 | ID | Canonical observable | canonical proxy | What it fixes | DOF of $H^1 = 2(W \otimes \mathrm{sgn})$ |
 |----|-----------|-------------|--------------|-------------------|
-| **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
-| **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
-| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG \cite{pdg2024}); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
+| **$\mathrm{Cal}_e$** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
+| **$\mathrm{Cal}_q$** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
+| **$\mathrm{Cal}_\pi$** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG \cite{pdg2024}); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
 
 All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes \mathrm{sgn})$
 (rank-2 $W$-plane scale + modulus, plus one orthogonal class: $2+1=3$),
@@ -10,18 +10,18 @@ All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes
 
 The three canonical inputs are **weak-sector observables** — a leptonic
 mass scale and two bar-parity channels $(m_\mathfrak{e}, P_{\mathrm{skew}}^{\beta},
-P_{\mathrm{avg}}^{\pi})$, entering at successive orders $h^0, h^2, h^3$. They
+P_{\mathrm{avg}}^{\pi})$, entering at successive orders $h^0, h^2, h^3$. A reading pairs each input with the scale of one gauge force: $m_\mathfrak{e}$ with $\alpha_{\mathrm{EM}}$ sets the electromagnetic scale, $P_{\mathrm{skew}}^{\beta}$ carries the Fermi constant and so the weak scale, and the pion channel carries the strong scale through the pion decay constant $f_\pi$, which is how lattice QCD fixes $\alpha_s$ \cite{bruno2017-qcd-lambda3}; the pion mass alone cannot, since $m_\pi^2$ is proportional to the light-quark masses \cite{gellmannoakesrenner1968}. This pairing is a reading, not a derived result: the strong leg needs a derived $\Lambda_{\mathrm{QCD}}/f_\pi$, which the framework does not yet supply. They
 are read off their most precisely measured **proxies** — the masses
 $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
 (dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
-— the ideal proxy for CAL-2. The computed values take the numerical pin on
+— the ideal proxy for $\mathrm{Cal}_q$. The computed values take the numerical pin on
 the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead.
 
-$\mathfrak{Q}_\beta$ is the measured proxy for CAL-2, a calibration cross-check
+$\mathfrak{Q}_\beta$ is the measured proxy for $\mathrm{Cal}_q$, a calibration cross-check
 ([calibration inputs](#rem:calibration-inputs)). Because the modulus is overdetermined,
 $\mathfrak{Q}_\beta$ and the lepton ratio $m_\mu/m_\mathfrak{e}$ are
-alternative handles on the *same* CAL-2 — whichever is used to pin $q_0$,
+alternative handles on the *same* $\mathrm{Cal}_q$ — whichever is used to pin $q_0$,
 the other becomes a cross-check prediction. In the
 **Physical-Observations** layer $q_0$ may instead be anchored on the
 more-precise proton ratio $m_p/m_\mathfrak{e}$ (the
@@ -36,33 +36,33 @@ $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ —
 namely the three Wedderburn blocks (sym, std, alt) of
 $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderburn)).*
 
-## Allowed substitutions
+**Allowed substitutions**
 
-- $q_0$ is a canonical constant *only* via CAL-2; downstream compute
+- $q_0$ is a canonical constant *only* via $\mathrm{Cal}_q$; downstream compute
   must carry $q_0$ symbolically as long as possible and substitute
-  the CAL-2 exact algebraic values at the final reporting step.
+  the $\mathrm{Cal}_q$ exact algebraic values at the final reporting step.
 - $\mathfrak{E}_0$ has two Convention U-1 candidate backup forms (built from
   $(m_e, q_0)$ with no fourth empirical input; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
   and one CODATA \cite{codata2022}
   cross-check, with the two candidate forms related by the full-tower factor $1/(1-\hbar_q^2)$:
     - $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV
-      (order-zero backup, CAL-1 + CAL-2 only),
+      (order-zero backup, $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$ only),
     - $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV
-      (tower-summed backup, CAL-1 + CAL-2 only),
-    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})| \approx 4.155$ MeV
-      (CAL-2 cross-check via CODATA).
+      (tower-summed backup, $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$ only),
+    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 7.364$ MeV
+      ($\mathrm{Cal}_q$ cross-check via CODATA).
   See the [notation register](../notation/notation-register.md) energy
   row and the [collisions note](../notation/notation-collisions.md)
   for the convention $\mathfrak{E}_0 \neq \mathfrak{Q}_\beta(n)$ (they differ by
-  the dimensionless factor $1/|\Delta(\mathrm{net})| \approx 5.31$).
+  the dimensionless factor $1/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 9.41$).
 - $m_e$ enters as the unique dimensional bridge from $\mathbb{Q}(q_0)$
   to MeV.
 
-## Forbidden substitutions
+**Forbidden substitutions**
 
 The framework forbids:
 
-- *Free parameters* beyond CAL-1, CAL-2, CAL-3.
+- *Free parameters* beyond $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, $\mathrm{Cal}_\pi$.
 - *Coefficient fits* to AME \cite{ame2020}, CODATA, PDG, or any external dataset
   (e.g. "ad hoc" or "approx" tags on Bethe-Weizsäcker coefficients
   must be derived to symbolic $\mathbb{Q}(q_0)$ form, not retained
@@ -72,18 +72,18 @@ The framework forbids:
   derived from Bring's surface period structure or the BB / LR
   homological framework).
 - *A second pinning of $q_0$*. The aether uncertainty floor
-  $\delta q_0$ propagated from CODATA $m_\mu/m_e$ is a CAL-2 cross-check;
+  $\delta q_0$ propagated from CODATA $m_\mu/m_e$ is a $\mathrm{Cal}_q$ cross-check;
   it may not be supplemented by independent fits to $m_e$, $m_\mu$,
   $m_\tau$, or any other mass.
-- *A second hadronic scale*. $m_{\pi^{\pm}}$ is the CAL-3 proxy; the
-  candidate hadronic energy scale $\mathfrak{E}_0$ is formed from CAL-1 + CAL-2
+- *A second hadronic scale*. $m_{\pi^{\pm}}$ is the $\mathrm{Cal}_\pi$ proxy; the
+  candidate hadronic energy scale $\mathfrak{E}_0$ is formed from $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$
   under Convention U-1 without a fourth empirical input,
-  and $\mathfrak{Q}_\beta(n)$ is the CAL-2 proxy — neither is an
+  and $\mathfrak{Q}_\beta(n)$ is the $\mathrm{Cal}_q$ proxy — neither is an
   independent fourth input. Proton mass, neutron mass,
   and all nuclear binding energies must be derived from
   $\{m_e, q_0, m_{\pi^{\pm}}\}$, not introduced as inputs.
 
-## (Co)homological alignment
+**(Co)homological alignment**
 
 The Wedderburn-Artin decomposition
 $H_3(R, q) \cong M_1^{\mathrm{sym}} \oplus M_2^{\mathrm{std}} \oplus M_1^{\mathrm{alt}}$
@@ -96,9 +96,9 @@ The calibration map is:
 
 | Wedderburn block | Calibration | Role |
 |------------------|-------------|------|
-| $\mathrm{alt}$ ($\lambda = (1^3)$) | CAL-2: $P_{\mathrm{skew}}^{\beta}$ (proxy $m_\mu/m_e$) $\mapsto q_0$ | Sets the deformation scale (alt is the "antisymmetric" / antimatter channel; $q_0 = 1$ collapses it). |
-| $\mathrm{std}$ ($\lambda = (2,1)$) | CAL-1: $m_e$ | Sets the leptonic mass quantum (std is the 2-dimensional "matter" channel where $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$). |
-| $\mathrm{sym}$ ($\lambda = (3)$) | CAL-3: $P_{\mathrm{avg}}^{\pi}$ (proxy $m_{\pi^{\pm}}$) | Sets the chiral / Goldstone scale (sym is the "all crossings positive" / hadronic channel). The pion mass is the pseudo-Goldstone boson of broken chiral $\mathrm{SU}(2)_A$; its mass encodes the chiral condensate $\langle\bar{q}q\rangle^{1/3} \approx 240\;\mathrm{MeV}$ which is absent from $(m_e, q_0)$. $\mathfrak{Q}_\beta(n)$ is the measured proxy for CAL-2, a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). |
+| $\mathrm{alt}$ ($\lambda = (1^3)$) | $\mathrm{Cal}_q$: $P_{\mathrm{skew}}^{\beta}$ (proxy $m_\mu/m_e$) $\mapsto q_0$ | Sets the deformation scale (alt is the "antisymmetric" / antimatter channel; $q_0 = 1$ collapses it). |
+| $\mathrm{std}$ ($\lambda = (2,1)$) | $\mathrm{Cal}_e$: $m_e$ | Sets the leptonic mass quantum (std is the 2-dimensional "matter" channel where $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$). |
+| $\mathrm{sym}$ ($\lambda = (3)$) | $\mathrm{Cal}_\pi$: $P_{\mathrm{avg}}^{\pi}$ (proxy $m_{\pi^{\pm}}$) | Sets the chiral / Goldstone scale (sym is the "all crossings positive" / hadronic channel). The pion mass is the pseudo-Goldstone boson of broken chiral $\mathrm{SU}(2)_A$; its mass encodes the chiral condensate $\langle\bar{q}q\rangle^{1/3} \approx 240\;\mathrm{MeV}$ which is absent from $(m_e, q_0)$. $\mathfrak{Q}_\beta(n)$ is the measured proxy for $\mathrm{Cal}_q$, a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). |
 
 This is the meaning of "aligned to (co)homology": the three
 calibrations correspond bijectively to the three irreducible
@@ -109,6 +109,6 @@ number of calibrations would require deforming the categorical
 aether to a different on-shell quotient, which would no longer
 satisfy the QOU axioms.
 
-## Comparison with the Standard Model
+**Comparison with the Standard Model**
 
 How these three calibrations stand against the twenty-six free parameters of the Standard Model, and why a fourth calibration would falsify the framework, is explained in [calibration inputs](#rem:calibration-inputs).

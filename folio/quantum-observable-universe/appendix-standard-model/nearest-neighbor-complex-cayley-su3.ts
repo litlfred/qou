@@ -19,6 +19,15 @@ export default theorem({
     "kobayashi-maskawa1973",
   ],
   proofs: ["prf:nearest-neighbor-complex-cayley-su3"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_row36_thetabar_n47_probe.py",
+    witness:
+      "computations/standard_model/sm-row36-thetabar-n47.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   tags: [
     "appendix",
     "standard-model",

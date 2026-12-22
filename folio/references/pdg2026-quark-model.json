@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pdg2026-quark-model",
+  "type": "chapter",
+  "title": "Quark Model",
+  "author": [
+    {
+      "family": "Amsler",
+      "given": "C."
+    },
+    {
+      "family": "Crede",
+      "given": "V."
+    },
+    {
+      "family": "DeGrand",
+      "given": "T."
+    }
+  ],
+  "container-title": "Review of Particle Physics (F. Takahashi et al., Particle Data Group), Int. J. Mod. Phys. A 41, 2630011",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "15",
+  "URL": "https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-quark-model.pdf",
+  "note": "Review 15 of the 2026 Review of Particle Physics, revised August 2025. The standard short reference for the eightfold way and the quark model. Cited in Volume II as further reading."
+}

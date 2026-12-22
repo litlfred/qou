@@ -89,6 +89,26 @@
         "reviewed_at": "2026-12-07T23:38:59.055Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "pn_averaging_bar_iff (criterion (c + cbar - 1) h = 0), pn_averaging_unique (constant c, h != 0 forces 2c = 1) and pn_averaging_uniform_bar (z - h/2 bar-invariant), over a field with q != 0, q^2+1 != 0 as stated; bar z = z - h is pnZD_inv. Narrative computes the same difference."
+      },
+      {
+        "field_hash": {
+          "md": "91ff0c6de18d",
+          "ts": "4aa2dd94a8a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:rc-drain-i-p-2026-12-07 at 2026-12-07T23:38:59.055Z (md hash 3db572372875) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:rc-drain-i-p-2026-12-07",
+          "reviewed_at": "2026-12-07T23:38:59.055Z",
+          "md": "3db572372875"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

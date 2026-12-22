@@ -43,7 +43,7 @@
   ],
   "checks_passed": 7,
   "checks_total": 7,
-  "computedAt": "2026-10-13T15:18:32.526616+00:00",
+  "computedAt": "2026-12-19T07:21:21.304056+00:00",
   "constants": {
     "A": "3.603377725719857264313303015738948753938",
     "J": "64.03555470604819208693320912160764285197",
@@ -830,5 +830,9 @@
       "n": 40,
       "r": 4
     }
-  ]
+  ],
+  "engine": "python",
+  "scriptFile": "rev_bounded_excess_upper_bound_probe.py",
+  "scriptHash": "3605da9ffb11",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

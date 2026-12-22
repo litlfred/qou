@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vakil-foag2023",
+  "type": "book",
+  "title": "The Rising Sea: Foundations of Algebraic Geometry",
+  "author": [
+    {
+      "family": "Vakil",
+      "given": "Ravi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "note": "Public draft dated July 31, 2023, \\url{https://math.stanford.edu/~vakil/216blog/}. Cited in skills/local/section-overview.md as an exposition exemplar (fair use, owner request 2026-12-18). Metadata read from the draft's title page; review status unreviewed until a human validates it."
+}

@@ -12,11 +12,12 @@
   ],
   "label": "prf:shaped-tetrahedra-qsc-and-nonabelian-stokes",
   "kind": "proof",
-  "title": "Whiskered facet cancellation on $\\Delta^3$, polynomial coordinate commutators in $U_3(R)$ and $U_4(R)$, quadratic square-zero elimination, and cusp unit cancellation",
+  "title": "Basepoint-conjugated facet cancellation on $\\Delta^3$, polynomial coordinate commutators in $U_3(R)$ and $U_4(R)$, quadratic square-zero elimination, and cusp unit cancellation",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes",
+  "leanVerified": true,
   "text": "shaped-tetrahedra-qsc-and-nonabelian-stokes-proof.md",
   "provenance": "authored"
 }

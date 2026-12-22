@@ -60,8 +60,8 @@ Stages `T0..T2` (`[CommRing R]`, `0` `Matrix`, `0` `ModuleCat`, `0` `LinearMap`,
      and bypassing 2D Podleś `cross_vanishes_of_anticomm`), with classical round-`S³` doubled
      Levi-Civita eigenvalues `2n + 3` and `−(2n + 1)` (`gap = 4(n + 1)`).
    * `n5_generation_ladder_welded_to_n1_photon_vertex` and `n8_minimal_chiral_two_braid_forced`:
-     weld both `N5` generation steps `(e → μ, μ → τ)` to `N1`'s chiral photon vertex `V = σ₀σ₁⁻¹`
-     at Stage `T0` and derive `N8` (`σ₁^{±1} ∈ B₂`) from minimal chiral one-component closure.
+     weld the `N5` step `e → μ` to `N1`'s chiral photon vertex `V = σ₀σ₁⁻¹` and identify the step
+     `μ → τ` as the pure full twist `σ₀²` (ruled tau word `σ₀⁶σ₁⁻¹`) at Stage `T0` and derive `N8` (`σ₁^{±1} ∈ B₂`) from minimal chiral one-component closure.
 -/
 
 namespace QOU.PreTranscription.PostLandingNTableClosures
@@ -392,16 +392,16 @@ theorem woronowicz3D_zero_drift_fixes_reeb_lift_and_splitting
     exact ⟨by linear_combination -2 * hq2, by linear_combination -2 * qi2 * hq2⟩
 
 /-- **Stage-`T0` Generation-Step Welding (`N5 → N1`) and Minimal Chiral 2-Braid (`N8 → N26 + N37`):**
-In any 3-strand Artin braid target `B`, both `N5` generation connectors `β_μ β_e⁻¹` and
-`β_τ β_μ⁻¹` shift/conjugate to `N1`'s chiral photon vertex `V = σ₀ σ₁⁻¹` (whose square and cube
-give `4₁` and the Borromean core `V³`), while among all two-strand words of length `≤ 2`, the
+In any 3-strand Artin braid target `B`, the `N5` generation connector `β_μ β_e⁻¹` conjugates to
+`N1`'s chiral photon vertex `V = σ₀ σ₁⁻¹` (whose square and cube give `4₁` and the Borromean core
+`V³`) and the connector `β_τ β_μ⁻¹` of the ruled tau word `σ₀⁶σ₁⁻¹` is the full twist `σ₀²`, while among all two-strand words of length `≤ 2`, the
 one-component chirally asymmetric closures are uniquely `nu` and `nuBar`. -/
 theorem n5_and_n8_welded_to_photon_vertex_and_minimal_chiral_closure
     {G : Type*} [Group G] (B : QOU.MassTheory.MuonN5ConnectorAndFrechet.ArtinB3Target G)
     (w : QOU.StandardModel.StrandComponentLedger.Word)
     (hw : w ∈ QOU.StandardModel.StrandComponentLedger.twoStrandShort) :
     ((B.σ₀ ^ 2)⁻¹ * B.muonElectronConnector * B.σ₀ ^ 2 = B.pseudoAnosovV ∧
-      B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV ∧
+      B.tauMuonConnector = B.σ₀ ^ 2 ∧
       (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 2) * B.σ₀ ^ 2 = B.figureEightBraid ∧
       (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 3) * B.σ₀ ^ 2 = B.borromeanCoreBraid) ∧
     ((QOU.StandardModel.StrandComponentLedger.numComponents 2 w = 1 ∧
@@ -409,7 +409,7 @@ theorem n5_and_n8_welded_to_photon_vertex_and_minimal_chiral_closure
       (w = QOU.StandardModel.StrandComponentLedger.nu ∨
         w = QOU.StandardModel.StrandComponentLedger.nuBar)) := by
   exact ⟨⟨B.conj_muonElectronConnector_eq_V,
-      (B.tauMuonConnector_shifted_eq_V).2,
+      B.tauMuonConnector_eq_sig0_sq,
       B.conj_muonElectronConnector_sq_eq_figureEight,
       B.conj_muonElectronConnector_cube_eq_borromean⟩,
     QOU.StandardModel.StrandComponentLedger.minimal_chiral_two_strand_closure_iff w hw⟩

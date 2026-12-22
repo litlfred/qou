@@ -65,7 +65,11 @@
  "inputs_note": "per_row.json rows are float64 comparison targets (AME via need); terms computed at 80 dps",
  "scope": "(a) diagnostic; nothing wired; no fitted scale proposed",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "sector_share_probe.py",
+ "scriptHash": "4cc664813cb4",
+ "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
  "addendum_post_hoc": {
   "frac_SSE_removed_r0_by_pauli_fixed": "0.637145",
   "frac_SSE_removed_r0_by_S1_fixed": "0.32117",
@@ -85,5 +89,8 @@
   },
   "corr_S1_pauli": "0.954009",
   "fitted_S1_a_eff_MeV": "8.0246213"
- }
+ },
+ "scriptCommitSha": "fafe1566a47b788dcaf8ad28aebf4e2a9787e313",
+ "computedAt": "2026-12-19T12:51:34.619591+00:00",
+ "durationMs": 0
 }

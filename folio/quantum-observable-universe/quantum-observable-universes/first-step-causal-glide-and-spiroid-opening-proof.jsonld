@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
   "leanRef": "qou:QOU.Core.CausalGlideAndSpiroidOpening.universal_first_step_causal_glide_and_spiroid_opening",
+  "leanVerified": true,
   "text": "first-step-causal-glide-and-spiroid-opening-proof.md",
   "provenance": "authored"
 }

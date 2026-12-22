@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBMulConj
 
 /-!
 # `PhiBFibreExtension`, step 1 of 3: `offAxis_bridge`

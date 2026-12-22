@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.Abel
@@ -2343,6 +2344,83 @@ lemma detVC_antisym (u : Rˣ) :
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;>
     simp [wtV, lorentzForm, eb]
 
+/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+
+/-- The coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁ : R → V ⊗ V`, adjoint to `detVL`. -/
+noncomputable def coformVL : R →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
+  LinearMap.toSpanSingleton R _ (eb 1 ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1)
+
+@[simp] lemma coformVL_apply (r : R) :
+    coformVL r = r • ((eb 1 : Fin 2 → R) ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1) := rfl
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_left_V :
+    (TensorProduct.rid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).toLinearMap ∘ₗ
+      coformVL.rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.lid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, coformVL_apply, TensorProduct.smul_tmul',
+    TensorProduct.sub_tmul, map_sub, map_smul, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul,
+    TensorProduct.rid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_right_V :
+    (TensorProduct.lid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).symm.toLinearMap ∘ₗ
+      coformVL.lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.rid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, coformVL_apply, TensorProduct.tmul_smul,
+    TensorProduct.tmul_sub, map_sub, map_smul, TensorProduct.assoc_symm_tmul,
+    LinearMap.rTensor_tmul, TensorProduct.lid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+/-- The coform as a morphism `𝟙 ⟶ V ⊗ V`; it has weight `(−1,0) + (1,0) = 0`. -/
+noncomputable def coformVC (u : Rˣ) : 𝟙_ (CartanCat R u) ⟶ (objVf u ⊗ objVf u) :=
+  mkHomUnitTo u (objVf u ⊗ objVf u) coformVL (by
+    change (((mkBasisObj (R := R) u wtV ⊗ mkBasisObj u wtV).wtProj 0).hom) (coformVL (1 : R)) =
+      coformVL (1 : R)
+    rw [coformVL_apply, one_smul, LinearMap.map_sub, tensorProj_eb_tmul, tensorProj_eb_tmul]
+    simp [wtV])
+
+lemma coformVC_snake_left (u : Rˣ) :
+    (λ_ (objVf (R := R) u)).inv ≫ coformVC u ▷ objVf u ≫ (α_ _ _ _).hom ≫
+      objVf u ◁ (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ≫ (ρ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_hom_hom, CartanCat.leftUnitor_inv_hom, CartanCat.rightUnitor_hom_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_hom_eq, leftUnitor_inv_eq, rightUnitor_hom_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_left_V
+
+lemma coformVC_snake_right (u : Rˣ) :
+    (ρ_ (objVf (R := R) u)).inv ≫ objVf u ◁ coformVC u ≫ (α_ _ _ _).inv ≫
+      (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ▷ objVf u ≫ (λ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_inv_hom, CartanCat.leftUnitor_hom_hom, CartanCat.rightUnitor_inv_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_inv_eq, leftUnitor_hom_eq, rightUnitor_inv_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_right_V
+
+/-- The transcribed coform is the determinant coform of `R²`. -/
+lemma transcribedCoformC_eq (u : Rˣ) :
+    MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u) =
+      MathlibExt.VacuumAlgebra.detCoform R := by
+  change coformVL (R := R) (1 : R) = _
+  rw [coformVL_apply, one_smul]
+  rfl
+
 /-! ### Assembling `qFaithfulQOU` & Proving Strict Non-Symmetry and `V`–`Ad(A)` Monodromy -/
 
 /-- **The `q`-Faithful Non-Symmetric Quantum Observable Universe Witness (`0 sorry`):**
@@ -2351,7 +2429,7 @@ With finite Wedderburn semisimplicity factored into `SemisimpleBlockData` (`qou-
 (kept at the 4-hypothesis signature below for exact compatibility with `exists_instance`, while
 `qFaithfulSemisimpleBlockData` discharges `SemisimpleBlockData` from `IsUnit (q - qinv)` and
 `IsUnit (6 : R)`). -/
-noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (_hcasimir : IsUnit (q - qinv))
     (_hsix : IsUnit (6 : R))
@@ -2381,12 +2459,20 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
     twistScalarInv := qinv
     twistScalar_mul_inv := hq
     twist_fundamental := twist_objVf u
-    exteriorSquare_antisym := detVC_antisym u }
+    exteriorSquare_antisym := detVC_antisym u
+    coform := coformVC u
+    coform_snake_left := coformVC_snake_left u
+    coform_snake_right := coformVC_snake_right u
+    vacuumNoetherian := by
+      change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+        (MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
+      rw [transcribedCoformC_eq]
+      exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R }
 
 /-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
 Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
 (invertible from `IsUnit (6 : R)`) and quantum dimension `q - qinv` (`hcasimir`). -/
-noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2414,7 +2500,7 @@ noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv
 /-- **Main Existence Theorem (`nonempty_qFaithfulQOU`, `0 sorry`):**
 Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` under the ring-genericity hypotheses of
 `prop:quantum-observable-universe-exists`. -/
-theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2503,7 +2589,7 @@ namespace QOU.Core
 /-- Compiled library entry point for `qou:QOU.Core.QuantumObservableUniverse.exists_instance`
 (`quantum-observable-universe-exists.ts`). -/
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] (q qinv : R)
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))

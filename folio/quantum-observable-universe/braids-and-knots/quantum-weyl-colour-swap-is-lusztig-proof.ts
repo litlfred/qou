@@ -1,6 +1,7 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
+  sketch: false,
   label: "prf:quantum-weyl-colour-swap-is-lusztig",
   of: "prop:quantum-weyl-colour-swap-is-lusztig",
   title: "Proof that the explicit colour swap is Lusztig's quantum Weyl element",
@@ -8,6 +9,7 @@ export default proof({
   lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" },
   cites: ["lusztig1993"],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Reviewed as a full proof (bean qou-skf0, 2026-12-18): the QA sketch-candidate flag was checked; any deferred step is written out here, or the flagged wording is commentary outside the proof." },
     {
       kind: "status",
       date: "2026-12-15",

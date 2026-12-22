@@ -1,0 +1,42 @@
+{
+  "q0": "1.109978582751380807591669095610768879874",
+  "q0_anchor": "proton (q_at)",
+  "t": {
+    "S_sweedler_4hop": "0.929968966954375056950992213502739895567",
+    "G_bring_genus": "4.0",
+    "F_fibre_dressed_genus": "4.043706208532521989402019335677388309768",
+    "Q_quantum_genus": "4.109682411207941161760568789096330243364"
+  },
+  "t_minus_4_over_h2_at_q0": {
+    "G_bring_genus": "0.0",
+    "F_fibre_dressed_genus": "1.0",
+    "Q_quantum_genus": "2.5095384589657549132"
+  },
+  "gaps_t": {
+    "F-G": "0.043706208532521989402",
+    "Q-F": "0.065976202675419172359"
+  },
+  "symbolic": {
+    "G": {
+      "classical_limit": "4",
+      "c_in_t_eq_4_plus_c_h2": "0",
+      "bar_even": true
+    },
+    "F": {
+      "classical_limit": "4",
+      "c_in_t_eq_4_plus_c_h2": "1",
+      "bar_even": true
+    },
+    "Q": {
+      "classical_limit": "4",
+      "c_in_t_eq_4_plus_c_h2": "5/2",
+      "bar_even": true
+    },
+    "S": {
+      "classical_limit": "oo",
+      "bar_even": false
+    }
+  },
+  "ordering_G_lt_F_lt_Q": true,
+  "selected": "none"
+}

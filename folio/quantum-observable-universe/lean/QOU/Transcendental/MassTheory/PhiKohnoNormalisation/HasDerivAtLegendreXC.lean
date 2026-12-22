@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import QOU.Transcendental.FormalGroups.GmPeriod
+import QOU.Transcendental.FormalGroups.GmPeriod.InvEightPiEq
 import QOU.GaussManin.TateCurveCusp
 import QOU.Core.LegendreNodalFibre
 import QOU.Core.PeriodPhaseAlgebra

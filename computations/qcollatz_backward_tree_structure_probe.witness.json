@@ -109,11 +109,12 @@
     "C_k_ge_1_branches_never_admit_a_further_odd_preimage": true
   },
   "q0Anchor": "independent",
-  "scriptHash": "6ae2853d72ba",
-  "scriptCommitSha": "8caad038967825c95d52e35de31aaa02fb281714",
-  "commitSha": "88ca3408d4acc552588470eac31d15ce06084d3d",
+  "scriptFile": "qcollatz_backward_tree_structure_probe.py",
+  "scriptHash": "3a66f4988bc3",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "0b7b1f8e2ea2faff36f3c9ce280bae24823f6fcc",
   "engine": "python",
-  "computedAt": "2026-09-04T02:58:24.318184+00:00",
+  "computedAt": "2026-12-19T05:13:14.532993+00:00",
   "durationMs": 0,
   "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: Structure of the q-Collatz backward tree at a primitive cube root of unity."
 }

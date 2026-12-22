@@ -17,7 +17,7 @@ tower (`MarkovColimitState`, #13145).
   `BridgeAP1FromAether.heckeGen`), inverse `q⁻¹ − e_n`, Markov parameters `q − ε`, `q⁻¹ − ε`.
 * `BraidInf`: the Artin group on generators `ℕ` (the stable braid group), and `braidInf_artin`:
   its generators satisfy `ArtinBraidRelations`.
-* `aetherFactorizable`: an instance of `BridgeAFactorizableAction` on `aetherTrace`, with
+* `aetherFactorizable` (an `instance`): an instance of `BridgeAFactorizableAction` on `aetherTrace`, with
   `Γ = BraidInf`, the monodromy `σᵢ ↦ gᵢ`, the pair embedding `TL_2 → TL_∞` at strands `i, i+1`,
   the one two-body element `g₀ ∈ TL_2`, trivial transport and scalar `1`.
 * `aether_levelt`: when `[2] = q + q⁻¹` is a unit, the two-body element has the
@@ -193,8 +193,10 @@ theorem monodromyInf_s (i : ℕ) : (monodromyInf q (sInf i) : TLInf q) = gInf q 
 noncomputable def pairInf (i : ℕ) : TLFin K (δq q) 1 →ₐ[K] TLInf q :=
   (lv q (i + 1)).comp (pairEmbed (q : K) ↑q⁻¹ (Fin.last i))
 
-/-- **Bridge A's postulate, instantiated on the aether colimit.** -/
-noncomputable def aetherFactorizable :
+/-- **Bridge A's postulate, instantiated on the aether colimit.** An `instance`: type-class
+resolution finds it for `BridgeAFactorizableAction (aetherTrace MT) q BraidInf sInf (TLFin K (δq q) 1)`,
+with `MT` read off the goal. -/
+noncomputable instance aetherFactorizable :
     BridgeAFactorizableAction (aetherTrace MT) q BraidInf sInf (TLFin K (δq q) 1) where
   monodromy := monodromyInf q
   pairEmbed := pairInf
@@ -223,7 +225,6 @@ theorem aether_levelt {u : K} (hu : u * δq q = 1) :
 theorem aether_heckeMonodromy {u : K} (hu : u * δq q = 1) {B : Type*} [Ring B]
     (ε' : TLInf q →+* B) (shadow_at_one : ε' (algebraMap K (TLInf q) q) = 1) :
     QOU.Mass.HeckeMonodromy (aetherTrace MT) q ε' :=
-  @heckeMonodromy_of_factorizable _ _ _ _ _ (aetherTrace MT) q _ _ sInf _ _ _
-    (aetherFactorizable MT) braidInf_artin (aether_levelt MT hu) _ _ ε' shadow_at_one
+  heckeMonodromy_of_factorizable braidInf_artin (aether_levelt MT hu) ε' shadow_at_one
 
 end QOU.MassTheory.BridgeAAetherInstance

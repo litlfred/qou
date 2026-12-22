@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9047355bda44",
+          "ts": "428353bc1089",
+          "lean": "65c99bfed1cc",
+          "lean_statement": "63f1715ad644"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-session_0151ZZJzanqry5PJ6D7osBQG",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T10:03:01.222Z",
+        "reviewed_sha": "b8f54e6ef46f28cac2932f53dc5a3029409d6b78",
+        "evidence": "Read the .md statement, the proof .md and wenzl_bridge_jimbo_model. Part 1 (weighted trace is a normalised Markov trace at z_d) = first conjunct, an existential witnessed by jimboMarkov with T.tr = jimboTrace (jimboTrace is the K^{⊗(n+1)}-weighted qtr over [d]_{q^2}^{n+1}). Part 2 (every Markov trace at z_d equals wtraceW (wenzlWeight d q^2)) = second conjunct. Part 3 (Jimbo trace equals that Wenzl trace) = third conjunct. Hypotheses match: field, d ≥ 1 (NeZero d), q ≠ 0, q not a root of unity. No sorry; axioms propext, Classical.choice, Quot.sound. The statement makes no claim about the y_lambda closed form, and the Lean makes none either."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T10:03:01.222Z"
+}

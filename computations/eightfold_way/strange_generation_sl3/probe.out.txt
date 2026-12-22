@@ -1,0 +1,3 @@
+G1 monomial? False
+G2 exponents/coeffs: [(-5, 2), (-3, 4), (-1, 6), (0, -1), (1, 6), (3, 4), (5, 2)]  parities present: [0, 1]
+G3 weight-sum rules equal to r_q at three exact points: 0 of ~ 46875 []

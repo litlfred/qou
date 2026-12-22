@@ -54,8 +54,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from q_parameter import Q_MP, Q_50_DIGIT_STR  # noqa: E402  — proton pin (2026-08-07)
-from _precision import set_compute_dps, fmt  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV,
     AME_B_TRITIUM_MEV_VALIDATION,
@@ -71,10 +74,8 @@ except ImportError:  # explicit fallback, never a silent float path
     WitnessBuilder = None
     _HAVE_WB = False
 
-set_compute_dps()
-
 q = +Q_MP                       # substrate q₀, mpf — never mp.mpf(str(Q))
-M_E = mp.mpf(str(M_E_MEV))
+M_E = mp.mpf(fmt_datum(M_E_MEV, 11))
 
 
 # ── Schur–Weyl period a_D^(n) = lw(n−1) = Σ_{λ⊢n} dim_q λ / n ──────────────────
@@ -137,12 +138,13 @@ def a_D_at_one(n):
 
 
 # ── the AME read M_need(A) = B_AME / (m_e · Vol_A) ─────────────────────────────
+AME_SIG = {"3H": 8, "3He": 9, "4He": 9}
 ISO = {
-    "3H":  {"A": 3, "B": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+    "3H":  {"A": 3, "B": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
             "vol": VOL_8_11_MPF,      "link": "8_11",      "magic": False},
-    "3He": {"A": 3, "B": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
+    "3He": {"A": 3, "B": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
             "vol": VOL_BORROMEAN_MPF, "link": "L6a4",      "magic": False},
-    "4He": {"A": 4, "B": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
+    "4He": {"A": 4, "B": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
             "vol": VOL_BORROMEAN_MPF, "link": "L6a4 base", "magic": True},
 }
 
@@ -304,7 +306,9 @@ def main() -> int:
         w.add_data("a_D_at_q_eq_1_exact",
                    {str(n): f"{aD1[n].numerator}/{aD1[n].denominator}" for n in aD1})
         w.add_data("isotopes", {
-            k: {kk: (fmt(vv) if isinstance(vv, mp.mpf) else vv)
+            k: {kk: (fmt_datum(vv, AME_SIG[k]) if kk == "B_AME_MeV"
+                     else (fmt_datum(vv, 16) if (kk == "vol" and k == "3H")
+                           else (fmt(vv) if isinstance(vv, mp.mpf) else vv)))
                 for kk, vv in v.items()} for k, v in rows.items()})
         w.add_data("he4_gap_relative", fmt(rel_he4))
         w.add_data("genericity", {

@@ -1,6 +1,6 @@
 {
   "$schema": "lean-vacuity-review/v1",
-  "updated_at": "2026-12-15T03:30:00Z",
+  "updated_at": "2026-12-21T22:25:00Z",
   "entries": {
     "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean::antipode_on_generator::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -113,7 +113,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean::acoustic_horizon_regularity::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean::acoustic_horizon_regularity::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 98,
@@ -1336,7 +1336,7 @@
       "verdict": "needs-agent",
       "file_sha": "b007f6a98816",
       "disposition": "restate-to-derive-or-demote",
-      "evidence": "SHAPE (A) antecedent-asserting context. The class carries a FREE `Prop` field `acoustic_horizon_formed`, a field `horizon_active` ASSERTING it, and `impl_*` implications to the conclusion; the theorem does modus ponens `<ctx.impl_x ctx.horizon_active, ...>`. The class supplies BOTH premises, so the conclusion is assumed with two fields of ceremony -- and because the `Prop` is free, `<True, trivial, ...>` inhabits the premise, so no instance is constrained by anything. Second defect: the docstring claims \"(3b-conditional, fully proved)\", which is precisely what AGENTS.md 3b-cond item 5 forbids -- the class carries the conclusion's own premises rather than genuine sub-hypotheses the theorem composes.\n\nSCOPE, measured: this library module has ZERO importers, and the same proposition also has a content-block sibling at `content/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean` which per AGENTS.md 0a is what the block's `lean.ref` actually resolves to (sibling-first) -- and the sibling is the BETTER formalisation. So the defect is contained: it compiles under `lake build QOU` (inside the Lake glob) but nothing consumes it. Whether to delete the library twin or promote the sibling into the library is an author call, not an agent call.\n\nThe sibling's `acoustic_horizon_criterion_iff` is genuinely proved (`rw [ctx.mach_def, div_eq_one_iff_eq (ne_of_gt ctx.cs_pos)]`) and `acoustic_horizon_hawking_temperature` closes by `field_simp`.",
+      "evidence": "SHAPE (A) antecedent-asserting context. The class carries a FREE `Prop` field `acoustic_horizon_formed`, a field `horizon_active` ASSERTING it, and `impl_*` implications to the conclusion; the theorem does modus ponens `<ctx.impl_x ctx.horizon_active, ...>`. The class supplies BOTH premises, so the conclusion is assumed with two fields of ceremony -- and because the `Prop` is free, `<True, trivial, ...>` inhabits the premise, so no instance is constrained by anything. Second defect: the docstring claims \"(3b-conditional, fully proved)\", which is precisely what AGENTS.md 3b-cond item 5 forbids -- the class carries the conclusion's own premises rather than genuine sub-hypotheses the theorem composes.\n\nSCOPE, measured: this library module has ZERO importers, and the same proposition also has a content-block sibling at `content/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean` which per AGENTS.md 0a is what the block's `lean.ref` actually resolves to (sibling-first) -- and the sibling is the BETTER formalisation. So the defect is contained: it compiles under `lake build QOU` (inside the Lake glob) but nothing consumes it. Whether to delete the library twin or promote the sibling into the library is an author call, not an agent call.\n\nThe sibling's `acoustic_horizon_criterion_iff` is genuinely proved (`rw [ctx.mach_def, div_eq_one_iff_eq (ne_of_gt ctx.cs_pos)]`) and `acoustic_horizon_hawking_temperature` closes by `field_simp`.",
       "reviewed_at": "2026-09-13T21:07:00Z",
       "reviewer": {
         "kind": "agent",
@@ -4085,7 +4085,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean::first_order_transition::proof-borrowed-name": {
+    "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean::first_order_transition::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 17,
@@ -4115,7 +4115,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.lean::chebyshev_base::proof-borrowed-name": {
+    "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.lean::chebyshev_base::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 56,
@@ -4329,6 +4329,39 @@
       "reviewer": "agent",
       "reviewed_at": "2026-12-15T03:30:00Z",
       "disposition": "no-change"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/UpstreamSubstrateBridge.lean::wedderburn_iso_n2_to_n6::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 167,
+      "verdict": "genuine",
+      "file_sha": "dd03d3fbac0b",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∃ _ : WedderburnIsomorphism R n q, True` says only that the class is inhabited, and it is inhabited for every `n`: take one block with `blockDimSquared = n!`. Neither the Hecke algebra nor `R`, `q` enters its fields. The content the docstring names is the sum of squares of the actual block dimensions; state that for `n = 2..6`.",
+      "tier": "major",
+      "source": "bean qou-si72"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/UpstreamSubstrateBridge.lean::wedderburn_n4_to_n8_discharged::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 340,
+      "verdict": "genuine",
+      "file_sha": "dd03d3fbac0b",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∃ _ : WedderburnIsomorphism R n q, True` says only that the class is inhabited, and it is inhabited for every `n`: take one block with `blockDimSquared = n!`. Neither the Hecke algebra nor `R`, `q` enters its fields. Same claim as `wedderburn_iso_n2_to_n6`, written as a conjunction, which the scan missed until 2026-12-21.",
+      "tier": "major",
+      "source": "bean qou-si72"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean::cohort_rsk_witnesses_complete::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 1507,
+      "verdict": "genuine",
+      "file_sha": "a9164219bbe5",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∀ n ∈ [2..8], ∃ _ : CohortRSKWitness n, True`. `CohortRSKWitness n` is any list of naturals whose squares sum to `n!`, so a list of `n!` ones inhabits it for every `n`. The content is in `n2_rsk_witness` to `n8_rsk_witness`, which use the cohort tables; the theorem discards it.",
+      "tier": "major",
+      "source": "bean qou-si72"
     }
   }
 }

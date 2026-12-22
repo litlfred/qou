@@ -1,6 +1,6 @@
 {
  "schema": "qou-probe-witness",
- "producer": "ball_matching_probe.py",
+ "scriptFile": "ball_matching_probe.py",
  "issue": 10973,
  "pr_conjecture": 11013,
  "dps": 25,
@@ -449,5 +449,9 @@
   ]
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "ball-radius geometry; reads no q0 anchor"
+ "q0AnchorReason": "ball-radius geometry; reads no q0 anchor",
+ "engine": "python",
+ "computedAt": "2026-12-20T22:16:48.014254+00:00",
+ "scriptHash": "26441f74388c",
+ "commitSha": "89e41621c09243b86d9ea3754d24e0433ae4acb1"
 }

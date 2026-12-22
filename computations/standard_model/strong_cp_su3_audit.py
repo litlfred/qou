@@ -287,14 +287,16 @@ def main() -> int:
     ew_bare_tree = q0 * qbal(4, q0) * qbal(6, q0) * qbal(8, q0)
     t_ew = ew_bare_tree * (q2 / two) + one / pi
     h_hab = q2 / (eight * pi)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     v_weak_gev = ((one / alpha_v) * m_p_pred_mev) / mp.mpf(1000)
 
     t_em = q0 * qbal(9, q0) * qbal(10, q0) + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
 
     # Weak gauge coupling alpha_W(q_0) and M_W(q_0) (sin^2 theta_W = 3/13 tree / 0.23122 running; check both!)

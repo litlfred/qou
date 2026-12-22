@@ -1,4 +1,4 @@
-This remark records an ansatz built on [the Hoefsmit $V_{(2,1)}$ matrices](#prop:hoefsmit-V21-cos-symmetrization). It is conditional on [quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark) and is not proved.
+We state an ansatz built on [the Hoefsmit $V_{(2,1)}$ matrices](#prop:hoefsmit-V21-cos-symmetrization). It is conditional on [quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark) and is not proved.
 
 For a typed braid $\beta$ on $V_{(2,1)}$, the posited Markov-traced character symmetrizes over two conjugate eigenphases $\{e^{+i\alpha}, e^{-i\alpha}\}$ of the single-wrap transfer operator:
 

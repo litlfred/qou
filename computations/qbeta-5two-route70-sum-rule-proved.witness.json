@@ -75,5 +75,14 @@
     "role_of_this_probe": "a control on the STATEMENT, not evidence for it.",
     "not_proved": "the 5_2 volume conjecture. D cancels on the Galois sum.",
     "sum_rule_status": "PROVED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route70_sum_rule_proved_probe.py",
+  "scriptHash": "f509504e25e9",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+  "engine": "python",
+  "computedAt": "2026-12-19T11:57:35.268131+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

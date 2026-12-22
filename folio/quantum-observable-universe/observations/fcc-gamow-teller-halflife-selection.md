@@ -1,4 +1,4 @@
-Given the Bring--Schwinger electroweak fixed-point coupling $\alpha_v > 0$ ([electroweak fixed point](#conj:electroweak-vev-fixed-point)) and the unitary Cayley Cabibbo denominator $[2]_q^2 + 4 h_A^2$ with $h_A = q - q^{-1}$ ([weak axial and Cabibbo Cayley couplings](#conj:weak-axial-cabibbo-cayley)), the partial width $\Gamma_\beta$ and half-life $t_{1/2}$ of a composite nuclear $\beta^-$ transition obey the cleared Behrens--Bühring rate law \cite{behrens-buhring1982,hardy-towner2020}
+Given the Bring--Schwinger electroweak fixed-point coupling $\alpha_v > 0$ ([electroweak fixed point](#ident:electroweak-vev-fixed-point)) and the unitary Cayley Cabibbo denominator $[2]_q^2 + 4 h_A^2$ with $h_A = q - q^{-1}$ ([weak axial and Cabibbo Cayley couplings](#conj:weak-axial-cabibbo-cayley)), the partial width $\Gamma_\beta$ and half-life $t_{1/2}$ of a composite nuclear $\beta^-$ transition obey the cleared Behrens--Bühring rate law \cite{behrens-buhring1982,hardy-towner2020}
 $$
 t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,\hbar\,\ln 2\,m_p^4\,\bigl([2]_q^2 + 4 h_A^2\bigr), \qquad \Gamma_\beta\,t_{1/2} = \ln 2,
 $$

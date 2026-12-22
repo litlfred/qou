@@ -57,37 +57,43 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import json  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
-from witness_base import WitnessBuilder  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
 from qbeta_utils import substrate_ladder_quantities  # noqa: E402
+
+set_compute_dps(85)
 
 # Build the D-ladder at ORD 43 (d₁…d₂₁)
 ORD = int(sys.argv[1]) if len(sys.argv) > 1 else 43
 sys.argv = [sys.argv[0], str(ORD)]
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 
-mp.mp.dps = 80
+# Re-assert 85 dps after importing `dlad`, which sets global `mp.mp.dps = 60` at import.
+set_compute_dps(85)
 HERE = Path(__file__).resolve().parent
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)        # Vol(4₁) = 2.02988321…
 
 
 def to_mpf(v) -> mp.mpf:
     """Exact ℚ(√3) sympy → mpf at working precision."""
-    return mp.mpf(str(sp.N(v, 70)))
+    return mp.mpf(str(sp.N(v, 90)))
 
 
 def load_q_anchors() -> dict:
     """Load the proton and muon q₀ pinning values."""
-    q_pin = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))
-    q_proton = mp.mpf(q_pin["derived_50_digit"]["q"])
-    # muon pin
+    # derived_50_digit.q is the MUON pin (q_parameter's _MUON_Q_STR); the proton
+    # value comes from the proton pin itself (qou-aj91).
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR, q_at
     try:
-        from qou_substrate.constants import q_muon_at
-        q_muon = q_muon_at(60)
+        q_proton = q_at(85)
     except Exception:
-        q_muon = mp.mpf(q_pin["derived_50_digit"]["q"])  # fallback (same, for safety)
+        q_proton = mp.mpf(_Q_PROTON_STR)
+    # muon pin
+    # Muon pin only through the q_parameter API (qou-aj91); no witness fallback.
+    from qou_substrate.constants import q_muon_at
+    q_muon = q_muon_at(85)
     return {"proton": q_proton, "muon": q_muon}
 
 
@@ -255,10 +261,10 @@ def main() -> int:
 
     # The ppb deviation
     if c3_odd_emp != 0:
-        ppb_miss = abs(c3_odd_borel / c3_odd_emp - 1) * 1e9
+        ppb_miss = abs(c3_odd_borel / c3_odd_emp - 1) * mp.mpf("1e9")
     else:
         ppb_miss = mp.inf
-    closure = ppb_miss < 7.8
+    closure = ppb_miss < mp.mpf("7.8")
     print(f"   c₃^odd_borel  = {mp.nstr(c3_odd_borel, 10)}")
     print(f"   c₃^odd_target = {mp.nstr(c3_odd_emp, 10)}")
     print(f"   fractional miss = {mp.nstr(abs(c3_odd_borel/c3_odd_emp - 1) if c3_odd_emp != 0 else mp.inf, 4)}")
@@ -356,7 +362,13 @@ def main() -> int:
     wb.add_assertion("qbeta_100x_closure", int(closure), 1,
                      tolerance=0,
                      source="c₃^odd from Borel sum vs empirical at 7.8 ppb")
-    out = wb.save()
+    out = wb.save(q0_comparison(
+        muon=q_anchors["muon"],
+        proton=q_anchors["proton"],
+        reason="evaluates the optimal-truncation Borel sum D_opt(u_tilde) and S = h*D_opt "
+               "at both the proton and muon q0 pins to test cross-anchor blindness against "
+               "the sign-flipping empirical bar-odd S",
+    ))
     print(f"  Witness: {out}")
     return 0
 

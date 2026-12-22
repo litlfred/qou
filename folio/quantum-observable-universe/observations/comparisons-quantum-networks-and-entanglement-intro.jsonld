@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-comparisons-quantum-networks-and-entanglement-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:comparisons-quantum-networks-and-entanglement-intro",
+  "kind": "prose",
+  "text": "comparisons-quantum-networks-and-entanglement-intro.md",
+  "provenance": "authored"
+}

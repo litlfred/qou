@@ -5,7 +5,7 @@ functionals survive convention D, they BRACKET the Q-value, and the one that
 matches it is the one that does not survive.
 
 # Ref: computations/qbeta/qbeta_which_algebra_the_decay_channel_lives_in_probe.py
-# Ref: folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md
+# Ref: folio/quantum-observable-universe/mass-theory/algebraic-gns-embedding-proof.md
 # Ref: .beans/qou-99qc--...md   (which functional is epsilon meant to be)
 
 WHY THIS IS FORCED RATHER THAN SEARCHED. The corpus places the convention-D
@@ -47,6 +47,7 @@ NO fit, NO c_k, NO wiring, no value proposed for anything. Scope-(a).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -68,7 +69,7 @@ from qbeta_net_trace_invariance_probe import (  # noqa: E402
     q, h, N, BASIS, LEFT, L, R, ONE, basis_vec, vec, net, reg_char, length,
 )
 
-set_compute_dps(50)
+set_compute_dps(85)
 
 Z = sp.Symbol("z")
 Z_D = q**3 / (q**2 + 1)
@@ -177,8 +178,10 @@ def main() -> int:
         print(f"    {label:<26} {'ADMISSIBLE' if admissible else 'INADMISSIBLE':<13}"
               f" Q={fmt(Q)[:12]:>14}  err={fmt((Q / Qexp - 1) * 100)[:9]:>11} %")
 
+    _imq_wit = json.loads((HERE / "imq-decay-width-mechanism.witness.json").read_text(encoding="utf-8"))
+    _q_a_ref = mp.mpf(str(_imq_wit["data"]["Q_beta_MeV"]))
     check("calibrates_the_coordinate_sum_against_the_committed_closed_form",
-          abs(mp.mpf(rows[0]["Q_MeV"]) - mp.mpf("0.783645827374621")) < mp.mpf("1e-12"),
+          abs(mp.mpf(rows[0]["Q_MeV"]) - _q_a_ref) < mp.mpf("1e-12"),
           "(harness reproduces the corpus's Q_A before anything else is trusted)")
     check("calibrates_the_trace_against_the_corpus_closed_form",
           abs(ev(sp.simplify(tr_M(delta, Z_D)))

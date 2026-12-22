@@ -73,7 +73,8 @@ theorem ocneanuWeight_rowLens_one (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight,
     show (ofRowLens [1] (by decide : _)).cells = {(0, 0)} from by decide]
   norm_num [hook_one]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ h2)
 
 /-- **`n = 3`, trivial block.**  The general-`n` closed form reproduces the proved
 `markovWeight0`. -/
@@ -86,8 +87,45 @@ theorem ocneanuWeight_rowLens_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight, markovWeight0,
     show (ofRowLens [3] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2)} from by decide]
   norm_num [k0, k1, k2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*z + 1)*(q^3*z + q*z
+      + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h2) + ((q ^ 2 - 1)⁻¹*(q - 1)*(q + 1)*(q*z + 1)*(q^3*z + q*z
+      + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h4) + ((q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q - 1)^2*(q + 1)^2*(q^2
+      + 1)*(q*z + 1)*(q^3*z + q*z + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h6)
+      + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q^2 + 1)*(q*z
+      + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*z + q*z + 1)) * (mul_inv_cancel₀ hp)
+      + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q ^ 2 + 1)⁻¹*(q - 1)^6*(q + 1)^6*(q^2
+      + 1)^2*(q*z + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*z + q*z + 1)) * (mul_inv_cancel₀ hp')
 
 /-- **`n = 3`, two-dimensional block.**  The general-`n` closed form reproduces the proved
 `markovWeight2`. -/
@@ -99,8 +137,27 @@ theorem ocneanuWeight_rowLens_twoOne (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight, markovWeight2,
     show (ofRowLens [2, 1] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0)} from by decide]
   norm_num [k0, k1, k2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q - z)*(q*z + 1)*(q^2*(q ^ 2 - 1)⁻¹ - (q ^ 2 - 1)⁻¹
+      + 1)*(q^10*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^8*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4
+      + q ^ 2 + 1)⁻¹ + 3*q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹
+      + 2*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h2)
+      + (q*(q ^ 2 - 1)⁻¹^2*(q - 1)^2*(q + 1)^2*(q - z)*(q*z
+      + 1)*(q^10*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^8*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4
+      + q ^ 2 + 1)⁻¹ + 3*q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹
+      + 2*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h6)
+      + (-q*(q ^ 2 - 1)⁻¹^4*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q - z)*(q*z + 1)*(q^2 - q
+      + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hp')
 
 /-- **`n = 3`, sign block.**  The general-`n` closed form reproduces the proved `markovWeight1`. -/
 theorem ocneanuWeight_rowLens_oneCubed (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
@@ -112,8 +169,47 @@ theorem ocneanuWeight_rowLens_oneCubed (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight, markovWeight1,
     show (ofRowLens [1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0)} from by decide]
   norm_num [k0, k1, k2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q - z)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6
+      - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h2) + (q^2*(q ^ 2 - 1)⁻¹*(q - 1)*(q
+      + 1)*(q - z)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h4) + (q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q - 1)^2*(q
+      + 1)^2*(q - z)*(q^2
+      + 1)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4
+      + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4
+      + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
+      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h6)
+      + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q - z)*(q^2
+      + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ hp)
+      + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q ^ 2 + 1)⁻¹*(q - 1)^6*(q
+      + 1)^6*(q - z)*(q^2 + 1)^2*(q^2 - q + 1)*(q^2 + q
+      + 1)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ hp')
 
 /-! ### Normalisation `Σ_λ d_λ w_λ = 1`
 
@@ -132,8 +228,10 @@ theorem ocneanuWeight_normalisation_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
     ocneanuWeight_rowLens_oneCubed q z hq2, markovWeight0, markovWeight1, markovWeight2]
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q^3*z*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*z^2*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q*z*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 1) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ hp')
 
 /-- Hook lengths of the five partitions of `4`. -/
 private theorem hook_four :
@@ -189,8 +287,18 @@ theorem ocneanuWeight_normalisation_four (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
     show (ofRowLens [1, 1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0), (3, 0)}
       from by decide]
   norm_num [a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3, d0, d1, d2, d3, e0, e1, e2, e3]
-  field_simp
-  ring
+  have ea : (q ^ 2 - 1) * (q ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ h2
+  have eb : (q ^ 4 - 1) * (q ^ 4 - 1)⁻¹ = 1 := mul_inv_cancel₀ h4
+  have ec : (q ^ 6 - 1) * (q ^ 6 - 1)⁻¹ = 1 := mul_inv_cancel₀ h6
+  have ed : (q ^ 8 - 1) * (q ^ 8 - 1)⁻¹ = 1 := mul_inv_cancel₀ h8
+  generalize (q ^ 2 - 1)⁻¹ = a at ea ⊢
+  generalize (q ^ 4 - 1)⁻¹ = b at eb ⊢
+  generalize (q ^ 6 - 1)⁻¹ = c at ec ⊢
+  generalize (q ^ 8 - 1)⁻¹ = d at ed ⊢
+  linear_combination (3*a*b^2*c*d*q^23*z - 3*a*b^2*c*d*q^22*z^2 + 3*a*b^2*c*d*q^22 - 12*a*b^2*c*d*q^21*z + 9*a*b^2*c*d*q^20*z^2 - 9*a*b^2*c*d*q^20 + 18*a*b^2*c*d*q^19*z - 9*a*b^2*c*d*q^18*z^2 + 9*a*b^2*c*d*q^18 - 15*a*b^2*c*d*q^17*z + 6*a*b^2*c*d*q^16*z^2 - 6*a*b^2*c*d*q^16 + 12*a*b^2*c*d*q^15*z - 6*a*b^2*c*d*q^14*z^2 + 6*a*b^2*c*d*q^14 - 6*a*b^2*c*d*q^13*z - 6*a*b^2*c*d*q^11*z + 6*a*b^2*c*d*q^10*z^2 - 6*a*b^2*c*d*q^10 + 12*a*b^2*c*d*q^9*z - 6*a*b^2*c*d*q^8*z^2 + 6*a*b^2*c*d*q^8 - 15*a*b^2*c*d*q^7*z + 9*a*b^2*c*d*q^6*z^2 - 9*a*b^2*c*d*q^6 + 18*a*b^2*c*d*q^5*z - 9*a*b^2*c*d*q^4*z^2 + 9*a*b^2*c*d*q^4 - 12*a*b^2*c*d*q^3*z + 3*a*b^2*c*d*q^2*z^2 - 3*a*b^2*c*d*q^2 + 3*a*b^2*c*d*q*z + b^2*c*d*q^22 - 2*b^2*c*d*q^18 - b^2*c*d*q^16 + 2*b^2*c*d*q^12 + 2*b^2*c*d*q^10 - b^2*c*d*q^6 - 2*b^2*c*d*q^4 + b^2*c*d) * ea
+    + (-3*a^2*b*c*d*q^21*z + 3*a^2*b*c*d*q^20*z^2 - 3*a^2*b*c*d*q^20 + 15*a^2*b*c*d*q^19*z - 12*a^2*b*c*d*q^18*z^2 + 12*a^2*b*c*d*q^18 - 33*a^2*b*c*d*q^17*z + 21*a^2*b*c*d*q^16*z^2 - 21*a^2*b*c*d*q^16 + 48*a^2*b*c*d*q^15*z - 27*a^2*b*c*d*q^14*z^2 + 27*a^2*b*c*d*q^14 - 60*a^2*b*c*d*q^13*z + 33*a^2*b*c*d*q^12*z^2 - 33*a^2*b*c*d*q^12 + 66*a^2*b*c*d*q^11*z - 33*a^2*b*c*d*q^10*z^2 + 33*a^2*b*c*d*q^10 - 60*a^2*b*c*d*q^9*z + 27*a^2*b*c*d*q^8*z^2 - 27*a^2*b*c*d*q^8 + 48*a^2*b*c*d*q^7*z - 21*a^2*b*c*d*q^6*z^2 + 21*a^2*b*c*d*q^6 - 33*a^2*b*c*d*q^5*z + 12*a^2*b*c*d*q^4*z^2 - 12*a^2*b*c*d*q^4 + 15*a^2*b*c*d*q^3*z - 3*a^2*b*c*d*q^2*z^2 + 3*a^2*b*c*d*q^2 - 3*a^2*b*c*d*q*z - a*b*c*d*q^20 + 3*a*b*c*d*q^19*z - 3*a*b*c*d*q^18*z^2 + 4*a*b*c*d*q^18 - 10*a*b*c*d*q^17*z + 7*a*b*c*d*q^16*z^2 - 6*a*b*c*d*q^16 + 11*a*b*c*d*q^15*z - 4*a*b*c*d*q^14*z^2 + 4*a*b*c*d*q^14 - 5*a*b*c*d*q^13*z + a*b*c*d*q^12*z^2 - a*b*c*d*q^12 + 3*a*b*c*d*q^11*z - 2*a*b*c*d*q^10*z^2 - 3*a*b*c*d*q^9*z + a*b*c*d*q^8*z^2 - a*b*c*d*q^8 + 5*a*b*c*d*q^7*z - 4*a*b*c*d*q^6*z^2 + 4*a*b*c*d*q^6 - 11*a*b*c*d*q^5*z + 7*a*b*c*d*q^4*z^2 - 6*a*b*c*d*q^4 + 10*a*b*c*d*q^3*z - 3*a*b*c*d*q^2*z^2 + 4*a*b*c*d*q^2 - 3*a*b*c*d*q*z - a*b*c*d + b*c*d*q^18 - b*c*d*q^14 - b*c*d*q^12 - b*c*d*q^10 + b*c*d*q^8 + b*c*d*q^6 + b*c*d*q^4 - b*c*d + c*d*q^14 - c*d*q^8 - c*d*q^6 + c*d) * eb
+    + (-3*a^2*b*d*q^15*z + 3*a^2*b*d*q^14*z^2 - 3*a^2*b*d*q^14 + 15*a^2*b*d*q^13*z - 12*a^2*b*d*q^12*z^2 + 12*a^2*b*d*q^12 - 33*a^2*b*d*q^11*z + 21*a^2*b*d*q^10*z^2 - 21*a^2*b*d*q^10 + 45*a^2*b*d*q^9*z - 24*a^2*b*d*q^8*z^2 + 24*a^2*b*d*q^8 - 45*a^2*b*d*q^7*z + 21*a^2*b*d*q^6*z^2 - 21*a^2*b*d*q^6 + 33*a^2*b*d*q^5*z - 12*a^2*b*d*q^4*z^2 + 12*a^2*b*d*q^4 - 15*a^2*b*d*q^3*z + 3*a^2*b*d*q^2*z^2 - 3*a^2*b*d*q^2 + 3*a^2*b*d*q*z + d*q^8 - d) * ec
+    + (-2*a*b^2*c*q^13*z + 2*a*b^2*c*q^12*z^2 - 2*a*b^2*c*q^12 + 10*a*b^2*c*q^11*z - 8*a*b^2*c*q^10*z^2 + 8*a*b^2*c*q^10 - 20*a*b^2*c*q^9*z + 12*a*b^2*c*q^8*z^2 - 12*a*b^2*c*q^8 + 20*a*b^2*c*q^7*z - 8*a*b^2*c*q^6*z^2 + 8*a*b^2*c*q^6 - 10*a*b^2*c*q^5*z + 2*a*b^2*c*q^4*z^2 - 2*a*b^2*c*q^4 + 2*a*b^2*c*q^3*z + 1) * ed
 
 /-! ### Cross-check: the general two-row formula against the proved `n = 3` weight
 
@@ -209,8 +317,8 @@ theorem markovWeight2_conventionD (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
     schurPrincipal_twoRow (q ^ 2) hgen (by omega), card_twoRow]
   norm_num [Finset.sum_range_succ]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹^2) * (mul_inv_cancel₀ hq21)
 
 
 /-- **Direct `n = 3` Markov weight sum identity, Plancherel `(1, 0)` values, and `(1, 1/3)` values (`qou-bsec`).**
@@ -234,7 +342,9 @@ theorem markovWeights_three_sum_and_classical_values (q z : ℝ) :
   rw [markovWeight0, markovWeight1, markovWeight2]
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q^3*z*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*z^2*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q*z*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 1) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ hp')
 
 end QOU.SchurWeyl

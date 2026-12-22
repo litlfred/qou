@@ -13,6 +13,13 @@ If K(X) lies in the interior of X, F has a unique zero in X (Krawczyk 1969; Moor
 turns the numerical solution into a computer-assisted existence proof of an exact (real,
 algebraic) solution. No float arithmetic; equations built exactly in sympy over Q.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, pathlib
 import sympy as sp
 import mpmath as mp
@@ -66,6 +73,8 @@ for i in range(6):
 inside = all(K[i].a > Xbox[i].a and K[i].b < Xbox[i].b for i in range(6))
 out = {
     'claim': 'gamma1*gamma2*gamma(3/10,-7/10,9/20) = s0 s1 s0 has a unique exact solution in the box',
+    'q0Anchor': 'independent',
+    'q0AnchorReason': 'evaluated at formal sample point q = 11/10, not a substrate q_0 anchor',
     'q_sample': '11/10 (formal variable sample, not an anchor)',
     'box_radius': '1e-20',
     'center': [mp.nstr(v, 30) for v in x],
@@ -73,6 +82,6 @@ out = {
     'K_width_max': mp.nstr(max(K[i].delta.b for i in range(6)), 5),
     'method': 'Krawczyk interval test, mpmath iv (outward rounding)',
 }
-print(json.dumps(out, indent=1))
-pathlib.Path(__file__).with_name('electron_three_photon_krawczyk.json').write_text(json.dumps(out, indent=1) + '\n')
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(pathlib.Path(__file__).with_name('electron_three_photon_krawczyk.json'), out, indent=1, ensure_ascii=True)
 assert inside

@@ -3,25 +3,25 @@ Copyright (c) 2026 litlfred. All rights reserved.
 
 # The ladder's Alexander polynomials, computed from the braid words
 
-`LinkAnnulusGenerationIndex` and `EssentialSeparatingLinkCount` take the
-two-variable Alexander polynomials of the three lepton links as tabulated input:
+The two-variable Alexander polynomials of the three lepton links are
 
-    Δ_e = 1,   Δ_μ = 1 + t₁t₂,   Δ_τ = (t₁ - 1)(t₂ - 1).
+    Δ_e = 1,   Δ_μ = 1 + t₁t₂,   Δ_τ = 1 + t₁t₂ + (t₁t₂)²,
 
-This file computes them from the words `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`,
-`τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹` with the coloured (unreduced) Burau matrices, and proves,
-over any field with `t₁, t₂ ≠ 0`:
+the torus links `T(2,2)`, `T(2,4)`, `T(2,6)`. This file computes them from the
+ruled words `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀⁶σ₁⁻¹` (owner rulings 2026-11-29,
+2026-12-04) with the coloured (unreduced) Burau matrices, and proves, over any
+commutative ring in which the colours are units:
 
 1. each word carries a colouring of its strands by `{t₁, t₂}` that is
    preserved by the closure and uses both colours (`colouring_closes`);
 2. the principal minor `M₀₀` of `I - B(w)` (delete the first row and column)
-   equals `u · (1 - t₁) · Δ_w` with `u` a signed monomial: `1`, `t₂⁻¹`,
-   `-(t₁t₂)⁻¹` (`minor_e`, `minor_mu`, `minor_tau`).
+   equals `u · (1 - t₁) · Δ_w` with `u` a monomial: `1`, `t₂⁻¹`, `t₂⁻¹`
+   (`minor_e`, `minor_mu`, `minor_tau`).
 
 The topological step, that this minor is the Alexander polynomial of the closed
 braid up to a unit (Morton's formula for the coloured Burau matrix), is **not**
 proved. It is carried as the named hypothesis `BurauAlexanderHypothesis` (H5).
-Under it, `tabulated_delta_of_burau` derives the three tabulated polynomials. No
+Under it, `tabulated_delta_of_burau` derives the three polynomials. No
 measured value enters.
 
 Convention, fixed by exact computation: a positive crossing `σᵢ` at positions
@@ -118,12 +118,12 @@ def burau (t₁ t₂ s₁ s₂ : R) : Word → Cols → M3 R
 
 def wordE : Word := [1, 2, 1]
 def wordMu : Word := [1, 1, 1, 1, -2]
-def wordTau : Word := [1, 1, -2, 1, -2]
+def wordTau : Word := [1, 1, 1, 1, 1, 1, -2]
 
 /-- The strand colourings: component of each starting position. -/
 def colsE : Cols := (false, true, false)
 def colsMu : Cols := (false, true, true)
-def colsTau : Cols := (false, true, false)
+def colsTau : Cols := (false, true, true)
 
 /-- Each colouring is preserved by the closure and uses both colours. -/
 theorem colouring_closes :
@@ -138,11 +138,11 @@ theorem minor_mu (t₁ t₂ s₁ s₂ : R) :
   simp [minor00, burau, wordMu, colsMu, letter, stepCols, colour, mul, pos0, neg1, one]
   ring
 
-theorem minor_tau (t₁ t₂ s₁ s₂ : R) (h₁ : t₁ * s₁ = 1) (h₂ : t₂ * s₂ = 1) :
+theorem minor_tau (t₁ t₂ s₁ s₂ : R) :
     minor00 (burau t₁ t₂ s₁ s₂ wordTau colsTau) =
-      -(s₁ * s₂) * (1 - t₁) * ((t₁ - 1) * (t₂ - 1)) := by
+      s₂ * (1 - t₁) * (1 + t₁ * t₂ + (t₁ * t₂) ^ 2) := by
   simp [minor00, burau, wordTau, colsTau, letter, stepCols, colour, mul, pos0, neg1, one]
-  linear_combination (-s₂ * t₁ * t₂ + 2 * s₂ * t₂ - s₂ + t₁ - 2) * h₁ + (-s₁ - t₁ + 2) * h₂
+  ring
 
 /-! ## The topological step, as a named hypothesis -/
 
@@ -151,7 +151,7 @@ theorem minor_tau (t₁ t₂ s₁ s₂ : R) (h₁ : t₁ * s₁ = 1) (h₂ : t�
 `t₁` is the colour of strand 0. This is Morton's formula for the coloured Burau
 matrix of a closed braid, specialised to these three links; it is the only
 topological input. The Alexander polynomial is defined only up to multiplication
-by `±t₁^a t₂^b`; fixing `u` fixes the representative, and the tabulated `Δ` are
+by `±t₁^a t₂^b`; fixing `u` fixes the representative, and the `Δ` above are
 the representatives with constant term `1`. Colours are units of `R`, given with
 their inverses `s₁ s₂`. -/
 class BurauAlexanderHypothesis (R : Type*) [CommRing R] where
@@ -161,15 +161,15 @@ class BurauAlexanderHypothesis (R : Type*) [CommRing R] where
   morton_mu : ∀ t₁ t₂ s₁ s₂ : R, t₁ * s₁ = 1 → t₂ * s₂ = 1 →
     minor00 (burau t₁ t₂ s₁ s₂ wordMu colsMu) = s₂ * (1 - t₁) * alex wordMu t₁ t₂
   morton_tau : ∀ t₁ t₂ s₁ s₂ : R, t₁ * s₁ = 1 → t₂ * s₂ = 1 →
-    minor00 (burau t₁ t₂ s₁ s₂ wordTau colsTau) = -(s₁ * s₂) * (1 - t₁) * alex wordTau t₁ t₂
+    minor00 (burau t₁ t₂ s₁ s₂ wordTau colsTau) = s₂ * (1 - t₁) * alex wordTau t₁ t₂
 
-/-- Under H5, the Alexander polynomials are the tabulated ones, wherever `1 - t₁` is
+/-- Under H5, the Alexander polynomials are those of `T(2,2)`, `T(2,4)`, `T(2,6)`, wherever `1 - t₁` is
 cancellable (in a domain: wherever `t₁ ≠ 1`). -/
 theorem tabulated_delta_of_burau [h : BurauAlexanderHypothesis R]
     (t₁ t₂ s₁ s₂ : R) (h₁ : t₁ * s₁ = 1) (h₂ : t₂ * s₂ = 1) (hreg : IsLeftRegular (1 - t₁)) :
     h.alex wordE t₁ t₂ = 1 ∧
     h.alex wordMu t₁ t₂ = 1 + t₁ * t₂ ∧
-    h.alex wordTau t₁ t₂ = (t₁ - 1) * (t₂ - 1) := by
+    h.alex wordTau t₁ t₂ = 1 + t₁ * t₂ + (t₁ * t₂) ^ 2 := by
   refine ⟨?_, ?_, ?_⟩
   · have := (h.morton_e t₁ t₂ s₁ s₂ h₁ h₂).symm.trans (minor_e t₁ t₂ s₁ s₂)
     apply hreg
@@ -179,11 +179,10 @@ theorem tabulated_delta_of_burau [h : BurauAlexanderHypothesis R]
     apply hreg
     simp only
     linear_combination t₂ * this - (1 - t₁) * (h.alex wordMu t₁ t₂ - (1 + t₁ * t₂)) * h₂
-  · have := (h.morton_tau t₁ t₂ s₁ s₂ h₁ h₂).symm.trans (minor_tau t₁ t₂ s₁ s₂ h₁ h₂)
+  · have := (h.morton_tau t₁ t₂ s₁ s₂ h₁ h₂).symm.trans (minor_tau t₁ t₂ s₁ s₂)
     apply hreg
     simp only
-    linear_combination (-(t₁ * t₂)) * this
-      - (1 - t₁) * (h.alex wordTau t₁ t₂ - (t₁ - 1) * (t₂ - 1)) * (t₂ * s₂) * h₁
-      - (1 - t₁) * (h.alex wordTau t₁ t₂ - (t₁ - 1) * (t₂ - 1)) * h₂
+    linear_combination t₂ * this
+      - (1 - t₁) * (h.alex wordTau t₁ t₂ - (1 + t₁ * t₂ + (t₁ * t₂) ^ 2)) * h₂
 
 end QOU.BringsSurface.LeptonColouredBurau

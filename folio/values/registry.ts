@@ -106,7 +106,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0: Object.freeze({
       name: "q_0",
       description:
-        "Substrate parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
+        "Aether parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
       symbol: "q_0",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -117,7 +117,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
 
     q_inv: Object.freeze({
       name: "q_inv",
-      description: "Reciprocal substrate parameter q_0^{-1}.",
+      description: "Reciprocal aether parameter q_0^{-1}.",
       symbol: "q_0^{-1}",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -438,7 +438,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
 
     H_A: Object.freeze({
       name: "H_A",
-      description: "Planck constant ℏ_q = q - q^{-1} at the substrate.",
+      description: "Planck constant ℏ_q = q - q^{-1} at the aether.",
       symbol: "H_A",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -724,13 +724,13 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     E_0_full_li2q_MeV: Object.freeze({
       name: "E_0_full_li2q_MeV",
       description:
-        "Substrate symmetric q-dilogarithm tower form, candidate " +
+        "Aether symmetric q-dilogarithm tower form, candidate " +
         "closure for conj:alpha-k-categorical-closure: " +
         "E_0^(full,Li2q) = E_0^(N=0) · (1 + (-Li_2^q(-ℏ_q²))) ≈ 4.227 MeV. " +
         "Bounded analog of the geometric series form. At the substrate " +
         "level (no atom), agrees with geometric to 0.012% — both " +
         "overshoot E_0^(cal) by ~1.74%. Per-atom Li_2^q evaluations " +
-        "(conj:mass-endomorphism-tower) require braid input.",
+        "(ident:mass-endomorphism-tower) require braid input.",
       symbol: "\\mathbf{E}_0^{\\text{full},\\mathrm{Li}_2^q}",
       witnessFile:
         "computations/q-beta-form-a-n1-extension.witness.json",
@@ -851,7 +851,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     gram_h: Object.freeze({
       name: "gram_h",
       description:
-        "Hecke parameter h = q - q^{-1} = HA at q_0 — substrate Hecke-algebra structure constant.",
+        "Hecke parameter h = q - q^{-1} = HA at q_0 — aether Hecke-algebra structure constant.",
       symbol: "h",
       witnessFile:
         "computations/gram-matrix-dual.witness.json",
@@ -964,7 +964,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0_proton: Object.freeze({
       name: "q_0_proton",
       description:
-        "Proton-ratio substrate pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e; the offset 12 is a FITTED INPUT, owner ruling 2026-12-04, bean qou-694w).",
+        "Proton-ratio aether pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e; the offset 12 is a FITTED INPUT, owner ruling 2026-12-04, bean qou-694w).",
       symbol: "q_0^{(p)}",
       witnessFile: "computations/master-atlas-80dps.witness.json",
       witnessPath: "data.anchors.q0_proton_80dps",
@@ -986,7 +986,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0_muon: Object.freeze({
       name: "q_0_muon",
       description:
-        "Muon-ratio substrate pin q_0^(μ) at 80-dps precision (closed form [1 - sqrt(Vol(4_1)/(m_μ/m_e))]^{-1}).",
+        "Muon-ratio aether pin q_0^(μ) at 80-dps precision (closed form [1 - sqrt(Vol(4_1)/(m_μ/m_e))]^{-1}).",
       symbol: "q_0^{(\\mu)}",
       witnessFile: "computations/master-atlas-80dps.witness.json",
       witnessPath: "data.anchors.q0_muon_80dps",
@@ -3118,7 +3118,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Cabibbo SU(3)_F Ademollo-Gatto dressing & Siegert-Miyazawa exchange magnetic moment (85 dps) ──
     cab_exch_q0_85dps: Object.freeze({
       name: "cab_exch_q0_85dps",
-      description: "Proton-pinned substrate parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
       witnessPath: "data.calibration_inputs.q0_proton_85dps",
@@ -3453,7 +3453,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Wave-4 3x3 Skew-Cayley Electroweak Unitarity, Correlated (Ft, tau_n) & Projective Weinberg RG (85 dps) ──
     ew_tri_q0_85dps: Object.freeze({
       name: "ew_tri_q0_85dps",
-      description: "Proton-pinned substrate parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.calibration_and_electroweak_scales.q0_proton_85dps",
@@ -4307,6 +4307,60 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       witnessPath: "data.downstream_koide_tau_propagation.m_tau_over_m_e_type_b_pull_sigma_codata",
       defaultPrecision: 3,
       units: null,
+    }),
+    cg_unit_step_pred_MeV: Object.freeze({
+      name: "cg_unit_step_pred_MeV",
+      description: "Zero-parameter q-Chebyshev second-order Coleman-Glashow baryon-octet combination (unit-step arm) at local patch benchmark q_0.",
+      symbol: "\\Delta_{\\mathrm{CG}}^{(1)}(q_0)",
+      witnessFile: "computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json",
+      witnessPath: "data.part3_coleman_glashow_second_order_qou_8q7e.pdg_2024_coleman_glashow_comparison_MeV.CG_predicted_unit_step_q0_MeV",
+      defaultPrecision: 4,
+      units: "MeV",
+    }),
+    cg_unit_step_pull_sigma: Object.freeze({
+      name: "cg_unit_step_pull_sigma",
+      description: "Magnitude of experimental pull (sigma) for unit-step second-order q-Chebyshev Coleman-Glashow prediction vs PDG 2024.",
+      symbol: "\\lvert z_{\\mathrm{exp}}(\\Delta_{\\mathrm{CG}}^{(1)})\\rvert",
+      witnessFile: "computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json",
+      witnessPath: "data.part3_coleman_glashow_second_order_qou_8q7e.pdg_2024_coleman_glashow_comparison_MeV.unit_step_abs_z_score",
+      defaultPrecision: 3,
+      units: null,
+    }),
+    cg_qcheb_unit_ratio: Object.freeze({
+      name: "cg_qcheb_unit_ratio",
+      description: "Zero-parameter unit-step q-Chebyshev Coleman-Glashow ratio Delta_CG / (Delta_Xi - Delta_N) at local patch benchmark q_0.",
+      symbol: "\\Delta_{\\mathrm{CG}}^{(1)} / (\\Delta_\\Xi - \\Delta_N)",
+      witnessFile: "computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json",
+      witnessPath: "data.part3_coleman_glashow_second_order_qou_8q7e.zero_parameter_qcheb_ratios_at_q0.unit_step_CG_over_dXi_minus_dN_85dps",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    gmo_decuplet_r0_twostep: Object.freeze({
+      name: "gmo_decuplet_r0_twostep",
+      description: "Two-step balanced q-Chebyshev baryon-decuplet second-difference curvature ratio r_0 = h_0^2 + 2 at local patch benchmark q_0.",
+      symbol: "r_{0}^{(2)}(q_0)",
+      witnessFile: "computations/eightfold_way/eightfold-casimir-gmo-second-order.witness.json",
+      witnessPath: "data.qou_8pl2_crossing_energy_second_order_discriminators.baryon_octet_and_decuplet_audit.zero_parameter_qcheb_decuplet_ratio_predictions_85dps.two_step_r0_eq_h0_sq_plus_2",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    sm_molien_d6_warsaw_dof: Object.freeze({
+      name: "sm_molien_d6_warsaw_dof",
+      description: "First-principles 1-generation SMEFT Molien-Weyl Hilbert series real operator count at mass dimension d = 6 (76 Delta B = 0 + 8 |Delta B| = 1).",
+      symbol: "N_{d=6}^{\\mathrm{SMEFT,1g}}",
+      witnessFile: "computations/standard_model/sm-molien-kaon34-d6order.witness.json",
+      witnessPath: "data.esvm_sm_1gen_molien_weyl_hilbert_series.eom_ibp_reduced_counts_by_mass_dimension.d_6_warsaw_real_dof",
+      defaultPrecision: 2,
+      units: null,
+    }),
+    sm_patisalam_k7_GeV: Object.freeze({
+      name: "sm_patisalam_k7_GeV",
+      description: "Pati-Salam d = 6 geometric-mean Sweedler midpoint threshold scale M_{4C}^{(k=7)}(q_0) = sqrt(M_Z M_R) at local patch benchmark q_0.",
+      symbol: "M_{4C}^{(k=7)}(q_0)",
+      witnessFile: "computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json",
+      witnessPath: "data.qou_50aa_rows31_32_35_scale_origins_and_chiral_observables.row31_patisalam_d6_scale_and_selection.m4c_k7_geometric_mean_gev_85dps",
+      defaultPrecision: 6,
+      units: "GeV",
     }),
   });
 

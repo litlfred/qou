@@ -1,0 +1,43 @@
+V = 2.02988321281930725004240510855  hbar_q = 0.099081716044258507846  log q0 = 0.10434072031951951232
+
+== series checks against exact objects ==
+B1 Faddeev h=0.3  exact 0.0031833999588459  series 0.00318339721289113
+B1 Faddeev h=0.0990817  exact 0.00034883278751658  series 0.00034883278746773
+B4 cyclic N=40 exact -0.0730151726248475 series -0.00175304479940201
+B4 cyclic N=63 exact -0.0574670507932726 series -0.0007070389233084
+B4 cyclic N=64 exact -0.04512629722153 series -0.000685123583562563
+B2 coefficient check via Kashaev N=200: log<4_1>_N - leading = 0.00278969968295, log Phihat = 0.00278969005926
+B2 coefficient check via Kashaev N=400: log<4_1>_N - leading = 0.00139015243924, log Phihat = 0.0013901518467
+
+== delta(q0), target -2.112e-7 ==
+B1 Faddeev, rho1 (hbar=hbar_q)             delta = +3.488328e-04   delta/target = -1652   pass=False  (series +3.4883278747e-04)
+B2 AK full, rho1 (hbar=hbar_q)             delta = -1.297027e-02   delta/target = +6.141e+04   pass=False
+B2 AK tau, rho1 (hbar=hbar_q)              delta = +4.359711e-04   delta/target = -2064   pass=False
+B4 cyclic, rho1 (hbar=hbar_q)              delta = -6.978364e-04   delta/target = +3304   pass=False
+B1 Faddeev, rho2 (hbar=log q)              delta = +3.868218e-04   delta/target = -1832   pass=False  (series +3.8682181877e-04)
+B2 AK full, rho2 (hbar=log q)              delta = -1.363374e-02   delta/target = +6.455e+04   pass=False
+B2 AK tau, rho2 (hbar=log q)               delta = +4.840625e-04   delta/target = -2292   pass=False
+B4 cyclic, rho2 (hbar=log q)               delta = -7.738536e-04   delta/target = +3664   pass=False
+B3a classical cone, N=oo                   delta = +0.000000e+00   delta/target = +0   pass=False
+B3c Jackson Q_J (fixed q0)                 delta = +1.448480e-03   delta/target = -6858   pass=False
+B3b cone N=10 (floor(1/hbar_q))            delta = -1.037545e+00   delta/target = +4.913e+06   pass=False
+B3b cone N=60 (round(2pi/log q))           delta = -2.364941e-02   delta/target = +1.12e+05   pass=False
+disclosure: B4 exact product at integer N=60: delta = +1.161975e+01
+disclosure: B4 exact product at integer N=61: delta = -4.854006e-04
+disclosure: B4 exact product at integer N=63: delta = -5.746705e-02
+disclosure: B4 exact product at integer N=64: delta = -4.512630e-02
+B3c series first term hbar_q(pi/(3V) - 1/2) = 0.001574462187
+B4 structure: delta_N vs -(5 hbar/(3V)) log|2 sin(pi N/6)| + regular -sqrt3 hbar^2/(12V)
+  N=  61 (N mod 6=1)  exact -4.854006e-04  sing.part +4.144567e-61  (exact-sing)/hbar^2 -0.045751  regular coeff -0.071106
+  N=  62 (N mod 6=2)  exact -4.626334e-02  sing.part -4.570675e-02  (exact-sing)/hbar^2 -0.054195  regular coeff -0.071106
+  N=  63 (N mod 6=3)  exact -5.746705e-02  sing.part -5.676001e-02  (exact-sing)/hbar^2 -0.071083  regular coeff -0.071106
+  N=  65 (N mod 6=5)  exact -9.008979e-04  sing.part -2.839965e-61  (exact-sing)/hbar^2 -0.096415  regular coeff -0.071106
+  N= 121 (N mod 6=1)  exact -1.234146e-04  sing.part +1.094453e-61  (exact-sing)/hbar^2 -0.045770  regular coeff -0.071106
+  N= 122 (N mod 6=2)  exact -2.337182e-02  sing.part -2.322802e-02  (exact-sing)/hbar^2 -0.054213  regular coeff -0.071106
+  N= 123 (N mod 6=3)  exact -2.925773e-02  sing.part -2.907220e-02  (exact-sing)/hbar^2 -0.071100  regular coeff -0.071106
+  N= 125 (N mod 6=5)  exact -2.436435e-04  sing.part -2.311484e-61  (exact-sing)/hbar^2 -0.096431  regular coeff -0.071106
+  N= 241 (N mod 6=1)  exact -3.111348e-05  sing.part +3.247028e-61  (exact-sing)/hbar^2 -0.045774  regular coeff -0.071106
+  N= 243 (N mod 6=3)  exact -1.476310e-02  sing.part -1.471556e-02  (exact-sing)/hbar^2 -0.071105  regular coeff -0.071106
+  N= 481 (N mod 6=1)  exact -7.810953e-06  sing.part +6.257266e-62  (exact-sing)/hbar^2 -0.045776  regular coeff -0.071106
+  N= 483 (N mod 6=3)  exact -7.415513e-03  sing.part -7.403480e-03  (exact-sing)/hbar^2 -0.071106  regular coeff -0.071106
+disclosure (fit, not chosen): B3b hits target at real N = 181.09349

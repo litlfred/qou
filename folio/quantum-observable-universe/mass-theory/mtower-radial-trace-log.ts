@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:mtower-radial-trace-log",
   title: "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
   lean: { ref: "qou:QOU.MTowerF10.RadialTraceLog.mtower_radial_trace_log", validation: "not_checked" },
-  uses: ["prop:mtower-q-base", "def:mass-identity"],
+  uses: ["prop:mtower-q-base", "rem:mtower-q-base-product-form", "def:mass-identity"],
   tags: ["mass-tower","verma-module","q-dilogarithm","jackson-integral"],
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11): `lean.ref` moved from `towerSum_symm_qdiff` (item 1's equation only) to `mtower_radial_trace_log` in the sibling `mtower-radial-trace-log.lean`, which proves items (1)-(4) for real $q > 1$: uniqueness of a solution continuous at $0$ (it was only in a probe file), the Verma weight sums and coefficient quotient, bar selection of $\\lambda = -1$ from the coefficients themselves, and the framing from the two Markov stabilisation ratios. The discussion of premise $P_f$ after the items moved verbatim to `rem:mtower-radial-trace-log-premise` (rule 3); the 2026-11-30 note below describes that discussion." },

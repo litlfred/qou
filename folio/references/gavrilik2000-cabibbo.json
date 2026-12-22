@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gavrilik2000-cabibbo",
+  "type": "article",
+  "title": "Can the Cabibbo Mixing Originate from Noncommutative Extra Dimensions?",
+  "author": [
+    {
+      "family": "Gavrilik",
+      "given": "A. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/0011057",
+  "note": "arXiv:hep-ph/0011057. Read via ar5iv 2026-12-18 (T6-lit). q = exp(i pi/7), theta_C = pi/14. Venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

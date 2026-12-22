@@ -27,10 +27,15 @@ y_λ and the proton↔neutron character difference — the heavy per-λ probe.
 """
 from __future__ import annotations
 
-import json
 import pathlib
+import sys
 
 import sympy as sp
+
+_QOU_SUB_PY = str(pathlib.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 eta = sp.symbols("eta", positive=True)
 q = sp.exp(eta)
@@ -173,6 +178,6 @@ _sys.path.insert(0, _os.path.join(_d, "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = _os.path.basename(__file__)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"\nallPassed={ok}; witness → {out.name}")
 raise SystemExit(0 if ok else 1)

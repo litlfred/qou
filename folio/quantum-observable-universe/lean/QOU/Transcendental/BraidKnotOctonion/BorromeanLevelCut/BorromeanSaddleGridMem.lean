@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.BorromeanFunctionalGeNearSaddle
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-!
 # `BorromeanLevelCut`, step 3 of 7: `borromean_saddle_grid_mem`

@@ -39,7 +39,8 @@ from codata_constants import M_P_MEV_VALIDATION
 
 # CODATA / PDG anchors.
 M_P = M_P_MEV_VALIDATION
-M_E = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 M_N_CODATA = mpf("939.56542194")
 QB_PDG = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 

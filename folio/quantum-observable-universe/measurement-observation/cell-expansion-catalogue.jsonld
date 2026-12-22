@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-cell-expansion-catalogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cell-expansion-catalogue",
+  "kind": "remark",
+  "title": "Finding every cell term of a model by computation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+    "papers/quantum-observable-universe/blocks/def-cell-term"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+  "tags": [
+    "cell-expansion",
+    "nuclear-binding",
+    "sublink",
+    "completeness-check"
+  ],
+  "text": "cell-expansion-catalogue.md",
+  "provenance": "authored"
+}
