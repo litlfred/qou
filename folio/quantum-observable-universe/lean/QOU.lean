@@ -155,6 +155,8 @@ import BraidKnotOctonion.SYTHookFormulaRows
 import BraidKnotOctonion.SchenstedAddable
 import BraidKnotOctonion.SchenstedCascadeColStrict
 import BraidKnotOctonion.SchenstedCornersAlong
+import BraidKnotOctonion.SchenstedInvolutionDiagonal
+import BraidKnotOctonion.SchenstedInvolutionMaj
 import BraidKnotOctonion.SchenstedListOfSYT
 import BraidKnotOctonion.SchenstedMaxCorner
 import BraidKnotOctonion.SchenstedPartitionShape
@@ -491,6 +493,10 @@ import MathlibExt.RothTaylorBound
 import MathlibExt.RothVariableSplit
 import MathlibExt.SL2ChebyshevTrace
 import MathlibExt.SchenstedCascadeRightInverse
+import MathlibExt.SchenstedDescent
+import MathlibExt.SchenstedGrowth
+import MathlibExt.SchenstedRestrict
+import MathlibExt.SchenstedSymmetry
 import MathlibExt.SchenstedInsertion
 import MathlibExt.SchenstedRSKInjective
 import MathlibExt.SchenstedReadback
@@ -2027,6 +2033,7 @@ import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.InterfaceLengthPinned
 import QOU.MassTheory.InvolutionStatisticHookMinimum
+import QOU.MassTheory.InvolutionStatisticGeneral
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.InvolutionSelectionRule
