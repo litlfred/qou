@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1393",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "decides": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "statement": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file, `BraidKnotOctonion/Sl3AltBlockUnits.lean` (matrix-use 36, matrix-to-end case 3: it indexes the seminormal Wedderburn matrix units), and one field binder each in that file and `BraidKnotOctonion/Sl3JimboFaithful.lean` (field-bound Wedderburn/JimboGL stack; general ring open, bean `qou-phir`).",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "transcendental",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate Matrix parts first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1325",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1325",
+      "quote": "Restate Matrix parts first … Admit thin file, open PR, merge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWXfuuthtzhHtsW3zCRwSJv"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3PWbLHaL23zDCgx2R8Gpa7"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-phir"
+    },
+    {
+      "kind": "file",
+      "ref": "branch `claude/sl3-faithful-1797280418`"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1325"
+    }
+  ],
+  "summary": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

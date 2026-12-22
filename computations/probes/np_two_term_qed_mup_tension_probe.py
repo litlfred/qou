@@ -49,6 +49,7 @@ import _path_bridge  # noqa: E402,F401
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from substrate.q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import q0_comparison  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 # Ensure 50-dps working precision (+30 guard digits during internal solves)
 DPS = 50
@@ -609,7 +610,7 @@ def main() -> int:
 
     # 2. CODATA 2022 inputs (from qou_substrate/data/allascii.txt & codata_constants.py)
     vol = vol_4_1()
-    mp_me_exp = mp.mpf("1836.152673426")
+    mp_me_exp = mp.mpf(_codata_value("proton-electron mass ratio"))
     mp_me_err = mp.mpf("0.000000032")
     mmu_me_exp = mp.mpf("206.7682827")
     mmu_me_err = mp.mpf("0.0000046")

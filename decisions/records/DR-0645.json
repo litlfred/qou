@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L782",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L782",
+      "ref": "docs/coordination/owner-rulings.md#L977",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L977",
       "quote": "Restate as χpp = χnn, re-score"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 782"
+      "note": "from owner-rulings.md line 977"
     }
   ],
   "summary": "Tritium: the kinematic identity becomes a theorem, the conjecture is strong charge symmetry χpp = χnn, and the row is re-scored on the model's Coulomb, not AME's mirror split",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L782",
+  "targetLabel": "docs/coordination/owner-rulings.md#L977",
   "tags": {
     "roles": [
       "adjudicator",

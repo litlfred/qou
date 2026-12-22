@@ -1,0 +1,178 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1581",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "decides": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "statement": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32 Gal(k_q/k)`, `N43 D_3` Yukawa spin-orbit probe), and all four Gate-1 trap-fixed FSC / `Cal_q` derivation lanes (`CR-D`, `CR-A`, `CR-B`, `CR-C`).",
+  "topics": [
+    "alpha-em",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L99",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L99",
+      "quote": "all 4 … option 1 2 3 4 … option 1 + 2 + 3 + 4 … Decision: Queue All Four Trap-Fixed Lanes (Options 1, 2, 3, and 4)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15381",
+      "url": "https://github.com/litlfred/qou/pull/15381"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15384",
+      "url": "https://github.com/litlfred/qou/pull/15384"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15386",
+      "url": "https://github.com/litlfred/qou/pull/15386"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15388",
+      "url": "https://github.com/litlfred/qou/pull/15388"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15389",
+      "url": "https://github.com/litlfred/qou/pull/15389"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15390",
+      "url": "https://github.com/litlfred/qou/pull/15390"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15391",
+      "url": "https://github.com/litlfred/qou/pull/15391"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15387",
+      "url": "https://github.com/litlfred/qou/pull/15387"
+    },
+    {
+      "kind": "file",
+      "ref": "issues #15381, #15384, #15386, #15388, #15389, #15390, #15391; PR #15387"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 99"
+    }
+  ],
+  "summary": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L99",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15381",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15384",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15386",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15388",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15389",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15390",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15391",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15387",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

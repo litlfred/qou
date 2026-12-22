@@ -4451,6 +4451,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "carpi-gaudio-giorgetti-hillier2023" },
+  { id: "giorgetti-yuan-zhao2024" },
   { id: "bohr1913" },
   { id: "pauli1926" },
   { id: "zeeman1897" },
@@ -4595,6 +4597,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mathas-soriano2006" },
   { id: "toledano-laredo2000" },
   { id: "wick-wightman-wigner1952" },
+  { id: "bochnak-coste-roy1998" },
   { id: "bragg-bragg1913" },
   { id: "friedrich-knipping-laue1912" },
   { id: "ashcroft-mermin1976" },
@@ -4602,6 +4605,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dirac1958" },
   { id: "uzan2011" },
   { id: "calmet-fritzsch2002" },
+  { id: "virelizier2003-kirby-elements" },
+  { id: "hylleraas1929" },
+  { id: "pekeris1959" },
+  { id: "schwartz2006helium" },
+  { id: "bjorkendrell1964" },
+  { id: "bethesalpeter1957" },
+  { id: "kandula2010" },
+  { id: "fang2023helium" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

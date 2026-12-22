@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L844",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L844",
+      "ref": "docs/coordination/owner-rulings.md#L1039",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1039",
       "quote": "do we have exact forms for locaiton of saddle points? if not that's a bean.... need audit/strangulation milestone for non-exact forms … and anything new comes in gets a QA for non-excat forms. … (treat like transcental/divded powers/analyic/etc...) … strangle on non0exact is not just saddles, all comptue"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 844"
+      "note": "from owner-rulings.md line 1039"
     }
   ],
   "summary": "Saddle locations and all compute must be in exact form; non-exact forms are strangled by milestone qou-sdx0 with drain-only ratchets (`saddle-exactness`, `nonexact-compute`)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L844",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1039",
   "tags": {
     "roles": [
       "adjudicator",

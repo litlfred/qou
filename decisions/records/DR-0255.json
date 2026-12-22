@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L168",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L168",
+      "ref": "docs/coordination/owner-rulings.md#L358",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L358",
       "quote": "pause... … A, explain relation to Stokes so we ahve na-Stokes foundation properly"
     }
   ],
@@ -57,7 +57,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 168"
+      "note": "from owner-rulings.md line 358"
     }
   ],
   "supersedes": [
@@ -67,7 +67,7 @@
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L168",
+  "targetLabel": "docs/coordination/owner-rulings.md#L358",
   "tags": {
     "roles": [
       "adjudicator",
