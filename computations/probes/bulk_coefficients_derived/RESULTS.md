@@ -386,3 +386,39 @@ and `WXFL` (`WXFLT`, where every bulk coefficient including $\kappa_k$ is derive
   −0.47` in `WXLT`, `−0.08` in `WXB3T`), the uniform negative $\Delta B$ offset (`−8` to `−30 MeV` in `WXLT`, `−5` to
   `−26 MeV` in `WXB3T`) is purely the symmetric $N = Z$ volume/Coulomb offset identified in §7 and §14 (about `0.8–1.2`
   MeV per nucleon of $N = Z$ cell-count/Coulomb normalization that was previously masked by under-stiff symmetry).
+
+## 16. D4: the Coulomb α step, split into a Z step and an A step (addendum 10, bean qou-xb2h)
+
+Script `d4_compare.py`, witness `d4.json`. It reads the `D4` blocks of `score-W.json` (ball) and
+`score-WXLT.json` (site sum plus Slater exchange). The decays are the same as D3.
+
+| Band | n | ΔE_C ball | Site − ball | of which Z step | of which A step | f_site/f_ball | WXLT r_α (D3) | WXLT r_α with ⁴He at AME |
+|---|---|---|---|---|---|---|---|---|
+| 100–150 | 216 | 23.22 | +2.86 | +2.20 | +0.61 | 1.082 | +2.35 | **+0.56** |
+| 151–208 | 557 | 27.70 | +3.82 | +3.24 | +0.61 | 1.101 | +2.33 | **+0.54** |
+| > 208 | 345 | 30.94 | +4.25 | +4.00 | +0.25 | 1.113 | +3.42 | **+1.63** |
+
+All values are band medians in MeV.
+
+| Prediction | Outcome |
+|---|---|
+| P1: for A ≥ 151, site − ball is +3 to +5 MeV and the Z step carries ≥ 70 % | **held**: +3.82 and +4.25, Z step 85 % and 94 % |
+| P2: f_site/f_ball is 1.10–1.20 for A ≥ 151 | **held**, at the lower edge: 1.101 and 1.113 |
+| P3: with ⁴He at AME, WXLT's r_α stays above +1.5 MeV in every band | **failed**: +0.56 and +0.54 below A = 208; only > 208 stays above, at +1.63 |
+
+**What this says.**
+* Most of WXLT's Q_α overshoot below A = 208 is the ⁴He term: its model binding is 1.79 MeV above AME, and that
+  offset enters every Q_α. With ⁴He at AME, the residual falls to about +0.55 MeV, which is P's size (−0.4 to −1.0).
+* About 0.98 MeV of that ⁴He over-binding appeared with the site-sum Coulomb. For Z = 2 the Slater exchange
+  (−0.894 MeV) is larger than the direct site sum (+0.572 MeV), so E_C(⁴He) comes out negative, −0.32 MeV.
+* **Diagnosis: the self-interaction is removed twice.** The site sum counts distinct pairs, Z(Z−1), so it already
+  excludes each proton's self-energy. The Slater exchange term is the local-density Fock energy, which also cancels
+  the self-energy. That cancellation belongs to a Hartree term that counts Z², and for Z = 1 it is exact. Combining
+  Z(Z−1) with Slater removes the self-energy Z·f twice. The literature uses one or the other: Z(Z−1) is the usual
+  stand-in for exchange in mass formulas, and Z² goes with an explicit exchange term. A consistent derived Coulomb is
+  E_C = Z²·f + E_x^Slater, or equivalently Z(Z−1)·f + E_x^Slater + Z·f.
+* Size of the double count: Z·f = 9.64 MeV for ²⁰⁸Pb and 0.57 MeV for ⁴He. In Q_α, the ⁴He part comes down by
+  0.57 MeV, and the parent-to-daughter part changes by about 2f + (Z−2)Δf ≈ 0.2 MeV.
+* Above A = 208 there is still about +1.6 MeV after ⁴He. That is where the site sum's f is 11 % above the ball's.
+* The remaining ⁴He offset, about +0.8 MeV, is also present in production with the ball Coulomb. It belongs to the
+  light sector.

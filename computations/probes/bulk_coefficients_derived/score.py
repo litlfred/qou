@@ -274,6 +274,26 @@ for b, (lo, hi) in qbands.items():
     d3["rel_abs"][b] = median(rel)
     d3["parts"][b] = {k: median(v) for k, v in parts.items()}
 out["D3"] = d3
+# Addendum 10 (D4): the Coulomb alpha step split into a Z step and an A step, per decay. Diagnostic only.
+d4 = {"per_decay": {}, "r_alpha_he4_at_ame": {}}
+he_off = H["bmap"][he] - bame[he]
+for b, (lo, hi) in qbands.items():
+    rr = []
+    for (z, n), be in bame.items():
+        a = z + n
+        dz = (z - 2, n - 2)
+        if not (lo <= a <= hi) or dz not in bame or dz not in H["parts"] or (z, n) not in H["parts"]:
+            continue
+        q_ame = bame[dz] + bame[he] - be
+        if q_ame <= 0:
+            continue
+        ep, ed = -mp.mpf(H["parts"][(z, n)]["coulomb"]), -mp.mpf(H["parts"][dz]["coulomb"])
+        fp, fd = ep / (z * (z - 1)), ed / ((z - 2) * (z - 3))
+        d4["per_decay"][f"{z},{n}"] = {"dEC": ep - ed, "Zstep": (4 * z - 6) * fp, "Astep": (z - 2) * (z - 3) * (fp - fd), "f_parent": fp}
+        rr.append(H["bmap"][dz] + H["bmap"][he] - H["bmap"][(z, n)] - q_ame - he_off)
+    if rr:
+        d4["r_alpha_he4_at_ame"][b] = median(rr)
+out["D4"] = d4
 
 
 def _to_json_ready(obj, digits=85):
