@@ -2,7 +2,7 @@
 # qou-pa02
 $schema: bean/1.0.0
 title: Three probes fail to import codata_constants or q_parameter
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -18,3 +18,6 @@ Found while tracing moved values for qou-agvb; details are in /mnt/project-files
 
 ## 2026-12-22 21:50Z claimed
 Claimed by the thread "Update the shape-of-a-drum work for the vacuum ring" (self-serve). This covers the producer fix only; the witness refresh waits for the owner card on moved values.
+
+## Closed 2026-12-22
+Done: litlfred/qou#17678 merged at 22:45Z. 47 scripts now use repo-relative paths, the two beta probes load _path_bridge, and pair_locality_shortfall_probe rounds its inputs to working precision, so its assertion 5 holds again.
