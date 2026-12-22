@@ -1,6 +1,5 @@
 ---
 # qou-28qh
-$schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-22T09:47:12Z
+updated_at: 2026-12-22T10:50:39Z
 parent: qou-dk7p
 ---
 
@@ -54,3 +53,11 @@ P1-P5 and P6.1/P6.3 are on main (#9592, #9664, #9684, #10938). Open: twist knots
 Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
 
 ## 2026-12-22 — claimed (owner card R2, option A): step P6.2b, twist knots at every colour via Masbaum 2003 Theorem 5.1, as Lean shown to the owner before a math PR.
+
+## 2026-12-22 — P6.2b scoped (resurgence lane)
+On main already: HabiroDoubleTwist (twist-knot cyclotomic coefficients C_p(n) as chain sums, Kashaev elements; the equality with J_N is CITED from Lauridsen/Masbaum via Lovejoy–Osburn (1.1)). So P6.2b is the step from Masbaum's own coefficient to that chain sum, then to J_N.
+Plan, in Lean, generic ring, then the Laurent transfer as in HabiroTrefoilUniversal:
+1. Masbaum (35): c'_{n,p} = (a − a⁻¹)^{-n} Σ_k (−1)^k µ_{2k}^p [2k+1] [n]!/([n+k+1]![n−k]!), stated fraction-free (multiply through by (a − a⁻¹)^n [n+k+1]![n−k]!).
+2. Identity: Masbaum's c'_{n,p} (times a^{n(n+3)/2}, Thm 5.1) equals the chain-sum coefficient C_p(n) of HabiroDoubleTwist, via the one-step recursion in p (creative telescoping in k, as for the trefoil).
+3. Theorem 5.1 itself (the skein computation: e_{N−1} in the R_n basis, eq. (47), and the orthogonality <R_n, R'_k> = 0 for k ≠ n) stays cited; it needs the Kauffman-bracket skein module of the solid torus, which is not in the repo.
+Steps 1–2 are finite and ring-first; step 3 is the long pole. Shown to the owner before any math PR.
