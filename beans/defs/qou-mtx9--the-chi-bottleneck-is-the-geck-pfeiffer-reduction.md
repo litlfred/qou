@@ -2,13 +2,13 @@
 # qou-mtx9
 $schema: bean/1.0.0
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T07:11:37Z
-updated_at: 2026-12-22T20:04:28Z
+updated_at: 2026-12-22T21:18:29Z
 parent: qou-5vkl
 ---
 
@@ -322,3 +322,9 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 lithium-5 solved (PR #17581, issue #17580)
 Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. chi_window_transfer.chi_laurents_window gives all 176 characters of the canonical 5Li word exactly in Z[q,1/q], in under 2 minutes on one core: exact transfer over Q at q = 2^64 and 2^128, coefficients read as digits. Equal to chi_lambdas_via_gp on all 148 shapes of D, T, 3He, 4He. Degrees are in q; the GP route counts in q^(1/2). The catalogue's 176 stale 5Li cells are replaced. That was the last open item here: close when #17581 merges.
+
+## 2026-12-22 closed
+PR #17581 merged (e0037a767e). Re-read on main: `chi_laurents_window` is in computations/chi_window_transfer.py, and the catalogue witness on main is the file from that PR, with the 176 lithium-5 cells on the canonical word. That was the last open item. The batched conversion landed in #12734 and the other atoms' cells in #12740.
+
+## Summary of Changes
+Exact characters no longer go through one Geck–Pfeiffer reduction per shape: producers batch per word, and long words use the exact window transfer over Q.
