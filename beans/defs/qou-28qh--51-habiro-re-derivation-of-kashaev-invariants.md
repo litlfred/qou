@@ -81,3 +81,7 @@ Preregistered check: (H1) and (H2) hold for all n ≤ 6, p ≤ 4 (exact Z[q]). L
 with `chain_eq_chainPos` tying C_p to HabiroDoubleTwist.chainPos. Ingredients: q-Chu–Vandermonde (F_eq_one),
 Bailey step (M_succ), homogeneous Cauchy q-binomial theorem (H_eq), base case M_zero via ℤ[X].
 Axioms: propext, Classical.choice, Quot.sound. Strangler clean; KG PASS. No PR yet: owner card first.
+
+## 2026-12-22 13:37Z P6.2b merged
+
+PR #17256 merged (MasbaumTwistCoefficient.lean).
