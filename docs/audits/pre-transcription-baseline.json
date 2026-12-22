@@ -3514,6 +3514,9 @@
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "stage": 4
   },
+  "QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": {
    "stage": 4
   },
