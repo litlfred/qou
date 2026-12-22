@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T12:11:59Z
+updated_at: 2026-12-22T12:20:18Z
 parent: qou-swrm
 ---
 
@@ -426,3 +425,7 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 
 
 - 2026-12-22 drum thread: claimed qou-jyax (Ram Thm 3.23 proof drafted; owner card posted).
+
+
+
+2026-12-22 12:20Z heartbeat (round 4): 2,035 open (2,062 at 09:25Z; 92 filed at 12:10Z on the owner's 'File all of them'). Every open bean is under a milestone. Lane todo counts: A1 108, A2 99, B1 176, B2 185, C 173, D1 126, D2 175, D3 223, D4 66, E 83, G 16. D2 and D3 were refilled with chores and probes; the drum thread took qou-jyax. Closed as landed with main evidence: su6h, apwi (by me); yapk, jhfp, uffu, n0x8 (by siblings). Repaired 10 beans whose updated_at held Lean text.
