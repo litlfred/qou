@@ -3,12 +3,12 @@
   "description": "Probe P-C15: bar-parity of the 4_1 order-2 qZeilberger Casoratian ratio a_0/a_2 as a decidable structural gate on the Q_beta fibre kernel R(q,xi). Formalize-first; no anchor numerics; kill-on-invariant.",
   "audit_only": true,
   "tier": "structural-exact (symbolic bar-parity identity; no fit, no anchor sweep)",
-  "computedAt": "2026-11-28T15:48:48.447641+00:00",
-  "commitSha": "ba16079aac528b370899e549d37e6b25415c7730",
+  "computedAt": "2026-12-22T16:53:59.358865+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_pc15_casoratian_bar_parity_probe.py",
-  "scriptHash": "18edc7593079",
+  "scriptHash": "8a4a98696eb6",
   "assertions": [
     {
       "name": "twist_is_laurent_monomial",
@@ -57,7 +57,7 @@
     "ledger": "docs/coordination/1ppq-qbeta.md",
     "kernel_constraints": "QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean"
   },
-  "scriptCommitSha": "ba16079aac528b370899e549d37e6b25415c7730",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

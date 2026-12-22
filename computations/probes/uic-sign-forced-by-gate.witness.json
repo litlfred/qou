@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T08:46:08.074831+00:00",
-  "commitSha": "db9d378eed2572ec9c7b3f06b7f2947367f37ab5",
+  "computedAt": "2026-12-22T16:26:59.313338+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "C_lambda >= 0 on every partition",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "uic-sign-forced-by-gate",
   "scriptFile": "uic_sign_forced_by_gate_probe.py",
-  "scriptHash": "508870deae9b",
-  "scriptCommitSha": "b5a241bb2428034003892719ea91a88b9c02e593",
+  "scriptHash": "aee51504361b",
+  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -81,8 +81,8 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "1909bbe0316e1236"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -101,8 +101,8 @@
         "gated_negative": 15,
         "n_slack": 13,
         "slack_negative": 8,
-        "gated_sum": "-1.36568481708787959451161177964245214072808242058583092930070",
-        "ungated_sum": "-2.25113197732131088363248304502969651893818955129344236895988"
+        "gated_sum": "-1.36568481708787959451161177964245214072808242058582941810863",
+        "ungated_sum": "-2.25113197732131088363248304502969651893818955129343987798044"
       },
       {
         "atom": "3H",
@@ -111,8 +111,8 @@
         "gated_negative": 9,
         "n_slack": 19,
         "slack_negative": 13,
-        "gated_sum": "-0.970408945618666899314013872613202712900308913914875590338592",
-        "ungated_sum": "-1.80361722573592805776946306679814885000562333115241467486018"
+        "gated_sum": "-0.970408945618666899314013872613202712900308913914874516537163",
+        "ungated_sum": "-1.80361722573592805776946306679814885000562333115241267907607"
       },
       {
         "atom": "3He",
@@ -121,8 +121,8 @@
         "gated_negative": 9,
         "n_slack": 19,
         "slack_negative": 13,
-        "gated_sum": "-0.807940426483000880574044491980859707143323484789872110918477",
-        "ungated_sum": "-1.74659293477633837235492618085893082984530843798977494882324"
+        "gated_sum": "-0.807940426483000880574044491980859707143323484789871216895819",
+        "ungated_sum": "-1.74659293477633837235492618085893082984530843798977301613909"
       },
       {
         "atom": "4He",
@@ -131,8 +131,8 @@
         "gated_negative": 9,
         "n_slack": 18,
         "slack_negative": 12,
-        "gated_sum": "-0.802091711635765891463828094512804247158109116867062670347206",
-        "ungated_sum": "-1.37011872340989884215047801412284881742524471298128226442069"
+        "gated_sum": "-0.802091711635765891463828094512804247158109116867061782796416",
+        "ungated_sum": "-1.37011872340989884215047801412284881742524471298128074832229"
       },
       {
         "atom": "6Li",
@@ -141,8 +141,8 @@
         "gated_negative": 14,
         "n_slack": 13,
         "slack_negative": 8,
-        "gated_sum": "-1.07697056503999897115246466529033561144015276202922847034445",
-        "ungated_sum": "-1.96967839280866058316649474999067879629630860644572066887787"
+        "gated_sum": "-1.07697056503999897115246466529033561144015276202922727862777",
+        "ungated_sum": "-1.96967839280866058316649474999067879629630860644571848933957"
       }
     ],
     "retraction_2026_09_12": "The Pass-2 gate was DROPPED from the producer on 2026-09-12 (owner ruling, bean qou-21oc) after its complementary-slackness justification was refuted sorry-free (PR #7251). This probe's title claim -- that the wrong sign is FORCED BY the gate -- is thereby refuted: every atom's UNGATED sum is negative too, and larger in magnitude. What survives is steps 1 and 3 (C_lambda >= 0 everywhere; |Tr| >= d is ~10x rarer when Tr <= 0), i.e. the gate BIASED the sign, it did not create it.",
