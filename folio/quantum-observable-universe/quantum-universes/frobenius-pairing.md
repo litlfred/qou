@@ -22,4 +22,4 @@ A \xrightarrow{\rho^{-1}} A \otimes \mathbf{1}
   \xrightarrow{\lambda_A} A
 $$
 
-and its mirror equal $\mathrm{id}_A$. For $\mathbf{C} = \mathbf{Rep}(\mathrm{SU}(2))$ and $A = \mathcal{O}(\mathrm{SU}(2))$ it is the $L^2$ pairing of the Haar integral, under which the matrix coefficients of the spin-$j$ representation pair with weight $1/(2j+1)$, the inverse of its dimension.
+and its mirror equal $\mathrm{id}_A$. For $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))$ and $A = \mathcal{O}(\mathrm{SU}(2))$ it is the $L^2$ pairing of the Haar integral, under which the matrix coefficients of the spin-$j$ representation pair with weight $1/(2j+1)$, the inverse of its dimension.

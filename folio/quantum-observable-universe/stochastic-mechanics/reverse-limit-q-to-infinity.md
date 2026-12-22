@@ -18,7 +18,9 @@ By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \
 
 **Arrow colours.** The bar involution keeps weights, so an arrow of colour $i$ in the crystal graph goes to an arrow of colour $i$ in the reverse crystal, not of colour $-i$. What the bar involution reverses is the parameter, $q \to 0$ against $q \to \infty$, not the root data. The lattice $L^\infty(\lambda)$ is the $L_\infty$ member of Kashiwara's balanced triple $(V_{\mathbb{Q}}(\lambda), L(\lambda), \psi L(\lambda))$ \cite{kashiwara1991}, which is how the two conventions meet in the global basis.
 
-**What the Lean covers.** `QOU.StochasticMechanics.ReverseCrystal` proves the three facts for an abstract module with a semilinear $\psi$: `smul_mem_image` ($\psi L$ is stable under $A_\infty$), `weight_preserved` (weights) and `kashiwara_commute` ($\tilde f_i$; the same argument for $\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\psi L$, the identity $\psi(qL) = q^{-1}\psi L$ and the induced isomorphism $L/qL \to \psi L/q^{-1}\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \to 0$ and $q \to \infty$ $0$-Hecke specialisations, is `HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA`.
+**Cited inputs.** The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition, in which $u_n = 0$ whenever $F_i^{(n)} u_n = 0$, are cited.
+
+**The Hecke-algebra fragment.** The same duality holds for the Hecke algebra: an isomorphism of $0$-Hecke algebras intertwines the $q \to 0$ and $q \to \infty$ specialisations.
 
 **The four canonical limits of $H_n(q)$**
 

@@ -1,10 +1,10 @@
 {
   "engine": "sympy",
-  "computedAt": "2026-07-18T17:46:29.072886+00:00",
+  "computedAt": "2026-12-22T18:00:37.649282+00:00",
   "computation": "qbeta-habiro-a7-partition",
   "scriptFile": "qbeta_habiro_a7_partition_check.py",
   "scriptHash": "94953333703d",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -12,7 +12,7 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
     "sympy": "1.14.0"
   },
   "description": "Categorical identification attempt for a_7. Tests 2-colored partitions p_b=2(n), Pad\u00e9 approximation, and convolution forms.",
@@ -81,6 +81,8 @@
   ],
   "allPassed": true,
   "durationMs": 0,
-  "commitSha": "5fd004f3a5f1057cc20b55f89c1febcbeacdf28a",
-  "engineVersion": "sympy 1.14.0"
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
