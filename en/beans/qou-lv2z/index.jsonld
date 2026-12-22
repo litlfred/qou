@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-lv2z",
   "dcterms:title": "Notation register",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:10:12Z",
-  "dcterms:modified": "2026-12-22T15:16:24Z",
+  "dcterms:modified": "2026-12-22T21:18:07Z",
   "dcterms:isPartOf": {
     "@id": "../qou-lpep/",
     "dcterms:identifier": "qou-lpep",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lv2z--notation-register.md"
   },
-  "dcterms:description": "Sub-epic P5.NOTATION of Exposition and paper (work-plan reorganisation 2026-10-04).\n\nClaimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread."
+  "dcterms:description": "Sub-epic P5.NOTATION of Exposition and paper (work-plan reorganisation 2026-10-04).\n\nClaimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread.\n\n## 2026-12-22 closed\nAll children completed (6bla, 9iwt, hnri, zovy); qou-notr (register self-contradictions) merged in PR #17341."
 }

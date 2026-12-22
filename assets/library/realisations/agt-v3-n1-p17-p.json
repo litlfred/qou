@@ -150,32 +150,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/826917c19cf0a4b8238eb0730a012ce52bf17ef0/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

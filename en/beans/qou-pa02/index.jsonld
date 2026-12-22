@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pa02",
+  "dcterms:title": "Three probes fail to import codata_constants or q_parameter",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T21:40:00Z",
+  "dcterms:modified": "2026-12-22T21:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-agvb/",
+    "dcterms:identifier": "qou-agvb",
+    "dcterms:title": "Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pa02--probes-cannot-import-substrate-modules.md"
+  },
+  "dcterms:description": "beta_asymmetry_shape_probe, beta_bond_class_split_probe and qbeta_counit_trace_transport_overshoot_probe fail with ModuleNotFoundError unless computations/substrate is put on PYTHONPATH by hand. Add the path bridge the other probes use.\n\nFound while tracing moved values for qou-agvb; details are in /mnt/project-files/moved-results-2026-12-22/README.md (section 3). Do not refresh the witness until the producer is fixed.\n\n## 2026-12-22 21:50Z claimed\nClaimed by the thread \"Update the shape-of-a-drum work for the vacuum ring\" (self-serve). This covers the producer fix only; the witness refresh waits for the owner card on moved values."
+}

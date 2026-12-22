@@ -784,6 +784,22 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;eec64ba233cb&quot;,
+        &quot;ts&quot;: &quot;32a3af049844&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-pr17533&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T18:39:37.584Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;93dc7257ad194f1803e301de1320888821715760&quot;,
+      &quot;evidence&quot;: &quot;Statement (.md:1-10) matches QOU.BraidsAndKnots.CemeteryGroupInduction: M in Z_n =&gt; M∘N, N∘M in Z (cemetery_ind_left/right, no extra hypotheses; Lean is general in the form c), tau=0 corollary (tau_eq_zero_of_cemetery), counterexample M=L(ab)+L(ba)&lt;1&gt;, tau(M∘L(c))=2 (coarse_kernel_not_closed, same data [1,0]@0,[0,1]@1, c=2). Proof (cemetery-group-emergence-proof.md) explains the regrouping by residue sequence that tauAt_flatMap/regroup formalise; degrees 0,0,1 and 1,2,2 checked by hand against shuffle. Lean compiled (lean-direct-cone, 4 modules ok), no sorry, axioms propext/Classical.choice/Quot.sound only; Cemetery is a concrete predicate, non-vacuous. No measured values.&quot;,
+      &quot;notes&quot;: &quot;Minor: lean.ref (cemetery-group-emergence.ts:7) names only cemetery_ind_left; the N∘M half and the counterexample live in cemetery_ind_right and coarse_kernel_not_closed. The bridge char(M∘N)=ind(char M, char N) is cited (Khovanov-Lauda 2009 Prop 2.16, Lemma 2.20), not formalised; the proof states this. CemeteryGroupInduction.lean:132 docstring &#39;on the right&#39; for cemetery_ind_left reads oddly (M is on the left).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

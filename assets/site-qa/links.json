@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 104317,
+ "pages": 104346,
  "unresolved": [
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -8466,6 +8466,6 @@
   }
  ],
  "content": [],
- "diagrams": 179,
+ "diagrams": 178,
  "inDiagrams": []
 }
