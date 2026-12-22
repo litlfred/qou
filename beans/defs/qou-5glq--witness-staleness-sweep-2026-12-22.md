@@ -8,7 +8,7 @@ priority: high
 tags:
     - stabilization
 created_at: 2026-12-22T15:42:41Z
-updated_at: 2026-12-22T18:34:25Z
+updated_at: 2026-12-22T18:59:17Z
 parent: qou-trd0
 ---
 
@@ -38,3 +38,6 @@ PR litlfred/qou#17446 refreshes l1-ceiling-d-frame-remeasure, electron-mass-orig
 
 ## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
 More moved witnesses from the li_2_q sweep: witness-sweep/zymu-moved.txt and zymu-failed-timeout.tsv. Some assertions turn false on re-run (qbeta-habiro-recursion, constit-factor-residual-phase5k, derive-binding-bond-type, binding-reeb-ratio-rho-free, pair-locality-shortfall, probe-9b-h-power-asymmetry).
+
+## 2026-12-22 — four more moved witnesses, from qou-7tr2
+path-b-defect-binding-probe, rho-f-categorical-probe (still convention C on main), coupled-qou-beyond-sm-predictive, proton-mass-codata-50dps. Old and new values: witness-sweep/7tr2-moved.txt.

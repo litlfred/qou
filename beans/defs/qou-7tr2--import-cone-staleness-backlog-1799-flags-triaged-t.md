@@ -2,13 +2,13 @@
 # qou-7tr2
 $schema: bean/1.0.0
 title: 'Import-cone staleness backlog: 1799 flags triaged to 7 module questions — one real class'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T16:19:30Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T18:59:17Z
 parent: qou-5vkl
 ---
 
@@ -103,3 +103,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — done (thread "Clear the stabilization platform chores", lane R5-N4)
+Both classes this bean calls real were re-run at f34646c47b in disposable worktrees and compared by value.
+- `canonical_trm_reference.py`: 27 other scripts name it today, not 136. 25 were re-run without error; `tr_m_algebraic_q.py` times out at 60 s; two audits have no witness of their own and were not run. The values agree to 15 digits or are unchanged, except for path-b-defect-binding-probe, rho-f-categorical-probe and proton-mass-codata-50dps.
+- `E_HARTREE`: of the scripts that name it, the 8 with a witness of their own were re-run. 6 are unchanged, atom-electron-mass differs by 4e-12 keV in one leaf, and coupled-qou-beyond-sm-predictive moves by about 7e-10 relative.
+The four that moved go to qou-5glq (witness-sweep/7tr2-moved.txt). The other five module questions were already settled as false flags above.
