@@ -21,3 +21,6 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - [ ] Merge `claude/gw-theorem17-modular` (commit d7eb56894404939225a7f8404409c93c1f12e790; needs an owner card).
 - [ ] Still cited: the connection formula V⁻¹U = M (`GWTheorem17a_iff_monodromy`), and modularity of the cocycle of V (`GWTheorem17b_iff_isModular_V`).
 - [x] Same branch: `youngSym3_eigenvalue` proved for every representation of H_3(q); the typeclass `YoungSym3Eigenvalue` is gone.
+
+## 2026-12-22 21:22Z also Theorem 1.4, the modular law of (18)
+Branch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claude/gw-theorem17-modular` and PR 17615 for the Jacobi triple product, so it lands after both). `Mexp_modular`: law (6) for the explicit matrix (18), every γ in SL(2,ℤ), every parameter vector; standard axioms only. `euler_cube_S`: inversion law of (q;q)³. Of `GWTheorem14`, the connection formula and the cocycle's modularity stay cited. Next: merge main once 17615 has merged, run the ratchets, one owner card.
