@@ -2,7 +2,7 @@
 # qou-v4ux
 $schema: bean/1.0.0
 title: 'GAP: two qbeta probes now record retracted findings — nucleon-crossing-count-contradiction and nl84-provenance are stale on their own terms'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -104,3 +104,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8277, closed o
 
 ## 2026-12-15
 Owner tapped card M (all three), but the card premise for nl84 was wrong: the probe is green (4/4) and its finding, N_l = 84 has no producer, still stands (cf. the 2026-10-10 review above). Held; follow-up card "Keep the nl84 probe live instead of binning it?" posted.
+
+## 2026-12-22T09:25Z claimed (thread "Work the backlog, lane 1 of 3 (evening)")

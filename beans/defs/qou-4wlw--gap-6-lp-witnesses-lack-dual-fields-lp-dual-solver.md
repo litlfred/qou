@@ -2,7 +2,7 @@
 # qou-4wlw
 $schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
@@ -36,3 +36,5 @@ solve_gram_cover_lp (mpmath two-phase simplex, 50 dps, backend mpmath-simplex) +
 
 ## 2026-12-21 PR #16860 merged; claim released
 4 of 5 done. Remaining: collision_lagrangian_height_probe (mixture LP; re-solve exactly as gram-cover with the sum-x=1 row split into two inequalities, y0_star = y[>=1] - y[<=1]). Free to take.
+
+## 2026-12-22T09:25Z claimed (thread "Work the backlog, lane 1 of 3 (evening)")
