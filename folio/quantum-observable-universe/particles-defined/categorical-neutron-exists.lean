@@ -1,13 +1,15 @@
 import Mathlib.Data.Real.Basic
 import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.BorromeanLPStability
+import QOU.BraidsAndKnots.NucleonStrandLabelTrace
 import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 
 
 /-!
 # QOU.CategoricalNeutron.exists — existence of the categorical neutron
 
-𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q) (`exists_in_hecke`). At
+𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q) (`exists_in_hecke`), and its strand labels
+separate it from the proton (`exists_labelled`). At
 `z = q³/(q²+1)` it is LP-stable exactly for `1 < q ≤ q*` (`lpStable_at_zD`).
 
 LaTeX: `\label{prop:categorical-neutron-exists}`
@@ -59,6 +61,30 @@ theorem CategoricalNeutron.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
       (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) * s2 = 1 ∧
       BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3 :=
   BorromeanNF.borromean_word_well_defined ((q : R) - ↑q⁻¹)
+
+open BraidsAndKnots.NucleonStrandLabelTrace in
+/-- **The labelled neutron exists and is not the proton.** The Borromean word has one normal-form
+    coordinate vector in every algebra satisfying the Hecke and braid relations
+    (`exists_in_hecke`). Acting on strands labelled `u` or `d`, it has quantum trace
+    `-q (y³ - 3y² + 1)` on the labels `{u, d, d}` and `-q⁻¹ (y³ - 3y² + 1)` on `{u, u, d}`, where
+    `y = q² + q⁻²`. Over a domain these differ when `q² ≠ 1` and `y³ - 3y² + 1 ≠ 0`, and
+    they differ for the indeterminate `q` of `ℤ[q, q⁻¹]`. -/
+theorem CategoricalNeutron.exists_labelled {R : Type*} [CommRing R] (q : Rˣ) :
+    (∃ v : BorromeanNF.Coord R, ∀ {A : Type*} [Ring A] [Algebra R A] (s1 s2 : A),
+      s1 * s1 = ((q : R) - ↑q⁻¹) • s1 + 1 → s2 * s2 = ((q : R) - ↑q⁻¹) • s2 + 1 →
+      s1 * s2 * s1 = s2 * s1 * s2 →
+      s2 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) = 1 ∧
+      (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) * s2 = 1 ∧
+      BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3) ∧
+    neutronTrace (q : R) ↑q⁻¹ = -(q * labelFactor (q : R) ↑q⁻¹) ∧
+    protonTrace (q : R) ↑q⁻¹ = -(↑q⁻¹ * labelFactor (q : R) ↑q⁻¹) ∧
+    (IsDomain R → (q : R) ^ 2 ≠ 1 → labelFactor (q : R) ↑q⁻¹ ≠ 0 →
+      neutronTrace (q : R) ↑q⁻¹ ≠ protonTrace (q : R) ↑q⁻¹) ∧
+    neutronTrace (LaurentPolynomial.T 1 : LaurentPolynomial ℤ) (LaurentPolynomial.T (-1)) ≠
+      protonTrace (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) :=
+  ⟨CategoricalNeutron.exists_in_hecke q, neutronTrace_eq _ _ q.mul_inv,
+    protonTrace_eq _ _ q.mul_inv, fun _ => neutronTrace_ne_protonTrace _ _ q.mul_inv,
+    neutronTrace_ne_protonTrace_generic⟩
 
 /-- **LP stability at `z_D = q³/(q²+1)`, settled for every `q > 1`.** The neutron is the Borromean
     element. Over any ordered commutative ring (so over `ℝ`), with `q·qi = 1`, `z(q²+1) = q³` and

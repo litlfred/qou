@@ -82,15 +82,16 @@
    "block_id": "dis-f12-p4-watson",
    "block_iri": "library/arxiv-1004.1435v1/blocks/dis-f12-p4-watson",
    "claim_id": "arxiv-1004.1435v1#display:p4-watson",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:WatsonFCC"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean:WatsonFCC",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/WatsonFCC/WatsonFCC.lean:watsonFCC"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Named hypothesis, corrected form (v1 misprints the prefactor).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "The f.c.c. value is proved, in the corrected form (v1 misprints the prefactor); the other three lattices are not formalised.",
+   "lean_updated": "2026-12-22"
   }
  ]
 }
