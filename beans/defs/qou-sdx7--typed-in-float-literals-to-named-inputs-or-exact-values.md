@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T21:15:15Z
+updated_at: 2026-12-22T21:27:52Z
 parent: qou-sdx0
 ---
 
@@ -20,3 +20,5 @@ _2026-12-22T20:37:35Z_ — Claimed by Antigravity swarm (Worker 2 — Batch 1 ty
 _2026-12-22T21:03:05Z_ — Batch 1 READY PR #17641 (Refs #17640, head `a5827d95e026`, 12 pure-`literal` Python scripts / 23 literal sites drained [10/12 files -> 0] via canonical CODATA/AME/registry imports and exact Bloch–Wigner/Fraction expressions, KG-UPDATE PASS). Rolling into Batch 2.
 
 _2026-12-22T21:15:15Z_ — Batch 2 READY PR #17645 (Refs #17640, head `32f7fec3cbe3`, 13 pure-`literal` scripts / **51 literal sites drained** [12/13 -> 0, incl. all 27 AME2020 entries in `all-elements-knot-table.py`]; cumulative **25 scripts, 74 literal sites** drained across #17641 + #17645, KG-UPDATE PASS). Rolling into Batch 3.
+
+_2026-12-22T21:27:52Z_ — Batch 3 READY PR #17661 (Refs #17640, head `7b2755c36be6`, 11 pure-`literal` scripts / **100 literal sites drained** [9/11 -> 0, incl. `generate-appendix-table-v2.py` 56->0 & `generate-appendix-table.py` 29->2]; cumulative **36 scripts, 174 literal sites** drained across #17641, #17645, #17661, KG-UPDATE PASS). Rolling into Batch 4.
