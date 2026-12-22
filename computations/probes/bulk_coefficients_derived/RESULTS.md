@@ -565,3 +565,28 @@ to check against the corpus. No value is proposed here.
 
 Both leads are open corpus objects, so either next step means deriving a new weight. That is new mathematics, and it
 waits on the owner.
+
+## 23. Deriving the hinge weight (owner card 2026-12-22 09:47Z, "Derive the hinge weight"): what the corpus routes give
+
+The hinge class is linear in its weight, so D6's (v, s) = (0.5406, 1.7050) MeV give the exact change for any new
+weight. D5's demand is (+0.320, +0.879). There are three derivation routes in the corpus or the literature:
+
+1. **Turaev–Viro.** The 2026-12-05 audit (`docs/audits/2026-12-05-octahedral-cavities-strong-deficit.md`, point 3)
+   closed the Turaev–Viro route for an additive cell weight. Turaev–Viro is a product over cells, while production
+   is a sum. The paper cites Turaev–Viro only for η_TV = [2]²/([3]²[4]), with bounds (1/10, 11/100), and the corpus
+   gives no derivation of that expression. A Turaev–Viro amplitude also needs admissible spin labels: a tetrahedron with
+   every edge at spin ½ is not admissible, because each triangle's spins must sum to an integer. So the labelling of
+   nucleon edges would itself be a new modelling choice.
+2. **Shelling** (`docs/audits/2026-12-07-octahedral-weight-derivation.md`). This is the only rule that derived a
+   higher cell, the octahedron's b·ρ⁴. It gives b·ρ^(V−2) for any cell. The hinge has V = 6, so it would get
+   b·ρ⁴ = 14.02 × w_hinge. That would move (a_vol, a_surf) by **(+7.04, +22.2) MeV**, 22 to 25 times the demand.
+   **Excluded.**
+3. **No hinge.** If the hinge is not a cell, its weight is 0, which moves the pair by **(−0.54, −1.70)**: the wrong sign
+   for both. **Excluded.**
+
+**Verdict.** No route in the corpus derives the hinge weight. The two that give a number are excluded by D6's exact
+linearity. The demand corresponds to a hinge about 1.5 to 1.6 times its present weight. Any candidate chosen now near
+that factor (for example a ratio of q-integers close to 3/2) would be picked after seeing the target, which is
+selection, so none is proposed. A real derivation needs a new bridge from the multiplicative Turaev–Viro amplitude of
+two tetrahedra glued along an edge, with a stated spin labelling, to an additive cell weight. That is new mathematics,
+and it is the owner's call whether to start it.
