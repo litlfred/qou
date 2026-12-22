@@ -2,7 +2,7 @@
 # qou-fst7
 $schema: bean/1.0.0
 title: 'Four strands: exact H4 expansion of [[s1^2,s2^2],s3^2] and its trace order'
-status: in-progress
+status: completed
 type: task
 priority: medium
 tags:
@@ -25,3 +25,4 @@ Branch claude/fst7-four-strand-2026-12-22 (head e67c8e0), HeckeFourStrandBrunnia
 - 2026-12-22 (session_01Qmmkt8B5tfg6onU4LmB8aA): owner approved; draft PR #17413 (issue #17412) proves valuation exactly 3. Trace order h^6 still open.
 - 2026-12-22: PR #17413 merged: valuation exactly 3 proved. Still open: the order of tau(beta4) - 1.
 - 2026-12-22 (session_01Qmmkt8B5tfg6onU4LmB8aA): branch claude/fst7-trace-order-2026-12-22 @ 910cc15203a proves trace_commutator (tau of [1+h^a U, 1+h^b V] is 1 mod h^{2(a+b)}) and trace_brunnian4_exact: tau(beta4) - 1 = h^6 s, s = 2(1 - z^2) mod h (hypothesis: tau mod h is the S4 Markov trace). Strangler clean. Owner card to open+merge pending.
+- 2026-12-22: PR #17651 merged: tau(beta4) - tau(1) = h^6 s, s = 2(1 - z^2) mod h; order exactly 6. Docstring follow-up PR #17727. Closed.

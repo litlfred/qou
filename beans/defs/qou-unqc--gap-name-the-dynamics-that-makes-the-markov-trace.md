@@ -113,3 +113,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22 — claimed (session_01Qmmkt8B5tfg6onU4LmB8aA, Wulff stiffness thread)
 Plan: prove in Lean that a nondegenerate trace is KMS only for the trivial automorphism, and that any Gibbs density of it relative to a nondegenerate trace is central; so no nontrivial dynamics makes the Markov trace a finite-temperature state.
+- 2026-12-22: branch claude/markov-trace-kms-2026-12-22 @ 86165ead0b0 (Lean MarkovTraceKMS: kms_twist_eq_id, gibbs_density_central; remark sentence). Strangler, KG, half-power clean. Owner card pending.
