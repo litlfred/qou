@@ -47,3 +47,6 @@ Owner, project chat 2026-12-22T15:07:12Z, verbatim: "make sure they do all follo
 
 ## 2026-12-22 18:55Z
 Lean and text finished and pushed; owner card posted (cmsg_01H9cBvdoT3vcjHkS7QAyTqgUv4EXvjX9p8xV4VXZkqtaY) for opening the PR.
+
+## 2026-12-22 21:12Z
+The statement for every n landed first through PR 17474 (bean qou-anpu), so PR 17611 no longer carries this proof. Left over, optional: branch claude/involution-statistic-every-n proves the same identity without assuming the hook product is a unit (it constructs the Laurent polynomials D_lambda); it can be restated on top of main's SchenstedSymmetry.
