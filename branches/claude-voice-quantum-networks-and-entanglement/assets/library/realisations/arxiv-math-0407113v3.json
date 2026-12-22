@@ -1,0 +1,216 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0407113v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0407113v3#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.6",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:1.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.7",
+    "pages": "2-6"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#example:4.13",
+    "kind": "example",
+    "status": "none",
+    "number": "4.13",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#corollary:5.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.3",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#lemma:5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:5.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.8",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:5.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.9",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:5.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.10",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#example:5.12",
+    "kind": "example",
+    "status": "none",
+    "number": "5.12",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#example:5.13",
+    "kind": "example",
+    "status": "none",
+    "number": "5.13",
+    "pages": "14-19"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-math-0407113v3#proposition:6.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.6",
+    "pages": "19-22"
+   }
+  ],
+  "tally": {
+   "none": 26
+  },
+  "notListed": {
+   "remark": 10
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d49e772cca8fdd68f7bda46a0a1245eb81713581/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Jets via Hasse–Schmidt derivations",
+  "reference": "vojta2007",
+  "authors": [
+   "Paul Vojta"
+  ],
+  "issued": "2007",
+  "container": "Diophantine Geometry",
+  "url": "https://arxiv.org/abs/math/0407113"
+ }
+}

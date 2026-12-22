@@ -1,0 +1,31 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-0206161v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [],
+  "tally": {},
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d49e772cca8fdd68f7bda46a0a1245eb81713581/folio/quantum-observable-universe/brings-surface"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING",
+  "reference": "nekrasov2002",
+  "authors": [
+   "Nikita A. Nekrasov"
+  ],
+  "url": "https://arxiv.org/abs/hep-th/0206161"
+ }
+}

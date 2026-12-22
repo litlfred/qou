@@ -1,0 +1,211 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "kuperberg-1996-cmp-180-109-spiders",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "1-13",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "1-13",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "1-13",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "1-13",
+    "block": "thm-sec-000-04"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "13-27",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "13-27",
+    "block": "thm-sec-001-02"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "27-40",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "27-40",
+    "block": "thm-sec-002-02"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "27-40",
+    "block": "thm-sec-002-03"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "27-40",
+    "block": "thm-sec-002-04"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "27-40",
+    "block": "lem-sec-002-05"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.5",
+    "pages": "27-40",
+    "block": "lem-sec-002-06"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.6",
+    "pages": "27-40",
+    "block": "lem-sec-002-07"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "27-40",
+    "block": "lem-sec-002-08"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "27-40",
+    "block": "lem-sec-002-09"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.9",
+    "pages": "27-40",
+    "block": "thm-sec-002-10"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:6.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.10",
+    "pages": "27-40",
+    "block": "thm-sec-002-11"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:6.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.11",
+    "pages": "27-40",
+    "block": "lem-sec-002-12"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "27-40",
+    "block": "lem-sec-002-13"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "40-43",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "kuperberg-1996-cmp-180-109-spiders#conjecture:8.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "8.2",
+    "pages": "40-43",
+    "block": "conj-sec-003-02"
+   }
+  ],
+  "tally": {
+   "none": 21
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d49e772cca8fdd68f7bda46a0a1245eb81713581/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d49e772cca8fdd68f7bda46a0a1245eb81713581/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d49e772cca8fdd68f7bda46a0a1245eb81713581/folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Spiders for Rank 2 Lie Algebras",
+  "reference": "kuperberg1996spiders",
+  "authors": [
+   "Greg Kuperberg"
+  ],
+  "issued": "1996",
+  "container": "Communications in Mathematical Physics"
+ }
+}
