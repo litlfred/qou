@@ -3,12 +3,12 @@
   "description": "Ceiling classification of \u03a3(2,3,5) S-matrix objects vs the b\u2084 physicality bound m<1/\u221a5. Primary entries (S_00,S_01,\u03c6\u207b\u00b9) overshoot; only secondary powers fall below and none is forced \u2014 the icosahedral-m lead does not yet supply a forward parameter-free m. scope-(a); no AME fit.",
   "audit_only": true,
   "tier": "structural classification (forward, no fit)",
-  "computedAt": "2026-08-23T09:01:04.592890+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-20T21:47:45.168003+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "b4_icosahedral_m_ceiling_probe.py",
-  "scriptHash": "57001f52d462",
+  "scriptHash": "449e5a26f2e7",
   "assertions": [
     {
       "name": "primary_icosahedral_objects_overshoot_ceiling",
@@ -92,5 +92,9 @@
     "assembly": "det(I+mag\u00b7S)=(1\u22125m\u00b2)(1\u2212m\u00b2), eig(S)={\u00b1\u221a5,\u00b11}, m<1/\u221a5 (b4_slater_antisymmetrizer_exchange_sign; Lean ReebPnMagnitude)",
     "lead": "docs/audits/2026-07-18-deltalambda-attack-vector-map.md Vector 2 (icosahedral 1/\u221a5 coincidence)",
     "cross_link": "the \u03a3(2,3,5) S-matrix is the keystone object (Frontier B qou-2v7k); both frontiers meet at the fibre\u2192observable archimedean-continuation wall"
-  }
+  },
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

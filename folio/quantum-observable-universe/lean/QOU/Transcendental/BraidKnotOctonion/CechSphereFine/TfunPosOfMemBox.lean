@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.CoversSplit
 import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.HemiCoreBijective
 
 /-!
 # `CechSphereFine`, step 2 of 18: `tfun_pos_of_mem_box`

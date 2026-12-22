@@ -36,7 +36,11 @@ export default chapter({
     section({
       title: "In this paper",
       label: "sec:sm-fc-this-paper",
-      blocks: ["sm-fc-this-paper"],
+      blocks: [
+        "sm-fc-this-paper",
+        "coupled-qou-beyond-sm-predictive-system",
+        "coupled-qou-beyond-sm-predictive-system-proof",
+      ],
     }),
     section({
       title: "Further reading",

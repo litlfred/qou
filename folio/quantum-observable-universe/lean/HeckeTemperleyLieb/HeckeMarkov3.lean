@@ -48,7 +48,7 @@ local notation3 "t₁" => σ ℝ q q⁻¹ 2 1
 the three irreducible characters (trivial, sign, and the `(2,1)` seminormal). -/
 noncomputable def markovTrace3 (hq : q ≠ 0) (w₀ w₁ w₂ : ℝ) (x : Hecke ℝ q q⁻¹ 2) : ℝ :=
   w₀ * rhoTriv ℝ q q⁻¹ 2 x + w₁ * rhoSign ℝ q q⁻¹ 2 x
-    + w₂ * (seminormalRep21 q hq x).trace
+    + w₂ * LinearMap.trace ℝ (Fin 2 → ℝ) (seminormalRep21 q hq x)
 
 /-- **Trace property**: `markovTrace3` is a class function, `tr_M(x·y) = tr_M(y·x)`.
 Each summand is the character of a representation. -/
@@ -57,31 +57,37 @@ theorem markovTrace3_mul_comm (hq : q ≠ 0) (w₀ w₁ w₂ : ℝ) (x y : Hecke
   simp only [markovTrace3, map_mul]
   rw [mul_comm (rhoTriv ℝ q q⁻¹ 2 x) (rhoTriv ℝ q q⁻¹ 2 y),
       mul_comm (rhoSign ℝ q q⁻¹ 2 x) (rhoSign ℝ q q⁻¹ 2 y),
-      Matrix.trace_mul_comm]
+      LinearMap.trace_mul_comm]
 
 /-- **Value at the identity**: `tr_M(1) = Σ_λ w_λ d_λ = w₀ + w₁ + 2 w₂`
 (`d_{(3)} = d_{(1³)} = 1`, `d_{(2,1)} = 2`). -/
 theorem markovTrace3_one (hq : q ≠ 0) (w₀ w₁ w₂ : ℝ) :
     markovTrace3 q hq w₀ w₁ w₂ 1 = w₀ + w₁ + 2 * w₂ := by
-  simp only [markovTrace3, map_one, Matrix.trace_one, Fintype.card_fin]
-  ring
+  simp only [markovTrace3, map_one, LinearMap.trace_one, Module.finrank_fin_fun]
+  push_cast; ring
 
 /-- The `(2,1)` character of `σ₀`: `χ_{(2,1)}(σ₀) = tr(S0) = q - q⁻¹`. -/
 theorem char21_σ0 (hq : q ≠ 0) :
-    (seminormalRep21 q hq t₀).trace = q - q⁻¹ := by
-  rw [seminormalRep21_σ0, Matrix.trace_fin_two]
+    LinearMap.trace ℝ (Fin 2 → ℝ) (seminormalRep21 q hq t₀) = q - q⁻¹ := by
+  rw [seminormalRep21_σ0, T0,
+    LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ (Fin 2)), LinearMap.toMatrix_eq_toMatrix']
+  erw [LinearMap.toMatrix'_toLin']
+  rw [Matrix.trace_fin_two]
   simp only [S0, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply]
   ring
 
 /-- The `(2,1)` character of `σ₁`: `χ_{(2,1)}(σ₁) = tr(S1) = q - q⁻¹`.  (The two
 seminormal generators are isospectral: same trace `q - q⁻¹`, same determinant `-1`.) -/
 theorem char21_σ1 (hq : q ≠ 0) :
-    (seminormalRep21 q hq t₁).trace = q - q⁻¹ := by
+    LinearMap.trace ℝ (Fin 2 → ℝ) (seminormalRep21 q hq t₁) = q - q⁻¹ := by
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
   have hq3q : q ^ 3 + q ≠ 0 := by
     have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
     rw [this]; exact mul_ne_zero hq (by positivity)
-  rw [seminormalRep21_σ1, Matrix.trace_fin_two]
+  rw [seminormalRep21_σ1, T1,
+    LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ (Fin 2)), LinearMap.toMatrix_eq_toMatrix']
+  erw [LinearMap.toMatrix'_toLin']
+  rw [Matrix.trace_fin_two]
   simp only [S1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q^5*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
@@ -93,12 +99,15 @@ theorem char21_σ1 (hq : q ≠ 0) :
 
 /-- The `(2,1)` character of the length-2 element `σ₀σ₁`: `χ_{(2,1)}(σ₀σ₁) = tr(S0·S1) = -1`. -/
 theorem char21_σ0σ1 (hq : q ≠ 0) :
-    (seminormalRep21 q hq (t₀ * t₁)).trace = -1 := by
+    LinearMap.trace ℝ (Fin 2 → ℝ) (seminormalRep21 q hq (t₀ * t₁)) = -1 := by
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
   have hq3q : q ^ 3 + q ≠ 0 := by
     have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
     rw [this]; exact mul_ne_zero hq (by positivity)
-  rw [map_mul, seminormalRep21_σ0, seminormalRep21_σ1, Matrix.trace_fin_two]
+  rw [map_mul, seminormalRep21_σ0, seminormalRep21_σ1, T0, T1, ← map_mul,
+    LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ (Fin 2)), LinearMap.toMatrix_eq_toMatrix']
+  erw [LinearMap.toMatrix'_toLin']
+  rw [Matrix.trace_fin_two]
   simp only [S0, S1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.of_apply]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]

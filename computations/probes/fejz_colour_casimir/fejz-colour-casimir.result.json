@@ -1,0 +1,21 @@
+{
+ "n2": {
+  "c_fund": "3/2",
+  "c_adj": "4",
+  "singlet": "-3",
+  "adjoint": "1",
+  "ratio": "-3"
+ },
+ "n3": {
+  "c_fund": "8/3",
+  "c_adj": "6",
+  "singlet": "-16/3",
+  "adjoint": "2/3",
+  "ratio": "-8"
+ },
+ "checks": {
+  "P1": true,
+  "P2": true,
+  "P3": true
+ }
+}

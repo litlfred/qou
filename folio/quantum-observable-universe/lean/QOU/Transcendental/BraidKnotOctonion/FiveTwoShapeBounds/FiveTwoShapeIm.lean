@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.FiveTwoShapeRe
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 import QOU.Core.FiveTwoShapeRoot
 
 /-!

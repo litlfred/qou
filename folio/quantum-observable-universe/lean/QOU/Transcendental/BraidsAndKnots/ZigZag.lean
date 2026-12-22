@@ -1,6 +1,7 @@
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.GLnKZ

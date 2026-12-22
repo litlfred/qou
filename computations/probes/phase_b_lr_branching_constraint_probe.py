@@ -328,12 +328,23 @@ def solve_pair(atom: str, seq: str, prof: dict) -> dict:
 
     cur = solve_operator_selection_lp(t_pos, G_pos, float(t_pos.sum()),
                                       backend=BACKEND).to_dict()
-    n_target = float(sum(u[j] / G_pos[j, j] for j in range(len(pos))))
-    pb = solve_frobenius_dual_lp(t_pos, G_pos, n_target, u).to_dict()
+    # The derived net is computed EXACTLY from the u and G entries, read as the
+    # same rationals the solver reads them as (`to_fraction`):
+    # `solve_frobenius_dual_lp` is an exact rational solve (bean qou-lpdr), and
+    # with G diagonal the stacked system [1ᵀ; G] x = [n; u] is consistent iff
+    # n = Σ u_j / G_jj exactly; a float64-rounded n made it infeasible.
+    from fractions import Fraction
+    from pyhecke.exact_simplex import to_fraction
+    _u_q = [to_fraction(v) for v in u]
+    n_target_q = sum((_u_q[j] / to_fraction(G_pos[j, j])
+                      for j in range(len(pos))), Fraction(0))
+    n_target = float(n_target_q)
+    pb = solve_frobenius_dual_lp(t_pos, G_pos, n_target_q, _u_q).to_dict()
 
     # Does the dual move if the demand is scaled? (It must not: G is diagonal.)
-    pb2 = solve_frobenius_dual_lp(t_pos, G_pos, 7.3 * n_target,
-                                  7.3 * u).to_dict()
+    _k = Fraction(73, 10)
+    pb2 = solve_frobenius_dual_lp(t_pos, G_pos, _k * n_target_q,
+                                  [_k * v for v in _u_q]).to_dict()
     y1 = np.array(pb.get("y_star") or [], dtype=float)
     y2 = np.array(pb2.get("y_star") or [], dtype=float)
     predicted = np.array([t_pos[j] / G_pos[j, j] for j in range(len(pos))])

@@ -22,7 +22,7 @@ The step from `deg ∇ = 2k − 1` to "every Seifert surface of `T(2,2k)` has ge
 the classical bound `deg ∇_L ≤ 2g(S) + μ − 1` from the Seifert-matrix formula for `∇`; it is
 cited in the content block, not formalised here.
 
--- Ref: [leitner2026] quantum-observable-universe/observations/torus-link-t2n-genus.md
+-- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.md
 -/
 
 namespace QOU.Observations.TorusLinkT2nConway

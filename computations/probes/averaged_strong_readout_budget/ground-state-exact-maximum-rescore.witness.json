@@ -335,5 +335,10 @@
    "B_best_MeV": "2134.73819671",
    "B_AME_MeV": "2072.63000000"
   }
- ]
+ ],
+ "engine": "python",
+ "computedAt": "2026-12-19T18:29:21.980515+00:00",
+ "scriptFile": "rescore_exact_maximum.py",
+ "scriptHash": "9dbba699380e",
+ "commitSha": "1f02f53e2095ac74fedc6cad8fdf4b2cd6642334"
 }

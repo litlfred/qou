@@ -185,6 +185,8 @@ def main():
         "per_n": results,
         "runtime_s": f"{time.time() - t0:.3f}",
     }
+    from qou_substrate.precision import f64_repr_strings as _f64s  # float64 by construction: shortest round-trip strings
+    out = _f64s(out)
     path = (_HERE_W / "wlambda-covariance-epic-A2-fractional-moment-family.witness.json")
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made
