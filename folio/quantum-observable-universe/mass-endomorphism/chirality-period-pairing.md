@@ -13,7 +13,7 @@ The knot $4_1$ is amphichiral: $4_1 \cong \overline{4_1}$. Its dominant cell in 
 
 **A chiral example: trefoil**
 
-The knot $3_1$ is chiral: $3_1 \neq \overline{3_1}$. Its dominant cell $\lambda = (3)$ pairs with $\lambda' = (1, 1, 1)$ under the bar involution: $*(e_{(3)}) = e_{(1, 1, 1)}$. The volume vanishes (the trefoil is not hyperbolic), but the Chern–Simons invariant $\mathrm{CS}(3_1) = \pm \pi^2 / 6$ flips sign under the bar involution. This yields the chirality-twisted depth-$3$ period in $\mathcal{P}_3 / \mathcal{P}_2$. It manifests the same chirality structure at depth $3$.
+The knot $3_1$ is chiral: $3_1 \neq \overline{3_1}$. Its dominant cell $\lambda = (3)$ pairs with $\lambda' = (1, 1, 1)$ under the bar involution: $*(e_{(3)}) = e_{(1, 1, 1)}$. The volume vanishes (the trefoil is not hyperbolic), but the Chern–Simons invariant $\mathrm{CS}(3_1) = \pm \pi^2 / 6$ flips sign under the bar involution. This is a chirality-odd period of depth $2$, the same depth as the volume: a rational multiple of $\pi^2 = -(i\pi)^2$, so a product of two depth-$1$ periods.
 
 **Compatibility with the depth filtration**
 
@@ -28,7 +28,7 @@ where $G^{(n), \pm}$ are the $\pm 1$ eigenspaces of $*$. Under the archimedean c
 - $G^{(n), +} \to \mathcal{P}_n(\mathbb{R})$ produces real periods.
 - $G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})$ produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a $(2\pi i)^n$-factor from the Tate motive.
 
-Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$, Chern–Simons in $\mathcal{P}_3^-$, and multiple polylog values split according to the amphichirality of the underlying motive.
+Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$, because the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}. Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
 
 **Provenance**
 
@@ -40,6 +40,6 @@ One proposes a test using a chiral hyperbolic knot $K$ with known $\mathrm{CS}(K
 
 1. The dominant cell of $5_2$ in $H_4(q)$ (or $H_5(q)$) forms a chiral pair, rather than a self-conjugate cell.
 2. The depth-$2$ pairing produces the real $\mathrm{Vol}(5_2)$.
-3. The depth-$3$ pairing on the same cell produces the chirality-twisted $\mathrm{CS}(5_2)$.
+3. The odd part of the depth-$2$ pairing on the same cell produces the chirality-twisted $\mathrm{CS}(5_2)$.
 
 Discharge remains open. The cell identification at $H_5(q)$ presents the primary technical obstacle.

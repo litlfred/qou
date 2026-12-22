@@ -86,7 +86,7 @@ the conjecture predicts.
 | $\lambda$ | $\mathrm{depth}_{\mathrm{GB}}$ | $d_{\mathrm{II}}$ | Period type witnessed |
 |---|---|---|---|
 | $(2,2)$ self-conj. | 3 | **2** | $\mathrm{Vol}(4_1) \in \mathcal{P}_2^+$ |
-| $(3), (1,1,1)$ chiral pair | 3 | **3** | $\mathrm{CS}(3_1) \in \mathcal{P}_3^-$ |
+| $(3), (1,1,1)$ chiral pair | 3 | **3** | (none known) |
 | $(2, 1)$ self-conj. | 3 | **2** | hyperbolic vol if 3-mfd (not $T(2,3) = 3_1$) |
 | $(4), (1^4)$ chiral pair | 4 | **3** | (none assigned) |
 | $(2, 2, 1, \ldots)$ | depends | **2** if self-conj, **3** if pair | $\ldots$ |
@@ -94,18 +94,27 @@ the conjecture predicts.
 The period column is a comparison: the cell-to-knot assignment is chosen,
 not derived, and is not part of the conjecture.
 
-The general pattern: **self-conjugacy under partition transpose
-$\Rightarrow$ even iterated-integral depth (real period); chiral
-pair $\Rightarrow$ odd depth (Tate-twisted period)**. Verifies
-[Chirality structure on Goncharov period classes via the bar involution](#rem:chirality-period-pairing).
+**Chern–Simons is not a depth-3 witness.** Orientation reversal fixes the
+volume and changes the sign of the Chern–Simons invariant, but both have depth
+2: for a hyperbolic knot the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
+So orientation reversal acts on depth-2 periods with both signs, and
+(H-parity) fails on any space of periods that contains a volume and a non-zero
+Chern–Simons invariant. No knot invariant is known that would witness the value
+$3$ on a chiral pair, and the conjecture has no example there.
+
+The general pattern the conjecture proposes: **self-conjugacy under partition
+transpose $\Rightarrow$ even iterated-integral depth; chiral pair
+$\Rightarrow$ odd depth**. The
+[chirality structure on period classes](#rem:chirality-period-pairing) does not
+support the second half, since its odd period, Chern–Simons, has depth 2.
 
 **Reduction to known structure**
 
 At $n = 2, 3, 4$: the table above can be checked exhaustively against
 the Hecke-cell structure. Self-conjugate partitions of small $n$ are
 $(1)$, $(2,1)$, $(2,2)$, $(3,1,1)$, $(3,2,1)$, $\ldots$ (these are the partitions equal to their transpose, called
-*self-conjugate*). The bridge map gives them depth-$2$ witnesses;
-chiral pairs split into depth-$3$ witnesses.
+*self-conjugate*). The bridge map assigns them depth $2$ and assigns
+chiral pairs depth $3$.
 
 At $n \geq 5$: the partition combinatorics gets richer; Hoefsmit
 seminormal form
