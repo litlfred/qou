@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SchenstedInvolutionMaj
 import QOU.MassTheory.InvolutionStatisticHookMinimum
 import HeckeTemperleyLieb.QHookDimensionBalanced
+import MathlibExt.InvolutionNumbers
 
 /-!
 # The balanced dimension sum as an involution statistic, for every `n`
@@ -218,6 +219,75 @@ theorem binding_period_involution_statistic_general (q : Rˣ) (n : ℕ)
   have h1 := hd μ hμ
   show _ * (d μ * _) = _ * (_ * _ * fmajAt q μ)
   linear_combination (q : R) ^ (∑ m ∈ range n, m) * h1 - hb
+
+/-! ## The balanced dimension sum `S(n)` from first principles, and its Habiro tail -/
+
+/-- The balanced `q`-hook dimension of `λ ⊢ n`, `dim_bal(λ) = q^{content(λ) − n(n−1)/2} f_λ(q²)`,
+written with nonnegative powers of `q` and `q⁻¹`. `dimBal_mul_hook` shows it satisfies the
+hook-length formula `dim_bal(λ) · ∏_c [h(c)]_bal = [n]_bal!`. -/
+noncomputable def dimBal (q : Rˣ) (μ : YoungDiagram) : R :=
+  (q : R) ^ colSum μ *
+    ((q⁻¹ : Rˣ) : R) ^ (QOU.QBeta.WenzlWeight.nPart μ + ∑ m ∈ range μ.cells.card, m) *
+      fmajAt q μ
+
+/-- **The balanced hook-length formula** for `dimBal`. -/
+theorem dimBal_mul_hook (q : Rˣ) (μ : YoungDiagram) :
+    dimBal q μ * ∏ c ∈ μ.cells, qIntL q (QOU.QBeta.WenzlWeight.hook μ c)
+      = ∏ m ∈ range μ.cells.card, qIntL q (m + 1) := by
+  have hu : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hb := balanced_term q μ
+  set N := ∑ m ∈ range μ.cells.card, m
+  calc dimBal q μ * ∏ c ∈ μ.cells, qIntL q (QOU.QBeta.WenzlWeight.hook μ c)
+      = ((q⁻¹ : Rˣ) : R) ^ N * ((q : R) ^ colSum μ *
+          ((q⁻¹ : Rˣ) : R) ^ QOU.QBeta.WenzlWeight.nPart μ * fmajAt q μ *
+            ∏ c ∈ μ.cells, qIntL q (QOU.QBeta.WenzlWeight.hook μ c)) := by
+        rw [dimBal, pow_add]; ring
+    _ = ((q : R) * ((q⁻¹ : Rˣ) : R)) ^ N * ∏ m ∈ range μ.cells.card, qIntL q (m + 1) := by
+        rw [hb]; ring
+    _ = _ := by rw [hu, one_pow, one_mul]
+
+/-- `S(n) = Σ_{λ ⊢ n} dim_bal(λ)`, the balanced dimension sum. -/
+noncomputable def Sbal (q : Rˣ) (n : ℕ) : R :=
+  ∑ μ : {μ : YoungDiagram // μ.cells.card = n}, dimBal q μ.1
+
+/-- **`S(n)` as an involution statistic**, with no hypothesis on `q`:
+`S(n) · q^{n(n−1)/2} = Σ_{w ∈ Inv(Sₙ)} q^{2 maj(w) + content(λ(w))}`. -/
+theorem Sbal_mul_pow (q : Rˣ) (n : ℕ) :
+    Sbal q n * (q : R) ^ (∑ m ∈ range n, m)
+      = ∑ σ : {σ : Equiv.Perm (Fin n) // σ * σ = 1},
+          ((q ^ (2 * (Schensted.majPerm σ.1 : ℤ) + content (Schensted.rskPair σ.1).1) : Rˣ) : R) := by
+  have hu : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  simp_rw [zpow_statistic]
+  rw [sum_involutions_statistic, Sbal, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  obtain ⟨μ, hμ⟩ := μ
+  simp only [dimBal, hμ, pow_add]
+  calc (q : R) ^ colSum μ * (((q⁻¹ : Rˣ) : R) ^ QOU.QBeta.WenzlWeight.nPart μ *
+          ((q⁻¹ : Rˣ) : R) ^ ∑ m ∈ range n, m) * fmajAt q μ * (q : R) ^ ∑ m ∈ range n, m
+      = ((q : R) * ((q⁻¹ : Rˣ) : R)) ^ (∑ m ∈ range n, m) * ((q : R) ^ colSum μ *
+          ((q⁻¹ : Rˣ) : R) ^ QOU.QBeta.WenzlWeight.nPart μ * fmajAt q μ) := by ring
+    _ = _ := by rw [hu, one_pow, one_mul]
+
+/-- **At `q = 1`, `S(n)` is the involution number** `I(n)` (OEIS A000085). -/
+theorem Sbal_one (n : ℕ) : Sbal (1 : Rˣ) n = (InvolutionNumbers.involutionNumber n : R) := by
+  have h := Sbal_mul_pow (1 : Rˣ) n
+  simp only [Units.val_one, one_pow, mul_one, one_zpow, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul] at h
+  rw [h, InvolutionNumbers.card_involutions_eq_involutionNumber]
+
+/-- `[k]_bal` at `q = 1` is `k`. -/
+theorem qIntL_one (k : ℕ) : qIntL (1 : Rˣ) k = (k : R) := by
+  simp [qIntL]
+
+/-- **The Habiro tail** `D(n+2) = S(n+2) − S(n+1) − [n+1]_bal S(n)`, defined for every `n`. -/
+noncomputable def tailD (q : Rˣ) (n : ℕ) : R :=
+  Sbal q (n + 2) - Sbal q (n + 1) - qIntL q (n + 1) * Sbal q n
+
+/-- **The tail vanishes at `q = 1`**: `S(n)` satisfies the telephone recurrence
+`I(n+2) = I(n+1) + (n+1) I(n)` at `q = 1`, so `D(n+2)|_{q=1} = 0` for every `n`. -/
+theorem tailD_one (n : ℕ) : tailD (1 : Rˣ) n = 0 := by
+  rw [tailD, Sbal_one, Sbal_one, Sbal_one, qIntL_one, InvolutionNumbers.involutionNumber]
+  push_cast; ring
 
 end InvolutionStatisticGeneral
 end QOU.Mass
