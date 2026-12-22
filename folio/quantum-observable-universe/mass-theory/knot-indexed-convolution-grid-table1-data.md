@@ -7,5 +7,5 @@
 | Categorical linking $\mathrm{Lk}_R^{(k)}$ | [Categorical linking operation $\mathrm{Lk}_R$](#conj:categorical-linking-operation) | 0 | linking integer $k$ | $\mathrm{End}_R(A)$ |
 | $q$-shuffle convolution $*_q$ | [The quantum vacuum as a Frobenius--Hopf algebra](#def:frobenius-hopf-aether) | preserves $n$ | preserves $K$ (or merges) | $\mathcal{H}_q^{(n_1 + n_2, K \cdot K')}$ |
 | Volume functor $\mathrm{Vol}$ | [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau) | **2** | hyperbolic knot | $\mathcal{P}_2 / \mathcal{P}_1$ (real) |
-| Chern–Simons $\mathrm{CS}$ | (open in paper) | **3** | hyperbolic knot | $\mathcal{P}_3 / \mathcal{P}_2$ (Tate-twisted) |
+| Chern–Simons $\mathrm{CS}$ | (open in paper) | **2** | hyperbolic knot | $\mathcal{P}_2 / \mathcal{P}_1$, odd under orientation reversal |
 | Trilog at $\zeta_5$ orbit | [Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness) | **3** | $S_5$-Bring orbit | weight-3 cyclotomic period |
