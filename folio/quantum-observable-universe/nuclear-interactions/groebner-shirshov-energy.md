@@ -3,10 +3,10 @@ The Gröbner--Shirshov basis theory gives a stronger result than uniqueness: bot
 Define the word-length functional on finite linear combinations of words in the generators by
 
 $$
-  E(\xi) = \sum_{w \in B} |c_w(q)| \cdot \ell(w)
+  E(\xi) = \sum_{w} |c_w(q)| \cdot \ell(w)
 $$
 
-where $\xi = \sum_{w \in B} c_w(q)\,w$, $B$ is the set of all words, and $\ell(w)$ is the word length. Its value on an element of $H_A(q)$ is its value on the normal form of that element. Then:
+where $\xi = \sum_{w} c_w(q)\,w$, the sums run over all words, and $\ell(w)$ is the word length. Its value on an element of $H_A(q)$ is its value on the normal form of that element. Then:
 
 1. **Only Hecke reductions change $E$ on isolated terms.** The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths. Applied to a term whose old and new words occur in no other term of $\xi$, they leave $E$ unchanged, and the Hecke relation is the only generator that can change $E$ on such a term. When the rewritten word merges with an existing term, $E$ can change under any rule: $\sigma_1\sigma_2\sigma_1 - \sigma_2\sigma_1\sigma_2$ has $E = 6$ and reduces to $0$.
 2. **Telescoping path independence.** Along any reduction path $\xi_0 \to \xi_1 \to \cdots \to \xi_m$ the step changes sum to $E(\xi_m) - E(\xi_0)$. For real $q > 0$ with $q \ne 1$ and any number $n \geq 1$ of generators, every $\xi_0$ has a reduction path that ends at a normal form, and all such paths end at the same one, because the Hecke, far-commutativity and Bokut--Shiao rules together are a [Gröbner--Shirshov basis](#prop:nuclear-groebner-reduction). So the total change along a complete path depends only on $\xi_0$.

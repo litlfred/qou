@@ -272,7 +272,7 @@ theorem hecke_markov_braid_word_invariance {R M : Type*} [CommRing R] [AddCommGr
     ring
   exact ⟨h1, h2, hcyc.trans h2⟩
 
-/-! ## Part 1 (isolated terms), Part 2 (path independence under confluence), headline -/
+/-! ## Part 1 (isolated terms), Part 2 (path independence), headline -/
 
 /-- `wordEnergy` is additive on finitely supported sums with disjoint supports. -/
 theorem wordEnergy_add_of_disjoint (x y : List ℕ →₀ ℝ) (h : Disjoint x.support y.support) :
@@ -296,6 +296,30 @@ theorem lengthPreserving_step_energy_eq (r : List ℕ →₀ ℝ) (w w' : List �
     exact hv
   rw [wordEnergy_add_of_disjoint _ _ (hd w' hw'), wordEnergy_add_of_disjoint _ _ (hd w hw),
     wordEnergy_single, wordEnergy_single, hl]
+
+/-- **Part 3 inside a longer element.** The Hecke step on `c · u σᵢσᵢ v` in `r + c · u σᵢσᵢ v`
+    changes `E` by the same amount as on the monomial alone, when none of the three words
+    occurs in `r`. -/
+theorem heckeStep_energy_change_of_isolated (r : List ℕ →₀ ℝ) (u v : List ℕ) (i : ℕ) (c h : ℝ)
+    (h₂ : u ++ [i, i] ++ v ∉ r.support) (h₁ : u ++ [i] ++ v ∉ r.support)
+    (h₀ : u ++ v ∉ r.support) :
+    wordEnergy (r + (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c))
+      - wordEnergy (r + Finsupp.single (u ++ [i, i] ++ v) c)
+      = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2) := by
+  have hd₂ : Disjoint r.support (Finsupp.single (u ++ [i, i] ++ v) c).support :=
+    Finset.disjoint_of_subset_right Finsupp.support_single_subset
+      (Finset.disjoint_singleton_right.mpr h₂)
+  have hd₁ : Disjoint r.support
+      (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c).support := by
+    refine Finset.disjoint_of_subset_right Finsupp.support_add (Finset.disjoint_union_right.mpr
+      ⟨?_, ?_⟩)
+    · exact Finset.disjoint_of_subset_right Finsupp.support_single_subset
+        (Finset.disjoint_singleton_right.mpr h₁)
+    · exact Finset.disjoint_of_subset_right Finsupp.support_single_subset
+        (Finset.disjoint_singleton_right.mpr h₀)
+  rw [wordEnergy_add_of_disjoint _ _ hd₁, wordEnergy_add_of_disjoint _ _ hd₂,
+    ← heckeStep_energy_change u v i c h]
+  ring
 
 /-- **Why Part 1 needs isolation.** When the rewritten word merges with another term,
     a length-preserving rewrite can change `E`: rewriting `σ₂σ₁σ₂ ↦ σ₁σ₂σ₁` in
@@ -407,7 +431,7 @@ end PathIndependence
     Part 2: telescoping along any path, and one common normal form for
     all complete reduction paths under the completed Hecke rules, at every number `n ≥ 1` of
     generators and every real `q > 0`, `q ≠ 1`; Part 3 (single Hecke step on an
-    isolated monomial), Part 4 (Hecke skein and Markov-trace evaluations over any
+    isolated term), Part 4 (Hecke skein and Markov-trace evaluations over any
     commutative ring), and the short-model β-decay difference `E(p) − E(n) = −|h|`. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy.md
 theorem groebner_shirshov_energy_statement :
@@ -426,9 +450,10 @@ theorem groebner_shirshov_energy_statement :
             ((f :: p).getLast (List.cons_ne_nil _ _)) nf ∧
           energyPathChange (wordCoeffs f) (p.map wordCoeffs)
             = wordEnergy (wordCoeffs nf) - wordEnergy (wordCoeffs f)) ∧
-    (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
-      wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
-        - wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)
+    (∀ (r : List ℕ →₀ ℝ) (u v : List ℕ) (i : ℕ) (c h : ℝ),
+      u ++ [i, i] ++ v ∉ r.support → u ++ [i] ++ v ∉ r.support → u ++ v ∉ r.support →
+      wordEnergy (r + (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c))
+        - wordEnergy (r + Finsupp.single (u ++ [i, i] ++ v) c)
         = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2)) ∧
     (∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
       (τ : M →ₗ[R] R) (h z : R) (e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ : M),
@@ -437,7 +462,7 @@ theorem groebner_shirshov_energy_statement :
       τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
     (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
   refine ⟨fun r w w' c hw hw' hl => lengthPreserving_step_energy_eq r w w' c hw hw' hl,
-    energyPath_telescopes, fun n hn hq f => ?_, heckeStep_energy_change, ?_,
+    energyPath_telescopes, fun n hn hq f => ?_, heckeStep_energy_change_of_isolated, ?_,
     beta_decay_energy_sub_shortModel⟩
   · obtain ⟨nf, hnf⟩ := UGB.GrobnerShirshov.normal_form_exists _ _
       (QOU.GrobnerShirshov.Hecke.heckeCompleted_rules_lc_isUnit hn hq) f
