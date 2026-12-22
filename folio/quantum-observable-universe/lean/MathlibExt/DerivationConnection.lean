@@ -32,10 +32,12 @@ Proved here:
 * `jet_prolongation_metric`: the prolonged connection `∇'` is compatible
   with `g ⊕ (h ⊗ g)`.
 
-Not formalised (narrative and citation, see the block): the jet splitting
-itself, metric compatibility of `∇^A` and of the Levi-Civita connection, and
-the correspondence between metric connections and connections on the bundle
-of orthonormal frames [kobayashi1963].
+The algebraic jet splitting and the correspondence between metric connections and
+connections on the orthonormal frames [kobayashi1963] are in
+`MathlibExt.MetricConnectionFrames`.
+
+Not formalised (argued in the block): metric compatibility of `∇^A` and of the
+Levi-Civita connection.
 
 LaTeX label: `cor:jet-prolongation-C`
 -/

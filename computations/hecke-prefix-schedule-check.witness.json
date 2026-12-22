@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-21T22:36:54.480213+00:00",
-  "commitSha": "25103867b52fc633486a076e35eff131d08e5f0d",
+  "computedAt": "2026-12-22T18:19:27.874890+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "chains_where_the_dead_pair_is_later_rewritten",
@@ -18,22 +18,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 72,
+  "durationMs": 95,
   "computation": "hecke-prefix-schedule-check",
   "scriptFile": "hecke_prefix_schedule_check.py",
   "scriptHash": "e55c2b2d4175",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_prefix_schedule_check.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_prefix_schedule_check.py"
   },
   "description": "The corner's a <= b chain simulated in the LIST model Lean actually uses (AlgElement.ofTerms L, every lemma reading its redex off L1 ++ (W, c) :: L2 and so needing W to occur exactly once), rather than the confluence engine's cleaned word -> coefficient map. The two agree until the prefix's mid-way cancellation, where two terms reconverge on one word with opposite coefficients: the engine drops both, the list keeps both. Measured: the dead pair is never rewritten (dup_sources = 0), so on that count it could be carried -- but it leaves 4 entries at T_pre against the 2 tailChain is stated on, and ONE of the dead words extends a live term's block context, which is exactly what blockPass's hpark forbids. So ofTerms_cancel_pair is FORCED, not by any word being reduced twice (this arc's earlier guess) but by hpark being a condition on every other entry, live or dead. Nothing new is needed to discharge it: Basic.lean §6 already has SingleStepReduction.of_coeffEq_left and MultiStepReduction.congr_source.",
   "parameters": {

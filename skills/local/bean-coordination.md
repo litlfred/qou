@@ -40,7 +40,7 @@ Because `beans` is stored on orphan branch `origin/cat/cat-harness/beans`
 (checked out at `/private/tmp/qou-beans-latest` and symlinked from `beans/`),
 merging a PR or Merge Train onto `origin/main` does **not** automatically mark
 its beans `completed`. Every `merge-steward` landing (`Process_MergeToMain` /
-`Process_MergeTrain` in `folio-assistant/cat-harness/sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
+`Process_MergeTrain` in `cat-harness:sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
 MUST run:
 
 ```bash

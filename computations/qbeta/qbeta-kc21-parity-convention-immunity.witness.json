@@ -5,17 +5,17 @@
   "tier": "structural-parity provenance audit (60-dps measurement + exact symbolic reflection; no fit; no wiring)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-06T14:43:48.939028+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-22T17:22:13.821069+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath+sympy",
   "engineVersion": "1.4.1",
   "scriptFile": "qbeta_kc21_parity_convention_immunity_probe.py",
-  "scriptHash": "ee6942c8a810",
+  "scriptHash": "1f1f02af3e0f",
   "assertions": [
     {
       "name": "A1-regression-reproduces-corpus-c3",
       "passed": true,
-      "detail": "c3^C(q0) = -1.76045485833; vs qbeta_utils relerr 1.856e-60; vs committed -1.760454858 absdiff 1.652e-53"
+      "detail": "c3^C(q0) = -1.76045485833; vs qbeta_utils relerr 1.237e-60; vs committed -1.760454858 absdiff 1.619e-53"
     },
     {
       "name": "A2-QA-analytic-branch-is-signed-form",
@@ -250,5 +250,5 @@
     "scope": "Scope-(a). Adjudicates no convention for the Q_beta channel (open, bean qou-b3nk). Revives no C-conditional value: c_3, (H1), [3]_q/25, J-hbar^2, S_leak and q*_S stay C-conditional per registry section 9g. The bar involution sigma: q -> 1/q is a DIFFERENT involution from complex conjugation and is not touched here -- in particular bar(z_D) = q^-4 z_D (PR #5107 A2) and the z_C full-bar-condition failure (PR #5111) remain open as stated. Per 'Defined residual != derived decomposition', S = c_3 + Vol(4_1) remains a residual of a C-frame extraction."
   },
   "durationMs": 0,
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c"
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683"
 }

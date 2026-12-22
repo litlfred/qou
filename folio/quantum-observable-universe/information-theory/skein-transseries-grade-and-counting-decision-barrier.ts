@@ -32,6 +32,7 @@ export default proposition({
     "obstruction-hierarchy",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: the Lean result proves them in that model." },
     {
       kind: "note",
       date: "2026-12-16",

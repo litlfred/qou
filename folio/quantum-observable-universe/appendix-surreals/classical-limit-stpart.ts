@@ -13,6 +13,7 @@ export default conjecture({
     "substrate-parameter",
     "open-problem",
   ],
+  foreshadows: ["def:standard-part-functor"],
   uses: [
     "def:classical-limit-functor",
     "def:aether-parameter",

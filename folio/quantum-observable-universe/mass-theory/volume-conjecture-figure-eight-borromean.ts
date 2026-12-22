@@ -11,7 +11,7 @@ export default theorem({
     "hyperbolic-volume",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FigureEightVolume.kashaev_saddle_volume",
+    ref: "qou:QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean",
     validation: "leanok",
   },
   uses: [

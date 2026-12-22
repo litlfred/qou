@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.Algebra
 import HeckeTemperleyLieb.Hecke.MarkovTrace
+import HeckeTemperleyLieb.FullRank
 import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.List.Sort
@@ -207,6 +208,16 @@ class WedderburnDecomp
   are deleted here along with the field they were about. -/
   block_scaling : ∀ (x : A) (lam : Partition n),
       MT.trace (x * pi_lambda lam) = y_lambda lam * Matrix.trace (rho lam x)
+  /-- **Full rank.** The carrier is free over `R` of rank `n!`, the Iwahori basis
+  size (`IsHeckeOfFullRank`, `HeckeTemperleyLieb/FullRank.lean`).
+
+  Without this field the class is inhabited by the one-dimensional algebra `ℚ`
+  at every `n` (`QOU.Hecke.RankOneDegeneracy`, bean `qou-hah4`), so an instance
+  would say nothing about `H_n(q)`. With it, that model survives only at
+  `n ≤ 1`, where `H_n(q)` really is one-dimensional
+  (`RankOneDegeneracy.wedderburnDecomp_rankOne_isEmpty`). Owner card 2026-12-22,
+  "Add full rank to the class". -/
+  full_rank : IsHeckeOfFullRank R n A
 
 namespace WedderburnDecomp
 

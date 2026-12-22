@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
+import HeckeTemperleyLieb.SeminormalSigmaOnePower
 
 
 /-!
@@ -195,5 +196,35 @@ theorem h3_character_sum_of_sigma_power
         + W₁₁₁ * (-(↑q⁻¹ : R))^n) :=
   ⟨chi_sym_pow q h hh_def n, chi_std_pow q h hh_def n, chi_alt_pow q h hh_def n,
     by rw [chi_std_pow q h hh_def n]⟩
+
+section Seminormal
+
+open QOU.SchurWeyl QOU.SchurWeyl.SeminormalSigmaOne QOU.SchurWeyl.Fig8ClassCount SeminormalRep
+
+/-- **`prop:h3-character-sum-of-sigma-power`, with the characters read off the seminormal
+blocks.** For `q` generic, `χ_λ(σ₁ⁿ) = tr ρ_λ(σ₁ⁿ)` in Hoefsmit's representations of shapes
+`(3)`, `(2,1)`, `(1,1,1)` is `a_n q + b_n`, `a_n h + 2 b_n` and `a_n (-q⁻¹) + b_n`, and for
+every weights the weighted formula is the weighted sum of these traces. -/
+theorem h3_character_sum_of_sigma_power_seminormal
+    {R : Type*} [CommRing R] (q : Rˣ) (hq2 : GenericParameter.GenericUnits (q : R)) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) (W₃ W₂₁ W₁₁₁ : R) :
+    let χ := fun (ν : YoungDiagram) (hν : ν.cells.card = 2 + 1) =>
+      LinearMap.trace R _ (seminormalRepEndOf (q : R) (↑q⁻¹ : R) q.mul_inv hq2 2 hν
+        (Hecke.σ R (q : R) (↑q⁻¹ : R) 2 0 ^ n))
+    χ nuRow card_nuRow = (hecke_ab h n).1 * (q : R) + (hecke_ab h n).2 ∧
+    χ nuHook card_nuHook = (hecke_ab h n).1 * h + 2 * (hecke_ab h n).2 ∧
+    χ nuCol card_nuCol = (hecke_ab h n).1 * (-(↑q⁻¹ : R)) + (hecke_ab h n).2 ∧
+    W₃ * (q : R)^n + W₂₁ * ((hecke_ab h n).1 * h + 2 * (hecke_ab h n).2)
+        + W₁₁₁ * (-(↑q⁻¹ : R))^n
+      = W₃ * χ nuRow card_nuRow + W₂₁ * χ nuHook card_nuHook + W₁₁₁ * χ nuCol card_nuCol := by
+  obtain ⟨h3, h21, h111⟩ := h3_sigma_one_pow_characters (q : R) (↑q⁻¹ : R) q.mul_inv hq2 n
+  intro χ
+  have e3 : χ nuRow card_nuRow = (q : R) ^ n := h3
+  have e21 : χ nuHook card_nuHook = (q : R) ^ n + (-(↑q⁻¹ : R)) ^ n := h21
+  have e111 : χ nuCol card_nuCol = (-(↑q⁻¹ : R)) ^ n := h111
+  rw [e3, e21, e111, ← chi_std_pow q h hh_def n]
+  exact ⟨chi_sym_pow q h hh_def n, rfl, chi_alt_pow q h hh_def n, rfl⟩
+
+end Seminormal
 
 end QOU.BraidKnot.LeptonBringSurfaceH3
