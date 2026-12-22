@@ -1,5 +1,5 @@
 ---
-# su2p
+# qou-su2p
 $schema: bean/1.0.0
 title: 'SU(2) representations and sl_2 modules: prove the passage from the group to the Lie algebra'
 status: in-progress
