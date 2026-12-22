@@ -63,18 +63,8 @@ observable from a Frobenius-positivity-constrained LP is a
 shadow price $u_\lambda^*$ of the corresponding constraint,
 since by Step 5 such an observable is an element of the dual space.
 
-**Corollary (mass-formula coefficients are LP-dual variables).**
-Conditionally on the [mass-coefficient shadow-price conjecture](#conj:mass-coefficient-shadow-price),
-every QOU mass-formula coefficient $C_\lambda$ at every
-Hecke level $k$ is the τ-extraction of a shadow price; by Step 5,
-every τ-extracted observable is a dual-space element. The
-mass formula is therefore canonically a sum of LP-dual
-variables:
-
-$$
-  \mathfrak{m}(\varrho) = \sum_\ell u^{(\ell)*}
-$$
-
-where $u^{(\ell)*}$ is the optimal LP-dual at filtration level
-$\ell$ (see
-mass-formula-iterative-lp-dual). $\square$
+**Scope.** This does not make the coefficients of the mass formula optimal
+dual variables. For the program with one Frobenius positivity constraint per
+partition, [every optimal price is known](#prop:partition-shadow-prices), and
+the volume, surface, asymmetry and pairing coefficients exceed all of them on
+blocks of non-zero weight. $\square$

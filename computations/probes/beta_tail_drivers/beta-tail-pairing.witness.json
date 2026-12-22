@@ -8,15 +8,20 @@
     "y2": "0.75270211",
     "n": 1009,
     "n_tail": 16,
-    "tail_rms_before": "4.65836",
-    "tail_rms_after": "4.66278",
-    "tail_rms_change": "0.00094734",
-    "all_median_before": "1.22076",
-    "all_median_after": "1.21344",
-    "all_median_change": "-0.006001",
+    "tail_rms_before": "8.95412",
+    "tail_rms_after": "8.96648",
+    "tail_rms_change": "0.0013806",
+    "all_median_before": "1.89564",
+    "all_median_after": "1.91166",
+    "all_median_change": "0.0084477",
     "P6_confirmed": false,
     "P7_confirmed": true
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:18.012581+00:00",
+  "scriptFile": "beta_tail_pairing_probe.py",
+  "scriptHash": "5c251caa4c68",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

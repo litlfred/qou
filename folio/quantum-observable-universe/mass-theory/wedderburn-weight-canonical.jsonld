@@ -12,7 +12,7 @@
   ],
   "label": "prop:wedderburn-weight-canonical",
   "kind": "proposition",
-  "title": "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and named scalings (BW, LP for all $\\lambda$)",
+  "title": "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and two named scalings, for all $\\lambda$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"

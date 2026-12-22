@@ -12,7 +12,7 @@
   ],
   "label": "prop:quantum-universe-exists",
   "kind": "proposition",
-  "title": "Existence of quantum universes (trivial witness)",
+  "title": "Existence of quantum universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
@@ -25,7 +25,7 @@
     "existence",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse.exists_instance",
+  "leanRef": "qou:QOU.QuantumUniverse.exists_with_nontrivial",
   "text": "quantum-universe-exists.md",
   "leanSource": "quantum-universe-exists.lean",
   "provenance": "authored"

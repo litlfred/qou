@@ -95,7 +95,7 @@ noncomputable def w22 (q : F) : F := (dq22 q) ^ 2 / qFact4 q
 
 /-! ## §4  Per-partition LP-dual shadow price + telescoping -/
 
-/-- Per-partition weight (prop:mass-coefficient-shadow-price):
+/-- Per-partition weight:
     y_λ = w_λ / d_λ − 1/[k]_q!.
     The constant 1/[k]_q! is the SMALLEST w_λ/d_λ across partitions
     of k, attained by the trivial 1-dim sym/alt reps with
