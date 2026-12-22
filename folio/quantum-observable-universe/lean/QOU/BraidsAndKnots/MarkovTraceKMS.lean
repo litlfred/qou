@@ -19,13 +19,11 @@ every `y`. When the trace is nondegenerate this forces `σ_{iβ} = id`.
   `α = id`, for any map `α`. So the only twist under which a nondegenerate trace is KMS is the
   trivial one.
 * `gibbs_density_central`: if a trace `τ` is a density `τ(x) = t(ρ x)` against a nondegenerate
-  trace `t`, then `ρ` is central. Writing `ρ = e^{-βH}` makes `H` central too, so the dynamics
-  `Ad(e^{itH})` is trivial.
+  trace `t`, then `ρ` is central.
 
-Applied to the Markov trace on `H_n(q)` (nondegenerate where its Gram determinant in the `T_w` basis is a
-unit, bean `qou-s7z2`): no nontrivial dynamics makes it a finite-temperature
-equilibrium state. Its weights `ŷ_λ` on the Wedderburn blocks are the eigenvalues of a central
-density, and `β` is then a free scale: only the products `β E_λ` are fixed.
+Not proved here: that the Markov trace on `H_n(q)` is nondegenerate (bean `qou-s7z2`; the level-2
+trace is not), and the passage from a one-parameter group of automorphisms to its twist
+`σ_{iβ}`. So these lemmas do not by themselves settle bean `qou-unqc`.
 -/
 
 namespace QOU.BraidsAndKnots.MarkovTraceKMS
