@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T10:58:06.705352+00:00",
-  "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+  "computedAt": "2026-12-22T15:41:17.665573+00:00",
+  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
   "assertions": [
     {
       "name": "tr_M_data_loaded",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 200,
+  "durationMs": 273,
   "computation": "delta-lambda-two-factor-phase2",
   "scriptFile": "delta_lambda_two_factor_phase2.py",
-  "scriptHash": "f07f58677767",
-  "scriptCommitSha": "1a980af5a2b7785059e2a5268df623a0bb6c68a6",
+  "scriptHash": "5d399ad75f80",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,14 +28,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -186,7 +186,17 @@
     "best_form": "V7_n_inv_tr_M",
     "best_form_rel_std": 0.7729875987890913,
     "best_form_residue_c_lambda": 2.353548200763219,
-    "verdict": "MISS — no candidate V(K) form gives K-independent c_λ"
+    "verdict": "MISS — no candidate V(K) form gives K-independent c_λ",
+    "upstream_witness_hashes": [
+      {
+        "path": "delta-lambda-empirical-tabulation.witness.json",
+        "sha256": "efabc1a90d3927aa2a39861f67f3bb6a2f7461aa587e8a85d84f5e54dc9af39a",
+        "size_bytes": 31851,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:03.615270+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

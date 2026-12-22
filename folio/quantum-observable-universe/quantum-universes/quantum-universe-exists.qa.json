@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b8243c9cffc0",
+          "ts": "1de21bf00191",
+          "lean": "47315caf5d30",
+          "lean_statement": "39d2fe14c8b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:29.510Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Scope sentence and narrower title added (owner card 2026-12-22): the statement now says the witness is trivial (R-Mod, A = 1), which is what exists_instance proves."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:09:29.510Z"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bochnak-coste-roy1998",
+  "type": "book",
+  "title": "Real Algebraic Geometry",
+  "author": [
+    {
+      "family": "Bochnak",
+      "given": "Jacek"
+    },
+    {
+      "family": "Coste",
+      "given": "Michel"
+    },
+    {
+      "family": "Roy",
+      "given": "Marie-Françoise"
+    }
+  ],
+  "publisher": "Springer",
+  "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete (3)",
+  "volume": "36",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-662-03718-8"
+}

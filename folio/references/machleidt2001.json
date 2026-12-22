@@ -5,9 +5,9 @@
     "docId": "arxiv-nucl-th-0006014v1",
     "dir": "library/arxiv-nucl-th-0006014v1",
     "pdf": "library/arxiv-nucl-th-0006014v1/0006014v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 69,
-    "sections": 35,
+    "sections": 56,
     "arxiv": "nucl-th/0006014v1"
   },
   "type": "article",

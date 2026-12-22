@@ -23,7 +23,7 @@ export default proposition({
     },
   ],
   label: "prop:categorical-neutron-exists",
-  title: "Existence of the categorical neutron",
+  title: "Existence of the categorical neutron's Hecke word",
   lean: { ref: "qou:QOU.CategoricalNeutron.exists_in_hecke",
     validation: "not_checked",
   },
