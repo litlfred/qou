@@ -11,7 +11,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T19:16:46Z
 parent: qou-dxbw
 ---
 
@@ -110,3 +110,5 @@ Proved in Lean, not yet in the repo: QOU.BraidKnot.OperatorSelectionLP.nonempty_
 Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-22: LP strong duality slice goes in with issue #17476 (nonempty_hasFiniteLPDuality_iff).
+
+2026-12-22: PR #17502. The duality proof now uses Farkas' lemma on one system in (x, l), with no attainment or limit argument.

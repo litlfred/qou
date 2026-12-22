@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T19:16:46Z
 parent: qou-5vkl
 ---
 
@@ -141,3 +141,60 @@ Lists: /mnt/project-files/ad4t-triage-2026-12-19/agvb/.
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22: claimed (thread "Clear stalled milestone items, part 1").
+
+## 2026-12-22: scriptFile, second pass (thread "Clear stalled milestone items, part 1")
+Measured on main 5aeaa30991: 3980 witnesses carry scriptFile, 718 do not (588 no provenance key, 111 `computation`, 19 `producer`). For 565 the producer is unique by file name; 281 of those already write scriptFile. Re-ran the 281 (60 s cap, mpmath 1.4.1): 133 kept because only metadata changed, about 50 have moved values and were left alone, the rest timed out or need missing inputs. They go in with the compute PR that follows #17502.
+Fixed: four scripts read Lean files from QOU/Machinery, which moved to HeckeTemperleyLieb; three run again with no value moved (qbeta_wedderburn_bridge_probe also needs a retired proof block, left as is).
+Left: 284 witnesses whose producer does not write scriptFile yet, 151 with no unique producer.
+Moved values:
+- me-additive-term-structure.witness.json
+- multi-level-jet-sum.witness.json
+- never-raises-dps-audit.witness.json
+- one-loop-ambiguity-group.witness.json
+- one-loop-triangulation-invariance.witness.json
+- probes/b3-asym-over-sym-is-alpha-free.witness.json
+- probes/beta_asymmetry_shape/beta-asymmetry-shape.witness.json
+- probes/beta_bond_class_split/beta-bond-class-split.witness.json
+- probes/beta_conversion_strong_split/beta-conversion-strong-split.witness.json
+- probes/beta_conversion_strong_split/mirror-placement.witness.json
+- probes/beta_difference_scaling/beta-difference-scaling.witness.json
+- probes/beta_difference_scaling/beta-difference-slope.witness.json
+- probes/beta_error_drivers/beta-error-drivers.witness.json
+- probes/beta_light_band/beta-light-band.witness.json
+- probes/beta_scope_drip_line/beta-scope-drip-line.witness.json
+- probes/beta_tail_drivers/beta-tail-coulomb.witness.json
+- probes/beta_tail_drivers/beta-tail-drivers.witness.json
+- probes/beta_tail_drivers/beta-tail-extensive.witness.json
+- probes/beta_tail_drivers/beta-tail-offset-origin.witness.json
+- probes/beta_tail_drivers/beta-tail-pairing.witness.json
+- probes/beta_tail_drivers/beta-tail-shell.witness.json
+- probes/beta_tail_drivers/beta-tail-slope.witness.json
+- probes/binding_error_anatomy/binding-error-anatomy.witness.json
+- probes/binding_error_structure/binding-error-structure.witness.json
+- probes/bpp-a-dependence-bound.witness.json
+- probes/cable_cut_rank/cable-cut-rank.witness.json
+- probes/cluster-substructure-edgeset.witness.json
+- probes/count-channel-carrier-locus.witness.json
+- probes/edge_share_unknown_mechanism/downstream.witness.json
+- probes/electron-mass-origin-probe.witness.json
+- probes/error_attribution/error-attribution.witness.json
+- probes/framing_weights_binding_test/framing-binding.witness.json
+- probes/framing_weights_binding_test/framing-degeneracy.witness.json
+- probes/inter_alpha_cap/total-D.witness.json
+- probes/isospin_bond_classes/isospin-bond-classes.witness.json
+- probes/ladder_scale_law_h/law-h-ladder.witness.json
+- probes/leray-dss-galerkin-search.witness.json
+- probes/lone_edge_share/lone-edge-share.witness.json
+- probes/pair-locality-shortfall.witness.json
+- probes/strong_deficit_octahedral_cells/octahedral-cells.witness.json
+- probes/su4_casimir_cusp_replacement/su4-casimir-cusp-replacement.witness.json
+- qbeta/qbeta-ck-c5-slot-and-size-mismatch.witness.json
+- qbeta/qbeta-counit-trace-transport-overshoot.witness.json
+- qbeta/qbeta-fibre-projection-and-rou-sublocus.witness.json
+- qbeta/qbeta-fibre-reality-selects-n.witness.json
+- qbeta/qbeta-fibre-unit-circle-opens-route5.witness.json
+- qbeta/qbeta-required-phase-target-provenance.witness.json
+- qserre-gs-basis-check.witness.json
+- rev-bounded-excess-lower-bound.witness.json
+- rev-sqrt-n-upper-bound.witness.json
+- whitehead-c0-tower.witness.json

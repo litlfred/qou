@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-19T12:54:01Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T19:16:46Z
 parent: qou-5vkl
 ---
 
@@ -118,3 +118,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
 Re-ran the drifted producers. Ten witnesses refreshed with no value moved, one broken import fixed (qbeta-e0-is-derived); they go in with the compute PR after #17401. Held for the owner because values move: alpha-multiple-excess, bridge-n-test (2), nucleon-down-quark-strand, nucleon-down-strand-self-energy, m-qclt-approx, normalization-reconciliation-phase5l2, probe-mup-dressing-attribution, qbeta-bring-embedding-magnitude, qbeta-c3-swing-gate, error-attribution.
+
+2026-12-22: m1-kappa-site-distribution, m1-opp-sign-large-n and rev-e-infinity-block-sup-relaxation re-run: no drift beyond rounding. Owner card posted on refreshing the eleven whose values moved.
