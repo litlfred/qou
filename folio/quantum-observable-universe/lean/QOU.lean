@@ -136,6 +136,7 @@ import BraidKnotOctonion.QSchurWeightIdempotent
 import BraidKnotOctonion.QuantumGLHighestWeight
 import BraidKnotOctonion.HeckeParabolicCharacter
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
+import BraidKnotOctonion.QGaussianObstruction
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances
