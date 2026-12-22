@@ -823,8 +823,8 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
         epistemic_tier: EpistemicTier::Conditional,
         unit: None,
         is_calibration_pin: false,
-        formula: "1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi - alpha_v*H*(1 - hbar_q^2*alpha_v)",
-        description: "Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (-29.37 ppb).",
+        formula: "1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi + alpha_v*H*(1 - h^2*alpha_v), h = q - 1/q",
+        description: "Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (+2.294 ppm).",
         exp_ref: Some(ExpRefSpec::Dynamic(exp_nv_ew, "CODATA 2022")),
         eval_fn: |p| n_v_ew_at(p.q),
     },
@@ -837,7 +837,7 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
         unit: Some("GeV"),
         is_calibration_pin: false,
         formula: "(m_p(q_0) / 1000) * N_v(q_0)",
-        description: "Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (-29.37 ppb, -0.11 sigma).",
+        description: "Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (+2.294 ppm, +8.9 sigma).",
         exp_ref: Some(ExpRefSpec::Dynamic(exp_v_ew_gev, "CODATA 2022 / PDG 2024")),
         eval_fn: |p| {
             let prec = p.q.prec();

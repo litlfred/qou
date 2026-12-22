@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1193",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
+  "decides": "How should I rebuild the braid-particle dictionary?",
+  "statement": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data (knot_periodic_table.html and others), plus generated Lean checks of every closure (option D).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "D. C plus generated Lean checks",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1213",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1213",
+      "quote": "I want to show the brake closure for all of the fundamental particles. It could be presented in a nice compact format and could be in an annex and in the main paper is just one. One more detailed view of it explained. So the annex becomes of the reference. They're supposed to be something like a not particle dictionary. It should be a braid particle dictionary already and we need to fix it up. … D. C plus generated Lean checks"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ftm4"
+    },
+    {
+      "kind": "file",
+      "ref": "epic `qou-ftm4`; review /mnt/project-files/illustrations-plan-2026-12-07/dictionary-review.md"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1213"
+    }
+  ],
+  "summary": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

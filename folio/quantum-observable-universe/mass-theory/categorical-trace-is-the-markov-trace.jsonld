@@ -33,7 +33,7 @@
     "hecke-algebra",
     "trace"
   ],
-  "leanRef": "qou:QOU.MassTheory.TensorPictureGenerator.qtrace_rHecke_div",
+  "leanRef": "qou:QOU.MassTheory.qtrace_rHecke_div",
   "text": "categorical-trace-is-the-markov-trace.md",
   "provenance": "authored"
 }

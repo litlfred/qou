@@ -86,9 +86,9 @@
       "value": 17.53445843036313
     }
   ],
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "higgs_h6_correction_probe",
-  "computedAt": "2026-08-23T09:23:42.899304+00:00",
+  "computedAt": "2026-12-22T16:25:17.308782+00:00",
   "description": "Probes whether residual ~0.5% in Higgs categorical formula (PR #1159) closes via h^6-order correction with structural coefficient. Solves for required C_6 from W and Z anchors; tests substrate-natural candidates.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -117,9 +117,9 @@
     "from_W": 68.39762755877662,
     "from_Z": -58.26625534175918
   },
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "higgs_h6_correction_probe.py",
-  "scriptHash": "a1b002b1f196",
+  "scriptHash": "1bbc88e25736",
   "status": "exploratory",
   "tags": [
     "higgs-mass-formula",

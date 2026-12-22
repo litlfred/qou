@@ -91,7 +91,7 @@ PACKAGES = {
 DECL_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*"
     r"(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped)\s+)*"
-    r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|axiom|opaque)"
+    r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|axiom|opaque|alias)"
     r"\s+(?:\([^)]*\)\s+)?"  # `instance (priority := low)`
     r"([^\s:({\[]+)"
 )
@@ -154,7 +154,8 @@ class Index:
                     stack.pop()
                 continue
             if m := DECL_RE.match(line):
-                name = m.group(2)
+                # `theorem foo.{u}` declares `foo`; the regex stops at `{`.
+                name = m.group(2).rstrip(".")
                 if name.startswith("_root_."):
                     full = name[len("_root_."):]
                 else:
@@ -169,10 +170,12 @@ class Index:
             name = ref
         elif pkg not in PACKAGES:
             return "external"
-        if not name.startswith(("QOU", "UGB", "Leitner2005", "HeckeTemperleyLieb", "MathlibExt")):
-            return "external"
+        # Look first: a package may declare names outside its own root
+        # namespace (`FormalGroups.FormalGroupLaw`), and those are checkable.
         if name in self.decls:
             return "duplicate" if len(self.decls[name]) > 1 else "decl"
+        if not name.startswith(("QOU", "UGB", "Leitner2005", "HeckeTemperleyLieb", "MathlibExt")):
+            return "external"
         if name in self.namespaces:
             return "namespace"
         if name in self.modules:

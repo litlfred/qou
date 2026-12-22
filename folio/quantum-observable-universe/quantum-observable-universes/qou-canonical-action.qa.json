@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "99e2815e85ef",
+          "ts": "a37a77c82230",
+          "lean": "18c953c5d2b9",
+          "lean_statement": "f8095fe66f9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:51:38.483Z",
+        "reviewed_sha": "acadf6bac5d5e723242a59f8dea341274bc8f0d3",
+        "evidence": "QOU.CanonicalAction.qou_canonical_action",
+        "notes": "Author's own reading: the displayed three-term expansion is qou_canonical_action with a = q^-1, b = hbar_q, X = nabla, Y = iota_xi nabla, read through the fibre functor (A finite free over a commutative ring). Only the last sentence of the statement changed (it now points at the scaling proposition). Not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:51:38.483Z"
+}

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L961",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L961"
+      "ref": "docs/coordination/owner-rulings.md#L1160",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1160"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 961"
+      "note": "from owner-rulings.md line 1160"
     }
   ],
   "summary": "Before compiling paper modules, check for a warm Lean cache and use it; if there is none, build it and publish it for other agents, claiming the build as a work item with an ETA…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L961",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1160",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1296",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "decides": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "statement": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired.",
+  "topics": [
+    "pull-requests",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1263",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1263",
+      "quote": "approved. keep going"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Settle weak carrier and EM exponent\""
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1263"
+    }
+  ],
+  "summary": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1263",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14160",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
