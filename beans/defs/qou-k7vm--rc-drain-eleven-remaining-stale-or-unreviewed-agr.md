@@ -2,7 +2,7 @@
 # qou-k7vm
 $schema: bean/1.0.0
 title: 'RC drain: the eleven remaining stale or unreviewed agreements (no earlier bean)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,6 @@ PR #17402 merged (0601d0de96): nine of the eleven done. categorical-action-jet-s
 
 ## 2026-12-22 18:02Z
 Owner approved both jet changes in one PR (card, 17:52Z). Draft PR #17464, head 4282b1ecf0. Independent agreement review requested from the coordinator; second owner card due before merge.
+
+## 2026-12-22 closed with evidence
+PR #17402 (nine) and PR #17464 (the last two, merge commit f807912e89) are both merged: all eleven done.

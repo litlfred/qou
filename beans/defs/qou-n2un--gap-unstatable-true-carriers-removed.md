@@ -134,3 +134,6 @@ Branch `claude/energy-path-independence` (dbc064bbe6): `energyPathChange_complet
 
 ## 2026-12-22 20:26Z — PR #17589 (issue #17588) with the merge steward
 Path independence proved for every n, real q > 0, q ≠ 1. Owner tapped "Open it, merge when checks pass".
+
+## 2026-12-22 PR #17589 merged (5678dbb29c)
+Path independence for every n is on main. Still open here: the Baer-* Hecke row.

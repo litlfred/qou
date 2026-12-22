@@ -30,3 +30,6 @@ Branch head a1a5419f14: also `geom_partial_le`, `sum_pow_sub_le`, both `BondRule
 
 ## 2026-12-22 20:26Z — PR #17592 (issue #17591) open
 Owner tapped "Open it, merge when checks pass". `QPochZEndpoint.lean` repointed to the generic product lemma; dependants being recompiled before the hand-off.
+
+## 2026-12-22 PR #17592 merged (4923c3d3ca)
+Seven statements re-proved algebraically are on main. The remaining convenience rows of the triage stay open.

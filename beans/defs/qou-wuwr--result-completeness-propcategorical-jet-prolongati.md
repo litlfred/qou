@@ -2,7 +2,7 @@
 # qou-wuwr
 $schema: bean/1.0.0
 title: 'Result completeness: prop:categorical-jet-prolongation (stale)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -32,3 +32,6 @@ Handed over by thread "Complete the lifting and climax-volume results". An indep
 2. k[X] with X primitive has no normalised invariant integral, so it is not the A of a quantum universe. Now proved: `integral_one_eq_zero_of_primitive`, and the same obstruction for k[t, 1/t], which has one (`jet_laurent_no_bialgebra`, `laurent_integral_*`).
 
 Files: /mnt/project-files/universe-chapter-am-2026-12-22/jet-part2/. Standard axioms only. The wording change for 2 is on an owner card. Then: independent re-review, merge card.
+
+## 2026-12-22 closed with evidence
+PR #17464 merged (f807912e89): both gaps are fixed on main, with the owner-approved k[t, 1/t] example and the independent re-review.
