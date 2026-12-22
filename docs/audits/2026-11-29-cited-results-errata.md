@@ -9,14 +9,20 @@ the UGB paper (`folio/unital-groebner-bases/unital-groebner-bases-chapter/genera
 | Item | Source | Entry | Printed | Used | Lean use site |
 |---|---|---|---|---|---|
 | 23 | Andersen–Mistegård, arXiv:1811.05376v4, Thm 2 (TeX source) | (a) eq. (4) constant | `iκ/(4π)` | `κ/(4πi)`, from the paper's definition of `Z₀` | `QOU/MassTheory/AndersenMistegardBorel.lean`, `BorelClause` |
+| 23 | same | (b) clause 3, missing hypothesis | every Seifert homology sphere | no non-zero pole with integral Chern–Simons value (`NoIntegralCS`); fails for `Σ(9, 25, 49)` | `QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean`, `AndersenMistegardThm2` |
 | 45 | Garoufalidis–Wheeler, *Modular q-holonomic modules*, Thm 1.7 (extracted text) | (a) eq. (204) coefficient | `2ξ B(q^{1/2}ξ)` | `2q^{1/2}ξ B(q^{1/2}ξ)` | `QCalculus/GaroufalidisWheelerFigureEight.lean`, `Bfuel` |
 | 45 | same | (b) eq. (201) sign | `(−1)^k` | `(−1)^{k+1}`, as in (200) | same file, `fMinus1` |
 | 45 | same | (c) weights in (29)/(32) | `κ = (1, 0)` | `κ = (0, 1)`, as in §5.2 | same file, `kappa` (printed value kept as `kappaSource`) |
+| – | same paper, Thm 1.4 with Def. 1.1 | poles in the parameters | the cocycle has poles in `z` only | modular away from the `τ` where the parameters are resonant | `QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean`, `IsModularOffResonant` |
+| – | same paper, Thm 1.5, §4.1 after (164) | pole set of `Ω_S` | `ℤ_{≥0} + ℤ_{≥0}τ` | `−m − nτ`, `m ≥ 0`, `n ≥ 1` | `QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean`, `OmegaSModular` |
 | 33 | Butruille, arXiv:math/0612655v1, Thm 1 (extracted text) | (a) Def. 1.2 | nearly Kähler (Kähler allowed) | strict nearly Kähler | `BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean`, `NKStructure.strict` |
-| 33 | same | (b), (c) readings | "homogeneous", "up to homothety" | NK automorphisms; `g' = cg`, `J' = ±J` | same file, `ButruilleThm1` |
+| 33 | same | (b), (c) readings | "homogeneous", "up to homothety" | NK automorphisms; carried by a diffeomorphism with `g' = cg`, `J' = ±J` | same file, `IsNKHomothety` |
 | 26 | McSpirit–Rolen, arXiv:2505.00799v2, Cor. 1.6 (TeX source) | (a) (c) "recovers" | median resummation recovers `g` | `g` = singular part + `S_med(φ₀)` | `QOU/MassTheory/McSpiritRolenModularResurgence.lean`, `McSpiritRolenCor16c` |
 | 26 | same | (b) (b) on `SL₂(ℤ)` | as printed | as printed; vacuous | same file, `McSpiritRolenCor16b` |
 | 26 | same | (c) weight range | Cor. 1.2 vs Thm 1.5 | Thm 1.5 | same file, `HalfIntegralCuspForm` |
+| 26 | same | (d) singular part of the Type-6 expansion | constant `−8` | constant `−4` | same file, `type6Singular` |
+| 26 | same | (e) (a), the group | `γ ∈ Γ₀(N)`, no convention for `d < 0` | `γ ∈ Γ₀(N)` with `d > 0` | same file, `McSpiritRolenCor16a` |
+| – | Li–Wang, arXiv:math/0604057v2, Thm 3.3 (ii) (extracted text) | branch of `arg l` | fixed branch `0 ≤ arg < 2π` (§3.2) | `arg l` continued along the loop, as in the source's (3.8) | `QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/XiHolonomyPowTrivial.lean`, `xiPeriod` |
 | 39 | Khesin, Moscow Math. J. 3 (2003), Thm 2.2 (extracted text) | (a) Def. 2.1 primitive independence | assumed in general | hypothesis `WellPosed` | `MathlibExt/KhesinHelicityInvariance.lean`, `WellPosed` |
 
 The numerical checks behind item 45, and behind item 43's equations (11) and (18), are in

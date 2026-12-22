@@ -32,7 +32,8 @@ residual ≤ 3e-58, and the second column of `V⁻¹U` agrees with (18) to 2e-60
 remark about specialisations (coefficients of expansions at singular parameters) is not modelled.
 
 **Named hypothesis.** `GWTheorem14`: the monodromy formula (18), the modular law (6) for every
-`γ` with the stated weights, the equality `Ω_U = Ω_V`, and modularity (Def. 1.1).
+`γ` with the stated weights, the equality `Ω_U = Ω_V`, and modularity (Def. 1.1, away from the
+resonant `τ`; see `IsModularOffResonant`).
 Cited result: modularqholonomicmodules#theorem:1.4
 
 **Proved here.** `cocycles_eq_of_monodromy`: on the locus where the series converge at both
@@ -124,10 +125,11 @@ def Mexp (z : ℂ) (p : Param n) (τ : ℂ) : Matrix (Fin (n + 1)) (Fin (n + 1))
         (jacobiTheta t q * jacobiTheta (a p i * t) q * jacobiTheta (b τ p j) q *
           jacobiTheta (a p i / b τ p j) q)
 
-/-- The product of the denominators of (18). -/
+/-- The product of the denominators of (18), over the columns `j ≥ 1`. (Column `0` is `1` and has
+no denominator; including `b₀ = q` would make the product `0`, since `θ(q; q) = 0`.) -/
 def MexpDen (z : ℂ) (p : Param n) (τ : ℂ) : ℂ :=
-  ∏ i, ∏ j, jacobiTheta (e z) (e τ) * jacobiTheta (a p i * e z) (e τ) *
-    jacobiTheta (b τ p j) (e τ) * jacobiTheta (a p i / b τ p j) (e τ)
+  ∏ i, ∏ j : Fin n, jacobiTheta (e z) (e τ) * jacobiTheta (a p i * e z) (e τ) *
+    jacobiTheta (b τ p j.succ) (e τ) * jacobiTheta (a p i / b τ p j.succ) (e τ)
 
 /-- `κ_U = (0, 1, …, 1)`. -/
 def kappaU : Fin (n + 1) → ℤ := fun i => if i = 0 then 0 else 1
@@ -161,9 +163,38 @@ def BothLoci (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℂ) (p : Param n
     ULocus (img γ z p τ).1 (img γ z p τ).2.1 (img γ z p τ).2.2 ∧
     VLocus (img γ z p τ).1 (img γ z p τ).2.1 (img γ z p τ).2.2
 
+/-- `x ∈ ℤ + ℤτ`. -/
+def InLattice (x τ : ℂ) : Prop := ∃ m k : ℤ, x = m + k * τ
+
+/-- The `τ` at which the parameters are resonant: one of `α_i`, `β_i`, `α_i − β_j`, or a
+difference of two `α`s or two `β`s, lies in `ℤ + ℤτ`. -/
+def Resonant (p : Param n) : Set ℂ :=
+  {τ | (∃ i, InLattice (p.1 i) τ) ∨ (∃ i, InLattice (p.2 i) τ) ∨
+    (∃ i j, InLattice (p.1 i - p.2 j) τ) ∨ (∃ i j, i ≠ j ∧ InLattice (p.1 i - p.1 j) τ) ∨
+    ∃ i j, i ≠ j ∧ InLattice (p.2 i - p.2 j) τ}
+
+/-- **Definition 1.1 with parameters**: the cocycle extends to `ℂ × C_γ`, with poles in `z` on
+finitely many lattice translates, away from the resonant `τ`.
+
+*Departure from the source.* Def. 1.1 allows poles in `z` only. With parameters the cocycle of
+(11) also has poles in `τ`: for `r = 2`, `γ = S` and `α₁ = −1 − τ₀` with `Im τ₀ > 0`, the factor
+`(a₁; q)_∞` of `B₁` vanishes at `τ₀` and its `S`-image does not, so `Ω_S` has a pole at `τ = τ₀` for
+every `z` (confirmed numerically). Every `p` with `Im α₁ < 0` has such a `τ₀`, so no choice of
+generic `p` avoids it. -/
+def IsModularOffResonant {r : ℕ}
+    (Ω : Matrix.SpecialLinearGroup (Fin 2) ℤ → ℂ → Param n → ℂ → Matrix (Fin r) (Fin r) ℂ)
+    (valid : Matrix.SpecialLinearGroup (Fin 2) ℤ → ℂ → Param n → ℂ → Prop) : Prop :=
+  ∀ γ (p : Param n), ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Matrix (Fin r) (Fin r) ℂ,
+    (∀ z τ, valid γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →
+      F z τ = Ω γ z p τ) ∧
+    (∀ τ ∈ cutPlane γ, τ ∉ Resonant p → ∀ z, z ∉ latticeTranslates S τ → ∀ i j,
+      AnalyticAt ℂ (fun x : ℂ × ℂ => F x.1 x.2 i j) (z, τ)) ∧
+    ∀ τ ∈ cutPlane γ, τ ∉ Resonant p → ∀ i j, MeromorphicOn (fun z => F z τ i j) Set.univ
+
 /-- **Theorem 1.4** (Garoufalidis–Wheeler): for generic parameters, the monodromy is (18),
 it satisfies the modular law (6) with `κ_U = (0,1,…,1)`, `κ_V = 0` for every `γ ∈ SL(2, ℤ)`, the
-two cocycles (4) coincide, and they are modular (Definition 1.1).
+two cocycles (4) coincide, and they are modular away from the resonant `τ`
+(`IsModularOffResonant`, which says why Definition 1.1 cannot hold as printed).
 
 Cited result: modularqholonomicmodules#theorem:1.4 -/
 def GWTheorem14 (n : ℕ) : Prop :=
@@ -174,7 +205,7 @@ def GWTheorem14 (n : ℕ) : Prop :=
       MonodromyLawAt kappaU kappaV Mexp γ z p τ) ∧
     (∀ p ∉ Z, ∀ γ z τ, BothLoci γ z p τ →
       cocycle kappaU U γ z p τ = cocycle kappaV V γ z p τ) ∧
-    IsModular (cocycle kappaU (U (n := n))) fun γ z p τ => p ∉ Z ∧ BothLoci γ z p τ
+    IsModularOffResonant (cocycle kappaU (U (n := n))) fun γ z p τ => p ∉ Z ∧ BothLoci γ z p τ
 
 /-- `U = VM` from `V⁻¹U = M` and `V` invertible; then `M` is invertible when `U` is. -/
 theorem U_eq_V_mul {z : ℂ} {p : Param n} {τ : ℂ} (hV : IsUnit (V z p τ).det)
