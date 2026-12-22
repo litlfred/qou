@@ -1,3 +1,4 @@
+import QOU.Transcendental.HeckeTemperleyLieb.HeckeH2WedderburnReal.SqrtDiscPos
 import HeckeTemperleyLieb.HeckeH2Wedderburn
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -27,7 +28,12 @@ genuine root-of-unity loci) remain the open stage-2 frontier (bean
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 
-Archimedean step: T2 sq_sqrt_disc (the real square root of the discriminant `h² + 4`).
+This file is split into a chain under `HeckeH2WedderburnReal/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 realRootPlus_root
 -/
 
 namespace QOU.Machinery.H3
@@ -39,12 +45,6 @@ noncomputable def realRootPlus (h : ℝ) : ℝ := (h + Real.sqrt (h ^ 2 + 4)) / 
 
 /-- The smaller root $(h - \sqrt{h^2+4})/2$ (this is $-q^{-1}$). -/
 noncomputable def realRootMinus (h : ℝ) : ℝ := (h - Real.sqrt (h ^ 2 + 4)) / 2
-
-lemma sq_sqrt_disc (h : ℝ) : Real.sqrt (h ^ 2 + 4) ^ 2 = h ^ 2 + 4 :=
-  Real.sq_sqrt (by positivity)
-
-lemma sqrt_disc_pos (h : ℝ) : 0 < Real.sqrt (h ^ 2 + 4) :=
-  Real.sqrt_pos.mpr (by positivity)
 
 lemma realRootPlus_root (h : ℝ) :
     realRootPlus h * realRootPlus h = h * realRootPlus h + 1 := by

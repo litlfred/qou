@@ -29,12 +29,13 @@
     "division",
     "generator"
   ],
+  "leanRef": "ugb:UGB.UnitalGroebner.GeneratorChoice.generator_choice",
   "text": "generator-choice-lemma.md",
   "meta": {
     "paperNumber": "6",
     "paperLocation": "§2, p. 6",
     "attribution": "madlenerreinert1993",
-    "formalStatus": "none"
+    "formalStatus": "proved"
   },
   "provenance": "authored"
 }

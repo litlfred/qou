@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:46.369549+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:43:06.365297+00:00",
+  "commitSha": "cefc248297c38c83b9c9327533945570544930b0",
   "assertions": [
     {
       "name": "closed_form_shift_consistent_D",
@@ -139,11 +139,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 24,
   "computation": "compound-shift-nf",
   "scriptFile": "compound_shift_nf.py",
   "scriptHash": "3fd298d1c313",
-  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
+  "scriptCommitSha": "59f10e213c51863284ddf3941fee0b58c1aa4e8d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -152,7 +152,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -519,7 +519,7 @@
       "q0_50dps": "1.1099785827513808075916690956107688798744991218736",
       "alpha_em_inv_chain_50dps": "136.82320885358258430804610540444147849492999517975",
       "alpha_em_chain_50dps": "0.0073087015600556568914203806394122356062676461516778",
-      "alpha_em_inv_codata": "137.035999084",
+      "alpha_em_inv_codata": "137.035999177",
       "relative_error": "0.00155281",
       "agrees_within_1e_minus_2": true
     }

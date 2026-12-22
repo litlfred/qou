@@ -70,7 +70,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-su
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
-mpmath.mp.dps = 50
+mpmath.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = mpmath.mpf(str(q0_f))
 qi = 1 / q0
 

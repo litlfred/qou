@@ -125,8 +125,9 @@ if __name__ == "__main__":
     for r in rows:
         if not r["X_zero"] and not r["P2"]:
             print("MISS", r)
+    import sys as _sys_prov; _sys_prov.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))); import _path_bridge  # noqa: E402,F401  computations/ + cluster dirs (witness_base is in substrate/)
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
     with open(os.path.join(HERE, "sequential-capture-variance.witness.json"), "w") as fh:
-        from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
         json.dump(_WB_prov.stamp_staleness_metadata({"q0Anchor": "proton", "q0Source": q0src,
                    "description": __doc__.strip(), "engine": "python-flint exact Q[h, z]",
                    "exploratory": True, "checks": checks, "rows": rows}, script_path=__file__, engine=None), fh, indent=1)

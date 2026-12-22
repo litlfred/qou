@@ -39,7 +39,7 @@ collapses to a single term and the isospin singlet draws its entire weight from 
 mixed-symmetry block. Quotienting $H_3(q)$ by its radical deletes a summand that was
 already contributing zero. More generally a term with $y_\lambda = 0$ can be removed
 from $\sum_\lambda y_\lambda \chi^\lambda$ without changing any value, so the radical
-is invisible to every trace and hence to every observable the framework computes from
+is invisible to every trace at the canonical $z$ and hence to every observable the framework computes from
 one.
 
 That is what makes the repair demanded by

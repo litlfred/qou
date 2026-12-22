@@ -252,7 +252,9 @@ for bname, data in bond_results.items():
     w.add_data("bond_" + bname.replace("-",""), {
         "k_trefoils": data['k'], "E_eV": float(data['E']),
     })
-w.add_data("molecules", [{"name": n, "pred_eV": p, "obs_eV": o}
+# pred is float64: serialize at its true precision (shortest repr), not as a
+# 50-digit expansion of the binary value (float64-padding ratchet, qou-rlqb).
+w.add_data("molecules", [{"name": n, "pred_eV": repr(float(p)), "obs_eV": o}
                           for n, p, o in molecules])
 # Tolerance 30% of the observed value, carried as an exact decimal string
 # (obs is a short decimal literal, so Decimal(repr(obs)) * 0.3 is exact;

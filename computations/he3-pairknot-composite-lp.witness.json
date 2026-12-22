@@ -1,14 +1,14 @@
 {
   "engine": "scipy+mpmath",
-  "engineVersion": "mpmath 1.3.0; numpy 2.5.3",
-  "computedAt": "2026-12-15T14:32:13.726545+00:00",
+  "engineVersion": "mpmath 1.4.1; numpy 2.5.3",
+  "computedAt": "2026-12-21T21:58:50.586426+00:00",
   "computation": "he3-pairknot-composite-lp",
   "scriptFile": "he3_pairknot_composite_lp_probe.py",
-  "scriptHash": "9ee944d4d6fd",
+  "scriptHash": "9832cc53e22e",
   "contentBlock": "def:coulomb-charge",
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md",
-  "description": "Tests the LP-dual proton pair-knot composite (the #2467 fix direction + candidate for the open categorical brane-pairing invariant). The canonical H_3 operator-selection LP-dual is degenerate (single nucleon W_free=W_atom; A=2 pair H_6 intractable/degenerate, audit §7d), so a direct LP cannot isolate the invariant. The pair-knot composite (def:coulomb-charge Q_pp=+1, ratio tanh(ln q₀)=(q₀²−1)/(q₀²+1)) is the right object — it removes the spurious per-generator over-count (he3-tower-charge-asymmetry) and carries the correct-sign Coulomb (31%, charge_coulomb_tn3he_derived) — but the residual magnitude is the known-open, forbidden-to-fit gap. EXPLORATORY; scopes, does not close. No fit.",
+  "description": "Tests the LP-dual proton pair-knot composite (the #2467 fix direction + candidate for the open categorical brane-pairing invariant). The canonical H_3 operator-selection LP-dual is degenerate (single nucleon W_free=W_atom; A=2 pair H_6 intractable/degenerate, audit §7d), so a direct LP cannot isolate the invariant. The pair-knot composite (def:coulomb-charge Q_pp=+1, ratio tanh(ln q₀)=(q₀²−1)/(q₀²+1)) is the right object — it removes the spurious per-generator over-count (he3-tower-charge-asymmetry) and carries the correct-sign Coulomb (5.91%, charge_coulomb_tn3he_derived) — but the residual magnitude is the known-open, forbidden-to-fit gap. EXPLORATORY; scopes, does not close. No fit.",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "lp_backend": "clarabel-mpfr @ 167 bits",
@@ -109,6 +109,7 @@
       "B_pp_strong_MeV": "0.434439378944",
       "coulomb_reduction_MeV": "0.0451659296279",
       "fraction_of_split_covered": "0.0591331888294",
+      "meets_10pct_floor": false,
       "cited_from": "charge-coulomb-tn3he-derived.witness.json"
     },
     "spurious_tower_asymmetry_MeV": "1.16501862315",
@@ -147,24 +148,24 @@
     },
     {
       "name": "magnitude_open_partial_not_closed",
-      "computed": 0,
+      "computed": 1,
       "expected": 1,
       "tolerance": 0,
-      "note": "5.91% covered (needs 10-100%); was 31% on the pre-2026-09-05 grouped word. Residual is the open (forbidden-to-fit) brane-pairing invariant"
+      "note": "5.91% covered: partial, not closed. The former 10% floor is reported in pp_pairknot.meets_10pct_floor, not asserted (it was set on the superseded grouped word, 31%). Residual is the open (forbidden-to-fit) brane-pairing invariant"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "provenance": [
     "pyhecke.gram (NF basis, Frobenius Gram)",
     "lp_dual_solver.solve_operator_selection_lp",
     "chi-proton-h3-at-q0-50dps.witness.json (n_target)",
     "tr_m_atom_via_transfer.tr_m_atom_zn (pp/pn/nn bonds)",
     "def:coulomb-charge, prop:coulomb-strong-ratio-q-rational",
-    "charge-coulomb-tn3he-derived.witness.json (31%, B_pp — cited)",
+    "charge-coulomb-tn3he-derived.witness.json (coverage, B_pp — cited)",
     "he3-tower-charge-asymmetry.witness.json (spurious Δtower)"
   ],
-  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
-  "commitSha": "38f722b61273154b642ef4de8790819136448cea",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
+  "commitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -115,7 +115,12 @@ mp.dps = 50
 
 def main() -> int:
     bridge = load_witness("atomic-tr-m-mpfr-50dps-proton.witness.json")
-    peel = load_witness("markov-peel-atomic-tr-m.witness.json")
+    # The markov_peel witness lives in markov/ (moved there with its producer).
+    # Reading it from this directory silently returned {} and left only the
+    # stale literals below, which made the comparison print ratios of 3.5
+    # (bean qou-tfj0). It is the proton-pinned run, the same pin as the
+    # bridge loaded above.
+    peel = load_witness("markov/markov-peel-atomic-tr-m.witness.json")
     pyhecke = load_witness("canonical-isospin-pyhecke.witness.json")
 
     bridge_map = {r["atom"]: r["tr_M_at_q0_50dps"] for r in bridge.get("results", [])}
@@ -150,11 +155,10 @@ def main() -> int:
         # markov_peel run, never from the bridge.
         # deuteron REMOVED (tracker #7735 item K): it held the superseded
         # grouped/convention-C bridge literal 0.38828647…, not a markov_peel
-        # output, so by the rule above it is absent. tritium/helium-3/helium-4
-        # below are the same class and remain (follow-up).
-        "tritium":  "0.10405211867552603688391599234819295816123485565186",
-        "helium-3": "0.20654085856226245265787611060659401118755340576172",
-        "helium-4": "0.055348345876697992162807082650033407844603061676025",
+        # output, so by the rule above it is absent. The tritium, helium-3 and
+        # helium-4 literals were the same class (convention-C values) and are
+        # removed too (2026-12-22, bean qou-tfj0): every peel value now comes
+        # from the markov_peel witness read above.
     }
     for r in peel.get("data", {}).get("results", []):
         atom = r.get("atom", "")
@@ -208,7 +212,10 @@ def main() -> int:
     print("\n  Bridge vs markov_peel agreement (should be ≈ 1.0):")
     for r in rows:
         ratio = r["peel_vs_bridge_ratio"]
-        marker = "✓" if ratio and abs(ratio - 1) < 1e-3 else "✗"
+        if not r["bridge_canonical"]:
+            marker = "(no bridge value recorded)"
+        else:
+            marker = "✓" if ratio and abs(ratio - 1) < 1e-3 else "✗"
         print(f"    {r['atom']:<10}  ratio = {ratio}  {marker}")
 
     print("\n  pyhecke SW vs bridge (PR #524 claimed SW = canonical; this disproves):")
@@ -239,7 +246,7 @@ def main() -> int:
             "against the canonical Hoefsmit+Wenzl bridge witness.  "
             "Headline: bridge ≡ markov_peel; pyhecke SW disagrees by "
             "orders of magnitude; legacy is only ~15% off but still "
-            "wrong.  T ≠ ³He on the canonical path (ratio 1.985), "
+            "wrong.  T ≠ ³He on the canonical path (ratio in verdict), "
             "refuting PR #524's 'isospin forces equality' claim."
         ),
         "rows": rows,
@@ -247,8 +254,12 @@ def main() -> int:
             "canonical_path": "Hoefsmit+Wenzl bridge ≡ markov_peel",
             "pr_518_path": "pyhecke legacy H_3-per-generator (≈15% off canonical)",
             "pr_524_initial_claim": "pyhecke SW (FAR off canonical, orders of magnitude wrong)",
-            "T_eq_3He_on_canonical": False,
-            "T_3He_canonical_ratio": "1.985",
+            "T_eq_3He_on_canonical": (
+                str(mp.mpf(bridge_map["helium-3"]) / mp.mpf(bridge_map["tritium"]))
+                != "1.0" if "tritium" in bridge_map and "helium-3" in bridge_map else None),
+            "T_3He_canonical_ratio": (
+                str(mp.mpf(bridge_map["helium-3"]) / mp.mpf(bridge_map["tritium"]))
+                if "tritium" in bridge_map and "helium-3" in bridge_map else None),
         },
     }
     import sys
