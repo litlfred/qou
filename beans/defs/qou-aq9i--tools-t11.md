@@ -51,3 +51,5 @@ Re-checked against today's repos: 11 of the 12 forks listed in October still exi
 Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need platform PRs first because qou is ahead.
 
 ## 2026-12-22: claimed by thread "Catch unresolved value tokens in rendering" (session_01Qmmkt4tjYwXRkDpmxdQaM7), continuing with lean-env.sh.
+
+3. `scripts/lib/lean-env.sh`: the platform copy was dead (nothing sourced it; it named qou's old content/ path). Merged both into one copy configured by REPO_ROOT/LEAN_DIR: cat-harness-tools PR #2712 (issue #2710), needs the owner's merge. Then qou's copy becomes a wrapper; first resolve that lean-build-bg.sh sources it at SessionStart before the platform mount.
