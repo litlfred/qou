@@ -1,0 +1,104 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2111.06645v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2111.06645v3#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "18-20",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "arxiv-2111.06645v3#proposition:8.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "8.1",
+    "pages": "59-60",
+    "block": "prop-sec-034-01"
+   },
+   {
+    "claim": "arxiv-2111.06645v3#proposition:10.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "10.1",
+    "pages": "71-74",
+    "block": "prop-sec-040-01"
+   },
+   {
+    "claim": "arxiv-2111.06645v3#proposition:10.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "10.2",
+    "pages": "71-74",
+    "block": "prop-sec-040-02"
+   },
+   {
+    "claim": "arxiv-2111.06645v3#prop-sec-045-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "81-84",
+    "block": "prop-sec-045-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 3,
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 12,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/speculative-open-problems/riemann-hypothesis-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Knots, Perturbative Series and Quantum Modularity",
+  "reference": "garoufalidis-zagier-2024",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Don Zagier"
+  ],
+  "issued": "2024",
+  "container": "Symmetry, Integrability and Geometry: Methods and Applications (SIGMA)",
+  "url": "https://arxiv.org/abs/2111.06645"
+ }
+}

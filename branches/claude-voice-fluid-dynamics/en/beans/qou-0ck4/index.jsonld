@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ck4",
+  "dcterms:title": "Strengthen the Lean of thm:graded-observational-completeness beyond finite Bool completeness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T15:08:24Z",
+  "dcterms:modified": "2026-12-22T15:08:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-da6d/",
+    "dcterms:identifier": "qou-da6d",
+    "dcterms:title": "RT-3 (Audit Sweep): Blind `Theorem Statement <-> English Narrative Proof` Bidirectional Mathematical Self-Consistency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ck4--strengthen-the-lean-of-thm-graded-observational-co.md"
+  },
+  "dcterms:description": "Owner card 2026-12-22 15:05Z (\"Both: scope now, Lean later\") on the RT-3 finding that the title of `thm:graded-observational-completeness` promises more than its Lean proves. A scope sentence and narrower title were added to the statement on the same day; this item is the \"Lean later\" half.\n\nThe Lean proves completeness over finite admissible sets with Bool evaluation, consistency as non-provability of bottom over finite models, and the trivial recursive fixed point. Strengthen toward the Goedel/Lawvere-shaped results the block's framing suggests, or keep the narrowed scope.\n\n## Done when\nThe Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first."
+}

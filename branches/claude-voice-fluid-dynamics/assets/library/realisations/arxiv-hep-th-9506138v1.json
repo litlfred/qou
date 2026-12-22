@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-9506138v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-9506138v1#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-13",
+    "block": "prop-sec-002-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/information-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85/folio/quantum-observable-universe/information-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Black Hole Complementarity vs. Locality",
+  "reference": "arxiv-hep-th-9506138v1",
+  "authors": [
+   "David A. Lowe",
+   "Joseph Polchinski",
+   "Leonard Susskind"
+  ],
+  "issued": "1995",
+  "url": "https://arxiv.org/abs/hep-th/9506138"
+ }
+}
