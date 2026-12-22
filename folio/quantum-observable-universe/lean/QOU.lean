@@ -793,7 +793,14 @@ import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
+import MathlibExt.InjectionMeasurable
+import MathlibExt.InjectionPairs
+import MathlibExt.PairPartitionWeight
+import MathlibExt.PairPatternWords
+import MathlibExt.QCommutationWord
+import MathlibExt.QPairWord
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.TruncatedEdgeProduct
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -5950,6 +5957,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
+import QOU.Transcendental.MathlibExt.InjectionStrongLaw
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
@@ -6898,6 +6906,7 @@ import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
 import QOU.Transcendental.Analysis.AnalyticImplicit
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt
 import QOU.Transcendental.Confinement.KKTMap
 import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexPhase
@@ -6915,3 +6924,4 @@ import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
