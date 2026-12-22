@@ -4818,6 +4818,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.KzFormGenPathZero
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.MonodromyRelation
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.NormEArc
 import QOU.Transcendental.MassTheory.KZHolonomy.ODETransport
+import QOU.Transcendental.MassTheory.KZHolonomy.ODETransport.TransportFlatCocycleEq
 import QOU.Transcendental.MassTheory.KZHolonomy.SmoothGauge
 import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 import QOU.Transcendental.MassTheory.KZUnitModulusPrune
