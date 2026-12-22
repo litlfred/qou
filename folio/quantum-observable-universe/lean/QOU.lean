@@ -1082,6 +1082,7 @@ import QOU.Core.FccCubeCross
 import QOU.Core.FccRadialFaulhaber
 import QOU.Core.FccRadialProfileSum
 import QOU.Core.Fig8Li2Zeta6Motivic
+import QOU.Core.FiveTermNotRankOne
 import QOU.Core.FigureEightBorelDividedPower
 import QOU.Core.FigureEightCriticalPoints
 import QOU.Core.FigureEightFormalSaddleChecks
