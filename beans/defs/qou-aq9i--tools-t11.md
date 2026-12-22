@@ -1,15 +1,14 @@
 ---
 # qou-aq9i
-$schema: bean/1.0.0
 title: '[TOOLS T11] Reconcile and retire 8 forked scripts, 3 forked pipeline modules and lake-cache-refresh.yml'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T09:17:44Z
 parent: qou-k3er
 ---
 
@@ -50,3 +49,5 @@ Re-checked against today's repos: 11 of the 12 forks listed in October still exi
 1. `scripts/setup-elan-symlinks.sh`: still byte-identical to `cat-harness-tools/scripts/setup-elan-symlinks.sh`. Retired to fsh-guts (`retired-scripts/t11-forks`), and the SessionStart hook runs the platform copy after `mount-fsh-guts.sh`. PR #16441, issue #16440.
 2. `scripts/install-beans.sh`: the platform copy now covers the fork and more; retired to fsh-guts, five references repointed. PR #16443, issue #16442.
 Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need platform PRs first because qou is ahead.
+
+## 2026-12-22: claimed by thread "Catch unresolved value tokens in rendering" (session_01Qmmkt4tjYwXRkDpmxdQaM7), continuing with lean-env.sh.
