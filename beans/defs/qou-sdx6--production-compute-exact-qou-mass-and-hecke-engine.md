@@ -2,14 +2,14 @@
 # qou-sdx6
 $schema: bean/1.0.0
 title: 'Production compute exact: qou-mass and hecke-engine over Q(q), evaluate only at the end'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T19:38:41Z
 parent: qou-sdx0
 ---
 
@@ -33,3 +33,5 @@ PR 15889 (canonical_trm_reference) merged. Next slice: the five `if mp.mp.dps < 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+_2026-12-22T19:38:41Z_ — Claimed by Antigravity swarm (Wave 3, Worker 1 — Batch 1 exact-compute drain on qou-mass / pyhecke / hecke-engine, branch antigravity/sdx6-exact-libs-batch1-2026-12-22).
