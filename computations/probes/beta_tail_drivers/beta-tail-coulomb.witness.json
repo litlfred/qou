@@ -6,126 +6,131 @@
   },
   "data": {
     "n_tail": 16,
-    "neg_ddb": 12,
-    "min_abs_required_fraction": "0.0086782",
-    "median_abs_required_fraction": "0.3465",
+    "neg_ddb": 16,
+    "min_abs_required_fraction": "0.14498",
+    "median_abs_required_fraction": "0.53274",
     "rows": [
       {
         "A": 63,
         "Z": 28,
-        "ddb": "0.80785",
-        "dEc": "6.9805",
-        "required_fraction": "-0.1157"
+        "ddb": "-1.5048",
+        "dEc": "9.2354",
+        "required_fraction": "0.1629"
       },
       {
         "A": 93,
         "Z": 40,
-        "ddb": "-1.4229",
-        "dEc": "8.7581",
-        "required_fraction": "0.1625"
+        "ddb": "-4.5869",
+        "dEc": "11.827",
+        "required_fraction": "0.3878"
       },
       {
         "A": 106,
         "Z": 44,
-        "ddb": "-3.3299",
-        "dEc": "9.2228",
-        "required_fraction": "0.361"
+        "ddb": "-6.6631",
+        "dEc": "12.495",
+        "required_fraction": "0.5333"
       },
       {
         "A": 107,
         "Z": 46,
-        "ddb": "-2.9127",
-        "dEc": "9.6119",
-        "required_fraction": "0.303"
+        "ddb": "-6.4079",
+        "dEc": "13.028",
+        "required_fraction": "0.4919"
       },
       {
         "A": 106,
         "Z": 47,
-        "ddb": "-5.3067",
-        "dEc": "9.8516",
-        "required_fraction": "0.5387"
+        "ddb": "-8.9116",
+        "dEc": "13.347",
+        "required_fraction": "0.6677"
       },
       {
         "A": 151,
         "Z": 62,
-        "ddb": "-4.127",
-        "dEc": "11.55",
-        "required_fraction": "0.3573"
+        "ddb": "-8.5409",
+        "dEc": "16.01",
+        "required_fraction": "0.5335"
       },
       {
         "A": 171,
         "Z": 69,
-        "ddb": "0.10702",
-        "dEc": "12.332",
-        "required_fraction": "-0.008678"
+        "ddb": "-4.9074",
+        "dEc": "17.182",
+        "required_fraction": "0.2856"
       },
       {
         "A": 184,
         "Z": 75,
-        "ddb": "-2.984",
-        "dEc": "13.081",
-        "required_fraction": "0.2281"
+        "ddb": "-8.1487",
+        "dEc": "18.29",
+        "required_fraction": "0.4455"
       },
       {
         "A": 194,
         "Z": 76,
-        "ddb": "-4.3718",
-        "dEc": "13.023",
-        "required_fraction": "0.3357"
+        "ddb": "-9.714",
+        "dEc": "18.252",
+        "required_fraction": "0.5322"
       },
       {
         "A": 210,
         "Z": 82,
-        "ddb": "-7.4631",
-        "dEc": "13.685",
-        "required_fraction": "0.5453"
+        "ddb": "-12.972",
+        "dEc": "19.221",
+        "required_fraction": "0.6749"
       },
       {
         "A": 212,
         "Z": 85,
-        "ddb": "-7.1944",
-        "dEc": "14.141",
-        "required_fraction": "0.5088"
+        "ddb": "-12.9",
+        "dEc": "19.865",
+        "required_fraction": "0.6494"
       },
       {
         "A": 228,
         "Z": 88,
-        "ddb": "3.0619",
-        "dEc": "14.289",
-        "required_fraction": "-0.2143"
+        "ddb": "-2.9161",
+        "dEc": "20.113",
+        "required_fraction": "0.145"
       },
       {
         "A": 227,
         "Z": 89,
-        "ddb": "2.652",
-        "dEc": "14.473",
-        "required_fraction": "-0.1832"
+        "ddb": "-3.2343",
+        "dEc": "20.371",
+        "required_fraction": "0.1588"
       },
       {
         "A": 241,
         "Z": 94,
-        "ddb": "-6.9925",
-        "dEc": "14.984",
-        "required_fraction": "0.4667"
+        "ddb": "-13.163",
+        "dEc": "21.11",
+        "required_fraction": "0.6235"
       },
       {
         "A": 247,
         "Z": 96,
-        "ddb": "-6.1547",
-        "dEc": "15.178",
-        "required_fraction": "0.4055"
+        "ddb": "-12.331",
+        "dEc": "21.397",
+        "required_fraction": "0.5763"
       },
       {
         "A": 250,
         "Z": 96,
-        "ddb": "-6.4105",
-        "dEc": "15.117",
-        "required_fraction": "0.4241"
+        "ddb": "-12.565",
+        "dEc": "21.316",
+        "required_fraction": "0.5895"
       }
     ],
     "P10_confirmed": false,
     "P11_confirmed": true
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:15.364080+00:00",
+  "scriptFile": "beta_tail_coulomb_probe.py",
+  "scriptHash": "ac22a4dea81f",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }
