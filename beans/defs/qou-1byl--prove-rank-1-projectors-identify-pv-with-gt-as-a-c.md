@@ -7,7 +7,7 @@ type: task
 tags:
     - result-completeness
 created_at: 2026-12-08T00:26:56Z
-updated_at: 2026-12-22T09:45:32Z
+updated_at: 2026-12-22T10:20:37Z
 parent: qou-u3jb
 ---
 
@@ -16,3 +16,7 @@ Conjecture conj:fai-projector-coadjoint-orbit-conjecture (split from lem:fai-pro
 ## 2026-12-22T09:45Z thread "Drain the exposition backlog lane"
 
 Claimed. Plan: Lean proof, then restate the conjecture as a proved result; math PR goes to an owner card first.
+
+## 2026-12-22T10:20Z thread "Drain the exposition backlog lane"
+
+Proved in Lean and restated as a result in PR #17149 (issue #17141, owner card 2026-12-22 'Open one PR with all seven', DR-1162). Close when it merges.
