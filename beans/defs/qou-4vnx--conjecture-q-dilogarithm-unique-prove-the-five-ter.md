@@ -2,7 +2,7 @@
 # qou-4vnx
 $schema: bean/1.0.0
 title: 'Conjecture q-dilogarithm-unique: prove the five-term solution space is one-dimensional and fix Li2^q-eval by a normalisation'
-status: in-progress
+status: completed
 type: task
 tags:
     - conjecture
@@ -21,3 +21,6 @@ Refuted in Lean: `QOU.FiveTermNotRankOne.not_rank_one` (standard axioms), for an
 
 ## 2026-12-22 PR open
 Refutation replaces the conjecture in PR #17326 (issue #17318), branch claude/q-dilogarithm-refutation. Merging needs an owner card.
+
+## 2026-12-22 closed
+PR #17326 merged 2026-12-22T18:32:52Z (9096c6ab1c). The conjecture is replaced by its refutation. Done.

@@ -2,7 +2,7 @@
 # qou-k63a
 $schema: bean/1.0.0
 title: 'Status table calls the amphichiral knot 6_3 chiral, and puts Chern-Simons at depth 3'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-22T10:20:00Z
@@ -25,3 +25,6 @@ Done when: both are corrected or shown to be right. Item 2 changes content, so i
 
 ## 2026-12-22 PR open
 PR #17335 (issue #17319), branch claude/chern-simons-depth-2. Corrected in 24 files; merging needs an owner card. Left for later: computations/two_filtration_bridge_small_cases.py still assigns depth 3 to Chern-Simons by hand; the torus-knot values disagreed in normalisation between two blocks.
+
+## 2026-12-22 closed
+PR #17335 merged 2026-12-22T18:32:55Z (03e85c1a16). Done. Left over: the torus-knot values are qou-si8d (PR #17519); the hand-assigned depth in computations/two_filtration_bridge_small_cases.py is qou-tfb3.
