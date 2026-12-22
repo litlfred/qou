@@ -4043,6 +4043,12 @@ import QOU.Transcendental.Bridges.Periods.BaezDuarte
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Transcendental.Bridges.Periods.ComplexLog
+import QOU.Transcendental.Bridges.Periods.ComplexLog.ArgEqArctanDiv
+import QOU.Transcendental.Bridges.Periods.ComplexLog.ArgEqValueRight
+import QOU.Transcendental.Bridges.Periods.ComplexLog.LogImEqValueRight
+import QOU.Transcendental.Bridges.Periods.ComplexLog.ValueEqRightOfOverlap
+import QOU.Transcendental.Bridges.Periods.ComplexLog.ArgEqValueTopOfRePos
+import QOU.Transcendental.Bridges.Periods.ComplexLog.ArgEqValueBottomOfRePos
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Transcendental.Bridges.Periods.Pi
