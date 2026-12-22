@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:59:16.813563+00:00",
-  "commitSha": "34d04afcb487711c00fbe934b573a2d6d6d33369",
+  "computedAt": "2026-12-22T16:30:40.470283+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "tr_M_reconstruction_from_chi",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 10231,
+  "durationMs": 13463,
   "computation": "delta-lambda-categorical-verification",
   "scriptFile": "delta_lambda_categorical_verification.py",
-  "scriptHash": "155e041c1a03",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "83c8328fe68b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -40,8 +40,9 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [
@@ -579,7 +580,17 @@
       "generic": "qou:QOU.BraidKnot.@nucleus_uniqueness_closed (3*A)",
       "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
-    }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
+        "sha256": "5ddd21cea17da333e39700c19e1989ff7b787be217114cd3bfaa2502ab8130df",
+        "size_bytes": 5274,
+        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "computedAt": "2026-11-24T15:45:51.005177+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
