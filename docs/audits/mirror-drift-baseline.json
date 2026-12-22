@@ -14,12 +14,10 @@
   },
   "live": [
     "QOU.Information.gravitationalConstant",
-    "QOU.Information.informationBandwidth",
     "QOU.Information.operationalEntropy",
     "QOU.Information.speedOfLight",
     "QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
     "QOU.LiftingDescent.ccg_cosimplicial_identities",
-    "QOU.PhiQPiece.subLink",
     "QOU.qConnection",
     "QOU.qExtDeriv",
     "QOU.qLieBracket",

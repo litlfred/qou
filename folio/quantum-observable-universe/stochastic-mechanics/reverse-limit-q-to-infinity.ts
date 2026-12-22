@@ -17,6 +17,7 @@ export default proposition({
     "lusztig1990",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.StochasticMechanics.ReverseCrystal` proves the three facts for an abstract module with a semilinear $\\psi$: `smul_mem_image` ($\\psi L$ is stable under $A_\\infty$), `weight_preserved` (weights) and `kashiwara_commute` ($\\tilde f_i$; the same argument for $\\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\\psi L$, the identity $\\psi(qL) = q^{-1}\\psi L$ and the induced isomorphism $L/qL \\to \\psi L/q^{-1}\\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \\to 0$ and $q \\to \\infty$ $0$-Hecke specialisations, is `HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA`." },
     {
       kind: "status",
       date: "2026-12-15",

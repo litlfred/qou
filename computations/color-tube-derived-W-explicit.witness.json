@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-02T08:56:07.399407+00:00",
-  "commitSha": "d5e2a7c0cc48649fc25b3bf211f23f95abd23471",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:08:03.293805+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "derived_W_is_admissible",
@@ -10,7 +10,7 @@
       "expected": 1.0,
       "passed": true,
       "tolerance": 0.0,
-      "source": "Both channels' derived weight systems are nonnegative and sum to 1 over the 9 color pairs \u2014 the two conditions the Lean class InterNucleonChannelColorTube imposes on any admissible W. So the derived tensor is a genuine instance-candidate, not merely a set of numbers. Would fail if the quantum-dimension mix produced a negative or unnormalised weight."
+      "source": "Both channels' derived weight systems are nonnegative and sum to 1 over the 9 color pairs — the two conditions the Lean class InterNucleonChannelColorTube imposes on any admissible W. So the derived tensor is a genuine instance-candidate, not merely a set of numbers. Would fail if the quantum-dimension mix produced a negative or unnormalised weight."
     },
     {
       "name": "csb_from_weight_tensor_is_zero",
@@ -22,23 +22,37 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 219,
+  "durationMs": 421,
   "computation": "color-tube-derived-W-explicit",
   "scriptFile": "color_tube_derived_W_explicit.py",
   "scriptHash": "3ae0b9b2c5de",
-  "scriptCommitSha": "3b5b82990a036fd29ec85e85d7140490c903c85a",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
-  "description": "Bean qou-ml1i: writes out the DERIVED color-tube weight tensor W at q0 (zero free parameters, from PRs #4506 + #4510: isotypic basis T1(x)T1 = A+T1+H, isospin selection I=1 -> T1 / I=0 -> A+H, and the quantum-dimension mix W_A:W_H = [1]_q:[5]_q) and reports the consequences computable without the native trace engine. Checks the derived W is an ADMISSIBLE candidate (nonneg + 9-pair normalisation \u2014 the two conditions the Lean class InterNucleonChannelColorTube requires). PREDICTION: pp and nn share weights, so the weight tensor contributes EXACTLY ZERO charge-symmetry breaking \u2014 removing the production assignment's ~78% over-break (~78x the ~1% experimental bound) and predicting the real CSB comes from elsewhere (the unwired Coulomb term). NOT TESTED: the deuteron BINDING check needs the per-block Markov trace with the refined generator (pyhecke_native, unavailable in this sandbox); it is left explicitly open with these tensors as its inputs. No target consulted, nothing tuned, nothing wired.",
+  "invocation": {
+    "argv": [
+      "computations/color_tube_derived_W_explicit.py"
+    ],
+    "reproduce": "python3 -u computations/color_tube_derived_W_explicit.py"
+  },
+  "description": "Bean qou-ml1i: writes out the DERIVED color-tube weight tensor W at q0 (zero free parameters, from PRs #4506 + #4510: isotypic basis T1(x)T1 = A+T1+H, isospin selection I=1 -> T1 / I=0 -> A+H, and the quantum-dimension mix W_A:W_H = [1]_q:[5]_q) and reports the consequences computable without the native trace engine. Checks the derived W is an ADMISSIBLE candidate (nonneg + 9-pair normalisation — the two conditions the Lean class InterNucleonChannelColorTube requires). PREDICTION: pp and nn share weights, so the weight tensor contributes EXACTLY ZERO charge-symmetry breaking — removing the production assignment's ~78% over-break (~78x the ~1% experimental bound) and predicting the real CSB comes from elsewhere (the unwired Coulomb term). NOT TESTED: the deuteron BINDING check needs the per-block Markov trace with the refined generator (pyhecke_native, unavailable in this sandbox); it is left explicitly open with these tensors as its inputs. No target consulted, nothing tuned, nothing wired.",
   "data": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "I0_mix": {

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-16T02:32:48.507427+00:00",
-  "commitSha": "151a1a22060801fa50abb638233a9d8eb0d68e83",
+  "computedAt": "2026-12-22T18:15:53.224108+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "a2_matches_proved",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 815,
+  "durationMs": 1001,
   "computation": "qbeta-ohtsuki-nz-bridge-b6",
   "scriptFile": "qbeta_ohtsuki_nz_bridge_b6_probe.py",
   "scriptHash": "9a4a854ae5bb",
-  "scriptCommitSha": "0ed8abc241495a7467276f97ef5de98e38e6fb5c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,10 +34,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_ohtsuki_nz_bridge_b6_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_ohtsuki_nz_bridge_b6_probe.py"
   },
   "description": "E1b parameter-free b6 test (follow-up to the E1 linear-bridge refutation): odd-series bridge u = c*b + c3*b^3, dof exactly consumed by the b2/b4 matches vs exact Ohtsuki rungs; order b6 (exact kappa3 = 1081*sqrt(3)*pi^3/21870) is then a zero-freedom test, run for tower normalization N in {1,2}. Geometric a2,a4,a6 from 4-point Richardson on the validated NZ longitude integral (a2 vs proved i*sqrt(3)/4, a4 vs E1's i*sqrt(3)/24). Free exact-form check: -(sqrt(3)/2)*i*log(cos u) predicts a6 = i*sqrt(3)/90 (C14-flagged observation). Verdict reported not asserted; no fit; nothing wired. Scope-(a). Beans qou-0n1r/qou-yh67.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

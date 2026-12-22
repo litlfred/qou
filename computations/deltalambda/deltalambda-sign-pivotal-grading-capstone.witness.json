@@ -3,8 +3,8 @@
   "description": "The \u0394_\u03bb chirality sign (-1)^{n(\u03bb)}=q^{2n(\u03bb)}|_{q=i} is the principal (\u03c1) Z-grading, NOT an intrinsic ribbon/pivotal/FS invariant (not FS indicator, not twist ratio, not self-twist). \u0394_\u03bb is a \u03c1-graded dimension. Closes the sign-operator identification; magnitude |\u0394_\u03bb|=dim open.",
   "auditOnly": "docs/audits/2026-07-11-deltalambda-sign-pivotal-grading-capstone.md",
   "tier": "symbolic-exact (sympy; exact identities at q=i + FS-realness theorem)",
-  "computedAt": "2026-07-18T10:18:40.544486+00:00",
-  "commitSha": "b283e19b694f34f5fcbe98ae5292dc08fdd5649d",
+  "computedAt": "2026-12-22T17:59:35.027716+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "engine": "python",
   "engineVersion": "1.14.0",
   "scriptFile": "deltalambda_sign_pivotal_grading_capstone_probe.py",
@@ -53,6 +53,8 @@
     "open": "magnitude |\u0394_\u03bb|=dim as a categorical closure (Track A / Subgoal-2, gated)",
     "gate": "\u0394_\u03bb gate \u2014 structural closure of the sign question, no fit, nothing wired"
   },
-  "scriptCommitSha": "e63b3238f3ad6d1c068f274bf3641d18c7445cc7",
-  "durationMs": 0
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

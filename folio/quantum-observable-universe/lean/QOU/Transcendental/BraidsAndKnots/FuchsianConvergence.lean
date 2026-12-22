@@ -55,18 +55,4 @@ theorem norm_ad_le (A X : R) : ‖ad A X‖ ≤ 2 * ‖A‖ * ‖X‖ := by
     _ ≤ ‖A‖ * ‖X‖ + ‖X‖ * ‖A‖ := add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
     _ = 2 * ‖A‖ * ‖X‖ := by ring
 
-/-- `∑_{j<k} θ^{k-j} ≤ θ/(1−θ)` for `0 ≤ θ < 1`. -/
-theorem sum_pow_sub_le (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ < 1) (k : ℕ) :
-    ∑ j ∈ range k, θ ^ (k - j) ≤ θ / (1 - θ) := by
-  have e : ∑ j ∈ range k, θ ^ (k - j) = θ * ∑ i ∈ range k, θ ^ i := by
-    rw [mul_sum, ← sum_range_reflect]
-    refine sum_congr rfl fun j hj => ?_
-    have := mem_range.1 hj
-    rw [← pow_succ']; congr 1; omega
-  have hg : ∑ i ∈ range k, θ ^ i ≤ (1 - θ)⁻¹ := by
-    rw [← tsum_geometric_of_lt_one h0 h1]
-    exact (summable_geometric_of_lt_one h0 h1).sum_le_tsum _ (fun i _ => pow_nonneg h0 i)
-  rw [e, div_eq_mul_inv]
-  exact mul_le_mul_of_nonneg_left hg h0
-
 end QOU.KZ.FuchsianConvergence

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-04T14:54:27.851515+00:00",
-  "commitSha": "cae0a30ccfc701f493bee948012573a1bef28d5f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:47:05.368126+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "u_is_quadratic_in_q_minus_1_scalar_route_singular",
@@ -14,21 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 262,
+  "durationMs": 485,
   "computation": "qbeta-ck-scalar-route-singularity-probe",
   "scriptFile": "qbeta_ck_scalar_route_singularity_probe.py",
   "scriptHash": "26d490553479",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_ck_scalar_route_singularity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_ck_scalar_route_singularity_probe.py"
   },
   "description": "Executes recipe Stage 3 and finds the decisive obstruction: u = b·ℏ_q² ~ (q-1)² has no linear term, so the scalar-q reversion u(t)→t(u) is singular for ANY Q_β model. The c_k are therefore NOT scalar-q Taylor coefficients — they are irreducibly operator-valued (T_β matrix ladder). Rules out the scalar shortcut; validates the Hoefsmit-matrix route.",
   "contentBlock": "prop:q-beta-c-k-recursion-from-habiro-q-difference",

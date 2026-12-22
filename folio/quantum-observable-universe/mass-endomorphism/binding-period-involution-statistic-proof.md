@@ -3,9 +3,9 @@ up to an explicit power of $q$, Stanley's fake degree evaluated at $q^2$.
 The fake degree is the major-index generating function of standard Young
 tableaux, and RSK matches tableaux with involutions while preserving
 descents. Summing over shapes turns the dimension sum into the involution
-statistic. The two combinatorial inputs, the q-hook-length formula and the
-descent preservation of RSK on involutions, are cited; what is done here is
-the rewriting of the balanced convention into Stanley's.
+statistic. The two combinatorial inputs are the q-hook-length formula and
+the descent preservation of RSK on involutions; the remaining step rewrites
+the balanced convention into Stanley's. All three steps are checked in Lean.
 
 Write $b(\lambda) = \sum_{i \geq 1} (i-1)\lambda_i$, so that
 $\mathrm{content}(\lambda) = b(\lambda') - b(\lambda)$ with $\lambda'$ the

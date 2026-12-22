@@ -211,6 +211,8 @@ def main():
         # Split at the declaration's own `:=`, not one inside `let x :=` / `haveI :=`
         # in the statement (pass 2 cut three statements short at those).
         cut = None
+        # Also skip a `:=` nested in brackets, such as the named argument
+        # `quot (F := F)` (pass 5 cut a statement short at one).
         for m in re.finditer(r':=', clean):
             line_start = clean.rfind("\n", 0, m.start()) + 1
             prefix = clean[line_start:m.start()]
@@ -222,12 +224,19 @@ def main():
             if sum(before.count(c) for c in "([{⟨") > sum(before.count(c) for c in ")]}⟩"):
                 continue
             cut = m; break
-        if cut is None:
+        # A proof written as a structure instance (`... where` then fields)
+        # has no top-level `:=`; cut at that `where` (pass 7 cut one at the
+        # first field's `:=` instead).
+        wm = re.search(r'\swhere\s*\n', clean)
+        if wm and (cut is None or wm.start() < cut.start()):
+            head, proof = clean[:wm.start()], clean[wm.start():]
+        elif cut is None:
             head, proof = clean, ""
         else:
             head, proof = clean[:cut.start()], clean[cut.end():]
         if re.search(r':\s*True\s*$', head.strip()): skipped.append((lab, "True")); continue
-        head = re.sub(r'\b(theorem|lemma)\s+' + re.escape(short) + r'\b', r'\1 thm', head, count=1)
+        # A dotted name (`Ns.decl`) is renamed too (pass 4 leaked one).
+        head = re.sub(r'\b(theorem|lemma)\s+(?:[\w.]*\.)?' + re.escape(short) + r'\b', r'\1 thm', head, count=1)
         plab, pmd = proofs[lab]
         out.append({
             "label": lab, "kind": k, "lean_ref": ref,
