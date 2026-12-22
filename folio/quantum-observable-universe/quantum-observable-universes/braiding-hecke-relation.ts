@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:braiding-eigenvalue-extraction-conjecture"],
   title: "The braiding acts by scalars and satisfies the Hecke relation",
   lean: { ref: "qou:QOU.BraidingHeckeCat.braiding_hecke", validation: "not_checked" },
-  uses: ["prop:braiding-eigenvalue-extraction", "thm:su2-emergence", "def:aether-parameter"],
+  uses: ["def:aether-parameter"],
   proofs: ["prf:braiding-hecke-relation"],
   cites: ["kassel1995"],
   tags: ["braiding", "eigenvalue", "hecke-algebra"],

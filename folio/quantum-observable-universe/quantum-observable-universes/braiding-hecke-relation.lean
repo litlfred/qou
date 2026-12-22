@@ -48,23 +48,23 @@ theorem map_sub_scalar {S L : C} [HasBinaryBiproduct S L] (a b r : R) :
 
 /-- **The Hecke relation from Schur's lemma** (`prop:braiding-hecke-relation`).
 
-1. Every endomorphism `c` of `S ⊞ L` acts by a scalar `a` on `S` and `b` on `L`.
-2. If `a b = -1`, then `a` is a unit `q` with `b = -q⁻¹`, and
+1. Every endomorphism `c` of `S ⊞ L` acts by a scalar on `S` and a scalar on `L`.
+2. If `c` acts by `a` on `S` and `b` on `L` with `a b = -1`, then `a` is a unit `q` with `b = -q⁻¹`, and
    `(c - q)(c + q⁻¹) = 0`; every `R`-linear functor `F` carries this to
    `(F c - q)(F c + q⁻¹) = 0`.
 3. If moreover `c² = 1` and `S` is faithful over `R`, then `q² = 1`. -/
 theorem braiding_hecke {S L : C} [HasBinaryBiproduct S L]
     (hS : ∀ f : S ⟶ S, ∃ a : R, f = a • 𝟙 S) (hL : ∀ f : L ⟶ L, ∃ b : R, f = b • 𝟙 L)
     (hSL : ∀ f : S ⟶ L, f = 0) (hLS : ∀ f : L ⟶ S, f = 0) (c : S ⊞ L ⟶ S ⊞ L) :
-    ∃ a b : R, c = biprod.map (a • 𝟙 S) (b • 𝟙 L) ∧
-      (a * b = -1 → ∃ q : Rˣ, (q : R) = a ∧ b = -(↑q⁻¹ : R) ∧
+    (∃ a b : R, c = biprod.map (a • 𝟙 S) (b • 𝟙 L)) ∧
+      ∀ a b : R, c = biprod.map (a • 𝟙 S) (b • 𝟙 L) → a * b = -1 →
+        ∃ q : Rˣ, (q : R) = a ∧ b = -(↑q⁻¹ : R) ∧
         (c - (q : R) • 𝟙 _) ≫ (c + (↑q⁻¹ : R) • 𝟙 _) = 0 ∧
         (∀ {D : Type u} [Category.{v} D] [Preadditive D] [Linear R D] (F : C ⥤ D)
           [F.Additive] [F.Linear R],
           (F.map c - (q : R) • 𝟙 _) ≫ (F.map c + (↑q⁻¹ : R) • 𝟙 _) = 0) ∧
-        ((∀ r : R, r • 𝟙 S = 0 → r = 0) → c ≫ c = 𝟙 _ → (q : R) ^ 2 = 1)) := by
-  obtain ⟨a, b, hc⟩ := exists_scalars hS hL hSL hLS c
-  refine ⟨a, b, hc, fun hab => ?_⟩
+        ((∀ r : R, r • 𝟙 S = 0 → r = 0) → c ≫ c = 𝟙 _ → (q : R) ^ 2 = 1) := by
+  refine ⟨exists_scalars hS hL hSL hLS c, fun a b hc hab => ?_⟩
   let q : Rˣ := ⟨a, -b, by rw [mul_neg, hab, neg_neg], by rw [neg_mul, mul_comm, hab, neg_neg]⟩
   have hq : (q : R) = a := rfl
   have hqi : (↑q⁻¹ : R) = -b := rfl

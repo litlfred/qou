@@ -35,8 +35,8 @@ universe u v
 
     This replaces the earlier `axiom … : Subsingleton (CategoricalDiracOperator …)`,
     which was **false** (the structure has free fields, so distinct data give
-    distinct operators).  Uniqueness holds only conditionally on shared data —
-    exactly the narrative claim. -/
+    distinct operators). Uniqueness holds only conditionally on shared data. The narrative
+    statement is `CategoricalDirac.unique_of_contraction` below. -/
 -- Ref: [connes1994]
 theorem CategoricalDirac.unique
     {R : Type*} [CommRing R]

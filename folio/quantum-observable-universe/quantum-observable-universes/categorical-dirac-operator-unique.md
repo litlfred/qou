@@ -3,4 +3,4 @@ $$
   \mathcal{D}_\nabla = q^{-1} N + (1 - q^{-1})\,\iota_\xi\nabla .
 $$
 
-The inverse $q^{-1}$, the Reeb term and the Dirac morphism are not further data. The connection term $N$ is: the definition does not construct it from $\nabla$. The existence of an operator with any prescribed connection and Reeb terms is [existence of the categorical Dirac operator](#prop:categorical-dirac-operator-exists).
+The inverse $q^{-1}$, the Reeb term and the Dirac morphism are not further data. The connection term $N$ is: the definition does not construct it from $\nabla$. The existence of an operator with any prescribed connection term and interior product is [existence of the categorical Dirac operator](#prop:categorical-dirac-operator-exists).

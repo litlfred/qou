@@ -14,8 +14,6 @@
   "kind": "proposition",
   "title": "The braiding acts by scalars and satisfies the Hecke relation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "proofs": [
