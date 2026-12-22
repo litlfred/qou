@@ -52,19 +52,19 @@ namespace BostConnes
 
 section Toeplitz
 
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [StarRing A] [Algebra K A]
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [StarRing A] [Algebra K A]
 
 /-- The KMS_β condition for the gauge action `σ_t(S) = p^{it} S`, on a linear functional `φ`, with
-`v = p^{−β}`: normalised, and `φ(S x) = v φ(x S)`, `φ(S* x) = v⁻¹ φ(x S*)` for every `x`. -/
-def ToeplitzKMS (S : A) (v : K) (φ : A →ₗ[K] K) : Prop :=
-  φ 1 = 1 ∧ (∀ x, φ (S * x) = v * φ (x * S)) ∧ ∀ x, φ (star S * x) = v⁻¹ * φ (x * star S)
+`v = p^{−β}` a unit of the scalar ring `K`: normalised, and `φ(S x) = v φ(x S)`, `φ(S* x) = v⁻¹ φ(x S*)` for every `x`. -/
+def ToeplitzKMS (S : A) (v : Kˣ) (φ : A →ₗ[K] K) : Prop :=
+  φ 1 = 1 ∧ (∀ x, φ (S * x) = v * φ (x * S)) ∧ ∀ x, φ (star S * x) = ↑v⁻¹ * φ (x * star S)
 
 /-- **The KMS values on monomials.** If `S* S = 1`, `v ≠ 1` and `φ` is KMS, then
 `φ(S^i S*^j) = v^i` when `i = j`, and `0` otherwise. Part of Prop. 8 (a): it fixes the state on
 the span of the monomials; existence and positivity are in `bostConnesProp8`. -/
-theorem toeplitzKMS_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S * S = 1)
-    (hv1 : v ≠ 1) (h : ToeplitzKMS S v φ) :
-    ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then v ^ i else 0 := by
+theorem toeplitzKMS_monomial [NoZeroDivisors K] {S : A} {v : Kˣ} {φ : A →ₗ[K] K} (hS : star S * S = 1)
+    (hv1 : (v : K) ≠ 1) (h : ToeplitzKMS S v φ) :
+    ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then (v : K) ^ i else 0 := by
   obtain ⟨h1, hL, hR⟩ := h
   -- `S*^j S = S*^(j-1)` and `φ(S^k) = 0`, `φ(S*^k) = 0` for `k ≥ 1`.
   have hstarS : ∀ j : ℕ, star S ^ (j + 1) * S = star S ^ j := by
@@ -73,7 +73,7 @@ theorem toeplitzKMS_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S *
     intro k
     have e := hL (S ^ k)
     rw [← pow_succ', ← pow_succ] at e
-    have : (1 - v) * φ (S ^ (k + 1)) = 0 := by rw [sub_mul, one_mul, ← e, sub_self]
+    have : (1 - (v : K)) * φ (S ^ (k + 1)) = 0 := by rw [sub_mul, one_mul, ← e, sub_self]
     rcases mul_eq_zero.mp this with h0 | h0
     · exact absurd (sub_eq_zero.mp h0).symm hv1
     · exact h0
@@ -81,9 +81,10 @@ theorem toeplitzKMS_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S *
     intro k
     have e := hR (star S ^ k)
     rw [← pow_succ', ← pow_succ] at e
-    have hv1' : v⁻¹ ≠ 1 := by
-      intro hh; exact hv1 (by simpa using congrArg (·⁻¹) hh)
-    have : (1 - v⁻¹) * φ (star S ^ (k + 1)) = 0 := by rw [sub_mul, one_mul, ← e, sub_self]
+    have hv1' : ((v⁻¹ : Kˣ) : K) ≠ 1 := fun hh => hv1 (by
+      have h2 := v.mul_inv
+      rwa [hh, mul_one] at h2)
+    have : (1 - ((v⁻¹ : Kˣ) : K)) * φ (star S ^ (k + 1)) = 0 := by rw [sub_mul, one_mul, ← e, sub_self]
     rcases mul_eq_zero.mp this with h0 | h0
     · exact absurd (sub_eq_zero.mp h0).symm hv1'
     · exact h0
@@ -108,9 +109,9 @@ theorem toeplitzKMS_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S *
 
 /-- **The Gibbs weights of Prop. 8 (a).** Under the hypotheses of `toeplitzKMS_monomial`, the
 projection `S^j S*^j − S^{j+1} S*^{j+1}` gets the weight `(1 − v) v^j`. -/
-theorem toeplitzKMS_weight {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S * S = 1)
-    (hv1 : v ≠ 1) (h : ToeplitzKMS S v φ) (j : ℕ) :
-    φ (S ^ j * star S ^ j - S ^ (j + 1) * star S ^ (j + 1)) = (1 - v) * v ^ j := by
+theorem toeplitzKMS_weight [NoZeroDivisors K] {S : A} {v : Kˣ} {φ : A →ₗ[K] K} (hS : star S * S = 1)
+    (hv1 : (v : K) ≠ 1) (h : ToeplitzKMS S v φ) (j : ℕ) :
+    φ (S ^ j * star S ^ j - S ^ (j + 1) * star S ^ (j + 1)) = (1 - (v : K)) * v ^ j := by
   rw [map_sub, toeplitzKMS_monomial hS hv1 h, toeplitzKMS_monomial hS hv1 h]
   simp [pow_succ]
   ring
@@ -121,7 +122,7 @@ end Toeplitz
 
 section Positive
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The value `φ((S^i S*^j)* · S^k S*^l)`, `p = (i, j)`, `r = (k, l)`: it is `v^{max(j, l)}` when
 the two monomials shift by the same amount (`i − j = k − l`), and `0` otherwise. -/
@@ -146,7 +147,6 @@ coefficients of shift `d` and `X_{d,n}` the part of it with `j ≤ n`. -/
 theorem toeplitzGram_nonneg [LinearOrder K] [IsStrictOrderedRing K] {v : K} (hv0 : 0 < v)
     (hv1 : v < 1) (s : Finset (ℕ × ℕ)) (c : ℕ × ℕ → K) :
     0 ≤ ∑ p ∈ s, ∑ r ∈ s, c p * c r * toeplitzGram v p r := by
-  classical
   let N := s.sup Prod.snd
   let deg : ℕ × ℕ → ℤ := fun p => (p.1 : ℤ) - p.2
   let X : ℤ → K := fun d => ∑ p ∈ s, if deg p = d then c p else 0
@@ -255,17 +255,16 @@ theorem toeplitzKMS_nonneg [LinearOrder K] [IsStrictOrderedRing K]
   exact toeplitzGram_nonneg hv0 hv1 _ _
 
 /-- **The KMS condition holds** for a functional with the KMS values, if the monomials span. -/
-theorem toeplitzKMS_of_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star S * S = 1)
-    (hv0 : v ≠ 0)
+theorem toeplitzKMS_of_monomial {S : A} {v : Kˣ} {φ : A →ₗ[K] K} (hS : star S * S = 1)
     (hspan : Submodule.span K (Set.range fun ij : ℕ × ℕ => S ^ ij.1 * star S ^ ij.2) = ⊤)
-    (h : ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then v ^ i else 0) :
+    (h : ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then (v : K) ^ i else 0) :
     ToeplitzKMS S v φ := by
   have hS' : ∀ j : ℕ, star S ^ (j + 1) * S = star S ^ j := by
     intro j; rw [pow_succ, mul_assoc, hS, mul_one]
   have hS'' : ∀ i : ℕ, star S * S ^ (i + 1) = S ^ i := by
     intro i; rw [pow_succ', ← mul_assoc, hS, one_mul]
   refine ⟨by simpa using h 0 0, ?_, ?_⟩
-  · have key : φ ∘ₗ LinearMap.mulLeft K S = v • (φ ∘ₗ LinearMap.mulRight K S) := by
+  · have key : φ ∘ₗ LinearMap.mulLeft K S = (v : K) • (φ ∘ₗ LinearMap.mulRight K S) := by
       refine LinearMap.ext_on_range hspan fun ij => ?_
       obtain ⟨i, j⟩ := ij
       simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearMap.mulRight_apply,
@@ -284,7 +283,7 @@ theorem toeplitzKMS_of_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star 
         · simp [hij]
     exact fun x => by simpa using LinearMap.congr_fun key x
   · have key : φ ∘ₗ LinearMap.mulLeft K (star S) =
-        v⁻¹ • (φ ∘ₗ LinearMap.mulRight K (star S)) := by
+        ((v⁻¹ : Kˣ) : K) • (φ ∘ₗ LinearMap.mulRight K (star S)) := by
       refine LinearMap.ext_on_range hspan fun ij => ?_
       obtain ⟨i, j⟩ := ij
       simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearMap.mulRight_apply,
@@ -299,14 +298,14 @@ theorem toeplitzKMS_of_monomial {S : A} {v : K} {φ : A →ₗ[K] K} (hS : star 
       | succ i =>
         rw [hS'', h]
         by_cases hij : i = j
-        · subst hij; simp [pow_succ', hv0]
+        · subst hij; simp [pow_succ']
         · simp [hij]
     exact fun x => by simpa using LinearMap.congr_fun key x
 
 end Positive
 
-/-- **Prop. 8 (a).** For an ordered field `K` with trivial involution, `0 < v < 1`
-(`v = p^{−β}`), and an algebra `A` with `K`-linear involution, of which the monomials `S^i S*^j`
+/-- **Prop. 8 (a).** For an ordered commutative ring `K` (for instance an ordered
+field), a unit `v` with `0 < v < 1` (`v = p^{−β}`), and an algebra `A` with `K`-linear involution, of which the monomials `S^i S*^j`
 of an isometry `S` form a basis (the algebraic Toeplitz algebra), there is exactly one positive
 KMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`
 (`toeplitzKMS_weight`). The involution must be `K`-linear: if it conjugated `K = ℚ(√2)`, then
@@ -314,10 +313,10 @@ KMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v
 
 Cited result: bost-connes1995#proposition:8 -/
 def BostConnesProp8 : Prop :=
-  ∀ (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (A : Type) [Ring A] [StarRing A] [Algebra K A] (S : A) (v : K),
+  ∀ (K : Type) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (A : Type) [Ring A] [StarRing A] [Algebra K A] (S : A) (v : Kˣ),
     (∀ (c : K) (a : A), star (c • a) = c • star a) →
-    star S * S = 1 → 0 < v → v < 1 →
+    star S * S = 1 → 0 < (v : K) → (v : K) < 1 →
     LinearIndependent K (fun ij : ℕ × ℕ => S ^ ij.1 * star S ^ ij.2) →
     Submodule.span K (Set.range fun ij : ℕ × ℕ => S ^ ij.1 * star S ^ ij.2) = ⊤ →
     ∃! φ : A →ₗ[K] K, ToeplitzKMS S v φ ∧ ∀ a : A, 0 ≤ φ (star a * a)
@@ -331,13 +330,13 @@ Cited result: bost-connes1995#proposition:8 -/
 theorem bostConnesProp8 : BostConnesProp8 := by
   intro K _ _ _ A _ _ _ S v hsm hS hv0 hv1 hli hspan
   let b := Module.Basis.mk hli hspan.ge
-  let φ : A →ₗ[K] K := b.constr K fun ij => if ij.1 = ij.2 then v ^ ij.1 else 0
-  have hφ : ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then v ^ i else 0 := by
+  let φ : A →ₗ[K] K := b.constr K fun ij => if ij.1 = ij.2 then (v : K) ^ ij.1 else 0
+  have hφ : ∀ i j : ℕ, φ (S ^ i * star S ^ j) = if i = j then (v : K) ^ i else 0 := by
     intro i j
     have hb : b (i, j) = S ^ i * star S ^ j := by simp [b]
     rw [← hb]
     simp [φ, Module.Basis.constr_basis]
-  refine ⟨φ, ⟨toeplitzKMS_of_monomial hS hv0.ne' hspan hφ,
+  refine ⟨φ, ⟨toeplitzKMS_of_monomial hS hspan hφ,
     toeplitzKMS_nonneg hsm hS hv0 hv1 hspan hφ⟩, ?_⟩
   rintro ψ ⟨hψ, -⟩
   refine LinearMap.ext_on_range hspan fun ij => ?_
