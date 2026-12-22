@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-lean-modules-page",
+  "branch": "claude/lean-modules-page",
+  "pr": 17376,
+  "prClosedAt": "2026-12-22T16:51:05Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:43:47Z",
+    "commit": "b13a5d4826df3cd6ae05506409224e59437cc094",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-hbar-q-rename-2026-12-22",
+  "branch": "claude/hbar-q-rename-2026-12-22",
+  "pr": 17338,
+  "prClosedAt": "2026-12-22T16:20:35Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:39:12Z",
+    "commit": "7122ae9533255bade82e059041dc691bdd3eedbb",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

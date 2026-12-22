@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-thesis-erratum-e312",
+  "branch": "claude/thesis-erratum-e312",
+  "pr": 17309,
+  "prClosedAt": "2026-12-22T16:19:20Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:20:45Z",
+    "commit": "eba3211ad360f578704576910322205fe2178d6c",
+    "base": "53e7a1d5507af6cbd9e860e049a5b0c585326868",
+    "builder": "agent"
+  }
+}
