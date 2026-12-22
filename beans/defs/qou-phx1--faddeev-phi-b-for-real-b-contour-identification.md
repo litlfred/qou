@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-22T21:38:22Z
-updated_at: 2026-12-22T21:38:22Z
+updated_at: 2026-12-22T21:58:20Z
 parent: qou-a30t
 ---
 
@@ -24,3 +24,5 @@ The class as written is false for some b. The first shift equation has no guard,
 The extension is a theorem for all real b > 0 with correctly guarded shift equations, the false cases of the old class are proved false, and the class is replaced (owner card for the change of definition).
 
 Claimed 2026-12-22 by thread "Prove cited information and knot results in Lean" (lane R5-N7).
+
+Proved, standard axioms: `Complex.Faddeev.phiB_eq_extension_inv` (the real integral is the contour integral, every real b > 0), `fibrePhi_faddeevPhi` (both shift equations, Re b > 0), `phiBFibreExtensionOfPos` and `isEmpty_phiBFibreExtension` (the class PhiBFibreExtension is inhabited exactly when b^2 is not a ratio of two odd positive integers). On branch claude/project-thread-g0novz; card next.
