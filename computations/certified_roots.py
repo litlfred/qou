@@ -206,7 +206,11 @@ def bracket_real_root(f_arb: Callable[[arb], arb], lo, hi, dps: Optional[int] = 
 
 
 def _self_test() -> int:
-    mp.dps = 40
+    with mp.workdps(40):
+        return _self_test_body()
+
+
+def _self_test_body() -> int:
     fails = 0
     r = poly_roots([1, 0, -2])
     fails += not (len(r) == 2 and abs(r[1] - mp.sqrt(2)) < mp.mpf(10) ** -38)
