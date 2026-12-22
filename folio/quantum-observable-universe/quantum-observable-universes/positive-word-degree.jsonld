@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-positive-word-degree",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:positive-word-degree",
+  "kind": "proposition",
+  "title": "On positive three-strand words the degree of the Markov trace is the crossing count",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism",
+    "papers/quantum-observable-universe/blocks/def-dequantised-action",
+    "papers/quantum-observable-universe/blocks/conj-least-action-principle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-positive-word-degree"
+  ],
+  "tags": [
+    "least-action",
+    "tropical",
+    "dequantisation",
+    "hecke-algebra",
+    "markov-trace",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.LeastAction.PositiveWordDegree.trace_degree",
+  "text": "positive-word-degree.md",
+  "leanSource": "positive-word-degree.lean",
+  "provenance": "authored"
+}

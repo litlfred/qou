@@ -22,7 +22,7 @@ open Polynomial
 namespace QOU.LeastAction.PositiveWordDegree
 
 /-- Lengths of the six permutations of `S₃` in the corpus normal-form order
-`1, s₀, s₁, s₀s₁, s₁s₀, s₀s₁s₀`. -/
+`1, s₀, s₁, s₁s₀, s₀s₁, s₀s₁s₀`. -/
 def len : Fin 6 → ℕ
   | 0 => 0 | 1 => 1 | 2 => 1 | 3 => 2 | 4 => 2 | 5 => 3
 
@@ -55,7 +55,8 @@ noncomputable def gen : Fin 2 → Fin 6 → Fin 6 → ℤ[X]
 noncomputable def step (s : Fin 2) (v : Fin 6 → ℤ[X]) : Fin 6 → ℤ[X] :=
   fun j => ∑ i, v i * gen s i j
 
-/-- The normal-form coefficients of `q^L T_w` for a positive word `w`. -/
+/-- The normal-form coefficients of `q^L T_{rev w}` for a positive word `w` (the head
+letter multiplies last; reversal does not change the length). -/
 noncomputable def nf : List (Fin 2) → Fin 6 → ℤ[X]
   | [] => Pi.single 0 1
   | s :: w => step s (nf w)
