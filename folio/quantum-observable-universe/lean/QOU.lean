@@ -6472,6 +6472,8 @@ import QOU.Transcendental.StieltjesCompactDeterminacy.StieltjesDeterminateOfMome
 import QOU.Transcendental.StochasticMechanics.MacroscopicStabilityEquivalence
 import QOU.Transcendental.ToricConicOpt.EDMultiplierReal
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
+import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal.IsOpenCell
+import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal.SelectedLocallyConstant
 import QOU.Transcendental.Zeta.BoxIntegralBound
 import QOU.Transcendental.Zeta.CarlsonTheorem.AbsSinhImLe
 import QOU.Transcendental.Zeta.CarlsonTheorem.EventuallySNe
