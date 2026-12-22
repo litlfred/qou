@@ -703,6 +703,7 @@ import QOU.BraidsAndKnots.AssociatorLaws.FourStrand
 import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding
 import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
+import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.BraidsAndKnots.KashiwaraCrystalBasicInstances
