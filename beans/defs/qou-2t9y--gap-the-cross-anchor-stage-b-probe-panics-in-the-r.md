@@ -2,14 +2,14 @@
 # qou-2t9y
 $schema: bean/1.0.0
 title: 'GAP: the cross-anchor Stage B probe panics in the Rust engine — its committed PASS is 70 days old and records the mu-p separation 0.719% wrong'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T07:02:45Z
-updated_at: 2026-11-29T10:26:02Z
+updated_at: 2026-12-22T11:40:00Z
 parent: qou-2002
 ---
 
@@ -109,3 +109,10 @@ named correctly, resolves correctly, and panics.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22: fixed, waiting for the PR (thread "Work the backlog, lane 1 of 3")
+- The panic had been avoided by forcing the Python fallback, which silently skipped generator 0. The word (1,0),(1,1),(1,0) therefore evaluated to a single crossing: (q, q - 1/q, -1/q), not the electron.
+- The engine documents (sign, 1-based generator), so the electron is (1,1),(1,2),(1,1). Exact characters on (3), (2,1), (1,1,1): q^3, 0, -q^-3. The relative swing is 3 dq/q = 3.484e-8 on the one-dimensional blocks.
+- The fallback now raises on an out-of-range generator, as the Rust kernel does.
+- The gate cannot fail for a Laurent polynomial in q, so it is not evidence that Stage C is unblocked. The probe says so now.
+- Local commits on lane 1's second batch; patch lane1-r5full.patch in the project files.
