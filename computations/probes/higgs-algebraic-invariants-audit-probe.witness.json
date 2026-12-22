@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:55:59.652690+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T18:12:53.888740+00:00",
+  "commitSha": "51bf7b6095cc5255af2c55722b1b7f364427923d",
   "assertions": [
     {
       "name": "symbolic_oqsu2_podles_and_jimbo_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 10,
   "computation": "higgs-algebraic-invariants-audit-probe",
   "scriptFile": "higgs_algebraic_invariants_audit_probe.py",
-  "scriptHash": "27c3ed7e1f4c",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "fbd15d6ebb3a",
+  "scriptCommitSha": "f2dd46a88616d864a8d745849d4c1c3f1fa7dea0",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -62,7 +62,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

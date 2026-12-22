@@ -2,8 +2,10 @@
 (doi:10.18434/T4W30F, retrieved 2026-12-12). Level labels are assigned from energies and Aki (J not printed in the PDF text).
 Compares (a) degeneracy-weighted level centroid, (b) optically thin line-weighted centre (weight g_k*A_ki, photon rate; and times sigma, energy rate)
 against the NIST unresolved level centres (n=2 82259.158, n=3 97492.304, n=4 102823.904 cm^-1)."""
-import json, os, sys
+from pathlib import Path
+
 from mpmath import mp, mpf
+from qou_substrate.witness import WitnessBuilder
 with mp.workdps(30):  # scoped precision, no global mp.dps assignment
     L2 = {"2p1/2": (mpf("82258.9191133"), 2), "2s1/2": (mpf("82258.9543992821"), 2), "2p3/2": (mpf("82259.2850014"), 4)}
     U3 = {"3p1/2": (mpf("97492.211200"), 2), "3s1/2": (mpf("97492.221701"), 2), "3d3/2": (mpf("97492.319433"), 4), "3p3/2": (mpf("97492.319611"), 4), "3d5/2": (mpf("97492.355566"), 6)}
@@ -26,4 +28,19 @@ with mp.workdps(30):  # scoped precision, no global mp.dps assignment
                  deg_minus_photon_rel=mp.nstr(sig_deg / sig_ph - 1, 4))
         print(r); return r
     out = [run(U3, LINES3, mpf("97492.304"), "H-alpha"), run(U4, LINES4, mpf("102823.904"), "H-beta (n=4 centroid lacks 4f; 2p3/2->4s omitted)")]
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-centre-convention.witness.json"), "w"), indent=1)
+    # No substrate q enters: the inputs are NIST level centres only.
+    # The degeneracy weights must exhaust each level: sum of (2j+1) over n = 2 n^2.
+    # (The n=4 set lacks 4f by construction, so only n=2 and n=3 are complete.)
+    witness = WitnessBuilder(
+        "hydrogen-centre-convention",
+        engine="mpmath",
+        output_dir=Path(__file__).resolve().parent,
+        _script_path=__file__,
+    )
+    for name, levels, n in (("n2_degeneracy_complete", L2, 2), ("n3_degeneracy_complete", U3, 3)):
+        witness.add_assertion(name, str(sum(g for _, g in levels.values())), str(2 * n * n), tolerance="0")
+    witness.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "NIST spectroscopic data only; no substrate parameter q enters",
+        "rows": out,
+    })

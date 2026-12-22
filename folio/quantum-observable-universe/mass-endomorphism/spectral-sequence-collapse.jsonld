@@ -19,7 +19,7 @@
   "cites": [
     "references/weibel1994"
   ],
-  "leanRef": "qou:MathlibExt.HochschildSeparableVanishing.separable_hochschild",
+  "leanRef": "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_limit_page",
   "text": "spectral-sequence-collapse.md",
   "leanSource": "spectral-sequence-collapse.lean",
   "provenance": "authored"

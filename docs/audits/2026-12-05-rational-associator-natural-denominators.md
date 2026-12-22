@@ -81,3 +81,21 @@ Date: 2026-12-05. Bean `qou-rat8` (child of `qou-3fdg`). Lean:
   primes), and degree 11 needs no odd part (one prime). Lean: `NaturalDenominatorsTen.lean`
   (`D_ten`, `natural_phiDeg10`).
 * So even and natural stay compatible through degree 10.
+
+## Addendum (2026-12-22): degrees 6 to 9 are Lean theorems
+
+* `Φ₉ = 1 + Φ₂ + Φ₄ + Φ₆ + Φ₈` is a group-like rational associator modulo words of length 10:
+  `assocU4_ten`, `GL_ten` (`RationalAssociator/KZLevelTen.lean`). So the "next step" above is done,
+  one degree further than it asked: degree 9 is free because `Φ₉` is even.
+* The checker works on tries of integer coefficients and applies Horner's rule by left
+  multiplication (`WordTrie.lean`, `TrieAssociator.lean`), instead of expanding and sorting words.
+  The degree-6 pentagon takes the kernel about 4 seconds; the earlier harness
+  `computations/rational_associator/even_natural/lean_probe/pentagon6_lie` took 43 minutes. The
+  degree-8 pentagon takes about 70 seconds and 5 GB.
+* Consequences: the lifting step of `GeneralStep.lean` holds for `3 ≤ d ≤ 9`
+  (`steps_expHalfTrunc_le_nine`); the KZ hypothesis holds at levels `N ≤ 10`
+  (`kzAssociatorExists_le_ten`); the APŠ statement has a level-10 instance
+  (`naturalAssociatorsAPS_ten`); the h-adic Drinfeld category over the tower base is
+  unconditional for `n ≤ 9` (`HAdicDrinfeld/TowerBase.lean`).
+* Still open: the step for `d ≥ 10`, so `RationalTower`, `KZAssociatorExists` and
+  `NaturalAssociatorsAPS` in all degrees.

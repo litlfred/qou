@@ -64,8 +64,9 @@ import json
 import pathlib
 
 from mpmath import cos as mpmath_cos
-from mpmath import (arg, exp, fabs, findroot, im, log, mp, mpc, mpf, nint, nstr,
-                    pi, polyroots, quad, re, sqrt)
+from mpmath import acos as mpmath_acos
+from mpmath import (arg, exp, fabs, findroot, im, log, mp, mpc, mpf, nint, nstr, pi,
+                    quad, re, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -73,6 +74,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots, real_root_in  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
@@ -80,8 +82,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 def roots_at(ph):
     """The three y-roots of the deformed curve at x = exp(i*phi)."""
     x = exp(mpc(0, 1) * ph)
-    return polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                     maxsteps=200, extraprec=200)
+    return certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x])
 
 
 def in_not_cut(w):
@@ -240,8 +241,7 @@ def main() -> int:
         rvals.append(re(w))
         if not (re(w) < 1):
             res_ok = False
-    rq = findroot(lambda u: u ** 5 - u ** 3 + 1, mpf("-1.25"),
-                  tol=mpf(10) ** -35)
+    rq = real_root_in([1, 0, -1, 0, 0, 1], -2, -1).approx()
     cq = mpmath_cos(zs[0]) if zs else None
     gates.append({
         "gate": "G3",
@@ -340,8 +340,7 @@ def main() -> int:
     # identity checked OFF the arc: c = 5.5 and c = -2.7 are nowhere near [-1, 1]
     disc_id_err = max(fabs(disc(mpf(s)) - disc_direct(mpf(s)))
                       for s in ["0.31", "-2.7", "5.5", "0", "1"])
-    cstar = [re(r) for r in polyroots([mpf(16), mpf(-48), mpf(28), mpf(12), mpf(-31)],
-                                      maxsteps=300, extraprec=300)
+    cstar = [re(r) for r in certified_poly_roots([mpf(16), mpf(-48), mpf(28), mpf(12), mpf(-31)])
              if fabs(im(r)) < mpf(10) ** -35 and -1 <= re(r) <= 1]
     n_all_real = sum(1 for i in range(N)
                      if sum(1 for r in roots_at(pi * mpf(i + 1) / (N + 1))
@@ -398,8 +397,7 @@ def main() -> int:
         return xv * yv ** 3 - (xv ** 2 + 1) * yv ** 2 + (xv ** 2 + xv + 1) * yv - xv
 
     # and the arc's real roots climb to the largest LEVEL-7 root as phi -> pi
-    lvl7 = max(re(r) for r in polyroots([mpf(1), mpf(2), mpf(-1), mpf(-1)],
-                                        maxsteps=300, extraprec=300)
+    lvl7 = max(re(r) for r in certified_poly_roots([mpf(1), mpf(2), mpf(-1), mpf(-1)])
                if fabs(im(r)) < mpf(10) ** -35)
     lvl7_closed = 2 * mpmath_cos(pi / 7) - 1
     gates.append({
@@ -449,16 +447,15 @@ def main() -> int:
     # x = -1 + 4.1e-43j and the spurious Im saves it -- the SAME trap as G2, in a new place.
     # x must be built exactly.
     xpi = mpc(-1, 0)                     # EXACT, not exp(i*pi)
-    rts_pi = polyroots([xpi, -(xpi ** 2 + 1), xpi ** 2 + xpi + 1, -xpi],
-                       maxsteps=300, extraprec=300)
+    rts_pi = certified_poly_roots([xpi, -(xpi ** 2 + 1), xpi ** 2 + xpi + 1, -xpi])
     bad = [y for y in rts_pi if not in_not_cut(xpi * y)]
     x0 = mpc(1, 0)
-    rts_0 = polyroots([x0, -(x0 ** 2 + 1), x0 ** 2 + x0 + 1, -x0], maxsteps=300, extraprec=300)
+    rts_0 = certified_poly_roots([x0, -(x0 ** 2 + 1), x0 ** 2 + x0 + 1, -x0])
     zero_ok = all(in_not_cut(x0 * y) and in_not_cut(y / x0) and in_not_cut(y) for y in rts_0)
     # what the naive exp(i*pi) evaluation would have said
     xpi_float = exp(mpc(0, 1) * pi)
-    rts_pf = polyroots([xpi_float, -(xpi_float ** 2 + 1), xpi_float ** 2 + xpi_float + 1,
-                        -xpi_float], maxsteps=300, extraprec=300)
+    rts_pf = certified_poly_roots([xpi_float, -(xpi_float ** 2 + 1), xpi_float ** 2 + xpi_float + 1,
+                        -xpi_float])
     naive_says_ok = all(in_not_cut(xpi_float * y) for y in rts_pf)
     gates.append({
         "gate": "G7",
@@ -555,7 +552,7 @@ def main() -> int:
     for i in range(N):
         ph = pi * mpf(i + 1) / (N + 1)
         c = mpmath_cos(ph)
-        rts = polyroots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)], maxsteps=300, extraprec=300)
+        rts = certified_poly_roots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)])
         in_ioo = [re(r) for r in rts if fabs(im(r)) < REAL_TOL and 0 < re(r) < 1]
         pos_real = [re(r) for r in rts if fabs(im(r)) < REAL_TOL and re(r) > 0]
         if len(in_ioo) != 1:
@@ -614,7 +611,7 @@ def main() -> int:
     for i in range(N):
         ph = pi * mpf(i + 1) / (N + 1)
         c = mpmath_cos(ph)
-        rts = polyroots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)], maxsteps=300, extraprec=300)
+        rts = certified_poly_roots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)])
         tv = [re(r) for r in rts if fabs(im(r)) < REAL_TOL and 0 < re(r) < 1]
         if len(tv) != 1:
             n_bad += 1
@@ -623,7 +620,7 @@ def main() -> int:
         beta = t - 2 * c
         gamma = t ** 2 - 2 * c * t + 2 * c + 1
         # otherRoots are the roots of Y^2 + beta*Y + gamma
-        pair = polyroots([mpf(1), beta, gamma], maxsteps=300, extraprec=300)
+        pair = certified_poly_roots([mpf(1), beta, gamma])
         built = sorted([mpc(t, 0)] + list(pair), key=lambda z: (re(z), im(z)))
         actual = sorted(rts, key=lambda z: (re(z), im(z)))
         d = max(fabs(a - b) for a, b in zip(built, actual))
@@ -746,7 +743,7 @@ def main() -> int:
     # with G5 is a genuine cross-check between two different formulas.
     def pair_disc(ph):
         c = mpmath_cos(ph)
-        rts = polyroots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)], maxsteps=300, extraprec=300)
+        rts = certified_poly_roots([mpf(1), -2 * c, 2 * c + 1, mpf(-1)])
         v = [re(r) for r in rts if fabs(im(r)) < REAL_TOL and 0 < re(r) < 1]
         if len(v) != 1:
             return None
@@ -762,10 +759,11 @@ def main() -> int:
             n_neg += 1
         else:
             n_pos += 1
-    phi0 = findroot(pair_disc, (mpf("2.40"), mpf("2.42")), solver='bisect', tol=mpf(10) ** -30)
+    # cos(phi_0) is the root in [-1, 0] of 16c^4 - 48c^3 + 28c^2 + 12c - 31, the
+    # discriminant of the unit cubic: exact (minimal polynomial + isolating interval).
+    phi0 = mpmath_acos(real_root_in([16, -48, 28, 12, -31], -1, 0).approx())
     cstar_here = mpmath_cos(phi0)
-    cstar_g5 = [re(r) for r in polyroots([mpf(16), mpf(-48), mpf(28), mpf(12), mpf(-31)],
-                                         maxsteps=300, extraprec=300)
+    cstar_g5 = [re(r) for r in certified_poly_roots([mpf(16), mpf(-48), mpf(28), mpf(12), mpf(-31)])
                 if fabs(im(r)) < mpf(10) ** -35 and -1 <= re(r) <= 1][0]
     gates.append({
         "gate": "G12",
@@ -826,8 +824,7 @@ def main() -> int:
     for i in range(N):
         ph = pi * mpf(i + 1) / (N + 1)
         x = exp(mpc(0, 1) * ph)
-        for y in polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                           maxsteps=300, extraprec=300):
+        for y in certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]):
             v = fabs(dVdy_val(x, y))
             if fabs(im(y)) < REAL_TOL and re(y) > 0:
                 w_real = v if w_real is None or v > w_real else w_real

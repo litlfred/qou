@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tracy-widom1994-levelspacing",
+  "library": {
+    "docId": "arxiv-hep-th-9304063v2",
+    "dir": "library/arxiv-hep-th-9304063v2",
+    "pdf": "library/arxiv-hep-th-9304063v2/9304063v2.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 18,
+    "arxiv": "hep-th/9304063v2"
+  },
+  "type": "article-journal",
+  "title": "Level-Spacing Distributions and the Bessel Kernel",
+  "author": [
+    {
+      "family": "Tracy",
+      "given": "Craig A."
+    },
+    {
+      "family": "Widom",
+      "given": "Harold"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "161",
+  "page": "289-310",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "number": "arXiv:hep-th/9304063",
+  "DOI": "10.1007/BF02099779",
+  "URL": "https://arxiv.org/abs/hep-th/9304063",
+  "note": "PDF library/arxiv-hep-th-9304063v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}
