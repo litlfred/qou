@@ -42,7 +42,8 @@ theorem config_eq_of_perm {i j : List ℤ} (hi : Admissible i) (hj : Admissible 
   revert h1
   cases config i z <;> cases config j z <;> simp
 
-/-- If an admissible word with the same letters ends in `x`, the last `x` can be moved to the end. -/
+/-- If an admissible word with the same letters ends in `x`, the last `x` can be moved to the
+end. -/
 theorem exists_last_of_perm {i j : List ℤ} {x : ℤ} (hi : Admissible i)
     (hj : Admissible (j ++ [x])) (h : i.Perm (j ++ [x])) :
     ∃ a b, i = a ++ x :: b ∧ (∀ c ∈ b, Far x c) ∧ (a ++ b).Perm j := by
