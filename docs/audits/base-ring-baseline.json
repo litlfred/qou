@@ -114,9 +114,6 @@
   "BraidKnotOctonion/ConditionalClasses.lean": {
    "field-tactic": 1
   },
-  "BraidKnotOctonion/ContentProductRows.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/CoxeterCarrierEquiv.lean": {
    "field-class": 2
   },
@@ -286,9 +283,6 @@
   "BraidKnotOctonion/JucysMurphyOV.lean": {
    "field-class": 10
   },
-  "BraidKnotOctonion/KeystoneC8SuperExpBound.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/KeystoneHeckeRootsForceTwist.lean": {
    "field-class": 1
   },
@@ -386,9 +380,6 @@
   "BraidKnotOctonion/PolynomialShadowRigidity.lean": {
    "field-class": 6,
    "field-tactic": 2
-  },
-  "BraidKnotOctonion/QHookProduct.lean": {
-   "field-class": 1
   },
   "BraidKnotOctonion/QPlancherelPartitionInstance.lean": {
    "field-class": 1
@@ -776,10 +767,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/QIntegerHomogeneous.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "HeckeTemperleyLieb/QJucysMurphy.lean": {
    "field-class": 1
   },
@@ -832,9 +819,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtClassification.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtCrossKappa.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtFinrankWired.lean": {
@@ -933,9 +917,6 @@
    "field-tactic": 1
   },
   "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": {
-   "field-class": 1
-  },
-  "MathlibExt/QuantumTorus.lean": {
    "field-class": 1
   },
   "MathlibExt/RegTraceGram.lean": {
@@ -1730,9 +1711,6 @@
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
    "field-class": 7,
    "field-tactic": 1
-  },
-  "QOU/MassTheory/PsdDetOneTrace.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/QGaugeSpectralRigidity.lean": {
    "field-class": 2,
