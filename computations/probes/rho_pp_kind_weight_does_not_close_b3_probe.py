@@ -97,10 +97,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrat
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mpmath import log, mp, mpf, nstr  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-
-mp.dps = 60
 
 # --- inputs, both from the corpus -------------------------------------------------
 BOND = {
