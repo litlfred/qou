@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T19:33:17Z
+updated_at: 2026-12-23T21:42:45Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Correction (2), uniqueness: confirmed. V -> (integral of div V . h) W vanishes o
 Requests: put the `Cited result: 0406276v1#theorem:2` line on the proof, with the two corrections named; and since the file says that the source is wrong at two places, prove at least the counterexample to (1) or say that it is not proved in Lean.
 
 Statement DeTurckGluck.BiotSavartIntegrals (branch claude/deturck-gluck-biot-savart-2026-12-23, 87b91e20a0) read and confirmed by the second reader, with two corrections on hyperbolic space: finite energy only for fields without divergence, and uniqueness only for these. Proof in progress; the counterexample to finite energy is to be proved too.
+
+2026-12-23, "Clear stalled milestone items, part 1": proved in full in PR 18522 (af3e7f874f), handed to the merge steward. `DeTurckGluck.biotSavartIntegrals` carries the line `Cited result: 0406276v1#theorem:2` with both corrections named. Both corrections on H³ are proved too: `H3.exists_infinite_energy` and `H3.exists_other_operator`. Axioms: propext, Classical.choice, Quot.sound. The statement is unchanged since the second reading at 87b91e20a0. Left: `helicity-physical` still cites the theorem without the corrections; changing that text needs the owner's card.
