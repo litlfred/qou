@@ -10,4 +10,4 @@ Then:
 
 So the [quantum characteristic class](#def:quantum-characteristic-classes) $\kappa(g) = [c] \in \check{H}^2(I, \mathcal{B})$ exists, and it vanishes exactly when $g$ lifts along $\pi$. That it does not depend on the lifts chosen is the [uniqueness](#prop:quantum-characteristic-classes-unique) statement.
 
-The class lives in degree $2$ because it obstructs lifting an *object*, glued on double overlaps. Lifting the extension of the band itself would be obstructed in degree $3$; that is not the question here. For the gerbes $\mathfrak{G}_n$ of the :refterm[recursive brane tower]{#recursive-brane-tower}, the class $\kappa_n$ is this one, read on Čech data; see the [remark on the gerbe form](#rem:quantum-characteristic-classes-gerbe).
+The class lives in degree $2$ because it obstructs lifting an *object*, glued on double overlaps. Lifting the extension of the band itself would be obstructed in degree $3$; that is not the question here. For a central extension of gerbes the class $\kappa(x)$ of an object $x$ is this one, read on Čech data; see the [remark on the gerbe form](#rem:quantum-characteristic-classes-gerbe).

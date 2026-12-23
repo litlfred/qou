@@ -9,9 +9,12 @@ export default remark({
     "prop:brings-is-qou",
     "def:brings-surface",
     "thm:qu-to-qou",
+    "prop:yekutieli-lifting",
+    "prop:tangent-torsor-lifting",
   ],
   cites: ["woronowicz1987-twisted-su2", "woronowicz1989", "forster1981", "farkas-kra1992", "braden-disney-hogg-2022"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): item 3 separates the lifting criterion from lifting along the brane tower." },
     {
       kind: "status",
       date: "2026-11-17",

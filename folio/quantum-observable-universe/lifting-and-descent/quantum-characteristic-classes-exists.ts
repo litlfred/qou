@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): the last paragraph speaks of a central extension of gerbes instead of the gerbes of the brane tower; the statement is unchanged." },
     {
       kind: "status",
       date: "2026-12-20",

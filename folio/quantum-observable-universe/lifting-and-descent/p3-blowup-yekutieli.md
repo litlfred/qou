@@ -1,6 +1,6 @@
 **Brane tower and regularity**
 
-Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower) with jet prolongations $A_n \hookrightarrow A_{n+1}$, and assume, as in [quantum lifting](#prop:yekutieli-lifting), that it produces a sequence of central extensions of gerbes
+Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower) with jet prolongations $A_n \hookrightarrow A_{n+1}$. The tower does not supply central extensions ([tangent torsor lifting](#prop:tangent-torsor-lifting)); assume given, as further data, a sequence of central extensions of gerbes whose objects of level $n$ represent velocity fields at level $A_n$,
 $$
   1 \to \mathcal{B}
   \to \mathfrak{G}_{n+1}

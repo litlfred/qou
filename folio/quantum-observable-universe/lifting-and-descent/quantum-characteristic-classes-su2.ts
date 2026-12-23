@@ -5,8 +5,9 @@ export default example({
   label: "ex:quantum-characteristic-classes-su2",
   title: "Quantum characteristic classes for $\\mathrm{SU}(2)$",
   tags: ["su2", "obstruction", "cohomology", "chern-class"],
-  uses: ["def:quantum-characteristic-classes", "ex:recursive-brane-tower-su2"],
+  uses: ["def:quantum-characteristic-classes"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): the computation is unchanged; the band $\\mathcal{O}^{\\times}$ is no longer attributed to the brane tower." },
     {
       kind: "note",
       date: "2026-09-15",
