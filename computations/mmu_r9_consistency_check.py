@@ -78,20 +78,20 @@ def main() -> int:
     # Bare production formula
     m_mu_pred_bare = me * vol_4_1 / hbar_q_sq
     bare_err = m_mu_pred_bare - m_mu_codata
-    bare_err_ppb = float(bare_err / m_mu_codata * 1e9)
+    bare_err_ppb = bare_err / m_mu_codata * mp.mpf("1e9")
 
     # R9 corrected prediction
     delta_r9 = hbar_q ** 6 * q_mp / 5
     m_mu_pred_r9 = me * vol_4_1 / hbar_q_sq * (1 - delta_r9)
     r9_err = m_mu_pred_r9 - m_mu_codata
-    r9_err_ppb = float(r9_err / m_mu_codata * 1e9)
+    r9_err_ppb = r9_err / m_mu_codata * mp.mpf("1e9")
 
     # 100x L2 target
-    sigma_exp_ppb = float(sigma_exp / m_mu_codata * 1e9)
+    sigma_exp_ppb = sigma_exp / m_mu_codata * mp.mpf("1e9")
     target_100x_ppb = sigma_exp_ppb / 100
 
-    bare_miss_factor = float(abs(bare_err_ppb) / target_100x_ppb)
-    r9_miss_factor = float(abs(r9_err_ppb) / target_100x_ppb)
+    bare_miss_factor = abs(bare_err_ppb) / target_100x_ppb
+    r9_miss_factor = abs(r9_err_ppb) / target_100x_ppb
 
     print("=" * 76)
     print(" m_μ R9 consistency check — does ℏ_q^6·q/5 close to 100× L2?")
@@ -103,43 +103,43 @@ def main() -> int:
     print(f"  Vol(4_1)   = {mp.nstr(vol_4_1, 18)}")
     print()
     print(f"  CODATA m_μ = {mp.nstr(m_mu_codata, 12)} MeV")
-    print(f"  σ_exp      = {mp.nstr(sigma_exp, 6)} MeV = {sigma_exp_ppb:.2f} ppb")
-    print(f"  100× tgt   = {target_100x_ppb:.4f} ppb")
+    print(f"  σ_exp      = {mp.nstr(sigma_exp, 6)} MeV = {mp.nstr(sigma_exp_ppb, 6)} ppb")
+    print(f"  100× tgt   = {mp.nstr(target_100x_ppb, 6)} ppb")
     print()
     print("─" * 76)
     print(" Bare formula: m_μ = m_e × Vol(4_1) / ℏ_q²")
     print("─" * 76)
     print(f"  m_μ_bare     = {mp.nstr(m_mu_pred_bare, 14)} MeV")
-    print(f"  err vs CODATA = {bare_err_ppb:+.4f} ppb")
-    print(f"  miss factor   = {bare_miss_factor:.2f}× (target = 1×)")
+    print(f"  err vs CODATA = {mp.nstr(bare_err_ppb, 8)} ppb")
+    print(f"  miss factor   = {mp.nstr(bare_miss_factor, 6)}× (target = 1×)")
     print()
     print("─" * 76)
     print(" R9 correction: m_μ = m_e × Vol(4_1) / ℏ_q² × (1 - ℏ_q^6·q/5)")
     print("─" * 76)
     print(f"  δ_R9          = {mp.nstr(delta_r9, 12)}")
     print(f"  m_μ_R9        = {mp.nstr(m_mu_pred_r9, 14)} MeV")
-    print(f"  err vs CODATA = {r9_err_ppb:+.4f} ppb")
-    print(f"  miss factor   = {r9_miss_factor:.2f}× (target = 1×)")
+    print(f"  err vs CODATA = {mp.nstr(r9_err_ppb, 8)} ppb")
+    print(f"  miss factor   = {mp.nstr(r9_miss_factor, 6)}× (target = 1×)")
     print()
     print("─" * 76)
     print(" VERDICT — Δ_λ-gate audit")
     print("─" * 76)
 
-    r9_within_exp = abs(r9_err_ppb) <= sigma_exp_ppb
-    r9_meets_l2 = r9_miss_factor <= 1.0
-    improvement = bare_miss_factor / r9_miss_factor if r9_miss_factor > 0 else float("inf")
+    r9_within_exp = bool(abs(r9_err_ppb) <= sigma_exp_ppb)
+    r9_meets_l2 = bool(r9_miss_factor <= 1)
+    improvement = bare_miss_factor / r9_miss_factor if r9_miss_factor > 0 else mpf("inf")
 
     if r9_meets_l2:
-        print(f"  ✓ R9 MEETS L2 100× target ({r9_miss_factor:.3f}× vs 1× gate)")
+        print(f"  ✓ R9 MEETS L2 100× target ({mp.nstr(r9_miss_factor, 6)}× vs 1× gate)")
     else:
-        print(f"  ✗ R9 misses L2 100× target ({r9_miss_factor:.3f}× vs 1× gate)")
+        print(f"  ✗ R9 misses L2 100× target ({mp.nstr(r9_miss_factor, 6)}× vs 1× gate)")
 
     if r9_within_exp:
-        print(f"  ✓ R9 within CODATA σ_exp ({abs(r9_err_ppb):.3f} ppb vs σ_exp={sigma_exp_ppb:.2f} ppb)")
+        print(f"  ✓ R9 within CODATA σ_exp ({mp.nstr(abs(r9_err_ppb), 6)} ppb vs σ_exp={mp.nstr(sigma_exp_ppb, 6)} ppb)")
     else:
-        print(f"  ✗ R9 outside CODATA σ_exp ({abs(r9_err_ppb):.3f} ppb vs σ_exp={sigma_exp_ppb:.2f} ppb)")
+        print(f"  ✗ R9 outside CODATA σ_exp ({mp.nstr(abs(r9_err_ppb), 6)} ppb vs σ_exp={mp.nstr(sigma_exp_ppb, 6)} ppb)")
 
-    print(f"  R9 improves bare prediction by {improvement:.1f}×")
+    print(f"  R9 improves bare prediction by {mp.nstr(improvement, 6)}×")
     print()
     print("  Δ_λ-gate caveat: 'ℏ_q^6 × q / 5' is a 2-parameter fit pattern:")
     print("    - 'q' multiplier chosen empirically (anti-bar-invariant; unusual)")
@@ -170,16 +170,16 @@ def main() -> int:
     wb.add_data("q_substrate", mp.nstr(q_mp, 30))
     wb.add_data("m_mu_codata_MeV", mp.nstr(m_mu_codata, 30))
     wb.add_data("sigma_exp_MeV", mp.nstr(sigma_exp, 30))
-    wb.add_data("sigma_exp_ppb", sigma_exp_ppb)
-    wb.add_data("target_100x_ppb", target_100x_ppb)
+    wb.add_data("sigma_exp_ppb", mp.nstr(sigma_exp_ppb, 25))
+    wb.add_data("target_100x_ppb", mp.nstr(target_100x_ppb, 25))
     wb.add_data("m_mu_pred_bare_MeV", mp.nstr(m_mu_pred_bare, 30))
-    wb.add_data("bare_err_ppb", bare_err_ppb)
-    wb.add_data("bare_miss_factor", bare_miss_factor)
+    wb.add_data("bare_err_ppb", mp.nstr(bare_err_ppb, 25))
+    wb.add_data("bare_miss_factor", mp.nstr(bare_miss_factor, 25))
     wb.add_data("delta_r9", mp.nstr(delta_r9, 30))
     wb.add_data("m_mu_pred_r9_MeV", mp.nstr(m_mu_pred_r9, 30))
-    wb.add_data("r9_err_ppb", r9_err_ppb)
-    wb.add_data("r9_miss_factor", r9_miss_factor)
-    wb.add_data("improvement_factor", improvement)
+    wb.add_data("r9_err_ppb", mp.nstr(r9_err_ppb, 25))
+    wb.add_data("r9_miss_factor", mp.nstr(r9_miss_factor, 25))
+    wb.add_data("improvement_factor", mp.nstr(improvement, 25) if not mp.isinf(improvement) else "inf")
     wb.add_data("r9_within_codata_sigma_exp", r9_within_exp)
     wb.add_data("r9_meets_l2_100x", r9_meets_l2)
     wb.add_data("delta_lambda_gate_status", "near-match (fit pattern, not derived)")

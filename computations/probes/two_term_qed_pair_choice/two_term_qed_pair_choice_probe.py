@@ -32,7 +32,6 @@ from canonical_mass import (  # noqa: E402
 )
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 Mx = sp.Matrix
@@ -76,6 +75,11 @@ def at_q0(expr):
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     me = mp.mpf(str(M_E_MEV))
     checks, rows = [], {}
     for name, pairs in CHOICES:

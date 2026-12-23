@@ -9,7 +9,7 @@ equation of the triangulation; for `4_1` both cusp equations hold in product for
 negative exponents as inverses).  NOT proved here: that each `P` is irreducible over `ℚ`
 (the "minimal polynomial" column) and the discriminants.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/hyperbolic-knot-shape-fields.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.md
 -/
 
 namespace QOU.MassTheory.Backing.HyperbolicKnotShapeFields

@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from derivation_chain import M_HECKE_PIPELINE_AT_Q0_LEGACY as M_HECKE_PIPELINE_AT_Q0  # noqa: E501  the documented placeholders, NOT the production Path A values (per Copilot review: audit script must pin the placeholder values it is documenting)
 # CODATA anchors via the canonical mp.mpf-string source
 # (per Copilot review on PR #621 — single source of truth).
+import mpmath as mp
 from codata_constants import M_E_MEV as _M_E_MP, M_P_MEV_VALIDATION as _M_P_MP
 M_E_MEV = float(_M_E_MP)
 M_P_MEV = float(_M_P_MP)  # validation-only comparator (audit script)
@@ -133,9 +134,14 @@ def main() -> int:
         "D_recommended_A_then_B": "Two-PR sequence: relabel first, then derive",
         "E_defer": "Treat 544k ppb as known-floor; focus 1ppb work on T1 / binding-energy chains that don't consume these literals",
     })
+    with mp.workdps(max(70, mp.mp.dps)):
+        _ratio_pred_mp = mp.mpf(str(M_P_HECKE)) / mp.mpf(str(M_E_HECKE))
+        _m_p_pred_mp = _ratio_pred_mp * _M_E_MP
+        _ppb_minus_me_mp = (_m_p_pred_mp - (_M_P_MP - _M_E_MP)) / _M_P_MP * mp.mpf(10) ** 9
+        _ppb_minus_me_abs_str = mp.nstr(mp.fabs(_ppb_minus_me_mp), 50)
     w.add_assertion(
         "predicted_matches_m_p_minus_m_e_within_1000_ppb",
-        computed=abs(ppb_vs_minus_m_e),
+        computed=_ppb_minus_me_abs_str,
         expected=0,
         tolerance=1000,
     )

@@ -9,7 +9,7 @@ r_nn = r_pn at a right-borrowing vertex, mirrored at a left-borrowing one). Four
 combinations cannot distinguish a mechanism from a coincidence. This probe does.
 
 THE MECHANISM, which is the corpus's own and is cited rather than discovered here.
-`folio/quantum-observable-universe/mass-theory/canonical-trace-factorises-over-chain.md`:
+`folio/quantum-observable-universe/mass-archimedean-realisation/canonical-trace-factorises-over-chain.md`:
 
     "a closed braid whose word is a product of sub-words on strand sets overlapping in one
      strand is a connected sum, and the Markov trace -- like every multiplicative link
@@ -162,7 +162,7 @@ def main() -> int:
         "of anything about nucleon species. Holding the right nucleon and the bond fixed and "
         "varying the LEFT word over six words on <s0,s1> unlike a nucleon -- including the EMPTY "
         "word -- leaves the response a symbolic identity. The mechanism is the corpus's own, "
-        "stated in mass-theory/canonical-trace-factorises-over-chain.md, whose status note "
+        "stated in mass-archimedean-realisation/canonical-trace-factorises-over-chain.md, whose status note "
         "records that the connected-sum multiplicativity itself is NOT formalised; so this "
         "derives the one-body premise from a cited principle rather than a species table, and "
         "does not promote anything to scope-(b). Distinct from MarkovTraceMultiplicative, which "

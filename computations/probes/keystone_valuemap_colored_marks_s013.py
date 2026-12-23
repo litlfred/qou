@@ -124,7 +124,7 @@ def main() -> int:
     print(f"\n[anchor] max_N |τ_N^(α=1) − bare τ_N| = {float(anchor):.2e}  "
           f"(must be ~0)")
     wb.add_assertion("alpha1_reproduces_bare_tauN", computed=anchor,
-                     expected=0.0, tolerance=1e-25,
+                     expected=0, tolerance=1e-25,
                      source="colour α=1 on p=5 fibre == uncoloured s013.tau_N")
     if anchor > mpf("1e-25"):
         print("  ABORT: anchor failed; colouring convention wrong — no conclusion.")
@@ -135,9 +135,9 @@ def main() -> int:
     # ---- PRIMARY observable: |S_{0λ}| the spec-§2 target, on the marks ----
     dq, target_norm, Dtot = bws0_target()
     base = target_norm["(5)"]
-    tgt_ratios = {k: float(v / base) for k, v in target_norm.items()}
+    tgt_ratios = {k: v / base for k, v in target_norm.items()}
     print(f"\n[target] d_ζ(λ)/D ratios (normalized to (5)): "
-          f"{ {k: round(v, 4) for k, v in tgt_ratios.items()} }")
+          f"{ {k: round(float(v), 4) for k, v in tgt_ratios.items()} }")
 
     print(f"\n[|S_0λ|] McKay-mark colour α on p₃=5 → |S_{{0,(1,1,α)}}| = √(32/P)·"
           f"|sin(π/4)·sin(π/3)·sin(6απ/5)|:")
@@ -146,15 +146,16 @@ def main() -> int:
     smat_ratios = {}
     print(f" {'class':>9} {'α':>3}  {'|S_0λ|':>12}  {'|S_0λ|/|S_01|':>12}  {'target':>8}")
     for cls, a in BWS0_CLASSES:
-        r = float(s0[a] / s0_base) if s0_base != 0 else float("nan")
+        r = (s0[a] / s0_base) if s0_base != 0 else None
         smat_ratios[cls] = r
-        print(f" {cls:>9} {a:>3}  {float(s0[a]):>12.6f}  {r:>12.4f}  {tgt_ratios[cls]:>8.4f}")
+        r_disp = float(r) if r is not None else float("nan")
+        print(f" {cls:>9} {a:>3}  {float(s0[a]):>12.6f}  {r_disp:>12.4f}  {float(tgt_ratios[cls]):>8.4f}")
 
     # K2 — the modulus collapse: the nonzero marks give ONE value; α=5 vanishes.
-    nz = [float(s0[a]) for _, a in BWS0_CLASSES if s0[a] > mpf("1e-30")]
+    nz = [s0[a] for _, a in BWS0_CLASSES if s0[a] > mpf("1e-30")]
     distinct = []
     for v in nz:
-        if not any(abs(v - d) < 1e-12 for d in distinct):
+        if not any(abs(v - d) < mpf("1e-12") for d in distinct):
             distinct.append(v)
     n_distinct = len(distinct)
     alpha5_vanishes = s0[5] < mpf("1e-30")
@@ -166,19 +167,19 @@ def main() -> int:
                             "(all nonzero marks give the icosahedral weight; escape "
                             "would need 4) — the pre-registered D-collapse (K2)")
     wb.add_assertion("alpha5_split_node_vanishes",
-                     computed=s0[5], expected=0.0, tolerance=1e-30,
+                     computed=s0[5], expected=0, tolerance=1e-30,
                      source="mark α=5 on p₃=5 fibre: sin(6·5π/5)=sin(6π)=0 (split node)")
 
     # K1 — ratio vector vs the d_ζ(λ)/D target (the spec-§2 identity)
     tgt_vec = [tgt_ratios[c] for c, _ in BWS0_CLASSES]
     got_vec = [smat_ratios[c] for c, _ in BWS0_CLASSES]
     maxdev = max(abs(got_vec[i] - tgt_vec[i]) for i in range(4)
-                 if got_vec[i] == got_vec[i])  # skip nan
-    ratio_match = maxdev < 0.05
-    print(f"[K1] |S_0λ| ratio vs target: got {[round(x,3) for x in got_vec]} vs "
-          f"target {[round(x,3) for x in tgt_vec]}  maxdev={maxdev:.3f}")
+                 if got_vec[i] is not None)
+    ratio_match = maxdev < mpf("0.05")
+    print(f"[K1] |S_0λ| ratio vs target: got {[round(float(x),3) for x in got_vec if x is not None]} vs "
+          f"target {[round(float(x),3) for x in tgt_vec]}  maxdev={float(maxdev):.3f}")
     wb.add_assertion("s0_ratio_mismatch_confirms_refutation",
-                     computed=1 if maxdev > 0.5 else 0, expected=1, tolerance=0,
+                     computed=1 if maxdev > mpf("0.5") else 0, expected=1, tolerance=0,
                      source="|S_{0λ}|/|S_{0,(5)}| does NOT reproduce the d_ζ(λ)/D ratio "
                             "(1,4.11,5.22,6.22): maxdev≫0.5 — the spec-§2 identity fails (K1)")
 
@@ -196,7 +197,7 @@ def main() -> int:
     tau_ratios = {}
     for j, N in enumerate(Ns):
         b = abs(tau_N_colored(N, 1))
-        tau_ratios[str(N)] = [float(abs(tau_N_colored(N, a)) / b) for _, a in BWS0_CLASSES]
+        tau_ratios[str(N)] = [mp.nstr(abs(tau_N_colored(N, a)) / b, 30) for _, a in BWS0_CLASSES]
 
     # ---- verdict ----
     escaped = (n_distinct >= 4) and ratio_match and not alpha5_vanishes
@@ -212,7 +213,7 @@ def main() -> int:
             f"= {{α=1,4,6 ↦ sin(π/5); α=5 ↦ 0}} — {n_distinct} distinct nonzero value(s) "
             "(need 4), so the mark family collapses to ONE nonzero modulus plus the "
             "α=5 split-node zero, versus the 4-class target ratio (1,4.11,5.22,6.22) "
-            f"(maxdev {maxdev:.2f}). Structurally: the p₃=5 Seifert fibre carries only "
+            f"(maxdev {float(maxdev):.2f}). Structurally: the p₃=5 Seifert fibre carries only "
             "colours 1..4 (SU(2)₅ Weyl reflection α↔5−α ⟹ |S₀^{α=4}|=|S₀^{α=1}|), so "
             "the marks ≥5 wrap (α=5 vanishes, α=6→[6]_ζ≠[5]_ζ+1). The keystone W_λ = "
             "d_ζ(λ)/D index is NOT carried by the McKay-colored Σ(2,3,5) false-theta "
@@ -234,9 +235,9 @@ def main() -> int:
         "negative (K2/K3). No fit; nothing wired; Lean loc_matches gate open.")
     wb.add_data("marks", MARKS)
     wb.add_data("bws0_classes", [c for c, _ in BWS0_CLASSES])
-    wb.add_data("target_ratios", {k: float(v) for k, v in tgt_ratios.items()})
-    wb.add_data("s0_colored_modulus", {c: float(s0[a]) for c, a in BWS0_CLASSES})
-    wb.add_data("s0_ratio_vector", {c: smat_ratios[c] for c, _ in BWS0_CLASSES})
+    wb.add_data("target_ratios", {k: mp.nstr(v, 30) for k, v in tgt_ratios.items()})
+    wb.add_data("s0_colored_modulus", {c: mp.nstr(s0[a], 30) for c, a in BWS0_CLASSES})
+    wb.add_data("s0_ratio_vector", {c: (mp.nstr(smat_ratios[c], 30) if smat_ratios[c] is not None else None) for c, _ in BWS0_CLASSES})
     wb.add_data("distinct_nonzero_s0_values", n_distinct)
     wb.add_data("alpha5_split_node_vanishes", bool(alpha5_vanishes))
     wb.add_data("split_node_six_not_five_plus_one", bool(split_node_wrong))
