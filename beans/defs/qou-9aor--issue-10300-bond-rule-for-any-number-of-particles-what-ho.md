@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T12:40:00Z
+updated_at: 2026-12-23T12:47:00Z
 parent: qou-5vkl
 ---
 
@@ -66,3 +66,7 @@ What holds for every N on main: QOU.Core.BondRuleGeneralN (window correction for
 Why the rule stops at N = 3: not_twoLocal_of_witnesses, with the four-particle witnesses from exact characters at q0.
 Still open: (a) the valuation gaps behind k-independence near q = 1, which are exact per-N Hecke character computations (symbolic in h, no q0); (b) the N = 5, 6 next-level facts, which are evaluations at the calibrated q0 and so stay hypotheses by the rule that measured values enter no proof.
 Next: KIndependenceNearOne is stated over [Field K]; restate it over an ordered commutative ring (owner rule 2026-12-23 "If a proof is over a field, reprove COMMRING r"), then attack (a) at N = 3, 4.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-23: local branch ring-followups bf5302345b restates KIndependenceNearOne over an ordered commutative ring (no division: the interval (0, ε) becomes 0 < x ≤ 1 with B x < |r 0|). Waiting on an owner card before a PR. The valuation gaps (item a) are not started.
