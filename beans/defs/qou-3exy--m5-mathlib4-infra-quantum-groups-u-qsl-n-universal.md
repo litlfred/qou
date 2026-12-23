@@ -11,7 +11,7 @@ tags:
     - quantum-groups
     - modular-categories
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T22:15:04Z
+updated_at: 2026-12-23T01:58:45Z
 parent: qou-dxbw
 ---
 
@@ -89,3 +89,6 @@ Re-measured on main: the two `QCasimir_comm_*_axiom`s and the `jonesAt` opaque o
 - `QWt.casimir_highest_even` (`MathlibExt/QuantumCasimirEigenvalue.lean`): the same over any commutative ring with q and q - q^-1 units.
 Axioms: propext, Classical.choice, Quot.sound. Bundle: /mnt/project-files/quantum-group-lane/k-columns.bundle.
 Claimed only for this part; next carriers looked at: `BraidRelation`, `RMatrix` (PathIntegrals), `YangBaxterRule`, `TransferMatrixEigenphase`.
+
+## 2026-12-23 - universal R-matrix and Yang-Baxter for every finite type
+See qou-86jb: proved on branch claude/project-thread-ulzdgk f357984bc69, owner's card posted. Includes the twist (ribbon element on weight modules) and its value on highest-weight modules. Remaining carriers in the table above are untouched.
