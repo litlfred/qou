@@ -4248,6 +4248,11 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Triton D-state + Delta(1232) axial MEC half-life closure & zero-fit Slater-Clementi-Coulson-Heitler-London O-H bond energy (qou-w7a4).
   { id: "schiavilla1998" },
   { id: "baroni2016" },
+  // 2026-12-22: Two-body axial currents and Gamow-Teller strength: 54K, medium-mass nuclei, tritium, 76Ge (#17786).
+  { id: "xu-etal2026" },
+  { id: "gysbers-etal2019" },
+  { id: "ramirez-jimenez-etal2026" },
+  { id: "zhou-wang-sun2025" },
   { id: "slater1930" },
   { id: "condon-shortley1935" },
   { id: "fock1935" },
