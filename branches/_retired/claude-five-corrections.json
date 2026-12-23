@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-five-corrections",
+  "branch": "claude/five-corrections",
+  "pr": 17774,
+  "prClosedAt": "2026-12-23T01:32:47Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T02:07:04Z",
+    "commit": "d7a4b8602c7562f54bf77f77483776823eba1ed6",
+    "base": "4201d49152e480ca161ad48234b647ec892ae2f8",
+    "builder": "agent"
+  }
+}

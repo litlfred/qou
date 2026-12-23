@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8unp5j/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8unp5j/_build-record.json"
+      },
+      "slug": "claude-project-thread-8unp5j",
+      "branch": "claude/project-thread-8unp5j",
+      "commit": "6dc3036edd06a0016bb26085b05af15792d8bfa3",
+      "builtAt": "2026-12-23T02:45:49Z",
+      "pr": 17891,
+      "title": "Site previews: more headroom under the 200 MB limit"
+    },
+    {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "37d3d8a8bfa25bae766da6fa04af27cd14d583bc",
+      "builtAt": "2026-12-23T01:52:27Z",
+      "pr": 17875,
+      "title": "Foth\u2013Leitner edition: Lean proofs of five results that were cited, computed or special cases"
+    },
+    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
