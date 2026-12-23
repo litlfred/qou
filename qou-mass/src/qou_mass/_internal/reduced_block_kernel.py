@@ -147,7 +147,7 @@ def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None,
     with at most that many rows; see `chi_monotone_transfer._addable`.
     """
     if mp.mp.dps < dps:
-        mp.mp.dps = dps
+        set_compute_dps(dps)
     if n % 3 != 0:
         # Not the shape this kernel composes. Delegate rather than return zeros.
         return chi_all_lambda(word, n, dps=dps, q=q, max_rows=max_rows)

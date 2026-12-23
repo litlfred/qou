@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-17T20:25:29.955068+00:00",
-  "commitSha": "d3d2b343425b9b7597e078e88b66dc186d0c729b",
+  "computedAt": "2026-12-23T10:46:23.254617+00:00",
+  "commitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
   "assertions": [
     {
       "name": "reproduces_probeA_perparity_pass_and_40pct_split",
@@ -42,7 +42,7 @@
       "expected": 1.0,
       "passed": true,
       "tolerance": "0.5",
-      "source": "raw dlog-Padé at Method A's OWN per-parity s* FAILS both parities (odd gap 0.5095015117367749, even gap 0.47944637984705585) while the conformal estimator passes — the PASS/FAIL discrepancy is driven by the conformal map (Probe B's raw-Padé low bias)"
+      "source": "raw dlog-Padé at Method A's OWN per-parity s* FAILS both parities (odd gap 0.509501511736774954671064555818207880477090599102464306123114, even gap 0.479446379847055864549043687477483708954468448349626774708424) while the conformal estimator passes — the PASS/FAIL discrepancy is driven by the conformal map (Probe B's raw-Padé low bias)"
     },
     {
       "name": "exact_dk_over_determination_zero",
@@ -54,31 +54,40 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 99,
   "computation": "qbeta-dladder-parity-adjudication",
   "scriptFile": "qbeta_dladder_parity_adjudication_probe.py",
-  "scriptHash": "390accd0a894",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "bb3a8adb19e7",
+  "scriptCommitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_parity_adjudication_probe.py",
+      "43"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_parity_adjudication_probe.py 43"
   },
   "description": "Adjudication of the parity-split discrepancy between the two D-ladder acceleration probes on PR #3818 (bean qou-ffxw). Runs BOTH methods on the same exact d_k: Probe A (per-parity slope-zero s*, conformal dlog-Padé, gap-only gate, seeded at root-test radius) vs Probe B (shared fixed s-grid, raw dlog-Padé, gap+spread gate). Adversarial controls: C1 (single-singularity, no parity structure → does A falsely split 40% apart?), C2 (known two-structure → is B merely underpowered?), C3 (stability of A's real radii across orders/margins/truncation), C4a (seed-sensitivity — is A's gate self-referential?), C4b/C4c (ingredient swaps: raw-Padé at A's s*; conformal on B's grid). Pre-stated decision rule selects A-artifact / B-underpowered / both-consistent-different-questions / undecidable-at-k21. Scope-(a): nothing wired, no fit, no tier change; both probes' machinery imported not reimplemented.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
   "parameters": {
     "KMAX": 21,
-    "gate_tolerance": 0.15,
-    "spurious_split_tol_C1": 0.2,
-    "stability_tol_C3": 0.15,
-    "seed_sensitivity_tol_C4a": 0.1
+    "gate_tolerance": "0.150000000000000000000000000000000000000000000000000000000000",
+    "spurious_split_tol_C1": "0.200000000000000000000000000000000000000000000000000000000000",
+    "stability_tol_C3": "0.150000000000000000000000000000000000000000000000000000000000",
+    "seed_sensitivity_tol_C4a": "0.100000000000000000000000000000000000000000000000000000000000"
   },
   "data": {
     "verdict_key": "undecidable-at-k21",
@@ -391,18 +400,18 @@
       "C4b_raw_pade_at_perparity_sstar": {
         "odd": {
           "s_star": "0.0346305",
-          "raw_rho_pade_w": 0.012386893338767307,
-          "rho_root_w": 0.025253683008539477,
-          "raw_gap": 0.5095015117367749,
-          "spread": 0.05334552857988128,
+          "raw_rho_pade_w": "0.0123868933387673065259596488865052347504923688697012735019299",
+          "rho_root_w": "0.0252536830085394772334431297366518734822863692098586268163233",
+          "raw_gap": "0.509501511736774954671064555818207880477090599102464306123114",
+          "spread": "0.0533455285798812784743384707298753526249177629686245526546656",
           "raw_gate_pass": false
         },
         "even": {
           "s_star": "0.46473",
-          "raw_rho_pade_w": 0.030435844770715564,
-          "rho_root_w": 0.05846822227799164,
-          "raw_gap": 0.47944637984705585,
-          "spread": 0.0661070867451362,
+          "raw_rho_pade_w": "0.0304358447707155651351713445223165299113665568874833020430081",
+          "rho_root_w": "0.0584682222779916378787444990037506053494921923693225622788086",
+          "raw_gap": "0.479446379847055864549043687477483708954468448349626774708424",
+          "spread": "0.0661070867451361936720804849179705539135989343808104344668984",
           "raw_gate_pass": false
         }
       },
@@ -410,16 +419,16 @@
         "odd": {
           "n_gate_pass_on_shared_grid": 4,
           "best": [
-            0.1,
-            0.032988930687121276,
+            "0.100000000000000000000000000000000000000000000000000000000000",
+            "0.0329889306871212790366032821246100883473202834332830351132452",
             "0.16929038"
           ]
         },
         "even": {
           "n_gate_pass_on_shared_grid": 2,
           "best": [
-            0.4,
-            0.04913804286901936,
+            "0.400000000000000000000000000000000000000000000000000000000000",
+            "0.0491380428690193639861552509873632728425478828045296028594567",
             "0.23466899"
           ]
         }
