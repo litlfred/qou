@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-021-6-conclusion.md (p. 43-44)",
     "claim_id": "s40879-023-00706-0#proposition:2.9",
-    "lean_status": "doc-cited-in-lean-unlinked-claim"
+    "lean_status": "proved-here"
   }
 }

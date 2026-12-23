@@ -117,12 +117,11 @@
    "block_id": "lem-sec-010-01",
    "block_iri": "library/arxiv-1404.0331v1/blocks/lem-sec-010-01",
    "claim_id": "arxiv-1404.0331v1#lemma:4.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq",
-    "folio/quantum-observable-universe/lean/QOU/Machinery/StrongAJFigureEight.lean:principal_of_division_minimality"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCablesOrderOne.lean:lemma_4_1"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false
   },
   {
    "kind": "proposition",
@@ -145,12 +144,11 @@
    "block_id": "prop-sec-010-02",
    "block_iri": "library/arxiv-1404.0331v1/blocks/prop-sec-010-02",
    "claim_id": "arxiv-1404.0331v1#proposition:4.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq",
-    "folio/quantum-observable-universe/lean/QOU/Machinery/StrongAJFigureEight.lean:principal_of_division_minimality"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCablesOrderOne.lean:prop_4_2"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false
   },
   {
    "kind": "proposition",
@@ -173,12 +171,11 @@
    "block_id": "prop-sec-011-01",
    "block_iri": "library/arxiv-1404.0331v1/blocks/prop-sec-011-01",
    "claim_id": "arxiv-1404.0331v1#proposition:5.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq",
-    "folio/quantum-observable-universe/lean/QOU/Machinery/StrongAJFigureEight.lean:principal_of_division_minimality"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCablesOrderOne.lean:prop_5_1"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false
   },
   {
    "kind": "proposition",
@@ -201,12 +198,11 @@
    "block_id": "prop-sec-012-01",
    "block_iri": "library/arxiv-1404.0331v1/blocks/prop-sec-012-01",
    "claim_id": "arxiv-1404.0331v1#proposition:6.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq",
-    "folio/quantum-observable-universe/lean/QOU/Machinery/StrongAJFigureEight.lean:principal_of_division_minimality"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCablesOrderOne.lean:prop_6_1"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false
   }
  ]
 }
