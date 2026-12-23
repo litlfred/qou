@@ -29,8 +29,6 @@ $$
        {\sum_\lambda w_\lambda \chi^\lambda(\beta)}.
 $$
 
-Self-dual partitions satisfy $\lambda = \lambda^T$ and contribute zero to the numerator. Only chiral pairs contribute. Type-B folded crystals structurally reduce the chirality factor.
-
-**Significance**
+Self-dual partitions satisfy $\lambda = \lambda^T$ and contribute zero to the numerator. Only chiral pairs contribute.
 
 The cancellation removes the content sums from the problem: once the Wedderburn weights are transpose-invariant, the numerator of $\langle c \rangle_\beta$ depends on $\beta$ only through the character imbalances $\chi^\lambda(\beta) - \chi^{\lambda^T}(\beta)$. Computing these for a given braid word is a separate problem, which the proposition does not address.
