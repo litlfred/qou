@@ -154,16 +154,16 @@ class WedderburnDecomp
   /-- Each `π_λ` is **central**: `π_λ ∈ Z(H_n(q))`. This was always the
   claim of this class (see the docstring above: "central idempotent
   π_λ ∈ Z(H_n(q))") and of the §9.1 partition-respecting table
-  ("Central idempotents π_λ (orthogonal, central) — asserted (class
-  axiom)"); encoding it as a field closes the docstring-vs-fields gap
-  (the `proof-claims-unencoded` pattern) and unlocks the L-3 per-λ
-  Frobenius block-orthogonality below as *derived* theorems. Its
-  discharge from the Hecke structure is the same Mathas (1999) §3.43
-  debt as `orthogonal` (§9.4 L-2). -/
+  ("Central idempotents π_λ (orthogonal, central)"); encoding it as a field
+  closes the docstring-vs-fields gap (the `proof-claims-unencoded`
+  pattern) and unlocks the L-3 per-λ Frobenius block-orthogonality below
+  as *derived* theorems. `central` and `orthogonal` are proved for
+  `H_n(q)` over a field with `q` and `q²` not roots of unity by the instance
+  `QOU.Hecke.wedderburnDecomp` (`HeckeWedderburnDecompInstance`). -/
   central : ∀ (lam : Partition n) (a : A), pi_lambda lam * a = a * pi_lambda lam
-  /-- Markov-trace central coefficient y_λ. By
-  prop:y-lambda-recipe-from-partition this is a rational function
-  in q given by `s_λ(1, Q, ..., Q^{r-1}) / Σ d_μ s_μ(...)`. -/
+  /-- Markov-trace central coefficient y_λ, the scalar of `block_scaling`.
+  In the instance `QOU.Hecke.wedderburnDecomp` it is the Ocneanu weight of
+  `λ` at the trace parameter `z`. -/
   y_lambda : Partition n → R
   /-- The complete set of partitions (all irreducible representations
   of `H_n(q)`, one for each partition `λ ⊢ n`). This equals the full
@@ -287,10 +287,9 @@ the `@[ext]` proof-irrelevance step (equal `parts` ⇒ equal `Partition`) is use
 only internally to bridge to the `parts`-keyed `orthogonal` axiom. Makes the
 block algebra directly usable.
 
-The *standing* §9.4 debt is to **discharge** the `orthogonal` axiom itself
-(and `y_lambda` uniqueness, L-1) from the algebra structure via
-character-orthogonality — Mathas (1999) §3.43, not yet in Mathlib. This lemma
-is the immediate consequence of the current axioms, not that discharge. -/
+The field `orthogonal` itself is proved for the Hecke algebra, for generic `q`,
+by the instance `QOU.Hecke.wedderburnDecomp` (`HeckeWedderburnDecompInstance`).
+This lemma is the immediate consequence of the field. -/
 theorem pi_mul_pi (lam mu : Partition n) :
     WD.pi_lambda lam * WD.pi_lambda mu
       = if lam = mu then WD.pi_lambda lam else 0 := by
