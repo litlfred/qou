@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T08:43:54.109545+00:00",
-  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "computedAt": "2026-12-23T11:51:15.324017+00:00",
+  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "assertions": [
     {
       "name": "eps_expansion_covers_six_orders_by_three_ansaetze",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 46,
+  "durationMs": 26,
   "computation": "qbeta-multi-block-eigenphase-full-eps-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_full_eps_probe.py",
-  "scriptHash": "e692c1814915",
-  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "scriptHash": "545928ac7e50",
+  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
