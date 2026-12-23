@@ -2,13 +2,13 @@
 # qou-lzis
 $schema: bean/1.0.0
 title: State Proposition 7.1 of habiro2000 in Lean as a cited result
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:43:31Z
+updated_at: 2026-12-23T17:47:41Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,7 @@ Places that cite it:
 - **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**
 - `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.
 - A Lean pull request has litlfred's yes on a card first.
+
+2026-12-23T17:47:41Z, claimed by "Prove cited information and knot results in Lean" (lane R5-N7).
+
+Reading of the source. The extracted text sets R'_n = R_n/[n]!. With that normalisation Prop 7.1 is off by a power of a - 1/a. At l = m = n = 1 the bracket of the Borromean rings gives <R_1,R_1,R_1> = (a - 1/a)^4 [3]!, and the printed value is (a - 1/a)^n [2n+1]!/[n]!. The two agree when R'_n = R_n/((a - 1/a)^n [n]!). The same normalisation is the one that makes Prop 6.2 (the twist by omega) true at x = z^2, and it matches the trefoil computation in section 9 and the Borromean sum in section 3. So the Lean statement uses R'_n = R_n/{n}! with {n}! = (a - 1/a)^n [n]!, written without fractions: <R_l,R_m,R_n> = 0 unless l = m = n, and <R_n,R_n,R_n> = (a - 1/a)^(4n) [n]!^2 [2n+1]!. Checked by hand at n = 1 only so far.
