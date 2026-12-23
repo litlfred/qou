@@ -18,10 +18,6 @@ universe u
 
 namespace SSet
 
-/-- The map to the point. -/
-def toPoint (K : SSet.{u}) : K ⟶ Δ[0] where
-  app m _ := stdSimplex.const 0 0 m
-
 theorem subsingleton_toTop_point : Subsingleton (toTop.{u}.obj Δ[0]) := by
   have : Subsingleton (TopCat.simplex.{u} 0) :=
     ⟨fun s t => (eq_bary s fun i j => by rw [Fin.subsingleton_one.elim i j]).trans

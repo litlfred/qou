@@ -110,4 +110,13 @@ theorem quasiIso_compare (k : Type u) [Ring k] (K : SSet.{u}) : QuasiIso (compar
       ((TopCat.chains k).map (toTop.map (closure (T ∪ U)).ι)).f _ w, by rw [comm_apply], by
         rw [nat, comm_apply, map_add]⟩
 
+/-- The realization of a map that is an isomorphism on homology is an isomorphism on homology. -/
+theorem quasiIso_toTop {k : Type u} [Ring k] {K L : SSet.{u}} (f : K ⟶ L)
+    (hf : QuasiIso ((chains k).map f)) : QuasiIso ((TopCat.chains k).map (toTop.map f)) := by
+  have a := quasiIso_compare k K
+  have b := quasiIso_compare k L
+  have c : QuasiIso (compare k K ≫ (TopCat.chains k).map (toTop.map f)) := by
+    rw [← compare_naturality]; infer_instance
+  exact quasiIso_of_comp_left (compare k K) _ (hφφ' := c)
+
 end SSet

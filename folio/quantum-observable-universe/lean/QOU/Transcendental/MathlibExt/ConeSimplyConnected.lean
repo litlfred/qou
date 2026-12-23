@@ -192,6 +192,78 @@ theorem simplyConnectedSpace (W' : ∀ v : V, b ⟶ ⟨inr f g v⟩)
     rw [hw (W' v) (descFun_inr f g ..), hw (W' v') (descFun_inr f g ..)]
     exact hW' v v' γ
 
+/-- The first criterion with the choice of paths in `V` left out: it is enough that `g` is surjective,
+that two points of `X` with the same image in `V` are joined by a path on which `g` is constant, and
+that the paths of `V` are constant. -/
+theorem simplyConnectedSpace_of_fibers (W : ∀ y : Y, b ⟶ ⟨incl f g y⟩)
+    (hW : ∀ (y y' : Y) (γ : Path y y'), W y ≫ pathClass (γ.map (incl f g).hom.continuous) = W y')
+    (hg : Function.Surjective g)
+    (fib : ∀ x x', g x = g x' → ∃ δ : Path x x', ∀ t, g (δ t) = g x)
+    (const : ∀ (v v' : V) (γ : Path v v') t, γ t = v) : SimplyConnectedSpace (doubleCylinder f g) := by
+  choose s hs using hg
+  refine simplyConnectedSpace W hW
+    (fun v => endSection W (s v) ≫ eqToHom (fg_congr (congrArg (inr f g) (hs v)))) (fun v v' γ => ?_)
+    fun x => ?_
+  · obtain rfl : v = v' := (const v v' γ 1).symm.trans γ.target
+    have h : γ.map (inr f g).hom.continuous = Path.refl _ :=
+      Path.ext (funext fun t => congrArg (inr f g) (const _ _ γ t))
+    exact (congrArg (_ ≫ ·) ((congrArg pathClass h).trans (pathClass_refl _))).trans
+      (Category.comp_id _)
+  · obtain ⟨δ, hδ⟩ := fib (s (g x)) x (hs _)
+    exact (endSection_eq W hW δ (hs _) hδ).symm
+
+variable (f g) in
+/-- A loop of `X` on which `g` is constant is null-homotopic in the double mapping cylinder. -/
+theorem loop_null (δ : C(I, X)) (hδ : δ 1 = δ 0) (hg : ∀ t, g (δ t) = g (δ 0)) :
+    ∃ h, mapClass (((incl f g).hom.comp f.hom).comp δ) 0 1 = eqToHom h := by
+  let G : C(I × I, doubleCylinder f g) := ⟨fun w => cyl f g (δ w.2, w.1),
+    (cyl f g).hom.continuous.comp ((δ.continuous.comp continuous_snd).prodMk continuous_fst)⟩
+  have col (u : I) (hu : δ u = δ 0) (s t : I) : mapClass G (s, u) (t, u) =
+      eqToHom (fg_congr (by change cyl f g _ = column f g (δ 0) s; rw [hu]; rfl)) ≫
+        mapClass (column f g (δ 0)) s t ≫
+        eqToHom (fg_congr (by change column f g (δ 0) t = cyl f g _; rw [hu]; rfl)) :=
+    (SSet.eq_conj (mapClass_map G (column f g (δ 0)) ⟨fun s => (s, u), by fun_prop⟩
+      (fun s => congrArg (fun q => cyl f g (q, s)) hu.symm) s t).symm)
+  obtain ⟨h, e⟩ : ∃ h, mapClass G (1, 0) (1, 1) = eqToHom h :=
+    ⟨_, mapClass_const G ((Path.refl 1).prod (seg 0 1)) fun t =>
+      (cyl_one_apply f g _).trans ((congrArg (inr f g) (hg _)).trans (cyl_one_apply f g (δ 0)).symm)⟩
+  have near : ∃ h, mapClass G (0, 0) (0, 1) = eqToHom h := by
+    rw [← mapClass_comp G (0, 0) (1, 0) (0, 1), ← mapClass_comp G (1, 0) (1, 1) (0, 1), e,
+      col 0 rfl 0 1, col 1 hδ 1 0]
+    have := mapClass_comp (column f g (δ 0)) 0 1 0
+    rw [mapClass_self] at this
+    exact ⟨fg_congr (by change cyl f g (δ 0, 0) = cyl f g (δ 1, 0); rw [hδ]),
+      by simp [reassoc_of% this]⟩
+  obtain ⟨h', e'⟩ := near
+  refine ⟨?_, (mapClass_map G (((incl f g).hom.comp f.hom).comp δ) ⟨fun t => (0, t), by fun_prop⟩
+    (fun t => (cyl_zero_apply f g (δ t)).symm) 0 1).trans ?_⟩
+  · exact fg_congr (congrArg (fun x => incl f g (f x)) hδ.symm)
+  · change _ ≫ mapClass G (0, 0) (0, 1) ≫ _ = _
+    rw [e']; simp
+
+variable (f g) in
+/-- An edge that comes from a simplicial set `K` over `X`, with equal ends and constant in `V`, is
+null-homotopic in the double mapping cylinder. -/
+theorem edge_null {K L : SSet.{u}} (k : SSet.toTop.obj K ⟶ X) (l : SSet.toTop.obj L ⟶ Y)
+    (φ : K ⟶ L) (e : k ≫ f = SSet.toTop.map φ ≫ l) (z : K _⦋1⦌)
+    (hz : k (SSet.pointOf z (vertices 1 1)) = k (SSet.pointOf z (vertices 1 0)))
+    (hg : ∀ t, g (k (SSet.pointOf z t)) = g (k (SSet.pointOf z (vertices 1 0)))) :
+    ∃ h, mapClass (SSet.along (l ≫ incl f g).hom (φ.app _ z)) (vertices 1 0) (vertices 1 1) =
+      eqToHom h := by
+  let ε := PathConnectedSpace.somePath (vertices.{u} 1 0) (vertices 1 1)
+  let δ : C(I, X) := (k.hom.comp (SSet.charMap z).hom).comp ε
+  have d (t) : δ t = k (SSet.pointOf z (ε t)) := rfl
+  obtain ⟨h, H⟩ := loop_null f g δ (by rw [d, d, ε.source, ε.target, hz])
+    (fun t => by rw [d, d, hg, ε.source])
+  have main := mapClass_map (SSet.along (l ≫ incl f g).hom (φ.app _ z))
+    (((incl f g).hom.comp f.hom).comp δ) ε (fun t => by
+      refine congrArg (incl f g) ((ConcreteCategory.congr_hom e (SSet.pointOf z (ε t))).trans ?_)
+      exact congrArg l (SSet.toTop_map_pointOf φ z (ε t))) 0 1
+  rw [H] at main
+  have m₁ := SSet.eq_eqToHom main.symm
+  refine ⟨_, SSet.eq_eqToHom ((mapClass_congr (SSet.along (l ≫ incl f g).hom (φ.app _ z))
+    ε.source ε.target).symm.trans m₁)⟩
+
 end TopCat.doubleCylinder
 
 namespace TopCat.mappingCone
@@ -245,7 +317,6 @@ theorem edge_null (x : (nerve (SingleObj P)) _⦋1⦌)
     (hx : groupHomology.bar x 0 ∈ (AcyclicCover.proj P).range) :
     ∃ h, mapClass (SSet.along (incl P).hom x) (vertices 1 0) (vertices 1 1) = eqToHom h := by
   obtain ⟨a, ha⟩ := hx
-  let f := classifyingSpace.map (AcyclicCover.proj P)
   let z := (groupHomology.barEquiv (AcyclicCover P) 1).symm fun _ => a
   have hz : (nerveMap (SingleObj.mapHom _ _ (AcyclicCover.proj P))).app _ z = x := by
     refine groupHomology.bar_injective ?_
@@ -254,58 +325,13 @@ theorem edge_null (x : (nerve (SingleObj P)) _⦋1⦌)
     have : groupHomology.bar z = fun _ => a :=
       (groupHomology.barEquiv (AcyclicCover P) 1).apply_symm_apply _
     rw [Function.comp_apply, this, Subsingleton.elim i 0, ha]
-  have val (t) : (incl P) (SSet.pointOf x t) = doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z t, 0) := by
-    rw [doubleCylinder.cyl_zero_apply]
-    refine congrArg (incl P) ?_
-    rw [← hz]
-    exact (SSet.toTop_map_pointOf _ z t).symm
-  let p := SSet.pointOf z (vertices 1 0)
-  have h₁ : SSet.pointOf z (vertices 1 1) = p := by
-    have h₀ := classifyingSpace.subsingleton_vertex (AcyclicCover P)
-    let x₀ := (groupHomology.barEquiv (AcyclicCover P) 0).symm 1
-    exact (SSet.pointOf_vertices h₀ x₀ z 1).trans (SSet.pointOf_vertices h₀ x₀ z 0).symm
-  let δ := PathConnectedSpace.somePath (vertices.{u} 1 0) (vertices 1 1)
-  let G : C(I × I, mappingCone f) :=
-    ⟨fun w => doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ w.2), w.1),
-      (doubleCylinder.cyl f (terminal.from _)).hom.continuous.comp (((SSet.charMap z).hom.continuous.comp
-        (δ.continuous.comp continuous_snd)).prodMk continuous_fst)⟩
-  have col (u : I) (hu : SSet.pointOf z (δ u) = p) (s t : I) : mapClass G (s, u) (t, u) =
-      eqToHom (fg_congr (by change doubleCylinder.cyl f (terminal.from _) _ = doubleCylinder.column f (terminal.from _) p s; rw [hu]; rfl)) ≫
-        mapClass (doubleCylinder.column f (terminal.from _) p) s t ≫
-        eqToHom (fg_congr (by change doubleCylinder.column f (terminal.from _) p t = doubleCylinder.cyl f (terminal.from _) _; rw [hu]; rfl)) := by
-    have := SSet.eq_conj (mapClass_map G (doubleCylinder.column f (terminal.from _) p) ⟨fun s => (s, u), by fun_prop⟩
-      (fun s => congrArg (fun q => doubleCylinder.cyl f (terminal.from _) (q, s)) hu.symm) s t).symm
-    exact this
-  have sub (v v' : (⊤_ TopCat.{u} : TopCat.{u})) : v = v' :=
-    (homeoOfIso terminalIsoPUnit).injective rfl
-  have far : ∃ h, mapClass G (1, 0) (1, 1) = eqToHom h :=
-    ⟨_, mapClass_const G ((Path.refl 1).prod (seg 0 1)) fun t =>
-      (doubleCylinder.cyl_one_apply f (terminal.from _) _).trans
-        ((congrArg (doubleCylinder.inr f (terminal.from _)) (sub _ _)).trans
-          (doubleCylinder.cyl_one_apply f (terminal.from _) (SSet.pointOf z (δ 0))).symm)⟩
-  have near : ∃ h, mapClass G (0, 0) (0, 1) = eqToHom h := by
-    obtain ⟨h, e⟩ := far
-    rw [← mapClass_comp G (0, 0) (1, 0) (0, 1), ← mapClass_comp G (1, 0) (1, 1) (0, 1), e,
-      col 0 (by rw [δ.source]) 0 1, col 1 (by rw [δ.target, h₁]) 1 0]
-    have := mapClass_comp (doubleCylinder.column f (terminal.from _) p) 0 1 0
-    rw [mapClass_self] at this
-    refine ⟨?_, ?_⟩
-    · exact fg_congr (by
-        change doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ 0), 0) = doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ 1), 0)
-        rw [δ.source, δ.target, h₁])
-    · simp [reassoc_of% this]
-  obtain ⟨h, e⟩ := near
-  have main := pathClass_congr (γ := δ.map (SSet.along (incl P).hom x).continuous)
-    (γ' := ((Path.refl 0).prod (seg 0 1)).map G.continuous) (fun t => by
-      change (incl P) (SSet.pointOf x (δ t)) =
-        doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ (seg 0 1 t)), 0)
-      rw [seg_zero_one, val]) (by
-      change (incl P) (SSet.pointOf x (vertices 1 0)) = doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ 0), 0)
-      rw [δ.source, val]) (by
-      change (incl P) (SSet.pointOf x (vertices 1 1)) = doubleCylinder.cyl f (terminal.from _) (SSet.pointOf z (δ 1), 0)
-      rw [δ.target, val])
-  rw [mapClass_eq, mapClass_eq, e, eqToHom_trans, eqToHom_trans] at main
-  exact ⟨_, main⟩
+  have h₀ := classifyingSpace.subsingleton_vertex (AcyclicCover P)
+  let x₀ := (groupHomology.barEquiv (AcyclicCover P) 0).symm 1
+  subst hz
+  exact doubleCylinder.edge_null (classifyingSpace.map (AcyclicCover.proj P)) (terminal.from _)
+    (𝟙 _) (𝟙 _) (nerveMap (SingleObj.mapHom _ _ (AcyclicCover.proj P))) rfl z
+    ((SSet.pointOf_vertices h₀ x₀ z 1).trans (SSet.pointOf_vertices h₀ x₀ z 0).symm)
+    fun _ => (homeoOfIso terminalIsoPUnit).injective rfl
 
 /-- **The plus construction of a perfect group is simply connected.** -/
 theorem simplyConnectedSpace (hP : commutator P = ⊤) : SimplyConnectedSpace (plusSpace P) := by

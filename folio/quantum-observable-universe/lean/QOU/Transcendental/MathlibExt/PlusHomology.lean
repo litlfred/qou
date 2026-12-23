@@ -41,28 +41,23 @@ theorem compare_naturality (f : G →* H) :
   congr 1
   rw [Iso.comp_inv_eq, Category.assoc, this, Iso.inv_hom_id_assoc]
 
+/-- The nerve of an acyclic group has the homology of a point. -/
+theorem quasiIso_toPoint (hG : Group.IsAcyclic G) :
+    QuasiIso ((SSet.chains k).map (SSet.toPoint (nerve (SingleObj G)))) := by
+  refine SSet.quasiIso_of_acyclic ⟨fun x y => (groupHomology.barEquiv G 0).injective
+    (Subsingleton.elim _ _)⟩ ((groupHomology.barEquiv G 0).symm 1) (fun n => ?_) _
+  exact (hG k k n).of_iso
+    ((HomologicalComplex.homologyFunctor _ _ (n + 1)).mapIso (groupHomology.nerveIso k G))
+
 /-- An acyclic group has an acyclic classifying space. -/
 theorem quasiIso_of_isAcyclic (hG : Group.IsAcyclic G) :
     QuasiIso ((TopCat.chains k).map (terminal.from (classifyingSpace G))) := by
-  let f : nerve (SingleObj G) ⟶ (Δ[0] : SSet.{u}) :=
-    { app := fun n _ => SSet.stdSimplex.const 0 0 n
-      naturality := fun _ _ _ => rfl }
-  have h : QuasiIso ((SSet.chains k).map f) := by
-    refine SSet.quasiIso_of_acyclic ⟨fun x y => (groupHomology.barEquiv G 0).injective
-      (Subsingleton.elim _ _)⟩ ((groupHomology.barEquiv G 0).symm 1) (fun n => ?_) f
-    exact (hG k k n).of_iso
-      ((HomologicalComplex.homologyFunctor _ _ (n + 1)).mapIso (groupHomology.nerveIso k G))
-  have a := SSet.quasiIso_compare k (nerve (SingleObj G))
-  have b := SSet.quasiIso_compare k (Δ[0] : SSet.{u})
-  have c : QuasiIso (SSet.compare k (nerve (SingleObj G)) ≫
-      (TopCat.chains k).map (SSet.toTop.map f)) := by
-    rw [← SSet.compare_naturality]; infer_instance
-  have d := quasiIso_of_comp_left (SSet.compare k (nerve (SingleObj G))) _ (hφφ' := c)
+  have d := SSet.quasiIso_toTop (k := k) _ (quasiIso_toPoint hG)
   have := SSet.contractibleSpace_toTop_stdSimplex.{u} 0
   have : ContractibleSpace (⊤_ TopCat.{u} : TopCat.{u}) :=
     (TopCat.homeoOfIso TopCat.terminalIsoPUnit.{u}).contractibleSpace
   have e := TopCat.quasiIso_of_contractible (k := k) (terminal.from (SSet.toTop.{u}.obj Δ[0]))
-  have g : terminal.from (classifyingSpace G) = SSet.toTop.map f ≫ terminal.from _ :=
+  have g : terminal.from (classifyingSpace G) = SSet.toTop.map (SSet.toPoint _) ≫ terminal.from _ :=
     Subsingleton.elim _ _
   rw [g, Functor.map_comp]
   infer_instance

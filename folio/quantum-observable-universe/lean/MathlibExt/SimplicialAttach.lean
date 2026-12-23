@@ -23,6 +23,10 @@ universe u
 
 namespace SSet
 
+/-- The map to the point. -/
+def toPoint (K : SSet.{u}) : K ⟶ Δ[0] where
+  app m _ := stdSimplex.const 0 0 m
+
 variable {k : Type u} [Ring k] {F' K' F K : SSet.{u}} {m n l : ℕ}
 
 /-- `K` is obtained from `F` by attaching the simplex `y` along its boundary. -/
