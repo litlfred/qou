@@ -705,6 +705,214 @@ theorem loc_far (i j : Fin m) (b c : Bool) (hij : i.val + 2 ≤ j.val ∨ j.val 
   rw [h0, h1, others2_comm]
   exact ReidemeisterEquiv.of_eq (.refl _) rfl (code_ext (by simp [cd, ← Multiset.singleton_add]; abel) rfl)
 
+/-! ### The braid relation -/
+
+omit [DecidableEq E] in
+theorem split_one {s : Multiset (Fin (m + 1))} (hs : s.Nodup) {q : Fin (m + 1)} (hq : q ∈ s) :
+    s = s.filter (fun p => p ≠ q) + {q} := by
+  refine (Multiset.filter_add_not (fun p => p ≠ q) s).symm.trans ?_
+  congr 1
+  refine Multiset.Nodup.ext (hs.filter _) (Multiset.nodup_singleton _) |>.2 fun p => ?_
+  simp only [Multiset.mem_filter, ne_eq, not_not, Multiset.mem_singleton]
+  constructor
+  · exact fun h => h.2
+  · rintro rfl; exact ⟨hq, rfl⟩
+
+/-- The strands other than three consecutive ones, as a list. -/
+def others3 (i j : Fin m) : List (Fin (m + 1)) :=
+  (List.finRange (m + 1)).filter fun p => decide (p ≠ i.castSucc ∧ p ≠ i.succ ∧ p ≠ j.succ)
+
+omit [DecidableEq E] in
+theorem mem_others3 {i j : Fin m} {p : Fin (m + 1)} :
+    p ∈ others3 i j ↔ p ≠ i.castSucc ∧ p ≠ i.succ ∧ p ≠ j.succ := by simp [others3]
+
+omit [DecidableEq E] in
+theorem others3_nodup (i j : Fin m) : (others3 i j).Nodup := (List.nodup_finRange _).filter _
+
+omit [DecidableEq E] in
+/-- The strands a letter does not touch, when the next letter is on the next strand. -/
+theorem others_succ_split {i j : Fin m} (hj : j.val = i.val + 1) :
+    others i = ↑(others3 i j) + {j.succ} ∧ others j = ↑(others3 i j) + {i.castSucc} := by
+  have hb : j.castSucc = i.succ := Fin.ext (by simp [hj])
+  constructor
+  · have hq : j.succ ∈ others i := mem_others.2 ⟨fun e => by simp [Fin.ext_iff] at e; omega,
+      fun e => by simp [Fin.ext_iff] at e; omega⟩
+    have nd : (others i).Nodup := Finset.nodup _
+    refine (split_one nd hq).trans ?_
+    congr 1
+    refine Multiset.Nodup.ext (nd.filter _) (Multiset.coe_nodup.2 (others3_nodup i j))
+      |>.2 fun p => ?_
+    simp only [Multiset.mem_filter, mem_others, Multiset.mem_coe, mem_others3]; tauto
+  · have hq : i.castSucc ∈ others j := mem_others.2 ⟨fun e => by simp [Fin.ext_iff] at e; omega,
+      fun e => by simp [Fin.ext_iff] at e; omega⟩
+    have nd : (others j).Nodup := Finset.nodup _
+    refine (split_one nd hq).trans ?_
+    congr 1
+    refine Multiset.Nodup.ext (nd.filter _) (Multiset.coe_nodup.2 (others3_nodup i j))
+      |>.2 fun p => ?_
+    simp only [Multiset.mem_filter, mem_others, Multiset.mem_coe, mem_others3, hb]; tauto
+
+/-- Four rows `T, M₁, M₂, B` with `M₁, M₂` injective, apart from each other and from `T, B`, and
+fresh in `R`. -/
+structure Good4 (R : Code E) (T M₁ M₂ B : Fin (m + 1) → E) : Prop where
+  i1 : ∀ p q, M₁ p = M₁ q → p = q
+  i2 : ∀ p q, M₂ p = M₂ q → p = q
+  d12 : ∀ p q, M₁ p ≠ M₂ q
+  t1 : ∀ p q, M₁ p ≠ T q
+  t2 : ∀ p q, M₂ p ≠ T q
+  b1 : ∀ p q, M₁ p ≠ B q
+  b2 : ∀ p q, M₂ p ≠ B q
+  f1 : ∀ p, ¬ R.Occurs (M₁ p)
+  f2 : ∀ p, ¬ R.Occurs (M₂ p)
+
+theorem good4_of_rows {R : Code E} {ρ : ℕ → Fin (m + 1) → E} (h : Rows R ρ 3) :
+    Good4 R (ρ 0) (ρ 1) (ρ 2) (ρ 3) where
+  i1 p q e := (h.inj 1 1 p q (by omega) (by omega) e).2
+  i2 p q e := (h.inj 2 2 p q (by omega) (by omega) e).2
+  d12 p q e := by have := (h.inj 1 2 p q (by omega) (by omega) e).1; omega
+  t1 p q e := by have := (h.inj 1 0 p q (by omega) (by omega) e).1; omega
+  t2 p q e := by have := (h.inj 2 0 p q (by omega) (by omega) e).1; omega
+  b1 p q e := by have := (h.inj 1 3 p q (by omega) (by omega) e).1; omega
+  b2 p q e := by have := (h.inj 2 3 p q (by omega) (by omega) e).1; omega
+  f1 p := h.fresh 1 p (by omega) (by omega)
+  f2 p := h.fresh 2 p (by omega) (by omega)
+
+/-- The joins from `top p` to `bot p` for the strands of `S`. -/
+def js (S : Multiset (Fin (m + 1))) (top bot : Fin (m + 1) → E) : Multiset (E × E × ℤ) :=
+  S.map fun p => (top p, bot p, 0)
+
+omit [DecidableEq E] in
+theorem jn_true_eq (S : List (Fin (m + 1))) (mid bot : Fin (m + 1) → E) :
+    (↑(S.map (jn true mid bot)) : Multiset (E × E × ℤ)) = js ↑S mid bot := by
+  simp only [js, Multiset.map_coe]; rfl
+
+omit [DecidableEq E] in
+theorem jn_false_eq (S : List (Fin (m + 1))) (mid bot : Fin (m + 1) → E) :
+    (↑(S.map (jn false mid bot)) : Multiset (E × E × ℤ)) = js ↑S bot mid := by
+  simp only [js, Multiset.map_coe]; rfl
+
+theorem coe_app {α : Type*} (O : List α) (u : α) : (↑(O ++ [u]) : Multiset α) = ↑O + {u} := by
+  rw [← Multiset.coe_add]; rfl
+
+/-- **Three levels in normal form.** Three levels whose joins run along `O` and `u`, `O` and `v`,
+`O` and `u`, are contracted to their three crossings and the joins from the top row to the bottom row
+along `O`. -/
+theorem tri_nf [Fintype E] (R : Code E) {T M₁ M₂ B : Fin (m + 1) → E} (hg : Good4 R T M₁ M₂ B)
+    (u v : Fin (m + 1)) (O : List (Fin (m + 1))) (hO : O.Nodup) (hOu : u ∉ O) (hOv : v ∉ O)
+    (huv : u ≠ v) (C₁ C₂ C₃ : Crossing E)
+    (h2u : (cd {C₂, C₃} 0 : Code E).Occurs (M₂ u)) (h1u : (cd {C₁, C₂} 0 : Code E).Occurs (M₁ u))
+    (h2v : (cd {C₃} 0 : Code E).Occurs (M₂ v)) :
+    ReidemeisterEquiv ⟨E, R + cd {C₁} (js (↑O + {u}) T M₁) + cd {C₂} (js (↑O + {v}) M₁ M₂) +
+        cd {C₃} (js (↑O + {u}) M₂ B)⟩
+      ⟨E, R + cd 0 (js ↑O T B) + (((cd {C₁, C₂, C₃} 0 : Code E).map (rn (O ++ [u]) M₂ B)).map
+        (rn (O ++ [u]) M₁ T)).map (rn [v] M₂ M₁)⟩ := by
+  set S := O ++ [u]
+  have hS : S.Nodup := List.nodup_append.2 ⟨hO, List.nodup_singleton _, by simpa using fun a ha (h : a = u) => hOu (h ▸ ha)⟩
+  have memS : ∀ p, p ∈ S ↔ p ∈ O ∨ p = u := fun p => by simp [S]
+  have hSc : (↑S : Multiset (Fin (m + 1))) = ↑O + {u} := coe_app O u
+  have xs3 : ∀ x, x ∈ (cd {C₁, C₂, C₃} 0 : Code E).xs ↔ x = C₁ ∨ x = C₂ ∨ x = C₃ := fun x => by
+    simp [cd]
+  have hvS : v ∉ S := fun h => ((memS v).1 h).elim hOv (Ne.symm huv)
+  set fA := rn S M₂ B
+  set fB := rn S M₁ T
+  set fC := rn [v] M₂ M₁
+  have A1 : ∀ p, fA (M₁ p) = M₁ p := fun p => rn_of_not_mem fun q _ e => hg.d12 p q e.symm
+  have AT : ∀ p, fA (T p) = T p := fun p => rn_of_not_mem fun q _ e => hg.t2 q p e
+  have A2 : ∀ p ∈ S, fA (M₂ p) = B p := fun p hp => rn_mid (fun a _ b _ e => hg.i2 a b e) hp
+  have A2' : ∀ p, p ∉ S → fA (M₂ p) = M₂ p := fun p hp =>
+    rn_of_not_mem fun q hq e => hp (hg.i2 q p e ▸ hq)
+  have BT : ∀ p, fB (T p) = T p := fun p => rn_of_not_mem fun q _ e => hg.t1 q p e
+  have BB : ∀ p, fB (B p) = B p := fun p => rn_of_not_mem fun q _ e => hg.b1 q p e
+  have B2 : ∀ p, fB (M₂ p) = M₂ p := fun p => rn_of_not_mem fun q _ e => hg.d12 q p e
+  have B1 : ∀ p ∈ S, fB (M₁ p) = T p := fun p hp => rn_mid (fun a _ b _ e => hg.i1 a b e) hp
+  have B1' : ∀ p, p ∉ S → fB (M₁ p) = M₁ p := fun p hp =>
+    rn_of_not_mem fun q hq e => hp (hg.i1 q p e ▸ hq)
+  -- contract the joins of the third level
+  set K : Code E := cd {C₁, C₂, C₃} (js (↑O + {u}) T M₁ + js (↑O + {v}) M₁ M₂)
+  have hK : ∀ p ∈ S, K.Occurs (M₂ p) := by
+    intro p hp
+    rcases (memS p).1 hp with hp | rfl
+    · refine .inr ⟨(M₁ p, M₂ p, 0), ?_, .inr rfl⟩
+      exact Multiset.mem_add.2 (.inr (Multiset.mem_map.2 ⟨p, Multiset.mem_add.2 (.inl (Multiset.mem_coe.2 hp)), rfl⟩))
+    · rcases h2u with ⟨x, hx, hm⟩ | ⟨_, hj, _⟩
+      · refine .inl ⟨x, (xs3 x).2 ?_, hm⟩
+        simp only [cd, Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx; tauto
+      · simp [cd] at hj
+  have keyA := absorbRow R K true S hS M₂ B (fun p _ q _ e => hg.i2 p q e) (fun p _ q _ => hg.b2 p q)
+    (fun p _ => hg.f2 p) hK
+  have eA : R + cd {C₁} (js (↑O + {u}) T M₁) + cd {C₂} (js (↑O + {v}) M₁ M₂) +
+      cd {C₃} (js (↑O + {u}) M₂ B) = R + K + cd 0 ↑(S.map (jn true M₂ B)) := by
+    rw [jn_true_eq, hSc]
+    refine code_ext ?_ ?_
+    · simp [K, cd, ← Multiset.singleton_add]; abel
+    · simp only [K, cd, add_js, add_zero, zero_add, add_assoc]
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq keyA eA rfl) ?_
+  -- contract the joins of the first level
+  set K₂ : Code E := (cd {C₁, C₂, C₃} (js (↑O + {v}) M₁ M₂)).map fA
+  have eB : K.map fA = K₂ + cd 0 ↑(S.map (jn false M₁ T)) := by
+    rw [jn_false_eq, hSc]
+    refine code_ext ?_ ?_
+    · simp [K, K₂, Code.map, cd]
+    · simp only [K, K₂, Code.map, cd, add_js, Multiset.map_add]
+      rw [add_comm]; congr 1
+      simp only [js, Multiset.map_map]
+      refine Multiset.map_congr rfl fun p _ => ?_
+      simp [Prod.map, A1, AT]
+  have hK₂ : ∀ p ∈ S, K₂.Occurs (M₁ p) := by
+    intro p hp
+    rw [← A1 p]
+    refine occurs_map_of _ ?_
+    rcases (memS p).1 hp with hp | rfl
+    · refine .inr ⟨(M₁ p, M₂ p, 0), ?_, .inl rfl⟩
+      show _ ∈ js (↑O + {v}) M₁ M₂
+      exact Multiset.mem_map.2 ⟨p, Multiset.mem_add.2 (.inl (Multiset.mem_coe.2 hp)), rfl⟩
+    · rcases h1u with ⟨x, hx, hm⟩ | ⟨_, hj, _⟩
+      · refine .inl ⟨x, ?_, hm⟩
+        have := (xs3 x).2
+        simp only [cd, Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx this ⊢; tauto
+      · simp [cd] at hj
+  have keyB := absorbRow R K₂ false S hS M₁ T (fun p _ q _ e => hg.i1 p q e) (fun p _ q _ => hg.t1 p q)
+    (fun p _ => hg.f1 p) hK₂
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq keyB (by rw [eB]; exact code_ext (by simp [add_assoc]) (by simp [add_assoc])) rfl) ?_
+  -- contract the remaining join of the second level
+  set K₃ : Code E := ((cd {C₁, C₂, C₃} 0 : Code E).map fA).map fB
+  have eC : K₂.map fB = cd 0 (js ↑O T B) + (K₃ + cd 0 ↑([v].map (jn false M₂ M₁))) := by
+    refine code_ext ?_ ?_
+    · simp [K₂, K₃, Code.map, cd]
+    · simp only [K₂, K₃, Code.map, cd, js, Multiset.map_add, Multiset.map_map, Multiset.map_zero,
+        zero_add, List.map_cons, List.map_nil, Multiset.map_singleton]
+      congr 1
+      · refine Multiset.map_congr rfl fun p hp => ?_
+        have hpS : p ∈ S := (memS p).2 (.inl (Multiset.mem_coe.1 hp))
+        simp [Prod.map, A1, A2 p hpS, B1 p hpS, BB]
+      · simp [Prod.map, jn, A1, A2' v hvS, B1' v hvS, B2]
+  have hR3 : ¬ (R + cd 0 (js ↑O T B)).Occurs (M₂ v) := by
+    intro h
+    rw [occurs_add] at h
+    rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+    · exact hg.f2 v h
+    · simp [cd] at h
+    · simp only [cd, js, Multiset.mem_map] at hj
+      obtain ⟨q, _, rfl⟩ := hj
+      rcases hm with hm | hm
+      · exact hg.t2 v q hm.symm
+      · exact hg.b2 v q hm.symm
+  have hK₃ : (K₃ : Code E).Occurs (M₂ v) := by
+    rw [← B2 v, ← A2' v hvS]
+    refine occurs_map_of _ (occurs_map_of _ ?_)
+    rcases h2v with ⟨x, hx, hm⟩ | ⟨_, hj, _⟩
+    · refine .inl ⟨x, (xs3 x).2 ?_, hm⟩
+      simp only [cd, Multiset.mem_singleton] at hx; tauto
+    · simp [cd] at hj
+  have keyC := absorbRow (R + cd 0 (js ↑O T B)) K₃ false [v] (List.nodup_singleton _) M₂ M₁
+    (fun p hp q hq _ => by simp at hp hq; rw [hp, hq]) (fun p _ q _ => hg.d12 q p |>.symm)
+    (fun p hp => by simp at hp; rw [hp]; exact hR3) (fun p hp => by simp at hp; rw [hp]; exact hK₃)
+  refine ReidemeisterEquiv.of_eq keyC (by rw [eC]; exact code_ext (by simp [add_assoc]) (by simp [add_assoc])) ?_
+  have : (R + cd 0 (js ↑O T B)).map fC = R + cd 0 (js ↑O T B) := by
+    refine Code.map_eq_self_of_occurs _ _ fun e he => ?_
+    exact rn_of_not_mem fun q hq e' => hR3 (by simp at hq; rw [hq] at e'; rw [e']; exact he)
+  rfl
+
 end Markov
 
 end PLDiagram
