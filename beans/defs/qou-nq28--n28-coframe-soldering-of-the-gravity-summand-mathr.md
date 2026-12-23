@@ -9,7 +9,7 @@ tags:
     - named-choices
     - decision-log
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-23T11:10:00Z
+updated_at: 2026-12-23T10:32:17Z
 parent: qou-nt07
 blocked_by:
     - qou-nq46
