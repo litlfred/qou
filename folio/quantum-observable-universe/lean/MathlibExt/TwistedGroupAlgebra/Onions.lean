@@ -257,10 +257,13 @@ theorem onion_isStrongInvolution (n : ℕ) :
   obtain ⟨h1, -, h3⟩ := onionCochain_standard (R := R) n
   exact isStrongInvolution_diag_of _ onion_sq (by simp) (fun x hx => by rw [h1 x hx]; simp) h3
 
-/-- Over a field with `2 ≠ 0` and `2ⁿ ≠ 2`, the `2ⁿ`-onions are simple. -/
-theorem onion_isSimpleRing (hR : IsField R) (h2 : (2 : R) ≠ 0) (n : ℕ) (hn : (2 : R) ^ n ≠ 2) :
-    IsSimpleRing (Onion R n) := by
-  refine isSimpleRing_of_isStrongInvolution hR _ (onion_isStrongInvolution n) h2 ?_
+/-- Over a commutative ring in which `2` and `2ⁿ - 2` are invertible, the two-sided ideals of the
+`2ⁿ`-onions are the ideals of the ring, and the onions are simple if and only if it is a field. -/
+theorem onion_isSimpleRing_iff [Nontrivial R] (h2 : IsUnit (2 : R)) (n : ℕ)
+    (hn : IsUnit ((2 : R) ^ n - 2)) :
+    Function.Bijective (coeffIdeal (onionCochain R n)) ∧
+      (IsSimpleRing (Onion R n) ↔ IsField R) := by
+  refine isSimpleRing_iff_of_isStrongInvolution _ (onion_isStrongInvolution n) h2 ?_
   have : Nat.card (Multiplicative (Fin n → ZMod 2)) = 2 ^ n := by
     change Nat.card (Fin n → ZMod 2) = 2 ^ n
     simp
