@@ -2,13 +2,13 @@
 # qou-slfm
 $schema: bean/1.0.0
 title: Length/Time Reconciliation (Reeb Flow, Computation Time, E = m c_q^2, L_cal) & Bekenstein-Hawking Entropy via Light-Cone (LCQ) Approach
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-23T09:13:00Z
+updated_at: 2026-12-23T11:37:00Z
 parent: qou-s028
 ---
 
@@ -60,3 +60,5 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `QOU/Core/HorizonLockContent.lean`, sorry-free. Over a commutative ring with 2π, ħ, c units, the three laws of LCQHorizonPunctureAreaConjecture have exactly one solution (S, B, A) for every puncture entropy s, so the class as stated is satisfiable for every s and does not restrict it. Exact extensivity S = N·s fails for the Catalan singlet count over every nontrivial commutative ring. Open: an area defined independently of the laws. Without it the conjecture has no content to prove or refute.
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+
+2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.
