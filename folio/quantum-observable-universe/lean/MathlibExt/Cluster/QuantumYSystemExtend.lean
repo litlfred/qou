@@ -62,6 +62,121 @@ theorem window_three (hqp : q * p = 1) {y₀ y₈ : A} {y₁ y₂ y₃ y₄ y₅
   rw [← h₁] at h1
   exact y₂.isUnit.mul_right_cancel h1
 
+/-! ### Closing the window -/
+
+theorem cancel (hqp : q * p = 1) (n : ℕ) {a b : A} (h : 1 + q ^ n • a = 1 + q ^ n • b) : a = b := by
+  have h1 := congrArg (p ^ n • ·) (add_left_cancel h)
+  simpa only [smul_smul, ← mul_pow, mul_comm p, hqp, one_pow, one_smul] using h1
+
+theorem wrap_one (hqp : q * p = 1) {y0 y1 y2 y3 y4 f g : Aˣ}
+    (L : LaurentPair (q ^ 2) (p ^ 2) (y1 : A) (y1⁻¹ : Aˣ) (y2 : A) (y2⁻¹ : Aˣ))
+    (L' : LaurentPair (q ^ 2) (p ^ 2) (y2 : A) (y2⁻¹ : Aˣ) (y3 : A) (y3⁻¹ : Aˣ))
+    (hf : (f : A) = 1 + q • (y0 : A)) (hg : (g : A) = 1 + q • (y4 : A))
+    (h1 : (y0 : A) * y2 = 1 + q • (y1 : A)) (h2 : (y1 : A) * y3 = 1 + q • (y2 : A))
+    (h3 : (y2 : A) * y4 = 1 + q • (y3 : A)) :
+    (y4 : A) * y1 = f ∧ (y3 : A) * y0 = g := by
+  have hA : (y4 : A) = f * (y1⁻¹ : Aˣ) :=
+    window_one hqp L (by rw [Units.inv_mul_cancel_right, hf]) h1 h2 h3
+  have hB : ((y3⁻¹ : Aˣ) : A) * g = y0 :=
+    window_one hqp L' h1 h2 h3 (by rw [Units.mul_inv_cancel_left, hg])
+  exact ⟨by rw [hA, Units.inv_mul_cancel_right], by rw [← hB, Units.mul_inv_cancel_left]⟩
+
+theorem wrap_two_even (hqp : q * p = 1) {y0 y1 y2 y3 y4 y5 f g : Aˣ}
+    (L : LaurentPair (q ^ 4) (p ^ 4) (y1 : A) (y1⁻¹ : Aˣ) (y2 : A) (y2⁻¹ : Aˣ))
+    (L' : LaurentPair (q ^ 4) (p ^ 4) (y3 : A) (y3⁻¹ : Aˣ) (y4 : A) (y4⁻¹ : Aˣ))
+    (hf : (f : A) = 1 + q ^ 2 • (y0 : A))
+    (hg : (g : A) = (1 + q • (y5 : A)) * (1 + q ^ 3 • (y5 : A)))
+    (h1 : (y0 : A) * y2 = (1 + q • (y1 : A)) * (1 + q ^ 3 • (y1 : A)))
+    (h2 : (y1 : A) * y3 = 1 + q ^ 2 • (y2 : A))
+    (h3 : (y2 : A) * y4 = (1 + q • (y3 : A)) * (1 + q ^ 3 • (y3 : A)))
+    (h4 : (y3 : A) * y5 = 1 + q ^ 2 • (y4 : A)) :
+    (y5 : A) * y1 = f ∧ (y4 : A) * y0 = g := by
+  have hA : (y5 : A) = f * (y1⁻¹ : Aˣ) := window_two hqp L
+    (by rw [Units.inv_mul_cancel_right, hf]) h1 h2 h3 h4
+  have hA' : (y5 : A) * y1 = f := by rw [hA, Units.inv_mul_cancel_right]
+  refine ⟨hA', ?_⟩
+  let e : Aˣ := y4⁻¹ * g
+  have he : (y4 : A) * e = g := by
+    rw [← Units.val_mul]; exact congrArg _ (mul_inv_cancel_left _ _)
+  have hw := window_two hqp (y₀ := (y1 : A)) (y₆ := (y5⁻¹ : Aˣ) * (1 + q ^ 2 • (e : A))) L'
+    h2 h3 h4 (he.trans hg) (Units.mul_inv_cancel_left _ _)
+  have h1 : (y5 : A) * y1 = 1 + q ^ 2 • (e : A) := by rw [← hw, Units.mul_inv_cancel_left]
+  rw [hA', hf] at h1
+  rw [cancel hqp 2 h1, he]
+
+theorem wrap_two_odd (hqp : q * p = 1) {y0 y1 y2 y3 y4 y5 f g : Aˣ}
+    (L : LaurentPair (q ^ 4) (p ^ 4) (y2 : A) (y2⁻¹ : Aˣ) (y3 : A) (y3⁻¹ : Aˣ))
+    (L' : LaurentPair (q ^ 4) (p ^ 4) (y0 : A) (y0⁻¹ : Aˣ) (y1 : A) (y1⁻¹ : Aˣ))
+    (hf : (f : A) = (1 + q • (y0 : A)) * (1 + q ^ 3 • (y0 : A)))
+    (hg : (g : A) = 1 + q ^ 2 • (y5 : A))
+    (h1 : (y0 : A) * y2 = 1 + q ^ 2 • (y1 : A))
+    (h2 : (y1 : A) * y3 = (1 + q • (y2 : A)) * (1 + q ^ 3 • (y2 : A)))
+    (h3 : (y2 : A) * y4 = 1 + q ^ 2 • (y3 : A))
+    (h4 : (y3 : A) * y5 = (1 + q • (y4 : A)) * (1 + q ^ 3 • (y4 : A))) :
+    (y5 : A) * y1 = f ∧ (y4 : A) * y0 = g := by
+  have hB : ((y4⁻¹ : Aˣ) : A) * g = y0 := window_two hqp L
+    h1 h2 h3 h4 (by rw [Units.mul_inv_cancel_left, hg])
+  have hB' : (y4 : A) * y0 = g := by rw [← hB, Units.mul_inv_cancel_left]
+  refine ⟨?_, hB'⟩
+  let e : Aˣ := f * y1⁻¹
+  have he : (e : A) * y1 = f := by
+    rw [← Units.val_mul]; exact congrArg _ (inv_mul_cancel_right _ _)
+  have hw := window_two hqp (y₀ := (1 + q ^ 2 • (e : A)) * (y0⁻¹ : Aˣ)) L'
+    (Units.inv_mul_cancel_right _ _) (he.trans hf) h1 h2 h3
+  have h1 : (y4 : A) * y0 = 1 + q ^ 2 • (e : A) := by rw [hw, Units.inv_mul_cancel_right]
+  rw [hB', hg] at h1
+  rw [cancel hqp 2 h1, he]
+
+theorem wrap_three_even (hqp : q * p = 1) {y0 y1 y2 y3 y4 y5 y6 y7 f g : Aˣ}
+    (L : LaurentPair (q ^ 6) (p ^ 6) (y3 : A) (y3⁻¹ : Aˣ) (y4 : A) (y4⁻¹ : Aˣ))
+    (L' : LaurentPair (q ^ 6) (p ^ 6) (y5 : A) (y5⁻¹ : Aˣ) (y6 : A) (y6⁻¹ : Aˣ))
+    (hf : (f : A) = 1 + q ^ 3 • (y0 : A))
+    (hg : (g : A) = (1 + q • (y7 : A)) * (1 + q ^ 3 • (y7 : A)) * (1 + q ^ 5 • (y7 : A)))
+    (h1 : (y0 : A) * y2 = (1 + q • (y1 : A)) * (1 + q ^ 3 • (y1 : A)) * (1 + q ^ 5 • (y1 : A)))
+    (h2 : (y1 : A) * y3 = 1 + q ^ 3 • (y2 : A))
+    (h3 : (y2 : A) * y4 = (1 + q • (y3 : A)) * (1 + q ^ 3 • (y3 : A)) * (1 + q ^ 5 • (y3 : A)))
+    (h4 : (y3 : A) * y5 = 1 + q ^ 3 • (y4 : A))
+    (h5 : (y4 : A) * y6 = (1 + q • (y5 : A)) * (1 + q ^ 3 • (y5 : A)) * (1 + q ^ 5 • (y5 : A)))
+    (h6 : (y5 : A) * y7 = 1 + q ^ 3 • (y6 : A)) :
+    (y7 : A) * y1 = f ∧ (y6 : A) * y0 = g := by
+  have hA : (y7 : A) = f * (y1⁻¹ : Aˣ) := window_three hqp L
+    (by rw [Units.inv_mul_cancel_right, hf]) h1 h2 h3 h4 h5 h6
+  have hA' : (y7 : A) * y1 = f := by rw [hA, Units.inv_mul_cancel_right]
+  refine ⟨hA', ?_⟩
+  let e : Aˣ := y6⁻¹ * g
+  have he : (y6 : A) * e = g := by
+    rw [← Units.val_mul]; exact congrArg _ (mul_inv_cancel_left _ _)
+  have hw := window_three hqp (y₀ := (y1 : A)) (y₈ := (y7⁻¹ : Aˣ) * (1 + q ^ 3 • (e : A))) L'
+    h2 h3 h4 h5 h6 (he.trans hg) (Units.mul_inv_cancel_left _ _)
+  have h1 : (y7 : A) * y1 = 1 + q ^ 3 • (e : A) := by rw [← hw, Units.mul_inv_cancel_left]
+  rw [hA', hf] at h1
+  rw [cancel hqp 3 h1, he]
+
+theorem wrap_three_odd (hqp : q * p = 1) {y0 y1 y2 y3 y4 y5 y6 y7 f g : Aˣ}
+    (L : LaurentPair (q ^ 6) (p ^ 6) (y4 : A) (y4⁻¹ : Aˣ) (y5 : A) (y5⁻¹ : Aˣ))
+    (L' : LaurentPair (q ^ 6) (p ^ 6) (y2 : A) (y2⁻¹ : Aˣ) (y3 : A) (y3⁻¹ : Aˣ))
+    (hf : (f : A) = (1 + q • (y0 : A)) * (1 + q ^ 3 • (y0 : A)) * (1 + q ^ 5 • (y0 : A)))
+    (hg : (g : A) = 1 + q ^ 3 • (y7 : A))
+    (h1 : (y0 : A) * y2 = 1 + q ^ 3 • (y1 : A))
+    (h2 : (y1 : A) * y3 = (1 + q • (y2 : A)) * (1 + q ^ 3 • (y2 : A)) * (1 + q ^ 5 • (y2 : A)))
+    (h3 : (y2 : A) * y4 = 1 + q ^ 3 • (y3 : A))
+    (h4 : (y3 : A) * y5 = (1 + q • (y4 : A)) * (1 + q ^ 3 • (y4 : A)) * (1 + q ^ 5 • (y4 : A)))
+    (h5 : (y4 : A) * y6 = 1 + q ^ 3 • (y5 : A))
+    (h6 : (y5 : A) * y7 = (1 + q • (y6 : A)) * (1 + q ^ 3 • (y6 : A)) * (1 + q ^ 5 • (y6 : A))) :
+    (y7 : A) * y1 = f ∧ (y6 : A) * y0 = g := by
+  have hB : ((y6⁻¹ : Aˣ) : A) * g = y0 := window_three hqp L
+    h1 h2 h3 h4 h5 h6 (by rw [Units.mul_inv_cancel_left, hg])
+  have hB' : (y6 : A) * y0 = g := by rw [← hB, Units.mul_inv_cancel_left]
+  refine ⟨?_, hB'⟩
+  let e : Aˣ := f * y1⁻¹
+  have he : (e : A) * y1 = f := by
+    rw [← Units.val_mul]; exact congrArg _ (inv_mul_cancel_right _ _)
+  have hw := window_three hqp (y₀ := (1 + q ^ 3 • (e : A)) * (y0⁻¹ : Aˣ)) L'
+    (Units.inv_mul_cancel_right _ _) (he.trans hf) h1 h2 h3 h4 h5
+  have h1 : (y6 : A) * y0 = 1 + q ^ 3 • (e : A) := by rw [hw, Units.inv_mul_cancel_right]
+  rw [hB', hg] at h1
+  rw [cancel hqp 3 h1, he]
+
 end Window
 
 end MathlibExt.Cluster.QuantumYSystem
