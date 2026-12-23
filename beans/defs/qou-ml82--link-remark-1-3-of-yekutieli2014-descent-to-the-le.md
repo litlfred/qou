@@ -1,13 +1,13 @@
 ---
 # qou-ml82
 title: Link Remark 1.3 of yekutieli2014-descent to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:12Z
+updated_at: 2026-12-23T17:49:28Z
 parent: qou-5vkl
 ---
 
