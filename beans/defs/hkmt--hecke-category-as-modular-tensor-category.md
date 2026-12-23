@@ -2,13 +2,13 @@
 # hkmt
 $schema: bean/1.0.0
 title: 'BWH-1: the root-of-unity Hecke/TL quotient is a modular tensor category (S,T from Markov trace)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-12-18T00:00:00Z
+updated_at: 2026-12-23T08:25:00Z
 parent: qou-rtxm
 ---
 
@@ -168,3 +168,5 @@ Still open (the whole of what remains): no `ModularCategory` notion exists in Ma
 - 2026-12-23 PROVED (same thread): the Temperley-Lieb ribbon category is modular in the sense of Turaev II.1.4 over any commutative ring with [1..k+1], 2(k+2) units, [k+2] = 0, (-A^2)^(k+2) = -1 (`TLGluedModular.isModularFamily`), at every primitive 2(k+2)-th root -A^2 in a domain, and with an explicit example over a cyclotomic field for every k >= 1 (`exists_isModularCategory`). S_ij = (-1)^(ij) [(i+1)(j+1)] derived from the ribbon trace, S^2 = D^2 without a domain hypothesis, self-duality, domination. Standard axioms. Block prop:observable-mtc-modular; the definition's root of unity corrected to e^(i pi/N). Not on main yet, waits for the owner card.
 
 - 2026-12-23 (thread "Prove cited information and knot results in Lean"): follow-on proved: fusion rules (truncated Clebsch-Gordan), Verlinde formula, SL2(Z) relations and the Verlinde dimension in every genus, over any commutative ring (`fusion_verlinde_sl2`, `genusDim_level_two`, `genusDim_four_level_four`); general statements in `MathlibExt.IsModularData`. New block prop:observable-mtc-verlinde; the integral form of the Verlinde formula in conj:root-of-unity-truncation is corrected. On the same owner card as the modular category.
+
+- 2026-12-23: on main, PR litlfred/qou#18092 (merged 08:17Z). Done.

@@ -40,3 +40,5 @@ Open: existence of the invariant functional; PBW basis (spanning and independenc
 
 ### 2026-12-23: the structure for every n
 Thread "Prove cited information and knot results in Lean". Over any CommRing, any unit q, every n: `OqMatBialgebra` (bialgebra), `OqMatMinors` (minors as coefficients of the coaction on the quantum exterior algebra, Laplace, `comul_qdet`), `OqMatCofactor` (`minor_transpose`, cofactors, `qdet_mul_comm`), `OqMatLeibniz` (sum over permutations), `OqSL` (`instHopfAlgebraSL`, `antipode_slx`, `slCoaction_top`), collected in `quantum_volume_form`. Files and bundle: /mnt/project-files/milestone-drain-2026-12-22/round5/oqsln/. Waits for an owner card. It covers steps 2 to 9 above for n = 3; still separate: S^2(u_ij), independence of the generators, Haar weights, invariant functional, PBW basis.
+
+- 2026-12-23: the structure for every n is PR litlfred/qou#18155 (issue #18154), approved by the owner on a card. S^2 on the generators is proved too (round5/oqsln/CompactQuantumMetrics/OqSLAntipodeSq.lean), left for lane 1, which builds the Haar weights on it.
