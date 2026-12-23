@@ -25,6 +25,20 @@ namespace QOU.Core.RileyGluingPresentation
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles
 open QOU.Core.RileyIdealTriangulations QOU.Core.RileyPoincareWords QOU.Core.RileyKnotGroups
 
+/-! The entries of an explicit list. -/
+
+private theorem vec2 {α : Type*} (a b : α) :
+    ![a, b] 0 = a ∧ ![a, b] 1 = b :=
+  ⟨rfl, rfl⟩
+
+private theorem vec3 {α : Type*} (a b c : α) :
+    ![a, b, c] 0 = a ∧ ![a, b, c] 1 = b ∧ ![a, b, c] 2 = c :=
+  ⟨rfl, rfl, rfl⟩
+
+private theorem vec4 {α : Type*} (a b c d : α) :
+    ![a, b, c, d] 0 = a ∧ ![a, b, c, d] 1 = b ∧ ![a, b, c, d] 2 = c ∧ ![a, b, c, d] 3 = d :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
 variable {H : Type*} [Group H]
 
 /-- The words of the `4₁` face pairings. -/
@@ -56,24 +70,24 @@ theorem figWord_hol {x y : H}
   fin_cases r
   · change cycleHol figGluing (fun f => figWord x y f.1 f.2) (figReps 0) (figPeriod 0) = 1
     rw [cycleHol_eq, show figPeriod 0 = 6 from rfl, figGluing_exits_0]
-    simp only [figWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [figWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     calc _ = (y⁻¹ * x * y⁻¹) * ((x⁻¹ * y * x * y⁻¹) * x * (x⁻¹ * y * x * y⁻¹)⁻¹ * y⁻¹)⁻¹ * (y⁻¹ * x * y⁻¹)⁻¹ := by group
       _ = 1 := by rw [hr]; group
   · change cycleHol figGluing (fun f => figWord x y f.1 f.2) (figReps 1) (figPeriod 1) = 1
     rw [cycleHol_eq, show figPeriod 1 = 6 from rfl, figGluing_exits_1]
-    simp only [figWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [figWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
   · change cycleHol figGluing (fun f => figWord x y f.1 f.2) (figReps 2) (figPeriod 2) = 1
     rw [cycleHol_eq, show figPeriod 2 = 6 from rfl, figGluing_exits_2]
-    simp only [figWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [figWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     calc _ = (y * x * y⁻¹ * x⁻¹ * y * x⁻¹ * y⁻¹ * x) * ((x⁻¹ * y * x * y⁻¹) * x * (x⁻¹ * y * x * y⁻¹)⁻¹ * y⁻¹) * (y * x * y⁻¹ * x⁻¹ * y * x⁻¹ * y⁻¹ * x)⁻¹ := by group
       _ = 1 := by rw [hr]; group
   · change cycleHol figGluing (fun f => figWord x y f.1 f.2) (figReps 3) (figPeriod 3) = 1
     rw [cycleHol_eq, show figPeriod 3 = 6 from rfl, figGluing_exits_3]
-    simp only [figWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [figWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
 
@@ -85,34 +99,34 @@ theorem ftWord_hol {x y : H}
   fin_cases r
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 0) (ftPeriod 0) = 1
     rw [cycleHol_eq, show ftPeriod 0 = 7 from rfl, ftGluing_exits_0]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 1) (ftPeriod 1) = 1
     rw [cycleHol_eq, show ftPeriod 1 = 6 from rfl, ftGluing_exits_1]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     calc _ = (y * x * y⁻¹ * x⁻¹ * y * x * y⁻¹ * x⁻¹) * ((x * y * x⁻¹ * y⁻¹ * x * y) * x * (x * y * x⁻¹ * y⁻¹ * x * y)⁻¹ * y⁻¹) * (y * x * y⁻¹ * x⁻¹ * y * x * y⁻¹ * x⁻¹)⁻¹ := by group
       _ = 1 := by rw [hr]; group
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 2) (ftPeriod 2) = 1
     rw [cycleHol_eq, show ftPeriod 2 = 7 from rfl, ftGluing_exits_2]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 3) (ftPeriod 3) = 1
     rw [cycleHol_eq, show ftPeriod 3 = 6 from rfl, ftGluing_exits_3]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     calc _ = (y * x * y⁻¹ * x⁻¹ * y * x * y⁻¹ * x⁻¹ * y⁻¹) * ((x * y * x⁻¹ * y⁻¹ * x * y) * x * (x * y * x⁻¹ * y⁻¹ * x * y)⁻¹ * y⁻¹)⁻¹ * (y * x * y⁻¹ * x⁻¹ * y * x * y⁻¹ * x⁻¹ * y⁻¹)⁻¹ := by group
       _ = 1 := by rw [hr]; group
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 4) (ftPeriod 4) = 1
     rw [cycleHol_eq, show ftPeriod 4 = 5 from rfl, ftGluing_exits_4]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
   · change cycleHol ftGluing (fun f => ftWord x y f.1 f.2) (ftReps 5) (ftPeriod 5) = 1
     rw [cycleHol_eq, show ftPeriod 5 = 5 from rfl, ftGluing_exits_5]
-    simp only [ftWord, Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons,
+    simp only [ftWord, vec2, vec3, vec4, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil]
     group
 
@@ -175,11 +189,11 @@ theorem ftReach_all {x y : H} (hgen : Subgroup.closure {x, y} = ⊤) (g : H) :
   rintro _ (rfl | rfl)
   · have h := (l01.trans l00).trans (l01.symm hwf hpp)
     convert h using 1
-    simp only [ftWord, Matrix.cons_val]
+    simp only [ftWord, vec2, vec3, vec4]
     group
   · have h := (l01.trans l12).trans (l01.symm hwf hpp)
     convert h using 1
-    simp only [ftWord, Matrix.cons_val]
+    simp only [ftWord, vec2, vec3, vec4]
     group
 
 variable {K : Type*} [Group K]

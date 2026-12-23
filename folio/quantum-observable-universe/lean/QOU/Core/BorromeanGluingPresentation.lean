@@ -26,6 +26,39 @@ namespace QOU.Core.BorromeanGluing
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles
 open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
 
+/-! The entries of an explicit list. -/
+
+private theorem vec3 {α : Type*} (a b c : α) :
+    ![a, b, c] 0 = a ∧ ![a, b, c] 1 = b ∧ ![a, b, c] 2 = c :=
+  ⟨rfl, rfl, rfl⟩
+
+private theorem vec4 {α : Type*} (a b c d : α) :
+    ![a, b, c, d] 0 = a ∧ ![a, b, c, d] 1 = b ∧ ![a, b, c, d] 2 = c ∧ ![a, b, c, d] 3 = d :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+private theorem vec8 {α : Type*} (a b c d e f g h : α) :
+    ![a, b, c, d, e, f, g, h] 0 = a ∧ ![a, b, c, d, e, f, g, h] 1 = b ∧ ![a, b, c, d, e, f, g, h] 2 = c ∧ ![a, b, c, d, e, f, g, h] 3 = d ∧ ![a, b, c, d, e, f, g, h] 4 = e ∧ ![a, b, c, d, e, f, g, h] 5 = f ∧ ![a, b, c, d, e, f, g, h] 6 = g ∧ ![a, b, c, d, e, f, g, h] 7 = h :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+private theorem vec16 {α : Type*} (a b c d e f g h i j k l m n o p : α) :
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 0 = a ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 1 = b ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 2 = c ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 3 = d ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 4 = e ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 5 = f ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 6 = g ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 7 = h ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 8 = i ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 9 = j ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 10 = k ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 11 = l ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 12 = m ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 13 = n ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 14 = o ∧
+    ![a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] 15 = p :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 variable {H : Type*} [Group H]
 
 /-- **Paired faces carry inverse words.** -/
@@ -40,7 +73,7 @@ theorem artin_commute {a b c : H}
   have h1 := congrFun h 1
   have h0 := congrFun h 0
   simp only [artinWord, borromeanSignedWord, List.foldl, artinStep, Fin.mk_zero, Fin.mk_one,
-    Matrix.cons_val] at h0 h1
+    vec3, vec4, vec8] at h0 h1
   have k1 : Commute (c⁻¹ * a⁻¹ * c * a) b := by
     rw [commute_iff_eq, ← mul_inv_eq_iff_eq_mul]
     refine Eq.trans ?_ h1
@@ -95,7 +128,7 @@ theorem bWord_hol {a b c : H} (h1 : Commute (c⁻¹ * a⁻¹ * c * a) b)
     rw [h2.eq, mul_inv_cancel_right]
   rw [cycleHol_eq, bExits_eq]
   fin_cases r <;> simp only [bExits, bWord, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
-    Matrix.cons_val, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil] <;> try group
+    vec4, vec8, vec16, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil] <;> try group
   · calc _ = ((c⁻¹ * a⁻¹ * c * a)⁻¹ * b * (c⁻¹ * a⁻¹ * c * a))⁻¹ * b := by group
       _ = 1 := by rw [k1, inv_mul_cancel]
   · calc _ = (c⁻¹ * a⁻¹ * c * a)⁻¹ * b * (c⁻¹ * a⁻¹ * c * a) * b⁻¹ := by group
