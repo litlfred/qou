@@ -5,21 +5,27 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 /-!
 # The Jones trace detects the kernel, and bounds the number of strands
 
-Let `s` be a unit of a commutative ring `K` (it stands for `√t`), let `δ = s + s⁻¹` be a unit, and let `τ` be the Markov
-trace on the Temperley–Lieb tower at `δ`. Jones's representation sends `σ_i` to `s² e_i − s` (`jonesRep`), and
+Let `s` be a unit of a commutative ring `K` (it stands for `√t`), let `δ = s + s⁻¹` be a unit, and
+let `τ` be the Markov trace on the Temperley–Lieb tower at `δ`. Jones's representation sends `σ_i`
+to `s² e_i − s` (`jonesRep`), and
 
   `V(closure of b) = (−δ)^m τ(b)`,   `b` a braid on `m + 1` strands,
 
-does not change under the Markov moves (`traceInvariant`); it satisfies `t⁻¹ V₊ − t V₋ = (√t − 1/√t) V₀` (`skein`), is
-`1` on the unknot, and an unlinked strand multiplies it by `−(√t + 1/√t)`.
+does not change under the Markov moves (`traceInvariant`); it satisfies
+`t⁻¹ V₊ − t V₋ = (√t − 1/√t) V₀` (`skein`), is `1` on the unknot, and an unlinked strand multiplies
+it by `−(√t + 1/√t)`.
 
-Let `K` be ordered with an involution, `star s = s⁻¹`, and let `τ` be positive. Write `r` for the representation on the
-quotient of the Temperley–Lieb algebra by the radical of the trace form (`jonesQuotRep`); this is Jones's `r_t`. Then:
+Let `K` be ordered with an involution, `star s = s⁻¹`, and let `τ` be positive. Write `r` for the
+representation on the quotient of the Temperley–Lieb algebra by the radical of the trace form
+(`jonesQuotRep`); this is Jones's `r_t`. Then:
 
-* `traceInvariant_eq_iff` (Jones 1985, Theorem 10): `V(closure of b) = (−(√t + 1/√t))^m` exactly when `r b = 1`;
-* `strands_le_of_scalar` (Theorem 8): if `δ² > 1` and `r b` is a scalar, no braid with the same closure has fewer strands;
-* `strands_le_of_dvd_exponents` (Corollary 9): if `(−t)^d = 1` this holds for every `b` in the normal closure of the
-  `d`-th powers of the generators, so for every word whose exponents are divisible by `d`.
+* `traceInvariant_eq_iff` (Jones 1985, Theorem 10): `V(closure of b) = (−(√t + 1/√t))^m` exactly
+  when `r b = 1`;
+* `strands_le_of_scalar` (Theorem 8): if `δ² > 1` and `r b` is a scalar, no braid with the same
+  closure has fewer strands;
+* `strands_le_of_dvd_exponents` (Corollary 9): if `(−t)^d = 1` this holds for every `b` in the
+  normal closure of the `d`-th powers of the generators, so for every word whose exponents are
+  divisible by `d`.
 
 The roots of unity `t = e^{2πi/k}` at which `τ` is positive are in
 `QOU.Transcendental.BraidsAndKnots.JonesBraidIndex`.
@@ -58,7 +64,8 @@ noncomputable def jonesGen {m : ℕ} (i : Fin m) : (TLFin K (loop s) m)ˣ where
     rw [show (↑s⁻¹ : K) ^ 2 * ↑s ^ 2 * loop s - ↑s⁻¹ * ↑s ^ 2 - ↑s⁻¹ ^ 2 * ↑s = 0 by
       linear_combination (loop s * (s * ↑s⁻¹ + 1) - s - ↑s⁻¹) * h, zero_smul, zero_add]
 
-/-- **Jones's representation** `σ_i ↦ t e_i − √t` of the braid group in the Temperley–Lieb algebra. -/
+/-- **Jones's representation** `σ_i ↦ t e_i − √t` of the braid group in the Temperley–Lieb algebra.
+-/
 noncomputable def jonesRep (m : ℕ) : Braid m →* (TLFin K (loop s) m)ˣ :=
   lift (jonesGen s)
     (fun i j hij => Units.ext (by
@@ -109,7 +116,8 @@ section Trace
 
 variable {K : Type*} [CommRing K] {s : Kˣ} {ε : K} (T : MarkovTower (loop s) ε) (hε : loop s * ε = 1)
 
-/-- The trace of the representation is a Markov trace on braids; both stabilisations multiply it by `−ε`. -/
+/-- The trace of the representation is a Markov trace on braids; both stabilisations multiply it by
+`−ε`. -/
 noncomputable def jonesMarkovTrace : MarkovTrace K where
   tr m b := T.τ m (jonesRep s m b)
   conj m g b := by
@@ -130,7 +138,8 @@ noncomputable def jonesMarkovTrace : MarkovTrace K where
 /-- The unit `−(√t + 1/√t)`. -/
 def negLoop : Kˣ := ⟨-loop s, -ε, by rw [neg_mul_neg, hε], by rw [neg_mul_neg, mul_comm, hε]⟩
 
-/-- **The trace invariant** of a closed braid, `(−(√t + 1/√t))^m τ(b)` for `b` on `m + 1` strands. -/
+/-- **The trace invariant** of a closed braid, `(−(√t + 1/√t))^m τ(b)` for `b` on `m + 1` strands.
+-/
 noncomputable def traceInvariant : BraidClosure → K :=
   (jonesMarkovTrace T hε).invClosure 1 (negLoop hε)
     (by change ((1 : Kˣ) : K) * -ε * -loop s = 1; rw [Units.val_one]; linear_combination hε)
@@ -179,8 +188,8 @@ instance (m : ℕ) : (traceRadical T m).IsTwoSided := ⟨fun {a} b ha y => by rw
 
 theorem mem_traceRadical {m : ℕ} {x : TLFin K (loop s) m} : x ∈ traceRadical T m ↔ ∀ y, T.τ m (x * y) = 0 := Iff.rfl
 
-/-- **Jones's `r_t`**: the representation of the braid group on the quotient of the Temperley–Lieb algebra by the radical
-of the trace form. -/
+/-- **Jones's `r_t`**: the representation of the braid group on the quotient of the Temperley–Lieb
+algebra by the radical of the trace form. -/
 noncomputable def jonesQuotRep (m : ℕ) : Braid m →* (TLFin K (loop s) m ⧸ traceRadical T m)ˣ :=
   (Units.map (Ideal.Quotient.mk (traceRadical T m)).toMonoidHom).comp (jonesRep s m)
 
@@ -227,8 +236,8 @@ theorem rev_jonesRep_mul (hs : star (s : K) = ↑s⁻¹) {m : ℕ} (b : Braid m)
 variable [PartialOrder K] [StarOrderedRing K] [NoZeroDivisors K] {T : MarkovTower (loop s) ε}
   {hs : star (s : K) = ↑s⁻¹}
 
-/-- **Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a braid `b` on `m + 1`
-strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`.
+/-- **Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a
+braid `b` on `m + 1` strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`.
 
 Cited result: s0273-0979-1985-15304-2#theorem:10 -/
 theorem traceInvariant_eq_iff {m : ℕ} (hT : Positive T (star_loop hs) m) (hε : loop s * ε = 1) (b : Braid m) :
@@ -242,8 +251,9 @@ theorem traceInvariant_eq_iff {m : ℕ} (hT : Positive T (star_loop hs) m) (hε 
     linear_combination (-ε) ^ m * h - (T.τ m (jonesRep s m b) - 1) * e
   · intro h; rw [h, mul_one]
 
-/-- **Jones 1985, Theorem 8**, for every positive trace with `(√t + 1/√t)² > 1`: if `r_t b` is a scalar of absolute value
-one, in particular if `b` is in the kernel of `r_t`, then no braid with the same closure has fewer strands than `b`. -/
+/-- **Jones 1985, Theorem 8**, for every positive trace with `(√t + 1/√t)² > 1`: if `r_t b` is a
+scalar of absolute value one, in particular if `b` is in the kernel of `r_t`, then no braid with the
+same closure has fewer strands than `b`. -/
 theorem strands_le_of_scalar (hT : ∀ m, Positive T (star_loop hs) m) (hε : loop s * ε = 1) (h1 : 1 < loop s ^ 2)
     {m : ℕ} {b : Braid m} {c : K} (hc : star c * c = 1)
     (hb : (jonesRep s m b : TLFin K (loop s) m) - c • 1 ∈ traceRadical T m)
@@ -338,9 +348,10 @@ instance (T : MarkovTower (loop s) ε) (m : ℕ) : (unitScalars T m).Normal := �
   rw [e]
   exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ hx)⟩
 
-/-- **Jones 1985, Corollary 9**, for every positive trace with `(√t + 1/√t)² > 1` and `(−t)^d = 1`: if `b` is in the normal
-closure of the `d`-th powers of the generators, for example a word whose exponents are all divisible by `d`, then no
-braid with the same closure has fewer strands than `b`. -/
+/-- **Jones 1985, Corollary 9**, for every positive trace with `(√t + 1/√t)² > 1` and `(−t)^d = 1`:
+if `b` is in the normal closure of the `d`-th powers of the generators, for example a word whose
+exponents are all divisible by `d`, then no braid with the same closure has fewer strands than `b`.
+-/
 theorem strands_le_of_dvd_exponents (hT : ∀ m, Positive T (star_loop hs) m) (hε : loop s * ε = 1)
     (h1 : 1 < loop s ^ 2) {d : ℕ} (hd : (-(s : K) ^ 2) ^ d = 1) {m : ℕ} {b : Braid m}
     (hb : b ∈ Subgroup.normalClosure (Set.range fun i : Fin m => σ i ^ d))

@@ -5,11 +5,13 @@ import HeckeTemperleyLieb.TLRectBridge
 /-!
 # Change of the base ring for Jones's representation and its trace
 
-For a ring homomorphism `φ : R → S` the Temperley–Lieb algebra over `R` maps to the one over `S` (`mapTL`). The map takes
-the representation of a braid at `√t = s` to the one at `√t = φ s` (`mapTL_jonesRep`) and is compatible with the
-unnormalised Markov trace, which exists over every commutative ring (`tau_mapTL`). An element is determined by its images:
-if a family of homomorphisms `φ_k` has no common nonzero kernel element, then an element of the Temperley–Lieb algebra
-that every `mapTL φ_k` kills is zero (`eq_zero_of_mapTL`), because the normal words are a basis over every ring.
+For a ring homomorphism `φ : R → S` the Temperley–Lieb algebra over `R` maps to the one over `S`
+(`mapTL`). The map takes the representation of a braid at `√t = s` to the one at `√t = φ s`
+(`mapTL_jonesRep`) and is compatible with the unnormalised Markov trace, which exists over every
+commutative ring (`tau_mapTL`). An element is determined by its images: if a family of homomorphisms
+`φ_k` has no common nonzero kernel element, then an element of the Temperley–Lieb algebra that every
+`mapTL φ_k` kills is zero (`eq_zero_of_mapTL`), because the normal words are a basis over every
+ring.
 -/
 
 namespace QOU.LinkCarrier
@@ -58,8 +60,8 @@ theorem mapTL_jonesRep {s : Rˣ} {s' : Sˣ} (hs : Units.map φ.toMonoidHom s = s
       rw [jonesRep_σ, map_sub, mapTL_smul, mapTL_smul, map_one, mapTL_e, map_pow]; rfl)
   exact congrArg Units.val (DFunLike.congr_fun H b)
 
-/-- The normalised trace over `S` of an element from `R` is `ε^{n+1}` times the image of the unnormalised trace over
-`R`, for which no inverse of the loop value is needed. -/
+/-- The normalised trace over `S` of an element from `R` is `ε^{n+1}` times the image of the
+unnormalised trace over `R`, for which no inverse of the loop value is needed. -/
 theorem tau_mapTL {ε : S} (T : MarkovTower δ' ε) (hε : δ' * ε = 1) {q t : R} (hqt : q * t = 1) (hδ : δ = q + t) :
     ∀ (n : ℕ) (x : TLFin R δ n), T.τ n (mapTL φ h n x) = ε ^ (n + 1) * φ (markovTr δ q t n x)
   | 0, x => by
@@ -78,23 +80,23 @@ theorem tau_mapTL {ε : S} (T : MarkovTower δ' ε) (hε : δ' * ε = 1) {q t : 
     · rw [mapTL_smul, map_smul, markovTr_smul, map_mul, hx, smul_eq_mul]; ring
     · rw [mapTL_incl, T.tr_incl, tau_mapTL T hε hqt hδ n, hinc, map_mul, h]
       linear_combination -(ε ^ (n + 1) * φ (markovTr δ q t n x)) * hε
-    · rw [map_mul (mapTL φ h (n + 1)), map_mul (mapTL φ h (n + 1)), mapTL_e, mapTL_incl, mapTL_incl, tau_incl_last_incl, ← map_mul, tau_mapTL T hε hqt hδ n,
+    · rw [map_mul (mapTL φ h (n + 1)), map_mul (mapTL φ h (n + 1)), mapTL_e, mapTL_incl, mapTL_incl,
+        tau_incl_last_incl, ← map_mul, tau_mapTL T hε hqt hδ n,
         markovTr_comm δ q t (n + 1) (incl δ n a * e R δ adjFin (Fin.last n)), ← mul_assoc (incl δ n b), ← map_mul,
-        hmar,
-        pow_succ' ε (n + 1), mul_assoc]
+        hmar, pow_succ' ε (n + 1), mul_assoc]
 
 theorem mapTL_elt {n : ℕ} (p : NormalIdx n) : mapTL φ h n (p.elt δ) = p.elt δ' := by
   rw [NormalIdx.elt, NormalIdx.elt, map_list_prod, List.map_map]
   congr 1
   exact List.map_congr_left fun i _ => mapTL_e h i
 
-/-- An element of the Temperley–Lieb algebra over `R` is zero as soon as its images under a family of ring homomorphisms
-with no common nonzero kernel element are zero. -/
+/-- An element of the Temperley–Lieb algebra over `R` is zero as soon as its images under a family
+of ring homomorphisms with no common nonzero kernel element are zero. -/
 theorem eq_zero_of_mapTL {ι : Type*} {S : ι → Type*} [∀ k, CommRing (S k)] (φ : ∀ k, R →+* S k) {δ' : ∀ k, S k}
     (h : ∀ k, φ k δ = δ' k) (hφ : ∀ c : R, (∀ k, φ k c = 0) → c = 0) {n : ℕ} {x : TLFin R δ n}
     (hx : ∀ k, mapTL (φ k) (h k) n x = 0) : x = 0 := by
   let B := HeckeTemperleyLieb.TLRect.normalBasis δ n
-  have hB (p : NormalIdx n) : B p = p.elt δ := Module.Basis.mk_apply _ _ p
+  have hB (p : NormalIdx n) : B p = p.elt δ := by simp [B, HeckeTemperleyLieb.TLRect.normalBasis]
   refine B.repr.map_eq_zero_iff.1 (Finsupp.ext fun p => hφ _ fun k => ?_)
   have e := hx k
   rw [← B.sum_repr x, map_sum] at e

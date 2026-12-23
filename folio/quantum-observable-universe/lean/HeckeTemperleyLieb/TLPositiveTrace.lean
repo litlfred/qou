@@ -6,15 +6,20 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # Positive Markov traces on the Temperley–Lieb tower
 
-Let `K` be a commutative ring with an involution (`star`) and let `δ` be fixed by it. The Temperley–Lieb algebra has one
-additive map `rev` that reverses products, is conjugate-linear and fixes every generator (`rev`). A Markov trace `τ` is
-**positive** (`Positive`) when `τ (rev x · x) ≥ 0` for every `x`; this is the positivity of Jones 1983.
+Let `K` be a commutative ring with an involution (`star`) and let `δ` be fixed by it. The
+Temperley–Lieb algebra has one additive map `rev` that reverses products, is conjugate-linear and
+fixes every generator (`rev`). A Markov trace `τ` is
+**positive** (`Positive`) when `τ (rev x · x) ≥ 0` for every `x`; this is the positivity of Jones
+1983.
 
 For a positive trace, over any ordered commutative ring with involution and without zero divisors:
 
-* `Positive.radical`: `τ (rev x · x) = 0` exactly when `x` is in the radical of the trace form (Cauchy–Schwarz);
-* `Positive.star_mul_self_le_one`: a unitary `u`, that is `rev u · u = 1`, has `star (τ u) · τ u ≤ 1`;
-* `Positive.eq_scalar_iff`: for `star c · c = 1`, a unitary `u` has `τ u = c` exactly when `u - c` is in the radical.
+* `Positive.radical`: `τ (rev x · x) = 0` exactly when `x` is in the radical of the trace form
+  (Cauchy–Schwarz);
+* `Positive.star_mul_self_le_one`: a unitary `u`, that is `rev u · u = 1`, has
+  `star (τ u) · τ u ≤ 1`;
+* `Positive.eq_scalar_iff`: for `star c · c = 1`, a unitary `u` has `τ u = c` exactly when `u - c`
+  is in the radical.
 
 No division, no completeness and no representation is used.
 -/
@@ -27,7 +32,8 @@ open QOU.MathlibExt.TemperleyLieb
 
 section Reversal
 
-/-- The opposite ring of an algebra, with the scalars acting through the involution of the base ring. -/
+/-- The opposite ring of an algebra, with the scalars acting through the involution of the base
+ring. -/
 def ConjOp (A : Type*) : Type _ := Aᵐᵒᵖ
 
 variable {K : Type*} [CommRing K] [StarRing K]
@@ -52,7 +58,8 @@ noncomputable def revHom : TemperleyLiebAlgebra K δ Adj →ₐ[K] ConjOp (Tempe
       change MulOpposite.op (e K δ Adj j * e K δ Adj i) = MulOpposite.op (e K δ Adj i * e K δ Adj j)
       rw [e_farCommute h])
 
-/-- **The reversal** of the Temperley–Lieb algebra: it reverses products, conjugates scalars and fixes the generators. -/
+/-- **The reversal** of the Temperley–Lieb algebra: it reverses products, conjugates scalars and
+fixes the generators. -/
 noncomputable def rev : TemperleyLiebAlgebra K δ Adj →+ TemperleyLiebAlgebra K δ Adj where
   toFun x := MulOpposite.unop (revHom hδ x)
   map_zero' := congrArg MulOpposite.unop (map_zero (revHom hδ))
@@ -98,7 +105,8 @@ section TraceReversal
 variable {K : Type*} [CommRing K] [StarRing K] {δ ε : K} (T : MarkovTower δ ε) (hδ : star δ = δ)
 
 omit [StarRing K] in
-/-- A property of level `n + 1` that is linear and holds on `ι a` and `ι a · e · ι b` holds everywhere. -/
+/-- A property of level `n + 1` that is linear and holds on `ι a` and `ι a · e · ι b` holds
+everywhere. -/
 theorem tau_mem_jones (n : ℕ) (P : TLFin K δ (n + 1) → Prop) (hadd : ∀ x y, P x → P y → P (x + y))
     (hsmul : ∀ (c : K) x, P x → P (c • x)) (h0 : ∀ x, P (incl δ n x))
     (h1 : ∀ a b : TLFin K δ n, P (incl δ n a * e K δ adjFin (Fin.last n) * incl δ n b)) (x : TLFin K δ (n + 1)) :
@@ -150,7 +158,8 @@ variable {T : MarkovTower δ ε} {hδ : star δ = δ} {n : ℕ}
 
 variable [StarOrderedRing K]
 
-/-- **Cauchy–Schwarz**: for a positive trace, `τ (rev x · x) = 0` puts `x` in the radical of the trace form. -/
+/-- **Cauchy–Schwarz**: for a positive trace, `τ (rev x · x) = 0` puts `x` in the radical of the
+trace form. -/
 theorem Positive.radical [NoZeroDivisors K] (hT : Positive T hδ n) (hε : star ε = ε) {x : TLFin K δ n}
     (hx : T.τ n (rev hδ x * x) = 0) (y : TLFin K δ n) : T.τ n (x * y) = 0 := by
   -- it is enough to treat `h = τ (rev z · x)` with `z = rev y`
@@ -197,7 +206,8 @@ theorem tau_one' (T : MarkovTower δ ε) : ∀ n, T.τ n 1 = 1
   | n + 1 => by rw [← map_one (incl δ n), T.tr_incl, tau_one' T n]
 
 omit [PartialOrder K] [StarOrderedRing K] in
-/-- `τ (rev (u − c) · (u − c)) = 1 + star c · c − star c · τ u − c · star (τ u)` for a unitary `u`. -/
+/-- `τ (rev (u − c) · (u − c)) = 1 + star c · c − star c · τ u − c · star (τ u)` for a unitary `u`.
+-/
 theorem tau_sub_scalar (hε : star ε = ε) {u : TLFin K δ n} (hu : rev hδ u * u = 1) (c : K) :
     T.τ n (rev hδ (u - c • 1) * (u - c • 1)) = 1 + star c * c - star c * T.τ n u - c * star (T.τ n u) := by
   rw [map_sub, rev_smul, rev_one, sub_mul, mul_sub, mul_sub, hu]
@@ -214,8 +224,8 @@ theorem Positive.star_mul_self_le_one (hT : Positive T hδ n) (hε : star ε = �
   convert h using 1
   ring
 
-/-- **The extreme values of the trace detect the scalars**: for a unitary `u` and `star c · c = 1`, `τ u = c` exactly when
-`u - c` is in the radical of the trace form. -/
+/-- **The extreme values of the trace detect the scalars**: for a unitary `u` and `star c · c = 1`,
+`τ u = c` exactly when `u - c` is in the radical of the trace form. -/
 theorem Positive.eq_scalar_iff [NoZeroDivisors K] (hT : Positive T hδ n) (hε : star ε = ε) {u : TLFin K δ n}
     (hu : rev hδ u * u = 1) {c : K} (hc : star c * c = 1) :
     T.τ n u = c ↔ ∀ y, T.τ n ((u - c • 1) * y) = 0 := by
