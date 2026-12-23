@@ -21,18 +21,20 @@ All files are in [`CompactQuantumMetrics/FourDCalculus/`](../../folio/quantum-ob
 | If `[2]² = -2` there is one, so that hypothesis cannot be dropped | `[2]² = -2` | `strict_neg_two` |
 | Exactly one is torsion-free and satisfies Heckenberger–Schmüdgen's condition if and only if `2` divides `[2]` | generic, `2` not a zero divisor | `hs_leviCivita_existsUnique` |
 | Exactly one is torsion-free and satisfies Bhowmick–Mukhopadhyay's condition if and only if `q² + q⁻²` divides `q³ + q⁻³` | generic | `bm_leviCivita_existsUnique` |
-| No torsion-free connection satisfies both | generic, `R ≠ 0` | `hs_ne_bm` |
+| The maps of comodules `V → V ⊗ V`, which are the bicovariant left connections, are exactly a five-parameter family | generic | `colin_iff` |
+| Heckenberger–Schmüdgen's connection is the only torsion-free one with their condition among all bicovariant left connections | generic, `2` not a zero divisor; existence: `2` divides `[2]` | `hs_left_unique`, `hs_left_existsUnique` |
+| The same for Bhowmick–Mukhopadhyay's | generic; existence: `q² + q⁻²` divides `q³ + q⁻³` | `bm_left_unique`, `bm_left_existsUnique` |
+| No torsion-free bimodule connection satisfies both | generic, `R ≠ 0` | `hs_ne_bm` |
 
-The metric in the last five rows is any central one that no non-zero scalar kills.
+The metric in the rows on torsion-free connections is any central one that no non-zero scalar kills.
 
-**New here.** The 2026-12-19 audit left open whether the Bhowmick–Mukhopadhyay connection is a bimodule connection. There is a bimodule connection satisfying their condition (`bm_leviCivita_iff`), and by the uniqueness computed in that audit it is their connection. So requiring a bimodule connection does not decide between the two conditions.
+**New here.** The 2026-12-19 audit left open whether the Bhowmick–Mukhopadhyay connection is a bimodule connection. There is a bimodule connection satisfying their condition (`bm_leviCivita_iff`), and by `bm_left_unique` it is their connection. So requiring a bimodule connection does not decide between the two conditions.
 
 ## What is not proved
 
-1. **Uniqueness among connections that are only left connections.** Lean covers bimodule connections. Heckenberger and Schmüdgen prove uniqueness among all bicovariant left connections (a five-parameter space). Missing statement: for generic `q`, the colinear maps `V → V ⊗ V` are free of rank five, and torsion-freeness with either condition has one solution there.
-2. **The passage from forms to left-invariant forms.** The definitions are the left-invariant parts of the usual ones; the bimodule `A ⊗ V` itself is described in the doc-strings, not constructed.
-3. **That `V` is the left-invariant part of Heckenberger and Schmüdgen's `Γ_1(u)`** in their basis, and that the central metric is the member `β = -q⁴α` of their family. This is the exact computation of the 2026-12-18 audit.
-4. **The choice itself:** Heckenberger–Schmüdgen's condition over Bhowmick–Mukhopadhyay's, and the soldering of the curvature in `R_∫`.
+1. **The passage from forms to left-invariant forms.** The definitions are the left-invariant parts of the usual ones; the bimodule `A ⊗ V` itself is described in the doc-strings, not constructed.
+2. **That `V` is the left-invariant part of Heckenberger and Schmüdgen's `Γ_1(u)`** in their basis, and that the central metric is the member `β = -q⁴α` of their family. This is the exact computation of the 2026-12-18 audit.
+3. **The choice itself:** Heckenberger–Schmüdgen's condition over Bhowmick–Mukhopadhyay's, and the soldering of the curvature in `R_∫`.
 
 ## New wording of the N28 row (owner card 2026-12-23)
 
@@ -43,6 +45,8 @@ Old sentence:
 New sentence:
 
 > The uniqueness of the metric and of the lift, the absence of a strict connection, and the existence and uniqueness of each of the two connections among bicovariant bimodule connections are proved over any commutative ring in which no `qⁿ - 1` is a zero divisor, under explicit divisibility conditions. Uniqueness of the two connections among all bicovariant left connections, and the identification of the coordinates with those of Heckenberger and Schmüdgen, rest on the literature and on an exact symbolic computation.
+
+The clause "Uniqueness of the two connections among all bicovariant left connections … rest on the literature and on an exact symbolic computation" is out of date since the proofs `hs_left_unique` and `bm_left_unique` were added later the same day. The row is unchanged until the owner decides.
 
 ## Literature
 
