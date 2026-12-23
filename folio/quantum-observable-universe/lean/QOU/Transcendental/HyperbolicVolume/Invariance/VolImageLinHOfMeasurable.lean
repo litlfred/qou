@@ -33,7 +33,8 @@ theorem vol_image_linH_of_measurable (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0
     H3.vol (linH A hs '' S) = H3.vol S := by
   set L := linL A hs
   set B := H3.coords '' S
-  have hBm : MeasurableSet B := H3.measurableEmbedding_coords.measurableSet_image.2 hS
+  have hBm : MeasurableSet B :=
+    H3.isOpenEmbedding_coords.measurableEmbedding.measurableSet_image.2 hS
   have himg : H3.coords '' (linH A hs '' S) = L '' B := by
     rw [image_image, image_image]; rfl
   have hLm : MeasurableSet (L '' B) := by
@@ -43,7 +44,8 @@ theorem vol_image_linH_of_measurable (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0
   set f' : ℂ × ℝ →L[ℝ] ℂ × ℝ := LinearMap.toContinuousLinearMap (L : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ))
   have hd : ∀ x ∈ B, HasFDerivWithinAt L f' B x := fun x _ =>
     (f'.hasFDerivAt (x := x)).hasFDerivWithinAt
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply, H3.measurableEmbedding_coords.comap_apply,
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
+    H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
     himg, H3.coordVol, withDensity_apply _ hLm, withDensity_apply _ hBm,
     lintegral_image_eq_lintegral_abs_det_fderiv_mul (volume.prod volume) hBm hd
       (L.injective.injOn)]

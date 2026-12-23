@@ -144,6 +144,39 @@
         "reviewed_at": "2026-12-11T17:25:32.566Z",
         "reviewed_sha": "8d83aeb8c8c1f744652d72160b8d410c598654a9",
         "evidence": "Round 4 (diff e7f828d34..8d83aeb8c). lean.ref demazure_trace_at_w0_eq_y_of_ssyt_sum (demazure-fiber-markov-trace.lean:270-286, section Explicit, no class): #check shows binders D w0 y lam, hq : 0<q, mu, hmu : mu.colLen 0 <= n, S, hS (S contains every SSYT of shape mu with entries < n), e, hD : D lam w0 q = sum_{T in S} q^(e T); no instance argument (ssyt_set_nonempty and principal_tableau_sum_pos also carry no DemazureModel instance per #check). hD is the only hypothesis on D; hmu/hS constrain only mu and S; D lam w0 q != 0 is derived (sum_pos over S nonempty from highestWeight), not assumed; y is free so nothing is assumed about y_lambda, matching proof.md:15-16. Compiles (lean-direct exit 0, no sorry); #print axioms: propext, Classical.choice, Quot.sound. proof.md:18-28 'What the Lean assumes' now names D, w0, y as explicit arguments, says mu is read as the shape of lambda and that e is arbitrary (more general than the entry sum): resolves the r3 fails (hidden DemazureModel class; mu not tied to lambda). Bridge demazureFiberMarkovTrace_eq_traceOf is rfl. Statement .md:13 (l(lambda)<=n, q>0) matches hmu, hq."
+      },
+      {
+        "field_hash": {
+          "md": "4ee644f0ce95",
+          "ts": "082c87a03a6b",
+          "lean": "d3247a144cc1",
+          "lean_statement": "eced5985051c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:42:35.027Z",
+        "reviewed_sha": "031d24c63e970376b4ebeb83aadd359985d65db0",
+        "evidence": "Statement against Demazure.fiber_trace: independence of the reduced word, tableau expansion of D_{w0} at any x, positivity at x_i = q^{i-1} for q > 0 (Lean indexes x_0..x_n), uniqueness of the ratio, value y at w0. The Demazure-module sentence is cited and unused."
+      },
+      {
+        "field_hash": {
+          "md": "a1fb6f3d88a8",
+          "ts": "676e8ac2a654",
+          "lean": "d3247a144cc1",
+          "lean_statement": "eced5985051c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c41f05ec73f2a9e0c2cea6d1ef9790325bb769e3",
+        "evidence": "Only the cited sentence on the Demazure module was removed and one phrase on shares reworded; the remaining statement is Demazure.fiber_trace: independence of the reduced word, the tableau sum for the longest permutation, positivity at x_i = q^(i-1), and saturation. Proof steps 1 to 6 unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

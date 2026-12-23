@@ -38,9 +38,9 @@ theorem cliff_genSet (b : Braid m) (C : Finset (Fin (m + 1))) : ∃ x : ZMod 2,
   | insert j C hj ih =>
     obtain ⟨x, hx⟩ := ih
     obtain ⟨y, hy⟩ := cliff_gen hs b j
-    have key : ∀ (k : Fin (m + 1)) (D : Finset (Fin (m + 1))), k ∉ D → ∃ z : ZMod 2, genSet R (insert k D) = sgn R z • (gen R k * genSet R D) :=
+    have key : ∀ (k : Fin (m + 1)) (D : Finset (Fin (m + 1))), k ∉ D → ∃ z : ZMod 2, genSet R (insert k D) = sgn R z • (weylGen R k * genSet R D) :=
       fun k D hk => ⟨pre k (∑ j ∈ D, unitVec j), by
-        rw [gen, genSet, genSet, weyl_mul_weyl, smul_smul, sgn_sq, one_smul, Finset.sum_insert hk, Finset.sum_insert hk]⟩
+        rw [weylGen, genSet, genSet, weyl_mul_weyl, smul_smul, sgn_sq, one_smul, Finset.sum_insert hk, Finset.sum_insert hk]⟩
     obtain ⟨z, hz⟩ := key j C hj
     obtain ⟨z', hz'⟩ := key (permHom m b j) (C.map (permHom m b).toEmbedding) (by simpa using hj)
     refine ⟨z + y + x + z', ?_⟩
@@ -229,7 +229,7 @@ theorem two_pow_mul_sq_links (b : Braid m) : ent (cliff hs m b : Op R (Vec m)) 0
     have h3 : ∀ S j, v (S + unitVec (π j)) ^ 2 = v (S + unitVec j) ^ 2 := fun S j => by
       obtain ⟨y, hy⟩ := cliff_gen hs b j
       have h2 := ent_congr hy S 0
-      rw [gen, mul_weyl, zero_add, map_zero, sgn_zero, mul_one, cliff_col, ent_smul, gen, weyl_mul] at h2
+      rw [weylGen, mul_weyl, zero_add, map_zero, sgn_zero, mul_one, cliff_col, ent_smul, weylGen, weyl_mul] at h2
       have h3 := congrArg (· ^ 2) h2
       simp only [mul_pow, hsg, one_mul] at h3
       exact h3.symm

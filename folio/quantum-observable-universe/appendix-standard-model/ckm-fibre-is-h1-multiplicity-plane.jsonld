@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The rank-two fibre is the multiplicity plane of Bring's first cohomology",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
     "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],
@@ -29,7 +29,7 @@
     "brings-surface",
     "hodge"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringMultiplicityPlane.reflection_intertwiner",
+  "leanRef": "qou:MathlibExt.BringMirrorCohomology.multiplicity_plane",
   "text": "ckm-fibre-is-h1-multiplicity-plane.md",
   "provenance": "authored"
 }
