@@ -9,7 +9,7 @@ tags:
     - lean
     - cited-proof
 created_at: 2026-12-23T06:45:00Z
-updated_at: 2026-12-23T22:01:33Z
+updated_at: 2026-12-23T22:20:08Z
 parent: qou-vwtg
 ---
 
@@ -47,3 +47,4 @@ Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, A
 - 2026-12-23: Ohtsuki-Takata Theorem 1.1 proved in Lean over every commutative ring, and with it 1-loop invariant = +-(2/tau) prod zeta^f for every flattening (Word.exists_hasInvTorsion_omega, Word.exists_hasInvTorsion_oneLoop, BraidKnotOctonion/Topology/OneLoop/Torsion). PR #18521, head a2aa6e7110, handed to the merge steward; 14 ratchets clean. Hypotheses that stay: a letter change among the middle crossings, the strand enters at the bottom. Not proved: isotopy from the glued link to the planar diagram; that the representation is the holonomy of the glued tetrahedra. Next: those two, then the library lean_status and paper text (owner card).
 - 2026-12-23: the representation is the holonomy of the glued tetrahedra, over every commutative ring (Word.exists_developingMap, BraidKnotOctonion/Topology/OneLoop/DevelopingMap): points of the projective line at the ideal vertices, cross ratio = shape parameter, and the flat cocycle carries each face to the glued one. Local commit 435de6e529 on top of a2aa6e7110 (bundle in /mnt/project-files/one-loop-torsion); 14 ratchets clean. PR after #18521 is merged. Left: isotopy from the pillowcase link to the planar diagram; library lean_status and paper text (owner card).
 - 2026-12-23: PR #18521 merged (592e844b39). Holonomy step is PR #18540, head 60932f1fb9, handed to the merge steward; all gates pass. Next: isotopy from the pillowcase link to the drawn diagram (design in PLAN.md).
+- 2026-12-23: the glued space is the complement of the link drawn by Word.diagram: one half twist per crossing, with the cap and cup of the diagram (Word.exists_drawn_complement, Word.half_twist_crossing, SimplexGluing/WordDrawing). Local commit 38068bfe6e on 60932f1fb9 (bundle in /mnt/project-files/one-loop-torsion); 14 ratchets clean. PR after #18540 is merged. Left: library lean_status and paper text (owner card).
