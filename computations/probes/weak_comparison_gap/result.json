@@ -1,7 +1,7 @@
 {
  "part_A": {
   "q^2 = 1 form": {
-   "ratio at G=5/3": "-1.5",
+   "ratio at G=5/3": "-1.5000000",
    "ratio at G=3-4/[3]": "-1.4929219",
    "G needed by ratio": "1.7829301",
    "G needed by g_A": {
@@ -9,8 +9,8 @@
     "physical PDG 2024": "1.6944286"
    },
    "S closing both": {
-    "lattice FLAG 2024": "0.94112193",
-    "physical PDG 2024": "0.95036176"
+    "lattice FLAG 2024": "0.9411219",
+    "physical PDG 2024": "0.9503618"
    }
   },
   "q^2 form (conjecture)": {
@@ -22,7 +22,7 @@
     "physical PDG 2024": "1.6944286"
    },
    "S closing both": {
-    "lattice FLAG 2024": "1.634377",
+    "lattice FLAG 2024": "1.6343770",
     "physical PDG 2024": "1.6504231"
    }
   },
@@ -35,8 +35,8 @@
     "physical PDG 2024": "1.6944286"
    },
    "S closing both": {
-    "lattice FLAG 2024": "0.37843885",
-    "physical PDG 2024": "0.38215432"
+    "lattice FLAG 2024": "0.3784389",
+    "physical PDG 2024": "0.3821543"
    }
   }
  },
@@ -44,13 +44,13 @@
   "tan(theta) = 2a (conjecture)": {
    "V_ud": "0.979059696",
    "V_us": "0.203573357",
-   "V_ud rel %": "0.5535",
+   "V_ud rel %": "0.554",
    "V_us rel %": "-9.245"
   },
   "tan(theta/2) = a (full rotation)": {
    "V_ud": "0.978614241",
    "V_us": "0.205704077",
-   "V_ud rel %": "0.5078",
+   "V_ud rel %": "0.508",
    "V_us rel %": "-8.295"
   }
  }
