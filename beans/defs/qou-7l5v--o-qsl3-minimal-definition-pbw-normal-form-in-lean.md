@@ -7,7 +7,7 @@ type: task
 parent: qou-rtxm
 priority: normal
 created_at: 2026-12-13T04:16:27Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-23T07:40:00Z
 ---
 
 2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.
@@ -37,3 +37,6 @@ Thread "Work the backlog, lane 1 of 3 (evening)": step 7, Delta3(qdet3) = qdet3 
 ### Steps 9 to 11 done, 2026-12-22 (same branch and copies)
 `OqCofactorFRT.lean` (minors satisfy the reversed FRT relations), `OqSL3Hopf.lean` (`HopfAlgebra` instance, `antipode_u`, `antipode_antipode_u`: S^2(u_ij) = q^{2(i-j)} u_ij), `OqSL3HaarWeights.lean` (nine generators linearly independent, via explicit dual functionals; `haar_pairing`; `fundamentalWeights`: every normalised bi-invariant functional is an instance of `SU3FundamentalWeights`, so the ratio q^2 is a theorem). Any CommRing, any unit q, standard axioms; no modularity needed.
 Open: existence of the invariant functional; PBW basis (spanning and independence). Waiting on a card for the PR.
+
+### 2026-12-23: the structure for every n
+Thread "Prove cited information and knot results in Lean". Over any CommRing, any unit q, every n: `OqMatBialgebra` (bialgebra), `OqMatMinors` (minors as coefficients of the coaction on the quantum exterior algebra, Laplace, `comul_qdet`), `OqMatCofactor` (`minor_transpose`, cofactors, `qdet_mul_comm`), `OqMatLeibniz` (sum over permutations), `OqSL` (`instHopfAlgebraSL`, `antipode_slx`, `slCoaction_top`), collected in `quantum_volume_form`. Files and bundle: /mnt/project-files/milestone-drain-2026-12-22/round5/oqsln/. Waits for an owner card. It covers steps 2 to 9 above for n = 3; still separate: S^2(u_ij), independence of the generators, Haar weights, invariant functional, PBW basis.
