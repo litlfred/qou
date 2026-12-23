@@ -305,7 +305,7 @@ theorem noTorsion_of_hAdicSPolysReduce [WellFoundedLT ι] (D : HAdicData h ρ π
 `Â`, lifting a monomial algebra `A₀` over `R / h` (`HAdicData`). Let `G ⊆ Â` reduce to a unital
 Gröbner basis of `A₀`, and let its S-polynomials reduce to zero `h`-adically. Then `Â / Ī` is the
 `h`-adic completion of the free `R`-module on the normal words, via their lifts. -/
-noncomputable def hAdicNormalEquiv [WellFoundedLT ι] [Nontrivial R₀]
+noncomputable def hAdicNormalEquiv [WellFoundedLT ι]
     [IsAdicComplete (Ideal.span {h}) Â] (D : HAdicData h ρ π b₀ wl) (G : Set Â)
     (hreg : ∀ a : Â, h • a = 0 → a = 0)
     (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G))
@@ -350,14 +350,35 @@ theorem linearCombination_mem_idealSpan {G : Set Â} {m : (Â × ι × ι) →�
     Finsupp.linearCombination R (sw wl) m ∈ idealSpan (R := R) wl G :=
   mem_idealSpan_iff.mpr ⟨m, (Finsupp.mem_supported _ _).mpr fun _ hx => hm _ hx, rfl⟩
 
+/-- In the degenerate case `R₀ = 0`, `h` is a unit, `Ī = Â` and `h • Ī = Â`. -/
+theorem mem_smul_closedIdeal_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b₀ wl)
+    (G : Set Â) (a : Â) : a ∈ h • closedIdeal h wl G := by
+  obtain ⟨s, hs⟩ := (D.ker_ρ 1).mp (Subsingleton.elim _ _)
+  have hJ := span_eq_top_of_subsingleton D
+  have htop : closedIdeal h wl G = ⊤ := by
+    refine eq_top_iff.mpr fun x _ => (mem_adicClosure_iff _ _ x).mpr fun n => ?_
+    rw [hJ, Ideal.top_pow, Submodule.top_smul]
+    exact Submodule.mem_sup_right Submodule.mem_top
+  rw [htop, show a = h • (s • a) by rw [smul_smul, hs, one_smul]]
+  exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
+
+/-- In the degenerate case `R₀ = 0` the `h`-adic Buchberger test holds for every `G`. -/
+theorem hAdicSPolysReduce_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b₀ wl)
+    (G : Set Â) : HAdicSPolysReduce h ρ π b₀ wl G :=
+  ⟨fun _ _ _ => mem_smul_closedIdeal_of_subsingleton D G _, fun _ _ _ _ _ _ =>
+    ⟨0, Subsingleton.elim _ _, 0, Submodule.zero_mem _,
+      mem_smul_closedIdeal_of_subsingleton D G _⟩⟩
+
 /-- **Step 4, converse.** If `π(G)` is a unital Gröbner basis of `A₀` and `Â / Ī` has no
 `h`-torsion, then the S-polynomials of `G` reduce to zero `h`-adically. With step 4 and step 3:
 for `h` a non-zero-divisor on `Â`, the test holds exactly when `Â / Ī` has no `h`-torsion. -/
-theorem hAdicSPolysReduce_of_noTorsion [WellFoundedLT ι] [Nontrivial R₀]
+theorem hAdicSPolysReduce_of_noTorsion [WellFoundedLT ι]
     (D : HAdicData h ρ π b₀ wl) {G : Set Â}
     (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G))
     (hT : ∀ y : Â ⧸ closedIdeal h wl G, h • y = 0 → y = 0) :
     HAdicSPolysReduce h ρ π b₀ wl G := by
+  rcases subsingleton_or_nontrivial R₀ with _ | _
+  · exact hAdicSPolysReduce_of_subsingleton D G
   have hI : ∀ {a : Â}, a ∈ idealSpan (R := R) wl G → a ∈ closedIdeal h wl G :=
     fun ha => le_adicClosure _ _ ha
   refine ⟨fun x hx h0 => mem_smul_of_noTorsion D hT (hI (sw_mem_idealSpan hx))

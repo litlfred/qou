@@ -240,10 +240,36 @@ theorem normalMap_complete_surjective [IsAdicComplete (Ideal.span {h}) Â]
         AdicCompletion.of (Ideal.span {h}) _ y :=
   normalMap_topologically_spanning D G hC y
 
-/-- `normalMap` is bijective modulo `h` when `π(G)` is a unital Gröbner basis. -/
-theorem normalMap_bijective_mod [WellFoundedLT ι] [Nontrivial R₀] (D : HAdicData h ρ π b₀ wl)
+/-- If `R₀ = R / h` is the zero ring, `h` is a unit and `(h) = R`. -/
+theorem span_eq_top_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b₀ wl) :
+    Ideal.span {h} = ⊤ := by
+  obtain ⟨s, hs⟩ := (D.ker_ρ 1).mp (Subsingleton.elim _ _)
+  exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_span_singleton_self h)
+    (isUnit_of_mul_eq_one h s hs)
+
+/-- Reduction modulo the unit ideal: every module becomes zero. -/
+theorem subsingleton_mod_top {N : Type*} [AddCommGroup N] [Module R N] {J : Ideal R}
+    (hJ : J = ⊤) : Subsingleton (N ⧸ (J • ⊤ : Submodule R N)) := by
+  rw [hJ, Submodule.top_smul]
+  exact (Submodule.Quotient.subsingleton_iff _).mpr fun _ => Submodule.mem_top
+
+/-- The degenerate case `R₀ = 0` (`h` a unit): reduction modulo `h` kills everything, so every
+map is bijective modulo `h`. -/
+theorem normalMap_bijective_mod_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b₀ wl)
+    (G : Set Â) :
+    Function.Bijective ((normalMap h π b₀ wl G).reduceModIdeal (Ideal.span {h})) := by
+  have hJ := span_eq_top_of_subsingleton D
+  haveI := subsingleton_mod_top (N := normalIdx b₀ (π '' G) →₀ R) hJ
+  haveI := subsingleton_mod_top (N := Â ⧸ closedIdeal h wl G) hJ
+  exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
+
+/-- `normalMap` is bijective modulo `h` when `π(G)` is a unital Gröbner basis. No hypothesis on
+`R` or `h`: when `h` is a unit both sides vanish modulo `h`. -/
+theorem normalMap_bijective_mod [WellFoundedLT ι] (D : HAdicData h ρ π b₀ wl)
     (G : Set Â) (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G)) :
     Function.Bijective ((normalMap h π b₀ wl G).reduceModIdeal (Ideal.span {h})) := by
+  rcases subsingleton_or_nontrivial R₀ with _ | _
+  · exact normalMap_bijective_mod_of_subsingleton D G
   have hC := isCompl_of_isUnital_of_isGroebnerBasis b₀ hU hG
   exact ⟨(reduceModIdeal_injective_iff _ _).mpr (normalMap_injective_mod D G hC.disjoint),
     (reduceModIdeal_surjective_iff _ _).mpr (normalMap_surjective_mod D G hC.codisjoint)⟩
@@ -252,7 +278,7 @@ theorem normalMap_bijective_mod [WellFoundedLT ι] [Nontrivial R₀] (D : HAdicD
 `A₀` (over `R₀ = R / h`), and suppose `Â / Ī` has no `h`-torsion. Then `Â / Ī` is the `h`-adic
 completion of the free `R`-module on the normal words of `π(G)`, the equivalence sending each
 normal word to its lift: `Â = Ī ⊕ (completed span of the lifted normal words)`. -/
-noncomputable def normalEquiv [WellFoundedLT ι] [Nontrivial R₀]
+noncomputable def normalEquiv [WellFoundedLT ι]
     [IsAdicComplete (Ideal.span {h}) Â] (D : HAdicData h ρ π b₀ wl) (G : Set Â)
     (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G))
     (hT : ∀ y : Â ⧸ closedIdeal h wl G, h • y = 0 → y = 0) :
@@ -262,7 +288,7 @@ noncomputable def normalEquiv [WellFoundedLT ι] [Nontrivial R₀]
   equivOfPrincipal h (normalMap h π b₀ wl G) hT (normalMap_bijective_mod D G hU hG)
 
 /-- The equivalence of step 3 sends a finite combination of normal words to its lift. -/
-theorem normalEquiv_of [WellFoundedLT ι] [Nontrivial R₀]
+theorem normalEquiv_of [WellFoundedLT ι]
     [IsAdicComplete (Ideal.span {h}) Â] (D : HAdicData h ρ π b₀ wl) (G : Set Â)
     (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G))
     (hT : ∀ y : Â ⧸ closedIdeal h wl G, h • y = 0 → y = 0)

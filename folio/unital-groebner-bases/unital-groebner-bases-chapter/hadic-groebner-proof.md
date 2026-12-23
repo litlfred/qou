@@ -17,8 +17,10 @@ $\sum \rho(c_w)\beta_w$ in the ideal and in the normal span, so every
 $\rho(c_w)$ is zero, and every $c_w$ is a multiple of $h$.
 
 *Part 1 and (b) ⇒ (a).* Part (2) of the lifting lemma gives Part 1. The
-quotient $\hat A/\bar I$ is complete because $\hat A$ is, and separated
-because $\bar I$ is closed. With no $h$-torsion, Part (3) of the lemma makes
+quotient $\hat A/\bar I$ is complete because $\hat A$ is: a Cauchy sequence
+in the quotient lifts to one in $\hat A$, whose limit maps to a limit. It is
+separated because $\bar I$ is closed: an element of every $\bar I + h^n\hat A$
+lies in $\bar I$, since the closure of $\bar I$ is $\bar I$. With no $h$-torsion, Part (3) of the lemma makes
 $\varphi$ bijective modulo every $h^n$, and Part (1) gives (a).
 
 *(a) ⇒ (b) when $h$ is a non-zero-divisor in $R$.* Let $x$ be a compatible
@@ -29,8 +31,8 @@ coordinate, $x_{n+1} \in h^n F$, so $x_n = 0$.
 *(c) ⇒ (b) when $h$ is a non-zero-divisor on $\hat A$.* This is the
 Buchberger descent, carried out in $\hat A$ with errors in $h\bar I$. Take a
 finite combination $P = \sum_x l_x\, p_x$ of products whose reduction
-$\pi(P)$ is zero. We show $P \in h \bar I$ by induction on the largest
-leading monomial $\alpha$ of the reductions $\pi(p_x)$. If every reduction is
+$\pi(P)$ is zero. We show $P \in h \bar I$ by well-founded induction (the monomial ordering is a well
+ordering) on the largest leading monomial $\alpha$ of the reductions $\pi(p_x)$. If every reduction is
 zero, the first half of (c) applies. Otherwise fix a top term $p_{x_0}$ at
 $\alpha$. Its leading coefficient is a unit, since $\pi(\mathcal{G})$ is
 unital. The coefficient of $\alpha$ in $\pi(P) = 0$ gives
@@ -44,12 +46,20 @@ applies. Hence $I \cap h\hat A \subseteq h\bar I$.
 
 To pass to the closure, let $h t \in \bar I$. For each $n$ write
 $h t = i + h^{n+1} z$ with $i \in I$. Then $i \in I \cap h\hat A$, so
-$i = h c$ with $c \in \bar I$. Cancelling $h$ gives $t = c + h^n z$, so $t$
-lies in $I + h^n\hat A$ for every $n$, that is $t \in \bar I$. This is (b).
+$i = h c$ with $c \in \bar I$. Cancelling $h$ gives $t = c + h^n z$. Since
+$\bar I \subseteq I + h^n\hat A$, $t$ lies in $I + h^n\hat A$ for every $n$,
+that is $t \in \bar I$. This is (b).
 
-*(b) ⇒ (c).* Theorem 8 over $R_0$ gives each $S$-polynomial of
-$\pi(\mathcal{G})$ a standard representation below $\alpha$. Lift its
+*(b) ⇒ (c).* For two products $p, p'$ whose reductions share the leading
+monomial $\alpha$, the leading coefficient of $\pi(p')$ is a unit, so $c$ is a
+lift to $R$ of the leading coefficient of $\pi(p)$ divided by that unit. Theorem 8
+over $R_0$ gives the $S$-polynomial $\pi(p) - \rho(c)\pi(p')$ a standard
+representation below $\alpha$. Lift its
 coefficients and products to $\hat A$. The difference
 $p - c\,p' - \sum_k m_k p_k$ lies in $I \subseteq \bar I$ and reduces to zero
 modulo $h$, so it equals $h t$ with $h t \in \bar I$. With no $h$-torsion,
 $t \in \bar I$. A product with zero reduction is treated in the same way.
+
+*When $h$ is a unit.* Then $R_0 = 0$, $\bar I = \hat A = h\bar I$, and both
+sides of (a) are zero, so every part holds trivially. The argument above covers
+every other case, so no hypothesis on $R$ or $h$ is needed.
