@@ -13,11 +13,15 @@ multiplicative character of order `n` and `χ` a multiplicative character with
   `∏_{j<n} g(χ ρ^j) = χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)`.
 
 Here we prove that both sides have absolute value `q^{n/2}` (`norm_sq_lhs`, `norm_sq_rhs`).
-For characters with values in any field `K`, the same holds after any embedding `σ : K →+* ℂ`
+For characters with values in any domain `K`, the same holds after any injective `σ : K →+* ℂ`
 (`norm_map_lhs_eq_norm_map_rhs`), because `σ` carries Gauss sums to Gauss sums of the composed
 characters (`map_gaussSum`). So for `K` a number field, an algebraic integer `R` with
 `∏_{j<n} g(χ ρ^j) = R · χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)` is a root of unity
-(`exists_pow_eq_one_of_lhs_eq_mul_rhs`, by Kronecker's theorem). The input is `|g(χ)|² = q`
+(`exists_pow_eq_one_of_lhs_eq_mul_rhs`, by Kronecker's theorem). Kronecker's theorem is about
+number fields by nature: it needs every conjugate of `R`, and the conjugates are the images of
+`R` under the embeddings `K → ℂ` only for a finite extension of `ℚ`; so that one lemma keeps
+`[Field K] [NumberField K]`. `F` is a finite integral domain, hence a field (the structure is
+derived, `Finite.isField_of_domain`). The input is `|g(χ)|² = q`
 for `χ ≠ 1` (`gaussSum_mul_gaussSum_eq_card`), with complex conjugation acting on characters
 as inversion.
 -/
@@ -26,7 +30,10 @@ namespace HasseDavenport
 
 open Finset
 
-variable {F : Type*} [Field F] [Fintype F]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F]
+
+/-- A finite integral domain is a field. -/
+noncomputable local instance instFieldOfFiniteNorm : Field F := (Finite.isField_of_domain F).toField
 
 /-- An additive character of a finite field takes values on the unit circle, so complex
 conjugation inverts it. -/
@@ -83,7 +90,6 @@ lemma natCast_orderOf_ne_zero {R : Type*} [CommMonoidWithZero R] (ρ : MulChar F
   rw [Nat.cast_add, hq1, hq, zero_add, Nat.cast_one] at h1
   exact one_ne_zero h1
 
-omit [Fintype F] in
 /-- A multiplicative character of a finite field is determined by its value at a generator
 of `Fˣ`. -/
 lemma mulChar_eq_of_apply_generator {K : Type*} [CommRing K] {g : Fˣ}
