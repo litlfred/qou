@@ -2173,6 +2173,7 @@ import QOU.EightfoldWay.USpinColemanGlashowLambdaSigma
 import QOU.EightfoldWay.WebTrialityFlux
 import QOU.EightfoldWay.WeylInvarianceQDeformation
 import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
+import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
