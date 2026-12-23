@@ -26,6 +26,30 @@ def restrictHS {A B : Set X} (hAB : A ⊆ B) (i : ℕ) : relHS k X Bᶜ i ⟶ re
 def toRelHS (A : Set X) (i : ℕ) : (fullCpx k (singular X)).homology i ⟶ relHS k X Aᶜ i :=
   HomologicalComplex.homologyMap ((topIso k (singular X)).inv ≫ proj _ _) i
 
+theorem proj_relMap {P P' Q : SubCpx k (singular X)} (hP : Le P P') :
+    proj P Q ≫ relMap hP (le_refl' Q) = proj P' Q := by
+  ext n : 1
+  exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
+
+/-- `H_i(X) → H_i(X, X ∖ B) → H_i(X, X ∖ A)` is `H_i(X) → H_i(X, X ∖ A)`. -/
+theorem toRelHS_restrictHS {A B : Set X} (hAB : A ⊆ B) (i : ℕ) :
+    toRelHS k B i ≫ restrictHS k hAB i = toRelHS k A i := by
+  rw [toRelHS, restrictHS, ← HomologicalComplex.homologyMap_comp, Category.assoc, proj_relMap,
+    toRelHS]
+
+theorem restrictHS_restrictHS {A B C : Set X} (hAB : A ⊆ B) (hBC : B ⊆ C) (i : ℕ) :
+    restrictHS k hBC i ≫ restrictHS k hAB i = restrictHS k (hAB.trans hBC) i := by
+  rw [restrictHS, restrictHS, ← HomologicalComplex.homologyMap_comp, relMap_comp, restrictHS]
+
+theorem restrictHS_refl (A : Set X) (i : ℕ) : restrictHS k (subset_refl A) i = 𝟙 _ := by
+  rw [restrictHS]
+  have : relMap (le_compl k (subset_refl A)) (le_refl' (topCpx k (singular X))) = 𝟙 _ := by
+    ext n : 1
+    refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
+    induction y using Submodule.Quotient.induction_on with
+    | H x => rfl
+  rw [this, HomologicalComplex.homologyMap_id]
+
 theorem two_sets_eq {A B C : Set X} (h : ∀ σ : Set X, (σ ⊆ A ∧ σ ⊆ B) ↔ σ ⊆ C) (n : ℕ) :
     (onSetCpx k ((inS A).inf (inS B))).N n = (onSetCpx k (inS C)).N n := by
   show Finsupp.supported k k _ = Finsupp.supported k k _
