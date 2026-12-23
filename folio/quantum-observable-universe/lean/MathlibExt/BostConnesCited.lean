@@ -40,7 +40,8 @@ Prop. 18 (f) and of the Galois symmetry are proved in `MathlibExt/BostConnesHeck
    KMS_β state. For `β > 1` the extreme KMS_β states are in bijection with the field embeddings
    `ℚ^cycl → ℚ̄` (equivalently into `ℂ`), and `Gal(ℚ^cycl/ℚ)` acts on both sides compatibly.
    The partition function is `ζ(β)`. Proved as `bostConnesThm5`, for states on the Hecke algebra
-   itself; the C*-completion and the types of the factors are not treated.
+   itself; the C*-algebra version, with its time evolution, is `bostConnesThm5_cstar` in
+   `Theorem5Final.lean`. The types of the factors are not treated.
 
 Nothing here uses `ℝ`, limits or a measured value.
 -/

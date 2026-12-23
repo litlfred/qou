@@ -78,6 +78,22 @@ theorem isClosed_joinsSub (hβ : 0 ≤ β) (x : A) : IsClosed (joinsSub σ β φ
             (mul_le_mul_of_nonneg_right (NonUnitalStarAlgHom.norm_apply_le (σ t) _) (norm_nonneg _))
       _ = _ := by ring
 
+/-- The elements with a continuous orbit. -/
+def orbitSub (σ : ℝ → A →⋆ₐ[ℂ] A) : Submodule ℂ A where
+  carrier := {x | Continuous fun t => σ t x}
+  zero_mem' := by simpa only [Set.mem_setOf_eq, map_zero] using continuous_const
+  add_mem' hx hy := by simpa only [Set.mem_setOf_eq, map_add] using Continuous.add hx hy
+  smul_mem' c x hx := by simpa only [Set.mem_setOf_eq, map_smul] using Continuous.const_smul hx c
+
+theorem isClosed_orbitSub : IsClosed (orbitSub σ : Set A) := by
+  refine isClosed_of_closure_subset fun y hy => ?_
+  refine continuous_of_uniform_approx_of_continuous fun u hu => ?_
+  obtain ⟨ε, hε, hu'⟩ := Metric.mem_uniformity_dist.1 hu
+  obtain ⟨w, hw, hwy⟩ := Metric.mem_closure_iff.1 hy ε hε
+  refine ⟨_, hw, fun t => hu' (lt_of_le_of_lt ?_ hwy)⟩
+  rw [dist_eq_norm, dist_eq_norm, ← map_sub]
+  exact NonUnitalStarAlgHom.norm_apply_le (σ t) _
+
 theorem sum_star_mul (φ : A →L[ℂ] ℂ) {n : ℕ} (c : Fin n → ℂ) (y : Fin n → A) :
     ∑ i, ∑ j, conj (c i) * c j * φ (star (y i) * y j) = φ (star (∑ i, c i • y i) * ∑ i, c i • y i) := by
   rw [star_sum, Finset.sum_mul, map_sum]

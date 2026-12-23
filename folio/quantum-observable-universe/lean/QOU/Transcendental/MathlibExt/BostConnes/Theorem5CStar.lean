@@ -69,6 +69,13 @@ theorem mem_of_mon (B : HeckeBasis μ e) (T : Submodule ℂ (Env hb)) (hT : IsCl
 variable {σ : ℝ → Env hb →⋆ₐ[ℂ] Env hb} (hσ : IsEvolution hb μ e σ) {β : ℝ}
 include hσ
 
+/-- **The time evolution is strongly continuous.** -/
+theorem continuous_evolution (B : HeckeBasis μ e) (x : Env hb) : Continuous fun t => σ t x := by
+  refine mem_of_mon B (orbitSub σ) isClosed_orbitSub (fun a b ha hb' γ => ?_) x
+  show Continuous fun t => σ t _
+  simp only [hσ.mon _ a b ha hb' γ]
+  exact Continuous.smul (by fun_prop) continuous_const
+
 omit [StarModule ℚ H] in
 /-- **The restriction of a KMS state is KMS.** -/
 theorem isKMS_res (hβ : 0 < β) {φ : Env hb →L[ℂ] ℂ} (hφ : φ ∈ kmsStatesCStar σ β) : IsKMS μ e β (res φ) where

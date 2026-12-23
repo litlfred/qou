@@ -2,6 +2,12 @@ import QOU.Transcendental.MathlibExt.BostConnes.Theorem5CStar
 
 /-!
 # Bost–Connes, Theorem 5
+
+The theorem for the C*-dynamical system. The limits of the extreme states as `β → ∞`, with values of the rational
+Hecke algebra in the cyclotomic field, are in `ZeroTemperature.lean`.
+
+## References
+- [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457
 -/
 
 set_option autoImplicit false

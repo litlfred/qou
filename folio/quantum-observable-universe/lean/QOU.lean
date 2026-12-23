@@ -3524,6 +3524,14 @@ import QOU.Transcendental.MathlibExt.BostConnes.PrimeReciprocals
 import QOU.Transcendental.MathlibExt.BostConnes.Roots
 import QOU.Transcendental.MathlibExt.BostConnes.Sieve
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5
+import QOU.Transcendental.MathlibExt.BostConnes.Enveloping
+import QOU.Transcendental.MathlibExt.BostConnes.CStar
+import QOU.Transcendental.MathlibExt.BostConnes.Strip
+import QOU.Transcendental.MathlibExt.BostConnes.KMSStrip
+import QOU.Transcendental.MathlibExt.BostConnes.Evolution
+import QOU.Transcendental.MathlibExt.BostConnes.Theorem5CStar
+import QOU.Transcendental.MathlibExt.BostConnes.Theorem5Final
+import QOU.Transcendental.MathlibExt.BostConnes.ZeroTemperature
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchDataReflectionSum
 import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean

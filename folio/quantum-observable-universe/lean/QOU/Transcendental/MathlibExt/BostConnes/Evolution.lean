@@ -7,8 +7,8 @@ import QOU.Transcendental.MathlibExt.BostConnes.KMS
 Every element of the Hecke algebra `HeckeQ` acts by a bounded operator, because the `μ_n` are isometries and
 the `e(γ)` unitaries (`HeckeBasis.isBdd`), so it has an enveloping C*-algebra `Env hb`. There are
 `*`-homomorphisms `σ_t` of `Env hb`, `t ∈ ℝ`, with `σ_t (μ_a e(γ) μ_b*) = (a/b)^{it} μ_a e(γ) μ_b*`
-(`exists_evolution`); they form a strongly continuous one-parameter group (`Evolution.add`,
-`Evolution.zero`, `Evolution.continuous`).
+(`exists_evolution`); they form a one-parameter group (`IsEvolution.add`, `IsEvolution.zero`), which is
+strongly continuous (`continuous_evolution` in `Theorem5CStar.lean`).
 
 ## References
 - [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457
@@ -121,6 +121,7 @@ theorem cis_div (t : ℝ) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
   push_cast
   ring
 
+omit [StarModule ℚ H] in
 /-- **A `*`-homomorphism from the Hecke algebra to its C*-algebra extends to the C*-algebra.** -/
 theorem exists_hom (f : H →+* Env hb) (hf : ∀ x, f (star x) = star (f x)) :
     ∃ s : Env hb →⋆ₐ[ℂ] Env hb, Continuous s ∧ ∀ x, s (ι hb x) = f x := by
