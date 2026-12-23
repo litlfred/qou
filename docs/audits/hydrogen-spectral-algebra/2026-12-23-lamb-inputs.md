@@ -17,10 +17,11 @@ out of the paper (owner ruling 2026-12-14).
 | Constant 5/6 of the low/high split | Proved, given the sum over the three polarisations of a massive mode. |
 | Constant −1/5 (vacuum polarisation) | The integral is proved. The dispersion relation that leads to it is cited. |
 | Constant 3/8 (magnetic moment) | On main already, given the cited sum rule of `AnomalousMomentSumRule`. |
-| Constant −3/8 (slope of the electric form factor) | **Open. It is a hypothesis.** |
+| Constant −3/8 (slope of the electric form factor) | Proved, from a sum over real-particle states (section 4). |
 
 Given these constants, the 1s bracket is `ln (Zα)⁻² − ln k₀ + 19/30`, and both the cutoff `K` and the photon
-mass `λ` cancel (`LambBracketConstants.bracket_assembly`).
+mass `λ` cancel (`LambBracketConstants.bracket_assembly`). Section 4 reaches the same bracket with no photon mass, and without
+3/8 or −3/8 as inputs (`LambRealStateSum.bracket_from_states`).
 
 ## 1. The photon
 
@@ -69,10 +70,38 @@ Excited states are not covered. For `nS` with `n ≥ 3` the integral needs princ
 * **5/6.** `LambBracketConstants/MassiveModeIntegral` gives the integral over a massive mode exactly at every
   cutoff `K`, and `MassiveModeLimit` its constant, `1 − 1/(3(d − 1))` in `d` dimensions, so 5/6 for `d = 3`.
 * **−1/5.** `UehlingContactIntegral`: `∫₄^∞ (1 + 2/t) √(1 − 4/t) dt/t² = 1/5`.
-* **Assembly.** `matching_constant` and `bracket_assembly`, over a commutative ring. The slope constant −3/8 enters as a named
-  hypothesis.
+* **Assembly.** `matching_constant` and `bracket_assembly`, over a commutative ring. The slope constant −3/8 is a named
+  hypothesis of this theorem; section 4 proves it.
 
 `19/30 = 5/6 − 1/5`; the two terms `3/8` and `−3/8` cancel for the 1s state.
+
+## 4. The constant −3/8, from real-particle states
+
+The owner allowed this route for −3/8 on 2026-12-23. It is second-order perturbation theory for an electron in a weak
+static charge, with the negative-energy states filled, as in Kroll and Lamb and in French and Weisskopf. Each
+electron, positron and photon has its real mass, the photon has two polarisations and no mass, and the Coulomb interaction
+is instantaneous. Energy is not conserved in the intermediate states.
+
+Files: `Observations/LambRealStateSum/` (commutative ring) and `Transcendental/Observations/LambRealStateSum/` (real).
+
+1. `Mode` is one photon momentum `k`, with `m = 2` and `k = x − 1/x`; every energy denominator is an inverse supplied with its
+   equation. The electron goes from momentum `−2t(a, b)` to `2t(a, b)`, with `t³ = 0` and `b` along the photon.
+2. `Mode.mode_sum`: the change of the charge matrix element is `(a² g_x + b² g_z) t²`, with `g_x`, `g_z` explicit. The orders zero
+   and one vanish, so the charge is not changed. `modeAlong` shows the hypotheses can be met with `t² ≠ 0`.
+3. `Mode.free_electron`: the mass operator `δβ + m_x α_x p_x + m_z α_z p_z` is fixed by asking that a free electron keep its energy to
+   second order in its momentum, for each photon momentum.
+4. `radial`: `2g_x + g_z = −x(17x¹⁰ + 71x⁸ + 4x⁶ + 24x⁴ + 11x² + 1) / (2(x² − 1)³(x² + 1)⁵)`.
+5. `high_energy_integral`: the sum over `k > K`, exact at every cutoff. With `X − 1/X = 2K/m` it is
+
+   `−ln(2K/m) + ln X + (27X⁶ + 99X⁴ + 37X² − 3)/(24X²(X² + 1)³)`.
+6. `high_energy_constant`: as `K → 0` the sum is `ln(m/2K) + 5/6`.
+7. `slope_constant`: this 5/6 holds the slope of the electric form factor and the magnetic part 3/8 together. In terms of a photon mass
+   (matching constant 5/6 of section 3) the slope alone has the constant `5/6 − 5/6 − 3/8 = −3/8`.
+
+**The mass operator matters.** If only `δβ` is subtracted, the same sum gives 23/24 in place of 5/6. The difference, 1/8,
+is the change of the kinetic energy that a cutoff on `|k|` leaves behind, since such a cutoff is not covariant. The term `α·p`
+removes it. This is the point at which French and Weisskopf introduce their mass operator. The values 23/24 and 1/8 were computed in
+exact arithmetic and are not in Lean.
 
 ## What is chosen, and what is open
 
@@ -82,15 +111,15 @@ Modelling choices:
 2. It couples minimally, in the dipole approximation, and at second order, with one photon present.
 3. The term of the free electron is subtracted (mass renormalisation).
 4. The potential is Coulomb, with its given size.
-5. The low and high parts are joined with a small photon mass. It is a device of the calculation and cancels.
+   For section 4: the negative-energy states are filled (hole theory), and the electron obeys the Dirac equation.
+5. Section 3 joins the low and high parts with a small photon mass, a device that cancels. Section 4 does without it.
 
 Open or cited:
 
-1. **−3/8.** The textbook route is a loop with a virtual photon, which the owner's ruling of 2026-11-16 excludes. The other known
-   route is the second-order sum of Kroll and Lamb and of French and Weisskopf. There the electron and photon of each intermediate state are on their mass
-   shells, and energy is not conserved in that state. Whether QOU accepts that sum is a question for the owner. The Bethe logarithm above is the
-   low-energy part of the same kind of sum.
-2. The sum rule behind 3/8, and the dispersion relation with the pair-production rate behind −1/5, are cited, not proved.
+1. The dispersion relation with the pair-production rate behind −1/5 is cited, not proved. The sum rule behind 3/8 is cited too, but the
+   bracket no longer uses it. It is used only to split 5/6 into the magnetic part and −3/8.
+2. That the low-energy sum of section 2 and the high-energy sum of section 4 join at `K` with `Zα m ≪ K ≪ m` is the standard
+   argument, and is not proved.
 3. The excited states. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
 
 ## Literature
@@ -106,8 +135,14 @@ Opened for this note:
   matching the nonrelativistic and relativistic parts, found by French. The missing piece is the longitudinal
   polarisation of the massive photon, which is why the sum over three polarisations matters for 5/6.
 
-Cited from memory, not re-read: Bethe, Phys. Rev. 72 (1947) 339;
-[Kroll and Lamb](https://link.aps.org/doi/10.1103/PhysRev.75.388), Phys. Rev. 75 (1949) 388; French and Weisskopf, Phys. Rev. 75 (1949) 1240;
+* P. Labelle and S. M. Zebarjad, [hep-ph/9611313](https://arxiv.org/pdf/hep-ph/9611313). In the Coulomb gauge with time-ordered perturbation theory it
+  finds `ln(m/2Λ) + 11/24` for the slope part, with `11/24 = −3/8 + 5/6`. Section 4 agrees, since `5/6 = 11/24 + 3/8`.
+* J. B. French and V. F. Weisskopf, [Phys. Rev. 75 (1949) 1240](https://journals.aps.org/pr/abstract/10.1103/PhysRev.75.1240), abstract only.
+  It uses conventional perturbation theory with a mass operator fixed by the free-electron self-energy and a covariant level shift.
+* H. Bethe, [Phys. Rev. 72 (1947) 339](https://www.physics.umd.edu/grt/taj/624c/Bethe1947.pdf). It takes `K = m` and leaves the relativistic value open.
+
+Cited from memory, not re-read:
+[Kroll and Lamb](https://link.aps.org/doi/10.1103/PhysRev.75.388), Phys. Rev. 75 (1949) 388;
 [Eides, Grotch and Shelyuto](https://arxiv.org/abs/hep-ph/0002158).
 
 What is new here, as far as this search shows, is the Lean proof and the ring-level form, not the physics.
