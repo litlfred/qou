@@ -38,3 +38,8 @@ Branch claude/project-thread-qwibc2, commit c534adc1dd (PR #18304, issue #18302)
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 For h^2 >= 1 the sign for all mixed pairs of vertex powers between nucleons is decided by one inequality, f(V^2) >= f(1) (`DressedVertexSign.mixed_all_iff`). Its value for the nucleon functional is not computed; h^2 < 1 is not covered.
 Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+
+
+## 2026-12-23 — thread "Close mass, binding and spectra gaps", second result
+QOU/MassTheory/NucleonVertexBond.lean gives the signs for the production proton and neutron words, every h > 0, convention D: the chain b3 is negative for powers {1,2}x{1,2} and for (3,3), positive when one bond has power 3 and the other 1 or 2. Transported (non-neighbour) bonds are not covered.
+Not on main yet: compiled locally, sorry-free; PR waits for the owner's card. Copy: /mnt/project-files/coulomb-gaps-2026-12-23/.

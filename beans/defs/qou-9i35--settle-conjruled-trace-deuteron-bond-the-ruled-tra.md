@@ -24,3 +24,8 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/13740 (#13740: Deuteron binding row: re-score on the ruled cup-cap bond and test the weight), linked 2026-12-22 when the owner chose "File all of them".
+
+
+## 2026-12-23 — thread "Close mass, binding and spectra gaps", second result
+QOU/MassTheory/NucleonVertexBond.lean, deuteron_three_gt_free: for the production proton and neutron words joined by V^3, in both orders, the bound trace exceeds the free one, so the ruled log law gives no binding. The conjecture is not changed; narrowing or retiring it is an owner decision.
+Not on main yet: compiled locally, sorry-free; PR waits for the owner's card. Copy: /mnt/project-files/coulomb-gaps-2026-12-23/.
