@@ -62,7 +62,7 @@ theorem exists_conj_first {k L m : ℕ} (hL : L = len m k) (hk : k ≤ L)
     rfl
   obtain ⟨C, -, h⟩ := exists_conj_cable h4 hE κ (hc ▸ hD)
   refine ⟨C, fun j => ?_⟩
-  have h1 := congrArg Units.val (h 0 j)
+  have h1 := congrArg Units.val (h.1 0 j)
   rw [Units.val_mul, Units.val_mul] at h1
   have e0 (s : Fin (k + 1)) : (finProdFinEquiv ((0 : Fin (m + 1)), s) : Fin ((m + 1) * (k + 1))) =
       s.castLE (Nat.le_mul_of_pos_left _ m.succ_pos) := Fin.ext (by simp)
