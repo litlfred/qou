@@ -1,0 +1,25 @@
+---
+# qou-uw6v
+title: Prove cited result helicity03mmj#theorem:2.5 (khesin2003) in Lean
+status: todo
+type: task
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-23T17:29:18Z
+updated_at: 2026-12-23T17:29:18Z
+parent: qou-5vkl
+---
+
+Cited result `helicity03mmj#theorem:2.5` (khesin2003) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).
+
+Lean: `QOU/Transcendental/MathlibExt/KhesinAsymptoticLinking.lean`
+Declarations: `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25`
+
+Statement as extracted (may be garbled by PDF extraction): Helicity of a divergence-free vector ﬁeld ξ on a simply connected manifold M with a volume element µ is equal to the average pairwise linking of tra- jectories of this ﬁeld, i. e., to the asymptotic l
+
+## Done when
+- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: helicity03mmj#theorem:2.5` in its doc comment.
+- [ ] `cited-result-audit.py` reports it as **proved**.
+
+No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
