@@ -253,8 +253,9 @@
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:proposition_4_2",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:evalWord_injective",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:eq_of_evalWord_eq",
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellHomeo.lean:proposition_4_2_symplectic",
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellHomeo.lean:isEmbedding_evalWord"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellSymplectic.lean:proposition_4_2_symplectic",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellHomeo.lean:isEmbedding_evalWord",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellRegular.lean:exists_isRegular_param"
    ],
    "needs_lean_proof": false,
    "lean_note": "Proved over every ordered commutative ring in which positive elements are units, with a topology in which addition, multiplication and inversion of units are continuous (the paper has the real numbers). Disjointness and injectivity need no order: the parameters may be any elements that are not zero divisors, in any commutative ring.",
@@ -505,15 +506,15 @@
    "block_id": "lem-sec-011-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/lem-sec-011-01",
    "claim_id": "arxiv-1103.3475v3#lemma:5.1",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieSimplyLaced.lean:finrank_electricalLieCartan_le",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieSimplyLaced.lean:exists_span_eq_top",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean:finrank_eq",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieC3.lean:finrank_eq"
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieFinite.lean:finrank_electricalLieCartan_le_of_finite",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieFinite.lean:exists_span_eq_top_of_finite",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/SerreRoots.lean:eq_bot_or_isPosRoot",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieSimplyLaced.lean:finrank_electricalLieCartan_le"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Proved for the simply laced types A, D, E and their sums, over every nonzero commutative ring in which 2 is invertible, without the theorem of Serre that the paper uses; types B2, G2 and C3 are Lemmas 5.4 to 5.6. Missing: types B_n, C_n (n at least 4, and B_3) and F_4.",
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every finite type (A to G and their sums) over every nonzero commutative ring in which the positive integers are invertible (the paper has a field of characteristic zero); for the simply laced types only 2 has to be invertible. The bound in the theorem of Serre, which the paper cites, is proved here (eq_bot_or_isPosRoot).",
    "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
