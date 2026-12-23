@@ -357,4 +357,19 @@ noncomputable def sheafEquivPresheafPrimes [WellFoundedLT α] (A : Type w') [Cat
   (Functor.IsDenseSubsite.sheafEquiv (primesInclusion α) ⊥ (causalTopology α) A).symm.trans
     (sheafBotEquivalence A)
 
+variable (α) in
+/-- Restriction of a sheaf to the join-irreducible elements. -/
+def restrictPrimes (A : Type w') [Category.{v} A] :
+    Sheaf (causalTopology α) A ⥤ (Primes α)ᵒᵖ ⥤ A :=
+  sheafToPresheaf _ A ⋙ (Functor.whiskeringLeft _ _ A).obj (primesInclusion α).op
+
+/-- The equivalence is restriction. -/
+theorem sheafEquivPresheafPrimes_functor [WellFoundedLT α] (A : Type w') [Category.{v} A]
+    [Limits.HasLimitsOfSize.{u, u} A] :
+    (sheafEquivPresheafPrimes (α := α) A).functor = restrictPrimes α A := rfl
+
+instance [WellFoundedLT α] (A : Type w') [Category.{v} A] [Limits.HasLimitsOfSize.{u, u} A] :
+    (restrictPrimes α A).IsEquivalence :=
+  inferInstanceAs (sheafEquivPresheafPrimes A).functor.IsEquivalence
+
 end MathlibExt.CausalSite

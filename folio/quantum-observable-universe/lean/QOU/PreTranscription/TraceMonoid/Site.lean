@@ -53,8 +53,8 @@ variable (I) in
 4. A presheaf of types is a sheaf exactly when its value at `1` is a singleton and its value at a
    join `x ∨ y` is the fibre product over `x ∧ y`.
 5. The trace of a word is prime (not `1`, and not a join of two other traces) exactly when its
-   dependence poset has a greatest occurrence, and the category of sheaves is equivalent to the
-   category of presheaves on the prime traces. -/
+   dependence poset has a greatest occurrence, and restriction to the prime traces is an equivalence
+   from the category of sheaves to the category of presheaves on them. -/
 theorem trace_prefix_causal_site :
     ((∀ a u v : Trace I, a * u = a * v → u = v) ∧ (∀ a u v : Trace I, u * a = v * a → u = v) ∧
       (∀ u v : Trace I, u * v = 1 → u = 1 ∧ v = 1) ∧
@@ -75,12 +75,13 @@ theorem trace_prefix_causal_site :
     (∀ l : List E, ((Trace.mk l : Trace I) ≠ 1 ∧
         ∀ a b : Trace I, IsLUB {a, b} (Trace.mk l) → a = Trace.mk l ∨ b = Trace.mk l) ↔
           ∃ m : DepPoset I l, ∀ i, i ≤ m) ∧
-      Nonempty (Sheaf (causalTopology (Trace I)) (Type u) ≌ (Primes (Trace I))ᵒᵖ ⥤ Type u) :=
+      (sheafToPresheaf (causalTopology (Trace I)) (Type u) ⋙ (Functor.whiskeringLeft _ _ _).obj
+        (primesInclusion (Trace I)).op).IsEquivalence :=
   ⟨⟨fun _ _ _ => mul_left_cancel, fun _ _ _ => mul_right_cancel,
       fun _ _ => Trace.eq_one_of_mul_eq_one, fun _ _ => Iff.rfl, fun _ _ => isGLB_pair⟩,
     ⟨fun l => ⟨prefixIso l⟩, finite_Iic, fun _ _ _ => Trace.exists_isLUB,
       fun _ _ _ _ => Trace.isLUB_inf⟩,
     ⟨fun _ _ => Iff.rfl, ∅, Set.finite_empty, by simp, by simpa using Trace.bot_eq_one.symm⟩,
-    fun _ => isSheaf_iff, irreducible_iff, ⟨traceSheafEquiv (Type u)⟩⟩
+    fun _ => isSheaf_iff, irreducible_iff, inferInstanceAs (restrictPrimes (Trace I) (Type u)).IsEquivalence⟩
 
 end QOU.PreTranscription.TraceMonoid

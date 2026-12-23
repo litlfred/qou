@@ -20,4 +20,4 @@ $$
 $$
 *which is $-729/256\,E_h$ for helium ($Z = 2$), at the screened charge $Z - 5/16$.*
 
-The value is a variational upper bound for that Hamiltonian; the [Hylleraas convergence remark](#rem:helium-hylleraas-convergence) improves it.
+The value is an energy that a normalised function attains, so the infimum of the energy over all normalised functions is not larger; the [Hylleraas convergence remark](#rem:helium-hylleraas-convergence) improves it.
