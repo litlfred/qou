@@ -49,8 +49,8 @@ instance simplyConnectedSpace_cover : SimplyConnectedSpace (cover P) :=
 /-- The covering has the homotopy groups of the plus construction in degrees at least `2`. -/
 theorem bijective_coverProj {N : Type*} [DecidableEq N] [Nontrivial N] {e : cover P}
     {x : plusSpace P} (h : coverProj P e = x) :
-    Function.Bijective (HomotopyGroup.map (N := N) (coverProj P).hom h) :=
-  (isCoveringMap_coverProj P).bijective_homotopyGroup_map h
+    Function.Bijective (HomotopyGroupFunctor.homotopyGroupMap (N := N) (coverProj P).hom h) :=
+  (isCoveringMap_coverProj P).bijective_homotopyGroupMap h
 
 /-- The homology of the covering is the homology of the largest perfect subgroup. -/
 noncomputable def coverHomologyIso (k : Type u) [CommRing k] (n : ℕ) :

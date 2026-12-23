@@ -5,7 +5,6 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 import Mathlib.CategoryTheory.SingleObj
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 import Mathlib.Topology.Category.TopCat.Limits.Basic
-import Mathlib.Topology.Homotopy.HomotopyGroup
 
 /-!
 # The plus construction and the spaces `BGL(R)⁺`
@@ -14,58 +13,19 @@ For a group `P`, let `A = AcyclicCover P`, an acyclic group with a homomorphism 
 perfect subgroup of `P`. The plus construction `plusSpace P` is the mapping cone of `BA ⟶ BP`, glued
 along a cylinder. It is functorial in `P`.
 
-* `HomotopyGroup.map`: the map of homotopy groups of a based map, with `HomotopyGroup.map_mul`.
 * `classifyingSpace`: the realization of the nerve of a group.
 * `TopCat.doubleCylinder`, `TopCat.mappingCone`: the double mapping cylinder and the mapping cone,
   functorial in commutative squares.
 * `KTheory.range_proj_stableGL`: for `P = GL(R)` the largest perfect subgroup is `E(R)`.
 * `KTheory.bglPlus R`: the space `BGL(R)⁺`, for any ring `R`.
 
-This file contains definitions and their functoriality. It does not compute the fundamental group or
-the homology of `plusSpace P`.
+This file contains definitions and their functoriality. The homology and the universal covering of
+`plusSpace P` are in `QOU/Transcendental/MathlibExt/`, in `PlusHomology` and `PlusCovering`.
 -/
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
 
 universe u
-
-/-! ### Maps induced on homotopy groups -/
-
-namespace HomotopyGroup
-
-variable {N X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-
-/-- A based map acts on generalized loops. -/
-def genLoopMap (f : C(X, Y)) {x : X} {y : Y} (h : f x = y) (p : GenLoop N X x) : GenLoop N Y y :=
-  ⟨f.comp p.1, fun t ht => by rw [ContinuousMap.comp_apply]; exact (congrArg f (p.2 t ht)).trans h⟩
-
-/-- The map on homotopy groups induced by a based map. -/
-def map (f : C(X, Y)) {x : X} {y : Y} (h : f x = y) : HomotopyGroup N X x → HomotopyGroup N Y y :=
-  Quotient.map (genLoopMap f h) fun _ _ H =>
-    ContinuousMap.HomotopicRel.comp_continuousMap H f
-
-theorem map_id (x : X) (a : HomotopyGroup N X x) : map (ContinuousMap.id X) rfl a = a := by
-  induction a using Quotient.inductionOn; rfl
-
-theorem map_comp (g : C(Y, Z)) (f : C(X, Y)) {x : X} {y : Y} {z : Z} (hf : f x = y) (hg : g y = z)
-    (a : HomotopyGroup N X x) :
-    map (g.comp f) (by rw [ContinuousMap.comp_apply, hf, hg]) a = map g hg (map f hf a) := by
-  induction a using Quotient.inductionOn; rfl
-
-theorem map_mul [DecidableEq N] [Nonempty N] (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
-    (a b : HomotopyGroup N X x) : map f h (a * b) = map f h a * map f h b := by
-  induction a using Quotient.inductionOn with | _ p
-  induction b using Quotient.inductionOn with | _ q
-  obtain ⟨i⟩ := ‹Nonempty N›
-  have h1 : ((· * ·) : _ → _ → HomotopyGroup N X x) ⟦p⟧ ⟦q⟧ = ⟦GenLoop.transAt i q p⟧ := mul_spec
-  have h2 : ((· * ·) : _ → _ → HomotopyGroup N Y y) ⟦genLoopMap f h p⟧ ⟦genLoopMap f h q⟧ =
-      ⟦GenLoop.transAt i (genLoopMap f h q) (genLoopMap f h p)⟧ := mul_spec
-  refine (congrArg (map f h) h1).trans (Eq.trans ?_ h2.symm)
-  refine congrArg _ (GenLoop.ext _ _ fun t => ?_)
-  change f (ite _ _ _) = ite _ _ _
-  split_ifs <;> rfl
-
-end HomotopyGroup
 
 /-! ### Classifying spaces -/
 

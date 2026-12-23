@@ -1,12 +1,12 @@
-import MathlibExt.PlusConstruction
+import MathlibExt.HomotopyGroupFunctor
 import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Homotopy groups of a covering space
 
-* `IsCoveringMap.injective_homotopyGroup_map`: a covering map is injective on homotopy groups in
+* `IsCoveringMap.injective_homotopyGroupMap`: a covering map is injective on homotopy groups in
   positive degrees.
-* `IsCoveringMap.bijective_homotopyGroup_map`: it is bijective on homotopy groups in degrees at
+* `IsCoveringMap.bijective_homotopyGroupMap`: it is bijective on homotopy groups in degrees at
   least `2`.
 
 The cubes `I^N` have any index set `N`; degree at least `2` means that `N` has two elements.
@@ -44,8 +44,8 @@ variable {p : E → X} (cov : IsCoveringMap p) {e : E} {x : X}
 
 include cov
 
-theorem injective_homotopyGroup_map [Nonempty N] (h : p e = x) : Function.Injective
-    (HomotopyGroup.map (N := N) ⟨p, cov.continuous⟩ h) := by
+theorem injective_homotopyGroupMap [Nonempty N] (h : p e = x) : Function.Injective
+    (HomotopyGroupFunctor.homotopyGroupMap (N := N) ⟨p, cov.continuous⟩ h) := by
   intro a b hab
   induction a using Quotient.inductionOn with | _ f
   induction b using Quotient.inductionOn with | _ g
@@ -76,8 +76,8 @@ theorem lift_eq_of_path (f : GenLoop N X x) (F : C(I^N, E)) (hF : ∀ y, p (F y)
   cov.const_of_comp (g := fun t => F (γ t)) (by fun_prop)
     (fun s t => (hF _).trans (((f.2 _ (hγ s)).trans (f.2 _ (hγ t)).symm).trans (hF _).symm)) 0 1
 
-theorem surjective_homotopyGroup_map [DecidableEq N] [Nontrivial N] (h : p e = x) :
-    Function.Surjective (HomotopyGroup.map (N := N) ⟨p, cov.continuous⟩ h) := by
+theorem surjective_homotopyGroupMap [DecidableEq N] [Nontrivial N] (h : p e = x) :
+    Function.Surjective (HomotopyGroupFunctor.homotopyGroupMap (N := N) ⟨p, cov.continuous⟩ h) := by
   intro b
   induction b using Quotient.inductionOn with | _ f
   obtain ⟨F, hF₀, hF⟩ := cov.exists_lift_cube f.1
@@ -100,8 +100,8 @@ theorem surjective_homotopyGroup_map [DecidableEq N] [Nontrivial N] (h : p e = x
     exact (Function.update_self _ _ _).trans (zero_mul _)
 
 /-- **A covering map is bijective on homotopy groups in degrees at least `2`.** -/
-theorem bijective_homotopyGroup_map [DecidableEq N] [Nontrivial N] (h : p e = x) :
-    Function.Bijective (HomotopyGroup.map (N := N) ⟨p, cov.continuous⟩ h) :=
-  ⟨cov.injective_homotopyGroup_map h, cov.surjective_homotopyGroup_map h⟩
+theorem bijective_homotopyGroupMap [DecidableEq N] [Nontrivial N] (h : p e = x) :
+    Function.Bijective (HomotopyGroupFunctor.homotopyGroupMap (N := N) ⟨p, cov.continuous⟩ h) :=
+  ⟨cov.injective_homotopyGroupMap h, cov.surjective_homotopyGroupMap h⟩
 
 end IsCoveringMap
