@@ -43,7 +43,11 @@ import _path_bridge  # noqa: F401, E402
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     b = mp.mpf("0.86758406730705817865833308252393344606969606677438")
     b2 = b * b
 

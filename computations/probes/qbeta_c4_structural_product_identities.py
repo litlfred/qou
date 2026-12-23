@@ -95,7 +95,11 @@ import _path_bridge  # noqa: F401, E402
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     b = sp.symbols('b', positive=True)
     c_sym = {
         2:  sp.Integer(-1),

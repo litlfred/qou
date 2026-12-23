@@ -65,7 +65,6 @@ import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 
 
 def cubic_disc(a: int, b: int, c: int, d: int) -> int:
@@ -139,6 +138,11 @@ def _load_saddle():
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     assertions = []
 
     def check(name, passed, **kw):

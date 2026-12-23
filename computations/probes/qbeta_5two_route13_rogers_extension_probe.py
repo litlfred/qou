@@ -60,7 +60,8 @@ import pathlib
 
 from mpmath import fabs, log, mp, mpf, nstr, pi, polylog, re
 
-TOL = mpf(10) ** -40
+with mp.workdps(max(60, mp.dps)):
+    TOL = mpf(10) ** -40
 
 
 def rlog(x):
@@ -105,7 +106,11 @@ def rogers_principal(x):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     gates = []
 
     # ---- G1: the roots, and which arguments leave the disc of convergence ----

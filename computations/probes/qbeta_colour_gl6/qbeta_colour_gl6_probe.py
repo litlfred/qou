@@ -29,15 +29,15 @@ import mpmath as mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
-Q0 = mp.mpf(Q_50_DIGIT_STR)
-F_REQ = mp.mpf("2.40397")
-# The ruled D1 cell (eps_p, eps_n at q0), READ from the energy-map witness that
-# computes it, rather than typed here.
-_EMAP = json.loads((_ROOT / "computations/probes/qbeta_energy_map/"
-                    "qbeta-energy-map.witness.json").read_text(encoding="utf-8"))["numbers"]
-RULED_EPS_P = mp.mpf(_EMAP["eps_p"])
-RULED_EPS_N = mp.mpf(_EMAP["eps_n"])
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(Q_50_DIGIT_STR)
+    F_REQ = mp.mpf("2.40397")
+    # The ruled D1 cell (eps_p, eps_n at q0), READ from the energy-map witness that
+    # computes it, rather than typed here.
+    _EMAP = json.loads((_ROOT / "computations/probes/qbeta_energy_map/"
+                        "qbeta-energy-map.witness.json").read_text(encoding="utf-8"))["numbers"]
+    RULED_EPS_P = mp.mpf(_EMAP["eps_p"])
+    RULED_EPS_N = mp.mpf(_EMAP["eps_n"])
 RESULTS: list[tuple[str, bool, str]] = []
 
 
@@ -115,6 +115,11 @@ def eps(word, order, kel, colour, q, ncol=3):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     # G1
     q = Fr(2)
     ok = True

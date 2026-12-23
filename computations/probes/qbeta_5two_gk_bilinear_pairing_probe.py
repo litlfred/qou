@@ -58,7 +58,6 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 _UPSTREAM_RECORDS: list = []
 import qbeta_5two_stokes_barodd_index_probe as sb  # noqa: E402
 
-mp.mp.dps = 60
 from q_parameter import q_muon_at  # noqa: E402
 
 # q₀ anchors read BY NAME (bean qou-9ugp, 2026-09-03). The muon leg was the
@@ -67,14 +66,15 @@ from q_parameter import q_muon_at  # noqa: E402
 # q_muon_at() (+0.0769 ppb). A hardcoded pin cannot be checked against the
 # name it is bound to, so it is derived now rather than transcribed.
 
-Q0_MUON = mp.mpf(mp.nstr(q_muon_at(50), 50, strip_zeros=False))
-TARGETS = {
-    "F_conv": mp.mpf("0.9861565521"),
-    "s_Fbar": mp.mpf("0.9709977446"),
-    "D_odd": mp.mpf("-0.007579403739"),
-    "D_even": mp.mpf("0.9785771484"),
-}
-GATE = mp.mpf("1e-6")
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0_MUON = mp.mpf(mp.nstr(q_muon_at(50), 50, strip_zeros=False))
+    TARGETS = {
+        "F_conv": mp.mpf("0.9861565521"),
+        "s_Fbar": mp.mpf("0.9709977446"),
+        "D_odd": mp.mpf("-0.007579403739"),
+        "D_even": mp.mpf("0.9785771484"),
+    }
+    GATE = mp.mpf("1e-6")
 T0 = time.monotonic()
 
 
@@ -83,6 +83,11 @@ def log(msg):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" B1.2 — GK bilinear block pairing vs the Habiro-face targets")
     print("=" * 78)

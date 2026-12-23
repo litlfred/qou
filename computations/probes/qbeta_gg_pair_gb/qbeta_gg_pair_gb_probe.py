@@ -107,6 +107,12 @@ def burau(w):
 
 
 def main() -> int:
+    import mpmath as mp
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from witness_base import WitnessBuilder
     rng = random.Random(20261123)
     rows = []
@@ -146,7 +152,6 @@ def main() -> int:
     # G3: comparison, quoted last, nothing chosen by it.
     import mpmath as mp
     from qou_substrate.constants import Q_50_DIGIT_STR, M_E_MEV_STR  # noqa: E402
-    mp.mp.dps = 70
     q = mp.mpf(Q_50_DIGIT_STR)
     me = mp.mpf(M_E_MEV_STR)
     e0 = me / (q * (q - 1))

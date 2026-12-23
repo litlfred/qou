@@ -90,7 +90,6 @@ import sympy as sp
 
 
 # 50-dps numerical specialization for any q0 checks (per AGENTS.md compute-author)
-mp.mp.dps = 65
 
 
 def log(msg: str) -> None:
@@ -110,6 +109,11 @@ def to_jsonable(obj: Any) -> Any:
 
 
 def main() -> dict[str, Any]:
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> dict[str, Any]:
     t0 = time.time()
     u = sp.Symbol("u")
     q = sp.Symbol("q")
