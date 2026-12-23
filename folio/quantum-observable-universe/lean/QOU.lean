@@ -915,6 +915,12 @@ import MathlibExt.DualQuasiBialgebra.Coinner
 import MathlibExt.DualQuasiBialgebra.Basic
 import MathlibExt.DualQuasiBialgebra.Twist
 import MathlibExt.DualQuasiBialgebra.ComoduleAlgebra
+import MathlibExt.DualQuasiBialgebra.GroupAlgebra
+import MathlibExt.DualQuasiBialgebra.FreeQuotient
+import MathlibExt.DualQuasiBialgebra.MatrixCoalgebra
+import MathlibExt.DualQuasiBialgebra.Comeasuring
+import MathlibExt.DualQuasiBialgebra.Quasitriangular
+import MathlibExt.DualQuasiBialgebra.ComeasuringQuotients
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
