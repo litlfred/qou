@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove global gluing for general parameter algebras and changes of cover (prop:global-gluing)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
@@ -31,3 +31,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - Next: full ratchet comparison, owner card, PR.
 
 2026-12-23: all 14 ratchets clean and the KG check passes at ef408371c91b. The card to open and merge the pull request is out. Branch `claude/global-gluing-general`.
+
+2026-12-23: merged in PR #17896 (issue #17895).
