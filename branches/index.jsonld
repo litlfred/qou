@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-b1d7sm/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-b1d7sm/_build-record.json"
+      },
+      "slug": "claude-project-thread-b1d7sm",
+      "branch": "claude/project-thread-b1d7sm",
+      "commit": "5e6fd9c1576975e40dff67f584e5be81759e62b5",
+      "builtAt": "2026-12-23T00:47:02Z",
+      "pr": 17840,
+      "title": "Lean: Littlewood's theorem for every Dirichlet L-function; the Mertens form of RH is proved"
+    },
+    {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "488333659bde75584bfff6f86ab8312be204fa93",
+      "builtAt": "2026-12-23T00:44:18Z",
+      "pr": 17838,
+      "title": "Lean: quantum sl(n) for every q that is not a root of unity, and Kohno\u2013Drinfeld for cabled points"
+    },
+    {
       "@id": "./claude-project-thread-g0novz/",
       "@type": [
         "prov:Entity",
@@ -36,22 +68,6 @@
       "builtAt": "2026-12-23T00:14:38Z",
       "pr": 17668,
       "title": "Prove Lean results that assumed their conclusion: braid moves, cosine factor, two library lemmas"
-    },
-    {
-      "@id": "./claude-project-thread-7qhxct/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-7qhxct/_build-record.json"
-      },
-      "slug": "claude-project-thread-7qhxct",
-      "branch": "claude/project-thread-7qhxct",
-      "commit": "10b985d8ce677080ea0497fe32eafdddc324694e",
-      "builtAt": "2026-12-23T00:12:31Z",
-      "pr": 17711,
-      "title": "Prove twenty-three cited or conjectured results in Lean"
     },
     {
       "@id": "./claude-slim-preview-test-uipv/",

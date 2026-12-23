@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Step"],"fn":["sweep_program"]};
