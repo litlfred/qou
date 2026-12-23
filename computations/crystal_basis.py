@@ -596,16 +596,20 @@ def _self_test() -> dict:
         })
 
     # Demazure asymptotic-win demonstration: B_w(λ) for partial w.
+    from decimal import Decimal, localcontext
     demazure_demo: list[dict] = []
     shape, n = (2, 1), 4
     full_size = len(crystal_B(shape, n))
     for k in range(0, len(longest_reduced_word(n)) + 1):
         w_partial = longest_reduced_word(n)[:k]
         sub = demazure_subcrystal(shape, n, w_partial)
+        with localcontext() as ctx:
+            ctx.prec = 30
+            frac_str = str(Decimal(len(sub)) / Decimal(full_size))
         demazure_demo.append({
             "reduced_word_length": k,
             "subcrystal_size": len(sub),
-            "fraction_of_full": round(len(sub) / full_size, 4),
+            "fraction_of_full": frac_str,
         })
 
     return {
@@ -645,11 +649,12 @@ if __name__ == "__main__":
           f"full crystal = "
           f"{summary['demazure_growth_demo']['full_crystal_size']} verts):")
     for row in summary["demazure_growth_demo"]["by_reduced_word_length"]:
-        bar = "█" * int(row["fraction_of_full"] * 20)
+        frac_f = float(row["fraction_of_full"])
+        bar = "█" * int(frac_f * 20)
         print(
             f"    ℓ(w)={row['reduced_word_length']:2d}  "
             f"|B_w(λ)|={row['subcrystal_size']:3d}  "
-            f"({row['fraction_of_full']:.1%})  {bar}"
+            f"({frac_f:.1%})  {bar}"
         )
 
     if summary["all_passed"]:

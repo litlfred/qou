@@ -18,7 +18,7 @@ axioms that
 
     tr_M(K1 |_| K2) = tr_M(K1) . tr_M(K2)
 
-for exactly that situation, and `mass-theory/subset-cumulant-recursion.md`
+for exactly that situation, and `mass-archimedean-realisation/subset-cumulant-recursion.md`
 already names the consequence: multiplicativity of `tr_M` "turns into additivity
 of L on disjoint bonded parts".
 
@@ -90,7 +90,7 @@ from word_level_trace_entry_point import log_derivative       # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
 N_STRANDS = 6
-P_TRUNC = 3
+MAX_POLY_DEG = 3
 PROTON_GENS = (0, 1)
 NEUTRON_GENS = (3, 4)
 
@@ -104,7 +104,7 @@ def contiguity(word) -> F:
 
 
 def _value(word) -> F:
-    return log_derivative(list(word), N_STRANDS, P_TRUNC)
+    return log_derivative(list(word), N_STRANDS, MAX_POLY_DEG)
 
 
 def _split(word):

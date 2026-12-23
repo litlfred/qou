@@ -26,7 +26,7 @@ Stated over a commutative ring `R` with `s : Rˣ` a unit (so `f^{−w}` makes se
    rescaled together with the cost: `(y₀, y, w)` is dual-optimal for `(G, t)` iff
    `(c y₀, y, c w)` is dual-optimal for `(c G, c t)`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md
 -/
 
 namespace QOU.MassTheory.Backing.MarkovTraceRatioExact
@@ -164,7 +164,7 @@ theorem dualOptimal_scale (c : R) (hc : 0 < c) (hcu : IsUnit c) (n M : R) (G : �
     exact le_of_mul_le_mul_left this hc
 
 /-- **`prop:markov-trace-ratio-exact`, bundled.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md
 theorem markov_trace_ratio_exact (s : Rˣ) (n : ℕ) (w₁ w₂ : ℤ) (t₁ t₂ : R)
     (hs1 : IsUnit ((s : R) ^ 2 + 1)) (ht₂ : IsUnit t₂) (c : R) (hc : 0 < c) (hcu : IsUnit c)
     (G : ι → ι → R) (t : ι → R) (F : Set (ι → R)) (xs : ι → R)

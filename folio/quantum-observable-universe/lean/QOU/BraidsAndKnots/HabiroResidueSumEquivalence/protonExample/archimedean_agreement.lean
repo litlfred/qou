@@ -4,7 +4,7 @@ import QCalculus.HabiroResidueSumEquivalence.archimedean_agreement
 # QOU.BraidKnot.HabiroResidueSumEquivalence.protonExample.archimedean_agreement — conjecture carrier
 
 **§3b-cond class axiomatisation** for content block
-[`conj:gs-archimedean-agreement-residue`](../../../../mass-theory/gs-archimedean-agreement-residue.md):
+[`conj:gs-archimedean-agreement-residue`](../../../../mass-habiro-plancherel/gs-archimedean-agreement-residue.md):
 *Archimedean agreement (proton instance): degree-48 Habiro trace at `u₀`*.
 
 This is a **conjecture**: the class is a primary conjecture carrier with **no
@@ -51,7 +51,7 @@ Markov-normalised Habiro trace, evaluated at `u₀`, agrees with the proton
 Gröbner–Shirshov mass within `ε`.
 
 Conjectural class — see
-[`conj:gs-archimedean-agreement-residue`](../../../../mass-theory/gs-archimedean-agreement-residue.md).
+[`conj:gs-archimedean-agreement-residue`](../../../../mass-habiro-plancherel/gs-archimedean-agreement-residue.md).
 
 Parameters are the caller's data: the two evaluated quantities and the certified
 tolerance. An instance **is** the conjecture, for that data. None is provided. -/

@@ -402,7 +402,7 @@ def main() -> int:
         + mp.mpf(151) * (eps0**5) / mp.mpf(960)
         - mp.mpf(22433) * (eps0**6) / mp.mpf(138240)
     )
-    f_qball_jet6_trunc_err = abs(f_qball_closed - f_qball_jet6)
+    f_qball_jet6_err = abs(f_qball_closed - f_qball_jet6)
 
     with mp.workdps(WORK_DPS + 10):
         half = mp.mpf(1) / mp.mpf(2)
@@ -704,7 +704,7 @@ def main() -> int:
             "f_qball_closed_q0": fmt85(f_qball_closed),
             "f_qball_over_f_ball": fmt85(f_qball_closed / f_ball_cl),
             "f_qball_jet6_q0": fmt85(f_qball_jet6),
-            "f_qball_jet6_trunc_err": fmt85(f_qball_jet6_trunc_err),
+            "f_qball_jet6_trunc_err": fmt85(f_qball_jet6_err),
             "f_qhankel_q0": fmt85(+f_qh0),
             "df_qhankel_dq_at_q0": fmt85(+df_qh_dq),
             "d2f_qhankel_dq2_at_q0": fmt85(+d2f_qh_dq2),

@@ -909,7 +909,7 @@ def _solve_operator_selection_lp_clarabel(
     # `_rescale_mpfr_result`'s docstring describes the Rust tolerances as
     # hardcoded `1e-12` — true of `main`, no longer true here.
     t_str_orig = list(t_str)
-    _target_dps = max(50, int(prec_bits * 0.30103) - 6)
+    _target_dps = max(50, (prec_bits * 30103) // 100000 - 6)
 
     # Fast, zero-roundoff path via `qou-gg-cli --lp-single` (`crates/qou-clarabel`,
     # built by default workspace builds): performs exact power-of-two objective
@@ -1046,7 +1046,7 @@ def _solve_operator_selection_lp_clarabel(
         return _lp_result_from_dict(out, d)
 
     from mpmath import mp as _mp_mod, mpf as _mpf
-    _dps = max(60, int(prec_bits * 0.30103) + 10)
+    _dps = max(60, (prec_bits * 30103) // 100000 + 10)
     with _mp_mod.workdps(_dps):
         _scale = _mpf(2) ** _k
         t_scaled = [_mp_mod.nstr(_mpf(v) * _scale, _dps) for v in t_str]
@@ -1747,7 +1747,7 @@ def _solve_psd_via_clarabel_lp(
     if lp.x_star_str is not None:
         try:
             import mpmath as _mp
-            with _mp.workdps(max(60, int(prec_bits * 0.30103) + 10)):
+            with _mp.workdps(max(60, (prec_bits * 30103) // 100000 + 10)):
                 if isinstance(G[0][0], str):
                     G_m = [[_mp.mpf(G[i][j]) for j in range(len(G))]
                            for i in range(len(G))]

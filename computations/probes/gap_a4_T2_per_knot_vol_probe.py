@@ -285,7 +285,7 @@ def main() -> int:
     w.add_assertion(
         "proton_lambda_emp_matches_documented_value",
         computed=lam_p_A,
-        expected=2.460,
+        expected="2.460",
         tolerance=2e-3,
         source=(
             "Proton's λ_emp ≈ 2.46 (the CODATA-implied near-match in "

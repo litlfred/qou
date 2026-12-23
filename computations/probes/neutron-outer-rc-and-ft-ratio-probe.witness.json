@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:41:58.473939+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T20:01:36.475016+00:00",
+  "commitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
   "assertions": [
     {
       "name": "outer_correction_reproduces_cms2019_eq17",
@@ -22,35 +22,34 @@
     },
     {
       "name": "lifetime_with_outer_divides_by_one_plus_delta",
-      "computed": "929.8175304528023695921496",
-      "expected": "929.8175304528023695921496",
+      "computed": "929.8261722997528621320164",
+      "expected": "929.8261722997528621320164",
       "passed": true,
       "tolerance": "1e-30",
       "source": "NeutronOuterRadiativeCorrection.lifetime_with_outer"
     }
   ],
   "allPassed": true,
-  "durationMs": 92,
+  "durationMs": 343,
   "computation": "neutron-outer-rc-and-ft-ratio-probe",
   "scriptFile": "neutron_outer_rc_and_ft_ratio_probe.py",
-  "scriptHash": "d66795b652d5",
-  "scriptCommitSha": "0bbc9e0f403aea8e97e18d9281167cdf9ce7db07",
+  "scriptHash": "a230671d4f43",
+  "scriptCommitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
   "precisionMetadata": {
     "compute_dps": 40,
-    "output_dps": 60,
-    "guard_digits": -20,
-    "truncation_bound": "1e-60"
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -76,12 +75,12 @@
       "status": "Conditional on OuterRadiativeDressingClass (no instance)"
     },
     "tau_n_with_outer": {
-      "tau_n_fC_s": "929.817530452802369592149561512",
-      "tau_n_fC_outer_s": "916.044740650399257209455828444",
+      "tau_n_fC_s": "929.826172299752862132016418505",
+      "tau_n_fC_outer_s": "916.053254491222035948734822471",
       "tau_n_pdg2024_s": "878.4",
-      "rel_err_before": "0.0585354399508",
-      "rel_err_after": "0.0428560344381",
-      "z_pull_after": "75.2894813008"
+      "rel_err_before": "0.058545278119",
+      "rel_err_after": "0.0428657268798",
+      "z_pull_after": "75.3065089824"
     },
     "tau_n_miss_attribution": {
       "factor_Vud_sq_exp_over_model": "0.989142256658713",
@@ -89,8 +88,8 @@
       "factor_outer": "1.01503506236237",
       "factor_inner_DeltaRV_literature": "1.02467",
       "product_of_factors": "1.05730146140108",
-      "tau_fC_over_tau_exp": "1.05853543995082",
-      "unattributed_residual": "1.00116710190498",
+      "tau_fC_over_tau_exp": "1.05854527811903",
+      "unattributed_residual": "1.00117640688427",
       "note": "Inner Delta_R^V = 0.02467 is a literature number on the comparison side; it is not derived in the corpus (research bean for the B3(C) gamma-W box)."
     },
     "tau_n_over_Ft_ratio": {
