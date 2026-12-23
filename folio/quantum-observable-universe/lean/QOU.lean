@@ -5939,8 +5939,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Infinite
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Main
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm

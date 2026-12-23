@@ -20,9 +20,9 @@ The statement. The source asks four properties of the operator `BS` on smooth, c
 * Property (1) is stated for `div V = 0`. The kernel `ϕ'` decays as `e^{-α}` and the area of the sphere of radius `α` grows as `e^{2α}`. If
   `V` is a bump with a nearly constant direction, `|BS(V)|²` therefore has infinite integral (`H3.exists_infinite_energy`). If
   `div V = 0` the leading term cancels.
-* The four properties do not determine the operator on all compactly supported fields. Let `h` be harmonic and not constant, and `W` a
-  field of finite energy without divergence, not zero. Then `V ↦ (∫ div V · h) W` vanishes on fields without divergence and on gradients
-  `∇f` of compact support, and it is not zero; so it can be added to the operator. The same holds in `ℝ³`.
+* The four properties do not determine the operator on all compactly supported fields (`H3.exists_other_operator`). There is a linear
+  functional `λ` that vanishes on gradients and on fields without divergence, and is not zero. If `W ≠ 0` is a field of compact support
+  without divergence, then `V ↦ BS(V) - λ(V) W` has the four properties, but it is not `BS`.
 
 -- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
 -/

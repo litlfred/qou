@@ -21,7 +21,8 @@ namespace QOU.FluidDynamics.DeTurckGluck
 /-- **DeTurck–Gluck, Theorem 2.**
 
 Cited result: 0406276v1#theorem:2, with two corrections on `H³`: the field `BS(V)` has finite energy if `div V = 0`, not for all `V`
-(`H3.exists_infinite_energy`), and it is determined by its properties if `div V = 0`. -/
+(`H3.exists_infinite_energy`), and it is determined by its properties if `div V = 0`, not for all `V`
+(`H3.exists_other_operator`). -/
 theorem biotSavartIntegrals : BiotSavartIntegrals := ⟨biotSavartS3, biotSavartH3⟩
 
 end QOU.FluidDynamics.DeTurckGluck
