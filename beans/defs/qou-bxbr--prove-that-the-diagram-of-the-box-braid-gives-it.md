@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-23T13:24:14Z
 parent: qou-pcit
 ---
 qou-i2nx was closed while part of the result stayed cited. This bean holds that part.
@@ -43,3 +43,13 @@ Nothing below is proved; it is a plan. It may avoid Alexander's and Markov's the
 - A code D equivalent to the closure of the positive full-twist word (n strands, c letters) must satisfy c(D) >= c. Two bounds on a planar code give it: s(D) >= n from the v-spread (Morton, Franks-Williams), and c - n <= c(D) - s(D) from the z-degree (Morton).
 - Both bounds need planarity, and a code has none (it also describes virtual diagrams). The missing definition is a planar code: at least, every Seifert circle has total turn +1 or -1.
 - To check against the knot layer (qou-1js9): that planar codes up to these moves are the links of `PolygonalLink`. Without that, the result is about codes, not links.
+
+## 2026-12-23 13:30Z slice 2 (all link diagrams) claimed by thread "Clear stalled milestone items, part 1"
+https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the thread of slice 1 has handed it over (it keeps PR 18084). New files only. Nothing below is proved yet.
+
+Plan (no virtual codes, no Seifert surfaces, no Whitney index):
+1. A spread shadow: a finite vertex set V with positions in the plane, and disjoint crossings x = (a -> b, c -> d) whose four vertices are near the crossing. A state is a set A of crossings that are kept, with signs; at the others a -> d, c -> b. All states use the same vertices; only the successor permutation changes, by a transposition. Heights are +1 / -1 at the two strands of a kept crossing.
+2. Two bounds for a state D with c crossings, writhe w, s Seifert circles (cycles when no crossing is kept): deg_z P <= c - s + 1 and deg_v P <= w + s - 1. Induction on c and on the number of switches from a descending diagram; both sides behave well under the skein relation.
+3. Base case, mu components, P = ((v^-1 - v)/z)^(mu-1). The z bound needs only s <= c + mu (transpositions). For the v bound take the descending diagram or its mirror image, whichever has w >= 0: then s >= mu is enough. That is the only place where the plane is used: smoothing two crossings of the same two components keeps mu, and two closed polygons in the plane cross an even number of times.
+4. A positive braid with a full twist (n strands, l letters) has deg_z P = l - n + 1 and deg_v P = l + n - 1 (PR 18084). So c >= w >= l + n - s and c >= l - n + s, hence c >= l.
+5. Geometry on PolygonalLink: refine a regular projection to a spread shadow with the same crossings; same shadow and same over/under data give equivalent links; the three states at a crossing are a SkeinTriple (PR 18229); a descending state is an unlink.
