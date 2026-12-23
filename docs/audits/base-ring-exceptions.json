@@ -1738,16 +1738,6 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
   },
-  "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovGapFactor.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovJonesFaithful.lean": {
    "field-class": 1,
    "field-tactic": 1,
