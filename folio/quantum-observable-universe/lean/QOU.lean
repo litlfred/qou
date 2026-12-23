@@ -3352,6 +3352,16 @@ import QOU.BraidsAndKnots.ConnectedSum.WordShift
 import QOU.BraidsAndKnots.ConnectedSum.WordPad
 import QOU.BraidsAndKnots.ConnectedSum.Words
 import QOU.BraidsAndKnots.ConnectedSum.Unknot
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Tangle
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
+import BraidKnotOctonion.Topology.PL.ConnectedSum.TriangleHost
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Carry
+import BraidKnotOctonion.Topology.PL.ConnectedSum.CarryTriangle
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Host
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Corner
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Loosen
+import BraidKnotOctonion.Topology.PL.ConnectedSum.ArcFromSplit
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
