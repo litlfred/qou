@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/nilpotent-fixed-flag-count",
+    "path": "folio/quantum-observable-universe/mass-theory/nilpotent-fixed-flag-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "71769da46653",
+          "ts": "4943e8c127a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:20:40.491Z",
+        "reviewed_sha": "e62fbc589afc9a01fa549dd91675575814b451f4",
+        "notes": "Read against QOU.Springer.card_fullFlag 2026-12-23: same bound (Lean multiplies by q), constant depends on the diagram only, every finite field; the type is given by dim N^j V - dim N^(j+1) V."
+      }
+    ]
+  }
+}

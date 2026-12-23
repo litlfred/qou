@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/springer-from-point-counts",
+    "path": "folio/quantum-observable-universe/mass-theory/springer-from-point-counts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "203a67c93286",
+          "ts": "a3b8b5fdb461"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:20:40.524Z",
+        "reviewed_sha": "e62fbc589afc9a01fa549dd91675575814b451f4",
+        "notes": "Read against QOU.Springer.springer_of_topCounts 2026-12-23. A first reading found that the cited Lean theorem assumed more (vanishing above the top degree, compatibility with conjugation, dim at x = 1); these are removed and hypotheses (1), (2), non-zero H_x and all conclusions now match."
+      }
+    ]
+  }
+}
