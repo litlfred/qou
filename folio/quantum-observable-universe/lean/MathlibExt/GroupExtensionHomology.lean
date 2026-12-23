@@ -35,6 +35,22 @@ theorem homologyMap_bijective_iff (f : G →* G') (n : ℕ) :
     rfl
   rw [← Function.Bijective.of_comp_iff _ (b G), ← c, Function.Bijective.of_comp_iff' (b G')]
 
+theorem homologyMap_eq_id_iff (f : G →* G) (n : ℕ) :
+    homologyMap k f n = LinearMap.id ↔ hm ((chains k).map (nmap f)) n = LinearMap.id := by
+  have : IsIso (HomologicalComplex.homologyMap (groupHomology.nerveIso k G).hom n) := inferInstance
+  have b : Function.Bijective (hm (groupHomology.nerveIso k G).hom n) :=
+    (ConcreteCategory.isIso_iff_bijective _).mp this
+  have c x : hm (groupHomology.nerveIso k G).hom n (hm ((chains k).map (nmap f)) n x) =
+      homologyMap k f n (hm (groupHomology.nerveIso k G).hom n x) := by
+    rw [← hm_comp, groupHomology.nerveIso_naturality, hm_comp]
+    rfl
+  refine ⟨fun h => LinearMap.ext fun x => b.1 ?_, fun h => LinearMap.ext fun y => ?_⟩
+  · rw [c, h]
+    rfl
+  · obtain ⟨x, rfl⟩ := b.2 y
+    rw [← c, h]
+    rfl
+
 /-- **Extensions with the same quotient, and kernels with the same homology, have the same homology.** -/
 theorem homologyMap_bijective_of_ker [IsSemisimpleRing k] (π : G →* Q) (hπ : Function.Surjective π)
     (π' : G' →* Q) (hπ' : Function.Surjective π') (f : G →* G') (hf : π'.comp f = π)

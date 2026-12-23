@@ -355,7 +355,6 @@ theorem blockSum_mulSingle [DecidableEq ι] (i : ι) (g : stableGL R) :
 theorem exists_blockSum_conj {e' : ι → ℕ → ℕ} (he' : Function.Injective fun x : ι × ℕ => e' x.1 x.2)
     {T : Set (ι → stableGL R)} (hT : T.Finite) :
     ∃ h ∈ (elementary R).subgroupOf (stableGL R), ∀ t ∈ T, blockSum R he' t = h * blockSum R he t * h⁻¹ := by
-  have : DecidableEq ι := Classical.decEq ι
   obtain ⟨N, hN⟩ := exists_levelGL_of_finite (R := R)
     (Set.finite_iUnion fun i : ι => hT.image fun t => t i)
   obtain ⟨h, h₁, H⟩ := exists_elementary_conj (R := R) (e := e) (e' := e') he he' (injective_block he)

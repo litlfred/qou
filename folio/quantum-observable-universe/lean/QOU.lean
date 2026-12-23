@@ -905,6 +905,7 @@ import MathlibExt.KanComplex.PrincipalHomology
 import MathlibExt.KanComplex.Prism
 import MathlibExt.KanComplex.RationalWhitehead
 import MathlibExt.SimplicialModuleHomology
+import MathlibExt.KanComplex.FiniteCovering
 import MathlibExt.KanComplex.GroupExtension
 import MathlibExt.HomologyConjugate
 import MathlibExt.GroupExtensionHomology
