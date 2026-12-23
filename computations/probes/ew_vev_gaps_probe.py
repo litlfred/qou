@@ -27,10 +27,12 @@ from pathlib import Path
 import mpmath as mp
 from mpmath import mpf
 
-mp.mp.dps = 60
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "computations"), str(ROOT / "computations" / "substrate")]
+sys.path[:0] = [str(ROOT / "computations"), str(ROOT / "computations" / "substrate"), str(ROOT / "tools" / "qou-substrate" / "python")]
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+
+set_compute_dps()
 
 
 def codata_values_file() -> Path:

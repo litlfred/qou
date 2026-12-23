@@ -1,8 +1,8 @@
 {
   "engine": "python-sympy-mpmath-115dps",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:31:02.145032+00:00",
-  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "computedAt": "2026-12-23T10:49:39.354287+00:00",
+  "commitSha": "9be0144f747cd8f403e57a40ff2b2ae10f1a79e1",
   "assertions": [
     {
       "name": "ra_nahm_integrality_iff_a_in_3_4_for_3_to_12",
@@ -302,11 +302,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 72,
+  "durationMs": 113,
   "computation": "tetraplectic-nahm-quadratic-classification-probe",
   "scriptFile": "tetraplectic_nahm_quadratic_classification_probe.py",
-  "scriptHash": "d778d6de9f69",
-  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "scriptHash": "3e9c1f853cba",
+  "scriptCommitSha": "9be0144f747cd8f403e57a40ff2b2ae10f1a79e1",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,

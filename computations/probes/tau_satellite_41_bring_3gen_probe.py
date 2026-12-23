@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """80-dps SymPy + mpmath Adjudication Probe for N_gen = 3 Bring Fission & Satellite Tau Mass (`qou-gen3` + `qou-htk4`).
 
-Evaluates symbolically in SymPy and numerically at 80 decimal places (`mp.mp.dps = 80`,
+Evaluates symbolically in SymPy and numerically at 80 decimal places (80 dps,
 zero `float64`, NO FITTING, `q0_comparison` at proton default `q_p` and muon comparison `q_mu`):
 
 1. Unified `N_gen = 3` Bring Complete-Intersection & Composite `T(2,9) -> 3 T(2,3)` Fission Identity:
@@ -64,8 +64,7 @@ from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 
 
 def fmt80(val: mpf) -> str:
@@ -122,7 +121,7 @@ def solve_general_koide_tau_ratio(mu_over_e: mpf, q_koide: mpf) -> mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    set_compute_dps(max(80, mp.mp.dps))
 
     # ------------------------------------------------------------------
     # Part 1: Symbolic Verification in SymPy (Matching Lean 4 Module)

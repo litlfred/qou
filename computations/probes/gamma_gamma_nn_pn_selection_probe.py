@@ -99,10 +99,14 @@ def ordering(b):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     if os.environ.get("QOU_Q0_ANCHOR", "").strip().lower() in ("ideal", "muon", "canonical"):
         raise SystemExit("proton-pin producer; refusing a muon override")
-    mp.mp.dps = DPS
     q = Q_MP
     qi = 1 / q
     h = q - qi

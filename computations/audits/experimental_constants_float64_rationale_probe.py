@@ -105,8 +105,13 @@ def count_importers(root: pathlib.Path) -> tuple[int, int]:
 
 
 def main() -> int:
-    from mpmath import mp, mpf
-    mp.dps = 50
+    from mpmath import mp
+    with mp.workdps(50):
+        return _main()
+
+
+def _main() -> int:
+    from mpmath import mpf
     root = _repo_root()
     x = mpf("0.51099895069")          # M_E_MEV at full CODATA-2022 width
     checks: list[tuple[str, bool, str]] = []
