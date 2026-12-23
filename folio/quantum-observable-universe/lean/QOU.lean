@@ -1000,6 +1000,7 @@ import MathlibExt.LinkVolumeClass
 import MathlibExt.OrbitChains
 import QOU.MassTheory.BranchMeanVolume
 import QOU.Transcendental.MathlibExt.LinkVolume
+import QOU.Transcendental.MathlibExt.LinkVolume.Located
 import MathlibExt.GradedCommutativeSeries
 import MathlibExt.InjectionMeasurable
 import MathlibExt.InjectionPairs
