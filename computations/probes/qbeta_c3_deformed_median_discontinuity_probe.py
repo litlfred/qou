@@ -128,14 +128,14 @@ def main() -> int:
     d1, d2, d3 = mp.mpf("0.30"), mp.mpf("0.15"), mp.mpf("0.075")
     D1, D2, D3 = disc_at(d1), disc_at(d2), disc_at(d3)
     # linear-scaling ratios (≈2 per halving ⇒ smooth, no jump)
-    r12 = float(D1 / D2) if D2 else 0.0
-    r23 = float(D2 / D3) if D3 else 0.0
+    r12 = D1 / D2 if D2 else mp.mpf(0)
+    r23 = D2 / D3 if D3 else mp.mpf(0)
     print(f"\n[2] lateral discontinuity vs straddle δ (SMOOTH ⇒ ∝δ ⇒ ratio≈2; "
           f"JUMP ⇒ constant ⇒ ratio≈1):")
     print(f"    |S_+−S_−|(δ=0.300) = {mp.nstr(D1,6)}")
-    print(f"    |S_+−S_−|(δ=0.150) = {mp.nstr(D2,6)}   ratio D1/D2 = {r12:.4f}")
-    print(f"    |S_+−S_−|(δ=0.075) = {mp.nstr(D3,6)}   ratio D2/D3 = {r23:.4f}")
-    smooth = abs(r12 - 2) < 0.25 and abs(r23 - 2) < 0.25
+    print(f"    |S_+−S_−|(δ=0.150) = {mp.nstr(D2,6)}   ratio D1/D2 = {mp.nstr(r12, 6)}")
+    print(f"    |S_+−S_−|(δ=0.075) = {mp.nstr(D3,6)}   ratio D2/D3 = {mp.nstr(r23, 6)}")
+    smooth = abs(r12 - 2) < mp.mpf("0.25") and abs(r23 - 2) < mp.mpf("0.25")
     print(f"    ⇒ physical resummation is {'SMOOTH (no Stokes jump: disc∝δ→0)' if smooth else 'JUMP-LIKE'} "
           f"on the substrate ray")
     single_valued = smooth
