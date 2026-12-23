@@ -36,3 +36,7 @@ Thread "Prove cited information and knot results in Lean". Plan for minimality, 
 2. Combining this with the recurrence at N gives X J(N) = Y, and deg J(N) = N(N-1) grows quadratically while X, Y are polynomials in q^N, so X = 0. That is a Riccati equation a beta beta' - b alpha beta' + c alpha alpha' = 0 (prime: m -> qm).
 3. Divide alpha, beta by the common power of q - 1 and set q = 1: A_4_1(L, M) would have a root L in k(M). Its discriminant is not a square, so alpha = beta = 0.
 Defect found: `NoLowOrderHomogAnnihilator` in AJMinimality.lean quantifies over all functions Z -> K as coefficients, and is then false (c0(N) = J(N+1), c1(N) = -J(N), c2 = 0). The coefficients must be polynomials in q^N. Needs an owner card with the proof.
+
+## 2026-12-23 00:25Z proved, waiting for the owner's card
+Nguyen–Tran, Theorem 1 (`strong_AJ_figure_eight`) and minimality of the recurrence (`eq_zero_of_order_two`) are proved in Lean with standard axioms only, in `QOU/BraidsAndKnots/StrongAJFigureEightTheorem.lean` and six supporting files. Patch 0003 in `/mnt/project-files/milestone-drain-2026-12-22/round5/blitvic/`. Not pushed: it goes in the next batch after PR 17803 merges and the owner taps.
+Inputs that stay definitions: Habiro's formula for the coloured Jones function and the A-polynomial. `TransferLemmas` (the principal-ideal claim) is a different, stronger statement than the source's theorem and stays conditional.
