@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e0223c28afdc",
+          "ts": "2427a30e513c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:45:31.551Z",
+        "reviewed_sha": "07b959e1ccb66d73784c4f49f8e7ccb2cf576479",
+        "notes": "Read statement, proof and Lean side by side. closed_braid_connected_sum is the conjunction of the three parts: IsConnectedSum of the closures for all words on k+1 and b+1 strands (part 1), the one-crossing closure of either sign DeltaEquiv to unknot (part 2), w as a sum of itself and the unknot and IsConnectedSum L L1 unknot implies DeltaEquiv L L1 (part 3). The proof follows the Lean route: juxtaposition across a plane, stabilisation, small arc carried along the host. The components joined are named in the proof only, as the statement says 'a connected sum'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T03:45:31.551Z"
+}

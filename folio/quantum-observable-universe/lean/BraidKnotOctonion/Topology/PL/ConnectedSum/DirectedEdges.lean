@@ -40,7 +40,7 @@ namespace Polygon
 
 variable (P : Polygon ℝ E)
 
-lemma next_val_mod (i : Fin (P.n + 1)) : (P.next i).val = (i.val + 1) % (P.n + 1) := by
+lemma next_val_eq_mod (i : Fin (P.n + 1)) : (P.next i).val = (i.val + 1) % (P.n + 1) := by
   rw [next_val]
   have := i.isLt
   split_ifs with h
@@ -51,7 +51,7 @@ lemma iterate_next_val (s : ℕ) (i : Fin (P.n + 1)) :
     (P.next^[s] i).val = (i.val + s) % (P.n + 1) := by
   induction s with
   | zero => simp [Nat.mod_eq_of_lt i.isLt]
-  | succ s ih => rw [Function.iterate_succ_apply', next_val_mod, ih, Nat.mod_add_mod]; congr 1
+  | succ s ih => rw [Function.iterate_succ_apply', next_val_eq_mod, ih, Nat.mod_add_mod]; congr 1
 
 lemma iterate_next_eq_self (s : ℕ) (i : Fin (P.n + 1)) :
     P.next^[s] i = i ↔ (P.n + 1) ∣ s := by
@@ -77,7 +77,7 @@ lemma rotateBy_spec (r : ℕ) : ∃ h : (P.rotateBy r).n = P.n, ∀ i,
     rw [hv, Function.iterate_succ_apply]
     congr 2
     refine Fin.ext ?_
-    rw [Fin.coe_cast, next_val_mod, next_val_mod]
+    rw [Fin.coe_cast, next_val_eq_mod, next_val_eq_mod]
     show (i.val + 1) % ((P.rotateBy r).n + 1) = (i.val + 1) % (P.n + 1)
     exact congrArg (fun k => (i.val + 1) % (k + 1)) h
 
@@ -335,7 +335,7 @@ theorem exists_delta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.d
     rw [hcm, hv, e.2]
     congr 1
     refine Fin.ext ?_
-    rw [Polygon.iterate_next_val, Polygon.next_val_mod]; simp
+    rw [Polygon.iterate_next_val, Polygon.next_val_eq_mod]; simp
   have ha : (M.comp m).v (Fin.last _) = a := by
     rw [hcm, hv, e.1]
     congr 1

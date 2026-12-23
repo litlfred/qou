@@ -3352,6 +3352,10 @@ import QOU.BraidsAndKnots.ConnectedSum.WordShift
 import QOU.BraidsAndKnots.ConnectedSum.WordPad
 import QOU.BraidsAndKnots.ConnectedSum.Words
 import QOU.BraidsAndKnots.ConnectedSum.Unknot
+import QOU.BraidsAndKnots.GenBraid.StabIdent
+import QOU.BraidsAndKnots.GenBraid.Conjugation
+import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
+import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Tangle
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
