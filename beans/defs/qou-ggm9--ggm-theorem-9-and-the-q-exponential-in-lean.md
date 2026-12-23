@@ -10,7 +10,7 @@ tags:
     - cited-results
 
 created_at: 2026-12-22T23:02:30Z
-updated_at: 2026-12-22T23:02:30Z
+updated_at: 2026-12-23T01:16:00Z
 parent: qou-dk7p
 ---
 
@@ -22,3 +22,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - [x] 14 ratchets clean at 1901fc2a64; KG check passes; owner card posted 2026-12-22.
 - [ ] PR; merge.
 - [ ] After PR #17736 (library entries) and this one are merged: set the three claims to proved, linked to the theorems above.
+
+2026-12-23: PR #17789 merged. Theorem 9 is now also proved for numerical q with |q| != 1 in any complete normed field (`QOU/Transcendental/QCalculus/GGMFigureEightNumeric/`, `fundamental_matrix`), reviewed. Library rows of the quantum dilogarithm: PR #17860. Branch `claude/library-three-published-theorems` carries Theorem 9, Goncharov-Kenyon 4.7 (`MathlibExt/DimerSpiderMove.lean`) and Dipper-James for compositions (`HeckeTemperleyLieb/CompositionDominance.lean`); it waits for a reading, the full ratchet run and litlfred's card.

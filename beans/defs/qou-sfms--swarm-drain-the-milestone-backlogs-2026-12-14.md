@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T01:12:36Z
+updated_at: 2026-12-23T01:14:00Z
 parent: qou-swrm
 ---
 
@@ -700,3 +700,7 @@ PR #17790 merged; Littlewood theorem approved, PR next; lattice Green function (
 
 ## 2026-12-23 - lane R5-N1
 PR 17838 merged. qou-07pq proved for every finite type, card posted. Claimed next: R-matrix of U_q(g) for every finite type (layer for Kohno-Drinfeld outside type A, qou-86jb).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17840 merged. Two owner cards open: #17815 with #17828, and #17865 with #17866 and #17873. All five are proved and saved as patches in the project folder.
