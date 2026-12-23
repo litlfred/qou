@@ -1,12 +1,11 @@
 ---
 # qou-bct5f02e
-$schema: bean/1.0.0
 title: Prove Bost-Connes Theorem 5 in Lean on the rational Hecke algebra (named hypothesis bost-connes1995#theorem:5)
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T05:21:49Z
+updated_at: 2026-12-23T18:55:03Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -63,3 +62,8 @@ Proposition 8 (a) for the Toeplitz C*-algebra is proved as well (`bostConnesProp
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23: independent reading done: correct and faithful; one correction (exclude the zero space) made in e7efddb1a6. KG check and paper preflight pass on the branch merged with main. Waits for the owner's card.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 19:00Z: completed. All parts of Theorem 5 are on main, the type III_1 factor for 0 < beta <= 1 included: `TypeThree.bostConnesThm5_typeThree` (QOU/Transcendental/MathlibExt/TypeThree/Theorem5.lean, commit e7efddb1a6), with `bostConnesThm5_cstar`, `bostConnesThm5_factor`, `bostConnes_reduced`. Independent reading: correct and faithful. The counters stay on qou-bcdrlsnx.
