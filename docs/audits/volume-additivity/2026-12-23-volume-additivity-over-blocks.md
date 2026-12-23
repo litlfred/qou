@@ -43,14 +43,34 @@ the boundary, does not increase the norm, and undoes the inclusion of the pieces
 This replaces bounded cohomology in the usual proofs. It uses that the pieces share one meridian,
 which holds here because each joining strand carries one crossing.
 
+## Volume and group (added the same day)
+
+| Statement | Lean |
+|---|---|
+| `LinkGroup` of a closed word is `⟨x | β(x_k) = x_k⟩` for Artin's action, so it depends on the braid only | `LinkGroupArtin.exists_linkGroup_equiv` |
+| The signed volume of ideal tetrahedra: the alternating sum over the faces of five ideal points is zero | `HyperbolicVolume.sum_iVol_faces` |
+| It is invariant under `SL₂(ℂ)`, changes sign with the orientation, and is at most `v₃` | `HyperbolicVolume.iVol_symmetry` |
+| If the meridians go to parabolic elements, the signed ideal volume of the crossings is at most `v₃ · linkVol` | `LinkVolume.repVol_le_linkVol` |
+| For the nucleon block `(σ₀σ₁⁻¹)³` this ideal volume is `8 G`, `G` Catalan's constant, so `8 G ≤ v₃ · linkVol` | `LinkVolume.borromean_le_linkVol` |
+
+For the nucleon block the colouring is by vectors over the Gaussian integers
+(`ParabolicColours.borromean_closed`), and the 24 tetrahedra at the crossings are sorted by exact
+arithmetic (`borromean_cells`).
+
+Towards the upper bound for the nucleon block, also proved: the horoballs of Gaussian vectors are
+disjoint (`dt_eq_zero_of_mem`); the group of the block has at most 24 cosets in `PSL₂(ℤ[i])`
+(`exists_borGroup_mul_rep`); and each cusp of `SL₂(ℤ[i])` is one of its three cusps
+(`exists_borGroup_smul_borVec`).
+
 ## What stays cited
 
-* That `linkVol` of a hyperbolic block is its hyperbolic volume divided by `v₃`. The volume takes the
-  value `Vol` on the class (Inoue and Kabaya, arXiv:1012.2923, Theorem 7.5), and the ideal simplicial
-  volume is `Vol/v₃` (Frigerio and Moraschini, arXiv:1802.05223, Corollary 5). The step from these to
-  `linkVol` places meridians at cusps; it is an argument, not Lean. `OrbitChains.abs_pairing_le` is the
-  Lean half that turns a bounded cocycle into a lower bound.
-* That `LinkGroup` is the fundamental group of the complement (Artin).
+* The upper bound `v₃ · linkVol ≤ Vol` for a block with cusps. The thread "Prove the smearing step for
+  simplicial volume" has proved it for a cusped quotient of `ℍ³` in files that are not on this
+  branch (`CuspSystem.isGLB_l1`). For the nucleon block it still needs the hypotheses of that theorem.
+* That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
+  Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
+  cited.
+* That `⟨x | β(x_k) = x_k⟩` is the fundamental group of the complement (Artin; the topological half).
 * The conjecture `conj:jsj-decomposition-linearity` also claims a JSJ decomposition into `Z` and `N`
   pieces. That claim is not proved here, and the volume law does not need it.
 
