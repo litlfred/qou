@@ -38,7 +38,8 @@ lemma expHalfTrunc_linear {M : ℕ} (hM : 2 ≤ M) :
 theorem exists_conjugate_ten {N : ℕ} {t : VecType} (ht : t.Valid N) (hN : N ≠ 0) {k : Type u}
     [CommRing k] [Algebra ℚ k] {c : k} (hc : c ^ 5 = 0) :
     ∃ (s : kˣ) (a' : k), (s : k) = eval (c * algebraMap ℚ k (1 / 2)) 0 (expHalfTrunc 10) ∧
-      ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ, ∀ i : Fin (p + 1),
+      (∃ y, a' - 1 = c * y) ∧ ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ,
+      ∀ i : Fin (p + 1),
         vCross t N c (expHalfTrunc 10) phi9Poly p (flipIdx p i) * U = U * jCross t s N p i ∧
         (a' • vCap t N c phi9Poly p (flipIdx p i)) * U = U * jCap t s N p i := by
   have hE : FreeAlgebra.algebraMapInv (expHalfTrunc 10) = 1 :=

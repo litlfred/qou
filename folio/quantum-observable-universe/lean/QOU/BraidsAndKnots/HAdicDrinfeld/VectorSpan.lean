@@ -180,15 +180,16 @@ include ht hN in
 invertible operator on `(k^N)^{⊗(p+2)}` that intertwines them on every word. -/
 theorem exists_conjugate_rep {M m : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ)
     (hl : (eval (Polynomial.X : Polynomial ℚ) 0 E).coeff 1 ≠ 0) (hm : c ^ m = 0) (hmM : 2 * m ≤ M)
-    (hc : c ^ M = 0) : ∃ a' : k, ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ,
-      ∀ x, drinfeldRep t c E Φ a' N p x * U = U * jimboRep t (halfUnit hE hΦ hc) N p x := by
+    (hc : c ^ M = 0) : ∃ a' : k, (∃ y, a' - 1 = c * y) ∧
+      ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ,
+        ∀ x, drinfeldRep t c E Φ a' N p x * U = U * jimboRep t (halfUnit hE hΦ hc) N p x := by
   rcases Nat.eq_zero_or_pos m with rfl | hm0
   · have : Subsingleton k := subsingleton_of_zero_eq_one (by rw [← hm, pow_zero])
-    refine ⟨0, fun p => ⟨1, fun x => ?_⟩⟩
+    refine ⟨1, ⟨0, by simp⟩, fun p => ⟨1, fun x => ?_⟩⟩
     haveI := Module.subsingleton k (Module.End k (TPow k (Fin N → k) (p + 2)))
     exact Subsingleton.elim _ _
   obtain ⟨a', D⟩ := exists_vectorData (N := N) ht hN hE hΦ hl hm (by omega) hc
-  refine ⟨a', fun p => ?_⟩
+  refine ⟨a', D.near_a, fun p => ?_⟩
   obtain ⟨n, w, w', hd, hw, -, hU⟩ := exists_words_dual ht hN p
   exact exists_conjugation D.nil (ratLift k N (p + 2)) (brauerRep t N p) (w := w) (w' := w')
     (τ₀ := TraceDual.tr (powBasis ℚ N (p + 2))) (τ := TraceDual.tr (powBasis k N (p + 2)))
@@ -202,15 +203,15 @@ include ht hN in
 /-- **The Drinfeld–Kohno theorem for `so(N)` and `sp(N)` modulo `c^m`**: on `(k^N)^{⊗(p+2)}` one
 invertible operator `U` conjugates each of Drinfeld's crossings, built from an associator, to Jimbo's
 `R`-matrix `R_i(s)` with `s² = E(c)`, and simultaneously each of Drinfeld's cup-caps, rescaled by one
-scalar `a'`, to Jimbo's. -/
+scalar `a' ≡ 1` modulo `c`, to Jimbo's. -/
 theorem exists_conjugate {M m : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ)
     (hl : (eval (Polynomial.X : Polynomial ℚ) 0 E).coeff 1 ≠ 0) (hm : c ^ m = 0) (hmM : 2 * m ≤ M)
-    (hc : c ^ M = 0) : ∃ a' : k, ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ,
-      ∀ i : Fin (p + 1),
+    (hc : c ^ M = 0) : ∃ a' : k, (∃ y, a' - 1 = c * y) ∧
+      ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ, ∀ i : Fin (p + 1),
         vCross t N c E Φ p (flipIdx p i) * U = U * jCross t (halfUnit hE hΦ hc) N p i ∧
         (a' • vCap t N c Φ p (flipIdx p i)) * U = U * jCap t (halfUnit hE hΦ hc) N p i := by
-  obtain ⟨a', h⟩ := exists_conjugate_rep ht hN hE hΦ hl hm hmM hc
-  refine ⟨a', fun p => ?_⟩
+  obtain ⟨a', ha, h⟩ := exists_conjugate_rep ht hN hE hΦ hl hm hmM hc
+  refine ⟨a', ha, fun p => ?_⟩
   obtain ⟨U, hU⟩ := h p
   refine ⟨U, fun i => ⟨?_, ?_⟩⟩
   · have := hU (FreeAlgebra.ι k (Sum.inl i))
@@ -250,7 +251,7 @@ theorem exists_conjugate_braids {M m : ℕ} (hE : FreeAlgebra.algebraMapInv E = 
           (crossing (C := Deformed (drinfeld hE hΦ (Rep.infBraiding U) hc))
             (Rep.formObj (vectorDual ht k) U) (p + 1) (flipIdx p i))) * W =
         W * jCross t (halfUnit hE hΦ hc) N p i := by
-  obtain ⟨a', h⟩ := exists_conjugate ht hN hE hΦ hl hm hmM hc
+  obtain ⟨a', -, h⟩ := exists_conjugate ht hN hE hΦ hl hm hmM hc
   obtain ⟨W, hW⟩ := h p
   refine ⟨W, fun i => Eq.trans (congrArg (· * (W : Module.End k (TPow k (Fin N → k) (p + 2)))) ?_)
     (hW i).1⟩

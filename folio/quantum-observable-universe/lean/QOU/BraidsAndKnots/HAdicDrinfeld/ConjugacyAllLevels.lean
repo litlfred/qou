@@ -45,7 +45,8 @@ theorem exists_braidData {c : k} {m : ℕ} (hc : c ^ m = 0) :
 
 /-- **Drinfeld–Kohno for the vector representation of `gl(V)`, every nilpotent parameter.** There is a
 Drinfeld braiding with parameter `c` such that for every number of strands the braid group action on
-`V^{⊗(n+1)}` is conjugate, by an operator `≡ 1` modulo `c`, to that of Jimbo's R-matrix. -/
+`V^{⊗(n+1)}` is conjugate, by an operator `≡ 1` modulo `c`, to that of Jimbo's R-matrix at
+`q = exp(c/2)`. -/
 theorem exists_conj_jimbo_gl_of_nilpotent {c : k} {m : ℕ} (hc : c ^ m = 0)
     (b : Module.Basis (Fin d) k V) :
     ∃ P : BraidData (glData k V), P.c = c ∧ P.E = expHalfTrunc (m + 2) ∧
@@ -68,12 +69,13 @@ variable {N : ℕ} {t : VecType} (ht : t.Valid N) (hN : N ≠ 0) {k : Type u} [C
 include ht hN in
 /-- **Drinfeld–Kohno for `so(N)` and `sp(N)`, every nilpotent parameter.** If `c^m = 0` there is an
 associator `Φ` for `exp(x/2)` such that on every `(k^N)^{⊗(p+2)}` one invertible operator conjugates
-Drinfeld's crossings to Jimbo's `R`-matrices for `s = exp(c/4)`, and Drinfeld's cup-caps, rescaled by one
-scalar, to Jimbo's. -/
+Drinfeld's crossings, read from right to left, to Jimbo's `R`-matrices for `s = exp(c/4)`, so that
+`q = s² = exp(c/2)`, and Drinfeld's cup-caps, rescaled by one scalar `a' ≡ 1` modulo `c`, to Jimbo's. -/
 theorem exists_conjugate_of_nilpotent {m : ℕ} (hm : c ^ m = 0) :
     ∃ (Φ : FreeAlgebra ℚ (Fin 2)) (s : kˣ) (a' : k), AssocU4 (2 * m + 2) (expHalfTrunc (2 * m + 2)) Φ ∧
       (s : k) = eval (c * algebraMap ℚ k (1 / 2)) 0 (expHalfTrunc (2 * m + 2)) ∧
-      ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ, ∀ i : Fin (p + 1),
+      (∃ y, a' - 1 = c * y) ∧ ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ,
+      ∀ i : Fin (p + 1),
         vCross t N c (expHalfTrunc (2 * m + 2)) Φ p (flipIdx p i) * U = U * jCross t s N p i ∧
         (a' • vCap t N c Φ p (flipIdx p i)) * U = U * jCap t s N p i := by
   obtain ⟨Φ, hΦ, -⟩ := exists_rational_associator (N := 2 * m + 2) (by omega)
@@ -86,8 +88,9 @@ include hN in
 set_option smartUnfolding false in
 /-- **The same for the braids of the h-adic Drinfeld category.** If `c^m = 0`, there are an exponential
 `E = exp(x/2)`, up to degree `2m + 1`, and an associator `Φ` for it, whose deformed category of
-representations has, on the vector representation of `so(N)` or `sp(N)`, crossings conjugate to Jimbo's
-`R`-matrices. -/
+representations has, on the vector representation of `so(N)` or `sp(N)`, crossings that, read from
+right to left, are conjugate to Jimbo's `R`-matrices for `s = exp(c/4)`, so that `s² = E(c)`. The remaining
+hypothesis `U` is a choice of the counit of the enveloping algebra (`formCounit` gives one). -/
 theorem exists_conjugate_braids_of_nilpotent {m : ℕ} (hm : c ^ m = 0)
     [Algebra ℚ (UniversalEnvelopingAlgebra k
       (skewAdjointLieSubalgebra (weightForm (unitWeight k t N))))]
