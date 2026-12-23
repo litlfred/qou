@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fda1714aac23",
+          "ts": "d3198e183f77",
+          "lean": "a7234a9515e2",
+          "lean_statement": "b1c758e5ba6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:53:15.585Z",
+        "reviewed_sha": "bebcef72a883a4d6d4a61b7a3fa104d5acf18419",
+        "notes": "Independent fresh reader (saw only prose + Lean), 2026-12-23. Block 2 re-reviewed after the Nontrivial R0 hypothesis was removed from the Lean (unit case proved) and the proof narrative gaps were filled."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "fda1714aac23",
+          "ts": "d3198e183f77",
+          "lean": "a7234a9515e2",
+          "lean_statement": "b1c758e5ba6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:53:16.353Z",
+        "reviewed_sha": "bebcef72a883a4d6d4a61b7a3fa104d5acf18419",
+        "notes": "Independent fresh reader (saw only prose + Lean), 2026-12-23. Block 2 re-reviewed after the Nontrivial R0 hypothesis was removed from the Lean (unit case proved) and the proof narrative gaps were filled."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T02:53:16.353Z"
+}

@@ -280,10 +280,12 @@ ch = bond_results.get('C-H', {}).get('E', 0)
 co = bond_results.get('C-O', {}).get('E', 0)
 cc = bond_results.get('C-C', {}).get('E', 0)
 
+from experimental_constants import D0_CO2_DOUBLE_EV  # noqa: E402
+
 molecules = [
     ("H₂",   1*hh,          _NI.D0_H2_EV),
     ("CO",    3*co,          _NI.D0_CO_EV),
-    ("CO₂",  4*co,          16.56),
+    ("CO₂",  4*co,          2 * float(D0_CO2_DOUBLE_EV)),
     ("CH₄",  4*ch,          17.9),
     ("C₆H₆", 9*cc + 6*ch,  57.4),
 ]
