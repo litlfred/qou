@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Trace
+import MathlibExt.IdemOrder
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Instances.Int
@@ -20,6 +21,9 @@ idempotent divided by the block size).
   `LinearMap.trace K V P = (Module.finrank K (LinearMap.range P) : K)`. No characteristic
   hypothesis is needed for this identity (it is the statement in `K`; injectivity of `ℕ → K` is a
   separate matter). It is Mathlib's `LinearMap.IsProj.trace`.
+* `eq_zero_of_trace_eq_zero`, `eq_of_le_of_trace_eq` — over a field of characteristic zero an
+  idempotent of trace `0` is `0`, and two idempotents with `f e = e = e f` and equal traces are
+  equal (`f - e` is an idempotent, `IsIdempotentElem.sub_of_le`).
 * `rank_const_of_isPreconnected` / `trace_const_of_isPreconnected` — if
   `P : X → Module.End ℂ V` has continuous trace on a preconnected set `S` and is idempotent at
   every point of `S`, then `Module.finrank ℂ (LinearMap.range (P x))` and
@@ -43,6 +47,25 @@ variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] [Finite
 theorem trace_eq_rank (P : Module.End K V) (hP : IsIdempotentElem P) :
     LinearMap.trace K V P = (Module.finrank K (LinearMap.range P) : K) :=
   (LinearMap.IsIdempotentElem.isProj_range _ hP).trace
+
+/-- An idempotent endomorphism of trace `0` over a field of characteristic zero is `0`. -/
+theorem eq_zero_of_trace_eq_zero [CharZero K] {P : Module.End K V}
+    (hP : IsIdempotentElem P) (htr : LinearMap.trace K V P = 0) : P = 0 := by
+  rw [(LinearMap.IsIdempotentElem.isProj_range _ hP).trace, Nat.cast_eq_zero,
+    Submodule.finrank_eq_zero] at htr
+  ext v
+  have hv : P v ∈ LinearMap.range P := LinearMap.mem_range_self P v
+  rw [htr, Submodule.mem_bot] at hv
+  simpa using hv
+
+/-- **Idempotents compared by absorption and trace.** Two idempotent endomorphisms with
+`f e = e = e f` and equal traces are equal, over a field of characteristic zero. -/
+theorem eq_of_le_of_trace_eq [CharZero K] {e f : Module.End K V}
+    (he : IsIdempotentElem e) (hf : IsIdempotentElem f) (hfe : f * e = e) (hef : e * f = e)
+    (htr : LinearMap.trace K V e = LinearMap.trace K V f) : e = f := by
+  have h := eq_zero_of_trace_eq_zero (he.sub_of_le hf hfe hef)
+    (by rw [map_sub, htr, sub_self])
+  exact (sub_eq_zero.mp h).symm
 
 end Field
 
