@@ -8,10 +8,7 @@ export default conjecture({
     ref: "qou:QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture",
     validation: "not_checked",
   },
-  uses: [
-    "conj:diagrammatic-double-magic-lr-fusion",
-    "rem:torus-knot-shell-binding",
-  ],
+  uses: ["rem:torus-knot-shell-binding"],
   computation: {
     engine: "python",
     script: "computations/optimised_magic_verifier.py",
@@ -26,7 +23,6 @@ export default conjecture({
   tags: [
     "tier:E",
     "double-magic",
-    "lr-fusion",
     "bring-shell",
     "delta-i",
     "compatibility",

@@ -9,9 +9,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechPLComplex.StarsCover
 
 Let `Ω ⊆ ℝᵐ` carry a linear triangulation `S₀` (`CentralExtension.Cech.PL.GTri`), and let
 `p : E → Ω` be a fibre bundle with fibre `F`: every point has an open neighbourhood `U` with a
-homeomorphism `p⁻¹(U) ≅ U × F` over `U`. If `F` has finite singular homology over a field `k`
-(any ring simple as a module over itself), then so do `E` and `Ω`, and
-`χ(E) = χ(F) · χ(Ω)` (`euler_mul_gtri`).
+homeomorphism `p⁻¹(U) ≅ U × F` over `U`. If `F` has finite singular homology over a commutative
+Artinian ring `k` (for instance a field), then so do `E` and `Ω`, and
+`ℓ(k) · χ(E) = χ(F) · χ(Ω)` (`euler_mul_gtri`), with `ℓ(k)` the length of `k` (`1` for a field).
 
 **Why.** The space `Ω` has a finite good cover subordinate to the trivialising cover, built from
 the triangulation, so no appeal to Riemannian convex balls (Bott–Tu, Thm 5.1) is needed. By the
@@ -41,14 +41,14 @@ variable (k : Type) [CommRing k] {m : ℕ} {Ω : Set (Fin m → ℝ)}
 local notation "χ" => EulerCharExactSequence.eulerChar
 
 /-- **`χ(E) = χ(F) · χ(Ω)` for a fibre bundle over a linearly triangulated `Ω`.** -/
-theorem euler_mul_gtri [IsSimpleModule k k] (S₀ : PL.GTri Ω) (p : C(E, Ω)) {N : ℕ}
+theorem euler_mul_gtri [IsArtinianRing k] (S₀ : PL.GTri Ω) (p : C(E, Ω)) {N : ℕ}
     (fF : FinLen (fullCpx k (singular F))) (bF : Bdd (fullCpx k (singular F)) N)
     (hloc : ∀ x : Ω, ∃ U : Set Ω, IsOpen U ∧ x ∈ U ∧
       ∃ e : p ⁻¹' U ≃ₜ U × F, ∀ z, ((e z).1 : Ω) = p z) :
     FinLen (fullCpx k (singular E)) ∧ FinLen (fullCpx k (singular Ω)) ∧ ∃ M,
       Bdd (fullCpx k (singular E)) M ∧ Bdd (fullCpx k (singular Ω)) M ∧ ∀ M', M ≤ M' →
-        χ (fullCpx k (singular E)) M' = χ (fullCpx k (singular F)) N *
-          χ (fullCpx k (singular Ω)) M' := by
+        EulerCharExactSequence.len (k := k) k * χ (fullCpx k (singular E)) M' =
+          χ (fullCpx k (singular F)) N * χ (fullCpx k (singular Ω)) M' := by
   choose U hU hxU e he using hloc
   letI : CompactSpace Ω := S₀.T.H.compactSpace
   obtain ⟨δ, hδ, hleb⟩ := lebesgue_number_lemma_of_metric isCompact_univ hU

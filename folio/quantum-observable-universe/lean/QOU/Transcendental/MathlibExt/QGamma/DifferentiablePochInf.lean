@@ -28,7 +28,7 @@ theorem differentiable_pochInf {q : ℂ} (hq : ‖q‖ < 1) : Differentiable ℂ
   · intro n w hw
     have hw' : ‖w‖ ≤ ‖z‖ + 1 := by simpa using (mem_ball_zero_iff.mp hw).le
     have hpos : (0 : ℝ) ≤ ‖z‖ + 1 := by positivity
-    simp only [eulerTerm, norm_div, norm_mul, norm_pow, norm_real, Real.norm_of_nonneg hpos]
+    simp only [eulerTerm, norm_mul, norm_pow, norm_real, Real.norm_of_nonneg hpos]
     gcongr
 
 end MathlibExt.QGamma
