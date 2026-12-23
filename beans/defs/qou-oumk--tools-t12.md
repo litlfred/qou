@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-23T16:34:44Z
+updated_at: 2026-12-23T16:58:00Z
 parent: qou-k3er
 ---
 
@@ -34,3 +34,7 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 Claimed 2026-12-23 (thread "Clear the stabilization platform chores", lane R5-N4; owner approval 2026-12-23 07:07Z). First piece: folio-assistant-core #1019 (issue #1018), Tools library-question-scan and library-duplicates, with the same answers on qou as the scripts they replace, apart from the faults listed there. Next: citation keys on all three paths, prose mentions and uses[] candidates, library-resolve-duplicates, library-orphan-audit. Measured in passing on main: library-orphan-audit reports 130 library directories with neither sections/ nor ocr/, and a residual of 2; not looked into.
 
 check-citation-keys.py needs no port: the platform Tool cited-result-audit already reports a key with no reference (rung unknown-reference). Measured on main 2026-12-23 with the qou script: 20,490 citation sites, 457 resolve to nothing (417 Lean Ref lines, 25 md, 15 ts). 130 of the 457 use a library directory name that exactly one reference entry names, so the right key is known without a judgement (109 of them are [0406276v1], which is deturck-gluck2008). Not changed: Lean comments, needs the owner's yes. The 130 directories that library-orphan-audit reports are entries held by their result index only (referenced.json), so the audit is out of date, not the library; the platform's check:l1-complete is the current check.
+
+Merged 2026-12-23: folio-assistant-core #1020 (Tool prose-references; replaces internal-ref-check.py and prose-mention-ref-audit.py: 85 of 85 and 180 of 180 findings the same) and #1021 (Tool library-uncited; replaces library-relevance-rank.py: same scores, 9 alternates of cited works no longer listed). Open: #1022 (prose-references --audit undeclared; replaces scan-uses-candidates.ts: all 3,348 pairs plus 254).
+
+block-manifest-audit.ts needs no port: the platform validator has the check no-unlisted-block (pipeline/validate.ts), and a listed block that does not load is already an error there. Measured on main 2026-12-23 with --orphans: 0 of 6,217 blocks do not load; 18 blocks are on disk and in no chapter list. Of these, 4 are finished proofs of results that ARE in the paper (prf:hoefsmit-ew-cell-content, prf:brunnian-property-of-borromean, prf:confinement-level-unique, prf:knot-particle-correspondence); owner card open. prop:cup-eigenspace-vacuum-algebra and its proof are both unlisted (audit 2026-12-18); the other 12 are 10 simulation blocks, one table and nuclear-interactions/wigner-su4-alpha-cluster-probe.
