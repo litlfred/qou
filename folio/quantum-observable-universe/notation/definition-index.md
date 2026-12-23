@@ -1392,7 +1392,7 @@
 | [prop:categorical-q-connection-gauge-inheritance](#prop:categorical-q-connection-gauge-inheritance) | When the categorical $q$-connection inherits the gauge freedom of its base connection | Ch 4 | [`QOU.QConnectionGauge.FormBimodule.gauge_inheritance`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalQConnectionGaugeInheritance/QOU.QConnectionGauge.FormBimodule.gauge_inheritance) |
 | [prop:wigner-2-coefficient](#prop:wigner-2-coefficient) | Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \cdot h/2$ from self-conjugate trace pairing | Ch 23 | [`QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.Wigner2Coefficient/QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient) |
 | [prop:torus-knot-delta-q-writhe](#prop:torus-knot-delta-q-writhe) | Writhe exponent of the torus-knot $\delta_q$ decoration: $\delta^{\mathrm{top}}_q(T_{m,p}) = h\,[(m-1)p]_q$ | Ch 22 | `QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket` |
-| [prop:r-matrix-braiding-structure](#prop:r-matrix-braiding-structure) | Yang--Baxter equation and braid operator from the $R$-matrix | Ch 4 | [`QOU.Mass.QuantumSl2.Alg.rMatrix_braiding_structure`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QuantumSl2FiniteDimBraiding/QOU.Mass.QuantumSl2.Alg.rMatrix_braiding_structure) |
+| [prop:r-matrix-braiding-structure](#prop:r-matrix-braiding-structure) | Yang--Baxter equation and braid operator from the $R$-matrix | Ch 4 | [`QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QuantumSl2FiniteDimBraiding/QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure) |
 
 ## Lemmas
 
