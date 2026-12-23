@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BostConnes.TypeOne
+import QOU.Transcendental.MathlibExt.BostConnes.GNSUnique
 
 /-!
 # Bost–Connes, Theorem 5
@@ -57,9 +58,11 @@ theorem bostConnesThm5_cstar :
     fun ρ x => (h3 ρ _).trans ((DFunLike.congr_fun (hα.2 ρ) x).trans (h3 _ x).symm)
 
 /-- **Bost–Connes, Theorem 5, the factors for `β > 1`.** An extreme KMS_β state `φ` is `x ↦ ⟨ω, π(x) ω⟩` for a
-representation `π` on `ℓ²(ℕ*; ℓ²(ℕ*))` with cyclic unit vector `ω`, and the von Neumann algebra `π(A)''` is the image
-of `B(ℓ²(ℕ*))` under the injective `*`-homomorphism `ample` that lets an operator act on every summand: a factor
-of type `I_∞`. -/
+representation `π` on `ℓ²(ℕ*; ℓ²(ℕ*))` with cyclic unit vector `ω`. Such a representation is unique up to a unitary
+(`exists_unitary_of_cyclic`), so `π` is the GNS representation of `φ`. The von Neumann algebra `π(A)''` is the image of
+`B(ℓ²(ℕ*))` under the injective `*`-homomorphism `ample` (`ample_injective`) that lets an operator act on every
+summand. Since `ℓ²(ℕ*)` has infinite dimension (`not_finiteDimensional_fock`), this is a factor of type `I_∞`. The type
+`III_1` factor for `β ≤ 1` is not treated. -/
 theorem bostConnesThm5_typeOne {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ : IsEvolution heckeBasis.isBdd muH eH σ) {β : ℝ}
     (hβ : 1 < β) {φ : CHecke →L[ℂ] ℂ} (hφ : φ ∈ (kmsStatesCStar σ β).extremePoints ℝ) :
     ∃ (π : CHecke →⋆ₐ[ℂ] (Mult ℕ+ Fock →L[ℂ] Mult ℕ+ Fock)) (ω : Mult ℕ+ Fock), ‖ω‖ = 1 ∧

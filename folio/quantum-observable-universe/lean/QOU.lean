@@ -3534,6 +3534,7 @@ import QOU.Transcendental.MathlibExt.BostConnes.Ample
 import QOU.Transcendental.MathlibExt.BostConnes.Fock
 import QOU.Transcendental.MathlibExt.BostConnes.VectorState
 import QOU.Transcendental.MathlibExt.BostConnes.TypeOne
+import QOU.Transcendental.MathlibExt.BostConnes.GNSUnique
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5Final
 import QOU.Transcendental.MathlibExt.BostConnes.ZeroTemperature
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
