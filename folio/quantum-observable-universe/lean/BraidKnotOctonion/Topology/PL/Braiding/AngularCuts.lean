@@ -10,14 +10,14 @@ set_option autoImplicit false
 /-!
 # Cutting every sector at the same places does not change the word
 
-Cut every sector of a generic angular closed braid at the places `c 0 = 0 < c 1 < ⋯ < c N = 1`:
-sector `i` becomes the `N` sectors `N i + j`, `j < N`, from the data `(1 - c j) • A + c j • B`
-to the data `(1 - c (j + 1)) • A + c (j + 1) • B`, for the data `A` at the start and `B` at
-the end of sector `i`. When `Y` is injective on every new half-plane, the cut braid is generic and reads
-the same word: in sector `i` the difference of the `Y` of two strands is affine in the place, so a
-swap of the old sector falls in exactly one new sector, and a swap of a new sector is one of the old
-sector; the strands inside the inner strand do not change before the swap; and the sign of the
-swap is scaled by `c (j + 1) - c j > 0`.
+Cut every sector of a generic angular closed braid at the places
+`c 0 = 0 < c 1 < ⋯ < c N = 1`: sector `i` becomes the `N` sectors `N i + j`, `j < N`, from the data
+`(1 - c j) • A + c j • B` to the data `(1 - c (j + 1)) • A + c (j + 1) • B`, for the data `A` at
+the start and `B` at the end of sector `i`. When `Y` is injective on every new half-plane, the cut
+braid is generic and reads the same word: in sector `i` the difference of the `Y` of two strands
+is affine in the place, so a swap of the old sector falls in exactly one new sector, and a swap of
+a new sector is one of the old sector; the strands inside the inner strand do not change before
+the swap; and the sign of the swap is scaled by `c (j + 1) - c j > 0`.
 
 ## What is a DEFINITION here
 
