@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Integrate.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0-assumed-lean",
+    "sha": "eba8f3570519d761894cd8249ba52d8de6ccbfa8",
+    "pr": "claude/project-thread-e5cdx0-assumed-lean",
+    "run": "51214454726"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Integrate",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Integrate new content from upstream",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "inLane": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_4"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_5"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-shom",
+  "dcterms:title": "Singular homology layer in MathlibExt: homotopy invariance, excision, Mayer–Vietoris, Künneth",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:46:34Z",
+  "dcterms:modified": "2026-12-23T05:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-shom--singular-homology-layer-homotopy-excision-mv-kunneth.md"
+  },
+  "dcterms:description": "Shared Lean core for the two statements that stay cited after qou-e4fb and qou-n0wz closed on their finite models: the multiplicativity of the Euler characteristic for the smooth sphere bundle in `prop:euler-char-stability` (via Mayer–Vietoris over a finite trivialising cover), and the Euler number of the tangent bundle of a smooth closed surface in `lem:unit-tangent-euler-number` (via the Gysin sequence). Route comparison: `/mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/ALLOCATION.md`, section \"Route comparison for the triangulation row\". Mathlib defines singular homology but proves none of these.\n\nClaimed 2026-12-22T23:46:34Z by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/singular-homotopy-invariance`.\n\n## Steps\n- [x] A simplicial homotopy gives a chain homotopy (`MathlibExt/SimplicialHomotopyChain.lean`, May Prop. 5.3).\n- [x] Homotopic maps induce chain homotopic singular chain maps and equal maps on singular homology, any coefficients in a preadditive category with coproducts (`MathlibExt/SingularHomotopyInvariance.lean`).\n- [x] Barycentric subdivision, small chains (Hatcher 2.21) and the Mayer–Vietoris short exact sequence, for any affine simplicial set and sieves (`MathlibExt/SingularSubdivision.lean`, `SmallSingularChains.lean`, `SmallChainsRetraction.lean`, `MayerVietorisChains.lean`); singular instance and the Lebesgue number lemma behind the cut (`QOU/Transcendental/MathlibExt/SingularAffine.lean`, `SingularLebesgue.lean`). PR #17821.\n- [x] Euler characteristic by module length, additive in short exact sequences (`MathlibExt/EulerCharExactSequence.lean`). PR #17821.\n- [x] χ(A ∪ B) = χ(A) + χ(B) − χ(A ∩ B) from the Mayer–Vietoris sequence (`MathlibExt/MayerVietorisEuler.lean`, `QOU/Transcendental/MathlibExt/SingularMayerVietorisEuler.lean`). Branch `claude/mv-euler-formula`.\n- [x] Bridge to Mathlib's `singularHomologyFunctor`: the chains of `singular X` are Mathlib's singular chains, and χ is a homotopy invariant (`MathlibExt/AffineSimplicialSSet.lean`, `QOU/Transcendental/MathlibExt/SingularChainsBridge.lean`). Branch `claude/singular-chains-bridge`.\n- [x] χ(E) = χ(F)·χ(B) for a map with a finite cover of the base by open sets closed under intersection, each empty or contractible with homotopy-trivial preimage; finite homology derived along the way (`MathlibExt/AffineSimplicialEmbedding.lean`, `EulerCharFinite.lean`, `MayerVietorisFinite.lean`, `QOU/Transcendental/MathlibExt/SingularSubspace.lean`, `SingularOpenMayerVietoris.lean`, `SingularPoint.lean`, `FibreEulerStep.lean`, `FibreEulerBase.lean`, `FibreEuler.lean`). Branch `claude/fibre-bundle-euler`. Künneth is not needed on this route.\n- [ ] A compact smooth manifold has a finite good cover (Bott–Tu Thm 5.1), to apply this to the sphere bundles of `prop:euler-char-stability`.\n- [ ] Finite-dimensionality for compact manifolds with a finite good cover; Euler characteristic.\n\n## Done when\nAll steps are proved in Lean with no sorry and no new axiom, and the two smooth statements above are proved from them."
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:content-genfun-palindromic</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-content-genfun-palindromic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:content-genfun-palindromic",
+  "kind": "proof",
+  "title": "Proof that $C_n(q)$ is palindromic and bar-even via the conjugation anti-involution",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-content-genfun-palindromic"
+  ],
+  "cites": [
+    "references/stanley1999"
+  ],
+  "text": "content-genfun-palindromic-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-content-genfun-palindromic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:content-genfun-palindromic</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-content-genfun-palindromic</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:content-genfun-palindromic">en/quantum-observable-universe/#prf:content-genfun-palindromic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">C_n(q)</code> is palindromic and bar-even via the conjugation anti-involution.</strong> The whole argument rests on one symmetry of the index set. Transposing a Young
+diagram, <code class="language-math math-inline">(i,j) \mapsto (j,i)</code>, sends a partition <code class="language-math math-inline">\lambda \vdash n</code> to its conjugate
+<code class="language-math math-inline">\lambda' \vdash n</code>, and doing it twice gives back <code class="language-math math-inline">\lambda</code>, so conjugation is a
+bijection of the partitions of <code class="language-math math-inline">n</code> onto themselves. Two quantities behave simply under it.</p>
+<p><em>The content changes sign.</em> A cell <code class="language-math math-inline">(i,j)</code> of <code class="language-math math-inline">\lambda</code> contributes <code class="language-math math-inline">j-i</code>; the same cell
+seen in <code class="language-math math-inline">\lambda'</code> is <code class="language-math math-inline">(j,i)</code> and contributes <code class="language-math math-inline">i-j</code>. Summing over the cells,
+<code class="language-math math-inline">\mathrm{content}(\lambda') = -\mathrm{content}(\lambda)</code>.</p>
+<p><em>The number of standard tableaux does not change.</em> A standard tableau of shape <code class="language-math math-inline">\lambda</code>
+is a bijective filling of the cells by <code class="language-math math-inline">1,\dots,n</code> that increases whenever one moves to a
+cell that is weakly right and weakly below (equivalently, along each row and down each
+column). Reflecting the filling in the diagonal gives a filling of <code class="language-math math-inline">\lambda'</code>, and the
+condition "weakly right and weakly below" is symmetric in the two coordinates, so the
+reflected filling is again standard. Reflection is its own inverse, so it is a bijection
+<code class="language-math math-inline">\mathrm{SYT}(\lambda) \to \mathrm{SYT}(\lambda')</code> and <code class="language-math math-inline">f^{\lambda'} = f^\lambda</code>.</p>
+<p><strong>Palindromy.</strong> Re-index the sum defining <code class="language-math math-inline">C_n(q^{-1})</code> by conjugation. Because
+conjugation is a bijection, the sum over <code class="language-math math-inline">\lambda</code> equals the sum over <code class="language-math math-inline">\lambda'</code>:</p>
+<pre><code class="language-math math-display">C_n(q^{-1}) = \sum_{\lambda} f^{\lambda}\, q^{-\mathrm{content}(\lambda)}
+= \sum_{\lambda} f^{\lambda'}\, q^{-\mathrm{content}(\lambda')}
+= \sum_{\lambda} f^{\lambda}\, q^{\,\mathrm{content}(\lambda)} = C_n(q),</code></pre>
+<p>the third equality being the two facts above. Only the invertibility of <code class="language-math math-inline">q</code> is used, so the
+identity holds with <code class="language-math math-inline">q</code> any unit of any commutative ring, in particular in
+<code class="language-math math-inline">\mathbb{Z}[q,q^{-1}]</code>.</p>
+<p><strong>First moment.</strong> The same re-indexing applied to <code class="language-math math-inline">M = \sum_\lambda f^\lambda\,\mathrm{content}(\lambda)</code>
+gives <code class="language-math math-inline">M = \sum_\lambda f^{\lambda'}\,\mathrm{content}(\lambda') = -M</code>, so <code class="language-math math-inline">2M = 0</code> in
+<code class="language-math math-inline">\mathbb{Z}</code> and <code class="language-math math-inline">M = 0</code>. This is the derivative of <code class="language-math math-inline">C_n</code> at <code class="language-math math-inline">q = 1</code>.</p>
+<p><strong>Bar-even second order.</strong> For a single exponent <code class="language-math math-inline">e \in \mathbb{Z}</code> the polynomial
+<code class="language-math math-inline">q^e - 1 - e(q-1)</code> is the remainder of <code class="language-math math-inline">q^e</code> after its value and slope at <code class="language-math math-inline">q=1</code>, and it is
+divisible by <code class="language-math math-inline">(q-1)^2</code>. For <code class="language-math math-inline">e = m \geq 0</code> this follows by induction from
+<code class="language-math math-inline">X_{m+1} = q\,X_m + m(q-1)^2</code>, where <code class="language-math math-inline">X_m = q^m - 1 - m(q-1)</code>. For <code class="language-math math-inline">e = -m</code>, multiplying by
+the unit <code class="language-math math-inline">q^m</code> gives <code class="language-math math-inline">q^m\big(q^{-m} - 1 + m(q-1)\big) = -X_m + m(q-1)(q^m - 1)</code>, and both
+terms are divisible by <code class="language-math math-inline">(q-1)^2</code> since <code class="language-math math-inline">q - 1 \mid q^m - 1</code>. Now write</p>
+<pre><code class="language-math math-display">C_n(q) - C_n(1) = \sum_\lambda f^\lambda\Big(q^{\mathrm{content}(\lambda)} - 1
+- \mathrm{content}(\lambda)(q-1)\Big) + (q-1)\,M .</code></pre>
+<p>The last term is zero by the first-moment step and every summand is divisible by
+<code class="language-math math-inline">(q-1)^2</code>, so <code class="language-math math-inline">(q-1)^2 \mid C_n(q) - C_n(1)</code>.</p>
+<p><strong>The value at <code class="language-math math-inline">q = 1</code>.</strong> <code class="language-math math-inline">C_n(1) = t(n) := \sum_{\lambda\vdash n} f^\lambda</code> counts all
+standard tableaux with <code class="language-math math-inline">n</code> cells, and <code class="language-math math-inline">I(n)</code> counts the involutions of <code class="language-math math-inline">\{1,\dots,n\}</code>. Both
+sequences start <code class="language-math math-inline">1, 1</code>, so it suffices to show that both satisfy</p>
+<pre><code class="language-math math-display">a(n+2) = a(n+1) + (n+1)\,a(n).</code></pre>
+<p><em>Involutions.</em> Sort the involutions <code class="language-math math-inline">\sigma</code> of <code class="language-math math-inline">\{1,\dots,n+2\}</code> by the image of one point
+<code class="language-math math-inline">z</code>. If <code class="language-math math-inline">\sigma(z) = z</code>, then <code class="language-math math-inline">\sigma</code> is an involution of the other <code class="language-math math-inline">n+1</code> points: <code class="language-math math-inline">I(n+1)</code>
+choices. If <code class="language-math math-inline">\sigma(z) = a \neq z</code>, then <code class="language-math math-inline">\sigma(a) = z</code>, and <code class="language-math math-inline">\sigma</code> commutes with the
+transposition <code class="language-math math-inline">(z\,a)</code> because it maps the pair <code class="language-math math-inline">\{z, a\}</code> to itself; so <code class="language-math math-inline">(z\,a)\sigma</code> is an
+involution fixing <code class="language-math math-inline">z</code> and <code class="language-math math-inline">a</code>, that is, an involution of the remaining <code class="language-math math-inline">n</code> points, and
+<code class="language-math math-inline">\sigma \mapsto (z\,a)\sigma</code> is a bijection (it is its own inverse). There are <code class="language-math math-inline">n+1</code>
+choices of <code class="language-math math-inline">a</code>, which gives <code class="language-math math-inline">I(n+2) = I(n+1) + (n+1)I(n)</code>.</p>
+<p><em>Tableaux.</em> Write <code class="language-math math-inline">\mu \lessdot \rho</code> when the diagram <code class="language-math math-inline">\rho</code> is <code class="language-math math-inline">\mu</code> with one cell added.
+Three facts about this covering relation give the recurrence.</p>
+<ol>
+<li><em>Branching.</em> In a standard tableau of shape <code class="language-math math-inline">\rho \vdash n+1</code> the largest entry <code class="language-math math-inline">n+1</code> sits
+in a cell with nothing to its right or below it, a corner, since any such cell would need a
+larger entry. Deleting it leaves a standard tableau of shape <code class="language-math math-inline">\rho</code> minus that corner, and
+putting <code class="language-math math-inline">n+1</code> back reverses this. So <code class="language-math math-inline">f^\rho = \sum_{\mu \lessdot \rho} f^\mu</code>.</li>
+<li><em>Covers versus corners.</em> A diagram <code class="language-math math-inline">\mu</code> can take a new cell at the end of row <code class="language-math math-inline">0</code>, and at
+the end of row <code class="language-math math-inline">k+1</code> exactly when row <code class="language-math math-inline">k+1</code> is shorter than row <code class="language-math math-inline">k</code>, which is exactly when
+the last cell of row <code class="language-math math-inline">k</code> is a corner. So <code class="language-math math-inline">\mu</code> has one more cover than it has lower covers.</li>
+<li><em>Distinct diagrams.</em> For <code class="language-math math-inline">\mu \neq \nu</code> of the same size <code class="language-math math-inline">m</code>, a common cover must contain
+<code class="language-math math-inline">\mu \cup \nu</code>, which has at least <code class="language-math math-inline">m+1</code> cells, so there is one common cover if
+<code class="language-math math-inline">|\mu \cup \nu| = m+1</code> and none otherwise; likewise there is one common lower cover if
+<code class="language-math math-inline">|\mu \cap \nu| = m-1</code> and none otherwise. As
+<code class="language-math math-inline">|\mu \cup \nu| + |\mu \cap \nu| = 2m</code>, the two counts are equal.</li>
+</ol>
+<p>Facts 2 and 3 say that for <code class="language-math math-inline">\mu, \nu</code> of the same size the number of common covers equals
+the number of common lower covers plus <code class="language-math math-inline">1</code> if <code class="language-math math-inline">\mu = \nu</code>. From this, by induction on
+<code class="language-math math-inline">|\kappa|</code>,</p>
+<pre><code class="language-math math-display">\sum_{\rho \gtrdot \kappa} f^\rho = (|\kappa|+1)\, f^\kappa :</code></pre>
+<p>expand each <code class="language-math math-inline">f^\rho</code> by branching, so that the left side becomes <code class="language-math math-inline">\sum_\mu f^\mu</code> times the
+number of common covers of <code class="language-math math-inline">\kappa</code> and <code class="language-math math-inline">\mu</code>; replace that number by <code class="language-math math-inline">[\mu = \kappa]</code> plus
+the number of common lower covers <code class="language-math math-inline">\nu</code>; the first part gives <code class="language-math math-inline">f^\kappa</code>, and the second
+regroups as <code class="language-math math-inline">\sum_{\nu \lessdot \kappa} \sum_{\mu \gtrdot \nu} f^\mu
+= \sum_{\nu \lessdot \kappa} |\kappa|\, f^\nu = |\kappa|\, f^\kappa</code>, by induction and then
+branching for <code class="language-math math-inline">\kappa</code>. Finally, by branching and fact 2,</p>
+<pre><code class="language-math math-display">t(n+2) = \sum_{\mu \vdash n+1} f^\mu\,\#\{\rho \gtrdot \mu\}
+= \sum_{\mu \vdash n+1} f^\mu \big(\#\{\kappa \lessdot \mu\} + 1\big)
+= \sum_{\kappa \vdash n} \sum_{\mu \gtrdot \kappa} f^\mu + t(n+1)
+= (n+1)\,t(n) + t(n+1).</code></pre>
+<p>The two sequences therefore agree, and <code class="language-math math-inline">C_n(1) = I(n)</code>. <code class="language-math math-inline">\blacksquare</code></p>
+<p><strong>Remarks (not part of the proof)</strong></p>
+<p>The two structural steps, re-indexing by a weight-preserving, exponent-negating
+involution for palindromy and the vanishing first moment for bar-evenness, hold for any
+finite index set carrying such an involution; partition conjugation is the instance used
+here. For <code class="language-math math-inline">n=4</code> the five partitions carry <code class="language-math math-inline">(f^\lambda, \mathrm{content}(\lambda))</code> equal to
+<code class="language-math math-inline">(1,6), (3,2), (2,0), (3,-2), (1,-6)</code>, so <code class="language-math math-inline">C_4(q) = q^6 + 3q^2 + 2 + 3q^{-2} + q^{-6}</code>
+and <code class="language-math math-inline">C_4(1) = 10 = I(4)</code>.</p>
+<p>The identity <code class="language-math math-inline">\sum_{\lambda\vdash n} f^\lambda = I(n)</code> is classically read off the
+Robinson–Schensted correspondence, which sends a permutation <code class="language-math math-inline">w</code> to a pair <code class="language-math math-inline">(P,Q)</code> of
+standard tableaux of the same shape and <code class="language-math math-inline">w^{-1}</code> to <code class="language-math math-inline">(Q,P)</code>, so that the involutions are
+the pairs with <code class="language-math math-inline">P = Q</code> (Stanley's Corollary 7.13.9 <span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>]</span>). The recurrence
+argument above uses only the covering relation of Young's lattice; the relation
+"common covers equal common lower covers plus <code class="language-math math-inline">[\mu = \nu]</code>" is the identity <code class="language-math math-inline">DU - UD = I</code>
+for the up and down operators on Young's lattice.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:content-genfun-palindromic</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that $C_n(q)$ is palindromic and bar-even via the conjugation anti-involution</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-content-genfun-palindromic</dd>
+<dt>cites</dt><dd>references/stanley1999</dd>
+<dt>text</dt><dd>content-genfun-palindromic-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

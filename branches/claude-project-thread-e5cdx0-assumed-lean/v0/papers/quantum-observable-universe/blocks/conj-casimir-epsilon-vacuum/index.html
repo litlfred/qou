@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:casimir-epsilon-vacuum</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-casimir-epsilon-vacuum",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:casimir-epsilon-vacuum",
+  "kind": "conjecture",
+  "title": "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-vacuum-epsilon",
+    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor",
+    "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/casimir1948",
+    "references/mohideen1998",
+    "references/lamoreaux1997",
+    "references/robinson1966"
+  ],
+  "tags": [
+    "tier:P",
+    "surreal-numbers",
+    "vacuum",
+    "casimir-effect",
+    "unknot",
+    "regularisation",
+    "infinitesimal",
+    "boundary-condition",
+    "conditional-on-class",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.Observations.CasimirEpsilonVacuum",
+  "text": "casimir-epsilon-vacuum.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-casimir-epsilon-vacuum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:casimir-epsilon-vacuum</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-casimir-epsilon-vacuum</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:casimir-epsilon-vacuum">en/quantum-observable-universe/#conj:casimir-epsilon-vacuum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture D.41</span> <strong>Casimir force as <code class="language-math math-inline">\mathrm{st}</code>-image of <code class="language-math math-inline">\varepsilon</code>-vacuum density gradient.</strong> Assume the <a href="../../../../../en/quantum-observable-universe/#conj:vacuum-epsilon"><code class="language-math math-inline">\varepsilon</code>-relaxed vacuum axiom</a>. All quantities below are in lattice units and carry no physical dimension; identifying the lattice spacing with a length and an energy scale with <code class="language-math math-inline">\hbar c</code> is a separate calibration step outside this statement.</p>
+<p><strong>Plates and modes.</strong> For an integer <code class="language-math math-inline">L \geq 2</code>, two plates at distance <code class="language-math math-inline">L</code> are modelled by the truncation of the representation category at <code class="language-math math-inline">q = e^{i\pi/L}</code>, the second regime of <a href="../../../../../en/quantum-observable-universe/#conj:root-of-unity-truncation">the root-of-unity truncation</a>. The fusion graph of <code class="language-math math-inline">V_1</code> becomes the path <code class="language-math math-inline">A_{L-1}</code> with both ends held at zero. Its graph Laplacian has eigenvalues <code class="language-math math-inline">4\sin^2(k\pi/2L)</code>, <code class="language-math math-inline">k = 1, \dots, L-1</code>, so the modes across the gap are <code class="language-math math-inline">\omega_k = 2\sin(k\pi/2L)</code>, and the ground amplitude is the vector of quantum dimensions <code class="language-math math-inline">[k]_q</code>, as in part (e) of <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">the discrete quantum pressure</a>. The mode count is the number <code class="language-math math-inline">L - 1</code> of these eigenvalues, not a count of knots: the unknot is the vacuum and is not counted as a particle.</p>
+<p><strong>What is proved across the gap.</strong> The half-sum of the modes is finite and has the exact closed form</p>
+<pre><code class="language-math math-display">  E(L) = \frac12 \sum_{k=1}^{L-1} \omega_k = \frac12\left(\cot\frac{\pi}{4L} - 1\right) = \frac{2L}{\pi} - \frac12 - \frac{\pi}{24L} + O(L^{-3})</code></pre>
+<p>(the expansion is the Laurent series of the cotangent). The three terms are a bulk term proportional to <code class="language-math math-inline">L</code>, a boundary term, and the Casimir term <code class="language-math math-inline">-\pi/(24L)</code> of one dimension across the plates, <code class="language-math math-inline">\tfrac{\pi}{2L}\,\zeta(-1)</code>. No regulator enters, because the sum is finite.</p>
+<p><strong>Directions along the plates.</strong> Adding two continuous directions parallel to the plates gives the modes <code class="language-math math-inline">\sqrt{|k_\parallel|^2 + \omega_k^2}</code>. In the continuum limit across the gap, <code class="language-math math-inline">\omega_k \to k\pi/L</code>, the sum over <code class="language-math math-inline">k</code> becomes <code class="language-math math-inline">\sum_n n^3</code>, which diverges. Its finite part depends on the regulator. With a smooth regulator the <code class="language-math math-inline">L</code>-dependent finite part of the energy per unit area is <code class="language-math math-inline">-\tfrac{\pi^{2}}{6}\,\zeta(-3)\,L^{-3} = -\tfrac{\pi^{2}}{720}\,L^{-3}</code> <span class="cite" data-keys="casimir1948">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/casimir1948/">Casimir 1948</a>]</span>, where <code class="language-math math-inline">\pi^2/6</code> comes from the integral over <code class="language-math math-inline">k_\parallel</code>. The number-theoretic part is proved: <code class="language-math math-inline">\zeta(-3) = 1/120</code> and <code class="language-math math-inline">\pi^{2}/720 = \zeta(2)\,\zeta(-3)</code>; that this <code class="language-math math-inline">\pi^2/6</code> equals <code class="language-math math-inline">\zeta(2)</code> is a numerical identity, not part of the derivation. A sharp cutoff gives a different finite part: <code class="language-math math-inline">\sum_{n \le N} n^3 = N^2(N+1)^2/4</code> has constant term <code class="language-math math-inline">0</code>, so cutting the sum off at a surreal <code class="language-math math-inline">\omega</code> yields <code class="language-math math-inline">0</code>, not <code class="language-math math-inline">\zeta(-3)</code>.</p>
+<p><strong>Conjecture.</strong> There is a surreal weight <code class="language-math math-inline">w</code> on the modes, fixed by the <code class="language-math math-inline">\varepsilon</code>-relaxed vacuum axiom and not chosen to fit, with <code class="language-math math-inline">\mathrm{st}\,w(n) = 1</code> for every finite mode, such that the standard part of the <code class="language-math math-inline">\varepsilon</code>-weighted surreal mode sum, after removing the bulk and boundary terms, equals the smooth-regulator finite part <code class="language-math math-inline">-\pi^2/(720 L^3)</code> per unit area. The textbook force <code class="language-math math-inline">-\pi^2\hbar c/(240 d^4)</code> per unit area <span class="cite" data-keys="casimir1948">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/casimir1948/">Casimir 1948</a>]</span> is a physics target for this statement after calibration, not an input to any proof.</p>
+<p>Open: the weight <code class="language-math math-inline">w</code>; the passage from the truncation at <code class="language-math math-inline">q = e^{i\pi/L}</code> to the aether parameter <code class="language-math math-inline">q_0</code>, which is not a root of unity; and the two directions along the plates, which the categorical model does not yet supply. Falsification: the conjecture fails if the weight forced by the axiom is a sharp cutoff, since that gives finite part <code class="language-math math-inline">0</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:casimir-epsilon-vacuum</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Casimir force as $\mathrm{st}$-image of $\varepsilon$-vacuum density gradient</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-vacuum-epsilon</li><li>papers/quantum-observable-universe/blocks/conj-archimedean-stpart</li><li>papers/quantum-observable-universe/blocks/def-standard-part-functor</li><li>papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline</li><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li><li>papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/casimir1948</li><li>references/mohideen1998</li><li>references/lamoreaux1997</li><li>references/robinson1966</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:P</li><li>surreal-numbers</li><li>vacuum</li><li>casimir-effect</li><li>unknot</li><li>regularisation</li><li>infinitesimal</li><li>boundary-condition</li><li>conditional-on-class</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.CasimirEpsilonVacuum</dd>
+<dt>text</dt><dd>casimir-epsilon-vacuum.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

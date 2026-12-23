@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bxbr--prove-that-the-diagram-of-the-box-braid-gives-it",
+  "dcterms:title": "Prove that the diagram of the box braid gives its skein tree (prop:box-braid-irreducibility)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-22T23:55:00Z",
+  "dcterms:modified": "2026-12-22T23:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bxbr--prove-that-the-diagram-of-the-box-braid-gives-it.md"
+  },
+  "dcterms:description": "qou-i2nx was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nThe lower bounds for crossing number and braid index are proved on a model of knot invariants. Missing: the passage from the diagram of T(3,5) to the skein tree used there.\n\n## Done when\nThe block's statement is a Lean theorem with no cited step, no named hypothesis for it and standard axioms only, stated as generally as it holds.\n\nFree when filed (links cluster).\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4.\n\n### 2026-12-23 01:35Z claimed by thread \"Complete the mass theory results, I–P\"\n(https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Slice 1: every braid word, on any number of strands, whose\nclosure is Markov-equivalent to (s0 s1)^5 has at least 3 strands and at least 10 letters, on `BraidClosure` with the\nreal HOMFLY polynomial (no skein-tree hypothesis), as general as it goes (positive braids). Slice 2: all link diagrams.\n\n### 2026-12-23 slice 1 proved (issue #17894, branch claude/project-thread-e5cdx0-crossing)\n`QOU.LinkCarrier.positive_fullTwist_least`: a positive braid with a full twist has the fewest strands and letters among\nall braids with the same closure (closure = braids modulo the Markov moves); torus links T(n+1,k), k >= n+1; T(3,5): 3\nstrands, 10 letters. No skein tree, no hypothesis. Merge waits on the owner card of 01:49Z.\nSlice 2 (diagrams that are not closed braids) needs the regular-projection model and Alexander's and Markov's theorems\nfor PolygonalLink, slices S4 and S5 of thread \"Build knot-theory Lean layer\" (qou-1js9, qou-37dd). Then: HOMFLY of a\ndiagram, its skein relation at a crossing, and Morton's bound c - s + 1 by Seifert circles."
+}
