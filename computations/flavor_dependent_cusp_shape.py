@@ -55,16 +55,10 @@ import mpmath as mp
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-try:
-    from _precision import set_compute_dps
-except Exception:  # pragma: no cover
-    def set_compute_dps():
-        mp.mp.dps = 65
-
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = 70  # 60 output + 10 guard
+set_compute_dps(70)  # 60 output + 10 guard
 
 _START = time.monotonic()
 

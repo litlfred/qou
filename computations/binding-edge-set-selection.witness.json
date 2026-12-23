@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-04T20:00:19.223778+00:00",
-  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "computedAt": "2026-12-23T04:02:22.531596+00:00",
+  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "assertions": [
     {
       "name": "edge_set_is_max_contact_packing",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 17,
   "computation": "binding-edge-set-selection",
   "scriptFile": "binding_edge_set_selection.py",
-  "scriptHash": "73cece7facb0",
-  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "scriptHash": "f5d0bce8b8c9",
+  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,8 +27,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -42,29 +42,29 @@
   },
   "description": "EXPLORATORY: the nuclear edge set is variationally selected by binding-maximization (B~Σ_bonds b*, b* const) ⇒ the max-contact 3D sphere packing (between chain A−1 and complete C(A,2)). Resolves #2089's chain-vs-complete: neither, max-contact. Pairwise edges ≈ simplex C(A,2) for A≤4; ⁴He magic surplus = 3-body Milnor M_3, not extra edges. Cluster/halo deviate below (open, s5-so3; α-level = #3551 Brink deltahedra). No fit.",
   "data": {
-    "per_bond_bstar_MeV": 2.2245662,
+    "per_bond_bstar_MeV": "2.2245662",
     "bonds_vs_topologies": {
       "D": {
         "A": 2,
-        "bonds_implied": 1.0,
+        "bonds_implied": "1.0",
         "chain": 1,
         "simplex": 1
       },
       "T": {
         "A": 3,
-        "bonds_implied": 3.81278660082132,
+        "bonds_implied": "3.81278660082131968021450654065",
         "chain": 2,
         "simplex": 3
       },
       "3He": {
         "A": 3,
-        "bonds_implied": 3.9182837332801848,
+        "bonds_implied": "3.91828373328018468273698812636",
         "chain": 2,
         "simplex": 3
       },
       "4He": {
         "A": 4,
-        "bonds_implied": 13.127415833219217,
+        "bonds_implied": "13.1274158332192176068450521442",
         "chain": 3,
         "simplex": 6
       }

@@ -38,6 +38,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -123,6 +124,10 @@ if __name__ == "__main__":
            "open": "H_pos: W_par <= mu/2 and W_perp/R^2 <= mu/2 for R outside [3/5, 61/10]",
            "assertions": [{"name": k, "passed": v} for k, v in r["checks"].items()]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(
+        out,
+        "independent",
+        reason="reads no value of q0: certified H2+ IMS operator localisation cut bounds in atomic units",
+    ), indent=2) + "\n")
     print(json.dumps(out, indent=2))
     sys.exit(0 if ok else 1)

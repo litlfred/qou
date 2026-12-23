@@ -86,7 +86,7 @@ import _path_bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
     _ame_binding_mev,
@@ -179,7 +179,7 @@ def main() -> int:
         # canonical default is the derived q-Hankel f at A <= 4 (bean qou-usft).
         c = mp.mpf(str(mirror_displacement_mev(Z2, Z1, A, shape="uniform_ball", cell="one")))
         r = s / p
-        rows.append((nm, A, float(s), float(p), float(r), float(s / c)))
+        rows.append((nm, A, s, p, r, s / c))
         ratios.append(r)
         print(f"  {nm:<11}{A:>3}{float(s):>10.3f}{float(p):>9.3f}{float(r):>8.3f}"
               f"{float(s / c):>14.3f}")
@@ -193,12 +193,12 @@ def main() -> int:
     print(f"  ⇒ NORMALIZATION: with the pion-Compton radius the predicted coefficient")
     print(f"    is 1 (zero fitted constants) and measures {float(mean_r):.3f} — "
           f"|mean−1| = {float(abs(mean_r-1)):.3f}.")
-    print(f"    Mild A-trend {rows[0][4]:.2f}→{rows[-1][4]:.2f}: the known light-nucleus")
+    print(f"    Mild A-trend {float(rows[0][4]):.2f}→{float(rows[-1][4]):.2f}: the known light-nucleus")
     print(f"    deviation from R ∝ A^(1/3) (same trend as the systematics audit).\n")
 
     # consistency with the canonical shared Coulomb path (algebraic rescale)
     scale_check = (mp.mpf(str(R0_FM)) / lam_pi_fm) * (a_der / a_codata)
-    resc_ok = all(abs(mp.mpf(str(rw[4])) / (mp.mpf(str(rw[5])) / scale_check) - 1) < mp.mpf("1e-3")
+    resc_ok = all(abs(rw[4] / (rw[5] / scale_check) - 1) < mp.mpf("1e-3")
                   for rw in rows)
     print(f"consistency: pred = canonical ΔE_C(r₀=1.2)·(r₀/λ̄_π)·(α_der/α_CODATA) "
           f"[{'PASS' if resc_ok else 'FAIL'}]\n")
@@ -211,9 +211,9 @@ def main() -> int:
                    ("m_pi (CAL-3)", m_pi), ("m_p (phys-obs pin)", M_P_MEV)]:
         rs = [split_ame(Z1, Z2, A) / pred_continuum(A, Z1, Z2, a_der, m)
               for _, Z1, Z2, A in PAIRS]
-        sel[lbl] = float(sum(rs) / len(rs))
-        print(f"  {lbl:<20}: coefficient needed = {sel[lbl]:>9.3f}"
-              f"{'   ← ≈ 1, selected (Yukawa range)' if abs(sel[lbl]-1) < 0.1 else ''}")
+        sel[lbl] = sum(rs) / len(rs)
+        print(f"  {lbl:<20}: coefficient needed = {float(sel[lbl]):>9.3f}"
+              f"{'   ← ≈ 1, selected (Yukawa range)' if abs(sel[lbl]-1) < mp.mpf('0.1') else ''}")
     print("  Selection entropy: 2 bits (4 candidates); the pion is also the a-priori")
     print("  standard Yukawa-range scale. Still a SELECTION, not a derivation.\n")
 
@@ -226,12 +226,12 @@ def main() -> int:
           f"{'tanh ratio':>11}")
     worst_cont, a7_13, a7_cont = mp.mpf(0), None, None
     for (nm, Z1, Z2, A), rw in zip(PAIRS, rows):
-        s = mp.mpf(str(rw[2]))
+        s = rw[2]
         r13, rt = s / pred_13, s / pred_tanh
-        worst_cont = max(worst_cont, abs(mp.mpf(str(rw[4])) - 1))
+        worst_cont = max(worst_cont, abs(rw[4] - 1))
         if A == 7:
-            a7_13, a7_cont = r13, mp.mpf(str(rw[4]))
-        print(f"  {nm:<11}{rw[2]:>10.3f}{rw[4]:>11.3f}{float(r13):>12.3f}{float(rt):>11.3f}")
+            a7_13, a7_cont = r13, rw[4]
+        print(f"  {nm:<11}{float(rw[2]):>10.3f}{float(rw[4]):>11.3f}{float(r13):>12.3f}{float(rt):>11.3f}")
     print(f"\n  fixed κ=1/3 at ⁷Li/⁷Be: {float(a7_13):.2f}× (the calibration-constraint")
     print(f"  failure); continuum at ⁷Li/⁷Be: {float(a7_cont):.3f} (within "
           f"{float(100*abs(a7_cont-1)):.0f}%). tanh route: no A-scaling at all.")
@@ -267,19 +267,19 @@ def main() -> int:
                 "is the uniform-sphere model factor. Exploratory scope-(a), no wiring."
                 % (float(mean_r), float(rms), float(a7_13)))
             wb.add_data("pairs", [
-                {"pair": nm, "A": A, "split_AME_MeV": s, "pred_MeV": p,
-                 "ratio": r, "ratio_canonical_r0": rc}
+                {"pair": nm, "A": A, "split_AME_MeV": fmt(s), "pred_MeV": fmt(p),
+                 "ratio": fmt(r), "ratio_canonical_r0": fmt(rc)}
                 for (nm, _Z1, _Z2, A), (nm2, A2, s, p, r, rc) in zip(PAIRS, rows)])
-            wb.add_data("ratio_mean", float(mean_r))
-            wb.add_data("ratio_rms_scatter", float(rms))
-            wb.add_data("alpha_derived", float(a_der))
-            wb.add_data("alpha_rel_diff_vs_codata", float(a_rel))
-            wb.add_data("lambda_pi_fm", float(lam_pi_fm))
-            wb.add_data("scale_selection_required_coefficients", sel)
-            wb.add_data("B_pp_MeV", float(B_pp))
-            wb.add_data("superseded_fixed_one_third_A7_ratio", float(a7_13))
-            wb.add_data("superseded_tanh_A3_ratio",
-                        float(mp.mpf(str(rows[0][2])) / pred_tanh))
+            wb.add_data("ratio_mean", fmt(mean_r))
+            wb.add_data("ratio_rms_scatter", fmt(rms))
+            wb.add_data("alpha_derived", fmt(a_der))
+            wb.add_data("alpha_rel_diff_vs_codata", fmt(a_rel))
+            wb.add_data("lambda_pi_fm", fmt(lam_pi_fm))
+            wb.add_data("scale_selection_required_coefficients",
+                        {k: fmt(v) for k, v in sel.items()})
+            wb.add_data("B_pp_MeV", fmt(B_pp))
+            wb.add_data("superseded_fixed_one_third_A7_ratio", fmt(a7_13))
+            wb.add_data("superseded_tanh_A3_ratio", fmt(rows[0][2] / pred_tanh))
             wb.add_data("benchmark_canonical_r0", "split/dE_C = 0.838 ± 0.059 "
                         "(mirror-nuclei-coulomb-systematics)")
             asserts = [

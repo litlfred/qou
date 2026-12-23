@@ -8,7 +8,7 @@
   ],
   "combinatorial_identity": "\u03a3_{\u03bb\u22a2n} 1/dim_q(\u03bb) = (1/[n]!_q) \u00b7 \u03a3 H_q(\u03bb)   (derivable from q-hook-length formula dim_q = [n]!/H_q)",
   "frobenius_interpretation": "tr_M(C_Frob) where C_Frob = \u03a3_\u03bb ([n]!_q/(dim_q(\u03bb)\u00b2\u00b7dim(\u03bb))) \u00b7 p_\u03bb is the Frobenius co-Casimir of H_n(q) under the Markov-trace pairing.",
-  "timestamp": "2026-11-21T12:12:21.288207+00:00",
+  "timestamp": "2026-12-23T03:12:23.841407+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "engine": "sympy symbolic"
@@ -646,11 +646,11 @@
     }
   },
   "scriptFile": "frobenius_partition_sum.py",
-  "scriptHash": "38e79a164a30",
-  "scriptCommitSha": "38b5565e74b23d2b695abeb6eea4c6e46dec798c",
-  "commitSha": "d4bc919d79ba7bb157188b9da09338e87d653dc0",
+  "scriptHash": "732c41cad294",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "engine": "python",
-  "computedAt": "2026-11-21T12:12:21.381457+00:00",
+  "computedAt": "2026-12-23T03:12:23.858938+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

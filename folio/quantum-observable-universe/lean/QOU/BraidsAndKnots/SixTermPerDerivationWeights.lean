@@ -29,7 +29,7 @@ Empirical witness (Python, sub-percent on A ≤ 9):
 namespace QOU.BraidKnot.SixTermPerDerivationWeights
 
 /-- **The six-term binding-energy assembly**
-([`conj:six-term-per-derivation-weights`](../../../mass-theory/six-term-per-derivation-weights.md)),
+([`conj:six-term-per-derivation-weights`](../../../mass-archimedean-realisation/six-term-per-derivation-weights.md)),
 as a proposition over caller-supplied data:
 
       B = E_0_β · (T1_free − T1_atom)
@@ -46,7 +46,7 @@ terms `T2`/`T3`, `τ(C_dim_q)` (`T4`), the cyclotomic residue sum `T6`, the
 chirality coefficient `a_K`, or the Borromean–Catalan scale `α = m_e·8G`;
 they are reals the caller supplies.  So this states which quantities are
 combined and how, not why they are the ones that appear. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/six-term-per-derivation-weights.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.md
 def binding_assembly (B E_0_β α m_e a_K T1_free T1_atom
     T23_free T23_atom T4_free T4_atom T6_free T6_atom : ℝ) : Prop :=
   B = E_0_β * (T1_free - T1_atom)
@@ -65,7 +65,7 @@ fourth through its `(a_K − 1)` factor.
 The sanity check the assembly must pass to be a *binding* energy at all, and
 the reason the shape is worth naming: it is a hypothesis something is proved
 from. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/six-term-per-derivation-weights.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.md
 theorem binding_assembly_eq_zero_of_no_separation
     {B E_0_β α m_e T1 T23 T4 T6 : ℝ}
     (h : binding_assembly B E_0_β α m_e 1 T1 T1 T23 T23 T4 T4 T6 T6) :

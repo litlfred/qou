@@ -23,7 +23,6 @@ from _precision import set_compute_dps
 set_compute_dps(65)
 import sympy as sp
 import mpmath as mp
-mp.mp.dps = 65
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "hecke"))

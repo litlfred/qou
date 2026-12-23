@@ -502,8 +502,8 @@
     }
   },
   "engine": "python",
-  "computedAt": "2026-12-22T18:58:33.634840+00:00",
+  "computedAt": "2026-12-23T00:42:11.343689+00:00",
   "scriptFile": "light_band_overbinding_probe.py",
-  "scriptHash": "be02f7c6aba8",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "fb2e21e8377c",
+  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957"
 }
