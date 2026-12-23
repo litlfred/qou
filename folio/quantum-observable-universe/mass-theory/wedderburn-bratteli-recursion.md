@@ -6,7 +6,7 @@ $$
   \frac{[a - b + 1]_q}{[2]_q^{\,a+b}},
 $$
 
-*with $[k]_q$ the balanced $q$-integer. These weights satisfy a Bratteli recursion in two equivalent forms.*
+*with $[k]_q$ the balanced $q$-integer. These weights satisfy a Bratteli recursion in two forms; the second implies the first.*
 
 *Restriction (sum over the Bratteli edges out of $(a, b)$):*
 
@@ -30,6 +30,6 @@ $$
   \frac{[d-1]_q}{[2]_q\,[d]_q}\; y_{(a,b)}.
 $$
 
-*So the per-edge factor is $F_q = [d \pm 1]_q / ([2]_q [d]_q)$, depending on which row receives the cell. Each single edge determines $y_\lambda^{(n+1)}$ from one parent; summing these factors over all parents of $\lambda$ would double-count.*
+*So the per-edge factor is $F_q = [d \pm 1]_q / ([2]_q [d]_q)$, depending on which row receives the cell. Each single edge determines $y_\lambda^{(n+1)}$ from one parent; for a shape $\lambda$ with two parents, summing the right-hand sides over both would give $2 y_\lambda$.*
 
 *The weights are those of the [Jones–Markov trace](#thm:jones-markov-trace): $y_\lambda$ is the coefficient of the irreducible character $\chi_\lambda$ in the unique Markov trace on the Hecke tower at this $z$. The recursion is a property of the trace, not a postulate about its weights.*

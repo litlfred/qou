@@ -52,8 +52,8 @@ theorem card_twoRowPartition (n : ℕ) : Fintype.card (TwoRowPartition n) = n / 
   Fintype.card_fin _
 
 /-- **No bijection.** A finite set of summands cannot map onto an infinite set
-    of link types. Closures of `n`-strand braids, `n ≥ 2`, include the torus
-    links `T(2, k)` for every `k`, which are pairwise distinct. -/
+    of link types. Closures of `n`-strand braids, `n ≥ 2`, have infinitely
+    many link types. -/
 theorem no_surjection_onto_infinite (n : ℕ) (K : Type*) [Infinite K]
     (f : TwoRowPartition n → K) : ¬ Function.Surjective f := fun hf =>
   haveI := Finite.of_surjective f hf; not_finite K

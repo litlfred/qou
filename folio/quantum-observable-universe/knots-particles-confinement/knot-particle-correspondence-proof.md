@@ -4,13 +4,13 @@ The point is a mismatch of sizes. On one side is a finite list of two-row partit
 
 *The weights.* The formula for $V_{\hat\beta}$ is the [Jones–Markov theorem](#thm:jones-markov-trace): $V_{\hat\beta} = [2]_q^{\,n-1} q^{-2w}\, \mathrm{tr}_M(\beta)$ and $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$, with $y_\lambda$ zero exactly when $\lambda$ has three or more rows.
 
-*Infinitely many link types.* Let $n \ge 2$, and let $\sigma = \sigma_{n-1}$ be the last generator of $B_n$. The closure of $\sigma^k$ is the torus link $T(2,k)$ together with $n - 2$ split unknots. Take the Jones polynomial at $q = 2$. It is a rational number that depends only on the link type. By the formula above, its value on the closure of $\sigma^k$ is
+*Infinitely many link types.* Let $n \ge 2$, and let $\sigma = \sigma_{n-1}$ be the last generator of $B_n$. The closure of $\sigma^k$ is the torus link $T(2,k)$ together with $n - 2$ split unknots. Take the Jones polynomial at $q = 2$, which is not a root of unity. It is a rational number that depends only on the link type. By the formula above, its value on the closure of $\sigma^k$ is
 
 $$
   a_k = \Bigl(\frac{5}{2}\Bigr)^{n-1} \frac{t_k}{4^k}, \qquad t_k = \mathrm{tr}_M(\sigma^k) .
 $$
 
-At $q = 2$ the quadratic relation is $\sigma^2 = \tfrac32 \sigma + 1$, and $t_0 = 1$, $t_1 = z = q^3/(q^2+1) = \tfrac85$. So $t_{k+2} = \tfrac32 t_{k+1} + t_k$, which can be written
+At $q = 2$ the quadratic relation is $\sigma^2 = \tfrac32 \sigma + 1$, and $t_0 = 1$; the Markov property at $x = 1$ gives $t_1 = z = q^3/(q^2+1) = \tfrac85$. Multiply the quadratic relation by $\sigma^k$ and take the trace: $t_{k+2} = \tfrac32 t_{k+1} + t_k$, which can be written
 
 $$
   t_{k+2} + \tfrac12 t_{k+1} = 2 \bigl(t_{k+1} + \tfrac12 t_k\bigr), \qquad\text{hence}\qquad t_{k+1} + \tfrac12 t_k = \tfrac{21}{10}\, 2^k .
