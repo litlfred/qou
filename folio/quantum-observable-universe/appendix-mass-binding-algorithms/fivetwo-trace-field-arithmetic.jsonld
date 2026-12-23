@@ -14,10 +14,11 @@
   "kind": "remark",
   "title": "The $5_2$ invariant trace field and its one quadratic field",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
     "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
   "cites": [
     "references/neumann-reid",
     "references/thurston1978",
