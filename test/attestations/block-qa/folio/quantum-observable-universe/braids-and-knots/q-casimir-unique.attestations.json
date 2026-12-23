@@ -245,6 +245,22 @@
         },
         "reviewed_tree": "e35019222c3d3a20c8b4993c35167e13f98a745d",
         "evidence": "casimirType_unique states both parts and the sharpness; casimirType_smul is the scalar on vectors with Ev=0, Kv=uv. Same steps: pow_sub, induction on the degree (poly_eq_zero), Laurent reduction, and a X^{2n} against a for sharpness."
+      },
+      {
+        "field_hash": {
+          "md": "39e127c24cef",
+          "ts": "3326e3b54b73",
+          "lean": "c799a4aded01",
+          "lean_statement": "2e2c9e25ba9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46b02052bbe078945d23d2dd4590feae0c1f901b",
+        "evidence": "casimirType_unique and casimirType_smul; same steps. Independent reading: passed, 2026-12-23."
       }
     ],
     "proof-rater-strategy-clarity": [
