@@ -3039,8 +3039,10 @@ import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.CAL3AnchorStructure
 import QOU.Nuclear.CKMWebPortCapAndModeSum
 import QOU.Nuclear.ChannelMeridianIdentification
+import QOU.Nuclear.ChargePlacementMirrorLaw
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
+import QOU.Nuclear.ChargeSymmetryIndependence
 import QOU.Nuclear.ChargedCurrentChiralitySelection
 import QOU.Nuclear.ChiralHolonomyChargeSymmetry
 import QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness
@@ -3410,6 +3412,8 @@ import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.NucleonPairSums
 import QOU.Nuclear.FrobeniusTwoRow
 import QOU.Nuclear.QHaarChannelSplit
+import QOU.Nuclear.SiteCentredThreeFour
+import QOU.Nuclear.UniformSphereVersusSites
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape

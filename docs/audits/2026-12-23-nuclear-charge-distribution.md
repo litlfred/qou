@@ -1,0 +1,45 @@
+# The nuclear charge distribution: what is proved, refuted and independent
+
+**Date:** 2026-12-23. **Beans:** qou-ii93, qou-x5zq, qou-af5p. No measured value is used and nothing is fitted. No block, table or scored number is changed.
+
+## Literature
+
+The Coulomb displacement energies of mirror nuclei are not reproduced by the direct Coulomb term alone (the Nolen–Schiffer anomaly). Charge-symmetry breaking of the strong force reduces the discrepancy but does not remove it (Harzer, Müther, Machleidt, [nucl-th/9903013](https://arxiv.org/abs/nucl-th/9903013), abstract). Duflo and Zuker ([nucl-th/0201081](https://arxiv.org/abs/nucl-th/0201081), abstract) reach an rms deviation of 127 keV with smooth averages of charge-symmetry-breaking potentials. So exact strong charge symmetry is a model premise, not an established fact. The algebra below is elementary, and no novelty is claimed.
+
+Corpus results used and not repeated: the site-sum limit (`prop:fcc-site-sum-ball-limit`); `SpacingRatioFree` (the ratio d/a is a choice, N47); `CoulombHeckePairWeight` (pair weights of any state); `StrongChargeSymmetryFromWeightMirror` and `ChiralHolonomyChargeSymmetry` (readouts of braid words).
+
+## 1. Packed charge sites (`conj:site-packed-charge`)
+
+`QOU/Nuclear/ChargePlacementMirrorLaw.lean`, `QOU/Nuclear/SiteCentredThreeFour.lean`.
+
+* **Proved.** Exchanging protons and neutrons changes the Coulomb energy by a sum over single sites. So the mirror law `A(A−1)·ΔE = 2Z·S` needs only that each site is equally often a proton. The conjecture's premise, that all placements are equally likely, is stronger than needed.
+* **Proved.** On three or more sites, the law holds for every symmetric pair potential if and only if the one-site occupations are equal.
+* **Proved.** On mutually touching sites (the three-nucleon triangle) the law holds for every state. There it is not a premise.
+* **Independent.** On every `2Z + 1 ≥ 3` sites some state and some potential break the law. The sites, the potential and the proton number do not give it.
+* **Two descriptions disagree at A = 3 and 4.** The site-centred ball averages over neighbours that need not touch. Its pair sum is strictly below the triangle's and the tetrahedron's for any potential that is smaller at the longer distances. Production already uses a separate rule for A ≤ 4; the conjecture is stated for every A.
+
+**Missing:** a reason for the spacing (N47, already a named choice), a reason for the charge to sit on the sites, and equal proton occupation of the sites.
+
+## 2. Uniform sphere (`conj:uniform-sphere-fcc-charge`)
+
+`QOU/Nuclear/UniformSphereVersusSites.lean`.
+
+* **Defect in the Lean statement.** The class `UniformSphereFccCharge` has no instance over any integral domain of characteristic zero, because its law is also asked at A = 0, where the radius is zero. `UniformSphereFccCharge.he3` was therefore vacuous there. Asking the law only for A ≥ 1 repairs this.
+* **The repaired premises make no claim about the model.** They can be met by defining the energy by the law, wherever the cell radius and cube roots exist. The energy must be a parameter.
+* **Refuted for charge on packed sites, for A ≤ 10.** For at least two protons the sphere energy is strictly larger than that of any placement on sites at least one spacing apart, with any pair potential at most `1/r`. This includes the smeared potential of section 1.
+* **The bound is sharp.** From A = 11 on, two point charges on neighbouring sites exceed the sphere.
+
+For large A the averaged site sum tends to the sphere law, which is already proved. So the sphere is the bulk limit of section 1 and not a second description of light nuclei.
+
+## 3. Strong charge symmetry on three nucleons (`conj:tritium-mirror-coulomb-closure`)
+
+`QOU/Nuclear/ChargeSymmetryIndependence.lean`.
+
+* **Proved.** If the pair bond operator commutes with isospin lowering, then χ_pp = χ_nn.
+* **Independent.** Commuting with the braiding and with the charge leaves χ_pp and χ_nn arbitrary.
+* **The choice of trace matters.** If the readout carries the charge weight K ⊗ K of the quantum trace, equal entries λ become q²λ and q⁻²λ. For the braiding these agree only if q⁴ = 1. So the premise holds for a plain-trace readout and fails for a charge-weighted one.
+* **Proved.** The determinants of the two triangles agree exactly when `2χ_np(χ_pp − χ_nn) = 0`.
+
+**Missing:** the statement that the strong bond is read by the plain trace of an operator commuting with isospin lowering.
+
+The ³H/³He split, its lattice step and its score belong to the beta decay work and are not touched.
