@@ -133,6 +133,8 @@ export default chapter({
             "alexander-theorem-proof",
             "markov-theorem",
             "markov-theorem-proof",
+            "positive-braid-genus",
+            "positive-braid-genus-proof",
             "closure-unseen-subword",
             "substrate-massive-regime",
             "substrate-massive-regime-proof",

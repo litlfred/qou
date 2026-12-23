@@ -19,7 +19,7 @@ set_option autoImplicit false
 * `genus_of_positive_braids_and_torus_links`: the three results on the genus in one statement.
 * `two_strand_torus`: the components, the Conway polynomial and the genus of `T(2, n)`.
 
--- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/positive-braid-genus.md
+-- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/positive-braid-genus.md
 -- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.md
 
 No `sorry`, no axiom, no empirical input.
