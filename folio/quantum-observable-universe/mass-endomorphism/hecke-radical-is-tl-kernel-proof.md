@@ -37,7 +37,7 @@ counting dimensions establishes the isomorphism.
 $H_n(q)$ on $V^{\otimes(n+1)}$ with $\dim V = 2$ of [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality). In it,
 $q - \rho(\sigma_i)$ is the action of the Temperley–Lieb generator $e_i$ on the $i$-th and
 $(i+1)$-th tensor factors, so the elements $q - \rho(\sigma_i)$ satisfy all the
-Temperley–Lieb relations. The Markov trace at this $z$ is a normalised quantum trace in
+Temperley–Lieb relations; they are checked in the proof of [the Jones–Markov theorem](#thm:jones-markov-trace). The Markov trace at this $z$ is a normalised quantum trace in
 this representation, by [the construction of the trace](#thm:markov-trace-ring-level):
 $\mathrm{tr}(x) = (1+q^2)^{-(n+1)}\,\mathrm{Tr}(D^{\otimes(n+1)}\rho(x))$
 for a diagonal $D$ with $\mathrm{Tr}\,D = 1 + q^2$. So if $\rho(x) = 0$, then
