@@ -1720,6 +1720,8 @@ import QOU.Core.TwoBridgeEdgeCount
 import QOU.Core.TwoBridgeEdgeGlue
 import QOU.Core.TwoBridgeEdges
 import QOU.Core.TwoBridgeGluingEquations
+import QOU.Core.TwoBridgeKnot
+import QOU.Core.TwoBridgePotential
 import QOU.Core.TwoBridgeSegmentVariables
 import QOU.Core.TwoBridgeSegments
 import QOU.Core.TwoBridgeTable
