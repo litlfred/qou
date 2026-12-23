@@ -30,3 +30,12 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 2026-12-23: ReyesCaroccaThm2 as stated leaves the dimensions l(nP) free and is false for some choice, given a genus 3 surface with an orbit of 24 points (not_reyesCaroccaThm2). The theorem itself is open and needs l(nP) defined by meromorphic functions. Pull request waits on the owner's card. Files: /mnt/project-files/cited-geometry-2026-12-23/.
 
 2026-12-23: statement to correct. A corrected statement with every quantity defined is drafted in /mnt/project-files/cited-geometry-2026-12-23/corrected-statements/ and needs a second reader before a proof starts. The proofs so far are in https://github.com/litlfred/qou/pull/18486 (issue 18485).
+
+## Second reading, 2026-12-23: signed off
+Reader: Claude, thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p . Read: ReyesCaroccaCorrected.lean (sha256 88b048808ea9537a…) against arXiv 2211.08164v2 §§2–4 (Theorem 2, p. 6). It compiles. The statement agrees with the source, every quantity is defined and none is free: ℓ(nP), genus, weight, automorphisms, Bring's curve and 𝒞_t.
+
+Checked by computer algebra: a point of 𝒞_t fixed by an involution is a flex only for t = 0, t = 3, or the excluded t = ±2 (resultants t⁴(t−2)² and 144(t−3)²(t−2)²(t+2)²), so the exclusions 0 and 3 are the right ones.
+
+Two slips in the source, neither in the statement:
+- Remark 4.1 lists the Weierstrass points of 𝒞₃ as the points fixed by [x:y:z] ↦ [−x:y:z]. Those are not flexes. The 12 points are the orbit of [1:1:±i], fixed by the involutions that exchange two coordinates. Do not use the remark in the proof.
+- The parameter of Klein's quartic is printed as (3/2)(−1 ± 7i); it should be (3/2)(−1 ± √7 i). The doc comment in ReyesCaroccaWeierstrass.lean copies the misprint.
