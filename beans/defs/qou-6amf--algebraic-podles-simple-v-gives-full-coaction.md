@@ -7,7 +7,7 @@ type: task
 priority: medium
 parent: qou-xp08
 created_at: 2026-12-14T21:25:00Z
-updated_at: 2026-12-22T17:22:39Z
+updated_at: 2026-12-23T16:38:15Z
 ---
 
 Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a
@@ -29,3 +29,6 @@ Branch claude/algebraic-podles. Proved in Lean, no sorry, over any commutative r
 units (MathlibExt/QuantumSL2/SquareEnd.lean); (b) the conjecture itself for a braided model, from naturality of the braiding, when
 q⁴−1 is not a zero divisor, without assuming V₀ simple (NaturalEnd.lean, BraidedFibre.lean); (c) End(V₀⊗V₀) ≅ R×R
 (FusionRule.lean). Remaining: block text, narrative proofs, independent reading, owner card.
+
+## 2026-12-23T16:38:15Z — ready, waits for the owner's card
+Branch claude/algebraic-podles @ 534aee2f1a: thm:fusion-from-simple-fundamental-object and thm:quantum-quotient-fusion, read independently, all merge checks pass.
