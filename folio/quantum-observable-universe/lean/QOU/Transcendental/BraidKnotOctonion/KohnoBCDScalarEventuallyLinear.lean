@@ -4,9 +4,9 @@ import QOU.Transcendental.BraidKnotOctonion.KohnoBCDTendstoScalar
 /-!
 # Three strands: the scalar in the cases `so(1)` and `sp(2)`
 
-Here `t₂ = a + b e₂` with `a δ + b = r⁻¹`: for `sp(2)`, `a = q` and `b = q⁻¹`; for `so(1)`, `a = 0` and
-`b = 1`. The scalar of `e₁ t₂ e₁` satisfies a quadratic equation (`scalar_eq_inv_of_linear`), and the
-second root is excluded near the base point.
+Here `t₂ = a + b e₂` with `a δ + b = r⁻¹`: for `sp(2)`, `a = q` and `b = q⁻¹`; for `so(1)`, `a = 0`
+and `b = 1`. The scalar of `e₁ t₂ e₁` satisfies a quadratic equation (`scalar_eq_inv_of_linear`),
+and the second root is excluded near the base point.
 
 Archimedean step: T1 `eventually_scalar_eq_inv_of_linear`
 -/

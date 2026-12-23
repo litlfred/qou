@@ -21,7 +21,7 @@ variable {𝕜 F E : Type*} [RCLike 𝕜] [Ring F] [Algebra 𝕜 F] [NormedAddCo
 analytic families of representations of a finitely generated algebra on a finite-dimensional inner
 product space, equal at `κ₀`, where the image `S` is closed under adjoints. If `θ_κ(F) ⊆ S` and
 `ker θ_κ ⊆ ker ρ_κ` along a filter that tends to `κ₀`, then `θ_κ` and `ρ_κ` are conjugate for all
-`κ` near `κ₀`. -/
+`κ` near `κ₀`, by an operator that is analytic at `κ₀`. -/
 theorem eventually_conj_of_adjoint {l : Filter 𝕜} [l.NeBot] {κ₀ : 𝕜} (hl : l ≤ 𝓝[≠] κ₀)
     {θ ρ : 𝕜 → F →ₐ[𝕜] E →L[𝕜] E} (hθ : ∀ x, AnalyticAt 𝕜 (fun κ => θ κ x) κ₀)
     (hρ : ∀ x, AnalyticAt 𝕜 (fun κ => ρ κ x) κ₀) (h0 : ρ κ₀ = θ κ₀)
@@ -29,7 +29,8 @@ theorem eventually_conj_of_adjoint {l : Filter 𝕜} [l.NeBot] {κ₀ : 𝕜} (h
     (hmem : ∀ᶠ κ in l, ∀ x, θ κ x ∈ LinearMap.range (θ κ₀).toLinearMap)
     (hker : ∀ᶠ κ in l, ∀ x, θ κ x = 0 → ρ κ x = 0) {s : Set F} (hs : s.Finite)
     (hgen : Algebra.adjoin 𝕜 s = ⊤) :
-    ∀ᶠ κ in 𝓝 κ₀, ∃ U : (E →L[𝕜] E)ˣ, ∀ x, ρ κ x * U = U * θ κ x := by
+    ∃ U : 𝕜 → E →L[𝕜] E, AnalyticAt 𝕜 U κ₀ ∧
+      ∀ᶠ κ in 𝓝 κ₀, IsUnit (U κ) ∧ ∀ x, ρ κ x * U κ = U κ * θ κ x := by
   let c : (E →L[𝕜] E) →ₐ[𝕜] (E →ₗ[𝕜] E) :=
     AlgHom.ofLinearMap (ContinuousLinearMap.coeLM 𝕜) rfl fun _ _ => rfl
   have hc : Function.Injective c := ContinuousLinearMap.coe_injective

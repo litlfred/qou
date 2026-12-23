@@ -10,12 +10,48 @@ import Mathlib.Tactic.Module
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.StdBasis
+import Mathlib.Data.Fin.Rev
+import BraidKnotOctonion.KohnoBCDRMatrixBraid
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.Group.Basic
 
 /-!
-# Jimbo's R-matrix for so(N) and sp(N): Hecke part, inverse, skein relation
+# Jimbo's R-matrix for so(N) and sp(N): square, inverse, skein and cubic relations
 
-Stage 1b of Kohno's Theorem 1.2.8 in types B, C, D.
+Stage 1b of Kohno's Theorem 1.2.8 in types B, C, D (Jimbo 1986). On `V ⊗ V`, with a basis
+`v_a` indexed by a finite linear order `I` with an order-reversing involution `a ↦ a'`, unit
+weights `d`, `c(y, a) = d_y / d_a` and `h = q − q⁻¹`, Jimbo's `Ř` is
 
+* `Ř(v_a ⊗ v_a) = q v_a ⊗ v_a` for `a ≠ a'`;
+* `Ř(v_a ⊗ v_b) = v_b ⊗ v_a + [a < b] h v_a ⊗ v_b` for `b ≠ a, a'`;
+* on `v_a ⊗ v_{a'}`: the same, with `q⁻¹ v_{a'} ⊗ v_a` (or `v_a ⊗ v_a` at the middle) in place
+  of the flip, minus `h Σ_{y > a} c(y, a) v_{y'} ⊗ v_y`.
+
+`E` is the rank-one map `E(v_a ⊗ v_{a'}) = d_a⁻¹ Σ_y d_y v_{y'} ⊗ v_y`.
+
+**Main results**, for every such `I`, over any commutative ring, whenever the weights
+`r_a = d_a / d_{a'}` satisfy one suffix-sum recurrence (`hG`):
+
+* `rCheck_sq`: `Ř² = 1 + h Ř − h z E`;
+* `rCheck_comp_eOp`, `eOp_comp_rCheck`: `ŘE = EŘ = zE`;
+* `rCheck_mul_rInv`, `rInv_mul_rCheck`: `Ř⁻¹ = Ř − h + h E`;
+* `skein`: `Ř − Ř⁻¹ = h (1 − E)`; `cubic`: `(Ř − q)(Ř + q⁻¹)(Ř − z) = 0`;
+* `eOp_sq`: `E² = (Σ_a r_a) E`;
+* the same on `(I → K) ⊗ (I → K)` (`rCheckT`, `eT`), with `rCheckT_tmul` on basis vectors.
+
+`hG_so` and `hG_sp` prove the recurrence for Jimbo's weights `d_i = ε_i s^{2ρ_i}` on `Fin N`,
+for `so(N)` (every `N ≥ 2`, `z = q^{1−N}`) and `sp(N)` (every even `N ≥ 2`,
+`z = −q^{−1−N}`); `so_rCheckT_cubic` and `sp_rCheckT_cubic` are the resulting statements.
+
+The proof needs no induction on `N`: on the anti-diagonal block, in the basis rescaled by `d`,
+`Ř` is the kernel `T_{ia} = r_a (q⁻¹ [i = a'] − h [i > a']) + β_a [i = a]`, and `T²` is
+computed entrywise from the recurrence (`sum_tf_tf`). The braid relation is in
+`KohnoBCDRMatrixBraid.lean`.
+
+## Base ring (§7c)
+
+Any commutative ring, with `q, q⁻¹` given as elements of product `1` and `s` a unit.
 -/
 
 namespace QOU.KohnoBCD.RMatrix
@@ -80,7 +116,7 @@ lemma sum_kf_kf (hι : ∀ a, ι (ι a) = a) (hlt : ∀ a b, a < b → ι b < ι
       by_cases h4 : ι b < a <;> simp only [h1, h2, h3, h4, if_true, if_false,
         and_true, and_false] <;>
       first | ring1 | (subst_vars; simp_all; done) | (subst_vars; simp_all; ring1) |
-        (subst_vars; split_ifs <;> simp_all <;> ring1)
+        (subst_vars; split_ifs <;> simp_all)
   simp_rw [e, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq',
     Finset.mem_univ, if_true, ← Finset.sum_filter, Finset.mul_sum]
 
@@ -135,12 +171,12 @@ theorem sum_tf_tf (hι : ∀ a, ι (ι a) = a) (hlt : ∀ a b, a < b → ι b < 
   · have hGb := hG (ι i); rw [hι] at hGb
     simp only [if_true, lt_irrefl, if_false, max_self]
     rcases lt_trichotomy (ι i) i with h2 | h2 | h2
-    · simp only [if_neg h2.ne, if_neg h2.ne', if_pos h2, β_lt i h2] at hGb ⊢
+    · simp only [if_neg h2.ne', if_pos h2, β_lt i h2] at hGb ⊢
       linear_combination (q - qi) * r i * hGb + r i * r (ι i) * hq + hr i
     · have hri := hmid i h2
       simp only [β_eq i h2, h2, hri, lt_irrefl, if_true, if_false] at hGb ⊢
       linear_combination (q - qi) * hGb
-    · simp only [if_neg h2.ne', if_neg h2.ne, if_neg (not_lt.mpr h2.le), β_gt i h2] at hGb ⊢
+    · simp only [if_neg h2.ne, if_neg (not_lt.mpr h2.le), β_gt i h2] at hGb ⊢
       linear_combination (q - qi) * r i * hGb + r i * r (ι i) * hq + hr i
   · have h1 : ι i < ι b := hlt _ _ hib
     have hGb := hG (ι b); rw [hι] at hGb
@@ -176,7 +212,7 @@ theorem sum_r_tf (hι : ∀ a, ι (ι a) = a) (hlt : ∀ a b, a < b → ι b < �
   simp_rw [kf_eq q qi hι hlt _ b]
   unfold sfx at hGb
   simp only [mul_add, mul_sub, mul_ite, mul_zero, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true,
+    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
     ← Finset.sum_filter] at hGb ⊢
   rw [← Finset.sum_mul, ← Finset.sum_mul]
   linear_combination -(r b) * hGb
@@ -243,6 +279,7 @@ lemma sum_comp_iota (hι : ∀ a, ι (ι a) = a) (f : I → K) : ∑ k, f (ι k)
   Equiv.sum_comp (Function.Involutive.toPerm ι hι) f
 
 omit [Fintype I] in
+omit [LinearOrder I] in
 lemma rW_mul_inv (k : I) : rW ι d k * ((d k)⁻¹ : Kˣ) = ((d (ι k))⁻¹ : Kˣ) := by
   unfold rW
   rw [mul_comm, ← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mul]
@@ -303,7 +340,7 @@ lemma rCheck_off (g : I × I → K) {x y : I} (hy : y ≠ ι x) :
   simp only [if_neg hy, sub_zero, one_mul]
   split_ifs with h1 h2 <;> first | rfl | exact absurd (h1 ▸ h2.symm) hy
 
-omit [LinearOrder I] in
+omit [LinearOrder I] [Fintype I] in
 lemma rW_iota_mul (hι : ∀ a, ι (ι a) = a) (a : I) : rW ι d a * rW ι d (ι a) = 1 := by
   unfold rW; rw [hι]
   have h1 : (d a : K) * ((d a)⁻¹ : Kˣ) = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
@@ -490,7 +527,7 @@ theorem cubic : (rCheck ι q qi d - q • 1) * (rCheck ι q qi d + qi • 1) *
       -((q - qi) * z) • eOp ι d := by
     simp only [sub_mul, mul_add, rCheck_sq' q qi d hι hlt hq z hG, mul_smul_comm,
       smul_mul_assoc, mul_one, one_mul]
-    match_scalars <;> first | ring1 | linear_combination -hq | linear_combination hq
+    match_scalars <;> first | ring1 | linear_combination -hq
   rw [h1, smul_mul_assoc, mul_sub, eOp_mul_rCheck q qi d hι hlt z hG, mul_smul_comm, mul_one,
     sub_self, smul_zero]
 
@@ -650,5 +687,293 @@ theorem rCheckT_cubic : (rCheckT ι q qi d - q • (1 : Module.End K ((I → K) 
 end DerivedT
 
 end Basis
+
+section FinWeights
+
+/-! ### The index set `Fin N` with `ι = rev`, and the suffix recurrence from local steps -/
+
+variable {K : Type*} [CommRing K] {N : ℕ}
+
+lemma rev_rev' (a : Fin N) : Fin.rev (Fin.rev a) = a := Fin.rev_rev a
+
+lemma rev_lt_rev' (a b : Fin N) (h : a < b) : Fin.rev b < Fin.rev a := Fin.rev_lt_rev.mpr h
+
+/-- `betaC` on `Fin N`, by the position of `a` against the middle. -/
+lemma betaC_fin (q qi : K) (a : Fin N) :
+    betaC Fin.rev q qi a =
+      if N < 2 * a.val + 1 then q - qi else if 2 * a.val + 1 = N then 1 - qi else 0 := by
+  unfold betaC
+  have h1 : (Fin.rev a < a) ↔ N < 2 * a.val + 1 := by
+    rw [Fin.lt_iff_val_lt_val, Fin.val_rev]; omega
+  have h2 : (Fin.rev a = a) ↔ 2 * a.val + 1 = N := by
+    rw [Fin.ext_iff, Fin.val_rev]; omega
+  simp only [h1, h2]
+
+lemma sfx_last (r : Fin N → K) (x : Fin N) (hx : x.val + 1 = N) : sfx r x = 0 := by
+  unfold sfx
+  apply Finset.sum_eq_zero
+  intro a ha
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_iff_val_lt_val] at ha
+  omega
+
+lemma sfx_succ (r : Fin N → K) (x y : Fin N) (hy : y.val = x.val + 1) :
+    sfx r x = r y + sfx r y := by
+  unfold sfx
+  rw [Finset.sum_filter, Finset.sum_filter]
+  have hy' : r y = ∑ a, if a = y then r a else 0 := by simp
+  rw [hy', ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  by_cases h1 : a = y
+  · subst h1
+    have : x < a := by rw [Fin.lt_iff_val_lt_val]; omega
+    simp [this]
+  · have : (x < a) ↔ (y < a) := by
+      rw [Fin.lt_iff_val_lt_val, Fin.lt_iff_val_lt_val]
+      have : a.val ≠ y.val := fun h => h1 (Fin.ext h)
+      omega
+    simp [this, h1]
+
+/-- **The suffix recurrence from local steps.** On `Fin N` with `ι = rev`, the recurrence `hG`
+follows from its value at the last index and the step identity between neighbours. -/
+theorem hG_of_step (q qi : K) (r β : Fin N → K) (z : K)
+    (htop : ∀ x : Fin N, x.val + 1 = N → -(qi * r x) = β (Fin.rev x) - z)
+    (hstep : ∀ x y : Fin N, y.val = x.val + 1 →
+      q * r y - qi * r x = β (Fin.rev x) - β (Fin.rev y)) :
+    ∀ x, (q - qi) * sfx r x - qi * r x = β (Fin.rev x) - z := by
+  suffices H : ∀ k : ℕ, ∀ x : Fin N, N - 1 - x.val = k →
+      (q - qi) * sfx r x - qi * r x = β (Fin.rev x) - z from fun x => H _ x rfl
+  intro k
+  induction k with
+  | zero =>
+    intro x hx
+    have hl : x.val + 1 = N := by have := x.isLt; omega
+    rw [sfx_last r x hl, mul_zero, zero_sub]
+    exact htop x hl
+  | succ k ih =>
+    intro x hx
+    have hlt : x.val + 1 < N := by omega
+    set y : Fin N := ⟨x.val + 1, hlt⟩
+    have ihy := ih y (by simp [y]; omega)
+    rw [sfx_succ r x y rfl]
+    linear_combination ihy + hstep x y rfl
+
+
+/-! ### Jimbo's weights for `so(N)` and `sp(N)`
+
+With `d_i = ε_i s^{2ρ_i}` (Jimbo 1986; `q = s²`), indices `0, …, N−1` and `ι = rev`:
+
+* `so(N)`: `2ρ_i = N − 2 − 2i` below the middle, `0` at the middle (`N` odd), `N − 2i` above,
+  and `ε = 1`;
+* `sp(N)`, `N` even: `2ρ_i = N − 2i` below the middle, `N − 2 − 2i` above, and `ε = ±1`
+  (`+` below, `−` above). -/
+
+/-- `2ρ_i` for `so(N)`. -/
+def soExp (N : ℕ) (i : Fin N) : ℤ :=
+  if 2 * i.val + 1 < N then (N : ℤ) - 2 - 2 * i.val
+  else if 2 * i.val + 1 = N then 0 else (N : ℤ) - 2 * i.val
+
+/-- `2ρ_i` for `sp(N)`. -/
+def spExp (N : ℕ) (i : Fin N) : ℤ :=
+  if 2 * i.val + 1 < N then (N : ℤ) - 2 * i.val else (N : ℤ) - 2 - 2 * i.val
+
+/-- The sign `ε_i` for `sp(N)`. -/
+def spSign (N : ℕ) (i : Fin N) : Kˣ := if 2 * i.val + 1 < N then 1 else -1
+
+open QOU.KohnoBCD.RMatrixBraid (soWeight spWeight)
+
+/-- Jimbo's `so(N)` weights (`RMatrixBraid.soWeight`) are `d_i = s^{2ρ_i}`. -/
+lemma soWeight_eq (s : Kˣ) (i : Fin N) : soWeight s i = s ^ soExp N i := by
+  unfold soWeight soExp
+  have h1 : (i < i.rev) ↔ 2 * i.val + 1 < N := by rw [Fin.lt_iff_val_lt_val, Fin.val_rev]; omega
+  have h2 : (i = i.rev) ↔ 2 * i.val + 1 = N := by rw [Fin.ext_iff, Fin.val_rev]; omega
+  by_cases a1 : 2 * i.val + 1 < N
+  · rw [if_pos (h1.mpr a1), if_pos a1]; congr 1; ring
+  · rw [if_neg (fun h => a1 (h1.mp h)), if_neg a1]
+    by_cases a2 : 2 * i.val + 1 = N
+    · rw [if_pos (h2.mpr a2), if_pos a2, zpow_zero]
+    · rw [if_neg (fun h => a2 (h2.mp h)), if_neg a2]
+
+/-- Jimbo's `sp(N)` weights (`RMatrixBraid.spWeight`) are `d_i = ε_i s^{2ρ_i}`. -/
+lemma spWeight_eq (s : Kˣ) (i : Fin N) : spWeight s i = spSign N i * s ^ spExp N i := by
+  unfold spWeight spSign spExp
+  have h1 : (i < i.rev) ↔ 2 * i.val + 1 < N := by rw [Fin.lt_iff_val_lt_val, Fin.val_rev]; omega
+  by_cases a1 : 2 * i.val + 1 < N
+  · rw [if_pos (h1.mpr a1), if_pos a1, if_pos a1, one_mul]
+  · rw [if_neg (fun h => a1 (h1.mp h)), if_neg a1, if_neg a1, neg_one_mul]; congr 2; ring
+
+lemma soExp_rev (i : Fin N) : soExp N (Fin.rev i) = - soExp N i := by
+  unfold soExp; rw [Fin.val_rev]
+  have := i.isLt
+  split_ifs <;> omega
+
+lemma spExp_rev (hN : Even N) (i : Fin N) : spExp N (Fin.rev i) = - spExp N i := by
+  unfold spExp; rw [Fin.val_rev]
+  have := i.isLt; obtain ⟨n, hn⟩ := hN
+  split_ifs <;> omega
+
+lemma rW_so (s : Kˣ) (i : Fin N) :
+    rW Fin.rev (soWeight s) i = ((s ^ (2 * soExp N i) : Kˣ) : K) := by
+  unfold rW
+  rw [soWeight_eq, soWeight_eq, soExp_rev, ← Units.val_mul, ← zpow_neg, neg_neg, ← zpow_add, two_mul]
+
+lemma rW_sp (hN : Even N) (s : Kˣ) (i : Fin N) :
+    rW Fin.rev (spWeight s) i = -((s ^ (2 * spExp N i) : Kˣ) : K) := by
+  unfold rW
+  rw [spWeight_eq, spWeight_eq, spExp_rev hN, ← Units.val_mul, mul_inv, ← zpow_neg, neg_neg]
+  have hs : spSign N i * (spSign (K := K) N (Fin.rev i))⁻¹ = -1 := by
+    unfold spSign; rw [Fin.val_rev]
+    have := i.isLt; obtain ⟨n, hn⟩ := hN
+    split_ifs <;> first | omega | simp
+  have : spSign N i * s ^ spExp N i * ((spSign (K := K) N (Fin.rev i))⁻¹ * s ^ spExp N i) =
+      (spSign N i * (spSign (K := K) N (Fin.rev i))⁻¹) * s ^ (2 * spExp N i) := by
+    rw [two_mul, zpow_add]; ac_rfl
+  rw [this, hs, Units.val_mul, Units.val_neg, Units.val_one, neg_one_mul]
+
+lemma val_zpow_mul (s : Kˣ) (m n : ℤ) :
+    ((s ^ m : Kˣ) : K) * ((s ^ n : Kˣ) : K) = ((s ^ (m + n) : Kˣ) : K) := by
+  rw [← Units.val_mul, ← zpow_add]
+
+lemma zp_eq (s : Kˣ) {e1 e2 : ℤ} (h : e1 = e2) : ((s ^ e1 : Kˣ) : K) = ((s ^ e2 : Kˣ) : K) := by
+  rw [h]
+
+/-- **The `so(N)` weights satisfy the suffix recurrence**, with `z = q^{1−N}`. -/
+theorem hG_so (hN : 2 ≤ N) (s : Kˣ) :
+    ∀ x, (((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) *
+        sfx (rW Fin.rev (soWeight (N := N) s)) x
+      - ((s ^ (-2 : ℤ) : Kˣ) : K) * rW Fin.rev (soWeight s) x =
+      betaC Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (Fin.rev x)
+        - ((s ^ (2 - 2 * (N : ℤ)) : Kˣ) : K) := by
+  apply hG_of_step
+  · intro x hx
+    rw [rW_so, betaC_fin, Fin.val_rev, val_zpow_mul]
+    have h1 : ¬ N < 2 * (N - (x.val + 1)) + 1 := by omega
+    have h2 : 2 * (N - (x.val + 1)) + 1 ≠ N := by omega
+    rw [if_neg h1, if_neg h2]
+    unfold soExp
+    rw [if_neg (by omega), if_neg (by omega)]
+    have : (-2 : ℤ) + 2 * ((N : ℤ) - 2 * (x.val : ℤ)) = 2 - 2 * (N : ℤ) := by
+      have : (x.val : ℤ) = (N : ℤ) - 1 := by omega
+      rw [this]; ring
+    rw [this]; ring
+  · intro x y hy
+    rw [rW_so, rW_so, betaC_fin, betaC_fin, Fin.val_rev, Fin.val_rev, val_zpow_mul,
+      val_zpow_mul]
+    unfold soExp
+    have hx := x.isLt; have hyN := y.isLt
+    rw [hy]
+    have z0 : ((s ^ (0 : ℤ) : Kˣ) : K) = 1 := by rw [zpow_zero, Units.val_one]
+    rcases (show 2 * x.val + 3 < N ∨ 2 * x.val + 3 = N ∨ 2 * x.val + 2 = N ∨
+        2 * x.val + 1 = N ∨ N < 2 * x.val + 1 by omega) with h | h | h | h | h
+    · simp (disch := omega) only [if_pos]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 - 2 * ((x.val + 1 : ℕ) : ℤ)) =
+        -2 + 2 * ((N : ℤ) - 2 - 2 * (x.val : ℤ)) by push_cast; ring)]
+      ring
+    · simp (disch := omega) only [if_pos, if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * 0 = 2 by ring),
+        zp_eq s (show -2 + 2 * ((N : ℤ) - 2 - 2 * (x.val : ℤ)) = 0 by omega), z0]
+      ring
+    · simp (disch := omega) only [if_pos, if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 * ((x.val + 1 : ℕ) : ℤ)) = 2 by push_cast; omega),
+        zp_eq s (show -2 + 2 * ((N : ℤ) - 2 - 2 * (x.val : ℤ)) = -2 by omega)]
+      ring
+    · simp (disch := omega) only [if_pos, if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 * ((x.val + 1 : ℕ) : ℤ)) = 0 by push_cast; omega),
+        zp_eq s (show -2 + 2 * (0 : ℤ) = -2 by ring), z0]
+      ring
+    · simp (disch := omega) only [if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 * ((x.val + 1 : ℕ) : ℤ)) =
+        -2 + 2 * ((N : ℤ) - 2 * (x.val : ℤ)) by push_cast; ring)]
+      ring
+
+
+/-- **The `sp(N)` weights satisfy the suffix recurrence**, with `z = −q^{−1−N}`. -/
+theorem hG_sp (hN : 2 ≤ N) (hE : Even N) (s : Kˣ) :
+    ∀ x, (((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) *
+        sfx (rW Fin.rev (spWeight (N := N) s)) x
+      - ((s ^ (-2 : ℤ) : Kˣ) : K) * rW Fin.rev (spWeight s) x =
+      betaC Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (Fin.rev x)
+        - -((s ^ (-2 - 2 * (N : ℤ)) : Kˣ) : K) := by
+  obtain ⟨n, hn⟩ := hE
+  apply hG_of_step
+  · intro x hx
+    rw [rW_sp ⟨n, hn⟩, betaC_fin, Fin.val_rev, mul_neg, val_zpow_mul]
+    have h1 : ¬ N < 2 * (N - (x.val + 1)) + 1 := by omega
+    have h2 : 2 * (N - (x.val + 1)) + 1 ≠ N := by omega
+    rw [if_neg h1, if_neg h2]
+    unfold spExp
+    rw [if_neg (by omega)]
+    rw [zp_eq s (show (-2 : ℤ) + 2 * ((N : ℤ) - 2 - 2 * (x.val : ℤ)) = -2 - 2 * (N : ℤ) by
+      omega)]
+    ring
+  · intro x y hy
+    rw [rW_sp ⟨n, hn⟩, rW_sp ⟨n, hn⟩, betaC_fin, betaC_fin, Fin.val_rev, Fin.val_rev, mul_neg,
+      mul_neg, val_zpow_mul, val_zpow_mul]
+    unfold spExp
+    have hx := x.isLt; have hyN := y.isLt
+    rw [hy]
+    rcases (show 2 * x.val + 3 < N ∨ 2 * x.val + 2 = N ∨ N < 2 * x.val + 1 by omega)
+      with h | h | h
+    · simp (disch := omega) only [if_pos]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 * ((x.val + 1 : ℕ) : ℤ)) =
+        -2 + 2 * ((N : ℤ) - 2 * (x.val : ℤ)) by push_cast; ring)]
+      ring
+    · simp (disch := omega) only [if_pos, if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 - 2 * ((x.val + 1 : ℕ) : ℤ)) = -2 by
+          push_cast; omega),
+        zp_eq s (show -2 + 2 * ((N : ℤ) - 2 * (x.val : ℤ)) = 2 by omega)]
+      ring
+    · simp (disch := omega) only [if_neg]
+      rw [zp_eq s (show (2 : ℤ) + 2 * ((N : ℤ) - 2 - 2 * ((x.val + 1 : ℕ) : ℤ)) =
+        -2 + 2 * ((N : ℤ) - 2 - 2 * (x.val : ℤ)) by push_cast; ring)]
+      ring
+
+
+lemma s_hq (s : Kˣ) : ((s ^ (2 : ℤ) : Kˣ) : K) * ((s ^ (-2 : ℤ) : Kˣ) : K) = 1 := by
+  rw [val_zpow_mul]; norm_num
+
+/-- **so(N), every `N ≥ 2`**: on `V ⊗ V`, `V = K^N`, Jimbo's `Ř` satisfies
+`Ř² = 1 + (q − q⁻¹)(Ř − zE)` with `z = q^{1−N}`. -/
+theorem so_rCheckT_sq (hN : 2 ≤ N) (s : Kˣ) :
+    rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight (N := N) s) *
+      rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight s) =
+    1 + (((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) •
+      rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight s)
+    - ((((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) *
+        ((s ^ (2 - 2 * (N : ℤ)) : Kˣ) : K)) • eT Fin.rev (soWeight s) :=
+  rCheckT_sq rev_rev' rev_lt_rev' (s_hq s) _ (hG_so hN s)
+
+/-- **so(N), every `N ≥ 2`: the cubic relation** `(Ř − q)(Ř + q⁻¹)(Ř − q^{1−N}) = 0`. -/
+theorem so_rCheckT_cubic (hN : 2 ≤ N) (s : Kˣ) :
+    (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight (N := N) s)
+        - ((s ^ (2 : ℤ) : Kˣ) : K) • (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) *
+      (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight s)
+        + ((s ^ (-2 : ℤ) : Kˣ) : K) • (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) *
+      (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (soWeight s)
+        - ((s ^ (2 - 2 * (N : ℤ)) : Kˣ) : K) •
+          (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) = 0 :=
+  rCheckT_cubic rev_rev' rev_lt_rev' (s_hq s) _ (hG_so hN s)
+
+/-- **sp(N), every even `N ≥ 2`**: `Ř² = 1 + (q − q⁻¹)(Ř − zE)` with `z = −q^{−1−N}`. -/
+theorem sp_rCheckT_sq (hN : 2 ≤ N) (hE : Even N) (s : Kˣ) :
+    rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight (N := N) s) *
+      rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight s) =
+    1 + (((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) •
+      rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight s)
+    - ((((s ^ (2 : ℤ) : Kˣ) : K) - ((s ^ (-2 : ℤ) : Kˣ) : K)) *
+        -((s ^ (-2 - 2 * (N : ℤ)) : Kˣ) : K)) • eT Fin.rev (spWeight s) :=
+  rCheckT_sq rev_rev' rev_lt_rev' (s_hq s) _ (hG_sp hN hE s)
+
+/-- **sp(N), every even `N ≥ 2`: the cubic relation** `(Ř − q)(Ř + q⁻¹)(Ř + q^{−1−N}) = 0`. -/
+theorem sp_rCheckT_cubic (hN : 2 ≤ N) (hE : Even N) (s : Kˣ) :
+    (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight (N := N) s)
+        - ((s ^ (2 : ℤ) : Kˣ) : K) • (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) *
+      (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight s)
+        + ((s ^ (-2 : ℤ) : Kˣ) : K) • (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) *
+      (rCheckT Fin.rev ((s ^ (2 : ℤ) : Kˣ) : K) ((s ^ (-2 : ℤ) : Kˣ) : K) (spWeight s)
+        - -((s ^ (-2 - 2 * (N : ℤ)) : Kˣ) : K) •
+          (1 : Module.End K ((Fin N → K) ⊗[K] (Fin N → K)))) = 0 :=
+  rCheckT_cubic rev_rev' rev_lt_rev' (s_hq s) _ (hG_sp hN hE s)
+
+end FinWeights
 
 end QOU.KohnoBCD.RMatrix
