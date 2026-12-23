@@ -3,15 +3,16 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MathlibExt.ReversibleChainPotential
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.InvariantBasisNumber
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.RingTheory.FiniteType
 
 /-!
 # The small eigenvalues of a finite reversible Markov chain
 
 Let `L = 1 - P` for an irreducible reversible chain. An eigenbasis is a basis of eigenvectors of `L`
-that is orthonormal for the invariant weights; `exists_isEigenbasis` provides one over `ℝ`.
+that is orthogonal for the invariant weights. `exists_isEigenbasis` provides one whenever a product
+of factors `L - a` vanishes, that is, whenever the eigenvalues of `L` lie in the ring of scalars; no
+square roots are needed.
 
 * `sum_sq_le_dirichlet`: a function that vanishes on `C` has `∑ μ g² ≤ W ∑ μ g L g`, where `W`
   bounds the mean time to reach `C`.
@@ -135,55 +136,167 @@ theorem sum_sq_le_of_sub_step [IsArtinianRing R] (hP : IsChain P) (hμ : IsRever
 
 /-! ### Eigenbases -/
 
-/-- `φ` is a basis of eigenvectors of `1 - P` with eigenvalues `ev`, orthonormal for `μ`. -/
-structure IsEigenbasis [DecidableEq Γ] (P : Γ → Γ → R) (μ : Γ → R) (φ : Γ → Γ → R) (ev : Γ → R) :
+/-- `φ` is a basis of eigenvectors of `1 - P` with eigenvalues `ev`, orthogonal for `μ`; the
+reciprocal of the squared norm of `φ i` is `ν i`. -/
+structure IsEigenbasis [DecidableEq Γ] (P : Γ → Γ → R) (μ : Γ → R) (φ : Γ → Γ → R) (ev ν : Γ → R) :
     Prop where
   sub_step : ∀ i x, φ i x - step P (φ i) x = ev i * φ i x
-  orthonormal : ∀ i j, ∑ x, μ x * (φ i x * φ j x) = if i = j then 1 else 0
+  orthogonal : ∀ i j, ν i * ∑ x, μ x * (φ i x * φ j x) = if i = j then 1 else 0
 
-variable [DecidableEq Γ] {φ : Γ → Γ → R} {ev : Γ → R}
+omit [IsStrictOrderedRing R] in
+/-- `L` is symmetric: an eigenvector of `L` with eigenvalue `a` pairs with `L f` as `a` times its
+pairing with `f`. -/
+theorem sum_mul_sub_step (hμ : IsReversible P μ) {g : Γ → R} {a : R}
+    (hg : ∀ x, g x - step P g x = a * g x) (f : Γ → R) :
+    ∑ x, μ x * (g x * (f x - step P f x)) = a * ∑ x, μ x * (g x * f x) := by
+  rw [green hμ, mul_sum]
+  exact sum_congr rfl fun x _ => by rw [hg]; ring
+
+/-- The product of the factors `L - a` for `a` in a list, applied to a function. -/
+def factors (P : Γ → Γ → R) (s : List R) (f : Γ → R) : Γ → R :=
+  s.foldr (fun a g x => g x - step P g x - a * g x) f
+
+omit [IsStrictOrderedRing R] in
+/-- A product of factors `L - a` that kills a nonzero function gives an eigenvector, orthogonal to
+every eigenvector that the function is orthogonal to. -/
+theorem exists_eigenvector (hμ : IsReversible P μ) {κ : Type*} {φ : κ → Γ → R} {ev : κ → R}
+    (hφ : ∀ i x, φ i x - step P (φ i) x = ev i * φ i x) {f : Γ → R} (hf : f ≠ 0)
+    (hort : ∀ i, ∑ x, μ x * (φ i x * f x) = 0) (s : List R) (hs : factors P s f = 0) :
+    ∃ g a, g ≠ 0 ∧ (∀ x, g x - step P g x = a * g x) ∧ ∀ i, ∑ x, μ x * (φ i x * g x) = 0 := by
+  have hort' : ∀ (s : List R) (i : κ), ∑ x, μ x * (φ i x * factors P s f x) = 0 := by
+    intro s
+    induction s with
+    | nil => exact hort
+    | cons a s ih =>
+      intro i
+      set g := factors P s f with hg
+      have h1 := sum_mul_sub_step hμ (hφ i) g
+      calc ∑ x, μ x * (φ i x * (g x - step P g x - a * g x))
+          = ∑ x, μ x * (φ i x * (g x - step P g x)) - a * ∑ x, μ x * (φ i x * g x) := by
+            rw [mul_sum, ← sum_sub_distrib]; exact sum_congr rfl fun x _ => by ring
+        _ = 0 := by rw [h1, ih i]; ring
+  induction s with
+  | nil => exact absurd hs hf
+  | cons a s ih =>
+    by_cases h0 : factors P s f = 0
+    · exact ih h0
+    · exact ⟨factors P s f, a, h0, fun x => sub_eq_zero.1 (congrFun hs x), hort' s⟩
+
+/-- **An eigenbasis exists** if a product of factors `L - a` vanishes. -/
+theorem exists_isEigenbasis [DecidableEq Γ] [IsArtinianRing R] (hμ : IsReversible P μ) (s : List R)
+    (hs : ∀ f, factors P s f = 0) : ∃ φ ev ν, IsEigenbasis P μ φ ev ν := by
+  have key : ∀ k ≤ Fintype.card Γ, ∃ (φ : Fin k → Γ → R) (ev : Fin k → R), (∀ i, φ i ≠ 0) ∧
+      (∀ i x, φ i x - step P (φ i) x = ev i * φ i x) ∧
+      ∀ i j, i ≠ j → ∑ x, μ x * (φ i x * φ j x) = 0 := by
+    intro k
+    induction k with
+    | zero => exact fun _ => ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
+        fun i => i.elim0, fun i => i.elim0⟩
+    | succ k ih =>
+      intro hk
+      obtain ⟨φ, ev, h0, h1, h2⟩ := ih (Nat.le_of_succ_le hk)
+      -- a function orthogonal to all of them
+      let F : (Γ → R) →ₗ[R] (Fin k → R) :=
+        { toFun := fun f i => ∑ x, μ x * (φ i x * f x)
+          map_add' := fun f g => funext fun i => by
+            simp only [Pi.add_apply, ← sum_add_distrib]
+            exact sum_congr rfl fun x _ => by ring
+          map_smul' := fun a f => funext fun i => by
+            simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_sum]
+            exact sum_congr rfl fun x _ => by ring }
+      have hF : ¬Function.Injective F := fun h => by
+        have := card_le_of_injective R F h
+        rw [Fintype.card_fin] at this
+        exact absurd (Nat.lt_of_succ_le hk) (not_lt.2 this)
+      obtain ⟨f, hf, hfne⟩ : ∃ f, F f = 0 ∧ f ≠ 0 := by
+        by_contra! h
+        exact hF ((injective_iff_map_eq_zero F).2 h)
+      obtain ⟨g, a, hg0, hg1, hg2⟩ := exists_eigenvector hμ h1 hfne (congrFun hf) s (hs f)
+      refine ⟨Fin.cons g φ, Fin.cons a ev, fun i => ?_, fun i => ?_, fun i j => ?_⟩
+      · refine Fin.cases ?_ (fun i => ?_) i
+        exacts [hg0, h0 i]
+      · refine Fin.cases ?_ (fun i => ?_) i
+        exacts [hg1, h1 i]
+      · refine Fin.cases ?_ (fun i => ?_) i <;> refine Fin.cases ?_ (fun j => ?_) j
+        · exact fun h => absurd rfl h
+        · intro _
+          rw [← hg2 j]
+          exact sum_congr rfl fun x _ => by simp only [Fin.cons_zero, Fin.cons_succ]; ring
+        · exact fun _ => hg2 i
+        · exact fun h => h2 i j fun h' => h (h' ▸ rfl)
+  obtain ⟨φ, ev, h0, h1, h2⟩ := key _ le_rfl
+  have hN : ∀ i, ∃ ν, ν * ∑ x, μ x * (φ i x * φ i x) = 1 := fun i => by
+    obtain ⟨y, hy⟩ := Function.ne_iff.1 (h0 i)
+    have h3 : 0 < ∑ x, μ x * (φ i x * φ i x) :=
+      sum_pos' (fun x _ => mul_nonneg (hμ.pos x).le (mul_self_nonneg _))
+        ⟨y, mem_univ y, mul_pos (hμ.pos y) (mul_self_pos.2 hy)⟩
+    obtain ⟨v, hv⟩ := IsArtinianRing.isUnit_of_mem_nonZeroDivisors
+      (mem_nonZeroDivisors_of_ne_zero h3.ne')
+    exact ⟨↑v⁻¹, by rw [← hv, Units.inv_mul]⟩
+  choose ν hν using hN
+  let e : Γ ≃ Fin (Fintype.card Γ) := Fintype.equivFin Γ
+  refine ⟨fun i => φ (e i), fun i => ev (e i), fun i => ν (e i), fun i => h1 (e i), fun i j => ?_⟩
+  split_ifs with hij
+  · rw [← hij]; exact hν (e i)
+  · rw [h2 _ _ fun h => hij (e.injective h), mul_zero]
+
+variable [DecidableEq Γ] {φ : Γ → Γ → R} {ev ν : Γ → R}
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- The coefficients of a combination of eigenvectors. -/
+theorem IsEigenbasis.coeff_sum (hφ : IsEigenbasis P μ φ ev ν) (a : Γ → R) (i : Γ) :
+    ν i * ∑ x, μ x * (φ i x * ∑ j, a j * φ j x) = a i := by
+  calc ν i * ∑ x, μ x * (φ i x * ∑ j, a j * φ j x)
+      = ∑ j, a j * (ν i * ∑ x, μ x * (φ i x * φ j x)) := by
+        simp only [mul_sum]; rw [sum_comm]
+        exact sum_congr rfl fun j _ => sum_congr rfl fun x _ => by ring
+    _ = a i := by simp [hφ.orthogonal]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- Every function is the combination of the eigenvectors with its coefficients. -/
-theorem IsEigenbasis.expand (hφ : IsEigenbasis P μ φ ev) (f : Γ → R) (y : Γ) :
-    ∑ i, (∑ x, μ x * (φ i x * f x)) * φ i y = f y := by
-  let A : Matrix Γ Γ R := fun i x => φ i x
-  let B : Matrix Γ Γ R := fun x j => μ x * φ j x
-  have hAB : A * B = 1 := by
-    ext i j
-    rw [Matrix.mul_apply, Matrix.one_apply, ← hφ.orthonormal i j]
-    exact sum_congr rfl fun x _ => by simp only [A, B]; ring
-  have hBA : B * A = 1 := Matrix.mul_eq_one_comm.1 hAB
-  have h1 : ∀ x, ∑ i, μ x * φ i x * φ i y = if x = y then 1 else 0 := fun x => by
-    have := congrFun (congrFun hBA x) y
-    rwa [Matrix.mul_apply, Matrix.one_apply] at this
-  calc ∑ i, (∑ x, μ x * (φ i x * f x)) * φ i y = ∑ x, f x * ∑ i, μ x * φ i x * φ i y := by
-        simp only [sum_mul, mul_sum]; rw [sum_comm]
-        exact sum_congr rfl fun x _ => sum_congr rfl fun i _ => by ring
-    _ = f y := by simp [h1]
+theorem IsEigenbasis.expand (hφ : IsEigenbasis P μ φ ev ν) (f : Γ → R) (y : Γ) :
+    ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) * φ i y = f y := by
+  let G : (Γ → R) →ₗ[R] (Γ → R) :=
+    { toFun := fun f i => ν i * ∑ x, μ x * (φ i x * f x)
+      map_add' := fun f g => funext fun i => by
+        simp only [Pi.add_apply, ← mul_add, ← sum_add_distrib]
+      map_smul' := fun a f => funext fun i => by
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_sum]
+        exact sum_congr rfl fun x _ => by ring }
+  have hG : Function.Surjective G := fun a =>
+    ⟨fun x => ∑ j, a j * φ j x, funext fun i => hφ.coeff_sum a i⟩
+  have hinj := OrzechProperty.injective_of_surjective_endomorphism G hG
+  exact congrFun (hinj (funext fun i => hφ.coeff_sum (G f) i) : (fun y => ∑ i, G f i * φ i y) = f) y
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- **Parseval's identity.** -/
-theorem IsEigenbasis.parseval (hφ : IsEigenbasis P μ φ ev) (f : Γ → R) :
-    ∑ i, (∑ x, μ x * (φ i x * f x)) ^ 2 = ∑ x, μ x * f x ^ 2 := by
-  calc ∑ i, (∑ x, μ x * (φ i x * f x)) ^ 2
-      = ∑ y, μ y * f y * ∑ i, (∑ x, μ x * (φ i x * f x)) * φ i y := by
-        simp only [mul_sum]; rw [sum_comm]
-        refine sum_congr rfl fun i _ => ?_
-        rw [sq, mul_sum]
-        exact sum_congr rfl fun x _ => by ring
+theorem IsEigenbasis.parseval (hφ : IsEigenbasis P μ φ ev ν) (f : Γ → R) :
+    ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) ^ 2 = ∑ x, μ x * f x ^ 2 := by
+  calc ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) ^ 2
+      = ∑ y, μ y * f y * ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) * φ i y := by
+        have h1 : ∀ y, μ y * f y * ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) * φ i y =
+            ∑ i, ν i * (∑ x, μ x * (φ i x * f x)) * (μ y * (φ i y * f y)) := fun y => by
+          rw [mul_sum]; exact sum_congr rfl fun i _ => by ring
+        rw [sum_congr rfl fun y _ => h1 y, sum_comm]
+        exact sum_congr rfl fun i _ => by rw [← mul_sum]; ring
     _ = _ := sum_congr rfl fun y _ => by rw [hφ.expand]; ring
+
+theorem IsEigenbasis.norm_nonneg (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) (i : Γ) :
+    0 ≤ ν i := by
+  have h1 := hφ.orthogonal i i
+  rw [if_pos rfl] at h1
+  exact (pos_of_mul_pos_left (h1.symm ▸ zero_lt_one) (sum_nonneg fun x _ =>
+    mul_nonneg (hμ.pos x).le (mul_self_nonneg _))).le
 
 omit [IsStrictOrderedRing R] in
 /-- The coefficients of `L f`. -/
-theorem IsEigenbasis.coeff_sub_step (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev)
+theorem IsEigenbasis.coeff_sub_step (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν)
     (f : Γ → R) (i : Γ) : ∑ x, μ x * (φ i x * (f x - step P f x)) =
-      ev i * ∑ x, μ x * (φ i x * f x) := by
-  rw [green hμ, mul_sum]
-  exact sum_congr rfl fun x _ => by rw [hφ.sub_step]; ring
+      ev i * ∑ x, μ x * (φ i x * f x) :=
+  sum_mul_sub_step hμ (hφ.sub_step i) f
 
 /-- **An approximate eigenvector has an eigenvalue nearby.** -/
-theorem IsEigenbasis.exists_near (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev) {f : Γ → R}
+theorem IsEigenbasis.exists_near (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) {f : Γ → R}
     (hf : f ≠ 0) (T : R) : ∃ i, (ev i * T - 1) ^ 2 * ∑ x, μ x * f x ^ 2 ≤
       ∑ x, μ x * (T * (f x - step P f x) - f x) ^ 2 := by
   obtain ⟨y, hy⟩ := Function.ne_iff.1 hf
@@ -199,28 +312,36 @@ theorem IsEigenbasis.exists_near (hμ : IsReversible P μ) (hφ : IsEigenbasis P
       rw [mul_sum, ← sum_sub_distrib]
       exact sum_congr rfl fun x _ => by ring
     rw [h3, h2]; ring
-  rw [h1, mul_pow]
-  exact mul_le_mul_of_nonneg_right (hi j (mem_univ j)) (sq_nonneg _)
+  rw [h1, mul_pow, mul_left_comm (ν j)]
+  exact mul_le_mul_of_nonneg_right (hi j (mem_univ j))
+    (mul_nonneg (hφ.norm_nonneg hμ j) (sq_nonneg _))
 
 /-- Zero is an eigenvalue. -/
 theorem IsEigenbasis.exists_eq_zero [Nonempty Γ] (hP : IsChain P) (hμ : IsReversible P μ)
-    (hφ : IsEigenbasis P μ φ ev) : ∃ i, ev i = 0 := by
+    (hφ : IsEigenbasis P μ φ ev ν) : ∃ i, ev i = 0 := by
   by_contra! hne
   have h1 : ∀ i, ∑ x, μ x * (φ i x * 1) = 0 := fun i => by
     have := hφ.coeff_sub_step hμ (fun _ => 1) i
     simp only [hP.step_const, sub_self, mul_zero, sum_const_zero] at this
     exact (mul_eq_zero.1 this.symm).resolve_left (hne i)
-  have h2 := hφ.expand (fun _ => 1) (Classical.arbitrary Γ)
-  simp only [h1, zero_mul, sum_const_zero] at h2
+  obtain ⟨y⟩ := ‹Nonempty Γ›
+  have h2 := hφ.expand (fun _ => 1) y
+  simp only [h1, mul_zero, zero_mul, sum_const_zero] at h2
   exact zero_ne_one h2
 
 /-- **At most `|C|` eigenvalues are smaller than `1 / W`**, counted with multiplicity. -/
 theorem IsEigenbasis.card_low_le [IsArtinianRing R] (hP : IsChain P) (hμ : IsReversible P μ)
-    (hφ : IsEigenbasis P μ φ ev) {C : Finset Γ} (hC : C.Nonempty) {w : Γ → R}
+    (hφ : IsEigenbasis P μ φ ev ν) {C : Finset Γ} (hC : C.Nonempty) {w : Γ → R}
     (hw : IsMeanTime P C w) {W : R} (hW : ∀ y, w y ≤ W) :
     (univ.filter fun i => ev i * W < 1).card ≤ C.card := by
   set I := univ.filter fun i => ev i * W < 1 with hI
-  let F : (I → R) →ₗ[R] (C → R) := (Matrix.of fun (y : C) (i : I) => φ i y).mulVecLin
+  let F : (I → R) →ₗ[R] (C → R) :=
+    { toFun := fun a y => ∑ i : I, φ i y * a i
+      map_add' := fun a b => funext fun y => by
+        simp only [Pi.add_apply, ← sum_add_distrib, mul_add]
+      map_smul' := fun r a => funext fun y => by
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_sum]
+        exact sum_congr rfl fun i _ => by ring }
   have hF : Function.Injective F := by
     rw [injective_iff_map_eq_zero]
     intro a ha
@@ -233,38 +354,43 @@ theorem IsEigenbasis.card_low_le [IsArtinianRing R] (hP : IsChain P) (hμ : IsRe
         _ = ∑ i : I, c i * φ i y := (sum_coe_sort I _).symm
         _ = ∑ i : I, φ i y * a i := sum_congr rfl fun i _ => by simp [c, mul_comm]
         _ = 0 := h1
-    have hcoef : ∀ i, ∑ x, μ x * (φ i x * g x) = c i := fun i => by
-      calc ∑ x, μ x * (φ i x * g x) = ∑ j, c j * ∑ x, μ x * (φ i x * φ j x) := by
-            simp only [g, mul_sum]; rw [sum_comm]
-            exact sum_congr rfl fun j _ => sum_congr rfl fun x _ => by ring
-        _ = c i := by simp [hφ.orthonormal]
+    -- the norm and the form of `g` in the eigenbasis
+    let n : Γ → R := fun i => ∑ x, μ x * (φ i x * g x)
+    have hcoef : ∀ i, ν i * n i = c i := hφ.coeff_sum c
     have h1 := sum_sq_le_dirichlet hP hμ hC hw hW hg
-    have h2 : ∑ x, μ x * (g x * (g x - step P g x)) = ∑ i, ev i * c i ^ 2 := by
+    have h2 : ∑ x, μ x * (g x * (g x - step P g x)) = ∑ i, ev i * (ν i * n i ^ 2) := by
       calc ∑ x, μ x * (g x * (g x - step P g x))
           = ∑ i, c i * ∑ x, μ x * (φ i x * (g x - step P g x)) := by
             simp only [mul_sum]; rw [sum_comm]
             refine sum_congr rfl fun x _ => ?_
             simp only [g, sum_mul, mul_sum]
             exact sum_congr rfl fun j _ => by ring
-        _ = _ := sum_congr rfl fun i _ => by rw [hφ.coeff_sub_step hμ, hcoef]; ring
+        _ = _ := sum_congr rfl fun i _ => by
+            rw [hφ.coeff_sub_step hμ, ← hcoef]; simp only [n]; ring
     rw [← hφ.parseval g, h2, mul_sum] at h1
-    simp only [hcoef] at h1
-    have h3 : ∀ i ∈ univ, 0 ≤ (1 - ev i * W) * c i ^ 2 := fun i _ => by
+    change ∑ i, ν i * n i ^ 2 ≤ _ at h1
+    have h3 : ∀ i ∈ univ, 0 ≤ (1 - ev i * W) * (ν i * n i ^ 2) := fun i _ => by
       by_cases hi : i ∈ I
       · have := (mem_filter.1 hi).2
-        exact mul_nonneg (by linarith) (sq_nonneg _)
-      · simp [c, hi]
-    have h4 : ∑ i, (1 - ev i * W) * c i ^ 2 = 0 := by
+        exact mul_nonneg (by linarith) (mul_nonneg (hφ.norm_nonneg hμ i) (sq_nonneg _))
+      · have : c i = 0 := by simp [c, hi]
+        rw [sq, ← mul_assoc (ν i), hcoef, this]; simp
+    have h4 : ∑ i, (1 - ev i * W) * (ν i * n i ^ 2) = 0 := by
       refine le_antisymm ?_ (sum_nonneg h3)
-      have : ∑ i, (1 - ev i * W) * c i ^ 2 = ∑ i, c i ^ 2 - ∑ i, W * (ev i * c i ^ 2) := by
+      have : ∑ i, (1 - ev i * W) * (ν i * n i ^ 2) =
+          ∑ i, ν i * n i ^ 2 - ∑ i, W * (ev i * (ν i * n i ^ 2)) := by
         rw [← sum_sub_distrib]; exact sum_congr rfl fun i _ => by ring
       linarith
     funext ⟨i, hi⟩
     have h5 := (sum_eq_zero_iff_of_nonneg h3).1 h4 i (mem_univ i)
     have h6 := (mem_filter.1 hi).2
-    have h7 := pow_eq_zero_iff (two_ne_zero) |>.1
-      ((mul_eq_zero.1 h5).resolve_left (by linarith : 0 < 1 - ev i * W).ne')
-    simpa [c, hi] using h7
+    have h7 := (mul_eq_zero.1 h5).resolve_left (by linarith : 0 < 1 - ev i * W).ne'
+    have h8 : c i = 0 := by
+      rw [← hcoef]
+      rcases mul_eq_zero.1 h7 with h | h
+      · rw [h, zero_mul]
+      · rw [pow_eq_zero_iff two_ne_zero |>.1 h, mul_zero]
+    simpa [c, hi] using h8
   simpa using card_le_of_injective R F hF
 
 /-! ### The eigenvalue of a metastable point -/
@@ -290,11 +416,11 @@ theorem mul_potentialTime (hμ : IsReversible P μ) {x : Γ} {J : Finset Γ} {h 
     · rw [hh.sub_step (by simp [hyx, hy])]; ring
   · exact fun h => absurd (mem_univ x) h
 
-/-- **The eigenvalue of a metastable point.** Let `h` be the potential of `x` against `J`, let `f` be
-the mean of `h` summed over the time before `J`, and let `W` bound the mean time to reach `x` or `J`.
-Then an eigenvalue is close to `1 / f x`. -/
+/-- **The eigenvalue of a metastable point.** Let `h` be the potential of `x` against `J`, let `f`
+be the mean of `h` summed over the time before `J`, and let `W` bound the mean time to reach `x` or
+`J`. Then an eigenvalue is close to `1 / f x`. -/
 theorem IsEigenbasis.exists_eigenvalue_near [IsArtinianRing R] (hP : IsChain P)
-    (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev) {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
+    (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
     {h f v : Γ → R} (hh : IsPotential P {x} J h) (hf0 : ∀ y ∈ J, f y = 0)
     (hf : ∀ y, y ∉ J → f y - step P f y = h y) (hv : IsMeanTime P (insert x J) v) {W β : R}
     (hW : ∀ y, v y ≤ W)
@@ -399,7 +525,7 @@ other than `z` has an eigenvalue close to `1 / T m`, with relative error `η`, a
 `exists_eigenvalue_near`. If the times `T m` exceed `W` and are separated, then `0` and these
 eigenvalues are all the eigenvalues smaller than `1 / W`, and each is simple. -/
 theorem IsEigenbasis.low_spectrum [IsArtinianRing R] (hP : IsChain P) (hμ : IsReversible P μ)
-    (hφ : IsEigenbasis P μ φ ev) {M : Finset Γ} {z : Γ} (hz : z ∈ M) {w : Γ → R}
+    (hφ : IsEigenbasis P μ φ ev ν) {M : Finset Γ} {z : Γ} (hz : z ∈ M) {w : Γ → R}
     (hw : IsMeanTime P M w) {W η : R} (hW : ∀ y, w y ≤ W) (hη0 : 0 ≤ η) (hη1 : η < 1) {T : Γ → R}
     (hT : ∀ m ∈ M, m ≠ z → W * (1 + η) < T m)
     (hsep : ∀ m ∈ M, ∀ n ∈ M, m ≠ z → n ≠ z → m ≠ n →
@@ -459,47 +585,5 @@ theorem IsEigenbasis.low_spectrum [IsArtinianRing R] (hP : IsChain P) (hμ : IsR
         _ < 1 * T m := by linarith [hT m hm hmz]
   · rw [card_image_of_injOn hinj]
     exact hφ.card_low_le hP hμ ⟨z, hz⟩ hw hW
-
-/-- **An eigenbasis exists** over the real numbers. -/
-theorem exists_isEigenbasis {P : Γ → Γ → ℝ} {μ : Γ → ℝ} (hμ : IsReversible P μ) :
-    ∃ φ ev, IsEigenbasis P μ φ ev := by
-  let d : Γ → ℝ := fun x => Real.sqrt (μ x)
-  have hd : ∀ x, d x * d x = μ x := fun x => Real.mul_self_sqrt (hμ.pos x).le
-  have hd0 : ∀ x, d x ≠ 0 := fun x => (Real.sqrt_pos.2 (hμ.pos x)).ne'
-  let A : Matrix Γ Γ ℝ := fun x y => d x * ((if x = y then 1 else 0) - P x y) * (d y)⁻¹
-  have hA : A.IsHermitian := by
-    refine Matrix.IsHermitian.ext fun x y => ?_
-    simp only [A, star_trivial]
-    refine mul_right_cancel₀ (hd0 x) (mul_right_cancel₀ (hd0 y) ?_)
-    have h1 := hμ.symm x y
-    rw [← hd x, ← hd y] at h1
-    by_cases hxy : x = y
-    · subst hxy; rfl
-    · have e1 : (d x)⁻¹ * d x = 1 := inv_mul_cancel₀ (hd0 x)
-      have e2 : (d y)⁻¹ * d y = 1 := inv_mul_cancel₀ (hd0 y)
-      rw [if_neg hxy, if_neg (Ne.symm hxy)]
-      linear_combination h1 - d y * d y * P y x * e1 + d x * d x * P x y * e2
-  let b := hA.eigenvectorBasis
-  refine ⟨fun i x => b i x * (d x)⁻¹, hA.eigenvalues, fun i x => ?_, fun i j => ?_⟩
-  · have h1 := congrFun (hA.mulVec_eigenvectorBasis i) x
-    have h2 : ∑ y, A x y * b i y = hA.eigenvalues i * b i x := h1
-    have h3 : ∑ y, A x y * b i y =
-        d x * (b i x * (d x)⁻¹ - step P (fun y => b i y * (d y)⁻¹) x) := by
-      simp only [A, step, mul_sub, sub_mul, sum_sub_distrib, mul_sum]
-      congr 1
-      · rw [sum_eq_single x (fun y _ hy => by simp [hy.symm]) (by simp)]
-        rw [if_pos rfl]; ring
-      · exact sum_congr rfl fun y _ => by ring
-    refine mul_left_cancel₀ (hd0 x) ?_
-    rw [← h3, h2]
-    rw [show d x * (hA.eigenvalues i * (b i x * (d x)⁻¹)) =
-      hA.eigenvalues i * b i x * (d x * (d x)⁻¹) by ring, mul_inv_cancel₀ (hd0 x), mul_one]
-  · have h1 := (orthonormal_iff_ite.1 b.orthonormal) i j
-    rw [← h1, PiLp.inner_apply]
-    refine sum_congr rfl fun x _ => ?_
-    have e : d x * (d x)⁻¹ = 1 := mul_inv_cancel₀ (hd0 x)
-    rw [← hd x]
-    simp only [RCLike.inner_apply, conj_trivial]
-    linear_combination (b i x * b j x) * (d x * (d x)⁻¹ + 1) * e
 
 end MathlibExt.ReversibleChain
