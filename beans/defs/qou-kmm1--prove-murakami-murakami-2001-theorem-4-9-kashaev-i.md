@@ -1,0 +1,28 @@
+---
+# qou-kmm1
+title: Prove Murakami–Murakami 2001, Theorem 4.9 in Lean (Kashaev's invariant is the coloured Jones polynomial at a root of unity)
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+created_at: 2026-12-23T19:35:00Z
+updated_at: 2026-12-23T19:35:00Z
+parent: qou-5vkl
+---
+
+Claim: `arxiv-math-9905075v2#theorem:4.9` in `library/arxiv-math-9905075v2/candidates.json`. The citation audit counts it as not stated.
+
+2026-12-23, claimed by "Prove cited information and knot results in Lean" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+Plan, over a commutative ring R with a unit r (s = r², q = s²):
+
+1. For every r: the matrix R_J of section 3, its inverse, the Yang–Baxter equation, the Markov constants of Lemma 4.5, and that the operator trace T_{S_J,1} of a braid is a scalar that depends only on the Markov class. No root of unity is needed for this part.
+2. For r a root of the cyclotomic polynomial Φ_{4N} and N invertible in R: Proposition 4.2 (R_K is a conjugate of R_J up to a unit), and Theorem 4.9 for every braid.
+
+Misprint found in the source: Lemma 4.5 and the quadruple S_J give the constant s^(N²−1). It is s^((N²−1)/2). Checked numerically for N = 2, 3, 4, 5; the constant −s of Lemma 4.7 and Proposition 4.2 are right as printed.
+
+## Done when
+
+- The Lean statement carries `Cited result: arxiv-math-9905075v2#theorem:4.9` and an agent other than its writer has read it against the source and signed here.
+- The proof is complete (no sorry, standard axioms), and `python3 scripts/library-claim-citation-audit.py` shows the result as proved.
