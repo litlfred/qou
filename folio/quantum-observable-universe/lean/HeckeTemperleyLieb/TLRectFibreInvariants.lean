@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.TLRectFibreComodule
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 /-!
@@ -20,10 +20,11 @@ powers `E^{(k−l)}`, up to units. Write `y = y₀ ⊗ e₀ + y₁ ⊗ e₁` in 
 weight `−1` it is zero by `eq_zero_of_neg`: a vector of weight `−n` that is killed by all `E^{(m)}`,
 `m ≥ n`, is zero. The proof of that is again an induction on the last letter.
 
-**Second statement.** Evaluate the cup diagrams at the ballot words. This is a square matrix over
-`K`. Over every quotient field of `K` it is injective, by the first statement and by the
-independence of the diagrams (`rhoM_injective`). So its determinant lies in no maximal ideal, and it
-is a unit. Subtract the combination of diagrams with the same values on ballot words.
+**Second statement.** Evaluate the cup diagrams at the ballot words. This is a linear map from `K^d`
+to `K^d`, `d` the number of diagrams. Over every quotient field of `K` it is injective, by the first
+statement and by the independence of the diagrams (`rhoM_injective`), hence surjective. By
+Nakayama's lemma it is surjective over `K` (`exists_solution_of_maximal`). Subtract a combination of
+diagrams with the same values on ballot words.
 
 No measured value enters. No `sorry`, no axiom.
 -/
@@ -492,27 +493,65 @@ theorem combination_injective {N : ℕ} (c : TLDiagram 0 N → K)
     exact Finset.sum_congr rfl fun d _ => mul_comm _ _
   exact rhoM_injective hq hδ 0 N (h.trans (rhoM_zero q).symm)
 
-include hq in
-/-- **The values of the cup diagrams at the ballot words form an invertible matrix.** -/
-theorem isUnit_det_ballot (N : ℕ) :
-    IsUnit (Matrix.det fun d' d : TLDiagram 0 N => rho q d (ballotW d') w0) := by
-  by_contra hne
-  obtain ⟨m, hm, hmem⟩ := exists_max_ideal_of_mem_nonunits hne
+/-- **Surjectivity can be tested modulo the maximal ideals.** If a square system of linear equations
+over `K` has only the zero solution over every quotient field `K/m`, it is solvable over `K` for
+every right-hand side. (Nakayama's lemma for the cokernel.) -/
+theorem exists_solution_of_maximal {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι → ι → K)
+    (h : ∀ m : Ideal K, m.IsMaximal → ∀ c : ι → K ⧸ m,
+      (∀ i, ∑ j, Ideal.Quotient.mk m (a i j) * c j = 0) → c = 0) (y : ι → K) :
+    ∃ c : ι → K, ∀ i, ∑ j, a i j * c j = y i := by
+  let L : (ι → K) →ₗ[K] (ι → K) := ofCoeff a
+  suffices hL : y ∈ LinearMap.range L by
+    obtain ⟨c, hc⟩ := hL
+    exact ⟨c, fun i => congrFun hc i⟩
+  by_contra hy
+  let Q := (ι → K) ⧸ LinearMap.range L
+  have hI : Module.annihilator K Q ≠ ⊤ := fun e => hy <| by
+    have h1 : (1 : K) ∈ Module.annihilator K Q := by rw [e]; trivial
+    have h2 := Module.mem_annihilator.mp h1 ((LinearMap.range L).mkQ y)
+    rwa [one_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h2
+  obtain ⟨m, hm, hIm⟩ := Ideal.exists_le_maximal _ hI
   letI := Ideal.Quotient.field m
   let φ := Ideal.Quotient.mk m
-  have hφ : IsUnit (φ q) := hq.map φ
-  have h0 : Matrix.det (fun d' d : TLDiagram 0 N => rho (φ q) d (ballotW d') w0) = 0 := by
-    have h1 := RingHom.map_det φ (fun d' d : TLDiagram 0 N => rho q d (ballotW d') w0)
-    rw [show φ _ = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hmem] at h1
-    rw [h1]
-    congr 1
-    funext d' d
-    exact (map_rho φ hq d _ _).symm
-  obtain ⟨c, hc, hc0⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
-  refine hc (combination_injective (p := (hφ.unit)⁻¹) hφ rfl ?_ c fun d' => congrFun hc0 d')
-  have h2 := Ring.inverse_unit hφ.unit
-  rw [hφ.unit_spec] at h2
-  exact h2.symm
+  let Lm : (ι → K ⧸ m) →ₗ[K ⧸ m] (ι → K ⧸ m) := ofCoeff fun i j => φ (a i j)
+  have hinj : Function.Injective Lm := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    exact fun c hc => h m hm c fun i => congrFun hc i
+  have hsurj : Function.Surjective Lm := LinearMap.injective_iff_surjective.mp hinj
+  have hQ : (⊤ : Submodule K Q) ≤ m • ⊤ := by
+    rintro z -
+    obtain ⟨v, rfl⟩ := (LinearMap.range L).mkQ_surjective z
+    obtain ⟨c', hc'⟩ := hsurj fun i => φ (v i)
+    choose c hc using fun j => Ideal.Quotient.mk_surjective (I := m) (c' j)
+    have hmem : ∀ i, v i - L c i ∈ m := fun i => by
+      rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
+      have h1 : ∑ j, φ (a i j) * c' j = φ (v i) := congrFun hc' i
+      rw [show L c i = ∑ j, a i j * c j from rfl, map_sum, ← h1]
+      exact Finset.sum_congr rfl fun j _ => by rw [map_mul, hc]
+    have h2 : (LinearMap.range L).mkQ v = (LinearMap.range L).mkQ (v - L c) := by
+      rw [map_sub, (Submodule.Quotient.mk_eq_zero _ (x := L c)).mpr ⟨c, rfl⟩ |> fun h3 =>
+        show (LinearMap.range L).mkQ (L c) = 0 from h3, sub_zero]
+    rw [h2, pi_eq_sum_univ' (v - L c), map_sum]
+    exact Submodule.sum_mem _ fun i _ => by
+      rw [map_smul]
+      exact Submodule.smul_mem_smul (hmem i) trivial
+  obtain ⟨r, hr, hr0⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul m
+    (⊤ : Submodule K Q) Module.Finite.fg_top hQ
+  have hrm : r ∈ m := hIm (Module.mem_annihilator.mpr fun z => hr0 z trivial)
+  exact hm.ne_top ((Ideal.eq_top_iff_one m).mpr (by simpa using m.sub_mem hrm hr))
+
+include hq in
+/-- **The cup diagrams take every system of values at the ballot words.** -/
+theorem exists_combination (N : ℕ) (y : TLDiagram 0 N → K) :
+    ∃ c : TLDiagram 0 N → K, ∀ d', ∑ d, rho q d (ballotW d') w0 * c d = y d' := by
+  refine exists_solution_of_maximal _ (fun m hm c hc => ?_) y
+  have hφ : IsUnit (Ideal.Quotient.mk m q) := hq.map _
+  refine combination_injective (p := (hφ.unit)⁻¹) hφ rfl ?_ c fun d' => ?_
+  · have h2 := Ring.inverse_unit hφ.unit
+    rw [hφ.unit_spec] at h2
+    exact h2.symm
+  · rw [← hc d']
+    exact Finset.sum_congr rfl fun d _ => by rw [map_rho _ hq]
 
 include hq hδ hp in
 /-- **Every invariant vector is a combination of cup diagrams**, for every unit `q` of every
@@ -521,11 +560,7 @@ commutative ring: an `O(SU_p(2))`-comodule map `K → (K²)^{⊗N}` is `ρ(f)` f
 theorem inv_full_ring (N : ℕ) (F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N → Fin 2) → K))
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F) :
     ∃ f : obj δ 0 ⟶ obj δ N, rhoM q f = F := by
-  let A : Matrix (TLDiagram 0 N) (TLDiagram 0 N) K := fun d' d => rho q d (ballotW d') w0
-  have hA : IsUnit A.det := isUnit_det_ballot hq N
-  let c : TLDiagram 0 N → K := A⁻¹.mulVec fun d => coeff F (ballotW d) w0
-  have hc : A.mulVec c = fun d => coeff F (ballotW d) w0 := by
-    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hA, Matrix.one_mulVec]
+  obtain ⟨c, hc⟩ := exists_combination hq N fun d => coeff F (ballotW d) w0
   refine ⟨show obj δ 0 ⟶ obj δ N from c, ?_⟩
   have hG := isComod_rhoM_of_intertwines hq hδ hp (oqMatrix_intertwines p)
     (show obj δ 0 ⟶ obj δ N from c)
@@ -534,7 +569,7 @@ theorem inv_full_ring (N : ℕ) (F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N
     isComod_add hG (isComod_smul _ hF)
   have h0 := eq_zero_of_ballot hD fun w hw => by
     obtain ⟨d', rfl⟩ := exists_ballotW w hw
-    have h1 := congrFun hc d'
+    have h1 := hc d'
     rw [coeff_add, coeff_smul, coeff_rhoM, ← h1, neg_one_mul, ← sub_eq_add_neg, sub_eq_zero]
     exact Finset.sum_congr rfl fun d _ => mul_comm _ _
   have h1 : (-1 : K) • F = -F := by ext; simp
