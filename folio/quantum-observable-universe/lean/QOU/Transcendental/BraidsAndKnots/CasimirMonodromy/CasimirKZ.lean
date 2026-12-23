@@ -2,9 +2,7 @@ import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirUntwist
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.GenFundOfSmul
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.WeightsRows
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TitsRows
-import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HalfTurnMap
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.PolynomialKZ
-import BraidKnotOctonion.MatrixSites
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.PolyKZSplit
 
 /-!
 # The Casimir monodromy of `𝔤𝔩_{m+1}` is the KZ monodromy of `𝔤𝔩_{n+1}`
@@ -52,12 +50,10 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
         (endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) * (degS mon j.castSucc (fun d => (-1) ^ d) *
           (degS mon j.castSucc (fun d => sC κ ^ d) * degS mon j.succ fun d => sC κ ^ d))) ∘ₗ
           (colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype) := by
-  have hgl : IsGl (polyX (R := ℂ) mon) :=
-    isGl_polyX (R := ℂ) mon fun m => isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m)
   set L := colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype with hL
   obtain ⟨G, hG⟩ := casimir_untwist (rE_relations (R := ℂ) (m := m) ν) (κ / 2)
   refine ⟨G, fun j => ?_⟩
-  have h4 := glR_fourT (n := m + 1) hgl
+  have h4 := glR_fourT (n := m + 1) (isGl_poly mon)
   -- the lift
   have hS : L ∘ₗ titsEnd (rE ℂ m ν) j =
       (permE ℂ D (Equiv.swap j.castSucc j.succ) * degS mon j.castSucc fun d => (-1) ^ d) ∘ₗ L := by
@@ -85,13 +81,8 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
     have c := fun a x => LinearMap.congr_fun (colL_degS (R := ℂ) (m := m) mon a fun d => sC κ ^ d) x
     exact (congrArg (colL ℂ m mon) (LinearMap.congr_fun hE f)).trans ((c _ _).trans (congrArg (degS mon j.castSucc fun d => sC κ ^ d) (c _ _)))
   -- the transport of the KZ equation
-  have hK : endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) = permE ℂ D (Equiv.swap j.castSucc j.succ) * halfTurnEnd h4 κ j := by
-    rw [polyKZ, kzBraidRepOf_σ, map_mul, endOf_perm]
-    exact congrArg _ (halfTurnEnd_map (endOf ℂ D (m + 1) : MatN D m →ₐ[ℂ] Module.End ℂ (Tensor ℂ D (m + 1)))
-      (fun a b => ((endOf ℂ D (m + 1)).apply_symm_apply _).symm) (glRes_fourT hgl) h4 κ j).symm
-  have hcomm : degS mon j.castSucc (fun d => (-1 : ℂ) ^ d) * halfTurnEnd h4 κ j =
-      halfTurnEnd h4 κ j * degS mon j.castSucc fun d => (-1) ^ d :=
-    genFundOf_intertwine h4 h4 (fun a b _ => (commute_glR_degS mon a b _ _).symm.eq) κ j
+  obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon κ j
+  have hcomm := (hc j.castSucc fun d => (-1) ^ d).symm.eq
   have hX := conj_cancel G (titsEnd (rE ℂ m ν) j * halfTurnEnd (casimirRest_fourT (rE_relations (R := ℂ) (m := m) ν)) (κ / 2) j *
     expEnd ((2 * Real.pi * Complex.I * (κ / 2)) • (rE ℂ m ν j.castSucc j.castSucc + rE ℂ m ν j.succ j.succ)))
   rw [hG, hK]
