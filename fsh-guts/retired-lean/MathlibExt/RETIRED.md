@@ -1,0 +1,7 @@
+# Retired to the Recycle Bin: retired-lean/MathlibExt
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-23 | `folio/quantum-observable-universe/lean/MathlibExt/StableGLBaseChange.lean` | 52e7e57f39 | Duplicate of KTheory.mapVec/mapEnd/mapUnits from PR 17813 (MathlibExt/AlgebraicKOneLocal.lean): coeffMap, stableEndMapFun, stableEnd_ext, stableEndMap and their lemmas dropped from StableGLBaseChange.lean; levelGLMap now restricts mapUnits (agreed with the Borel lead thread: whichever PR merged second drops its copy) | none recorded | kept |
