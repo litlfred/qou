@@ -2194,6 +2194,9 @@ import QOU.Transcendental.SimplexGluing.ConeChart
 import QOU.Transcendental.SimplexGluing.ConeExtension
 import QOU.Transcendental.SimplexGluing.PillowAction
 import QOU.Transcendental.SimplexGluing.Crossing
+import QOU.Transcendental.SimplexGluing.RowDrawing
+import QOU.Transcendental.SimplexGluing.FlipLayer
+import QOU.Transcendental.SimplexGluing.CrossingBoth
 import QOU.Transcendental.SimplexGluing.TrapezoidFlip
 import QOU.Transcendental.SimplexGluing.MarkedHomeo
 import QOU.Transcendental.SimplexGluing.PillowFlip

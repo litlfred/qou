@@ -22,7 +22,8 @@ open Point
 universe u
 
 /-- **Two triangulations with the same gluing differ by a homeomorphism.** -/
-theorem exists_marked_homeo {S : Type*} {Z Y : Type u} [Finite S] [TopologicalSpace Z] [TopologicalSpace Y] {E : Glue S (Fin 3)}
+theorem exists_marked_homeo {S : Type*} {Z Y : Type u} [Finite S] [TopologicalSpace Z] [TopologicalSpace Y]
+    {E : Glue S (Fin 3)}
     (hE : E.IsSurf) {μ : S → Point (Fin 3) ℝ 2 → Z} {ν : S → Point (Fin 3) ℝ 2 → Y} (mμ : IsMarked μ)
     (rμ : Respects ℝ E μ) (pμ : ∀ s, IsProperMap (μ s)) (mν : IsMarked ν) (rν : Respects ℝ E ν)
     (pν : ∀ s, IsProperMap (ν s)) : ∃ h : Z ≃ Y, Continuous h ∧ Continuous h.symm ∧ ∀ s a, h (μ s a) = ν s a := by

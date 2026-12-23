@@ -34,7 +34,8 @@ noncomputable def flipDraw₂ (s : Fin 4) (a : Fin 3 → ℝ) : ℝ × ℝ :=
 
 /-- **One crossing is a shear.** -/
 theorem exists_crossing {Z : Type*} {ν M₁ M₂ M₃ : Fin 4 → Point (Fin 3) ℝ 2 → Z} {q₀ q₁ q₂ : Point (Fin 4) ℝ 2 → Z}
-    (h₀ : FlipMaps 0 1 q₀ ν M₁) (h₁ : FlipMaps 2 0 q₁ (fun s (a : Point (Fin 3) ℝ 2) => M₁ s (a.map (Glue.blockρ false 0 s))) M₂)
+    (h₀ : FlipMaps 0 1 q₀ ν M₁)
+    (h₁ : FlipMaps 2 0 q₁ (fun s (a : Point (Fin 3) ℝ 2) => M₁ s (a.map (Glue.blockρ false 0 s))) M₂)
     (h₂ : FlipMaps 1 0 q₂ (fun s (a : Point (Fin 3) ℝ 2) => M₂ s (a.map (Glue.blockρ false 1 s))) M₃)
     (f₀ : ∀ p p', foot p = foot p' → q₀ p = q₀ p') (f₁ : ∀ p p', foot p = foot p' → q₁ p = q₁ p')
     (f₂ : ∀ p p', foot p = foot p' → q₂ p = q₂ p') {h : Z → OpenPillow}

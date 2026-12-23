@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 # SimplexGluing: the flip in the trapezoid
 
 The trapezoid `K` has the corners `(0,0)`, `(1,0)`, `(1,1)`, `(0,2)`. It is the image of the parallelogram with the
-corners `(0,0)`, `(1,-1)`, `(1,1)`, `(0,2)` together with the triangle `(0,0)`, `(0,2)`, `(-1,1)` under the map `trapMap`,
+corners `(0,0)`, `(1,-1)`, `(1,1)`, `(0,2)` together with the triangle `(0,0)`, `(0,2)`, `(-1,1)` under `trapMap`,
 which is linear on the part `y ≤ x` and squeezes the lines `y = const` in the rest.
 
 * `exists_trapezoid_homeo`: a homeomorphism of the plane that is the identity off the open trapezoid `K` and that
@@ -115,7 +115,8 @@ theorem exists_trapezoid_homeo : ∃ h : ℝ × ℝ ≃ ℝ × ℝ, Continuous h
   have cH : Continuous H := by
     have cι : Continuous ι := (continuous_fst.min ((continuous_const.mul continuous_fst).sub
       (cw.comp continuous_snd))).prodMk (continuous_snd.min ((continuous_const.mul continuous_snd).sub continuous_fst))
-    have ca : Continuous trapMap := ((continuous_fst.add (continuous_fst.max (cw.comp continuous_snd))).div_const 2).prodMk
+    have ca : Continuous trapMap :=
+      ((continuous_fst.add (continuous_fst.max (cw.comp continuous_snd))).div_const 2).prodMk
       (continuous_snd.max ((continuous_fst.add continuous_snd).div_const 2))
     have cρ : Continuous ρ := continuous_fst.prodMk ((continuous_const.sub continuous_snd).sub
       (continuous_const.mul (continuous_fst.max continuous_const)))
@@ -156,7 +157,8 @@ theorem exists_trapezoid_homeo : ∃ h : ℝ × ℝ ≃ ℝ × ℝ, Continuous h
     · refine fin (u := a) (v := -a) (p := a) (q := 2 - a) ?_ ?_ rfl (by ring)
       · rw [iB _ (by dsimp only; linarith)]
         exact Prod.ext rfl (by dsimp only; ring)
-      · rw [max_eq_left h1, show 2 - -a - 2 * a = 2 - a by ring, aC _ (by dsimp only; linarith) (by dsimp only; linarith)]
+      · rw [max_eq_left h1, show 2 - -a - 2 * a = 2 - a by ring,
+          aC _ (by dsimp only; linarith) (by dsimp only; linarith)]
         refine Prod.ext ?_ rfl
         dsimp only
         rw [ws, show w a = a from min_eq_left (by linarith)]; ring

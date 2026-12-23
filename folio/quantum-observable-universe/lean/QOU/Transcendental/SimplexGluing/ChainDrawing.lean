@@ -30,7 +30,8 @@ noncomputable def chainDraw (s : Fin 4) (a : Fin 3 → ℝ) : ℝ × ℝ :=
 
 set_option maxHeartbeats 800000 in
 /-- **A row of four triangles triangulates the pillowcase without its corners.** -/
-theorem exists_chain_drawing : ∃ ν : Fin 4 → Point (Fin 3) ℝ 2 → OpenPillow, (∀ s, IsProperMap (ν s)) ∧ IsMarked ν ∧
+theorem exists_chain_drawing : (∀ s, Continuous (chainDraw s)) ∧
+    ∃ ν : Fin 4 → Point (Fin 3) ℝ 2 → OpenPillow, (∀ s, IsProperMap (ν s)) ∧ IsMarked ν ∧
     Respects ℝ Glue.chain ν ∧ ∀ s a, (ν s a).1 = Pillowcase.mk (chainDraw s a.coord) := by
   -- The coordinates.
   have sum : ∀ a : Point (Fin 3) ℝ 2, a.coord 0 + a.coord 1 + a.coord 2 = 1 := fun a => by
@@ -150,7 +151,8 @@ theorem exists_chain_drawing : ∃ ν : Fin 4 → Point (Fin 3) ℝ 2 → OpenPi
     intro s k s' σ e a ha
     refine cν.2 ?_
     have as := sum a
-    have hk : (k = 2 ∧ (s', σ) = (![1, 0, 3, 2] s, 1)) ∨ ((k = 0 ∨ k = 1) ∧ (s', σ) = (![0, 2, 1, 3] s, Equiv.swap 0 1)) := by
+    have hk : (k = 2 ∧ (s', σ) = (![1, 0, 3, 2] s, 1)) ∨
+        ((k = 0 ∨ k = 1) ∧ (s', σ) = (![0, 2, 1, 3] s, Equiv.swap 0 1)) := by
       have e' : Glue.chainFun s k = (s', σ) := e
       rw [← e']
       clear e e' ha
@@ -505,6 +507,6 @@ theorem exists_chain_drawing : ∃ ν : Fin 4 → Point (Fin 3) ℝ 2 → OpenPi
           refine Prod.ext ?_ ?_
           · change (1 - |1 - y| - ((1 - |1 - y|) - 2 * x)) / 2 = x; ring
           · change 2 * ((y - ((1 - |1 - y|) - 2 * x)) / 2) + ((1 - |1 - y|) - 2 * x) = y; ring
-  exact ⟨ν, pν, Glue.chain_isSurf.isMarked (fun s a s' a' => ⟨fib s a s' a', rν.of_rel⟩) hs, rν, hν⟩
+  exact ⟨cD, ν, pν, Glue.chain_isSurf.isMarked (fun s a s' a' => ⟨fib s a s' a', rν.of_rel⟩) hs, rν, hν⟩
 
 end QOU.Core.SimplexGluing

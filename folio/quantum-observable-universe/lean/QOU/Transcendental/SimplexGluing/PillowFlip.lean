@@ -35,8 +35,12 @@ theorem exists_pillow_flip : ∃ W : OpenPillow ≃ OpenPillow, Continuous W ∧
   let U : Set (ℝ × ℝ) := {x | x + c ∈ trapInt}
   let j : {x : ℝ × ℝ // x ∈ K ∧ x ∉ V} → OpenPillow := fun x => ⟨Pillowcase.mk (x.1 + c), x.2.2⟩
   let h' : ℝ × ℝ ≃ ℝ × ℝ := ⟨fun x => h (x + c) - c, fun x => h.symm (x + c) - c,
-    fun x => by change h.symm (h (x + c) - c + c) - c = x; rw [sub_add_cancel, h.symm_apply_apply, add_sub_cancel_right],
-    fun x => by change h (h.symm (x + c) - c + c) - c = x; rw [sub_add_cancel, h.apply_symm_apply, add_sub_cancel_right]⟩
+    fun x => by
+      change h.symm (h (x + c) - c + c) - c = x
+      rw [sub_add_cancel, h.symm_apply_apply, add_sub_cancel_right],
+    fun x => by
+      change h (h.symm (x + c) - c + c) - c = x
+      rw [sub_add_cancel, h.apply_symm_apply, add_sub_cancel_right]⟩
   have cc : Continuous fun x : ℝ × ℝ => x + c := continuous_id.add continuous_const
   have cK : IsCompact K := by
     refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
