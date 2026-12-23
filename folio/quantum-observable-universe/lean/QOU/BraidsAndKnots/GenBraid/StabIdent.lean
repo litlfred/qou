@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.StabCut
 import QOU.BraidsAndKnots.GenBraid.WordSlab
+import QOU.BraidsAndKnots.GenBraid.StabLift
 
 set_option autoImplicit false
 
@@ -395,6 +396,164 @@ theorem lB_rotate {T R : ℕ}
   simp only [List.cons_append, List.append_assoc]
 
 end Crossing
+
+/-! ## Matching the components -/
+
+section Relabel
+
+open PolygonalLink
+
+lemma sameCycle_nLo_of {p : Fin (k + 1)} (h : (endPerm w).SameCycle p (Fin.last k)) :
+    (B1 w b).perm.SameCycle (Fin.castSucc p) nLo := by
+  have hP := two_le_period w b
+  obtain ⟨j, -, hj⟩ := h.symm.exists_pow_eq'
+  rw [← GenBraidZ.pow_mod_period] at hj
+  have hlt := Nat.mod_lt j (period_pos (endPerm w) (Fin.last k))
+  rw [period_last w b] at hlt
+  have e := pow_nLo w b (q := j % period (endPerm w) (Fin.last k)) (by
+    rw [period_last w b]; omega)
+  rw [hj] at e
+  rw [← e]
+  exact (Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)).symm
+
+lemma not_sameCycle_nLo_of {p : Fin (k + 1)} (h : ¬ (endPerm w).SameCycle p (Fin.last k)) :
+    ¬ (B1 w b).perm.SameCycle (Fin.castSucc p) nLo := by
+  intro hc
+  obtain ⟨j, -, hj⟩ := hc.exists_pow_eq'
+  rw [pow_castSucc_of_not w b h] at hj
+  exact h (sameCycle_last_of_eq w (Fin.castSucc_injective _ hj))
+
+lemma sameCycle_castSucc {u v : Fin (k + 1)} (h : (endPerm w).SameCycle u v) :
+    (B1 w b).perm.SameCycle (Fin.castSucc u) (Fin.castSucc v) := by
+  by_cases hu : (endPerm w).SameCycle u (Fin.last k)
+  · exact (sameCycle_nLo_of w b hu).trans (sameCycle_nLo_of w b (h.symm.trans hu)).symm
+  · obtain ⟨j, -, hj⟩ := h.exists_pow_eq'
+    rw [← hj, ← pow_castSucc_of_not w b hu]
+    exact Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)
+
+lemma sameCycle_of_castSucc {u v : Fin (k + 1)}
+    (h : (B1 w b).perm.SameCycle (Fin.castSucc u) (Fin.castSucc v)) :
+    (endPerm w).SameCycle u v := by
+  by_cases hu : (endPerm w).SameCycle u (Fin.last k)
+  · have hv : (endPerm w).SameCycle v (Fin.last k) := by
+      by_contra hv
+      exact not_sameCycle_nLo_of w b hv (h.symm.trans (sameCycle_nLo_of w b hu))
+    exact hu.trans hv.symm
+  · obtain ⟨j, -, hj⟩ := h.exists_pow_eq'
+    rw [pow_castSucc_of_not w b hu] at hj
+    rw [← Fin.castSucc_injective _ hj]
+    exact Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)
+
+lemma sameCycle_BZ (x y : Fin (k + 1)) :
+    (BZ w b).perm.SameCycle x y ↔ (endPerm w).SameCycle x y := by rw [BZ_perm]
+
+/-- **The component of the stabilised closure for a component of the old closure.** -/
+noncomputable def φS (a : Fin (reps (BZ w b).perm).card) : Fin (reps (B1 w b).perm).card :=
+  (exists_rep (B1 w b).perm (Fin.castSucc (repOf (BZ w b).perm a))).choose
+
+lemma φS_spec (a : Fin (reps (BZ w b).perm).card) :
+    (B1 w b).perm.SameCycle (repOf (B1 w b).perm (φS w b a)) (Fin.castSucc (repOf (BZ w b).perm a)) :=
+  (exists_rep (B1 w b).perm (Fin.castSucc (repOf (BZ w b).perm a))).choose_spec
+
+lemma φS_bijective : Function.Bijective (φS w b) := by
+  constructor
+  · intro a a' h
+    apply rep_eq_of_sameCycle (BZ w b).perm
+    rw [sameCycle_BZ]
+    apply sameCycle_of_castSucc w b
+    have h2 := φS_spec w b a'
+    rw [← h] at h2
+    exact (φS_spec w b a).symm.trans h2
+  · intro c
+    obtain ⟨p, hp⟩ : ∃ p : Fin (k + 1),
+        (B1 w b).perm.SameCycle (repOf (B1 w b).perm c) (Fin.castSucc p) := by
+      by_cases hx : repOf (B1 w b).perm c = nN
+      · refine ⟨Fin.last k, ?_⟩
+        rw [hx]
+        have := (Equiv.Perm.sameCycle_apply_right (f := (B1 w b).perm) (x := nN) (y := nN)).2
+          (Equiv.Perm.SameCycle.refl _ _)
+        rwa [B1_perm_nN] at this
+      · exact ⟨(repOf (B1 w b).perm c).castPred hx, by
+          rw [Fin.castSucc_castPred]⟩
+    obtain ⟨a, ha⟩ := exists_rep (BZ w b).perm p
+    refine ⟨a, rep_eq_of_sameCycle (B1 w b).perm ?_⟩
+    have h3 := sameCycle_castSucc w b (u := repOf (BZ w b).perm a) (v := p) ((sameCycle_BZ w b _ _).1 ha)
+    exact ((φS_spec w b a).trans h3).trans hp.symm
+
+lemma φS_eq_mS_iff (a : Fin (reps (BZ w b).perm).card) :
+    φS w b a = mS w b ↔ (endPerm w).SameCycle (repOf (BZ w b).perm a) (Fin.last k) := by
+  constructor
+  · intro h
+    by_contra hn
+    apply not_sameCycle_nLo_of w b hn
+    have h1 := φS_spec w b a
+    rw [h] at h1
+    exact h1.symm.trans (mS_spec w b)
+  · intro h
+    apply rep_eq_of_sameCycle (B1 w b).perm
+    exact ((φS_spec w b a).trans (sameCycle_nLo_of w b h)).trans (mS_spec w b).symm
+
+lemma BZ_distinct (hw : w ≠ []) : (BZ w b).Distinct :=
+  GenBraid.distinct_toZ _ (castK_distinct _ (BOst_distinct w hw))
+
+/-- **The stabilised closure is Δ-equivalent to the closure of the old braid.** -/
+theorem deltaEquiv_LS_BZ (hw : w ≠ []) :
+    DeltaEquiv (LS w b) ((BZ w b).genClosure (BZ_distinct w b hw)) := by
+  have hP := two_le_period w b
+  obtain ⟨X, hX⟩ : ∃ X, X = (period (B1 w b).perm nLo - 2) * (KS w b + 5) := ⟨_, rfl⟩
+  have hlen : (lN w b).length = X + 2 * (KS w b + 5) := by
+    rw [lN_length, hX]
+    have e : period (B1 w b).perm nLo = (period (B1 w b).perm nLo - 2) + 2 := by omega
+    conv_lhs => rw [e]
+    ring
+  have hT : X + KS w b = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b := by rw [hX]
+  have hR : X + KS w b + (KS w b + 5) = (X + KS w b) + (KS w b + 5) := rfl
+  have hRl5 : X + KS w b + (KS w b + 5) + 5 = (lN w b).length := by rw [hlen]; ring
+  obtain ⟨L', hd, hk, hc⟩ := reaches_cut w b hT hR hRl5
+  have hrot := lB_rotate w b hT hR hRl5
+  refine Relation.EqvGen.trans _ _ _ hd (Relation.EqvGen.symm _ _ ?_)
+  have key : ∀ a : Fin (reps (BZ w b).perm).card, ∃ r : ℕ,
+      L'.comp (Fin.cast hk (φS w b a)) =
+        (((BZ w b).genClosure (BZ_distinct w b hw)).comp a).rotateBy r := by
+    intro a
+    rw [hc, GenBraidZ.genClosure_comp, GenBraidZ.comp, polyOf_eq_ofList]
+    by_cases h : (endPerm w).SameCycle (repOf (BZ w b).perm a) (Fin.last k)
+    · rw [(φS_eq_mS_iff w b a).2 h, Function.update_self]
+      obtain ⟨s, -, hs⟩ := ((sameCycle_BZ w b _ _).2 h).exists_pow_eq'
+      refine ⟨s * (KS w b + 5) + (X + KS w b), ?_⟩
+      rw [Polygon.ofList_rotateBy]
+      refine Polygon.ofList_congr _ ?_
+      rw [← List.rotate_rotate, GenBraidZ.ofFn_verts_rotate, hs]
+      exact hrot.symm
+    · have hne : φS w b a ≠ mS w b := fun e => h ((φS_eq_mS_iff w b a).1 e)
+      rw [Function.update_of_ne hne]
+      obtain ⟨s, -, hs⟩ := (φS_spec w b a).symm.exists_pow_eq'
+      refine ⟨s * (KS w b + 5), ?_⟩
+      rw [Polygon.ofList_rotateBy]
+      show (B1 w b).comp (B1 w b).perm (repOf (B1 w b).perm (φS w b a)) = _
+      rw [GenBraidZ.comp, polyOf_eq_ofList]
+      refine Polygon.ofList_congr _ ?_
+      rw [← ofFn_old w b h, GenBraidZ.ofFn_verts_rotate, hs]
+  choose r hr using key
+  exact Relation.EqvGen.rel _ _ (Move.relabel _ L'
+    ((Equiv.ofBijective _ (φS_bijective w b)).trans (finCongr hk)) r (fun a => hr a))
+
+/-- **Markov stabilisation (S3f)**, for a non-empty word: the closure of `w σ_k^{±1}` is
+Δ-equivalent to the closure of `w`. -/
+theorem deltaEquiv_closureLink_stabW (hw : w ≠ []) :
+    DeltaEquiv (closureLink (stabW w b)) (closureLink w) := by
+  have h1 := closureLink_stab_lift w b
+  have h2 := deltaEquiv_LS_BZ w b hw
+  have h3 := deltaEquiv_stutter (geomBraid w) (geomBraid_distinct w)
+    (by have := List.length_pos_of_ne_nil hw; omega) (2 * w.length) le_rfl 2 (BOst w)
+    (BOst_distinct w hw) (fun _ _ => rfl) rfl
+  have e1 : (BZ w b).genClosure (BZ_distinct w b hw) = (BOst w).genClosure (BOst_distinct w hw) :=
+    (genClosure_toZ _ _).trans (genClosure_castK _ _ _)
+  rw [e1] at h2
+  rw [closureLink_eq_genClosure w]
+  exact Relation.EqvGen.trans _ _ _ h1 (Relation.EqvGen.trans _ _ _ h2 (Relation.EqvGen.symm _ _ h3))
+
+end Relabel
 
 end GenBraid
 
