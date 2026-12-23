@@ -18,8 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
-    "references/hoefsmit1974",
-    "references/wenzl1988"
+    "references/hoefsmit1974"
   ],
   "text": "crystal-r-matrix-sub-lemma-proof.md",
   "provenance": "authored"

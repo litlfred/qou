@@ -67,8 +67,6 @@ from __future__ import annotations
 import sympy as sp
 from mpmath import mp, mpf
 
-mp.dps = 60
-
 KMAX = 11
 
 _q = sp.symbols("q", positive=True)
@@ -88,6 +86,11 @@ def sigma_pow(k: int):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     print(f"1. PARITY OF THE CROSSING REVERSAL  (symbolic over q, k = 1..{KMAX})")

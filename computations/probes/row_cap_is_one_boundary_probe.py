@@ -507,16 +507,17 @@ def main() -> int:
         tag = "   == CONVENTION D (canonical)" if abs(zN - zD) < TOLZ else ""
         print(f"      N = {N}:  {mp.nstr(zN, 18):>22}{tag}")
     assert abs(q ** 2 / qint(2) - zD) < TOLZ, "D must be the N=2 member exactly"
-    NC = mp.findroot(lambda N: q ** N / qint(N) - zC, mp.mpf("2.6"))
+    # Closed form (sdx8): with T = q^(2N), q^N/[N]_q = T*(q - 1/q)/(T - 1) = zC
+    # gives T = zC / (zC - (q - 1/q)), N = log(T) / (2 * log(q)).
+    h_q = q - mp.mpf(1) / q
+    NC = mp.log(zC / (zC - h_q)) / (2 * mp.log(q))
     print(f"  Convention C is NOT an integer member: N = {mp.nstr(NC, 12)}")
     assert abs(NC - mp.nint(NC)) > mp.mpf("1e-4"), "C must be non-integer"
 
     # the 3x3 Markov system, validated against D's known closed form first
     s1 = mp.matrix([[q, 1], [0, -1 / q]])
-    tt = mp.findroot(
-        lambda t: (s1 * mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   - mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   * mp.matrix([[-1 / q, 0], [t, q]]))[0, 0], mp.mpf(1))
+    # Exact braid relation (s1*s2*s1 - s2*s1*s2)[0, 0] = (t - 1)*(q + 1/q) = 0 forces t = 1 (sdx8)
+    tt = mp.mpf(1)
     s2 = mp.matrix([[-1 / q, 0], [tt, q]])
     P = s1 * s2
     X = mp.matrix([[1, 2, 1],

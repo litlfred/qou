@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Proof of the D(u) closed form for atomic-braid Markov trace.
 
+SUPERSEDED (2026-12-23, work item qou-p0l3). For the production word in
+convention D the denominator law is proved in Lean for every Z, N >= 1:
+pole order 12Z + 20N + 14 at u = 0 and 3Z + N - 1 at each root of u^4 + 1
+(`prop:per-nucleon-shift-additive-linearity`,
+`QOU.MassTheory.AtomTracePoleOrderCleared`). The convention-D cyclotomic
+exponent is 3Z + N - 1, not the 3A - 1 the caution below carries over from C.
+This script is kept as the convention-C record only; its output is unchanged.
+
 For atom (Z, N), A = Z + N ≥ 2, in the canonical pppnnn ordering used
 by `atomic_braid_to_crossings`:
 

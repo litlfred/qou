@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:17:37.405242+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:33:10.407504+00:00",
+  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
   "assertions": [
     {
       "name": "H2",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5,
+  "durationMs": 25,
   "computation": "unified-mass-molecular",
   "scriptFile": "unified-mass-molecular.py",
-  "scriptHash": "538e6818825d",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "58cf4f70f9c6",
+  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -98,15 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
