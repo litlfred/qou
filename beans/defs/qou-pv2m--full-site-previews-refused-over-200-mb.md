@@ -48,3 +48,5 @@ Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing,
 2026-12-23 08:57Z: main's site run 51265574611 succeeded (published 08:19Z) and the index pages under library, tools and translation-status are live. Two previews published since (08:35Z, 08:38Z). The further trim rules (issue #17614) open in the tooling PR after #18163 and the re-pin.
 
 2026-12-23 10:50Z: preview of PR #18084 (run 51290867720) refused at 214.1 MB; en/cat-harness-tools is 36.8 MB of it, v0/papers 22.0. The rules in the pending tooling PR leave about 178 MB for that branch (it changes Lean, so v0/papers stays).
+
+2026-12-23 10:57Z: preview of PR #18195 (run 51297040244) refused at 268.2 MB: en/cat-harness 49.8, en/cat-harness-tools 37.7, v0/papers 26.8, blocks 24.3, _build-record.json 24.3.
