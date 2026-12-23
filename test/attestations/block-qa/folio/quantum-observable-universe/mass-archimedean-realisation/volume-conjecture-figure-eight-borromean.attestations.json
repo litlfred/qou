@@ -59,6 +59,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d2dea027ad70",
+          "ts": "af1e6405b56f",
+          "lean": "f9a2ec36ebfe",
+          "lean_statement": "3c8911fff07e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
+        "evidence": "Statement and proof unchanged and match the Lean reference; the closing scope paragraph now points to the proved coloured Jones formulas instead of citing them."
       }
     ]
   }
