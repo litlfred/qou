@@ -74,6 +74,7 @@ import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
+import BraidKnotOctonion.HeckeWedderburnDecompInstance
 import BraidKnotOctonion.HeckeHochschildHomologyVanishing
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
@@ -560,6 +561,7 @@ import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultipleZeta
 import MathlibExt.MvGenWronskian
 import MathlibExt.MvPolynomialHeight
+import MathlibExt.MirrorComplex
 import MathlibExt.NegligibleMorphisms
 import MathlibExt.OfModuleAsModule
 import MathlibExt.OverlapCount
@@ -632,6 +634,11 @@ import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
 import MathlibExt.SheafCohomologyVanishing
+import MathlibExt.QHolonomic.Summation
+import MathlibExt.QHolonomic.Elimination
+import MathlibExt.QHolonomic.Multisum
+import MathlibExt.SL2BinaryForms
+import MathlibExt.SL2ClebschGordan
 import MathlibExt.Sl2Classification
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
@@ -880,6 +887,12 @@ import MathlibExt.PairPatternWords
 import MathlibExt.QCommutationWord
 import MathlibExt.QPairWord
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.Tetrahedron.KunibaOkadoTriad
+import MathlibExt.Tetrahedron.QuantumThreeDR
+import MathlibExt.Tetrahedron.QuantumTetrahedronSlots
+import MathlibExt.Tetrahedron.QuantumTetrahedronModel
+import MathlibExt.Tetrahedron.QuantumRClosedForm
+import MathlibExt.Tetrahedron.QuantumRSymmetry
 import MathlibExt.TruncatedEdgeProduct
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
@@ -946,6 +959,7 @@ import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
 import QOU.BringsSurface.BringConePoints
 import QOU.BringsSurface.BringQuotientClassification
+import QOU.BringsSurface.BringReflectingQuotients
 import QOU.BringsSurface.BringConeReebTwist
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction
@@ -2167,6 +2181,8 @@ import QOU.MassTheory.ColorTubeSpectralBridge
 import QOU.MassTheory.ColourCubicDiscriminantReal
 import QOU.MassTheory.ColourWeightHullThreshold
 import QOU.MassTheory.ColouredJonesQHolonomic
+import QOU.MassTheory.ColouredJonesStateSumHolonomic
+import QOU.MassTheory.ColouredJonesIntegralHolonomic
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume
@@ -4636,6 +4652,14 @@ import QOU.Transcendental.FluidDynamics.DSSSingularSet.RadialDSS
 import QOU.Transcendental.FluidDynamics.DSSSingularSet.RadialBound
 import QOU.Transcendental.FluidDynamics.DSSSingularSet.NotScaleCritical
 import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck
+import QOU.Transcendental.FluidDynamics.Sphere3.Metric
+import QOU.Transcendental.FluidDynamics.Sphere3.Volume
+import QOU.Transcendental.FluidDynamics.Sphere3.Transport
+import QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
@@ -4952,6 +4976,12 @@ import QOU.Transcendental.Knot.MilnorCrofton.LuneVolEq
 import QOU.Transcendental.Knot.MilnorCrofton.NatMulVolumeLe
 import QOU.Transcendental.Knot.MilnorCrofton.TwoPiMulLeTotalCurv
 import QOU.Transcendental.Knot.MilnorCrofton.TwoPiLeTotalCurv
+import QOU.Transcendental.Knot.MilnorSmooth.AeMorse
+import QOU.Transcendental.Knot.MilnorSmooth.LowerBound
+import QOU.Transcendental.Knot.MilnorSmooth.Count
+import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent
+import QOU.Transcendental.Knot.MilnorSmooth.Flatten
+import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem
 import QOU.Transcendental.Knot.MilnorTriangleSharp
 import QOU.Transcendental.Knot.MilnorTriangleSharp.IsLeastTwoPi
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
@@ -7080,6 +7110,8 @@ import QOU.Transcendental.RpowSqrtHelpers.RealLtSqrtOfSqLt
 import QOU.Transcendental.RpowSqrtHelpers.RealSqrtLtOfLtSq
 import QOU.Transcendental.RpowSqrtHelpers.SqrtAddInvGeTwo
 import QOU.Transcendental.SqueezeModulus
+import QOU.Transcendental.Representations.SU2Group
+import QOU.Transcendental.Representations.SU2Irreducibles
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
 import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive

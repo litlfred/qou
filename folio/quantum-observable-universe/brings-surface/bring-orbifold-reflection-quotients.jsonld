@@ -5,30 +5,28 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-bring-orbifold-reflection-quotients",
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-orbifold-reflection-quotients",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "rem:bring-orbifold-reflection-quotients",
-  "kind": "remark",
+  "label": "prop:bring-orbifold-reflection-quotients",
+  "kind": "proposition",
   "title": "The reflecting quotients of Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures",
     "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures",
-  "cites": [
-    "references/thurston1978"
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-orbifold-reflection-quotients"
   ],
   "tags": [
     "brings-surface",
     "orbifold",
     "reflection",
-    "computed"
+    "quotients"
   ],
-  "leanRef": "qou:QOU.Brings.OrbifoldSignatures.orbifold_rh_refl",
-  "sorryFree": true,
+  "leanRef": "qou:QOU.Brings.ReflectingQuotients.reflecting_quotient_signature",
   "text": "bring-orbifold-reflection-quotients.md",
   "provenance": "authored"
 }
