@@ -298,4 +298,114 @@ lemma rest_eq : S = farEdges M σ d D s t := by
 
 end Tied
 
+/-! ## The second and the third link -/
+
+variable (D s) in
+/-- The data with the height of the strand `s` on half-plane `0` replaced, such that the vertex has the
+height of `m`. -/
+noncomputable def lift (m : Fin 3 → ℝ) (p : Fin (n + 1)) (k : ℕ) : ℝ × ℝ :=
+  if p = s ∧ k = 0 then ((D s 0).1, (D s 0).1 * m 2) else D p k
+
+variable {p' : Fin (n + 1)} {k : ℕ}
+
+lemma lift_of (h : ¬ (p' = s ∧ k = 0)) : lift D s m p' k = D p' k := if_neg h
+
+lemma lift_self : lift D s m s 0 = ((D s 0).1, (D s 0).1 * m 2) := if_pos ⟨rfl, rfl⟩
+
+lemma lift_fst : (lift D s m p' k).1 = (D p' k).1 := by
+  unfold lift; split_ifs with h
+  · rw [h.1, h.2]
+  · rfl
+
+lemma vert_lift_of (h : ¬ (p' = s ∧ k = 0)) : angVert d (lift D s m) p' k = angVert d D p' k := by
+  unfold angVert; rw [lift_of h]
+
+lemma ext_hor {x y : Fin 3 → ℝ} (h0 : x 0 = y 0) (h1 : x 1 = y 1) (h2 : x 2 = y 2) : x = y := by
+  funext i; fin_cases i
+  exacts [h0, h1, h2]
+
+namespace Tied
+
+variable (h : Tied M σ d D s t m S a b c e μ κ ν P N O)
+include h
+
+lemma lift_vert : angVert d (lift D s m) s 0 = m := by
+  have hY := h.ang.pos s 0 (by have := h.ang.three; omega)
+  have g0 := h.held.stand.hor0
+  have g1 := h.held.stand.hor1
+  rw [h.held.h₁] at g0 g1
+  refine ext_hor ?_ ?_ ?_
+  · rw [g0]; simp [angVert, lift_self]
+  · rw [g1]; simp [angVert, lift_self]
+  · simp [angVert, lift_self, hY.ne']
+
+/-- **The second link** has the data of the first, with one height changed. -/
+theorem other : ∃ h' : AngData M σ d (lift D s m), DeltaEquiv N h'.link := by
+  have hM := h.ang.three
+  obtain ⟨ha, hb, hc, he⟩ := h.ends
+  obtain ⟨N', eN, hN⟩ := h.held.tri.bend_other
+  have st := h.ne
+  have hE : N'.dedges = angEdges M σ d (lift D s m) := by
+    rw [edges_split (D := D) (D' := lift D s m) (σ := σ) (σ' := σ) (s := s) (t := t) hM, hN,
+      Equiv.apply_symm_apply, Equiv.apply_symm_apply, h.held.h₂,
+      vert_lift_of (p' := σ.symm s) (k := M - 1) (by omega), vert_lift_of (p' := s) (k := 1) (by omega),
+      vert_lift_of (p' := σ.symm t) (k := M - 1) (by omega), vert_lift_of (p' := t) (k := 1) (by omega),
+      vert_lift_of (p' := t) (k := 0) (fun e => st e.1.symm), ← ha, ← hb, ← hc, ← he, ← h.rest_eq, h.lift_vert]
+    intro p k hk hn
+    have h1 : ¬ (p = s ∧ k = 0) := fun e => hn (Or.inl ⟨e.2, Or.inl e.1⟩)
+    refine ⟨vert_lift_of h1, ?_⟩
+    unfold passNext
+    split_ifs with h2
+    · exact vert_lift_of (by omega)
+    · exact vert_lift_of fun e => hn (Or.inr ⟨by omega, Or.inl e.1⟩)
+  have A : AngData M σ d (lift D s m) := by
+    refine .of_link hM (fun p k hk => by rw [lift_fst]; exact h.ang.pos p k hk) h.ang.det h.ang.sec hE ?_
+    have key : ∀ p, angVert d (lift D s m) p 0 = angVert d (lift D s m) s 0 → p = s := by
+      intro p e
+      have m1 : (angVert d (lift D s m) p 0, passNext M σ (angVert d (lift D s m)) p 0) ∈ N'.dedges := by
+        rw [hE]; exact ⟨p, 0, by omega, rfl⟩
+      have m2 : (angVert d (lift D s m) s 0, passNext M σ (angVert d (lift D s m)) s 0) ∈ N'.dedges := by
+        rw [hE]; exact ⟨s, 0, by omega, rfl⟩
+      rw [e] at m1
+      have := dedges_fst_unique m1 m2
+      rw [passNext_zero hM, passNext_zero hM, vert_lift_of (by omega), vert_lift_of (by omega)] at this
+      exact h.ang.vert_inj (by omega) this
+    intro k hk p p' e
+    rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · by_cases hp : p = s
+      · subst hp; exact (key _ e.symm).symm
+      · by_cases hp' : p' = s
+        · subst hp'; exact key _ e
+        · rw [vert_lift_of fun h => hp h.1, vert_lift_of fun h => hp' h.1] at e
+          exact h.ang.vert_inj hk e
+    · rw [vert_lift_of (by omega), vert_lift_of (by omega)] at e
+      exact h.ang.vert_inj hk e
+  exact ⟨A, .trans _ _ _ eN (deltaEquiv_of_dedges_eq (hE.trans A.link_dedges.symm))⟩
+
+/-- **The third link** has the data of the first; the strands that arrive at the crossing points go on
+from the other of the two. -/
+theorem smooth : ∃ h' : AngData M (Equiv.swap s t * σ) d D, DeltaEquiv O h'.link := by
+  have hM := h.ang.three
+  obtain ⟨ha, hb, hc, he⟩ := h.ends
+  obtain ⟨O', eO, hO⟩ := h.held.tri.bend_smooth
+  have hE : O'.dedges = angEdges M (Equiv.swap s t * σ) d D := by
+    rw [edges_split (D := D) (D' := D) (σ := σ) (σ' := Equiv.swap s t * σ) (s := s) (t := t) hM, hO,
+      Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
+      Equiv.swap_apply_left, Equiv.swap_apply_right, h.held.h₁, h.held.h₂, ← ha, ← hb, ← hc, ← he,
+      ← h.rest_eq]
+    · ext f; simp only [mem_insert_iff]; tauto
+    intro p k hk hn
+    refine ⟨rfl, ?_⟩
+    unfold passNext
+    split_ifs with h2
+    · rfl
+    · rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne]
+      · exact fun e => hn (Or.inr ⟨by omega, Or.inl e⟩)
+      · exact fun e => hn (Or.inr ⟨by omega, Or.inr e⟩)
+  have A : AngData M (Equiv.swap s t * σ) d D :=
+    .of_link hM h.ang.pos h.ang.det h.ang.sec hE fun k hk p p' e => h.ang.vert_inj hk e
+  exact ⟨A, .trans _ _ _ eO (deltaEquiv_of_dedges_eq (hE.trans A.link_dedges.symm))⟩
+
+end Tied
+
 end QOU.MathlibExt.PL
