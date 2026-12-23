@@ -68,3 +68,9 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 - Platform: cat-harness-tools PR 2715 merged (41ebb0c): first-parent ahead count; runs scripts/session-start.d/* (60 s each).
 - qou PR 17729: re-pin cat-harness-tools 41ebb0c (owner tap "Yes, merge, re-pin, switch"), Lean freshness + axiom-gate liveness moved to scripts/session-start.d/, script is a wrapper, fork in fsh-guts retired-scripts/t11-forks. Handed to the merge steward.
 - Next: refresh-authors-note.ts (sci copy), split-pdf-by-chapter.py, language-trap-audit.ts, qa-agent-entry.ts, lake-cache-refresh.yml.
+
+## 2026-12-23 01:10Z — files 6–8 of T11
+- 6 refresh-authors-note.ts: sci PR 336 merged (fork's rules + --note/--witness); qou PR 17770 makes qou's a wrapper (with sci + cat-harness-tools re-pins, regenerated index, refreshed coverage numbers).
+- 7 split-pdf-by-chapter.py: unused (publish uses the platform's); retired in qou PR 17853.
+- 8 language-trap-audit.ts: older fork, identical findings; retired in qou PR 17863, skill repointed.
+- Remaining: qa-agent-entry.ts (cat-harness-tools pipeline), lake-cache-refresh.yml (no platform copy; cleanup hazard).
