@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-23T01:30:00Z
-updated_at: 2026-12-23T02:05:00Z
+updated_at: 2026-12-23T02:15:00Z
 parent: qou-pcit
 ---
 
@@ -25,3 +25,7 @@ Gap stated in PR #17438 and listed in round5/temporary-results/README.md section
 ## 2026-12-23T02:05Z — every coordinate, and the converse automorphisms (session_01Qmmkt9Hvw5479z7icGKYB6)
 
 Renamed from qou-bnhe, which was already taken. N3: `IsBring.finrank_L_eq_one`, l(D) = 1 for every effective D of degree ≤ 2 on every `IsBring` field under any coordinate (ζ₅ ∈ k, 2, 5 ≠ 0), via model_canonical (Y2) on a copy of F and the place correspondence of K5. N4: each permutation of the coordinates comes from exactly one automorphism, S₅ → Aut(F/k) is an injective homomorphism, `IsBring.exists_mulEquiv`. N5 `IsBring.autEquivPerm` (Aut ≅ S₅ with Y3's `IsBring.automorphism`) waits for a build of Y3. Open: removing ζ₅ (needs L(D ⊗ K) = K ⊗ L(D)). Entry into qou waits for the owner's card.
+
+## 2026-12-23T02:15Z — Aut(F/k) ≅ S₅ compiled (session_01Qmmkt9Hvw5479z7icGKYB6)
+
+N5 `IsBring.autEquivPerm` compiles with Y3 (ζ₅ ∈ k, 30 ≠ 0), standard axioms. Left open: the statements without a fifth root of unity in k.
