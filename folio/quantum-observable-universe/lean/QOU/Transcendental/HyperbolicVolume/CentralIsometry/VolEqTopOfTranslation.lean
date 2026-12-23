@@ -46,7 +46,7 @@ theorem vol_eq_top_of_translation {D : Subgroup (H3 ≃ᵢ H3)} [Countable D] {K
   obtain ⟨r, hr, hrU⟩ := Metric.mem_nhds_iff.1 (hι.continuousAt (x := 0) hUn)
   rw [← top_le_iff, ← vol_cylinder (A := Metric.ball 0 r) measurableSet_ball (Metric.measure_ball_pos _ _ hr).ne']
   refine vol_le_of_disjoint (D := D)
-    (measurableSet_ball.preimage (measurable_fst.comp H3.measurableEmbedding_coords.measurable)) hF hc ?_
+    (measurableSet_ball.preimage (measurable_fst.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable)) hF hc ?_
   intro f hf hf1 p hp hfp
   refine hU f hf hf1 ⟨p.z, 1, one_pos⟩ (hrU hp) ?_
   have h1 : f ⟨p.z, 1, one_pos⟩ = ⟨(f p).z, 1, one_pos⟩ := H3.ext (hz f hf p.z 1 p.t one_pos p.pos) (ht f hf _)

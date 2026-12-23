@@ -69,8 +69,8 @@ theorem vol_eq_top_of_dilation {D : Subgroup (H3 ≃ᵢ H3)} [Countable D] {K : 
   rw [← top_le_iff, ← vol_slab MeasurableSet.univ (measure_univ_of_isAddLeftInvariant _) one_pos
     (Real.one_lt_exp_iff.2 hr)]
   refine vol_le_of_disjoint (D := D) ((MeasurableSet.univ.preimage
-      (measurable_fst.comp H3.measurableEmbedding_coords.measurable)).inter
-    (measurableSet_Ico.preimage (measurable_snd.comp H3.measurableEmbedding_coords.measurable))) hF hc ?_
+      (measurable_fst.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable)).inter
+    (measurableSet_Ico.preimage (measurable_snd.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable))) hF hc ?_
   rintro f hf hf1 p ⟨-, hp1, hp2⟩ ⟨-, hq1, hq2⟩
   rw [hh f hf] at hq1 hq2
   refine hU f hf hf1 pO hU0 ?_

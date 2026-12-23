@@ -35,7 +35,7 @@ theorem vol_cylinder {A : Set ℂ} (hA : MeasurableSet A) (hA' : MeasureTheory.v
     · rintro ⟨p, hp, rfl⟩; exact ⟨hp, p.pos⟩
     · rintro ⟨h2, h3⟩; exact ⟨⟨y.1, y.2, h3⟩, h2, rfl⟩
   have hm : MeasurableSet (A ×ˢ Ioc 0 x) := hA.prod measurableSet_Ioc
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply, h1, H3.coordVol,
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply, h1, H3.coordVol,
     withDensity_apply _ (hA.prod measurableSet_Ioi)]
   calc (n : ENNReal) * volume A ≤ ENNReal.ofReal ((x ^ 3)⁻¹) * (volume.prod volume) (A ×ˢ Ioc 0 x) := by
         rw [Measure.prod_prod, Real.volume_Ioc, sub_zero, mul_left_comm, mul_comm (volume A),
