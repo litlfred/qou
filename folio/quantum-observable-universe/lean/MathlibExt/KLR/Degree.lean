@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import MathlibExt.KLR.Grading
+import MathlibExt.KLR.AlgebraGrading
 import MathlibExt.KLR.Induction
 
 /-!
