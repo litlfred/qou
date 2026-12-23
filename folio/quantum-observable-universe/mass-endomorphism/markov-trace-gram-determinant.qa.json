@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1dbcb898ca78",
+          "ts": "52f144c1d07f",
+          "lean": "617cdab18b48",
+          "lean_statement": "85dad248288c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:47:22.120Z",
+        "reviewed_sha": "5632da0ff717ddb16a5676d604a23b2a83d1e41f",
+        "evidence": "Read statement, proof and markov_trace_gram side by side: (1) tr_eq_symTrace_mul_jmFactor, (2) det_gram, (3) traceForm_bijective_iff_forall; the narrative proof follows jmTop_commute, condExp_jmTop, condExp_top_mul_jmTop, gram_eq, det_mulLeft_split, Formula.map and Formula.of_map. Lean indexes H_{n+1}."
+      },
+      {
+        "field_hash": {
+          "md": "5005a0764f00",
+          "ts": "9b1726edbb1b",
+          "lean": "371c72ed0c0c",
+          "lean_statement": "94575f3698dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:56:31.409Z",
+        "reviewed_sha": "cbd50a694eebb44380c05c189a7b99c0398bdace",
+        "evidence": "Read statement, proof and markov_trace_gram side by side: existence and uniqueness of tr_z (ocneanuTraceFamily, eq_ocneanuTrace), (1) tr_eq_symTrace_mul_jmFactor, (2) det_gram, (3) traceForm_bijective_iff_forall. Second independent reading 2026-12-22; its point on existence is now part of the Lean theorem. Lean indexes H_{n+1}."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:56:31.409Z"
+}

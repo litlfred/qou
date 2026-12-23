@@ -37,10 +37,9 @@
    "elsewhere": 2
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 8,
-   "proved-here": 1
+   "doc-cited-in-lean-unlinked-claim": 9
   },
-  "needs_lean_proof": 8
+  "needs_lean_proof": 9
  },
  "candidates": [
   {
@@ -325,7 +324,7 @@
    "claim_id": "agt-v3-n1-p17-p#theorem:4.5",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicOddLocus.lean:habiroTerm_bar_odd_eq_coeff_asymmetry"
+    "folio/quantum-observable-universe/lean/QCalculus/MasbaumHabiroFormula.lean:habiro_theorem_4_5"
    ],
    "needs_lean_proof": false
   },

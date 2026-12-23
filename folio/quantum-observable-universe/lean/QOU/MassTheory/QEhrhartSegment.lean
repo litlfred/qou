@@ -28,8 +28,11 @@ Ladder status (cited-result escalation):
   (`beckKunze_segment_cleared`); its leading term comes from the `λ`-maximal vertex `b` (their Cor. 5).
 * Kim–Song Prop. 2.2 for the one-element poset (order polytope `[0, 1]`): **proved** as an instance
   (`kimSong_one_element`).
-* General Chapoton Thm 2.1 / 2.5 (reciprocity), Beck–Kunze Thm 3 (poles) and Kim–Song Thm 2.5
-  (Newton polygon): not stated here; they need a lattice-polytope API and stay claim nodes.
+* The general statements are **proved** elsewhere: Chapoton Thm 2.1 and Beck–Kunze Thm 2 for every
+  lattice polytope in `MathlibExt/QEhrhartPolynomial.lean` (`chapoton`, `beckKunze`), and Kim–Song
+  Prop. 2.2 for every poset in `MathlibExt/OrderPolytopeQEhrhart.lean` (`kimSong`).
+* Chapoton Thm 2.5 (reciprocity), Beck–Kunze Thm 3 (poles, by primitive edge vectors) and Kim–Song
+  Thm 2.5 (Newton polygon) are not stated in Lean and stay claim nodes.
 
 No `sorry`, no axiom.
 -/
@@ -75,7 +78,8 @@ def segmentL (q : R) (a c : ℕ) (x : R) : R :=
 
 /-- **Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`.
 
-Cited result: arxiv-1301.1844v2#theorem:2.1 -/
+Cited result: arxiv-1301.1844v2#theorem:2.1 (part; missing:
+lattice polytopes other than a segment) -/
 theorem chapoton_segment (q : R) (a c n : ℕ) :
     segmentL q a c (qint q n) = segmentWeight q a (a + c) n := by
   unfold segmentL segmentWeight
@@ -111,7 +115,7 @@ theorem chapoton_box (q₁ q₂ : R) (a₁ c₁ a₂ c₂ n : ℕ) :
 `ρ_a = 1/(1−q)`, `ρ_b = −q/(1−q)`. The leading term in `x` comes from the `λ`-maximal vertex
 `b = a + c` (Beck–Kunze Cor. 5).
 
-Cited result: arxiv-2505.22900v2#theorem:2 -/
+Cited result: arxiv-2505.22900v2#theorem:2 (part; missing: polytopes other than a segment) -/
 theorem beckKunze_segment_cleared (q x : R) (a c : ℕ) :
     (1 - q) * segmentL q a c x = (1 + (q - 1) * x) ^ a - q * (1 + (q - 1) * x) ^ (a + c) := by
   unfold segmentL
@@ -124,7 +128,8 @@ theorem beckKunze_segment_cleared (q x : R) (a c : ℕ) :
 /-- **Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the
 formula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.
 
-Cited result: arxiv-1704.05621v2#proposition:2.2 -/
+Cited result: arxiv-1704.05621v2#proposition:2.2 (part; missing:
+posets with more than one element) -/
 theorem kimSong_one_element (q x : R) : segmentL q 0 1 x = 1 + q * x := by
   simp [segmentL]
 

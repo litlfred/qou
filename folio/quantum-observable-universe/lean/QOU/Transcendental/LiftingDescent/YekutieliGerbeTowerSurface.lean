@@ -21,7 +21,8 @@ band lifts at every level.
 
 This is the second part of `prop:yekutieli-lifting` for the band of continuous functions, with no
 hypothesis on the cover. That every closed surface can be triangulated is Radó's theorem, which is
-not proved here; the bands of smooth and of holomorphic functions are not covered.
+not proved here. `CechBand.smooth_class_eq_one` is the vanishing for smooth functions on a smooth
+manifold; the band of holomorphic functions is not covered.
 
 Archimedean step: T3 star_band_unobstructed
 
