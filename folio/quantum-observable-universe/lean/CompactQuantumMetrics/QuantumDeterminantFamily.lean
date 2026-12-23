@@ -54,7 +54,7 @@ theorem det_hom_ext {B : Type*} [Semiring B] [Algebra R B] {f g : OqDet R q t �
 section SL
 
 /-- For two by two matrices the quantum determinant is `x₀₀ x₁₁ - q x₀₁ x₁₀`. -/
-theorem qdet_two : qdet R q 2 = qdet2 q := by
+theorem qdet_two_eq_qdet2 : qdet R q 2 = qdet2 q := by
   have h := mul_cofactor (isFRT_x R q 2) 0 0
   have e0 : (Finset.univ.erase 0 : Finset (Fin 2)) = {1} := by decide
   have e1 : (Finset.univ.erase 1 : Finset (Fin 2)) = {0} := by decide
@@ -67,8 +67,8 @@ theorem qdet_two : qdet R q 2 = qdet2 q := by
 /-- At `t = 1` the family is `O_q(SL₂)`. -/
 noncomputable def equivSL : OqDet R q 1 ≃ₐ[R] OqSL R q 2 :=
   AlgEquiv.ofAlgHom
-    (detLift (toSL R q 2) (by rw [← qdet_two, toSL_qdet, map_one]))
-    (slLift (toDet R q 1) (by rw [qdet_two, toDet_qdet2, map_one]))
+    (detLift (toSL R q 2) (by rw [← qdet_two_eq_qdet2, toSL_qdet, map_one]))
+    (slLift (toDet R q 1) (by rw [qdet_two_eq_qdet2, toDet_qdet2, map_one]))
     (slHom_ext fun i j => by
       change detLift _ _ (slLift _ _ (toSL R q 2 (x R q 2 i j))) = toSL R q 2 (x R q 2 i j)
       rw [slLift_toSL, detLift_toDet])

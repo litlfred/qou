@@ -1,11 +1,10 @@
 import MathlibExt.QuantumCasimir.ModuleCategory
-import MathlibExt.QuantumCasimir.AllTypes
 
 /-!
 # Quantum group modules are not tensor-equivalent to modules of the Lie algebra
 
 Let `A` be a nontrivial commutative ring and `q` a unit such that the `q_i − q_i⁻¹` and the `[m]_{q_i}`, `m ≠ 0`, are
-units (over a field: `q` is not a root of unity). The category of finitely generated weight modules of the quantum group
+units (over a field: `q` is not a root of unity, `QWt.exists_rmatrix`). The category of finitely generated weight modules of the quantum group
 has no symmetry (`isEmpty_symmetricCategory`). So no fully faithful monoidal functor maps it to a symmetric monoidal
 category (`not_monoidal_to_symmetric`), and it is not tensor-equivalent to the category of modules of the Lie algebra,
 over any ring and for any Cartan matrix (`not_tensor_equivalent`). The two have the same weight multiplicities and the
@@ -123,18 +122,6 @@ theorem not_tensor_equivalent [Nontrivial A] [Nonempty I] (h : Good A q a d) [Te
     {J : Type} [DecidableEq J] [Fintype J] {B : Type*} [CommRing B] {b : J → J → ℤ} {e : J → ℕ}
     [TensorClosed (1 : Bˣ) b e] (F : QRep q a d ≌ QRep (1 : Bˣ) b e) : IsEmpty F.functor.Monoidal :=
   ⟨fun _ => not_monoidal_to_symmetric h F.functor⟩
-
-/-- **The case of a field**: if `q` is not a root of unity, the finite-dimensional type-1 modules of the quantum group
-and the finite-dimensional modules of the Lie algebra are monoidal categories, and no equivalence between them is
-monoidal. -/
-theorem not_tensor_equivalent_field {L : Type u} [Field L] {q : Lˣ} (h : FinType a d) (hoff : ∀ i j, i ≠ j → a i j ≤ 0)
-    [Nonempty I] (hq : ∀ n : ℕ, 0 < n → (q : L) ^ n ≠ 1) :
-    ∃ (_ : TensorClosed q a d) (_ : TensorClosed (1 : Lˣ) a d),
-      ∀ F : QRep q a d ≌ QRep (1 : Lˣ) a d, IsEmpty F.functor.Monoidal :=
-  have hG : Good L q a d := (QWt.exists_rmatrix h hoff hq).1
-  letI := hG.tensorClosed
-  letI := tensorClosed_one (A := L) h.symm
-  ⟨inferInstance, inferInstance, fun F => not_tensor_equivalent hG F⟩
 
 /-- **`prop:quantum-modules-no-symmetry`**: the modules of the quantum group form a monoidal category that has no
 symmetry, no fully faithful monoidal functor to a symmetric monoidal category, and no monoidal equivalence with the

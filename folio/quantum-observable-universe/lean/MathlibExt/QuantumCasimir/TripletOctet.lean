@@ -124,17 +124,17 @@ lemma op_bv (g : Fin 3 → Option (Fin 3)) (b : Fin 3) : op g (bv A b) = (g b).e
   | none => simp
   | some b' => simp [bv, Pi.single_apply, eq_comm]
 
-lemma end_ext {S T : Module.End A (Fin 3 → A)} (h : ∀ b, S (bv A b) = T (bv A b)) : S = T :=
+lemma end_bv_ext {S T : Module.End A (Fin 3 → A)} (h : ∀ b, S (bv A b) = T (bv A b)) : S = T :=
   LinearMap.pi_ext' fun b => LinearMap.ext_ring (h b)
 
 lemma op_mul (g g' : Fin 3 → Option (Fin 3)) : (op g * op g' : Module.End A (Fin 3 → A)) = op fun b => (g' b).bind g :=
-  end_ext fun b => by
+  end_bv_ext fun b => by
     rw [Module.End.mul_apply, op_bv, op_bv]
     cases g' b with
     | none => simp
     | some b' => exact op_bv g b'
 
-lemma op_none : (op fun _ => none : Module.End A (Fin 3 → A)) = 0 := end_ext fun b => by rw [op_bv]; rfl
+lemma op_none : (op fun _ => none : Module.End A (Fin 3 → A)) = 0 := end_bv_ext fun b => by rw [op_bv]; rfl
 
 /-- The projection to the weight `μ`, for given weights of the basis vectors. -/
 def pr (wt : Fin 3 → Fin 2 → ℤ) (μ : Fin 2 → ℤ) : Module.End A (Fin 3 → A) :=
@@ -172,7 +172,7 @@ def ofTable (q : Aˣ) (wt : Fin 3 → Fin 2 → ℤ) (up dn : Fin 2 → Fin 3 �
     F := fun i => op (dn i)
     S := Finset.univ.image wt
     P := pr wt
-    P_mul := fun μ ν => end_ext fun b => by
+    P_mul := fun μ ν => end_bv_ext fun b => by
       rw [Module.End.mul_apply, pr_bv]
       by_cases h : wt b = ν
       · by_cases h' : μ = ν
@@ -182,21 +182,21 @@ def ofTable (q : Aˣ) (wt : Fin 3 → Fin 2 → ℤ) (up dn : Fin 2 → Fin 3 �
         by_cases h' : μ = ν
         · rw [if_pos h', pr_bv, if_neg (by rwa [h'])]
         · rw [if_neg h']; rfl
-    P_sum := end_ext fun b => by
+    P_sum := end_bv_ext fun b => by
       rw [LinearMap.sum_apply]
       simp_rw [pr_bv]
       rw [Finset.sum_ite_eq, if_pos (Finset.mem_image_of_mem _ (Finset.mem_univ _))]; rfl
-    E_P := fun i μ => end_ext fun b => by
+    E_P := fun i μ => end_bv_ext fun b => by
       rw [Module.End.mul_apply, Module.End.mul_apply, pr_bv, op_bv]
       cases h : up i b with
       | none => split_ifs <;> simp [op_bv, h]
       | some c => simp only [Option.elim, pr_bv, hup i b c h, add_left_inj]; split_ifs <;> simp [op_bv, h]
-    F_P := fun i μ => end_ext fun b => by
+    F_P := fun i μ => end_bv_ext fun b => by
       rw [Module.End.mul_apply, Module.End.mul_apply, pr_bv, op_bv]
       cases h : dn i b with
       | none => split_ifs <;> simp [op_bv, h]
       | some c => simp only [Option.elim, pr_bv, hdn i b c h, sub_left_inj]; split_ifs <;> simp [op_bv, h]
-    EF := fun i j μ => end_ext fun b => by
+    EF := fun i j μ => end_bv_ext fun b => by
       rw [Module.End.mul_apply, pr_bv]
       by_cases hb : wt b = μ
       · subst hb

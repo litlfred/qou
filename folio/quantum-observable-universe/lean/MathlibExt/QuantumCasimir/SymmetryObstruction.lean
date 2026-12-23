@@ -8,7 +8,7 @@ Let `V` have highest weight `λ` with `λ_i = 1`, highest-weight vector `v`, and
   `w = t v ⊗ f − f ⊗ v`
 
 is killed by every `E_j`. Let `s` be an endomorphism of the module `V ⊗ V` with `s² = 1`. The weights leave only two
-unknowns (`exists_form`): with `F_i (v ⊗ v) = f ⊗ v + t⁻¹ v ⊗ f`,
+unknowns (`exists_symmetry_form`): with `F_i (v ⊗ v) = f ⊗ v + t⁻¹ v ⊗ f`,
 
   `s (v ⊗ v) = c v ⊗ v`,  `s (v ⊗ f) = c v ⊗ f + b w`,  `s (f ⊗ v) = c f ⊗ v − t⁻¹ b w`.
 
@@ -164,7 +164,7 @@ lemma sing_E {hT : TensorSerre ρ ρ} (hv : ρ.IsHighest lam v) (hi : lam i = 1)
   · rw [tmul_zero, zero_tmul, smul_zero, sub_zero]
 
 /-- An endomorphism of the module `V ⊗ V` on the vectors of weight `2λ` and `2λ − α_i`. -/
-lemma exists_form {hT : TensorSerre ρ ρ} (h : FinType a d) (hv : ρ.IsHighest lam v) (hi : lam i = 1)
+lemma exists_symmetry_form {hT : TensorSerre ρ ρ} (h : FinType a d) (hv : ρ.IsHighest lam v) (hi : lam i = 1)
     {φ : M →ₗ[A] A} (hφ : φ v = 1) {s : Module.End A (M ⊗[A] M)} (hc : (ρ.tensorOf ρ hs hT).Comm s) :
     ∃ b c : A, s (v ⊗ₜ v) = c • v ⊗ₜ v ∧ s (v ⊗ₜ ρ.F i v) = c • v ⊗ₜ ρ.F i v + b • sing ρ i v ∧
       s (ρ.F i v ⊗ₜ v) = c • ρ.F i v ⊗ₜ v - (((q ^ d i)⁻¹ : Aˣ) : A) • b • sing ρ i v := by
@@ -200,7 +200,7 @@ theorem sq_eq_zero_of_symmetry {hT : TensorSerre ρ ρ} (h : FinType a d) (hv : 
     (hz : s.lTensor M (TensorProduct.assoc A M M M (s.rTensor M ((TensorProduct.assoc A M M M).symm
       (v ⊗ₜ sing ρ i v)))) = z • TensorProduct.assoc A M M M (sing ρ i v ⊗ₜ v)) :
     (((q ^ d i : Aˣ) : A) - (((q ^ d i)⁻¹ : Aˣ) : A)) ^ 2 = 0 := by
-  obtain ⟨b, c, h1, h2, h3⟩ := exists_form h hv hi hφ hc
+  obtain ⟨b, c, h1, h2, h3⟩ := exists_symmetry_form h hv hi hφ hc
   -- coordinates for `v` and `F_i v`
   let φ' : M →ₗ[A] A := φ ∘ₗ ρ.P lam
   let ψ : M →ₗ[A] A := φ' ∘ₗ ρ.E i
