@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T09:00:00Z
+updated_at: 2026-12-23T09:59:00Z
 parent: qou-9nnz
 ---
 
@@ -176,3 +176,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23T08:01:00Z (antigravity swarm):** Batch 12 Ready PR **`#18130`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch12-al-qbeta-2026-12-23`, head `85c65947f492`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 210 open PRs): **13/13 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-49` fields; repo total `476 -> 463` witnesses / `9,251 -> 9,202` fields)**, exhausting 100% of fast/moderate (`<=30s`) clean open-PR-free scalar producers across `qbeta/`, `probes/[a-l]*`, and root `[a-l]*.py`.
 
 - **2026-12-23T09:00:00Z (antigravity swarm):** Batch 13 Ready PR **`#18165`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch13-mz-subfolders-2026-12-23`, head `ce3256687`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 166 open PRs): **12/12 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-59` fields)**, exhausting 100% of fast/moderate (`<=45s`) clean `f64_into_mpmath_audit`-free open-PR-free scalar producers across `probes/[m-z]*`, root `[m-z]*.py`, and non-`qbeta`/non-`probes` subfolders.
+
+- **2026-12-23T09:59:00Z (antigravity swarm):** Batch 15 Ready PR **`#18214`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch15-moderate-mz-2026-12-23`, head `e7e6538d5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): **7/7 moderate/unblocked `[m-z]` & subfolder scalar witnesses cleared to `0` raw float64 fields (`-68` fields)** (`wlambda_covariance_epic_phase3` `25->0`, `whitehead_saddle` `16->0`, `xq_habiro_element_search_probe` `7->0`, `meson_em_residual_alpha_em` `6->0` removing catastrophic f64 cancellation, `quintic_zeta5_monodromy_phase` `6->0`, `bring_polarized_epstein_determinant_probe` `6->0`, `alpha_em_b3_conformal_inheritance_probe` `2->0`). Exhausts all `<=120s` clean scalar producers in `[m-z]`/subfolders.
