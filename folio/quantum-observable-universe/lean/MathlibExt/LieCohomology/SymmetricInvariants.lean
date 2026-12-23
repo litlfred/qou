@@ -600,47 +600,84 @@ noncomputable def cycleValues : (B.selfAdjointSubmodule [⋀^Fin n]→ₗ[R] M) 
   map_add' f f' := funext fun _ => AlternatingMap.add_apply f f' _
   map_smul' c f := funext fun _ => AlternatingMap.smul_apply f c _
 
+omit [LieRingModule (Module.End R V) M] [LieModule R (Module.End R V) M]
+  [LieModule.IsTrivial (Module.End R V) M] in
+/-- The cycle values of the restriction of an `End(V)`-invariant form. -/
+theorem cycleValues_restrict {m : signClassFunctions R M (Fin n)}
+    (h2 : ∀ x : M, (2 : ℕ) • x = 0 → x = 0) (p : DistinctOneModFour (Fintype.card (Fin n))) :
+    cycleValues hB e ((altInvariantEquiv b e h2 m : Module.End R V [⋀^Fin n]→ₗ[R] M).compLinearMap
+      B.selfAdjointSubmodule.subtype) p =
+        numInvariant (repr p.1 : Perm (Fin n)) • (m : Perm (Fin n) → M) (repr p.1) := by
+  refine ofCoeffs_sym_of_oneModFour hB e m.2 (repr p.1) fun k hk => p.2.2 k ?_
+  rw [← partition_repr p.1, parts_partition]
+  exact Multiset.mem_add.mpr (Or.inl hk)
+
+omit [LieRingModule (Module.End R V) M] [LieModule R (Module.End R V) M]
+  [LieModule.IsTrivial (Module.End R V) M] in
+include hu in
+/-- Every family of values is that of an `End(V)`-invariant form. -/
+theorem exists_cycleValues_restrict (h2 : ∀ x : M, (2 : ℕ) • x = 0 → x = 0)
+    (φ : DistinctOneModFour (Fintype.card (Fin n)) → M) :
+    ∃ m : signClassFunctions R M (Fin n), cycleValues hB e
+      ((altInvariantEquiv b e h2 m : Module.End R V [⋀^Fin n]→ₗ[R] M).compLinearMap
+        B.selfAdjointSubmodule.subtype) = φ := by
+  have hN : ∀ σ : Perm (Fin n), ∃ v : R, (numInvariant σ : R) * v = 1 := fun σ => by
+    obtain ⟨r, hr⟩ := exists_numInvariant_eq σ
+    rw [hr, Nat.cast_pow, Nat.cast_ofNat]
+    exact (hu.pow r).exists_right_inv
+  choose v hv using hN
+  let ψ : OddDistinct (Fintype.card (Fin n)) → M := fun q =>
+    if hq : ∀ i ∈ q.1.parts, i % 4 = 1 then v (repr q.1) • φ ⟨q.1, q.2, hq⟩ else 0
+  refine ⟨(signClassEquiv (R := R) (α := Fin n) h2).symm ψ, funext fun p => ?_⟩
+  have hmp : (((signClassEquiv (R := R) (α := Fin n) h2).symm ψ : signClassFunctions R M (Fin n)) :
+      Perm (Fin n) → M) (repr p.1) = v (repr p.1) • φ p := by
+    have := congrFun ((signClassEquiv (R := R) (α := Fin n) h2).apply_symm_apply ψ) ⟨p.1, p.2.1⟩
+    exact this.trans (dif_pos p.2.2)
+  rw [cycleValues_restrict, hmp, ← Nat.cast_smul_eq_nsmul R, smul_smul, hv, one_smul]
+
+omit [LieModule R (Module.End R V) M] [LieModule.IsTrivial (Module.End R V) M] in
+include hrefl hmod in
+/-- An invariant form with zero cycle values is zero. -/
+theorem eq_zero_of_cycleValues {f : B.selfAdjointSubmodule [⋀^Fin n]→ₗ[R] M}
+    (hf : f ∈ (hB.isSymmetricPair T hu horth).invForms n) (h0 : cycleValues hB e f = 0) :
+    f = 0 := by
+  have h2 : ∀ x : M, (2 : ℕ) • x = 0 → x = 0 := eq_zero_of_two_nsmul_of_isUnit hu
+  obtain ⟨h₁, h₂⟩ := hf
+  have hO := isOrthogonalFun_labelFun hB _ h₁
+  refine eq_zero_of_cycleValue hB e hO h2 hu
+    (isEvenFun_labelFun hB _ h2 hrefl hmod h₂) fun σ => ?_
+  by_cases hσ : σ.partition ∈ Nat.Partition.oddDistincts (Fintype.card (Fin n)) ∧
+      ∀ i ∈ σ.partition.parts, i % 4 = 1
+  · obtain ⟨τ, hτ⟩ := exists_conj_repr σ
+    have h₀ : cycleValue hB e f (repr σ.partition) = 0 := congrFun h0 ⟨_, hσ⟩
+    rw [← hτ, cycleValue_conj hB e hO h2, h₀, smul_zero]
+  · exact cycleValue_eq_zero hB e hO h2 σ hσ
+
 /-- **The invariant forms on self-adjoint endomorphisms in the stable range.** -/
 noncomputable def orthogonalFormsEquiv :
     (hB.isSymmetricPair T hu horth).invForms n ≃ₗ[R]
       (DistinctOneModFour (Fintype.card (Fin n)) → M) :=
   LinearEquiv.ofBijective
     (cycleValues hB e ∘ₗ ((hB.isSymmetricPair T hu horth).invForms n).subtype) <| by
-    have h2 : ∀ x : M, (2 : ℕ) • x = 0 → x = 0 := eq_zero_of_two_nsmul_of_isUnit hu
     constructor
     · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      rintro ⟨f, h₁, h₂⟩ hf
-      have hO := isOrthogonalFun_labelFun hB _ h₁
-      refine Subtype.ext (eq_zero_of_cycleValue hB e hO h2 hu
-        (isEvenFun_labelFun hB _ h2 hrefl hmod h₂) fun σ => ?_)
-      by_cases hσ : σ.partition ∈ Nat.Partition.oddDistincts (Fintype.card (Fin n)) ∧
-          ∀ i ∈ σ.partition.parts, i % 4 = 1
-      · obtain ⟨τ, hτ⟩ := exists_conj_repr σ
-        have h₀ : cycleValue hB e f (repr σ.partition) = 0 := congrFun hf ⟨_, hσ⟩
-        rw [← hτ, cycleValue_conj hB e hO h2, h₀, smul_zero]
-      · exact cycleValue_eq_zero hB e hO h2 σ hσ
+      exact fun f hf => Subtype.ext (eq_zero_of_cycleValues hB T e hu horth hrefl hmod f.2 hf)
     · intro φ
-      have hN : ∀ σ : Perm (Fin n), ∃ v : R,
-          (numInvariant σ : R) * v = 1 := fun σ => by
-        obtain ⟨r, hr⟩ := exists_numInvariant_eq σ
-        rw [hr, Nat.cast_pow, Nat.cast_ofNat]
-        exact (hu.pow r).exists_right_inv
-      choose v hv using hN
-      let m := (signClassEquiv (R := R) (α := Fin n) h2).symm fun q =>
-        if hq : ∀ i ∈ q.1.parts, i % 4 = 1 then v (repr q.1) • φ ⟨q.1, q.2, hq⟩ else 0
-      refine ⟨⟨_, restrict_mem_invForms hB T e hu horth hmod (altInvariantEquiv b e h2 m)⟩,
-        funext fun p => ?_⟩
-      have h4 : ∀ k ∈ (repr p.1 : Perm (Fin n)).cycleType, k % 4 = 1 := fun k hk =>
-        p.2.2 k (by
-          rw [← partition_repr p.1, parts_partition]
-          exact Multiset.mem_add.mpr (Or.inl hk))
-      have hmp : (m : Perm (Fin n) → M) (repr p.1) = v (repr p.1) • φ p := by
-        have := congrFun ((signClassEquiv (R := R) (α := Fin n) h2).apply_symm_apply fun q =>
-          if hq : ∀ i ∈ q.1.parts, i % 4 = 1 then v (repr q.1) • φ ⟨q.1, q.2, hq⟩ else 0)
-          ⟨p.1, p.2.1⟩
-        exact this.trans (dif_pos p.2.2)
-      refine (ofCoeffs_sym_of_oneModFour hB e m.2 (repr p.1) h4).trans ?_
-      rw [hmp, ← Nat.cast_smul_eq_nsmul R, smul_smul, hv, one_smul]
+      obtain ⟨m, hm⟩ := exists_cycleValues_restrict hB e hu (eq_zero_of_two_nsmul_of_isUnit hu) φ
+      exact ⟨⟨_, restrict_mem_invForms hB T e hu horth hmod _⟩, hm⟩
+
+omit [LieModule R (Module.End R V) M] [LieModule.IsTrivial (Module.End R V) M] in
+include hrefl hmod in
+/-- An invariant form on self-adjoint endomorphisms is the restriction of an `End(V)`-invariant
+form. -/
+theorem exists_restrict_eq (f : (hB.isSymmetricPair T hu horth).invForms n) :
+    ∃ m : signClassFunctions R M (Fin n), (altInvariantEquiv b e
+      (eq_zero_of_two_nsmul_of_isUnit hu) m : Module.End R V [⋀^Fin n]→ₗ[R] M).compLinearMap
+        B.selfAdjointSubmodule.subtype = f := by
+  obtain ⟨m, hm⟩ := exists_cycleValues_restrict hB e hu (eq_zero_of_two_nsmul_of_isUnit hu)
+    (cycleValues hB e (f : B.selfAdjointSubmodule [⋀^Fin n]→ₗ[R] M))
+  exact ⟨m, congrArg Subtype.val ((orthogonalFormsEquiv hB T e hu horth hrefl hmod).injective
+    (a₁ := ⟨_, restrict_mem_invForms hB T e hu horth hmod _⟩) hm)⟩
 
 /-- **The cohomology of `𝔤𝔩(V)` relative to the orthogonal group**, in degrees up to the rank of
 `V`, for trivial coefficients: the functions from the partitions of `n` into distinct parts
@@ -716,6 +753,17 @@ def orthogonalSymmetries : Symmetries R (Module.End R V) M (orthogonalGroup B) w
   onMod _ := LinearMap.id
   compat g X m := by rw [trivial_lie_zero, trivial_lie_zero, map_zero]
 
+omit hB [LieModule R (Module.End R V) M] in
+theorem orthogonalSymmetries_inner (g : orthogonalGroup B) : ∃ u : (Module.End R V)ˣ,
+    (∀ x y, B ((u : Module.End R V) x) ((u : Module.End R V) y) = B x y) ∧
+      ∀ X, (orthogonalSymmetries M B).onLie g X = u * X * (u⁻¹ : (Module.End R V)ˣ) :=
+  ⟨(g : (Module.End R V)ˣ)⁻¹, (orthogonalGroup B).inv_mem g.2, fun X => by rw [inv_inv]; rfl⟩
+
+omit [Fintype ι] [LieModule R (Module.End R V) M] in
+theorem orthogonalSymmetries_refl (i : ι) :
+    ∃ g, ∀ X, (orthogonalSymmetries M B).onLie g X = refl b i * X * refl b i :=
+  ⟨⟨reflUnit b i, reflUnit_mem hB i⟩, fun _ => rfl⟩
+
 variable (M) in
 /-- **The cohomology of `𝔤𝔩(V)` relative to the orthogonal group `O(B)`**, in degrees up to the
 rank of `V`, for trivial coefficients: the functions from the partitions of `n` into distinct parts
@@ -724,10 +772,7 @@ noncomputable def relCohomologyOrthogonalGroupEquiv {n : ℕ} (e : Fin n ↪ ι)
     relCohomology (skewAdjointLieSubalgebra B) (orthogonalSymmetries M B) n ≃ₗ[R]
       (DistinctOneModFour (Fintype.card (Fin n)) → M) :=
   relCohomologyOrthogonalEquiv hB (orthogonalSymmetries M B) e hu
-    (fun g => ⟨(g : (Module.End R V)ˣ)⁻¹, (orthogonalGroup B).inv_mem g.2, fun X => by
-      rw [inv_inv]; rfl⟩)
-    (fun i => ⟨⟨reflUnit b i, reflUnit_mem hB i⟩, fun _ => rfl⟩)
-    fun _ _ => rfl
+    orthogonalSymmetries_inner (orthogonalSymmetries_refl hB) fun _ _ => rfl
 
 end Group
 
