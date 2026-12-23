@@ -1715,6 +1715,7 @@ import QOU.Core.TwoBlockUnits
 import QOU.Core.TwoBridgeCorners
 import QOU.Core.TwoBridgeDiagram
 import QOU.Core.TwoBridgeEdgeClasses
+import QOU.Core.TwoBridgeEdgeCount
 import QOU.Core.TwoBridgeEdgeGlue
 import QOU.Core.TwoBridgeEdges
 import QOU.Core.TwoBridgeSegments
