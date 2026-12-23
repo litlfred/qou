@@ -3543,6 +3543,7 @@ import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 import QOU.BraidsAndKnots.GenBraid.InnerStab
 import QOU.BraidsAndKnots.GenBraid.MarkovHard
 import QOU.BraidsAndKnots.GenBraid.LinkTypes
+import QOU.BraidsAndKnots.GenBraid.SkeinBackward
 import QOU.BraidsAndKnots.GenBraid.SkeinForward
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
@@ -5929,6 +5930,9 @@ import BraidKnotOctonion.Topology.PL.Skein.Slim
 import BraidKnotOctonion.Topology.PL.Skein.Meet
 import BraidKnotOctonion.Topology.PL.Skein.MeetClean
 import BraidKnotOctonion.Topology.PL.Skein.MeetTied
+import BraidKnotOctonion.Topology.PL.Skein.MeetData
+import BraidKnotOctonion.Topology.PL.Skein.MeetWord
+import BraidKnotOctonion.Topology.PL.Skein.Sector
 import BraidKnotOctonion.Topology.PL.Skein.Tied
 import BraidKnotOctonion.Topology.PL.Skein.Triple
 import BraidKnotOctonion.Topology.PL.Skein.Unbend
