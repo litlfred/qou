@@ -4,7 +4,7 @@
   "computation": "aomega-m3-pretzel-gz-blocks-index",
   "engine": "python+fractions+sympy+mpmath",
   "scriptFile": "aomega_m3_pretzel_gz_blocks_index_probe.py",
-  "computedAt": "2026-12-20T22:12:01.900988+00:00",
+  "computedAt": "2026-12-22T20:33:08.234996+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -257,9 +257,9 @@
       "abs_ratio": "0.63340911275"
     }
   ],
-  "scriptHash": "b54ed310f968",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "scriptHash": "227bcd42ba1c",
+  "scriptCommitSha": "ab80371db2065bd8005fbeb39c884619dcda07f3",
+  "commitSha": "ab80371db2065bd8005fbeb39c884619dcda07f3",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

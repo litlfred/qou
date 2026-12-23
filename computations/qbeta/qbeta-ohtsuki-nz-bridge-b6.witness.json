@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:15:53.224108+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:06:12.525070+00:00",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "assertions": [
     {
       "name": "a2_matches_proved",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1001,
+  "durationMs": 1502,
   "computation": "qbeta-ohtsuki-nz-bridge-b6",
   "scriptFile": "qbeta_ohtsuki_nz_bridge_b6_probe.py",
-  "scriptHash": "9a4a854ae5bb",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "6907e29d3b0e",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

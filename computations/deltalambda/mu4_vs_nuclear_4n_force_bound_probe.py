@@ -91,7 +91,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
@@ -184,16 +184,16 @@ def main() -> int:
         "No Δ_λ, no μ fitted, nothing wired.")
     wb.set_content_block("conj:binding-manybody-eq-jet-filtration")
     wb.add_data("mu4_physical_plausibility", {
-        "mu4_in_B_D_units": float(MU4),
-        "B_D_MeV": float(B_D), "B_4He_MeV": float(B_4HE),
-        "mu4_MeV": float(mu4_mev),
-        "mu4_as_fraction_of_B4He": float(frac),
-        "lit_srg_induced_4N_MeV": float(SRG_4N_MEV),
-        "lit_n3lo_4N_MeV": float(N3LO_4N_MEV),
-        "excess_over_n3lo": float(r_n3lo), "excess_over_srg": float(r_srg),
-        "s4": float(S4), "g4": float(G4),
-        "s4_MeV": float(S4 * B_D), "g4_MeV": float(G4 * B_D),
-        "s4_as_fraction_of_B4He": float(S4 * B_D / B_4HE),
+        "mu4_in_B_D_units": fmt(MU4),
+        "B_D_MeV": fmt(B_D), "B_4He_MeV": fmt(B_4HE),
+        "mu4_MeV": fmt(mu4_mev),
+        "mu4_as_fraction_of_B4He": fmt(frac),
+        "lit_srg_induced_4N_MeV": fmt(SRG_4N_MEV),
+        "lit_n3lo_4N_MeV": fmt(N3LO_4N_MEV),
+        "excess_over_n3lo": fmt(r_n3lo), "excess_over_srg": fmt(r_srg),
+        "s4": fmt(S4), "g4": fmt(G4),
+        "s4_MeV": fmt(S4 * B_D), "g4_MeV": fmt(G4 * B_D),
+        "s4_as_fraction_of_B4He": fmt(S4 * B_D / B_4HE),
         "references": [
             "[jurgenson2009srg] Jurgenson, Navratil, Furnstahl, PRL 103, 082501 (2009), arXiv:0905.1873",
             "Platter, Hammer, Meissner, arXiv:nucl-th/0409040",

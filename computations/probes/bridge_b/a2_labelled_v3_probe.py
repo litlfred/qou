@@ -2,7 +2,9 @@
 import sympy as sp
 from sympy import kronecker_product as kp
 from mpmath import mp, mpf, catalan
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps(max(40, mp.dps))
 q = sp.symbols('q', positive=True)
 h = q - 1/q
 R = sp.Matrix([[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]])

@@ -86,10 +86,9 @@ _spec = importlib.util.spec_from_file_location(
 _ggm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_ggm)
 
-mp.mp.dps = 60
-
 NTERM = 4000          # series-term cap; loops break on term < 1e-(dps+5)
-_TINY = mp.mpf(10) ** (-mp.mp.dps - 5)
+with mp.workdps(max(60, mp.mp.dps)):
+    _TINY = mp.mpf(10) ** (-mp.mp.dps - 5)
 
 
 def qpoch_inf(a, q):
@@ -227,6 +226,11 @@ def Z_eq44(tau, ordmax=None):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" A_ω deformed leg, tranche A — GGM §5.2 4₁ holomorphic blocks, certified")
     print("=" * 78)

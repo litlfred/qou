@@ -81,7 +81,7 @@ theorem seifert_ratio (c V3 V5 : R) (hc : IsUnit c) (h2 : IsUnit (2 : R)) (h3 : 
 `r = V_S(T(2,5))/V_S(T(2,3))` satisfies `5 r = 9`, and the model ratio
 `tr ρ(σ₁⁵) · r²` satisfies `25 · tr ρ(σ₁⁵) · r² = 81 (q⁵ − qi⁵)`, i.e. it equals
 `(81/25)(q⁵ − q⁻⁵)` wherever `5` is invertible. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/meson-kaon-pion-hecke-seifert.md
 theorem meson_kaon_pion_hecke_seifert (q qi c V3 V5 : R) (hq : q * qi = 1) (hc : IsUnit c)
     (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
     (hV3 : IsSeifertVol c 3 V3) (hV5 : IsSeifertVol c 5 V5) :

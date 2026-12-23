@@ -41,7 +41,15 @@ def S(a, b):
 
 m_p = float(S(mu_u, mu_u) + 2 * S(mu_u, mu_d))
 m_n = float(2 * S(mu_u, mu_d) + S(mu_d, mu_d))
-m_e = M_E_MEV
+m_e = float(M_E_MEV)
+
+from decimal import Decimal as _Decimal  # noqa: E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402
+
+
+def _ame2020_ba(sym: str, a: int) -> float:
+    return float(_Decimal(_nuclide(f"{sym}{a}").ame2020("binding_energy_per_A_keV")) / 1000)
+
 
 # (Z, A, symbol, name, B/A MeV from AME2020)
 # Most stable isotope for each element, B/A from AME2020
@@ -80,7 +88,7 @@ elements = [
     (32,  74, "Ge",  "Germanium",     _NI.AME2020_BA_Ge74_MEV),
     (33,  75, "As",  "Arsenic",       _NI.AME2020_BA_As75_MEV),
     (34,  80, "Se",  "Selenium",      _NI.AME2020_BA_Se80_MEV),
-    (35,  79, "Br",  "Bromine",       8.6961),
+    (35,  79, "Br",  "Bromine",       _ame2020_ba("Br", 79)),
     (36,  84, "Kr",  "Krypton",       _NI.AME2020_BA_Kr84_MEV),
     (37,  85, "Rb",  "Rubidium",      _NI.AME2020_BA_Rb85_MEV),
     (38,  88, "Sr",  "Strontium",     _NI.AME2020_BA_Sr88_MEV),
@@ -88,19 +96,19 @@ elements = [
     (40,  90, "Zr",  "Zirconium",     _NI.AME2020_BA_Zr90_MEV),
     (41,  93, "Nb",  "Niobium",       _NI.AME2020_BA_Nb93_MEV),
     (42,  98, "Mo",  "Molybdenum",    _NI.AME2020_BA_Mo98_MEV),
-    (43,  98, "Tc",  "Technetium",    8.5937),
+    (43,  98, "Tc",  "Technetium",    _ame2020_ba("Tc", 98)),
     (44, 102, "Ru",  "Ruthenium",     _NI.AME2020_BA_Ru102_MEV),
     (45, 103, "Rh",  "Rhodium",       _NI.AME2020_BA_Rh103_MEV),
-    (46, 106, "Pd",  "Palladium",     8.5670),
+    (46, 106, "Pd",  "Palladium",     _ame2020_ba("Pd", 106)),
     (47, 107, "Ag",  "Silver",        _NI.AME2020_BA_Ag107_MEV),
-    (48, 114, "Cd",  "Cadmium",       8.5398),
+    (48, 114, "Cd",  "Cadmium",       _ame2020_ba("Cd", 114)),
     (49, 115, "In",  "Indium",        _NI.AME2020_BA_In115_MEV),
     (50, 120, "Sn",  "Tin",           _NI.AME2020_BA_Sn120_MEV),
     (51, 121, "Sb",  "Antimony",      _NI.AME2020_BA_Sb121_MEV),
-    (52, 130, "Te",  "Tellurium",     8.4390),
+    (52, 130, "Te",  "Tellurium",     _ame2020_ba("Te", 130)),
     (53, 127, "I",   "Iodine",        _NI.AME2020_BA_I127_MEV),
     (54, 132, "Xe",  "Xenon",         _NI.AME2020_BA_Xe132_MEV),
-    (55, 133, "Cs",  "Caesium",       8.4100),
+    (55, 133, "Cs",  "Caesium",       _ame2020_ba("Cs", 133)),
     (56, 138, "Ba",  "Barium",        _NI.AME2020_BA_Ba138_MEV),
     (57, 139, "La",  "Lanthanum",     _NI.AME2020_BA_La139_MEV),
     (58, 140, "Ce",  "Cerium",        _NI.AME2020_BA_Ce140_MEV),
@@ -109,34 +117,34 @@ elements = [
     (61, 145, "Pm",  "Promethium",    _NI.AME2020_BA_Pm145_MEV),
     (62, 152, "Sm",  "Samarium",      _NI.AME2020_BA_Sm152_MEV),
     (63, 153, "Eu",  "Europium",      _NI.AME2020_BA_Eu153_MEV),
-    (64, 158, "Gd",  "Gadolinium",    8.2140),
-    (65, 159, "Tb",  "Terbium",       8.1990),
-    (66, 164, "Dy",  "Dysprosium",    8.1865),
-    (67, 165, "Ho",  "Holmium",       8.1710),
-    (68, 166, "Er",  "Erbium",        8.1690),
-    (69, 169, "Tm",  "Thulium",       8.1460),
-    (70, 174, "Yb",  "Ytterbium",     8.1280),
-    (71, 175, "Lu",  "Lutetium",      8.1165),
-    (72, 180, "Hf",  "Hafnium",       8.0985),
-    (73, 181, "Ta",  "Tantalum",      8.0870),
-    (74, 184, "W",   "Tungsten",      8.0639),
-    (75, 187, "Re",  "Rhenium",       8.0390),
-    (76, 192, "Os",  "Osmium",        8.0194),
-    (77, 193, "Ir",  "Iridium",       8.0060),
-    (78, 195, "Pt",  "Platinum",      7.9930),
-    (79, 197, "Au",  "Gold",          7.9759),
-    (80, 202, "Hg",  "Mercury",       7.9530),
-    (81, 205, "Tl",  "Thallium",      7.9370),
+    (64, 158, "Gd",  "Gadolinium",    _ame2020_ba("Gd", 158)),
+    (65, 159, "Tb",  "Terbium",       _ame2020_ba("Tb", 159)),
+    (66, 164, "Dy",  "Dysprosium",    _ame2020_ba("Dy", 164)),
+    (67, 165, "Ho",  "Holmium",       _ame2020_ba("Ho", 165)),
+    (68, 166, "Er",  "Erbium",        _ame2020_ba("Er", 166)),
+    (69, 169, "Tm",  "Thulium",       _ame2020_ba("Tm", 169)),
+    (70, 174, "Yb",  "Ytterbium",     _ame2020_ba("Yb", 174)),
+    (71, 175, "Lu",  "Lutetium",      _ame2020_ba("Lu", 175)),
+    (72, 180, "Hf",  "Hafnium",       _ame2020_ba("Hf", 180)),
+    (73, 181, "Ta",  "Tantalum",      _ame2020_ba("Ta", 181)),
+    (74, 184, "W",   "Tungsten",      _ame2020_ba("W", 184)),
+    (75, 187, "Re",  "Rhenium",       _ame2020_ba("Re", 187)),
+    (76, 192, "Os",  "Osmium",        _ame2020_ba("Os", 192)),
+    (77, 193, "Ir",  "Iridium",       _ame2020_ba("Ir", 193)),
+    (78, 195, "Pt",  "Platinum",      _ame2020_ba("Pt", 195)),
+    (79, 197, "Au",  "Gold",          _ame2020_ba("Au", 197)),
+    (80, 202, "Hg",  "Mercury",       _ame2020_ba("Hg", 202)),
+    (81, 205, "Tl",  "Thallium",      _ame2020_ba("Tl", 205)),
     (82, 208, "Pb",  "Lead",          _NI.AME2020_BA_Pb208_MEV),
     (83, 209, "Bi",  "Bismuth",       _NI.AME2020_BA_Bi209_MEV),
     (84, 209, "Po",  "Polonium",      _NI.AME2020_BA_Po209_MEV),
-    (85, 210, "At",  "Astatine",      7.8147),
-    (86, 222, "Rn",  "Radon",         7.7227),
-    (87, 223, "Fr",  "Francium",      7.7095),
+    (85, 210, "At",  "Astatine",      _ame2020_ba("At", 210)),
+    (86, 222, "Rn",  "Radon",         _ame2020_ba("Rn", 222)),
+    (87, 223, "Fr",  "Francium",      _ame2020_ba("Fr", 223)),
     (88, 226, "Ra",  "Radium",        _NI.AME2020_BA_Ra226_MEV),
     (89, 227, "Ac",  "Actinium",      _NI.AME2020_BA_Ac227_MEV),
     (90, 232, "Th",  "Thorium",       _NI.AME2020_BA_Th232_MEV),
-    (91, 231, "Pa",  "Protactinium",  7.6138),
+    (91, 231, "Pa",  "Protactinium",  _ame2020_ba("Pa", 231)),
     (92, 238, "U",   "Uranium",       _NI.AME2020_BA_U238_MEV),
 ]
 

@@ -172,8 +172,8 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
-H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
+with mp.workdps(max(30, mp.mp.dps)):
+    H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
 ZERO_TOL = 1e-9
 
 
@@ -276,6 +276,11 @@ ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     assertions = []
     print("t7qv — the atom LP as an n-fold IP; binding as the coupling gap")
 

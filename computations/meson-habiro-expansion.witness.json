@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:37:55.428920+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:45:06.313237+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "R_near_1",
-      "computed": "0.0002897313496606652921420646069823357208213435977397373255666995573091294",
+      "computed": "0.000289731349660665292142064606982335720821343597738998059423900",
       "expected": 0,
       "passed": true,
       "tolerance": "0.001",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 23,
   "computation": "meson-habiro-expansion",
   "scriptFile": "meson_habiro_expansion.py",
-  "scriptHash": "a652fda075e7",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "5d24564ac0f2",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -41,15 +39,15 @@
     ],
     "reproduce": "python3 -u computations/meson_habiro_expansion.py"
   },
-  "description": "Meson Habiro expansion + duality analysis. Seifert exponent x = 2.000493 (deviation δx = 4.928478e-04 from 2). Correction C = R-1 analyzed via Wedderburn block decomposition.",
+  "description": "Meson Habiro expansion + duality analysis. Seifert exponent x = 2.0004928 (deviation δx = 0.0004928478 from 2). Correction C = R-1 analyzed via Wedderburn block decomposition.",
   "data": {
     "seifert_exponent": {
-      "x": 2.00049284783568,
-      "delta_x": 0.0004928478356798216
+      "x": "2.000492847835679889875252",
+      "delta_x": "0.0004928478356798898752522213"
     },
     "correction": {
-      "C": 0.00028973134966066527,
-      "four_u_sq": 0.000290173137529494
+      "C": "0.0002897313496606652921420646",
+      "four_u_sq": "0.0002901731375294940071924192"
     }
   }
 }
