@@ -14,3 +14,6 @@ Found while checking qou-wym2 (Biane 2000 Thm 1, proved on main in PR 17653). Th
 
 ## 2026-12-23 23:48Z claimed
 Thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p
+
+## 2026-12-23 23:55Z reassigned (swarm manager)
+Duplicate work: "Work the backlog, lane 2 of 3 (evening)" had already proved at 23:11Z that Kerov's formula is the only solution of Biane's eq. (1.1) (issue https://github.com/litlfred/qou/issues/18566); its independent reading is still to come. Lane 2 holds this bean. "Complete the mass theory results, I–P" releases it.
