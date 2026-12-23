@@ -98,6 +98,10 @@ form for a neighbour distance `d`.
 
 * A reason for the factor `ħ_q`, or its removal. No value is proposed here.
 * The matrix element from the vertex. For the triton the spin and isospin values are already proved.
+* A second scored row, `rank_two_fermi_hop_qbeta` (1,009 beta energies), uses the same grid with coordinate unit `ƛ_π`
+  in its Coulomb energy and its kinetic symmetry term. It is not changed here. At the N47 spacing a scratch run gives a
+  median error of 20.9 % instead of 17.4 % and 887 instead of 906 exothermic transitions, and two of the probe's own
+  accuracy checks (3He–3H within 4 %, median below 20 %) then fail. The owner has a card on it.
 * The cell radius `r₀ = (3/(2π))^{1/3} ƛ_π` behind the kinetic symmetry coefficient 13.14 MeV also takes `ƛ_π` as
   the coordinate unit. Under N47 it would be 11.68 MeV. Rows that use 13.14 MeV were not changed here.
 * N47 itself, held by the N-table thread.

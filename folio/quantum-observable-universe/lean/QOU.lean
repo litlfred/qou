@@ -2525,6 +2525,7 @@ import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.DeuteronNaiveZMagnitude
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.MassTheory.DoorVParityNoIdentity
+import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
@@ -3021,6 +3022,7 @@ import QOU.Nuclear.BerezinianCrossTermParity
 import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
 import QOU.Nuclear.BetaDifferenceIsospinSlope
+import QOU.Nuclear.BetaStepScale
 import QOU.Nuclear.BirkhoffAmplitudeE
 import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
@@ -3409,12 +3411,14 @@ import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.NucleonPairSums
 import QOU.Nuclear.FrobeniusTwoRow
+import QOU.Nuclear.LatticeStepLength
 import QOU.Nuclear.QHaarChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.V23GapOrder
 import QOU.Nuclear.VertexAverageIdentities
+import QOU.Nuclear.VolumeRatioReciprocity
 import QOU.Nuclear.WeakAmplitudeWeightTrace
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
