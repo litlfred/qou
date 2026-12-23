@@ -33,10 +33,10 @@ theorem integral_gTwo :
   refine MeasureTheory.hasSum_integral_of_dominated_convergence (F := gTwo)
     (f := fun z => ∑' n, gTwo n z) (fun n z => 24 * ((1 - qq z) * qq z ^ n)) hm
     (fun n => ?_) ?_ ?_ ?_
-  · filter_upwards [hae] with z hz using gTwo_bound n hz.1 hz.2
-  · filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).1.summable
+  · filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).1 n
+  · filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2.1.summable
   · refine Integrable.congr hc ?_
-    filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).1.tsum_eq.symm
-  · filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2
+    filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2.1.tsum_eq.symm
+  · filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2.2
 
 end QOU.Observations.CoulombDipoleResolvent

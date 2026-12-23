@@ -32,8 +32,8 @@ theorem gTwo_tsum_integrable : IntegrableOn (fun z => ∑' n, gTwo n z) (Ioc 0 1
   · refine aestronglyMeasurable_of_tendsto_ae atTop
       (f := fun (N : ℕ) z => ∑ n ∈ Finset.range N, gTwo n z)
       (fun N => Finset.aestronglyMeasurable_fun_sum _ fun n _ => hm n) ?_
-    filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2.tendsto_sum_nat
+    filter_upwards [hae] with z hz using (gTwo_hasSum hz.1 hz.2).2.2.tendsto_sum_nat
   · filter_upwards [hae] with z hz
-    exact tsum_of_norm_bounded (gTwo_hasSum hz.1 hz.2).1 fun n => gTwo_bound n hz.1 hz.2
+    exact tsum_of_norm_bounded (gTwo_hasSum hz.1 hz.2).2.1 (gTwo_hasSum hz.1 hz.2).1
 
 end QOU.Observations.CoulombDipoleResolvent

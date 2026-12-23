@@ -8790,6 +8790,7 @@ import QOU.Core.HyperbolicVolume.Reflection
 import QOU.Core.HyperbolicVolume.RegularVertices
 import QOU.Core.HyperbolicVolume.SL2
 import QOU.Observations.CoulombDipoleResolvent
+import QOU.Observations.CoulombDipoleResolvent.LevelBound
 import QOU.Observations.LambBracketConstants
 import QOU.Observations.PhotonPolarisationCount
 import QOU.Observations.PhotonPolarisationSum
@@ -9122,7 +9123,6 @@ import QOU.Transcendental.Observations.CoulombDipoleResolvent.RatTwoIntegral
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.SupersolutionUnique
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoPPairing
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoPState
-import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSBound
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSEnergy
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSForm
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSIntegrable
