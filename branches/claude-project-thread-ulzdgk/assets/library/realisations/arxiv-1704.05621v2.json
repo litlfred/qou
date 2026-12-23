@@ -56,30 +56,58 @@
    {
     "claim": "arxiv-1704.05621v2#theorem:1.1",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.1",
-    "pages": "1-4"
+    "pages": "1-4",
+    "lean": [
+     {
+      "name": "chapoton",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#theorem:3.5",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.5",
-    "pages": "1-4"
+    "pages": "1-4",
+    "lean": [
+     {
+      "name": "chapoton_reciprocity",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#conjecture:1.2",
     "kind": "conjecture",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.2",
-    "pages": "1-4"
+    "pages": "1-4",
+    "lean": [
+     {
+      "name": "chapoton_conjecture",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_reduced",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:2.1",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.1",
-    "pages": "4-7"
+    "pages": "4-7",
+    "lean": [
+     {
+      "name": "factorial_mul_sum_partitions",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#proposition:2.2",
@@ -112,70 +140,168 @@
    {
     "claim": "arxiv-1704.05621v2#proposition:2.4",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.4",
-    "pages": "4-7"
+    "pages": "4-7",
+    "lean": [
+     {
+      "name": "chapoton_conjecture_natural",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "newton_numerator",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#theorem:2.5",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.5",
-    "pages": "4-7"
+    "pages": "4-7",
+    "lean": [
+     {
+      "name": "newton_numerator",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "lead_low",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "lead_high",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:3.1",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.1",
-    "pages": "7-9"
+    "pages": "7-9",
+    "lean": [
+     {
+      "name": "exists_remove",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_truncate",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:3.3",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.3",
-    "pages": "7-9"
+    "pages": "7-9",
+    "lean": [
+     {
+      "name": "kimSong_partition",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#proposition:3.4",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.4",
-    "pages": "7-9"
+    "pages": "7-9",
+    "lean": [
+     {
+      "name": "sum_sort_le",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_eq",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "eq_iff_blocks",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "printed_equality_fails",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#corollary:3.5",
     "kind": "corollary",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.5",
-    "pages": "7-9"
+    "pages": "7-9",
+    "lean": [
+     {
+      "name": "exists_eq",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "sum_sort_le",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_eq_with_descent_iff",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "printed_descent_fails",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:4.3",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.3",
-    "pages": "9-12"
+    "pages": "9-12",
+    "lean": [
+     {
+      "name": "term_lowest",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:4.4",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.4",
-    "pages": "9-12"
+    "pages": "9-12",
+    "lean": [
+     {
+      "name": "lead_descents",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_descent_iff",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1704.05621v2#lemma:4.3",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.3",
-    "pages": "9-12"
+    "pages": "9-12",
+    "lean": [
+     {
+      "name": "term_lowest",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
    "stated": 2,
-   "none": 13
+   "ingest-linked": 13
   },
   "notListed": {},
   "citedBy": {

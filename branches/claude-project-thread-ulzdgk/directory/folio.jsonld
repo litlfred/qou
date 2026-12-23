@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-ulzdgk",
-    "sha": "b5b91d46d08a16a8b74bc895d3677863a260ce92",
+    "sha": "d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2",
     "pr": "claude/project-thread-ulzdgk",
-    "run": "51275937475"
+    "run": "51283307709"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 38723,
+      "fileCount": 39045,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     }
   ]

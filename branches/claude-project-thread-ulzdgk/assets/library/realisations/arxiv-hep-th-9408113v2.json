@@ -535,32 +535,32 @@
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b5b91d46d08a16a8b74bc895d3677863a260ce92/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

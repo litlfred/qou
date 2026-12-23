@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-ulzdgk",
-    "sha": "b5b91d46d08a16a8b74bc895d3677863a260ce92",
+    "sha": "d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2",
     "pr": "claude/project-thread-ulzdgk",
-    "run": "51275937475"
+    "run": "51283307709"
   },
   "@graph": [
     {
@@ -23,7 +23,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1942,
+      "fileCount": 1943,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     }
   ]
