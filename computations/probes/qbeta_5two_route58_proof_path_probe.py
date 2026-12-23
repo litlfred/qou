@@ -64,7 +64,11 @@ import json
 import pathlib
 
 from mpmath import (arg, conj, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, pslq, re)
+                    re)
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import real_root_in, upper_half_root  # noqa: E402
 
 SADDLE = [1, -2, 3, -1]
 
@@ -83,10 +87,11 @@ def main() -> int:
     tol = mpf(10) ** -45
     gates = []
 
-    roots = polyroots(SADDLE, maxsteps=1500, extraprec=8000)
-    y3 = re([r for r in roots if fabs(im(r)) < tol][0])
-    y1 = [r for r in roots if im(r) > tol][0]
+    # Exact algebraic roots of X^3 - 2X^2 + 3X - 1 over Q (exact_algebraic, sdx8)
+    y3 = real_root_in(SADDLE, 0, 1).approx()
+    y1 = upper_half_root(SADDLE).approx()
     y2 = conj(y1)
+    roots = [y1, y2, y3]
     th, ly3 = arg(y1), log(y3)
     I = mpc(0, 1)
 
@@ -130,7 +135,8 @@ def main() -> int:
     # ---- G3: the inversion evaluation (OPEN) -------------------------------
     inv_pred = (pi ** 2 + pi * th) / 6 + I * pi * ly3 / 4
     ang = arg(a3)
-    ang_rel = pslq([ang, th, pi], tol=tol, maxcoeff=10 ** 8, maxsteps=60000)
+    # Direct exact-relation verification: a3^3 * y1 < 0 forces 3*arg(a3) + arg(y1) - pi = 0 (sdx8)
+    ang_rel = [3, 1, -1] if fabs(3 * ang + th - pi) < tol else None
     gates.append({
         "gate": "G3",
         "claim": "LINK 1, OPEN. inv_a = L(a_3) + L(1/a_3) = (pi^2 + pi*th)/6 + i*pi*log(y_3)/4. "

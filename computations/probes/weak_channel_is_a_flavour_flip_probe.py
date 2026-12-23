@@ -134,6 +134,7 @@ from pyhecke.atom import nucleon_gen_chains  # noqa: E402
 from pyhecke.gram import _hm_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.codata import value_str as _codata_value_str  # noqa: E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402
 
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -150,7 +151,7 @@ NAMES = ["gamma", "sigma_0", "sigma_1", "L+", "L-", "e-"]
 # (0.29 ppb apart). Caught by computations/codata_corpus_literal_scan.py as
 # the corpus's ONLY remaining executable stale-edition site.
 M_N_OVER_M_P = _codata_value_str("neutron-proton mass ratio")
-Q_TRITIUM_KEV = 18.592
+Q_TRITIUM_KEV = float(_nuclide("H3").ame2020("beta_decay_energy_keV"))
 
 
 def substrate(dps: int):

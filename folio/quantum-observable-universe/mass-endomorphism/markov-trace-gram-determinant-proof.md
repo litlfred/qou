@@ -1,58 +1,7 @@
 The Markov trace differs from $\tau$ by one factor, and that factor is diagonal in the
 splitting of the algebra. So the determinant is the product of its diagonal entries.
 
-**Existence and uniqueness of the trace.** Suppose that $\mathrm{tr}_z$ is a trace function on $H_m$. The algebra
-$H_{m+1}$ is spanned by the elements $a$ and $a \sigma_m b$ with $a, b \in H_m$, and a Markov trace on it must
-take the values $\mathrm{tr}_z(a)$ and $z\, \mathrm{tr}_z(ba)$ there. So there is at most one. There is one: $H_{m+1}$ is the
-direct sum of $H_m$ and $H_m \otimes_{H_{m-1}} H_m$, by $a \otimes b \mapsto a \sigma_m b$, so these values define a linear
-function, and the braid relation and the quadratic relation show that it is a trace function \cite{jones1987}.
-
-**(1) The factor.** Write $H = H_m$, $H' = H_{m+1}$ and $\sigma = \sigma_m$, so that $H'$ is spanned by
-the elements $a$ and $a \sigma b$ with $a, b \in H$. There is a map of $H$-bimodules
-$E \colon H' \to H$ with $E(a) = a$ and $E(a \sigma b) = 0$, and $\tau = \tau \circ E$: this is the
-Markov property of $\tau$, whose parameter is $0$. Let $L = \tilde L_{m+1} = \sigma + \sigma \tilde L_m \sigma$.
-Three facts are needed.
-
-*(a) $L$ commutes with $H$.* By induction it is enough to look at a generator $\sigma_i$ with $i < m$. For $i < m - 1$ it
-commutes with $\sigma$, and with $\tilde L_m$ by induction. For $s = \sigma_{m-1}$ write
-$\tilde L_m = s + s \ell s$ with $\ell = \tilde L_{m-1}$, which commutes with $\sigma$. Then
-$L = \sigma + \sigma s \sigma + \sigma s \ell s \sigma$. By the braid relation
-
-$$
-  (\sigma s \ell s \sigma)\, s \;=\; \sigma s \ell\, \sigma s \sigma \;=\; \sigma s \sigma\, \ell s \sigma \;=\; s\, (\sigma s \ell s \sigma) .
-$$
-
-Put $h = q - q^{-1}$. Then
-$(\sigma + \sigma s \sigma) s = \sigma s + \sigma \sigma s \sigma = \sigma s + h\, \sigma s \sigma + s \sigma$,
-and $s (\sigma + \sigma s \sigma) = s \sigma + \sigma s \sigma \sigma = s \sigma + h\, \sigma s \sigma + \sigma s$, which is the same.
-
-*(b) $E(L) = 0$.* First, $E(\sigma u \sigma) = E'(u)$ for $u \in H$, where $E' \colon H_m \to H_{m-1}$ is
-the same map one step down. If $u \in H_{m-1}$, then $\sigma u \sigma = u \sigma^2 = u + h\, u \sigma$, and $E$
-of this is $u$. If $u = a s b$ with $a, b \in H_{m-1}$, then
-$\sigma u \sigma = a\, \sigma s \sigma\, b = a s\, \sigma\, s b$, and $E$ of this is $0$. So
-$E(L) = E(\sigma) + E(\sigma \tilde L_m \sigma) = E'(\tilde L_m)$, which is $0$ by induction. The induction
-starts at $\tilde L_1 = 0$.
-
-*(c) $E(\sigma L) = 1$.* Indeed
-$\sigma L = \sigma^2 + \sigma^2 \tilde L_m \sigma = 1 + h \sigma + h\, \sigma \tilde L_m \sigma + \tilde L_m \sigma$, and
-$E$ kills the last three terms, the third by (b).
-
-Let $P_m = (1 + z \tilde L_1) \cdots (1 + z \tilde L_m)$, and suppose that
-$\mathrm{tr}_z(x) = \tau(x P_m)$ on $H$. Both sides of the formula on $H'$ are linear, so it is enough to compare
-them on $a$ and on $a \sigma b$. By (b),
-
-$$
-  \tau(a P_{m+1}) = \tau\bigl(a P_m\, E(1 + zL)\bigr) = \tau(a P_m) = \mathrm{tr}_z(a) .
-$$
-
-By (a) the factor $1 + zL$ moves past $b P_m$, and by (c) $E(\sigma (1 + zL)) = z$, so
-
-$$
-  \tau(a \sigma b P_{m+1}) = \tau\bigl(a\, E(\sigma (1 + zL))\, b P_m\bigr) = z\, \tau(a b P_m)
-  = z\, \mathrm{tr}_z(ab) = \mathrm{tr}_z(a \sigma b) .
-$$
-
-This is the induction step. For $m = 1$ both sides are the identity of $R$.
+**(1) The factor.** There is exactly one Markov trace with parameter $z$, by [the recursive reducer](#prop:markov-trace-recursive-reducer), whose proof constructs it as $x \mapsto \tau(x P_n)$ with $P_n = (1 + z \tilde L_1) \cdots (1 + z \tilde L_n)$. This is the formula of (1). The reason is short. Passing from $H_m$ to $H_{m+1}$, the element $\tilde L_{m+1}$ commutes with $H_m$, has no component in $H_m$, and $\sigma_m \tilde L_{m+1}$ has component $1$. So the factor $1 + z \tilde L_{m+1}$ does not change the values on $H_m$, and it gives $\sigma_m$ the value $z$. The product $P_n$ is central in $H_n$.
 
 **(2) The determinant.** Put $P = P_n$. Take $f \colon S_n \to R$ and $x = \sum_w f(w) T_w$. By (1), and
 because $\mathrm{tr}_z$ and $\tau$ are trace functions,
