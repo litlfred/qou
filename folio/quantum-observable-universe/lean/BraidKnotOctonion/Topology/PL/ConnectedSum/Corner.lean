@@ -235,7 +235,7 @@ theorem turn_system (h : IsDelta N N' a b c) (hb : lam (b - a) = 1) (hc : lam (c
       · exact ⟨some (.inr false), rfl⟩
 
 /-- **The arc turns with the host**, from vertex `turnV θ₀` to vertex `turnV θ₁`. -/
-theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb : lam (b - a) = 1)
+theorem carries_turn {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : IsDelta N N' a b c) (hb : lam (b - a) = 1)
     (hc : lam (c - a) = 1) {θ₀ θ₁ : ℝ} (h0 : θ₀ ∈ Icc (0 : ℝ) 1) (h1 : θ₁ ∈ Icc (0 : ℝ) 1)
     {N₀ N₁ : Set (E × E)}
     (e0 : N₀ \ {(a, turnV a b c θ₀)} = edgeSet (turnS N a b c (turnV a b c θ₀)) (turnT N a b c))
@@ -370,7 +370,7 @@ lemma edgeSet_turn (N : PolygonalLink ℝ E) (a b c m : E) :
     · exact ⟨.inr true, rfl⟩
 
 /-- **The arc can be turned onto the new edge `(a, c)`.** -/
-theorem carries_corner_iff {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) {z z' : E}
+theorem carries_corner_iff {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : IsDelta N N' a b c) {z z' : E}
     (hz : z ∈ openSegment ℝ a b) (hz' : z' ∈ openSegment ℝ a c) :
     Carries M M₁ N.dedges a b z ↔ Carries M M₁ N'.dedges a c z' := by
   have slideN : ∀ {w w' : E}, w ∈ openSegment ℝ a b → w' ∈ openSegment ℝ a b →
@@ -520,37 +520,30 @@ end corner
 section hosts
 
 /-- **Some edge of the host `N` carries the arc.** -/
-def Hosts (M M₁ N : PolygonalLink ℝ E) : Prop :=
+def Hosts (M : PolygonalLink ℝ E) (M₁ : ArcClass E) (N : PolygonalLink ℝ E) : Prop :=
   ∃ a b z, (a, b) ∈ N.dedges ∧ z ∈ openSegment ℝ a b ∧ Carries M M₁ N.dedges a b z
 
-variable {M M₁ N N' : PolygonalLink ℝ E} {a b c z : E}
+variable {M N N' : PolygonalLink ℝ E} {M₁ : ArcClass E} {a b c z : E}
 
 /-- Reversing all links. -/
-theorem Carries.reverse {R R₁ S : PolygonalLink ℝ E} (hR : IsReverse M R) (hR₁ : IsReverse M₁ R₁)
-    (hS : IsReverse N S) (h : Carries M M₁ N.dedges a b z) : Carries R R₁ S.dedges b a z := by
+theorem Carries.reverse {R S : PolygonalLink ℝ E} (hR : IsReverse M R)
+    (hS : IsReverse N S) (h : Carries M M₁ N.dedges a b z) : Carries R M₁.reverse S.dedges b a z := by
   intro ε hε
-  obtain ⟨n, s, t, p, q, K, K₁, hT, hP, hb, hK, eK, hK₁, eK₁⟩ := h ε hε
+  obtain ⟨n, s, t, p, q, K, hT, hP, hb, hK, eK, hK₁⟩ := h ε hε
   obtain ⟨L, hL⟩ := K.exists_reverse
-  obtain ⟨L₁, hL₁⟩ := K₁.exists_reverse
   have hst : ∀ x y, (x, y) ∈ edgeSet t s ↔ (y, x) ∈ edgeSet s t := fun x y => by
     constructor <;> rintro ⟨i, hi⟩ <;>
       exact ⟨i, Prod.ext (congrArg Prod.snd hi) (congrArg Prod.fst hi)⟩
-  refine ⟨n, t, s, q, p, L, L₁, hT.reverse, hP.reverse, fun i => by rw [segment_symm]; exact hb i,
-    hK.reverse hR hL, ?_, hK₁.reverse hR₁ hL₁, ?_⟩
-  · ext ⟨x, y⟩
-    rw [hL, eK]
-    simp only [insEdges, mem_union, mem_diff, mem_insert_iff, mem_singleton_iff, Prod.mk.injEq,
-      hS x y, hst]
-    generalize ((y, x) ∈ N.dedges) = P1
-    generalize ((y, x) ∈ edgeSet s t) = P2
-    clear * -
-    tauto
-  · ext ⟨x, y⟩
-    rw [hL₁, eK₁]
-    simp only [mem_insert_iff, Prod.mk.injEq, hst]
-    generalize ((y, x) ∈ edgeSet s t) = P2
-    clear * -
-    tauto
+  refine ⟨n, t, s, q, p, L, hT.reverse, hP.reverse, fun i => by rw [segment_symm]; exact hb i,
+    hK.reverse hR hL, ?_, hK₁⟩
+  ext ⟨x, y⟩
+  rw [hL, eK]
+  simp only [insEdges, mem_union, mem_diff, mem_insert_iff, mem_singleton_iff, Prod.mk.injEq,
+    hS x y, hst]
+  generalize ((y, x) ∈ N.dedges) = P1
+  generalize ((y, x) ∈ edgeSet s t) = P2
+  clear * -
+  tauto
 
 /-- A Δ-replacement, reversed. -/
 theorem PolygonalLink.IsDelta.reverse (h : IsDelta N N' a b c) {S S' : PolygonalLink ℝ E}
@@ -574,13 +567,12 @@ theorem carries_corner_iff' (h : IsDelta N N' a b c) {z z' : E} (hz : z ∈ open
     (hz' : z' ∈ openSegment ℝ c b) :
     Carries M M₁ N.dedges a b z ↔ Carries M M₁ N'.dedges c b z' := by
   obtain ⟨R, hR⟩ := M.exists_reverse
-  obtain ⟨R₁, hR₁⟩ := M₁.exists_reverse
   obtain ⟨S, hS⟩ := N.exists_reverse
   obtain ⟨S', hS'⟩ := N'.exists_reverse
-  have k := carries_corner_iff (M := R) (M₁ := R₁) (h.reverse hS hS')
+  have k := carries_corner_iff (M := R) (M₁ := M₁.reverse) (h.reverse hS hS')
     (by rwa [openSegment_symm]) (z := z) (z' := z') (by rwa [openSegment_symm])
-  exact ⟨fun H => (k.1 (H.reverse hR hR₁ hS)).reverse hR.symm hR₁.symm hS'.symm,
-    fun H => (k.2 (H.reverse hR hR₁ hS')).reverse hR.symm hR₁.symm hS.symm⟩
+  exact ⟨fun H => (k.1 (H.reverse hR hS)).reverse hR.symm hS'.symm,
+    fun H => (k.2 (H.reverse hR hS')).reverse hR.symm hS.symm⟩
 
 /-- **A Δ-replacement of the host does not matter.** -/
 theorem hosts_iff_of_isDelta (h : IsDelta N N' a b c) : Hosts M M₁ N ↔ Hosts M M₁ N' := by

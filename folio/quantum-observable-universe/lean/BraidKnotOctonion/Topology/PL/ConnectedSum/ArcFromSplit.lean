@@ -416,7 +416,7 @@ theorem carries {p' q' : E} {R₀ : Set (E × E)} (hX : ArcSplit X R₀ s t p' q
   have hK' : IsClosedArc K' (fun i => g 1 (s i)) (fun i => g 1 (t i)) (g 1 p') (g 1 q') :=
     eK'.trans (IsTangle.edgeSet_closed _ _ _ _)
   have e1 : (1 : ℝ) - (1 : unitInterval).1 * (1 - κ) = κ := by simp
-  refine ⟨n, _, _, _, _, X', K', T 1, P 1, fun i => ?_, ?_, ?_, ?_, hK'⟩
+  refine ⟨n, _, _, _, _, X', T 1, P 1, fun i => ?_, ?_, ?_, K', ?_, hK'⟩
   · intro x hx
     simp only [g, e1] at hx
     rw [image_homothety] at hx
@@ -503,8 +503,8 @@ theorem PlaneSplit.hosts {M M₁ M₂ : PolygonalLink ℝ E} (h : PlaneSplit M M
   refine ⟨p, q, p', by rw [e₂]; exact Or.inl rfl, ?_, fun ε hε => ?_⟩
   · obtain ⟨α, β, h0, h1, h2, rfl, -⟩ := hP
     exact mem_openSegment_iff_lineMap.2 ⟨α, ⟨h0, by linarith⟩, rfl⟩
-  · obtain ⟨n, s, t, p, q, K, K₁, hT, hP, hb, h1, h2, h3, h4⟩ := hC ε hε
-    exact ⟨n, s, t, p, q, K, K₁, hT, hP, hb, Relation.EqvGen.trans _ _ _ hY h1, h2,
+  · obtain ⟨n, s, t, p, q, K, hT, hP, hb, h1, h2, K₁, h3, h4⟩ := hC ε hε
+    exact ⟨n, s, t, p, q, K, hT, hP, hb, Relation.EqvGen.trans _ _ _ hY h1, h2, K₁,
       Relation.EqvGen.trans _ _ _ hK' h3, h4⟩
 
 /-- **The unknot is neutral for the connected sum.** Any connected sum of `L₁` with the unknot is

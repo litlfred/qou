@@ -10,9 +10,12 @@ set_option autoImplicit false
 /-!
 # Carrying a small knotted piece along a host link
 
-`Carries M M₁ N a b z`: up to Δ-equivalence, `M` is the host link with edges `N` and an arc
-inserted on the edge `(a, b)`, as close to the point `z` of that edge as we like, and the arc
-closed by a segment is `M₁`.
+`Carries M P N a b z`: up to Δ-equivalence, `M` is the host link with edges `N` and an arc of the
+class `P` inserted on the edge `(a, b)`, as close to the point `z` of that edge as we like.
+
+An `ArcClass` is a class of arcs that is closed under affine motions. Every link `M₁` gives the class
+`ArcClass.closure M₁` of the arcs whose closure by a segment is Δ-equivalent to `M₁`, and
+`Carries M M₁ N a b z` is about this class.
 
 `Carries.transport` moves the arc by affine maps while the host moves too. Every point moves along
 a line at constant speed (`Straight`), and `EdgeSystem.deltaEquiv_of_straight` compares the two
@@ -26,14 +29,6 @@ namespace QOU.MathlibExt.PL
 open Set AffineMap Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- **`M` is the host `N` with an arc inserted at `z` on the edge `(a, b)`, as small as we like,
-and the closed arc is `M₁`.** -/
-def Carries (M M₁ : PolygonalLink ℝ E) (N : Set (E × E)) (a b z : E) : Prop :=
-  ∀ ε > 0, ∃ (n : ℕ) (s t : Fin n → E) (p q : E) (K K₁ : PolygonalLink ℝ E),
-    IsTangle s t p q ∧ Placed a b p q ∧ (∀ i, segment ℝ (s i) (t i) ⊆ ball z ε) ∧
-    DeltaEquiv M K ∧ K.dedges = insEdges N a b s t p q ∧
-    DeltaEquiv M₁ K₁ ∧ K₁.dedges = insert (q, p) (edgeSet s t)
 
 section
 
@@ -101,10 +96,56 @@ lemma isClosed_segment (a b : E) : IsClosed (segment ℝ a b) := by
   rw [← convexHull_pair]
   exact ((finite_singleton b).insert a).isCompact_convexHull.isClosed
 
+/-- **A class of arcs closed under affine motions**, in which every point moves along a line at
+constant speed. -/
+structure ArcClass (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- The arc with edges `(s i, t i)` from `p` to `q` belongs to the class. -/
+  mem : ∀ {n : ℕ}, (Fin n → E) → (Fin n → E) → E → E → Prop
+  /-- The class is closed under affine motions. -/
+  move : ∀ {n : ℕ} {s t : Fin n → E} {p q : E} (g : unitInterval → E →ᵃ[ℝ] E),
+    (∀ x, g 0 x = x) → (∀ x, Straight fun θ => g θ x) → (∀ θ, Function.Injective (g θ)) →
+    (∀ θ, IsTangle (fun i => g θ (s i)) (fun i => g θ (t i)) (g θ p) (g θ q)) →
+    mem s t p q → mem (fun i => g 1 (s i)) (fun i => g 1 (t i)) (g 1 p) (g 1 q)
+
+/-- **The arcs whose closure by a segment is Δ-equivalent to `M₁`.** -/
+def ArcClass.closure (M₁ : PolygonalLink ℝ E) : ArcClass E where
+  mem s t p q := ∃ K₁, DeltaEquiv M₁ K₁ ∧ K₁.dedges = insert (q, p) (edgeSet s t)
+  move := by
+    rintro n s t p q g g0 cg - T ⟨K₁, hK₁, eK₁⟩
+    obtain ⟨K₁', eK₁'⟩ := (T 1).sys.exists_link
+    refine ⟨K₁', Relation.EqvGen.trans _ _ _ hK₁ ?_, ?_⟩
+    · refine EdgeSystem.deltaEquiv_of_straight
+        (fun θ => fun o : Option (Fin n) => o.elim (g θ q) fun i => g θ (s i))
+        (fun θ => fun o : Option (Fin n) => o.elim (g θ p) fun i => g θ (t i)) ?_ ?_
+        (fun θ => (T θ).sys) ?_ eK₁'
+      · rintro (_ | i)
+        · exact cg q
+        · exact cg (s i)
+      · rintro (_ | i)
+        · exact cg p
+        · exact cg (t i)
+      · rw [eK₁, IsTangle.edgeSet_closed]
+        simp only [g0]
+    · rw [eK₁', IsTangle.edgeSet_closed]
+
+instance : Coe (PolygonalLink ℝ E) (ArcClass E) := ⟨ArcClass.closure⟩
+
+/-- **The reversed arcs.** -/
+def ArcClass.reverse (P : ArcClass E) : ArcClass E where
+  mem s t p q := P.mem t s q p
+  move g g0 cg hg T h := P.move g g0 cg hg (fun θ => (T θ).reverse) h
+
+/-- **`M` is the host `N` with an arc of the class `P` inserted at `z` on the edge `(a, b)`, as small
+as we like.** -/
+def Carries (M : PolygonalLink ℝ E) (P : ArcClass E) (N : Set (E × E)) (a b z : E) : Prop :=
+  ∀ ε > 0, ∃ (n : ℕ) (s t : Fin n → E) (p q : E) (K : PolygonalLink ℝ E),
+    IsTangle s t p q ∧ Placed a b p q ∧ (∀ i, segment ℝ (s i) (t i) ⊆ ball z ε) ∧
+    DeltaEquiv M K ∧ K.dedges = insEdges N a b s t p q ∧ P.mem s t p q
+
 /-- **The arc moves with the host.** The maps `g θ` start at the identity, keep the arc on its edge,
 and keep a ball around `z` inside a ball around `zz θ`, which stays away from the rest of the
 host. -/
-theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {a z : E}
+theorem Carries.transport {M : PolygonalLink ℝ E} {M₁ : ArcClass E} {N N' : Set (E × E)} {a z : E}
     {J : Type*} [Finite J] {b zz : unitInterval → E} {sh th : unitInterval → J → E}
     (h : Carries M M₁ N a (b 0) z)
     (hN : N \ {(a, b 0)} = edgeSet (sh 0) (th 0)) (hN' : N' \ {(a, b 1)} = edgeSet (sh 1) (th 1))
@@ -131,7 +172,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
   have h3 : C * η ≤ ε := by
     have : η ≤ ε / C := (min_le_right _ _).trans (min_le_right _ _)
     rw [le_div_iff₀ hC] at this; linarith
-  obtain ⟨n, s, t, p, q, K, K₁, hT, hpq, hb, hK, eK, hK₁, eK₁⟩ := h η hη
+  obtain ⟨n, s, t, p, q, K, hT, hpq, hb, hK, eK, hK₁⟩ := h η hη
   have T : ∀ θ, IsTangle (fun i => g θ (s i)) (fun i => g θ (t i)) (g θ p) (g θ q) :=
     fun θ => hT.map (g θ) (hg θ) (hpl θ)
   have seg : ∀ θ i, segment ℝ (g θ (s i)) (g θ (t i)) ⊆ ball (zz θ) (C * η) := by
@@ -146,9 +187,8 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     (T θ).edgeSystem_ins (H θ) (P θ) fun j i =>
       ((hdis θ j).mono_left ((seg θ i).trans (ball_subset_ball h2))).symm
   obtain ⟨K', eK'⟩ := (S 1).exists_link
-  obtain ⟨K₁', eK₁'⟩ := (T 1).sys.exists_link
-  refine ⟨n, _, _, _, _, K', K₁', T 1, P 1, fun i => (seg 1 i).trans (ball_subset_ball h3),
-    Relation.EqvGen.trans _ _ _ hK ?_, ?_, Relation.EqvGen.trans _ _ _ hK₁ ?_, ?_⟩
+  refine ⟨n, _, _, _, _, K', T 1, P 1, fun i => (seg 1 i).trans (ball_subset_ball h3),
+    Relation.EqvGen.trans _ _ _ hK ?_, ?_, M₁.move g g0 cg hg T hK₁⟩
   · refine EdgeSystem.deltaEquiv_of_straight
       (fun θ => IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
       (fun θ => IsTangle.insT (th θ) (b θ) (fun i => g θ (t i)) (g θ p)) ?_ ?_ S ?_ eK'
@@ -167,18 +207,5 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     · rw [eK, IsTangle.edgeSet_ins, insEdges, hN]
       simp only [g0]
   · rw [eK', IsTangle.edgeSet_ins, insEdges, hN']
-  · refine EdgeSystem.deltaEquiv_of_straight
-      (fun θ => fun o : Option (Fin n) => o.elim (g θ q) fun i => g θ (s i))
-      (fun θ => fun o : Option (Fin n) => o.elim (g θ p) fun i => g θ (t i)) ?_ ?_
-      (fun θ => (T θ).sys) ?_ eK₁'
-    · rintro (_ | i)
-      · exact cg q
-      · exact cg (s i)
-    · rintro (_ | i)
-      · exact cg p
-      · exact cg (t i)
-    · rw [eK₁, IsTangle.edgeSet_closed]
-      simp only [g0]
-  · rw [eK₁', IsTangle.edgeSet_closed]
 
 end QOU.MathlibExt.PL

@@ -267,7 +267,8 @@ theorem exists_shortcut (h1 : (a, b) ∈ N.dedges) (h2 : (b, c) ∈ N.dedges) :
 end PolygonalLink
 
 /-- **The arc slides past a vertex** to the next edge of its component. -/
-theorem Carries.next [FiniteDimensional ℝ E] {M M₁ N : PolygonalLink ℝ E} {a b c z z' : E}
+theorem Carries.next [FiniteDimensional ℝ E] {M N : PolygonalLink ℝ E} {M₁ : ArcClass E}
+    {a b c z z' : E}
     (h : Carries M M₁ N.dedges a b z) (h1 : (a, b) ∈ N.dedges) (h2 : (b, c) ∈ N.dedges)
     (hz : z ∈ openSegment ℝ a b) (hz' : z' ∈ openSegment ℝ b c) :
     Carries M M₁ N.dedges b c z' := by
