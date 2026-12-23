@@ -7986,6 +7986,7 @@ import QOU.Core.HyperbolicVolume.SL2
 import QOU.Observations.CoulombDipoleResolvent
 import QOU.Observations.LambBracketConstants
 import QOU.Observations.PhotonPolarisationCount
+import QOU.Observations.PhotonPolarisationSum
 import QOU.Transcendental.HyperbolicVolume.Approximation
 import QOU.Transcendental.HyperbolicVolume.Approximation.BfLiftBPos
 import QOU.Transcendental.HyperbolicVolume.Approximation.CausalBary
@@ -8283,6 +8284,9 @@ import QOU.Transcendental.Observations.CoulombDipoleResolvent.LevelSumContinuous
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.MatrixElementSeries
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.MomentDeriv
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.MomentIntegrable
+import QOU.Transcendental.Observations.CoulombDipoleResolvent.LogShiftBound
+import QOU.Transcendental.Observations.CoulombDipoleResolvent.WeightIntegrable
+import QOU.Transcendental.Observations.CoulombDipoleResolvent.LamContinuous
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.MomentRelation
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.OneLevel
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.Pairing

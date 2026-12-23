@@ -24,7 +24,7 @@ mass `λ` cancel (`LambBracketConstants.bracket_assembly`).
 
 ## 1. The photon
 
-`Observations/PhotonPolarisationCount`, over any commutative ring, with 2 not assumed invertible.
+`Observations/PhotonPolarisationCount` and `Observations/PhotonPolarisationSum`, over any commutative ring, with 2 not assumed invertible.
 
 * `physEquiv`: `k^⊥/⟨k⟩` is isomorphic to `{k, n}^⊥`, the transverse vectors; `phys_isometry` says the
   form is preserved.
