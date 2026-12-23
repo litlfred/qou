@@ -9,6 +9,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Zify
+import Mathlib.Tactic.Ring
 
 /-!
 # Symbols by formal words, checked by computation
@@ -24,10 +25,14 @@ makes that reduction a theorem, so that the remaining identity is checked by eva
   differences of the points; `gsym_eq_evalS` says it computes `gsym` when the table is right.
 * `certF` expands a list of shuffles; `evalS_certF_mem` says its value lies in the span of
   products.
-* `zcheck` tests a formal combination for zero by one integer: with `X = 2 ^ k` larger than
-  twice the sum of the absolute values of the coefficients, the combination is zero exactly when
-  `Σ c X^(code w)` is, because the codes of words of one length are distinct.
-  `evalS_eq_zero_of_zcheck` says a combination that passes the test evaluates to `0`.
+* `zcheck` tests a formal combination for zero by one integer: with `X = 2 ^ k` (computed in
+  `ℕ`, whose powers the kernel evaluates directly) larger than twice the sum of the absolute
+  values of the coefficients, the combination is zero exactly when `Σ c X^(code w)` is, because
+  the codes of words of one length are distinct. `evalS_eq_zero_of_zcheck` says a combination
+  that passes the test evaluates to `0`.
+* `FE` keeps sums, products and multiples unexpanded; its value `FE.val` multiplies the values of
+  the factors, and `FE.tails` splits it by the leading letter, so that a large identity is
+  checked group by group (`FE.evalS_eq_zero_of_groups`), each group by its own declaration.
 
 Every function here is structurally recursive, so `decide` evaluates it in the kernel, and the
 sums are taken pairwise (`treeSum`) to keep the evaluation shallow.
@@ -219,7 +224,7 @@ theorem code_injective (m : ℕ) :
 def zcheck (n m k : ℕ) (P : FSym) : Bool :=
   P.all (fun t => t.2.length == n && t.2.all (· < m)) && decide (1 ≤ k) &&
     decide (2 * treeSum 20 (P.map fun t => t.1.natAbs) < 2 ^ k) &&
-    treeSum 20 (P.map fun t => t.1 * 2 ^ (k * code m t.2)) == 0
+    treeSum 20 (P.map fun t => t.1 * ((2 ^ (k * code m t.2) : ℕ) : ℤ)) == 0
 
 /-- Regrouping a combination by words. -/
 theorem sum_regroup {M : Type*} [AddCommGroup M] (g : List ℕ → M) (P : FSym)
@@ -301,11 +306,18 @@ theorem digits_zero (X : ℤ) (hX : 1 < X) (a : ℕ → ℤ) :
     · exact haj
     · exact ih (fun i hi => ha i (by simp [hi])) h0 i hi
 
-theorem evalS_eq_zero_of_zcheck {R : Type*} [CommRing R] (b : ℕ → Letters R) (n m k : ℕ)
-    (P : FSym) (h : zcheck n m k P = true) : evalS b P = 0 := by
-  simp only [zcheck, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, decide_eq_true_eq,
-    treeSum_eq] at h
-  obtain ⟨⟨⟨hw, hk1⟩, hS⟩, hz⟩ := h
+/-- The value `Σ c · X ^ (code w)` of a formal combination at `X = 2 ^ s`. -/
+def valF (m s : ℕ) (P : FSym) : ℤ := (P.map fun t => t.1 * ((2 ^ (s * code m t.2) : ℕ) : ℤ)).sum
+
+/-- A formal combination of words of length `n` in `m` letters, whose value at `X = 2 ^ k`
+vanishes, with `X` more than twice the sum of the absolute values of the coefficients,
+evaluates to `0`. -/
+theorem evalS_eq_zero_of_valF {R : Type*} [CommRing R] (b : ℕ → Letters R) (n m k : ℕ)
+    (P : FSym) (hw : ∀ t ∈ P, t.2.length = n ∧ ∀ i ∈ t.2, i < m) (hk1 : 1 ≤ k)
+    (hS : 2 * (P.map fun t => t.1.natAbs).sum < 2 ^ k) (hz0 : valF m k P = 0) :
+    evalS b P = 0 := by
+  have hz : (P.map fun t => t.1 * (2 : ℤ) ^ (k * code m t.2)).sum = 0 := by
+    simpa [valF] using hz0
   let W : Finset (List ℕ) := (P.map (·.2)).toFinset
   have hW : ∀ t ∈ P, t.2 ∈ W := fun t ht => List.mem_toFinset.2 (List.mem_map_of_mem ht)
   let A : List ℕ → ℤ := fun w => ((P.filter fun t => t.2 = w).map (·.1)).sum
@@ -365,6 +377,422 @@ theorem evalS_eq_zero_of_zcheck {R : Type*} [CommRing R] (b : ℕ → Letters R)
   have := hzero w hw
   simp only [A] at this
   rw [this, zero_smul]
+
+theorem evalS_eq_zero_of_zcheck {R : Type*} [CommRing R] (b : ℕ → Letters R) (n m k : ℕ)
+    (P : FSym) (h : zcheck n m k P = true) : evalS b P = 0 := by
+  simp only [zcheck, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, decide_eq_true_eq,
+    treeSum_eq] at h
+  obtain ⟨⟨⟨hw, hk1⟩, hS⟩, hz⟩ := h
+  exact evalS_eq_zero_of_valF b n m k P (fun t ht => by simpa using hw t ht) hk1 hS hz
+
+/-! ## The zero test, split by leading letters -/
+
+/-- The tails of the words of `P` that begin with the letter `a`. -/
+def tailsAt (a : ℕ) (P : FSym) : FSym :=
+  (P.filter fun t => t.2.head? == some a).map fun t => (t.1, t.2.tail)
+
+/-- The zero test after splitting `d` times by the leading letter: the integers it compares are
+then those of words of length `n - d`. -/
+def zcheckH (m k : ℕ) : ℕ → ℕ → FSym → Bool
+  | 0, n, P => zcheck n m k P
+  | d + 1, n, P => P.all (fun t => match t.2.head? with | some a => decide (a < m) | none => false)
+      && (List.range m).all fun a => zcheckH m k d (n - 1) (tailsAt a P)
+
+theorem evalS_split {R : Type*} [CommRing R] (b : ℕ → Letters R) (m : ℕ) (P : FSym)
+    (hP : ∀ t ∈ P, ∃ a, t.2.head? = some a ∧ a < m) :
+    evalS b P = ∑ a ∈ Finset.range m, TensorAlgebra.ι ℚ (b a) * evalS b (tailsAt a P) := by
+  induction P with
+  | nil => simp [tailsAt]
+  | cons t P ih =>
+    obtain ⟨a, ha, ham⟩ := hP t (by simp)
+    rw [evalS_cons, ih fun s hs => hP s (by simp [hs])]
+    obtain ⟨c, u⟩ := t
+    obtain _ | ⟨a', w⟩ := u
+    · simp at ha
+    obtain rfl : a' = a := by simpa using ha
+    rw [Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham),
+      Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham), ← add_assoc]
+    congr 1
+    · rw [show tailsAt a' ((c, a' :: w) :: P) = (c, w) :: tailsAt a' P by simp [tailsAt],
+        evalS_cons, mul_add]
+      congr 1
+      rw [mul_smul_comm]
+      simp [evalW]
+    · refine Finset.sum_congr rfl fun e he => ?_
+      have hea : a' ≠ e := fun h => by simp [h] at he
+      simp [tailsAt, hea]
+
+theorem evalS_eq_zero_of_zcheckH {R : Type*} [CommRing R] (b : ℕ → Letters R) (m k : ℕ) :
+    ∀ (d n : ℕ) (P : FSym), zcheckH m k d n P = true → evalS b P = 0
+  | 0, n, P, h => evalS_eq_zero_of_zcheck b n m k P h
+  | d + 1, n, P, h => by
+    simp only [zcheckH, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h
+    rw [evalS_split b m P fun t ht => ?_]
+    · exact Finset.sum_eq_zero fun a ha => by
+        rw [evalS_eq_zero_of_zcheckH b m k d (n - 1) _ (h.2 a (Finset.mem_range.1 ha)), mul_zero]
+    · have := h.1 t ht
+      cases hx : t.2.head? with
+      | none => simp [hx] at this
+      | some a => exact ⟨a, rfl, by simpa [hx] using this⟩
+
+/-! ## Structured formal symbols
+
+A product of formal letters has as many words as the product of their lengths; its value at
+`X = 2 ^ s` is the product of the values of the factors, at the bases `X`, `X ^ m`, `X ^ (m ^ 2)`,
+… for the successive positions. `FE` keeps the products unexpanded, and `valE` computes their
+values as products of integers. -/
+
+/-- Formal symbols with sums, products and integer multiples kept as such. -/
+inductive FE where
+  | raw (n : ℕ) (P : FSym)
+  | lin (L : FLin)
+  | add (A B : FE)
+  | mul (A B : FE)
+  | smul (c : ℤ) (A : FE)
+
+namespace FE
+
+/-- The formal combination of words of a structured formal symbol. -/
+def expand : FE → FSym
+  | raw _ P => P
+  | lin L => ofLin L
+  | add A B => expand A ++ expand B
+  | mul A B => fmul (expand A) (expand B)
+  | smul c A => fsmul c (expand A)
+
+/-- The length of the words. -/
+def len : FE → ℕ
+  | raw n _ => n
+  | lin _ => 1
+  | add A _ => len A
+  | mul A B => len A + len B
+  | smul _ A => len A
+
+/-- Every word has length `len` and its letters are below `m`. -/
+def ok (m : ℕ) : FE → Bool
+  | raw n P => P.all fun t => t.2.length == n && t.2.all (· < m)
+  | lin L => L.all fun t => decide (t.2 < m)
+  | add A B => ok m A && ok m B && len A == len B
+  | mul A B => ok m A && ok m B
+  | smul _ A => ok m A
+
+/-- The left factor of every product has non-empty words, so that splitting by the leading
+letter goes into the left factor. -/
+def splittable : FE → Bool
+  | raw _ _ => true
+  | lin _ => true
+  | add A B => splittable A && splittable B
+  | mul A B => if len A = 0 then splittable B else splittable A
+  | smul _ A => splittable A
+
+/-- A bound for the sum of the absolute values of the coefficients. -/
+def absB : FE → ℕ
+  | raw _ P => treeSum 20 (P.map fun t => t.1.natAbs)
+  | lin L => treeSum 20 (L.map fun t => t.1.natAbs)
+  | add A B => absB A + absB B
+  | mul A B => absB A * absB B
+  | smul c A => c.natAbs * absB A
+
+/-- The value at `X = 2 ^ s`, products computed as products. -/
+def val (m : ℕ) : FE → ℕ → ℤ
+  | raw _ P, s => treeSum 20 (P.map fun t => t.1 * ((2 ^ (s * code m t.2) : ℕ) : ℤ))
+  | lin L, s => treeSum 20 (L.map fun t => t.1 * ((2 ^ (s * t.2) : ℕ) : ℤ))
+  | add A B, s => val m A s + val m B s
+  | mul A B, s => val m A s * val m B (s * m ^ len A)
+  | smul c A, s => c * val m A s
+
+/-- The words beginning with the letter `a`, with that letter removed. -/
+def tails (a : ℕ) : FE → FE
+  | raw n P => raw (n - 1) (tailsAt a P)
+  | lin L => raw 0 (tailsAt a (ofLin L))
+  | add A B => add (tails a A) (tails a B)
+  | mul A B => if len A = 0 then mul A (tails a B) else mul (tails a A) B
+  | smul c A => smul c (tails a A)
+
+theorem ok_spec (m : ℕ) : ∀ E : FE, ok m E = true →
+    ∀ t ∈ expand E, t.2.length = len E ∧ ∀ i ∈ t.2, i < m
+  | raw n P, h, t, ht => by
+    simp only [ok, List.all_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+    exact h t ht
+  | lin L, h, t, ht => by
+    simp only [ok, List.all_eq_true, decide_eq_true_eq] at h
+    simp only [expand, ofLin, List.mem_map] at ht
+    obtain ⟨u, hu, rfl⟩ := ht
+    simpa [len] using h u hu
+  | add A B, h, t, ht => by
+    simp only [ok, Bool.and_eq_true, beq_iff_eq] at h
+    simp only [expand, List.mem_append] at ht
+    rcases ht with ht | ht
+    · exact ok_spec m A h.1.1 t ht
+    · have := ok_spec m B h.1.2 t ht; rw [len, h.2]; exact this
+  | mul A B, h, t, ht => by
+    simp only [ok, Bool.and_eq_true] at h
+    simp only [expand, fmul, List.mem_flatMap, List.mem_map] at ht
+    obtain ⟨p, hp, q, hq, rfl⟩ := ht
+    have h1 := ok_spec m A h.1 p hp
+    have h2 := ok_spec m B h.2 q hq
+    refine ⟨by simp [len, h1.1, h2.1], fun i hi => ?_⟩
+    rcases List.mem_append.1 hi with hi | hi
+    · exact h1.2 i hi
+    · exact h2.2 i hi
+  | smul c A, h, t, ht => by
+    simp only [ok] at h
+    simp only [expand, fsmul, List.mem_map] at ht
+    obtain ⟨u, hu, rfl⟩ := ht
+    exact ok_spec m A h u hu
+
+theorem code_append (m : ℕ) : ∀ u v : List ℕ,
+    code m (u ++ v) = code m u + m ^ u.length * code m v
+  | [], v => by simp [code]
+  | i :: u, v => by
+    simp only [List.cons_append, code, code_append m u v, List.length_cons, pow_succ]
+    ring
+
+theorem valF_append (m s : ℕ) (P Q : FSym) : valF m s (P ++ Q) = valF m s P + valF m s Q := by
+  simp [valF]
+
+theorem valF_fsmul (m s : ℕ) (c : ℤ) (P : FSym) : valF m s (fsmul c P) = c * valF m s P := by
+  induction P with
+  | nil => simp [valF, fsmul]
+  | cons t P ih =>
+    simp only [valF, fsmul, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih]; ring
+
+theorem valF_map_prefix (m s ℓ : ℕ) (c : ℤ) (w : List ℕ) (hw : w.length = ℓ) (Q : FSym) :
+    valF m s (Q.map fun q => (c * q.1, w ++ q.2)) =
+      c * ((2 ^ (s * code m w) : ℕ) : ℤ) * valF m (s * m ^ ℓ) Q := by
+  induction Q with
+  | nil => simp [valF]
+  | cons q Q ihQ =>
+    simp only [valF, List.map_cons, List.sum_cons] at ihQ ⊢
+    rw [ihQ, code_append, hw, mul_add, pow_add,
+      show s * (m ^ ℓ * code m q.2) = s * m ^ ℓ * code m q.2 by ring]
+    push_cast
+    ring
+
+theorem valF_fmul (m s ℓ : ℕ) (P Q : FSym) (hP : ∀ t ∈ P, t.2.length = ℓ) :
+    valF m s (fmul P Q) = valF m s P * valF m (s * m ^ ℓ) Q := by
+  induction P with
+  | nil => simp [valF, fmul]
+  | cons p P ih =>
+    simp only [fmul, List.flatMap_cons] at ih ⊢
+    rw [valF_append, ih fun t ht => hP t (by simp [ht]),
+      valF_map_prefix m s ℓ p.1 p.2 (hP p (by simp)) Q]
+    simp only [valF, List.map_cons, List.sum_cons]
+    ring
+
+theorem val_spec (m : ℕ) : ∀ (E : FE) (s : ℕ), ok m E = true → val m E s = valF m s (expand E)
+  | raw _ P, s, _ => by simp [val, expand, valF, treeSum_eq]
+  | lin L, s, _ => by
+    simp [val, expand, valF, ofLin, treeSum_eq, List.map_map, code, Function.comp_def]
+  | add A B, s, h => by
+    simp only [ok, Bool.and_eq_true] at h
+    rw [val, val_spec m A s h.1.1, val_spec m B s h.1.2, expand, valF_append]
+  | mul A B, s, h => by
+    simp only [ok, Bool.and_eq_true] at h
+    rw [val, val_spec m A s h.1, val_spec m B _ h.2, expand,
+      valF_fmul m s (len A) _ _ fun t ht => (ok_spec m A h.1 t ht).1]
+  | smul c A, s, h => by
+    simp only [ok] at h
+    rw [val, val_spec m A s h, expand, valF_fsmul]
+
+/-- The sum of the absolute values of the coefficients. -/
+def absSum (P : FSym) : ℕ := (P.map fun t => t.1.natAbs).sum
+
+theorem absSum_append (P Q : FSym) : absSum (P ++ Q) = absSum P + absSum Q := by
+  simp [absSum]
+
+theorem absSum_fsmul (c : ℤ) (P : FSym) : absSum (fsmul c P) = c.natAbs * absSum P := by
+  induction P with
+  | nil => simp [absSum, fsmul]
+  | cons t P ih =>
+    simp only [absSum, fsmul, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih, Int.natAbs_mul]; ring
+
+theorem absSum_map_prefix (c : ℤ) (w : List ℕ) (Q : FSym) :
+    absSum (Q.map fun q => (c * q.1, w ++ q.2)) = c.natAbs * absSum Q := by
+  induction Q with
+  | nil => simp [absSum]
+  | cons q Q ihQ =>
+    simp only [absSum, List.map_cons, List.sum_cons] at ihQ ⊢
+    rw [ihQ, Int.natAbs_mul]; ring
+
+theorem absSum_fmul (P Q : FSym) : absSum (fmul P Q) = absSum P * absSum Q := by
+  induction P with
+  | nil => simp [absSum, fmul]
+  | cons p P ih =>
+    simp only [fmul, List.flatMap_cons] at ih ⊢
+    rw [absSum_append, ih, absSum_map_prefix]
+    simp only [absSum, List.map_cons, List.sum_cons]
+    ring
+
+theorem absB_spec : ∀ E : FE, absSum (expand E) ≤ absB E
+  | raw _ P => by simp [absB, expand, absSum, treeSum_eq]
+  | lin L => by simp [absB, expand, absSum, ofLin, treeSum_eq, List.map_map, Function.comp_def]
+  | add A B => by
+    simp only [expand, absSum_append, absB]
+    exact Nat.add_le_add (absB_spec A) (absB_spec B)
+  | mul A B => by
+    simp only [expand, absSum_fmul, absB]
+    exact Nat.mul_le_mul (absB_spec A) (absB_spec B)
+  | smul c A => by
+    simp only [expand, absSum_fsmul, absB]
+    exact Nat.mul_le_mul_left _ (absB_spec A)
+
+theorem tailsAt_append (a : ℕ) (P Q : FSym) :
+    tailsAt a (P ++ Q) = tailsAt a P ++ tailsAt a Q := by
+  simp [tailsAt]
+
+theorem tailsAt_fsmul (a : ℕ) (c : ℤ) (P : FSym) :
+    tailsAt a (fsmul c P) = fsmul c (tailsAt a P) := by
+  induction P with
+  | nil => rfl
+  | cons t P ih =>
+    simp only [fsmul, tailsAt, List.map_cons, List.filter_cons] at ih ⊢
+    split <;> simp_all
+
+theorem tailsAt_map_prefix (a i : ℕ) (c : ℤ) (w : List ℕ) (Q : FSym) :
+    tailsAt a (Q.map fun q => (c * q.1, (i :: w) ++ q.2)) =
+      if i = a then Q.map fun q => (c * q.1, w ++ q.2) else [] := by
+  induction Q with
+  | nil => split <;> rfl
+  | cons q Q ihQ =>
+    simp only [tailsAt, List.map_cons, List.filter_cons, List.cons_append, List.head?_cons,
+      Option.some_beq_some, beq_iff_eq] at ihQ ⊢
+    by_cases h : i = a
+    · simp_all
+    · simp only [h, if_false] at ihQ ⊢
+      simpa [h] using ihQ
+
+theorem tailsAt_fmul (a : ℕ) (P Q : FSym) (hP : ∀ t ∈ P, t.2 ≠ []) :
+    tailsAt a (fmul P Q) = fmul (tailsAt a P) Q := by
+  induction P with
+  | nil => rfl
+  | cons p P ih =>
+    have ih' := ih fun t ht => hP t (by simp [ht])
+    simp only [fmul, List.flatMap_cons, tailsAt_append] at ih' ⊢
+    rw [ih']
+    obtain ⟨c, w⟩ := p
+    obtain _ | ⟨i, w⟩ := w
+    · exact absurd rfl (hP (c, []) (by simp))
+    rw [tailsAt_map_prefix]
+    simp only [tailsAt, List.filter_cons, List.head?_cons, Option.some_beq_some, beq_iff_eq]
+    by_cases h : i = a <;> simp [h]
+
+theorem tailsAt_fmul_left (a : ℕ) (P Q : FSym) (hP : ∀ t ∈ P, t.2 = []) :
+    fmul P (tailsAt a Q) = tailsAt a (fmul P Q) := by
+  induction P with
+  | nil => rfl
+  | cons p P ih =>
+    simp only [fmul, List.flatMap_cons, tailsAt_append] at ih ⊢
+    rw [← ih fun t ht => hP t (by simp [ht])]
+    obtain ⟨c, w⟩ := p
+    obtain rfl : w = [] := hP (c, w) (by simp)
+    congr 1
+    simp only [List.nil_append]
+    exact (tailsAt_fsmul a c Q).symm
+
+theorem tails_spec (m a : ℕ) : ∀ E : FE, ok m E = true → splittable E = true →
+    expand (tails a E) = tailsAt a (expand E)
+  | raw _ _, _, _ => rfl
+  | lin _, _, _ => rfl
+  | add A B, h, hs => by
+    simp only [ok, Bool.and_eq_true] at h
+    simp only [splittable, Bool.and_eq_true] at hs
+    simp only [tails, expand, tails_spec m a A h.1.1 hs.1, tails_spec m a B h.1.2 hs.2,
+      tailsAt_append]
+  | mul A B, h, hs => by
+    simp only [ok, Bool.and_eq_true] at h
+    by_cases h0 : len A = 0
+    · simp only [splittable, h0, if_true] at hs
+      simp only [tails, h0, if_true, expand, tails_spec m a B h.2 hs]
+      exact tailsAt_fmul_left a _ _ fun t ht => by
+        have := (ok_spec m A h.1 t ht).1; rw [h0] at this; exact List.eq_nil_of_length_eq_zero this
+    · simp only [splittable, h0, if_false] at hs
+      simp only [tails, h0, if_false, expand, tails_spec m a A h.1 hs]
+      rw [tailsAt_fmul]
+      intro t ht hnil
+      have := (ok_spec m A h.1 t ht).1
+      rw [hnil] at this
+      simp at this
+      omega
+  | smul c A, h, hs => by
+    simp only [ok] at h
+    simp only [splittable] at hs
+    simp only [tails, expand, tails_spec m a A h hs, tailsAt_fsmul]
+
+/-- The zero test of a structured formal symbol of length `n` in `m` letters at `X = 2 ^ k`. -/
+def zcheck (m k n : ℕ) (E : FE) : Bool :=
+  ok m E && len E == n && decide (1 ≤ k) && decide (2 * absB E < 2 ^ k) && val m E k == 0
+
+theorem evalS_eq_zero_of_zcheck {R : Type*} [CommRing R] (b : ℕ → Letters R) (m k n : ℕ)
+    (E : FE) (h : zcheck m k n E = true) : evalS b (expand E) = 0 := by
+  simp only [zcheck, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨hok, hn⟩, hk⟩, hS⟩, hz⟩ := h
+  refine evalS_eq_zero_of_valF b n m k _ (fun t ht => ?_) hk
+    (lt_of_le_of_lt (Nat.mul_le_mul_left 2 (absB_spec E)) hS) (by rw [← val_spec m E k hok, hz])
+  rw [← hn]
+  exact ok_spec m E hok t ht
+
+/-- The split zero test with the groups given one by one, so that each group can be checked in
+the kernel by its own declaration. -/
+theorem evalS_eq_zero_of_groups {R : Type*} [CommRing R] (b : ℕ → Letters R) (m k : ℕ) (E : FE)
+    (hok : ok m E = true) (hsp : splittable E = true) (hlen : 1 ≤ len E)
+    (hg : ∀ a < m, zcheck m k (len E - 1) (tails a E) = true) : evalS b (expand E) = 0 := by
+  rw [evalS_split b m _ fun t ht => ?_]
+  · refine Finset.sum_eq_zero fun a ha => ?_
+    rw [← tails_spec m a E hok hsp, evalS_eq_zero_of_zcheck b m k _ _ (hg a (Finset.mem_range.1 ha)),
+      mul_zero]
+  · obtain ⟨hl, hm⟩ := ok_spec m E hok t ht
+    obtain ⟨c, w⟩ := t
+    obtain _ | ⟨i, w⟩ := w
+    · simp at hl; omega
+    exact ⟨i, rfl, hm i (by simp)⟩
+
+/-- The zero test split by the leading letter: each group is tested at its own, smaller, base. -/
+def zcheckSplit (m k : ℕ) (E : FE) : Bool :=
+  ok m E && splittable E && decide (1 ≤ len E) &&
+    (List.range m).all fun a => zcheck m k (len E - 1) (tails a E)
+
+theorem evalS_eq_zero_of_zcheckSplit {R : Type*} [CommRing R] (b : ℕ → Letters R) (m k : ℕ)
+    (E : FE) (h : zcheckSplit m k E = true) : evalS b (expand E) = 0 := by
+  simp only [zcheckSplit, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+    List.mem_range] at h
+  obtain ⟨⟨⟨hok, hsp⟩, hlen⟩, hg⟩ := h
+  rw [evalS_split b m _ fun t ht => ?_]
+  · refine Finset.sum_eq_zero fun a ha => ?_
+    rw [← tails_spec m a E hok hsp, evalS_eq_zero_of_zcheck b m k _ _ (hg a (Finset.mem_range.1 ha)),
+      mul_zero]
+  · obtain ⟨hl, hm⟩ := ok_spec m E hok t ht
+    obtain ⟨c, w⟩ := t
+    obtain _ | ⟨i, w⟩ := w
+    · simp at hl; omega
+    exact ⟨i, rfl, hm i (by simp)⟩
+
+/-- The zero test after splitting `d` times by the leading letter. -/
+def zcheckRec (m k : ℕ) : ℕ → FE → Bool
+  | 0, E => zcheck m k (len E) E
+  | d + 1, E => ok m E && splittable E && decide (1 ≤ len E) &&
+      (List.range m).all fun a => zcheckRec m k d (tails a E)
+
+theorem evalS_eq_zero_of_zcheckRec {R : Type*} [CommRing R] (b : ℕ → Letters R) (m k : ℕ) :
+    ∀ (d : ℕ) (E : FE), zcheckRec m k d E = true → evalS b (expand E) = 0
+  | 0, E, h => evalS_eq_zero_of_zcheck b m k _ E h
+  | d + 1, E, h => by
+    simp only [zcheckRec, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+      List.mem_range] at h
+    obtain ⟨⟨⟨hok, hsp⟩, hlen⟩, hg⟩ := h
+    rw [evalS_split b m _ fun t ht => ?_]
+    · refine Finset.sum_eq_zero fun a ha => ?_
+      rw [← tails_spec m a E hok hsp,
+        evalS_eq_zero_of_zcheckRec b m k d _ (hg a (Finset.mem_range.1 ha)), mul_zero]
+    · obtain ⟨hl, hm⟩ := ok_spec m E hok t ht
+      obtain ⟨c, w⟩ := t
+      obtain _ | ⟨i, w⟩ := w
+      · simp at hl; omega
+      exact ⟨i, rfl, hm i (by simp)⟩
+
+end FE
 
 /-! ## Goncharov's recursion on positions -/
 
