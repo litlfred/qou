@@ -430,7 +430,8 @@ end ZeroDiff
 
 Over a semisimple ring every complex is chain homotopy equivalent to its homology, with zero
 differential: a section `sec` of the differential onto the boundaries gives the retraction
-`ret x = x - sec (d x)` onto the cycles, a section `sect` of the class map gives the inclusion `incl`
+`ret x = x - sec (d x)` onto the cycles, a section `sect` of the class map gives the inclusion
+`incl`
 of homology, and `hmt = sec ∘ (ret - incl ∘ prj)` is a homotopy `1 - incl ∘ prj = d hmt + hmt d`. -/
 
 section Split

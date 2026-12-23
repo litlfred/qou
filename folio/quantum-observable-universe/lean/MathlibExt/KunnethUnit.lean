@@ -105,11 +105,13 @@ noncomputable def aMap : chains k ⟶ TL k L where
 theorem homologyMap_inl_aw (K : SSet.{u}) (n : ℕ) :
     HomologicalComplex.homologyMap (ChainTensor.inl _ _ (single c.pt) ≫ (aw k).app (K, L)) n =
       HomologicalComplex.homologyMap ((chains k).map (withPt c K)) n := by
-  refine AcyclicModels.homologyMap_eq_of_family (S := chains k) (T := TL k L) (fun n (_ : PUnit.{u + 1}) => (Δ[n] : SSet.{u}))
+  refine AcyclicModels.homologyMap_eq_of_family (S := chains k) (T := TL k L)
+    (fun n (_ : PUnit.{u + 1}) => (Δ[n] : SSet.{u}))
     (fun n => (chainsFree n).toFamily) (fun m _ n z hz => ((stdSimplexCone m).prod c).exact n z hz)
     (aMap k c) (bMap k c) (fun _ => ⟨0, ?_⟩) K n
   rw [map_zero, eq_comm, sub_eq_zero]
-  change (aw₀ k).app ((Δ[0] : SSet.{u}), L) (ChainTensor.ins _ _ 0 0 rfl (single (yonedaEquiv (𝟙 _)) ⊗ₜ single c.pt)) =
+  change (aw₀ k).app ((Δ[0] : SSet.{u}), L)
+      (ChainTensor.ins _ _ 0 0 rfl (single (yonedaEquiv (𝟙 _)) ⊗ₜ single c.pt)) =
     ((chains k).map (withPt c Δ[0])).f 0 (single (yonedaEquiv (𝟙 _)))
   rw [aw₀_single (k := k) ((Δ[0] : SSet.{u}), L), chains_map_single]
   congr 1
@@ -172,7 +174,8 @@ noncomputable def one : groupHomology (Rep.trivial k H k) 0 :=
   map (1 : PUnit.{u + 1} →* H) (trivialMap k _) 0 (onePU k)
 
 theorem cross_onePU {p : ℕ} (x : groupHomology (Rep.trivial k G k) p) :
-    cross k (add_zero p) (x ⊗ₜ onePU k) = map (MonoidHom.inl G PUnit.{u + 1}) (trivialMap k _) p x := by
+    cross k (add_zero p) (x ⊗ₜ onePU k) =
+      map (MonoidHom.inl G PUnit.{u + 1}) (trivialMap k _) p x := by
   have e : (HomologicalComplex.homologyMap (nerveIso k PUnit.{u + 1}).inv 0).hom (onePU k) =
       ChainTensor.cls _ 0 ⟨SSet.single punitCone.pt, ChainTensor.mem_Z_zero _⟩ := by
     change (HomologicalComplex.homologyMap (nerveIso k PUnit.{u + 1}).hom 0 ≫

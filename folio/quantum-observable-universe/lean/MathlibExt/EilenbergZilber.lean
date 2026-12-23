@@ -6,7 +6,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 /-!
 # The Eilenberg-Zilber theorem
 
-For simplicial sets `K` and `L` and a commutative ring `k`, the chains of the product `K ⊗ L` and the
+For simplicial sets `K` and `L` and a commutative ring `k`, the chains of the product `K ⊗ L` and
+the
 tensor product of the chains of `K` and of `L` have the same homology, by natural chain maps both
 ways whose composites are the identity on homology.
 
@@ -49,7 +50,8 @@ def pairEquiv (p q : ℕ) (X : SSet.{u} × SSet.{u}) :
   yonedaEquiv.prodCongr yonedaEquiv
 
 /-- The generator `(ι, ι)` of the chains of `Δ[n] ⊗ Δ[n]` in degree `n`. -/
-noncomputable def prodGen (n : ℕ) : ((prodChains k).obj ((Δ[n] : SSet.{u}), (Δ[n] : SSet.{u}))).X n :=
+noncomputable def prodGen (n : ℕ) :
+    ((prodChains k).obj ((Δ[n] : SSet.{u}), (Δ[n] : SSet.{u}))).X n :=
   single (K := (Δ[n] : SSet.{u}) ⊗ Δ[n]) (yonedaEquiv (𝟙 _), yonedaEquiv (𝟙 _))
 
 variable (k) in
@@ -176,7 +178,8 @@ theorem homologyMap_eq_zero_of_f {A B : ChainComplex (ModuleCat.{u} k) ℕ} (f :
     (h : f.f n = 0) : HomologicalComplex.homologyMap f n = 0 := by
   refine ModuleCat.hom_ext (ext_cls fun z => ?_)
   rw [homologyMap_cls]
-  have : (⟨(f.f n).hom z, f_mem_Z f z⟩ : Z B n) = 0 := Subtype.ext (by change (f.f n).hom z = 0; rw [h]; rfl)
+  have : (⟨(f.f n).hom z, f_mem_Z f z⟩ : Z B n) = 0 :=
+    Subtype.ext (by change (f.f n).hom z = 0; rw [h]; rfl)
   rw [this, map_zero]
   rfl
 
@@ -191,7 +194,8 @@ theorem tensor_exact {K L : SSet.{u}} (c : Cone K) (c' : Cone L) (n : ℕ)
     (z : (ChainTensor.complex ((chains k).obj K) ((chains k).obj L)).X (n + 1))
     (hz : (ChainTensor.complex ((chains k).obj K) ((chains k).obj L)).d (n + 1) n z = 0) :
     ∃ w, (ChainTensor.complex ((chains k).obj K) ((chains k).obj L)).d (n + 2) (n + 1) w = z := by
-  have hzZ : z ∈ ChainTensor.Z (ChainTensor.complex ((chains k).obj K) ((chains k).obj L)) (n + 1) :=
+  have hzZ :
+      z ∈ ChainTensor.Z (ChainTensor.complex ((chains k).obj K) ((chains k).obj L)) (n + 1) :=
     (ChainTensor.mem_Z_succ z).2 hz
   have e : HomologicalComplex.homologyMap
       (𝟙 (ChainTensor.complex ((chains k).obj K) ((chains k).obj L))) (n + 1) = 0 := by
@@ -258,7 +262,8 @@ variable (k) in
 /-- The Alexander-Whitney map in degree `0`: `x ⊗ y ↦ (x, y)`. -/
 noncomputable def aw₀ : AcyclicModels.deg (tensorChains k) 0 ⟶ AcyclicModels.deg (prodChains k) 0 :=
   (tensorFree k 0).desc fun pq =>
-    single (K := (Δ[pq.1.1] : SSet.{u}) ⊗ Δ[pq.1.2]) (stdSimplex.const _ 0 _, stdSimplex.const _ 0 _)
+    single (K := (Δ[pq.1.1] : SSet.{u}) ⊗ Δ[pq.1.2])
+      (stdSimplex.const _ 0 _, stdSimplex.const _ 0 _)
 
 theorem ez₀_single (X : SSet.{u} × SSet.{u}) (x : X.1 _⦋0⦌) (y : X.2 _⦋0⦌) :
     (ez₀ k).app X (single (K := X.1 ⊗ X.2) (x, y)) =
@@ -343,8 +348,10 @@ theorem ez_h₁ (i : PUnit.{u + 1}) : ∃ w, (AcyclicModels.bd (tensorChains k) 
     ((Δ[1] : SSet.{u}), (Δ[1] : SSet.{u})) w =
       (AcyclicModels.bd (prodChains k) 1 0 ≫ ez₀ k).app _ ((prodFree k 1).gen i) := by
   obtain ⟨w, hw⟩ := tensor_exists_d_eq (k := k) (stdSimplexCone 1) (stdSimplexCone 1)
-    (x := (Δ[1] : SSet.{u}).δ 0 (yonedaEquiv (𝟙 _))) (x' := (Δ[1] : SSet.{u}).δ 1 (yonedaEquiv (𝟙 _)))
-    (y := (Δ[1] : SSet.{u}).δ 0 (yonedaEquiv (𝟙 _))) (y' := (Δ[1] : SSet.{u}).δ 1 (yonedaEquiv (𝟙 _)))
+    (x := (Δ[1] : SSet.{u}).δ 0 (yonedaEquiv (𝟙 _)))
+    (x' := (Δ[1] : SSet.{u}).δ 1 (yonedaEquiv (𝟙 _)))
+    (y := (Δ[1] : SSet.{u}).δ 0 (yonedaEquiv (𝟙 _)))
+    (y' := (Δ[1] : SSet.{u}).δ 1 (yonedaEquiv (𝟙 _)))
   refine ⟨w, hw.trans ?_⟩
   change _ = (ez₀ k).app _ (((prodChains k).obj _).d 1 0 (prodGen 1))
   rw [prodGen]

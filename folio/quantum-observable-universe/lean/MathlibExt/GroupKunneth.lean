@@ -33,7 +33,8 @@ theorem kunnethSrcMap_bijective (f : C ⟶ C') (g : D ⟶ D')
   exact e.bijective
 
 theorem kunnethSrcMap_comp {C'' D'' : ChainComplex (ModuleCat.{u} k) ℕ} (f : C ⟶ C') (g : D ⟶ D')
-    (f' : C' ⟶ C'') (g' : D' ⟶ D'') (n : ℕ) (x : ∀ pq : Pair n, C.homology pq.1.1 ⊗[k] D.homology pq.1.2) :
+    (f' : C' ⟶ C'') (g' : D' ⟶ D'') (n : ℕ)
+    (x : ∀ pq : Pair n, C.homology pq.1.1 ⊗[k] D.homology pq.1.2) :
     kunnethSrcMap (f ≫ f') (g ≫ g') n x = kunnethSrcMap f' g' n (kunnethSrcMap f g n x) := by
   funext pq
   change TensorProduct.map (HomologicalComplex.homologyMap (f ≫ f') _).hom
@@ -195,7 +196,8 @@ theorem kunneth_naturality (f : G →* G') (g : H →* H') (n : ℕ)
       ((nmap f, nmap g) : (N G, N H) ⟶ (N G', N H'))) n ≫
       HomologicalComplex.homologyMap (Φ k G' H') n).hom _) =
     ((HomologicalComplex.homologyMap (Φ k G H) n ≫
-      HomologicalComplex.homologyMap (chainsMap (f.prodMap g) (trivialMap k (f.prodMap g))) n).hom _)
+      HomologicalComplex.homologyMap (chainsMap (f.prodMap g)
+        (trivialMap k (f.prodMap g))) n).hom _)
   rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp, Φ_naturality]
 
 /-! ## The cross product of two classes -/
@@ -244,7 +246,8 @@ theorem cross_naturality (f : G →* G') (g : H →* H') {p q n : ℕ} (h : p + 
       ((nmap f, nmap g) : (N G, N H) ⟶ (N G', N H'))) n ≫
       HomologicalComplex.homologyMap (Φ k G' H') n).hom _) =
     ((HomologicalComplex.homologyMap (Φ k G H) n ≫
-      HomologicalComplex.homologyMap (chainsMap (f.prodMap g) (trivialMap k (f.prodMap g))) n).hom _)
+      HomologicalComplex.homologyMap (chainsMap (f.prodMap g)
+        (trivialMap k (f.prodMap g))) n).hom _)
   rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp, Φ_naturality]
 
 end groupHomology

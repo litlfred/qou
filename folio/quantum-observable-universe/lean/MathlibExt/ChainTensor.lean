@@ -76,7 +76,8 @@ theorem map_map_eq {A B A' B' A'' B'' : Type u} [AddCommGroup A] [Module k A] [A
     [Module k B] [AddCommGroup A'] [Module k A'] [AddCommGroup B'] [Module k B'] [AddCommGroup A'']
     [Module k A''] [AddCommGroup B''] [Module k B''] (f : A →ₗ[k] A') (g : B →ₗ[k] B')
     (f' : A' →ₗ[k] A'') (g' : B' →ₗ[k] B'') (t : A ⊗[k] B) :
-    TensorProduct.map f' g' (TensorProduct.map f g t) = TensorProduct.map (f' ∘ₗ f) (g' ∘ₗ g) t := by
+    TensorProduct.map f' g' (TensorProduct.map f g t) =
+      TensorProduct.map (f' ∘ₗ f) (g' ∘ₗ g) t := by
   rw [TensorProduct.map_comp, LinearMap.comp_apply]
 
 theorem map_eq_zero_left {A B A' B' : Type u} [AddCommGroup A] [Module k A] [AddCommGroup B]
@@ -130,7 +131,8 @@ theorem get_ins_ne {n : ℕ} {a b p q : ℕ} (h : a + b = n) (h' : p + q = n) (t
   simp only [pr, Prod.mk.injEq] at this
   exact hne this
 
-theorem get_ext {n : ℕ} {x y : X C D n} (h : ∀ p q (h : p + q = n), get C D p q h x = get C D p q h y) :
+theorem get_ext {n : ℕ} {x y : X C D n}
+    (h : ∀ p q (h : p + q = n), get C D p q h x = get C D p q h y) :
     x = y := by
   funext pq
   obtain ⟨⟨p, q⟩, hpq⟩ := pq
