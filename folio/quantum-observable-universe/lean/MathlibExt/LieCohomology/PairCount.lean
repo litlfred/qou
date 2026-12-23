@@ -34,6 +34,26 @@ theorem zero_mem_pairDer (K : LieSubalgebra R L) (P : Submodule R L) : 0 ∈ pai
 theorem id_mem_pairSubst {σ : G → L →ₗ⁅R⁆ L} (P : Submodule R L) {g : G} (hg : ∀ x, σ g x = x) :
     LinearMap.id ∈ pairSubst σ P := ⟨g, fun y => (hg y).symm⟩
 
+/-- A symmetric decomposition `L = K ⊕ P` preserved by the family `σ` of Lie algebra maps, with no
+mention of coefficients. The family contains the identity, as a group does. -/
+structure IsPair (K : LieSubalgebra R L) (P : Submodule R L) (σ : G → L →ₗ⁅R⁆ L) : Prop where
+  isCompl : IsCompl K.toSubmodule P
+  lie_KP : ∀ x ∈ K, ∀ y ∈ P, ⁅x, y⁆ ∈ P
+  lie_PP : ∀ x ∈ P, ∀ y ∈ P, ⁅x, y⁆ ∈ K
+  symm_K : ∀ g, ∀ x ∈ K, σ g x ∈ K
+  symm_P : ∀ g, ∀ x ∈ P, σ g x ∈ P
+  exists_id : ∃ g, ∀ x, σ g x = x
+
+theorem IsPair.isSymmetricPair {K : LieSubalgebra R L} {P : Submodule R L} {M : Type*}
+    [AddCommGroup M] [Module R M] [LieRingModule L M] {T : Symmetries R L M G}
+    (h : IsPair K P T.onLie) : IsSymmetricPair K P T :=
+  ⟨h.isCompl, h.lie_KP, h.lie_PP, h.symm_K, h.symm_P⟩
+
+theorem IsSymmetricPair.isPair {K : LieSubalgebra R L} {P : Submodule R L} {M : Type*}
+    [AddCommGroup M] [Module R M] [LieRingModule L M] {T : Symmetries R L M G}
+    (h : IsSymmetricPair K P T) (hT : ∃ g, ∀ x, T.onLie g x = x) : IsPair K P T.onLie :=
+  ⟨h.isCompl, h.lie_KP, h.lie_PP, h.symm_K, h.symm_P, hT⟩
+
 section Forms
 
 variable {S : Type*} [CommRing S] [Algebra R S] {M : Type*} [AddCommGroup M] [Module R M]

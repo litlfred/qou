@@ -4,9 +4,9 @@ import MathlibExt.LieCohomology.PairCount
 # Products of symmetric pairs
 
 A finite product of symmetric pairs `(L i, K i, P i, σ i)` is a symmetric pair
-(`isSymmetricPair_pi`), and its count of relative cohomology is the product of the counts of the
+(`IsPair.pi`), and its count of relative cohomology is the product of the counts of the
 factors (`hasCount_pi`). The same is proved for a product of two pairs, which may be of different
-kinds (`isSymmetricPair_prod`, `hasCount_prod`).
+kinds (`IsPair.prod`, `hasCount_prod`).
 -/
 
 set_option autoImplicit false
@@ -89,22 +89,23 @@ theorem piSymm_apply (σ : ∀ i, G i → L i →ₗ⁅R⁆ L i) (g : ∀ i, G i
 variable {K : ∀ i, LieSubalgebra R (L i)} {P : ∀ i, Submodule R (L i)}
 
 /-- **A product of symmetric pairs is a symmetric pair.** -/
-theorem isSymmetricPair_pi {M : Type*} [AddCommGroup M] [Module R M]
-    [∀ i, LieRingModule (L i) M] [LieRingModule (∀ i, L i) M]
-    {T : ∀ i, Symmetries R (L i) M (G i)} {T' : Symmetries R (∀ i, L i) M (∀ i, G i)}
-    (h : ∀ i, IsSymmetricPair (K i) (P i) (T i)) (hT : T'.onLie = piSymm fun i => (T i).onLie) :
-    IsSymmetricPair (piSubalgebra K) (piPart P) T' where
+theorem IsPair.pi {σ : ∀ i, G i → L i →ₗ⁅R⁆ L i} (h : ∀ i, IsPair (K i) (P i) (σ i)) :
+    IsPair (piSubalgebra K) (piPart P) (piSymm σ) where
   isCompl := by
     refine ⟨Submodule.disjoint_def.mpr fun x hx hx' => funext fun i =>
       Submodule.disjoint_def.mp (h i).isCompl.disjoint _ (hx i trivial) (hx' i trivial),
       codisjoint_iff.mpr (eq_top_iff.mpr fun x _ => ?_)⟩
-    refine Submodule.mem_sup.mpr ⟨fun i => x i - (h i).proj (x i), fun i _ => (h i).sub_proj_mem _,
-      fun i => (h i).proj (x i), fun i _ => ((h i).proj (x i)).2, funext fun i =>
-      sub_add_cancel ..⟩
+    have hx : ∀ i, ∃ y ∈ K i, ∃ z ∈ P i, y + z = x i := fun i =>
+      Submodule.mem_sup.mp ((h i).isCompl.sup_eq_top ▸ Submodule.mem_top)
+    choose y hy z hz hyz using hx
+    exact Submodule.mem_sup.mpr ⟨y, fun i _ => hy i, z, fun i _ => hz i, funext hyz⟩
   lie_KP x hx y hy i hi := (h i).lie_KP _ (hx i hi) _ (hy i hi)
   lie_PP x hx y hy i hi := (h i).lie_PP _ (hx i hi) _ (hy i hi)
-  symm_K g x hx i hi := by rw [hT]; exact (h i).symm_K _ _ (hx i hi)
-  symm_P g x hx i hi := by rw [hT]; exact (h i).symm_P _ _ (hx i hi)
+  symm_K g x hx i hi := (h i).symm_K _ _ (hx i hi)
+  symm_P g x hx i hi := (h i).symm_P _ _ (hx i hi)
+  exists_id := by
+    choose g hg using fun i => (h i).exists_id
+    exact ⟨g, fun x => funext fun i => hg i _⟩
 
 variable (P) in
 /-- The product of the `P i`, as a submodule and as a type of families. -/
@@ -183,24 +184,27 @@ theorem prodSymm_apply (σ : G → L →ₗ⁅R⁆ L) (σ' : G' → L' →ₗ⁅
 variable {K : LieSubalgebra R L} {K' : LieSubalgebra R L'} {P : Submodule R L} {P' : Submodule R L'}
 
 /-- **The product of two symmetric pairs is a symmetric pair.** -/
-theorem isSymmetricPair_prod {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule L M]
-    [LieRingModule L' M] [LieRingModule (L × L') M]
-    {T : Symmetries R L M G} {T' : Symmetries R L' M G'} {T'' : Symmetries R (L × L') M (G × G')}
-    (h : IsSymmetricPair K P T) (h' : IsSymmetricPair K' P' T')
-    (hT : T''.onLie = prodSymm T.onLie T'.onLie) :
-    IsSymmetricPair (prodSubalgebra K K') (P.prod P') T'' where
+theorem IsPair.prod {σ : G → L →ₗ⁅R⁆ L} {σ' : G' → L' →ₗ⁅R⁆ L'} (h : IsPair K P σ)
+    (h' : IsPair K' P' σ') :
+    IsPair (prodSubalgebra K K') (P.prod P') (prodSymm σ σ') where
   isCompl := by
     refine ⟨Submodule.disjoint_def.mpr fun x hx hx' => Prod.ext
       (Submodule.disjoint_def.mp h.isCompl.disjoint _ hx.1 hx'.1)
       (Submodule.disjoint_def.mp h'.isCompl.disjoint _ hx.2 hx'.2),
       codisjoint_iff.mpr (eq_top_iff.mpr fun x _ => ?_)⟩
-    exact Submodule.mem_sup.mpr ⟨(x.1 - h.proj x.1, x.2 - h'.proj x.2),
-      ⟨h.sub_proj_mem _, h'.sub_proj_mem _⟩, (h.proj x.1, h'.proj x.2),
-      ⟨(h.proj x.1).2, (h'.proj x.2).2⟩, Prod.ext (sub_add_cancel ..) (sub_add_cancel ..)⟩
+    obtain ⟨y, hy, z, hz, hx⟩ := Submodule.mem_sup.mp
+      (h.isCompl.sup_eq_top ▸ Submodule.mem_top : x.1 ∈ K.toSubmodule ⊔ P)
+    obtain ⟨y', hy', z', hz', hx'⟩ := Submodule.mem_sup.mp
+      (h'.isCompl.sup_eq_top ▸ Submodule.mem_top : x.2 ∈ K'.toSubmodule ⊔ P')
+    exact Submodule.mem_sup.mpr ⟨(y, y'), ⟨hy, hy'⟩, (z, z'), ⟨hz, hz'⟩, Prod.ext hx hx'⟩
   lie_KP x hx y hy := ⟨h.lie_KP _ hx.1 _ hy.1, h'.lie_KP _ hx.2 _ hy.2⟩
   lie_PP x hx y hy := ⟨h.lie_PP _ hx.1 _ hy.1, h'.lie_PP _ hx.2 _ hy.2⟩
-  symm_K g x hx := by rw [hT]; exact ⟨h.symm_K _ _ hx.1, h'.symm_K _ _ hx.2⟩
-  symm_P g x hx := by rw [hT]; exact ⟨h.symm_P _ _ hx.1, h'.symm_P _ _ hx.2⟩
+  symm_K g x hx := ⟨h.symm_K _ _ hx.1, h'.symm_K _ _ hx.2⟩
+  symm_P g x hx := ⟨h.symm_P _ _ hx.1, h'.symm_P _ _ hx.2⟩
+  exists_id := by
+    obtain ⟨g, hg⟩ := h.exists_id
+    obtain ⟨g', hg'⟩ := h'.exists_id
+    exact ⟨(g, g'), fun x => Prod.ext (hg _) (hg' _)⟩
 
 variable (P P') in
 /-- `P × P'`, as a submodule and as a type of pairs. -/

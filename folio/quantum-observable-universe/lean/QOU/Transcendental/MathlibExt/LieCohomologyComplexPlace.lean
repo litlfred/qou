@@ -60,6 +60,20 @@ theorem mem_skewAdjointEnd {X : Module.End ℂ V} :
     X ∈ skewAdjointEnd V ↔ LinearMap.adjoint X = -X :=
   ((negAdjoint V).mem_fixed isQuadratic_complex).trans neg_eq_iff_eq_neg
 
+/-- The unitary group acting by conjugation on `End(V)`: `g` acts by `X ↦ g⁻¹ X g`. -/
+noncomputable def unitaryConj (g : unitary (Module.End ℂ V)) :
+    Module.End ℂ V →ₗ⁅ℝ⁆ Module.End ℂ V where
+  toFun X := star (g : Module.End ℂ V) * X * g
+  map_add' X Y := by rw [mul_add, add_mul]
+  map_smul' r X := by rw [RingHom.id_apply, mul_smul_comm, smul_mul_assoc]
+  map_lie' {X Y} := by
+    have h : ∀ A B : Module.End ℂ V, star (g : Module.End ℂ V) * (A * B) * g =
+        star (g : Module.End ℂ V) * A * g * (star (g : Module.End ℂ V) * B * g) := fun A B => by
+      calc _ = star (g : Module.End ℂ V) * A * 1 * B * g := by noncomm_ring
+        _ = _ := by rw [← unitary.coe_mul_star_self g]; noncomm_ring
+    change star (g : Module.End ℂ V) * (X * Y - Y * X) * g = _ - _
+    rw [mul_sub, sub_mul, h, h]
+
 variable (M : Type w) [AddCommGroup M] [Module ℝ M] [Module ℂ M] [IsScalarTower ℝ ℂ M]
 variable [LieRingModule (Module.End ℂ V) M] [LieModule ℝ (Module.End ℂ V) M]
 variable [LieModule.IsTrivial (Module.End ℂ V) M]
@@ -68,18 +82,7 @@ variable [LieModule.IsTrivial (Module.End ℂ V) M]
 is `X ↦ g⁻¹ X g` on `End(V)`. -/
 noncomputable def unitarySymmetries :
     Symmetries ℝ (Module.End ℂ V) M (unitary (Module.End ℂ V)) where
-  onLie g :=
-    { toFun := fun X => star (g : Module.End ℂ V) * X * g
-      map_add' := fun X Y => by rw [mul_add, add_mul]
-      map_smul' := fun r X => by
-        rw [RingHom.id_apply, mul_smul_comm, smul_mul_assoc]
-      map_lie' := fun {X Y} => by
-        have h : ∀ A B : Module.End ℂ V, star (g : Module.End ℂ V) * (A * B) * g =
-            star (g : Module.End ℂ V) * A * g * (star (g : Module.End ℂ V) * B * g) := fun A B => by
-          calc _ = star (g : Module.End ℂ V) * A * 1 * B * g := by noncomm_ring
-            _ = _ := by rw [← unitary.coe_mul_star_self g]; noncomm_ring
-        change star (g : Module.End ℂ V) * (X * Y - Y * X) * g = _ - _
-        rw [mul_sub, sub_mul, h, h] }
+  onLie := unitaryConj V
   onMod _ := LinearMap.id
   compat g X m := by rw [trivial_lie_zero, trivial_lie_zero, map_zero]
 

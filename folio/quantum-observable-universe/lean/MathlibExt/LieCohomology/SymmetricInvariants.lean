@@ -734,22 +734,26 @@ variable [LieRingModule (Module.End R V) M] [LieModule R (Module.End R V) M]
 variable [LieModule.IsTrivial (Module.End R V) M]
 
 omit hB in
+variable (B) in
+/-- The orthogonal group acting by conjugation on `End(V)`: `g` acts by `X ↦ g⁻¹ X g`. -/
+def orthogonalConj (g : orthogonalGroup B) : Module.End R V →ₗ⁅R⁆ Module.End R V where
+  toFun X := ((g : (Module.End R V)ˣ)⁻¹ : (Module.End R V)ˣ) * X * (g : (Module.End R V)ˣ)
+  map_add' X Y := by rw [mul_add, add_mul]
+  map_smul' r X := by rw [RingHom.id_apply, mul_smul_comm, smul_mul_assoc]
+  map_lie' {X Y} := by
+    generalize (g : (Module.End R V)ˣ) = u
+    have h : ∀ A B : Module.End R V, (u⁻¹ : (Module.End R V)ˣ) * (A * B) * (u : Module.End R V) =
+        (u⁻¹ : (Module.End R V)ˣ) * A * u * ((u⁻¹ : (Module.End R V)ˣ) * B * u) :=
+      fun A B => by simp only [mul_assoc, Units.mul_inv_cancel_left]
+    change (u⁻¹ : (Module.End R V)ˣ) * (X * Y - Y * X) * (u : Module.End R V) = _ - _
+    rw [mul_sub, sub_mul, h, h]
+
+omit hB in
 variable (B M) in
 /-- The orthogonal group acting by conjugation on `End(V)` and trivially on `M`. The symmetry of
 `g` is `X ↦ g⁻¹ X g` on `End(V)`. -/
 def orthogonalSymmetries : Symmetries R (Module.End R V) M (orthogonalGroup B) where
-  onLie g :=
-    { toFun := fun X => ((g : (Module.End R V)ˣ)⁻¹ : (Module.End R V)ˣ) * X *
-        (g : (Module.End R V)ˣ)
-      map_add' := fun X Y => by rw [mul_add, add_mul]
-      map_smul' := fun r X => by rw [RingHom.id_apply, mul_smul_comm, smul_mul_assoc]
-      map_lie' := fun {X Y} => by
-        generalize (g : (Module.End R V)ˣ) = u
-        have h : ∀ A B : Module.End R V, (u⁻¹ : (Module.End R V)ˣ) * (A * B) * (u : Module.End R V) =
-            (u⁻¹ : (Module.End R V)ˣ) * A * u * ((u⁻¹ : (Module.End R V)ˣ) * B * u) :=
-          fun A B => by simp only [mul_assoc, Units.mul_inv_cancel_left]
-        change (u⁻¹ : (Module.End R V)ˣ) * (X * Y - Y * X) * (u : Module.End R V) = _ - _
-        rw [mul_sub, sub_mul, h, h] }
+  onLie := orthogonalConj B
   onMod _ := LinearMap.id
   compat g X m := by rw [trivial_lie_zero, trivial_lie_zero, map_zero]
 
