@@ -9,7 +9,7 @@ Give the generator `z_{ij}` the degree `d j` in an additive commutative monoid. 
 homogeneous, so the algebra is the direct sum of its homogeneous parts (`isInternal_part`), and a
 product of generators is homogeneous (`letters_mem`). With `d j = 1` this is the grading by word
 length, and with `d j` the `j`-th unit vector it is the decomposition into weight spaces of the
-quantum group of the column index (`mem_weightPart_iff`).
+quantum group of the column index (`QOU.SkewHowe.mem_part_iff_colK`).
 
 -- Ref: [cautis-kamnitzer-morrison2014] §4.2.
 -/

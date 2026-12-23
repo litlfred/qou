@@ -7,8 +7,8 @@ import BraidKnotOctonion.SkewHowe.Commutant
 For `K = m + 1` the part of degree `K` of `QExt q n n'` is `C ⊗_H F`, where `C`, `F` are the `K`-th
 tensor powers of `R^n`, `R^{n'}` and `H` is the Hecke algebra with the parameter `q⁻¹`, acting on `F`
 through `σ ↦ -σ⁻¹` (`degEquiv`). Operators of `C` and of `F` that commute with the braids act on it
-(`leftHom`, `rightHom`), and each family is the commutant of the other (`mem_range_rightHom`,
-`mem_range_leftHom`).
+(`leftFun`, `rightFun`), and each family is the commutant of the other (`exists_rightFun`,
+`exists_leftFun`).
 
 -- Ref: [cautis-kamnitzer-morrison2014] Theorem 4.2.2 (2).
 -/
