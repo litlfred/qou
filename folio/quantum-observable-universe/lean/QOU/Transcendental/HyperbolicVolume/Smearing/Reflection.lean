@@ -53,9 +53,8 @@ theorem exists_smulH_conjH (q : Fin 3 → H3) :
   set s := (Real.sqrt ((-n 1) ^ 2 + (-n 2) ^ 2 - a * c))⁻¹ with hs
   have hs1 : s ^ 2 * ((-n 1) ^ 2 + (-n 2) ^ 2 - a * c) = 1 := by
     rw [hs, inv_pow, Real.sq_sqrt hneg.le, inv_mul_cancel₀ hneg.ne']
-  let g : SL2 := mkSL _ _ _ _ (by simpa only [detE, reflE, e00_ofE, e01_ofE, e10_ofE, e11_ofE] using det_reflE hs1)
-  refine ⟨g, fun j => ?_⟩
-  obtain ⟨r, -, hr⟩ := liftH_smulH g (conjH (q j))
+  refine ⟨reflE hs1, fun j => ?_⟩
+  obtain ⟨r, -, hr⟩ := liftH_smulH (reflE hs1) (conjH (q j))
   have e1 : liftH (conjH (q j)) =
       (‖(q j).z‖ ^ 2 + (q j).t ^ 2, ((q j).z.re : ℂ) - (q j).z.im * I, 1) := by
     refine Prod.ext ?_ (Prod.ext ?_ rfl)
@@ -64,7 +63,7 @@ theorem exists_smulH_conjH (q : Fin 3 → H3) :
   have e2 : liftH (q j) = (‖(q j).z‖ ^ 2 + (q j).t ^ 2, ((q j).z.re : ℂ) + (q j).z.im * I, 1) := by
     refine Prod.ext rfl (Prod.ext ?_ rfl)
     exact (Complex.re_add_im _).symm
-  rw [e1, show ent g = reflE a c (-n 1) (-n 2) s from ent_mkSL _ _ _ _ _, hermAct_reflE hs1 (horth j), ← e2] at hr
+  rw [e1, hermAct_reflE hs1 (horth j), ← e2] at hr
   exact eq_of_liftH_ray hr (one_smul ℝ _).symm
 
 end QOU.HyperbolicVolume

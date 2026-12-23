@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.ChartCell
+import MathlibExt.ChartCell
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
@@ -21,10 +22,6 @@ variable {X : Type*} [TopologicalSpace X] {U : Set X} {E : Type*} [NormedAddComm
 /-- The preimages in `X` of the compact convex subsets of `E`. -/
 def chartCells (h : U ≃ₜ E) : Set (Set X) :=
   {C | ∃ S : Set E, Convex ℝ S ∧ IsCompact S ∧ C = cell h S}
-
-theorem chartCells_subset (h : U ≃ₜ E) (C : Set X) (hC : C ∈ chartCells h) : C ⊆ U := by
-  obtain ⟨S, -, -, rfl⟩ := hC
-  exact cell_subset h S
 
 /-- **Every point of a chart is interior to a cell inside a given open set.** -/
 theorem exists_cell_nhds [FiniteDimensional ℝ E] (hU : IsOpen U) (h : U ≃ₜ E) {x : X} (hx : x ∈ U)

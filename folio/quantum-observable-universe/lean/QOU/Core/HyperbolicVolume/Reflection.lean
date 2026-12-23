@@ -7,7 +7,7 @@ set_option autoImplicit false
 # Reflections in the Hermitian model
 
 Let `N = (a w; w̄ c)` be a Hermitian matrix with `det N < 0`, `w = w₁ + i w₂`, and `s² = -1 / det N`. The
-automorphism `reflE = i s N J` of `ℂ²`, `J = (0 1; -1 0)`, has determinant `1` and maps the complex conjugate of every
+element `reflE = i s N J` of `SL₂(ℂ)`, `J = (0 1; -1 0)`, maps the complex conjugate of every
 Hermitian matrix orthogonal to `N` to the matrix itself (`hermAct_reflE`). A vector orthogonal to a
 timelike vector is spacelike (`spacelike_of_orthogonal`), so such an `N` exists for any three timelike vectors.
 -/
@@ -40,27 +40,23 @@ theorem spacelike_of_orthogonal {a c w₁ w₂ A x y : ℝ} (hA : 0 < A - (x ^ 2
   subst h1 h2
   exact hN ⟨by linarith, rfl, rfl, rfl⟩
 
-/-- The matrix `i s N J` for `N = (a w; w̄ c)`. -/
-def reflE (a c w₁ w₂ s : ℝ) : Module.End ℂ C2 :=
-  ofE (-(I * s * (w₁ + w₂ * I))) (I * s * a) (-(I * s * c)) (I * s * (w₁ - w₂ * I))
-
-theorem det_reflE {a c w₁ w₂ s : ℝ} (hs : s ^ 2 * (w₁ ^ 2 + w₂ ^ 2 - a * c) = 1) :
-    detE (reflE a c w₁ w₂ s) = 1 := by
-  have h : ((s : ℂ) ^ 2 * (w₁ ^ 2 + w₂ ^ 2 - a * c)) = 1 := by exact_mod_cast hs
-  rw [reflE, detE, e00_ofE, e01_ofE, e10_ofE, e11_ofE]
-  linear_combination h + (s : ℂ) ^ 2 * (a * c - w₁ ^ 2 + (I ^ 2 - 1) * w₂ ^ 2) * I_sq
+/-- The element `i s N J` of `SL₂(ℂ)` for `N = (a w; w̄ c)`, if `s² det N = -1`. -/
+def reflE {a c w₁ w₂ s : ℝ} (hs : s ^ 2 * (w₁ ^ 2 + w₂ ^ 2 - a * c) = 1) : SL2 :=
+  mkSL (-(I * s * (w₁ + w₂ * I))) (I * s * a) (-(I * s * c)) (I * s * (w₁ - w₂ * I)) (by
+    have h : ((s : ℂ) ^ 2 * (w₁ ^ 2 + w₂ ^ 2 - a * c)) = 1 := by exact_mod_cast hs
+    linear_combination h + (s : ℂ) ^ 2 * (a * c - w₁ ^ 2 + (I ^ 2 - 1) * w₂ ^ 2) * I_sq)
 
 theorem hermAct_reflE {a c w₁ w₂ s A x y : ℝ} (hs : s ^ 2 * (w₁ ^ 2 + w₂ ^ 2 - a * c) = 1)
     (h : c * A + a = 2 * (w₁ * x + w₂ * y)) :
-    hermAct (reflE a c w₁ w₂ s) (A, x - y * I, 1) = (A, x + y * I, 1) := by
+    hermAct (ent (reflE hs)) (A, x - y * I, 1) = (A, x + y * I, 1) := by
   refine Prod.ext ?_ (Prod.ext (Complex.ext ?_ ?_) ?_)
-  · simp [hermAct, A00, reflE]
+  · simp [hermAct, A00, reflE, ent_mkSL]
     linear_combination A * hs + s ^ 2 * a * h
-  · simp [hermAct, A01, reflE]
+  · simp [hermAct, A01, reflE, ent_mkSL]
     linear_combination x * hs + s ^ 2 * w₁ * h
-  · simp [hermAct, A01, reflE]
+  · simp [hermAct, A01, reflE, ent_mkSL]
     linear_combination y * hs + s ^ 2 * w₂ * h
-  · simp [hermAct, A11, reflE]
+  · simp [hermAct, A11, reflE, ent_mkSL]
     linear_combination hs + s ^ 2 * c * h
 
 end QOU.HyperbolicVolume

@@ -41,7 +41,21 @@ def sections : Submodule k (∀ x : X, relHS k X {x}ᶜ (n + 1)) where
     obtain ⟨B, hB, hx, α, hα⟩ := hμ x
     exact ⟨B, hB, hx, r • α, fun y hy => by rw [map_smul, hα y hy]; rfl⟩
 
-variable {k X n} [T2Space X] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {k X n}
+
+/-- A set is open and closed if around each point there is a neighbourhood lying inside it or
+missing it. -/
+theorem isClopen_of_local {Q : Set X}
+    (h : ∀ x, ∃ C : Set X, x ∈ interior C ∧ ∀ y ∈ C, (y ∈ Q ↔ x ∈ Q)) : IsClopen Q := by
+  constructor
+  · refine isOpen_compl_iff.1 (isOpen_iff_forall_mem_open.2 fun x hx => ?_)
+    obtain ⟨C, hxC, hC⟩ := h x
+    exact ⟨interior C, fun y hy hQ => hx ((hC y (interior_subset hy)).1 hQ), isOpen_interior, hxC⟩
+  · refine isOpen_iff_forall_mem_open.2 fun x hx => ?_
+    obtain ⟨C, hxC, hC⟩ := h x
+    exact ⟨interior C, fun y hy => (hC y (interior_subset hy)).2 hx, isOpen_interior, hxC⟩
+
+variable [T2Space X] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] (hloc : ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ E))
 
 include hloc in
@@ -62,14 +76,8 @@ theorem exists_nhds_iff {μ : ∀ x : X, relHS k X {x}ᶜ (n + 1)} (hμ : μ ∈
 include hloc in
 /-- **The zero set of a section is open and closed.** -/
 theorem isClopen_zero {μ : ∀ x : X, relHS k X {x}ᶜ (n + 1)} (hμ : μ ∈ sections k X n) :
-    IsClopen {x | μ x = 0} := by
-  constructor
-  · refine isOpen_compl_iff.1 (isOpen_iff_forall_mem_open.2 fun x hx => ?_)
-    obtain ⟨C, hxC, hC⟩ := exists_nhds_iff hloc hμ x
-    exact ⟨interior C, fun y hy h => hx ((hC y (interior_subset hy)).1 h), isOpen_interior, hxC⟩
-  · refine isOpen_iff_forall_mem_open.2 fun x hx => ?_
-    obtain ⟨C, hxC, hC⟩ := exists_nhds_iff hloc hμ x
-    exact ⟨interior C, fun y hy => (hC y (interior_subset hy)).2 hx, isOpen_interior, hxC⟩
+    IsClopen {x | μ x = 0} :=
+  isClopen_of_local fun x => exists_nhds_iff hloc hμ x
 
 include hloc in
 /-- **On a connected space a section is determined by its value at one point.** -/
