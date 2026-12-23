@@ -9696,3 +9696,6 @@ import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
+import MathlibExt.RibbonStrandCircle
+import MathlibExt.MurphyPowerSumAlgebra
+import BraidKnotOctonion.MortonMurphyPowerSums
