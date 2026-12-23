@@ -2400,6 +2400,7 @@ import QOU.MathlibExt.Bombieri.DegreeSum
 import QOU.MathlibExt.Bombieri.Vanishing
 import QOU.MathlibExt.Bombieri.Bound
 import QOU.MathlibExt.Bombieri.Twisted
+import QOU.Transcendental.WeilRH.PowerNearOne
 import QOU.Transcendental.WeilRH.PowerSums
 import QOU.Transcendental.WeilRH.CountBound
 import QOU.MathlibExt.ConstantField.IntegralClosure
@@ -2422,6 +2423,7 @@ import QOU.MathlibExt.CurveZeta.Schmidt
 import QOU.MathlibExt.CurveZeta.Constants
 import QOU.MathlibExt.CurveZeta.Main
 import QOU.Transcendental.CurveZeta.EulerProduct
+import QOU.Transcendental.CurveZeta.EulerProductCurve
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower
