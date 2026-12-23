@@ -118,19 +118,50 @@ def shapes(o):
             "shell": F(shell_dist(Z) + shell_dist(N))}
 
 
-def shape_shares(out, key):
+def _solve_sub(XtX_full, Xty_full, idxs, y, sh_vals):
+    k = len(idxs)
+    M = mp.matrix(k, k)
+    b = mp.matrix(k, 1)
+    for r, ir in enumerate(idxs):
+        b[r] = Xty_full[ir]
+        for c, ic in enumerate(idxs):
+            M[r, c] = XtX_full[ir, ic]
+    coef = mp.lu_solve(M, b)
+    # Normal-equation identity: RSS = y^T y - c^T X^T y; compute direct sum of squares for exactness.
+    rss = mp.fsum((yi - mp.fsum(coef[a] * row[idxs[a]] for a in range(k))) ** 2 for row, yi in zip(sh_vals, y))
+    return [coef[a] for a in range(k)], rss
+
+
+def _build_shape_gram(out):
+    names = list(shapes(out[0]).keys())
+    sh_vals = [[s[nm] for nm in names] for s in (shapes(o) for o in out)]
+    k = len(names)
+    XtX = mp.matrix(k, k)
+    for row in sh_vals:
+        for a in range(k):
+            ra = row[a]
+            for c in range(a, k):
+                XtX[a, c] += ra * row[c]
+    for a in range(k):
+        for c in range(a):
+            XtX[a, c] = XtX[c, a]
+    return names, sh_vals, XtX
+
+
+def shape_shares(out, key, gram=None):
     """R^2 of the residual Bame - B[key] on each shape alone, all six, and each shape's unique share."""
     y = [o["Bame"] - o[key] for o in out]
     tss = mp.fsum(v * v for v in y)
-    names = list(shapes(out[0]).keys())
-    sh = [shapes(o) for o in out]
-    alone = {nm: 1 - lstsq([[s[nm]] for s in sh], y)[1] / tss for nm in names}
-    coef, rss_all = lstsq([[s[nm] for nm in names] for s in sh], y)
+    names, sh_vals, XtX = gram if gram is not None else _build_shape_gram(out)
+    k = len(names)
+    Xty = [mp.fsum(row[a] * yi for row, yi in zip(sh_vals, y)) for a in range(k)]
+    alone = {names[i]: 1 - _solve_sub(XtX, Xty, [i], y, sh_vals)[1] / tss for i in range(k)}
+    coef, rss_all = _solve_sub(XtX, Xty, list(range(k)), y, sh_vals)
     r2_all = 1 - rss_all / tss
     unique = {}
-    for nm in names:
-        rest = [n for n in names if n != nm]
-        unique[nm] = r2_all - (1 - lstsq([[s[n] for n in rest] for s in sh], y)[1] / tss)
+    for i, nm in enumerate(names):
+        rest = [j for j in range(k) if j != i]
+        unique[nm] = r2_all - (1 - _solve_sub(XtX, Xty, rest, y, sh_vals)[1] / tss)
     return {"residual_rms_MeV": S(mp.sqrt(tss / len(y)), 5),
             "share_alone": {k: S(v, 4) for k, v in alone.items()},
             "share_unique_given_other_five": {k: S(v, 4) for k, v in unique.items()},
@@ -171,18 +202,20 @@ def binding_block(out, ev):
             "Pb208_C_corpus_over_C_ref": S(pb["Cc"] / Cpb, 5)}
     res["split_strong_vs_coulomb_vs_reference_coulomb"] = split
     # strong deficit: one overall scale on the strong part with production Coulomb and shell held fixed
-    cost = lambda s: mp.fsum(abs(s * o["S"] - o["Cc"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in out) / len(out)
+    s_ratios = [(o["S"] / o["Bame"], (o["Bsh"] - o["Cc"] - o["Bame"]) / o["Bame"]) for o in out]
+    cost = lambda s: mp.fsum(abs(s * sr + rr) for sr, rr in s_ratios) / len(s_ratios)
     sb = golden(cost, "0.8", "2.0")
     res["strong_scale_with_corpus_coulomb"] = {"s_best_diagnostic": S(sb, 6), "mean_abs_at_s_best": S(cost(sb), 5),
                                                "mean_abs_at_1": S(cost(F(1)), 5)}
     # data side: AME uncertainty and the rounding of computations/data/ame2020.json (B total stored to 1e-3 keV)
     rat = sorted(o["sigB"] / abs(o["Bp"] - o["Bame"]) for o in out)
     res["data_side_AME_sigma_over_residual"] = {"median": S(rat[len(rat) // 2], 4), "max": S(rat[-1], 4)}
-    res["residual_shapes_production"] = shape_shares(out, "Bp")
+    gram = _build_shape_gram(out)
+    res["residual_shapes_production"] = shape_shares(out, "Bp", gram=gram)
     for o in out:
         o["Bs"] = sb * o["S"] - o["Cc"] + o["Bsh"]
-    res["residual_shapes_after_strong_scale_diagnostic"] = shape_shares(out, "Bs")
-    res["residual_shapes_beta_column"] = shape_shares(out, "Bb")
+    res["residual_shapes_after_strong_scale_diagnostic"] = shape_shares(out, "Bs", gram=gram)
+    res["residual_shapes_beta_column"] = shape_shares(out, "Bb", gram=gram)
     bands = {}
     for lo, hi in [(2, 16), (17, 56), (57, 150), (151, 400)]:
         sel = [o for o in out if lo <= o["A"] <= hi]
@@ -325,7 +358,8 @@ def main():
         pcs = ev.strong_contact_budget_pieces(Z, N)
         Sv = pcs["S"]
         Cc = F(coulomb_energy_mev(Z, Z + N))
-        C_ = ev.evaluate(Z, N)["coul_cas_MeV"]
+        comp = ev.complex_for_a(Z + N)
+        C_ = ev.e_coul_cas_mev * comp["coul_by_z"][Z] if Z < len(comp["coul_by_z"]) else ev.evaluate(Z, N)["coul_cas_MeV"]
         pre_rows.append((e, Z, N, Sv, C_, Cc))
         shell_items.append((Z, N, Sv - Cc))
         if i % 500 == 0:
