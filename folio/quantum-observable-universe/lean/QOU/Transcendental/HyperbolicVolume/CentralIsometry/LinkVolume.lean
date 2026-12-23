@@ -28,8 +28,4 @@ theorem linkVolume_eq_zero {L : Set S3} (h : ¬ IsHyperbolicOfFiniteVolume (Lᶜ
   rintro _ ⟨q, hq, F, hF, hFX, rfl⟩
   exact not_lt_top_iff.1 fun hv => h ⟨q, hq, F, hF, hFX, hv⟩
 
-/-- **The volume of every torus link is `0`.** -/
-theorem linkVolume_torusLink {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) : linkVolume (torusLink p q) = 0 :=
-  linkVolume_eq_zero (torusLink_not_hyperbolic hp hq)
-
 end QOU.HyperbolicVolume

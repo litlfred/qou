@@ -17,7 +17,7 @@ open QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 /-- A vertical cylinder over a set of positive area has infinite volume. -/
-theorem vol_cylinder {A : Set ℂ} (hA : MeasurableSet A) (hA' : volume A ≠ 0) :
+theorem vol_cylinder {A : Set ℂ} (hA : MeasurableSet A) (hA' : MeasureTheory.volume A ≠ 0) :
     H3.vol {p : H3 | p.z ∈ A} = ⊤ := by
   refine ENNReal.eq_top_of_forall_nnreal_le fun r => ?_
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (r : ENNReal) ≤ n * volume A := by

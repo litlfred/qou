@@ -19,7 +19,7 @@ namespace QOU.HyperbolicVolume
 
 /-- A set that is disjoint from its translates by a countable group of isometries is no larger than a set that meets
 every orbit. -/
-theorem vol_le_of_disjoint {D : Subgroup (H3 ≃ᵢ H3)} [Countable D] {S F : Set H3} (hS : MeasurableSet S)
+theorem vol_le_of_disjoint {D : Subgroup (IsometryEquiv H3 H3)} [Countable D] {S F : Set H3} (hS : MeasurableSet S)
     (hF : MeasurableSet F) (hc : ∀ p, ∃ f ∈ D, f p ∈ F) (hd : ∀ f ∈ D, f ≠ 1 → ∀ p ∈ S, f p ∉ S) :
     H3.vol S ≤ H3.vol F := by
   refine MathlibExt.FundamentalSet.measure_le_of_disjoint_images (f := fun f : D => ⇑(f : H3 ≃ᵢ H3))

@@ -18,7 +18,7 @@ open QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 /-- The square of an isometry of `H³` of finite order has a fixed point. -/
-theorem exists_fixed_sq_of_pow (T : H3 ≃ᵢ H3) {n : ℕ} (hn : n ≠ 0) (hT : T ^ n = 1) : ∃ p, T (T p) = p := by
+theorem exists_fixed_sq_of_pow (T : IsometryEquiv H3 H3) {n : ℕ} (hn : n ≠ 0) (hT : T ^ n = 1) : ∃ p, T (T p) = p := by
   obtain ⟨g, hg⟩ := exists_sq_eq_smulH T
   obtain ⟨h, m, c, hm, hmc, hK⟩ := exists_conj_similarity g
   have hA : (isom h)⁻¹ = isom h⁻¹ := by

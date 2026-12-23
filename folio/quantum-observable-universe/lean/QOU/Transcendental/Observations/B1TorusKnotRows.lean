@@ -1,7 +1,7 @@
 import QOU.Transcendental.Observations.PeriodWeight
 import QOU.Observations.B1TorusKnotRowsTheorem
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume
+import QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink
 
 /-!
 # The torus-knot rows of the depth correspondence

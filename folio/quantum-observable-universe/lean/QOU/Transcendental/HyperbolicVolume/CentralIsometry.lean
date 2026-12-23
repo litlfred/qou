@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume
+import QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink
 import QOU.Transcendental.HyperbolicVolume.CentralIsometry.NotHyperbolicOfCentral
 import QOU.Transcendental.HyperbolicVolume.CentralIsometry.EqOneOfPow
 
@@ -26,6 +26,7 @@ The statements are split one per module, in this order:
 * `exists_fixed_of_involution` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.ExistsFixedOfInvolution)
 * `exists_fixed_sq_of_pow` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.ExistsFixedSqOfPow)
 * `IsHyperbolicCover.exists_isometryEquiv` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.ExistsIsometryEquiv)
+* `IsHyperbolicCover.eq_one_of_fixed` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.EqOneOfFixed)
 * `IsHyperbolicCover.eq_one_of_pow` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.EqOneOfPow)
 * `IsHyperbolicCover.vol_eq_top_of_central` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.VolEqTopOfCentral)
 * `exists_central_deck` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.ExistsCentralDeck)
@@ -34,5 +35,6 @@ The statements are split one per module, in this order:
 * `not_hyperbolic_of_weighted_homogeneous`
   (QOU.Transcendental.HyperbolicVolume.CentralIsometry.WeightedHomogeneousNotHyperbolic)
 * `torusLink_not_hyperbolic` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.TorusLinkNotHyperbolic)
-* `linkVolume_torusLink` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume)
+* `linkVolume_eq_zero` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume)
+* `linkVolume_torusLink` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink)
 -/

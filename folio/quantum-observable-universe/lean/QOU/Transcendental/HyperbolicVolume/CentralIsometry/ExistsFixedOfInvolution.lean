@@ -18,7 +18,7 @@ open QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 /-- **An isometric involution of `H³` has a fixed point:** the midpoint of a point and its image. -/
-theorem exists_fixed_of_involution (T : H3 ≃ᵢ H3) (hT : ∀ p, T (T p) = p) : ∃ p, T p = p := by
+theorem exists_fixed_of_involution (T : IsometryEquiv H3 H3) (hT : ∀ p, T (T p) = p) : ∃ p, T p = p := by
   obtain ⟨h, h1, h2⟩ := exists_to_axis (T pO)
   set A := isom h with hA
   have hA1 : A pO = pO := h1
