@@ -41,27 +41,27 @@ theorem tensor_not_dense (hq2 : q ^ 2 ≠ 1) (n : ℕ) :
     (v := (fun s => if s = s0 ∨ s = s1 then 1 else 0 : Spin n → ℂ)) (fun i => ?_) fun c hc => ?_
   · rw [tensorRep_σ]
     have h1 : cartan q n * tl q i = tl q i * cartan q n :=
-      ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Wop_comm_Eq hq i) v
+      ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Wop_comm_Eq (mul_inv_cancel₀ hq) i) v
     show (q • 1 - tl q i) * cartan q n = cartan q n * (q • 1 - tl q i)
     rw [sub_mul, mul_sub, h1, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-  · have h0 : wt q s0 * 1 = c * 1 := by
+  · have h0 : wt q q⁻¹ s0 * 1 = c * 1 := by
       have := congrFun hc s0
-      have h2 : wt q s0 * (if s0 = s0 ∨ s0 = s1 then 1 else 0) =
+      have h2 : wt q q⁻¹ s0 * (if s0 = s0 ∨ s0 = s1 then 1 else 0) =
         c * (if s0 = s0 ∨ s0 = s1 then 1 else 0) := this
       rwa [if_pos (Or.inl rfl)] at h2
-    have h1 : wt q s1 * 1 = c * 1 := by
+    have h1 : wt q q⁻¹ s1 * 1 = c * 1 := by
       have := congrFun hc s1
-      have h2 : wt q s1 * (if s1 = s0 ∨ s1 = s1 then 1 else 0) =
+      have h2 : wt q q⁻¹ s1 * (if s1 = s0 ∨ s1 = s1 then 1 else 0) =
         c * (if s1 = s0 ∨ s1 = s1 then 1 else 0) := this
       rwa [if_pos (Or.inr rfl)] at h2
-    have h2 : wt q s1 * g q 0 = wt q s0 * g q 1 := wt_update s0 0 1
-    have hw : wt q s0 ≠ 0 := by
+    have h2 : wt q q⁻¹ s1 * g q q⁻¹ 0 = wt q q⁻¹ s0 * g q q⁻¹ 1 := wt_update s0 0 1
+    have hw : wt q q⁻¹ s0 ≠ 0 := by
       refine Finset.prod_ne_zero_iff.2 fun t _ => ?_
-      show g q 0 ≠ 0
+      show g q q⁻¹ 0 ≠ 0
       simpa [g] using hq
-    have h3 : wt q s0 * (q - q⁻¹) = 0 := by
-      have e0 : g q 0 = q := by simp [g]
-      have e1 : g q 1 = q⁻¹ := by simp [g]
+    have h3 : wt q q⁻¹ s0 * (q - q⁻¹) = 0 := by
+      have e0 : g q q⁻¹ 0 = q := by simp [g]
+      have e1 : g q q⁻¹ 1 = q⁻¹ := by simp [g]
       rw [e0, e1] at h2
       linear_combination h2 - q * h1 + q * h0
     have h4 := (mul_eq_zero.1 h3).resolve_left hw

@@ -298,9 +298,15 @@ def main() -> int:
                      [list(e["partition"]) for e in self_conjugate])
     builder.add_data("verdict", verdict)
 
+    from qou_substrate.codata import codata as _codata
+    from qou_substrate.particles import nuclide as _nuclide
+    _rho_F_ref = (
+        (mp.mpf(_nuclide("4He").ame2020()) / 1000)
+        / (_codata("electron mass energy equivalent in MeV").value * A * 8 * mp.catalan)
+    )
     builder.add_assertion(
         name="rho_F_required_matches_AME_he4",
-        computed=abs(float(rho_F_required) - 1.8892) < 1e-3,
+        computed=abs(rho_F_required - _rho_F_ref) < mp.mpf("1e-3"),
         expected=True,
         tolerance=mp.mpf(0),
         source="B_AME / (m_e · 4 · 8G)",

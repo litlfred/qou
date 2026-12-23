@@ -3088,6 +3088,75 @@
   "QOU/MathlibExt/Bombieri/Vanishing.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroup.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/Automorphisms.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/BaseChangeDegree.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/FourierPoint.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/LocalContact.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/LowDegree.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/LowDegreeModel.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperelliptic.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperellipticAnyField.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/PermutationAutomorphisms.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/PlaceOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/PlacesOfPoints.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/PoleDegree.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassLocal.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassValues.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/Comodule.lean": {
    "stage": 3
   },
@@ -3192,6 +3261,135 @@
   },
   "QOU/MathlibExt/MolienDiagonal.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/Plucker/Adapted.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Different.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/DivDx.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Extend.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Local.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Places.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Weight.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Plucker/Wronskian.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringRulings.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCoverOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPointCounts.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPoints.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointSymmetry.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Differential.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Hurwitz.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointValues.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/RiemannRoch/Abstract.lean": {
    "stage": 4

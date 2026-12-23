@@ -16,9 +16,8 @@ open Set QOU.FluidDynamics
 theorem isCompact_box :
     IsCompact {y : H3 | Complex.normSq y.z ≤ 1 / 2 ∧ 1 / 2 ≤ y.t ^ 2 ∧ y.t ≤ 2} := by
   let K : Set (ℂ × ℝ) := Metric.closedBall 0 1 ×ˢ Icc (1 / 2) 2
-  have hr : K ⊆ range H3.coords := by
-    rw [H3.range_coords]
-    exact fun x hx => (by norm_num : (0 : ℝ) < 1 / 2).trans_le hx.2.1
+  have hr : K ⊆ range H3.coords := fun x hx =>
+    ⟨⟨x.1, x.2, (by norm_num : (0 : ℝ) < 1 / 2).trans_le hx.2.1⟩, rfl⟩
   have hK : IsCompact (H3.coords ⁻¹' K) :=
     (H3.isOpenEmbedding_coords.isInducing.isCompact_preimage_iff hr).2
       ((isCompact_closedBall _ _).prod isCompact_Icc)

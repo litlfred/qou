@@ -14,10 +14,11 @@
   "kind": "proof",
   "title": "Proof of Skein generation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-generation"
+    "papers/quantum-observable-universe/blocks/prop-skein-generation",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "cites": [
-    "references/birman1974",
     "references/lickorish1997"
   ],
   "text": "skein-generation-proof.md",

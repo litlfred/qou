@@ -39,7 +39,7 @@ import a_operator_categorical as aoa  # noqa: E402
 from lr_coefficients import partitions_of  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 CANONICAL_TRM_3HE = 0.2065408170207396
 DPS = 50
@@ -73,7 +73,7 @@ def main() -> int:
     q = aoa.q0_mp(DPS)
     q_str = mp.nstr(q, DPS)
     h = q - 1 / q
-    print(f"³He end-to-end combiner wiring — q_0≈{float(Q0):.6f}, dps={DPS}\n")
+    print(f"³He end-to-end combiner wiring — q_0≈{Q_50_DIGIT_STR[:8]}, dps={DPS}\n")
 
     # Real ³He atomic braid, split (6,3) at the single gen-5 interface.
     ops = atom_canonical_crossings(2, 1)

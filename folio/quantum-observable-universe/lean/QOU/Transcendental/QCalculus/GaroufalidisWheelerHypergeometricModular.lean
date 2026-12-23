@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EntryModular
 
@@ -37,41 +38,14 @@ variable {n : ℕ}
 parameter vector. -/
 theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ : 0 < τ.im) :
     MonodromyLawAt kappaU kappaV Mexp γ z p τ := by
-  have hdet : ∀ γ : SL(2, ℤ), ((γ 0 0 : ℤ) : ℝ) * (γ 1 1 : ℤ) - (γ 0 1 : ℤ) * (γ 1 0 : ℤ) = 1 :=
-    fun γ => by exact_mod_cast entries_det γ
-  have hj : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → jfac γ σ ≠ 0 := by
-    intro γ σ hσ h
-    have him := congrArg Complex.im h
-    have hre := congrArg Complex.re h
-    simp [jfac] at him hre
-    rcases him with hc | hc
-    · have hd := hdet γ
-      simp [hc] at hre hd
-      simp [hre] at hd
-    · exact hσ.ne' hc
-  have him : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → 0 < (actT γ σ).im := by
-    intro γ σ hσ
-    have : (actT γ σ).im = σ.im / Complex.normSq (jfac γ σ) := by
-      rw [actT, Complex.div_im, ← sub_div]
-      congr 1
-      simp [jfac]
-      linear_combination σ.im * hdet γ
-    rw [this]; exact div_pos hσ (Complex.normSq_pos.mpr (hj γ hσ))
-  have hmul : ∀ (a b : SL(2, ℤ)) (i k : Fin 2), (a * b) i k = a i 0 * b 0 k + a i 1 * b 1 k :=
-    fun a b i k => Fin.sum_univ_two (fun l => a i l * b l k)
-  have hjmul : ∀ (a b : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im →
-      jfac (a * b) σ = jfac a (actT b σ) * jfac b σ := by
-    intro a b σ hσ
-    rw [jfac, jfac, add_mul, mul_assoc, actT, div_mul_cancel₀ _ (hj b hσ), hmul, hmul, jfac]
-    push_cast; ring
-  have hact : ∀ (a b : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → actT (a * b) σ = actT a (actT b σ) := by
-    intro a b σ hσ
-    have h := hj b hσ
-    have hnum : (((a * b) 0 0 : ℤ) : ℂ) * σ + ((a * b) 0 1 : ℤ) =
-        ((a 0 0 : ℤ) * actT b σ + (a 0 1 : ℤ)) * jfac b σ := by
-      rw [actT, add_mul, mul_assoc, div_mul_cancel₀ _ h, hmul, hmul, jfac]
-      push_cast; ring
-    rw [actT, hjmul a b hσ, hnum, mul_div_mul_right _ _ h]; rfl
+  have hj : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → jfac γ σ ≠ 0 :=
+    fun γ σ hσ => by
+      simpa [UpperHalfPlane.denom, jfac] using
+        UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) ⟨σ, hσ⟩
+  have him : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → 0 < (actT γ σ).im :=
+    fun γ σ hσ => by
+      have := (γ • UpperHalfPlane.mk σ hσ).im_pos
+      rwa [← UpperHalfPlane.coe_im, UpperHalfPlane.coe_specialLinearGroup_apply] at this
   -- the weight `1` law of an entry, for all of `SL(2, ℤ)`
   have law : ∀ (γ : SL(2, ℤ)) (z α β σ : ℂ), 0 < σ.im →
       entry (z / jfac γ σ) (α / jfac γ σ) (β / jfac γ σ) (actT γ σ) =
@@ -93,15 +67,15 @@ theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ :
       simp [jfac, actT]
     | mul x y _ _ hx hy =>
       intro z α β σ hσ
-      rw [hjmul x y hσ, hact x y hσ, mul_comm (jfac x _), ← div_div, ← div_div, ← div_div,
+      rw [jfac_mul x y (hj y hσ), actT_mul x y (hj y hσ), mul_comm (jfac x _), ← div_div, ← div_div, ← div_div,
         hx _ _ _ _ (him y hσ), hy _ _ _ _ hσ]
       ring
     | inv x _ hx =>
       intro z α β σ hσ
       have h1 : jfac x (actT x⁻¹ σ) * jfac x⁻¹ σ = 1 := by
-        rw [← hjmul x x⁻¹ hσ]; simp [jfac]
+        rw [← jfac_mul x x⁻¹ (hj _ hσ)]; simp [jfac]
       have h2 : actT x (actT x⁻¹ σ) = σ := by
-        rw [← hact x x⁻¹ hσ]; simp [actT, jfac]
+        rw [← actT_mul x x⁻¹ (hj _ hσ)]; simp [actT, jfac]
       have hy := hj x⁻¹ hσ
       have hx' := hx (z / jfac x⁻¹ σ) (α / jfac x⁻¹ σ) (β / jfac x⁻¹ σ) _ (him x⁻¹ hσ)
       rw [h2, div_div, div_div, div_div, mul_comm (jfac x⁻¹ σ), h1, div_one, div_one,
