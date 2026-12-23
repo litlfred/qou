@@ -30,6 +30,7 @@ set_option autoImplicit false
 namespace QOU.QCalculus.GaroufalidisWheelerSlash
 
 open Matrix
+open scoped MatrixGroups
 
 section MonoidCore
 
@@ -55,8 +56,13 @@ section CommRingCore
 
 variable {R : Type*} [CommRing R] {r : ℕ}
 
+/-- `ad − bc = 1` for `γ ∈ SL(2, ℤ)`. -/
+theorem entries_det (γ : SL(2, ℤ)) : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
+  have h := γ.det_coe
+  rwa [det_fin_two] at h
+
 /-- The automorphy factor `cτ + d` over any `[CommRing R]`. -/
-def jfac (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : R) : R :=
+def jfac (γ : SL(2, ℤ)) (τ : R) : R :=
   ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : R) * τ + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : R)
 
 /-- Unit diagonal weight cancellation over `[CommRing R]`. -/
@@ -111,6 +117,14 @@ noncomputable def cocycle (κ : Fin r → ℤ) (U : K → P → K → Matrix (Fi
 def MonodromyLawAt (κU κV : Fin r → ℤ) (M : K → P → K → Matrix (Fin r) (Fin r) K)
     (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : K) (u : P) (τ : K) : Prop :=
   Delta κV γ τ * slash κU γ M z u τ = M z u τ
+
+/-- The monodromy law (6), entry by entry. -/
+theorem monodromyLawAt_iff (κU κV : Fin r → ℤ) (M : K → P → K → Matrix (Fin r) (Fin r) K)
+    (γ : SL(2, ℤ)) (z : K) (u : P) (τ : K) :
+    MonodromyLawAt κU κV M γ z u τ ↔ ∀ i j, jfac γ τ ^ κV i *
+      (M (z / jfac γ τ) ((jfac γ τ)⁻¹ • u) (actT γ τ) i j * jfac γ τ ^ (-κU j)) = M z u τ i j := by
+  rw [MonodromyLawAt, ← ext_iff]
+  simp only [Delta, slash, diagonal_mul, mul_diagonal]
 
 theorem diagonal_zpow_neg_mul {j : K} (hj : j ≠ 0) (κ : Fin r → ℤ) :
     (diagonal fun i => j ^ (-κ i)) * (diagonal fun i => j ^ κ i) = 1 := by

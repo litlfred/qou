@@ -52,6 +52,7 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
@@ -106,8 +107,7 @@ def main() -> int:
     # ---- 1. Borel–Padé pole map vs predicted Stokes points ----
     b = [P[k] / mp.factorial(k) for k in range(OMAX + 1)]
     p_num, p_den = mp.pade(b, 11, 12)
-    poles = mp.polyroots([p_den[i] for i in range(len(p_den) - 1, -1, -1)],
-                         maxsteps=200, extraprec=80)
+    poles = certified_poly_roots([p_den[i] for i in range(len(p_den) - 1, -1, -1)])
     # ζ = V_i − V_j, with NO explicit i (corrected 2026-08-01). The Borel-Padé
     # pole is convention-free data; it sits at 0.0753 + 5.7566j. Testing both
     # forms against it in the published GGM convention:
@@ -136,15 +136,21 @@ def main() -> int:
           f"(ζ₁₃ diagnostic: {mp.nstr(d13, 3)})")
 
     # ---- 2. directional Laplace along a given x ----
-    def B_pade(zeta):
-        num = sum(p_num[i] * zeta ** i for i in range(len(p_num)))
-        den = sum(p_den[i] * zeta ** i for i in range(len(p_den)))
-        return num / den
+    # Exact partial-fraction decomposition of strictly proper [11/12] Padé B_pade(zeta):
+    #   B_pade(zeta) = sum_j r_j / (zeta - pole_j),  r_j = P(pole_j) / Q'(pole_j),
+    # giving the exact infinite directional Laplace integral along any Stokes-free ray x:
+    #   int_0^inf B_pade(x s) e^{-s} ds = sum_j (r_j / x) * exp(-pole_j / x) * E_1(-pole_j / x).
+    _residues = [
+        sum(p_num[i] * (pole ** i) for i in range(len(p_num)))
+        / sum(i * p_den[i] * (pole ** (i - 1)) for i in range(1, len(p_den)))
+        for pole in poles
+    ]
 
     def phi_res(x):
-        ray = x / abs(x)
-        f = lambda t: B_pade(t * ray) * mp.e ** (-(t * ray) / x) * ray
-        return mp.quad(f, [0, 5, 20, 80]) / x
+        return mp.fsum(
+            (res / x) * mp.exp(-pole / x) * mp.e1(-pole / x)
+            for pole, res in zip(poles, _residues)
+        )
 
     def phi_trunc(x, n=OMAX):
         return sum(P[k] * x ** k for k in range(n + 1))

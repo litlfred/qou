@@ -3,12 +3,11 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:jones-markov-trace",
   proofs: ["prf:jones-markov-trace"],
-  lean: { ref: "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
-    validation: "external",
+  lean: { ref: "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure_complex",
+    validation: "leanok",
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
-  provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },
-  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
+  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof", "key-result"],
   cites: [
     "jones1987",
     "kimlee2018",
@@ -25,6 +24,18 @@ export default theorem({
     "prop:braiding-eigenvalue-extraction",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body:
+        "`provedIn` removed. `lean.ref` is `jones_markov_trace_closure` (`lean/BraidKnotOctonion/JonesPolynomialClosure.lean`), which adds the last sentence of the statement to `jones_markov_trace`: a function of link diagrams that is invariant under the Reidemeister moves, is $1$ on the unknot and has the skein relation $q^2 V_+ - q^{-2} V_- = (q - q^{-1}) V_0$ exists (the quantum $\\mathfrak{sl}_2$ state sum, `isJones_stateSum`; `stateSum_skein` is its skein relation at a crossing of any diagram), and every such function equals $[2]_q^{n-1} q^{-2w} \\mathrm{tr}_M$ on closed braids (`jones_eq_trace`). Markov's theorem is not used. Diagrams are the combinatorial codes of `MathlibExt/LinkDiagramCode.lean`, whose moves include the turn of a crossing; that isotopic links have diagrams related by Reidemeister moves is Reidemeister's theorem and is not formalised. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. This supersedes the last two sentences of the scope in the next note.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body:
+        "`lean.ref` now points at `jones_markov_trace` (`lean/BraidKnotOctonion/JonesMarkovTraceAllStrands.lean`), for every number of strands: existence and uniqueness of the trace at $z = q^3/(q^2+1)$; the weight $s_\\lambda(q, q^{-1})/[2]_q^n$ on the block of shape $\\lambda$, zero for three or more rows and a unit otherwise; the radical as the elements acting as zero on every block with at most two rows; the quotient $\\mathrm{TL}_n(q)$ through $\\sigma_i \\mapsto q - e_i$; and its rank, the Catalan number. It holds over any commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units, the radical and quotient parts also needing the content power sums of different partitions to differ by a unit; over $\\mathbb{C}$ with $q$ not a root of unity all of this holds (`notRootOfUnity_iff_genericUnits`, `contentPowSum_separates`). `tr_loop`, `tr_stabilise`, `tr_stabilise_neg` and `tr_skein` give the loop value, the two stabilisation factors $q^{\\pm 2}/[2]_q$ and the skein relation. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Not formalised: Markov's theorem, so the passage from braids to links, and that $V(t)$ is determined by its skein relation. The proof had said that stabilisation multiplies the trace by $z$ or $z^{-1}$; the negative factor is $q^{-2}/[2]_q$, in agreement with rem:markov-axioms-primitive. Bean qou-rvi0. This supersedes the scope in the notes below.",
+    },
     {
       kind: "note",
       date: "2026-12-10",

@@ -23,6 +23,7 @@ lambda_{N,v}; that is checked against the C5.4c upper bounds (c54-levels.json).
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -106,5 +107,6 @@ if __name__ == "__main__":
            "open": "the mass correction W_par outside the window (c >= c_min) is not covered here",
            "assertions": [{"name": "margin_exceeds_delta_everywhere_off_window", "passed": proved}]}
     out["allPassed"] = proved
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ asymptotic cut potential bounds in atomic units"), indent=2) + "\n")
     print(json.dumps(out, indent=2))

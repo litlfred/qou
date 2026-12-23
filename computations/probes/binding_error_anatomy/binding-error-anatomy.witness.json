@@ -4,7 +4,7 @@
  "q0Anchor": "proton",
  "n_nuclides": 2542,
  "D1_reproduces_witness": true,
- "D1_max_abs_diff_MeV": "4.9998e-7",
+ "D1_max_abs_diff_MeV": "4.9996e-7",
  "D2_by_band": {
   "2-16": {
    "n": 65,
@@ -129,5 +129,10 @@
    "within_10pct": 0
   }
  },
- "seconds": 20
+ "seconds": 16,
+ "engine": "python",
+ "computedAt": "2026-12-22T22:08:36.354642+00:00",
+ "scriptFile": "binding_error_anatomy_probe.py",
+ "scriptHash": "87ea725eda98",
+ "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

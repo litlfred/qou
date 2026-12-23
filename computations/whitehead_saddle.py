@@ -105,7 +105,10 @@ if __name__ == "__main__":
         "description": "Whitehead VC saddle: the Lean conditional-VC input (2π/N)logS_{n*,k*}→4G, validated. Discrete saddle → (t*,x*)=(1/2,1/4); continuum saddle integral = 4G exactly (40 dps). The concrete Clausen obligation to discharge whitehead_vc_of_saddle_value's hsaddle.",
         "computation": "whitehead_saddle", "audit_only": True,
         "reference": "van der Veen arXiv:math/0611181; Clausen/Lobachevsky",
-        "saddle_location": {"t_star": 0.5, "x_star": 0.25},
+        "saddle_location": {"t_star": 0.5, "x_star": 0.25,
+                            # exact (t*, x*) = (1/2, 1/4), written in full
+                            "t_star_str": "0." + "5" + "0" * 39,
+                            "x_star_str": "0." + "25" + "0" * 38},
         "discrete_tower": {str(N): {"scaled_log": g, "t": t, "x": x} for (N, g, t, x) in rows},
         "continuum_saddle_value": str(V),
         "vol_4G": VOL_4G,

@@ -1,15 +1,70 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-10-10T16:29:43.054372+00:00",
-  "commitSha": "ce171d625efbae60126876cc4d626aeb670472d1",
-  "assertions": [],
+  "computedAt": "2026-12-22T17:36:16.878000+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "seminormal_relations_ok",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "schur_hook_content_eq_bialternant",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "z2_ok",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "z3_ok",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "z3_eq_q3_over_q3int",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "control_r2_matches_closed_form",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "markov_property_level3 n=3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "markov_property_level3 n=4@q=7/5",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "markov_property_level3 n=4@q=3/2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "level3-su3-channel",
   "scriptFile": "level3_su3_channel_probe.py",
-  "scriptHash": "95c0e924bf75",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4857bf0d7198",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,12 +72,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "56da610cbcf4b215"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -66,7 +121,7 @@
         "residual_rel": "2.43860211943e-7",
         "verdict": "NEAR-MATCH",
         "R_proton_pin_secondary": "1836.152673426",
-        "residual_rel_proton_pin": "-1.31306292382e-70"
+        "residual_rel_proton_pin": "-1.41406776411e-70"
       },
       "r3": {
         "R_muon_pin": "1835.65953848963141277563242438",

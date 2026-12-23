@@ -9,7 +9,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: ["prop:cyclotomic-cl3-orbit-sum-general", "prop:cellular-depth-filtration"],
-  cites: ["bloch2000"],
+  cites: ["bloch2000", "neumann2004"],
   tags: [
     "two-filtration-bridge",
     "general-partitions",

@@ -7,7 +7,7 @@
   "q0Value": "1.1099785827513808076",
   "verdict": "(R3) deliberate symmetrising normalisation -- S_ab is a mass, not an amplitude",
   "scope": "(b) structural exclusion of the odd bridge IN THIS FORMULA, on two proved invariants (finiteness of the q->1 limit; sign-preservation of a mass under the bar involution). Says nothing about which Skein normalisation is canonical elsewhere -- that is #6820's separate question and is untouched.",
-  "source": "content/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md:37",
+  "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md:37",
   "checks": [
     {
       "name": "even_denominator_makes_bar_exchange_constituents",
@@ -35,10 +35,11 @@
       "detail": "S_aa(1+1e-12) = 0.31 against mu_a = 0.31 -- the self-pair reduces to the constituent mass, as a pair mass must"
     }
   ],
-  "scriptHash": "2b1ecbc0ddd3",
-  "scriptCommitSha": "63e0861ea45ec158843d550724018fece30d0f8b",
-  "commitSha": "63e0861ea45ec158843d550724018fece30d0f8b",
+  "scriptFile": "pair_skein_mass_bar_parity_probe.py",
+  "scriptHash": "24e1d9fa133e",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
   "engine": "python",
-  "computedAt": "2026-09-05T11:52:08.557394+00:00",
+  "computedAt": "2026-12-22T19:00:52.835773+00:00",
   "durationMs": 0
 }

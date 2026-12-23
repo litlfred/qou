@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L185",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L185",
+      "ref": "docs/coordination/owner-rulings.md#L379",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L379",
       "quote": "move the problem framing for all five Millennium problems the book treats (RH, Navier–Stokes, P vs NP, Yang–Mills, BSD), plus Collatz and the 'Millennium unification' table, into a separate speculative document. None of them has a proved result that actually says something about the problem itself. The algebra that holds up on its own stays in the main corpus under neutral names. Hodge and Poincaré aren't treated in the book, so there's nothing to move for those. What I found beyond the earlier cleanups (on main as of cc6983baf): • Yang–Mills: the Lean 'mass gap' is just E(q)(q−1)² > 0 for q >"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 185"
+      "note": "from owner-rulings.md line 379"
     }
   ],
   "summary": "Move the problem framing for RH, P vs NP, Yang–Mills, BSD, Collatz, and the Millennium unification tables into a separate speculative document…",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L185",
+  "targetLabel": "docs/coordination/owner-rulings.md#L379",
   "tags": {
     "roles": [
       "adjudicator",

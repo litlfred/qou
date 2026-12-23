@@ -19,7 +19,7 @@ Design of record: [`docs/workplans/2026-06-08-bib-human-review-workflow-design.m
 Status record: the attestation store's `bib-human-review` family, one file per reference at
 `test/attestations/bib-human-review/reference/<id>.attestations.json` (moved from
 `folio/schema/references.review.json` on 2026-10-05, hashes unchanged). Read and write it only through
-`folio-assistant/cat-harness/schemas/bib-attestations.ts` (`readHumanReviews` / `writeHumanReviews`).
+`cat-harness-tools/schemas/library/bib-attestations.ts` (`readHumanReviews` / `writeHumanReviews`).
 
 ## What this skill does
 

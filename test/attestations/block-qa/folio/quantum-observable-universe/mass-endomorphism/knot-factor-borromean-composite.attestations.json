@@ -289,6 +289,23 @@
         "reviewed_at": "2026-12-07T23:38:49.499Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "Statement is conditional on decoupling a_Bor = prod a_i; knot_factor_borromean proves composite = (1-h^2)^k from BrunnianDecoupling and uniform components, knot_factor_borromean_of_uniform the general a^k. Hypotheses and conclusion match; the per-component value is a hypothesis in both."
+      },
+      {
+        "field_hash": {
+          "md": "e551ee125e40",
+          "ts": "9ee0848c732e",
+          "lean": "13af9a19a364"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidKnot.knot_factor_borromean takes composite = prod components (BrunnianDecoupling) and every component = 1 - h^2, and concludes (1 - h^2)^k; the block states both as hypotheses. Decoupling is a product, not the power, so the (elementary) conclusion is derived. The general a^k case is knot_factor_borromean_of_uniform.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1325,6 +1342,25 @@
         "reviewed_at": "2026-08-21T21:01:11.532Z",
         "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
         "evidence": "Corollary statement (one italic sentence + display + the standard 'Archimedean specialisation' boilerplate); no trap constructions in any of the ten categories."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e551ee125e40",
+          "ts": "9ee0848c732e",
+          "lean": "13af9a19a364"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidKnot.knot_factor_borromean takes composite = prod components (BrunnianDecoupling) and every component = 1 - h^2, and concludes (1 - h^2)^k; the block states both as hypotheses. Decoupling is a product, not the power, so the (elementary) conclusion is derived. The general a^k case is knot_factor_borromean_of_uniform.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

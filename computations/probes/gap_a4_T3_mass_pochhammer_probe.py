@@ -88,7 +88,7 @@ from codata_constants import (  # noqa: E402
 
 # Per-knot Vol(K) per Phase-4 SnapPy JSJ convention (T2-recommended;
 # least-bad of the three at +132 % swing).
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z1 = mp.mpf("12.776")
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
@@ -155,7 +155,7 @@ def _load_chi_cache_tr_M(atom: str, n_strands: int) -> mp.mpf:
     path = COMPUTE_DIR / f"chi-{atom}-h{n_strands}-at-q0-50dps.witness.json"
     if not path.exists():
         return None
-    data = json.loads(path.read_text())
+    data = record_upstream(path, _UPSTREAM_RECORDS)
     if "tr_M_at_q0" in data:
         return mp.mpf(data["tr_M_at_q0"])
     # Per-partition; combine with y_λ from the canonical y-table.
@@ -207,7 +207,6 @@ def _verdict(rel_err: mp.mpf) -> str:
 
 def main() -> int:
     w = WitnessBuilder("gap-a4-T3-mass-pochhammer-probe", engine="mpmath")
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only("docs/audits/2026-06-05-gap-a4-T3-path-b-lambda-formulation-scope.md")
     w.set_description(
         "GAP-A-4 T3 probe: test bar-symmetric q-Pochhammer "
@@ -358,6 +357,7 @@ def main() -> int:
         ),
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out_path = w.save()
     repo_root = COMPUTE_DIR.parent.parent
     try:

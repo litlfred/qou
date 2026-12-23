@@ -63,7 +63,7 @@ theorem predicate_equivalence_via_magic
 theorem primality_iff_condensation_for_n_ge_2
     [A : MagicEqualsEmpirical] [C : ShellCondensationConjecture]
     {n : ℕ} (hn : 2 ≤ n) :
-    IsAlgebraicallyPrime n A.q_0_value
+    IsAlgebraicallyPrime (tensorSpanAt A.q_0_value) n
       ↔ InfinityVanishesAtPositiveQ n := by
   rw [A.prime_iff_in_ladder n, C.collapse_iff_magic n]
   -- Goal: n ∈ empiricalMagicLadder ↔ n ∈ magicLadder

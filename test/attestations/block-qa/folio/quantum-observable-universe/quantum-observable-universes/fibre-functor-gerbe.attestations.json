@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0e32745fe2a",
+          "ts": "c6c571c7ca1b",
+          "lean": "867c394af1e8",
+          "lean_statement": "af9a0d6eddb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:16:33.152Z",
+        "reviewed_sha": "2a406f89017a8e3b4373de40c7bebfea7b51fb69",
+        "evidence": "All three parts match the Lean (exists_conjAut_eq; transition_cocycle_iff, cocycle_eq_coboundary, exists_transition_not_cocycle; fibreFunctors_gerbe_iff). The cited remarks are disclosed as outside the Lean."
+      }
+    ]
+  }
+}

@@ -22,6 +22,7 @@
     "branched-covering",
     "classical"
   ],
+  "leanRef": "qou:BranchedCover.Cover.riemann_hurwitz_of_connected",
   "text": "riemann-hurwitz.md",
   "provenance": "authored"
 }

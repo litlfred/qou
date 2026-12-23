@@ -169,9 +169,9 @@ def main() -> int:
     # on the AME-2020 Q_β they were -0.03945936 / +0.00968298).
     repro = (abs(S(qp) - mp.mpf("0.26942835")) < mp.mpf("1e-6")
              and abs(S(qm) - mp.mpf("0.31891043")) < mp.mpf("1e-6"))
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
-    dq_dQ = mp.diff(lambda Qb: mp.findroot(
+    dq_dQ = mp.diff(lambda Qb: mp.findroot(  # measured-inverse: derivative of q* in the measured Q_beta
         lambda q: c3_target_at(q, Qb, ME) + VOL41, qstar), QCOD)
     match_committed = abs(qstar - QSTAR_COMMITTED)
     print("\n[1] q* (S=0) and its experimental-Q_β sensitivity:")

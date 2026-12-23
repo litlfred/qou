@@ -45,11 +45,10 @@ representation already in the tree:
 
 ## What it does NOT prove
 
-* The closed form of `tr(W · γ^p)` on `V^{⊗r}`. The right-hand side above is a finite sum
-  over `2^r` basis states, but its value for general `r` (the Rosso–Jones formula
-  `[r+1] q^{s(r−1)} − [r−1] q^{s(r−3)}` for `gcd(r, s) = 1`) needs the eigenvalue structure of
-  `γ` on the irreducible summands, which is not formalised here. See
-  `QOU.Archimedean.RossoJonesGeneral` for the reduction to weight spaces.
+* The closed form of `tr(W · γ^p)` on `V^{⊗r}` (the Rosso–Jones formula
+  `[r+1] q^{s(r−1)} − [r−1] q^{s(r−3)}` for `gcd(r, s) = 1`). It is proved for every `r` in
+  `QOU.Archimedean.RossoJonesGeneral.rossoJones_of_coprime`
+  (`BraidKnotOctonion/RossoJonesMiddle.lean`).
 * That this trace equals `Σ_j [j+1] tr_{W_{r,j}} / [2]^r` on the Temperley–Lieb standard
   modules. That is quantum Schur–Weyl duality for `V^{⊗r}`; not proved.
 

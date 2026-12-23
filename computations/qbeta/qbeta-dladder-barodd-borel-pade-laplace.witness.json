@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-26T07:06:34.239003+00:00",
-  "commitSha": "c163685180ca862574e36d7aedf782f27b63e9b0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:42:54.172564+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "d_ladder_exact_odd_over_determined",
@@ -34,26 +34,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "qbeta-dladder-barodd-borel-pade-laplace",
   "scriptFile": "qbeta_dladder_barodd_borel_pade_laplace_probe.py",
-  "scriptHash": "c2914c145c18",
-  "scriptCommitSha": "9d52483f519dfa887dbf3eacd70314e37ae2ee13",
+  "scriptHash": "403b5510e810",
+  "scriptCommitSha": "38fcbd84759dcf4764112b9cb1a6996fb334e783",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b843d058d29dcec6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

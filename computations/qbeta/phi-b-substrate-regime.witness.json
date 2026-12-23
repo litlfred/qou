@@ -3,12 +3,12 @@
   "description": "Pin + validate the Faddeev Phi_b substrate-regime b-map (b = sqrt(t/2pi) e^(i pi/4), q = 1/q0) at both anchors: contour vs modular-double product, shift equations, Phi(0) closed form, dual-face suppression quantified.",
   "auditOnly": true,
   "tier": "infrastructure-validation (no c_k, no wiring, no fits)",
-  "computedAt": "2026-08-24T13:26:28.566076+00:00",
-  "commitSha": "095fe21a9554d7dcc0235070203b9450ce983da0",
+  "computedAt": "2026-12-23T00:07:43.930536+00:00",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "phi_b_substrate_regime.py",
-  "scriptHash": "0ebb330eaa4c",
+  "scriptHash": "a8e0e564933a",
   "precision_dps": 40,
   "assertions": [
     {
@@ -81,5 +81,9 @@
     "evaluator": "computations/qbeta/phi_b_evaluator.py (native-regime battery V1-V6)",
     "s_leak_target": "docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md",
     "dual_missing_probe": "computations/qbeta/qbeta_fmap_modular_dual_missing_probe.py"
-  }
+  },
+  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -23,23 +23,16 @@ inside a `.py` script) already imports from `codata_constants`;
 this witness extends the same chain to `.lean` files and
 `.md` content.
 
-Source values, measured 2026-09-30:
+Source values:
 
     M_E_MEV = 0.51099895069     (CODATA 2022)
     M_P_MEV = 938.27208943      (CODATA 2022)
-    M_N_MEV = 939.56542179      (AME-2020 derived: M_P + M_E + Q_β,
-                                 codata_2022_source.M_N_MEV_AME_DERIVED)
+    M_N_MEV = 939.56542194      (CODATA 2022, codata_2022_source.M_N_MEV)
 
-m_n is the AME-derived value BY OWNER DECISION (2026-09-30), and is read by
-that name, not through `codata_constants.M_N_MEV`: that legacy alias
-resolves to the CODATA-direct VALIDATION value, 939.56542194. This is what
-the witness briefly carried after its first regeneration that day. One m_n
-for the corpus, the one `codata_2022_source`, `experimental_constants` and
-`qou_substrate.constants` already default to: it is internally consistent
-with m_p + m_e + Q_β, which the Q_β and reconciliation scripts rely on.
-Earlier values: 939.56542052, the AME value rebuilt on the CODATA-2018
-proton, before PR #4860. For scoring a prediction against an INDEPENDENT
-neutron measurement, use `M_N_MEV_CODATA_DIRECT` (see codata_2022_source).
+m_n is the CODATA value by owner ruling of 2026-12-22. It replaces the rulings
+of 2026-09-30 and 2026-12-04, under which this witness carried the
+AME-2020-derived 939.56542179. m_n - m_p - m_e is now the CODATA decay energy
+that the calibration witness cal-3-q-beta carries.
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
@@ -54,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV  # noqa: E402
-from codata_2022_source import M_N_MEV_AME_DERIVED as M_N_MEV  # noqa: E402 — owner decision 2026-09-30
+from codata_2022_source import M_N_MEV  # noqa: E402 — CODATA 2022, owner ruling 2026-12-22
 
 
 def main() -> int:
@@ -78,14 +71,14 @@ def main() -> int:
     # lives in the "source" parameter below.
     w = WitnessBuilder("codata-masses", engine="python")
     w.set_description(
-        "CODATA 2022 proton and electron, AME-2020-derived neutron masses "
+        "CODATA 2022 proton, electron and neutron masses "
         "(MeV/c^2), re-exported from "
         "computations/codata_constants.py so the "
         "values registry can pin Lean and Markdown literals via "
         ":leanval[m_e_MeV] / :leanval[m_p_MeV] / :leanval[m_n_MeV]."
     )
     w.set_content_block("def:three-calibration-discipline")
-    w.add_parameter("source", "CODATA 2022 (m_e, m_p); AME 2020 + Q_β (m_n, codata_2022_source.M_N_MEV_AME_DERIVED)")
+    w.add_parameter("source", "CODATA 2022 (m_e, m_p, m_n)")
 
     w.add_assertion(
         name="m_e_in_codata_2022_window",

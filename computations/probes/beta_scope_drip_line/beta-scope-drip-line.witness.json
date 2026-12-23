@@ -22,7 +22,7 @@
         "F3": true,
         "F4": true,
         "S_n_MeV": "-1.56",
-        "e_MeV": "-20.61"
+        "e_MeV": "-21.0"
       },
       "29F": {
         "in_U": true,
@@ -31,7 +31,7 @@
         "F3": true,
         "F4": false,
         "S_n_MeV": "1.325",
-        "e_MeV": "-19.53"
+        "e_MeV": "-20.17"
       },
       "28F": {
         "in_U": true,
@@ -40,7 +40,7 @@
         "F3": true,
         "F4": true,
         "S_n_MeV": "-0.199",
-        "e_MeV": "-19.27"
+        "e_MeV": "-19.91"
       },
       "15Be": {
         "in_U": true,
@@ -49,7 +49,7 @@
         "F3": true,
         "F4": true,
         "S_n_MeV": "-1.8",
-        "e_MeV": "-18.37"
+        "e_MeV": "-18.5"
       },
       "13Be": {
         "in_U": true,
@@ -58,26 +58,31 @@
         "F3": true,
         "F4": true,
         "S_n_MeV": "-0.51",
-        "e_MeV": "-18.18"
+        "e_MeV": "-18.29"
       }
     },
     "C1_holds": true,
-    "U_sq_err_share": "0.277",
+    "U_sq_err_share": "0.172",
     "U_count_share": "0.09812",
-    "U_enrichment": "2.824",
+    "U_enrichment": "1.753",
     "C2_holds": true,
-    "median_signed_e_all": "-6.085",
-    "median_signed_e_rest": "-5.718",
-    "median_signed_e_U": "-11.49",
-    "spearman_e_asym_all": "-0.6306",
-    "spearman_e_asym_rest": "-0.5745",
-    "spearman_e_asym_U": "-0.5229",
-    "composite_beta_median_rel_all": "1.2208",
-    "composite_beta_median_rel_rest": "1.366",
-    "composite_beta_median_rel_U": "0.80846",
-    "asym_ge_0_3_enrichment_rest": "2.113",
+    "median_signed_e_all": "-9.608",
+    "median_signed_e_rest": "-9.208",
+    "median_signed_e_U": "-13.11",
+    "spearman_e_asym_all": "-0.6173",
+    "spearman_e_asym_rest": "-0.6005",
+    "spearman_e_asym_U": "-0.3234",
+    "composite_beta_median_rel_all": "1.8956",
+    "composite_beta_median_rel_rest": "2.132",
+    "composite_beta_median_rel_U": "0.92846",
+    "asym_ge_0_3_enrichment_rest": "0.9688",
     "n_asym_ge_0_3_rest": 6,
     "C3_holds": false,
-    "C4_holds": false
-  }
+    "C4_holds": true
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:14.647056+00:00",
+  "scriptFile": "beta_scope_drip_line_probe.py",
+  "scriptHash": "d01989f2bb92",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

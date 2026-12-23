@@ -1,71 +1,72 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T13:09:28.820137+00:00",
-  "commitSha": "3e2467aa44449216f0c52df759ee270b7389ae65",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:21:47.116754+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "g(z) = (2qz - q^2 + 1)/(q^2+1)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "g(z) * chi^(3)(Delta_S) = h^2/2 - h z, exactly, for all z",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "g is AFFINE in z (so the inversion is unique, not a fit)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "g(z_D) = (q^4+1)/(q^2+1)^2",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "z_required is NOT an admissible root (one_not_root territory)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     }
   ],
   "allPassed": true,
-  "durationMs": 41,
+  "durationMs": 31,
   "computation": "qbeta-d-frame-required-markov-parameter",
   "scriptFile": "qbeta_d_frame_required_markov_parameter_probe.py",
-  "scriptHash": "c645e686b3a9",
-  "scriptCommitSha": "3b19babdaa2b654fc8a5e08d4a320d54725b980b",
+  "scriptHash": "da0f046e064d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

@@ -53,7 +53,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 NMAX = 14
@@ -127,7 +127,7 @@ def nqd_bad_count(n):
             if H > mpf('1e-15'):
                 bad += 1
                 worst = max(worst, H)
-    return bad, float(worst)
+    return bad, worst
 
 
 def main() -> int:
@@ -144,7 +144,7 @@ def main() -> int:
         badc, worst = nqd_bad_count(n)
         all_bound &= bd
         all_main_neg &= (d1 < 0)
-        rows.append((n, float(g1), float(d1), float(r), float(rem), bd, badc, worst))
+        rows.append((n, g1, d1, r, rem, bd, badc, worst))
         print(f"{n:2d} | {float(g1):+.5f}   | {float(d1):+.5f}  | {float(r):.5f}     | "
               f"{float(rem):.5f}         | {bd}    | {badc}")
 
@@ -152,7 +152,7 @@ def main() -> int:
     max_rem = max(rem for (_n, _g1, _d1, _r, rem, _bd, _bc, _w) in rows)
     ok = all_bound and all_main_neg and nqd_fails
     print(f"\nmain term g'(0)=Cov_Planch(ln f,ω₃) < 0 all n≤{NMAX}: {all_main_neg}")
-    print(f"transfer-error bound |R| < |main| all n (max |r−1| = {max_rem:.3f} < 1): {all_bound}")
+    print(f"transfer-error bound |R| < |main| all n (max |r−1| = {float(max_rem):.3f} < 1): {all_bound}")
     print(f"NQD (Hoeffding kernel ≤0 pointwise): ELIMINATED (bad points grow with n): {nqd_fails}")
     print(f"\nkernel cov(n)≤0 ⇐ [Cov_Planch(ln f,ω₃)≤0] AND [|Taylor remainder|<|linear term|] — both")
     print(f"verified numerically; rigorous bound needs Plancherel-cumulant control of g^(m)(0) (Kerov CLT).")
@@ -178,7 +178,7 @@ def main() -> int:
         w.add_data("g_tilted_mean", "g(theta)=E_{2+theta}[omega3]; g(0)=0, g(1)=kernel, g'(0)=Cov(lnf,omega3)")
         w.add_data("main_term_negative_all_n", bool(all_main_neg))
         w.add_data("transfer_ratio_range", "r=g(1)/g'(0) in (0.54, 0.87)")
-        w.add_data("remainder_over_main_max", round(max_rem, 4))
+        w.add_data("remainder_over_main_max", fmt(max_rem))
         w.add_data("transfer_bound_holds", bool(all_bound))
         w.add_data("nqd_eliminated", bool(nqd_fails))
         w.add_data("nqd_bad_counts", [badc for (_n, _g1, _d1, _r, _rem, _bd, badc, _w) in rows])

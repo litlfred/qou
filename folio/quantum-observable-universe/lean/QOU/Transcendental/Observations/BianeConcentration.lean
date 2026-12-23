@@ -25,9 +25,9 @@ The foundations the statement needs, none of which Mathlib or the corpus had as 
 * `IsNormalizedCentralPosDef`, `InF` (Biane Def. 1.3), `IsCharExpansion` (the Fourier expansion
   `ψ = Σ_λ p_λ χ^λ` of §1.2), `planchMass` (`Π_ψ(V)`).
 
-The theorem itself is **stated, not proved**: the proof bounds the variance of `Γ(ψ)` through
-[B, §4] (Lemma 2.1 and the non-commutative moment estimates), which is out of reach. So
-`BianeTheorem1` and `BianeTheorem2` are named hypotheses, never axioms or `sorry`.
+Both are **proved**: Theorem 2 in `BianeConcentration/CharactersConcentrate.lean` (`bianeTheorem2`), and
+Theorem 1 from it in `BianeConcentration/MomentsConcentrate.lean` (`bianeTheorem1`). The proofs use
+characters and Jucys–Murphy elements, not the variance of `Γ(ψ)` in [B, §4].
 
 **Which theorem the corpus cites.** `observations/q-plancherel-asymptotic-skeleton.md:55` quotes the
 bound `|χ^λ(ρ) − ψ(ρ)| ≤ K(δ + q^{−1})^{1/4} q^{−l/2}`, which is **Theorem 2**, not Theorem 1
@@ -97,9 +97,9 @@ noncomputable def planchMass (p : YoungDiagram →₀ ℝ) (V : YoungDiagram →
 noncomputable def psiMoment (p : YoungDiagram →₀ ℝ) (l : ℕ) : ℝ :=
   ∑ μ ∈ p.support, p μ * transitionMoment μ l
 
-/-! ## The two theorems, as named hypotheses -/
+/-! ## The two theorems -/
 
-/-- **Biane, Theorem 1** (moments concentrate). Named hypothesis.
+/-- **Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`.
 
 Cited result: arxiv-math-0006111v2#theorem:1 -/
 def BianeTheorem1 : Prop :=
@@ -111,10 +111,9 @@ def BianeTheorem1 : Prop :=
             K * (δ + (q : ℝ)⁻¹) ^ (1 / 4 : ℝ) * (q : ℝ) ^ ((l : ℝ) / 2)
 
 /-- **Biane, Theorem 2** (characters concentrate) — the bound the corpus actually quotes.
-Named hypothesis.
+Proved as `bianeTheorem2`.
 
-Cited result: arxiv-math-0006111v2#theorem:2 (the library has no claim node for it yet;
-triage item 31 asks for one). -/
+Cited result: arxiv-math-0006111v2#theorem:2 -/
 def BianeTheorem2 : Prop :=
   ∀ (c : ℕ → ℝ) (n : ℕ), (∀ l, 0 < c l) → ∃ K : ℝ, ∀ δ ≥ (0 : ℝ), ∀ q : ℕ, 0 < q → ∀
     (ψ : Perm (Fin q) → ℂ) (p : YoungDiagram →₀ ℝ), InF n c δ ψ → IsCharExpansion ψ p →

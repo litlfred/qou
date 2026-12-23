@@ -48,8 +48,9 @@ cell-to-knot assignment there is chosen, not derived), so it does not
 - For each self-conjugate cell, its depth-2 row is conditional on the
  bridge conjecture (with Bloch–Suslin and the per-knot volume conjecture
  where available).
-- For each chiral pair, its depth-3 row is conditional on the CS
- computation per knot.
+- For each chiral pair, its depth-3 row has no known witness. The
+ Chern–Simons invariant is odd under orientation reversal but has depth 2
+ \cite{neumann2004}, so it does not fill the row, and (H-parity) fails on it.
 
 **Cross-references**
 

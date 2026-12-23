@@ -5,12 +5,12 @@
   "tier": "error propagation on committed values (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-06T12:43:31.801688+00:00",
-  "commitSha": "c2e8518148cde8937a1688d298d45b52aa9ac387",
+  "computedAt": "2026-12-22T16:51:18.081892+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_h1_significance_against_cal3_band.py",
-  "scriptHash": "736fa260c2c7",
+  "scriptHash": "b4018795b0b0",
   "assertions": [
     {
       "name": "sigma_c3_derived_matches_live_helper",
@@ -102,6 +102,6 @@
       "folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md (same phrasing)"
     ]
   },
-  "scriptCommitSha": "c2e8518148cde8937a1688d298d45b52aa9ac387",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "durationMs": 0
 }

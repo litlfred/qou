@@ -25,7 +25,7 @@
     "undecidability",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.Information.ReebTuringClassical",
+  "leanRef": "qou:QOU.InformationTheory.turing_complete_flow",
   "text": "reeb-turing-completeness-classical.md",
   "provenance": "authored"
 }

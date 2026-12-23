@@ -77,7 +77,7 @@ from codata_constants import (  # noqa: E402
     M_HE4_MEV_VALIDATION as M_HE4_MEV,
 )
 
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z1 = mp.mpf("12.776")
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
@@ -323,7 +323,7 @@ def main() -> int:
         computed=he3_R5_rel,
         # ³He has Z·N = 2 so R5 gives sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q
         # ≈ 1.514, not 1.222 → expected to be off by ~24 %
-        expected=0.24,
+        expected="0.24",
         tolerance=5e-2,
         source=(
             "³He has Z·N = 2 under R5, so the predicted residual is "

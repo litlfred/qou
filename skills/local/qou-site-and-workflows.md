@@ -108,7 +108,8 @@ because its billing is not in this state.
 formatting"*. Contents: `lean/` (~9,500 files), `drafts/` (~7,300),
 `rust-api/` (783), `schema-docs/` (206), `python-api/` (20), `papers/` (14),
 plus `qou.pdf`, `main.pdf`, `paper.html`, `visualizer.html`, `axiom-report.txt`,
-`dependency-graph.svg`, `proof-objects.json`, `glossary.json`.
+`dependency-graph.svg`, `glossary.json` (the legacy `proof-objects.json` was
+retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`)).
 
 🛑 **An earlier version of this paragraph said "every producer of every one of
 those is absent or dead, so the snapshot cannot be refreshed". That is wrong.**

@@ -59,6 +59,7 @@ def main() -> None:
     basis = [target, v1, v2, v3, v4]
     labels = ["2/(3π)", "2·Cl_2(π/3)", "8G", "Vol(6_2)", "Vol(8_11)"]
 
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(basis, tol=mpf("1e-80"), maxcoeff=10**8)
 
     result = {

@@ -86,6 +86,8 @@ def ground_energy_link(n):
                 c, t = r
                 H[idx[t], col] -= c
     ev = mp.eig(H, left=False, right=False)
+    if N == 1:  # mpmath 1.3 returns [[x]] for a 1x1 matrix, 1.4 returns [x]
+        ev = [H[0, 0]]
     return min(mp.re(x) for x in ev), N, max(abs(mp.im(x)) for x in ev)
 
 
@@ -162,6 +164,9 @@ def main():
     w.add_data("f_surf_extrapolated_1_over_n", {"even": mp.nstr(ext[0], 30), "odd": mp.nstr(ext[1], 30)})
     w.add_data("binding_A_E0_3_minus_E0_3A", {str(A): mp.nstr(B[A], 40) for A in (2, 3, 4)})
     w.add_data("comparison_only_AME2020_ratios", ame_ratio)
+    for n in full:
+        w.add_assertion(f"E0_link_module_eq_full_space_n{n}",
+                        mp.nstr(rows[n], 40), mp.nstr(full[n], 40), "1e-25")
     w.save()
     print(f"wrote witness [{time.time()-t0:.0f}s]")
 

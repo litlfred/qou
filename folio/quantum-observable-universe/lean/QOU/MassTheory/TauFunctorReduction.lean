@@ -37,6 +37,13 @@ What is proved here (sorry-free, genuine):
   consequences are *derived* from the class fields, never restated (§3b-cond
   rule 5).
 
+**2026-12-22: the general-`n` Markov trace is no longer open.**
+`BraidKnotOctonion/ObservationTraceEveryN.lean` gives the instance of
+`MarkovTrace` on `H_n(q)` for every `n`, over any commutative ring and for every
+`z`, with stability along the tower, and proves `tr_M = Σ_λ y_λ χ^λ` with unique
+`y` at generic `q`. The class hypothesis `[MarkovTrace R H tr]` below can be
+discharged there; `TauRhoHodgeLift` cannot.
+
 Honesty: `TauRhoHodgeLift` still has NO instance (the wall stands); this file
 reduces "construct τ" to that instance + the general-`n` Markov instance +
 the Hecke-category infrastructure Mathlib cannot yet express (F1/F2). It closes
@@ -138,8 +145,8 @@ open items.** Threading the two existing, honestly-open conjecture classes as
 hypotheses:
 
 * `[MarkovTrace R H tr]` — the general-`n` Markov trace realizing
-  `tr_M = Σ_λ y_λ χ^λ` (open: only `n=2,3` are concrete; general `n` needs the
-  `Ind_{H_n}^{H_{n+1}}` stabilization);
+  `tr_M = Σ_λ y_λ χ^λ` (proved for every `n` in
+  `BraidKnotOctonion/ObservationTraceEveryN.lean`);
 * `[TauRhoHodgeLift g W Wbar]` — τ carries the fibre reality ρ to Hodge
   conjugation (open: THE wall, no instance anywhere),
 

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-aether-classical-limit-canonical-ring",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:aether-classical-limit-canonical-ring",
+  "kind": "conjecture",
+  "title": "The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
+    "papers/quantum-observable-universe/blocks/rem-quantum-gap-collapse-serre-duality"
+  ],
+  "cites": [
+    "references/edge1978",
+    "references/hartshorne-1977",
+    "references/goto-watanabe-1978"
+  ],
+  "tags": [
+    "classical-limit",
+    "bring-curve",
+    "canonical-ring",
+    "gorenstein",
+    "serre-duality"
+  ],
+  "text": "aether-classical-limit-canonical-ring.md",
+  "provenance": "authored"
+}

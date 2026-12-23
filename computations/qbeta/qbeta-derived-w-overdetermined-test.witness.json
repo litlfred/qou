@@ -53,7 +53,7 @@
   "parameters": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "dps": 40,
-    "Q_beta_n_MeV": "0.78233340931",
+    "Q_beta_n_MeV": "0.78233355931",
     "binding_law": "B = Q_beta(n) . (tr_M(W_free) - tr_M(W_atom))",
     "trace_convention": "D (SU(2)/Temperley-Lieb)",
     "atoms_prepared": [
@@ -69,33 +69,33 @@
         "n": 6,
         "terms": 32,
         "dtr_pred": "0.14704667798041",
-        "dtr_required": "2.8435012151175",
-        "shortfall_R": "2.6964545371371",
-        "fraction_supplied": "0.051713246"
+        "dtr_required": "2.8435006699214",
+        "shortfall_R": "2.696453991941",
+        "fraction_supplied": "0.051713256"
       },
       "3H": {
         "n": 9,
         "terms": 128,
         "dtr_pred": "0.11292801443633",
-        "dtr_required": "10.84166660795",
-        "shortfall_R": "10.728738593514",
-        "fraction_supplied": "0.010416112"
+        "dtr_required": "10.841664529233",
+        "shortfall_R": "10.728736514797",
+        "fraction_supplied": "0.010416114"
       },
       "3He": {
         "n": 9,
         "terms": 128,
         "dtr_pred": "0.12958238934505",
-        "dtr_required": "9.8654140397853",
-        "shortfall_R": "9.7358316504403",
-        "fraction_supplied": "0.013135018"
+        "dtr_required": "9.8654121482493",
+        "shortfall_R": "9.7358297589043",
+        "fraction_supplied": "0.01313502"
       },
       "4He": {
         "n": 12,
         "terms": 512,
         "dtr_pred": "0.078172562842163",
-        "dtr_required": "36.168304540332",
-        "shortfall_R": "36.090131977489",
-        "fraction_supplied": "0.0021613555"
+        "dtr_required": "36.168297605635",
+        "shortfall_R": "36.090125042793",
+        "fraction_supplied": "0.0021613559"
       }
     },
     "overdetermined_test": [
@@ -109,10 +109,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "18.33740533",
-          "3H": "95.00511142",
-          "3He": "75.13236713",
-          "4He": "461.672621"
+          "2H": "18.33740163",
+          "3H": "95.00509301",
+          "3He": "75.13235254",
+          "4He": "461.6725323"
         },
         "spread": "2.7276"
       },
@@ -126,10 +126,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "21.45229261",
-          "3H": "111.143175",
-          "3He": "87.89474272",
-          "4He": "540.0947393"
+          "2H": "21.45228827",
+          "3H": "111.1431534",
+          "3He": "87.89472564",
+          "4He": "540.0946356"
         },
         "spread": "2.7276"
       },
@@ -143,10 +143,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "15.55725267",
-          "3H": "80.60128989",
-          "3He": "63.74147257",
-          "4He": "391.6779656"
+          "2H": "15.55724952",
+          "3H": "80.60127427",
+          "3He": "63.74146019",
+          "4He": "391.6778903"
         },
         "spread": "2.7276"
       },
@@ -160,10 +160,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "21.00259783",
-          "3H": "108.8133305",
-          "3He": "86.05224468",
-          "4He": "528.7729758"
+          "2H": "21.00259358",
+          "3H": "108.8133094",
+          "3He": "86.05222797",
+          "4He": "528.7728742"
         },
         "spread": "2.7276"
       },
@@ -177,10 +177,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "144.5048155",
-          "3H": "748.6716821",
-          "3He": "592.0678882",
-          "4He": "3638.132861"
+          "2H": "144.5047863",
+          "3H": "748.6715371",
+          "3He": "592.0677732",
+          "4He": "3638.132162"
         },
         "spread": "2.7276"
       },
@@ -194,10 +194,10 @@
         },
         "blocked_at": null,
         "c_per_atom": {
-          "2H": "-19.9773636",
-          "3H": "-109.6500367",
-          "3He": "-62.71176361",
-          "4He": "-415.9638469"
+          "2H": "-19.97735956",
+          "3H": "-109.6500155",
+          "3He": "-62.71175143",
+          "4He": "-415.963767"
         },
         "spread": "2.60388"
       }
@@ -213,10 +213,10 @@
       },
       "blocked_at": null,
       "c_per_atom": {
-        "2H": "-19.9773636",
-        "3H": "-109.6500367",
-        "3He": "-62.71176361",
-        "4He": "-415.9638469"
+        "2H": "-19.97735956",
+        "3H": "-109.6500155",
+        "3He": "-62.71175143",
+        "4He": "-415.963767"
       },
       "spread": "2.60388"
     }
@@ -228,15 +228,15 @@
     "numerical_accident": "The deuteron shortfall 2.286957 sits near the 2.2867072 maximum ell-1 ceiling of the sibling probe. Different normalisations (Q_beta vs m_e, ratio 1.53098) — coincidence, flagged so it is not chased.",
     "scope": "Scope-(a). No content block is edited here."
   },
-  "gitCommit": "3583ca6b8097380ad2092231188092f48b702686",
+  "gitCommit": "d15f3ff63355441d400b7315a2b610d50865ce9d",
   "durationMs": 0,
   "scriptFile": "qbeta_derived_w_overdetermined_test_probe.py",
-  "scriptHash": "982184451911",
-  "scriptCommitSha": "77dc728c01ff35361dac103bf463d253973adb07",
-  "commitSha": "3583ca6b8097380ad2092231188092f48b702686",
+  "scriptHash": "9ea95e0f5d09",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "d15f3ff63355441d400b7315a2b610d50865ce9d",
   "engine": "mpmath",
-  "computedAt": "2026-11-22T16:28:43.728118+00:00",
-  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:54:06.063700+00:00",
+  "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin"

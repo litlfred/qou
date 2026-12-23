@@ -26,7 +26,8 @@
     "frobenius-hopf",
     "category-theory"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.jet_polynomial_no_bialgebra",
+  "leanRef": "qou:QOU.LiftingDescent.JetProlongation.categorical_jet_prolongation",
   "text": "categorical-jet-prolongation.md",
+  "leanSource": "categorical-jet-prolongation.lean",
   "provenance": "authored"
 }

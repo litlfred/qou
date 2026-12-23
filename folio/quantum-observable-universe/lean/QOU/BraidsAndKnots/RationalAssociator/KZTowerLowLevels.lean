@@ -1,24 +1,46 @@
-import QOU.BraidsAndKnots.RationalAssociator.KZLevelSix
+import QOU.BraidsAndKnots.RationalAssociator.KZLevelTen
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 
 /-!
-# The KZ associator tower below level seven
+# The KZ associator tower below level eleven
 
 `KZAssociatorExists K` asks, for every truncation level `N ≥ 2`, for a group-like `K`-associator
 modulo degree `N` for the exponential `e^{X/2}` (cited result: Drinfeld 1991 §5, Drinfeld 1990
-§2). The levels `N ≤ 6` are proved in `KZLevelFive` and `KZLevelSix` from explicit rational
-associators. Hence the class is equivalent to its levels `N ≥ 7`.
+§2). The levels `N ≤ 10` are proved in `KZLevelTen.lean` from one explicit rational associator
+(`kzAssociatorExists_le_ten`), over every domain containing `ℚ`. Hence the class is equivalent to
+its levels `N ≥ 11` (`kzAssociatorExists_of_eleven_le`).
 -/
 
-namespace QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+namespace QOU.BraidsAndKnots.RationalAssociator
 
-open QOU.BraidsAndKnots.RationalAssociator TensorProduct
+open TensorProduct
 
-/-- `KZAssociatorExists K` reduces to the levels `N ≥ 7`. -/
-theorem kzAssociatorExists_of_seven_le (K : Type*) [Field K] [Algebra ℚ K]
+/-- **The KZ hypothesis at the levels `N ≤ 10`**, over every domain `K` containing `ℚ`. -/
+theorem kzAssociatorExists_le_ten (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
+    (N : ℕ) (hN : N ≤ 10) :
+    ∃ Ψ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2), AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ :=
+  ⟨(1 : K) ⊗ₜ phi9Poly, assocK_of_assocU4 (assoc_GL_le_ten hN).1,
+    GLK_of_GL (assoc_GL_le_ten hN).2⟩
+
+namespace KZTowerTarget
+
+variable (K : Type*) [Field K] [Algebra ℚ K]
+
+/-- `KZAssociatorExists K` reduces to the levels `N ≥ 11`. -/
+theorem kzAssociatorExists_of_eleven_le
+    (h11 : ∀ N : ℕ, 11 ≤ N →
+      ∃ Ψ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2), AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ) :
+    KZAssociatorExists K :=
+  ⟨fun N _ => if h : N ≤ 10 then kzAssociatorExists_le_ten K N h else h11 N (by omega)⟩
+
+/-- `KZAssociatorExists K` reduces to the levels `N ≥ 7`, a weaker form of
+`kzAssociatorExists_of_eleven_le`. -/
+theorem kzAssociatorExists_of_seven_le
     (h7 : ∀ N : ℕ, 7 ≤ N →
       ∃ Ψ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2), AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ) :
     KZAssociatorExists K :=
-  ⟨fun N hN => if h : N ≤ 6 then kzAssociatorExists_le_six K N hN h else h7 N (by omega)⟩
+  kzAssociatorExists_of_eleven_le K fun N hN => h7 N (by omega)
 
-end QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+end KZTowerTarget
+
+end QOU.BraidsAndKnots.RationalAssociator

@@ -353,7 +353,7 @@ $$
   \qquad\text{in } H^{(n)}(q).
 $$
 
-The cosimplicial structure bridges adjacent levels: the coface map $\delta^i$ acts as jet prolongation $\ell_n$, and the codegeneracy $\sigma^j$ acts as :refterm[descent]{#descent} $\mathfrak{d}_{n+1}$. The cosimplicial identities in knot coordinates emerge as:
+Jet prolongation $\ell_n$ and :refterm[descent]{#descent} $\mathfrak{d}_{n+1}$ bridge adjacent levels. Combined with the Čech face maps $\delta^i$ and degeneracy maps $\sigma^j$ on the indices, they read in knot coordinates:
 
 $$
   \ell_n(T_{g^{(n)}_{ijk}}) =  T_{g^{(n+1)}_{\delta^i(ijk)}},

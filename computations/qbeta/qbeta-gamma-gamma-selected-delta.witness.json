@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-12T11:28:07.126430+00:00",
-  "commitSha": "c46a36228949b7b462b1313b170787b8aa5735d6",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:22:11.166677+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "V_cubed_is_11_crossing_budget_compatible",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "max |tr_q(V^a - V^b)| over all 36 pairs = 1.33638e-51 — the augmentation gives EXACTLY zero, as oneDim_annihilates_gammaGamma_difference proves it must"
+      "source": "max |tr_q(V^a - V^b)| over all 36 pairs = 2.67276e-51 — the augmentation gives EXACTLY zero, as oneDim_annihilates_gammaGamma_difference proves it must"
     },
     {
       "name": "the_candidate_set_is_small_and_enumerated",
@@ -46,24 +46,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 17,
   "computation": "qbeta-gamma-gamma-selected-delta",
   "scriptFile": "qbeta_gamma_gamma_selected_delta_probe.py",
-  "scriptHash": "43300bcf3450",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "1cf6f8abc9f1",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -103,7 +108,7 @@
       "0.7826613540830153394464544",
       "0.7840991902462280734952412"
     ],
-    "level_1_max_abs_difference": "1.336382355e-51",
+    "level_1_max_abs_difference": "2.67276471e-51",
     "gap_containing_target": {
       "below": "0.09850199287082135392576676",
       "above": "0.6841593612121939855206876",

@@ -257,7 +257,6 @@ def main() -> int:
         "gap-a3-deuteron-p-lambda-channels-probe",
         engine="sympy+mpmath",
     )
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only("docs/audits/2026-06-04-gap-a3-brane-tower-level-selection-scope.md")
     w.set_description(
         "GAP-A-3 deuteron P_λ content-channel probe (PR #1762 / "
@@ -431,6 +430,7 @@ def main() -> int:
     for chunk in synthesis.split(". "):
         print(f"    {chunk.strip()}")
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out_path = w.save()
     repo_root = COMPUTE_DIR.parent.parent
     try:

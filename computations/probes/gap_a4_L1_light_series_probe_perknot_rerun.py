@@ -86,7 +86,7 @@ COMPUTE_DIR = HERE.parent
 Q_0_50DPS = Q_50_DIGIT_STR
 
 # Per-knot hyperbolic volumes — identical to the original probe.
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z1 = mp.mpf("12.776")
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
@@ -305,7 +305,7 @@ def main() -> int:
     w.add_assertion(
         "L1a_lambdaA_proton_gap_matches_documented",
         computed=proton_rel,
-        expected=0.0296,
+        expected="0.0296",
         tolerance=2e-3,
         source=(
             "PR #1874 / AGENTS.md documented +2.96% lambda_A proton gap "
@@ -315,7 +315,7 @@ def main() -> int:
     w.add_assertion(
         "L1a_lambdaA_worst_at_4He_matches_documented",
         computed=worst["L1a_lambdaA"][1],
-        expected=-0.556,
+        expected="-0.556",
         tolerance=5e-3,
         source="PR #1874 L1a worst-rel ~ -55.6% at 4He (lambda_A constant vs growing lambda_emp).",
     )

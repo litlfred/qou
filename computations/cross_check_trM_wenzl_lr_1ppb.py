@@ -58,8 +58,8 @@ if str(HERE) not in sys.path:
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mpmath.mp.dps = 50
-TOLERANCE = mpf("1e-9")  # 1 part per billion
+with mpmath.workdps(max(50, mpmath.mp.dps)):
+    TOLERANCE = mpf("1e-9")  # 1 part per billion
 
 # ANCHOR-MATCHED. The peel and Wenzl-LR witnesses are both PROTON-pinned; the
 # base-name Hoefsmit witness is the MUON one (`atomic_tr_m_mpfr_50dps` is tagged
@@ -172,7 +172,11 @@ def main() -> int:
                     help="exit 1 on any divergence > 1 ppb")
     ap.add_argument("--dps", type=int, default=50)
     args = ap.parse_args()
-    mpmath.mp.dps = args.dps
+    with mpmath.workdps(max(args.dps, mpmath.mp.dps)):
+        return _main_body(args)
+
+
+def _main_body(args) -> int:
 
     hoef = load_hoefsmit()
     peel = load_peel()

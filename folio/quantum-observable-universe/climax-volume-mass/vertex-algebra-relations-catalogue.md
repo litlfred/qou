@@ -457,7 +457,7 @@ $$
 
 where $\check{R}_{(n)}$ is the $R$-matrix at brane level $n$. The class $\kappa_n = 0$ if and only if jet prolongation determines the level-$(n+1)$ braiding entirely from the level-$n$ braiding.
 
-**Kummer persistence** (C-5a): When $\chi_{\mathrm{eu}}(M_0) = -6$, item 3 of the [QU-to-QOU theorem](#thm:qu-to-qou) gives
+**Kummer persistence** (C-5a): When $\chi_{\mathrm{eu}}(M_0) = -6$ and the Reeb bundle is the unit tangent bundle of $M_0$, item 3 of the [QU-to-QOU theorem](#thm:qu-to-qou) gives
 
 $$
   \kappa_n = 0 \iff n \mid 6,
@@ -466,7 +466,7 @@ $$
 
 for the Kummer obstruction $\chi(A) \bmod n$. Whether the $R$-matrix expression defined above coincides with the Kummer obstruction is open, and only in a restricted sense can it hold. The Markov trace takes values in a torsion-free ring, and every additive map from $\mathbb{Z}/n$ into a torsion-free group is zero. So the trace expression cannot be the image of the Kummer class under any homomorphism; at most it can vanish at the same levels $n \mid 6$. It is also identically zero whenever $\check{R}_{(n+1)}$ is the jet image of $\check{R}_{(n)}$, as it is for $\check{R} = \sigma_i$ at every level. What does hold at the level of traces is the identity route: by C-4b, $\mathrm{tr}_M(\mathrm{id}) = \chi(A) = -6$, so the Kummer obstruction at level $n$ is $\mathrm{tr}_M(\mathrm{id}) \bmod n$.
 
-*Scope.* Item 3 of [QU-to-QOU](#thm:qu-to-qou) establishes persistence in the Kummer tower (the obstruction $\chi(\mathcal{S}) \bmod n$ to an $n$-th root of the Reeb bundle), rather than at every level of the jet tower. On a closed surface such as Bring's surface, no argument placing the jet corrections and the base obstruction in complementary subgroups can give $\kappa_n \neq 0$ at every level, for any of the bands considered here: $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$, so the jet corrections $\delta_n$ vanish; for the band $\mathbb{Z}$, the group $H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$ has no non-trivial complement; and for $\mathcal{O}^{\times}$ and $\mathbb{G}_m$, the obstruction group itself is zero. See the scope discussion in the [proof of QU-to-QOU](#prf:qu-to-qou).
+*Scope.* Item 3 of [QU-to-QOU](#thm:qu-to-qou) establishes persistence in the Kummer tower (the obstruction $e \bmod n$ to an $n$-th root of the Reeb bundle, where $e$ is its Euler number, equal to $\chi(\mathcal{S})$ for the unit tangent bundle), rather than at every level of the jet tower. On a closed surface such as Bring's surface, no argument placing the jet corrections and the base obstruction in complementary subgroups can give $\kappa_n \neq 0$ at every level, for any of the bands considered here: $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$, so the jet corrections $\delta_n$ vanish; for the band $\mathbb{Z}$, the group $H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$ has no non-trivial complement; and for $\mathcal{O}^{\times}$ and $\mathbb{G}_m$, the obstruction group itself is zero. See the scope discussion in the [proof of QU-to-QOU](#prf:qu-to-qou).
 
 **C-6: Betti numbers and spectral sequence**
 

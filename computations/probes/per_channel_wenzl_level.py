@@ -78,7 +78,14 @@ def z_tower(r, q):
 
 
 def level_of(z_target, q, guess=2.0):
-    return mp.findroot(lambda r: z_tower(r, q) - z_target, mp.mpf(guess))
+    """The level r with z_tower(r, q) = z_target, in closed form.
+
+    With Q = q^r and h = q - 1/q, z_tower = Q^2 h / (Q^2 - 1), so Q^2 = z/(z - h)
+    and r = log(z/(z - h)) / (2 log q): no root search. ``guess`` is kept for the
+    callers' signature and is unused."""
+    z = mp.mpf(z_target)
+    h = q - 1 / q
+    return mp.log(z / (z - h)) / (2 * mp.log(q))
 
 
 def main() -> int:

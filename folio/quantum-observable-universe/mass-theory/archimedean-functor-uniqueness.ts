@@ -26,10 +26,9 @@ export default conjecture({
     "pre-archimedean",
     "conditional-class",
   ],
-  foreshadows: ["conj:dilogarithm-archimedean-limit"],
   uses: [
     "def:quantum-dilogarithm-volume",
-    "conj:dilogarithm-archimedean-limit",
+    "thm:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
     "conj:cosimplicial-crossed-groupoid",
   ],
@@ -47,6 +46,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "conj:dilogarithm-archimedean-limit is proved (thm:dilogarithm-archimedean-limit), so the reason given on 2026-12-01 for the demotion is gone. The block stays a conjecture: it still uses `conj:mass-endomorphism` and `conj:cosimplicial-crossed-groupoid` (C1), and the Lean uniqueness is over the reals only." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:dilogarithm-archimedean-limit` (owner: propagation runs both ways). The statement is conditional on it, and the Lean declaration takes `BlochSuslinUniqueness` but not the `ArchimedeanLimit` class, so it is not a §3b-cond conditional. Flip back when `conj:dilogarithm-archimedean-limit` is proved." },
     {
       kind: "caveat",

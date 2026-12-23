@@ -135,7 +135,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
     ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (zero-fit BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, conditional)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
-    ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.6% med & composite FNS beta half-lives, conditional)"),
+    ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
@@ -152,7 +152,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json", "§3.3b, §3.4a, §4 (triton D-state + Delta(1232) axial MEC half-life +0.33% & zero-fit Slater/Clementi-Raimondi/Wedderburn H2O L_vap, conditional)"),
     ("computations/cosmology/jwst-lrd-q-throat.witness.json", "§3.7c, §4 (JWST Little Red Dots differential-q redshift & Gabriel's-horn throat co-spatial lever arm +23.2855, conditional)"),
     ("computations/chemistry/organic-toolbox-95dps.witness.json", "§3.3b, §4 (zero-fit 95-dps Organic GB Confinement Toolbox NIST B1-B8: C-C/C=C/C#C 378.07/718.67/968.45 kJ/mol, CH2 -20.49 kJ/mol, C3/C4/C6 strain 115.07/103.36/0.0, benzene ASE 142.41, D(C=O) 753.57 kJ/mol, conditional)"),
-    ("computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json", "§3.2c, §3.4a–b, §3.5b, §4 (shared-(A-4) discrete 4Z-6 single-Yukawa peel 0.5611% med / 1.150% mean 2,542 binding, 18.77% med 1,051 Q_alpha / 0.8289 dex 6-emitter octupole+Y40 WKB, signed Lande-Nordheim GM 9.727% med 1,009 Q_beta, & 6-emitter 3D Behrens-Buhring 0.3413 / 1.009 dex half-lives, conditional)"),
+    ("computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json", "§3.2c, §3.4a–b, §3.5b, §4 (shared-(A-4) discrete 4Z-6 single-Yukawa peel 0.5611% med / 1.150% mean 2,542 binding, 18.77% med 1,051 Q_alpha / 0.8289 dex 6-emitter octupole+Y40 WKB, signed Lande-Nordheim GM 9.727% med 1,009 Q_beta, & 6-emitter 3D Behrens-Buhring 0.2932 / 1.067 dex half-lives, conditional)"),
     ("computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json", "§3.1a, §3.4a, §3.7b–c, §4 (two-pion G-parity Miyazawa magnetic MEC mu_p/mu_n -1.48808 -1.930%, two-stage Sweedler M_H2 m_b(m_b) = 4.17579 GeV -0.172% -1.03 sigma, & pion-Compton Category-6 a_t/a_s/alpha_E/beta_M/T_c scales, conditional)"),
     ("computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json", "§3.1a, §4 (strange (3,4) 15-pair fusion characterization, chiral Dashen downward shift vs short-distance EM +51.48 ppb, & W(A_3)/Wigner-4/S_d-Haar 3-port completeness)"),
     ("computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json", "§3.2c, §3.4b, §4 (cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 nuclides: 0.5604% med / 1.131% mean binding, A = 2..11 2.64% med, 1,013-transition Q_beta 9.745% med, & restored 3H -> 3He = 24.64 keV, conditional)"),
@@ -540,17 +540,29 @@ def _col(hdr: list[str], *starts: str) -> int | None:
     return next((k for k, h in enumerate(hdr) if any(h.startswith(s) for s in starts)), None)
 
 
+_GLOSSARY_ES = "folio/quantum-observable-universe/notation/glossary-estimate-status.md"
+
+
+def _agree_link(slug: str, word: str) -> str:
+    """The agreement status word, linked to its glossary definition (second axis of the
+    two-axis estimate status; owner cards "Two axes" 2026-11-29 and "Do the full change
+    now" 2026-12-22, bean qou-avva)."""
+    return f"[{word}]({_GLOSSARY_ES}#estimate-status-{slug})"
+
+
 def _within(pull_cell: str, rel_cell: str) -> str:
     m = re.search(r"([+\-−]?\d+(?:\.\d+)?)σ", pull_cell)
     if not m:
-        return "exact" if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell else "no σ recorded"
+        if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell:
+            return "exact"
+        return f"{_agree_link('not-compared', 'not compared')}: no σ recorded"
     p = abs(Decimal(m.group(1).replace("−", "-")))
     v = m.group(1)
     if p <= 1:
-        return f"**yes**, within 1σ ({v}σ)"
+        return f"**yes**: {_agree_link('within-1-sigma', 'within 1σ')} ({v}σ)"
     if p <= 3:
-        return f"within 3σ ({v}σ)"
-    return f"no ({v}σ)"
+        return f"no: {_agree_link('within-3-sigma', 'within 3σ')} ({v}σ)"
+    return f"no: {_agree_link('discrepant', 'discrepant')} ({v}σ)"
 
 
 _KEY_ROWS = [  # (table, first-cell prefix, label)
@@ -1136,6 +1148,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     Both come from one pass over the same witnesses, so the dashboard can never
     quote a number the scorecard does not.
     """
+    _ES_AXES.clear()
     loaded, hashes, errors = load_and_validate_upstream(root)
     tmpl_path = root / TEMPLATE_REL
     if not tmpl_path.is_file():
@@ -1332,7 +1345,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
-        return f"[{_AGREE_WORD[a]}]({gl_rel})"
+        if rid is not None:
+            # Both axes go into the headlines witness too (bean qou-avva): how the value
+            # was made, from the epistemic-status witness, and how well it agrees, from
+            # the pull this table scores it by.
+            _ES_AXES[rid] = {
+                "derivation_status": es_rows.get(rid, {}).get("derivation_status"),
+                "agreement": a,
+                "pull_sigma": None if pull is None else _fmt_fixed(
+                    abs(_m(pull)) if not isinstance(pull, mpf) else abs(pull), 4),
+            }
+        return _agree_link(a, _AGREE_WORD[a])
 
     anc = ma["anchors"]
     obs = ma["observables"]
@@ -2105,7 +2128,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input $\\mathrm{Cal}_\\pi$", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
@@ -3381,7 +3404,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| First-forbidden unique $t_{{1/2}}({{}}^{{137}}\\mathrm{{Cs}} \\to {{}}^{{137}}\\mathrm{{Ba}}^*)$ | "
-            f"$1\\mathrm{{u}}$ $\\Delta n_{{\\mathrm{{osc}}}} = 1$ ($1h_{{11/2}} \\to 2d_{{3/2}}$), proved Mayer–Jensen $S_{{\\mathrm{{MJ}}}} = 1/48$ | "
+            f"$1\\mathrm{{u}}$ $\\Delta n_{{\\mathrm{{osc}}}} = 1$ ($1h_{{11/2}} \\to 1g_{{7/2}}$), proved Mayer–Jensen $S_{{\\mathrm{{MJ}}}} = 1/96$ | "
             f"`{_fmt_sci(tcs_pred, 4)} s` | `{_fmt_sci(tcs_exp, 3)} ± {_fmt_sci(tcs_unc, 1)} s` | "
             f"`{_fmt_rel_human(tcs_rel)}` | `{_fmt_ppq(tcs_rel)}` | `{_fmt_fixed(tcs_pull, 1, signed=True)}σ` | "
             f"{_st('t_half_137cs_1u')}: Behrens–Bühring $1\\mathrm{{u}}$ shape factor at `ENSDF` endpoint `513.97 keV` (`FccGamowTellerSelectionClass`, no instance; zero fit; `6`-nuclide cohort mean `{_fmt_fixed(gt_mean_dex, 3)} dex` / median `{_fmt_fixed(gt_med_dex, 3)} dex`) |"
@@ -5276,6 +5299,9 @@ def dashboard_manifest() -> str:
 
 
 _HEADLINES: dict[str, Any] = {}
+# Two-axis estimate status per scored row id (derivation status, agreement), filled while
+# the tables render; written beside the headline values (bean qou-avva).
+_ES_AXES: dict[str, dict[str, Any]] = {}
 
 # qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
 # the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
@@ -5323,6 +5349,17 @@ def headlines_json() -> str:
         ),
         "allPassed": True,
         "data": dict(sorted(_HEADLINES.items())),
+        "estimateStatus": {
+            "description": (
+                "The two axes of the estimate status for each scored row id: how the value "
+                "was made (derivation_status, from computations/scorecard-epistemic-status."
+                "witness.json) and how well it agrees with the measurement (agreement, read "
+                "off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, "
+                "within-3-sigma, discrepant, not-compared). Terms: "
+                + _GLOSSARY_ES
+            ),
+            "rows": dict(sorted(_ES_AXES.items())),
+        },
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 

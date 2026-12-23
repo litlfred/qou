@@ -118,6 +118,11 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 import _path_bridge  # noqa: E402, F401
 
 from q_parameter import q_at  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
+from flint import acb, arb  # noqa: E402
 
 mp.mp.dps = 40
 Q0 = q_at(mp.mp.dps)
@@ -172,9 +177,12 @@ def main() -> int:
 
     # ---- PART 1 --------------------------------------------------------
     j0 = mp.mpf(J_TAU0.numerator) / J_TAU0.denominator
-    y0 = mp.findroot(lambda y: 1728 * mp.kleinj(mp.mpc(mp.mpf(1) / 2, y)) - j0,
-                     mp.mpf("0.9"))
-    tau = mp.mpc(mp.mpf(1) / 2, y0.real)
+    # j(1/2 + iy) is real; bracketed in Arb ball arithmetic on [0.8661, 1] with the
+    # sign change proved (certified_roots.bracket_real_root), against the exact J_TAU0.
+    y0 = bracket_real_root(
+        lambda y: (acb(arb(1) / 2, y).modular_j()
+                   - arb(J_TAU0.numerator) / J_TAU0.denominator).real, "0.8661", "1")
+    tau = mp.mpc(mp.mpf(1) / 2, y0)
     roots = [("j(5*tau)", 1728 * mp.kleinj(5 * tau))] + \
             [(f"j((tau+{k})/5)", 1728 * mp.kleinj((tau + k) / 5)) for k in range(5)]
     target = mp.mpf(J_5TAU0.numerator) / J_5TAU0.denominator

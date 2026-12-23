@@ -3,12 +3,12 @@
   "description": "N4 formalize-first prune of the exotic-signed Lusztig c_3 escape: the |\u03a3|~40 target is a (q;q)_2 divisor artifact; the Demazure-Lusztig operator's O(1) character magnitude needs rank>=9 to reach it (physically absurd). Owner-authorized Subgoal-2 (2026-07-07).",
   "audit_only": true,
   "tier": "structural-exact (magnitude/rank bounds; no fit, no anchors beyond q0 eval)",
-  "computedAt": "2026-07-07T12:19:19.353325+00:00",
-  "commitSha": "b9ee6b136e84df356e4dcd7f8480cf23e128aa8b",
+  "computedAt": "2026-12-22T16:51:08.733660+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_exotic_lusztig_magnitude_preflight.py",
-  "scriptHash": "480fe22fdd41",
+  "scriptHash": "d9c547579a4d",
   "assertions": [
     {
       "name": "target_is_qq2_divisor_artifact_~-39",
@@ -54,5 +54,9 @@
     "kc18_eval_map": "docs/audits/2026-07-07-z-ck-fmap-eval-map-bar-decomposition.md",
     "c2_proved": "content/.../q-beta-c-2-eq-neg-one-structural.lean (Kashiwara f\u0303\u2081\u00b2)",
     "menu_state": "docs/coordination/1ppq-qbeta.md cont.18 (Option A reinforced)"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -8,6 +8,7 @@ export default proposition({
   cites: ["dirac1958", "bethe1947"],
   tags: ["photon", "oscillator", "vacuum", "ring-first", "lamb-shift"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: heat_transform_mode_density, lattice_return_matches_mode_density, bethe_prefactor_of_bridge. Former wording: (Lean `three_avg_zz`, used in `bethe_prefactor_of_cubic_shell`)" },
     {
       kind: "status",
       date: "2026-12-15",

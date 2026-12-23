@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-su2-bundle-sphere-trivial",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:su2-bundle-sphere-trivial",
+  "kind": "proposition",
+  "title": "Every principal SU(2)-bundle over the sphere is trivial",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-brings-smoothness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-su2-bundle-sphere-trivial"
+  ],
+  "tags": [
+    "principal-bundle",
+    "clutching",
+    "exceptional-divisor",
+    "classical"
+  ],
+  "leanRef": "qou:PrincipalBundle.trivial_of_group_sphere",
+  "text": "su2-bundle-sphere-trivial.md",
+  "provenance": "authored"
+}

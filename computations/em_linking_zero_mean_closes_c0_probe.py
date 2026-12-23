@@ -91,6 +91,10 @@ _UPSTREAM_RECORDS: list = []
 
 from mpmath import (mp, mpf, sqrt, log, pi, acoth, coth, sinh, cosh,  # noqa: E402
                     findroot, clsin, quad)
+# Every ball-radius inversion below is a transcendental root, bracketed (bean
+# qou-y3xi): enclosed in a rational interval with an Arb-proved sign change and
+# positive derivative, and the secant refinement must land inside it.
+from rational_bracket import h3_ball_radius_bracket  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 SERIES = HERE / "em-linking-mirror-series.witness.json"
@@ -161,7 +165,8 @@ def main() -> None:
     # --- what each fibre volume DETERMINES ------------------------------
     derived = []
     for name, V in fibres:
-        R = findroot(lambda R: ball_volume(R) - V, mpf("1.0"))
+        R = h3_ball_radius_bracket(V).require(
+            findroot(lambda R: ball_volume(R) - V, mpf("1.0")))
         c0 = c0_closed(R)
         alpha = [acoth(k + c0) for k in K]
         lal = [log(x) for x in alpha]
@@ -194,7 +199,8 @@ def main() -> None:
     sweep = []
     for f in ["0.25", "0.5", "1", "2", "4", "10"]:
         f = mpf(f)
-        R = findroot(lambda R: ball_volume(R) - V_ref * f, mpf("1.0"))
+        R = h3_ball_radius_bracket(V_ref * f).require(
+            findroot(lambda R: ball_volume(R) - V_ref * f, mpf("1.0")))
         c0 = c0_closed(R)
         pp, _ = ols(lnA, [log(acoth(k + c0)) for k in K])
         sweep.append({"volume_factor": f, "volume": V_ref * f,
@@ -202,7 +208,8 @@ def main() -> None:
     p_ref = next(x["p"] for x in sweep if x["volume_factor"] == 1)
     dl = log(mpf("1.01")) - log(mpf("0.99"))
     def _p_at(f):
-        R = findroot(lambda R: ball_volume(R) - V_ref * mpf(f), mpf("1.0"))
+        R = h3_ball_radius_bracket(V_ref * mpf(f)).require(
+            findroot(lambda R: ball_volume(R) - V_ref * mpf(f), mpf("1.0")))
         return ols(lnA, [log(acoth(k + c0_closed(R))) for k in K])[0]
     sens_p = (log(_p_at("1.01")) - log(_p_at("0.99"))) / dl
     vol_err_for_10pct = mp.e ** (log(mpf("1.1")) / abs(sens_p))

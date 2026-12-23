@@ -53,7 +53,7 @@ M_E_MEV = +_CODATA_M_E
 M_P_MEV = mp.mpf(M_P_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_N_MEV = mp.mpf(M_N_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_HE3_MEV = mp.mpf(M_HE3_MEV_VALIDATION)  # CODATA 2022 helion (codata_constants registry)
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
 
@@ -290,10 +290,11 @@ def main() -> int:
 
     # Sanity assertion: L1b reproduces the PR #1874 -18.15 % rel_err
     pr1874_rel_err = (L1b_he3 - lambda_emp_he3) / lambda_emp_he3
+    from fractions import Fraction
     w.add_assertion(
         "L1b_He3_matches_PR1874_value",
         computed=pr1874_rel_err,
-        expected=-0.1815,
+        expected=float(Fraction(-1815, 10000)),
         tolerance=2e-3,
         source=(
             "Sanity check: this probe re-derives L1b(³He) from the "

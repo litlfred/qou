@@ -31,7 +31,7 @@ property a batch job can compute.
 
 ## Where the answers go
 
-The **source ledger** — the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `folio-assistant/cat-harness/schemas/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"` —
+The **source ledger** — the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `cat-harness-tools/schemas/library/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"` —
 (`source-ledger/v1`, typed in
 [`folio-assistant/schemas/bib-verification.ts`](../../../folio-assistant/schemas/bib-verification.ts)).
 

@@ -1,16 +1,19 @@
-*Let $R$ be a field of characteristic $0$ and $q \in R^\times$ with
-$[k]_q \neq 0$ for $2 \le k \le n$, so that $H_n(R, q)$ is semisimple
-and the Markov parameter $z = q^3/(q^2+1)$ is defined
-($[2]_q \neq 0$ is $q^2 \neq -1$). For the Hecke algebra $H_n(R, q)$,
-the Markov-trace weights $y_\lambda(q)$ and the ordinary
-block dimensions $d_\lambda = f^\lambda$ (the number of standard Young
-tableaux of shape $\lambda$) satisfy*
+*Let $R$ be a commutative ring, $q \in R^\times$, and $H_n = H_n(R, q)$.*
+
+1. *Suppose $H_n$ splits, that is, $H_n \cong \prod_\lambda \mathrm{End}(R^{d_\lambda})$, and let $\chi^\lambda$ be the character of block $\lambda$. Then every linear map $\tau : H_n \to R$ with $\tau(xy) = \tau(yx)$ and $\tau(\mathbf{1}) = 1$ has the form $\tau = \sum_\lambda y_\lambda\, \chi^\lambda$, and*
 
 $$
-  \sum_{\lambda \vdash n} d_\lambda\, y_\lambda(q) = 1 .
+  \sum_{\lambda} d_\lambda\, y_\lambda = 1 .
 $$
 
-*Equivalently $\mathrm{tr}_M(\mathbf{1}) = \sum_\lambda y_\lambda\,\chi^\lambda(\mathbf{1}) = \sum_\lambda y_\lambda d_\lambda = 1$: the Markov trace of the identity is unit, so the weights $y_\lambda$ partition the total Markov weight among the irreducibles.*
+2. *Let $\tau = \mathrm{tr}_M$ be the Markov trace with parameter $z = q^3/(q^2+1)$, and let $q$ not be a root of unity. Then $\lambda$ runs over the partitions of $n$, the dimension $d_\lambda = f^\lambda$ is the number of standard Young tableaux of shape $\lambda$, and the weights are $y_\lambda(q) = s_\lambda(q, q^{-1})/[2]_q^{\,n}$, where $s_\lambda$ is the Schur polynomial.*
+3. *These numbers satisfy $\sum_{\lambda \vdash n} f^\lambda\, y_\lambda(q) = 1$ for every $q$ with $[2]_q$ invertible, roots of unity included.*
+
+Over a field of characteristic $0$ the splitting in (1) holds when
+$[k]_q \neq 0$ for $2 \le k \le n$ \cite{geckpfeiffer2000}, with the blocks
+labelled by the partitions of $n$ and $d_\lambda = f^\lambda$. So the weights
+$y_\lambda$ partition the total Markov weight $\mathrm{tr}_M(\mathbf{1}) = 1$
+among the irreducibles.
 
 The normalization's role in the descent decomposition of mass, the
 scale-versus-weight distinction, and the :refterm[classical limit]{#classical-limit-functor} are collected in

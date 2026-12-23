@@ -30,7 +30,8 @@
   "tags": [
     "fibre-functor",
     "unitarity",
-    "volume-constraint"
+    "volume-constraint",
+    "key-result"
   ],
   "leanRef": "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
   "text": "transcription-fibre-rank-two.md",

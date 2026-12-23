@@ -119,7 +119,7 @@ Metadata is stored in `library/<paper-id>/import-meta.json`:
 
 ### Phase 2: Environment & Claim Extraction (Math + Logic vs Science + Empirical Evidence)
 
-Stage-B extraction (`folio-assistant/cat-harness-tools/scripts/extract-candidates.py` with `folio-assistant-sci/scripts/extractors/math-environments.py`) scans `sections/*.md` to populate `library/<paper-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. Every extracted candidate records its **epistemic domain** (`claim_domain`), **warrant kind** (`evidence_kind`), and **where the supporting proof or evidence lives** (`evidence_location`, `evidence_locator`, `external_refs`, `proof_excerpt`, `quantitative_values`):
+Stage-B extraction (`cat-harness-tools/scripts/extract-candidates.py` with `folio-assistant-sci/scripts/extractors/math-environments.py`) scans `sections/*.md` to populate `library/<paper-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. Every extracted candidate records its **epistemic domain** (`claim_domain`), **warrant kind** (`evidence_kind`), and **where the supporting proof or evidence lives** (`evidence_location`, `evidence_locator`, `external_refs`, `proof_excerpt`, `quantitative_values`):
 
 - **Math claim + deductive logic (`claim_domain: "math"`)**:
   - `evidence_kind`: `"deductive-proof"`, `"axiomatic-definition"`, `"conjectural"`, or `"explanatory"`.

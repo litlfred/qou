@@ -85,7 +85,7 @@ from codata_constants import (  # noqa: E402
 
 # Per-knot hyperbolic volumes.  p/n: Borromean 8·G; D/T: Phase-4 JSJ
 # Z=1 value 12.776; ³He/⁴He: Phase-4 JSJ Z=2 value 12.554.
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")  # 8·G
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z1 = mp.mpf("12.776")
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 

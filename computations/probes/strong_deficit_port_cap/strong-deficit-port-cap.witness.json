@@ -152,5 +152,10 @@
       }
     }
   },
-  "elapsed_s": 17.7
+  "elapsed_s": 24.0,
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:56.573254+00:00",
+  "scriptFile": "strong_deficit_port_cap_probe.py",
+  "scriptHash": "eeccd17265d0",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

@@ -343,7 +343,7 @@ section.  In pre-substrate material:
 Definitions in Ch.1 use a single running example that builds
 progressively:
 1. $\mathbb{C}[z]$ and $\mathcal{O}(\mathrm{SU}(2))$ (rigid monoidal)
-2. $(\mathbf{Rep}(\mathrm{SU}(2)),\, \mathcal{O}(\mathrm{SU}(2)),\,
+2. $(\mathrm{Rep}(\mathrm{SU}(2)),\, \mathcal{O}(\mathrm{SU}(2)),\,
    \tau)$ (quantum universe)
 3. Same triple with the four observability axioms verified (QOU)
 
@@ -428,7 +428,7 @@ and hom-set.
 - [ ] Knot types are defined combinatorially when possible
 - [ ] `slice_lhs` / `slice_rhs` used for manual composition navigation
 - [ ] LaTeX definitions include tikzcd diagrams (Herrlich–Strecker style)
-- [ ] Categories use bold notation ($\mathbf{C}$, $\mathbf{Rep}$), not calligraphic $\mathcal{C}$
+- [ ] Categories use bold notation ($\mathbf{C}$, $\mathbf{Mod}_R$), not calligraphic $\mathcal{C}$; the constructor $\mathrm{Rep}$ is roman
 - [ ] Fibre functor is $\tau$ (not $\omega$ or $U$); minimise its appearance
 - [ ] No $q$ appears before the substrate parameter section
 - [ ] Running examples chain via "Continuing Example" cross-references

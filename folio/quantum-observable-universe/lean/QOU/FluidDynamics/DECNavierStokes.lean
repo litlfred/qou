@@ -11,7 +11,7 @@ import QOU.Core.QStep
 /-!
 # Discrete-exterior-calculus identities of the q-Navier–Stokes system
 
-Ref: [leitner2026] Ch. 7, `def:q-navier-stokes` (`fluid-dynamics/q-navier-stokes.md`);
+Ref: [leitner2026] Ch. 7, `def:q-navier-stokes` (`mechanics-of-the-aether/q-navier-stokes.md`);
 [mohamed2016dec] Mohamed–Hirani–Samtaney, *Discrete exterior calculus discretization
 of incompressible Navier–Stokes equations over surface simplicial meshes*,
 arXiv:1508.01166, §3.3 (pp. 10–16) and §5 (pp. 29–32).
@@ -19,9 +19,9 @@ arXiv:1508.01166, §3.3 (pp. 10–16) and §5 (pp. 29–32).
 This file states, over a finite 2-complex with unit Hodge stars, the structural
 identities that the q-Navier–Stokes system of `def:q-navier-stokes` inherits once
 its operators `d_q`, `δ_q`, `Δ_q` are realised as a cochain complex
-`C⁰ →d₀ C¹ →d₁ C²` with `δ := dᵀ`. Everything is stated for an arbitrary
+`C⁰ →d₀ C¹ →d₁ C²` with `δ := dᵀ` (minus the divergence `δ_q` of that definition). Everything is stated for an arbitrary
 coefficient ring `R` and arbitrary finite index types (bean `qou-50hi`); the
-ordered statements need an ordered field. Nothing here uses `ℝ`, `q₀`, or a metric.
+ordered statements need an ordered commutative ring. Nothing here uses `ℝ`, `q₀`, or a metric.
 
 What is proved (all sorry-free):
 
@@ -198,6 +198,28 @@ theorem enstrophy_equality_stokes (v vdot : E → R) (p : V → R) (ν : R)
   simp only [vort, mulVec_zero, neg_zero, zero_sub] at h ⊢
   rw [h, dotProduct_neg, dotProduct_smul, C.lap2_form, smul_eq_mul]
   ring
+
+/-- An advection `T v - T' v`, with `T'` the adjoint of the operator `T` for the pairing, does no
+work: `⟨v, T v - T' v⟩ = 0`. -/
+theorem skew_advection_no_work (T T' : Module.End R (E → R))
+    (hT : ∀ x y : E → R, x ⬝ᵥ T y = T' x ⬝ᵥ y) (v : E → R) :
+    v ⬝ᵥ (T v - T' v) = 0 := by
+  rw [dotProduct_sub, hT, dotProduct_comm, sub_self]
+
+/-- **Discrete energy and circulation laws** (`prop:discrete-energy-circulation`): Hodge
+orthogonality, no pressure work, the energy equality, harmonic circulation and total
+circulation, for `v̇ = −B − d₀ p − ν Δ₁ v`. -/
+theorem discrete_energy_circulation (v vdot B : E → R) (p : V → R) (ν : R)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v)) :
+    (∀ (a : V → R) (w : F → R), (C.d0 *ᵥ a) ⬝ᵥ (C.d1ᵀ *ᵥ w) = 0) ∧
+    (C.divg v = 0 → v ⬝ᵥ (C.d0 *ᵥ p) = 0) ∧
+    (C.divg v = 0 → v ⬝ᵥ B = 0 → v ⬝ᵥ vdot = -ν * (C.vort v ⬝ᵥ C.vort v)) ∧
+    (∀ h : E → R, C.vort h = 0 → C.divg h = 0 → h ⬝ᵥ vdot = -(h ⬝ᵥ B)) ∧
+    (C.d1ᵀ *ᵥ (fun _ => (1 : R)) = 0 → ∑ f, C.vort v f = 0) :=
+  ⟨C.exact_orth_coexact, C.pressure_orth_of_divFree v p,
+    fun hinc hB => C.energy_equality v vdot B p ν hNS hB hinc,
+    fun h hc hcc => C.harmonic_circulation v vdot B h p ν hNS hc hcc,
+    fun hcl => by simpa [dotProduct] using C.total_circulation_zero hcl v⟩
 
 end Complex2
 

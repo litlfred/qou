@@ -200,6 +200,7 @@ def main() -> int:
         if tier2_source.startswith("snappy.high_precision")
         else mpf("1e-47")
     )
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(list(basis), tol=pslq_tol, maxcoeff=10**4)
 
     has_snappy = False

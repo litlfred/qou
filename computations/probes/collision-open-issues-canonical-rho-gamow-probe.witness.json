@@ -1,15 +1,46 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:50:22.702905+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
-  "assertions": [],
+  "computedAt": "2026-12-23T03:36:13.659827+00:00",
+  "commitSha": "ac7da6de7367f6ac153a2124073741bd35a12044",
+  "assertions": [
+    {
+      "name": "A1_H3:formB_metastable_confined_equals_mu_inf_metastable",
+      "computed": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "A2_H6:formB_metastable_confined_equals_mu_inf_metastable",
+      "computed": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "A3_H9:formB_metastable_confined_equals_mu_inf_metastable",
+      "computed": 16,
+      "expected": 16,
+      "passed": true
+    },
+    {
+      "name": "A2_H6:formB_all_global_mins_confined",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A3_H9:formB_all_global_mins_confined",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 44692,
+  "durationMs": 30965,
   "computation": "collision-open-issues-canonical-rho-gamow-probe",
   "scriptFile": "collision_open_issues_canonical_rho_gamow_probe.py",
-  "scriptHash": "f3eb27bcac66",
-  "scriptCommitSha": "b31e451376c6f7e04b4724f8e517395fe306217c",
+  "scriptHash": "bc36c470a6a3",
+  "scriptCommitSha": "3eab4fa61094aba88080ef33716b1c9a50120513",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

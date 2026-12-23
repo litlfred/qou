@@ -6,7 +6,7 @@ export default proposition({
   title: "The trace evaluation at the figure-8 row",
   lean: {
     ref: "qou:QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.trace_evaluation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   proofs: ["prf:b1-figure-8-row-theorem"],
   cites: ["thurston1978", "milnor1982"],

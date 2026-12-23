@@ -65,7 +65,12 @@ sys.path.insert(0, str(HERE.parent))
 
 mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
-from qou_substrate.constants import M_E_MEV, Q_NEUTRON_MEV, q_at  # noqa: E402
+from qou_substrate.constants import M_E_MEV, q_at  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 ME = mp.mpf(str(M_E_MEV))
 QEXP = mp.mpf(str(Q_NEUTRON_MEV))

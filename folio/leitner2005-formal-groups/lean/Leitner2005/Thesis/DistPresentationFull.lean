@@ -28,7 +28,7 @@ characteristic `p` (`dist_presentation`).
 
 namespace Leitner2005.Thesis.DistPresentationFull
 
-open QOU.FormalGroups Leitner2005.Thesis.DistFiltration Leitner2005.Thesis.DistMultBasis
+open FormalGroups Leitner2005.Thesis.DistFiltration Leitner2005.Thesis.DistMultBasis
   Leitner2005.DistPresentation UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
   QOU.GrobnerShirshov QOU.GrobnerShirshov.BlockSplay
 

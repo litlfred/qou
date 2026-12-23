@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:25:33.693019+00:00",
-  "commitSha": "f7652e4964e134b4d36b72101d062c92f1876a35",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:44:05.261675+00:00",
+  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
   "assertions": [
     {
       "name": "p1_no_diagonal_gauge_survives",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 20,
   "computation": "qlift_ggm_diagonal_gauge_prune_probe",
   "scriptFile": "qlift_ggm_diagonal_gauge_prune_probe.py",
-  "scriptHash": "73ff5ed66893",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "c11a91b6887a",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,14 +46,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -63,7 +61,7 @@
   },
   "description": "Diagonal-gauge prune: b_m = g_m*y_m from C1 kernel [m+1]_q b_{m+1} = b_m + c b_{m-1} into GGM eq-49 y_{m+1} - (2-q^m) y_m + y_{m-1} = 0 -- consistency condition derived symbolically, verified numerically",
   "computation_method": "mpmath dps=50; P1 residual of derived consistency identity; P2 direct (A)-gauge construction + eq-49 residual on the proved C1 solution b_n = I_q(n)/[n]_q!; P3 constant-c(q) and index-shift non-rescue",
-  "generated": "2026-08-30T14:25:33+00:00",
+  "generated": "2026-12-22T17:44:04+00:00",
   "parameters": {
     "dps": 70,
     "tol_kill": "1e-40",
@@ -244,5 +242,7 @@
     "prior_probe": "computations/probes/qlift_kernel_candidate_crosscheck_probe.py (T2 scalar-gauge DISTINCT verdict; this probe upgrades scalar -> arbitrary diagonal)",
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf pp.14-15 (eq 49, Thm 9 bar parity)",
     "discipline": "formalize-first (derivation before any scan); scope-(a)/(b) vocabulary per AGENTS.md; no AME data; anti-fit"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "evaluated on a fixed grid of sample q; 1.10998 is a sample point, no pinned q0 is read"
 }

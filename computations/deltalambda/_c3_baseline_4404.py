@@ -24,7 +24,24 @@ SOURCE = "computations/deltalambda/convention-systematic-audit.witness.json"
 
 
 def expect_d():
-    """{"T": c₃, "3He": c₃} in MeV, convention D, from the audit witness."""
+    """{"T": c₃, "3He": c₃} in MeV, convention D, |χ| trace, from the audit witness.
+
+    LEGACY since the owner ruling of 2026-12-22 ("Signed cyclic, rerun under D",
+    bean qou-8jq2): kept for the |χ| comparison column only. The gate is
+    ``expect_d_signed``."""
     path = Path(__file__).resolve().parent / "convention-systematic-audit.witness.json"
     res = json.loads(path.read_text())["data"]["results"]
     return {k: mp.mpf(str(res[k]["canonical_cl3_MeV"])) for k in ("T", "3He")}
+
+
+def expect_d_signed():
+    """{"T": c₃, "3He": c₃} in MeV: convention D, SIGNED cyclic tr_M = Σ y_λ χ_λ.
+
+    Read from the same independent producer, cell
+    ``proton|signed|bring_color_weighted``. The canonical baseline for the μ₃
+    probes since the owner ruling of 2026-12-22 (bean qou-8jq2).
+    """
+    path = Path(__file__).resolve().parent / "convention-systematic-audit.witness.json"
+    res = json.loads(path.read_text())["data"]["results"]
+    return {k: mp.mpf(str(res[k]["cells"]["proton|signed|bring_color_weighted"]["cl3_MeV"]))
+            for k in ("T", "3He")}

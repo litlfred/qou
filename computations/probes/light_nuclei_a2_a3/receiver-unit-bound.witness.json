@@ -127,5 +127,9 @@
    "kind": "triple",
    "K_minus_1": "-7.98731047637e-7"
   }
- ]
+ ],
+ "computedAt": "2026-12-22T18:58:53.962698+00:00",
+ "scriptFile": "receiver_unit_bound_probe.py",
+ "scriptHash": "3bd8660e39c3",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

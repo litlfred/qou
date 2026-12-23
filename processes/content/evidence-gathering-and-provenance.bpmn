@@ -22,9 +22,9 @@
                   exporter="qou" exporterVersion="1">
 
   <bpmn:collaboration id="Collaboration_EvidenceGatheringAndProvenance">
-    <bpmn:participant id="Participant_EvidenceGatheringAndProvenance" name="Research evidence gathering, multi-DB KG ingestion &amp; authoring provenance" processRef="Process_EvidenceGatheringAndProvenance" />
+    <bpmn:participant id="Participant_EvidenceGatheringAndProvenance" name="Research evidence gathering, multi-DB KG ingestion &amp; authoring provenance" processRef="Process_QouEvidenceGatheringAndProvenance" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_EvidenceGatheringAndProvenance" name="Research evidence gathering, multi-DB KG ingestion &amp; authoring provenance" isExecutable="false">
+  <bpmn:process id="Process_QouEvidenceGatheringAndProvenance" name="Research evidence gathering, multi-DB KG ingestion &amp; authoring provenance" isExecutable="false">
     <bpmn:documentation>Ensure every research investigation and document-authoring pass systematically scopes its topic areas, shortlists needed literature and empirical datasets, retrieves them from scholarly and reference databases (Crossref/DOI, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, CODATA/PDG/AME2020), ingests them into QOU's Knowledge Graph (`folio/references/`, `library/`, `test/attestations/bib-verification/`), assesses exact relevancy and claim scope, and records provenance in block `authorNotes` and `cites[]` links.
 
 NO EPHEMERAL LITERATURE NOTES (Owner directive 2026-11-28). Papers and datasets consulted during research are ingested into the Knowledge Graph and assessed for relevancy rather than left in ephemeral chat transcripts.
@@ -35,7 +35,7 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
     <bpmn:extensionElements>
       <cat-harness.processes:policy enforcement="strict" />
     </bpmn:extensionElements>
-    <bpmn:laneSet id="Process_EvidenceGatheringAndProvenance_LaneSet">
+    <bpmn:laneSet id="Process_QouEvidenceGatheringAndProvenance_LaneSet">
       <bpmn:lane id="Lane_Owner" name="Owner (the paper's author)">
         <bpmn:documentation>Supplies paywalled/gated uploads when requested via a decision card, and approves bibliography/attestation sweeps that rewrite tracked ledgers.</bpmn:documentation>
         <bpmn:extensionElements><bootstrap.processes:role ref="author"/></bpmn:extensionElements>

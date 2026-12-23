@@ -57,6 +57,23 @@
         "reviewed_sha": "5334d07c84882d4236aadb5f0ea9adcc1ef44ad6",
         "evidence": "Independent reader checked the diagram products, Gram matrix, idempotent, trace, term bound and limit against FigureEightTraceEvaluation.trace_evaluation and MathlibExt.TLTwoTwo; conclusions match, and the theorem was instantiated on the rank-two model. Lean assumes the loop counts and cyclicity of the trace, which the proof now names.",
         "notes": "Four minor wording points on the proof and the companion remark were applied after the review as the reviewer proposed; the statement did not change."
+      },
+      {
+        "field_hash": {
+          "md": "1e73167324e4",
+          "ts": "43c692c77d00",
+          "lean": "e045a9cca582",
+          "lean_statement": "2a0dd3c4bfaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-appendix-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:00:20.295Z",
+        "reviewed_sha": "f0736c288f98455e2228d424f1bee2dae7f00622",
+        "notes": "Re-read after the Lean file was split into submodules: main theorem unchanged, statement, narrative proof and Lean agree. Compiles; standard axioms only."
       }
     ],
     "proof-statement-integrity": [

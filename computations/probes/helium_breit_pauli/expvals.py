@@ -12,6 +12,7 @@ from fractions import Fraction as F
 from math import comb, factorial
 
 import mpmath as mp
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 mp.mp.dps = 50
 
@@ -436,6 +437,6 @@ if __name__ == "__main__":
         row.update({k: mp.nstr(v, 25) for k, v in r.items()})
         print(json.dumps(row), flush=True)
         res.append(row)
-    json.dump({"probe": "helium_breit_pauli", "preregistration": "PREREGISTRATION.md",
+    json.dump(q0_stamped({"probe": "helium_breit_pauli", "preregistration": "PREREGISTRATION.md",
                "units": "Hartree atomic units, infinite nuclear mass", "dps": 50,
-               "results": res}, open("helium-breit-pauli.witness.json", "w"), indent=1)
+               "results": res}, "independent", "atomic problem at classical coupling; the producer never reads q0"), open("helium-breit-pauli.witness.json", "w"), indent=1)

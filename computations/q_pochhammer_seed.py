@@ -160,6 +160,7 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
 from mpmath import mp, mpf, mpc  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -316,19 +317,18 @@ DELTA_DERIV_COEFFS: list[int] = _polyderiv(DELTA_COEFFS)
 
 
 def color_tube_discriminant_roots() -> list:
-    """Roots of Δ(z) at the live compute precision.
+    """Roots of Δ(z), each an exact algebraic number cut to the live precision.
 
-    `mp.polyroots` wants DESCENDING coefficients; `DELTA_COEFFS` is ascending.
-    `extraprec` is what makes a degree-6 root-find trustworthy — the previous
-    `numpy.polyroots` had 53 bits and no option.
+    Δ has integer coefficients, so every root is a named root of an explicit
+    Z-polynomial with an exact isolating region (``exact_algebraic``, bean
+    qou-sdx8); the decimals are closed-form cuts of those regions, not iterates.
+    `DELTA_COEFFS` is ascending; ``all_roots_mp`` takes descending coefficients.
+    Repeated roots are kept, as the numeric root finder did. The roots are
+    listed by real part, then imaginary part, so a seed equidistant from a
+    conjugate pair is matched to the same root every run.
     """
-    desc = list(reversed(DELTA_COEFFS))
-    roots = mp.polyroots(
-        [mpf(c) for c in desc],
-        maxsteps=200,
-        extraprec=4 * mp.prec,
-    )
-    return [mpc(r) for r in roots]
+    rs = [mpc(r) for r in all_roots_mp(list(reversed(DELTA_COEFFS)), multiplicity=True)]
+    return sorted(rs, key=lambda r: (r.real, r.imag))
 
 
 def discriminant_value(z):

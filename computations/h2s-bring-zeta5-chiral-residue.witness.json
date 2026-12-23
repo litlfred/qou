@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-09T23:31:01.715945+00:00",
-  "commitSha": "a08e442d26aa35253e617515e596f30afd3f966d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:47:36.157216+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "cos(2π/5) = (√5−1)/4 — ζ₅'s irrationality is √5",
@@ -20,22 +20,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 21,
   "computation": "h2s-bring-zeta5-chiral-residue",
   "scriptFile": "h2s_bring_zeta5_chiral_residue.py",
   "scriptHash": "235b3becbf6f",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "mpmath": "1.4.1"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/h2s_bring_zeta5_chiral_residue.py"
+    ],
+    "reproduce": "python3 -u computations/h2s_bring_zeta5_chiral_residue.py"
   },
   "description": "Grounds the H₂S Bring 1/√5 in the ζ₅ chiral fibre of Bring's surface. The chiral channel (c_λ=0 (2,1) = H₃ standard rep) IS the Bring chiral cubic fibre (3 sheets, B₃↠H₃ monodromy); Bring's surface carries the ℤ₅ automorphism (ζ₅=exp(2πi/5)) of 𝒳₅:y²=x⁵−1. √5 is the unique source of irrationality of ζ₅: cos(2π/5)=(√5−1)/4, disc(x⁵−1)=5⁵ (√=25√5), Gauss sum Σζ₅^(k²)=√5. So the archimedean ζ₅-residue normalisation is √5, and the leading chiral coefficient is 1/√5 — the Bring constant of the H₂S residual-mixing form. The exact ζ₅-residue normalisation remains the conjecture's open monodromy computation.",
   "contentBlock": "conj:h2s-angle-s3-braid-holonomy",

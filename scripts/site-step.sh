@@ -44,6 +44,9 @@
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
+#              Also /en/lean/without-blocks/: the modules no content block names,
+#              by subject (owner, 2026-12-22, DR-1177;
+#              scripts/build-lean-unlisted-pages.py).
 #   realisations (site) each library entry's cited results beside their L2 and
 #              L3 forms, assets/library/realisations/<doc-id>.json, which the
 #              library entry pages and the bibliography read (folio-assistant-sci
@@ -88,6 +91,8 @@
 #              entries from the whole search index. A final step, so the CI
 #              publish (stage-local) applies it too: until 2026-12-15 only
 #              build-site.sh did, and every CI deploy shipped them.
+#              On a preview it also leaves out the whole-site data the branch
+#              did not change (scripts/site-preview-trim.py; #17614).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
 #              QA pages report the published results instead of "QA: not
@@ -333,8 +338,11 @@ lean)
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
 <body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
-<ul>$LIST</ul></main></body></html>
+<ul>$LIST</ul>
+<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p></main></body></html>
 HTML
+    python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
+      --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"
     ;;
   verso)
     VERSO="$PLAT/folio-assistant-sci/tools/verso-render/verso-render.ts"
@@ -458,6 +466,9 @@ deploy-exclude)
   # The same ruling for the whole search index: drop the excluded locales'
   # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
   python3 scripts/site-search-data-trim.py --site "$DIR" --exclude scripts/site-deploy-exclude.txt
+  # A preview leaves out the whole-site data its branch did not change; the live
+  # site serves it (200 MB cap on a preview). A no-op for the main site.
+  python3 -I scripts/site-preview-trim.py --site "$DIR"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

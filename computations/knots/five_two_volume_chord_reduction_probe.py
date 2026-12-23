@@ -52,15 +52,21 @@ PRECISION
 ---------
 mpmath end to end at 60 dps; no float64 anywhere (AGENTS.md: probes are NOT exempt).
 """
+import sys
+from pathlib import Path
+
 import mpmath as mp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from exact_algebraic import certified_real_root, real_root_in, upper_half_root  # noqa: E402
 
 mp.mp.dps = 60
 
 
 def five_two_shape():
-    """The non-real root of X^3 - 2X^2 + 3X - 1 (the 5_2 tetrahedron shape y_1)."""
-    rts = mp.polyroots([1, -2, 3, -1], maxsteps=400, extraprec=400)
-    return next(r for r in rts if mp.im(r) > mp.mpf("1e-40"))
+    """The non-real root of X^3 - 2X^2 + 3X - 1 (the 5_2 tetrahedron shape y_1),
+    isolated exactly over Q (exact_algebraic, sdx8)."""
+    return upper_half_root([1, -2, 3, -1]).approx()
 
 
 def dihedral_angles(z):
@@ -109,7 +115,15 @@ def bracket_requirement() -> bool:
     incr = all(mp.diff(ratio, mp.mpf("0.39") + mp.mpf(i) / 200) > 0 for i in range(15))
     print("ratio increasing across the bracket:", incr)
 
-    t_crit = mp.findroot(lambda t: ratio(t) - tan_, mp.mpf("0.45"))
+    # ratio(t) = tan(2*pi/9) squared is the quartic
+    #   T^2*(4t^2 - 6t + 8)^2 - 4*(3t^2 - 4t + 8) = 0,
+    # isolated with certified sign change and nonzero derivative on [1/5, 1/2] (exact_algebraic, sdx8).
+    t2 = tan_ ** 2
+    t_crit = certified_real_root(
+        [16 * t2, -48 * t2, 100 * t2 - 12, 16 - 96 * t2, 64 * t2 - 32],
+        mp.mpf(1) / 5,
+        mp.mpf(1) / 2,
+    )
     print("critical t (ratio = tan(2*pi/9)) =", mp.nstr(t_crit, 20))
 
     lo = mp.mpf(2) / 5                     # the EXISTING `realRoot_gt` bracket
@@ -157,7 +171,8 @@ def ninth_power_route() -> bool:
     def im_lt_re(v): return -2*v**2 + 2*v               # > 0  =>  Im(z) < Re(z)
     def s3im_gt(v):  return 8*v**2 - 8*v + 4            # > 0  =>  sqrt3*Im > Re
 
-    root = mp.findroot(g, mp.mpf("0.43"))
+    # Unique real root of v^3 - 2v^2 + 3v - 1 = 0 in [0, 1], isolated exactly over Q (sdx8).
+    root = real_root_in([1, -2, 3, -1], 0, 1).approx()
     crit = (3 - mp.sqrt(3)) / 3
 
     print("\n" + "=" * 66)

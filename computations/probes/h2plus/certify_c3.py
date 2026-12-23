@@ -9,6 +9,7 @@ Resumable: one JSON entry per N in c3-levels.json. Usage: certify_c3.py N  (then
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sys
 import time
 from fractions import Fraction as F
@@ -93,7 +94,8 @@ def assemble():
                           {"name": "lower_le_upper_every_level", "passed": all(a <= b for a, b in lv.values())},
                           {"name": "exploratory_bo_dvr_levels_inside", "passed": inside}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants"), indent=2) + "\n")
     print(json.dumps(out, indent=1))
 
 

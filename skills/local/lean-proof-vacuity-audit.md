@@ -424,6 +424,26 @@ semantic and cheap:
 planting* a cited `sorry`, not only when auditing one — minutes then, a full
 audit later. Record it in the docstring: "checked at `k = 3, 4`".
 
+## External inputs — what `#print axioms` cannot show
+
+A cited theorem that is not proved here is carried as a `Prop` class, structure
+or `def` and passed as a hypothesis. A hypothesis is a binder, not an axiom, so
+`#print axioms` prints the same three axioms for a theorem conditional on a
+published result as for an unconditional one. When you report `#print axioms` for
+a declaration, report its external inputs beside it:
+
+```
+python3 scripts/lean-external-input-inventory.py --of <Full.Decl.Name>
+```
+
+Without `--of` the script lists every such hypothesis, its source, whether any
+declaration concludes it, and which declarations and content blocks assume it. It
+finds a hypothesis by the `Cited result: <claim id>` link of
+[`cited-result-escalation`](../../folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md);
+a class or structure that has only `Ref: [key]` is listed as `unlinked`, to be read
+and then linked or left. The match is textual and report-only. An open research
+conjecture is not an external input: it stays in `conjecture_graph`.
+
 ## Agent-inspection ledger — making agent confirmation mandatory (2026-06-28)
 
 The detector is **high-recall by design**; the legit-vs-genuine call requires

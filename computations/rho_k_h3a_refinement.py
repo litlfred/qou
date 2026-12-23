@@ -180,7 +180,7 @@ def _per_partition_symbolic(args):
     return lam, str(sub.evalf(dps))
 
 # ── Calibration anchors (CODATA) — centralised in codata_constants ──
-from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV, M_N_MEV_VALIDATION as M_N_MEV, M_D_MEV_VALIDATION as M_D_MEV  # noqa: E402  validation-only masses (qdzu)
 from experimental_constants import m_n_derived_3input  # noqa: E402
 
 # ── Deuteron braid word (3A=6 strands) ─────────────────────────

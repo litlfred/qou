@@ -85,15 +85,15 @@ def norm(M):
 
 def report(tag, a):
     s1, s2 = family(a)
-    quad = max(norm(s * s - H * s - I2) for s in (s1, s2))
+    quad_err = max(norm(s * s - H * s - I2) for s in (s1, s2))
     braid = norm(s1 * s2 * s1 - s2 * s1 * s2)
     tr_braid = abs(mp.fsum((s1 * s2 * s1)[i, i] for i in range(2))
                    - mp.fsum((s2 * s1 * s2)[i, i] for i in range(2)))
     print(f"  {tag:8s} a = {mp.nstr(a, 12):>16s}"
-          f"   quadratic {mp.nstr(quad, 3):>10s}"
+          f"   quadratic {mp.nstr(quad_err, 3):>10s}"
           f"   MATRIX braid {mp.nstr(braid, 5):>12s}"
           f"   TRACE braid {mp.nstr(tr_braid, 3):>10s}")
-    return quad, braid, tr_braid
+    return quad_err, braid, tr_braid
 
 
 def main():

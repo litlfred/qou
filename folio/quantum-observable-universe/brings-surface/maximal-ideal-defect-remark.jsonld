@@ -12,7 +12,7 @@
   ],
   "label": "rem:maximal-ideal-defect-remark",
   "kind": "remark",
-  "title": "The unit coordinate as the antipode fixed point",
+  "title": "The unit coordinate as a fixed point of the antipode",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-maximal-ideal-defect"
   ],

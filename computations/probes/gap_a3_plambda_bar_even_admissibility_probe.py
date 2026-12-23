@@ -168,7 +168,6 @@ def main() -> int:
         "gap-a3-plambda-bar-even-admissibility-probe",
         engine="sympy+mpmath",
     )
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only(
         "docs/audits/2026-06-20-gap-a3-plambda-bar-even-admissibility.md"
     )
@@ -244,8 +243,8 @@ def main() -> int:
             if abs(diff) > mp.mpf("1e-40"):
                 violations.append({
                     "pair": [list(a), list(b)],
-                    "P_lambda": float(vals[a]),
-                    "P_lambdaT": float(vals[b]),
+                    "P_lambda": mp.nstr(vals[a], 30),
+                    "P_lambdaT": mp.nstr(vals[b], 30),
                 })
         admissible = len(violations) == 0
         admissibility[name] = {
@@ -258,7 +257,7 @@ def main() -> int:
         print(f"    {name:20} → {tag}")
         for v in violations:
             print(f"        {str(v['pair'][0]):12} vs {str(v['pair'][1]):12} : "
-                  f"P={v['P_lambda']:.4f}  Pᵀ={v['P_lambdaT']:.4f}")
+                  f"P={float(mp.mpf(v['P_lambda'])):.4f}  Pᵀ={float(mp.mpf(v['P_lambdaT'])):.4f}")
 
     # ── (3) bar-evenness of the flat substrate weight w_λ ──
     even_norm = mp.mpf(0)
@@ -358,6 +357,7 @@ def main() -> int:
         source="n=6 has exactly one self-conjugate partition, (3,2,1).",
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out = w.save()
     try:
         rel = out.relative_to(COMPUTE_DIR.parent)

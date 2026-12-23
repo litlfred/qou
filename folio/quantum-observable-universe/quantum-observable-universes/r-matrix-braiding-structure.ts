@@ -7,7 +7,7 @@ export default proposition({
   provedIn: { cite: "kassel1995", locator: "§VIII.2 (Yang–Baxter equation for a universal R-matrix, braid-group action on tensor products); Ch. XVII (universal R-matrix of U_h(sl2))" },
   cites: ["kassel1995"],
   tags: ["r-matrix", "yang-baxter", "quantum-group", "braiding"],
-  lean: { ref: "qou:Quasitriangular.braid_relation",
+  lean: { ref: "qou:QOU.Mass.QuantumSl2.Alg.rMatrix_braiding_structure",
     validation: "leanok",
   },
   uses: [
@@ -16,6 +16,7 @@ export default proposition({
   ],
   examples: ["rem:r-matrix-braiding", "rem:skein-crossing-asymmetry"],
   authorNotes: [
+    { kind: "note", date: "2026-12-22", body: "Bean qou-saiv: lean.ref now points at rMatrix_braiding_structure (lean/BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean), which has two parts. (1) universalR (lean/BraidKnotOctonion/QuantumSl2UniversalR.lean) is one element of a completed tensor square of U_q(sl2): the algebra of families, one member in X ⊗ Y for every pair of algebras X, Y with a representation of finitely many integral weights, compatible with all maps between them. It is invertible, satisfies R Δ(x) = Δ^op(x) R for every x of the completion, (Δ ⊗ id)R = R₁₃R₂₃, (id ⊗ Δ)R = R₁₃R₁₂ and R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂, over any commutative ring in which s² − s⁻² and the quantum factorials are units. (2) finiteDim_braiding: over a field with 2 ≠ 0 and q = s², s not a root of unity, for every finite-dimensional type-1 module M and every n it gives the homomorphism from the braid group on n + 2 strands to GL(M^{⊗(n+2)}) sending σ_i to Ř = P ∘ R on the factors i, i + 1, and proves that Ř is a module map. finiteDim_yang_baxter proves R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂ and R Δ(x) = Δ^op(x) R on any three such modules; hexagon_left and hexagon_right (lean/BraidKnotOctonion/QuantumSl2WeightBraidAction.lean) prove (Δ ⊗ id)R = R₁₃R₂₃ and (id ⊗ Δ)R = R₁₃R₁₂; rOp_dsum covers different tensor factors through direct sums. The weight-module layer is over any commutative ring; the field is used only to diagonalise K, by complete reducibility (lean/MathlibExt/UqSl2CompleteReducibility.lean). This completion is not Drinfeld's h-adic one, and that U_q(sl2) embeds in it is not proved. Replaces the 2026-12-15 statement that general n and the axioms for U_q(sl2) are not formalised. Axioms: propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-12-15", body: "Bean qou-saiv: lean.ref now points at Quasitriangular.braid_relation (lean/MathlibExt/QuasitriangularYangBaxter.lean). For any K-algebra A with algebra map Δ : A → A ⊗ A and R ∈ A ⊗ A satisfying the quasitriangularity axioms (R Δ(x) = Δ^op(x) R, (Δ ⊗ id)R = R₁₃R₂₃, (id ⊗ Δ)R = R₁₃R₁₂), Quasitriangular.yang_baxter proves R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂. For every representation ρ : A → End V, braid_relation proves Ř₁Ř₂Ř₁ = Ř₂Ř₁Ř₂ on V ⊗ V ⊗ V for Ř = P ∘ ρ(R). The general-n bookkeeping on V^{⊗n} is not formalised: there the generators act on three consecutive factors, and far generators commute. No field and no inverse of R are used; the axioms are propext and Quot.sound. Still cited (Kassel Ch. XVII): that the universal R-matrix of U_q(sl2), in the h-adic completion, satisfies the axioms." },
     {
       kind: "note",

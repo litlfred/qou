@@ -77,7 +77,7 @@ class TwoFiltrationBridge where
 
 /-! ### What `gbDepth` actually grades — bean `wpdb`
 
-`rem:phi-q-categorical-truncation-argument` Step 3 and two sibling blocks use
+Two blocks use
 `Z^(k)(A) = span{eλ : gbDepth λ = k}` as the centre's depth grading, citing
 `prop:curvature-rank-gb-stratification` — which stratifies by the curvature
 rank of **words** and mentions no partition. That bridge is stated nowhere
@@ -182,7 +182,7 @@ theorem gbDepth_p111 : gbDepth p111 = 3 := by
 All three `H₃` blocks have GB-depth `3`, so `Z(H₃) = Z^(3)` and every other
 stratum is zero.
 
-The downstream consequence is the point. `conj:phi-q-categorical-truncation`
+The downstream consequence is the point. `prop:cell-depth-truncation`
 sets `k⋆(T_w) := max {gbDepth λ : λ ∈ supp(T_w)}` and states that the
 truncation depth is *"structurally locked to the NF support of `T_w`"*. At
 `n = 3` that maximum is `3` for **every** `T_w` with nonempty support — it is
@@ -252,7 +252,7 @@ five times in the tree. Worse, the spelling chosen to dodge a shadowing problem
 (`cellContent`, so as not to occupy the bare `QOU.BraidKnot.content` slot that
 `open QOU.BraidKnot` would shadow) collided head-on with
 `QOU.BraidKnot.cellContent` in the standalone sibling
-`mass-theory/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
+`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
 name at an incompatible signature. Shadowing is a readability hazard; a
 duplicate declaration is a hard error the moment anything imports both. The
 rename traded down.

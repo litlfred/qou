@@ -5,7 +5,9 @@
   "reference": "van der Veen arXiv:math/0611181; Clausen/Lobachevsky",
   "saddle_location": {
     "t_star": 0.5,
-    "x_star": 0.25
+    "x_star": 0.25,
+    "t_star_str": "0.5000000000000000000000000000000000000000",
+    "x_star_str": "0.2500000000000000000000000000000000000000"
   },
   "discrete_tower": {
     "201": {
@@ -39,11 +41,16 @@
   "exact_match_40dps": true,
   "continuum_integral": "2\u03c0 \u222b_0^{1/2} [log2 + 2 log sin(\u03c0(u+1/4)) \u2212 log sin(\u03c0 u)] du",
   "lean_target": "whitehead_vc_of_saddle_value hsaddle: nseq\u2192N/2, kseq\u2192N/4; Riemann sum \u2192 integral = 4G via QOU.Knot.Clausen",
-  "timestamp": "2026-08-23T10:00:04+00:00",
+  "timestamp": "2026-12-22T17:36:32+00:00",
   "engine": "python+numpy+mpmath",
-  "engineVersion": "3.11.15",
+  "engineVersion": "3.13.18",
   "scriptFile": "whitehead_saddle.py",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
-  "computedAt": "2026-08-23T10:00:04+00:00",
-  "auditOnly": true
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "computedAt": "2026-12-22T17:36:32.695646+00:00",
+  "auditOnly": true,
+  "scriptHash": "833be545921f",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

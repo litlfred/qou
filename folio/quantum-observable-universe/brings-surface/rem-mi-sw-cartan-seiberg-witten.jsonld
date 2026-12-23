@@ -15,6 +15,7 @@
   "title": "Triviality of the SU(2)-bundle and the Cartan component as the SW differential",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan",
+    "papers/quantum-observable-universe/blocks/prop-su2-bundle-sphere-trivial",
     "papers/quantum-observable-universe/blocks/rem-color-bundles"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-08T21:45:03.799238+00:00",
-  "commitSha": "1af16e74a017e9e76886c81b8aae15c4289c2004",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T16:27:11.000027+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "exact_reflection_holds_for_every_k",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 6,
   "computation": "kashaev-reflection",
   "scriptFile": "kashaev_reflection_probe.py",
-  "scriptHash": "bca6d26fa2fa",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d219648a7501",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,10 +42,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/kashaev_reflection_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/kashaev_reflection_probe.py"
   },
   "data": {
     "the_exact_reflection": {

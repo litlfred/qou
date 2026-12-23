@@ -28,7 +28,7 @@
   "defines": [
     "recursive-brane-tower"
   ],
-  "leanRef": "qou:QOU.RecursiveBraneTower",
+  "leanRef": "qou:TangentAlgebra.tower",
   "text": "recursive-brane-tower.md",
   "leanSource": "recursive-brane-tower.lean",
   "provenance": "authored"

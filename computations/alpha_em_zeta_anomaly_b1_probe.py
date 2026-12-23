@@ -73,15 +73,52 @@ def theta_dual(x, avec):
     return mp.fprod([mp.jtheta(3, 0, mp.e ** (-x / (a * a))) for a in avec])
 
 
+def _rect_mellin(alpha, c_list):
+    """Exact term-by-term Mellin integral
+        ∫₁^∞ t^{α-1} (∏ᵢ ϑ₃(0, e^{-cᵢ t}) - 1) dt
+      = Σ_{m ≠ 0} Q(m)^{-α} Γ(α, Q(m)),  Q(m) = Σ cᵢ mᵢ²,
+    with proved exponential cutoff C = dps·ln(10) + 40."""
+    cutoff = mp.mp.dps * mp.log(10) + 40
+    key_dps = max(20, mp.mp.dps - 5)
+    spec: dict[str, list] = {mp.nstr(mp.mpf(0), key_dps): [mp.mpf(0), 1]}
+    for c in c_list:
+        m_max = int(mp.floor(mp.sqrt(cutoff / c)))
+        add = [(mp.mpf(0), 1)] + [(c * (m * m), 2) for m in range(1, m_max + 1)]
+        nxt: dict[str, list] = {}
+        for q0, w0 in spec.values():
+            for dq, dw in add:
+                q = q0 + dq
+                if q <= cutoff:
+                    k = mp.nstr(q, key_dps)
+                    if k in nxt:
+                        nxt[k][1] += w0 * dw
+                    else:
+                        nxt[k] = [q, w0 * dw]
+        spec = nxt
+    terms = []
+    for q, mult in spec.values():
+        if q == 0:
+            continue
+        terms.append(mult * q ** (-alpha) * mp.gammainc(alpha, q))
+    return mp.fsum(terms)
+
+
 def epstein_Z(s, avec):
-    """Epstein zeta Z_Λ(s)=Σ_{m≠0}Q(m)^{-s} by the Jacobi/Mellin continuation."""
+    """Epstein zeta Z_Λ(s)=Σ_{m≠0}Q(m)^{-s} by the Jacobi/Mellin continuation
+    at the self-dual split point t₀ = π, evaluated analytically term-by-term
+    via incomplete Gamma functions."""
     n = len(avec)
-    V = mp.fprod([mp.mpf(a) for a in avec])
-    c = mp.pi ** (mp.mpf(n) / 2) / V
-    Ip = mp.quad(lambda t: t ** (s - 1) * (theta_rect(t, avec) - 1), [1, mp.inf])
-    Im = c * mp.quad(lambda t: t ** (s - 1 - mp.mpf(n) / 2)
-                     * (theta_dual(mp.pi ** 2 / t, avec) - 1), [0, 1])
-    return (Ip + Im + c / (s - mp.mpf(n) / 2) - 1 / s) / mp.gamma(s)
+    a_mp = [mp.mpf(a) for a in avec]
+    V = mp.fprod(a_mp)
+    # Self-dual split at t₀ = π:
+    #   Γ(s) Z_Λ(s) = π^s ∫₁^∞ v^{s-1} (θ_Λ(π v) - 1) dv
+    #               + (π^s / V) ∫₁^∞ w^{n/2-s-1} (θ_{Λ*}(π w) - 1) dw
+    #               + (π^s / V) / (s - n/2) - π^s / s.
+    c_primal = [mp.pi * a * a for a in a_mp]
+    c_dual = [mp.pi / (a * a) for a in a_mp]
+    Ip = _rect_mellin(s, c_primal)
+    Im = _rect_mellin(mp.mpf(n) / 2 - s, c_dual) / V
+    return mp.pi ** s * (Ip + Im + 1 / (V * (s - mp.mpf(n) / 2)) - 1 / s) / mp.gamma(s)
 
 
 def Z0(avec):

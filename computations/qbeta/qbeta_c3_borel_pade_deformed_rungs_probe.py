@@ -54,6 +54,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 
@@ -128,7 +132,7 @@ def main() -> int:
     # roots of the Padé denominator q(ξ) = Σ qd[k] ξ^k
     deg = len(qd) - 1
     coeffs = [qd[deg - k] for k in range(deg + 1)]            # highest-first for polyroots
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+    roots = poly_roots(coeffs)
     print("\n[B] deformed Borel singularities (Padé[2/2] denominator roots):")
     print("    ξ_pole (Borel plane) and the induced s-plane pole s = −i·ξ/t:")
     sing = []

@@ -14,6 +14,9 @@ total count of eight genuine solutions is exact except for that one numerical st
 Usage: python3 -I exact_elimination_probe.py [q]   (default q = 11/10). Bean qou-99qc.
 """
 import sys, sympy as sp, mpmath as mp
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from exact_algebraic import all_roots_mp  # noqa: E402
 q = sp.Rational(sys.argv[1]) if len(sys.argv) > 1 else sp.Rational(11, 10)
 a, b, c = sp.symbols('a b c')
 M = sp.Matrix
@@ -43,7 +46,7 @@ print("univariate eliminant in a: degree", R.degree())
 mp.mp.dps = 30
 for f, m in sp.factor_list(R.as_expr())[1]:
     P1 = sp.Poly(f, a)
-    rts = mp.polyroots([mp.mpf(sp.Rational(x).p)/sp.Rational(x).q for x in P1.all_coeffs()], maxsteps=200, extraprec=200)
+    rts = all_roots_mp([sp.Rational(x) for x in P1.all_coeffs()])  # exact cuts (qou-sdx0)
     print(f"  factor degree {P1.degree()} (multiplicity {m}): roots", [mp.nstr(r, 8) for r in rts])
     if P1.degree() == 6:
         print("  sextic:", P1.as_expr())
@@ -81,8 +84,7 @@ for f, m in sp.factor_list(R.as_expr())[1]:
     if P1.degree() in (1, 6):
         continue
     worst_genuine = 0
-    for al in mp.polyroots([mp.mpf(sp.Rational(x).p)/sp.Rational(x).q
-                            for x in P1.all_coeffs()], maxsteps=400, extraprec=400):
+    for al in all_roots_mp([sp.Rational(x) for x in P1.all_coeffs()]):  # exact cuts (qou-sdx0)
         cb = [sp.lambdify(a, x, 'mpmath')(al) for x in sp.Poly(r1q, b).all_coeffs()]
         for be in mp.polyroots(cb, maxsteps=400, extraprec=400):
             if abs(mpc(r2q, al, be))/max(1, abs(be))**12 > mp.mpf(10)**-20:

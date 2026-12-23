@@ -1,0 +1,7 @@
+A direct limit along a sequence of spaces is the union of their images, so a vector of $V_{\mathrm{phys}}$ is visible at some finite stage, and there the decomposition of the tensor tower already says everything.
+
+*The maps.* In the monomial basis, $\iota_n(x)$ has the coefficient $x(c_1, \ldots, c_n)\, v_0(c_{n+1})$ at $(c_1, \ldots, c_{n+1})$. If $v_0(y) \neq 0$, the coefficients with $c_{n+1} = y$ determine $x$, so $\iota_n$ is injective. The generator $\sigma_i$ of $H_n(R, q)$ acts by the braiding on the factors $i$ and $i+1$ and leaves the last factor of $x \otimes v_0$ alone, so $\sigma_i\, \iota_n(x) = \iota_n(\sigma_i x)$. The generators generate $H_n(R, q)$, hence $\iota_n$ intertwines the whole algebra.
+
+*No equivariance.* The Cartan element acts on $x \otimes v_0$ as $Kx \otimes K v_0$. If $\iota_n$ commuted with $K$, then $K v_0 = v_0$. But $K$ acts on $V$ with the eigenvalues $q$ and $q^{-1}$, and neither is $1$, so $v_0$ would be $0$. This is the statement $\mathrm{Hom}(\mathbf{1}, V) = 0$ seen on one vector.
+
+*The span.* Let $z \in V_{\mathrm{phys}}$. It is the image of some $x \in V^{\otimes n}$. By quantum Schur–Weyl duality for $q$ not a root of unity, $V^{\otimes n}$ is the direct sum of the blocks $V_\lambda \otimes S_\lambda$, and the block of $\lambda$ is zero when $\lambda$ has more than two parts. So $x$ is a finite sum of components in blocks with at most two parts, and $z$ is the sum of their images. $\square$

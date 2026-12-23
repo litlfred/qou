@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
+import QOU.Transcendental.MathlibExt.HermiteLindemann.Pi
 
 /-!
 # `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge` — Conditional GPC Discharge & Unconditional Special Cases (`(SC2)` & `(SC4)`)
@@ -29,8 +30,8 @@ to `[Field K]` rational-function inversion and the archimedean carriers `ℝ` an
    - **`unconditional_tate_triple_dependencies`** (zero hypotheses!): proves $5 A_0 - \pi^2 = 0$,
      $6 \zeta_2 - \pi^2 = 0$, $125 S_3 - 4 \pi^3 = 0$, pairwise/triple algebraic dependence, and
      $$\mathbb{Q}[\pi, \tfrac{\pi^2}{5}, \tfrac{\pi^2}{6}, \tfrac{4\pi^3}{125}] = \mathbb{Q}[\pi].$$
-   - **`unconditional_tate_collapses_and_trdeg_one`**: given `(hpi : Transcendental ℚ Real.pi)`,
-     transfers transcendence unconditionally to Bring's $A_0 = \pi^2/5$, $\zeta(2) = \pi^2/6$, and
+   - **`unconditional_tate_collapses_and_trdeg_one`**: from Lindemann's theorem
+     `Real.transcendental_pi`, transfers transcendence to Bring's $A_0 = \pi^2/5$, $\zeta(2) = \pi^2/6$, and
      Jonquière's $S_3(2\pi/5) = 4\pi^3/125$, instantiates `GrothendieckPeriodConjecture ℝ (tateMotiveWitness Real.pi)`,
      and proves **`Algebra.trdeg ℚ ℚ[π, π²/5, π²/6, 4π³/125] = 1`**.
    - **`baker_prime_logs_linearIndependent`**: proves unconditionally (`0 sorry`) that $\{\ln p_i\}$
@@ -424,18 +425,18 @@ theorem unconditional_tate_triple_dependencies :
 
 
 /-- **`(SC2b)` Pure Tate Transcendence Transfer & `Algebra.trdeg = 1` from Lindemann (`0 sorry`):**
-Given `hpi : Transcendental ℚ Real.pi`, Bring's $A_0 = \pi^2/5$, Euler's $\zeta(2) = \pi^2/6$, and
+Since `π` is transcendental (`Real.transcendental_pi`), Bring's $A_0 = \pi^2/5$, Euler's $\zeta(2) = \pi^2/6$, and
 Jonquière's $S_3(2\pi/5) = 4\pi^3/125$ are all transcendental over $\mathbb{Q}$, `tateMotiveWitness Real.pi`
 satisfies `GrothendieckPeriodConjecture ℝ`, and the joint $\mathbb{Q}$-algebra
 $\mathbb{Q}[\pi, \pi^2/5, \pi^2/6, 4\pi^3/125]$ has exact transcendence degree $1 = \dim \mathbb{G}_m$. -/
-theorem unconditional_tate_collapses_and_trdeg_one
-    (hpi : Transcendental ℚ Real.pi) :
+theorem unconditional_tate_collapses_and_trdeg_one :
     Transcendental ℚ (Real.pi ^ 2 / 5) ∧
     Transcendental ℚ (Real.pi ^ 2 / 6) ∧
     Transcendental ℚ (4 * Real.pi ^ 3 / 125) ∧
     GrothendieckPeriodConjecture ℝ (tateMotiveWitness Real.pi) ∧
     Algebra.trdeg ℚ ↥(Algebra.adjoin ℚ
       ({Real.pi, Real.pi ^ 2 / 5, Real.pi ^ 2 / 6, 4 * Real.pi ^ 3 / 125} : Set ℝ)) = 1 := by
+  have hpi := Real.transcendental_pi
   have hA0 : Transcendental ℚ (Real.pi ^ 2 / 5) := by
     intro halg
     apply hpi

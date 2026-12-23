@@ -167,8 +167,8 @@ theorem jacobiTheta_one (q : ℂ) : jacobiTheta 1 q = 0 := by
   unfold jacobiTheta
   linear_combination h / 2
 
-/-- **The Jacobi triple product** (product side of Garoufalidis–Wheeler (46)), as a named
-hypothesis: `θ(t; q) = (qt; q)_∞ (t⁻¹; q)_∞ (q; q)_∞` for `t ≠ 0`, `0 < ‖q‖ < 1`. -/
+/-- **The Jacobi triple product** (product side of Garoufalidis–Wheeler (46)), as a
+statement, proved in `MathlibExt.JacobiTripleProductAnalytic.jacobiTripleProduct`: `θ(t; q) = (qt; q)_∞ (t⁻¹; q)_∞ (q; q)_∞` for `t ≠ 0`, `0 < ‖q‖ < 1`. -/
 def JacobiTripleProduct : Prop :=
   ∀ t q : ℂ, t ≠ 0 → q ≠ 0 → ‖q‖ < 1 →
     jacobiTheta t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q

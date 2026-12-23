@@ -4,12 +4,12 @@
   "audit_only": true,
   "tier": "symbolic-exact (structural claim) + numeric (measured consequence)",
   "scope": "scope-(a). Nothing wired; no c_k value or tier changes. This does NOT license searching for further corrections until one lands near the proved c_2 = -1 \u2014 that would be a fit.",
-  "computedAt": "2026-12-06T04:48:19.479459+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-22T16:47:31.787473+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "sympy+mpmath",
-  "engineVersion": "sympy 1.14.0, mpmath 1.3.0",
+  "engineVersion": "sympy 1.14.0, mpmath 1.4.1",
   "scriptFile": "qbeta_d_frame_eigenphase_bar_parity_probe.py",
-  "scriptHash": "642b099086c7",
+  "scriptHash": "bf7f9868d63a",
   "assertions": [
     {
       "name": "1_C_eigenphase_is_bar_odd",
@@ -77,7 +77,7 @@
     "open_input_now_available": "WenzlWeightVanishing.lean (2026-08-16) \u2014 z_D is Wenzl level r=2, >=3-row blocks annihilated for all n",
     "flip_flop_guard": "registry section 8 \u2014 no c_k wired"
   },
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

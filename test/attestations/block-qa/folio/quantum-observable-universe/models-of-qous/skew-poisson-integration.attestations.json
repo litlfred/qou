@@ -866,6 +866,23 @@
         "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
         "severity": "major",
         "evidence": "Unchanged in substance. The lean.ref integrationMk_commutator proves only the defining relation of U (RingQuot.mkAlgHom_rel on IntegrationRel.of), true by construction for any bilinear bracket; the statement is now purely Thm 3.7 (U = Dist(G), {H_i,G} geometric), none of which is in Lean. Disclosed honestly in the status authorNote and the proof block, so warn, not fail. Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). The statement is now Theorem 3.7 of arXiv:math/0602138 as written (library arxiv-math-0602138v1 sec-002 lines 239-248): a commutative geometric formal group {H_i, H}, pi strongly filtered AND strongly multiplicative on the splay of the Dist(H_i), J = (fg - gf - pi(f,g)), U = T/J is Dist(G) and {H_i, G} is geometric. The one-dimensional H_i, the PBW and bialgebra items, and the trailing lift sentences are gone. Def 1.11 is now read as a property of Delta. The authorNote no longer gives a source title. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "697fb6bd5f94",
+          "ts": "9fd39041f116",
+          "lean": "2f4a1c9b489b",
+          "lean_statement": "1719b09ad057"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:56:38.060Z",
+        "reviewed_sha": "89b516196c9b8f56b092458dc38aab46e90c2ec3",
+        "evidence": "Independent reading: statement is the field case of DistIntegration.integration; proof complete with the monomial order stated. The vanishing of a filtered bi-derivation is proved in the text, only the identity is in Lean (BiderivationRigidity)."
       }
     ],
     "proof-rater-strategy-clarity": [

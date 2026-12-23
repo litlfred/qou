@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Proved for every $n$; it was cited to Jimbo 1986 and Wenzl 1988 before. `tensor_tower_decomposition` (`BraidKnotOctonion/TensorTowerDecomposition.lean`) proves, over any field of characteristic $0$ and $q \\neq 0$ not a root of unity: $H_n(q)$ is semisimple; it acts through $\\sigma_i \\mapsto q - e_i$ onto $\\mathrm{TL}_n$, which is isomorphic to the commutant of $U_q(\\mathfrak{sl}_2)$; $V^{\\otimes n} \\cong \\bigoplus V_\\lambda \\otimes S_\\lambda$ with $V_\\lambda = 0$ exactly when $\\lambda$ has more than two rows; the $V_\\lambda$ and the $S_\\lambda$ are simple and pairwise non-isomorphic; and $V_\\lambda$ has spin $(\\lambda_1 - \\lambda_2)/2$. The statement now names the characteristic. Bean qou-vaxh." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward announcement of the two conjectures that follow (each opens by citing this proposition); original wording: \"That every summand is detected by a braid closure is [the detection conjecture](#prop:knot-eigenbasis-detection), and that the summands span the direct limit of the tower is [the spanning conjecture](#conj:knot-eigenbasis-spanning).\"" },
     { kind: "status", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim: \"Cite item 1, conj 2–3 (Recommended)\". Item 1 (semisimplicity and the decomposition of V^{⊗n}) is proved in jimbo1986 and wenzl1988 (provedIn); bean qou-vaxh formalises it in Lean (owner 2026-12-11: \"external citation counts as a proof.... but then needs bean to formalize in lean\"). Item 2 (detection) is prop:knot-eigenbasis-detection (bean qou-eocf); item 3 (spanning) is conj:knot-eigenbasis-spanning (bean qou-lxvm). lean.ref moved from knot_eigenbasis_complete, whose input structure assumed its conclusion, to two_strand_decomposition, the genuine n = 2 case." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_eigenbasis_complete takes the decomposition of $V^{\\otimes n}$, Alexander's theorem and the detection of each summand as fields of its input structure and concludes that every vector lies in a detected summand; semisimplicity, the Temperley--Lieb factorisation and summand detection are not derived." },
@@ -18,13 +19,10 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:knot-eigenbasis-complete",
-  provedIn: { cite: "jimbo1986", locator: "q-Schur–Weyl duality; semisimplicity and seminormal basis at generic q: wenzl1988" },
   cites: ["jimbo1986", "wenzl1988", "geckpfeiffer2000"],
-  lean: { ref: "qou:QOU.Braiding.two_strand_decomposition",
-    validation: "not_checked",
-  },
+  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition", validation: "leanok" },
   title: "Complete decomposition of the tensor tower",
   tags: ["braid-group", "hecke-algebra", "knot-invariant", "schur-weyl"],
-  uses: ["prop:braid-action-tensor"],
+  uses: ["prop:braid-action-tensor", "prop:quantum-schur-weyl-duality"],
   proofs: ["prf:knot-eigenbasis-complete"],
 });

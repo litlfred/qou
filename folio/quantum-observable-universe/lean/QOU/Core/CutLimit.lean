@@ -165,6 +165,30 @@ theorem convergesTo_of_rate [Archimedean K] {a : ℕ → K} {L C : K}
   rw [div_lt_iff₀ hε] at hN
   nlinarith
 
+/-- **A relative rate gives the located cut of a quotient.** If `n·|aₙ − L bₙ| ≤ C bₙ`
+with `bₙ > 0` for `n ≥ 1`, then `aₙ / bₙ` converges to `L` as a located cut. The
+hypothesis has no division, so it can be proved over an ordered ring. -/
+theorem convergesTo_div_of_rate [Archimedean K] {a b : ℕ → K} {L C : K}
+    (hb : ∀ n : ℕ, 1 ≤ n → 0 < b n)
+    (h : ∀ n : ℕ, 1 ≤ n → (n : K) * |a n - L * b n| ≤ C * b n) :
+    ConvergesTo (fun n => a n / b n) L := by
+  refine convergesTo_of_rate (C := 2 * |C| + |a 0 / b 0 - L|) fun n => ?_
+  have hn0 : (0 : K) < (n : K) + 1 := by positivity
+  rw [le_div_iff₀ hn0]
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · rw [Nat.cast_zero, zero_add, mul_one]
+    linarith [abs_nonneg C]
+  · have hn1 : (1 : K) ≤ n := by exact_mod_cast hn
+    have hbn := hb n hn
+    have e : a n / b n - L = (a n - L * b n) / b n := by
+      rw [sub_div, mul_div_cancel_right₀ _ hbn.ne']
+    have h1 : (n : K) * |a n / b n - L| ≤ |C| := by
+      rw [e, abs_div, abs_of_pos hbn, ← mul_div_assoc, div_le_iff₀ hbn]
+      exact (h n hn).trans (mul_le_mul_of_nonneg_right (le_abs_self C) hbn.le)
+    have h2 : |a n / b n - L| ≤ (n : K) * |a n / b n - L| :=
+      le_mul_of_one_le_left (abs_nonneg _) hn1
+    linarith [abs_nonneg (a 0 / b 0 - L)]
+
 /-- **A geometric rate gives the located cut.** If `|sₙ − L| ≤ C·r^{n−K₀}` for
 `n ≥ K₀`, with `0 ≤ r < 1`, the sequence converges to `L` as a located cut. -/
 theorem convergesTo_of_geometric [Archimedean K] {s : ℕ → K} {L r C : K} {K₀ : ℕ}

@@ -12,7 +12,7 @@ The placement of $U$ on the null directions $\pm(1,1)$, where $B$ vanishes, is w
 
 **The quantum-group triple of the second remark**
 
-The second remark names $\mathbf{C} = \mathbf{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$ and the forgetful functor $\tau$ \cite{chari1994guide, kassel1995}. Each axiom has a counterpart here:
+The second remark names $\mathbf{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$ and the forgetful functor $\tau$ \cite{chari1994guide, kassel1995}. Each axiom has a counterpart here:
 
 - *Haar integration.* By [axiom 1](#lem:qou-exists-axiom-1), the Haar state is faithful and gives a self-dual pairing on every finite truncation.
 - *Observability.* By [axiom 2](#lem:qou-exists-axiom-2), the adjoint representation of $\mathfrak{sl}_2$ is simple and non-trivial, so it has no invariant vectors. The lemma is about that representation; the adjoint coaction of $\mathcal{O}_q(\mathrm{SU}(2))$ on itself does have invariants, the class functions.

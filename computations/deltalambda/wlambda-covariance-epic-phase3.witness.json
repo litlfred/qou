@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-24T16:30:16.561056+00:00",
-  "commitSha": "76810e1fbf48f8646e0cca4bb4ff6cc74be22fe7",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:02:28.472883+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_phase3_beta_reframing_and_route1",
@@ -14,21 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 45,
   "computation": "wlambda-covariance-epic-phase3",
   "scriptFile": "wlambda_covariance_epic_phase3.py",
   "scriptHash": "21476cb37875",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase3.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase3.py"
   },
   "description": "Phase 3 of the covariance-kernel proof epic (qou-x631). REFRAMING: the kernel cov(k)=Σ(f^λ)³ω₃ (β=3) is one instance of the β-Plancherel (Jack) ensemble inequality E_β[C₂] ≤ C(k,2) ∀β≥2 (equality at β=2, i.e. β=2 maximises the β-biased content-spread). Boundary data: H(2)=0; H'(2)=Cov_Planch(ln f,ω₃)<0 (strict, all k≤19); H(∞)<0 (max-dimension diagram is balanced ⇒ ω₃<0); and NO positive excursion of H(β)=E_β[ω₃] on β∈(2,60] at 60-dps for all k≤16 (global sup <0). ROUTE 1 (Stein/log-covariance): PARTIAL — Cov_Planch(ln f,ω₃)<0 confirmed (Kerov CLT makes (ln f,Σ3) jointly asymp. Gaussian, Stein ⇒ sign transfer), transfer factor A/(E[f]B) positive & bounded (≈0.55–0.88) but NOT →1 (finite-k non-Gaussian), so a rigorous proof needs error control or the β-family. ROUTE (Descartes/variation-diminishing): RULED OUT — sign changes of ω₃ ordered by dimension grow with k (1→111 at k=21), bound vacuous; ties are exact conjugate pairs. NET: kernel lives in the Jack/β-ensemble literature; surviving attack = prove β=2 maximises E_β[C₂] on [2,∞). scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {

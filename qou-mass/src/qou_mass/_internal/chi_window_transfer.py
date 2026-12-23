@@ -72,6 +72,7 @@ if str(HERE) not in sys.path:
 
 
 import mpmath as mp  # noqa: E402
+from _dps_floor import dps_floor
 
 from chi_monotone_transfer import _addable, _add, word_to_mpfr, _is_exact, _ring_const  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -90,6 +91,7 @@ def _D(delta, q, qi, h, cache):
     return v
 
 
+@dps_floor
 def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None,
                           max_rows: int | None = None):
     """`{lambda |- n: chi^lambda(word)}` for an arbitrary word, `d_lambda`-free.
@@ -102,8 +104,6 @@ def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None,
     `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
     with at most that many rows; see `chi_monotone_transfer._addable`.
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     if q is None:
         q = mp.mpf(Q_50_DIGIT_STR)
     qi = 1 / q

@@ -116,6 +116,8 @@ export default chapter({
         "fivetwo-trace-field-arithmetic",
         "fivetwo-saddle-sum-rule",
         "fivetwo-saddle-sum-rule-proof",
+        "fivetwo-saddle-integral",
+        "fivetwo-saddle-integral-proof",
         "fivetwo-bar-odd-arithmetic-home",
         "fivetwo-dt-spectrum-split",
         "fivetwo-dt-spectrum-split-proof",

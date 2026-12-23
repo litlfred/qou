@@ -1,8 +1,8 @@
 {
   "engine": "python (mpf 50 dps)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T15:21:56.018996+00:00",
-  "commitSha": "b07925c713c322bd1108daccf0168e2be6c392aa",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:17:30.061432+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "volume_defect_route_overpredicts_by_inverse_hbar_q_sq",
@@ -14,21 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 13,
   "computation": "binding-volume-defect-route-refuted",
   "scriptFile": "binding_volume_defect_route_refuted.py",
   "scriptHash": "e4c055fb63e8",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/binding_volume_defect_route_refuted.py"
+    ],
+    "reproduce": "python3 -u computations/binding_volume_defect_route_refuted.py"
   },
   "description": "qou-brng candidate route 1 (volume-defect / mass-difference) REFUTED (scope-a). If binding were B=(m_e·lw/ℏ_q²)·ΔVol with ΔVol=A·Vol(𝓑₃)−Vol_interface, the ℏ_q² suppression would need ΔVol/Vol~ℏ_q². Measured: ΔVol/Vol=1.65 (³H), 2.00 (³He), 3.00 (⁴He) — O(1), not O(ℏ_q²) — so B_pred=(m_e·lw/ℏ_q²)·O(1)~GeV, overpredicting binding by 102–250× (≈1/ℏ_q²). Binding is NOT a mass-scale hyperbolic-volume defect; the O(1/ℏ_q²) mass terms do not cancel to O(ℏ_q²) at the volume level. Consequence: the mass-difference/cancellation framing of Lane-4 Step 3 is refuted, and the saturated-fraction≈ℏ_q² coincidence loses its one candidate mechanism — on current evidence more likely numerology than a derived prediction. No fit; no wiring; q₀ proton-anchored.",
   "parameters": {

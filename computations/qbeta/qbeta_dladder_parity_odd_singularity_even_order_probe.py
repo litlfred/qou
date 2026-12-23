@@ -42,6 +42,10 @@ ORD = 63
 core.ORD = ORD
 sys.argv = [sys.argv[0], str(ORD)]
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 mp.mp.dps = 60
 S_ODD = mp.mpf("0.0683152")     # the stable odd-half Borel–Leroy order (#3861)
@@ -84,7 +88,7 @@ def dlog_pade_singularity(coeffs):
     except Exception:
         return None
     poly = [mp.mpf(1)] + [qc[j] for j in range(M)]
-    roots = mp.polyroots(poly[::-1], maxsteps=300, extraprec=100, error=False)
+    roots = poly_roots(poly[::-1])
     best = None
     for r in roots:
         if abs(mp.im(r)) < mp.mpf("1e-6") and mp.re(r) > 0:

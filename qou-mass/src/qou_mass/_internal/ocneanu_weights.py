@@ -77,7 +77,7 @@ import sympy as sp
 from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from partition_utils import hook_lengths_with_cells as hook_lengths  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
 
@@ -95,7 +95,7 @@ from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
 # `Q0` and `z_num` are `mpf` at COMPUTE_DPS (they were float64).  `Q0` is the
 # q_parameter anchor string, i.e. the same anchor the float `Q` named before.
 with mp.workdps(COMPUTE_DPS):
-    Q0 = mp.mpf(Q_50_DIGIT_STR)
+    Q0 = Q_MP
     z_num = Q0 ** 3 / (Q0 ** 2 + 1)
 
 # Symbolic q and z for derivation

@@ -15,6 +15,7 @@ export default remark({
     "torus-knot",
     "jones-polynomial",
   ],
+  foreshadows: ["prop:fermion-boson-knot-link"],
   uses: [
     "def:localized-knot",
     "prop:knot-eigenbasis-complete",

@@ -74,13 +74,13 @@
     "does_not_close": "The coupling WORD. A non-adjacent nucleon pair has no single generator to sit on, so building the all-pairs braid remains a construction.",
     "scope": "Scope-(a). Nothing wired, proposed or readmitted."
   },
-  "gitCommit": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
+  "gitCommit": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "durationMs": 0,
   "scriptFile": "qbeta_bond_decay_rates_from_transfer_spectrum_probe.py",
-  "scriptHash": "80c08bcef6d9",
-  "scriptCommitSha": "1bc2558e4627e77333cf92b0e9db6e0abf7e26a9",
-  "commitSha": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
-  "computedAt": "2026-11-20T17:25:29.959866+00:00",
+  "scriptHash": "b2418a3e0740",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T16:29:47.521724+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"
 }

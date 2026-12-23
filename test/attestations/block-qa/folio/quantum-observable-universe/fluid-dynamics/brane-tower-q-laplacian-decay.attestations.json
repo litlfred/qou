@@ -313,6 +313,23 @@
         "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
         "evidence": "Statement: the link on the conjectural discrete spectrum is removed; the parenthetical still says it is conjectural and that the statement uses only lambda_k >= 0. Hypotheses unchanged.",
         "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "09d46e92d3ff",
+          "ts": "103b9e0bed9f",
+          "lean": "f205153b6bf8",
+          "lean_statement": "0060f61ce176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt7PMZNBmBucEeLrTrE",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:57:49.527Z",
+        "reviewed_sha": "739b3a812b33549c836f01b778d66790bd79b7a0",
+        "evidence": "Read statement, proof and Lean. Only change since the 2026-12-14 pass: the parenthesis on the eigenvalues no longer calls them conjectural but says what they are on a vortex filament; the statement still uses only lambda_k >= 0. brane_tower_q_laplacian_decay states items 1-3 in eigenbasis coordinates x_k = hbar^2 lambda_k >= 0: contraction, single-jet bound under summability of the Delta^2 coordinates, convergence for x < 1 and divergence for x >= 1. The proof reduces to these by Parseval."
       }
     ],
     "proof-rater-strategy-clarity": [

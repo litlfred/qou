@@ -48,7 +48,7 @@
       "qou_uses": "P_fcc = 9Γ(1/3)⁶/(2^{14/3}π⁴) = 1.344661183165144296…",
       "reason": "As printed the fcc line evaluates to 26.823126…, not the printed 1.344661.",
       "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
-      "where_used": "claim arxiv-1004.1435v1#display:p4-watson; Lean MathlibExt/CitedLatticeCounts.lean:WatsonFCC (corrected form)."
+      "where_used": "claim arxiv-1004.1435v1#display:p4-watson; Lean QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean:WatsonFCC (corrected form), proved in QOU/Transcendental/MathlibExt/WatsonFCC.lean."
     },
     {
       "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",

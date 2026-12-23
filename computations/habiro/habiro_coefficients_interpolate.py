@@ -192,28 +192,32 @@ def markov_trace_numerical(Z, N, q_val, include_inter=True, dps=None):
 def recover_polynomial_from_samples(u_samples, p_samples, deg_min, deg_max,
                                      rounding_tol=1e-10):
     """Given p(u_k) = sum_{j=deg_min}^{deg_max} c_j u_k^j at many u_k,
-    solve for integer coefficients c_j via least-squares + rounding.
+    solve for integer coefficients c_j via exact-precision normal equations
+    (V^H V) c = V^H p in mpmath + rounding (sdx8, replaces float64 lstsq).
 
     Returns (coeffs_dict, max_residual) where coeffs_dict maps j → int.
     """
-    u = np.array([complex(mp.mpc(uk)) for uk in u_samples], dtype=complex)
-    pv = np.array([complex(mp.mpc(pk)) for pk in p_samples], dtype=complex)
+    u_mp = [mp.mpc(uk) for uk in u_samples]
+    p_mp = [mp.mpc(pk) for pk in p_samples]
     exponents = list(range(deg_min, deg_max + 1))
+    n_rows = len(u_mp)
     n_exp = len(exponents)
-    V = np.column_stack([u ** j for j in exponents])
-    coeffs, residuals, rank, _ = np.linalg.lstsq(V, pv, rcond=None)
+    V = mp.matrix([[u_mp[r] ** j for j in exponents] for r in range(n_rows)])
+    VH = mp.matrix([[mp.conj(V[r, c]) for r in range(n_rows)] for c in range(n_exp)])
+    pv = mp.matrix(p_mp)
+    coeffs = mp.lu_solve(VH * V, VH * pv)
     # Round to nearest integer
     c_int = {}
     max_round_err = 0.0
     for idx, j in enumerate(exponents):
         c = coeffs[idx]
         # Real coefficient expected
-        c_real = c.real
-        rounded = round(c_real)
+        c_real = mp.re(c)
+        rounded = int(mp.nint(c_real))
         err = abs(c - rounded)
-        if err > max_round_err:
+        if float(err) > max_round_err:
             max_round_err = float(err)
-        c_int[j] = int(rounded)
+        c_int[j] = rounded
     return c_int, max_round_err
 
 
@@ -272,38 +276,38 @@ def interpolate_habiro(Z, N, deg_max_u, include_inter=True,
     If `num_samples` is None, uses `deg_max_u + 10` (margin).
     Also clears the Markov-normalisation denominator D(u) if provided.
     """
-    mp.mp.dps = precision_dps
-    if num_samples is None:
-        num_samples = deg_max_u + 10
+    with mp.workdps(max(precision_dps, mp.mp.dps)):
+        if num_samples is None:
+            num_samples = deg_max_u + 10
 
-    # Sample points: u_k = 2, 3, 4, ... (integer u far from cyclotomic poles)
-    u_samples = [sp.Integer(k + 2) for k in range(num_samples)]
+        # Sample points: u_k = 2, 3, 4, ... (integer u far from cyclotomic poles)
+        u_samples = [sp.Integer(k + 2) for k in range(num_samples)]
 
-    # Evaluate p(u_k) := tr_M(T_w, q = u_k²) at each sample.
-    # (We absorb the Markov cyclotomic denominator into the polynomial
-    # fit by fitting a RATIONAL with known denominator, or by clearing
-    # upstream.  For atomic braids the Schur-Weyl expression has a
-    # cyclotomic denominator D(u) = ∏ (u^{2h_i}·something).  For
-    # simplicity we fit tr_M · D(u) directly — D derived from Hecke
-    # structure.)
-    p_samples = []
-    for u_k in u_samples:
-        q_k = u_k ** 2
-        tr_val = markov_trace_numerical(Z, N, mp.mpf(str(int(q_k))),
-                                         include_inter=include_inter)
-        # Here we want the polynomial p(u) = D(u) · tr_M(q = u²).
-        # For the proton/neutron/deuteron cases D(u) is known
-        # analytically from the Schur-Weyl denominators; for the
-        # interpolation demo, we compute tr_M numerically, multiply
-        # by the denominator polynomial evaluated at u_k, and fit.
-        p_samples.append(tr_val)
+        # Evaluate p(u_k) := tr_M(T_w, q = u_k²) at each sample.
+        # (We absorb the Markov cyclotomic denominator into the polynomial
+        # fit by fitting a RATIONAL with known denominator, or by clearing
+        # upstream.  For atomic braids the Schur-Weyl expression has a
+        # cyclotomic denominator D(u) = ∏ (u^{2h_i}·something).  For
+        # simplicity we fit tr_M · D(u) directly — D derived from Hecke
+        # structure.)
+        p_samples = []
+        for u_k in u_samples:
+            q_k = u_k ** 2
+            tr_val = markov_trace_numerical(Z, N, mp.mpf(str(int(q_k))),
+                                             include_inter=include_inter)
+            # Here we want the polynomial p(u) = D(u) · tr_M(q = u²).
+            # For the proton/neutron/deuteron cases D(u) is known
+            # analytically from the Schur-Weyl denominators; for the
+            # interpolation demo, we compute tr_M numerically, multiply
+            # by the denominator polynomial evaluated at u_k, and fit.
+            p_samples.append(tr_val)
 
-    # For the atomic braid, the denominator structure is known:
-    # each Schur-Weyl weight has hook-product denominator ∝ ∏ [h_i]_q.
-    # Clearing these analytically gives a polynomial.  For the demo
-    # we note the degree bound and fit the rational function directly
-    # via a pair (numerator, denominator) ansatz.
-    return u_samples, p_samples
+        # For the atomic braid, the denominator structure is known:
+        # each Schur-Weyl weight has hook-product denominator ∝ ∏ [h_i]_q.
+        # Clearing these analytically gives a polynomial.  For the demo
+        # we note the degree bound and fit the rational function directly
+        # via a pair (numerator, denominator) ansatz.
+        return u_samples, p_samples
 
 
 def run_validation(Z, N, include_inter, label):
@@ -325,10 +329,9 @@ def run_validation(Z, N, include_inter, label):
     }
 
 
-if __name__ == "__main__":
+def _main():
     print("HABIRO COEFFICIENTS via NUMERICAL INTERPOLATION (pointwise validation)")
     print("=" * 80)
-    mp.mp.dps = 60
     print(f"q_0 = {float(_Q_CANONICAL):.6f}")
     print(f"mpmath precision: {mp.mp.dps} digits")
 
@@ -439,3 +442,7 @@ if __name__ == "__main__":
     witness["scriptFile"] = _os.path.basename(__file__)
     out.write_text(json.dumps(witness, indent=2, default=str))
     print(f"\nWitness: {out}")
+
+if __name__ == "__main__":
+    with mp.workdps(max(60, mp.mp.dps)):
+        _main()

@@ -80,7 +80,7 @@ def main() -> int:
     err_exact = (m_p_over_e_of_q(q50, vol_exact) - codata) / codata
     err_pkg = (m_p_over_e_of_q(q50, vol_pkg) - codata) / codata
 
-    q_fresh = mp.findroot(
+    q_fresh = mp.findroot(  # measured-inverse: pins q to CODATA m_p/m_e
         lambda q: m_p_over_e_of_q(q, vol_exact) - codata, mp.mpf("1.11")
     )
     pin_rel = abs(q_fresh - q50) / q_fresh

@@ -43,30 +43,41 @@ def contents(shape):
 
 def main():
     mp.mp.dps = 40
+    import sympy as sp
     tri = json.load(open(os.path.join(_HERE, "triton-magnus-omega2-sign.witness.json")))
     rows = []
     for r in tri["results"]["per_partition"]:
         if r["dim"] == 1:
             continue  # tr = 0 trivially
         cs = contents(r["lambda"])
-        p = [sum(mp.mpf(c) ** k for c in cs) for k in range(6)]
+        p = [sum(c ** k for c in cs) for k in range(6)]
         rows.append((mp.mpf(r["tr_rho_Omega2"]) / r["dim"], p))
-    try:
-        import numpy as np
-    except Exception:
-        print("numpy required for the least-squares structure test"); return
     names = ["1", "p2", "p3", "p4", "p5", "p2^2", "p2p3", "p2^3", "p3^2"]
 
-    def vec(p):
-        return [1.0, float(p[2]), float(p[3]), float(p[4]), float(p[5]),
-                float(p[2] ** 2), float(p[2] * p[3]), float(p[2] ** 3), float(p[3] ** 2)]
-    X = np.array([vec(p) for _, p in rows])
-    y = np.array([float(td) for td, _ in rows])
+    def vec_int(p):
+        return [1, p[2], p[3], p[4], p[5],
+                p[2] ** 2, p[2] * p[3], p[2] ** 3, p[3] ** 2]
+
+    X_int = [vec_int(p) for _, p in rows]
+    X_sp = sp.Matrix(X_int)
+    y = [td for td, _ in rows]
+    max_y = max(abs(v) for v in y)
     print(f"[KO] A=3, {len(rows)} partitions (dim>1): is tr(ρΩ₂)/dim a low-degree content polynomial?")
+    # Exact normal equations over Q: (X^T X)^(-1) X^T is exact rational (full column rank),
+    # applied to the 40-dps witness vector y (sdx8, replaces float64 np.linalg.lstsq).
     for nc in (1, 2, 3, 4, 5, 6, 7, 9):
-        coef, *_ = np.linalg.lstsq(X[:, :nc], y, rcond=None)
-        relres = np.max(np.abs(X[:, :nc] @ coef - y)) / (np.max(np.abs(y)) + 1e-30)
-        print(f"  {nc} terms {names[:nc]}: max rel resid = {relres:.2e}")
+        sub = X_sp[:, :nc]
+        pinv_q = (sub.T * sub).inv() * sub.T
+        coef = [
+            sum((mp.mpf(int(pinv_q[i, j].p)) / int(pinv_q[i, j].q)) * y[j] for j in range(len(y)))
+            for i in range(nc)
+        ]
+        max_err = max(
+            abs(sum(X_int[j][k] * coef[k] for k in range(nc)) - y[j])
+            for j in range(len(y))
+        )
+        relres = max_err / (max_y + mp.mpf("1e-30"))
+        print(f"  {nc} terms {names[:nc]}: max rel resid = {mp.nstr(relres, 3)}")
     print("  => NO collapse to machine-zero at low degree ⇒ content-polynomiality route REFUTED;")
     print("     the germ-trace is outside the polynomial-functions-on-Young-diagrams framework.")
     print("     Steers the tr-decay proof (qou-o6ov) to the cluster/cumulant cancellation route.")

@@ -3,12 +3,12 @@
   "description": "C6 follow-up: numeric complex Wick engine for the saddle-fluctuation tower at a tilted (complex-meridian) saddle; mu=0 regression to the exact ladder; leading \ud835\udd19(mu) vs corpus gluing solver; real vs complex-tilt Im.",
   "audit_only": true,
   "tier": "numerical (deformed-saddle fluctuation engine)",
-  "computedAt": "2026-07-12T23:30:17.191296+00:00",
-  "commitSha": "963361118548e4fb42cfff1ae789483f65c93105",
+  "computedAt": "2026-12-23T03:50:52.862128+00:00",
+  "commitSha": "5eb076f565ca86dcbd81d59dad6b8a39fefabb6e",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_phib_saddle_fluctuation_complex_meridian_probe.py",
-  "scriptHash": "02e7afec3ab4",
+  "scriptHash": "6ff45505d367",
   "assertions": [
     {
       "name": "numeric_wick_stirling_control",
@@ -76,5 +76,9 @@
     "engine_cross_validated_against": "exact C6 sympy ladder (qbeta-phib-saddle-fluctuation-transseries)",
     "leading_face": "qbeta_c3_barodd_gluing_newton_solve.vol_of_m",
     "finite_b_rung1": "i*t*kappa_1 in qbeta_c3_phib_saddle_state_integral_probe.py"
-  }
+  },
+  "scriptCommitSha": "5eb076f565ca86dcbd81d59dad6b8a39fefabb6e",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

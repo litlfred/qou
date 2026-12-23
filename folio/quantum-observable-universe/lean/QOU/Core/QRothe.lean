@@ -73,6 +73,10 @@ theorem gauss_eq_qBinom : ∀ k m : ℕ, gauss q (k + m) k = qBinom q k m
       gauss_eq_qBinom k (m + 1), show k + (m + 1) = (k + 1) + m by omega,
       gauss_eq_qBinom (k + 1) m]
 
+/-- `(q;q)_{n+1} = (q;q)_n (1 − q^{n+1})`. -/
+theorem qPoch_succ (n : ℕ) : qPoch q (n + 1) = qPoch q n * (1 - q ^ (n + 1)) := by
+  simp [qPoch, prod_range_succ]
+
 /-- `(z;q)_{n+1} = (1 − z) · (zq;q)_n`. -/
 theorem cPoch_succ_shift (z : R) (n : ℕ) :
     cPoch q z (n + 1) = (1 - z) * cPoch q (z * q) n := by

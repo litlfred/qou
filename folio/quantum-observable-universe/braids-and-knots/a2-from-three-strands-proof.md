@@ -44,7 +44,7 @@ $(\lambda_1, \lambda_2) = (n_1 - n_3,\ n_2 - n_3)$, with $n_i$ counting the basi
 $e_1, e_2, e_3$ give $(1,0), (0,1), (-1,-1)$, and the formulas
 $I_3 = \tfrac12(\lambda_1 - \lambda_2)$, $Y = \tfrac13(\lambda_1 + \lambda_2)$
 send them to $(\tfrac12, \tfrac13)$, $(-\tfrac12, \tfrac13)$, $(0, -\tfrac23)$,
-the vertices of an equilateral triangle centred at the origin. The weights of
+the vertices of a triangle centred at the origin, with sides $1$, $\tfrac{\sqrt5}{2}$, $\tfrac{\sqrt5}{2}$ in these plain coordinates; rescaling $Y$ by $\tfrac{\sqrt3}{2}$, which gives the Killing-form metric on the weight plane, makes it equilateral. The weights of
 $\mathbf{3} \otimes \bar{\mathbf{3}}$ are the differences of two of these
 vertices: the six nonzero differences are the roots, a regular hexagon, and
 the three zero differences contribute $0$ three times, of which one is the

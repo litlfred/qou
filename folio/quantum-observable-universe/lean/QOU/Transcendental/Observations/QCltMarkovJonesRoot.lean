@@ -26,7 +26,8 @@ Section 2 instantiates the graph `A_{k−1}` (`adjFin` on `Fin (k − 1)`), `ν_
 
 ## What is NOT proved
 
-* `FMNCorollary30` stays a cited hypothesis, as in `jones_kolmogorov`.
+* `FMNCorollary30` is an explicit hypothesis here; it is proved, and removed from these
+  bounds, in `QCltFMN`.
 * `hann` for `S_n` inside `TL_{n+1}(δ)` is not proved (not needed for the law).
 * Values `δ ∈ (1, 2)` other than `2cos(π/k)` are not covered (Jones: no positive Markov trace
   exists there; `kolmogorov_graph` needs a graph eigenvector, which forces these values).

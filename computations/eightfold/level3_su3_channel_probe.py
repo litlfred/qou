@@ -423,6 +423,11 @@ def main():
                  "this probe tests the substitution, it does not overturn that theorem.")
     w.add_caveat("F_Bor and the constants 2, 12 were identified at level 2; carrying them "
                  "unchanged to level 3 is part of the pre-registered hypothesis.")
+    for name in ("seminormal_relations_ok", "schur_hook_content_eq_bialternant", "z2_ok", "z3_ok",
+                 "z3_eq_q3_over_q3int", "control_r2_matches_closed_form"):
+        w.add_assertion(name, bool(out[name]), True)
+    for case, holds in out["markov_property_level3"].items():
+        w.add_assertion(f"markov_property_level3 {case}", bool(holds), True)
     p = w.save({"q0Anchor": "comparison",
                 "q0Values": {"muon": mp.nstr(q_mu, 50), "proton": mp.nstr(q_p, 50)},
                 "q0AnchorReason": "primary evaluation at the CAL-2 (muon) pin because the "

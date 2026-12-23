@@ -32,6 +32,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "37f3a4caacb5",
+          "ts": "c08e21b425bb",
+          "lean": "1551951cc3eb"
+        },
+        "result": "pass",
+        "evidence": "neg_one_conj and equivariant_zero_of_central_sign match steps 1 and 4, steps 2 and 3 are argued in the text; familyA_linking_weight_closed_form matches the identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: K contains the complex numbers.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -640,6 +657,25 @@
         "reviewed_at": "2026-08-22T06:11:07.288Z",
         "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
         "evidence": "Full read (conjecture, ~1.5kB). Recomputed the Family A identity: (3q^2+4+3q^-2)/4 = 5/2 + (3/4)h^2 with h^2 = q^2-2+q^-2 - exact, confirmed. The body already carries the 2026-06-01 audit's correction (the 'S_3 sees only l<=1' premise is gone and the caveat's own closing sentence about the missing functor appears in the text), so the honesty pass reached this .md. The block-final Wigner SU(4) line is a forward cross-reference to conj:wigner-su4-from-spin-isospin, which is the bookkeeping false-positive class, not an aphorism. All ten categories clean."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "37f3a4caacb5",
+          "ts": "c08e21b425bb",
+          "lean": "1551951cc3eb"
+        },
+        "result": "pass",
+        "evidence": "neg_one_conj and equivariant_zero_of_central_sign match steps 1 and 4, steps 2 and 3 are argued in the text; familyA_linking_weight_closed_form matches the identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: K contains the complex numbers.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

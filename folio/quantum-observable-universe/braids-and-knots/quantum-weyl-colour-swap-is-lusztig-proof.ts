@@ -9,6 +9,7 @@ export default proof({
   lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" },
   cites: ["lusztig1993"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: the Lean check works over $\\mathbb{Z}[q, q^{-1}]$-style data with $q\\,q^{-1} = 1$ written as a hypothesis, never dividing." },
     { kind: "status", date: "2026-12-18", body: "Reviewed as a full proof (bean qou-skf0, 2026-12-18): the QA sketch-candidate flag was checked; any deferred step is written out here, or the flagged wording is commentary outside the proof." },
     {
       kind: "status",

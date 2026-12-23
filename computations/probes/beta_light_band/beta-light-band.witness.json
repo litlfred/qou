@@ -6,37 +6,37 @@
   },
   "data": {
     "n_light": 127,
-    "total_sq_err_MeV2": "12443.2",
+    "total_sq_err_MeV2": "13650.9",
     "median_dqn_MeV": "-0.0172395",
-    "median_e_light": "-8.503",
-    "LB1_A_le_12_share": "0.1223",
+    "median_e_light": "-9.275",
+    "LB1_A_le_12_share": "0.1113",
     "LB1_holds": false,
-    "LB2_spearman_e_vs_asym": "-0.7869",
+    "LB2_spearman_e_vs_asym": "-0.7688",
     "LB2_holds": true,
-    "LB3_pearson_dP_dD": "0.9479",
+    "LB3_pearson_dP_dD": "0.9609",
     "LB3_holds": true,
-    "LB4_median_abs_dP_per_A_light": "0.6084",
-    "LB4_median_abs_dP_per_A_40_99": "0.6741",
+    "LB4_median_abs_dP_per_A_light": "0.7122",
+    "LB4_median_abs_dP_per_A_40_99": "1.174",
     "LB4_holds": false,
-    "LB5_median_e_diff_near_vs_far_MeV": "6.756",
+    "LB5_median_e_diff_near_vs_far_MeV": "7.481",
     "LB5_holds": false,
     "n_near_NZ": 11,
     "n_far": 116,
     "bands": {
       "<=12": {
         "n": 14,
-        "median_e_MeV": "-9.818",
-        "sq_err_share": "0.1223"
+        "median_e_MeV": "-9.849",
+        "sq_err_share": "0.1113"
       },
       "13-24": {
         "n": 43,
-        "median_e_MeV": "-8.126",
-        "sq_err_share": "0.4051"
+        "median_e_MeV": "-8.676",
+        "sq_err_share": "0.3904"
       },
       "25-39": {
         "n": 70,
-        "median_e_MeV": "-8.393",
-        "sq_err_share": "0.4726"
+        "median_e_MeV": "-9.419",
+        "sq_err_share": "0.4983"
       }
     },
     "top5": [
@@ -44,42 +44,47 @@
         "A": 20,
         "Z": 5,
         "N": 15,
-        "e_MeV": "-20.61",
-        "dP_MeV": "28.16",
-        "dD_MeV": "7.572"
+        "e_MeV": "-21.0",
+        "dP_MeV": "27.43",
+        "dD_MeV": "6.453"
       },
       {
         "A": 29,
         "Z": 9,
         "N": 20,
-        "e_MeV": "-19.53",
-        "dP_MeV": "19.15",
-        "dD_MeV": "-0.3607"
+        "e_MeV": "-20.17",
+        "dP_MeV": "16.49",
+        "dD_MeV": "-3.666"
       },
       {
         "A": 28,
         "Z": 9,
         "N": 19,
-        "e_MeV": "-19.27",
-        "dP_MeV": "11.01",
-        "dD_MeV": "-8.247"
+        "e_MeV": "-19.91",
+        "dP_MeV": "8.37",
+        "dD_MeV": "-11.52"
+      },
+      {
+        "A": 22,
+        "Z": 6,
+        "N": 16,
+        "e_MeV": "-18.51",
+        "dP_MeV": "17.78",
+        "dD_MeV": "-0.7131"
       },
       {
         "A": 15,
         "Z": 4,
         "N": 11,
-        "e_MeV": "-18.37",
-        "dP_MeV": "19.75",
-        "dD_MeV": "1.406"
-      },
-      {
-        "A": 13,
-        "Z": 4,
-        "N": 9,
-        "e_MeV": "-18.18",
-        "dP_MeV": "10.31",
-        "dD_MeV": "-7.851"
+        "e_MeV": "-18.5",
+        "dP_MeV": "19.58",
+        "dD_MeV": "1.098"
       }
     ]
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:14.067945+00:00",
+  "scriptFile": "beta_light_band_probe.py",
+  "scriptHash": "4dbb0eab2347",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

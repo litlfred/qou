@@ -66,6 +66,7 @@ for _p in (COMP / "substrate", COMP):
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from exact_algebraic import upper_half_root  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -273,12 +274,12 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
             )
 
     exp_pert_p = sp.Poly(sp.expand(exp_pert), eps)
-    pert_trunc = sum(exp_pert_p.nth(m) * (eps ** m) for m in range(1, 2 * k_max + 1))
+    pert_mod_eps = sum(exp_pert_p.nth(m) * (eps ** m) for m in range(1, 2 * k_max + 1))
 
     density_poly = sp.Integer(1)
     term_pow = sp.Integer(1)
     for n_pow in range(1, 2 * k_max + 1):
-        term_pow = sp.Poly(sp.expand(term_pow * pert_trunc), eps)
+        term_pow = sp.Poly(sp.expand(term_pow * pert_mod_eps), eps)
         term_pow = sum(term_pow.nth(m) * (eps ** m) for m in range(n_pow, 2 * k_max + 1))
         density_poly = sp.expand(density_poly + term_pow / sp.factorial(n_pow))
 
@@ -391,9 +392,8 @@ def main() -> int:
 
     # ── Mechanism (b): Thurston Dehn Surgery on 5^2_1 & Habiro-Kirby Bridge ──
     vol_wh_exact = four * mp.catalan
-    z_plastic = mp.findroot(
-        lambda w: w ** 3 - w ** 2 + one, mp.mpc("0.877438833", "0.744861767")
-    )
+    # the root of w^3 - w^2 + 1 with Im > 0, isolated exactly over Q (exact_algebraic, sdx8)
+    z_plastic = upper_half_root([1, -1, 0, 1]).approx()
     vol_52_exact = three * _bloch_wigner(z_plastic)
 
     vol_wh_41, res_wh_41 = _solve_whitehead_dehn_filling(None, (1, 1), steps_homotopy=45)

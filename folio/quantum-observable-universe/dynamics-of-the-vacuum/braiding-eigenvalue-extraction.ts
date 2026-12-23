@@ -2,8 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "status", date: "2026-12-18", body: "Moved to Dynamics of the Vacuum (owner \"go. implement\" 2026-12-18). The statement assumes a two-dimensional End(V ⊗ V) as a hypothesis, so it never used SU(2) emergence; the uses edge now names the fundamental object and the aether parameter. Whether the qou braiding meets the hypothesis stays in conj:braiding-eigenvalue-extraction-conjecture in the QOU chapter." },
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "status", date: "2026-12-18", body: "Moved to Dynamics of the Vacuum (owner \"go. implement\" 2026-12-18). The statement assumes a two-dimensional End(V ⊗ V) as a hypothesis, so it never used SU(2) emergence; the uses edge now names the fundamental object and the aether parameter. When V ⊗ V = S²V ⊕ Λ²V over a field, with both summands non-zero, scalar endomorphisms and no morphisms between them, the braiding acts by two scalars (prop:braiding-hecke-relation); with product -1 and λ₊² ≠ -1 it meets the hypothesis." },
+    { kind: "note", body: "Lean sibling: stated over an arbitrary field. Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:braiding-eigenvalue-extraction",
   title:

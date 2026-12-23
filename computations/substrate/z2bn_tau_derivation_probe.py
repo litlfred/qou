@@ -42,8 +42,14 @@ def _save_silent_witness(_wb, extra=None):
 
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
+import sys as _sys
+from pathlib import Path as _Path
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+
 import mpmath as mp
 import sympy as sp
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. This was
@@ -128,8 +134,13 @@ print(f"    z(q₀) = √q₀−1/√q₀ = {mp.nstr(z_q0,16)}")
 print("\n(E) principled holonomy candidates vs τ=2cosh θ target (report ALL, no tuning):")
 print(f"    TARGET: τ={mp.nstr(tau0,16)}  θ={mp.nstr(theta0,16)}  λ=e^θ={mp.nstr(lam0,16)}")
 # period ratio of E_q (modular parameter) at q₀ via roots of x³+p x+r:
+# Since p0 > 0, f'(x) = 3x^2 + p0 > 0 everywhere; unique real root in [-2, 0]
+# certified via interval arithmetic, and the deflated quadratic x^2 + e0*x + (e0^2 + p0) = 0
+# yields the exact complex-conjugate pair (exact_algebraic, sdx8).
 ecubic = [1, 0, p0, r0]
-er = mp.polyroots(ecubic, maxsteps=300, extraprec=300)
+_e0 = certified_real_root(ecubic, -2, 0)
+_edisc = mp.sqrt(3 * _e0**2 + 4 * p0)
+er = [_e0, mp.mpc(-_e0 / 2, -_edisc / 2), mp.mpc(-_e0 / 2, _edisc / 2)]
 per = lambda ei,ej,ek: 2*mp.ellipk((ej-ek)/(ei-ek))/mp.sqrt(ei-ek)
 w1 = per(er[0],er[1],er[2]); w2 = per(er[1],er[0],er[2])
 tau_mod = w2/w1
@@ -154,6 +165,11 @@ print("the prolongation operator λ_SW^(n) mapping ∮ to the anchors is the dee
 
 # ---------- witness emission ----------
 import json
+from pathlib import Path as _Path
+_descartes_w = json.loads(
+    (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
+)
+_j_q0_corpus = float(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86"))
 jk = mp.re(1728*mp.kleinj(tau_mod))
 witness = {
   "description": ("z2bn lever-1 τ-derivation — FIRST non-fitted geometric probe. Establishes the "
@@ -170,7 +186,7 @@ witness = {
   "curve": {
     "p_q0": mp.nstr(p0, 16), "r_q0": mp.nstr(r0, 16),
     "j_q0_via_periods_kleinj": mp.nstr(jk, 10),
-    "j_q0_corpus": 129.86, "j_1": 128,
+    "j_q0_corpus": _j_q0_corpus, "j_1": 128,
     "note_j_invariant_lean_def_bug": ("descartes-elliptic-curve.lean j_invariant omits the −16 of "
                                       "Δ=−16(4p^3+27r^2) → returns −16·j (j(1)=−2048 not 128). "
                                       "Curve itself correct; def is 'not part of formal proof chain'."),

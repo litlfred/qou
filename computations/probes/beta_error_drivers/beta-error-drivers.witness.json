@@ -6,151 +6,156 @@
   },
   "data": {
     "n": 1009,
-    "total_sq_err_MeV2": "53440.3",
+    "total_sq_err_MeV2": "105528.0",
     "groups": {
       "A_band": {
         "<40": {
           "n": 127,
-          "sq_err_share": "0.2328",
+          "sq_err_share": "0.1294",
           "count_share": "0.1259",
-          "enrichment": "1.85",
-          "median_signed_e_MeV": "-8.503"
+          "enrichment": "1.028",
+          "median_signed_e_MeV": "-9.275"
         },
         "40-99": {
           "n": 294,
-          "sq_err_share": "0.2284",
+          "sq_err_share": "0.1865",
           "count_share": "0.2914",
-          "enrichment": "0.784",
-          "median_signed_e_MeV": "-4.076"
+          "enrichment": "0.64",
+          "median_signed_e_MeV": "-6.48"
         },
         "100-149": {
           "n": 289,
-          "sq_err_share": "0.2841",
+          "sq_err_share": "0.3113",
           "count_share": "0.2864",
-          "enrichment": "0.9918",
-          "median_signed_e_MeV": "-6.628"
+          "enrichment": "1.087",
+          "median_signed_e_MeV": "-10.35"
         },
         "150-199": {
           "n": 159,
-          "sq_err_share": "0.1112",
+          "sq_err_share": "0.1569",
           "count_share": "0.1576",
-          "enrichment": "0.7056",
-          "median_signed_e_MeV": "-5.096"
+          "enrichment": "0.9956",
+          "median_signed_e_MeV": "-9.752"
         },
         ">=200": {
           "n": 140,
-          "sq_err_share": "0.1435",
+          "sq_err_share": "0.216",
           "count_share": "0.1388",
-          "enrichment": "1.034",
-          "median_signed_e_MeV": "-7.125"
+          "enrichment": "1.556",
+          "median_signed_e_MeV": "-13.19"
         }
       },
       "parity": {
         "ee": {
           "n": 188,
-          "sq_err_share": "0.1399",
+          "sq_err_share": "0.142",
           "count_share": "0.1863",
-          "enrichment": "0.7508",
-          "median_signed_e_MeV": "-5.237"
+          "enrichment": "0.7621",
+          "median_signed_e_MeV": "-8.356"
         },
         "eo (Z even, N odd)": {
           "n": 246,
-          "sq_err_share": "0.2107",
+          "sq_err_share": "0.2225",
           "count_share": "0.2438",
-          "enrichment": "0.8641",
-          "median_signed_e_MeV": "-5.745"
+          "enrichment": "0.9125",
+          "median_signed_e_MeV": "-9.328"
         },
         "oo": {
           "n": 320,
-          "sq_err_share": "0.3887",
+          "sq_err_share": "0.3763",
           "count_share": "0.3171",
-          "enrichment": "1.226",
-          "median_signed_e_MeV": "-7.001"
+          "enrichment": "1.186",
+          "median_signed_e_MeV": "-10.61"
         },
         "oe (Z odd, N even)": {
           "n": 255,
-          "sq_err_share": "0.2608",
+          "sq_err_share": "0.2593",
           "count_share": "0.2527",
-          "enrichment": "1.032",
-          "median_signed_e_MeV": "-6.19"
+          "enrichment": "1.026",
+          "median_signed_e_MeV": "-9.733"
         }
       },
       "near_magic": {
         "not near": {
           "n": 676,
-          "sq_err_share": "0.7371",
+          "sq_err_share": "0.7119",
           "count_share": "0.67",
-          "enrichment": "1.1",
-          "median_signed_e_MeV": "-6.258"
+          "enrichment": "1.063",
+          "median_signed_e_MeV": "-9.822"
         },
         "near magic": {
           "n": 333,
-          "sq_err_share": "0.2629",
+          "sq_err_share": "0.2881",
           "count_share": "0.33",
-          "enrichment": "0.7965",
-          "median_signed_e_MeV": "-5.85"
+          "enrichment": "0.8731",
+          "median_signed_e_MeV": "-8.96"
         }
       },
       "asym": {
         ">=0.3": {
           "n": 47,
-          "sq_err_share": "0.1594",
+          "sq_err_share": "0.0858",
           "count_share": "0.04658",
-          "enrichment": "3.422",
-          "median_signed_e_MeV": "-13.34"
+          "enrichment": "1.842",
+          "median_signed_e_MeV": "-13.69"
         },
         "0.2-0.3": {
           "n": 619,
-          "sq_err_share": "0.71",
+          "sq_err_share": "0.754",
           "count_share": "0.6135",
-          "enrichment": "1.157",
-          "median_signed_e_MeV": "-7.207"
+          "enrichment": "1.229",
+          "median_signed_e_MeV": "-11.13"
         },
         "0.1-0.2": {
           "n": 328,
-          "sq_err_share": "0.1284",
+          "sq_err_share": "0.1588",
           "count_share": "0.3251",
-          "enrichment": "0.3951",
-          "median_signed_e_MeV": "-3.235"
+          "enrichment": "0.4884",
+          "median_signed_e_MeV": "-6.347"
         },
         "<0.1": {
           "n": 15,
-          "sq_err_share": "0.002137",
+          "sq_err_share": "0.001398",
           "count_share": "0.01487",
-          "enrichment": "0.1437",
-          "median_signed_e_MeV": "0.2593"
+          "enrichment": "0.09405",
+          "median_signed_e_MeV": "-2.142"
         }
       }
     },
-    "B1_top25_share": "0.6196",
+    "B1_top25_share": "0.5163",
     "B1_holds": false,
-    "B2_enrichment_A_ge_150": "0.8593",
+    "B2_enrichment_A_ge_150": "1.258",
     "B2_holds": false,
-    "B3_enrichment_ee_oo": "1.05",
+    "B3_enrichment_ee_oo": "1.03",
     "B3_holds": false,
-    "B4_enrichment_near_magic": "0.7967",
+    "B4_enrichment_near_magic": "0.873",
     "B4_holds": false,
-    "B5_enrichment_asym_ge_0_2": "1.317",
-    "B5_holds": true,
+    "B5_enrichment_asym_ge_0_2": "1.272",
+    "B5_holds": false,
     "next_largest_driver": {
       "partition": "A_band",
-      "group": "<40",
-      "sq_err_share": "0.2328",
-      "enrichment": "1.85"
+      "group": ">=200",
+      "sq_err_share": "0.216",
+      "enrichment": "1.556"
     },
     "ranked_over_1_3": [
       {
         "partition": "A_band",
-        "group": "<40",
-        "share": "0.2328",
-        "enrichment": "1.85"
+        "group": ">=200",
+        "share": "0.216",
+        "enrichment": "1.556"
       },
       {
         "partition": "asym",
         "group": ">=0.3",
-        "share": "0.1594",
-        "enrichment": "3.422"
+        "share": "0.0858",
+        "enrichment": "1.842"
       }
     ]
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:13.627669+00:00",
+  "scriptFile": "beta_error_drivers_probe.py",
+  "scriptHash": "fdeccf79c8e6",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

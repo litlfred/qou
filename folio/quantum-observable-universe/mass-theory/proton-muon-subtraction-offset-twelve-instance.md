@@ -1,6 +1,5 @@
 **Status: Selected.** The offset $12$ below is a fitted value, not a derived
-one; its derivation is tracked in bean `qou-694w`
-([calibration inputs](#rem:calibration-inputs)).
+one ([calibration inputs](#rem:calibration-inputs)).
 
 The core proton functional of the mass formula is
 $\mathfrak{m}_p(q, v) = 2\bigl(\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - 6\bigr)$,

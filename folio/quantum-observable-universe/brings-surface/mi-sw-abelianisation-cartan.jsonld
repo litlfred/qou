@@ -14,6 +14,7 @@
   "kind": "lemma",
   "title": "Cartan reduction: weight split of the SU(2) connection on the exceptional divisor",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-su2-bundle-sphere-trivial",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/rem-weight-space-decomposition",
     "papers/quantum-observable-universe/blocks/rem-color-bundles"

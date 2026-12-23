@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-21T11:29:20.886933+00:00",
-  "commitSha": "91019a95189fe29cb057ee9a090223cedd496f40",
+  "computedAt": "2026-12-22T18:00:50.823782+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "mild_divergence_confirmed_positive_leroy_order_required",
@@ -17,8 +17,8 @@
   "durationMs": 10,
   "computation": "qbeta-dladder-qborel-leroy-resummation",
   "scriptFile": "qbeta_dladder_qborel_leroy_resummation_probe.py",
-  "scriptHash": "d375045d0359",
-  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
+  "scriptHash": "5af6785c573d",
+  "scriptCommitSha": "8e08ce34d1e274e14e89d589dcf833780d5aace8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,6 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

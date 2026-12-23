@@ -20,6 +20,7 @@ re-established one degree up.
   `exp(x H) ∈ GRT₁(U4 N)`, preserves `GLK N`.
 * `inductionStep_of_groupLike`: the induction step with `hprim` replaced by `GLK N` of the input;
   the output `K`-associator is again `GLK N`.
+* `GL_of_letters`: group-likeness from one identity for commuting pairs of letters.
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator
@@ -784,5 +785,31 @@ theorem inductionStep_of_groupLike (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} 
   exact ⟨x, hx, ha, GL_of_GLK (GLK.congr (GLK.anti hdN hΨgl) hm), Ψ, hΨ, hΨgl, hm⟩
 
 end GroupLikeInduction
+
+/-- Group-likeness from an identity for commuting pairs: it is enough that a nonzero multiple of
+`Φ(x + a₀, y + a₁) − Φ(x, y) Φ(a₀, a₁)` lies in `FF2 n` whenever `x, y` commute with `a₀, a₁`. -/
+theorem GL_of_letters {n : ℕ} {c : ℚ} (hc : c ≠ 0) {Φ : F2}
+    (h : ∀ {x y a0 a1 : F2 ⊗[ℚ] F2}, x ∈ FF2 1 → y ∈ FF2 1 → a0 ∈ FF2 1 → a1 ∈ FF2 1 →
+      Commute x a0 → Commute x a1 → Commute y a0 → Commute y a1 →
+      c • (eval (x + a0) (y + a1) Φ - eval x y Φ * eval a0 a1 Φ) ∈ FF2 n) : GL n Φ := by
+  have one0 : (1 : F2) ∈ FF 0 := mem_FF_zero 1
+  have hl : ∀ i, (FreeAlgebra.ι ℚ i : F2) ⊗ₜ[ℚ] (1 : F2) ∈ FF2 1 := fun i =>
+    tmul_mem_FF2 (i := 1) (j := 0) (ι_mem_FF_one i) one0
+  have hr : ∀ i, (1 : F2) ⊗ₜ[ℚ] (FreeAlgebra.ι ℚ i : F2) ∈ FF2 1 := fun i =>
+    tmul_mem_FF2 (i := 0) (j := 1) one0 (ι_mem_FF_one i)
+  have cc : ∀ p q : F2, Commute (p ⊗ₜ[ℚ] (1 : F2)) ((1 : F2) ⊗ₜ[ℚ] q) := fun p q => by
+    simp [Commute, SemiconjBy, Algebra.TensorProduct.tmul_mul_tmul]
+  have key := h (hl 0) (hl 1) (hr 0) (hr 1) (cc _ _) (cc _ _) (cc _ _) (cc _ _)
+  rw [show eval ((FreeAlgebra.ι ℚ 0 : F2) ⊗ₜ[ℚ] (1 : F2) + (1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 0)
+        (FreeAlgebra.ι ℚ 1 ⊗ₜ[ℚ] (1 : F2) + (1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 1) = cop from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp [cop],
+    show eval ((FreeAlgebra.ι ℚ 0 : F2) ⊗ₜ[ℚ] (1 : F2)) (FreeAlgebra.ι ℚ 1 ⊗ₜ[ℚ] (1 : F2)) =
+        Algebra.TensorProduct.includeLeft from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp,
+    show eval ((1 : F2) ⊗ₜ[ℚ] (FreeAlgebra.ι ℚ 0 : F2)) ((1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 1) =
+        Algebra.TensorProduct.includeRight from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp] at key
+  have key := (Submodule.smul_mem_iff _ hc).1 key
+  simpa [Algebra.TensorProduct.tmul_mul_tmul] using key
 
 end QOU.BraidsAndKnots.RationalAssociator

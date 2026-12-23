@@ -464,8 +464,8 @@ QOU.Transcendental.QCalculus.FiveTwoComplexPentagon | QOU.QBeta.FiveTwoComplexPe
 # Disposition (owner call, 2026-08-25): `QOU.Knot.IdealTetLawOfSines` stays a
 # SUPPORT module and does NOT get its own content block.  The law of sines
 # already has paper presence -- a `## The law of sines` section in
-# `mass-theory/ideal-tetrahedron-relabelling-invariance.md`, and the identity
-# stated outright in `mass-theory/kummer-bloch-wigner-identity.md` -- so a block
+# `mass-archimedean-realisation/ideal-tetrahedron-relabelling-invariance.md`, and the identity
+# stated outright in `mass-archimedean-realisation/kummer-bloch-wigner-identity.md` -- so a block
 # would duplicate live prose.  It is reached through `QOU.Knot.KummerRadial`,
 # which imports it (`KummerRadial.lean:41`) and names
 # `IdealTetLawOfSines.log_sin_sub_log_sin` as the step that makes the two sides'
@@ -710,8 +710,6 @@ QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.volumeInvariant | 
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.volumeInvariant_nonneg | clean
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.unknot_volume_lt_figureEight_volume | clean
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.figureEight_volume_lt_knot5_2_volume | clean
-QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.mass_rigidity_of_mostow | clean
-QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.mass_eigenvalue_isolated | clean
 QOU.Confinement.MostowTriangulationBridge | QOU.Encounter.MostowTriangulationBridge.figureEight_volume_eq_triangulation_volume | clean
 QOU.Confinement.MostowTriangulationBridge | QOU.Encounter.MostowTriangulationBridge.volumeInvariant_eq_of_two_realisations | clean
 #

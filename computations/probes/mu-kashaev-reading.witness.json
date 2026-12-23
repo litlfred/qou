@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T14:36:54.600226+00:00",
-  "commitSha": "29b2e0799d28ba1ca125c0d8ed5d478ee884d678",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:29:02.007133+00:00",
+  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "assertions": [
     {
       "name": "leading_term_equals_carrier",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 16,
   "computation": "mu-kashaev-reading",
   "scriptFile": "mu_kashaev_reading_probe.py",
-  "scriptHash": "fc7b8417546f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c65dd22041f1",
+  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -180,5 +177,6 @@
     }
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluates at the proton pin per the 2026-08-07 directive; the muon pin is only re-solved as a reported comparison"
 }

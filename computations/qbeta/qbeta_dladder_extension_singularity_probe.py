@@ -43,6 +43,10 @@ core.ORD = ORD
 # every internal series length is built consistently at the extended order.
 sys.argv = [sys.argv[0], str(ORD)]
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 mp.mp.dps = 60
 
@@ -119,7 +123,7 @@ def dlog_pade_sing(b, kmax):
     except Exception:
         return None
     poly = [mp.mpf(1)] + [qc[j] for j in range(M)]
-    roots = mp.polyroots(poly[::-1], maxsteps=200, extraprec=80, error=False)
+    roots = poly_roots(poly[::-1])
     best = None
     for r in roots:
         if abs(mp.im(r)) < 1e-6 and mp.re(r) > 0:

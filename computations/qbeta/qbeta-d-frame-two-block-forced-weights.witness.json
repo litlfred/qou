@@ -1,135 +1,136 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T13:09:32.331169+00:00",
-  "commitSha": "3e2467aa44449216f0c52df759ee270b7389ae65",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:21:51.238883+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "y_(1^3) vanishes at z_D (the two-row cap)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "normalisation y_3 + 2 y_21 = 1 at z_D",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "y_3^D == (q^4+1)/(q^2+1)^2",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "y_21^D == q^2/(q^2+1)^2",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "chi^(3)(Delta_S) is independent of the sigma_0/sigma_1 split",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "chi^(2,1)(Delta_S) is independent of the sigma_0/sigma_1 split",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "chi^(1^3)(Delta_S) is independent of the sigma_0/sigma_1 split",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "reg_char(Delta_S) = 0 exactly (traceless in the regular rep)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "chi^(2,1)(Delta_S) = 0 exactly (the 2-dim block NEVER carries decay)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "chi^(3)(Delta_S) = -chi^(1^3)(Delta_S) exactly",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "tr(Delta_S) = (y_3 - y_(1^3)) * chi^(3), for ALL z",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "block decomposition reproduces tr_M(Delta_S) = h^2/2 - h z",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "y_21 is INVISIBLE to Q_beta (the solve is degenerate, by construction)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     }
   ],
   "allPassed": true,
-  "durationMs": 76,
+  "durationMs": 62,
   "computation": "qbeta-d-frame-two-block-forced-weights",
   "scriptFile": "qbeta_d_frame_two_block_forced_weights_probe.py",
-  "scriptHash": "49ef03170eb7",
-  "scriptCommitSha": "2589de44abf4611a267734a8f7af16049b14df8d",
+  "scriptHash": "53c00cc7a997",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

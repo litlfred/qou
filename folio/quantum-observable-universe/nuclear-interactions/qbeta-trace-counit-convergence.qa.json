@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "48f3462a2eb8",
+          "ts": "67e950e501a4",
+          "lean": "11d6f6c25fed",
+          "lean_statement": "da8d24354ba8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:06:03.478Z",
+        "reviewed_sha": "8cc4edf9e3daee858a5e2e4db79c166a798be2fc",
+        "evidence": "Conjecture restated on the full twist; Lean class counitForm_eq carries m_e(q+1)P12(q)/(4q^8), matching the statement; converges remains the conjectural field. Reviewed 2026-12-22."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:06:03.478Z"
+}

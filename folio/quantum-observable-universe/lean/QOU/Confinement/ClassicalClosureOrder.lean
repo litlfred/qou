@@ -9,7 +9,7 @@ import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
 At `q = 1` the Hecke algebra `H_n(q)` becomes the group algebra of the symmetric group and a braid
 word becomes a permutation `π`. The Ocneanu–Markov trace then takes the value `z ^ cost π`,
 where `cost π = n − #cycles(π) = ∑ (ℓ − 1)` over the cycle lengths `ℓ`, the least number of
-transpositions whose product is `π` (cited, not proved here). This file proves the
+transpositions whose product is `π` (`ClassicalMarkovTrace.lean`, `tr_word`). This file proves the
 combinatorics:
 
 * `cost_eq_zero_iff` — `cost π = 0` exactly when `π = 1`;

@@ -14,6 +14,7 @@ denominator 2^60 so the cells stay short; rounding A and B down (up) lowers (rai
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -104,7 +105,8 @@ def main():
            "bands": bands, "max_gap_Eh": sci(wmax[0]), "worst_cell": [str(wmax[1]), str(wmax[2])],
            "assertions": [{"name": "every_cell_nonnegative_gap", "passed": all(w >= 0 for w, _, _ in ws)}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units"), indent=2) + "\n")
     print(json.dumps(out, indent=1))
 
 

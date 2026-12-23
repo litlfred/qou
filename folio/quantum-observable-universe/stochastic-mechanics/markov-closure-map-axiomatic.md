@@ -24,5 +24,3 @@ The three-fold Markov Hopf extraction was previously a single broad hypothesis. 
 | $J_{\text{Hopf}}(q{=}1) = -2$ | Jones 1985 | proved |
 
 A full proof therefore targets only the first atom; the second is already closed.
-
-**Archimedean specialisation.** What follows invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

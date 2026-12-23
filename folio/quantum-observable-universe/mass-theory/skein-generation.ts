@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body: "Lean (bean qou-r2uk): `QOU.LinkCarrier.skein_module_free_on_unknot` proves the statement on closed braids modulo the Markov moves (`BraidClosure`), over any commutative ring with $q$, $a$ and $q - q^{-1}$ invertible: the skein module is free of rank one on the unknot, $[L] = P_L\\,[U]$, and $P$ is the only function with the skein relation and $P_U = 1$. `skein_module_free_on_unknot_Qaq` is the case $R = \\mathbb{Q}(a, q)$. That closed braids modulo the Markov moves are the oriented links in $S^3$ up to isotopy is Alexander's and Markov's theorems, which stay cited (beans qou-1js9, qou-37dd). The earlier `lean.ref`, `QOU.LiftingDescent.skein_generation`, proves only an abstract generation step from an assumed resolution; the two notes of 2026-12-09 and 2026-11-29 below describe that declaration.",
+    },
+    {
+      kind: "status",
       date: "2026-12-09",
       body: "Freeness of the HOMFLYPT skein module $\\mathrm{Sk}(S^3)$ on the unknot over $\\mathbb{Q}(a,q)$ is cited (`provedIn`) to Lickorish Ch. 15, Thm. 15.2; the Lean declaration `skein_generation` proves abstract subalgebra generation from a terminating complexity resolution.",
     },
@@ -29,7 +34,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:skein-generation",
-  lean: { ref: "qou:QOU.LiftingDescent.skein_generation",
+  lean: { ref: "qou:QOU.LinkCarrier.skein_module_free_on_unknot",
     validation: "leanok",
   },
   title: "The skein module of the 3-sphere is free on the unknot",
@@ -39,7 +44,8 @@ export default proposition({
   ],
   proofs: ["prf:skein-generation"],
   tags: ["skein", "generation", "homflypt"],
-  cites: ["lickorish1997"],
+  cites: ["lickorish1997", "birman1974"],
+  tracking: ["qou-r2uk"],
   provedIn: {
     cite: "lickorish1997",
     locator:

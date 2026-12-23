@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-25T11:12:32.795474+00:00",
-  "commitSha": "17e9c1efdcc5ce5f39bd26e9d6e6ef6d2f8b7bd2",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:03:20.467965+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_phase8_CM_signature_holds_but_CM_refuted",
@@ -14,21 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 9,
   "computation": "wlambda-covariance-epic-phase8-complete-monotonicity",
   "scriptFile": "wlambda_covariance_epic_phase8_complete_monotonicity.py",
   "scriptHash": "c65a3de973f8",
-  "scriptCommitSha": "17e9c1efdcc5ce5f39bd26e9d6e6ef6d2f8b7bd2",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase8_complete_monotonicity.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase8_complete_monotonicity.py"
   },
   "description": "Attack A3, complete-monotonicity route (qou-x631): the sign-alternation SIGNATURE holds but genuine CM is REFUTED. The Taylor coeffs a_m=g^{(m)}(0)/m! of g(θ)=E_{2+θ}[ω₃] follow sign(a_m)=(−1)^m for n=8..17 to order 10 (60-dps) — the necessary part of complete monotonicity of −g' — and Σ_{m≥2}|a_m|<|a_1| for all n. BUT the DECISIVE criterion fails: −g' is CM iff the moment sequence m_k=(k+1)!|a_{k+1}| is Stieltjes ⇔ Hankel H0=[m_{i+j}], H1=[m_{i+j+1}] both PSD; they are NOT (min-eigenvalues negative for essentially all n, robust at 3×3 low-order high-precision and 4×4). So −g' is NOT completely monotone and the Bernstein-representation route (−g'=∫e^{−θs}dμ, μ≥0) is ELIMINATED — sign-alternation is necessary but not sufficient. NET: the signature merely re-expresses the Phase-7 transfer bound |R|<|g'(0)|; no clean shortcut. Route-elimination #10. Kernel remains open. Notation (agent-confirmed): ω₃=p#₃=Σ₃ (3-cycle char). scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {

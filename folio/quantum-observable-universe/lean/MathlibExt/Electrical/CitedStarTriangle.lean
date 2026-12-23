@@ -72,7 +72,8 @@ def gk49 (a b c : K) : K × K × K :=
 theorem gk_49_eq_kennelly (a b c : K) : gk49 a b c = kennellyYDelta a b c := rfl
 
 /-- **Lam–Pylyavskyy Prop. 2.2, the parametrisation half: Δ→Y undoes Y→Δ.**
-Cited result: arxiv-1103.3475v3#proposition:2.2 -/
+Cited result: arxiv-1103.3475v3#proposition:2.2 (part; missing:
+invariance of the response matrix of the network) -/
 theorem kennelly_DeltaY_YDelta (a b c : K) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
     (hs : a + b + c ≠ 0) :
     kennellyDeltaY (kennellyYDelta a b c).1 (kennellyYDelta a b c).2.1 (kennellyYDelta a b c).2.2
@@ -80,7 +81,9 @@ theorem kennelly_DeltaY_YDelta (a b c : K) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c
   simp only [kennellyDeltaY, kennellyYDelta, Prod.mk.injEq]
   refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
 
-/-- **Lam–Pylyavskyy Prop. 2.2: Y→Δ undoes Δ→Y.** Cited result: arxiv-1103.3475v3#proposition:2.2 -/
+/-- **Lam–Pylyavskyy Prop. 2.2: Y→Δ undoes Δ→Y.**
+Cited result: arxiv-1103.3475v3#proposition:2.2 (part; missing:
+invariance of the response matrix of the network) -/
 theorem kennelly_YDelta_DeltaY (A B C : K) (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)
     (hP : A * B + A * C + B * C ≠ 0) :
     kennellyYDelta (kennellyDeltaY A B C).1 (kennellyDeltaY A B C).2.1 (kennellyDeltaY A B C).2.2
@@ -143,7 +146,8 @@ theorem lp_braid_params_eq_kks_reverse (a b c : K) :
 /-- **Lam–Pylyavskyy Thm 4.1(3), written through the KKS map.** The corpus `electrical_braid`
 (nilpotent realisation `e² = f² = 0`, `efe = e`, `fef = f`) with its parameters read off `kksR`:
 `u_e(a) u_f(b) u_e(c) = u_f(R₃) u_e(R₂) u_f(R₁)`, `R = kksR (a,b,c)`.
-Cited result: arxiv-1103.3475v3#theorem:4.1; arxiv-solv-int-9801015v1#equation:7 -/
+Cited result: arxiv-1103.3475v3#theorem:4.1 (part; missing:
+relations 1 and 2, and the general group EL_2n); arxiv-solv-int-9801015v1#equation:7 -/
 theorem electrical_braid_kks {A : Type*} [Ring A] [Algebra K A] (e f : A) (he : e * e = 0)
     (hf : f * f = 0) (hefe : e * f * e = e) (hfef : f * e * f = f) (a b c : K)
     (hS : a + c + a * b * c ≠ 0) :

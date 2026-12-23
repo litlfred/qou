@@ -138,6 +138,10 @@ def im_num(p):
     return mpm.sin(2 * p) - mpm.sin(p)
 
 
+# sin 2p - sin p = sin p (2 cos p - 1): zeros where sin p = 0 or cos p = 1/2.
+EXACT_ZEROS = [mp.mpf(0), mp.pi / 3, mp.pi, 5 * mp.pi / 3, 2 * mp.pi]
+
+
 N_SCAN = 20000
 two_pi = 2 * mp.pi
 
@@ -156,11 +160,11 @@ for i in range(1, N_SCAN + 1):
     p = two_pi * i / N_SCAN
     v = im_num(p)
     if prev_v == 0 or (prev_v < 0) != (v < 0):
-        # bracket -> refine
-        try:
-            root = mpm.findroot(im_num, (prev_p, p), solver="bisect", tol=mp.mpf(10) ** (-45))
-        except Exception:
-            root = prev_p
+        # bracket -> the exact zero inside it. im_num(p) = sin p (2 cos p - 1), so
+        # its zeros on [0, 2pi] are exactly 0, pi/3, pi, 5pi/3, 2pi (closed form,
+        # no iteration); the scan only says which one this bracket holds.
+        inside = [z for z in EXACT_ZEROS if prev_p <= z <= p]
+        root = inside[0] if inside else prev_p
         if all(circ_dist(root, z) > mp.mpf(10) ** (-20) for z in zeros_found):
             zeros_found.append(root)
     prev_p, prev_v = p, v

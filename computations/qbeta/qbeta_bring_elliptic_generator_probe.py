@@ -87,6 +87,11 @@ import _path_bridge  # noqa: E402, F401
 
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
+from flint import acb, arb  # noqa: E402
 
 mp.mp.dps = 40
 
@@ -132,9 +137,12 @@ def main() -> int:
           f"-25/2 is not")
 
     # tau with j(tau) = -25/2.  j real and negative forces Re tau = 1/2.
-    y0 = mp.findroot(lambda y: 1728 * mp.kleinj(mp.mpc(mp.mpf(1) / 2, y)) - j,
-                     mp.mpf("0.9"))
-    tau = mp.mpc(mp.mpf(1) / 2, y0.real)
+    # j(1/2 + iy) is real; the root is bracketed in Arb ball arithmetic between
+    # y = 0.8661 (just above rho, where j ~ 0) and y = 1, with the sign change
+    # proved (certified_roots.bracket_real_root), against the exact -25/2.
+    y0 = bracket_real_root(
+        lambda y: (acb(arb(1) / 2, y).modular_j() - arb(-25) / 2).real, "0.8661", "1")
+    tau = mp.mpc(mp.mpf(1) / 2, y0)
     print(f"\n[2] tau  (j real and negative forces Re tau = 1/2)")
     print(f"    tau = {mp.nstr(tau.real, 12)} + {mp.nstr(tau.imag, 14)} i")
     print(f"    verify 1728*kleinj(tau) = {mp.nstr((1728 * mp.kleinj(tau)).real, 16)}")

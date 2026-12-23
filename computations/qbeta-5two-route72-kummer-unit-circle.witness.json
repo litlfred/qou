@@ -102,5 +102,14 @@
     "superseded_2": "This list used to include 'Kummer for general z'. That is now PROVED (QOU/Knot/KummerRadial.lean, Route 73/74) -- by a RADIAL reduction using this file's |z| = 1 result as basepoint, not by the two-variable argument anticipated here.",
     "since_superseded": "G3's 'not proved in Lean' was true when written and is now false -- Route 73 proved it. Corrected here rather than left to rot.",
     "sum_rule_status": "PROVED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route72_kummer_unit_circle_probe.py",
+  "scriptHash": "7536ec8a95e3",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:37:44.879296+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

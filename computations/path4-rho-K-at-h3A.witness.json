@@ -1,22 +1,22 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-22T21:15:11.883008+00:00",
-  "commitSha": "9436f70250d61e4e67905dbe5309ad1ddc6c6339",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:45:08.973499+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "max_dim_q_closes_rho_K_for_any_atom",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": 0,
+      "expected": 0,
       "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 16,
   "computation": "path4-rho-K-at-h3A",
   "scriptFile": "path4_rho_K_at_h3A.py",
-  "scriptHash": "7f9042d34e94",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "821b3f00db85",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,14 +24,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -41,7 +39,7 @@
   },
   "description": "Path 4 hypothesis test: ρ_K = dim_q(λ*) at H_{3A}",
   "data": {
-    "q_pinned": "1.109978582751380807591669095610768879874499121873577636056718792510176",
+    "q_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "hypothesis_max_dim_q": [
       {
         "atom": "proton",
@@ -51,9 +49,9 @@
           2,
           1
         ],
-        "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132709580030711097733",
-        "rho_K_CODATA": 1723.6,
-        "ratio": "857.1299844046324"
+        "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132916763932425904622",
+        "rho_K_CODATA": "1723.6",
+        "ratio": "857.1299844046324523144285"
       },
       {
         "atom": "neutron",
@@ -63,9 +61,9 @@
           2,
           1
         ],
-        "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132709580030711097733",
-        "rho_K_CODATA": 1991.6,
-        "ratio": "990.4038506267498"
+        "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132916763932425904622",
+        "rho_K_CODATA": "1991.6",
+        "ratio": "990.4038506267498213213134"
       },
       {
         "atom": "D",
@@ -76,9 +74,9 @@
           2,
           1
         ],
-        "max_dim_q_value": "17.34467327674696545443439371658203548654080299894685548289998451975703",
-        "rho_K_CODATA": 9453.0,
-        "ratio": "545.008824851899"
+        "max_dim_q_value": "17.34467327674696545443439371658203548654080299894688176294398450207928",
+        "rho_K_CODATA": "9453.0",
+        "ratio": "545.008824851898999557364"
       },
       {
         "atom": "T",
@@ -90,9 +88,9 @@
           1,
           1
         ],
-        "max_dim_q_value": "294.5113396898543560378751574114008693197596647674161921145411684000678",
-        "rho_K_CODATA": 52828.5,
-        "ratio": "179.3767943048744"
+        "max_dim_q_value": "294.5113396898543560378751574114008693197596647674178865929127117819289",
+        "rho_K_CODATA": "52828.5",
+        "ratio": "179.3767943048744112248679"
       },
       {
         "atom": "³He",
@@ -104,9 +102,9 @@
           1,
           1
         ],
-        "max_dim_q_value": "294.5113396898543560378751574114008693197596647674161921145411684000678",
-        "rho_K_CODATA": 26609.2,
-        "ratio": "90.35034110408708"
+        "max_dim_q_value": "294.5113396898543560378751574114008693197596647674178865929127117819289",
+        "rho_K_CODATA": "26609.2",
+        "ratio": "90.35034110408707767899438"
       }
     ],
     "paper_reference": "atomic-mass-gb-nf.md line 131-142 (binding operator K in H_{3A})"

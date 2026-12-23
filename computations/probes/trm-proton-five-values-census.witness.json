@@ -1,23 +1,23 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:48:06.489870+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:24:15.241190+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "the option-b value equals the ALL-POSITIVE-word trace (NOT the canonical one)",
-      "computed": "5.1738026498081750046040373900665734255900258242142e-16",
+      "computed": "0.000000000000000517380264980817500460403739006657342559002582421416876203901",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.00000000000001",
+      "tolerance": "0.0000000000000100000000000000000000000000000000000000000000000000084269070",
       "source": "recomputed from y_lambda * chi^lambda on sigma_1^7 sigma_2^4, ELEVEN ALL-POSITIVE crossings. This says option-b used the same word this probe does -- it does NOT say either is canonical. The canonical word is {sigma: 6, sigma_inv: 3, averaged: 2} and gives 1.14575969245730086935241774516176649113 (bean qou-7zff)."
     },
     {
       "name": "the content block tracks it to its quoted 6 significant figures",
-      "computed": "0.00000028272542646444026923087395476137521429947003608908",
+      "computed": "0.000000282725426464440269230873954761375214299470036089078674562727",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.00001",
+      "tolerance": "0.0000100000000000000000000000000000000000000000000000000061925139",
       "source": "content block quotes 6 sig figs"
     },
     {
@@ -30,26 +30,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "trm-proton-five-values-census",
   "scriptFile": "trm_proton_five_values_census.py",
-  "scriptHash": "137bbac1148d",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "3fd44b80809e",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -59,27 +62,27 @@
   },
   "description": "Census of the five distinct values the corpus calls tr_M(p, q_0). Recomputes the canonical Jones-Markov trace from first principles and shows the option-b full-chain value reproduces it to 5.17e-16. Rules out pin, convention C, braid word, normalisation and weight family as explanations for the other three. The operationally live outlier is TR_M_AT_Q0['p'] = 1.63315, 13.33% off and imported by live producers. No value is changed here.",
   "data": {
-    "canonical_trM_proton": "1.8843194672549750250902947231081562634724974417719",
+    "canonical_trM_proton": "1.88431946725497502509029472310815626347249744177193868935260",
     "claims": {
       "option_b_full_chain": {
-        "value": "1.884319467254976",
-        "rel_to_canonical": "5.1738026498081750046040373900665734255900258242142e-16"
+        "value": "1.88431946725497599999999999999999999999999999999999950744506",
+        "rel_to_canonical": "0.000000000000000517380264980817500460403739006657342559002582421416876203901"
       },
       "axiomatic_content_block": {
-        "value": "1.88432",
-        "rel_to_canonical": "0.00000028272542646444026923087395476137521429947003608908"
+        "value": "1.88431999999999999999999999999999999999999999999999920372994",
+        "rel_to_canonical": "0.000000282725426464440269230873954761375214299470036089078674562727"
       },
       "TR_M_AT_Q0_p": {
-        "value": "1.6331535640480814257473330892701240938276544598183",
-        "rel_to_canonical": "0.13329263300176227861418461395913194466445526204743"
+        "value": "1.63315356404808142574733308927012409382765445981830077606311",
+        "rel_to_canonical": "0.133292633001762278614184613959131944664455262047433038768061"
       },
       "assembly_chain_derivation": {
-        "value": "1.0653062285923893",
-        "rel_to_canonical": "0.43464670025178998577324614655788832482156423145601"
+        "value": "1.06530622859238929999999999999999999999999999999999975657997",
+        "rel_to_canonical": "0.434646700251789985773246146557888324821564231456006713744106"
       },
       "deprecated_producer_docstring": {
-        "value": "2.12258",
-        "rel_to_canonical": "0.12644381002554539828247148258705469209041052887467"
+        "value": "2.12258000000000000000000000000000000000000000000000131371731",
+        "rel_to_canonical": "0.126443810025545398282471482587054692090410528874666457475774"
       }
     },
     "tier": "structural"

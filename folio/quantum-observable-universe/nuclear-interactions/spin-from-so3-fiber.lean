@@ -1,6 +1,8 @@
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Tactic.Abel
 
 /-!
 # QOU.BraidsAndKnots.SpinFromSo3Fiber — the D10 conjecture carrier
@@ -145,5 +147,39 @@ theorem spinFromSo3Fiber_refutable :
   intro hc
   have h := hc.h_fourth_eq
   norm_num at h
+
+
+/-! ## Spin one half is not produced by the SO(3) frame action (2026-12-15)
+
+Owner card tap 17:28:44Z 2026-12-15, option "Frame definition, record
+negative": the three colour sheets are an orthonormal frame of the vector
+representation `K^3` of `SO(3)`, pulled back to `SU(2)` through the adjoint
+action on trace-zero `2 × 2` matrices.  The central element `-1 ∈ SU(2)`
+conjugates every matrix to itself (`neg_one_conj`), so it acts as the
+identity on `K^3` and on every tensor power.  On spin one half it acts as
+`-1`.  An equivariant map from a space where `z` acts as `-1` to a space
+where `z` acts as `1`, in a module without `2`-torsion, is zero
+(`equivariant_zero_of_central_sign`). -/
+
+/-- Conjugation by `-1` is the identity, in any ring. -/
+theorem neg_one_conj {S : Type*} [Ring S] (x : S) : (-1 : S) * x * (-1) = x := by
+  simp
+
+/-- **No spin one half in the frame representation.** If `zM` acts as the
+    identity on `M`, `zN` acts as `-1` on `N`, `M` has no `2`-torsion, and
+    `φ : N → M` intertwines them, then `φ = 0`. -/
+theorem equivariant_zero_of_central_sign {R M N : Type*} [CommRing R]
+    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (zM : M →ₗ[R] M) (zN : N →ₗ[R] N) (hM : ∀ m, zM m = m) (hN : ∀ n, zN n = -n)
+    (φ : N →ₗ[R] M) (hφ : ∀ n, φ (zN n) = zM (φ n))
+    (h2 : ∀ m : M, m + m = 0 → m = 0) : φ = 0 := by
+  ext n
+  have h := hφ n
+  rw [hN, hM, map_neg] at h
+  have hh : φ n + φ n = 0 := by
+    calc φ n + φ n = φ n + -φ n := by rw [h]
+      _ = 0 := add_neg_cancel _
+  rw [LinearMap.zero_apply]
+  exact h2 _ hh
 
 end QOU.BraidsAndKnots

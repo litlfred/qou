@@ -21,14 +21,15 @@
     "papers/quantum-observable-universe/blocks/prf-skein-generation"
   ],
   "cites": [
-    "references/lickorish1997"
+    "references/lickorish1997",
+    "references/birman1974"
   ],
   "tags": [
     "skein",
     "generation",
     "homflypt"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.skein_generation",
+  "leanRef": "qou:QOU.LinkCarrier.skein_module_free_on_unknot",
   "text": "skein-generation.md",
   "provenance": "authored"
 }
