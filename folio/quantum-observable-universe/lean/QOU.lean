@@ -990,6 +990,8 @@ import MathlibExt.MilnorMooreFree
 import MathlibExt.PairPartitionWeight
 import MathlibExt.PairPatternWords
 import MathlibExt.QCommutationWord
+import MathlibExt.QExponentialRadius
+import MathlibExt.QExponentialRegimes
 import MathlibExt.QPairWord
 import MathlibExt.SignedMonomialBasis
 import MathlibExt.SignedMonomialSeries

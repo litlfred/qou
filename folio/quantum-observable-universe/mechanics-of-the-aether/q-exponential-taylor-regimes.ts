@@ -1,13 +1,12 @@
-import { remark } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default remark({
-  label: "rem:q-exponential-taylor-regimes",
-  interprets: "prop:q-exponential-taylor",
-  title: "Convergence of the $q$-exponential series in other regimes of $q$",
+export default proposition({
+  label: "prop:q-exponential-taylor-regimes",
+  title: "Convergence of the $q$-exponential series for every $q$",
   uses: ["prop:q-exponential-taylor"],
+  lean: { ref: "qou:QOU.QExponentialRegimes.q_exponential_regimes" },
   authorNotes: [
-    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): The row $q = 1$ is proved in Lean ($[n]_1! = n!$, `qExpSeries_classical_limit`)." },
-    { kind: "status", date: "2026-12-11", body: "Split from the proof of prop:q-exponential-taylor by the result-completeness drain (standing rule 2026-12-11, item 3): the radius of convergence for |q| < 1, |q| = 1 (Diophantine and Liouville angles), |q| > 1 complex, and the asymptotic table were argued in the proof but are not part of the statement and are not formalised. Only the q = 1 row is proved (qExpSeries_classical_limit)." },
+    { kind: "status", date: "2026-12-23", body: "Remark turned into a proposition: every regime is proved in Lean (`q_exponential_regimes`; MathlibExt/QExponentialRadius.lean and QExponentialRegimes.lean). The heuristic on the unit circle is replaced by the exact radius $|1-q|^{-1}\\liminf|1-q^n|^{1/n}$ for every $q$ that is not a root of unity. Items 1, 2 and 5 hold over any nontrivially normed field (complete for the asymptotics)." },
   ],
   tags: ["q-exponential", "taylor-series", "archimedean"],
 });
