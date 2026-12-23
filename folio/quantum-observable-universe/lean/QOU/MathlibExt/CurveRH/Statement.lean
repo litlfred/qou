@@ -57,14 +57,14 @@ theorem ne_zero_of_pairing {ι : Type*} {α : ι → ℂ} {σ : ι → ι}
 theorem curveRH_iff_normSq {ι : Type*} [Fintype ι] {α : ι → ℂ} (h0 : ∀ i, α i ≠ 0)
     (hα : (lPoly k F).map (Int.castRingHom ℂ) = ∏ i, (1 - C (α i) * X)) :
     CurveRH k F ↔ ∀ i, Complex.normSq (α i) = Nat.card k := by
-  have hq : (Nat.card k : ℝ) ≠ 0 := by exact_mod_cast Nat.card_pos.ne'
   constructor
   · intro h i
     have := h (α i)⁻¹ ((aeval_lPoly_eq_zero_iff hα _).2 ⟨i, mul_inv_cancel₀ (h0 i)⟩)
-    rw [map_inv₀] at this
-    have hn : Complex.normSq (α i) ≠ 0 := (Complex.normSq_pos.2 (h0 i)).ne'
-    field_simp at this
-    exact this.symm
+    have hu : Complex.normSq (α i) * Complex.normSq (α i)⁻¹ = 1 := by
+      rw [← map_mul, mul_inv_cancel₀ (h0 i), map_one]
+    calc Complex.normSq (α i) = Complex.normSq (α i) * (Complex.normSq (α i)⁻¹ * Nat.card k) := by
+          rw [this, mul_one]
+      _ = Nat.card k := by rw [← mul_assoc, hu, one_mul]
   · intro h z hz
     obtain ⟨i, hi⟩ := (aeval_lPoly_eq_zero_iff hα z).1 hz
     have := congrArg Complex.normSq hi
@@ -109,8 +109,10 @@ theorem sq_placeCount_sub_le (hk : ∀ f : F, IsAlgebraic k f → f ∈ Set.rang
   convert this using 2
   push_cast; ring
 
-/-- The lower half of the squared bound at an even exponent: `x ≥ c - 2 g q ^ s`. -/
-theorem le_of_sq_sub_le {x c B : ℝ} (hB : 0 ≤ B) (h : (x - c) ^ 2 ≤ B ^ 2) : c - B ≤ x := by
+/-- The lower half of the squared bound at an even exponent: `x ≥ c - 2 g q ^ s`. It holds in
+any ordered commutative ring; no division is used. -/
+theorem le_of_sq_sub_le {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {x c B : R} (hB : 0 ≤ B) (h : (x - c) ^ 2 ≤ B ^ 2) : c - B ≤ x := by
   nlinarith [sq_nonneg (x - c + B)]
 
 end RiemannRoch
