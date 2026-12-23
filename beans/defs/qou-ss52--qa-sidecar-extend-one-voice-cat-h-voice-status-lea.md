@@ -2,7 +2,7 @@
 # qou-ss52
 $schema: bean/1.0.0
 title: 'QA-sidecar EXTEND one-voice Cat-H voice-status-leak: ''remains open''/''near-match''/''This closes the gap''/''deferred via sorry''/''would prove''/''pending''/''production level''/''secondary diagnostic'' — agent judges genuine open-problem vs audit status-leak'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -19,3 +19,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+2026-12-23: PR 18472 adds the advisory finding `commentary-derivation-status` to paper-commentary-audit.ts (44 passages on main). "Is pending" is left out by the owner ruling of 2026-12-20. Judging the 44 passages is the follow-up.
