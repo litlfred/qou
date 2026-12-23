@@ -5494,14 +5494,6 @@ import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.FiniteCascadeDepth
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.CanonicalQTurbulenceSpectrum
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck
-import QOU.Transcendental.FluidDynamics.Sphere3.Metric
-import QOU.Transcendental.FluidDynamics.Sphere3.Volume
-import QOU.Transcendental.FluidDynamics.Sphere3.Transport
-import QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain.LogFDefectMemPeriod
 import QOU.Transcendental.FormalGroups.MultiplicativeFormalGroupRealPlace
