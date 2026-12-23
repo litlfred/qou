@@ -118,3 +118,17 @@ Where the code is:
   HomologyConjugate) belong to the other thread's files.
 
 Left: the PRs, and the imports in QOU.lean. Borel's theorem itself is the parent bean qou-g7f9.
+
+## State 2026-12-23, 08:10 UTC
+
+- Card answered by litlfred at 07:14 UTC: "Open both, merge when green".
+- First request: PR #18097 (one archimedean theorem per file, no ratchet grows). With the merge steward.
+- Ruling of 07:17 UTC, "If a proof is over a field, reprove COMMRING r". The second part no longer needs a
+  semisimple ring: `KTheory.bijOn_kHurewicz` and `kPrimitiveEquiv` hold for every commutative Q-algebra k
+  (false over Z). Tools: `ChainTensor.IsSplit`, `SSet.SplitChains` (SplitChains.lean), change of coefficients
+  and `SSet.hurewiczTensor_of_rat` (HurewiczBaseChange.lean), `Coalgebra.injective_of_primitive` for flat
+  modules over any commutative ring.
+- Second request: branch local/split, only in
+  /mnt/project-files/milnor-moore/bundle/k-theory-part2.bundle. Waits for PR #18097, the 35 Kan files of the
+  thread on relative Lie algebra cohomology and the Kuenneth files of PR #18131. The bundle also holds the
+  other threads' files as they were; ours to propose are listed in /mnt/project-files/milnor-moore/bundle/part2-files.txt.
