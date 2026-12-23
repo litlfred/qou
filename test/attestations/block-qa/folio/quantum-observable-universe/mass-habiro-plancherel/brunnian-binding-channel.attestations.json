@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/brunnian-binding-channel",
-    "path": "folio/quantum-observable-universe/mass-theory/brunnian-binding-channel"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/brunnian-binding-channel",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/brunnian-binding-channel"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -1,33 +1,33 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T21:35:51.386922+00:00",
-  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "computedAt": "2026-12-23T06:26:42.619156+00:00",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "assertions": [
     {
       "name": "he3_bondcount_residual_pct",
       "computed": "-2.96865474823318710188657882242402363181563193076980663611304",
-      "expected": -2.9686547,
+      "expected": "-2.9686547",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "unit": "percent",
       "source": "³He linear-chain bond-count binding residual m_e·2·Vol(L6a4) vs AME; the −2.97% is the whole A=3 mirror residual (current best, no fit)."
     },
     {
       "name": "derived_coulomb_fraction",
       "computed": "0.311188109921883358743836896858899924695586401980528735934269",
-      "expected": 0.31118811,
+      "expected": "0.31118811",
       "passed": true,
-      "tolerance": "1e-05",
+      "tolerance": "1e-5",
       "source": "tanh(ln q₀)·B_pp / (B_³H − B_³He): the DERIVED pp-Coulomb covers 31.1% of the mirror split; the remaining 3.2× is the OPEN two-like-charge EM-linking invariant (owner-gated; fit-closing is a CAL-4 violation)."
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 29,
   "computation": "a3-mirror-residual-reconciliation",
   "scriptFile": "a3_mirror_residual_reconciliation.py",
-  "scriptHash": "f0753085d7d5",
-  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "scriptHash": "ecbe919da4a7",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,13 +51,13 @@
   "description": "The ~3% ³He residual of the linear-chain bond-count binding reconciles with the corpus-derived pp-Coulomb mechanism (def:coulomb-charge): the bond-count VOLUME gap (8_11 vs L6a4) and the pp-Coulomb reduction are the same mirror-split object. Residual = the OPEN two-like-charge EM-linking invariant (owner-gated; 3.2× remaining of the split). No fit — fitting a pp-Coulomb constant is a CAL-4 violation.",
   "data": {
     "bond_count": {
-      "3H_err_pct": -0.15560149902991727,
-      "3He_err_pct": -2.9686547482331873
+      "3H_err_pct": "-0.155601499029917273958107498685",
+      "3He_err_pct": "-2.96865474823318710188657882242"
     },
     "coulomb": {
-      "split_AME_MeV": 0.76375488,
-      "derived_MeV": 0.23767143755081482,
-      "derived_fraction": 0.31118810992188334
+      "split_AME_MeV": "0.76375488",
+      "derived_MeV": "0.2376714375508148340313960999",
+      "derived_fraction": "0.311188109921883358743836896859"
     },
     "upstream_witness_hashes": [
       {

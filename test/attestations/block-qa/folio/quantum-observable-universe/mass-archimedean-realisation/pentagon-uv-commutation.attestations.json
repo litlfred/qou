@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/pentagon-uv-commutation",
-    "path": "folio/quantum-observable-universe/mass-theory/pentagon-uv-commutation"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/pentagon-uv-commutation",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/pentagon-uv-commutation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
