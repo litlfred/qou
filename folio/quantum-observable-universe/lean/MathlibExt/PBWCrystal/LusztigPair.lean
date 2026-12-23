@@ -3,26 +3,28 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Identities behind Lusztig's automorphisms, simply laced case
+# Identities behind Lusztig's automorphisms
 
-All statements are about a few elements of an algebra over a commutative ring `K` with a unit `q`. `E, F, K, L` are the
-generators at a vertex `i` (`L` is the inverse of `K`), and `e, f` or `e, f, k, l` those at a neighbour `j`. The root vectors are
+All statements are about a few elements of an algebra over a commutative ring `R` with an element `p` (the inverse of
+the quantum parameter). `E, F, K, L` are the generators at a vertex `i` (`L` is the inverse of `K`), and `e, f, k, l`
+those at a neighbour `j`. The root vectors `T_i(E_j)` are
 
-  `y = Ee − q⁻¹eE = T_i(E_j)`,  `z = fF − qFf = T_i(F_j)`,
+  `br p E e = Ee − p eE` for `a_ij = −1`,  and `(p + p⁻¹)⁻¹ Y p E e` for `a_ij = −2`, where `Y p E e = [E, br p² E e]`.
 
-and `T_i(E_i) = −FK`, `T_i(F_i) = −LE`. The lemmas say that these elements satisfy the relations of the quantum group.
-Two of them involve three vertices: `root_comm` (two neighbours of `i` that commute) and `root_serre` (a chain `i − j − k`).
-They are proved after multiplication by `1 + q²`, which is assumed to be a unit.
+The lemmas say that these elements satisfy the relations of the quantum group. The Serre relations are `S p x y = 0`
+(cubic) and `S4 p x y = 0` (quartic), both without denominators. They are chains of brackets: `S p x y = 0` says that
+`br p x y` commutes with `x` up to `p`, and `S4 p x y = 0` that `Y p x y` commutes with `x` up to `p²`.
+
+**Idea for three vertices.** If `X` commutes with `b`, bracketing with `X` passes through `b`. So a relation between
+`T_i(E_a)` and `E_b` becomes one between two root vectors at `X`, of `a` and of `br c a b`, and these commute up to a scalar when
+`a` and `br c a b` do (`root_two`, `root_two_double`, `root_skew`).
 
 -- Ref: Lusztig, *Introduction to quantum groups*, 37.1, 37.2, 39.2
 -/
 
 namespace QuantumWeight.PBWCrystal.Lusztig
 
-variable {R : Type*} [CommRing R] (q : Rˣ) {A : Type*} [Ring A] [Algebra R A]
-
-local notation "𝐪" => ((q : Rˣ) : R)
-local notation "𝐩" => (((q⁻¹ : Rˣ)) : R)
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-- Expand products and compare coefficients of words. -/
 local macro "words" : tactic => `(tactic| (
@@ -30,223 +32,476 @@ local macro "words" : tactic => `(tactic| (
     zero_mul, mul_zero, mul_one, one_mul]
   module))
 
-/-- The cubic Serre element. -/
-def S (x y : A) : A := x * x * y - (𝐪 + 𝐩 : R) • (x * y * x) + y * (x * x)
+/-- `xy − p yx`. -/
+def br (p : R) (x y : A) : A := x * y - p • (y * x)
+/-- `[x, xy − p² yx]`. -/
+def Y (p : R) (x y : A) : A := x * br (p ^ 2) x y - br (p ^ 2) x y * x
+/-- The cubic Serre element, times `p`. -/
+def S (p : R) (x y : A) : A := p • (x * x * y) - (1 + p ^ 2) • (x * y * x) + p • (y * (x * x))
+/-- The quartic Serre element, times `p²`. -/
+def S4 (p : R) (x y : A) : A :=
+  p ^ 2 • (x * x * x * y) - (1 + p ^ 2 + p ^ 4) • (x * x * y * x) + (1 + p ^ 2 + p ^ 4) • (x * y * x * x)
+    - p ^ 2 • (y * (x * x * x))
 
-/-- `xy − q⁻¹yx`. -/
-def br (x y : A) : A := x * y - 𝐩 • (y * x)
-/-- `yx − qxy`. -/
-def rb (x y : A) : A := y * x - 𝐪 • (x * y)
+theorem cancel {c : R} (hc : IsUnit c) {M : Type*} [AddCommGroup M] [Module R M] {x y : M} (h : c • x = c • y) :
+    x = y := by
+  obtain ⟨u, rfl⟩ := hc
+  rw [← one_smul R x, ← one_smul R y, ← u.inv_mul, mul_smul, h, mul_smul]
 
-theorem rb_eq (x y : A) : rb q x y = (-𝐪) • br q x y := by
-  rw [rb, br]; linear_combination (norm := module) (-(qp q)) • (y * x)
+/-- `S` as a chain of two brackets. -/
+theorem S_eq (p : R) (x y : A) : S p x y = p • (x * br p x y) - br p x y * x := by
+  rw [S, br]; words
+/-- `S4` as a chain of three brackets. -/
+theorem S4_eq (p : R) (x y : A) : S4 p x y = p ^ 2 • (x * Y p x y) - Y p x y * x := by
+  rw [S4, Y, br]; words
 
-theorem S_smul_left (a : R) (x y : A) : S q (a • x) y = a ^ 2 • S q x y := by
-  simp only [S, smul_mul_assoc, mul_smul_comm]; module
-theorem S_smul_right (a : R) (x y : A) : S q x (a • y) = a • S q x y := by
-  simp only [S, smul_mul_assoc, mul_smul_comm]; module
-theorem S_neg_left (x y : A) : S q (-x) y = S q x y := by simp only [S, neg_mul, mul_neg, neg_neg]
-theorem S_neg_right (x y : A) : S q x (-y) = -S q x y := by
-  simp only [S, neg_mul, mul_neg]; module
+/-! ### Moving a commuting factor through -/
 
-/-! ### Serre relations and `q`-commutation -/
+theorem S_br_right {p d : R} {X a b : A}
+    (h : b * X = X * b) :
+    S p b (br d X a) = br d X (S p b a) := by
+  simp only [br, S] at *
+  linear_combination (norm := words) (-p^2 - 1 : R) • (h * (a * b)) + (p : R) • (h * (b * a))
+    + (d*p : R) • (a * h * b) + (d*p : R) • ((a * b) * h) + (p : R) • (b * h * a) + (-d*p^2 - d : R) • ((b * a) * h)
 
-theorem S_of_left {x y w : A} (hw : x * y - 𝐪 • (y * x) = w) (h : x * w = 𝐩 • (w * x)) : S q x y = 0 := by
-  subst hw; rw [S]
-  linear_combination (norm := words) h - qp q • (y * (x * x))
-theorem S_of_right {x y w : A} (hw : x * y - 𝐪 • (y * x) = w) (h : w * y = 𝐩 • (y * w)) : S q y x = 0 := by
-  subst hw; rw [S]
-  linear_combination (norm := words) h - qp q • (y * (y * x))
+theorem S4_br_right {p d : R} {X a b : A}
+    (h : b * X = X * b) :
+    S4 p b (br d X a) = br d X (S4 p b a) := by
+  simp only [br, S4] at *
+  linear_combination (norm := words) (p^4 + p^2 + 1 : R) • (h * (a * b * b))
+    + (-p^4 - p^2 - 1 : R) • (h * (b * a * b)) + (p^2 : R) • (h * (b * b * a)) + (-d*p^2 : R) • (a * h * (b * b))
+    + (-d*p^2 : R) • ((a * b) * h * b) + (-d*p^2 : R) • ((a * b * b) * h) + (-p^4 - p^2 - 1 : R) • (b * h * (a * b))
+    + (p^2 : R) • (b * h * (b * a)) + (d*p^4 + d*p^2 + d : R) • ((b * a) * h * b)
+    + (d*p^4 + d*p^2 + d : R) • ((b * a * b) * h) + (p^2 : R) • ((b * b) * h * a)
+    + (-d*p^4 - d*p^2 - d : R) • ((b * b * a) * h)
 
-variable {E F K L e f k l g : A} {r : R}
+theorem S_br_left {p d : R} {X a b : A}
+    (h : b * X = X * b) :
+    S p X (br d a b) = br d (S p X a) b := by
+  simp only [br, S] at *
+  linear_combination (norm := words) (d*p : R) • (h * (X * a)) + (-d*p^2 - d : R) • (h * (a * X))
+    + (d*p : R) • (X * h * a) + (-p^2 - 1 : R) • ((X * a) * h) + (p : R) • (a * h * X) + (p : R) • ((a * X) * h)
 
-theorem E_y (h : S q E e = 0) : E * br q E e = 𝐪 • (br q E e * E) := by
-  rw [S] at h; rw [br]
-  linear_combination (norm := words) h + qp q • (e * (E * E))
-theorem e_y (h : S q e E = 0) : e * br q E e = 𝐩 • (br q E e * e) := by
-  rw [S] at h; rw [br]
-  linear_combination (norm := words) (-𝐩) • h - qp q • (e * (E * e))
-theorem F_z (h : S q F f = 0) : F * rb q F f = 𝐪 • (rb q F f * F) := by
-  rw [S] at h; rw [rb]
-  linear_combination (norm := words) (-𝐪) • h - qp q • (F * (f * F))
-theorem f_z (h : S q f F = 0) : f * rb q F f = 𝐩 • (rb q F f * f) := by
-  rw [S] at h; rw [rb]
-  linear_combination (norm := words) h + qp q • (F * (f * f))
+theorem S4_br_left {p d : R} {X a b : A}
+    (h : b * X = X * b) :
+    S4 p X (br d a b) = br d (S4 p X a) b := by
+  simp only [br, S4] at *
+  linear_combination (norm := words) (d*p^2 : R) • (h * (X * X * a)) + (-d*p^4 - d*p^2 - d : R) • (h * (X * a * X))
+    + (d*p^4 + d*p^2 + d : R) • (h * (a * X * X)) + (d*p^2 : R) • (X * h * (X * a))
+    + (-d*p^4 - d*p^2 - d : R) • (X * h * (a * X)) + (d*p^2 : R) • ((X * X) * h * a)
+    + (-p^4 - p^2 - 1 : R) • ((X * X * a) * h) + (p^4 + p^2 + 1 : R) • ((X * a) * h * X)
+    + (p^4 + p^2 + 1 : R) • ((X * a * X) * h) + (-p^2 : R) • (a * h * (X * X)) + (-p^2 : R) • ((a * X) * h * X)
+    + (-p^2 : R) • ((a * X * X) * h)
 
-/-! ### The two root vectors against the generators at `i` -/
+theorem br_br_comm {s d : R} {X a b : A}
+    (h : a * b = b * a) :
+    br d a (br s b X) = br s b (br d a X) := by
+  simp only [br] at *
+  linear_combination (norm := words) (1 : R) • (h * X) + (-d*s : R) • (X * h)
 
-section Cross
+theorem br_br_left {s d : R} {X a b : A}
+    (h : b * X = X * b) :
+    br d (br s X a) b = br s X (br d a b) := by
+  simp only [br] at *
+  linear_combination (norm := words) (-d : R) • (h * a) + (s : R) • (a * h)
 
-variable (hr : r * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 1) (hEF : E * F - F * E = r • (K - L))
-include hr hEF
+/-! ### Root vectors at two neighbours -/
 
-theorem F_y (he : e * F = F * e) (hKe : K * e = 𝐩 • (e * K)) (hLe : L * e = 𝐪 • (e * L)) :
-    F * br q E e - br q E e * F = e * L := by
-  rw [br]
-  linear_combination (norm := words) -(hEF * e) + 𝐩 • (e * hEF) + 𝐩 • (he * E) - E * he - r • hKe + r • hLe
-    + hr • (e * L)
+theorem root_two {p s : R} {X a b : A} (u2 : IsUnit (1 + p ^ 2))
+    (hab : a * b = s • (b * a))
+    (ha : S p X a = 0)
+    (hb : S p X b = 0) :
+    br p X a * br p X b = s • (br p X b * br p X a) := by
+  refine cancel u2 ?_
+  simp only [br, S] at *
+  linear_combination (norm := words) (-1 : R) • (ha * b) + (p^3 : R) • (hab * (X * X)) + (s : R) • (hb * a)
+    + (-p^3 - p : R) • (X * hab * X) + (p : R) • ((X * X) * hab) + (-p^2 : R) • (a * hb) + (p^2*s : R) • (b * ha)
 
-theorem E_z (hf : E * f = f * E) (hKf : K * f = 𝐪 • (f * K)) (hLf : L * f = 𝐩 • (f * L)) :
-    E * rb q F f - rb q F f * E = -(𝐪 • (f * K)) := by
-  rw [rb]
-  linear_combination (norm := words) f * hEF - 𝐪 • (hEF * f) + hf * F - 𝐪 • (F * hf) - (𝐪 * r) • hKf
-    + (𝐪 * r) • hLf - 𝐪 • (hr • (f * K)) - r • (qp q • (f * K)) + r • (qp q • (f * L))
+theorem root_two_double {p s : R} {X a b : A} (u3 : IsUnit (1 + p ^ 2 + p ^ 4)) (u4 : IsUnit (1 + p ^ 4))
+    (hab : a * b = s • (b * a))
+    (ha : S4 p X a = 0)
+    (hb : S4 p X b = 0) :
+    Y p X a * Y p X b = s • (Y p X b * Y p X a) := by
+  refine cancel (u3.mul u4) ?_
+  simp only [br, S4, Y] at *
+  linear_combination (norm := words) (-p^4 - p^2 - 1 : R) • (ha * (X * b))
+    + (p^6 + p^4 + p^2 + 1 : R) • (ha * (b * X)) + (p^8 : R) • (hab * (X * X * X * X))
+    + (p^4*s + p^2*s + s : R) • (hb * (X * a)) + (-p^6*s - p^4*s - p^2*s - s : R) • (hb * (a * X))
+    + (-p^2 : R) • (X * ha * b) + (-p^10 - p^8 - p^6 - p^4 : R) • (X * hab * (X * X * X)) + (p^2*s : R) • (X * hb * a)
+    + (p^10 + p^8 + 2*p^6 + p^4 + p^2 : R) • ((X * X) * hab * (X * X))
+    + (-p^8 - p^6 - p^4 - p^2 : R) • ((X * X * X) * hab * X) + (p^4 : R) • ((X * X * X * X) * hab)
+    + (-p^8 - p^6 - p^4 - p^2 : R) • ((X * a) * hb) + (p^8*s + p^6*s + p^4*s + p^2*s : R) • ((X * b) * ha)
+    + (p^6 : R) • (a * hb * X) + (p^8 + p^6 + p^4 : R) • ((a * X) * hb) + (-p^6*s : R) • (b * ha * X)
+    + (-p^8*s - p^6*s - p^4*s : R) • ((b * X) * ha)
 
-end Cross
+theorem root_mixed {p : R} {X a b : A} (u3 : IsUnit (1 + p ^ 2 + p ^ 4))
+    (hab : a * b = b * a)
+    (ha : S4 p X a = 0)
+    (hb : S p X b = 0) :
+    Y p X a * br p X b = br p X b * Y p X a := by
+  refine cancel u3 ?_
+  simp only [br, S, S4, Y] at *
+  linear_combination (norm := words) (-1 : R) • (ha * b) + (-p^5 : R) • (hab * (X * X * X))
+    + (p^2 + 1 : R) • (hb * (X * a)) + (-p^4 - p^2 - 1 : R) • (hb * (a * X))
+    + (p^6 + p^4 + p^2 : R) • (X * hab * (X * X)) + (p : R) • (X * hb * a)
+    + (-p^5 - p^3 - p : R) • ((X * X) * hab * X) + (p^2 : R) • ((X * X * X) * hab)
+    + (-p^5 - p^3 - p : R) • ((X * a) * hb) + (p^4 : R) • (a * hb * X) + (p^5 + p^3 : R) • ((a * X) * hb)
+    + (p^3 : R) • (b * ha)
 
-/-- `T_i` applied to `q⁻¹`-commutator of `E_j` and `E_i` gives `E_j`. -/
-theorem H_y (h : F * br q E e - br q E e * F = e * L) (hKy : K * br q E e = 𝐪 • (br q E e * K)) (hLK : L * K = 1) :
-    (F * K) * br q E e - 𝐪 • (br q E e * (F * K)) = 𝐪 • e := by
-  linear_combination (norm := words) F * hKy + 𝐪 • (h * K) + 𝐪 • (e * hLK)
+theorem S4_comm {p : R} {X a b : A} (hp : IsUnit (p))
+    (ha : S p X a = 0)
+    (hb : S p X b = 0) :
+    S4 p X (a * b - b * a) = 0 := by
+  refine cancel hp ?_
+  simp only [S, S4] at *
+  linear_combination (norm := words) (p^3 + p : R) • (ha * (X * b)) + (-p^4 - p^2 - 1 : R) • (ha * (b * X))
+    + (-p^3 - p : R) • (hb * (X * a)) + (p^4 + p^2 + 1 : R) • (hb * (a * X)) + (p^2 : R) • (X * ha * b)
+    + (-p^2 : R) • (X * hb * a) + (p^4 + p^2 + 1 : R) • ((X * a) * hb) + (-p^4 - p^2 - 1 : R) • ((X * b) * ha)
+    + (-p^2 : R) • (a * hb * X) + (-p^3 - p : R) • ((a * X) * hb) + (p^2 : R) • (b * ha * X)
+    + (p^3 + p : R) • ((b * X) * ha)
 
-theorem G_z (h : E * rb q F f - rb q F f * E = -(𝐪 • (f * K))) (hLz : L * rb q F f = 𝐪 • (rb q F f * L))
-    (hLf : L * f = 𝐩 • (f * L)) (hLK : L * K = 1) :
-    (L * E) * rb q F f - 𝐪 • (rb q F f * (L * E)) = -f := by
-  linear_combination (norm := words) L * h + hLz * E - 𝐪 • (hLf * K) - qp q • (f * (L * K)) - f * hLK
+theorem root_comm_eq {p : R} {X a b : A}
+    (ha : S p X a = 0)
+    (hb : S p X b = 0) :
+    (1 + p ^ 2) • (br p X a * br p X b - br p X b * br p X a) = p • (Y p X (a * b - b * a)) := by
+  simp only [br, S, Y] at *
+  linear_combination (norm := words) (-1 : R) • (ha * b) + (1 : R) • (hb * a) + (-p^2 : R) • (a * hb)
+    + (p^2 : R) • (b * ha)
 
-theorem S_H (hw : (F * K) * br q E e - 𝐪 • (br q E e * (F * K)) = 𝐪 • e) (he : e * F = F * e)
-    (hKe : K * e = 𝐩 • (e * K)) (h : S q e E = 0) :
-    S q (F * K) (br q E e) = 0 ∧ S q (br q E e) (F * K) = 0 :=
-  ⟨S_of_left q hw (by linear_combination (norm := words) 𝐪 • (F * hKe) - 𝐪 • (𝐩 • (he * K))),
-    S_of_right q hw (by linear_combination (norm := words) 𝐪 • e_y q h)⟩
+theorem root_skew {p : R} {X a b : A} (u3 : IsUnit (1 + p ^ 2 + p ^ 4))
+    (hab : p ^ 2 • (a * b) = b * a)
+    (ha : S p X a = 0)
+    (hb : S4 p X b = 0) :
+    p ^ 2 • (br p X a * Y p X b) = Y p X b * br p X a := by
+  refine cancel u3 ?_
+  simp only [br, S, S4, Y] at *
+  linear_combination (norm := words) (-p^4 - p^2 : R) • (ha * (X * b)) + (p^6 + p^4 + p^2 : R) • (ha * (b * X))
+    + (-p^5 : R) • (hab * (X * X * X)) + (1 : R) • (hb * a) + (-p^3 : R) • (X * ha * b)
+    + (p^6 + p^4 + p^2 : R) • (X * hab * (X * X)) + (-p^5 - p^3 - p : R) • ((X * X) * hab * X)
+    + (p^2 : R) • ((X * X * X) * hab) + (p^5 + p^3 + p : R) • ((X * b) * ha) + (-p^5 : R) • (a * hb)
+    + (-p^4 : R) • (b * ha * X) + (-p^5 - p^3 : R) • ((b * X) * ha)
 
-theorem S_G (hw : (L * E) * rb q F f - 𝐪 • (rb q F f * (L * E)) = -f) (hf : E * f = f * E)
-    (hLf : L * f = 𝐩 • (f * L)) (h : S q f F = 0) :
-    S q (L * E) (rb q F f) = 0 ∧ S q (rb q F f) (L * E) = 0 :=
-  ⟨S_of_left q hw (by linear_combination (norm := words) -(L * hf) - hLf * E),
-    S_of_right q hw (by linear_combination (norm := words) -(f_z q h))⟩
+/-! ### The generators at `i` and a neighbour -/
 
-/-- `y(−x) − q⁻¹(−x)y = e`, for `x = FK`: this is `T_iT_j(E_i) = E_j`. -/
-theorem br_back {x y : A} (h : x * y - 𝐪 • (y * x) = 𝐪 • e) : br q y (-x) = e := by
-  rw [br]
-  linear_combination (norm := words) 𝐩 • h + qp q • (y * x) + qp q • e
-/-- `(−x)z − qz(−x) = f`, for `x = LE`: this is `T_iT_j(F_i) = F_j`. -/
-theorem rb_back {x z : A} (h : x * z - 𝐪 • (z * x) = -f) : rb q z (-x) = f := by
-  rw [rb]
-  linear_combination (norm := words) -h
+theorem F_br {p r : R} {E F K L e : A} (u1 : IsUnit (1 - p ^ 2)) (hr : r * (1 - p ^ 2) = p)
+    (hEF : E * F - F * E = r • (K - L))
+    (he : e * F = F * e)
+    (hKe : K * e = p • (e * K))
+    (heL : e * L = p • (L * e)) :
+    F * br p E e - br p E e * F = e * L := by
+  refine cancel u1 ?_
+  simp only [br] at *
+  linear_combination (norm := words) (-1 : R) • ((1 - p^2 : R) • (hEF * e) + (p : R) • (hKe)
+    + (p^3 - p : R) • (he * E) + (1 : R) • (heL) + (1 - p^2 : R) • (E * he) + (p^3 - p : R) • (e * hEF)
+    + (p : R) • (hr • (e * L)) + (1 : R) • (hr • (K * e)) + (-1 : R) • (hr • (L * e)) + (-p : R) • (hr • (e * K)))
+
+theorem F_br2 {p r : R} {E F K L e : A} (u1 : IsUnit (1 - p ^ 2)) (hr : r * (1 - p ^ 2) = p)
+    (hEF : E * F - F * E = r • (K - L))
+    (he : e * F = F * e)
+    (hKe : K * e = p ^ 2 • (e * K))
+    (heL : e * L = p ^ 2 • (L * e)) :
+    p • (F * br (p ^ 2) E e - br (p ^ 2) E e * F) = (1 + p ^ 2) • (e * L) := by
+  refine cancel u1 ?_
+  simp only [br] at *
+  linear_combination (norm := words) (-1 : R) • ((-p^3 + p : R) • (hEF * e) + (p^2 : R) • (hKe)
+    + (p^5 - p^3 : R) • (he * E) + (1 : R) • (heL) + (-p^3 + p : R) • (E * he) + (p^5 - p^3 : R) • (e * hEF)
+    + (p^3 : R) • (hr • (e * L)) + (p : R) • (hr • (K * e)) + (-p : R) • (hr • (L * e)) + (-p^3 : R) • (hr • (e * K)))
+
+theorem F_Y {p r : R} {E F K L e w : A} (u1 : IsUnit (1 - p ^ 2)) (hr : r * (1 - p ^ 2) = p)
+    (h : p • (F * w - w * F) = (1 + p ^ 2) • (e * L))
+    (hEF : E * F - F * E = r • (K - L))
+    (hw : w = E * e - p ^ 2 • (e * E))
+    (hK : K * w = w * K)
+    (hL : L * w = w * L)
+    (hLE : L * E = p ^ 2 • (E * L)) :
+    p • (F * (E * w - w * E) - (E * w - w * E) * F) = (1 + p ^ 2) • (w * L) := by
+  refine cancel u1 ?_
+  linear_combination (norm := words) (-1 : R) • ((1 - p^2 : R) • (h * E) + (-p^3 + p : R) • (hEF * w)
+    + (p^2 : R) • (hK) + (-p^2 : R) • (hL) + (1 - p^4 : R) • (hw * L) + (p^2 - 1 : R) • (E * h)
+    + (1 - p^4 : R) • (e * hLE) + (p^3 - p : R) • (w * hEF) + (p : R) • (hr • (w * L)) + (p : R) • (hr • (K * w))
+    + (-p : R) • (hr • (L * w)) + (-p : R) • (hr • (w * K)))
+
+theorem H_br {p : R} {F K L e y : A}
+    (h : F * y - y * F = e * L)
+    (hK : p • (K * y) = y * K)
+    (hLK : L * K = 1) :
+    p • (F * K * y) - y * (F * K) = e := by
+  linear_combination (norm := words) (1 : R) • (h * K) + (1 : R) • (F * hK) + (1 : R) • (e * hLK)
+
+theorem H_br2 {p : R} {F K L v y : A}
+    (h : p • (F * y - y * F) = (1 + p ^ 2) • (v * L))
+    (hK : K * y = y * K)
+    (hLK : L * K = 1) :
+    p • (F * K * y - y * (F * K)) = (1 + p ^ 2) • v := by
+  linear_combination (norm := words) (1 : R) • (h * K) + (p : R) • (F * hK) + (p^2 + 1 : R) • (v * hLK)
+
+theorem H_Y {p : R} {F K L v y : A}
+    (h : p • (F * y - y * F) = (1 + p ^ 2) • (v * L))
+    (hK : p ^ 2 • (K * y) = y * K)
+    (hLK : L * K = 1) :
+    p • (p ^ 2 • (F * K * y) - y * (F * K)) = (1 + p ^ 2) • v := by
+  linear_combination (norm := words) (1 : R) • (h * K) + (p : R) • (F * hK) + (p^2 + 1 : R) • (v * hLK)
+
+/-! ### Serre relations of `h = −T_i(E_i)` and a root vector -/
+
+theorem S_h_br {p : R} {e h y : A}
+    (h1 : p • (h * y) - y * h = e)
+    (h2 : h * e = p • (e * h)) :
+    S p h y = 0 := by
+  simp only [S] at *
+  linear_combination (norm := words) (-p : R) • (h1 * h) + (1 : R) • (h2) + (1 : R) • (h * h1)
+
+theorem S_br_h {p : R} {e h y : A}
+    (h1 : p • (h * y) - y * h = e)
+    (h2 : e * y = p • (y * e)) :
+    S p y h = 0 := by
+  simp only [S] at *
+  linear_combination (norm := words) (1 : R) • (h1 * y) + (1 : R) • (h2) + (-p : R) • (y * h1)
+
+theorem S4_h_Y {p : R} {e h v y : A} (hp : IsUnit (p))
+    (h1 : p • (p ^ 2 • (h * y) - y * h) = (1 + p ^ 2) • v)
+    (h2 : p • (h * v - v * h) = (1 + p ^ 2) • e)
+    (h3 : h * e = p ^ 2 • (e * h)) :
+    S4 p h y = 0 := by
+  refine cancel (hp.mul hp) ?_
+  simp only [S4] at *
+  linear_combination (norm := words) (p^3 : R) • (h1 * (h * h)) + (-p^4 - p^2 : R) • (h2 * h)
+    + (p^4 + 2*p^2 + 1 : R) • (h3) + (-p^3 - p : R) • (h * h1 * h) + (p^2 + 1 : R) • (h * h2)
+    + (p : R) • ((h * h) * h1)
+
+theorem S_Y_h {p : R} {h v y : A} (hp : IsUnit (p))
+    (h1 : p • (p ^ 2 • (h * y) - y * h) = (1 + p ^ 2) • v)
+    (h2 : p ^ 2 • (y * v) = v * y) :
+    S (p ^ 2) y h = 0 := by
+  refine cancel hp ?_
+  simp only [S] at *
+  linear_combination (norm := words) (1 : R) • (h1 * y) + (-p^2 - 1 : R) • (h2) + (-p^2 : R) • (y * h1)
+
+theorem S4_br_h {p : R} {e h y : A}
+    (h1 : p ^ 2 • (h * y) - y * h = e)
+    (h2 : p ^ 2 • (y * (y * e - e * y)) = (y * e - e * y) * y) :
+    S4 p y h = 0 := by
+  simp only [S4] at *
+  linear_combination (norm := words) (-1 : R) • (h1 * (y * y)) + (-1 : R) • (h2) + (p^2 + 1 : R) • (y * h1 * y)
+    + (-p^2 : R) • ((y * y) * h1)
+
+theorem e_br {p : R} {E e : A}
+    (h : S p e E = 0) :
+    e * br p E e = p • (br p E e * e) := by
+  simp only [br, S] at *
+  linear_combination (norm := words) (-1 : R) • (h)
+
+theorem E_br {p : R} {E e : A}
+    (h : S p E e = 0) :
+    p • (E * br p E e) = br p E e * E := by
+  simp only [br, S] at *
+  linear_combination (norm := words) (1 : R) • (h)
+
+theorem E_Y {p : R} {E e : A}
+    (h : S4 p E e = 0) :
+    p ^ 2 • (E * Y p E e) = Y p E e * E := by
+  simp only [br, S4, Y] at *
+  linear_combination (norm := words) (1 : R) • (h)
+
+theorem Y_br2 {p : R} {E e : A}
+    (h1 : S4 p E e = 0)
+    (h2 : S (p ^ 2) e E = 0) :
+    p ^ 2 • (Y p E e * br (p ^ 2) E e) = br (p ^ 2) E e * Y p E e := by
+  simp only [br, S, S4, Y] at *
+  linear_combination (norm := words) (-1 : R) • (h1 * e) + (p^2 : R) • (h2 * (E * E)) + (-p^2 - 1 : R) • (E * h2 * E)
+    + (1 : R) • ((E * E) * h2) + (p^2 : R) • (e * h1)
+
+theorem br_short {p : R} {E e : A}
+    (h1 : S4 p e E = 0)
+    (h2 : S (p ^ 2) E e = 0) :
+    p ^ 2 • (br (p ^ 2) E e * (br (p ^ 2) E e * e - e * br (p ^ 2) E e)) = (br (p ^ 2) E e * e - e * br (p ^ 2) E e) * br (p ^ 2) E e := by
+  simp only [br, S, S4] at *
+  linear_combination (norm := words) (-p^2 : R) • (h1 * E) + (1 : R) • (h2 * (e * e)) + (1 : R) • (E * h1)
+    + (-p^2 - 1 : R) • (e * h2 * e) + (p^2 : R) • ((e * e) * h2)
 
 /-! ### Commutators of `E`'s and `F`'s -/
 
-theorem y_G (hE : E * br q E e = 𝐪 • (br q E e * E)) (hLy : L * br q E e = 𝐩 • (br q E e * L)) :
-    br q E e * (L * E) = (L * E) * br q E e := by
-  linear_combination (norm := words) -(L * hE) - 𝐪 • (hLy * E) - qp q • (br q E e * (L * E))
+theorem H_G {p r : R} {E F K L : A}
+    (hEF : E * F - F * E = r • (K - L))
+    (hKL : K * L = 1)
+    (hLK : L * K = 1)
+    (hLE : L * E = p ^ 2 • (E * L))
+    (hFL : F * L = p ^ 2 • (L * F)) :
+    F * K * (L * E) - L * E * (F * K) = r • (L - K) := by
+  linear_combination (norm := words) (-1 : R) • (hEF) + (-1 : R) • (hLE * (F * K)) + (1 : R) • (E * hFL * K)
+    + (-1 : R) • ((E * F) * hLK) + (1 : R) • (F * hKL * E)
 
-theorem H_z (hF : F * rb q F f = 𝐪 • (rb q F f * F)) (hKz : K * rb q F f = 𝐩 • (rb q F f * K)) :
-    (F * K) * rb q F f = rb q F f * (F * K) := by
-  linear_combination (norm := words) F * hKz + 𝐩 • (hF * K) + qp q • (rb q F f * (F * K))
+theorem y_G {p : R} {E L y : A} (hp : IsUnit (p))
+    (h1 : p • (E * y) = y * E)
+    (h2 : L * y = p • (y * L)) :
+    y * (L * E) = L * E * y := by
+  refine cancel hp ?_
+  linear_combination (norm := words) (-1 : R) • (h2 * E) + (-1 : R) • (L * h1)
 
-/-- The two root vectors at different neighbours of `i` commute. -/
-theorem y_z_ne (h : F * br q E e - br q E e * F = e * L) (hEg : E * g = g * E) (heg : e * g = g * e)
-    (hLg : L * g = 𝐩 • (g * L)) : br q E e * rb q F g = rb q F g * br q E e := by
-  have hyg : br q E e * g = g * br q E e := by
-    rw [br]; linear_combination (norm := words) E * heg + hEg * e - 𝐩 • (e * hEg) - 𝐩 • (heg * E)
-  generalize br q E e = y at *
-  rw [rb]
-  linear_combination (norm := words) hyg * F - g * h - 𝐪 • (F * hyg) + 𝐪 • (h * g) + 𝐪 • (e * hLg)
-    + qp q • (e * (g * L)) + heg * L
+theorem y_z_ne {p : R} {F L g v y : A}
+    (h : F * y - y * F = v * L)
+    (hy : y * g = g * y)
+    (hv : v * g = g * v)
+    (hL : L * g = p • (g * L)) :
+    y * (p • (g * F) - F * g) = (p • (g * F) - F * g) * y := by
+  linear_combination (norm := words) (1 : R) • (h * g) + (p : R) • (hv * L) + (p : R) • (hy * F) + (-1 : R) • (F * hy)
+    + (-p : R) • (g * h) + (1 : R) • (v * hL)
 
-/-- `[y, z] = r(Kk − lL)`. -/
-theorem y_z (hr : r * (𝐪 - 𝐩) = 1) (hEF : E * F - F * E = r • (K - L)) (hef : e * f - f * e = r • (k - l))
-    (h : F * br q E e - br q E e * F = e * L) (hf : E * f = f * E)
-    (hkE : k * E = 𝐩 • (E * k)) (hlE : l * E = 𝐪 • (E * l)) (hkF : k * F = 𝐪 • (F * k))
-    (hLf : L * f = 𝐩 • (f * L)) (hLk : L * k = k * L) :
-    br q E e * rb q F f - rb q F f * br q E e = r • (K * k - l * L) := by
-  have hB : br q E e * f - f * br q E e = 𝐩 • (E * k) := by
-    rw [br]
-    linear_combination (norm := words) E * hef + hf * e - 𝐩 • (e * hf) - 𝐩 • (hef * E) - (𝐩 * r) • hkE
-      + (𝐩 * r) • hlE + 𝐩 • (hr • (E * k)) - r • (qp q • (E * k)) + r • (qp q • (E * l))
-  generalize br q E e = y at *
-  rw [rb]
-  linear_combination (norm := words) hB * F - f * h + 𝐪 • (h * f) - 𝐪 • (F * hB) + 𝐩 • (E * hkF) + 𝐪 • (e * hLf)
-    + qp q • (E * (F * k)) + qp q • (e * (f * L)) - qp q • (F * (E * k)) + hEF * k + hef * L - r • hLk
+theorem y_f {p s : R} {E e f k l : A}
+    (hef : e * f - f * e = s • (k - l))
+    (hEf : E * f = f * E)
+    (hkE : k * E = p • (E * k))
+    (hEl : E * l = p • (l * E)) :
+    br p E e * f - f * br p E e = (s * (1 - p ^ 2)) • (E * k) := by
+  simp only [br] at *
+  linear_combination (norm := words) (1 : R) • (hEf * e) + (-s : R) • (hEl) + (-p : R) • (hef * E)
+    + (-p*s : R) • (hkE) + (1 : R) • (E * hef) + (-p : R) • (e * hEf)
 
-/-- `[FK, LE] = r(L − K)`. -/
-theorem H_G (hEF : E * F - F * E = r • (K - L)) (hLE : L * E = 𝐩 ^ 2 • (E * L)) (hLF : L * F = 𝐪 ^ 2 • (F * L))
-    (hKL : K * L = 1) (hLK : L * K = 1) : (F * K) * (L * E) - (L * E) * (F * K) = r • (L - K) := by
-  have h2 : 𝐪 ^ 2 * 𝐩 ^ 2 = 1 := by rw [← mul_pow, qp, one_pow]
-  linear_combination (norm := words) F * hKL * E - hLE * (F * K) - 𝐩 ^ 2 • (E * hLF * K)
-    - (𝐪 ^ 2 * 𝐩 ^ 2 : R) • (E * F * hLK) - h2 • (E * F) - hEF
+theorem y_z {p r s : R} {E F K L e f k l y : A} (hr : r * (1 - p ^ 2) = p)
+    (h1 : F * y - y * F = e * L)
+    (h2 : y * f - f * y = (s * (1 - p ^ 2)) • (E * k))
+    (hEF : E * F - F * E = r • (K - L))
+    (hef : e * f - f * e = s • (k - l))
+    (hkF : p • (k * F) = F * k)
+    (hLf : L * f = p • (f * L))
+    (hlL : l * L = L * l)
+    (hkL : k * L = L * k) :
+    y * (p • (f * F) - F * f) - (p • (f * F) - F * f) * y = (p * s) • (K * k - L * l) := by
+  linear_combination (norm := words) (1 : R) • (h1 * f) + (p : R) • (h2 * F) + (-p^2*s + s : R) • (hEF * k)
+    + (p : R) • (hef * L) + (p*s : R) • (hkL) + (-p*s : R) • (hlL) + (-p^2*s + s : R) • (E * hkF)
+    + (-1 : R) • (F * h2) + (1 : R) • (e * hLf) + (-p : R) • (f * h1) + (s : R) • (hr • (K * k))
+    + (-s : R) • (hr • (L * k))
 
-/-! ### Three vertices -/
+theorem e_x {p s : R} {F e f k l : A}
+    (hef : e * f - f * e = s • (k - l))
+    (he : e * F = F * e)
+    (hkF : p ^ 2 • (k * F) = F * k)
+    (hlF : l * F = p ^ 2 • (F * l)) :
+    e * (p ^ 2 • (f * F) - F * f) - (p ^ 2 • (f * F) - F * f) * e = (s * (1 - p ^ 4)) • (F * l) := by
+  linear_combination (norm := words) (-1 : R) • (he * f) + (p^2 : R) • (hef * F) + (s : R) • (hkF)
+    + (-p^2*s : R) • (hlF) + (-1 : R) • (F * hef) + (p^2 : R) • (f * he)
 
-/-- The Serre relation without `q⁻¹`. -/
-theorem S_poly {x y : A} (h : S q x y = 0) :
-    𝐪 • (x * x * y) - (𝐪 ^ 2 + 1 : R) • (x * y * x) + 𝐪 • (y * (x * x)) = 0 := by
-  rw [S] at h
-  linear_combination (norm := words) 𝐪 • h + qp q • (x * (y * x))
+theorem E_x {p r : R} {E F K L f : A} (u1 : IsUnit (1 - p ^ 2)) (hr : r * (1 - p ^ 2) = p)
+    (hEF : E * F - F * E = r • (K - L))
+    (hEf : E * f = f * E)
+    (hKf : p ^ 2 • (K * f) = f * K)
+    (hLf : L * f = p ^ 2 • (f * L)) :
+    p ^ 2 • (E * (p ^ 2 • (f * F) - F * f) - (p ^ 2 • (f * F) - F * f) * E) = (-(r * (1 - p ^ 4))) • (f * K) := by
+  refine cancel u1 ?_
+  linear_combination (norm := words) (-1 : R) • ((-p^4 + p^2 : R) • (hEF * f) + (p^6 - p^4 : R) • (hEf * F)
+    + (p : R) • (hKf) + (-p^3 : R) • (hLf) + (-p^4 + p^2 : R) • (F * hEf) + (p^6 - p^4 : R) • (f * hEF)
+    + (-1 : R) • (hr • (f * K)) + (p^2 : R) • (hr • (K * f)) + (-p^2 : R) • (hr • (L * f))
+    + (p^4 : R) • (hr • (f * L)))
 
-theorem smul_br (x y : A) : 𝐪 • br q x y = 𝐪 • (x * y) - y * x := by
-  rw [br]; linear_combination (norm := module) -(qp q • (y * x))
+theorem w_x {p r s : R} {E F K L e f k l w x : A} (hr : r * (1 - p ^ 2) = p)
+    (hw : w = E * e - p ^ 2 • (e * E))
+    (he : e * x - x * e = (s * (1 - p ^ 4)) • (F * l))
+    (hE : p ^ 2 • (E * x - x * E) = (-(r * (1 - p ^ 4))) • (f * K))
+    (hEF : E * F - F * E = r • (K - L))
+    (hef : e * f - f * e = s • (k - l))
+    (hKe : K * e = p ^ 2 • (e * K))
+    (hEl : E * l = p ^ 2 • (l * E))
+    (hkK : k * K = K * k)
+    (hlK : l * K = K * l) :
+    p ^ 2 • (w * x - x * w) = (p ^ 2 * r * s * (1 - p ^ 4)) • (K * k - L * l) := by
+  linear_combination (norm := words) (1 : R) • (hE * e) + (-p^6*s + p^2*s : R) • (hEF * l) + (-p^4 : R) • (he * E)
+    + (p^5 + p^3 : R) • (hef * K) + (p^5*s + p^3*s : R) • (hkK) + (-p^5*s - p^3*s : R) • (hlK) + (p^2 : R) • (hw * x)
+    + (p^2 : R) • (E * he) + (-p^6*s + p^2*s : R) • (F * hEl) + (-p^2 : R) • (e * hE) + (-p^3 - p : R) • (f * hKe)
+    + (-p^2 : R) • (x * hw) + (-p^4*s - p^2*s : R) • (hr • (K * k)) + (-p^2 - 1 : R) • (hr • (f * K * e))
+    + (p^4*s + p^2*s : R) • (hr • (K * l)) + (p^4 + p^2 : R) • (hr • (e * f * K))
 
-theorem unit_cancel {c : R} (hc : IsUnit c) {M : Type*} [AddCommGroup M] [Module R M] {x : M} (h : c • x = 0) :
-    x = 0 := by
-  obtain ⟨u, rfl⟩ := hc
-  rw [← one_smul R x, ← u.inv_mul, mul_smul, h, smul_zero]
+theorem w_f {p s : R} {E e f k l : A}
+    (hef : e * f - f * e = s • (k - l))
+    (hEf : E * f = f * E)
+    (hkE : k * E = p ^ 2 • (E * k))
+    (hEl : E * l = p ^ 2 • (l * E)) :
+    br (p ^ 2) E e * f - f * br (p ^ 2) E e = (s * (1 - p ^ 4)) • (E * k) := by
+  simp only [br] at *
+  linear_combination (norm := words) (1 : R) • (hEf * e) + (-s : R) • (hEl) + (-p^2 : R) • (hef * E)
+    + (-p^2*s : R) • (hkE) + (1 : R) • (E * hef) + (-p^2 : R) • (e * hEf)
 
-variable (h2 : IsUnit (1 + (q : R) ^ 2)) {X a b : A}
-include h2
+theorem Y_x {p r s : R} {E K L f k l w x : A} (hr : r * (1 - p ^ 2) = p)
+    (h1 : p ^ 2 • (w * x - x * w) = (p ^ 2 * r * s * (1 - p ^ 4)) • (K * k - L * l))
+    (hE : p ^ 2 • (E * x - x * E) = (-(r * (1 - p ^ 4))) • (f * K))
+    (hwf : w * f - f * w = (s * (1 - p ^ 4)) • (E * k))
+    (hKw : K * w = w * K)
+    (hkE : k * E = p ^ 2 • (E * k))
+    (hKE : p ^ 2 • (K * E) = E * K)
+    (hEl : E * l = p ^ 2 • (l * E))
+    (hLE : L * E = p ^ 2 • (E * L))
+    (hkK : k * K = K * k) :
+    p ^ 2 • ((E * w - w * E) * x - x * (E * w - w * E)) = (r * s * (1 - p ^ 4) ^ 2) • (E * (K * k)) := by
+  linear_combination (norm := words) (-1 : R) • (h1 * E) + (1 : R) • (hE * w) + (-p^5*s - p^3*s : R) • (hKE * k)
+    + (p^3*s + p*s : R) • (hLE * l) + (p^3 + p : R) • (hwf * K) + (1 : R) • (E * h1)
+    + (-p^7*s - p^5*s + p^3*s + p*s : R) • (E * hkK) + (-p^5*s - p^3*s : R) • (K * hkE)
+    + (-p^3*s - p*s : R) • (L * hEl) + (-p^3 - p : R) • (f * hKw) + (-1 : R) • (w * hE)
+    + (p^6*s + 2*p^4*s - s : R) • (hr • (E * K * k)) + (-p^4*s - p^2*s : R) • (hr • (K * k * E))
+    + (p^4*s + p^2*s : R) • (hr • (L * l * E)) + (-p^2 - 1 : R) • (hr • (f * K * w))
+    + (-p^4*s - p^2*s : R) • (hr • (E * L * l)) + (p^2 + 1 : R) • (hr • (w * f * K))
 
-/-- Two neighbours `a`, `b` of `X` that commute have commuting root vectors. -/
-theorem root_comm (hab : a * b = b * a) (h1 : S q X a = 0) (h3 : S q X b = 0) :
-    br q X a * br q X b = br q X b * br q X a := by
-  have h1' := S_poly q h1
-  have h3' := S_poly q h3
-  have key : (𝐪 • br q X a) * (𝐪 • br q X b) - (𝐪 • br q X b) * (𝐪 • br q X a) = 0 := by
-    refine unit_cancel (R := R) h2 (M := A) ?_
-    rw [smul_br q, smul_br q]
-    linear_combination (norm := words) (-𝐪 ^ 2 : R) • (h1' * (b))
-      + (1 : R) • ((b) * h1')
-      + (𝐪 ^ 2 : R) • (h3' * (a))
-      + (-1 : R) • ((a) * h3')
-      + (𝐪 : R) • (hab * (X * X))
-      + (-𝐪 ^ 3 - 𝐪 : R) • ((X) * hab * (X))
-      + (𝐪 ^ 3 : R) • ((X * X) * hab)
-  have : (𝐪 * 𝐪 : R) • (br q X a * br q X b - br q X b * br q X a) = 0 := by
-    rw [← key]; words
-  exact sub_eq_zero.1 (unit_cancel (R := R) (M := A) (q.isUnit.mul q.isUnit) this)
+theorem Y_z {p r : R} {E F K L k l w x y : A} (u1 : IsUnit (1 - p ^ 2)) (hr : r * (1 - p ^ 2) = p)
+    (h1 : p • (F * y - y * F) = (1 + p ^ 2) • (w * L))
+    (h2 : y * x - x * y = (p * (1 + p ^ 2)) • (E * (K * k)))
+    (h3 : w * x - x * w = (p ^ 2 * r) • (K * k - L * l))
+    (hEF : E * F - F * E = r • (K - L))
+    (hKF : K * F = p ^ 2 • (F * K))
+    (hkF : p ^ 2 • (k * F) = F * k)
+    (hLx : L * x = x * L)
+    (hLk : L * k = k * L)
+    (hLK : L * K = 1)
+    (hKL : K * L = 1)
+    (hLl : L * l = l * L) :
+    p • (y * (x * F - F * x) - (x * F - F * x) * y) = (r * (1 + p ^ 2) * p ^ 2) • (K * (K * k) - L * (L * l)) := by
+  refine cancel u1 ?_
+  linear_combination (norm := words) (-1 : R) • ((p^2 - 1 : R) • (h1 * x) + (p^3 - p : R) • (h2 * F)
+    + (p^4 - 1 : R) • (h3 * L) + (p^6 - p^2 : R) • (hEF * (K * k)) + (-p^5 - p^3 : R) • (hKL * k)
+    + (p^5 + p^3 : R) • (hLK * k) + (p^4 - 1 : R) • (E * hKF * k) + (p^4 - 1 : R) • ((E * K) * hkF)
+    + (-p^3 + p : R) • (F * h2) + (p^5 + p^3 : R) • (K * hLk) + (-p^5 - p^3 : R) • (L * hLl)
+    + (p^4 - 1 : R) • (w * hLx) + (1 - p^2 : R) • (x * h1) + (-p^4 - p^2 : R) • (hr • (L * L * l))
+    + (-p^4 - p^2 : R) • (hr • (K * k * L)) + (p^4 + p^2 : R) • (hr • (L * l * L))
+    + (p^4 + p^2 : R) • (hr • (L * K * k)))
 
-/-- **The Serre relation of a chain** `X − a − b`. -/
-theorem root_serre (hXb : X * b = b * X) (h1 : S q X a = 0) (h3 : S q a b = 0) : S q (br q X a) b = 0 := by
-  have h1' := S_poly q h1
-  have h3' := S_poly q h3
-  have key : 𝐪 • ((𝐪 • br q X a) * (𝐪 • br q X a) * b) - (𝐪 ^ 2 + 1 : R) • ((𝐪 • br q X a) * b * (𝐪 • br q X a))
-      + 𝐪 • (b * ((𝐪 • br q X a) * (𝐪 • br q X a))) = 0 := by
-    refine unit_cancel (R := R) h2 (M := A) ?_
-    rw [smul_br q]
-    linear_combination (norm := words) (-𝐪 ^ 4 : R) • (hXb * (X * a * a))
-      + (-𝐪 ^ 4 : R) • ((X) * hXb * (a * a))
-      + (𝐪 ^ 6 + 2 * 𝐪 ^ 4 + 𝐪 ^ 2 : R) • ((X * a) * hXb * (a))
-      + (-𝐪 ^ 4 - 𝐪 ^ 2 : R) • ((X * a * a) * hXb)
-      + (𝐪 ^ 3 + 𝐪 : R) • ((a) * hXb * (X * a))
-      + (-𝐪 ^ 5 - 𝐪 ^ 3 : R) • ((a * X) * hXb * (a))
-      + (𝐪 ^ 4 + 𝐪 ^ 2 : R) • (hXb * (a * a * X))
-      + (-𝐪 ^ 4 - 2 * 𝐪 ^ 2 - 1 : R) • ((a) * hXb * (a * X))
-      + (𝐪 ^ 2 : R) • ((a * a) * hXb * (X))
-      + (𝐪 ^ 2 : R) • ((a * a * X) * hXb)
-      + (-𝐪 ^ 3 : R) • (h1' * (a * b))
-      + (-𝐪 : R) • ((a) * h1' * (b))
-      + (𝐪 ^ 2 + 1 : R) • ((a * b) * h1')
-      + (𝐪 ^ 4 + 𝐪 ^ 2 : R) • (h1' * (b * a))
-      + (-𝐪 ^ 3 : R) • ((b) * h1' * (a))
-      + (-𝐪 : R) • ((b * a) * h1')
-      + (𝐪 : R) • (h3' * (X * X))
-      + (-𝐪 ^ 3 - 𝐪 : R) • ((X) * h3' * (X))
-      + (𝐪 ^ 3 : R) • ((X * X) * h3')
-  have : (𝐪 * 𝐪 * 𝐪) • S q (br q X a) b = 0 := by
-    rw [← key, S]
-    linear_combination (norm := words) -((𝐪 * 𝐪 : R) • (qp q • (br q X a * (b * br q X a))))
-  exact unit_cancel (R := R) (M := A) ((q.isUnit.mul q.isUnit).mul q.isUnit) this
+/-! ### Identities behind the braid relations -/
 
-omit h2 in
-theorem root_serre' (hXb : X * b = b * X) (h3 : S q b a = 0) : S q b (br q X a) = 0 := by
-  rw [S] at h3 ⊢; rw [br]
-  linear_combination (norm := words) (𝐪 + 𝐩 : R) • (hXb * (a * b))
-      + (-𝐩 : R) • ((a) * hXb * (b))
-      + (-𝐩 : R) • ((a * b) * hXb)
-      + (-1 : R) • (hXb * (b * a))
-      + (-1 : R) • ((b) * hXb * (a))
-      + (𝐪 * 𝐩 + 𝐩 ^ 2 : R) • ((b * a) * hXb)
-      + (-𝐩 : R) • (h3 * (X))
-      + (1 : R) • ((X) * h3)
+theorem br_h {p : R} {e h y : A}
+    (h0 : p • (h * y) - y * h = e) :
+    br p y (-h) = e := by
+  simp only [br] at *
+  linear_combination (norm := words) (1 : R) • (h0)
+
+theorem braid_double {p : R} {i j m : A}
+    (hjm : j * m = m * j)
+    (h1 : S p j i = 0) :
+    p • (Y p j (Y p i m)) = (1 + p ^ 2) • (Y p (br p j i) m) := by
+  simp only [br, S, Y] at *
+  linear_combination (norm := words) (1 : R) • (h1 * (i * m)) + (-p^2 - 1 : R) • (h1 * (m * i))
+    + (-p^5 - p^3 : R) • (hjm * (i * i * j)) + (p^3 : R) • (hjm * (j * i * i)) + (p^2 : R) • (i * h1 * m)
+    + (p^6 + 2*p^4 + p^2 : R) • (i * hjm * (i * j)) + (-p^5 - p^3 : R) • (i * hjm * (j * i))
+    + (-p^3 : R) • ((i * i) * hjm * j) + (-p^3 : R) • ((i * i * j) * hjm) + (p^3 + p : R) • ((i * j) * hjm * i)
+    + (-p^4 - p^2 : R) • ((i * m) * h1) + (p^3 : R) • (j * hjm * (i * i))
+    + (-p^4 - 2*p^2 - 1 : R) • ((j * i) * hjm * i) + (p^3 + p : R) • ((j * i * i) * hjm) + (p^2 : R) • (m * h1 * i)
+    + (p^4 : R) • ((m * i) * h1)
+
+theorem braid_long {p : R} {i j m : A} (u4 : IsUnit (1 + p ^ 4))
+    (hjm : j * m = m * j)
+    (h1 : S (p ^ 2) i j = 0)
+    (h2 : S (p ^ 2) i m = 0) :
+    br (p ^ 2) (br (p ^ 2) i j * j - j * br (p ^ 2) i j) (br (p ^ 2) i m) = br (p ^ 2) i (br (p ^ 2) (Y p j i) m) := by
+  refine cancel u4 ?_
+  simp only [br, S, Y] at *
+  linear_combination (norm := words) (-p^2 - 1 : R) • (h1 * (j * m)) + (-p^4 + p^2 : R) • (h2 * (j * j))
+    + (-p^6 + p^4 : R) • (hjm * (j * i * i)) + (p^8 - p^6 + p^4 - p^2 : R) • (i * hjm * (j * i))
+    + (-p^6 + p^4 : R) • ((i * i) * hjm * j) + (-p^6 + p^4 : R) • ((i * i * j) * hjm)
+    + (p^8 - p^6 + p^4 - p^2 : R) • ((i * j) * hjm * i) + (p^2 + 1 : R) • (j * h1 * m)
+    + (-p^6 + p^4 : R) • (j * hjm * (i * i)) + (p^4 - p^2 : R) • ((j * j) * h2) + (p^6 + p^4 : R) • (m * h1 * j)
+    + (-p^6 - p^4 : R) • ((m * j) * h1)
+
+theorem braid_short {p : R} {i j m : A}
+    (him : i * m = m * i)
+    (h1 : S p j m = 0) :
+    br p j (br p (br (p ^ 2) i j) m) = br p (br (p ^ 2) j i) (br p j m) := by
+  simp only [br, S] at *
+  linear_combination (norm := words) (-p : R) • (h1 * i) + (-p^2 : R) • (him * (j * j)) + (p : R) • (i * h1)
+    + (p^3 + p : R) • (j * him * j) + (-p^2 : R) • ((j * j) * him)
 
 end QuantumWeight.PBWCrystal.Lusztig
