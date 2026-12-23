@@ -27,7 +27,7 @@ export default definition({
       body:
         "Item 3 is the dualizing property of Yekutieli and Zhang. It replaces a duality for all finitely generated bimodules " +
         "whose terms were not defined; for $\\mathcal{O}_q(\\mathrm{SU}(2))$ such a duality is `thm:van-den-bergh-duality-oq-su2`. " +
-        "The Lean definition has all three conditions, for a complex with one nonzero term over a semisimple base ring; complexes " +
+        "The Lean definition has all three conditions, for a complex whose one nonzero term is flat over the base ring; complexes " +
         "with more than one nonzero term are not covered. `thm:rigid-dualizing-examples` gives two examples.",
     },
   ],

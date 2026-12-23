@@ -75,7 +75,7 @@ from datetime import datetime, timezone
 import mpmath
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL
+from q_parameter import Q_MP as _Q_CANONICAL
 from crt_markov import (
     markov_trace_symbolic_eval,
     _build_crossings,
@@ -221,7 +221,7 @@ if __name__ == "__main__":
     print("GB RESIDUE SPECTRAL SUM — Mittag-Leffler mass formula")
     print("=" * 80)
     mpmath.mp.dps = 50
-    q0 = mpmath.mpf(repr(_Q_CANONICAL))
+    q0 = _Q_CANONICAL
     print(f"q_0 = {q0}")
     print(f"Per prop:gb-residue-spectral-sum "
           f"(content/braids-and-knots/gb-residue-spectral-sum.md).\n")

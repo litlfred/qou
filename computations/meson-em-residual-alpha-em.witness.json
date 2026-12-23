@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:33:08.503923+00:00",
-  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "computedAt": "2026-12-23T09:40:17.486058+00:00",
+  "commitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "assertions": [
     {
       "name": "residual_in_em_window",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 48,
+  "durationMs": 114,
   "computation": "meson-em-residual-alpha-em",
   "scriptFile": "meson_em_residual_alpha_em.py",
-  "scriptHash": "68da6edab6b5",
-  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "scriptHash": "4e03cf87326f",
+  "scriptCommitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,13 @@
   "description": "Framework α_em⁻¹ = q·[9]_q·[10]_q = 137.036 (0.16% off CODATA). The 203 ppm m_K²/m_π² residual (49.5 MeV²) sits inside the χPT-EM window (LO α_em × {f_π², ⟨q̄q⟩²} spans 19–420 MeV²). α_em is the right SCALE; closure needs the NLO χPT matching via #1417's sinh/Coulomb channel.",
   "auditOnly": "docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md",
   "data": {
-    "alpha_em_inv_framework": 137.0359350939756,
-    "alpha_em_inv_codata": 137.035999177,
-    "framework_alpha_miss_pct": 4.6763642242149497e-05,
-    "residual_MeV2": 49.50809577229177,
-    "residual_over_pi_em_splitting": 0.03925608538850699,
+    "alpha_em_inv_framework": "137.0359350939756046587956899942268495803868671511",
+    "alpha_em_inv_codata": "137.035999177",
+    "framework_alpha_miss_pct": "0.000046763642240145640522493647399619319909889298128503",
+    "residual_MeV2": "49.508095772291767828609801371326290473629468616994",
+    "residual_over_pi_em_splitting": "0.03925608538850708412874393155877340477005807365865",
     "closest_em_candidate": "(α/π)·m_π²",
-    "closest_em_value_MeV2": 45.24829755697539,
+    "closest_em_value_MeV2": "45.248297556975390455582973600864668529617975694599",
     "conclusion": "α_em is the right scale; NLO χPT matching open"
   }
 }

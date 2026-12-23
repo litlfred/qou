@@ -65,8 +65,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 100
-
 # exact real-saddle ladder (C6 derivation, this branch) for the mu=0 control.
 KAPPA_EXACT_FORMS = {
     1: lambda: mp.mpf(11) / 108 * mp.sqrt(3) * mp.pi,
@@ -252,6 +250,11 @@ def control_stirling_numeric():
 
 
 def main():
+    with mp.workdps(100):
+        return _main_impl()
+
+
+def _main_impl():
     assertions = []
 
     def check(name, passed, **kw):

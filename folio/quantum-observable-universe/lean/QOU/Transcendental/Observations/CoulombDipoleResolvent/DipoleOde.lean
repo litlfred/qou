@@ -1,4 +1,4 @@
-import QOU.Transcendental.Observations.CoulombDipoleResolvent.ResolventOde
+import QOU.Transcendental.Observations.CoulombDipoleResolvent.CoupledOde
 
 /-!
 # The Coulomb dipole resolvent: `resS_ode`
@@ -21,26 +21,7 @@ theorem resS_ode {p κ : ℝ} (hp : 0 < p) (hκ : p < 2 * κ) {r : ℝ} (hr : 0 
       HasDerivAt χ' χ'' r ∧
       -χ'' + 2 / r ^ 2 * resS p κ r - 2 * p / r * resS p κ r + κ ^ 2 * resS p κ r = dip p r := by
   have hκ0 : 0 < κ := by linarith
-  have ht : |tS p κ| < 1 := by
-    have h := chart_abs (t := tS p κ) hp hκ0 (div_mul_cancel₀ _ (by positivity))
-    exact abs_lt.2 h
-  have hsc : κ * (1 + tS p κ) / (1 - tS p κ) = p := by
-    have h2 : 1 - tS p κ ≠ 0 := by
-      have := (abs_lt.1 ht).2; linarith
-    rw [div_eq_iff h2]
-    exact chart_scale (div_mul_cancel₀ _ (by positivity))
-  have h1 : 0 < 1 - tS p κ := by have := (abs_lt.1 ht).2; linarith
-  obtain ⟨χ', χ'', h, h', e⟩ := resolvent_ode (ν := 2) (β := p / κ) (κ := κ) ht
-    (by rw [div_lt_iff₀ hκ0]; linarith) hr
-  refine ⟨fun x => (1 - tS p κ) ^ 4 / (2 * κ) * χ' x, _, fun x hx => (h x hx).const_mul _,
-    h'.const_mul _, ?_⟩
-  rw [hsc, show -(2 * 2 : ℝ) = -((4:ℕ):ℝ) by norm_num, rpow_neg h1.le, rpow_natCast,
-    show (2:ℝ) - 1 = 1 by norm_num, rpow_one, div_mul_cancel₀ _ hκ0.ne'] at e
-  unfold resS dip
-  have h4 : (1 - tS p κ) ^ 4 ≠ 0 := by positivity
-  generalize chi 2 (p / κ) κ (tS p κ) r = X at *
-  have : (1 - tS p κ) ^ 4 / (2 * κ) * (2 * κ * ((1 - tS p κ) ^ 4)⁻¹ * (r * exp (-(p * r))))
-      = r * exp (-(p * r)) := by field_simp
-  rw [← this, ← e]; ring
+  have h := resC_ode (β := p / κ) hp hκ0 (by rw [div_lt_iff₀ hκ0]; linarith) hr
+  rwa [div_mul_cancel₀ _ hκ0.ne'] at h
 
 end QOU.Observations.CoulombDipoleResolvent

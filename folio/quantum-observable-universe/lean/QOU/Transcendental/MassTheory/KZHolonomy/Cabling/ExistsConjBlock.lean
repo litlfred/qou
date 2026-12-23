@@ -48,10 +48,11 @@ theorem exists_conj_block (hΩ : General.PairFourT Ω) (hρ : General.Equivarian
       (∀ j : Fin m, psiOf (m := len m k) (strandRep ρ) (strands Ω) κ (outerPerm (adjSwap j)) =
         C * (kzBraidRepOf (General.blockSum_fourT hΩ) κ (General.blockSum_equivariant hρ) (σ j) : A) *
           (C⁻¹ : Aˣ) * psiOf (m := len m k) (strandRep ρ) (strands Ω) κ 1) ∧
-      ∀ (a : Fin (m + 1)) (i : Fin k),
+      (∀ (a : Fin (m + 1)) (i : Fin k),
         psiOf (m := len m k) (strandRep ρ) (strands Ω) κ (innerPermAt a (adjSwap i)) =
         C * (kzBraidRepOf (innerRes_fourT hΩ a) κ (innerRes_equivariant hρ a) (σ i) : A) *
-          (C⁻¹ : Aˣ) * psiOf (m := len m k) (strandRep ρ) (strands Ω) κ 1 := by
+          (C⁻¹ : Aˣ) * psiOf (m := len m k) (strandRep ρ) (strands Ω) κ 1) ∧
+      ∀ Y : A, (∀ x y, Commute Y (Ω x y)) → Commute Y (C : A) := by
   have hD' : NonResonant (κ • clusterSum bk (strands Ω)) := by rwa [clusterSum_strands]
   have hz : Chamber (basePt (1 : Equiv.Perm (Fin (len m k + 1)))) :=
     fun x y hxy => by simpa [basePt] using hxy
@@ -68,7 +69,7 @@ theorem exists_conj_block (hΩ : General.PairFourT Ω) (hρ : General.Equivarian
       genFundOf (innerRes_fourT hΩ a) κ i 1 =
       (kzBraidRepOf (innerRes_fourT hΩ a) κ (innerRes_equivariant hρ a) (σ i) : A) :=
     fun a i => by rw [kzBraidRepOf_σ]; rfl
-  obtain ⟨C, hC⟩ := exists_conj_movers (strands_fourT hΩ) (strands_equivariant hρ) κ
+  obtain ⟨C, hC, hCc⟩ := exists_conj_movers (strands_fourT hΩ) (strands_equivariant hρ) κ
     isClustering_block hD' μ (U₀ := U)
     (by
       rintro (j | ⟨a, i⟩)
@@ -92,7 +93,7 @@ theorem exists_conj_block (hΩ : General.PairFourT Ω) (hρ : General.Equivarian
         rw [ei]
         exact (commute_inner hΩ hρ κ a i).symm.smul_right κ)
     hz
-  refine ⟨C, fun j => ?_, fun a i => ?_⟩
+  refine ⟨C, fun j => ?_, fun a i => ?_, fun Y hY => hCc Y fun _ _ => hY _ _⟩
   · rw [← eo]; exact hC (Sum.inl j)
   · rw [← ei]; exact hC (Sum.inr (a, i))
 

@@ -1,36 +1,33 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import MathlibExt.BorelStableGenerators
+import MathlibExt.ComplexHoms
 
 /-!
 # The statement of Borel's rank theorem
 
-For a number field `F` with `r₁` real and `r₂` complex places, Borel proved that the rational
-K-groups of the ring of integers are finite-dimensional, that `K_{2n}(𝓞 F)_ℚ = 0` for `n ≥ 1`,
-and that for `n ≥ 2`
+For a commutative ring `R` let `r₁` be the number of ring homomorphisms `R → ℂ` with real values,
+and `r₂` the number of pairs of complex conjugate ones without
+(`ComplexHoms.realCount`, `ComplexHoms.pairCount`). `KTheory.BorelRankTheorem R` is the statement
+that `K_{2n}(R)_ℚ = 0` for `n ≥ 1`, and that for `n ≥ 2` the space `K_{2n-1}(R)_ℚ` has finite dimension
 
-  `dim K_{2n-1}(𝓞 F)_ℚ = r₂` for `n` even, and `r₁ + r₂` for `n` odd.
+  `r₂` for `n` even, and `r₁ + r₂` for `n` odd.
 
-This file gives that theorem as a proposition, `KTheory.BorelRankTheorem F`.  **It is a statement
-and is not proved here**: the proof is cited (Borel 1974), and any result that uses it has to take
-it as a hypothesis.  By `KTheory.hasBorelRanks_iff_hasStableGenerators` it is equivalent to the
-existence of bases indexed by Borel's stable generators.  Degree `1` is excluded because the
-formula fails there: `K_1(𝓞 F) = (𝓞 F)ˣ` (Bass, Milnor and Serre), of rank `r₁ + r₂ - 1` by
-Dirichlet's unit theorem.
+Borel proved it for the ring of integers of a number field, where `r₁` and `r₂` are the numbers of
+real and of complex places (`ComplexHoms.counts_eq`). `QOU.MathlibExt.BorelRankTheorem` proves it for
+every domain of characteristic zero that is finite over `ℤ`, and for its field of fractions. Degree
+`1` is excluded because the formula fails there: `K_1(𝓞 F) = (𝓞 F)ˣ` (Bass, Milnor and Serre), of rank
+`r₁ + r₂ - 1` by Dirichlet's unit theorem.
 
-The groups are the primitive parts of `H_m(GL(𝓞 F); ℚ)` (`KTheory.RationalK`), which is the form
-in which Borel computes them; `MathlibExt.RationalKGroup` says how they relate to Quillen's groups.
+The groups are the primitive parts of `H_m(GL(R); ℚ)` (`KTheory.RationalK`), which is the form in which
+Borel computes them; `MathlibExt.RationalKGroup` says how they relate to Quillen's groups.
 
 References:
 - Borel (1974), *Stable real cohomology of arithmetic groups*, Ann. Sci. ÉNS 7, 235-272.
 -/
 
-open NumberField NumberField.InfinitePlace
-
 namespace KTheory
 
-/-- The proposition that Borel's rank theorem holds for the number field `F`.  A statement only:
-its proof is cited, not formalised. -/
-def BorelRankTheorem (F : Type) [Field F] [NumberField F] : Prop :=
-  HasBorelRanks (𝓞 F) (nrRealPlaces F) (nrComplexPlaces F)
+/-- The proposition that Borel's rank formula holds for the commutative ring `R`. -/
+def BorelRankTheorem (R : Type) [CommRing R] : Prop :=
+  HasBorelRanks R (ComplexHoms.realCount R) (ComplexHoms.pairCount R)
 
 end KTheory
