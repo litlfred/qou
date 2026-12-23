@@ -15,7 +15,8 @@
   "title": "The rigid dualizing complex of $\\mathcal{O}_q(\\mathrm{SU}(2))$ in small cases",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2"
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
   "tags": [
