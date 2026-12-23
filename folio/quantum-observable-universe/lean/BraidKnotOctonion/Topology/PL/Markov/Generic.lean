@@ -45,27 +45,27 @@ structure InGeneral : Prop where
       ((angDataNext M σ D p k).1 - (angDataNext M σ D q k).1) * ((D p' k).1 - (D q' k).1) ≠ 0
 
 /-- The place of the data after half-plane `k`. -/
-def nx (hM : 0 < M) (p : Fin (m + 1)) (k : Fin M) : Fin (m + 1) × Fin M :=
+def nextPos (hM : 0 < M) (p : Fin (m + 1)) (k : Fin M) : Fin (m + 1) × Fin M :=
   if h : k.val + 1 < M then (p, ⟨k + 1, h⟩) else (σ p, ⟨0, hM⟩)
 
 variable {M σ D}
 
-lemma nx_ne (hM : 3 ≤ M) (p : Fin (m + 1)) (k : Fin M) : (nx M σ (by omega) p k).2 ≠ k := by
-  unfold nx
+lemma nextPos_ne (hM : 3 ≤ M) (p : Fin (m + 1)) (k : Fin M) : (nextPos M σ (by omega) p k).2 ≠ k := by
+  unfold nextPos
   split_ifs with h
   · intro e; have := congrArg Fin.val e; simp at this
   · intro e; have := congrArg Fin.val e; simp at this; omega
 
-lemma nx_inj (hM : 0 < M) {p q : Fin (m + 1)} {k : Fin M} (h : nx M σ hM p k = nx M σ hM q k) :
+lemma nextPos_inj (hM : 0 < M) {p q : Fin (m + 1)} {k : Fin M} (h : nextPos M σ hM p k = nextPos M σ hM q k) :
     p = q := by
-  unfold nx at h
+  unfold nextPos at h
   split_ifs at h with h1
   · exact congrArg Prod.fst h
   · exact σ.injective (congrArg Prod.fst h)
 
 lemma dataOf_next (hM : 0 < M) (x : Coord m M → ℝ) (p : Fin (m + 1)) (k : Fin M) :
-    angDataNext M σ (dataOf x) p k = (x (nx M σ hM p k, true), x (nx M σ hM p k, false)) := by
-  unfold angDataNext nx dataOf
+    angDataNext M σ (dataOf x) p k = (x (nextPos M σ hM p k, true), x (nextPos M σ hM p k, false)) := by
+  unfold angDataNext nextPos dataOf
   split_ifs with h
   · simp
   · simp
@@ -76,9 +76,9 @@ theorem exists_general (hM : 3 ≤ M) (x₀ : Coord m M → ℝ) {ε : ℝ} (hε
       InGeneral M σ (dataOf x) := by
   have hM0 : 0 < M := by omega
   let s (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := ((p, k), b)
-  let n (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := (nx M σ hM0 p k, b)
+  let n (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := (nextPos M σ hM0 p k, b)
   have hsn : ∀ p k b q b', s p k b ≠ n q k b' := fun p k b q b' h =>
-    nx_ne hM q k (congrArg (fun z : Coord m M => z.1.2) h).symm
+    nextPos_ne hM q k (congrArg (fun z : Coord m M => z.1.2) h).symm
   let P₁ : Fin M × Fin (m + 1) × Fin (m + 1) → MvPolynomial (Coord m M) ℝ := fun i =>
     X (s i.2.1 i.1 true) - X (s i.2.2 i.1 true)
   let P₂ : Fin M × Fin (m + 1) × Fin (m + 1) → MvPolynomial (Coord m M) ℝ := fun i =>
@@ -99,18 +99,18 @@ theorem exists_general (hM : 3 ≤ M) (x₀ : Coord m M → ℝ) {ε : ℝ} (hε
   have h₂ : ∀ i, i.2.1 ≠ i.2.2 → P₂ i ≠ 0 := by
     rintro ⟨k, p, q⟩ hpq e
     simp only at hpq
-    have hn : nx M σ hM0 q k ≠ nx M σ hM0 p k := fun h => hpq (nx_inj hM0 h).symm
-    have a1 : ∀ r, nx M σ hM0 r k ≠ (p, k) := fun r h => nx_ne hM r k (congrArg Prod.snd h)
-    have a2 : ∀ r, (r, k) ≠ nx M σ hM0 p k := fun r h => nx_ne hM p k (congrArg Prod.snd h).symm
+    have hn : nextPos M σ hM0 q k ≠ nextPos M σ hM0 p k := fun h => hpq (nextPos_inj hM0 h).symm
+    have a1 : ∀ r, nextPos M σ hM0 r k ≠ (p, k) := fun r h => nextPos_ne hM r k (congrArg Prod.snd h)
+    have a2 : ∀ r, (r, k) ≠ nextPos M σ hM0 p k := fun r h => nextPos_ne hM p k (congrArg Prod.snd h).symm
     have := congrArg (eval fun v : Coord m M => if v = s p k true ∨ v = n p k false then (1 : ℝ) else 0) e
     simp [P₂, s, n, hpq.symm, hn, a1, a2] at this
   have h₃ : ∀ i, (i.2.1.1 ≠ i.2.1.2 ∧ i.2.2.1 ≠ i.2.2.2 ∧ i.2.1.1 ≠ i.2.2.1 ∧ i.2.1.1 ≠ i.2.2.2) →
       P₃ i ≠ 0 := by
     rintro ⟨k, ⟨p, q⟩, p', q'⟩ ⟨hpq, hpq', h1, h2⟩ e
     simp only at hpq hpq' h1 h2
-    have hn : nx M σ hM0 q' k ≠ nx M σ hM0 p' k := fun h => hpq' (nx_inj hM0 h).symm
-    have a1 : ∀ r, nx M σ hM0 r k ≠ (p, k) := fun r h => nx_ne hM r k (congrArg Prod.snd h)
-    have a2 : ∀ r, (r, k) ≠ nx M σ hM0 p' k := fun r h => nx_ne hM p' k (congrArg Prod.snd h).symm
+    have hn : nextPos M σ hM0 q' k ≠ nextPos M σ hM0 p' k := fun h => hpq' (nextPos_inj hM0 h).symm
+    have a1 : ∀ r, nextPos M σ hM0 r k ≠ (p, k) := fun r h => nextPos_ne hM r k (congrArg Prod.snd h)
+    have a2 : ∀ r, (r, k) ≠ nextPos M σ hM0 p' k := fun r h => nextPos_ne hM p' k (congrArg Prod.snd h).symm
     have := congrArg (eval fun v : Coord m M => if v = s p k true ∨ v = n p' k true then (1 : ℝ) else 0) e
     simp [P₃, s, n, hpq.symm, hn, a1, a2, h1.symm, h2.symm] at this
   set Q : MvPolynomial (Coord m M) ℝ :=
