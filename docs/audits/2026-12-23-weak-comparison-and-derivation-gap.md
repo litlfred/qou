@@ -1,6 +1,7 @@
 # Weak couplings: what to compare with, and what is still assumed (2026-12-23)
 
-Beans qou-wk5c, qou-j0m5. ACCURACY.md section 5.1, row 5. No row, block or conjecture is changed here.
+Beans qou-wk5c, qou-j0m5. ACCURACY.md section 5.1, row 5. No number, block or conjecture is changed. The
+moment-ratio row's citation is corrected (section 2; owner, 2026-12-23).
 Lean: `QOU/StandardModel/WeakComparisonGap.lean`. Probe: `computations/probes/weak_comparison_gap/`
 (preregistered; not blind, because three of its values had been estimated by hand first).
 
@@ -22,7 +23,7 @@ Lean: `QOU/StandardModel/WeakComparisonGap.lean`. Probe: `computations/probes/we
   `conj:inner-gamma-w-radiative-box-beta-shift` includes it.
 
 ## 2. g_A and the magnetic ratio: two different operators are in use
-Since 15 December `conj:shared-spin-isospin-element` has mu_n = 1/6 - q^2 G/2. The scored ratio row cites that
+Since 15 December `conj:shared-spin-isospin-element` has mu_n = 1/6 - q^2 G/2. The scored ratio row cited that
 conjecture but evaluates the q^2 = 1 formula, and so does the 12 December magneton audit.
 
 | At the proton q0 | q^2 = 1 formula | q^2 formula of the conjecture |
@@ -36,7 +37,8 @@ conjecture but evaluates the q^2 = 1 formula, and so does the 12 December magnet
   stated, the disagreement is far larger than the 5.2 % recorded so far.
 - The q^2 = 1 formula is right for the undeformed one-body operator, where the neutron is the isospin flip of the
   same state. The q^2 formula is right for a q-tensor operator. G = 3 - 4/[3] is an element of the undeformed
-  operator, so putting it into the q^2 formula mixes the two. The row therefore cites the wrong hypothesis.
+  operator, so putting it into the q^2 formula mixes the two. The row therefore cited the wrong hypothesis. It now names the undeformed one-body
+  operator as its assumption; that reading has no paper conjecture yet, and the row says so.
 - What is missing: which operator the magnetic current is, and then the ratio of its spin and spin-isospin
   elements. `ratio_iff_spinSum` states it as one equation, S (r - 1) = 3 G (1 + q^2 r).
 
