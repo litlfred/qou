@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Star.StarAlgHom
 import Mathlib.Algebra.Star.Module
 import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic
 
 /-!
@@ -14,9 +12,10 @@ spontaneous symmetry breaking in number theory*, Selecta Math. (N.S.) 1 (1995) 4
 `library/bost-connes1995/` (referenced source, text withheld). Only short statements are
 reproduced, with attribution.
 
-This file states the three results QOU cites as `Prop`s, each linked to its claim. The algebraic
+This file states Prop. 8 (a) and Prop. 18 as `Prop`s, each linked to its claim. The algebraic
 form of Prop. 8 (a) is proved here (`bostConnesProp8`). Prop. 18 is proved in
-`MathlibExt/BostConnes/HeckeQ.lean` (`bostConnesProp18_heckeQ`), and Thm. 5 is a named hypothesis.
+`MathlibExt/BostConnes/HeckeQ.lean` (`bostConnesProp18_heckeQ`). Thm. 5 is stated and proved for the Hecke
+algebra in `QOU/Transcendental/MathlibExt/BostConnes/Theorem5.lean` (`bostConnesThm5`).
 The algebraic pieces of
 Prop. 18 (f) and of the Galois symmetry are proved in `MathlibExt/BostConnesHecke.lean`.
 
@@ -40,9 +39,8 @@ Prop. 18 (f) and of the Galois symmetry are proved in `MathlibExt/BostConnesHeck
 3. *Thm. 5, phase transition with symmetry breaking.* For `0 < β ≤ 1` there is exactly one
    KMS_β state. For `β > 1` the extreme KMS_β states are in bijection with the field embeddings
    `ℚ^cycl → ℚ̄` (equivalently into `ℂ`), and `Gal(ℚ^cycl/ℚ)` acts on both sides compatibly.
-   The partition function `ζ(β)` appears only as a normaliser. Stated as `BostConnesThm5`, at
-   rational `β`, with the set of extreme states as a parameter `KMSext β`; the C*-dynamical
-   system is not constructed here.
+   The partition function is `ζ(β)`. Proved as `bostConnesThm5`, for states on the Hecke algebra
+   itself; the C*-completion and the types of the factors are not treated.
 
 Nothing here uses `ℝ`, limits or a measured value.
 -/
@@ -377,20 +375,5 @@ def BostConnesProp18 (H : Type) [Ring H] [StarRing H] [Algebra ℚ H] [StarModul
     ∀ (B : Type) [Ring B] [StarRing B] [Algebra ℚ B] [StarModule ℚ B] (μ' : ℕ → B)
       (e' : QmodZ → B), HeckeRelations B QmodZ μ' e' →
       ∃! f : H →⋆ₐ[ℚ] B, (∀ n, 0 < n → f (μ n) = μ' n) ∧ ∀ γ, f (e γ) = e' γ
-
-/-! ## Thm. 5: the phase transition and the broken Galois symmetry -/
-
-/-- **Thm. 5 (named hypothesis).** `KMSext β` stands for the extreme KMS_β states of the
-Bost–Connes system and `act g` for the action of `g ∈ Gal(ℚ^cycl/ℚ)` on them; `K` is `ℚ^cycl`.
-For `0 < β ≤ 1` there is exactly one KMS_β state; for `β > 1` the extreme states correspond to the
-embeddings `K → ℚ̄`, compatibly with the Galois action. Stated at rational `β`. The algebraic
-Galois equivariance of relation (f) is proved in `BostConnesHecke.lean` (`mapDomain_rho`).
-
-Cited result: bost-connes1995#theorem:5 -/
-def BostConnesThm5 (K : Type) [Field K] [Algebra ℚ K] [IsCyclotomicExtension Set.univ ℚ K]
-    (KMSext : ℚ → Type) (act : (K ≃ₐ[ℚ] K) → ∀ β, KMSext β → KMSext β) : Prop :=
-  (∀ β : ℚ, 0 < β → β ≤ 1 → Nonempty (KMSext β) ∧ Subsingleton (KMSext β)) ∧
-    ∀ β : ℚ, 1 < β → ∃ E : KMSext β ≃ (K →ₐ[ℚ] AlgebraicClosure ℚ),
-      ∀ (g : K ≃ₐ[ℚ] K) (x : KMSext β), E (act g β x) = (E x).comp (g.symm : K →ₐ[ℚ] K)
 
 end BostConnes

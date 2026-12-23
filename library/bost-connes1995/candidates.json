@@ -60,13 +60,13 @@
    "number": "5 / 25",
    "name": "Phase transition and Galois-indexed extreme states",
    "statement": "For 0 < β ≤ 1 there is a unique KMS_β state; for β > 1 the extreme KMS_β states are indexed by embeddings Q^cycl → C, with partition function ζ(β); Gal(Q^cycl/Q) acts and the symmetry is broken.",
-   "lean": "QOU.MathlibExt.BostConnes.mapDomain_rho",
-   "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-   "status": "partial: only the algebraic Galois equivariance of relation (f); KMS classification is analytic and not formalised",
+   "lean": "BostConnes.bostConnesThm5",
+   "lean_file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BostConnes/Theorem5.lean",
+   "status": "proved: BostConnes.bostConnesThm5, for states on the Hecke algebra itself (complexified *-algebra); the C*-completion and the types of the factors are not treated",
    "claim_id": "bost-connes1995#theorem:5",
-   "lean_status": "stated",
-   "lean_named_hypothesis": "BostConnes.BostConnesThm5",
+   "lean_status": "proved-here",
    "lean_partial": [
+    "BostConnes.bostConnesThm5",
     "BostConnes.mapDomain_rho",
     "BostConnes.mapDomain_avgProj"
    ],
