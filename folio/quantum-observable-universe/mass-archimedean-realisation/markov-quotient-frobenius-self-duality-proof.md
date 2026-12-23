@@ -6,7 +6,7 @@ Throughout, $\Phi \colon H_{n+1}(q) \to TL_{n+1}(q + q^{-1})$ is the surjection 
 
 *Item 2.* This is the isomorphism of the cited theorem, induced by $\Phi$.
 
-*Item 3.* The trace vanishes on $\ker\Phi$, because it is computed in the two-colour representation, which factors through $\Phi$; this needs only that $q$ and $q + q^{-1}$ are units. Since $\Phi$ is surjective, $\tau$ descends in exactly one way, and it stays symmetric because $\tau$ is. For non-degeneracy, let $\tau(\Phi(x)\,y) = 0$ for all $y$. Then $\tau(xb) = 0$ for all $b$, so $x$ is in the radical, which is $\ker\Phi$ under the condition of item 2, and $\Phi(x) = 0$.
+*Item 3.* The kernel of $\Phi$ lies in the radical, by [the Jones–Markov theorem](#thm:jones-markov-trace), so $\tau$ vanishes on it; this needs only that $q$ and $q + q^{-1}$ are units. Since $\Phi$ is surjective, $\tau$ descends in exactly one way, and it stays symmetric because $\tau$ is. For non-degeneracy, let $\tau(\Phi(x)\,y) = 0$ for all $y$. Then $\tau(xb) = 0$ for all $b$, so $x$ is in the radical, which is $\ker\Phi$ under the condition of item 2, and $\Phi(x) = 0$.
 
 *Item 4.* Uniqueness of $a$ is non-degeneracy. For existence, let $f$ be a linear functional on $TL_{n+1}(q + q^{-1})$. The functional $f \circ \Phi$ on $H_{n+1}(q)$ is $\tau_0(a\,\cdot\,)$ for some $a$, because the form of $\tau_0$ is perfect. It remains to write $a = Pb$, for then
 

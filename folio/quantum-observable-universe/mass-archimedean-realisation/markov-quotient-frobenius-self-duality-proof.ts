@@ -6,6 +6,7 @@ export default proof({
   uses: [
     "prop:markov-quotient-frobenius-self-duality",
     "thm:hecke-radical-is-tl-kernel",
+    "thm:jones-markov-trace",
     "prop:markov-trace-gram-determinant",
     "prop:hecke-separable-quantum-integers",
   ],
