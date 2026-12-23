@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-separable-quantum-integers</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-separable-quantum-integers",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-separable-quantum-integers",
+  "kind": "proof",
+  "title": "Proof of Centre, separability and splitting of $H_n(R, q)$ over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "text": "hecke-separable-quantum-integers-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-separable-quantum-integers/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-separable-quantum-integers</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-separable-quantum-integers</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-separable-quantum-integers">en/quantum-observable-universe/#prf:hecke-separable-quantum-integers</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Centre, separability and splitting of <code class="language-math math-inline">H_n(R, q)</code> over a commutative ring.</strong> The plan is to prove everything once, for the indeterminate <code class="language-math math-inline">t</code> over
+<code class="language-math math-inline">A = \mathbb{Z}[t, t^{-1}]</code>, and then to specialise <code class="language-math math-inline">t \mapsto q</code>. Over the
+fraction field <code class="language-math math-inline">K = \mathbb{Q}(t)</code> the algebra is a product of matrix algebras, and there
+the statements are easy to check. The work is to see that the elements
+found over <code class="language-math math-inline">K</code> have coefficients in <code class="language-math math-inline">A</code>, up to denominators that become
+units in <code class="language-math math-inline">R</code>.</p>
+<p><strong>Specialisation.</strong> For every ring map <code class="language-math math-inline">\varphi \colon A \to B</code> the rule
+<code class="language-math math-inline">T_w \mapsto T_w</code> is a ring map <code class="language-math math-inline">H_n(A, t) \to H_n(B, \varphi(t))</code>, since the
+defining relations are preserved. The elements <code class="language-math math-inline">T_w</code>, <code class="language-math math-inline">w \in S_n</code>, are a basis on both sides, so
+the map is injective when <code class="language-math math-inline">\varphi</code> is. An identity in <code class="language-math math-inline">H_n(A, t)</code> can
+therefore be checked in <code class="language-math math-inline">H_n(K, t)</code>, and it then holds in <code class="language-math math-inline">H_n(R, q)</code>.</p>
+<p><strong>Spanning.</strong> <em>Modulo commutators, every element of <code class="language-math math-inline">H_n(R, q)</code> is a combination of
+the <code class="language-math math-inline">w_\mu</code>.</em> Equivalently, a trace function <code class="language-math math-inline">\varphi</code>, with values in any module, that vanishes on every
+<code class="language-math math-inline">w_\mu</code> is zero. Let <code class="language-math math-inline">H_k</code> be the subalgebra
+generated by <code class="language-math math-inline">\sigma_1, \dots, \sigma_{k-1}</code>, so that
+<code class="language-math math-inline">H_{k+1} = H_k + H_k \sigma_k H_k</code>. Let <code class="language-math math-inline">c = \sigma_{m} \cdots \sigma_{k}</code> be a
+descending run; it commutes with <code class="language-math math-inline">H_{k-1}</code>. The claim is that <code class="language-math math-inline">\varphi(c v) = 0</code> for
+<code class="language-math math-inline">v \in H_k</code>, by induction on <code class="language-math math-inline">k</code>. If <code class="language-math math-inline">v \in H_{k-1}</code>, then
+<code class="language-math math-inline">\varphi(c\, \cdot)</code> is a trace function on <code class="language-math math-inline">H_{k-1}</code>, and on a product of runs
+in <code class="language-math math-inline">H_{k-1}</code> its value is <code class="language-math math-inline">\varphi</code> of the product with the run <code class="language-math math-inline">c</code> added, which is zero;
+so it vanishes on <code class="language-math math-inline">H_{k-1}</code> by induction. Otherwise it is enough to take
+<code class="language-math math-inline">v = x \sigma_{k-1} y</code> with <code class="language-math math-inline">x, y \in H_{k-1}</code>. Then <code class="language-math math-inline">x</code> passes <code class="language-math math-inline">c</code> and goes round
+the trace, <code class="language-math math-inline">\varphi(c x \sigma_{k-1} y) = \varphi(c \sigma_{k-1} \cdot y x)</code>, and
+<code class="language-math math-inline">c \sigma_{k-1}</code> is a longer descending run, with <code class="language-math math-inline">yx \in H_{k-1}</code>. This gives products of runs in
+every order of the blocks. Two neighbouring blocks can be exchanged by
+conjugating with the invertible braid that carries one block of strands
+across the other, so one product for each partition is enough. This is the
+type <code class="language-math math-inline">A</code> case of a theorem of Geck and Pfeiffer <span class="cite" data-keys="geckpfeiffer2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>.</p>
+<p><strong>(1) Trace functions.</strong> Uniqueness is the spanning statement. For
+existence it is enough to find, for each <code class="language-math math-inline">\mu</code>, a trace function <code class="language-math math-inline">t_\mu</code> with
+<code class="language-math math-inline">t_\mu(w_\nu) = \delta_{\mu\nu}</code>. Over <code class="language-math math-inline">K</code> the algebra is a product of
+matrix algebras with one factor for each partition of <code class="language-math math-inline">n</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">seminormal form</a>; that statement is for a real
+parameter larger than <code class="language-math math-inline">1</code>, so read <code class="language-math math-inline">t</code> as a transcendental real number larger than <code class="language-math math-inline">1</code>, and note that the
+seminormal matrices have entries in <code class="language-math math-inline">K</code>). So the space of trace
+functions has dimension the number of partitions of <code class="language-math math-inline">n</code>. By spanning, the
+evaluation <code class="language-math math-inline">t \mapsto (t(w_\nu))_\nu</code> is injective, hence bijective, and
+<code class="language-math math-inline">t_\mu</code> exists over <code class="language-math math-inline">K</code>. Now use spanning over <code class="language-math math-inline">A</code>: write
+<code class="language-math math-inline">T_w \equiv \sum_\nu c_{w,\nu} w_\nu</code> modulo commutators with
+<code class="language-math math-inline">c_{w,\nu} \in A</code>. Applying <code class="language-math math-inline">t_\mu</code> gives <code class="language-math math-inline">t_\mu(T_w) = c_{w,\mu} \in A</code>. So
+<code class="language-math math-inline">t_\mu</code> takes values in <code class="language-math math-inline">A</code> on <code class="language-math math-inline">H_n(A, t)</code>. The <code class="language-math math-inline">R</code>-linear map with
+<code class="language-math math-inline">T_w \mapsto \varphi(c_{w,\mu})</code> is then the wanted trace function on <code class="language-math math-inline">H_n(R, q)</code>: that it
+is a trace function and that it is dual to the <code class="language-math math-inline">w_\nu</code> are identities between values on
+basis elements, and they specialise.</p>
+<p><strong>(2) The centre.</strong> Let <code class="language-math math-inline">\tau(x)</code> be the coefficient of <code class="language-math math-inline">T_1</code> in <code class="language-math math-inline">x</code>. It is a
+trace function, and <code class="language-math math-inline">\tau(T_v T_{w^{-1}}) = \delta_{vw}</code>. So the
+<code class="language-math math-inline">T_w</code> and the <code class="language-math math-inline">T_{w^{-1}}</code> are dual bases, and every linear map <code class="language-math math-inline">H_n(R, q) \to R</code> is
+<code class="language-math math-inline">x \mapsto \tau(zx)</code> for exactly one <code class="language-math math-inline">z</code>. This map is a trace function
+exactly when <code class="language-math math-inline">\tau(zxy) = \tau(zyx) = \tau(xzy)</code> for all <code class="language-math math-inline">x, y</code>, that is
+when <code class="language-math math-inline">zx = xz</code> for all <code class="language-math math-inline">x</code>. So the centre is isomorphic to the module of
+trace functions, which is free by (1), with one basis element for each partition of <code class="language-math math-inline">n</code>.</p>
+<p><strong>(3) Averaging.</strong> For <code class="language-math math-inline">y \in H_n(R, q)</code> put
+<code class="language-math math-inline">\Gamma(y) = \sum_w T_w\, y\, T_{w^{-1}}</code>. Expanding <code class="language-math math-inline">x T_w</code> and
+<code class="language-math math-inline">T_{w^{-1}} x</code> in the dual bases gives
+<code class="language-math math-inline">\sum_w x T_w \otimes T_{w^{-1}} = \sum_w T_w \otimes T_{w^{-1}} x</code>. Hence
+<code class="language-math math-inline">\Gamma(y)</code> is central, and if <code class="language-math math-inline">\Gamma(z) = 1</code> then the pairs
+<code class="language-math math-inline">T_w z,\ T_{w^{-1}}</code> show that <code class="language-math math-inline">H_n(R, q)</code> is separable. It remains to find such a <code class="language-math math-inline">z</code>.</p>
+<p><em>Over <code class="language-math math-inline">K</code>.</em> Let <code class="language-math math-inline">E</code> be a diagonal matrix unit in the block of <code class="language-math math-inline">\lambda</code>. Then
+<code class="language-math math-inline">E x E = r(x) E</code> for all <code class="language-math math-inline">x</code>, where <code class="language-math math-inline">r(x)</code> is the diagonal matrix entry of <code class="language-math math-inline">x</code> at <code class="language-math math-inline">E</code>, and so <code class="language-math math-inline">\tau(E)\, r(x) = \tau(Ex)</code>. The element
+<code class="language-math math-inline">\Gamma(E)</code> is central, and it is zero in the other blocks. Moreover</p>
+<pre><code class="language-math math-display">  \tau(E)\, \Gamma(E)\, E
+  \;=\; \tau(E) \sum_w E T_w E\, T_{w^{-1}} E
+  \;=\; \sum_w \tau(E T_{w^{-1}})\, r(T_w)\, E
+  \;=\; r(E)\, E \;=\; E ,</code></pre>
+<p>because <code class="language-math math-inline">E = \sum_w \tau(E T_{w^{-1}})\, T_w</code>. A central element is a scalar in
+each block, so <code class="language-math math-inline">\tau(E)\Gamma(E)</code> is the identity of the block of
+<code class="language-math math-inline">\lambda</code>. Choose one diagonal matrix unit <code class="language-math math-inline">E_\lambda</code> in each block. Then
+<code class="language-math math-inline">z = \sum_\lambda \tau(E_\lambda) E_\lambda</code> has <code class="language-math math-inline">\Gamma(z) = 1</code>. No division was
+needed to form <code class="language-math math-inline">z</code> from the <code class="language-math math-inline">E_\lambda</code>, so the only denominators are those of the <code class="language-math math-inline">E_\lambda</code>.</p>
+<p><em>The denominators.</em> Put <code class="language-math math-inline">\tilde L_1 = 0</code> and
+<code class="language-math math-inline">\tilde L_{k+1} = \sigma_k + \sigma_k \tilde L_k \sigma_k</code>. These elements have
+coefficients in <code class="language-math math-inline">A</code>, and <code class="language-math math-inline">1 + (t - t^{-1}) \tilde L_k</code> is the Jucys–Murphy
+element <code class="language-math math-inline">\sigma_{k-1} \cdots \sigma_1 \sigma_1 \cdots \sigma_{k-1}</code>. In the seminormal form the
+Jucys–Murphy element multiplies the basis vector of a standard tableau <code class="language-math math-inline">s</code> by <code class="language-math math-inline">t^{2c}</code>,
+where <code class="language-math math-inline">c = c_s(k)</code> is the content of the cell of <code class="language-math math-inline">s</code> with entry <code class="language-math math-inline">k</code>. So <code class="language-math math-inline">\tilde L_k</code>
+multiplies it by <code class="language-math math-inline">(t^{2c} - 1)/(t - t^{-1}) = t^c [c]_t</code>. Fix a tableau <code class="language-math math-inline">s</code> of
+shape <code class="language-math math-inline">\lambda</code>. For every other standard tableau <code class="language-math math-inline">s'</code> with <code class="language-math math-inline">n</code> cells, of any
+shape, let <code class="language-math math-inline">k</code> be the first entry that lies in different cells of <code class="language-math math-inline">s</code> and <code class="language-math math-inline">s'</code>. Put
+<code class="language-math math-inline">d = c_s(k)</code> and <code class="language-math math-inline">c = c_{s'}(k)</code>, and take the product over all <code class="language-math math-inline">s'</code></p>
+<pre><code class="language-math math-display">  E \;=\; \prod_{s' \neq s}
+    \frac{\tilde L_k - t^{c} [c]_t}{t^{d} [d]_t - t^{c} [c]_t} .</code></pre>
+<p>It sends the vector of <code class="language-math math-inline">s</code> to itself, and it kills the vector of each
+<code class="language-math math-inline">s'</code>, because the factor of <code class="language-math math-inline">s'</code> does. So <code class="language-math math-inline">E</code> is the diagonal
+matrix unit of <code class="language-math math-inline">s</code>. The denominators are
+<code class="language-math math-inline">t^{d}[d]_t - t^{c}[c]_t = t^{c + d} [d - c]_t</code>, so everything depends on
+the size of <code class="language-math math-inline">d - c</code>.</p>
+<p><em>Two tableaux at their first difference.</em> Let <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x'</code> be the cells of
+the entry <code class="language-math math-inline">k</code> in <code class="language-math math-inline">s</code> and in <code class="language-math math-inline">s'</code>. The entries before <code class="language-math math-inline">k</code> fill the same set <code class="language-math math-inline">P</code>
+of <code class="language-math math-inline">k - 1</code> cells in both tableaux. If <code class="language-math math-inline">x</code> lay weakly above and to the left of <code class="language-math math-inline">x'</code>, it would
+hold an entry of <code class="language-math math-inline">s'</code> smaller than <code class="language-math math-inline">k</code>, so <code class="language-math math-inline">x \in P</code>, but <code class="language-math math-inline">x</code> holds <code class="language-math math-inline">k</code> in <code class="language-math math-inline">s</code>. The same holds with
+<code class="language-math math-inline">x</code> and <code class="language-math math-inline">x'</code> exchanged. So one of them, say <code class="language-math math-inline">x</code> in row <code class="language-math math-inline">i</code> and column <code class="language-math math-inline">j</code>, lies strictly above and to the
+right of the other, in row <code class="language-math math-inline">i' > i</code> and column <code class="language-math math-inline">j' &#x3C; j</code>. Hence <code class="language-math math-inline">d \neq c</code>. The cells
+<code class="language-math math-inline">(i, j'), \dots, (i, j - 1)</code> and <code class="language-math math-inline">(i + 1, j'), \dots, (i' - 1, j')</code> all lie in <code class="language-math math-inline">P</code>, and
+there are <code class="language-math math-inline">(j - j') + (i' - i) - 1 = |d - c| - 1</code> of them. So
+<code class="language-math math-inline">|d - c| \le |P| + 1 = k \le n</code>.</p>
+<p><em>Specialisation.</em> Let <code class="language-math math-inline">D_\lambda \in A</code> be the product of the denominators of
+<code class="language-math math-inline">E_\lambda</code>. Then <code class="language-math math-inline">D_\lambda E_\lambda</code> has coefficients in <code class="language-math math-inline">A</code>, and so has
+<code class="language-math math-inline">z_0 = D z</code> with <code class="language-math math-inline">D = \prod_\lambda D_\lambda^2</code>. Then
+<code class="language-math math-inline">\Gamma(z_0) = D \cdot 1</code> in <code class="language-math math-inline">H_n(A, t)</code>. After specialisation to <code class="language-math math-inline">R</code>, the image of <code class="language-math math-inline">D</code> is a product
+of powers of <code class="language-math math-inline">q</code> and of elements <code class="language-math math-inline">\pm [m]_q</code> with <code class="language-math math-inline">1 \le m \le n</code>, so it is a
+unit, and dividing the image of <code class="language-math math-inline">z_0</code> by it gives <code class="language-math math-inline">z \in H_n(R, q)</code> with
+<code class="language-math math-inline">\Gamma(z) = 1</code>.</p>
+<p><strong>(4) Splitting.</strong> Let <code class="language-math math-inline">A_n</code> be <code class="language-math math-inline">A</code> with <code class="language-math math-inline">[1]_t, \dots, [n]_t</code> inverted. The map <code class="language-math math-inline">t \mapsto q</code>
+extends to <code class="language-math math-inline">A_n \to R</code>, so it is enough to find in <code class="language-math math-inline">H_n(A_n, t)</code> a full set of matrix units, that
+is, elements <code class="language-math math-inline">E_{s s'}</code> for each pair of standard tableaux of one shape, with
+<code class="language-math math-inline">E_{s s'} E_{s' s''} = E_{s s''}</code>, all other products zero and <code class="language-math math-inline">\sum_s E_{s s} = 1</code>, such that every
+<code class="language-math math-inline">\sigma_i</code> is a combination of them with coefficients in <code class="language-math math-inline">A_n</code>. These relations are identities
+between elements, so they pass to <code class="language-math math-inline">H_n(R, q)</code>.</p>
+<p><em>The matrix units have coefficients in <code class="language-math math-inline">A_n</code>.</em> Take the matrix units of the seminormal form over
+<code class="language-math math-inline">K</code>. For the diagonal ones this is the computation in (3): the denominators are products of a power of <code class="language-math math-inline">t</code>
+and of <code class="language-math math-inline">\pm[m]_t</code> with <code class="language-math math-inline">m \le n</code>. For the others, let <code class="language-math math-inline">s</code> be a tableau
+of shape <code class="language-math math-inline">\lambda</code> in which <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code> lie in different rows and columns, let <code class="language-math math-inline">\rho</code> be the content of
+<code class="language-math math-inline">i + 1</code> minus the content of <code class="language-math math-inline">i</code>, and let <code class="language-math math-inline">s_i s</code> be the tableau with the two entries exchanged. Then
+<code class="language-math math-inline">E_{s_i s, s_i s}\, \sigma_i\, E_{s s} = b\, E_{s_i s, s}</code>, where <code class="language-math math-inline">b</code> is the matrix entry of <code class="language-math math-inline">\sigma_i</code>.
+The basis vectors may be scaled so that <code class="language-math math-inline">b = 1</code> for <code class="language-math math-inline">\rho > 0</code>, and then, for <code class="language-math math-inline">\rho &#x3C; 0</code>,</p>
+<pre><code class="language-math math-display">  b \;=\; 1 + a_\rho a_{-\rho} \;=\; \frac{[\rho - 1]_t\, [\rho + 1]_t}{[\rho]_t^2},
+  \qquad a_\rho = \frac{t - t^{-1}}{1 - t^{-2\rho}} = \frac{t^{\rho}}{[\rho]_t} .</code></pre>
+<p>Here <code class="language-math math-inline">|\rho| \ge 2</code>. Also <code class="language-math math-inline">|\rho| \le n - 1</code>: the row of the cell with the larger content and the
+column of the other cell have at most one cell in common, and together they contain at least <code class="language-math math-inline">|\rho| + 1</code> of the <code class="language-math math-inline">n</code>
+cells of <code class="language-math math-inline">\lambda</code>.
+So <code class="language-math math-inline">b</code> is a unit of <code class="language-math math-inline">A_n</code>, and <code class="language-math math-inline">E_{s_i s, s}</code> has coefficients in <code class="language-math math-inline">A_n</code>. Any two standard tableaux of the same shape are
+joined by a chain of such exchanges, and multiplying along the chain gives every <code class="language-math math-inline">E_{s s'}</code>.</p>
+<p><em>The generators.</em> The entries of <code class="language-math math-inline">\sigma_i</code> in the seminormal form are the <code class="language-math math-inline">a_\rho</code>, the numbers <code class="language-math math-inline">b</code>, and zeros, and
+<code class="language-math math-inline">a_\rho = t^\rho / [\rho]_t</code> with <code class="language-math math-inline">1 \le |\rho| \le n - 1</code>. They all lie in <code class="language-math math-inline">A_n</code>.</p>
+<p><em>The isomorphism.</em> In <code class="language-math math-inline">H_n(R, q)</code> the matrix units give a map of <code class="language-math math-inline">R</code>-algebras
+<code class="language-math math-inline">\prod_\lambda \mathrm{End}_R(R^{\mathrm{SYT}(\lambda)}) \to H_n(R, q)</code>. It is onto, because its image contains
+the generators. Both sides are free of rank <code class="language-math math-inline">n! = \sum_\lambda |\mathrm{SYT}(\lambda)|^2</code>, and a
+surjective map between free modules of the same finite rank over a commutative ring is injective. The relation
+<code class="language-math math-inline">\tilde L_k E_{s s'} = t^{c}[c]_t\, E_{s s'}</code>, with <code class="language-math math-inline">c</code> the content of <code class="language-math math-inline">k</code> in <code class="language-math math-inline">s</code>, holds over <code class="language-math math-inline">K</code>, so it holds in
+<code class="language-math math-inline">H_n(R, q)</code>, and it gives the stated action. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-corollary" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/hecke-separable-quantum-integers-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/hecke-separable-quantum-integers-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-separable-quantum-integers</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Centre, separability and splitting of $H_n(R, q)$ over a commutative ring</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>cites</dt><dd>references/geckpfeiffer2000</dd>
+<dt>text</dt><dd>hecke-separable-quantum-integers-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
