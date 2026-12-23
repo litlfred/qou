@@ -1,5 +1,6 @@
 ---
 # qou-9edb
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1302.6298v3#theorem:5 (kuniba-okado-yamada2013) in Lean
 status: in-progress
 type: task

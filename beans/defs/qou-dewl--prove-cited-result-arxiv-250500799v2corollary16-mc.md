@@ -1,5 +1,6 @@
 ---
 # qou-dewl
+$schema: bean/1.0.0
 title: Prove cited result arxiv-2505.00799v2#corollary:1.6 (mcspirit-rolen2025) in Lean
 status: todo
 type: task

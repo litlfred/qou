@@ -1,5 +1,6 @@
 ---
 # qou-bick
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-9906120v3#lemma:3.9 (johansson2001) in Lean
 status: in-progress
 type: task

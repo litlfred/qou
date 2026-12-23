@@ -1,5 +1,6 @@
 ---
 # qou-bbc7
+$schema: bean/1.0.0
 title: Prove cited result afst-2007-6-16-3-665-0#proposition:1.3 (vanderput-reversat2007) in Lean
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wym2
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-0006111v2#theorem:1 (biane2000) in Lean
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wu04
+$schema: bean/1.0.0
 title: Prove cited result cspaper#theorem:1 (neumann-cspaper) in Lean
 status: todo
 type: task

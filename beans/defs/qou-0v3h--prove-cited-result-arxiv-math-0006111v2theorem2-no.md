@@ -1,5 +1,6 @@
 ---
 # qou-0v3h
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-0006111v2#theorem:2 (no reference key) in Lean
 status: in-progress
 type: task

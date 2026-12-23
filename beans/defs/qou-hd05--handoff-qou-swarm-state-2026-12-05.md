@@ -1,5 +1,6 @@
 ---
 # qou-hd05
+$schema: bean/1.0.0
 title: 'Handoff: QOU swarm state (2026-12-05; one note per thread)'
 status: in-progress
 type: task

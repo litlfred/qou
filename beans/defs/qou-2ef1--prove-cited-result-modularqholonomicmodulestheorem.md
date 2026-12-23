@@ -1,5 +1,6 @@
 ---
 # qou-2ef1
+$schema: bean/1.0.0
 title: Prove cited result modularqholonomicmodules#theorem:1.7 (garoufalidis-wheeler-modular) in Lean
 status: todo
 type: task

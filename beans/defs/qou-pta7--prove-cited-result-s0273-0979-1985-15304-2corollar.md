@@ -1,5 +1,6 @@
 ---
 # qou-pta7
+$schema: bean/1.0.0
 title: Prove cited result s0273-0979-1985-15304-2#corollary:23 (no reference key) in Lean
 status: in-progress
 type: task

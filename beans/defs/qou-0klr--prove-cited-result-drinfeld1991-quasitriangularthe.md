@@ -1,5 +1,6 @@
 ---
 # qou-0klr
+$schema: bean/1.0.0
 title: Prove cited result drinfeld1991-quasitriangular#theorem:A (no reference key) in Lean
 status: todo
 type: task

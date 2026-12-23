@@ -1,5 +1,6 @@
 ---
 # qou-rkgx
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1107.5588v2#equation:49 (no reference key) in Lean
 status: in-progress
 type: task

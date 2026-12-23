@@ -1,5 +1,6 @@
 ---
 # qou-qlh8
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1103.3475v3#proposition:4.9 (lam-pylyavskyy2015) in Lean
 status: in-progress
 type: task

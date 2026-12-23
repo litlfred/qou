@@ -1,5 +1,6 @@
 ---
 # qou-torlnkmnqt
+$schema: bean/1.0.0
 title: Torus links are not hyperbolic; the flat gluing solution lives on a non-hyperbolic space (#18411)
 status: in-progress
 type: task

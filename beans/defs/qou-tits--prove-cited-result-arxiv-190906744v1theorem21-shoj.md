@@ -1,5 +1,6 @@
 ---
 # qou-tits
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1909.06744v1#theorem:2.1 (shoji2019) in Lean
 status: todo
 type: task

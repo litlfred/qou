@@ -1,5 +1,6 @@
 ---
 # qou-injdrain3w6a
+$schema: bean/1.0.0
 title: 'Split BorromeanFaithful, FigureEightFaithful, FiveTwoFaithful: drain 9 of per-theorem debt'
 status: completed
 type: task

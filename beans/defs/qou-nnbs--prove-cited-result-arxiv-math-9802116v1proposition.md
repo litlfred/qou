@@ -1,5 +1,6 @@
 ---
 # qou-nnbs
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-9802116v1#proposition:7.2 (no reference key) in Lean
 status: completed
 type: task

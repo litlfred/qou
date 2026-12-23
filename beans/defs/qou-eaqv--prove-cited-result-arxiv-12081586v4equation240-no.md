@@ -1,5 +1,6 @@
 ---
 # qou-eaqv
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1208.1586v4#equation:2.40 (no reference key) in Lean
 status: in-progress
 type: task

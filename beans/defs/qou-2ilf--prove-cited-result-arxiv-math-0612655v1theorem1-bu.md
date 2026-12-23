@@ -1,5 +1,6 @@
 ---
 # qou-2ilf
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
 status: todo
 type: task

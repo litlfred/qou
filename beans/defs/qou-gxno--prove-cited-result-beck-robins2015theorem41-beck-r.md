@@ -1,5 +1,6 @@
 ---
 # qou-gxno
+$schema: bean/1.0.0
 title: Prove cited result beck-robins2015#theorem:4.1 (beck-robins2015) in Lean
 status: completed
 type: task

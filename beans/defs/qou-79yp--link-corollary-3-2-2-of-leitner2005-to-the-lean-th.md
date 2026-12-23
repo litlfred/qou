@@ -1,5 +1,6 @@
 ---
 # qou-79yp
+$schema: bean/1.0.0
 title: Link Corollary 3.2.2 of leitner2005 to the Lean that carries it, after a second reader compares them
 status: in-progress
 type: task

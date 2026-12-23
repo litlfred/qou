@@ -1,5 +1,6 @@
 ---
 # qou-byrs
+$schema: bean/1.0.0
 title: Prove cited result arxiv-1811.05376v4#theorem:2 (andersen-mistegard2020) in Lean
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bstl
+$schema: bean/1.0.0
 title: Open beans whose work has already landed — measured, and it cost this session three times
 status: todo
 type: task

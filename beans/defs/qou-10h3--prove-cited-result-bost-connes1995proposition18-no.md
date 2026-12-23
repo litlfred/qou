@@ -1,5 +1,6 @@
 ---
 # qou-10h3
+$schema: bean/1.0.0
 title: Prove cited result bost-connes1995#proposition:18 (no reference key) in Lean
 status: in-progress
 type: task

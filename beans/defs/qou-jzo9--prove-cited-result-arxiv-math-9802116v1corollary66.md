@@ -1,5 +1,6 @@
 ---
 # qou-jzo9
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-9802116v1#corollary:6.6 (no reference key) in Lean
 status: completed
 type: task

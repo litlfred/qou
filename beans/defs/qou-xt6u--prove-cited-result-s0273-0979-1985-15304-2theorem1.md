@@ -1,5 +1,6 @@
 ---
 # qou-xt6u
+$schema: bean/1.0.0
 title: Prove cited result s0273-0979-1985-15304-2#theorem:15 (no reference key) in Lean
 status: in-progress
 type: task

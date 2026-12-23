@@ -1,5 +1,6 @@
 ---
 # qou-t04l
+$schema: bean/1.0.0
 title: Prove cited result arxiv-math-9804005v3#theorem:6.2 (no reference key) in Lean
 status: todo
 type: task

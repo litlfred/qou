@@ -1,5 +1,6 @@
 ---
 # qou-ml82
+$schema: bean/1.0.0
 title: Link Remark 1.3 of yekutieli2014-descent to the Lean that carries it, after a second reader compares them
 status: completed
 type: task
