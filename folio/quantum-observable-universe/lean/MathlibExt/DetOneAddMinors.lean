@@ -26,6 +26,10 @@ each principal minor being the determinant of the columns `j ↦ (e.repr (f eⱼ
 * `det_one_add_eq_sum_minor`: expand `det (e + f ∘ e)` over the subsets `S` where the `f`-column is
   taken (`MultilinearMap.map_add_univ`).
 
+* `pi_basisFun_det_relabel`: relabelling the index set of a determinant of columns in `κ → R` by
+  a bijection does not change it (both sides are alternating in the columns and agree on the
+  standard basis).
+
 This is the finite-dimensional form of the Fredholm expansion. Ring arithmetic only.
 
 No `sorry`, no axiom, no empirical input.
@@ -144,5 +148,25 @@ theorem det_one_add_eq_sum_minor (e : Basis ι R M) (f : M →ₗ[R] M) :
   simp only [AlternatingMap.coe_multilinearMap] at h2
   rw [h2]
   exact Finset.sum_congr rfl fun S _ => det_piecewise_eq_minor e f S
+
+/-- Relabelling the index set of a determinant of columns in `κ → R` does not change it. -/
+theorem pi_basisFun_det_relabel {κ κ' : Type*} [Fintype κ] [DecidableEq κ] [Fintype κ']
+    [DecidableEq κ'] (σ : κ ≃ κ') (v : κ → κ → R) :
+    (Pi.basisFun R κ').det (fun j' i' => v (σ.symm j') (σ.symm i')) =
+      (Pi.basisFun R κ).det v := by
+  set D : (κ → R) [⋀^κ]→ₗ[R] R :=
+    ((Pi.basisFun R κ').det.compLinearMap (LinearMap.funLeft R R σ.symm)).domDomCongr σ.symm
+  have hD : ∀ w, D w = (Pi.basisFun R κ').det (fun j' i' => w (σ.symm j') (σ.symm i')) :=
+    fun w => rfl
+  have h1 := AlternatingMap.eq_smul_basis_det (Pi.basisFun R κ) D
+  have h2 : D (Pi.basisFun R κ) = 1 := by
+    rw [hD, ← (Pi.basisFun R κ').det_self]
+    congr 1
+    funext j' i'
+    simp only [Pi.basisFun_apply]
+    by_cases h : i' = j'
+    · subst h; simp
+    · rw [Pi.single_eq_of_ne (σ.symm.injective.ne h), Pi.single_eq_of_ne h]
+  rw [← hD, h1, h2, one_smul]
 
 end Module.Basis
