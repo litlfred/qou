@@ -448,6 +448,101 @@ theorem exists_size_reduced (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
   obtain ⟨cs, -, hcs⟩ := key k le_rfl
   exact ⟨cs, fun i hi w => hcs i (by omega) hi w⟩
 
+theorem ins_of_lt (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (y : Fin N → 𝓞 K) {i : ℕ} (hi : i < k) :
+    ins xs k y i = xs i := by
+  simp [ins, hi.ne]
+
+theorem wspan_ins (xs : ℕ → Fin N → 𝓞 K) {k j : ℕ} (hj : j ≤ k) (y : Fin N → 𝓞 K) :
+    wspan (ins xs k y) j = wspan xs j := by
+  simp only [wspan]
+  congr 2
+  funext i
+  rw [ins_of_lt xs y (lt_of_lt_of_le i.2 hj)]
+
+theorem proj_ins (xs : ℕ → Fin N → 𝓞 K) {k j : ℕ} (hj : j ≤ k) (y : Fin N → 𝓞 K) :
+    proj (frame g (ins xs k y)) j = proj (frame g xs) j :=
+  proj_congr fun i hi => frame_ins_of_lt g xs y (lt_of_lt_of_le hi hj)
+
+theorem hdot_ins (xs : ℕ → Fin N → 𝓞 K) {k j : ℕ} (hj : j ≤ k) (y : Fin N → 𝓞 K) :
+    hdot g (ins xs k y) j = hdot g xs j := by
+  funext z
+  simp only [hdot, proj_ins g xs hj y]
+
+theorem hgt_ins (xs : ℕ → Fin N → 𝓞 K) {k j : ℕ} (hj : j ≤ k) (y : Fin N → 𝓞 K) :
+    hgt g (ins xs k y) j = hgt g xs j := by
+  funext z
+  simp only [hgt, hdot_ins g xs hj y]
+
+theorem gs_ins_of_lt (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (y : Fin N → 𝓞 K) {i : ℕ} (hi : i < k) :
+    gs (frame g (ins xs k y)) i = gs (frame g xs) i :=
+  gs_congr (fun l hl => frame_ins_of_lt g xs y hl) i hi
+
+variable (ρ c : ℝ) in
+/-- The invariants of the greedy choice of the first `k` vectors: independence, least height at
+each level, balanced lengths, and size-reduced coefficients. -/
+def Greedy (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) : Prop :=
+  (LinearIndependent K fun i : Fin k => kvec (xs i)) ∧
+  (∀ j < k, ∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs j → hgt g xs j (xs j) ≤ hgt g xs j y) ∧
+  (∀ j < k, Balanced K ρ (hdot g xs j (xs j))) ∧
+  (∀ j < k, ∀ i < j, ∀ w, normAtPlace w (coef (gs (frame g xs) i) (frame g xs j)) ≤ c)
+
+/-- **One greedy step.** -/
+theorem greedy_succ {ρ c : ℝ} (hρ : 0 ≤ ρ) (hb : UnitBalance K ρ)
+    (hround : ∀ μ : mixedSpace K, ∃ α : 𝓞 K, ∀ w, normAtPlace w (μ - mixedEmbedding K (α : K)) ≤ c)
+    {xs : ℕ → Fin N → 𝓞 K} {k : ℕ} (hk : k < N) (hG : Greedy g ρ c xs k) :
+    ∃ x : Fin N → 𝓞 K, Greedy g ρ c (ins xs k x) (k + 1) := by
+  obtain ⟨hli, hmin, hbal, hsize⟩ := hG
+  obtain ⟨x₀, hx₀W, hx₀b, hx₀m⟩ := exists_min g xs hk hli hρ hb
+  obtain ⟨cs, hcs⟩ := exists_size_reduced g xs hli hround x₀
+  set x := (1 : 𝓞 K) • x₀ - ∑ l ∈ Finset.range k, cs l • xs l
+  have hxW : kvec x ∉ wspan xs k := by rwa [comb_mem_wspan_iff xs k one_ne_zero]
+  have hxh : hgt g xs k x = hgt g xs k x₀ := by
+    have := hgt_comb_unit g xs hli 1 x₀ cs
+    rwa [Units.val_one] at this
+  have hxd : hdot g xs k x = hdot g xs k x₀ := by
+    rw [hdot_comb g xs hli]
+    simp
+  refine ⟨x, linearIndependent_ins xs hli hxW, fun j hj y hy => ?_, fun j hj => ?_,
+    fun j hj i hi w => ?_⟩
+  · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+    · rw [hgt_ins g xs hj.le, ins_of_lt xs x hj]
+      rw [wspan_ins xs hj.le] at hy
+      exact hmin j hj y hy
+    · rw [hgt_ins g xs le_rfl]
+      rw [wspan_ins xs le_rfl] at hy
+      simp only [ins, if_true]
+      rw [hxh]
+      exact hx₀m y hy
+  · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+    · rw [hdot_ins g xs hj.le, ins_of_lt xs x hj]
+      exact hbal j hj
+    · rw [hdot_ins g xs le_rfl]
+      simp only [ins, if_true]
+      rw [hxd]
+      exact hx₀b
+  · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+    · rw [gs_ins_of_lt g xs x (hi.trans hj), frame_ins_of_lt g xs x hj]
+      exact hsize j hj i hi w
+    · rw [gs_ins_of_lt g xs x hi]
+      simp only [frame, ins, if_true]
+      exact hcs i hi w
+
+/-- **The greedy frame.** There are `N` integral vectors satisfying all the greedy invariants. -/
+theorem exists_greedy {ρ c : ℝ} (hρ : 0 ≤ ρ) (hb : UnitBalance K ρ)
+    (hround : ∀ μ : mixedSpace K, ∃ α : 𝓞 K, ∀ w, normAtPlace w (μ - mixedEmbedding K (α : K)) ≤ c) :
+    ∀ k ≤ N, ∃ xs : ℕ → Fin N → 𝓞 K, Greedy g ρ c xs k := by
+  intro k
+  induction k with
+  | zero =>
+    intro _
+    refine ⟨fun _ => 0, linearIndependent_empty_type, fun j hj => absurd hj (Nat.not_lt_zero _),
+      fun j hj => absurd hj (Nat.not_lt_zero _), fun j hj => absurd hj (Nat.not_lt_zero _)⟩
+  | succ k ih =>
+    intro hk
+    obtain ⟨xs, hxs⟩ := ih (Nat.le_of_succ_le hk)
+    obtain ⟨x, hx⟩ := greedy_succ g hρ hb hround hk hxs
+    exact ⟨_, hx⟩
+
 end Frame
 
 end NumberField.mixedEmbedding
