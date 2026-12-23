@@ -11,7 +11,7 @@ $$
   t^2 = d + 2\varepsilon .
 $$
 
-The form $r\,c_q$ of the braiding is a hypothesis; the axioms of a quantum observable universe do not imply it. In the model that proves [existence](#prop:quantum-observable-universe-exists) the braiding is diagonal up to the flip and the loop value is $-2$. Over $\mathbb{Q}$ neither $-2 + 2$ nor $-2 - 2$ is the square of a unit, so there the aether ring of the loop value contains no square root of its parameter.
+The form $r\,c_q$ of the braiding is a hypothesis; the axioms of a quantum observable universe do not imply it. In the model that proves [existence](#prop:quantum-observable-universe-exists) the braiding is diagonal up to the flip and the loop value is $-2$. Over $\mathbb{Q}$ neither $-2 + 2$ nor $-2 - 2$ is the square of a unit, so there the aether ring of $\delta = -2$ contains no square root of its parameter.
 
 When the braiding has the form $r\,c_q$, its normalisation is not free: the naturality of the braiding on the cup $\eta$ fixes $r$ up to a square root of $1$, and the square root $u$ of $q$ lies in the counting ring. Item 3 applies in particular when $R$ is the [aether ring](#def:aether-parameter) of $d$ and $q$ is the aether parameter. It uses the [square-root criterion](#prop:vacuum-ring-sqrt-q-criterion).
 

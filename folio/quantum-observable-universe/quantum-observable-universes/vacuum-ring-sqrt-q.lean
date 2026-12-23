@@ -28,7 +28,7 @@ satisfy one snake identity.
 2. The image of the loop `coev ≫ ev` is the scalar `-(q + q⁻¹)`.
 3. For every ring homomorphism from `R` to an aether ring `K[x]/(x² - d x + 1)` that sends `q` to the class of `x`, there
    are `ε` with `ε² = 1` and a unit `t` in `K` with `t² = d + 2 ε`. -/
-theorem vacuum_ring_sqrt_q {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+theorem vacuum_ring_square_root {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
     [BraidedCategory C] (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) (b : Module.Basis (Fin 2) R (F.obj X)) (q r : Rˣ)
     (hc : (fibreEnd F X (β_ X X).hom).hom = (r : R) • braidingEnd b q) (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
     (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C)
