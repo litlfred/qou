@@ -84,7 +84,7 @@ theorem form_titsM (a b : Fin (m + 1)) (f g : MFock R m n) : form R m n (titsM R
     · subst h1
       rw [if_pos rfl, if_pos rfl, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul]
       refine congrArg (fun x : ℕ => (x : R) * 1) ?_
-      exact (Equiv.swap a b).prod_comp fun c => ∏ p, (N c p).factorial
+      exact Equiv.prod_comp (Equiv.swap a b) fun c => ∏ p, (N c p).factorial
     · rw [if_neg h1, if_neg fun h => h1 (funext fun c => by have := congrFun h (Equiv.swap a b c); simpa using this), mul_zero, mul_zero, mul_zero]
   exact LinearMap.congr_fun (LinearMap.congr_fun h f) g
 
@@ -100,10 +100,9 @@ theorem form_rows {ν : Fin (n + 1) → ℕ} {f : MFock R m n} (hf : f ∈ rows 
     refine sum_congr rfl fun M _ => ?_
     change f M * ((fac M : R) * g M) = _
     ring
-  rw [h1, Finsupp.sum]
-  rw [← Finset.sum_subtype_of_mem (p := (· ∈ rowSet m ν)) (fun M => (fac M : R) * f M * g M) fun M hM => hf hM]
-  refine sum_subset (subset_univ _) fun M _ hM => ?_
-  rw [Finset.mem_subtype, Finsupp.notMem_support_iff] at hM
+  rw [h1, Finsupp.sum, ← Finset.sum_subtype (finite_rowSet (m := m) ν).toFinset (fun M => (finite_rowSet ν).mem_toFinset) fun M => (fac M : R) * f M * g M]
+  refine sum_subset (fun M hM => (finite_rowSet ν).mem_toFinset.2 (hf hM)) fun M _ hM => ?_
+  rw [Finsupp.notMem_support_iff] at hM
   rw [hM, mul_zero, zero_mul]
 
 end QOU.SchurWeyl.MatrixFock
