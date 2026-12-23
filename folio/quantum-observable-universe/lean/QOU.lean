@@ -1046,6 +1046,11 @@ import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Dualizing
 import MathlibExt.AdaptedMetric
+import MathlibExt.AdjointUnits
+import MathlibExt.AdjointQuantum
+import MathlibExt.AdjointUnitary
+import MathlibExt.HyperbolicDihedral
+import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import MathlibExt.BoxIsotopy
 import MathlibExt.LipschitzFlow
 import MathlibExt.ReebMachine
@@ -7757,6 +7762,8 @@ import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HermitianSquares
+import QOU.Transcendental.MathlibExt.HyperbolicAngle
+import QOU.Transcendental.MathlibExt.HyperbolicAngle.Napier
 import QOU.Transcendental.MathlibExt.ConeCohomology
 import QOU.Transcendental.MathlibExt.ConeCoverHomology
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
