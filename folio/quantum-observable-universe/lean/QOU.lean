@@ -1730,6 +1730,7 @@ import QOU.Core.dq_squared
 import QOU.Core.emergence_to_quantum_flat
 import QOU.Core.exists_axiom_1_frobenius
 import QOU.Core.exists_axiom_2_observability
+import QOU.Core.SpinOneInvariants
 import QOU.Core.exists_axiom_3_chern
 import QOU.Core.exists_axiom_4_volume
 import QOU.Core.fibre_functor_atlas

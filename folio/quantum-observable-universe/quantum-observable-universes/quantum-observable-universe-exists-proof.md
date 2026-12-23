@@ -15,7 +15,7 @@ The placement of $U$ on the null directions $\pm(1,1)$, where $B$ vanishes, is w
 The second remark names $\mathbf{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$ and the forgetful functor $\tau$ \cite{chari1994guide, kassel1995}. Each axiom has a counterpart here:
 
 - *Haar integration.* By [axiom 1](#lem:qou-exists-axiom-1), the Haar state is faithful and gives a self-dual pairing on every finite truncation.
-- *Observability.* By [axiom 2](#lem:qou-exists-axiom-2), the adjoint representation of $\mathfrak{sl}_2$ is simple and non-trivial, so it has no invariant vectors. The lemma is about that representation; the adjoint coaction of $\mathcal{O}_q(\mathrm{SU}(2))$ on itself does have invariants, the class functions.
+- *Observability.* By [axiom 2](#lem:qou-exists-axiom-2), the spin-1 module $V_1$ of $U_q(\mathfrak{sl}_2)$, which is the adjoint module of $\mathfrak{sl}_2$ at $q = 1$, has no non-zero invariant vector when $q + q^{-1}$ is not a zero divisor. The lemma is about that module; the adjoint coaction of $\mathcal{O}_q(\mathrm{SU}(2))$ on itself does have invariants, the class functions.
 - *Measurability.* By [axiom 3](#lem:qou-exists-axiom-3), if the realisation of the adjoint object is the adjoint bundle of the given principal bundle, then its Chern classes are those of the bundle, which vanish by the hypothesis $c_1 = c_2 = 0$.
 - *Volume constraint.* By [axiom 4](#lem:qou-exists-axiom-4), the $q$-determinant identifies the antisymmetric square of the standard representation with the unit. Chirality needs $q^2 \neq 1$, which excludes $q = \pm 1$.
 
