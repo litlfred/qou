@@ -81,7 +81,7 @@ theorem primitiveHomology_free_pi (r n : ℕ) :
       add_zero]
 
 /-- **Primitive classes are detected by an isomorphism on homology.** -/
-theorem mem_primitiveHomology_iff [IsSemisimpleRing k] (f : G →* H)
+theorem mem_primitiveHomology_iff [SSet.SplitChains k] (f : G →* H)
     (hf : ∀ n, Function.Bijective (homologyMap k f n)) {n : ℕ} {x : groupHomology (Rep.trivial k G k) n} :
     homologyMap k f n x ∈ primitiveHomology k H n ↔ x ∈ primitiveHomology k G n := by
   refine ⟨fun h => (homologyMap_prodMap_bijective f f (fun p _ => hf p) fun p _ => hf p).1 ?_, map_mem_primitiveHomology k f⟩

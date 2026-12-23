@@ -212,7 +212,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeProductSurjective.lean": {
-   "field-class": 6
+   "field-class": 4
   },
   "BraidKnotOctonion/HeckeSchurElements.lean": {
    "field-class": 2
@@ -793,10 +793,6 @@
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/QCasimirPairGenericQ.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
    "field-tactic": 1
   },
@@ -1352,10 +1348,6 @@
   "QOU/Confinement/RightLineTraceObstruction.lean": {
    "field-class": 2,
    "field-tactic": 28
-  },
-  "QOU/Confinement/TLIsXXZChain.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
    "field-tactic": 1
