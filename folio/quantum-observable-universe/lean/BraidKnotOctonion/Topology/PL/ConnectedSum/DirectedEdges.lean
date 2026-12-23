@@ -27,6 +27,9 @@ that nothing else matters, and how the set changes when a point is inserted on a
   edge `(a, b)` gives a Δ-equivalent link.
 * `PolygonalLink.exists_refine` : the same for finitely many points on every edge at once.
 
+Scalars: any ordered commutative ring `𝕜`, and any module without zero divisors. The order is
+needed to speak of segments.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
@@ -34,11 +37,12 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [NoZeroSMulDivisors 𝕜 E]
 
 namespace Polygon
 
-variable (P : Polygon ℝ E)
+variable (P : Polygon 𝕜 E)
 
 lemma next_val_eq_mod (i : Fin (P.n + 1)) : (P.next i).val = (i.val + 1) % (P.n + 1) := by
   rw [next_val]
@@ -136,7 +140,7 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L L' : PolygonalLink ℝ E)
+variable (L L' : PolygonalLink 𝕜 E)
 
 /-- **The directed edges of a link**: the pairs (vertex, next vertex). -/
 def dedges : Set (E × E) :=
@@ -174,14 +178,14 @@ lemma dedges_ne {a b : E} (h : (a, b) ∈ L.dedges) : a ≠ b := by
   exact (L.comp i).next_ne j ((L.simple i).1 h).symm
 
 lemma segment_subset_carrier {a b : E} (h : (a, b) ∈ L.dedges) :
-    segment ℝ a b ⊆ L.carrier := by
+    segment 𝕜 a b ⊆ L.carrier := by
   obtain ⟨i, j, e⟩ := h
   simp only [Prod.mk.injEq] at e
   rw [e.1, e.2]
   exact ((L.comp i).edge_subset_carrier j).trans (L.comp_carrier_subset i)
 
 /-- The points of a link are the points of its edges. -/
-lemma mem_carrier {x : E} : x ∈ L.carrier ↔ ∃ e ∈ L.dedges, x ∈ segment ℝ e.1 e.2 := by
+lemma mem_carrier {x : E} : x ∈ L.carrier ↔ ∃ e ∈ L.dedges, x ∈ segment 𝕜 e.1 e.2 := by
   constructor
   · intro hx
     simp only [carrier, Polygon.carrier, mem_iUnion] at hx
@@ -245,7 +249,7 @@ lemma exists_rotateBy (h : L.dedges = L'.dedges) (i : Fin L.k) :
 
 /-- **Links with the same directed edges are Δ-equivalent**, by one relabelling. -/
 theorem deltaEquiv_of_dedges_eq (h : L.dedges = L'.dedges) : DeltaEquiv L L' := by
-  have inj : ∀ {L L' : PolygonalLink ℝ E} (f : Fin L.k → Fin L'.k) (r : Fin L.k → ℕ),
+  have inj : ∀ {L L' : PolygonalLink 𝕜 E} (f : Fin L.k → Fin L'.k) (r : Fin L.k → ℕ),
       (∀ i, L'.comp (f i) = (L.comp i).rotateBy (r i)) → Function.Injective f := by
     intro L L' f r hf i₁ i₂ hi
     by_contra hne
@@ -267,7 +271,7 @@ theorem deltaEquiv_of_dedges_eq (h : L.dedges = L'.dedges) : DeltaEquiv L L' := 
 /-! ## Inserting points on an edge -/
 
 /-- The link `L` with component `m` started `r` vertices later. -/
-def rotateOne (L : PolygonalLink ℝ E) (m : Fin L.k) (r : ℕ) : PolygonalLink ℝ E where
+def rotateOne (L : PolygonalLink 𝕜 E) (m : Fin L.k) (r : ℕ) : PolygonalLink 𝕜 E where
   k := L.k
   comp i := (L.comp i).rotateBy (if i = m then r else 0)
   simple i := (L.comp i).isSimple_rotateBy (L.simple i) _
@@ -276,7 +280,7 @@ def rotateOne (L : PolygonalLink ℝ E) (m : Fin L.k) (r : ℕ) : PolygonalLink 
     rw [Polygon.carrier_rotateBy, Polygon.carrier_rotateBy]
     exact L.disjoint hij
 
-lemma dedges_rotateOne (L : PolygonalLink ℝ E) (m : Fin L.k) (r : ℕ) :
+lemma dedges_rotateOne (L : PolygonalLink 𝕜 E) (m : Fin L.k) (r : ℕ) :
     (L.rotateOne m r).dedges = L.dedges := by
   ext e
   simp only [mem_dedges]
@@ -284,13 +288,13 @@ lemma dedges_rotateOne (L : PolygonalLink ℝ E) (m : Fin L.k) (r : ℕ) :
     show e ∈ ((L.comp i).rotateBy _).dedges ↔ _
     rw [Polygon.dedges_rotateBy]
 
-lemma openSegment_facts {a b c : E} (hab : a ≠ b) (hc : c ∈ openSegment ℝ a b) :
-    c ≠ a ∧ c ≠ b ∧ segment ℝ a c ∩ segment ℝ c b ⊆ {c} := by
+lemma openSegment_facts {a b c : E} (hab : a ≠ b) (hc : c ∈ openSegment 𝕜 a b) :
+    c ≠ a ∧ c ≠ b ∧ segment 𝕜 a c ∩ segment 𝕜 c b ⊆ {c} := by
   obtain ⟨p, q, hp, hq, hpq, rfl⟩ := hc
   have hd : b - a ≠ 0 := sub_ne_zero.2 hab.symm
   have hp' : p = 1 - q := by linarith
   subst hp'
-  have key : ∀ x y : ℝ, x • (b - a) = y • (b - a) → x = y := fun x y h => by
+  have key : ∀ x y : 𝕜, x • (b - a) = y • (b - a) → x = y := fun x y h => by
     have : (x - y) • (b - a) = 0 := by rw [sub_smul, h, sub_self]
     rcases smul_eq_zero.1 this with h | h
     · linarith
@@ -316,10 +320,10 @@ lemma openSegment_facts {a b c : E} (hab : a ≠ b) (hc : c ∈ openSegment ℝ 
 
 /-- **The Δ-move on the directed edges**: the edge `(a, b)` is replaced by `(a, c), (c, b)` when the
 triangle `a, b, c` meets the link only in `[a, b]`. -/
-theorem exists_delta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
-    (hca : c ≠ a) (hcb : c ≠ b) (hseg : segment ℝ a c ∩ segment ℝ c b ⊆ {c})
-    (hT : ∀ e ∈ L.dedges, convexHull ℝ {a, b, c} ∩ segment ℝ e.1 e.2 ⊆ segment ℝ a b) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+theorem exists_delta (L : PolygonalLink 𝕜 E) {a b c : E} (hab : (a, b) ∈ L.dedges)
+    (hca : c ≠ a) (hcb : c ≠ b) (hseg : segment 𝕜 a c ∩ segment 𝕜 c b ⊆ {c})
+    (hT : ∀ e ∈ L.dedges, convexHull 𝕜 {a, b, c} ∩ segment 𝕜 e.1 e.2 ⊆ segment 𝕜 a b) :
+    ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       L'.dedges = (L.dedges \ {(a, b)}) ∪ {(a, c), (c, b)} := by
   obtain ⟨m, j, e⟩ := id hab
   simp only [Prod.mk.injEq] at e
@@ -346,8 +350,8 @@ theorem exists_delta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.d
     rw [show (L.comp m).n + (j.val + 1) = j.val + ((L.comp m).n + 1) by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt this]
   have habM : (a, b) ∈ M.dedges := hM ▸ hab
-  have htri : convexHull ℝ {(M.comp m).v (Fin.last _), (M.comp m).v 0, c} ∩ M.carrier =
-      segment ℝ ((M.comp m).v (Fin.last _)) ((M.comp m).v 0) := by
+  have htri : convexHull 𝕜 {(M.comp m).v (Fin.last _), (M.comp m).v 0, c} ∩ M.carrier =
+      segment 𝕜 ((M.comp m).v (Fin.last _)) ((M.comp m).v 0) := by
     rw [ha, hb]
     refine Subset.antisymm ?_ fun x hx => ⟨?_, segment_subset_carrier habM hx⟩
     · rintro x ⟨hx, hx'⟩
@@ -405,17 +409,17 @@ theorem exists_delta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.d
     · exact back (Or.inr h)
 
 /-- **Inserting a point of an edge.** -/
-theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
-    (hc : c ∈ openSegment ℝ a b) : ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+theorem exists_insert (L : PolygonalLink 𝕜 E) {a b c : E} (hab : (a, b) ∈ L.dedges)
+    (hc : c ∈ openSegment 𝕜 a b) : ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       L'.dedges = (L.dedges \ {(a, b)}) ∪ {(a, c), (c, b)} := by
   obtain ⟨hca, hcb, hseg⟩ := openSegment_facts (dedges_ne hab) hc
-  have hhull : convexHull ℝ {a, b, c} = segment ℝ a b := by
+  have hhull : convexHull 𝕜 {a, b, c} = segment 𝕜 a b := by
     apply Subset.antisymm
     · refine convexHull_min ?_ (convex_segment a b)
       rintro x (rfl | rfl | rfl)
-      · exact left_mem_segment ℝ _ _
-      · exact right_mem_segment ℝ _ _
-      · exact openSegment_subset_segment ℝ _ _ hc
+      · exact left_mem_segment 𝕜 _ _
+      · exact right_mem_segment 𝕜 _ _
+      · exact openSegment_subset_segment 𝕜 _ _ hc
     · rw [← convexHull_pair]
       exact convexHull_mono (by rintro x (rfl | rfl) <;> simp)
   exact L.exists_delta hab hca hcb hseg (fun _ _ => by rw [hhull]; exact inter_subset_left)
@@ -424,10 +428,10 @@ theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.
 def chainEdges (d : ℕ) (c : ℕ → E) : Set (E × E) := {e | ∃ i ≤ d, e = (c i, c (i + 1))}
 
 /-- **Inserting `d` points on one edge**, listed from its start to its end. -/
-theorem exists_insert_chain (L : PolygonalLink ℝ E) (d : ℕ) (c : ℕ → E)
+theorem exists_insert_chain (L : PolygonalLink 𝕜 E) (d : ℕ) (c : ℕ → E)
     (hab : (c 0, c (d + 1)) ∈ L.dedges)
-    (hc : ∀ i, 1 ≤ i → i ≤ d → c i ∈ openSegment ℝ (c 0) (c (i + 1))) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+    (hc : ∀ i, 1 ≤ i → i ≤ d → c i ∈ openSegment 𝕜 (c 0) (c (i + 1))) :
+    ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       L'.dedges = (L.dedges \ {(c 0, c (d + 1))}) ∪ chainEdges d c := by
   induction d generalizing L with
   | zero =>
@@ -469,7 +473,7 @@ theorem exists_insert_chain (L : PolygonalLink ℝ E) (d : ℕ) (c : ℕ → E)
         · obtain rfl : i = d + 1 := by omega
           exact Or.inl ⟨Or.inr (Or.inr h), fun h' => hne (h.symm.trans h')⟩
 
-lemma dedges_finite (L : PolygonalLink ℝ E) : L.dedges.Finite := by
+lemma dedges_finite (L : PolygonalLink 𝕜 E) : L.dedges.Finite := by
   have : L.dedges = Set.range fun x : Σ i, Fin ((L.comp i).n + 1) =>
       ((L.comp x.1).v x.2, (L.comp x.1).v ((L.comp x.1).next x.2)) := by
     ext e
@@ -481,13 +485,13 @@ lemma dedges_finite (L : PolygonalLink ℝ E) : L.dedges.Finite := by
 
 /-- **Inserting points on every edge at once.** On the directed edge `e` the points
 `c e 1, …, c e (d e)` are inserted, in this order. -/
-theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E → ℕ → E)
+theorem exists_refine (L : PolygonalLink 𝕜 E) (d : E × E → ℕ) (c : E × E → ℕ → E)
     (h0 : ∀ e ∈ L.dedges, c e 0 = e.1) (h1 : ∀ e ∈ L.dedges, c e (d e + 1) = e.2)
-    (hc : ∀ e ∈ L.dedges, ∀ i, 1 ≤ i → i ≤ d e → c e i ∈ openSegment ℝ (c e 0) (c e (i + 1))) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+    (hc : ∀ e ∈ L.dedges, ∀ i, 1 ≤ i → i ≤ d e → c e i ∈ openSegment 𝕜 (c e 0) (c e (i + 1))) :
+    ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       L'.dedges = {x | ∃ e ∈ L.dedges, x ∈ chainEdges (d e) (c e)} := by
   have key : ∀ S : Set (E × E), S.Finite → S ⊆ L.dedges →
-      ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+      ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
         L'.dedges = (L.dedges \ S) ∪ {x | ∃ e ∈ S, x ∈ chainEdges (d e) (c e)} := by
     intro S hSf
     induction S, hSf using Set.Finite.induction_on with
@@ -513,7 +517,7 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
             (by rw [h2]; exact he'D)
           exact heS (Prod.ext h2 h3 ▸ he')
         · -- the first vertex of `e` lies inside the edge `e'`
-          have hin : ∀ i, 1 ≤ i → i ≤ d e' → c e' i ∈ openSegment ℝ (e'.1) (e'.2) := by
+          have hin : ∀ i, 1 ≤ i → i ≤ d e' → c e' i ∈ openSegment 𝕜 (e'.1) (e'.2) := by
             intro i hi1 hi2
             obtain ⟨k, hk⟩ : ∃ k, i + k = d e' := ⟨d e' - i, by omega⟩
             induction k generalizing i with
@@ -530,7 +534,7 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
               refine ⟨p' + q' * p, q' * q, by positivity, by positivity, by nlinarith, ?_⟩
               rw [← hx', ← hx]; module
           have h6 := hin i hpos hi
-          have h7 : e.1 ∈ openSegment ℝ e'.1 e'.2 := by rw [hei]; exact h6
+          have h7 : e.1 ∈ openSegment 𝕜 e'.1 e'.2 := by rw [hei]; exact h6
           obtain ⟨a, j, ea⟩ := id hS.1
           obtain ⟨a', j', ea'⟩ := id he'D
           have v1 : e.1 = (L.comp a).v j := congrArg Prod.fst ea
@@ -538,13 +542,13 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
           have v3 : e'.2 = (L.comp a').v ((L.comp a').next j') := congrArg Prod.snd ea'
           have hf := openSegment_facts (dedges_ne (L := L) (a := e'.1) (b := e'.2) he'D) h7
           have hmem : (L.comp a).v j ∈ (L.comp a').edge j' := by
-            rw [← v1, Polygon.edge, ← v2, ← v3]; exact openSegment_subset_segment ℝ _ _ h7
+            rw [← v1, Polygon.edge, ← v2, ← v3]; exact openSegment_subset_segment 𝕜 _ _ h7
           by_cases haa : a = a'
           · subst haa
             by_cases hjj : j = j'
             · subst hjj; exact hf.1 (v1.trans v2.symm)
             · have h8 : (L.comp a).v j ∈ (L.comp a).edge j ∩ (L.comp a).edge j' :=
-                ⟨left_mem_segment ℝ _ _, hmem⟩
+                ⟨left_mem_segment 𝕜 _ _, hmem⟩
               rw [(L.simple a).2 j j' hjj] at h8
               split_ifs at h8 with hA hB
               · exact hjj ((L.simple a).1 h8)
