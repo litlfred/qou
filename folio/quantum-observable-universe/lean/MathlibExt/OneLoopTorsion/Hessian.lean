@@ -26,10 +26,9 @@ variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
 
 lemma logD_prod {C : Type*} (D : Derivation k A A) (s : Finset C) (u : C → Aˣ) :
     logD D (∏ c ∈ s, u c) = ∑ c ∈ s, logD D (u c) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [logD_one]
-  | insert c s hc ih => rw [prod_insert hc, sum_insert hc, logD_mul, ih]
+  | cons c s hc ih => rw [prod_cons, sum_cons, logD_mul, ih]
 
 variable {ι C : Type*} [Fintype ι] [DecidableEq ι] [Fintype C]
 

@@ -41,27 +41,53 @@ vertex. -/
 def Survives (x : Fin n × Fin 4) : Prop := ∀ a b, E.K x.1 a b → a = x.2 ∨ b = x.2
 
 /-- The tetrahedron has a crushed edge. -/
-def Crushed (t : Fin n) : Prop := ∃ p : Fin 4 × Fin 4, E.K t p.1 p.2
+def Crushed (t : Fin n) : Prop := ∃ a b, E.K t a b
 
-open scoped Classical in
+variable [∀ t a b, Decidable (E.K t a b)]
+
+instance : DecidablePred E.Crushed := fun t =>
+  inferInstanceAs (Decidable (∃ a b, E.K t a b))
+
+/-- The first crushed edge of a tetrahedron, if there is one. -/
+def firstEdge (t : Fin n) : Option (Fin 4 × Fin 4) :=
+  [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)].find? fun p => decide (E.K t p.1 p.2)
+
 /-- The transposition of a crushed tetrahedron. -/
-noncomputable def fold (t : Fin n) : Equiv.Perm (Fin 4) :=
-  if h : E.Crushed t then Equiv.swap h.choose.1 h.choose.2 else 1
+def fold (t : Fin n) : Equiv.Perm (Fin 4) :=
+  (E.firstEdge t).elim 1 fun p => Equiv.swap p.1 p.2
 
-theorem fold_eq {t : Fin n} (h : E.Crushed t) : ∃ a b, E.K t a b ∧ E.fold t = Equiv.swap a b :=
-  ⟨h.choose.1, h.choose.2, h.choose_spec, dif_pos h⟩
+theorem fold_eq {t : Fin n} (h : E.Crushed t) :
+    ∃ a b, E.K t a b ∧ E.fold t = Equiv.swap a b := by
+  cases hf : E.firstEdge t with
+  | some p =>
+    exact ⟨p.1, p.2, of_decide_eq_true (List.find?_some (p := fun p : Fin 4 × Fin 4 =>
+      decide (E.K t p.1 p.2)) hf), by rw [fold, hf]; rfl⟩
+  | none =>
+    obtain ⟨a, b, hK⟩ := h
+    have hall := List.find?_eq_none.1 hf
+    have key : ∀ a b : Fin 4, a ≠ b →
+        (a, b) ∈ [((0 : Fin 4), (1 : Fin 4)), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] ∨
+        (b, a) ∈ [((0 : Fin 4), (1 : Fin 4)), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] := by
+      decide
+    rcases key a b (E.ne t a b hK) with hm | hm
+    · exact absurd (decide_eq_true hK) (hall _ hm)
+    · exact absurd (decide_eq_true (E.symm t a b hK)) (hall _ hm)
 
-open scoped Classical in
+theorem fold_eq_one {t : Fin n} (h : ¬ E.Crushed t) : E.fold t = 1 := by
+  have hf : E.firstEdge t = none :=
+    List.find?_eq_none.2 fun p _ hp => h ⟨p.1, p.2, of_decide_eq_true hp⟩
+  rw [fold, hf]; rfl
+
 /-- **Crushing a set of edges.** -/
-noncomputable def toCrushing (hG : G.WellFormed) : Crushing G where
+def toCrushing (hG : G.WellFormed) : Crushing G where
   kept t := decide (¬ E.Crushed t)
   fold := E.fold
   good := E.Survives
-  fold_kept t h := dif_neg (of_decide_eq_true h)
+  fold_kept t h := E.fold_eq_one (of_decide_eq_true h)
   fold_swap t h := by
-    obtain ⟨a, b, hK, hs⟩ := E.fold_eq (not_not.1 (of_decide_eq_false h))
+    obtain ⟨a, b, hK, hs⟩ := E.fold_eq (Decidable.not_not.1 (of_decide_eq_false h))
     exact ⟨a, b, E.ne t a b hK, hs⟩
-  good_kept t k h a b hK := absurd ⟨(a, b), hK⟩ (of_decide_eq_true h)
+  good_kept t k h a b hK := absurd ⟨a, b, hK⟩ (of_decide_eq_true h)
   good_partner t k h a b hK := by
     by_contra hne
     obtain ⟨ha, hb⟩ := not_or.1 hne
@@ -89,9 +115,9 @@ noncomputable def toCrushing (hG : G.WellFormed) : Crushing G where
         rcases h1 with ⟨h2, -⟩ | ⟨h2, -⟩
         · exact Or.inl h2.symm
         · exact Or.inr h2.symm
-    · rw [show E.fold t = 1 from dif_neg hc]; exact h
+    · rw [show E.fold t = 1 from E.fold_eq_one hc]; exact h
   fold_ne t k h hg := by
-    obtain ⟨a, b, hK, hs⟩ := E.fold_eq (not_not.1 (of_decide_eq_false h))
+    obtain ⟨a, b, hK, hs⟩ := E.fold_eq (Decidable.not_not.1 (of_decide_eq_false h))
     have hab := E.ne t a b hK
     rw [hs]
     rcases hg a b hK with ha | hb

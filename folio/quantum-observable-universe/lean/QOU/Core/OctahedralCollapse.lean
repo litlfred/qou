@@ -130,9 +130,13 @@ def Collapsible.edgeCrush (h : D.Collapsible s) : EdgeCrush D.octGluing where
       D.crushedEdge_invariant s (finProdFinEquiv.symm t) k a b ha hb hK
   single t := h _
 
+variable [∀ x a b, Decidable (D.CrushedEdge s x a b)]
+
 variable {D s} in
 /-- The crushing of a collapsible diagram. -/
-noncomputable def Collapsible.crushing (h : D.Collapsible s) : Crushing D.octGluing :=
+def Collapsible.crushing (h : D.Collapsible s) : Crushing D.octGluing :=
+  haveI : ∀ t a b, Decidable (h.edgeCrush.K t a b) := fun t a b =>
+    inferInstanceAs (Decidable (D.CrushedEdge s (finProdFinEquiv.symm t) a b))
   h.edgeCrush.toCrushing D.octGluing_wellFormed
 
 /-- **The collapsed gluing of a diagram cut at `s` is well-formed**: the kept tetrahedra, in any
