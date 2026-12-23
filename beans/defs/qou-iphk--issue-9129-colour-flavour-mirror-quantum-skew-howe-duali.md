@@ -42,3 +42,5 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 ## 2026-12-23: proved, waiting for the owner's card (thread "Prove cited quantum-group results in Lean")
 
 `QOU.SkewHowe.quantum_skew_howe_duality` (`BraidKnotOctonion/SkewHowe/`): for any modules C, F over H_n(q), any n, any commutative ring with q and all 1 - q^m units, the q-exterior states are the sum over lambda of (pi_T C) x (pi_T' F), equivariant for commuting maps; `skewHoweGL` is the gl_d x gl_f case. No sorry; axioms propext, Classical.choice, Quot.sound. Paper: `prop:quantum-skew-howe-duality` with proof. Local branch only until PR 18094 merges and the owner says yes. Layer sizes: BalancedTensors ~370 lines, TableauUnits ~290, SkewHowe ~300.
+
+- 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.
