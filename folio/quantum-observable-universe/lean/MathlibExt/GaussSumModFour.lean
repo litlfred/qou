@@ -329,6 +329,106 @@ theorem jacobiSum_modFour [CharP F 2] {f : ℕ} (hf : Fintype.card F = 2 ^ f) (h
   convert this using 1
   rw [sum_sub_distrib]; ring
 
+/-- **Gauss sums modulo four in characteristic two.** For `ψ` primitive and fixed by Frobenius and
+`n < q - 1`: `g(τ^n) = g(τ)^{s(n)} w` with `w` a unit and `w ≡ -(-1)^{R(n)} (mod 4)`. -/
+theorem gaussSum_pow_eq_mul_modFour [CharP F 2] {f : ℕ} (hf : Fintype.card F = 2 ^ f)
+    (hf2 : 2 ≤ f) (H2 : ∀ x : O, red x = 0 → ∃ y, x = 2 * y) {ψ : AddChar F O}
+    (hψ : ψ.IsPrimitive) (hfrob : ∀ x, ψ (x ^ 2) = ψ x) (n : ℕ) (hn : n < Fintype.card F - 1) :
+    ∃ w : O, IsUnit w ∧ gaussSum (τ ^ n) ψ = gaussSum τ ψ ^ (Nat.digits 2 n).sum * w ∧
+      (4 : O) ∣ w + (((HasseDavenportSign.R f n).negOnePow : ℤ) : O) := by
+  obtain ⟨_, rfl⟩ := exists_field F
+  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  haveI : CharP κ 2 := (RingHom.charP_iff_charP ι 2).1 inferInstance
+  have h4 : 4 ≤ 2 ^ f := by
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ f := Nat.pow_le_pow_right (by norm_num) hf2
+  have hred4 : red 4 = 0 := by
+    rw [show (4 : O) = 2 * 2 by norm_num, map_mul, map_ofNat, CharTwo.two_eq_zero, zero_mul]
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | h0
+    · refine ⟨-1, isUnit_one.neg, ?_, ?_⟩
+      · rw [pow_zero, Nat.digits_zero, List.sum_nil, pow_zero, one_mul]
+        have h2 := AddChar.sum_eq_zero_of_ne_one (ψ := ψ) (by
+          intro h; exact hψ one_ne_zero (by rw [AddChar.mulShift_one, h]))
+        have h3 : ∑ x : F, ((1 : MulChar F O) x * ψ x - ψ x) = -1 := by
+          rw [Fintype.sum_eq_single (0 : F) fun x hx => by
+              rw [MulChar.one_apply (Ne.isUnit hx), one_mul, sub_self],
+            MulChar.map_nonunit _ not_isUnit_zero, zero_mul, AddChar.map_zero_eq_one, zero_sub]
+        rwa [sum_sub_distrib, h2, sub_zero] at h3
+      · rw [HasseDavenportSign.R_zero, Int.negOnePow_zero]; simp
+    · rcases Nat.even_or_odd n with ⟨k, rfl⟩ | ⟨m, rfl⟩
+      · -- `n = 2k`
+        have hk : 0 < k := by omega
+        obtain ⟨w, hw, h1, h2⟩ := ih k (by omega) (by omega)
+        have hdig : Nat.digits 2 (k + k) = 0 :: Nat.digits 2 k := by
+          rw [Nat.digits_def' (by norm_num) h0, show (k + k) % 2 = 0 by omega,
+            show (k + k) / 2 = k by omega]
+        refine ⟨w, hw, ?_, ?_⟩
+        · rw [hdig, List.sum_cons, zero_add, show k + k = k * 2 by ring, pow_mul,
+            gaussSum_pow_char_of_frob 2 (τ ^ k) hfrob, h1]
+        · rw [show k + k = 2 * k by ring, HasseDavenportSign.R_double]; exact h2
+      · -- `n = b + 1` with `b = 2 m` even
+        rcases Nat.eq_zero_or_pos m with rfl | hm
+        · refine ⟨1, isUnit_one, ?_, ?_⟩
+          · rw [show 2 * 0 + 1 = 1 from rfl, Nat.digits_of_lt 2 1 one_ne_zero (by norm_num)]; simp
+          · have hR := HasseDavenportSign.R_succ (f := f) (b := 0) hf2 (by norm_num)
+              (by rw [← hf]; omega)
+            rw [HasseDavenportSign.R_zero, if_neg (by
+              have := Nat.one_le_two_pow (n := f - 1); omega)] at hR
+            rw [show 2 * 0 + 1 = 0 + 1 from rfl, hR]
+            norm_num
+        have hb : 2 * m + 1 < Fintype.card F - 1 := hn
+        obtain ⟨w, hw, h1, h2⟩ := ih (2 * m) (by omega) (by omega)
+        have hJ4 := H.jacobiSum_modFour hf hf2 H2 hm hb
+        set J := jacobiSum τ (τ ^ (2 * m))
+        set k := m + if 2 * m < 2 ^ (f - 1) then 1 else 0
+        obtain ⟨s, hs⟩ := hJ4
+        have hJ : J = (-1) ^ k + 4 * s := by rw [← hs]; ring
+        have hJu : IsUnit J := H.isUnit_of_red_ne_zero _ (by
+          rw [hJ, map_add, map_mul, hred4, zero_mul, add_zero, map_pow, map_neg, map_one]
+          exact pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
+        have hgs := jacobiSum_mul_nontrivial (χ := τ) (φ := τ ^ (2 * m))
+          (by rw [← pow_succ']; exact H.pow_ne_one _ hb (Nat.succ_ne_zero _)) ψ
+        rw [← pow_succ'] at hgs
+        have hdig : (Nat.digits 2 (2 * m + 1)).sum = (Nat.digits 2 (2 * m)).sum + 1 := by
+          rw [Nat.digits_def' (show 1 < 2 by norm_num) (show 0 < 2 * m + 1 by omega),
+            Nat.digits_def' (show 1 < 2 by norm_num) (show 0 < 2 * m by omega),
+            show (2 * m + 1) % 2 = 1 by omega, show (2 * m + 1) / 2 = m by omega,
+            show 2 * m % 2 = 0 by omega, show 2 * m / 2 = m by omega, List.sum_cons, List.sum_cons]
+          ring
+        refine ⟨w * ↑hJu.unit⁻¹, hw.mul (Units.isUnit _), ?_, ?_⟩
+        · have : gaussSum (τ ^ (2 * m + 1)) ψ = gaussSum τ ψ * gaussSum (τ ^ (2 * m)) ψ *
+              ↑hJu.unit⁻¹ := by
+            rw [← hgs, mul_assoc, IsUnit.mul_val_inv, mul_one]
+          rw [this, h1, hdig, pow_succ]
+          ring
+        · -- the signs
+          have hR := HasseDavenportSign.R_succ (f := f) (b := 2 * m) hf2 (by omega)
+            (by rw [← hf]; exact hb)
+          have hsgn : (HasseDavenportSign.R f (2 * m + 1)).negOnePow =
+              (HasseDavenportSign.R f (2 * m)).negOnePow * ((k : ℕ) : ℤ).negOnePow := by
+            rw [← Int.negOnePow_add, Int.negOnePow_eq_iff, hR, Int.even_iff]
+            simp only [k]
+            split_ifs <;> push_cast <;> omega
+          set σ : O := (-1) ^ k
+          have hσ2 : σ * σ = 1 := by simp only [σ]; rw [← pow_add, ← two_mul, pow_mul]; simp
+          have hk' : ((((k : ℕ) : ℤ).negOnePow : ℤ) : O) = σ := by
+            rw [Int.cast_negOnePow_natCast]
+          have hinv : (4 : O) ∣ (↑hJu.unit⁻¹ : O) - σ := by
+            have huJ : (↑hJu.unit⁻¹ : O) * J = 1 := IsUnit.val_inv_mul hJu
+            generalize (↑hJu.unit⁻¹ : O) = u at huJ ⊢
+            have e : u - σ = u * σ * (σ - J) := by
+              linear_combination (-u) * hσ2 + σ * huJ
+            rw [e, hJ, show σ - (σ + 4 * s) = 4 * -s by ring]
+            exact dvd_mul_of_dvd_right (dvd_mul_right 4 _) _
+          rw [hsgn, Units.val_mul, Int.cast_mul, hk']
+          obtain ⟨t1, ht1⟩ := h2
+          obtain ⟨t2, ht2⟩ := hinv
+          refine ⟨t1 * ↑hJu.unit⁻¹ - (((HasseDavenportSign.R f (2 * m)).negOnePow : ℤ) : O) * t2, ?_⟩
+          linear_combination (↑hJu.unit⁻¹ : O) * ht1 -
+            (((HasseDavenportSign.R f (2 * m)).negOnePow : ℤ) : O) * ht2
+
 end InverseTeichmuller
 end Local
 
