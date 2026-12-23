@@ -127,7 +127,7 @@ theta_spec = abs(mp.quad(integrand_s, [mp.mpf(1), S0]))
 tau_binding = 3*(3*Q0**4 + 8*Q0**2 + 3)/(4*Q0*(Q0 + 1)**2)
 theta_binding = mp.acosh(tau_binding/2)
 theta_torus = 2*mp.log(Q0)
-def rel(x, y): return float(abs(x - y)/abs(y))
+def rel(x, y): return abs(x - y) / abs(y)
 
 results = {
     "q0": mp.nstr(Q0, 16), "p_q0": mp.nstr(f_a(S0), 12), "r_q0": mp.nstr(f_b(S0), 12),
@@ -143,16 +143,16 @@ results = {
     "tau_binding_target": mp.nstr(tau_binding, 12),
     "tau_from_theta_spec": mp.nstr(2*mp.cosh(theta_spec), 12),
     "tau_from_theta_spec_x2": mp.nstr(2*mp.cosh(2*theta_spec), 12),
-    "rel_theta_spec_vs_binding": rel(theta_spec, theta_binding),
-    "rel_theta_spec_x2_vs_binding": rel(2*theta_spec, theta_binding),
-    "rel_theta_spec_vs_torus": rel(theta_spec, theta_torus),
+    "rel_theta_spec_vs_binding": mp.nstr(rel(theta_spec, theta_binding), 30),
+    "rel_theta_spec_x2_vs_binding": mp.nstr(rel(2*theta_spec, theta_binding), 30),
+    "rel_theta_spec_vs_torus": mp.nstr(rel(theta_spec, theta_torus), 30),
 }
 assertions = {
     "N_trace_free_sl2": trace_free,
     "N_validated_by_PF_ode": N_validated,
     "connection_hyperbolic_on_path": hyperbolic,
-    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < 0.01),
-    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < 0.01),
+    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < mp.mpf("0.01")),
+    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < mp.mpf("0.01")),
 }
 solid = trace_free and N_validated
 hit = assertions["theta_spec_raw_matches_binding_1pct"] or assertions["theta_spec_x2_matches_binding_1pct"]
