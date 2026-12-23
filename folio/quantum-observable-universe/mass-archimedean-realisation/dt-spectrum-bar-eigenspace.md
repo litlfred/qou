@@ -1,5 +1,5 @@
 *Let $(\mathfrak{d}^+, \mathfrak{d}^-) = (4, 3)$ be the ordered
-pair of certified $q\to0$ Stokes constants of the figure-eight's chiral partner
+pair of certified $q\to0$ Stokes constants of the chiral knot
 $5_2$ (the $(96)$/$(97)$ factorization constants of $S^+(0)$, $S^-(0)$; both
 integer \cite[§3.2, eqs.~(96)--(98)]{garoufalidis-gu-marino2023peacock}; see also \cite[§5.3, eqs.~(96)--(98)]{garoufalidis-gu-marino2021}). Under the chirality involution $\tau$ — the $q\mapsto q^{-1}$
 mirror swap $(\mathfrak{d}^+,\mathfrak{d}^-)\mapsto(\mathfrak{d}^-,\mathfrak{d}^+)$

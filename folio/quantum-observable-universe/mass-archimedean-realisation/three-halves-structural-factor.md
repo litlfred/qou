@@ -4,7 +4,7 @@ $h = q - q^{-1}$, and
 $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{-(n-1)}$ the symmetric
 q-integer. The following five algebraic identities hold:*
 
-**Muon set** *(canonical for $T(2,5)$, used by the [canonical lepton-mass-tower factor identification](#ident:lepton-tower-h-n-plus-1-branching) at $m = 2$):*
+**Muon set** *(used by the [canonical lepton-mass-tower factor identification](#ident:lepton-tower-h-n-plus-1-branching) at $m = 2$):*
 
 $$
 3 + h^2 = [3]_q
@@ -47,8 +47,7 @@ closure factors $\xi_m$ live in a single $h$-graded family of
 $q$-bracket products. Concretely:
 
 - **Muon** ($m = 2$, $K_\mu = 4_1$ in the superseded census reading; the current muon word is $T(2,4)$, and $\mathrm{Vol}(4_1)/\hbar_q^2$ is the $\mathrm{Cal}_q$ calibration, not a derivation): closure factor
-  $\xi_2 = [3]_q \cdot [2]_q / [4]_q = (3+h^2)/(2+h^2)$ — closes
-  $m_\mu/m_e$ via $\mathrm{Vol}(4_1)/\hbar_q^2$ to 0.034 % of CODATA \cite{codata2022}.
+  $\xi_2 = [3]_q \cdot [2]_q / [4]_q = (3+h^2)/(2+h^2)$.
 - **Tau** ($m = 3$, $K_\tau = 10_{43}$ candidate): closure factor
   $\xi_3 = [5]_q \cdot [3]_q / [6]_q$ — closes $m_\tau/m_e$ via
   $\mathrm{Vol}(10_{43})/\hbar_q^2$ to +0.79 % of CODATA. The reduction

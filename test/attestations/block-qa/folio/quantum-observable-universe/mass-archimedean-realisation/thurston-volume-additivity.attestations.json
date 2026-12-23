@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/thurston-volume-additivity",
-    "path": "folio/quantum-observable-universe/mass-theory/thurston-volume-additivity"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity"
   },
   "criteria": {
     "voice-scholarly-default": [
@@ -203,6 +203,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean only packages Thurston's theorem as a class field (HasThurstonTriangulation) and re-exports it; the conclusion is the hypothesis. Volume additivity, triangulation independence, the maximum at e^{i pi/3} and V(4_1)=2 v_3 are cited hyperbolic geometry/analysis, not formalised; only D vanishing on R is a real theorem."
+      },
+      {
+        "field_hash": {
+          "md": "feb5d420cbc2",
+          "ts": "43a2d767872c",
+          "lean": "e35ed6586b9e",
+          "lean_statement": "44b5ef59614b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-rater-strategy-clarity": [
