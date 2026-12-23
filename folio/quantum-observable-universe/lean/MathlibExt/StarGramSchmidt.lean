@@ -363,4 +363,56 @@ theorem map_gs (v : ℕ → n → A) {k : ℕ} (hu : ∀ i < k, IsUnit (dot (gs 
 
 end Map
 
+/-! ## Splitting off the first vector -/
+
+section Shift
+
+variable (v : ℕ → n → A)
+
+theorem coef_sub (o y z : n → A) : coef o (y - z) = coef o y - coef o z := by
+  rw [coef, coef, coef, dot_sub_right, mul_sub]
+
+/-- The later vectors of a frame, projected orthogonally to the first. -/
+noncomputable def shift : ℕ → n → A := fun j => proj v 1 (v (j + 1))
+
+theorem proj_one (y : n → A) : proj v 1 y = y - coef (gs v 0) y • gs v 0 := by
+  simp [proj]
+
+theorem coef_proj_one {i : ℕ} (hu : ∀ m < i + 2, IsUnit (dot (gs v m) (gs v m))) (y : n → A) :
+    coef (gs v (i + 1)) (proj v 1 y) = coef (gs v (i + 1)) y := by
+  have h0 : coef (gs v (i + 1)) (gs v 0) = 0 := by
+    rw [coef, dot_gs_gs v hu (i := i + 1) (j := 0) (by omega) (by omega) (by omega), mul_zero]
+  rw [proj_one, coef_sub, coef_smul, h0, mul_zero, sub_zero]
+
+theorem proj_shift {k : ℕ} (hu : ∀ i < k + 1, IsUnit (dot (gs v i) (gs v i)))
+    (hg : ∀ i < k, gs (shift v) i = gs v (i + 1)) (y : n → A) :
+    proj (shift v) k (proj v 1 y) = proj v (k + 1) y := by
+  have h : ∀ i ∈ Finset.range k, coef (gs (shift v) i) (proj v 1 y) • gs (shift v) i =
+      coef (gs v (i + 1)) y • gs v (i + 1) := by
+    intro i hi
+    have hi' := Finset.mem_range.mp hi
+    rw [hg i hi', coef_proj_one v (fun m hm => hu m (by omega))]
+  rw [show proj (shift v) k (proj v 1 y) = proj v 1 y - ∑ i ∈ Finset.range k,
+      coef (gs (shift v) i) (proj v 1 y) • gs (shift v) i from rfl, Finset.sum_congr rfl h,
+    proj_one, show proj v (k + 1) y = y - ∑ i ∈ Finset.range (k + 1),
+      coef (gs v i) y • gs v i from rfl, Finset.sum_range_succ']
+  abel
+
+/-- **Splitting off the first vector.** The Gram–Schmidt process of the later vectors projected
+orthogonally to the first is the rest of the Gram–Schmidt process. -/
+theorem gs_shift : ∀ k, (∀ i < k + 1, IsUnit (dot (gs v i) (gs v i))) →
+    gs (shift v) k = gs v (k + 1) := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    intro hu
+    rw [gs_eq_proj (shift v) k, shift,
+      proj_shift v hu (fun i hi => ih i hi fun j hj => hu j (by omega)), ← gs_eq_proj]
+
+theorem coef_shift {i j : ℕ} (hu : ∀ m < i + 2, IsUnit (dot (gs v m) (gs v m))) :
+    coef (gs (shift v) i) (shift v j) = coef (gs v (i + 1)) (v (j + 1)) := by
+  rw [gs_shift v i fun m hm => hu m (by omega), shift, coef_proj_one v hu]
+
+end Shift
+
 end StarDot
