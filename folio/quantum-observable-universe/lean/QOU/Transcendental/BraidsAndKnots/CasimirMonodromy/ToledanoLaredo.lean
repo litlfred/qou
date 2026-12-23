@@ -38,7 +38,6 @@ noncomputable instance : Invertible (Fintype.card (Fin (m + 1)) : ℂ) := invert
 free of finite rank over `ℂ⟦h⟧`, with the weight multiplicities of `V`. For every such `W` the quantum Weyl group action of the braid group on `W` is
 isomorphic to the monodromy of the Casimir connection on `V⟦h⟧`. -/
 theorem toledano_laredo (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End ℂ V) :
-    let hx := glRelations_of_rep φ
     (∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ⟦X⟧ W) (_ : Module.Free ℂ⟦X⟧ W) (_ : Module.Finite ℂ⟦X⟧ W)
       (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W)) (N : ℕ),
       (∀ μ, Module.finrank ℂ (weightSpace (fun a b => φ (slE a b)) μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) ∧ ∀ j, σ'.E j ^ N = 0) ∧
@@ -47,8 +46,8 @@ theorem toledano_laredo (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End
       (∀ μ, Module.finrank ℂ (weightSpace (fun a b => φ (slE a b)) μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) → (∀ j, σ'.E j ^ N = 0) →
       ∃ τ : BraidGroup m →* (Module.End ℂ⟦X⟧ W)ˣ, (∀ j, (τ (σ j) : Module.End ℂ⟦X⟧ W) = σ'.lusztigT N j) ∧
         ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, ∀ (g : BraidGroup m) z,
-          U (formalAct (casimirFormal hx g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
-  intro hx
+          U (formalAct (casimirFormal (glRelations_of_rep φ) g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
+  have hx := glRelations_of_rep φ
   refine ⟨?_, fun W _ _ _ _ σ' N hwt hN => casimir_quantumWeyl_braid hx σ' hwt hN⟩
   obtain ⟨ρ, -, -, hP⟩ := exists_qwt hx
   have hT := finType_cartanA m
