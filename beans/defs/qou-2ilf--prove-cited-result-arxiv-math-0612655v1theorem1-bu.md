@@ -1,7 +1,7 @@
 ---
 # qou-2ilf
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
-status: in-progress
+status: todo
 type: task
 tags:
     - cited-result
@@ -26,3 +26,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
 This id is also used by beans/defs/qou-2ilf.md (icosahedral lift), which is a different, completed or running task.
+
+2026-12-23: Released, no Lean written. The statement was read and no free data or counterexample was found; the file has no sorry. A proof needs isometry groups as Lie groups, the classification of the pairs (G, H), and covering spaces. Files: /mnt/project-files/cited-geometry-2026-12-23/.

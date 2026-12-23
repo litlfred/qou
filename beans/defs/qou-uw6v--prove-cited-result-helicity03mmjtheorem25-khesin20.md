@@ -25,3 +25,5 @@ Statement as extracted (may be garbled by PDF extraction): Helicity of a diverge
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
 
 2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
+
+2026-12-23: Proved on a closed 3-manifold with a given map to S^3 (MathlibExt.ArnoldSphere.arnold_closed_manifold). KhesinTheorem25 as stated leaves the linking number free and is false for some choice (not_forall_setup). Open: manifolds with boundary. Pull request waits on the owner's card. Files: /mnt/project-files/cited-geometry-2026-12-23/.
