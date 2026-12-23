@@ -83,3 +83,18 @@ before shell 1 is full.
   three oscillator shells. Prediction: infeasible.
 - W2. The one-object family scored to the cut-offs 140, 168 and 184 (no other gap as large as the
   smallest magic one). No prediction.
+
+## Addendum 5 (written before its run)
+
+Addendum 4 gave: W1 WRONG, both feasible, with 0d5/2 filled before shell 1; W2: k = 3 keeps the
+whole interval at every cut-off, k = 2 is cut to (1/36, 1/32) from 168 on.
+- X1. V1 and V3a with 2, 8 and 20 all whole oscillator shells. Prediction: infeasible.
+- X2. One-object shell energy N + t N(N+1), D = t, any C, any filling with the right counts, any
+  t > 0. Queries: C <= t; C >= 4t; C = 2t outside [1/36, 1/28]; C = 3t outside [1/44, 1/36].
+  Prediction: all infeasible, so the filling order is not an input for this family.
+- X3. The family with exact q-numbers, Raychev et al.: [N] p^(N+1) - c [l][l+1]
+  - k c ([j][j+1] - [l][l+1] - [1/2][3/2] - ((p - 1/p)^2/[2]) [l][l+1][1/2][3/2]),
+  c = p(p - 1/p)/[2], for k = 2, 3 at p = q0, q0^(1/2), q0^(1/4), cut-offs 126, 140, 168, 184.
+  Six scored points. WARNING, selection: q0^(1/4) = A (the Kauffman bracket variable, A^4 = q) is on
+  this list because ln(q0)/4 = 0.02609 was seen to lie in the k = 3 window after the window was
+  known. A pass is a lead, not evidence. Prediction: only (k = 3, q0^(1/4)) passes at all cut-offs.
