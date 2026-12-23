@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-23T16:17:54Z
+updated_at: 2026-12-23T16:54:23Z
 parent: qou-tnz0
 ---
 
@@ -53,3 +53,6 @@ PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
 2026-12-23: correction to the candidate list. `ConnectedSum/Tangle` stays over the reals for the reason its docstring gives: a number between two scalars must be a convex combination of them, which is division. `Markov/Cut` (PR 18180, not merged yet) is the real candidate. Its only division is in `mem_triangle`, and only in one direction. Over any ordered commutative ring a point of the convex hull of `a, b, c` has nonnegative barycentric coordinates with sum 1. The converse fails: over `Z[1/7]`, modulo 2 every step `t x + (1 - t) y` is `x` or `y`, so `(3, 3, 1)/7` is never reached from the vertices. With a half in the ring the converse holds: two of the weights are at most 1/2, and `(1 - b - c, b, c)` is the midpoint of `(1 - 2b, 2b, 0)` and `(1 - 2c, 0, 2c)`. The uses of the converse in `Cut` looked avoidable with `convexHull_min`; not checked in Lean. Start after 18180 is on main, and agree it with its thread.
 
 2026-12-23: PR 18422 (linking number of any two polygons, Hopf link, triangle cuts, Markov moves) and PR 18446 (the braid word of a closed braid: any two cuts, an inserted half-plane and a vertex move) are over linearly ordered commutative rings; they merge after 18175, 18220 and 18269. `Topology/PL/FractionOrder` orders the fraction field, so a statement about signs proved over ordered fields transfers to such a ring. Still over the reals: `Markov/*` after `Moves` and `Cut`, `Skein/*`, `ConnectedSum/{Tangle,Triangle,TriangleHost,Loosen}`: they choose thickenings or divide.
+
+## 2026-12-23 state
+18175, 18220 and 18269 merged. 18422 with the merge steward. 18446 (word layer over ordered commutative rings) has 14 base-ring crossings: helper files over an ordered field, used through the fraction field. Owner card open: admit them tied to this bean, or rewrite without division. Keep this bean open until those files drain.
