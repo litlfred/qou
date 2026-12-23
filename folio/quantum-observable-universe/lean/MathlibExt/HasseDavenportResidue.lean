@@ -25,13 +25,13 @@ theorem exists_red_eq_one (H : Stickelberger.InverseTeichmuller red ι τ) (p : 
     [CharP F p] {f : ℕ} (hf : Fintype.card F = p ^ f) {ψ : AddChar F O} (hψ : ψ.IsPrimitive)
     (hfrob : ∀ x, ψ (x ^ p) = ψ x) {n K : ℕ} (hnK : n * K + 1 = Fintype.card F) (hn : 0 < n)
     {c : ℕ} (hc : c < K) :
-    ∃ ε : O, red ε = 1 ∧ ∏ j ∈ range n, gaussSum (τ ^ (c + j * K)) ψ =
+    ∃ ε : O, red ε = 1 ∧ ε ∈ Stickelberger.ratClosure τ ∧ ∏ j ∈ range n, gaussSum (τ ^ (c + j * K)) ψ =
       ε * ((τ ^ c)⁻¹ (n : F) ^ n *
         (gaussSum (τ ^ (n * c)) ψ * ∏ j ∈ range (n - 1), gaussSum (τ ^ ((j + 1) * K)) ψ)) := by
   obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   haveI : CharP κ p := (RingHom.charP_iff_charP ι p).1 inferInstance
   have hnK' : n * K + 1 = p ^ f := hf ▸ hnK
-  choose! w hwu hw1 hw2 using fun a (ha : a < Fintype.card F - 1) =>
+  choose! w hwu hw1 hw2 hw3 using fun a (ha : a < Fintype.card F - 1) =>
     H.gaussSum_pow_eq_mul (κ := κ) p hψ hfrob a ha
   have hb1 : ∀ j ∈ range n, c + j * K < Fintype.card F - 1 := fun j hj => by
     rw [mem_range] at hj
@@ -87,7 +87,20 @@ theorem exists_red_eq_one (H : Stickelberger.InverseTeichmuller red ι τ) (p : 
     rw [hredU]
     refine mul_ne_zero (mul_ne_zero (hDne _ hb2) ?_) (pow_ne_zero _ hnκ)
     exact prod_ne_zero_iff.2 fun j hj => hDne _ (hb3 j hj))
-  refine ⟨(∏ j ∈ range n, w (c + j * K)) * ↑hUu.unit⁻¹, ?_, ?_⟩
+  have hprod : ∀ (t : Finset ℕ) (h : ℕ → ℕ), (∀ j ∈ t, h j < Fintype.card F - 1) →
+      ∏ j ∈ t, w (h j) ∈ Stickelberger.ratClosure τ := fun t h ht =>
+    prod_induction _ (· ∈ Stickelberger.ratClosure τ) (fun _ _ => Stickelberger.mul_mem_ratClosure)
+      (Stickelberger.one_mem_ratClosure τ) fun j hj => hw3 _ (ht j hj)
+  have hUmem : U ∈ Stickelberger.ratClosure τ := by
+    refine Stickelberger.mul_mem_ratClosure (Stickelberger.mul_mem_ratClosure (hw3 _ hb2)
+      (hprod _ _ hb3)) ?_
+    have hu : (n : F)⁻¹ = ((Units.mk0 _ (inv_ne_zero hnF) : Fˣ) : F) := rfl
+    rw [MulChar.inv_apply']
+    refine Stickelberger.mem_ratClosure_of_mem (Subring.pow_mem _ ?_ _)
+    exact Stickelberger.pow_apply_mem_closure τ c _
+  refine ⟨(∏ j ∈ range n, w (c + j * K)) * ↑hUu.unit⁻¹, ?_,
+    Stickelberger.mul_mem_ratClosure (hprod _ _ hb1) (Stickelberger.inv_mem_ratClosure hUu hUmem),
+    ?_⟩
   · -- `red ε = 1`
     have hdig := congrArg (ZMod.castHom (dvd_refl p) κ)
       (digitFactorial_hasseDavenport p hnK' hn hc)
