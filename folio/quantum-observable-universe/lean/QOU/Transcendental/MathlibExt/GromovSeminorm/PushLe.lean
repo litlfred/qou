@@ -16,7 +16,7 @@ namespace GromovNorm
 /-- **Functoriality.** A continuous map does not increase the Gromov seminorm. -/
 theorem gromovNorm_push_le {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ) (z : Chain ℝ X n) :
     gromovNorm Y n (push ℝ f n z) ≤ gromovNorm X n z := by
-  have := (mul_gromovNorm_le (push ℝ f n z) z zero_le_one zero_le_one
+  have := (abs_mul_gromovNorm_le (push ℝ f n z) z one_ne_zero zero_le_one
     (fun b hb => by simpa using exists_rep_push_le f n z b hb)).2
   simpa using this
 

@@ -21,8 +21,10 @@ theorem gromovNorm_eq_zero_of_selfCover {X : TopCat.{0}} (p : X ⟶ X) (hp : IsC
     (hk2 : 2 ≤ k) (n : ℕ) (z : Chain ℝ X n) (hz : tr ℝ p hp hfin _ z - z ∈ boundaries ℝ X n) :
     gromovNorm X n z = 0 := by
   have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk2
-  obtain ⟨hnn, hle⟩ := mul_gromovNorm_le z z (Nat.cast_nonneg k) zero_le_one
-    (fun b hb => by simpa using exists_rep_of_selfCover p hp hfin k hk (by omega) n z hz b hb)
+  have hk0 : (k : ℝ) ≠ 0 := by positivity
+  obtain ⟨hnn, hle⟩ := abs_mul_gromovNorm_le z z hk0 zero_le_one
+    (fun b hb => by simpa using exists_rep_of_selfCover p hp hfin k hk n z hz b hb)
+  rw [abs_of_nonneg (Nat.cast_nonneg k)] at hle
   nlinarith
 
 end GromovNorm

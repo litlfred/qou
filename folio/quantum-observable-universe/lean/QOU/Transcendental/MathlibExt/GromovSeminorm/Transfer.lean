@@ -22,14 +22,16 @@ theorem gromovNorm_tr {E X : TopCat.{0}} (p : E ⟶ X) (hp : IsCoveringMap p)
     (z : Chain ℝ X n) :
     gromovNorm E n (tr ℝ p hp hfin _ z) = k * gromovNorm X n z := by
   have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  obtain ⟨hnn, hup⟩ := mul_gromovNorm_le (tr ℝ p hp hfin _ z) z zero_le_one hk0
+  obtain ⟨hnn, hup⟩ := abs_mul_gromovNorm_le (tr ℝ p hp hfin _ z) z one_ne_zero hk0
     (fun b hb => by simpa using exists_rep_tr_le p hp hfin k hk n z b hb)
   rcases Nat.eq_zero_or_pos k with rfl | hpos
-  · simp only [Nat.cast_zero, zero_mul, one_mul] at hup ⊢
+  · simp only [Nat.cast_zero, zero_mul, abs_one, one_mul] at hup ⊢
     exact le_antisymm hup hnn
-  · obtain ⟨-, hdown⟩ := mul_gromovNorm_le z (tr ℝ p hp hfin _ z) hk0 zero_le_one
-      (fun b hb => by simpa using exists_rep_le_tr p hp hfin k hk hpos.ne' n z b hb)
-    simp only [one_mul] at hup hdown
+  · have hk' : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hpos.ne'
+    obtain ⟨-, hdown⟩ := abs_mul_gromovNorm_le z (tr ℝ p hp hfin _ z) hk' zero_le_one
+      (fun b hb => by simpa using exists_rep_le_tr p hp hfin k hk n z b hb)
+    rw [abs_of_nonneg hk0, one_mul] at hdown
+    rw [abs_one, one_mul] at hup
     exact le_antisymm hup hdown
 
 end GromovNorm

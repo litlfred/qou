@@ -5,14 +5,14 @@ import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 import Mathlib.Algebra.Category.ModuleCat.Adjunctions
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # Singular chains, the ℓ¹ norm and the transfer of a finite covering
 
 The algebra behind Gromov's simplicial volume [gromov1982]: chains and the transfer over
-any commutative ring `R`, the ℓ¹ norm over a linearly ordered one, and the bounds on
-representatives over a linearly ordered field (the real numbers in the application). The seminorm itself, an infimum over the
+any commutative ring `R`, and the ℓ¹ norm and the bounds on representatives over a
+linearly ordered one (the real numbers in the application). The seminorm itself, an infimum over the
 reals, is taken in `QOU/Transcendental/MathlibExt/GromovSeminorm.lean`; everything here is
 the finite, algebraic part that the infimum is applied to.
 
@@ -31,9 +31,10 @@ the finite, algebraic part that the infimum is applied to.
   The topological simplices are assumed simply connected and locally path-connected as
   instance arguments; the transcendental file supplies them.
 * Representative bounds, the algebraic content of each seminorm statement: for every
-  representative `z + b` of a class there is a representative of the image class with
-  `l1` at most `c` times as large, for `c = 1` (a continuous map), `c = 1/|d|` (a self-map
-  multiplying the class by `d`), `c = k` and `c = 1/k` (the transfer of a `k`-sheeted cover).
+  representative `z + b` of a class there is a representative of `a` times the image class
+  with `l1` at most `c` times as large: `a = c = 1` for a continuous map, `a = d, c = 1` for
+  a self-map multiplying the class by `d`, and `a = 1, c = k` and `a = k, c = 1` for the
+  transfer of a `k`-sheeted cover.
 
 Everything is proved, with no `sorry`, no axiom beyond Lean's three, and no use of
 `Classical` in the file.
@@ -405,31 +406,30 @@ lemma l1_tr_le [LinearOrder R] [IsStrictOrderedRing R] (k : ℕ) (hk : ∀ x, Se
 end Transfer
 
 section Bounds
-variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-! ### Representative bounds
 
 Each statement below is the algebraic content of one property of the Gromov seminorm: for
-every representative `z + b` of a homology class, there is a representative of the image
-class whose ℓ¹ norm is at most `c` times as large. Taking the infimum (in the transcendental
-file) turns it into an inequality between seminorms. -/
+every representative `z + b` of a homology class, there is a representative of `a` times the
+image class whose ℓ¹ norm is at most `c` times as large. Taking the infimum over the reals
+(in the transcendental file) turns it into `|a| ‖w‖ ≤ c ‖z‖`. No division is needed here. -/
 
-/-- A continuous map: `c = 1`. -/
+/-- A continuous map: `a = c = 1`. -/
 theorem exists_rep_push_le {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ) (z : Chain R X n) :
     ∀ b ∈ boundaries R X n, ∃ b' ∈ boundaries R Y n, l1 (push R f n z + b') ≤ l1 (z + b) :=
   fun b hb => ⟨push R f n b, push_boundaries f n b hb, by rw [← map_add]; exact l1_push_le f n _⟩
 
-/-- A self-map multiplying the class of `z` by `d ≠ 0`: `c = 1 / |d|`. -/
+/-- A self-map multiplying the class of `z` by `d`: `a = d`, `c = 1`. -/
 theorem exists_rep_of_push_eq_smul {X : TopCat.{0}} (f : X ⟶ X) (n : ℕ) (z : Chain R X n)
-    (d : R) (hd : d ≠ 0) (hz : push R f n z - d • z ∈ boundaries R X n) :
-    ∀ b ∈ boundaries R X n, ∃ b' ∈ boundaries R X n, |d| * l1 (z + b') ≤ l1 (z + b) := by
+    (d : R) (hz : push R f n z - d • z ∈ boundaries R X n) :
+    ∀ b ∈ boundaries R X n, ∃ b' ∈ boundaries R X n, l1 (d • z + b') ≤ l1 (z + b) := by
   intro b hb
-  refine ⟨d⁻¹ • (push R f n z - d • z + push R f n b),
-    Submodule.smul_mem _ _ (Submodule.add_mem _ hz (push_boundaries f n b hb)), ?_⟩
-  have h : z + d⁻¹ • (push R f n z - d • z + push R f n b) = d⁻¹ • push R f n (z + b) := by
-    rw [map_add, smul_add, smul_add, smul_sub, smul_smul, inv_mul_cancel₀ hd, one_smul]
-    abel
-  rw [h, l1_smul, ← mul_assoc, ← abs_mul, mul_inv_cancel₀ hd, abs_one, one_mul]
+  refine ⟨push R f n b + (push R f n z - d • z),
+    Submodule.add_mem _ (push_boundaries f n b hb) hz, ?_⟩
+  have h : d • z + (push R f n b + (push R f n z - d • z)) = push R f n (z + b) := by
+    rw [map_add]; abel
+  rw [h]
   exact l1_push_le f n _
 
 section TransferBounds
@@ -439,37 +439,33 @@ variable [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
 variable (k : ℕ) (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k)
 include hk
 
-/-- The transfer of a `k`-sheeted cover, upwards: `c = k`. -/
+/-- The transfer of a `k`-sheeted cover, upwards: `a = 1`, `c = k`. -/
 theorem exists_rep_tr_le (n : ℕ) (z : Chain R X n) :
     ∀ b ∈ boundaries R X n, ∃ b' ∈ boundaries R E n,
       l1 (tr R p hp hfin _ z + b') ≤ k * l1 (z + b) :=
   fun b hb => ⟨tr R p hp hfin _ b, tr_boundaries p hp hfin n b hb, by
     rw [← map_add]; exact l1_tr_le p hp hfin k hk _⟩
 
-/-- The transfer of a `k`-sheeted cover, downwards: `c = 1 / k`. -/
-theorem exists_rep_le_tr (hk0 : k ≠ 0) (n : ℕ) (z : Chain R X n) :
+/-- The transfer of a `k`-sheeted cover, downwards: `a = k`, `c = 1`. -/
+theorem exists_rep_le_tr (n : ℕ) (z : Chain R X n) :
     ∀ b' ∈ boundaries R E n, ∃ b ∈ boundaries R X n,
-      k * l1 (z + b) ≤ l1 (tr R p hp hfin _ z + b') := by
+      l1 ((k : R) • z + b) ≤ l1 (tr R p hp hfin _ z + b') := by
   intro b' hb'
-  have hk' : (k : R) ≠ 0 := Nat.cast_ne_zero.2 hk0
-  refine ⟨(k : R)⁻¹ • push R p n b', Submodule.smul_mem _ _ (push_boundaries p n b' hb'), ?_⟩
-  have h : z + (k : R)⁻¹ • push R p n b' = (k : R)⁻¹ • push R p n (tr R p hp hfin _ z + b') := by
-    rw [map_add, push_tr p hp hfin k hk, smul_add, smul_smul, inv_mul_cancel₀ hk', one_smul]
-  have hk0' : (0 : R) ≤ k := Nat.cast_nonneg k
-  rw [h, l1_smul, ← mul_assoc, abs_of_nonneg (inv_nonneg.2 hk0'), mul_inv_cancel₀ hk', one_mul]
+  refine ⟨push R p n b', push_boundaries p n b' hb', ?_⟩
+  rw [← push_tr p hp hfin k hk, ← map_add]
   exact l1_push_le p n _
 
 end TransferBounds
 
-/-- A self-cover with `k` sheets fixing the class of `z` under the transfer: `c = 1 / k`. -/
+/-- A self-cover with `k` sheets whose transfer fixes the class of `z`: `a = k`, `c = 1`. -/
 theorem exists_rep_of_selfCover {X : TopCat.{0}} (p : X ⟶ X) (hp : IsCoveringMap p)
     (hfin : ∀ x, (p ⁻¹' {x}).Finite) [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
     [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj] (k : ℕ)
-    (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) (hk0 : k ≠ 0) (n : ℕ) (z : Chain R X n)
+    (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) (n : ℕ) (z : Chain R X n)
     (hz : tr R p hp hfin _ z - z ∈ boundaries R X n) :
-    ∀ b ∈ boundaries R X n, ∃ b₀ ∈ boundaries R X n, k * l1 (z + b₀) ≤ l1 (z + b) := by
+    ∀ b ∈ boundaries R X n, ∃ b₀ ∈ boundaries R X n, l1 ((k : R) • z + b₀) ≤ l1 (z + b) := by
   intro b hb
-  obtain ⟨b₀, hb₀, h⟩ := exists_rep_le_tr p hp hfin k hk hk0 n z (b - (tr R p hp hfin _ z - z))
+  obtain ⟨b₀, hb₀, h⟩ := exists_rep_le_tr p hp hfin k hk n z (b - (tr R p hp hfin _ z - z))
     (Submodule.sub_mem _ hb hz)
   refine ⟨b₀, hb₀, h.trans (le_of_eq ?_)⟩
   congr 1
