@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "a84bd9b3b67aec6589f9d31177314cb6d1b4ac76",
+          "ref": "25ca06a3ec8f773fec36b1d4ac05eaeefad0f77d",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-23",
-              "ref": "a84bd9b3b67aec6589f9d31177314cb6d1b4ac76",
-              "evidence": "litlfred tapped \"Merge all three\" at 2026-12-23 08:01Z on the decision card \"Merge these three platform pull requests?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg4B6UTKn4PM3N6vvXGcc9oi), in the QOU project thread \"Clear the stabilization platform chores\": merge cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340, then move qou to the new versions, with the AtomicMass drift-check diagram added (beans qou-4rhu, qou-ghum, qou-tzej)."
+              "ref": "25ca06a3ec8f773fec36b1d4ac05eaeefad0f77d",
+              "evidence": "litlfred tapped \"Merge both\" at 2026-12-23 12:51Z on the decision card \"Merge two small fixes for fields that get lost?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgWVj24nh1Ty2diNc8dEkG8o), in the QOU project thread \"Clear the stabilization platform chores\", which said qou gets PR 350 with the next version update. The other commits are merges litlfred approved there: PRs 344, 346, 348 (12:15Z, 12:28Z, 12:46Z) and 352 (13:52Z), and PR 342 (09:10Z, \"Merge it\"). At 13:57Z litlfred approved moving core in the same pull request as tools and science (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYKEXTXwjsRvfqMSWtb7r5V)."
             }
           }
         }
@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b8a027f2a9a2c2e2e203b3ce587a71a3cebb21e7",
+          "ref": "27ec9d94f42e97a590b75b5752afd0341bc167ff",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-22",
-              "ref": "b8a027f2a9a2c2e2e203b3ce587a71a3cebb21e7",
-              "evidence": "litlfred 2026-12-22 14:48Z in the QOU project thread \"Catch unresolved value tokens in rendering\" tapped \"Yes, all three to main\" on the decision card \"Move qou's core and cat-harness-tools pins to main too?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg7cDQmNPriPaNnxPS3RSgFw), after \"Yes, merge and re-pin\" at 12:45Z on \"Merge sci PR 330, then re-pin qou to it?\": re-pin folio-assistant-sci, folio-assistant-core and cat-harness-tools to their main (sci #330, core #1001; bean qou-aq9i T11)."
+              "on": "2026-12-23",
+              "ref": "27ec9d94f42e97a590b75b5752afd0341bc167ff",
+              "evidence": "litlfred tapped \"Yes, move core too\" at 2026-12-23 13:57Z on the decision card \"Move qou to the new shared core version too?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYKEXTXwjsRvfqMSWtb7r5V), in the QOU project thread \"Clear the stabilization platform chores\": core PRs 1003, 1005 and 1007, in the same pull request as the new tools and science versions."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "7a260f7c89cbbbcff5ff8fff4adedcc31a05badc",
+          "ref": "92c89553a760b204a96bd74d9847d07fd43d14c1",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -195,8 +195,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-23",
-              "ref": "7a260f7c89cbbbcff5ff8fff4adedcc31a05badc",
-              "evidence": "litlfred tapped \"Merge all three\" at 2026-12-23 08:01Z on the decision card \"Merge these three platform pull requests?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg4B6UTKn4PM3N6vvXGcc9oi), in the QOU project thread \"Clear the stabilization platform chores\": merge cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340, then move qou to the new versions, with the AtomicMass drift-check diagram added (beans qou-4rhu, qou-ghum, qou-tzej)."
+              "ref": "92c89553a760b204a96bd74d9847d07fd43d14c1",
+              "evidence": "litlfred tapped \"Open and merge both\" at 2026-12-23 11:57Z on the decision card \"Open and merge the second half of the preview-size fix?\", in the QOU project thread \"Clear the stabilization platform chores\": cat-harness-tools PR 2724 and the qou pull request that uses that version. The three later commits are merges litlfred approved there the same day: PR 2726 (12:28Z), PR 2728 (12:46Z, \"Merge all three in order\") and PR 2730 (12:51Z, \"Merge both\", on a card that said qou gets it with the next version update)."
             }
           }
         }
