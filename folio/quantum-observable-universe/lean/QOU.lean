@@ -5648,6 +5648,7 @@ import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopWindow
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopFar
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopKnotType
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.DeltaEquivMapOfPath
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.CrossingNumberLeChords
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
