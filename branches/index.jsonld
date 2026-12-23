@@ -38,22 +38,6 @@
       "title": "Full proof: the hook signs in the Rosso\u2013Jones block, over every commutative ring"
     },
     {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "6949ea301b4f0170ef49adb0cdb8b9327c3006fc",
-      "builtAt": "2026-12-23T13:07:50Z",
-      "pr": 18094,
-      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",

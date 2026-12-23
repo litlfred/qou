@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["PREC"],"fn":["ame_nuclear_mass_mev_mpfr","codata_mpfr","compute_q0","fi","fparse","fstr","rational_to_mpfr","run","vol_figure_eight"]};
