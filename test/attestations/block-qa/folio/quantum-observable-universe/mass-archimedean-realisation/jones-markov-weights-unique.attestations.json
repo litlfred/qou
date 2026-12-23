@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique",
+    "path": "folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "22083c03c49a",
+          "ts": "9e9e77f02169"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a characteristic-0 field with q != 0 not a root of unity, the table chi_lambda(w_mu) is invertible for every n, the system sum chi_lambda(w_mu) y_lambda = z^{n-len mu} has exactly one solution, tr_M = sum y_lambda chi_lambda holds for that y and no other, and sum f^lambda y_lambda = 1. Lean: markov_eq_sum_iff: for every normalised Markov trace t with parameter z, t = sum y_lambda chi_lambda iff y solves the system. With heckeCharTable_bijective, jones_markov_weights_unique (exactly one solution) and sum_numSYT_mul_weight, all in the same file, the first three named in the author notes. The iff together with the companion declarations gives each sentence of the statement, for all n = m+1. The words differ by reversal of runs, which every trace ignores (trace_rev_blockWord). The changed citation is enough: over a field the criterion says H_n(q) is semisimple exactly when [k]_Q != 0 for 2<=k<=n, including Q=1. The narrative proof is the Lean argument: traces are determined by one word per cycle type, characters are independent, the table is square. Recompiled against the changed seminormal files; standard axioms only.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "22083c03c49a",
+          "ts": "9e9e77f02169"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a characteristic-0 field with q != 0 not a root of unity, the table chi_lambda(w_mu) is invertible for every n, the system sum chi_lambda(w_mu) y_lambda = z^{n-len mu} has exactly one solution, tr_M = sum y_lambda chi_lambda holds for that y and no other, and sum f^lambda y_lambda = 1. Lean: markov_eq_sum_iff: for every normalised Markov trace t with parameter z, t = sum y_lambda chi_lambda iff y solves the system. With heckeCharTable_bijective, jones_markov_weights_unique (exactly one solution) and sum_numSYT_mul_weight, all in the same file, the first three named in the author notes. The iff together with the companion declarations gives each sentence of the statement, for all n = m+1. The words differ by reversal of runs, which every trace ignores (trace_rev_blockWord). The changed citation is enough: over a field the criterion says H_n(q) is semisimple exactly when [k]_Q != 0 for 2<=k<=n, including Q=1. The narrative proof is the Lean argument: traces are determined by one word per cycle type, characters are independent, the table is square. Recompiled against the changed seminormal files; standard axioms only.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

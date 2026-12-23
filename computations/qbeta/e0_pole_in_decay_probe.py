@@ -14,7 +14,6 @@ import mpmath as mp
 import sympy as sp
 from qou_substrate import constants as C
 
-mp.mp.dps = 70
 q = sp.symbols("q", positive=True)
 P = q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1
 eps = (q**2 - 1) * P / (q**4 * (q**2 + 1)**3)
@@ -42,21 +41,22 @@ qb_free = sp.cancel(eps / tau_e)
 R["T4d_Qbeta_over_me_free_closed"] = str(sp.factor(qb_free))
 R["T4d_limit_q1"] = str(sp.limit(qb_free, q, 1))
 
-me = mp.mpf(C.M_E_MEV_STR)
-q0 = mp.mpf(C.Q_50_DIGIT_STR)
-codata = mp.mpf("0.78233")
-f_e0 = sp.lambdify(q, qb_e0, "mpmath")
-f_free = sp.lambdify(q, qb_free, "mpmath")
-hb = 1 - 1 / q0
-for name, val in {
-    "E0_order_zero": me * abs(f_e0(q0)),
-    "E0_tower": me * abs(f_e0(q0)) / (1 - hb**2),
-    "free_electron_unit": me * abs(f_free(q0)),
-}.items():
-    R[f"Qbeta_MeV_{name}"] = mp.nstr(val, 12)
-    R[f"miss_pct_{name}"] = mp.nstr(100 * (val / codata - 1), 6)
-# what g(q0) would make E0-style unit exact (comparison only, not a proposal)
-R["g_needed_at_q0_for_exact"] = mp.nstr(me * abs(sp.lambdify(q, sp.cancel(eps/(q-1)), "mpmath")(q0)) / codata, 12)
+with mp.workdps(max(70, mp.mp.dps)):
+    me = mp.mpf(C.M_E_MEV_STR)
+    q0 = mp.mpf(C.Q_50_DIGIT_STR)
+    codata = mp.mpf("0.78233")
+    f_e0 = sp.lambdify(q, qb_e0, "mpmath")
+    f_free = sp.lambdify(q, qb_free, "mpmath")
+    hb = 1 - 1 / q0
+    for name, val in {
+        "E0_order_zero": me * abs(f_e0(q0)),
+        "E0_tower": me * abs(f_e0(q0)) / (1 - hb**2),
+        "free_electron_unit": me * abs(f_free(q0)),
+    }.items():
+        R[f"Qbeta_MeV_{name}"] = mp.nstr(val, 12)
+        R[f"miss_pct_{name}"] = mp.nstr(100 * (val / codata - 1), 6)
+    # what g(q0) would make E0-style unit exact (comparison only, not a proposal)
+    R["g_needed_at_q0_for_exact"] = mp.nstr(me * abs(sp.lambdify(q, sp.cancel(eps/(q-1)), "mpmath")(q0)) / codata, 12)
 
 if __name__ == "__main__":
     import json
