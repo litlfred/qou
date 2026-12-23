@@ -63,6 +63,7 @@ export default chapter({
         "photon-filtration-depth-bounds",
         "photon-stopping-depth-upper-bound",
         "photon-stopping-depth",
+        "photon-stopping-depth-proof",
         "photon-wavefront-example",
       ],
     }),

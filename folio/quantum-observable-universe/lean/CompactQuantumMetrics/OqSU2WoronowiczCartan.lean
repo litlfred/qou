@@ -1,5 +1,5 @@
 import CompactQuantumMetrics.OqSU2Coproduct
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Woronowicz's Cartan vector field on `O_q(SU(2))`
@@ -50,45 +50,46 @@ is negative. For `q > 1` it is positive.
 
 namespace QOU.AlgebraicSubstrate.OqSU2
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- Woronowicz's character `f₁ = (q⁻², 0, 0, q²)`. -/
 noncomputable abbrev woronowiczF1 : OqSU2 K q →ₐ[K] K := diagCharAlgHom q (q⁻¹ ^ 2)
 
-/-- Woronowicz's Cartan functional `χ₁ = (1 − q⁻²)⁻¹ (ε − f₁)`, from his (2.5). -/
+/-- Woronowicz's Cartan functional `χ₁ = (1 − q⁻²)⁻¹ (ε − f₁)`, from his (2.5).
+The inverse is `Ring.inverse`, so the base is any commutative ring; the values below ask that
+`q² − 1` be a unit. -/
 noncomputable def woronowiczChi1 : OqSU2 K q →ₗ[K] K :=
-  (1 - ((q⁻¹ ^ 2 : Kˣ) : K))⁻¹ • ((counit q).toLinearMap - (woronowiczF1 q).toLinearMap)
+  Ring.inverse (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) • ((counit q).toLinearMap - (woronowiczF1 q).toLinearMap)
 
 variable {q}
 
-theorem one_sub_qinv_sq_ne_zero (hq : (q : K) ^ 2 ≠ 1) : (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) ≠ 0 := by
-  intro h
-  apply hq
-  have h1 : ((q⁻¹ ^ 2 : Kˣ) : K) = 1 := by linear_combination -h
-  have h2 : ((q ^ 2 : Kˣ) : K) * ((q⁻¹ ^ 2 : Kˣ) : K) = 1 := by
-    rw [← Units.val_mul, ← mul_pow, mul_inv_cancel, one_pow, Units.val_one]
-  rw [h1, mul_one] at h2
-  simpa using h2
+theorem isUnit_one_sub_qinv_sq (hq : IsUnit ((q : K) ^ 2 - 1)) :
+    IsUnit (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) := by
+  have h2 : ((q⁻¹ ^ 2 : Kˣ) : K) * (q : K) ^ 2 = 1 := by
+    rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, ← mul_pow, inv_mul_cancel, one_pow,
+      Units.val_one]
+  have h : (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) = ((q⁻¹ ^ 2 : Kˣ) : K) * ((q : K) ^ 2 - 1) := by
+    linear_combination -h2
+  rw [h]
+  exact (Units.isUnit _).mul hq
 
-theorem woronowiczChi1_alpha (hq : (q : K) ^ 2 ≠ 1) : woronowiczChi1 q (α q) = 1 := by
-  simp only [woronowiczChi1, LinearMap.smul_apply, LinearMap.sub_apply,
-    AlgHom.toLinearMap_apply, smul_eq_mul]
-  simp [counit, woronowiczF1, diagCharAlgHom]
-  have hne := one_sub_qinv_sq_ne_zero hq
-  simp only [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, inv_pow] at hne
-  exact inv_mul_cancel₀ hne
+theorem woronowiczChi1_alpha (hq : IsUnit ((q : K) ^ 2 - 1)) : woronowiczChi1 q (α q) = 1 := by
+  have h : woronowiczChi1 q (α q)
+      = Ring.inverse (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) * (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) := by
+    simp [woronowiczChi1, counit, woronowiczF1, diagCharAlgHom]
+  rw [h, Ring.inverse_mul_cancel _ (isUnit_one_sub_qinv_sq hq)]
 
-theorem woronowiczChi1_delta (hq : (q : K) ^ 2 ≠ 1) :
+theorem woronowiczChi1_delta (hq : IsUnit ((q : K) ^ 2 - 1)) :
     woronowiczChi1 q (δ q) = -((q : K) ^ 2) := by
-  simp only [woronowiczChi1, LinearMap.smul_apply, LinearMap.sub_apply,
-    AlgHom.toLinearMap_apply, smul_eq_mul]
-  simp [counit, woronowiczF1, diagCharAlgHom]
-  have hne := one_sub_qinv_sq_ne_zero hq
-  simp only [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, inv_pow] at hne ⊢
-  have hq0 : (q : K) ^ 2 ≠ 0 := pow_ne_zero 2 q.ne_zero
-  rw [inv_mul_eq_iff_eq_mul₀ hne]
-  field_simp
-  ring
+  have h : woronowiczChi1 q (δ q)
+      = Ring.inverse (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) * (1 - (q : K) ^ 2) := by
+    simp [woronowiczChi1, counit, woronowiczF1, diagCharAlgHom]
+  have h2 : ((q⁻¹ ^ 2 : Kˣ) : K) * (q : K) ^ 2 = 1 := by
+    rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, ← mul_pow, inv_mul_cancel, one_pow,
+      Units.val_one]
+  have e := Ring.inverse_mul_cancel _ (isUnit_one_sub_qinv_sq hq)
+  rw [h]
+  linear_combination -(q : K) ^ 2 * e - Ring.inverse (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) * h2
 
 theorem woronowiczChi1_beta : woronowiczChi1 q (β q) = 0 := by
   simp [woronowiczChi1, counit, woronowiczF1, diagCharAlgHom]
@@ -107,7 +108,7 @@ theorem woronowiczChi1_leibniz (x y : OqSU2 K q) :
 /-- **Woronowicz's Cartan vector field is a one-sided `q`-difference.** -/
 theorem woronowiczCartanField (f₁ f₂ : OqSU2 K q) :
     (∀ f, leftInvOp q (woronowiczChi1 q) f =
-        (1 - ((q⁻¹ ^ 2 : Kˣ) : K))⁻¹ • (f - torusScaleAlgHom q (q⁻¹ ^ 2) (q⁻¹ ^ 2)⁻¹ f)) ∧
+        Ring.inverse (1 - ((q⁻¹ ^ 2 : Kˣ) : K)) • (f - torusScaleAlgHom q (q⁻¹ ^ 2) (q⁻¹ ^ 2)⁻¹ f)) ∧
     leftInvOp q (woronowiczChi1 q) (f₁ * f₂) =
       leftInvOp q (woronowiczChi1 q) f₁ * torusScaleAlgHom q (q⁻¹ ^ 2) (q⁻¹ ^ 2)⁻¹ f₂ +
         f₁ * leftInvOp q (woronowiczChi1 q) f₂ :=

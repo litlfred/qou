@@ -8,10 +8,10 @@ Bean `qou-89sw`. The block identifies the rank-two fibre `τ(V)` with the two-di
 `S₅`-multiplicity plane `M` of `H¹(B; ℝ)` of Bring's surface, with `J` the Hodge star and the
 real structure `c` of the surface acting as a reflection `σ` that anticommutes with `J`.
 
-The geometric input is cited, not formalised: `Aut(B) = S₅` acting with signature `(2,4,5)`
-and coordinate conjugation `c` commuting with `S₅` (Riera–Rodríguez). From it the Lefschetz
-fixed-point count gives `H¹(B; ℂ) ≅ 2·(4 ⊗ sgn)`, so `End_{S₅} H¹(B; ℝ) = End(M)`, and `J`, `c*`
-act on `M` with `J² = -1`, `c*² = 1`, `c* J = -J c*`.
+The input is proved in `MathlibExt.BringMirrorCohomology` from the finite map, over any commutative
+ring in which `30` is a unit: `H¹(B; R) ≅ M ⊗ (W ⊗ sgn)` as an `S₅`-module, `End_{S₅} H¹ = End(M)`, and
+the reflection `c` acts on `M`. The Hodge star (over `ℝ`) and `c*` act on `M` with `J² = -1`,
+`c*² = 1`, `c* J = -J c*`.
 
 This file proves the plane algebra that turns that input into the identification, over any
 commutative ring (ring-first, no fractions):

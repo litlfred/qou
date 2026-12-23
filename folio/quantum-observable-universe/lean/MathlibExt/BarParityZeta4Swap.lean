@@ -8,7 +8,7 @@ decay/binding (bar-odd, `sinh`-like) faces.  Complements the σ-parity *split*
 (`QOU.QBeta.EkParitySplit`, which projects onto the two faces) and the ζ₄
 f-map constraints — this file states the **swap map** they both use implicitly.
 
-For any `x` in a field, put the two bar-parity shapes
+For any `x` in a commutative ring, put the two bar-parity shapes
 $$\mathrm{barEven}(x) = x + x^{-1}\ (\cosh\text{-like}),\qquad
   \mathrm{barOdd}(x) = x - x^{-1}\ (\sinh\text{-like}),$$
 symmetric / antisymmetric under the bar involution `x ↦ x⁻¹`.  A **quarter-turn
@@ -43,7 +43,7 @@ has **no ζ₄-residue / no pole at `q = i`**.  Nothing here reopens that — th
 `barEven(ζx) = ζ·barOdd(x)` is a parity-grading identity in the *argument*, not a
 pole/divisibility statement in `q`, and it wires no `c_k`.
 
-Generic field, no archimedean structure (§7c). No `c_k` wired.
+Any commutative ring, no archimedean structure (§7c). No `c_k` wired.
 
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md
 -- Ref: [leitner2026] docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md
@@ -51,38 +51,40 @@ Generic field, no archimedean structure (§7c). No `c_k` wired.
 
 namespace BarParityZeta4Swap
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Bar-even (`cosh`-like) shape: `x + x⁻¹`, fixed by the bar involution. -/
-def barEven (x : R) : R := x + x⁻¹
+noncomputable def barEven (x : R) : R := x + Ring.inverse x
 
 /-- Bar-odd (`sinh`-like) shape: `x − x⁻¹`, negated by the bar involution. -/
-def barOdd (x : R) : R := x - x⁻¹
+noncomputable def barOdd (x : R) : R := x - Ring.inverse x
 
-/-- `barEven` is invariant under the bar involution `x ↦ x⁻¹`. -/
-theorem barEven_bar (x : R) : barEven x⁻¹ = barEven x := by
-  change x⁻¹ + (x⁻¹)⁻¹ = x + x⁻¹
-  rw [inv_inv]
-  exact add_comm x⁻¹ x
+/-- `barEven` is invariant under the bar involution `x ↦ x⁻¹` on units. -/
+theorem barEven_bar (x : Rˣ) : barEven (↑x⁻¹ : R) = barEven (x : R) := by
+  simp only [barEven, Ring.inverse_unit, inv_inv]
+  exact add_comm _ _
 
-/-- `barOdd` is negated by the bar involution `x ↦ x⁻¹`. -/
-theorem barOdd_bar (x : R) : barOdd x⁻¹ = -barOdd x := by
-  change x⁻¹ - (x⁻¹)⁻¹ = -(x - x⁻¹)
-  rw [inv_inv]
-  exact (neg_sub x x⁻¹).symm
+/-- `barOdd` is negated by the bar involution `x ↦ x⁻¹` on units. -/
+theorem barOdd_bar (x : Rˣ) : barOdd (↑x⁻¹ : R) = -barOdd (x : R) := by
+  simp only [barOdd, Ring.inverse_unit, inv_inv]
+  exact (neg_sub _ _).symm
+
+/-- A right inverse computes `Ring.inverse` in a commutative ring. -/
+theorem _root_.Ring.inverse_eq_of_mul_eq_one {A : Type*} [CommMonoidWithZero A] {a b : A}
+    (h : a * b = 1) : Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one _ b h
+  rw [← mul_one (Ring.inverse a), ← h, ← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
 
 /-- The inverse of a primitive fourth root of unity is its negative: `ζ⁻¹ = -ζ`. -/
-theorem inv_eq_neg_of_sq_eq_neg_one {ζ : R} (hζ : ζ ^ 2 = -1) : ζ⁻¹ = -ζ := by
-  -- `ζ * (-ζ) = -(ζ * ζ) = -(ζ ^ 2) = -(-1) = 1`, spelled with `mul_neg`/`pow_two`.
-  have h1 : ζ * (-ζ) = 1 := by rw [mul_neg, ← pow_two, hζ, neg_neg]
-  exact inv_eq_of_mul_eq_one_right h1
+theorem inv_eq_neg_of_sq_eq_neg_one {ζ : R} (hζ : ζ ^ 2 = -1) : Ring.inverse ζ = -ζ :=
+  Ring.inverse_eq_of_mul_eq_one (by linear_combination -hζ)
 
 /-- **ζ₄ swap, even → odd.** With `ζ² = -1`, the quarter-turn `x ↦ ζx` carries the
 bar-EVEN (mass) shape to `ζ` times the bar-ODD (decay/binding) shape. -/
 theorem barEven_zeta_mul {ζ : R} (hζ : ζ ^ 2 = -1) (x : R) :
     barEven (ζ * x) = ζ * barOdd x := by
   have hζinv := inv_eq_neg_of_sq_eq_neg_one hζ
-  simp only [barEven, barOdd, mul_inv, hζinv]
+  simp only [barEven, barOdd, Ring.mul_inverse_rev, hζinv]
   ring
 
 /-- **ζ₄ swap, odd → even.** The companion: the quarter-turn carries the bar-ODD
@@ -90,7 +92,7 @@ shape to `ζ` times the bar-EVEN shape. -/
 theorem barOdd_zeta_mul {ζ : R} (hζ : ζ ^ 2 = -1) (x : R) :
     barOdd (ζ * x) = ζ * barEven x := by
   have hζinv := inv_eq_neg_of_sq_eq_neg_one hζ
-  simp only [barEven, barOdd, mul_inv, hζinv]
+  simp only [barEven, barOdd, Ring.mul_inverse_rev, hζinv]
   ring
 
 /-- Two quarter-turns (`ζ²x = -x`) negate the bar-even shape — the `ζ₄` period-4
@@ -105,32 +107,29 @@ bar-even (mass / `cosh`) shape obeys the addition formula. Generic bar-involutio
 multiplicativity — lives with `barEven`/`barOdd` (moved here from the cusp module). -/
 theorem barEven_mul (x y : R) :
     2 * barEven (x * y) = barEven x * barEven y + barOdd x * barOdd y := by
-  change 2 * (x * y + (x * y)⁻¹) = (x + x⁻¹) * (y + y⁻¹) + (x - x⁻¹) * (y - y⁻¹)
-  rw [mul_inv]
+  simp only [barEven, barOdd, Ring.mul_inverse_rev]
   ring
 
 /-- **Rapidities add (sinh law).** The bar-odd (decay–binding / `sinh`) companion
 of `barEven_mul`. -/
 theorem barOdd_mul (x y : R) :
     2 * barOdd (x * y) = barOdd x * barEven y + barEven x * barOdd y := by
-  change 2 * (x * y - (x * y)⁻¹) = (x - x⁻¹) * (y + y⁻¹) + (x + x⁻¹) * (y - y⁻¹)
-  rw [mul_inv]
+  simp only [barEven, barOdd, Ring.mul_inverse_rev]
   ring
 
 /-- **Universal bar-parity hyperbola (`qou-rutm`).**
     For any `x ≠ 0` in `R`, `(barEven x)² − (barOdd x)² = 4`. -/
-theorem barEven_sq_sub_barOdd_sq {x : R} (hx : x ≠ 0) :
+theorem barEven_sq_sub_barOdd_sq {x : R} (hx : IsUnit x) :
     (barEven x) ^ 2 - (barOdd x) ^ 2 = 4 := by
-  have hmul : x * x⁻¹ = 1 := mul_inv_cancel₀ hx
-  change (x + x⁻¹) ^ 2 - (x - x⁻¹) ^ 2 = 4
-  linear_combination 4 * hmul
+  unfold barEven barOdd
+  linear_combination 4 * Ring.mul_inverse_cancel _ hx
 
 /-- **Sum of squares of bar-parity coordinates (`qou-rutm`).**
     `(barEven x)² + (barOdd x)² = 2 · barEven(x²)`. -/
 theorem barEven_sq_add_barOdd_sq (x : R) :
     (barEven x) ^ 2 + (barOdd x) ^ 2 = 2 * barEven (x ^ 2) := by
-  change (x + x⁻¹) ^ 2 + (x - x⁻¹) ^ 2 = 2 * (x ^ 2 + (x ^ 2)⁻¹)
-  rw [← inv_pow]
+  unfold barEven barOdd
+  rw [← Ring.inverse_pow]
   ring
 
 /-- **Quarter-turn `ζ₄` exchanges `(barEven)²` and `-(barOdd)²` while preserving

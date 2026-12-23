@@ -17,6 +17,12 @@ open MathlibExt.QPochhammerTheta Complex
 /-- With `M = 1` the two fundamental solutions coincide, `U = V`, wherever `g⁽¹⁾ ≠ 0`. -/
 theorem f0_eq_g1_of_JTP (h : JacobiTripleProduct) {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0)
     (hq : ‖q‖ < 1) (hθ : jacobiTheta t q ≠ 0) (hg : g1 t q ≠ 0) : f0 t q = g1 t q :=
-  f0Alg_eq_g1Alg qPochInf jacobiTheta hθ hg (h t q ht hq0 hq)
+  by
+  have hP : qPochInf t⁻¹ q * qPochInf q q ≠ 0 := by
+    intro h0
+    exact hg (by simp [g1, g1Alg, Ring.inverse_eq_inv', h0])
+  refine f0Alg_eq_g1Alg qPochInf jacobiTheta ?_ ?_
+  · simpa only [Ring.inverse_eq_inv'] using hP.isUnit
+  · simpa only [Ring.inverse_eq_inv'] using h t q ht hq0 hq
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule
