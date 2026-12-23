@@ -2,7 +2,7 @@ import QOU.Transcendental.MathlibExt.ConeProdGrowth
 import QOU.Transcendental.MathlibExt.InvariantPrimitive
 
 /-!
-# Forms whose derivatives grow at most like a power of a weight, step 1 of 11: `exists_norm_iteratedFDeriv_clm_comp_le`
+# Forms whose derivatives grow at most like a power of a weight, step 1 of 10: `exists_norm_iteratedFDeriv_clm_comp_le`
 
 The overview is in `QOU.Transcendental.MathlibExt.FormGrowth`.
 

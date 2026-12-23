@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.FormGrowth.Add
 
 /-!
-# Forms whose derivatives grow at most like a power of a weight, step 6 of 11: `smul`
+# Forms whose derivatives grow at most like a power of a weight, step 5 of 10: `smul`
 
 The overview is in `QOU.Transcendental.MathlibExt.FormGrowth`.
 

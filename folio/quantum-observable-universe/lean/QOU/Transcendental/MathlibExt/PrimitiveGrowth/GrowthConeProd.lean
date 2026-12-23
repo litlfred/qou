@@ -22,10 +22,11 @@ omit [Group Γ] in
 /-- The growth of the products of cone operators applied to an invariant form. -/
 theorem growth_coneProd [CompleteSpace F] (hU : Convex ℝ (U : Set E)) (hH : ∀ x, 1 ≤ H x) {K : Set E}
     (hKU : K ⊆ U) (hK : Convex ℝ K) (ho : o ∈ K) (y : Γ → U) (y' : X → Γ → U)
-    (hy : ∀ x γ, (y γ : E) = a x (y' x γ)) (hyK : ∀ x γ, (y' x γ : E) ∈ K)
+    (hy : ∀ x γ, (y γ : E) = a x (y' x γ))
     (hyH : ∀ γ, ∃ C, ∀ x, ‖(y' x γ : E) - o‖ ≤ C * H x ^ 2) {m : ℕ} (η : smoothForms F U m)
     (hηa : ∀ x, pull (a x) (a x).contDiff.contDiffOn (ha x) η = η)
-    (hηK : ∀ j, ∃ M, ∀ z ∈ K, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M) (k : ℕ) (γ : Fin k → Γ) (n : ℕ) :
+    (hηK : ∀ j, ∃ M, ∀ z ∈ K, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M) (k : ℕ) (γ : Fin k → Γ)
+    (hyK : ∀ x i, (y' x (γ i) : E) ∈ K) (n : ℕ) :
     Growth a ha o H (2 * k) (coneProd F hU y k γ (homog U m η) n) := fun j => by
   choose C hC using hyH
   choose M hM using hηK
@@ -65,7 +66,7 @@ theorem growth_coneProd [CompleteSpace F] (hU : Convex ℝ (U : Set E)) (hH : �
       exact map_zero _
   rw [pull_coneProd hU (a x) (ha x) (y' x) y (hy x), hη]
   refine (norm_iteratedFDeriv_coneProd_le hU (inter_subset_left.trans hKU)
-    (hK.inter (convex_closedBall o _)) (y' x) k γ (fun i => ⟨hyK x _, hb i⟩)
+    (hK.inter (convex_closedBall o _)) (y' x) k γ (fun i => ⟨hyK x i, hb i⟩)
     (R := 2 * (C' * H x ^ 2)) (by linarith) (fun i z hz => ?_) (homog U m η) ht n le_rfl
     ⟨ho, Metric.mem_closedBall_self (zero_le_one.trans hR0)⟩).trans ?_
   · rw [← dist_eq_norm, two_mul]

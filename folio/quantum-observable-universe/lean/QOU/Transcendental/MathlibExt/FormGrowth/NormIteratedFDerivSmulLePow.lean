@@ -1,7 +1,7 @@
-import QOU.Transcendental.MathlibExt.FormGrowth.IteratedFDerivSumApplyOfContDiffAt
+import QOU.Transcendental.MathlibExt.FormGrowth.ExistsNormIteratedFDerivClmCompLe
 
 /-!
-# Forms whose derivatives grow at most like a power of a weight, step 3 of 11: `norm_iteratedFDeriv_smul_le_pow`
+# Forms whose derivatives grow at most like a power of a weight, step 2 of 10: `norm_iteratedFDeriv_smul_le_pow`
 
 The overview is in `QOU.Transcendental.MathlibExt.FormGrowth`.
 

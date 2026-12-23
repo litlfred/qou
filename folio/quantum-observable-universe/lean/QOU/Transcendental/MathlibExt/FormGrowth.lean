@@ -64,8 +64,12 @@ theorem of_eventuallyEq_sum {ι : Type*} (T : Finset ι) (ho : o ∈ U) (hH : �
       (fderiv ℝ (a x) y)) _ T).trans (Finset.sum_congr rfl fun i _ => map_smul _ _ _)
   have hs {i : ι} (hi : i ∈ T) : ContDiffAt ℝ ∞ (fun y => χ i (a x y)) o :=
     ((hχ i hi).contDiffAt (U.isOpen.mem_nhds (ha x ho))).comp o (a x).contDiff.contDiffAt
-  rw [(he.iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_sum_apply_of_contDiffAt fun i hi =>
-    ((hs hi).smul (contDiffAt (P (θ i)) ho)).of_le (by exact_mod_cast le_top), Finset.sum_mul]
+  have hsum : iteratedFDeriv ℝ j (fun y => ∑ i ∈ T, χ i (a x y) • (P (θ i)).1 y) o =
+      ∑ i ∈ T, iteratedFDeriv ℝ j (fun y => χ i (a x y) • (P (θ i)).1 y) o := by
+    simp only [← iteratedFDerivWithin_univ]
+    exact iteratedFDerivWithin_sum_apply uniqueDiffOn_univ (mem_univ o) fun i hi =>
+      (((hs hi).smul (contDiffAt (P (θ i)) ho)).of_le (by exact_mod_cast le_top)).contDiffWithinAt
+  rw [(he.iteratedFDeriv ℝ j).eq_of_nhds, hsum, Finset.sum_mul]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
   refine norm_iteratedFDeriv_smul_le_pow (hs hi) (contDiffAt (P (θ i)) ho) (hA0 hi) (hH x)
     (fun k hk => (hχ' i hi k x).trans ?_) fun k hk => (hθ' i hi k x).trans ?_

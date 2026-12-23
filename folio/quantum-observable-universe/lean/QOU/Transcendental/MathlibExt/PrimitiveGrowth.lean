@@ -7,8 +7,9 @@ Let a group `Γ` act by linear maps on a convex open set `U`, with a cutoff func
 a closed form of degree `q + 1` on `U` that is invariant under `Γ` and under a family of linear maps
 `a(x)`, `x ∈ X`, with a weight `H ≥ 1` on `X`.  Suppose that
 
-* `η` has bounded derivatives on a convex set `K ∋ o`, and `K` contains the points `a(x)⁻¹ p` for
-  the vertices `p`, at distance at most a constant times `H(x)²` from `o`;
+* for each finite set of vertices `p`, the form `η` has bounded derivatives on a convex set that
+  contains `o` and all the points `a(x)⁻¹ p`, and the distance from `a(x)⁻¹ p` to `o` is at most a
+  constant times `H(x)²`;
 * only finitely many translates of the cutoff function are not zero near a point `a(x) o`, and
   their derivatives have growth zero.
 
@@ -43,37 +44,42 @@ theorem exists_invariant_primitive_growth [CompleteSpace F] (hU : Convex ℝ (U 
     (hT : ∀ x, ∀ᶠ y in 𝓝 (a x o), ∀ g ∉ T, c.χ (A.act g⁻¹ y) = 0)
     (hχ : ∀ g ∈ T, ∀ j, ∃ C, 0 ≤ C ∧ ∀ x,
       ‖iteratedFDeriv ℝ j (fun y => c.χ (A.act g⁻¹ (a x y))) o‖ ≤ C * H x ^ j)
-    {K : Set E} (hKU : K ⊆ U) (hK : Convex ℝ K) (ho : o ∈ K) (L : Γ → E →L[ℝ] E)
+    (ho : o ∈ U) (L : Γ → E →L[ℝ] E)
     (hL : ∀ g, A.act g = L g) (y : Γ → U) (hyΓ : ∀ g γ, (y (g * γ) : E) = A.act g (y γ))
-    (y' : X → Γ → U) (hy : ∀ x γ, (y γ : E) = a x (y' x γ)) (hyK : ∀ x γ, (y' x γ : E) ∈ K)
+    (y' : X → Γ → U) (hy : ∀ x γ, (y γ : E) = a x (y' x γ))
     (hyH : ∀ γ, ∃ C, ∀ x, ‖(y' x γ : E) - o‖ ≤ C * H x ^ 2) (q : ℕ)
     (η : smoothForms F U (q + 1)) (hη : SmoothForms.d η = 0)
     (hηΓ : η ∈ (A.formsρ σ (q + 1)).invariants)
     (hηa : ∀ x, pull (a x) (a x).contDiff.contDiffOn (ha x) η = η)
-    (hηK : ∀ j, ∃ M, ∀ z ∈ K, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M) (b : (Fin (q + 1) → Γ) → F)
+    (hK : ∀ s : Finset Γ, ∃ K ⊆ (U : Set E), Convex ℝ K ∧ o ∈ K ∧
+      (∀ x, ∀ γ ∈ s, (y' x γ : E) ∈ K) ∧
+      ∀ j, ∃ M, ∀ z ∈ K, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M) (b : (Fin (q + 1) → Γ) → F)
     (hbΓ : ∀ g γ, b (fun i => g * γ i) = σ g (b γ))
     (hb : ∀ γ : Fin (q + 2) → Γ, simplexIntegral hU (q + 1) (y ∘ γ) η =
       ∑ i : Fin (q + 2), (-1 : ℤ) ^ (i : ℕ) • b (i.removeNth γ)) :
     ∃ ξ ∈ (A.formsρ σ q).invariants, η = SmoothForms.d ξ ∧
       Growth a ha o H (3 * q + 2) ξ := by
-  have hoU := hKU ho
-  have hP := growth_coneProd (ha := ha) hU hH hKU hK ho y y' hy hyK hyH η hηa hηK
+  have hP (k : ℕ) (γ : Fin k → Γ) :
+      ∀ n, Growth a ha o H (2 * k) (coneProd F hU y k γ (homog U (q + 1) η) n) := by
+    obtain ⟨K, hKU, hK, hoK, hyK, hηK⟩ := hK (Set.finite_range γ).toFinset
+    exact growth_coneProd hU hH hKU hK hoK y y' hy hyH η hηa hηK k γ
+      fun x i => hyK x _ ((Set.finite_range γ).mem_toFinset.2 (mem_range_self i))
   have hD {e : ℕ} (t : TotalForms F U) (ht : ∀ n, Growth a ha o H e (t n)) (n : ℕ) :
       Growth a ha o H (e + 1) (totalD t n) :=
     match n with
     | 0 => Growth.zero
-    | n + 1 => (ht n).d hoU
+    | n + 1 => (ht n).d ho
   have hA {e k : ℕ} (w : (Fin (k + 1) → Γ) → TotalForms F U)
       (hw : ∀ γ n, Growth a ha o H e (w γ n)) (γ : Fin k → Γ) (n : ℕ) :
       Growth a ha o H e (fill (c.totalAvg σ) k w γ n) :=
-    c.growth_average σ hoU hH T hT hχ _ n fun g => hw (Fin.cons g γ) n
+    c.growth_average σ ho hH T hT hχ _ n fun g => hw (Fin.cons g γ) n
   obtain ⟨w, hw, hw₁, hw₂⟩ := c.exists_invariant_primitive_mem σ hU L hL y hyΓ q η hη hηΓ b hbΓ hb
     (fun k => {w | k ≤ q + 1 ∧ ∀ γ n, Growth a ha o H (3 * (q + 1) - k) (w γ n)})
     (fun k w ⟨hk, hw⟩ => ⟨Nat.le_of_succ_le hk, fun γ n =>
-      (((hP k γ n).zsmul hoU _).mono hH (by omega)).sub hoU
+      (((hP k γ n).zsmul ho _).mono hH (by omega)).sub ho
         ((hD _ (hA w hw γ) n).mono hH (by omega))⟩)
-    ⟨le_rfl, fun γ n => (((hP (q + 1) γ n).mono hH (by omega)).sub hoU
-      (((growth_constTotal hoU hH (b γ) n).zsmul hoU _).mono hH (Nat.zero_le _))).zsmul hoU _⟩
+    ⟨le_rfl, fun γ n => (((hP (q + 1) γ n).mono hH (by omega)).sub ho
+      (((growth_constTotal ho hH (b γ) n).zsmul ho _).mono hH (Nat.zero_le _))).zsmul ho _⟩
   exact ⟨_, hw₁, hw₂, (hA w hw.2 Fin.elim0 q).mono hH (by omega)⟩
 
 end Cutoff
