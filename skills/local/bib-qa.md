@@ -159,7 +159,7 @@ step to a normal-network machine.
 (Notes: the legacy `mcp-scholar` entry in `.mcp.json` was removed
 on 2026-05-22 — it's broken at every PyPI version against modern
 FastMCP. Use `paper-search-mcp.search_google_scholar` instead.
-See [`docs/coordination/2026-05-22-mcp-paper-search-services.md`](../../../docs/coordination/2026-05-22-mcp-paper-search-services.md)
+See [`docs/coordination/2026-05-22-mcp-paper-search-services.md`](../../docs/coordination/2026-05-22-mcp-paper-search-services.md)
 for the design rationale and per-server feature matrix.)
 
 **Workflows that gain leverage from these servers**
@@ -201,7 +201,7 @@ on a normal-network machine). The new services are an
 accelerator, not a replacement.
 
 **Local CLI wrapper for both paths** (added 2026-05-22):
-[`scripts/bib-mcp-cli.py`](../../../scripts/bib-mcp-cli.py) drives
+[`scripts/bib-mcp-cli.py`](../../scripts/bib-mcp-cli.py) drives
 the same `paper-search-mcp` / `pyalex` libraries as a normal Python
 CLI — no MCP server needed. Designed to run from a normal-network
 machine when the Claude-Code-on-the-web allowlist blocks
