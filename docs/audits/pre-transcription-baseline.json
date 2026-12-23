@@ -325,6 +325,9 @@
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/NucleonWeightSpaceEnd.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "stage": 4
   },

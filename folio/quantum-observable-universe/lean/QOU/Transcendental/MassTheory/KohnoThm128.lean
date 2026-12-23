@@ -6,8 +6,6 @@ import Mathlib.Algebra.Lie.Subalgebra
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import QOU.Core.KohnoThm128Algebra
 import QOU.Core.KohnoThm128Tq
-import QOU.Core.KohnoAssemblyGL
-import BraidKnotOctonion.TensorEmbeddingGL
 
 /-!
 # Kohno, Theorem 1.2.8: KZ monodromy is Jimbo's R-matrix representation
@@ -101,115 +99,6 @@ one per module in the `KohnoThm128/` chain, ending at `kohnoTypeA_two`; import
 -/
 
 namespace QOU.Mass.KohnoThm128
-
-section Tq
-
-open Matrix
-open QOU.IwahoriHecke.TensorEmbedGL QOU.Mass.KohnoAssemblyGL
-
-variable {d : ℕ}
-
-/-! ## Kohno's `T(q)` for `sl(d)`, eq. (1.2.9) -/
-
-/-- `T(q) = Σ_α E_αα ⊗ E_αα + q Σ_{α≠β} E_αβ ⊗ E_βα + (1 − q²) Σ_{α>β} E_αα ⊗ E_ββ`: the
-standard-basis table of the basis-free `kohnoTEnd` of `QOU.Core.KohnoThm128Tq`. -/
-def kohnoT (q : ℂ) := LinearMap.toMatrix' (kohnoTEnd (R := ℂ) (ι := Fin d) q)
-
-/-- The three constant tables of `T(q) = K₀ + q K₁ + (1 − q²) K₂`. -/
-def K0 := LinearMap.toMatrix' (K0End (R := ℂ) (ι := Fin d))
-def K1 := LinearMap.toMatrix' (K1End (R := ℂ) (ι := Fin d))
-def K2 := LinearMap.toMatrix' (K2End (R := ℂ) (ι := Fin d))
-
-theorem kohnoT_lin (q : ℂ) : kohnoT (d := d) q = K0 + q • K1 + (1 - q ^ 2) • K2 := by
-  simp only [kohnoT, K0, K1, K2, kohnoTEnd_lin, map_add, map_smul]
-
-/-- The entries of `T(q)`, eq. (1.2.9). -/
-theorem kohnoT_apply (q : ℂ) (a b : Fin d × Fin d) :
-    kohnoT q a b = (if a = b ∧ a.1 = a.2 then 1 else 0) +
-      (if a.1 ≠ a.2 ∧ b = (a.2, a.1) then q else 0) +
-        (if a = b ∧ a.2 < a.1 then 1 - q ^ 2 else 0) := by
-  rw [kohnoT, LinearMap.toMatrix'_apply, kohnoTEnd_apply]
-  obtain ⟨x, y⟩ := a
-  rcases lt_trichotomy x y with h | rfl | h
-  · simp [h.ne, not_lt.mpr h.le, Pi.single_apply, eq_comm]
-  · simp [Pi.single_apply, eq_comm]
-  · simp [h.ne', h, Pi.single_apply, eq_comm]
-
-/-- Reversal of the order of `Fin d`, on both tensor factors. -/
-def rev2 : Fin d × Fin d ≃ Fin d × Fin d := Equiv.prodCongr Fin.revPerm Fin.revPerm
-
-/-- **(1.2.9) against the corpus's Jimbo matrix.** `T(q) = q · Ř^{rev}(q⁻¹)`. -/
-theorem kohnoT_eq_rCheckN {q : ℂ} (hq : q ≠ 0) :
-    kohnoT (d := d) q = q • (rCheckN (d := d) q⁻¹ q).submatrix rev2 rev2 := by
-  ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [kohnoT_apply, smul_apply, submatrix_apply, rCheckN_apply, rev2,
-    Equiv.prodCongr_apply, Prod.map, Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj,
-    Fin.rev_lt_rev, smul_eq_mul, ne_eq]
-  by_cases hab : a1 = b1 ∧ a2 = b2
-  · obtain ⟨rfl, rfl⟩ := hab
-    rcases lt_trichotomy a1 a2 with h | rfl | h
-    · simp [h.ne, not_lt.mpr h.le]
-    · simp [hq]
-    · simp [h.ne', h, mul_sub, hq]; ring
-  · by_cases hc : a1 = b2 ∧ a2 = b1
-    · obtain ⟨rfl, rfl⟩ := hc
-      have hne : a1 ≠ a2 := fun h => hab ⟨h, h.symm⟩
-      simp [hne, hne.symm]
-    · have hc' : ¬ (b1 = a2 ∧ b2 = a1) := fun h => hc ⟨h.2.symm, h.1.symm⟩
-      rw [if_neg (show ¬((a1 = b1 ∧ a2 = b2) ∧ a1 = a2) from fun h => hab h.1),
-        if_neg (show ¬(¬a1 = a2 ∧ b1 = a2 ∧ b2 = a1) from fun h => hc' h.2),
-        if_neg (show ¬((a1 = b1 ∧ a2 = b2) ∧ a2 < a1) from fun h => hab h.1), if_neg hab,
-        if_neg hc]
-      simp
-
-/-- `T(q)` is the standard-basis table of the basis-free `kohnoTEnd`. -/
-theorem toLin'_kohnoT (q : ℂ) : toLin' (kohnoT (d := d) q) = kohnoTEnd q :=
-  toLin'_toMatrix' _
-
-/-- **The Hecke relation** `T² = (1 − q²) T + q²`, for every `q`: the basis-free
-`kohnoTEnd_sq` read in the standard basis. -/
-theorem kohnoT_sq (q : ℂ) :
-    kohnoT (d := d) q * kohnoT q = (1 - q ^ 2) • kohnoT q + q ^ 2 • 1 := by
-  apply Matrix.toLin'.injective
-  rw [toLin'_mul, map_add, map_smul, map_smul, toLin'_one, toLin'_kohnoT, ← Module.End.mul_eq_comp]
-  exact kohnoTEnd_sq q
-
-/-- `T(1)` is the flip, i.e. the corpus's `Ř(1)`. -/
-theorem kohnoT_one : kohnoT (d := d) 1 = rCheckN 1 1 := by
-  rw [kohnoT_eq_rCheckN one_ne_zero, inv_one, one_smul]
-  ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [submatrix_apply, rCheckN_one_apply, rev2, Equiv.prodCongr_apply, Prod.map,
-    Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj]
-
-/-! ## The `U_q(sl_d)` diagonal action -/
-
-/-- The tensor product `A_0 ⊗ ⋯ ⊗ A_{n−1}` on `(ℂ^d)^{⊗n}`. -/
-def siteProd {n : ℕ} (A : Fin n → Matrix (Fin d) (Fin d) ℂ) :
-    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
-  Matrix.of fun a b => ∏ k, A k (a k) (b k)
-
-/-- Kohno's multi-diagonal map, `Δ^{(n)}(X) = Σ_k K ⊗ ⋯ ⊗ K ⊗ X ⊗ K⁻¹ ⊗ ⋯ ⊗ K⁻¹`
-(`X` at site `k`), from `Δ(X) = X ⊗ K⁻¹ + K ⊗ X`, `K = q^{h/2}`. -/
-noncomputable def multiDiag {n : ℕ} (K Kinv X : Matrix (Fin d) (Fin d) ℂ) :
-    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
-  ∑ k : Fin n, siteProd fun l => if l < k then K else if l = k then X else Kinv
-
-/-- `q^{h_i/2} = diag(s^{h_i})`, `s² = q`, `h_i = E_ii − E_{i+1,i+1}`. -/
-noncomputable def cartanK (s : ℂ) (i : Fin d) (hi : (i : ℕ) + 1 < d) : Matrix (Fin d) (Fin d) ℂ :=
-  Matrix.diagonal fun a => if a = i then s else if (a : ℕ) = i + 1 then s⁻¹ else 1
-
-/-- `T(q)` on the sites `j, j+1` of `(ℂ^d)^{⊗(N+1)}`. -/
-def Tsite (N : ℕ) (j : Fin N) (q : ℂ) :
-    Matrix (Fin (N + 1) → Fin d) (Fin (N + 1) → Fin d) ℂ :=
-  embedPair j.castSucc j.succ (kohnoT (d := d) q)
-
-lemma Tsite_lin (q : ℂ) :
-    Tsite (d := d) 1 0 q = embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K0 +
-      q • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K1 +
-      (1 - q ^ 2) • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K2 := by
-  rw [Tsite, kohnoT_lin, embedPair_add, embedPair_add, embedPair_smul, embedPair_smul]
-
-end Tq
 
 open Matrix Complex Set
 open QOU.IwahoriHecke.TensorEmbedGL
