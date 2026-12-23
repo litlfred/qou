@@ -12,15 +12,13 @@
   ],
   "label": "prop:pieri-photon-shift",
   "kind": "proposition",
-  "title": "Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)",
+  "title": "Multiplication by a photon is a non-commutative Fourier shift (Pieri rule)",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume",
     "papers/quantum-observable-universe/blocks/def-photon",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier"
-  ],
-  "cites": [
-    "references/fulton1997",
-    "references/kassel1995"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "tags": [
     "pieri-rule",
@@ -30,7 +28,7 @@
     "photon",
     "raising-lowering-operator"
   ],
-  "leanRef": "qou:QOU.Photon.pieri_one_box_shift",
+  "leanRef": "qou:QOU.Photon.pieri_photon_shift",
   "text": "pieri-photon-shift.md",
   "leanSource": "pieri-photon-shift.lean",
   "provenance": "authored"

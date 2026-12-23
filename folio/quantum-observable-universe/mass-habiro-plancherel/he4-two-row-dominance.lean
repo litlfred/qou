@@ -17,7 +17,7 @@ unconditionally whenever the Wedderburn sum is nonzero, where
 Λ²(12) = {(12), (11,1), (10,2), (9,3), (8,4), (7,5), (6,6)}.
 
 The algebraic two-row support identity is specialized below from
-`QOU.MassTheory.TwoRowCap.twoRow_share_eq_one_of_wenzl`, while
+`QOU.MassTheory.TwoRowCap.sum_eq_sum_rows_le`, while
 `HasHe4TwoRowDominance` records `ratio := 1` (`ratio_eq_one : ratio = 1`,
 retiring the superseded convention-C `866/1000` numeral) and
 `HasHe4DominantBlock` records the empirical within-stratum block ranking
@@ -64,35 +64,28 @@ theorem he4_weight_isUnit {R : Type*} [CommRing R] {q qi z : R} (hqi : q * qi = 
 
 end Trace
 
-/-! ## Unconditional convention-D two-row support (`ratio = 1`)
+/-! ## Sums with the principal specialisation as weight
 
-Specialized from `QOU.MassTheory.TwoRowCap`: at convention D (`r = 2`), every
-`≥ 3`-row partition vanishes through the Wenzl weight `schurPrincipal 2 Q μ / Z`,
-so the two-row stratum carries 100 % (`ratio = 1`) of any nonzero Wedderburn
-trace sum on `H₁₂(q)`. -/
+For every finite set of diagrams and every function on it, the sum with the weights `schurPrincipal 2 Q μ`
+is the sum over the diagrams with at most two rows. The base is any commutative ring and `Q` any element:
+the weight of a diagram with a third row has the factor `1 - Q^0 = 0`. -/
 
-/-- The `≥ 3`-row complement of the ⁴He Wedderburn trace sum vanishes identically
-    under convention D (`r = 2`), by `threeRowPart_eq_zero_of_wenzl`. -/
-theorem he4_threeRowPart_eq_zero_of_wenzl {R : Type*} [Field R] {Q Z : R}
-    (hQ0 : Q ≠ 0) (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
-    (s : Finset YoungDiagram) (χ : YoungDiagram → R) :
-    ∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ / Z) * χ μ = 0 :=
-  threeRowPart_eq_zero_of_wenzl hQ0 hQ hZ s χ
+/-- The sum over the diagrams with three or more rows is zero. -/
+theorem he4_threeRowPart_eq_zero {R : Type*} [CommRing R] (Q : R) (s : Finset YoungDiagram)
+    (f : YoungDiagram → R) :
+    ∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ 2), schurPrincipal 2 Q μ * f μ = 0 :=
+  sum_rows_gt_eq_zero 2 Q s f
 
-/-- The two-row stratum share of a nonzero ⁴He Wedderburn trace sum is
-    unconditionally `1` under convention D (`r = 2`), specializing
-    `QOU.MassTheory.TwoRowCap.twoRow_share_eq_one_of_wenzl`. -/
-theorem he4_twoRow_share_eq_one_of_wenzl {R : Type*} [Field R] {Q Z : R}
-    (hQ0 : Q ≠ 0) (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
-    (s : Finset YoungDiagram) (χ : YoungDiagram → R)
-    (hne : ∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ ≠ 0) :
-    (∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ / Z) * χ μ)
-      / (∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ) = 1 :=
-  twoRow_share_eq_one_of_wenzl hQ0 hQ hZ s χ hne
+/-- The sum over all diagrams is the sum over the diagrams with at most two rows. -/
+theorem he4_sum_eq_twoRow {R : Type*} [CommRing R] (Q : R) (s : Finset YoungDiagram)
+    (f : YoungDiagram → R) :
+    ∑ μ ∈ s, schurPrincipal 2 Q μ * f μ =
+      ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), schurPrincipal 2 Q μ * f μ :=
+  sum_eq_sum_rows_le 2 Q s f
 
 /-- The two-row stratum's share of `tr_M(β_⁴He)` under canonical convention D.
     Because convention D (`z_D = q³/(q²+1)`, Wenzl level `r = 2`) kills every
-    partition with `ℓ(λ) > 2` identically (`he4_twoRow_share_eq_one_of_wenzl`),
+    partition with `ℓ(λ) > 2` identically (`he4_sum_eq_twoRow`),
     the two-row share is `ratio = 1` unconditionally (`ratio_eq_one`), which a
     fortiori satisfies the `4/5 ≤ ratio ≤ 1` bounds consumed by downstream
     propositions (`bean qou-58w3`). -/
@@ -141,7 +134,7 @@ class HasHe4DominantBlock where
   leading_ne_largest : dominant_partition ≠ largest_partition
 
 /-- Canonical convention-D instance for ⁴He: `ratio := 1` unconditionally
-    (matching both `he4_twoRow_share_eq_one_of_wenzl` and the 50-dps witness
+    (matching both `he4_sum_eq_twoRow` and the 50-dps witness
     `he4-canonical-tr-m-block-fingerprint.witness.json`, and retiring the
     superseded convention-C `866/1000` numeral; `bean qou-58w3`). -/
 instance : HasHe4TwoRowDominance where

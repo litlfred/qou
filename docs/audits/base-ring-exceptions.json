@@ -98,6 +98,17 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
+  "BraidKnotOctonion/KohnoBCDCasimir.lean": {
+   "field-class": 1,
+   "pr": "branch claude/kohno-bcd-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. field_simp is used only to clear the factor 1/2 in the scalar identities of the spectral idempotents.",
+   "field-tactic": 6
+  },
+  "BraidKnotOctonion/KohnoBCDDualBasis.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-066mo0",
+   "reason": "Hand-reviewed 2026-12-23: dual bases for the trace on an algebra of operators closed under adjoints, on an inner product space. Over a ring the statement fails: the scalar matrices Z*1 in M_2(Z) are closed under transpose, but tr(1*1) = 2 is not a unit, so the trace form has no dual basis. The intertwiner itself (KohnoBCDIntertwiner) is over any commutative ring."
+  },
   "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -1916,6 +1927,26 @@
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
   },
+  "MathlibExt/DirichletApprox.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+  },
+  "MathlibExt/NumberFieldReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
+  },
+  "MathlibExt/NumberFieldSiegelFinite.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
+  },
+  "MathlibExt/StarGramSchmidtOrth.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
+  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
@@ -2203,6 +2234,56 @@
    "field-class": 2,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/Main.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

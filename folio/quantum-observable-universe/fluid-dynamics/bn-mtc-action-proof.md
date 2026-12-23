@@ -9,9 +9,7 @@ Non-factorisation through $S_n$: $S_n$ is $B_n$ modulo the relations $\sigma_i^{
 
 Tensoring with $\mathbf{V}$ is faithful. The coevaluation $\mathbf{1} \to \mathbf{V} \otimes \mathbf{V}^*$ is not zero, because by the zig-zag identity it and the evaluation compose to the identity of $\mathbf{V} \neq 0$. The unit $\mathbf{1}$ is simple, so the coevaluation is a monomorphism, and it splits because the category is semisimple: there is a map $\mathbf{V} \otimes \mathbf{V}^* \to \mathbf{1}$ whose composite with the coevaluation is the identity of $\mathbf{1}$. A morphism $f$ is therefore recovered from $\mathrm{id}_{\mathbf{V}} \otimes f$: tensor with $\mathbf{V}^*$, then close the loop formed by $\mathbf{V}$ and $\mathbf{V}^*$ with these two maps. The braiding exchanges the two sides, so the same holds for $f \otimes \mathrm{id}_{\mathbf{V}}$.
 
-Cancelling the outer factors one at a time gives $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$, contradicting the hypothesis. Such $\mathbf{V}$ exist by the
-non-symmetric braiding clause of
-[the observable modular tensor category](#def:observable-mtc).  Conversely, if
+Cancelling the outer factors one at a time gives $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$, contradicting the hypothesis. Such $\mathbf{V}$ exist: [the generating object $\mathbf{V}_1$ is one](#prop:observable-mtc-modular).  Conversely, if
 $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}$, the operators $c_i$ satisfy the
 braid relations and $c_i^{\,2} = \mathrm{id}$, which are the Coxeter relations
 of $S_n$, so $\rho_n$ factors through $S_n$. This direction needs no hypothesis on $\mathbf{V}$.

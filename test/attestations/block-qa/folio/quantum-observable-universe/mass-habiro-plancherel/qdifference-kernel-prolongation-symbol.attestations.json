@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol",
-    "path": "folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/qdifference-kernel-prolongation-symbol",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/qdifference-kernel-prolongation-symbol"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
