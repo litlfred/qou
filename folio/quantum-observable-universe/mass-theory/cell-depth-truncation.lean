@@ -3,12 +3,15 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic
+import QOU.MassTheory.Backing.CellDepthTruncationHecke
 
 /-!
 # Block-depth truncation of a trace, and the failure of the `Φ_q` stabilisation
 
-Standalone companion to `conj:phi-q-categorical-truncation`
-(output of the `phi-q-truncation` demotion review).
+`cell_depth_truncation` (last declaration) is the full statement of
+`prop:cell-depth-truncation`: items 1–4 on the Hecke algebra `H_{m+1}(q)`, from
+`QOU.MassTheory.Backing.CellDepthTruncationHecke`, and item 5. The declarations before it are
+the abstract form for an arbitrary depth function on a finite set of blocks.
 
 Abstract setting. `ι` is the (finite) set of blocks of a split semisimple
 algebra (for `H_n(K, q)` at generic `q`: the partitions `λ ⊢ n`); `c λ ∈ R` is the
@@ -26,6 +29,9 @@ truncated products `Φ_q^{[≤K]}` strictly change with `K`.
 namespace QOU.MassCore.CellDepthTruncation
 
 open Finset
+open QOU.SchurWeyl
+open QOU.MassTheory.Backing.CellDepthTruncationHecke
+open QOU.MassTheory.Backing.PauliFactorWedderburn (wordVal)
 
 section Vanishing
 
@@ -158,6 +164,32 @@ theorem witness_hyp : ∀ j : ℕ, (1 : ℚ) - ((2 : ℚ) ^ (j + 1))⁻¹ * 1 �
   have : ((2 : ℚ) ^ (j + 1))⁻¹ = 1 := by linear_combination -hj
   rw [inv_eq_one] at this
   linarith
+
+/-- **`prop:cell-depth-truncation`, items 1–5.** Items 1–4 are for `H_{m+1}(q)` over a commutative
+ring `R` in which `q` is generic (`hq2`) and the content power sums separate the blocks by units
+(`hsep`); both hold at every nonzero `q` that is not a root of unity in a field of characteristic
+zero. `τ` is any trace, `x` any element, `α` any weights. Item 5 is for the truncated `Φ_q`
+product over a field. -/
+theorem cell_depth_truncation {R : Type*} [CommRing R] [DecidableEq R] [Nontrivial R] (q qi : R)
+    (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q) (m : ℕ)
+    (hsep : ∀ lam lam' : Nat.Partition (m + 1), lam ≠ lam' →
+      ∃ k : ℕ, IsUnit (contentPowSumR q lam k - contentPowSumR q lam' k))
+    (τ : Hecke R q qi m →+ R) (hsmul : ∀ (c : R) x, τ (c • x) = c * τ x)
+    (hτ : ∀ x y, τ (x * y) = τ (y * x)) (x : Hecke R q qi m) (α : ℕ → R)
+    (p z : F) (hp : p ≠ 0) (hz : z ≠ 0) (h : ∀ j : ℕ, 1 - (p ^ (j + 1))⁻¹ * z ≠ 0) :
+    ((∀ k, kStar q qi hqi hq2 m x < k → τ (depthIdem q qi hqi hq2 m hsep k * x) = 0) ∧
+      (∀ K, kStar q qi hqi hq2 m x ≤ K →
+        ∑ k ∈ range (K + 1), α k * τ (depthIdem q qi hqi hq2 m hsep k * x)
+          = ∑ k ∈ range (kStar q qi hqi hq2 m x + 1),
+              α k * τ (depthIdem q qi hqi hq2 m hsep k * x)) ∧
+      ∑ k ∈ range (kStar q qi hqi hq2 m x + 1), τ (depthIdem q qi hqi hq2 m hsep k * x) = τ x ∧
+      ∀ w : List (Fin m × Bool),
+        kStar q qi hqi hq2 m (wordVal (q := q) (q' := qi) w) = (m + 1).choose 2) ∧
+    (∀ K, phiTrunc p z (K + 1) ≠ phiTrunc p z K) ∧
+    ∀ (S : ℕ → F) (k₀ : ℕ), (∀ K, S K = phiTrunc p z K) → ¬ ∀ K, k₀ ≤ K → S K = S k₀ :=
+  ⟨cell_depth_truncation_hecke q qi hqi hq2 m hsep τ hsmul hτ x α,
+    phiTrunc_succ_ne p z hp hz h,
+    fun S k₀ hS hstab => no_stable_phi_tower p z hp hz h S k₀ hS hstab⟩
 
 end PhiQ
 

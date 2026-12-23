@@ -23,5 +23,3 @@ $$
 This is the contrapositive of the Beirão da Veiga--Berselli theorem. The Lipschitz form of Constantin--Fefferman follows a fortiori. In words, blow-up forces the vorticity line field to lose $\tfrac{1}{2}$-Hölder control on the high-vorticity set.
 
 For a straight anti-parallel vortex pair the line field is constant, so this necessary condition fails and no blow-up occurs.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

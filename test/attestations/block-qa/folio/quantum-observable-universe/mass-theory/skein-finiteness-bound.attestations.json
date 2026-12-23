@@ -175,6 +175,23 @@
           "reviewed_at": "2026-12-11T17:26:58.068Z",
           "md": "0852122f0c00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5eccec769e67",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5"
+        },
+        "result": "pass",
+        "evidence": "QOU.Archimedean.skein_finiteness_bound_statement gives P = prod V_i, positivity of P from positive V_i, and [A-1]_q! > [2]_q^{A-1} iff A >= 5 for q > 1, A >= 2, matching the stated claims; the trace comparison is marked heuristic in the text. The narrative's Clebsch-Gordan cases and induction step are correct, and the threshold was also checked numerically at three q.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -776,6 +793,23 @@
         "reviewed_at": "2026-12-08T00:17:36.908Z",
         "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
         "evidence": "skein_finiteness_bound_statement now carries q_factorial_exceeds_iff (skein-finiteness-bound.lean:230), a genuine two-direction proof over q>1 (Clebsch-Gordan cases A=2..5 and monotone induction). The rfl/prod_pos conjuncts remain light but no longer carry the block; the unrelated box-finiteness conjunct is gone."
+      },
+      {
+        "field_hash": {
+          "md": "5eccec769e67",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5"
+        },
+        "result": "pass",
+        "evidence": "QOU.Archimedean.skein_finiteness_bound_statement gives P = prod V_i, positivity of P from positive V_i, and [A-1]_q! > [2]_q^{A-1} iff A >= 5 for q > 1, A >= 2, matching the stated claims; the trace comparison is marked heuristic in the text. The narrative's Clebsch-Gordan cases and induction step are correct, and the threshold was also checked numerically at three q.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "fit-section-chapter": [

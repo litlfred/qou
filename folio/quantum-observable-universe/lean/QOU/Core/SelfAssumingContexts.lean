@@ -174,7 +174,7 @@ theorem tuple_contentless (C D : Prop) : Contentless (TupleContext C D) (C ∧ D
   · rintro ⟨hC, hD⟩; exact ⟨⟨hC, hD⟩⟩
 
 /-- **The decoy-hypothesis shape.** A named premise, an assertion that it holds, and an
-implication into the conclusion. This is the shape of `B1TorusKnotRowsContext`,
+implication into the conclusion. This is the shape of the retired `B1TorusKnotRowsContext`,
 `AcousticHorizonConditionsContext`, the retired `DiscreteVortexSpectrumContext`,
 `KelvinDispersionDerivationContext`, `QOUFluidUniverse`, the retired
 `QuantumPeterWeylContext` and the rest of the `proof-decoy-hypothesis` cluster, with the names abstracted away. -/
