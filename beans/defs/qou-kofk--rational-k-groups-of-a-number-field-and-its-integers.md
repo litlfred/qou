@@ -45,3 +45,13 @@ Proved in Lean on `claude/project-thread-7txkb2` (no PR yet; no sorry; axioms pr
 - On the way: `LatticeOrbitArgument.stdSimplices` (every chain of lattices is a G-translate of exactly one chain of standard lattices), `LatticeOrbits.exists_act_std`, `LatticeFlags.exists_act_chain`, `LocalLattice.eq_of_map_std_eq` (index via det), `FlagBasis.exists_elem_map_chain`, `CoordTransvection.exists_mem_elem` (Gaussian elimination over a local ring).
 The plan of 02:40Z (global lattices, Steinitz) is replaced by local lattices over O = R_p, which needs none of it.
 Remaining: the application layer (G = Γ₀ ⊂ GL_N(R[1/u]) inside Aut(F^N); density of R[1/u]; the stabiliser hypothesis from Borel's theorem for commensurable subgroups), Künneth, the Wang sequence (also asked for by the Milnor-Moore thread), the determinant direction, the directed union.
+
+## 2026-12-23, Wang comparison done
+
+- `MathlibExt/WangSequence.lean` (commit d98a61fbbd): the exact sequence
+  0 → k[ℤ] → k[ℤ] → k → 0 of G-representations (`Wang.shortExact`), Shapiro
+  H_n(ker q) ≅ H_n(G; k[ℤ]) (`Wang.shapiro_bijective`), and the comparison
+  `Wang.homologyMap_bijective_of_comp_eq` (any commutative ring k). No sorry; axioms
+  propext, Classical.choice, Quot.sound. Told the Milnor-Moore thread (qou-mmpc).
+- Next: application layer (Γ₀ ⊂ GL_N(R') over O = R_p, hdet, hG, Borel hypothesis),
+  determinant direction via Wang, directed union, then Künneth for qou-mmpc.
