@@ -81,7 +81,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from per_irrep_pole_atom import ATOMS, ATOM_ALIASES, parts_of  # noqa: E402
-from q_parameter import Q as Q_0_FLOAT, Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -335,7 +335,7 @@ def main() -> int:
 
     print("=" * 84)
     print(" Canonical |tr_M(β_atomic)| at q_0 via Σ_λ y_λ · χ^λ chi-cache combiner")
-    print(f" q_0 = {Q_0_FLOAT}")
+    print(f" q_0 = {Q_50_DIGIT_STR[:18]}")
     print("=" * 84)
     print(f"  {'atom':>9} {'A':>3} {'n':>3} {'parts':>10} {'|tr_M|':>20} {'time':>7}")
     print("  " + "-" * 70)

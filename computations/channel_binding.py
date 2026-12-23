@@ -80,7 +80,7 @@ from hecke_core_symbolic import (          # the canonical symbolic core
     q as _Q_SYM,                           # sp.Symbol("q", positive=True)
     h as _H_SYM,                           # q − q⁻¹  (symbolic)
 )
-from q_parameter import Q as _Q0           # canonical substrate q₀
+from q_parameter import q_at as _q_at      # canonical substrate q₀
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 try:
@@ -119,7 +119,7 @@ STANDARD_MAP: dict[str, Channel] = {"pp": "std", "nn": "std", "pn": "std"}
 def q0(dps: int = _DEFAULT_DPS) -> mp.mpf:
     """Canonical substrate q₀ as an mpf at ``dps`` precision."""
     with mp.workdps(dps):
-        return mp.mpf(str(_Q0() if callable(_Q0) else _Q0))
+        return _q_at(dps)
 
 
 def E0(dps: int = _DEFAULT_DPS) -> mp.mpf:

@@ -79,7 +79,7 @@ from codata_constants import (  # noqa: E402
     AME_B_TRITIUM_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
 )
-from q_parameter import Q as Q_0
+from q_parameter import Q_50_DIGIT_STR as Q_0
 from witness_base import WitnessBuilder
 
 #: AME binding energies as `mp.mpf`, taken from the constants module rather than
