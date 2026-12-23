@@ -226,10 +226,10 @@ theorem isIso_evaluation (hk : 1 ≤ k) (hL : LevelRules L k) (hC : Regular C)
   simpa using h2.symm
 
 /-- **The algebra of type `D`.** Let `C` be a braided linear category over a field in which `2` is
-invertible, with finite-dimensional spaces of morphisms and a generalised inverse for every morphism,
-and with objects `L 0, …, L k` that follow the fusion rules of quantum `SU(2)` at level `k ≥ 1`,
-where `L j` has no invariants for `j > 0`. If the braiding of `L k` with itself is the identity, then
-`L 0 ⊕ L k` is a commutative separable algebra. -/
+invertible, with finite-dimensional spaces of morphisms and a generalised inverse for every
+morphism, and with objects `L 0, …, L k` that follow the fusion rules of quantum `SU(2)` at level `k ≥ 1`,
+where `L j` has no invariants for `j > 0`. If the braiding of `L k` with itself is the identity,
+then `L 0 ⊕ L k` is a commutative separable algebra. -/
 theorem typeD [HasBinaryBiproducts C] (hk : 1 ≤ k) (hL : LevelRules L k) (hC : Regular C)
     (h1 : ∀ j ≤ k, finrank K (𝟙_ C ⟶ L j) = if j = 0 then 1 else 0) (h2 : (2 : K) ≠ 0)
     (hβ : (β_ (L k) (L k)).hom = 𝟙 _) :

@@ -69,7 +69,8 @@ variable (K : Type*) [CommRing K] [Linear K D]
 
 /-- Morphisms into a direct sum are families of morphisms into the summands. -/
 theorem IsSum.finrank_to [Nontrivial K] [∀ X Y : D, Module.Free K (X ⟶ Y)]
-    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P) (X : D) :
+    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P)
+    (X : D) :
     finrank K (X ⟶ M) = ∑ a, finrank K (X ⟶ P a) := by
   obtain ⟨i, p, h1, h2, h3⟩ := h
   rw [← Module.finrank_pi_fintype]
@@ -88,7 +89,8 @@ theorem IsSum.finrank_to [Nontrivial K] [∀ X Y : D, Module.Free K (X ⟶ Y)]
 
 /-- Morphisms out of a direct sum are families of morphisms out of the summands. -/
 theorem IsSum.finrank_from [Nontrivial K] [∀ X Y : D, Module.Free K (X ⟶ Y)]
-    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P) (X : D) :
+    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P)
+    (X : D) :
     finrank K (M ⟶ X) = ∑ a, finrank K (P a ⟶ X) := by
   obtain ⟨i, p, h1, h2, h3⟩ := h
   rw [← Module.finrank_pi_fintype]
@@ -122,6 +124,32 @@ theorem finrank_adj {T S : D ⥤ D} [S.Additive] [S.Linear K] (adj : T ⊣ S) (M
   · simp [Adjunction.homEquiv_unit]
 
 end Ring
+
+/-- Representatives of the isomorphism classes in a finite family. -/
+theorem exists_reps {D : Type*} [Category D] (n : ℕ) (P : Fin n → D) : ∃ (m : ℕ) (r : Fin m → Fin n),
+    (∀ i j, Nonempty (P (r i) ≅ P (r j)) → i = j) ∧ ∀ a, ∃ i, Nonempty (P a ≅ P (r i)) := by
+  induction n with
+  | zero => exact ⟨0, Fin.elim0, fun i => i.elim0, fun a => a.elim0⟩
+  | succ n ih =>
+    obtain ⟨m, r, h1, h2⟩ := ih fun a => P a.succ
+    by_cases h : ∃ i, Nonempty (P 0 ≅ P (r i).succ)
+    · refine ⟨m, fun i => (r i).succ, h1, fun a => ?_⟩
+      induction a using Fin.cases with
+      | zero => exact h
+      | succ a => exact h2 a
+    · refine ⟨m + 1, Fin.cons 0 fun i => (r i).succ, fun i j => ?_, fun a => ?_⟩
+      · induction i using Fin.cases with
+        | zero =>
+          induction j using Fin.cases with
+          | zero => intro _; rfl
+          | succ j => intro e; exact absurd ⟨j, by simpa using e⟩ h
+        | succ i =>
+          induction j using Fin.cases with
+          | zero => intro e; exact absurd ⟨i, by simpa using e.map Iso.symm⟩ h
+          | succ j => intro e; exact congrArg _ (h1 i j (by simpa using e))
+      · induction a using Fin.cases with
+        | zero => exact ⟨0, ⟨Iso.refl _⟩⟩
+        | succ a => obtain ⟨i, hi⟩ := h2 a; exact ⟨i.succ, by simpa using hi⟩
 
 variable (K : Type*) [Field K] [Linear K D] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)]
 
@@ -237,33 +265,5 @@ theorem Regular.finrank_symm [IsIdempotentComplete D] (hD : Regular D) (M N : D)
   · rw [hD.finrank_iso (iP a) h, hD.finrank_iso (iQ b) (h.map Iso.symm)]
   · rw [hD.finrank_not_iso (iP a) (iQ b) h,
       hD.finrank_not_iso (iQ b) (iP a) fun h' => h (h'.map Iso.symm)]
-
-omit K [Field K] [Linear K D] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] [IsAlgClosed K]
-  [Preadditive D] in
-/-- Representatives of the isomorphism classes in a finite family. -/
-theorem exists_reps (n : ℕ) (P : Fin n → D) : ∃ (m : ℕ) (r : Fin m → Fin n),
-    (∀ i j, Nonempty (P (r i) ≅ P (r j)) → i = j) ∧ ∀ a, ∃ i, Nonempty (P a ≅ P (r i)) := by
-  induction n with
-  | zero => exact ⟨0, Fin.elim0, fun i => i.elim0, fun a => a.elim0⟩
-  | succ n ih =>
-    obtain ⟨m, r, h1, h2⟩ := ih fun a => P a.succ
-    by_cases h : ∃ i, Nonempty (P 0 ≅ P (r i).succ)
-    · refine ⟨m, fun i => (r i).succ, h1, fun a => ?_⟩
-      induction a using Fin.cases with
-      | zero => exact h
-      | succ a => exact h2 a
-    · refine ⟨m + 1, Fin.cons 0 fun i => (r i).succ, fun i j => ?_, fun a => ?_⟩
-      · induction i using Fin.cases with
-        | zero =>
-          induction j using Fin.cases with
-          | zero => intro _; rfl
-          | succ j => intro e; exact absurd ⟨j, by simpa using e⟩ h
-        | succ i =>
-          induction j using Fin.cases with
-          | zero => intro e; exact absurd ⟨i, by simpa using e.map Iso.symm⟩ h
-          | succ j => intro e; exact congrArg _ (h1 i j (by simpa using e))
-      · induction a using Fin.cases with
-        | zero => exact ⟨0, ⟨Iso.refl _⟩⟩
-        | succ a => obtain ⟨i, hi⟩ := h2 a; exact ⟨i.succ, by simpa using hi⟩
 
 end CategoryTheory.RegularLinear

@@ -380,6 +380,8 @@ import HeckeTemperleyLieb.Irreducibility
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.KazhdanLusztigBasis
 import HeckeTemperleyLieb.KirillovOstrikEveryLevel
+import HeckeTemperleyLieb.KirillovOstrikTypeD
+import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.MacdonaldTelescope

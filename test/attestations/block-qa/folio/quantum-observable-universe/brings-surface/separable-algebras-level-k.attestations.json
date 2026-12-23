@@ -22,6 +22,21 @@
         "reviewed_tree": "98618ee39977ca2a2637ccc96cbbaa245a229052",
         "evidence": "Compared statement and proof with HeckeTemperleyLieb.KirillovOstrik.kirillovOstrik_list_of_twist: Separable.regular (step 1), exists_level (step 2), no_affine (step 3), multiplicities (steps 4 to 7); same hypotheses.",
         "notes": "Read by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "c6fe8467630b",
+          "ts": "94460de5fb1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
+        "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
+        "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
       }
     ]
   }

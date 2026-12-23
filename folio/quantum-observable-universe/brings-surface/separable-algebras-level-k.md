@@ -12,4 +12,4 @@ Let $A$ be an algebra in $\mathcal{C}$ that is *connected*, $\dim \operatorname{
 
 The condition on the weights holds when $\mathcal{C}$ has a twist $\theta$ that acts on $L_j$ by $\zeta^{j(j+2)}$, for a primitive root of unity $\zeta$ of order $4(k+2)$, and $\theta_A = \mathrm{id}_A$.
 
-This is the list of Kirillov and Ostrik \cite{kirillov-ostrik2002}. It holds without assuming that $A$ is commutative. The proposition does not say that an algebra of each type exists.
+This is the list of Kirillov and Ostrik \cite{kirillov-ostrik2002}. It holds without assuming that $A$ is commutative. The proposition does not say that an algebra of each type exists. For type $A$ it is the unit object, and type $D$ is [constructed next](#prop:type-d-algebra-level-k).
