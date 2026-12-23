@@ -26,8 +26,11 @@ along the real axis to infinity and come back along the horizontal ray `B + t`. 
 `½ √(π/N)`. On the ray `|exp (-N w²)| ≤ exp (-N Re B²) exp (-2N t Re B)`, which integrates to the
 error (`norm_primitive_sub_le`). The part from `A` to `0` is the same with `w` replaced by `-w`.
 
-**What is not here.** The full expansion in `1/√N` for a perturbed Gaussian, the version in several
-variables, and the check of its hypotheses for the potential of `5₂`.
+The full expansion for a perturbed Gaussian is `exists_saddle_expansion` in
+`QOU.Transcendental.MathlibExt.SaddleExpansion`.
+
+**What is not here.** The version in several variables, and the check of its hypotheses for the
+potential of `5₂`.
 
 Archimedean step: T3 norm_integral_sub_le
 -/

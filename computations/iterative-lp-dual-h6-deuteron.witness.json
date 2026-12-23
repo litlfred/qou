@@ -1,15 +1,15 @@
 {
   "engine": "numpy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T14:35:56.057363+00:00",
-  "commitSha": "52d95c1c9fa34f4a59cfb553fa38765c99eab892",
+  "computedAt": "2026-12-22T22:12:38.492207+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "tr_M_cross_validation_within_1e-6",
-      "computed": "0.00000001178227113592867347744583473375608546455080052612746868734274828119522",
+      "computed": "0.0000000117822711359286734774458347337560854645508005261274686873427",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.000001"
+      "tolerance": "0.00000100000000000000000000000000000000000000000000000000000000000"
     },
     {
       "name": "u_levels_computed_for_deuteron",
@@ -25,11 +25,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "iterative-lp-dual-h6-deuteron",
   "scriptFile": "iterative_lp_dual_h6_deuteron.py",
   "scriptHash": "d853d899e7c6",
-  "scriptCommitSha": "0d4e4a005e3e7a4d358ab3816a8825ea69dac169",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -38,14 +38,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -59,9 +59,9 @@
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "h": "0.209060298795639315430846213129674943859757495263024555381696",
     "hecke_level_n": 6,
-    "M_D_codata_atomic_MeV": "1875.612945020000000061913851823192089796066284179687500000000010450071",
-    "Z_M_p_plus_N_M_n_MeV": "1877.837511220000000000000000000000000000000000000000000000000010450071",
-    "M_e_codata": "0.51099895069"
+    "M_D_codata_atomic_MeV": "1875.61294517000000006191385182319208979606628417968750000000",
+    "Z_M_p_plus_N_M_n_MeV": "1877.83751137000000000000000000000000000000000000000000000000",
+    "M_e_codata": "0.510998950690000000000000000000000000000000000000000000000000"
   },
   "data": {
     "y_lambda_at_q0": {
