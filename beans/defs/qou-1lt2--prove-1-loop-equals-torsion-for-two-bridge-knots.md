@@ -9,7 +9,7 @@ tags:
     - lean
     - cited-proof
 created_at: 2026-12-23T06:45:00Z
-updated_at: 2026-12-23T21:20:25Z
+updated_at: 2026-12-23T21:38:43Z
 parent: qou-vwtg
 ---
 
@@ -45,3 +45,4 @@ Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, A
 - 2026-12-23: the glued space of every mixed 2-bridge word is the unit sphere of R^4 without a link: four strands over the corners of the pillowcase, closed along curves of slope (1,-1) and of the slope computed from the word (Word.exists_complement, QOU/Transcendental/SimplexGluing/WordComplement; WordBridge, BallMap, ConeEnd, BridgeSphere, LinkCircle). One closed curve when m + n (the determinant) is odd. Head eff21b694c (main ed748bebe6 merged in), pushed to draft PR #18275; 14 ratchets clean at that head. Not stated: isotopy from this link to the planar diagram of the word. Next: Ohtsuki-Takata Theorem 1.1 (PDF needed).
 - 2026-12-23: PR #18275 merged (4654ff1326). Open copy of Ohtsuki-Takata found (RIMS-1785). Torsion definition over any commutative ring and a shorter route for Theorem 1.1 in /mnt/project-files/one-loop-torsion/PLAN.md; numerical check reproduces their tau(5_2), tau(6_1). Next: Hessian determinant and torsion as derivatives of the last segment equation.
 - 2026-12-23: Ohtsuki-Takata Theorem 1.1 proved in Lean over every commutative ring, and with it 1-loop invariant = +-(2/tau) prod zeta^f for every flattening (Word.exists_hasInvTorsion_omega, Word.exists_hasInvTorsion_oneLoop, BraidKnotOctonion/Topology/OneLoop/Torsion). PR #18521, head a2aa6e7110, handed to the merge steward; 14 ratchets clean. Hypotheses that stay: a letter change among the middle crossings, the strand enters at the bottom. Not proved: isotopy from the glued link to the planar diagram; that the representation is the holonomy of the glued tetrahedra. Next: those two, then the library lean_status and paper text (owner card).
+- 2026-12-23: the representation is the holonomy of the glued tetrahedra, over every commutative ring (Word.exists_developingMap, BraidKnotOctonion/Topology/OneLoop/DevelopingMap): points of the projective line at the ideal vertices, cross ratio = shape parameter, and the flat cocycle carries each face to the glued one. Local commit 435de6e529 on top of a2aa6e7110 (bundle in /mnt/project-files/one-loop-torsion); 14 ratchets clean. PR after #18521 is merged. Left: isotopy from the pillowcase link to the planar diagram; library lean_status and paper text (owner card).
