@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
+import QOU.StandardModel.LeptonPhotonResponse
 
 set_option autoImplicit false
 
@@ -23,6 +23,8 @@ linear over the centre gives one, with values in the centre or in the commutant.
 -/
 
 namespace QOU.StandardModel.ElectronVertex
+
+open QOU.StandardModel.LeptonPhotonResponse
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (q : Rˣ)
 
@@ -47,7 +49,7 @@ def alt (s t : A) : A := 1 - p • (s + t) + p ^ 2 • (s * t + t * s) - p ^ 3 �
 /-- `[3]! = [2] [3]`. -/
 def fac : R := (q + p) * (q ^ 2 + 1 + p ^ 2)
 
-variable {q} {s t : A} (h : HeckePair q s t) (τ : A →ₗ[R] R) (hτ : ∀ x y, τ (x * y) = τ (y * x))
+variable {q} {s t : A} (h : HeckePair q s t) (τ : RLinearTrace R A) (hτ : ∀ x y, τ (x * y) = τ (y * x))
 
 include h
 
@@ -97,7 +99,7 @@ theorem trace_sts {Y : A} (hs : s * Y = Y * s) (ht : t * Y = Y * t) :
 theorem electron_trace {Y : A} (hs : s * Y = Y * s) (ht : t * Y = Y * t) :
     fac q * τ (s * t * s * Y) = τ (symm q s t * Y) - τ (alt q s t * Y) := by
   have e : (q : R) * p = 1 := q.mul_inv
-  simp only [symm, alt, add_mul, sub_mul, smul_mul_assoc, map_add, map_sub, map_smul, smul_eq_mul,
+  simp only [symm, alt, add_mul, sub_mul, smul_mul_assoc, map_add, map_sub, RLinearTrace.map_smul,
     trace_gen h τ hτ hs ht, trace_ts τ hτ ht, trace_sts h τ hτ hs ht, fac]
   grind
 
@@ -213,6 +215,17 @@ theorem vertex_pauli_zero (hf : ∀ x : R, fac q * x = 0 → x = 0) {Y : A}
   have h2 := charge_forced h τ hτ (vertex_chargePart h τ)
   rw [electron_vertex h τ hτ, mul_sub, h1, ← h2, mul_one, sub_self]
 
+omit h in
+/-- The same in terms of `vertexAmplitude`, the coefficient of the chiral vertex in the response of
+the electron to the photon: it equals the trace against every charge part. -/
+theorem vertexAmplitude_eq (hf : ∀ x : R, fac q * x = 0 → x = 0) {s : A} {t : Aˣ}
+    (h : HeckePair q s (t : A)) {Y : A} (hY : IsChargePart q s t τ (QOU.Photon.vertex s t) Y) :
+    vertexAmplitude τ (s * t * s) s t = τ (s * t * s * Y) := by
+  have e : ((t⁻¹ : Aˣ) : A) = inv q (t : A) := by
+    rw [← mul_one ((t⁻¹ : Aˣ) : A), ← mul_inv h, ← mul_assoc, Units.inv_mul, one_mul]
+  simp only [vertexAmplitude, QOU.Photon.vertex, e] at hY ⊢
+  exact sub_eq_zero.1 (vertex_pauli_zero h τ hτ hf hY)
+
 /-- **A vertex that touches a further strand.** For a trace with the Markov property in the third
 generator `u` the second form factor is `-q / (q² + 1)³`. -/
 theorem outside_vertex (hf : ∀ x : R, fac q * x = 0 → x = 0) {u : A} {z : R}
@@ -234,7 +247,7 @@ theorem outside_vertex (hf : ∀ x : R, fac q * x = 0 → x = 0) {u : A} {z : R}
       (Subalgebra.smul_mem _ (add_mem hstA htsA) _)) (Subalgebra.smul_mem _ heA _)
   have hv : ∀ x ∈ Algebra.adjoin R {s, t}, τ (x * inv q u) = (z - (q - p)) * τ x := by
     intro x hx
-    simp only [inv, mul_sub, mul_smul_comm, mul_one, map_sub, map_smul, smul_eq_mul, hu x hx]
+    simp only [inv, mul_sub, mul_smul_comm, mul_one, map_sub, RLinearTrace.map_smul, hu x hx]
     ring
   have c1 := charge_forced h τ hτ hY
   rw [← mul_assoc, ← mul_assoc, hv _ (mul_mem hSA htA), hv _ (mul_mem hNA htA), symm_t h,
@@ -253,7 +266,7 @@ theorem outside_vertex (hf : ∀ x : R, fac q * x = 0 → x = 0) {u : A} {z : R}
   have s2 : τ (alt q s t) = 1 - p * (z + z) + p ^ 2 * (z ^ 2 + z ^ 2) -
       p ^ 3 * ((q - p) * z ^ 2 + z) := by simp [alt, h1, h2, h3, t1, t2, t3]; ring
   rw [← mul_assoc, hv _ (mul_mem heA htA), t4, t3]
-  simp only [map_smul, smul_eq_mul, s1, s2] at c1
+  simp only [RLinearTrace.map_smul, s1, s2] at c1
   refine sub_eq_zero.1 (hf _ ?_)
   have hk : (z - ((q : R) - p)) * (q + p) = p ^ 2 := by linear_combination hz
   have hd : (q : R) ^ 2 + 1 = q * (q + p) := by linear_combination -e

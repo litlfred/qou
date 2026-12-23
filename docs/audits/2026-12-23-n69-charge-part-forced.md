@@ -19,9 +19,10 @@ Every trace-preserving projection onto elements that commute with `σ₀, σ₁`
 |---|---|
 | `[2][3] τ(eY) = τ(SX) - τ(NX)` for every charge part `Y` of `X`. So the first form factor `τ(eY)` depends only on `X`. | `charge_forced` |
 | `1` is a charge part of `V = σ₀σ₁⁻¹`, and the second form factor `τ(eV) - τ(eY)` is `0` for every trace and every charge part. | `vertex_chargePart`, `vertex_pauli_zero` |
+| So the coefficient of `σ₀σ₁⁻¹` in the electron's response to the photon (`vertexAmplitude`) is the trace of `e` against any charge part. | `vertexAmplitude_eq` |
 | For a vertex `σ₁σ₂⁻¹` and the Markov trace, the second form factor is `-q/(q²+1)³`. | `outside_vertex` |
 
-The last two assume that `[2][3]` is not a zero divisor.
+The last three assume that `[2][3]` is not a zero divisor.
 
 **Why.** If `Y` commutes with `H_3`, then `x ↦ τ(xY)` is a trace on `H_3`, so it is determined by its values on `1`, `σ₀` and `σ₀σ₁`. In those values, `[2][3] e` and `S - N` agree. This gives the first line. For the second, `eσ₀ = σ₁e`, so `eV = σ₁eσ₁⁻¹` is conjugate to `e` and has the same trace, while `V` acts as `1` on `S` and on `N`.
 
