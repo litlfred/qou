@@ -71,6 +71,7 @@ import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize
 import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.HeckeProductSurjective
+import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
@@ -1786,6 +1787,7 @@ import QOU.EightfoldWay.AlternatingChannelRowCap
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.AmphichiralHolonomyIsSelfDual
 import QOU.EightfoldWay.AnsatzContentDichotomy
+import QOU.EightfoldWay.BaryonOctetDecomposition
 import QOU.EightfoldWay.BaryonOctetDiquarkGmoDerivation
 import QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir
 import QOU.EightfoldWay.BraidAbelianGradings
