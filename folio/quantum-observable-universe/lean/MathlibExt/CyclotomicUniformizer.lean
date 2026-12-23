@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.StickelbergerCongruence
 
 /-!
 # `p` is `λ^(p-1)` times a unit when `Φ_p(1 + λ) = 0` and `p` is nilpotent
@@ -75,5 +76,24 @@ theorem natCast_eq_pow_mul_unit {A : Type*} [CommRing A] {p : ℕ} (hp : p.Prime
   refine ⟨-(hu.unit⁻¹), ?_⟩
   rw [htop, Units.val_neg, mul_neg, neg_mul, neg_neg, mul_assoc, add_comm (1 : A),
     IsUnit.mul_val_inv, mul_one]
+
+/-- **Stickelberger's congruence in `A ⊇ ℤ[ζ_p]` with `p` nilpotent.** If `Φ_p(1 + λ) = 0`,
+`p` is nilpotent in `A`, and `ω(x) ≡ x` modulo `p` for `x < p`, then for `a ≤ p - 2`,
+`a! · Σ_{x<p} ω(x)^(p-1-a) (1 + λ)^x ≡ -λ^a` modulo `λ^(a+1)`. The ideal `(λ^(a+1))` contains
+`p` by `natCast_eq_pow_mul_unit`, so `Stickelberger.gaussSum_congr` applies. -/
+theorem gaussSum_congr_pow {A : Type*} [CommRing A] {p : ℕ} [hp : Fact p.Prime] {lam : A}
+    (hΦ : ∑ i ∈ range p, (1 + lam) ^ i = 0) (hnil : IsNilpotent (p : A)) (ω : ℕ → A)
+    (hω : ∀ x < p, (p : A) ∣ ω x - x) {a : ℕ} (ha : a + 2 ≤ p) :
+    (a.factorial : A) * ∑ x ∈ range p, ω x ^ (p - 1 - a) * (1 + lam) ^ x + lam ^ a ∈
+      Ideal.span {lam ^ (a + 1)} := by
+  obtain ⟨u, hu⟩ := natCast_eq_pow_mul_unit hp.out hΦ hnil
+  have hpI : (p : A) ∈ Ideal.span {lam ^ (a + 1)} := by
+    rw [Ideal.mem_span_singleton, hu]
+    exact dvd_mul_of_dvd_left (pow_dvd_pow lam (by omega)) _
+  refine Stickelberger.gaussSum_congr _ lam ω a (by omega)
+    (Ideal.mem_span_singleton_self _) hpI fun x hx => ?_
+  obtain ⟨c, hc⟩ := hω x hx
+  rw [hc]
+  exact Ideal.mul_mem_right _ _ hpI
 
 end CyclotomicUniformizer
