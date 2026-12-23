@@ -91,6 +91,7 @@ structure Boundary (x : ℝ × ℝ) (T₀ : τ) (f : Φ) : Prop where
   mem : x ∈ openSegment ℝ (S.t f) (S.h f)
   stable : ∀ T, T ≠ T₀ → S.Stable x T
   near : S.Ev x fun y => (y ∈ S.R T₀ ↔ 0 < (S.s T₀ : ℝ) * side (S.t f) (S.h f) y)
+  own : S.abv f T₀ = false
   above : ∀ T, T ≠ T₀ → (S.abv f T = true ∧ S.Lt x T T₀) ∨ (S.abv f T = false ∧ S.Lt x T₀ T)
 
 variable {S}
