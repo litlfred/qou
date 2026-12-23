@@ -88,7 +88,6 @@ from chi_monotone_transfer import chi_all_lambda
 from closed_form_tau_M import compute_tau_M_nucleon_H3
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric
 from hecke_core import _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1
-from q_parameter import Q as Q0
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 
 

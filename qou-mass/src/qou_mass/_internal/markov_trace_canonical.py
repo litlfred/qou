@@ -413,7 +413,8 @@ if __name__ == "__main__":
     # prop:categorical-mass-markov values table, so it runs at 50 dps.
     # It was `z_num = 1.0/(q0_num**0.5 + q0_num**(-0.5))` with an f64
     # `HA` -- convention C *and* float64 in one line. Both fixed here.
-    _mp.mp.dps = 50
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(50)
     q0_num = _mp.mpf(Q_50_DIGIT_STR)
     h_num = q0_num - 1 / q0_num
     z_num = q0_num ** 3 / (q0_num ** 2 + 1)   # convention D

@@ -3,16 +3,19 @@ import QOU.Transcendental.MathlibExt.QEulerSeries.NormRecTermMono
 /-!
 # MathlibExt.QEulerSeries — Euler's two `q`-series and the Jackson sum
 
-Over any complete normed field, for `‖q‖ < 1`:
+Over any complete normed commutative ring with `‖1‖ = 1`, for `‖q‖ < 1` (the denominators
+`(q;q)_n` are units, and `1/u` is `Ring.inverse u`):
 
 * `pochInf_eq_tsum_eulerTerm`: `(z;q)_∞ = Σ (−1)ⁿ q^{n(n−1)/2} zⁿ/(q;q)_n` for every `z`,
   the infinite form of Rothe's theorem (`QOU.Core.QRothe.rothe`);
 * `pochInf_mul_tsum_recTerm`: `(z;q)_∞ · Σ zⁿ/(q;q)_n = 1` for `‖z‖ < 1`;
-* `hasSum_jackson`: `Σ zⁿ (q^{n+1};q)_∞ = (q;q)_∞/(z;q)_∞` for `‖z‖ < 1`, which at `z = q^x` is
-  the Jackson integral of the `q`-Gamma function (place 3 of the `q`-Gamma plan, issue #11976).
+* `hasSum_jackson_ring`: `Σ zⁿ (q^{n+1};q)_∞ = (q;q)_∞/(z;q)_∞` for `‖z‖ < 1`, and
+  `hasSum_jackson` over a field; at `z = q^x` this is the Jackson integral of the `q`-Gamma
+  function (place 3 of the `q`-Gamma plan, issue #11976).
 
 Both series satisfy a first-order `q`-difference equation, term by term; iterating it `N` times
-and letting `N → ∞` gives the product. The base field may be real, complex or `p`-adic.
+and letting `N → ∞` gives the product. The ring may be `ℝ`, `ℂ`, a
+`p`-adic field, or a commutative Banach algebra over one of them.
 
 Archimedean step: T2 norm_inv_pochInf_le
 

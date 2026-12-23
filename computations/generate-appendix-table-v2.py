@@ -10,9 +10,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from experimental_constants import M_E_MEV  # noqa: E402
-from q_parameter import Q
-
-q = Q
 # Dressed quark masses (MeV) are INPUTS. The constants 311.10 / 312.39 that
 # stood here were chosen under the retired convention-C pair formula to
 # reproduce m_p and m_n (a fit) and are removed (owner rules 2026-11-27: no

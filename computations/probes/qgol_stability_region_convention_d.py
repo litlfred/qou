@@ -52,10 +52,11 @@ import _path_bridge as _bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 from exact_algebraic import real_roots  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-
-mp.mp.dps = 60
 
 
 def p77_D(q):
