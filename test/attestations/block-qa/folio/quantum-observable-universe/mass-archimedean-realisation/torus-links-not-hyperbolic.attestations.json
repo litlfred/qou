@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-links-not-hyperbolic",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-links-not-hyperbolic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "19e2cf6ca2ed",
+          "ts": "2ff0d70739ba",
+          "lean": "16dd6870316e",
+          "lean_statement": "ded221c7fb09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6de035f10f24497cd2f8a809b6836ee0b20af276",
+        "evidence": "Same argument: the lifted motion ends in a deck isometry T that commutes with the deck group (exists_central_deck); T^2 is a translation or dilation in normal form (exists_conj_similarity); cylinder resp. slab disjoint from its translates (vol_eq_top_of_translation, vol_eq_top_of_dilation); torus links by weighted homogeneity (torusLink_not_hyperbolic)."
+      }
+    ]
+  }
+}
