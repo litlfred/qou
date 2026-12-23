@@ -2,14 +2,14 @@
 # qou-a3l1
 $schema: bean/1.0.0
 title: '[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-12-23T04:28:07Z
+updated_at: 2026-12-23T06:51:45Z
 parent: qou-k3er
 ---
 
@@ -109,3 +109,6 @@ Stale again on main. Doing the qou side: refresh, coverage check, producer-to-wi
 Patch: /mnt/project-files/milestone-drain-2026-12-22/patches/qou-a3l1-producer-tools.patch. 202 of 557 script-witness pairs credited a script that only reads the witness; the generator now uses the scriptFile the witness records. 429 scripts; 1 no longer in the tree (q_beta_predicted.py), 20 write no witness a block names. KG check, 14 ratchets and paper-preflight pass.
 
 ## 2026-12-23 — PR #17990 (issue #17989) with the merge steward
+
+## 2026-12-23 — done: PR #17990 merged (9dfc685595)
+On main, `gen-producer-tools.ts --check` says "tool-defs/producers.json is current (429 producers)". Coverage and producer-to-witness edges are now generated from the block manifests and the scriptFile each witness records. The two parity failures of 2026-10-05 were cleared by the owner-approved re-runs that day; the sample was not re-run today.
