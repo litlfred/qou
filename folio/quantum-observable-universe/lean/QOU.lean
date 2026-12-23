@@ -1065,6 +1065,7 @@ import MathlibExt.DualQuasiBialgebra.ComeasuringExamples
 import MathlibExt.DualQuasiBialgebra.ComoduleTensor
 import MathlibExt.DualQuasiBialgebra.ComoduleCategory
 import MathlibExt.DualQuasiBialgebra.NoAntipode
+import MathlibExt.HomogeneousRegular
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import MathlibExt.SubspaceExcision
@@ -7768,6 +7769,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
+import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.LieCohomologyComplexPlace.Stability
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.NormOne
