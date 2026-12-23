@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import QOU.Transcendental.MathlibExt.HermitianSquares
 
 /-!
-# Unitary invariant alternating forms, step 1 of 3: `isotropyInvariants_iff`
+# Unitary invariant alternating forms, step 1 of 5: `isotropyInvariants_iff`
 
 The overview is in `QOU.Transcendental.MathlibExt.UnitaryInvariantForms`.
 
