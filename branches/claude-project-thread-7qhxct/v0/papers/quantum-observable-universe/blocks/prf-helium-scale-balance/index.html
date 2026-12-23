@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:helium-scale-balance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-helium-scale-balance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:helium-scale-balance",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-helium-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance"
+  ],
+  "leanRef": "qou:QOU.Observations.HeliumHartree.helium_hartree",
+  "leanVerified": true,
+  "text": "helium-scale-balance-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-helium-scale-balance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:helium-scale-balance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-helium-scale-balance</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:helium-scale-balance">en/quantum-observable-universe/#prf:helium-scale-balance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof.</strong> The three integrals are computed one after another. The repulsion is the only one that involves both electrons, and Newton's shell theorem reduces it to a radial integral. Write <code class="language-math math-inline">c = 1/s</code>. The density of the orbital is <code class="language-math math-inline">\varphi_s(x)^2 = \tfrac{c^3}{\pi} e^{-2c\lvert x\rvert}</code>. All radial integrals below are cases of <code class="language-math math-inline">\int_0^\infty r^k e^{-br}\,dr = k!/b^{k+1}</code>.</p>
+<p><em>One electron.</em> The integral of a radial function over <code class="language-math math-inline">\mathbb{R}^3</code> is <code class="language-math math-inline">4\pi\int_0^\infty r^2 f(r)\,dr</code>. This gives <code class="language-math math-inline">\int\varphi_s^2 = 4c^3 \cdot 2/(2c)^3 = 1</code> and <code class="language-math math-inline">\int \varphi_s^2/\lvert x\rvert = 4c^3/(2c)^2 = c</code>. Away from the origin the gradient of <code class="language-math math-inline">\lvert x\rvert</code> has length <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">\lvert\nabla\varphi_s\rvert = c\,\varphi_s</code> and <code class="language-math math-inline">\int\lvert\nabla\varphi_s\rvert^2 = c^2</code>.</p>
+<p><em>Newton's shell theorem.</em> Let <code class="language-math math-inline">f</code> be a radial density. Then for every <code class="language-math math-inline">x</code></p>
+<pre><code class="language-math math-display">  \int_{\mathbb{R}^3} \frac{f(\lvert y\rvert)}{\lvert x - y\rvert}\,dy = \int_0^\infty f(r)\,\frac{4\pi r^2}{\max(r, \lvert x\rvert)}\,dr .</code></pre>
+<p>A spherical shell acts outside like its charge at the centre, and its potential is constant inside. The proof starts from the uniform ball of radius <code class="language-math math-inline">R</code>. Cut the ball into discs perpendicular to the line from the centre to <code class="language-math math-inline">x</code>. The integral over each disc and then the integral over the height are elementary, and the potential is <code class="language-math math-inline">2\pi(R^2 - \lvert x\rvert^2/3)</code> for <code class="language-math math-inline">\lvert x\rvert \le R</code> and <code class="language-math math-inline">\tfrac{4\pi R^3}{3\lvert x\rvert}</code> for <code class="language-math math-inline">\lvert x\rvert \ge R</code>. The right-hand side of the formula has the same value when <code class="language-math math-inline">f</code> is <code class="language-math math-inline">1</code> on <code class="language-math math-inline">[0, R)</code> and <code class="language-math math-inline">0</code> elsewhere. So the two sides, as functions of <code class="language-math math-inline">f</code>, are measures on <code class="language-math math-inline">[0, \infty)</code> that agree on every interval <code class="language-math math-inline">[0, R)</code>. Such measures are equal, and the formula holds for all <code class="language-math math-inline">f</code>.</p>
+<p><em>The potential of one electron.</em> For <code class="language-math math-inline">f = \tfrac{c^3}{\pi}e^{-2cr}</code> and <code class="language-math math-inline">a = \lvert x\rvert > 0</code>, split the radial integral at <code class="language-math math-inline">r = a</code>. The inner part is <code class="language-math math-inline">\bigl(1 - e^{-2ca}(1 + 2ca + 2c^2a^2)\bigr)/a</code>, the charge inside radius <code class="language-math math-inline">a</code> divided by <code class="language-math math-inline">a</code>. The outer part is <code class="language-math math-inline">e^{-2ca}(2c^2a + c)</code>. Their sum is</p>
+<pre><code class="language-math math-display">  V(a) = \frac{1 - e^{-2ca}(1 + ca)}{a} .</code></pre>
+<p><em>The repulsion.</em> Integrate <code class="language-math math-inline">V</code> against the density of the other electron:</p>
+<pre><code class="language-math math-display">  4c^3 \int_0^\infty \bigl( r e^{-2cr} - r e^{-4cr} - c\,r^2 e^{-4cr} \bigr)\,dr
+  = 4c^3\Bigl(\frac{1}{4c^2} - \frac{1}{16c^2} - \frac{2c}{64c^3}\Bigr) = \frac{5}{8}\,c .</code></pre>
+<p>All integrands are non-negative, so the double integral converges and its value does not depend on the order of integration. With <code class="language-math math-inline">c = 1/s</code> this is <code class="language-math math-inline">J/s</code> with <code class="language-math math-inline">J = 5/8</code>. Together with the integrals for one electron, <code class="language-math math-inline">E(s) = 2\tau c^2 - 2Z\kappa c + J\kappa c</code>, which is item 1.</p>
+<p><em>The minimum.</em> By item 1 the energy is the hydrogen balance <code class="language-math math-inline">K/s^2 - k/s</code> with <code class="language-math math-inline">K = 2\tau</code> and coupling <code class="language-math math-inline">k = (2Z - J)\kappa</code>. Completing the square gives</p>
+<pre><code class="language-math math-display">  E(s) + \Bigl(Z - \frac{5}{16}\Bigr)^2 \frac{\kappa^2}{2\tau} = \frac{1}{2\tau}\Bigl(\frac{2\tau}{s} - \Bigl(Z - \frac{5}{16}\Bigr)\kappa\Bigr)^2 \ge 0 ,</code></pre>
+<p>because <code class="language-math math-inline">2Z - J = 2(Z - 5/16)</code>. Equality holds at <code class="language-math math-inline">s = 2\tau/((Z - 5/16)\kappa) = 4\tau/((2Z - J)\kappa)</code>, which is a positive scale when <code class="language-math math-inline">Z > 5/16</code>. Since <code class="language-math math-inline">E_h = \kappa^2/(2\tau)</code>, this is item 2. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/helium-scale-balance-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/helium-scale-balance-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:helium-scale-balance</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-helium-scale-balance</li><li>papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.HeliumHartree.helium_hartree</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>helium-scale-balance-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
