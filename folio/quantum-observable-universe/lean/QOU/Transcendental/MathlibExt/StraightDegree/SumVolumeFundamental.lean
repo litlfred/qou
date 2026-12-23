@@ -6,8 +6,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.SumVolume
 
 Archimedean step: T3 Quot.sum_svol_fund
 
-For a closed quotient `M` of a geometry, oriented by marking simplices, and each real cycle `z = ∑ aσ σ` in the fundamental
-class, `∑ aσ vol(str σ) = Vol(M)`.
+For a closed quotient `M` of a geometry, oriented by marking simplices, and each real cycle `z = ∑
+aσ σ` in the fundamental class, `∑ aσ vol(str σ) = Vol(M)`.
 -/
 
 set_option autoImplicit false
@@ -20,9 +20,11 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.LinearSimplices MathlibExt.SubdivisionDetection
   MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
-  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass MathlibExt.FundamentalClass
+  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
+  MathlibExt.FundamentalClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y}
   {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] [MeasurableSpace M]
   [BorelSpace M] {p : C(Y, M)}
@@ -36,7 +38,7 @@ include hν hf hμ ho hz in
 the manifold**: `Σ aσ · vol(str σ) = Vol(M)`. -/
 theorem Geom.Quot.sum_svol_fund (lft : C(Δ (m + 1), M) → C(Δ (m + 1), Y))
     (hl : ∀ σ, p.comp (lft σ) = σ) :
-    μ univ = ENNReal.ofReal (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) :=
+    (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ :=
   h.sum_svol_eq hν hf hμ z (h.cover.marks_of_fund hg ho hz) lft hl
 
 end MathlibExt.StraightDegree

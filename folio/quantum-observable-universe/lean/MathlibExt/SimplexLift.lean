@@ -4,8 +4,8 @@ import MathlibExt.LinearSimplices
 /-!
 # Lifting singular simplices along a covering
 
-A singular simplex lifts along a surjective covering (`exists_lift`), and two lifts that agree at one point
-are equal (`lift_unique`).
+A singular simplex lifts along a surjective covering (`exists_lift`), and two lifts that agree at
+one point are equal (`lift_unique`).
 
 **Why.** The simplex is contractible and locally path connected, so the lifting criterion applies.
 -/

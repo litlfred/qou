@@ -5,12 +5,12 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCocycle
 
 Archimedean step: T3 Quot.eventually_eq
 
-If a real cycle `z` of `M` has at `y` the class of a marking simplex `τ`, then over each small measurable set `A`
-around `y` the volume cochain takes the same value on `z` and on `τ`.
+If a real cycle `z` of `M` has at `y` the class of a marking simplex `τ`, then over each small
+measurable set `A` around `y` the volume cochain takes the same value on `z` and on `τ`.
 
-**Why.** `z - τ` is a boundary plus a chain off `y`. Subdivide until the simplices of that chain are small and
-away from `y`; over small `A` they have volume zero. The flat simplices from the subdivision of the faces of
-`τ` have volume zero over every set.
+**Why.** `z - τ` is a boundary plus a chain off `y`. Subdivide until the simplices of that chain
+are small and away from `y`; over small `A` they have volume zero. The flat simplices from the
+subdivision of the faces of `τ` have volume zero over every set.
 -/
 
 set_option autoImplicit false
@@ -25,7 +25,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y} {M : Type} [TopologicalSpace M] [MeasurableSpace M]
   {p : C(Y, M)}
   (h : g.Quot ν p) (hν : g.NullPlanes ν) (hf : g.FinHull ν)

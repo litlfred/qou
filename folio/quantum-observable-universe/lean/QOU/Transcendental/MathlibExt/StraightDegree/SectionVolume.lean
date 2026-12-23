@@ -5,9 +5,11 @@ import QOU.Transcendental.MathlibExt.StraightDegree.CountableDeck
 
 Archimedean step: T3 Quot.measure_eq
 
-Two measurable subsets of `Y` that `p` maps injectively onto the same subset of `M` have the same volume.
+Two measurable subsets of `Y` that `p` maps injectively onto the same subset of `M` have the same
+volume.
 
-**Why.** Cut the first into countably many measurable pieces, each moved into the second by one symmetry.
+**Why.** Cut the first into countably many measurable pieces, each moved into the second by one
+symmetry.
 -/
 
 set_option autoImplicit false
@@ -18,7 +20,8 @@ namespace MathlibExt.StraightDegree
 
 open Set Filter Topology MeasureTheory Function
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
 
 /-- **Two measurable sections over the same set have the same volume.** -/

@@ -7,11 +7,11 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCochainUnion
 
 Archimedean step: T3 Quot.count
 
-On a compact quotient `M`, let `z` be a real cycle whose class at each point is that of a marking simplex. Then the
-volume cochain takes on `z` the value `Vol(M)`.
+On a compact quotient `M`, let `z` be a real cycle whose class at each point is that of a marking
+simplex. Then the volume cochain takes on `z` the value `Vol(M)`.
 
-**Why.** This holds over small measurable sets by counting near a point. Both sides are additive in the set,
-and `M` is a finite union of such sets.
+**Why.** This holds over small measurable sets by counting near a point. Both sides are additive in
+the set, and `M` is a finite union of such sets.
 -/
 
 set_option autoImplicit false
@@ -26,7 +26,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y} {M : Type} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
   {p : C(Y, M)}
   (h : g.Quot ν p) (hν : g.NullPlanes ν) (hf : g.FinHull ν)

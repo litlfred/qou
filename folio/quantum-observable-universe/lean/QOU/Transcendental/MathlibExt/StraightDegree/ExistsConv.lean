@@ -6,11 +6,11 @@ import Mathlib.Analysis.Normed.Module.Convex
 
 Archimedean step: T3 exists_conv
 
-In a geometry `L : Y → ℝᵈ⁺¹` every point has arbitrarily small open neighbourhoods that contain the hull
-of each finite family of their points.
+In a geometry `L : Y → ℝᵈ⁺¹` every point has arbitrarily small open neighbourhoods that contain the
+hull of each finite family of their points.
 
-**Why.** The topology of `Y` is induced by `L`, and the preimage of a ball is convex: in the hyperplane
-`φ = 1` a point of the cone on `L vᵢ` is a convex combination of the `L vᵢ`.
+**Why.** The topology of `Y` is induced by `L`, and the preimage of a ball is convex: in the
+hyperplane `φ = 1` a point of the cone on `L vᵢ` is a convex combination of the `L vᵢ`.
 -/
 
 set_option autoImplicit false
@@ -20,7 +20,8 @@ namespace MathlibExt.StraightDegree
 open Set Topology MathlibExt.OrderedConeCocycle
 
 /-- **Small convex neighbourhoods exist.** -/
-theorem Geom.exists_conv {d : ℕ} {Y : Type*} [TopologicalSpace Y] (g : Geom d Y) {y : Y} {U : Set Y}
+theorem Geom.exists_conv {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] (g : Geom d V Y) {y : Y} {U : Set Y}
     (hUo : IsOpen U) (hy : y ∈ U) : ∃ C, IsOpen C ∧ y ∈ C ∧ C ⊆ U ∧ g.Conv C := by
   have hU := hUo.mem_nhds hy
   rw [g.ind.nhds_eq_comap, Filter.mem_comap] at hU
