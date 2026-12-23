@@ -8,6 +8,7 @@ To see this, multiply such a product on the right by a generator $\sigma_i^{\pm 
 $$
 \sigma_i A_{i+1}\sigma_i^{-1} = A_i, \qquad \sigma_i A_i\sigma_i^{-1} = A_i^{-1}A_{i+1}A_i .
 $$
+Solving for the inverse conjugation gives $\sigma_i^{-1}A_i\sigma_i = A_{i+1}$ and $\sigma_i^{-1}A_{i+1}\sigma_i = A_{i+1}A_iA_{i+1}^{-1}$, which are again in $U$.
 
 **The last letter.** The formulas give $R_d(x_{n-d}) = x_n$ and $R_d(x_j) = x_j$ for $j < n - d$. Hence
 $$

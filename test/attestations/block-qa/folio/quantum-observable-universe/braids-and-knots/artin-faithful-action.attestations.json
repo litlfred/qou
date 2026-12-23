@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "c4786360deaf0ae06d08b3c98c54deb9b094000c",
         "evidence": "Item 1 is the first two conjuncts of artin_theorem, item 2 the third; the narrative follows Comb.comb, A_last, A_killFix, loops_last, kill_eq_one_of_conj_last, artinRep_injective."
+      },
+      {
+        "field_hash": {
+          "md": "7311f410bfa2",
+          "ts": "791cde072f2c",
+          "lean": "e5e164871f9c",
+          "lean_statement": "41d2746af719"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d8dfc48dc3b5828750f819e13e7b1b33f5a8485c",
+        "evidence": "Independent reading of 2026-12-23 (issue 18335): both items match artin_theorem, all steps checked by hand and in a model for B_3 to B_6; its optional note on the inverse conjugation is applied."
       }
     ]
   }
