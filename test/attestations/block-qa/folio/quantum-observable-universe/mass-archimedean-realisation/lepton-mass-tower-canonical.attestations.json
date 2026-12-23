@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/lepton-mass-tower-canonical",
-    "path": "folio/quantum-observable-universe/mass-theory/lepton-mass-tower-canonical"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/conj-psd-trace-orthogonality",
-    "path": "folio/quantum-observable-universe/mass-theory/conj-psd-trace-orthogonality"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-psd-trace-orthogonality",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-psd-trace-orthogonality"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
