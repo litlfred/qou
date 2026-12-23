@@ -59,7 +59,7 @@ Inputs: H2, H4, `m_π`, `m_N`.
 | `U`, the two channels | 319 and 410 MeV |
 | `U/t`, smaller channel | 138 (the bound needs 72) |
 | Second-order estimate `24 t²/U` per nucleon, at most | 0.40 MeV |
-| Proved ceiling `288 t²/U` per nucleon | 4.8 MeV |
+| Ceiling, proved on paper, `288 t²/U` per nucleon | 4.8 MeV |
 | Missing asymmetry coefficient (bean `qou-o16c`) | 8.3 MeV per `(N−Z)²/A` |
 
 At `|N−Z| = A` the ceiling is below what is missing, and the second-order estimate is about twenty times below.
