@@ -9,7 +9,7 @@ import MathlibExt.QuantumCasimir.Simplicity
 Let `a` be a Cartan matrix of finite type, `A` a nonzero commutative ring in which the `q_i − q_i⁻¹` and the
 `[m]_{q_i}`, `m ≠ 0`, are units, and `λ` a dominant weight.
 
-**Theorem** (`exists_highest`). There is a weight module of `U_q(𝔤)` over `A` with finitely many weights and a
+**Theorem** (`exists_verma_quotient`). There is a weight module of `U_q(𝔤)` over `A` with finitely many weights and a
 highest-weight vector `v ≠ 0` of weight `λ` that generates it.
 
 *Proof.* The module is `V / N`. Let `λ − β` be a weight, `β = ∑_j n_j α_j`. Then `(β, β) ≤ 2 (λ, β)`
@@ -64,6 +64,35 @@ lemma qE_pow_mk (i : I) (n : ℕ) (x : List I →₀ A) :
 /-- `z ∈ V / N` has a weight `μ` with `μ_i = m`. -/
 def VWt (q : Aˣ) (a : I → I → ℤ) (d : I → ℕ) (lam : I → ℤ) (i : I) (m : ℤ) (z : VQ q a d lam) : Prop :=
   ∃ μ, qP q a d lam μ z = z ∧ μ i = m
+
+section Serre
+
+variable {𝓔 : Type*} [Ring 𝓔] [Algebra A 𝓔] (ρ : QPre q a d 𝓔) (h : FinType a d)
+  (hoff : ∀ i j, i ≠ j → a i j ≤ 0)
+  (hδ : ∀ i, IsUnit (((q ^ d i : Aˣ) : A) - (((q ^ d i)⁻¹ : Aˣ) : A)))
+  (hU : ∀ i (m : ℤ), m ≠ 0 → IsUnit (qIntZ (A := A) (q ^ d i) m))
+include h hoff hδ hU
+
+/-- **The Serre relations for the `F_i` follow from the other relations**, for finitely many weights. -/
+theorem QPre.serre_F {i j : I} (hij : i ≠ j) :
+    serre (q ^ d i) (1 - a i j).toNat (ρ.F i) (ρ.F j) = 0 := by
+  obtain ⟨ht, hht⟩ := h.exists_ht
+  obtain ⟨N, hN⟩ := ρ.exists_bound hht
+  have h1 := ρ.fw_eq_zero h.symm h.diag hU hδ h.exists_pos (fun n hn x hx => (hN n hn x hx).2)
+    (fun n hn x hx => (hN n hn x hx).1) (serreW q a d i j)
+    (form_serreW q h.symm h.diag hij (hoff i j hij) (hδ i))
+  rw [← h1, serreW, map_sum, serre]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [map_smul, sW, QPre.fw_wd]
+  simp [List.prod_replicate, mul_assoc]
+
+/-- **The Serre relations for the `E_i` follow from the other relations**, for finitely many weights. -/
+theorem QPre.serre_E {i j : I} (hij : i ≠ j) :
+    serre (q ^ d i) (1 - a i j).toNat (ρ.E i) (ρ.E j) = 0 := by
+  have h1 := ρ.flip.serre_F h hoff hδ hU hij
+  exact h1
+
+end Serre
 
 variable (h : FinType a d) (hoff : ∀ i j, i ≠ j → a i j ≤ 0)
   (hδ : ∀ i, IsUnit (((q ^ d i : Aˣ) : A) - (((q ^ d i)⁻¹ : Aˣ) : A)))
@@ -171,33 +200,14 @@ theorem exists_preModule : ∃ ρ : QPre q a d (Module.End A (VQ q a d lam)),
     simp only [qP_wd]
     rw [Finset.sum_ite_eq, if_pos h3]
 
-/-- **A highest-weight module for every dominant weight.** -/
-theorem exists_highest [Nontrivial A] :
-    ∃ (ρ : QWt q a d (Module.End A (VQ q a d lam))) (v : VQ q a d lam), v ≠ 0 ∧ ρ.IsHighest lam v := by
+/-- **A highest-weight module for every dominant weight**: `V / N`, with the vector `∅`. -/
+theorem exists_verma_quotient [Nontrivial A] :
+    ∃ (ρ : QWt q a d (Module.End A (VQ q a d lam))) (v : VQ q a d lam), v ≠ 0 ∧ ρ.IsHighest lam v ∧
+      ρ.P = qP q a d lam := by
   obtain ⟨ρ, hE, hF, hP⟩ := exists_preModule h hoff hδ hU hlam
-  obtain ⟨ht, hht⟩ := h.exists_ht
-  obtain ⟨N, hN⟩ := ρ.exists_bound hht
-  have hserre : ∀ i j, i ≠ j → serre (q ^ d i) (1 - a i j).toNat (ρ.E i) (ρ.E j) = 0 := by
-    intro i j hij
-    have h1 := ρ.ew_eq_zero h.symm h.diag hU hδ h.exists_pos (fun n hn x hx => (hN n hn x hx).2)
-      (fun n hn x hx => (hN n hn x hx).1) (serreW q a d i j)
-      (form_serreW q h.symm h.diag hij (hoff i j hij) (hδ i))
-    set n := (1 - a i j).toNat with hn
-    have h2 : (-1 : A) ^ n • ρ.ew (serreW q a d i j) = 0 := by rw [h1, smul_zero]
-    rw [← h2, serreW, map_sum, Finset.smul_sum, serre, ← Finset.sum_range_reflect]
-    refine Finset.sum_congr rfl fun r hr => ?_
-    have hr' : r ≤ n := by rw [Finset.mem_range] at hr; omega
-    rw [map_smul, sW, QPre.ew_wd, smul_smul, ← hn, show n + 1 - 1 - r = n - r by omega,
-      show n - (n - r) = r by omega, qBinom_symm _ n (n - r) r (by omega)]
-    congr 1
-    · obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hr'
-      rw [hm, Nat.add_sub_cancel_left, pow_add]
-      have h3 : (-1 : A) ^ r * (-1) ^ r = 1 := by rw [← mul_pow]; simp
-      linear_combination (-(-1 : A) ^ m * qBinom (q ^ d i) (r + m) r) * h3
-    · simp [List.prod_replicate, mul_assoc]
   let ρ' : QWt q a d (Module.End A (VQ q a d lam)) :=
     { ρ with
-      serre_E := hserre
+      serre_E := fun i j hij => ρ.serre_E h hoff hδ hU hij
       serre_F := fun i j hij => by rw [hF]; exact qserre_F h.diag h.symm hδ hij (hoff i j hij) }
   have hword : ∀ w, ρ'.word (mkV q a d lam (wd A [])) w = mkV q a d lam (wd A w) := fun w => by
     induction w with
@@ -206,7 +216,7 @@ theorem exists_highest [Nontrivial A] :
       rw [QWt.word, ih]
       change ρ.F i _ = _
       rw [hF, qF_mk, cons_wd]
-  refine ⟨ρ', mkV q a d lam (wd A []), fun h0 => ?_, ?_, fun i => ?_, ?_⟩
+  refine ⟨ρ', mkV q a d lam (wd A []), fun h0 => ?_, ⟨?_, fun i => ?_, ?_⟩, hP⟩
   · have h1 := mem_sN.mp (mk_eq_zero.mp h0) []
     rw [eU, LinearMap.id_apply, eps_nil] at h1
     exact one_ne_zero h1

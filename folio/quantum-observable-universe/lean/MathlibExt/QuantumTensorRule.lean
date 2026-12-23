@@ -278,24 +278,32 @@ lemma trace_P (μ : I → ℤ) : LinearMap.trace K M (ρ.P μ)
     change ρ.P μ * ρ.P μ = _
     rw [ρ.P_mul, if_pos rfl]))
 
-/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`. -/
-theorem finrank_tensor (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hd : ∀ i, a i i = 2)
-    (hl : ∀ i j, i ≠ j → a i j = 0 ∨ a i j = -1) (μ : I → ℤ) {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
-    Module.finrank K (LinearMap.range ((ρ.tensor σ hs hd hl).P μ)) =
+/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`, for any weight module `τ` on `M ⊗ N` with the weight
+projections of the tensor product. -/
+theorem finrank_of_tP {τ : QWt q a d (Module.End K (M ⊗[K] N))} (μ : I → ℤ)
+    (hτ : τ.P μ = Module.endTensorEndAlgHom (R := K) (S := K) (A := K) (tP ρ σ μ))
+    {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
+    Module.finrank K (LinearMap.range (τ.P μ)) =
       ∑ ν ∈ S, Module.finrank K (LinearMap.range (ρ.P ν))
         * Module.finrank K (LinearMap.range (σ.P (μ - ν))) := by
-  have h1 : (ρ.tensor σ hs hd hl).P μ
-      = ∑ ν ∈ ρ.S, TensorProduct.map (ρ.P ν) (σ.P (μ - ν)) := by
-    change Module.endTensorEndAlgHom (R := K) (S := K) (A := K) (tP ρ σ μ) = _
-    rw [tP, map_sum]
+  have h1 : τ.P μ = ∑ ν ∈ ρ.S, TensorProduct.map (ρ.P ν) (σ.P (μ - ν)) := by
+    rw [hτ, tP, map_sum]
     rfl
-  have h2 := trace_P (ρ.tensor σ hs hd hl) μ
+  have h2 := trace_P τ μ
   rw [h1, map_sum, Finset.sum_congr rfl fun ν _ => by
     rw [LinearMap.trace_tensorProduct', trace_P, trace_P]] at h2
   rw [← Finset.sum_subset hS fun ν _ hν => by
     rw [ρ.P_eq_zero hν, LinearMap.range_zero, finrank_bot, zero_mul]]
   rw [← h1] at h2
   exact_mod_cast h2.symm
+
+/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`. -/
+theorem finrank_tensor (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hd : ∀ i, a i i = 2)
+    (hl : ∀ i j, i ≠ j → a i j = 0 ∨ a i j = -1) (μ : I → ℤ) {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
+    Module.finrank K (LinearMap.range ((ρ.tensor σ hs hd hl).P μ)) =
+      ∑ ν ∈ S, Module.finrank K (LinearMap.range (ρ.P ν))
+        * Module.finrank K (LinearMap.range (σ.P (μ - ν))) :=
+  finrank_of_tP ρ σ μ rfl hS
 
 end TensorDim
 
