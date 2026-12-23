@@ -14,7 +14,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "lean.ref now points to Canonical.markov_trace_hecke_functional_whole, which has the three parts of the statement in its own presentation: rules (1)-(5) for any commutative ring R and any z, h; the rescaled trace on H_n(q) for s² = q and s h = q - 1 in R; and the knot factor over a field with q ≠ 0, which exists, is unique and is central (existsUnique_central_tau). The statement no longer asks for a splitting of H_n(q) into matrix blocks, which the proof never used. The earlier reference, Canonical.markov_trace_hecke_functional_canonical, states the same on the two-parameter presentation at h = q - q⁻¹ over a field, and stays in the file.",
+      body: "lean.ref now points to Canonical.markov_trace_hecke_functional_whole, which has the three parts of the statement in its own presentation: rules (1)-(5) for any commutative ring R and any z, h; the trace on H_n(q) for a unit q of R; and the knot factor over a field, which exists, is unique and is central (existsUnique_central_tauC). H_n(q) is now presented with σ² = (q - q⁻¹)σ + 1, so no square root of the parameter appears; before, the statement used σ² = (q-1)σ + q with s² = q and the value s z. The statement no longer asks for a splitting of H_n(q) into matrix blocks, which the proof never used. The earlier reference, Canonical.markov_trace_hecke_functional_canonical, states rules (2)-(5) on the finite algebras as well, over a field with a splitting, and stays in the file.",
     },
     {
       kind: "status",
