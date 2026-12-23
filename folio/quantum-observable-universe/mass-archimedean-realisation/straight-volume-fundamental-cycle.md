@@ -16,4 +16,4 @@ $$
 $$
 4. *Simplicial volume.* If every geodesic simplex of $Y$ has volume at most $v$, then $\operatorname{Vol}(M) \le v \, \lVert M \rVert$, where $\lVert M \rVert$ is the infimum of $\sum_\sigma \lvert a_\sigma \rvert$ over the real cycles in $[M]$ \cite{gromov1982}.
 
-For $Y = \mathbb{H}^3$ every geodesic simplex has at most the volume $v_3 \approx 1.01494$ of the regular ideal tetrahedron, and item 4 is the lower bound $\lVert M \rVert \ge \operatorname{Vol}(M)/v_3$ of Gromov and Thurston \cite{gromov1982, thurston1978}.
+For $Y = \mathbb{H}^3$ every geodesic simplex has at most the volume $v_3 \approx 1.01494$ of the regular ideal tetrahedron, and item 4 is the lower bound $\lVert M \rVert \ge \operatorname{Vol}(M)/v_3$ of Gromov and Thurston \cite{gromov1982, thurston1978}. [Equality holds](#thm:gromov-thurston-volume).
