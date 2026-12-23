@@ -67,3 +67,5 @@ Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds 
 2026-12-23 04:20Z: PR 17875 (five further proofs) and PR 17952 (corrected Theorem 5.7, DR-2068) are merged.
 
 2026-12-23 06:40Z: Prop 3.2 is proved for every Lie–Rinehart algebra (A, L), which contains multivector fields on a manifold: `Multivector.schouten_bracket` (SchoutenRinehart.lean, GradedDerivation.lean), with a written proof, branch claude/schouten-bracket-proved. Waits for an independent reading and the owner's card. Still open: Thm 6.1, the E5.1 wording.
+
+2026-12-23 06:50Z: both open parts are done, each on its own branch with an owner card. Prop 3.2: claude/schouten-bracket-proved (read, all checks passed, card posted). Thm 6.1: claude/quatrisson-action-smooth, `QuatrissonAction.theorem_6_1_smooth`, for a differentiable action of a real Lie group on either side, with the existence of one-parameter subgroups. Still open: the E5.1 wording (a left action exists), which needs the owner.
