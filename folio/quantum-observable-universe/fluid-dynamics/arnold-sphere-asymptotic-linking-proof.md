@@ -32,11 +32,11 @@ In the chart $J\,dx$ is $v\,d\mu$. So the double integral is $\iint F\,d\mu\,d\m
 
 **The part with both points on the orbits.** Divided by $ST$ it is the double time average of $F$. By the mean ergodic theorem it converges in $L^1(\mu\otimes\mu)$ to a function $\lambda_\xi$ with $\iint\lambda_\xi=\iint F$.
 
-**The parts with a closing segment.** The lengths of the segments are no longer bounded, so the estimate must not depend on the length.
+**The parts with a short path.** The lengths of the paths in $\mathbb{R}^3$ are no longer bounded, so the estimate must use the length on $S^3$, which is $\int2h\,d\ell$.
 
- - *Orbit against segment.* Let $c$ run over a segment, and let $\ell$ be the arc length on it. By the invariance of $\mu$ this part is, integrated over $x$, at most a constant times $S\iint|x-c|^{-2}h(x)^2\,dx\,d\ell(c)$. Since $h(c)^{-1}\le2h(x)^{-1}+2|x-c|^2$, the inner integral is at most a constant times $h(c)$. The integral of $h$ over any straight line in $\mathbb{R}^3$ is at most $\pi$. So this part is at most a constant times $S$, and the other mixed part is at most a constant times $T$.
- - *Segment against segment.* As in the case of $\mathbb{R}^3$, this part is at most $\tfrac12$.
+ - *Orbit against short path.* Let $c$ run over a short path, and let $\ell$ be its arc length in $\mathbb{R}^3$. By the invariance of $\mu$ this part is, integrated over $x$, at most a constant times $S\iint|x-c|^{-2}h(x)^2\,dx\,d\ell(c)$. Since $h(c)^{-1}\le2h(x)^{-1}+2|x-c|^2$, the inner integral is at most a constant times $h(c)$. The integral of $h$ over the path is half its length on $S^3$, which is bounded by assumption. For segments it is at most $\pi$, the integral over the whole line. So this part is at most a constant times $S$, and the other mixed part is at most a constant times $T$.
+ - *Short path against short path.* This part is bounded by assumption. For segments it is at most $\tfrac12$, as in the case of $\mathbb{R}^3$.
 
-After division by $ST$ these parts tend to zero in $L^1(\mu\otimes\mu)$. The construction of $\lambda_\xi$ uses only $\xi$ and $\mu$, so the formula for the helicity holds for every potential $\beta$. $\square$
+After division by $ST$ these parts tend to zero in $L^1(\mu\otimes\mu)$. The construction of $\lambda_\xi$ uses only the flow in the chart and $\mu$. So $\lambda_\xi$ does not depend on the short paths, and the formula for the helicity holds for every potential $\beta$. $\square$
 
-In Lean: `MathlibExt.ArnoldSphere.arnold_sphere`. The steps are `divE_Zf`, `integral_comp_flow_weight`, `integral_sphere_comp_flow`, `volS_poleOrbit`, `area_apply`, `curl_pull`, `helicity_decay`, `Dominated.lintegral_seg_le` and `Track.asymptotic_linking`. By `exists_int_chartOrbit` the linking integrals of disjoint loops are integers.
+In Lean: `MathlibExt.ArnoldSphere.arnold_sphere_paths`, and `arnold_sphere` for the segments. The steps are `divE_Zf`, `integral_comp_flow_weight`, `integral_sphere_comp_flow`, `volS_poleOrbit`, `area_apply`, `curl_pull`, `helicity_decay`, `Dominated.lintegral_seg_le` and `Track.asymptotic_linking`. By `exists_int_chartOrbit` the linking integrals of disjoint loops are integers.

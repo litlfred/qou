@@ -6,7 +6,8 @@ import QOU.Transcendental.MathlibExt.ArnoldSphere.SphereTrack
 `μ` is a volume form on `S³`, `ξ` a field with `i_ξ μ = dα`. The orbits of `ξ` are closed by
 straight chords in the stereographic chart, that is, by arcs of circles through the pole. Then the
 normalised linking integrals converge in `L¹(S³ × S³)`, and the integral of the limit is the
-helicity `∫ α ∧ dα = ∫ α(ξ) dμ` (`arnold_sphere`).
+helicity `∫ α ∧ dα = ∫ α(ξ) dμ` (`arnold_sphere`). The same holds, with the same limit, for every
+system of short paths of bounded length (`arnold_sphere_paths`).
 
 Archimedean step: T2 the pair density in the chart
 -/
@@ -81,6 +82,11 @@ lemma integral_chartVol_prod (hρc : Continuous ρ) (hρ : ∀ x, 0 < ρ x) (f :
 lemma gauss_smul (x y u v : E3) (c d : ℝ) : gauss x y (c • u) (d • v) = c * d * gauss x y u v := by
   simp only [gauss, map_smul, LinearMap.smul_apply, dotProduct_smul, smul_eq_mul]
   ring
+
+/-- The orbit for the time `S` in the chart, closed by a short path in unit time. -/
+noncomputable def closedOrbit (P : ShortPaths) (g : ℝ → Sph 4 → Sph 4) (S : ℝ) (p : Sph 4)
+    (s : ℝ) : E3 :=
+  if s ≤ S then ster (g s p) else P.c (ster (g S p)) (ster p) (s - S)
 
 /-- The orbit for the time `S` in the chart, closed by the chord in unit time. -/
 noncomputable def chartOrbit (g : ℝ → Sph 4 → Sph 4) (S : ℝ) (p : Sph 4) (s : ℝ) : E3 :=
@@ -230,31 +236,81 @@ lemma dominated : ∃ C : ℝ≥0∞, C < ⊤ ∧ Dominated (sphereTrack ha hρc
       _ ≤ f x * (ENNReal.ofReal C * ENNReal.ofReal (h1 x ^ 2)) := by rw [e1]; gcongr
       _ = _ := by ring
 
-lemma linking_eq_chart {p : Sph 4 × Sph 4} (h1 : p.1 ∉ poleOrbit g) (h2 : p.2 ∉ poleOrbit g)
-    (S T : ℝ) : (sphereTrack ha hρc hρ h hg).linking S T p =
-      gaussInt (S + 1) (T + 1) (chartOrbit g S p.1) (chartOrbit g T p.2) := by
+lemma linking_eq_chart (P : ShortPaths) {p : Sph 4 × Sph 4} (h1 : p.1 ∉ poleOrbit g)
+    (h2 : p.2 ∉ poleOrbit g) (S T : ℝ) : (sphereTrack ha hρc hρ h hg).linking P S T p =
+      gaussInt (S + 1) (T + 1) (closedOrbit P g S p.1) (closedOrbit P g T p.2) := by
   have key : ∀ (S : ℝ) (p : Sph 4), p ∉ poleOrbit g →
-      (sphereTrack ha hρc hρ h hg).loop S p = chartOrbit g S p := by
+      (sphereTrack ha hρc hρ h hg).loop P S p = closedOrbit P g S p := by
     intro S p hp
     have e : ∀ s, pos (poleOrbit g) (g s p) = ster (g s p) := fun s => by
       rw [pos, indicator_of_mem]
       exact fun h' => hp ((flow_mem_poleOrbit ha hρc hρ h hg).1 h')
     have e0 : pos (poleOrbit g) p = ster p := by rw [pos, indicator_of_mem]; exact hp
     funext s
-    change (if s ≤ S then pos (poleOrbit g) (g s p) else pos (poleOrbit g) (g S p) +
-      (s - S) • (pos (poleOrbit g) p - pos (poleOrbit g) (g S p))) = _
+    change (if s ≤ S then pos (poleOrbit g) (g s p) else
+      P.c (pos (poleOrbit g) (g S p)) (pos (poleOrbit g) p) (s - S)) = _
     rw [e, e, e0]; rfl
   rw [Track.linking, key S _ h1, key T _ h2]
 
 end Flow
 
-/-- **Arnold's theorem on `S³`, with any volume form.**
+/-- **Arnold's theorem on `S³`, with any volume form and any system of short paths.**
 
 `ρ > 0` is of class `C¹`, `μ = ρ det(x, ·, ·, ·)` the volume form on `S³`, `α = a(x) · dx` a
 `1`-form of class `C²`, and `ξ` the tangent field with `i_ξ μ = dα`. Then `ξ` has a flow. For every
-flow `g` of `ξ` almost no orbit passes through the pole, and the normalised linking integrals of the
-closed orbits converge in `L¹(S³ × S³)`, as `S, T → ∞` independently, to a function whose integral
-is the helicity `∫ β ∧ dβ = ∫ β(ξ) dμ`, for every potential `β` of class `C²`. -/
+flow `g` of `ξ` almost no orbit passes through the pole. There is one function `lam` on `S³ × S³`
+whose integral is the helicity `∫ β ∧ dβ = ∫ β(ξ) dμ`, for every potential `β` of class `C²`, and
+to which the normalised linking integrals converge in `L¹(S³ × S³)`, as `S, T → ∞` independently,
+for every system of short paths of bounded length on `S³` that closes the orbits. (The weight
+`h1` is half the length element of `S³` in the chart.) -/
+theorem arnold_sphere_paths (ha : ContDiff ℝ 2 a) (hρc : ContDiff ℝ 1 ρ) (hρ : ∀ x, 0 < ρ x)
+    (h : IsPotential ρ a ξ) :
+    (∃ g, IsSphereFlow ξ g) ∧ ∀ g, IsSphereFlow ξ g →
+      volS ρ {p | ∃ t, g t p = pole} = 0 ∧
+      let lk : ShortPaths → ℝ × ℝ → Sph 4 × Sph 4 → ℝ := fun P T p =>
+        gaussInt (T.1 + 1) (T.2 + 1) (closedOrbit P g T.1 p.1) (closedOrbit P g T.2 p.2)
+      let ν := (volS ρ).prod (volS ρ)
+      ∃ lam : Sph 4 × Sph 4 → ℝ, Integrable lam ν ∧
+        (∀ b : Eu4 → Eu4, ContDiff ℝ 2 b → IsPotential ρ b ξ →
+          ∫ p, lam p ∂ν = ∫ p, ⟪b p, ξ p⟫ ∂volS ρ) ∧
+        ∀ (P : ShortPaths) (L : ℝ≥0∞), L ≠ ⊤ →
+          (∀ x y, ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (nrm (P.w x y t) * h1 (P.c x y t)) ≤ L) →
+          (∀ᶠ T in atTop ×ˢ atTop, Integrable (fun p => lk P T p / (T.1 * T.2)) ν) ∧
+          Tendsto (fun T : ℝ × ℝ => ∫ p, |lk P T p / (T.1 * T.2) - lam p| ∂ν)
+            (atTop ×ˢ atTop) (𝓝 0) := by
+  refine ⟨exists_sphere_flow ha hρc hρ h, fun g hg => ⟨volS_poleOrbit ha hρc hρ h hg, ?_⟩⟩
+  intro lk ν
+  haveI := isFiniteMeasure_volS hρc.continuous
+  have hPm := measurableSet_poleOrbit ha hρc hρ h hg
+  have hP := volS_poleOrbit ha hρc hρ h hg
+  obtain ⟨C, hC, hdom⟩ := dominated ha hρc hρ h hg
+  obtain ⟨M, hM, hseg⟩ := hdom.lintegral_seg_le hC
+  obtain ⟨lam, l1, l4, l5⟩ := (sphereTrack ha hρc hρ h hg).asymptotic_linking
+    (hdom.integrable_pair hC)
+  refine ⟨lam, l1, fun b hb hbp => ?_, fun P L hL hlen => ?_⟩
+  · rw [l4]
+    exact integral_pair hb hρc hρ hbp hPm hP
+  obtain ⟨l2, l3⟩ := l5 P (M * L) (ENNReal.mul_lt_top hM hL.lt_top).ne
+    fun x y => hseg P L x y (hlen x y)
+  have hN : ∀ᵐ p ∂volS ρ, p ∉ poleOrbit g := measure_eq_zero_iff_ae_notMem.1 hP
+  have hN1 : ∀ᵐ p ∂ν, p.1 ∉ poleOrbit g := Measure.quasiMeasurePreserving_fst.ae hN
+  have hN2 : ∀ᵐ p ∂ν, p.2 ∉ poleOrbit g := Measure.quasiMeasurePreserving_snd.ae hN
+  have hae : ∀ T : ℝ × ℝ,
+      (fun p => (sphereTrack ha hρc hρ h hg).linking P T.1 T.2 p) =ᵐ[ν] lk P T := by
+    intro T
+    filter_upwards [hN1, hN2] with p p1 p2
+    exact linking_eq_chart ha hρc hρ h hg P p1 p2 T.1 T.2
+  refine ⟨?_, ?_⟩
+  · filter_upwards [l2] with T hT
+    refine hT.congr ?_
+    filter_upwards [hae T] with p hp
+    rw [hp]
+  · refine l3.congr fun T => integral_congr_ae ?_
+    filter_upwards [hae T] with p hp
+    rw [hp]
+
+/-- **Arnold's theorem on `S³`, with any volume form**, for the orbits closed by straight chords in
+the chart, that is, by arcs of circles through the pole. -/
 theorem arnold_sphere (ha : ContDiff ℝ 2 a) (hρc : ContDiff ℝ 1 ρ) (hρ : ∀ x, 0 < ρ x)
     (h : IsPotential ρ a ξ) :
     (∃ g, IsSphereFlow ξ g) ∧ ∀ g, IsSphereFlow ξ g →
@@ -268,31 +324,10 @@ theorem arnold_sphere (ha : ContDiff ℝ 2 a) (hρc : ContDiff ℝ 1 ρ) (hρ : 
           (atTop ×ˢ atTop) (𝓝 0) ∧
         ∀ b : Eu4 → Eu4, ContDiff ℝ 2 b → IsPotential ρ b ξ →
           ∫ p, lam p ∂ν = ∫ p, ⟪b p, ξ p⟫ ∂volS ρ := by
-  refine ⟨exists_sphere_flow ha hρc hρ h, fun g hg => ⟨volS_poleOrbit ha hρc hρ h hg, ?_⟩⟩
-  intro lk ν
-  haveI := isFiniteMeasure_volS hρc.continuous
-  have hPm := measurableSet_poleOrbit ha hρc hρ h hg
-  have hP := volS_poleOrbit ha hρc hρ h hg
-  obtain ⟨C, hC, hdom⟩ := dominated ha hρc hρ h hg
-  obtain ⟨M, hM, hseg⟩ := hdom.lintegral_seg_le hC
-  obtain ⟨lam, l1, l2, l3, l4⟩ := (sphereTrack ha hρc hρ h hg).asymptotic_linking
-    (hdom.integrable_pair hC) hM.ne hseg
-  have hN : ∀ᵐ p ∂volS ρ, p ∉ poleOrbit g := measure_eq_zero_iff_ae_notMem.1 hP
-  have hN1 : ∀ᵐ p ∂ν, p.1 ∉ poleOrbit g := Measure.quasiMeasurePreserving_fst.ae hN
-  have hN2 : ∀ᵐ p ∂ν, p.2 ∉ poleOrbit g := Measure.quasiMeasurePreserving_snd.ae hN
-  have hae : ∀ T : ℝ × ℝ, (fun p => (sphereTrack ha hρc hρ h hg).linking T.1 T.2 p) =ᵐ[ν] lk T := by
-    intro T
-    filter_upwards [hN1, hN2] with p p1 p2
-    exact linking_eq_chart ha hρc hρ h hg p1 p2 T.1 T.2
-  refine ⟨lam, l1, ?_, ?_, fun b hb hbp => ?_⟩
-  · filter_upwards [l2] with T hT
-    refine hT.congr ?_
-    filter_upwards [hae T] with p hp
-    rw [hp]
-  · refine l3.congr fun T => integral_congr_ae ?_
-    filter_upwards [hae T] with p hp
-    rw [hp]
-  · rw [l4]
-    exact integral_pair hb hρc hρ hbp hPm hP
+  obtain ⟨h1, h2⟩ := arnold_sphere_paths ha hρc hρ h
+  refine ⟨h1, fun g hg => ⟨(h2 g hg).1, ?_⟩⟩
+  obtain ⟨lam, l1, l2, l3⟩ := (h2 g hg).2
+  obtain ⟨l4, l5⟩ := l3 chords _ ENNReal.ofReal_ne_top chords_length_le
+  exact ⟨lam, l1, l4, l5, l2⟩
 
 end MathlibExt.ArnoldSphere

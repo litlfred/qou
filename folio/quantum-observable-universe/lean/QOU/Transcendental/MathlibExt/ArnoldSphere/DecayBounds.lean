@@ -250,24 +250,31 @@ theorem integrable_pair : Integrable Q.pair (μ.prod μ) := by
   exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (by simp) (ENNReal.mul_lt_top hC hK))
     (h3.trans_lt (ENNReal.mul_lt_top hC lintegral_weight_lt))
 
-theorem lintegral_seg_le : ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ a u : E3, ∫⁻ ω, Q.seg a u ω ∂μ ≤ M := by
+/-- Gauss's integral of the flow against a short path, for paths whose length, measured with the
+weight `(1 + |x|²)⁻¹`, is at most `L`. -/
+theorem lintegral_seg_le : ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ (P : ShortPaths) (L : ℝ≥0∞) (a b : E3),
+    ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (nrm (P.w a b t) * h1 (P.c a b t)) ≤ L →
+      ∫⁻ ω, Q.seg P a b ω ∂μ ≤ M * L := by
   obtain ⟨K, hK, h0⟩ := exists_ker_weight_le
-  refine ⟨6 * (C * K) * ENNReal.ofReal π, ENNReal.mul_lt_top (ENNReal.mul_lt_top (by simp)
-    (ENNReal.mul_lt_top hC hK)) ENNReal.ofReal_lt_top, fun a u => ?_⟩
+  refine ⟨6 * (C * K), ENNReal.mul_lt_top (by simp) (ENNReal.mul_lt_top hC hK),
+    fun P L a b hL => ?_⟩
   have hmk : ∀ c, Measurable fun x : E3 => ENNReal.ofReal (ker (x - c)) := fun c =>
     (measurable_ker.comp (measurable_id.sub_const c)).ennreal_ofReal
   unfold Track.seg
-  rw [lintegral_lintegral_swap (f := fun ω t => ‖gauss (Q.X ω) (a + t • u) (Q.v ω) u‖ₑ)
-    (Q.measurable_seg_aux a u).aemeasurable]
-  have h2 : ∀ t : ℝ, ∫⁻ ω, ‖gauss (Q.X ω) (a + t • u) (Q.v ω) u‖ₑ ∂μ ≤
-      6 * (C * K) * ENNReal.ofReal (nrm u * h1 (a + t • u)) := by
+  rw [lintegral_lintegral_swap
+    (f := fun ω t => ‖gauss (Q.X ω) (P.c a b t) (Q.v ω) (P.w a b t)‖ₑ)
+    (Q.measurable_seg_aux P a b).aemeasurable]
+  have h2 : ∀ t : ℝ, ∫⁻ ω, ‖gauss (Q.X ω) (P.c a b t) (Q.v ω) (P.w a b t)‖ₑ ∂μ ≤
+      6 * (C * K) * ENNReal.ofReal (nrm (P.w a b t) * h1 (P.c a b t)) := by
     intro t
-    calc ∫⁻ ω, ‖gauss (Q.X ω) (a + t • u) (Q.v ω) u‖ₑ ∂μ
-        ≤ ∫⁻ ω, 6 * ‖u‖ₑ * (ENNReal.ofReal (ker (Q.X ω - (a + t • u))) * ‖Q.v ω‖ₑ) ∂μ :=
+    generalize P.c a b t = c
+    generalize P.w a b t = u
+    calc ∫⁻ ω, ‖gauss (Q.X ω) c (Q.v ω) u‖ₑ ∂μ
+        ≤ ∫⁻ ω, 6 * ‖u‖ₑ * (ENNReal.ofReal (ker (Q.X ω - c)) * ‖Q.v ω‖ₑ) ∂μ :=
           lintegral_mono fun x => (enorm_gauss_le _ _ _ _).trans (le_of_eq (by ring))
-      _ = 6 * ‖u‖ₑ * ∫⁻ ω, ENNReal.ofReal (ker (Q.X ω - (a + t • u))) * ‖Q.v ω‖ₑ ∂μ :=
+      _ = 6 * ‖u‖ₑ * ∫⁻ ω, ENNReal.ofReal (ker (Q.X ω - c)) * ‖Q.v ω‖ₑ ∂μ :=
           lintegral_const_mul' _ _ (ENNReal.mul_ne_top (by simp) enorm_ne_top)
-      _ ≤ 6 * ENNReal.ofReal (nrm u) * (C * (K * ENNReal.ofReal (h1 (a + t • u)))) := by
+      _ ≤ 6 * ENNReal.ofReal (nrm u) * (C * (K * ENNReal.ofReal (h1 c))) := by
           gcongr
           · rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (norm_le_nrm u)
           · refine (hQ _ (hmk _)).trans ?_
@@ -277,8 +284,13 @@ theorem lintegral_seg_le : ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ a u : E3, ∫⁻ 
   refine (lintegral_mono h2).trans ?_
   rw [lintegral_const_mul' _ _ (ENNReal.mul_lt_top (by simp) (ENNReal.mul_lt_top hC hK)).ne]
   gcongr
-  exact (setLIntegral_le_lintegral _ _).trans (lintegral_line_h1_le a u)
 
 end Dominated
+
+/-- The weighted length of a chord is at most `π`. -/
+lemma chords_length_le (a b : E3) :
+    ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (nrm (chords.w a b t) * h1 (chords.c a b t)) ≤
+      ENNReal.ofReal π :=
+  (setLIntegral_le_lintegral _ _).trans (lintegral_line_h1_le a (b - a))
 
 end MathlibExt.ArnoldSphere
