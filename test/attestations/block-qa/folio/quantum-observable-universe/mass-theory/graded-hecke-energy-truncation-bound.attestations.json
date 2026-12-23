@@ -38,6 +38,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "graded-hecke-energy-truncation-bound.lean:71-72 `vanishes_above : ∀ (P : MassSpectrum K) (d : ℤ), d > level → P.coeffs d = 0` with :53-55 `MassSpectrum K := {coeffs : ℤ → ℕ}` (unsatisfiable); :133-134 trivial work bound",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "6fd5f1f7fe11",
+          "ts": "1b81d49a7ded",
+          "lean": "ff25d87065ae",
+          "lean_statement": "a92f148f39ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:02:22.106Z",
+        "reviewed_sha": "d53faa4eba5af0849fc8b3da9625bee47a850894",
+        "evidence": "Read statement, narrative proof and MathlibExt/KLR/Grading.lean side by side.",
+        "notes": "hom_degrees_bound is the bound by the number of degrees of homogeneous generators, over a commutative ring; exists_degree_of_indecomposable and hom_eq_zero give the one-term case; copies_ne_bot_iff realises every finite set of degrees. The narrative reads the module of a knot as a graded module over one level-one algebra, and says so in the statement."
       }
     ],
     "milnor-amalgamated-flow": [
