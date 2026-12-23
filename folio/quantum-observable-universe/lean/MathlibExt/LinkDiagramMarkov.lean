@@ -560,6 +560,151 @@ theorem loc_cancel (i : Fin m) (s : Bool) : Loc.{u} [some (i, s), some (i, !s)] 
   simp only [add_js, cd, add_zero, zero_add, univ_split i, lj]
   simp [add_assoc]
 
+/-- The strands that neither of two letters touches. -/
+def others2 (i j : Fin m) : Multiset (Fin (m + 1)) :=
+  (Finset.univ.filter fun p : Fin (m + 1) =>
+    p ≠ i.castSucc ∧ p ≠ i.succ ∧ p ≠ j.castSucc ∧ p ≠ j.succ).val
+
+omit [DecidableEq E] in
+theorem others2_comm (i j : Fin m) : others2 i j = others2 j i := by
+  unfold others2; congr 1; ext p; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; tauto
+
+/-- **Two letters on disjoint strands, normal form**: two levels whose letters touch disjoint
+strands are equivalent to both crossings between the outer rows, and joins for the other strands. -/
+theorem far_nf [Fintype E] (R : Code E) (i j : Fin m) (b c : Bool)
+    (hij : i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) (T M B : Fin (m + 1) → E)
+    (hMM : ∀ p q, M p = M q → p = q) (hMB : ∀ p q, M p ≠ B q) (hMT : ∀ p q, M p ≠ T q)
+    (hfr : ∀ p, ¬ R.Occurs (M p)) :
+    ReidemeisterEquiv ⟨E, R + lc (some (i, b)) T M + lc (some (j, c)) M B⟩
+      ⟨E, R + cd {lx i b T B, lx j c T B} ((others2 i j).map fun p => (T p, B p, 0))⟩ := by
+  have d1 : i.castSucc ≠ j.castSucc := fun e => by simp [Fin.ext_iff] at e; omega
+  have d2 : i.castSucc ≠ j.succ := fun e => by simp [Fin.ext_iff] at e; omega
+  have d3 : i.succ ≠ j.castSucc := fun e => by simp [Fin.ext_iff] at e; omega
+  have d4 : i.succ ≠ j.succ := fun e => by simp [Fin.ext_iff] at e; omega
+  -- contract the joins of the second level
+  set S := othersL j
+  set K : Code E := cd {lx i b T M} (lj i T M) + cd {lx j c M B} 0
+  have hK : ∀ p ∈ S, K.Occurs (M p) := by
+    intro p hp
+    by_cases hpi : p = i.castSucc ∨ p = i.succ
+    · refine .inl ⟨lx i b T M, by simp [K, cd], ?_⟩
+      rcases hpi with rfl | rfl <;> cases b <;> simp [lx, Crossing.Mentions]
+    · push_neg at hpi
+      refine .inr ⟨(T p, M p, 0), ?_, .inr rfl⟩
+      simp only [K, add_js, cd, add_zero, lj_eq]
+      exact Multiset.mem_coe.2 (List.mem_map.2 ⟨p, mem_othersL.2 hpi, rfl⟩)
+  have key := absorbRow R K true S ((List.nodup_finRange _).filter _) M B (fun p _ q _ e => hMM p q e)
+    (fun p _ q _ => hMB p q) (fun p _ => hfr p) hK
+  set f := rn S M B
+  have fT : ∀ p, f (T p) = T p := fun p => rn_of_not_mem fun q _ e => hMT q p e
+  have fB : ∀ p, f (B p) = B p := fun p => rn_of_not_mem fun q _ e => hMB q p e
+  have fM : ∀ p ∈ S, f (M p) = B p := fun p hp => rn_mid (fun a _ b _ e => hMM a b e) hp
+  have fM' : ∀ p, p ∉ S → f (M p) = M p := fun p hp => rn_of_not_mem fun q hq e => hp (hMM q p e ▸ hq)
+  have hjc : j.castSucc ∉ S := fun h => (mem_othersL.1 h).1 rfl
+  have hjs : j.succ ∉ S := fun h => (mem_othersL.1 h).2 rfl
+  have hic : i.castSucc ∈ S := mem_othersL.2 ⟨d1, d2⟩
+  have his : i.succ ∈ S := mem_othersL.2 ⟨d3, d4⟩
+  have e1 : R + lc (some (i, b)) T M + lc (some (j, c)) M B = R + K + cd 0 ↑(S.map (jn true M B)) := by
+    have ej : S.map (jn true M B) = S.map fun p => (M p, B p, (0 : ℤ)) := by simp [jn]
+    simp only [lc]
+    rw [ej, lj_eq j M B]
+    refine code_ext ?_ ?_
+    · simp [K, cd, ← Multiset.singleton_add]; abel
+    · simp only [K, cd, add_js, add_zero, S, add_assoc]
+  have split : others i = others2 i j + {j.castSucc, j.succ} := by
+    have h2 : (others i).filter (fun p => ¬ (p ≠ j.castSucc ∧ p ≠ j.succ)) = {j.castSucc, j.succ} := by
+      refine Multiset.Nodup.ext (Multiset.Nodup.filter _ (Finset.nodup _)) ?_ |>.2 ?_
+      · simp [show j.castSucc ≠ j.succ from fun e => by simp [Fin.ext_iff] at e]
+      · intro p
+        simp only [Multiset.mem_filter, mem_others, Multiset.insert_eq_cons, Multiset.mem_cons,
+          Multiset.mem_singleton]
+        constructor
+        · intro h; tauto
+        · rintro (rfl | rfl) <;> simp_all [Ne.symm d1, Ne.symm d2, Ne.symm d3, Ne.symm d4]
+    refine (Multiset.filter_add_not (fun p => p ≠ j.castSucc ∧ p ≠ j.succ) (others i)).symm.trans ?_
+    rw [h2]
+    congr 1
+    unfold others others2
+    rw [Finset.filter_val, Finset.filter_val, Multiset.filter_filter]
+    congr 1; ext p; tauto
+  have e2 : K.map f = cd {lx i b T B} ((others2 i j).map fun p => (T p, B p, 0)) +
+      (cd {lx j c M B} 0 + cd 0 {(T j.castSucc, M j.castSucc, 0), (T j.succ, M j.succ, 0)}) := by
+    refine code_ext ?_ ?_
+    · simp only [K, map_add, Code.map, cd, add_xs, Multiset.map_add, Multiset.map_singleton, add_zero]
+      congr 1
+      · cases b <;> simp [lx, Crossing.map, fT, fM _ hic, fM _ his]
+      · cases c <;> simp [lx, Crossing.map, fB, fM' _ hjc, fM' _ hjs]
+    · simp only [K, map_add, Code.map, cd, add_js, Multiset.map_zero, add_zero, zero_add, lj, split,
+        Multiset.map_add, Multiset.map_map]
+      congr 1
+      · refine Multiset.map_congr rfl fun p hp => ?_
+        have : p ∈ S := by
+          simp only [others2, Finset.mem_val, Finset.mem_filter, Finset.mem_univ, true_and] at hp
+          exact mem_othersL.2 ⟨hp.2.2.1, hp.2.2.2⟩
+        simp [Prod.map, fT, fM p this]
+      · simp [Prod.map, fT, fM' _ hjc, fM' _ hjs]
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key e1 rfl) ?_
+  rw [e2]
+  set R2 := R + cd {lx i b T B} ((others2 i j).map fun p => (T p, B p, 0))
+  set S2 : List (Fin (m + 1)) := [j.castSucc, j.succ]
+  have hjne : j.castSucc ≠ j.succ := fun e => by simp [Fin.ext_iff] at e
+  have hR2 : ∀ p ∈ S2, ¬ R2.Occurs (M p) := by
+    intro p _ hp
+    rw [occurs_add] at hp
+    rcases hp with hp | ⟨x, hx, hm⟩ | ⟨jj, hj, hm⟩
+    · exact hfr p hp
+    · simp only [cd, Multiset.mem_singleton] at hx; subst hx
+      cases b <;> simp only [lx, Crossing.Mentions] at hm <;>
+        rcases hm with hm | hm | hm | hm <;> first | exact hMT _ _ hm.symm | exact hMB _ _ hm.symm
+    · simp only [cd, Multiset.mem_map] at hj
+      obtain ⟨q, _, rfl⟩ := hj
+      rcases hm with hm | hm
+      · exact hMT p q hm.symm
+      · exact hMB p q hm.symm
+  have hK2 : ∀ p ∈ S2, (cd {lx j c M B} 0 : Code E).Occurs (M p) := by
+    intro p hp
+    simp only [S2, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
+    refine .inl ⟨lx j c M B, by simp [cd], ?_⟩
+    rcases hp with rfl | rfl <;> cases c <;> simp [lx, Crossing.Mentions]
+  have key2 := absorbRow R2 (cd {lx j c M B} 0) false S2 (by simp [S2, hjne]) M T
+    (fun p _ q _ e => hMM p q e) (fun p _ q _ => hMT p q) hR2 hK2
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key2 ?_ rfl) (ReidemeisterEquiv.of_eq (.refl _) rfl ?_)
+  · refine code_ext ?_ ?_ <;> simp [R2, S2, jn, cd, ← Multiset.singleton_add] <;> abel
+  · have g1 : rn S2 M T (B j.castSucc) = B j.castSucc :=
+      rn_of_not_mem fun q _ e => hMB q _ e
+    have g2 : rn S2 M T (B j.succ) = B j.succ := rn_of_not_mem fun q _ e => hMB q _ e
+    have g3 : rn S2 M T (M j.castSucc) = T j.castSucc :=
+      rn_mid (fun a _ b _ e => hMM a b e) (by simp [S2])
+    have g4 : rn S2 M T (M j.succ) = T j.succ := rn_mid (fun a _ b _ e => hMM a b e) (by simp [S2])
+    refine code_ext ?_ ?_
+    · simp only [R2, Code.map, cd, add_xs, Multiset.map_singleton, add_zero]
+      rw [show (lx j c M B).map (rn S2 M T) = lx j c T B by cases c <;> simp [lx, Crossing.map, g1, g2, g3, g4]]
+      simp [← Multiset.singleton_add]; abel
+    · simp [R2, Code.map, cd]
+
+/-- **Letters on disjoint strands commute.** -/
+theorem loc_far (i j : Fin m) (b c : Bool) (hij : i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) :
+    Loc.{u} [some (i, b), some (j, c)] [some (j, c), some (i, b)] := by
+  intro E _ _ R ρ ρ' h h' h0 h1
+  simp only [List.length_cons, List.length_nil] at h h' h1
+  have rw1 : ∀ (σ : ℕ → Fin (m + 1) → E) (x y : Option (Fin m × Bool)),
+      R + wc [x, y] σ = R + lc x (σ 0) (σ 1) + lc y (σ 1) (σ 2) := fun σ x y =>
+    code_ext (by simp [wc, sh, cd, add_assoc]) (by simp [wc, sh, cd, add_assoc])
+  have facts : ∀ (σ : ℕ → Fin (m + 1) → E), Rows R σ 2 →
+      (∀ p q, σ 1 p = σ 1 q → p = q) ∧ (∀ p q, σ 1 p ≠ σ 2 q) ∧ (∀ p q, σ 1 p ≠ σ 0 q) ∧
+        ∀ p, ¬ R.Occurs (σ 1 p) := fun σ hσ =>
+    ⟨fun p q e => (hσ.inj 1 1 p q (by omega) (by omega) e).2,
+      fun p q e => by have := (hσ.inj 1 2 p q (by omega) (by omega) e).1; omega,
+      fun p q e => by have := (hσ.inj 1 0 p q (by omega) (by omega) e).1; omega,
+      fun p => hσ.fresh 1 p (by omega) (by omega)⟩
+  obtain ⟨a1, a2, a3, a4⟩ := facts ρ h
+  obtain ⟨b1, b2, b3, b4⟩ := facts ρ' h'
+  rw [rw1, rw1]
+  refine (far_nf R i j b c hij _ _ _ a1 a2 a3 a4).trans ?_
+  refine ReidemeisterEquiv.trans ?_ (far_nf R j i c b hij.symm _ _ _ b1 b2 b3 b4).symm
+  rw [h0, h1, others2_comm]
+  exact ReidemeisterEquiv.of_eq (.refl _) rfl (code_ext (by simp [cd, ← Multiset.singleton_add]; abel) rfl)
+
 end Markov
 
 end PLDiagram
