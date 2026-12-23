@@ -1,0 +1,304 @@
+-- mathlib-contrib candidate
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import BraidKnotOctonion.Topology.PL.Braiding.BridgePhase
+import BraidKnotOctonion.Topology.PL.Braiding.AngularRead
+import BraidKnotOctonion.Topology.PL.GenBraid.PerturbedWord
+
+set_option autoImplicit false
+
+/-!
+# The data of a bent closure
+
+The angular closed braid `angVert (dirS B) (datS B)` at the end of the bending family of a
+generic braid `B` has `K + 5` half-planes. On the strip half-planes `k ≤ K` its data are the strip
+positions read affinely, `Y = 1 + (2 / m) y` with `m = len B`, and the height `z`. On the four
+corner half-planes the data are `(ρ⁻¹, 0)`, where `ρ = lvl (σ p) + m / 2` is the radius of the
+corner of the closing arc. So on the strip a larger `y` is a larger `Y`, nearer the axis. On the
+corners the order is that of the levels of the arcs. No pair swaps from the last strip half-plane
+to the first corner, between corners, or from the last corner back to the strip: the order is
+the order of the arc levels throughout.
+
+## What is a THEOREM here
+
+* `Bridge.datS_strip`, `Bridge.datS_arc` — the data on the two kinds of half-plane.
+* `Bridge.qq_one_lt_iff` — on the strip, `Y` is strictly increasing in `y`.
+* `AngRead.not_swaps_of_key` — no pair swaps in a sector where the order on both half-planes is
+  the reverse order of one key.
+
+Ring arithmetic and the order of `ℝ`. No `sorry`, no axiom, no empirical input.
+-/
+
+namespace QOU.MathlibExt.PL
+
+open Set
+open GeomBraid (closureRect lvl one_le_lvl lvl_injective)
+
+namespace AngRead
+
+variable {m : ℕ} {M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+
+/-- **No pair swaps in a sector where the order on both half-planes is the reverse of the order of
+one key.** -/
+lemma not_swaps_of_key (key : Fin (m + 1) → ℝ) {k : ℕ}
+    (h0 : ∀ p q, (D q k).1 < (D p k).1 → key p < key q)
+    (h1 : ∀ p q, (angDataNext M σ D q k).1 < (angDataNext M σ D p k).1 → key p < key q)
+    (p q : Fin (m + 1)) : ¬ Swaps M σ D k p q := fun h =>
+  lt_asymm (h0 p q h.1) (h1 q p h.2)
+
+end AngRead
+
+namespace Bridge
+
+variable {n K : ℕ} {B : GenBraid n K}
+
+lemma pt_one_zero (p : Fin n) {k : ℕ} (hk : k ≤ K) :
+    B.pt p k 0 1 = (B.pos p ⟨k, by omega⟩).1 ∧ B.pt p k 0 2 = (B.pos p ⟨k, by omega⟩).2 := by
+  rcases lt_or_eq_of_le hk with h | rfl
+  · rw [B.pt_strip p h]
+    simp [GenBraid.lerpYZ]
+  · rw [B.pt_arc p (lt_irrefl _), Nat.sub_self]
+    have := B.pos_last p
+    simp only [Fin.last] at this
+    simp [closureRect, this]
+
+/-- **The data on a strip half-plane.** -/
+lemma datS_strip (p : Fin n) {k : ℕ} (hk : k ≤ K) :
+    datS B p k = (qq (len B) 1 (B.pos p ⟨k, by omega⟩).1, (B.pos p ⟨k, by omega⟩).2) := by
+  unfold datS
+  rw [if_pos hk, (pt_one_zero p hk).1, (pt_one_zero p hk).2]
+
+/-- **The data on a corner half-plane.** -/
+lemma datS_arc (p : Fin n) {k : ℕ} (hk : ¬ k ≤ K) :
+    datS B p k = ((rho (len B) 1 (lvl (B.perm p)))⁻¹, 0) := by
+  unfold datS; rw [if_neg hk]
+
+/-- On the strip, `Y` is strictly increasing in `y`. -/
+lemma qq_one_lt_iff {m : ℝ} (hm : 0 < m) {y y' : ℝ} : qq m 1 y < qq m 1 y' ↔ y < y' := by
+  unfold qq lam
+  have : 0 < 2 * 1 / m := by positivity
+  constructor
+  · intro h; by_contra h'; push_neg at h'; nlinarith
+  · intro h; nlinarith
+
+lemma qq_one_inj {m : ℝ} (hm : 0 < m) {y y' : ℝ} (h : qq m 1 y = qq m 1 y') : y = y' := by
+  rcases lt_trichotomy y y' with e | e | e
+  · exact absurd h ((qq_one_lt_iff hm).2 e).ne
+  · exact e
+  · exact absurd h ((qq_one_lt_iff hm).2 e).ne'
+
+/-- On the corners, `Y` is strictly decreasing in the arc level. -/
+lemma rho_inv_lt_iff {m : ℝ} (hm : 0 < m) {a a' : ℝ} (ha : 1 ≤ a) (ha' : 1 ≤ a') :
+    (rho m 1 a)⁻¹ < (rho m 1 a')⁻¹ ↔ a' < a := by
+  have h1 := rho_pos hm ⟨zero_le_one, le_rfl⟩ ha
+  have h2 := rho_pos hm ⟨zero_le_one, le_rfl⟩ ha'
+  rw [inv_lt_inv₀ h1 h2]
+  unfold rho; constructor <;> intro h <;> linarith
+
+end Bridge
+
+/-! ## The bent closure of a word -/
+
+namespace Bridge.BentWord
+
+open GeomBraid QOU.BraidKnot QOU.Knot.BraidClosure
+
+variable {m : ℕ} (w : BraidWord (m + 1)) {c : ℝ} (hc : 0 < c)
+
+lemma qmem : (1 / 4 : ℝ) ∈ Icc (0 : ℝ) (1 / 4) := ⟨by norm_num, le_rfl⟩
+
+/-- The perturbed generic braid of `w`. -/
+noncomputable abbrev bB : GenBraid (m + 1) (2 * w.length + 1) := bentBraid w (1 / 4) qmem c hc
+
+lemma len_bB : len (bB w hc) = c * (2 * w.length + 1 : ℕ) := rfl
+
+lemma len_bB_pos : 0 < len (bB w hc) := by
+  rw [len_bB]; have : (0 : ℝ) < (2 * w.length + 1 : ℕ) := by exact_mod_cast (by omega)
+  exact mul_pos hc this
+
+/-- The `y` of strand `p` on strip half-plane `j ≤ 2 L + 1`. -/
+lemma pos_bB (p : Fin (m + 1)) (j : Fin (2 * w.length + 2)) :
+    (bB w hc).pos p j = bentPos w (1 / 4) p (min j.val (2 * w.length)) := rfl
+
+lemma y_even (p : Fin (m + 1)) (s : ℕ) :
+    (bentPos w (1 / 4) p (2 * s)).1 = -lvl (prefixPerm w s p) := by
+  rw [bentPos_two_mul, wordPos_two_mul]
+
+lemma y_odd (p : Fin (m + 1)) (s : ℕ) :
+    bentPos w (1 / 4) p (2 * s + 1) = pertYZ w (1 / 4) s (prefixPerm w s p) 1 0 := by
+  have e1 : (2 * s + 1) / 2 = s := by omega
+  have e2 : (2 * s + 1) % 2 = 1 := by omega
+  unfold bentPos; rw [e1, e2]
+
+/-- On the middle breakpoint of slot `s` the strands are at distinct `y`. -/
+lemma y_odd_inj {s : ℕ} (hs : s < w.length) {q q' : Fin (m + 1)}
+    (h : (pertYZ w (1 / 4) s q 1 0).1 = (pertYZ w (1 / 4) s q' 1 0).1) : q = q' := by
+  set lo := loIdx (w.get ⟨s, hs⟩).gen
+  set hi := hiIdx (w.get ⟨s, hs⟩).gen
+  have cls : ∀ q : Fin (m + 1), q = lo ∨ q = hi ∨ (q ≠ lo ∧ q ≠ hi) := by
+    intro q; by_cases a : q = lo <;> by_cases b : q = hi <;> tauto
+  by_contra hqq
+  rcases cls q with rfl | rfl | ⟨h1, h2⟩ <;> rcases cls q' with rfl | rfl | ⟨h1', h2'⟩
+  all_goals first | exact hqq rfl | skip
+  · rw [pertYZ_lo hs, pertYZ_hi hs] at h; simp only [one_ne_zero, if_false] at h; linarith
+  · rw [pertYZ_lo hs, pertYZ_other hs _ _ _ h1' h2'] at h; simp only [one_ne_zero, if_false] at h
+    rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · rw [pertYZ_hi hs, pertYZ_lo hs] at h; simp only [one_ne_zero, if_false] at h; linarith
+  · rw [pertYZ_hi hs, pertYZ_other hs _ _ _ h1' h2'] at h; simp only [one_ne_zero, if_false] at h
+    rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · rw [pertYZ_other hs _ _ _ h1 h2, pertYZ_lo hs] at h; simp only [one_ne_zero, if_false] at h
+    rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · rw [pertYZ_other hs _ _ _ h1 h2, pertYZ_hi hs] at h; simp only [one_ne_zero, if_false] at h
+    rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · rw [pertYZ_other hs _ _ _ h1 h2, pertYZ_other hs _ _ _ h1' h2'] at h
+    exact hqq (lvl_injective (by simpa using h))
+
+/-- **`Y` is injective on every half-plane of the bent closure.** -/
+lemma inj (k : ℕ) (hk : k < 2 * w.length + 1 + 5) (p q : Fin (m + 1))
+    (h : (datS (bB w hc) p k).1 = (datS (bB w hc) q k).1) : p = q := by
+  have hm := len_bB_pos w hc
+  by_cases hkK : k ≤ 2 * w.length + 1
+  · rw [datS_strip p hkK, datS_strip q hkK] at h
+    have h' := qq_one_inj hm h
+    rw [pos_bB, pos_bB] at h'
+    simp only at h'
+    by_cases hk2 : k ≤ 2 * w.length
+    · rw [min_eq_left hk2] at h'
+      rcases Nat.even_or_odd' k with ⟨s, rfl | rfl⟩
+      · rw [y_even w p, y_even w q] at h'
+        exact (prefixPerm w s).injective (lvl_injective (by linarith))
+      · rw [y_odd, y_odd] at h'
+        exact (prefixPerm w s).injective (y_odd_inj w (by omega) h')
+    · rw [min_eq_right (by omega), y_even w p, y_even w q] at h'
+      exact (prefixPerm w _).injective (lvl_injective (by linarith))
+  · rw [datS_arc p hkK, datS_arc q hkK] at h
+    have h1 := one_le_lvl ((bB w hc).perm p)
+    have h2 := one_le_lvl ((bB w hc).perm q)
+    rcases lt_trichotomy (lvl ((bB w hc).perm p)) (lvl ((bB w hc).perm q)) with e | e | e
+    · exact absurd h ((rho_inv_lt_iff hm h2 h1).2 e).ne'
+    · exact (bB w hc).perm.injective (lvl_injective e)
+    · exact absurd h ((rho_inv_lt_iff hm h1 h2).2 e).ne
+
+/-- The `y` of strand `p` on strip half-plane `k`. -/
+noncomputable def yS (k : ℕ) (p : Fin (m + 1)) : ℝ := (bentPos w (1 / 4) p (min k (2 * w.length))).1
+
+lemma Y_strip (p : Fin (m + 1)) {k : ℕ} (hk : k ≤ 2 * w.length + 1) :
+    (datS (bB w hc) p k).1 = qq (len (bB w hc)) 1 (yS w k p) := by
+  rw [datS_strip p hk, pos_bB]; rfl
+
+/-- **On a strip sector, a swap is a swap of `y`.** -/
+lemma swaps_strip_iff {k : ℕ} (hk : k + 1 ≤ 2 * w.length + 1) (a b : Fin (m + 1)) :
+    AngRead.Swaps (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) k a b ↔
+      yS w k b < yS w k a ∧ yS w (k + 1) a < yS w (k + 1) b := by
+  have hm := len_bB_pos w hc
+  have hlt : k + 1 < 2 * w.length + 1 + 5 := by omega
+  unfold AngRead.Swaps angDataNext
+  rw [if_pos hlt, if_pos hlt, Y_strip w hc a (by omega), Y_strip w hc b (by omega),
+    Y_strip w hc a hk, Y_strip w hc b hk, qq_one_lt_iff hm, qq_one_lt_iff hm]
+
+lemma yS_even (p : Fin (m + 1)) {s : ℕ} (hs : s ≤ w.length) :
+    yS w (2 * s) p = -lvl (prefixPerm w s p) := by
+  unfold yS; rw [min_eq_left (by omega), y_even]
+
+lemma yS_odd (p : Fin (m + 1)) {s : ℕ} (hs : s < w.length) :
+    yS w (2 * s + 1) p = (pertYZ w (1 / 4) s (prefixPerm w s p) 1 0).1 := by
+  unfold yS; rw [min_eq_left (by omega), y_odd]
+
+section slot
+
+variable {s : ℕ} (hs : s < w.length)
+
+/-- The middle `y` of each strand position of slot `s`. -/
+lemma mid_lo : (pertYZ w (1 / 4) s (loIdx (w.get ⟨s, hs⟩).gen) 1 0).1 =
+    -((w.get ⟨s, hs⟩).gen.val + 1 : ℝ) - 3 / 4 := by
+  rw [pertYZ_lo hs]; simp only [one_ne_zero, if_false]; ring
+
+lemma mid_hi : (pertYZ w (1 / 4) s (hiIdx (w.get ⟨s, hs⟩).gen) 1 0).1 =
+    -((w.get ⟨s, hs⟩).gen.val + 1 : ℝ) - 1 / 4 := by
+  rw [pertYZ_hi hs]; simp only [one_ne_zero, if_false]; ring
+
+lemma mid_other {q : Fin (m + 1)} (h1 : q ≠ loIdx (w.get ⟨s, hs⟩).gen)
+    (h2 : q ≠ hiIdx (w.get ⟨s, hs⟩).gen) : (pertYZ w (1 / 4) s q 1 0).1 = -lvl q := by
+  rw [pertYZ_other hs _ _ _ h1 h2]
+
+/-- **In the first half of slot `s` exactly the strand at the lower position swaps outwards past the
+strand at the upper one.** -/
+lemma swaps_first_iff (a b : Fin (m + 1)) :
+    AngRead.Swaps (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) (2 * s) a b ↔
+      prefixPerm w s a = loIdx (w.get ⟨s, hs⟩).gen ∧
+        prefixPerm w s b = hiIdx (w.get ⟨s, hs⟩).gen := by
+  rw [swaps_strip_iff w hc (by omega), yS_even w a hs.le, yS_even w b hs.le, yS_odd w a hs,
+    yS_odd w b hs]
+  generalize prefixPerm w s a = qa
+  generalize prefixPerm w s b = qb
+  have hlo := lvl_lo hs
+  have hhi := lvl_hi hs
+  set lo := loIdx (w.get ⟨s, hs⟩).gen
+  set hi := hiIdx (w.get ⟨s, hs⟩).gen
+  have cls : ∀ q : Fin (m + 1), q = lo ∨ q = hi ∨ (q ≠ lo ∧ q ≠ hi) := by
+    intro q; by_cases a : q = lo <;> by_cases b : q = hi <;> tauto
+  have hne : lo ≠ hi := loIdx_ne_hiIdx _
+  rcases cls qa with rfl | rfl | ⟨h1, h2⟩ <;> rcases cls qb with rfl | rfl | ⟨h1', h2'⟩
+  · simp only [true_and]; constructor
+    · rintro ⟨e, -⟩; exact absurd e (lt_irrefl _)
+    · intro e; exact absurd e hne
+  · simp only [true_and, iff_true]; rw [mid_lo, mid_hi]; constructor <;> linarith
+  · simp only [true_and, h2', iff_false]; rw [mid_lo, mid_other w hs h1' h2']
+    rintro ⟨e1, e2⟩; rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · simp only [hne.symm, false_and, iff_false]; rw [mid_hi, mid_lo]
+    rintro ⟨e1, e2⟩; linarith
+  · simp only [hne.symm, false_and, iff_false]
+    rintro ⟨e, -⟩; exact lt_irrefl _ e
+  · simp only [hne.symm, false_and, iff_false]; rw [mid_hi, mid_other w hs h1' h2']
+    rintro ⟨e1, e2⟩; rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · simp only [h1, false_and, iff_false]; rw [mid_other w hs h1 h2, mid_lo]
+    rintro ⟨e1, e2⟩; rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · simp only [h1, false_and, iff_false]; rw [mid_other w hs h1 h2, mid_hi]
+    rintro ⟨e1, e2⟩; rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · simp only [h1, false_and, iff_false]; rw [mid_other w hs h1 h2, mid_other w hs h1' h2']
+    rintro ⟨e1, e2⟩; linarith
+
+include hs in
+/-- **No pair swaps in the second half of slot `s`.** -/
+lemma not_swaps_second (a b : Fin (m + 1)) :
+    ¬ AngRead.Swaps (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) (2 * s + 1) a b := by
+  rw [swaps_strip_iff w hc (by omega), yS_odd w a hs, yS_odd w b hs,
+    show 2 * s + 1 + 1 = 2 * (s + 1) by ring, yS_even w a (by omega), yS_even w b (by omega),
+    prefixPerm_succ w hs, prefixPerm_succ w hs]
+  generalize prefixPerm w s a = qa
+  generalize prefixPerm w s b = qb
+  have hlo := lvl_lo hs
+  have hhi := lvl_hi hs
+  set lo := loIdx (w.get ⟨s, hs⟩).gen
+  set hi := hiIdx (w.get ⟨s, hs⟩).gen
+  have cls : ∀ q : Fin (m + 1), q = lo ∨ q = hi ∨ (q ≠ lo ∧ q ≠ hi) := by
+    intro q; by_cases a : q = lo <;> by_cases b : q = hi <;> tauto
+  have slo : crossingSwap (w.get ⟨s, hs⟩) lo = hi := by simp [crossingSwap, lo, hi]
+  have shi : crossingSwap (w.get ⟨s, hs⟩) hi = lo := by simp [crossingSwap, lo, hi]
+  have soth : ∀ q, q ≠ lo → q ≠ hi → crossingSwap (w.get ⟨s, hs⟩) q = q := fun q h1 h2 => by
+    simp only [crossingSwap]; exact Equiv.swap_apply_of_ne_of_ne h1 h2
+  rintro ⟨e1, e2⟩
+  rcases cls qa with rfl | rfl | ⟨h1, h2⟩ <;> rcases cls qb with rfl | rfl | ⟨h1', h2'⟩
+  all_goals first
+    | exact lt_irrefl _ e1
+    | skip
+  · rw [mid_lo, mid_hi] at e1; linarith
+  · rw [mid_lo, mid_other w hs h1' h2'] at e1; rw [slo, soth _ h1' h2'] at e2
+    rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · rw [mid_hi, mid_lo] at e1; rw [shi, slo] at e2; linarith
+  · rw [mid_hi, mid_other w hs h1' h2'] at e1; rw [shi, soth _ h1' h2'] at e2
+    rcases lvl_far hs h1' h2' with hh | hh <;> linarith
+  · rw [mid_other w hs h1 h2, mid_lo] at e1; rw [soth _ h1 h2, slo] at e2
+    rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · rw [mid_other w hs h1 h2, mid_hi] at e1; rw [soth _ h1 h2, shi] at e2
+    rcases lvl_far hs h1 h2 with hh | hh <;> linarith
+  · rw [mid_other w hs h1 h2, mid_other w hs h1' h2'] at e1
+    rw [soth _ h1 h2, soth _ h1' h2'] at e2; linarith
+
+end slot
+
+end Bridge.BentWord
+
+end QOU.MathlibExt.PL
