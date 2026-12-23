@@ -1,5 +1,7 @@
 import MathlibExt.LinkDiagramTurnSlide
 import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.FreeMonoid.Basic
+import Mathlib.GroupTheory.Congruence.Defs
 
 /-!
 # Braid words as codes, level by level
@@ -1272,6 +1274,122 @@ theorem loc_clo (u w w' v : List (Option (Fin m × Bool))) (hw : 0 < w.length) (
   · funext p
     show spl L a n n' (a + n') p = Sum.inl (can L (a + n) p)
     rw [spl, if_neg (lt_irrefl _), Nat.add_sub_cancel]
+
+/-! ### Words up to local moves -/
+
+/-- **Joins along a row compose.** -/
+theorem mrgRow [Fintype E] (R : Code E) (S : List (Fin (m + 1))) (hS : S.Nodup) (A M C : Fin (m + 1) → E)
+    (t t' : ℤ) (hinj : ∀ p ∈ S, ∀ q ∈ S, M p = M q → p = q) (hR : ∀ p ∈ S, ¬ R.Occurs (M p))
+    (hA : ∀ p ∈ S, ∀ q ∈ S, M p ≠ A q) (hC : ∀ p ∈ S, ∀ q ∈ S, M p ≠ C q) :
+    ReidemeisterEquiv
+      ⟨E, R + cd 0 ↑(S.map fun p => (A p, M p, t)) + cd 0 ↑(S.map fun p => (M p, C p, t'))⟩
+      ⟨E, R + cd 0 ↑(S.map fun p => (A p, C p, t + t'))⟩ := by
+  induction S generalizing R with
+  | nil => exact .of_eq (.refl _) (code_ext (by simp [cd]) (by simp [cd])) rfl
+  | cons p S ih =>
+    simp only [List.nodup_cons] at hS
+    simp only [List.mem_cons, forall_eq_or_imp] at hinj hR hA hC
+    have hq : ∀ q ∈ S, M p ≠ M q := fun q hq e => hS.1 (hinj.1.2 q hq e ▸ hq)
+    set R' := R + cd 0 ↑(S.map fun p => (A p, M p, t)) + cd 0 ↑(S.map fun p => (M p, C p, t'))
+    have hp : ¬ R'.Occurs (M p) := by
+      intro h
+      rw [occurs_add, occurs_add] at h
+      rcases h with (h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩) | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+      · exact hR.1 h
+      · simp [cd] at h
+      · simp only [cd, Multiset.mem_coe, List.mem_map] at hj
+        obtain ⟨q, hqS, rfl⟩ := hj
+        rcases hm with hm | hm
+        · exact hA.1.2 q hqS hm.symm
+        · exact hq q hqS hm.symm
+      · simp [cd] at h
+      · simp only [cd, Multiset.mem_coe, List.mem_map] at hj
+        obtain ⟨q, hqS, rfl⟩ := hj
+        rcases hm with hm | hm
+        · exact hq q hqS hm.symm
+        · exact hC.1.2 q hqS hm.symm
+    have st := mrg R' (A p) (M p) (C p) t t' _ rfl hp hA.1.1 hC.1.1
+    refine (st.of_eq (code_ext (by simp [R', cd]) (by
+      simp [R', cd, ← Multiset.cons_coe, ← Multiset.singleton_add, Multiset.insert_eq_cons]; abel)) rfl).trans ?_
+    have ih' := ih (R + cd 0 {(A p, C p, t + t')}) hS.2 (fun a ha b hb => hinj.2 a ha |>.2 b hb)
+      (fun q hq h => by
+        rw [occurs_add] at h
+        rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+        · exact hR.2 q hq h
+        · simp [cd] at h
+        · simp only [cd, Multiset.mem_singleton] at hj; subst hj
+          rcases hm with hm | hm
+          · exact (hA.2 q hq).1 hm.symm
+          · exact (hC.2 q hq).1 hm.symm)
+      (fun a ha b hb => (hA.2 a ha).2 b hb) (fun a ha b hb => (hC.2 a ha).2 b hb)
+    exact ih'.of_eq (code_ext (by simp [R', cd]) (by simp [R', cd]; abel))
+      (code_ext (by simp [cd]) (by simp [cd, ← Multiset.cons_coe, ← Multiset.singleton_add]; abel))
+
+/-- **An empty closure level goes**: the closure of the word with one empty level is the closure of
+the empty word. -/
+theorem cloEq_none_nil : CloEq (m := m) [none] [] := by
+  have st := mrgRow (cd 0 0 : Code (Fin 2 × Fin (m + 1))) (List.finRange (m + 1)) (List.nodup_finRange _)
+    (can 1 0) (can 1 1) (can 1 0) 0 1 (fun p _ q _ e => (Prod.mk.inj e).2)
+    (fun p _ h => by rcases h with ⟨_, h, _⟩ | ⟨_, h, _⟩ <;> simp [cd] at h)
+    (fun p _ q _ e => by simp [can, Prod.ext_iff] at e) (fun p _ q _ e => by simp [can, Prod.ext_iff] at e)
+  let f : Fin 1 × Fin (m + 1) → Fin 2 × Fin (m + 1) := fun kp => (Fin.castSucc kp.1, kp.2)
+  have hf : Function.Injective f := fun x y e => Prod.ext (Fin.castSucc_injective _ (Prod.mk.inj e).1)
+    (Prod.mk.inj e).2
+  have em := ReidemeisterEquiv.of_move (Move.embed ⟨f, hf⟩ (cc (m := m) []))
+  refine (st.of_eq ?_ ?_).trans em.symm
+  · show wc [none] (can 1) + ic 1 (can 1 1) (can 1 0) = _
+    have : wc [none] (can (m := m) 1) = ic 0 (can 1 0) (can 1 1) + cd 0 0 := rfl
+    rw [this, ic_eq, ic_eq]
+    exact code_ext (by simp [cd]) (by simp [cd])
+  · show _ = (wc [] (can 0) + ic 1 (can 0 0) (can 0 0)).map f
+    rw [map_add, ic_map, ic_eq]
+    have hc : f ∘ can (m := m) 0 0 = can 1 0 := funext fun p => by simp [f, can]
+    rw [hc]
+    exact code_ext (by simp [cd, wc, Code.map]) (by simp [cd, wc, Code.map])
+
+/-- The local moves between words. -/
+inductive LocRel : List (Option (Fin m × Bool)) → List (Option (Fin m × Bool)) → Prop
+  | noneNil : LocRel [none] []
+  | cancel (i : Fin m) (s : Bool) : LocRel [some (i, s), some (i, !s)] [none]
+  | far (i j : Fin m) (b c : Bool) (h : i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) :
+      LocRel [some (i, b), some (j, c)] [some (j, c), some (i, b)]
+  | braid (i j : Fin m) (h : j.val = i.val + 1) :
+      LocRel [some (i, true), some (j, true), some (i, true)] [some (j, true), some (i, true), some (j, true)]
+
+/-- A local move in any context gives equivalent closures. -/
+theorem cloEq_ctx {x y : List (Option (Fin m × Bool))} (h : LocRel x y) (u v : List (Option (Fin m × Bool))) :
+    CloEq (u ++ x ++ v) (u ++ y ++ v) := by
+  cases h with
+  | cancel i s => exact loc_clo u _ _ v (by simp) (by simp) (loc_cancel i s)
+  | far i j b c h => exact loc_clo u _ _ v (by simp) (by simp) (loc_far i j b c h)
+  | braid i j h => exact loc_clo u _ _ v (by simp) (by simp) (loc_braid i j h)
+  | noneNil =>
+    rcases v with _ | ⟨z, v⟩
+    · rcases u.eq_nil_or_concat with rfl | ⟨u, z, rfl⟩
+      · exact cloEq_none_nil
+      · have := loc_clo u [z, none] [z] [] (by simp) (by simp) (loc_none_right z)
+        simpa using this
+    · have := loc_clo u [none, z] [z] v (by simp) (by simp) (loc_none_left z)
+      simpa using this
+
+/-- The relation of local moves on the free monoid of letters. -/
+def locR (x y : FreeMonoid (Option (Fin m × Bool))) : Prop := LocRel x.toList y.toList
+
+/-- **Words that agree up to local moves have equivalent closures.** -/
+theorem cloEq_of_conGen {x y : FreeMonoid (Option (Fin m × Bool))} (h : conGen locR x y) :
+    ∀ u v, CloEq (u ++ x.toList ++ v) (u ++ y.toList ++ v) := by
+  induction h with
+  | of x y h => exact fun u v => cloEq_ctx h u v
+  | refl x => exact fun u v => ReidemeisterEquiv.refl _
+  | symm _ ih => exact fun u v => (ih u v).symm
+  | trans _ _ ih ih' => exact fun u v => (ih u v).trans (ih' u v)
+  | mul _ _ ih ih' =>
+    intro u v
+    rename_i a b c d _ _
+    have h1 := ih u (c.toList ++ v)
+    have h2 := ih' (u ++ b.toList) v
+    simp only [FreeMonoid.toList_mul, List.append_assoc] at h1 h2 ⊢
+    exact h1.trans h2
 
 end Markov
 
