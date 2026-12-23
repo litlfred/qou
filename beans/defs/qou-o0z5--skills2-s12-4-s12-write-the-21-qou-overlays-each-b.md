@@ -9,7 +9,7 @@ tags:
     - migration
     - skills2
 created_at: 2026-10-04T16:35:51Z
-updated_at: 2026-12-23T07:40:42Z
+updated_at: 2026-12-23T07:50:50Z
 parent: qou-7vh1
 ---
 
@@ -32,3 +32,5 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 
 ## 2026-12-23 claimed (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
 About 60 files in skills/local/ still repeat a platform skill. Issue #18104. 11 are rewritten as overlays (category-theory, content-block-review, proof-conciseness, proof-editor, proof-exposition-review, build-docs, lean-substantive-pass, proof-gap-audit, proof-integration-watcher, proof-simplifier, remark-audit), each compared line by line with the old copy. Waiting for a free branch; patches in /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/.
+
+2026-12-23 07:52Z, thread 'Clear the stabilization platform chores' (R5-N4), issue #18104. 26 local skills are now overlays that keep only what is qou's (842 lines added, 6,066 removed in all), local only until PR #18096 merges; backup /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/overlays-26.patch. Measured on the rest: of the files that share a name with a platform skill, about nine still repeat platform text in part (lean-witness-audit, witnessed-values, md-authoring, markdown-render-check, verify-local-substrate, critical-path-analysis, bib-qa, document-intake, lean-proof-vacuity-audit). In the others, 80% or more of the lines are qou's own, so they are not copies. Not yet done: the Recycle Bin copies of the old text.
