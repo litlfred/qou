@@ -57,8 +57,8 @@ the merged modules, not a chosen parameter. -/
 theorem channelWeight_derived :
     3 * y2 (1 : ℝ) + 1 * y11 (1 : ℝ) = 5 / 2 ∧ (∑ j : Fin 4, weightProfile j) = 5 / 2 := by
   have h : IsUnit (2 : ℝ) := two_ne_zero.isUnit
-  refine ⟨by linear_combination (3 / 4 : ℝ) * four_mul_y2_at_one h
-    + (1 / 4 : ℝ) * four_mul_y11_at_one h, ?_⟩
+  refine ⟨by linear_combination (3 / 4 : ℝ) * y2_at_one h
+    + (1 / 4 : ℝ) * y11_at_one h, ?_⟩
   rw [Fin.sum_univ_four]
   norm_num [weightProfile]
 

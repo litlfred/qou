@@ -1,6 +1,7 @@
 import MathlibExt.QPochhammer
 import QOU.Core.RingInverse
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -38,6 +39,20 @@ theorem isUnit_qPochhammerDiag_iff (q : R) (n : ℕ) :
   | zero => simp [qPochhammerDiag_zero]
   | succ m ih =>
     rw [qPochhammerDiag_succ_q, IsUnit.mul_iff, ih, Nat.forall_lt_succ_right]
+
+/-- For `q > 1` in an ordered ring, every factor `1 − q^{n+1}` is nonzero. -/
+theorem one_sub_pow_succ_ne_zero {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (n : ℕ) : (1 : K) - q ^ (n + 1) ≠ 0 :=
+  sub_ne_zero.mpr (one_lt_pow₀ hq n.succ_ne_zero).ne
+
+/-- `(q;q)_n ≠ 0` for `q > 1` in an ordered ring (no root-of-unity vanishing). -/
+theorem qPochhammerDiag_ne_zero {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (n : ℕ) : qPochhammerDiag q n ≠ 0 := by
+  induction n with
+  | zero => rw [qPochhammerDiag_zero]; exact one_ne_zero
+  | succ m ih =>
+    rw [qPochhammerDiag_succ_q]
+    exact mul_ne_zero ih (one_sub_pow_succ_ne_zero hq m)
 
 /-- **Standard q-Pascal** for the `(q;q)` Gaussian binomial (`m`-parametrised, `n = k+1+m`):
 `[k+m+2 choose k+1]_q = [k+1+m choose k]_q + q^{k+1}·[k+1+m choose k+1]_q`, over any

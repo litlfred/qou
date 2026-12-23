@@ -65,7 +65,7 @@ theorem weights_normalized (q : R) (h : IsUnit (q ^ 2 + 1)) : y2 q + y11 q = 1 :
 
 /-- Value identity, symmetric channel: `4·y₂(1) = 3` — the T1 Chevalley–Weil
 moving dimension 3 over the genus g = 4.  Only `2` has to be a unit. -/
-theorem four_mul_y2_at_one (h : IsUnit (2 : R)) : 4 * y2 (1 : R) = 3 := by
+theorem y2_at_one (h : IsUnit (2 : R)) : 4 * y2 (1 : R) = 3 := by
   have e := Ring.mul_inverse_cancel _ h
   unfold y2
   rw [show (1 : R) ^ 2 + 1 = 2 by norm_num]
@@ -73,7 +73,7 @@ theorem four_mul_y2_at_one (h : IsUnit (2 : R)) : 4 * y2 (1 : R) = 3 := by
 
 /-- Value identity, antisymmetric channel: `4·y₁₁(1) = 1` — the T1 invariant
 dimension 1 over the genus g = 4. -/
-theorem four_mul_y11_at_one (h : IsUnit (2 : R)) : 4 * y11 (1 : R) = 1 := by
+theorem y11_at_one (h : IsUnit (2 : R)) : 4 * y11 (1 : R) = 1 := by
   have e := Ring.mul_inverse_cancel _ h
   unfold y11
   rw [show (1 : R) ^ 2 + 1 = 2 by norm_num]
