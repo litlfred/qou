@@ -1,7 +1,4 @@
-import MathlibExt.ChartDenominator
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Compactification.OnePoint.Basic
+import QOU.Transcendental.MathlibExt.SphereChart.Sphere
 
 /-!
 # ℝ³ in the three-sphere: `coord_sq`
@@ -17,9 +14,6 @@ set_option autoImplicit false
 open Metric Set Topology
 
 namespace MathlibExt.SphereChart
-
-/-- The three-sphere in `ℂ²`. -/
-abbrev S3 := sphere (0 : WithLp 2 (ℂ × ℂ)) 1
 
 /-- **Inverse stereographic projection** `ℝ³ → S³ ⊂ ℂ²`. The unit circle in the plane `x₂ = 0` goes onto the great circle
 `{b = 0}`, and the plane `x₂ = 0` goes to `Re b = 0`. -/

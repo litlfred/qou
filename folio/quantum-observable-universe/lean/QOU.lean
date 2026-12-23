@@ -573,6 +573,7 @@ import QOU.BraidsAndKnots.ConnectedSum.EachGeneratorOnce
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossingUnlink
 import BraidKnotOctonion.Topology.PL.BraidClosureSplit
 import QOU.Transcendental.MathlibExt.SphereChart.CoordSq
+import QOU.Transcendental.MathlibExt.SphereChart.Sphere
 import QOU.Transcendental.MathlibExt.SphereChart.ImLtOne
 import QOU.Transcendental.MathlibExt.SphereChart.ContinuousDen
 import QOU.Transcendental.MathlibExt.SphereChart.IsEmbeddingChart
