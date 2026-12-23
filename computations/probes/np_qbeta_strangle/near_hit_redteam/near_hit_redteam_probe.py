@@ -59,9 +59,35 @@ def rel(x, ref=None):
     return x / ref - 1
 
 
+def _sum_atan_geom(start_val, ratio):
+    """Sum_{r>=0} atan(start_val * ratio^r) with proved tail bound <= start_val * ratio^{R+1} / (1 - ratio)."""
+    tol = mp.mpf(10) ** (-(mp.dps + 5))
+    total = mp.mpf(0)
+    x = start_val
+    while True:
+        total += mp.atan(x)
+        x *= ratio
+        if x / (1 - ratio) < tol:
+            break
+    return total
+
+
+def _sum_neg_half_log1p_geom(start_val, ratio):
+    """Sum_{r>=0} -log(1 + start_val * ratio^r) / 2 with proved tail bound <= start_val * ratio^{R+1} / (2 (1 - ratio))."""
+    tol = mp.mpf(10) ** (-(mp.dps + 5))
+    total = mp.mpf(0)
+    x = start_val
+    while True:
+        total -= mp.log(1 + x) / 2
+        x *= ratio
+        if x / (2 * (1 - ratio)) < tol:
+            break
+    return total
+
+
 print("=== A. Recompute the two near hits ===")
 Qa = 2 * (G8 * me) * L
-weyl = mp.nsum(lambda r: mp.atan(q ** (-(r + mp.mpf(1) / 2))), [0, mp.inf])
+weyl = _sum_atan_geom(q ** (-mp.mpf(1) / 2), qi)
 Gs = (s - 1 / s) * weyl
 Qb = 2 * (8 * Gs * me) * L
 print(f"q0 = {ns(q, 20)}   ln q0 = {ns(L, 15)}   s - 1/s = {ns(s - 1/s, 15)}")
@@ -69,8 +95,8 @@ print(f"(a) 2*8G*m_e*ln q0          = {ns(Qa, 15)} MeV  err {ns(rel(Qa)*M6, 8)} 
 print(f"    G_q^sinh = {ns(Gs, 15)}  (G = {ns(G, 15)}, ratio {ns(Gs/G, 12)})")
 print(f"(b) 2*8*G_q^sinh*m_e*ln q0  = {ns(Qb, 15)} MeV  err {ns(rel(Qb)*M6, 8)} ppm  [ACCURACY 0.78156, -988.65 ppm]")
 print(f"    (b)/(a) - 1 = {ns(Qb/Qa - 1, 8)}  -> the q-deformation moves the residual by {ns((Qb-Qa)/Qexp*M6, 6)} ppm of 1194")
-# Riemann-sum check: tau*sum atan(e^{-tau(r+1/2)}) -> int_0^inf atan(e^-y) dy = G
-print(f"    classical-limit check: int_0^inf atan(e^-y) dy = {ns(mp.quad(lambda y: mp.atan(mp.e**(-y)), [0, mp.inf]), 15)} (= G)")
+# Exact closed form via u = e^{-y}: int_0^inf atan(e^-y) dy = int_0^1 atan(u)/u du = Im(Li_2(i)) = G
+print(f"    classical-limit check: int_0^inf atan(e^-y) dy = {ns(mp.im(mp.polylog(2, 1j)), 15)} (= G)")
 
 print("\n=== B. Normaliser family for (b), conditional on 8G and the Weyl midpoint shift ===")
 tau = L
@@ -91,8 +117,8 @@ for d, k, Qn, bo in sorted(rows):
 bo_sorted = [k for d, k, Qn, bo in sorted(rows) if bo]
 print(f"  rank of scored arm among bar-odd normalisers by |err|: {bo_sorted.index('s - 1/s  (2 sinh tau/2) [SCORED]') + 1} of {len(bo_sorted)}")
 # arms computed in PR #10880 (producer section 5)
-im_p = mp.pi / 4 + mp.nsum(lambda r: mp.atan(qi ** r), [1, mp.inf])
-re_p = -mp.log(2) / 2 + mp.nsum(lambda r: -mp.log(1 + qi ** (2 * r)) / 2, [1, mp.inf])
+im_p = mp.pi / 4 + _sum_atan_geom(qi, qi)
+re_p = -mp.log(2) / 2 + _sum_neg_half_log1p_geom(qi ** 2, qi ** 2)
 ab_p = mp.sqrt(re_p ** 2 + im_p ** 2)
 pr = {
     "Weyl, s-1/s [scored]": 16 * (s - 1 / s) * weyl * me * L,

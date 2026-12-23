@@ -116,10 +116,9 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 
 DPS = 50
-mp.dps = DPS
-
-Q0_MP = mpf(str(Q0_STR))
-Q0_INV_MP = mpf(1) / Q0_MP
+with mp.workdps(max(70, DPS, mp.dps)):
+    Q0_MP = mpf(str(Q0_STR))
+    Q0_INV_MP = mpf(1) / Q0_MP
 
 
 def _phi_q_product_mpfr(v, max_iter: int = 2000):
@@ -404,6 +403,11 @@ def _trace_phi_q_legacy(z_val: float) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(70, DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 100)
     print("PROTON RESIDUAL ROOT-CAUSE DIAGNOSTIC (Phase 1, 1ppb plan)")
     print("=" * 100)

@@ -12,10 +12,9 @@
   ],
   "label": "prop:reeb-turing-completeness-classical",
   "kind": "proposition",
-  "title": "Classical Turing-completeness of steady Euler / Reeb flows (Cardona–Miranda–Peralta-Salas–Presas)",
+  "title": "Reeb flows on the 3-sphere are Turing complete",
   "cites": [
-    "references/cardona2021",
-    "references/cardona2023"
+    "references/cardona2021"
   ],
   "tags": [
     "reeb-flow",
@@ -25,7 +24,7 @@
     "undecidability",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.InformationTheory.turing_complete_flow",
+  "leanRef": "qou:QOU.InformationTheory.reeb_turing_completeness",
   "text": "reeb-turing-completeness-classical.md",
   "provenance": "authored"
 }

@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.QIntegerCanonical
 # QOU.BraidKnot.volume_perturbation
 
 Canonical Lean for content block
-[`rem:volume-perturbation-formula`](quantum-observable-universe/mass-theory/volume-perturbation-formula.md).
+[`rem:volume-perturbation-formula`](quantum-observable-universe/mass-habiro-plancherel/volume-perturbation-formula.md).
 
 **Proposition.** The vertex volume perturbation on going from `H_k` to
 `H_{k+1}` is
@@ -87,7 +87,7 @@ class VolumePerturbationContext (K : Type*) [CommRing K] where
 /-- **Volume perturbation formula** ([`rem:volume-perturbation-formula`]).
     Derived by combining the Markov stabilization peel (`markov_peel_factor`)
     with the figure-eight strand amplitude (`strand_amplitude_eq`). -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/volume-perturbation-formula.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/volume-perturbation-formula.md
 theorem volume_perturbation [ctx : VolumePerturbationContext K] :
     ∀ k : ℕ, 4 ≤ k →
       ctx.δΦ k = ctx.z ^ 2 * ctx.Vol_41 * qIntSym ctx.q ((k : ℤ) - 3) := by

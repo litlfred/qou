@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-10T19:47:00.466887+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "computedAt": "2026-12-22T22:29:56.668548+00:00",
+  "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
   "assertions": [
     {
       "name": "symbolic_omega_k_rational_prefactors_and_galois_parity_k1_to_9",
@@ -46,27 +46,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 55,
   "computation": "all-orders-kashaev-saddle-and-knot-cuts-probe",
   "scriptFile": "all_orders_kashaev_saddle_and_knot_cuts_probe.py",
-  "scriptHash": "e54ea8cb0047",
-  "scriptCommitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "scriptHash": "e5ab55795240",
+  "scriptCommitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 220,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 160,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

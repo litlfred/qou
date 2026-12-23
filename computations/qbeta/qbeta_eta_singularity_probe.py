@@ -63,7 +63,9 @@ from _precision import set_compute_dps  # noqa: E402
 import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
-from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
+from fractions import Fraction  # noqa: E402
+from flint import acb, arb, fmpq  # noqa: E402
+from certified_roots import bracket_real_root, poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
@@ -217,50 +219,85 @@ def main() -> int:
         # used only for |t| comparisons.
         return mp.power(O_s(s) / ell_n, mp.mpf(2) / 3)
 
-    def dO(s, h=mp.mpf("1e-12")):
-        return (O_s(s + h) - O_s(s - h)) / (2 * h)
+    # Certified LEG-2 root locators:
+    # (a, b) Along the unit circle q = 1 + s = e^{i theta} (theta > 0), R(1/q) = conj(R(q)),
+    # so O(e^{i theta} - 1) = i * Im(log R(e^{i theta})) is purely imaginary and its derivative
+    # d/dtheta Im(log R(e^{i theta})) is real (computed via exact dual numbers in Arb acb).
+    # Zeros of O and O' on |q|=1 are certified by proved sign-change rational brackets
+    # (`certified_roots.bracket_real_root`).
+    # (c) dnet_reg(q) = P(q) / Q(q) is an exact rational function over Q; its zeros are
+    # certified algebraically via `certified_roots.poly_roots`.
+    dnet_num, dnet_den = sp.fraction(sp.together(dnet_reg))
+    p_num = sp.Poly(sp.expand(dnet_num), q)
+    p_den = sp.Poly(sp.expand(dnet_den), q)
+    num_cs = [Fraction(int(c.p), int(c.q)) for c in p_num.all_coeffs()]
+    den_cs = [Fraction(int(c.p), int(c.q)) for c in p_den.all_coeffs()]
 
-    # grid-scan the upper annulus for |O| minima (mechanism a) and |O'| minima (b)
-    def scan(fn, rlo=0.10, rhi=0.45, nr=24, nth=48):
-        seeds = []
-        vals = {}
-        import math
-        for i in range(nr + 1):
-            r = rlo + (rhi - rlo) * i / nr
-            for j in range(1, nth):
-                th = math.pi * j / nth
-                s = mp.mpc(r * math.cos(th), r * math.sin(th))
-                try:
-                    vals[(i, j)] = (s, abs(fn(s)))
-                except Exception:  # noqa: BLE001
-                    continue
-        # local minima on the grid
-        for (i, j), (s, v) in vals.items():
-            nb = [vals.get((i + di, j + dj)) for di in (-1, 0, 1) for dj in (-1, 0, 1)
-                  if (di, dj) != (0, 0)]
-            nb = [x for x in nb if x is not None]
-            if nb and all(v <= x[1] for x in nb) and v < 0.5:
-                seeds.append(s)
+    def _d_add(u, v): return (u[0] + v[0], u[1] + v[1])
+    def _d_sub(u, v): return (u[0] - v[0], u[1] - v[1])
+    def _d_mul(u, v): return (u[0] * v[0], u[0] * v[1] + u[1] * v[0])
+    def _d_div(u, v): return (u[0] / v[0], (u[1] * v[0] - u[0] * v[1]) / (v[0] * v[0]))
+    def _d_sqrt(u):
+        s_ = u[0].sqrt()
+        return (s_, u[1] / (2 * s_))
+    def _d_cos(u): return (u[0].cos(), -u[0].sin() * u[1])
+    def _d_poly(cs, u):
+        v, dv = acb(0), acb(0)
+        for c in cs:
+            v, dv = v * u[0] + acb(arb(fmpq(c.numerator, c.denominator))), dv * u[0] + v * u[1]
+        return (v, dv)
+
+    def _logR_and_dtheta(th: arb):
+        qq = (acb(0, 1) * acb(th)).exp()
+        Q = (qq, acb(0, 1) * qq)
+        Q2 = _d_mul(Q, Q)
+        Q3 = _d_mul(Q2, Q)
+        Q4 = _d_mul(Q2, Q2)
+        one = (acb(1), acb(0))
+        two = (acb(2), acb(0))
+        zq = _d_div(_d_sqrt(Q), _d_add(Q, one))
+        bq = _d_div(_d_sqrt(_d_add(_d_add(Q4, Q2), one)), _d_add(Q2, one))
+        hq = _d_sub(Q, _d_div(one, Q))
+        qm1_q = _d_div(_d_sub(Q, one), Q)
+        utq = _d_mul(Q, _d_mul(bq, _d_mul(qm1_q, qm1_q)))
+        aq = _d_div(_d_sub(_d_mul(_d_sub(zq, one), hq), utq), two)
+        QAq = _d_div(_d_mul(_d_sub(_d_add(_d_mul(two, Q), one), Q2), _d_add(Q, one)),
+                     _d_mul(two, Q3))
+        dval = _d_div(_d_poly(num_cs, Q), _d_poly(den_cs, Q))
+        Rq_d = _d_div(_d_mul((acb(sgn), acb(0)), _d_div(dval, Q)), _d_mul(QAq, _d_cos(aq)))
+        return Rq_d[0].log().imag, (Rq_d[1] / Rq_d[0]).imag
+
+    def scan_unit_circle(fn_arb, th_lo_num=10, th_hi_num=48, denom=100):
         roots = []
-        for s0 in seeds:
+        for k in range(th_lo_num, th_hi_num):
+            lo, hi = Fraction(k, denom), Fraction(k + 1, denom)
             try:
-                r_ = mp.findroot(fn, s0, maxsteps=60)
-                if r_.imag > 1e-6 and mp.mpf("0.02") < abs(r_) < mp.mpf("0.9"):
-                    if all(abs(r_ - r2) > 1e-6 for r2 in roots):
-                        roots.append(r_)
-            except Exception:  # noqa: BLE001
+                th = bracket_real_root(fn_arb, lo, hi, dps=40)
+            except ValueError:
                 continue
+            r_ = mp.expj(th) - 1
+            if r_.imag > 1e-6 and mp.mpf("0.10") <= abs(r_) <= mp.mpf("0.45"):
+                if all(abs(r_ - r2) > 1e-6 for r2 in roots):
+                    roots.append(r_)
         return sorted(roots, key=lambda r_: abs(r_))
 
     print("\n  LEG-2 mechanism scan (upper half-annulus, conjugates implied):")
-    zeros_O = scan(O_s)
+    zeros_O = scan_unit_circle(lambda th: _logR_and_dtheta(th)[0])
     print(f"  (a) zeros of O(s):      {[mp.nstr(r, 8) for r in zeros_O[:4]]}")
-    zeros_dO = scan(dO)
+    zeros_dO = scan_unit_circle(lambda th: _logR_and_dtheta(th)[1])
     zeros_dO = [r for r in zeros_dO if all(abs(r - z) > 1e-5 for z in zeros_O)]
     print(f"  (b) zeros of O'(s)\\(a): {[mp.nstr(r, 8) for r in zeros_dO[:4]]}")
-    zeros_net, zeros_net_bar = [], []
-    zeros_net = scan(lambda s: dnet_f(1 + s))
-    zeros_net_bar = scan(lambda s: dnet_f(1 / (1 + s)))
+    dnet_q_roots = poly_roots(num_cs)
+    zeros_net = sorted(
+        [r - 1 for r in dnet_q_roots
+         if (r - 1).imag > 1e-6 and mp.mpf("0.10") <= abs(r - 1) <= mp.mpf("0.45")],
+        key=lambda r_: abs(r_),
+    )
+    zeros_net_bar = sorted(
+        [1 / r - 1 for r in dnet_q_roots if r != 0
+         and (1 / r - 1).imag > 1e-6 and mp.mpf("0.10") <= abs(1 / r - 1) <= mp.mpf("0.45")],
+        key=lambda r_: abs(r_),
+    )
     print(f"  (c) dnet_reg(1+s) = 0:  {[mp.nstr(r, 8) for r in zeros_net[:4]]}")
     print(f"      dnet_reg(σ)  = 0:  {[mp.nstr(r, 8) for r in zeros_net_bar[:4]]}")
 
