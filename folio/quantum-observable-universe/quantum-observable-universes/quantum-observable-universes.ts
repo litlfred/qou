@@ -238,6 +238,8 @@ export default chapter({
         "fusion-from-simple-fundamental-object-proof",
         "kauffman-fusion",
         "kauffman-fusion-proof",
+        "strands-are-planar",
+        "strands-are-planar-proof",
         "quantum-quotient-fusion",
         "quantum-quotient-fusion-proof",
         "first-step-causal-glide-and-spiroid-opening",
