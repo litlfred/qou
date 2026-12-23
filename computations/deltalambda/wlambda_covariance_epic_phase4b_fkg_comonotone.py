@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import math
 import sys
+from fractions import Fraction
 from itertools import combinations_with_replacement
 from pathlib import Path
 
@@ -50,6 +51,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
+
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 NMAX_LSM = 9
 NMAX_COMO = 14
@@ -74,19 +80,19 @@ def hooks(l):
     return [(row - j) + (conj[j] - i) - 1 for i, row in enumerate(l) for j in range(row)]
 
 
-def fdim(l):
+def hook_prod(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return d
+
+
+def fdim(l):
+    return math.factorial(sum(l)) // hook_prod(l)
 
 
 def C2(l):
     return sum((j - i) ** 2 for i, row in enumerate(l) for j in range(row))
-
-
-def Slnh(l):
-    return sum(math.log(h) for h in hooks(l))
 
 
 def psum(l, L):
@@ -136,19 +142,22 @@ def comonotone_fraction(kmax):
     rows = []
     for k in range(3, kmax + 1):
         P = list(partitions_of(k))
+        c2s = [C2(p) for p in P]
+        hps = [hook_prod(p) for p in P]
         conc = disc = 0
         for i in range(len(P)):
             for jx in range(i + 1, len(P)):
-                dC = C2(P[i]) - C2(P[jx])
-                dS = Slnh(P[i]) - Slnh(P[jx])
-                if abs(dC) < 1e-9 or abs(dS) < 1e-12:
+                dC = c2s[i] - c2s[jx]
+                # sign(Sigma ln h(P[i]) - Sigma ln h(P[jx])) == sign(prod h(P[i]) - prod h(P[jx])) exactly
+                dH = hps[i] - hps[jx]
+                if dC == 0 or dH == 0:
                     continue
-                if dC * dS > 0:
+                if (dC > 0) == (dH > 0):
                     conc += 1
                 else:
                     disc += 1
         tot = conc + disc
-        rows.append((k, conc, disc, conc / tot if tot else 1.0))
+        rows.append((k, conc, disc, Fraction(conc, tot) if tot else Fraction(1)))
     return rows
 
 
@@ -172,8 +181,8 @@ def main() -> int:
     print(f"\nROUTE Chebyshev (comonotonicity of C₂, Σln h):")
     rows = comonotone_fraction(NMAX_COMO)
     for (kk, conc, disc, frac) in [rows[0], rows[3], rows[7], rows[-1]]:
-        print(f"   k={kk:2d}: concord={conc} discord={disc} frac={frac:.4f}")
-    not_comonotone = any(frac < 0.999 for (_k, _c, _d, frac) in rows)
+        print(f"   k={kk:2d}: concord={conc} discord={disc} frac={float(frac):.4f}")
+    not_comonotone = any(frac < Fraction(999, 1000) for (_k, _c, _d, frac) in rows)
     print(f"   NOT comonotone (some discordant pairs): {not_comonotone}  ⇒ Chebyshev ELIMINATED")
     print(f"   systematic discordant family: (m,2) vs (m,1,1)  [ΔC₂=−4 while ΔΣln h>0]")
 
@@ -207,7 +216,8 @@ def main() -> int:
         w.add_data("fkg_counterexample", {"lambda": list(wit[0]), "mu": list(wit[1]),
                                           "f_lam_f_mu": wit[4], "f_join_f_meet": wit[5]} if wit else None)
         w.add_data("fkg_eliminated", bool(fkg_elim))
-        w.add_data("comonotone_fraction_head", [[kk, round(fr, 4)] for (kk, _c, _d, fr) in rows])
+        w.add_data("comonotone_fraction_head",
+                   [[kk, fmt(mp.mpf(fr.numerator) / fr.denominator)] for (kk, _c, _d, fr) in rows])
         w.add_data("chebyshev_eliminated", bool(cheby_elim))
         w.add_data("dimension_not_sidestepped_note",
                    "Sln h = ln k! - ln f; still the log-dimension, not in algebra A")

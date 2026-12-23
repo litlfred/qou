@@ -35,7 +35,16 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
+
 NMAX = 12
+
+
+def _fr_to_mp(q: Fr) -> mp.mpf:
+    return mp.mpf(q.numerator) / q.denominator
 
 
 def partitions_of(n, m=None):
@@ -113,32 +122,33 @@ def stein_ingredients(n):
     om = {p: Fr(C2(p) - Ck2) for p in P}
     # sigma^2 = Var_P(omega3) = E_P[omega3^2]  (mean 0)
     var = sum(Pw[p] * om[p] * om[p] for p in P)
-    sigma = math.sqrt(float(var))
-    W = {p: float(om[p]) / sigma for p in P}
-    tau = 3.0 / n
+    sigma2_mp = _fr_to_mp(var)
+    sigma = mp.sqrt(sigma2_mp)
+    W = {p: _fr_to_mp(om[p]) / sigma for p in P}
+    tau = mp.mpf(3) / n
     # conditional moments of Delta W under the chain
-    m2_mean = 0.0
-    m2_sq = 0.0
-    m3_mean = 0.0
-    Wmean = sum(float(Pw[p]) * W[p] for p in P)
-    Wvar = sum(float(Pw[p]) * W[p] ** 2 for p in P) - Wmean ** 2
+    m2_mean = mp.mpf(0)
+    m2_sq = mp.mpf(0)
+    m3_mean = mp.mpf(0)
+    Wmean = sum((_fr_to_mp(Pw[p]) * W[p] for p in P), mp.mpf(0))
+    Wvar = sum((_fr_to_mp(Pw[p]) * W[p] ** 2 for p in P), mp.mpf(0)) - Wmean ** 2
     for a in P:
         row = krow(a, n, dm)
-        m2 = 0.0
-        m3 = 0.0
+        m2 = mp.mpf(0)
+        m3 = mp.mpf(0)
         for b, kab in row.items():
             dW = W[b] - W[a]
-            k = float(kab)
+            k = _fr_to_mp(kab)
             m2 += k * dW * dW
             m3 += k * abs(dW) ** 3
-        pw = float(Pw[a])
+        pw = _fr_to_mp(Pw[a])
         m2_mean += pw * m2
         m2_sq += pw * m2 * m2
         m3_mean += pw * m3
-    var_m2 = max(m2_sq - m2_mean ** 2, 0.0)
-    A = math.sqrt(var_m2) / tau
-    B = math.sqrt(m3_mean / tau)
-    return dict(sigma2=float(var), Wmean=Wmean, Wvar=Wvar, tau=tau,
+    var_m2 = max(m2_sq - m2_mean ** 2, mp.mpf(0))
+    A = mp.sqrt(var_m2) / tau
+    B = mp.sqrt(m3_mean / tau)
+    return dict(sigma2=sigma2_mp, Wmean=Wmean, Wvar=Wvar, tau=tau,
                 m2_mean=m2_mean, two_tau=2 * tau, var_m2=var_m2, m3_mean=m3_mean, A=A, B=B)
 
 
@@ -146,25 +156,28 @@ def main() -> int:
     print("=== Covariance-kernel epic (qou-x631) — Phase 6 (effective Stein) STEP 1: ω₃ marginal ===\n")
     print(" n |  Var_P(ω₃) | E[(ΔW)²]=2τ? |   A(n)     |   B(n)     | checks(W̄≈0,VarW≈1)")
     rows = []
+    tol = mp.mpf("1e-9")
     for n in range(3, NMAX + 1):
         d = stein_ingredients(n)
-        chk = abs(d['m2_mean'] - d['two_tau']) < 1e-9 and abs(d['Wmean']) < 1e-9 and abs(d['Wvar'] - 1) < 1e-9
+        chk = abs(d['m2_mean'] - d['two_tau']) < tol and abs(d['Wmean']) < tol and abs(d['Wvar'] - 1) < tol
         rows.append((n, d))
-        print(f"{n:2d} | {d['sigma2']:10.3f} | {d['m2_mean']:.4f}/{d['two_tau']:.4f} "
-              f"| {d['A']:.6f} | {d['B']:.6f} | {chk}")
+        print(f"{n:2d} | {float(d['sigma2']):10.3f} | {float(d['m2_mean']):.4f}/{float(d['two_tau']):.4f} "
+              f"| {float(d['A']):.6f} | {float(d['B']):.6f} | {chk}")
     # rate estimate: fit log A, log B vs log n over the tail
-    import math as _m
     def slope(xs, ys):
-        nk = len(xs); sx = sum(xs); sy = sum(ys)
-        sxx = sum(x * x for x in xs); sxy = sum(x * y for x, y in zip(xs, ys))
+        nk = len(xs)
+        sx = sum(xs, mp.mpf(0))
+        sy = sum(ys, mp.mpf(0))
+        sxx = sum((x * x for x in xs), mp.mpf(0))
+        sxy = sum((x * y for x, y in zip(xs, ys)), mp.mpf(0))
         return (nk * sxy - sx * sy) / (nk * sxx - sx * sx)
     tail = rows[3:]
-    lns = [_m.log(n) for (n, _d) in tail]
-    sA = slope(lns, [_m.log(d['A']) for (_n, d) in tail])
-    sB = slope(lns, [_m.log(d['B']) for (_n, d) in tail])
-    print(f"\nDecay-rate estimates (tail log-log slope):  A(n) ~ n^{sA:.2f},  B(n) ~ n^{sB:.2f}")
+    lns = [mp.log(mp.mpf(n)) for (n, _d) in tail]
+    sA = slope(lns, [mp.log(d['A']) for (_n, d) in tail])
+    sB = slope(lns, [mp.log(d['B']) for (_n, d) in tail])
+    print(f"\nDecay-rate estimates (tail log-log slope):  A(n) ~ n^{float(sA):.2f},  B(n) ~ n^{float(sB):.2f}")
     print(f"(Fulman's transposition marginal rate is n^-0.25; this is the k=3 / ω₃ analogue.)")
-    ok = all(abs(d['m2_mean'] - d['two_tau']) < 1e-9 for (_n, d) in rows)
+    ok = all(abs(d['m2_mean'] - d['two_tau']) < tol for (_n, d) in rows)
     print(f"\nEigenfunction identity E[(ΔW)²]=2τ₃ holds all n≤{NMAX}: {ok}")
     print("STEP 1 (marginal ω₃ Stein ingredients) done. STEP 2 (open): joint effective Berry–Esseen")
     print("on (ln f, ω₃) to bound the transfer-factor error below the negative main term — the kernel.")
@@ -172,7 +185,7 @@ def main() -> int:
 
     try:
         from witness_base import WitnessBuilder
-        w = WitnessBuilder("wlambda-covariance-epic-phase6-marginal-stein", engine="python-exact+float")
+        w = WitnessBuilder("wlambda-covariance-epic-phase6-marginal-stein", engine="python-exact+mpmath")
         w.set_description(
             "Phase 6 (effective-Stein program) STEP 1 of the covariance-kernel epic (qou-x631): the "
             "marginal Stein/Berry–Esseen ingredients for the 3-cycle content-spread ω₃ (Fulman "
@@ -187,10 +200,10 @@ def main() -> int:
             "wired; no c_k; L2 2/7.")
         w.add_data("tau3", "3/n")
         w.add_data("W_normalized", "W = omega3 / sqrt(Var_P(omega3))")
-        w.add_data("marginal_rate_A_loglog_slope", round(sA, 3))
-        w.add_data("marginal_rate_B_loglog_slope", round(sB, 3))
+        w.add_data("marginal_rate_A_loglog_slope", fmt(sA))
+        w.add_data("marginal_rate_B_loglog_slope", fmt(sB))
         w.add_data("eigenfunction_identity_E_dW2_eq_2tau", bool(ok))
-        w.add_data("A_B_table", [[n, round(d['A'], 6), round(d['B'], 6)] for (n, d) in rows])
+        w.add_data("A_B_table", [[n, fmt(d['A']), fmt(d['B'])] for (n, d) in rows])
         w.add_data("scope_note", "marginal only; kernel needs joint (ln f, omega3) effective BE (open)")
         w.add_assertion(
             "covariance_epic_phase6_marginal_stein_step1",

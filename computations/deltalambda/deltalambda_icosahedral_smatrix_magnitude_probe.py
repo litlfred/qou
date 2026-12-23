@@ -71,7 +71,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()
 
 _HERE = Path(__file__).resolve().parent
@@ -218,14 +218,14 @@ def main() -> int:
                                else "EXCLUDED by physicality ceiling m < 1/√5")
         else:
             mr = model_ratios(cval)
-            rels = {k: float(abs(mr[k] / data_ratios[k] - 1)) for k in data_ratios}
+            rels = {k: abs(mr[k] / data_ratios[k] - 1) for k in data_ratios}
             all_ok = all(mr_rel < TOL for mr_rel in rels.values())
             entry["status"] = "forward-tested"
             entry["model_ratios"] = {k: mp.nstr(mr[k], 6) for k in data_ratios}
-            entry["rel_err_vs_AME"] = {k: round(v, 5) for k, v in rels.items()}
+            entry["rel_err_vs_AME"] = {k: fmt(v) for k, v in rels.items()}
             entry["coherent_all4_within_5pct"] = bool(all_ok)
             entry["best_single_ratio"] = min(rels, key=rels.get)
-            entry["best_single_rel_err"] = round(min(rels.values()), 5)
+            entry["best_single_rel_err"] = fmt(min(rels.values()))
         candidates[cname] = entry
 
     below_names = [k for k, v in candidates.items() if v.get("status") == "forward-tested"]
@@ -233,9 +233,13 @@ def main() -> int:
 
     # Diagnostic: the m that best matches ρ_4 alone (⁴He/D) — where does the mirror land?
     # (No fit of m to the data; this is a READOUT of the tension, not a solve.)
-    best_rho4 = min(below_names, key=lambda k: candidates[k]["rel_err_vs_AME"]["rho_4"])
+    best_rho4 = min(below_names, key=lambda k: mp.mpf(candidates[k]["rel_err_vs_AME"]["rho_4"]))
     best_rho4_val = mp.mpf(candidates[best_rho4]["value"])
     br = model_ratios(best_rho4_val)
+
+    rho4_rel_err = abs(br["rho_4"] / data_ratios["rho_4"] - 1)
+    mirror_rel_err = abs(br["mirror_3H_over_3He"] / data_ratios["mirror_3H_over_3He"] - 1)
+    rho3H_rel_err = abs(br["rho_3H"] / data_ratios["rho_3H"] - 1)
 
     # the mirror ratio is monotone in m and never small enough near the ρ_4-matching m:
     mirror_tension = {
@@ -243,14 +247,13 @@ def main() -> int:
         "m": mp.nstr(best_rho4_val, 12),
         "rho_4_model": mp.nstr(br["rho_4"], 8),
         "rho_4_AME": mp.nstr(data_ratios["rho_4"], 8),
-        "rho_4_rel_err": round(float(abs(br["rho_4"] / data_ratios["rho_4"] - 1)), 5),
+        "rho_4_rel_err": fmt(rho4_rel_err),
         "mirror_model": mp.nstr(br["mirror_3H_over_3He"], 8),
         "mirror_AME": mp.nstr(data_ratios["mirror_3H_over_3He"], 8),
-        "mirror_rel_err": round(float(abs(br["mirror_3H_over_3He"]
-                                          / data_ratios["mirror_3H_over_3He"] - 1)), 5),
+        "mirror_rel_err": fmt(mirror_rel_err),
         "rho_3H_model": mp.nstr(br["rho_3H"], 8),
         "rho_3H_AME": mp.nstr(data_ratios["rho_3H"], 8),
-        "rho_3H_rel_err": round(float(abs(br["rho_3H"] / data_ratios["rho_3H"] - 1)), 5),
+        "rho_3H_rel_err": fmt(rho3H_rel_err),
     }
 
     # small-m structural limits (context): ρ_A(m→0) = A(A−1)/2, mirror→1.
@@ -326,8 +329,8 @@ def main() -> int:
                      expected="True",
                      source="(2/√5)sin(π/5)=0.526 and (2/√5)sin(2π/5)=0.851 both > 1/√5=0.447")
     wb.add_assertion("E8_zeta2_S00_matches_rho4_only",
-                     computed=str(mirror_tension["rho_4_rel_err"] < 0.02
-                                  and mirror_tension["mirror_rel_err"] > 0.5),
+                     computed=str(bool(rho4_rel_err < mp.mpf("0.02")
+                                       and mirror_rel_err > mp.mpf("0.5"))),
                      expected="True",
                      source="1/√(10−2√5) reproduces ⁴He/D (<2%) but fails the ³H/³He mirror (>50%)")
     out = wb.save(extra={"auditOnly": True})
@@ -344,17 +347,17 @@ def main() -> int:
         if tag == "forward-tested":
             rr = e["rel_err_vs_AME"]
             print(f"  {cname[:44]:44} = {e['value'][:9]}  BELOW  "
-                  f"ρ4err={rr['rho_4']:.3f} ρ3Herr={rr['rho_3He']:.3f} "
-                  f"ρ3Herr={rr['rho_3H']:.3f} mirr_err={rr['mirror_3H_over_3He']:.3f}  "
+                  f"ρ4err={float(rr['rho_4']):.3f} ρ3Herr={float(rr['rho_3He']):.3f} "
+                  f"ρ3Herr={float(rr['rho_3H']):.3f} mirr_err={float(rr['mirror_3H_over_3He']):.3f}  "
                   f"coherent={e['coherent_all4_within_5pct']}")
         else:
             print(f"  {cname[:44]:44} = {e['value'][:9]}  {tag}")
     print(f"\nANY candidate coherent (all 4 ratios ≤5%): {any_coherent}")
     mt = mirror_tension
     print(f"\nρ4-best candidate = {mt['candidate_best_for_rho4']} (m={mt['m'][:9]}):")
-    print(f"   ρ4    model {mt['rho_4_model'][:8]} vs AME {mt['rho_4_AME'][:8]}  (err {mt['rho_4_rel_err']})")
-    print(f"   ρ3H   model {mt['rho_3H_model'][:8]} vs AME {mt['rho_3H_AME'][:8]}  (err {mt['rho_3H_rel_err']})")
-    print(f"   mirror model {mt['mirror_model'][:8]} vs AME {mt['mirror_AME'][:8]}  (err {mt['mirror_rel_err']})")
+    print(f"   ρ4    model {mt['rho_4_model'][:8]} vs AME {mt['rho_4_AME'][:8]}  (err {mt['rho_4_rel_err'][:9]})")
+    print(f"   ρ3H   model {mt['rho_3H_model'][:8]} vs AME {mt['rho_3H_AME'][:8]}  (err {mt['rho_3H_rel_err'][:9]})")
+    print(f"   mirror model {mt['mirror_model'][:8]} vs AME {mt['mirror_AME'][:8]}  (err {mt['mirror_rel_err'][:9]})")
     print("\nVERDICT: HONEST NEGATIVE (scope-a) — the √5 ceiling is a real algebraic coincidence,")
     print("but m is NOT a vacuum-row entry; raw entries exceed the ceiling, and the one entry that")
     print("nails ⁴He/D fails the 3-body + over-splits the mirror. No fit, nothing wired.")

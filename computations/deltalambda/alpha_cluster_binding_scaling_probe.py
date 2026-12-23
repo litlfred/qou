@@ -35,9 +35,13 @@ for p in (str(_COMP), str(_COMP / "substrate")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 import _path_bridge  # noqa: F401, E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+
+set_compute_dps()
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
@@ -55,8 +59,9 @@ SUB_ALPHA = [("2H", "B_deuteron_MeV", 2), ("3H", "B_tritium_MeV", 3),
 
 
 def _cv(vals):
-    m = sum(vals) / len(vals)
-    return (sum((x - m) ** 2 for x in vals) / len(vals)) ** 0.5 / m, m
+    m = sum(vals, mp.mpf(0)) / len(vals)
+    var = sum(((x - m) ** 2 for x in vals), mp.mpf(0)) / len(vals)
+    return mp.sqrt(var) / m, m
 
 
 def main() -> int:
@@ -67,7 +72,7 @@ def main() -> int:
         v = data.get(key)
         if v is None:
             v = ame.get(key)
-        return float(v) if v is not None else None
+        return mp.mpf(str(v)) if v is not None else None
 
     conj_rows, per_alpha = [], []
     for name, key, A, na in ALPHA_CONJ:
@@ -84,8 +89,20 @@ def main() -> int:
         b = B(key)
         if b is None:
             continue
-        onset_rows.append({"iso": name, "A": A, "frac_of_alpha": A / 4,
+        onset_rows.append({"iso": name, "A": A, "frac_of_alpha": mp.mpf(A) / 4,
                            "B_MeV": b, "B_per_A": b / A})
+
+    conj_rows_json = [
+        {"iso": r["iso"], "A": r["A"], "n_alpha": r["n_alpha"],
+         "B_MeV": fmt(r["B_MeV"]), "B_per_alpha": fmt(r["B_per_alpha"]),
+         "B_per_A": fmt(r["B_per_A"])}
+        for r in conj_rows
+    ]
+    onset_rows_json = [
+        {"iso": r["iso"], "A": r["A"], "frac_of_alpha": fmt(r["frac_of_alpha"]),
+         "B_MeV": fmt(r["B_MeV"]), "B_per_A": fmt(r["B_per_A"])}
+        for r in onset_rows
+    ]
 
     w = WitnessBuilder("alpha-cluster-binding-scaling", engine="exact")
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
@@ -98,16 +115,16 @@ def main() -> int:
     )
     w.set_content_block("alg:delta-lambda-closure")
     w.add_parameter("no_fit", True)
-    w.add_parameter("cv_B_per_alpha", cv_alpha)
-    w.add_parameter("mean_B_per_alpha_MeV", mean_alpha)
+    w.add_parameter("cv_B_per_alpha", fmt(cv_alpha))
+    w.add_parameter("mean_B_per_alpha_MeV", fmt(mean_alpha))
     w.add_parameter("su4_gate_lean", "QOU.MassTheory.su4_supermultiplet_dim_vanishes_iff")
     w.add_caveat(
         "STRUCTURE is derived (α = filled [1^4] via the proved SU(4) gate); the "
         "per-α SCALE (~29.8 MeV) is still EMPIRICAL, not yet substrate-derived. "
         "This localizes the magnitude gap to 'derive the per-α binding scale'."
     )
-    w.add_data("alpha_conjugate", conj_rows)
-    w.add_data("sub_alpha_onset", onset_rows)
+    w.add_data("alpha_conjugate", conj_rows_json)
+    w.add_data("sub_alpha_onset", onset_rows_json)
     built = w.build()
     built.pop("allPassed", None)
     built.pop("assertions", None)
@@ -116,14 +133,14 @@ def main() -> int:
     print("=== α-conjugate nuclei (A=4·n_α): B per α ===")
     print(f"  {'iso':<5}{'A':>3}{'n_α':>4}{'B(MeV)':>10}{'B/α':>8}{'B/A':>8}")
     for r in conj_rows:
-        print(f"  {r['iso']:<5}{r['A']:>3}{r['n_alpha']:>4}{r['B_MeV']:>10.2f}"
-              f"{r['B_per_alpha']:>8.2f}{r['B_per_A']:>8.2f}")
-    print(f"  CV(B/α) = {cv_alpha:.3f}   mean = {mean_alpha:.2f} MeV/α "
+        print(f"  {r['iso']:<5}{r['A']:>3}{r['n_alpha']:>4}{float(r['B_MeV']):>10.2f}"
+              f"{float(r['B_per_alpha']):>8.2f}{float(r['B_per_A']):>8.2f}")
+    print(f"  CV(B/α) = {float(cv_alpha):.3f}   mean = {float(mean_alpha):.2f} MeV/α "
           f"(vs per-nucleon CV 0.148)")
     print("\n=== sub-α onset (partial [1^4] filling) ===")
     for r in onset_rows:
-        print(f"  {r['iso']:<5}A={r['A']}  frac-of-α={r['frac_of_alpha']:.2f}"
-              f"  B/A={r['B_per_A']:.2f}")
+        print(f"  {r['iso']:<5}A={r['A']}  frac-of-α={float(r['frac_of_alpha']):.2f}"
+              f"  B/A={float(r['B_per_A']):.2f}")
     return 0
 
 

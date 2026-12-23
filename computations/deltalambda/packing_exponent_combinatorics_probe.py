@@ -77,7 +77,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
     _ame_binding_mev,
@@ -219,12 +219,14 @@ def main() -> int:
     print("scale-invariant (coefficient-free); plus the implied coefficient:")
     print(f"  {'candidate f(A)':<42}{'scatter(ln)':>12}{'coeff':>10}")
     shape = {}
+    shape_json = {}
     for label, f in cands:
         lnr = [mp.log(s / (base * f(A))) for _, A, s, base in data]
         mean_ln = sum(lnr) / len(lnr)
         sd = mp.sqrt(sum((x - mean_ln) ** 2 for x in lnr) / (len(lnr) - 1))
         coeff = mp.e ** mean_ln
-        shape[label] = {"scatter_ln": float(sd), "coefficient": float(coeff)}
+        shape[label] = {"scatter_ln": sd, "coefficient": coeff}
+        shape_json[label] = {"scatter_ln": fmt(sd), "coefficient": fmt(coeff)}
         print(f"  {label:<42}{float(sd):>12.4f}{float(coeff):>10.3f}")
 
     # ── measured effective exponent p* (OLS; a DATUM, not a wired constant) ─
@@ -260,8 +262,8 @@ def main() -> int:
     c14 = shape["A^(-1/4)"]["coefficient"]
     print(f"\nJOINT (shape + coefficient) reading:")
     print(f"  at p = 1/3 the pion-Compton unit predicts coefficient 1; measured "
-          f"{c13:.3f}.")
-    print(f"  at p = 1/4 the same unit needs coefficient {c14:.3f} — a new "
+          f"{float(c13):.3f}.")
+    print(f"  at p = 1/4 the same unit needs coefficient {float(c14):.3f} — a new "
           f"underived number.")
     print(f"  The shape alone mildly prefers p ≈ 1/4; the coefficient-1 property")
     print(f"  holds only at 1/3 — neither is a derivation of the exponent.\n")
@@ -292,10 +294,10 @@ def main() -> int:
          "[A]_q grows exponentially for q > 1 (rate ln q) and equals A only at "
          "q = 1 — the q-dimension route cannot produce a power law at q0"),
         ("one_third_shape_flat",
-         int(shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"] < 0.15), 1,
+         int(shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"] < mp.mpf("0.15")), 1,
          "ln-scatter at p = 1/3 < 0.15 (reproduces the parent 7% systematics)"),
         ("chain_equipartition_fails_on_data",
-         int(shape["1/(A-1) [chain-bond equipartition]"]["scatter_ln"] > 0.3), 1,
+         int(shape["1/(A-1) [chain-bond equipartition]"]["scatter_ln"] > mp.mpf("0.3")), 1,
          "the class-(a) natural decay 1/(A-1) has ln-scatter > 0.3 on the same "
          "data — numerically confirmed dead, matching the symbolic refutation"),
         ("qdim_route_fails_on_data",
@@ -312,9 +314,9 @@ def main() -> int:
          f"measured effective exponent p* = {float(p_star):.3f} within the "
          "pre-registered (0.15, 0.5) band around the saturation law"),
         ("coefficient_one_only_at_one_third",
-         int(abs(c13 - 1) < 0.05 and abs(c14 - 1) > 0.1), 1,
+         int(abs(c13 - 1) < mp.mpf("0.05") and abs(c14 - 1) > mp.mpf("0.1")), 1,
          "the coefficient-1 property of the pion-Compton unit holds at p = 1/3 "
-         f"(|{c13:.3f}-1| < 0.05) and fails at p = 1/4 ({c14:.3f})"),
+         f"(|{float(c13):.3f}-1| < 0.05) and fails at p = 1/4 ({float(c14):.3f})"),
     ]
     for name, comp, exp, _src in checks:
         ok = ok and (comp == exp)
@@ -337,8 +339,8 @@ def main() -> int:
                 "holds only at p = 1/3. VERDICT: null hypothesis (d) stands — the "
                 "exponent is an empirical import (nuclear saturation-radius law), "
                 "now precisely located. Scope-(a); exploratory; nothing wired."
-                % (shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"],
-                   c13, float(p_star), float(sigma_p), float(sig_13), float(sig_14)))
+                % (float(shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"]),
+                   float(c13), float(p_star), float(sigma_p), float(sig_13), float(sig_14)))
             wb.add_data("symbolic_prune", {
                 "equipartition_exponents": sym["equipartition_exponents"],
                 "witt_dim_L_n_k2": {str(k): v for k, v in sym["witt_dim_L_n_k2"].items()},
@@ -346,12 +348,12 @@ def main() -> int:
                 "qdim_growth_rate_q_11_over_10": sym["qdim_growth_rate_q1p1"],
                 "qdim_at_q_equals_1": sym["qdim_at_q_equals_1"],
             })
-            wb.add_data("shape_test", shape)
-            wb.add_data("p_star", float(p_star))
-            wb.add_data("p_star_sigma_ols", float(sigma_p))
-            wb.add_data("p_star_sigmas_to", {"1/3": float(sig_13),
-                                             "1/4": float(sig_14),
-                                             "2/5": float(sig_25)})
+            wb.add_data("shape_test", shape_json)
+            wb.add_data("p_star", fmt(p_star))
+            wb.add_data("p_star_sigma_ols", fmt(sigma_p))
+            wb.add_data("p_star_sigmas_to", {"1/3": fmt(sig_13),
+                                             "1/4": fmt(sig_14),
+                                             "2/5": fmt(sig_25)})
             wb.add_data("pairs_used", [nm for nm, *_ in PAIRS])
             wb.add_data("caveat", "sigma_p is OLS-internal (6 dof); correlated "
                         "systematics (3/5 uniform sphere, omitted exchange/"

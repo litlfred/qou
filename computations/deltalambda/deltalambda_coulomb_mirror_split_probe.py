@@ -89,7 +89,7 @@ import _path_bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
     _ame_binding_mev,
@@ -239,14 +239,14 @@ def main() -> int:
     for lbl, m in [("m_e (CAL-1)", M_E_MEV), ("m_μ (CAL-2 proxy)", M_MU_MEV),
                    ("m_π (CAL-3)", M_PI_PM_MEV_VALIDATION), ("m_p (phys pin)", M_P_MEV)]:
         c = split_ame / (COEF_SPHERE * a_der * 2 * m / mp.cbrt(3))
-        sel[lbl] = float(c)
-        tag = "   ← closest to 1 (Yukawa range) — still a SELECTION" if abs(c - 1) < 0.15 else ""
+        sel[lbl] = c
+        tag = "   ← closest to 1 (Yukawa range) — still a SELECTION" if abs(c - 1) < mp.mpf("0.15") else ""
         print(f"  {lbl:<20}: {float(c):>8.3f}{tag}")
     # m_π is the CLOSEST to 1 and the a-priori Yukawa scale; m_e/m_p miss by
     # orders of magnitude.  m_μ (~1.19 at A=3) is the nearest rival — the
     # selection is real but SOFT (a 2-bit Yukawa selection, not a derivation).
     pion_closest = min(sel, key=lambda k: abs(sel[k] - 1)) == "m_π (CAL-3)"
-    extremes_excluded = sel["m_e (CAL-1)"] > 10 and sel["m_p (phys pin)"] < 0.5
+    extremes_excluded = sel["m_e (CAL-1)"] > 10 and sel["m_p (phys pin)"] < mp.mpf("0.5")
     pion_selected = pion_closest and extremes_excluded
     print()
 
@@ -280,20 +280,20 @@ def main() -> int:
                 "absolute magnitude ratios rho=B/B_D (4He 12.72/3He 3.47/3H 3.81) are "
                 "isospin-even STRONG quantities (Coulomb shifts them by <=11%) and remain "
                 "the OPEN Delta_lambda magnitude wall. Scope-(a), no fit, no wiring.")
-            wb.add_data("split_AME_MeV", float(split_ame))
-            wb.add_data("E_C_3He_uniform_sphere_MeV", float(ec_sphere))
-            wb.add_data("E_C_3He_pairwise_MeV", float(ec_pair))
-            wb.add_data("ratio_uniform_sphere", float(r_sphere))
-            wb.add_data("ratio_pairwise", float(r_pair))
-            wb.add_data("mirror_ratio_AME", float(ratio_ame))
-            wb.add_data("mirror_ratio_pred_sphere", float(ratio_sphere))
-            wb.add_data("mirror_ratio_pred_pair", float(ratio_pair))
-            wb.add_data("rho_AME", {k: float(v) for k, v in rho_ame.items()})
-            wb.add_data("coulomb_fraction_E_C_over_B", {k: float(v) for k, v in frac.items()})
-            wb.add_data("lambda_pi_fm", float(lam_pi_fm))
-            wb.add_data("alpha_derived", float(a_der))
-            wb.add_data("alpha_rel_diff_vs_codata", float(a_rel))
-            wb.add_data("length_scale_selection_coefficients", sel)
+            wb.add_data("split_AME_MeV", fmt(split_ame))
+            wb.add_data("E_C_3He_uniform_sphere_MeV", fmt(ec_sphere))
+            wb.add_data("E_C_3He_pairwise_MeV", fmt(ec_pair))
+            wb.add_data("ratio_uniform_sphere", fmt(r_sphere))
+            wb.add_data("ratio_pairwise", fmt(r_pair))
+            wb.add_data("mirror_ratio_AME", fmt(ratio_ame))
+            wb.add_data("mirror_ratio_pred_sphere", fmt(ratio_sphere))
+            wb.add_data("mirror_ratio_pred_pair", fmt(ratio_pair))
+            wb.add_data("rho_AME", {k: fmt(v) for k, v in rho_ame.items()})
+            wb.add_data("coulomb_fraction_E_C_over_B", {k: fmt(v) for k, v in frac.items()})
+            wb.add_data("lambda_pi_fm", fmt(lam_pi_fm))
+            wb.add_data("alpha_derived", fmt(a_der))
+            wb.add_data("alpha_rel_diff_vs_codata", fmt(a_rel))
+            wb.add_data("length_scale_selection_coefficients", {k: fmt(v) for k, v in sel.items()})
             wb.add_data("lean_premise",
                         "QOU.MassTheory.isospinExchange_det_mirror_invariant (PR #3986, "
                         "sorry-free): strong 3H/3He split = 0 exactly (scope-(b)).")
@@ -326,10 +326,10 @@ def main() -> int:
                  "reconfirmation of a known PARTIAL, not a new crack"),
                 ("radius_is_yukawa_selection_not_derived", int(pion_selected), 1,
                  f"m_pi is the CLOSEST scale to radius-coefficient 1 "
-                 f"({sel['m_π (CAL-3)']:.3f}) and the a-priori Yukawa scale; the mass "
-                 f"extremes m_e ({sel['m_e (CAL-1)']:.0f}x) and m_p "
-                 f"({sel['m_p (phys pin)']:.2f}x) are excluded by orders of magnitude, "
-                 f"m_mu ({sel['m_μ (CAL-2 proxy)']:.2f}x) is the nearest rival — a SOFT "
+                 f"({float(sel['m_π (CAL-3)']):.3f}) and the a-priori Yukawa scale; the mass "
+                 f"extremes m_e ({float(sel['m_e (CAL-1)']):.0f}x) and m_p "
+                 f"({float(sel['m_p (phys pin)']):.2f}x) are excluded by orders of magnitude, "
+                 f"m_mu ({float(sel['m_μ (CAL-2 proxy)']):.2f}x) is the nearest rival — a SOFT "
                  "2-bit Yukawa SELECTION, the underived step (PARTIAL not crack)"),
             ]
             for name, comp, exp, src in asserts:

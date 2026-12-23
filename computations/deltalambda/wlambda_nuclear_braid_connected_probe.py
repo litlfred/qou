@@ -61,7 +61,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,22 +160,26 @@ def main() -> int:
 
     nuclei = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3He", "3H", "4He", "6Li", "12C")]
     rows = {}
+    rows_json = {}
     for name, Zn, Nn in nuclei:
         A = Zn + Nn
         nb = A * (A - 1) // 2
         sp, V_std, ap, std_fact = braid_chars(Zn, Nn)
         C_std = V_std - std_fact
         per_bond = C_std / nb if nb else mp.mpf(0)
-        rows[name] = dict(A=A, nb=nb, V_std=float(V_std), std_fact=float(std_fact),
-                          C_std=float(C_std), per_bond=float(per_bond),
-                          sp=float(sp), ap=float(ap))
+        rows[name] = dict(A=A, nb=nb, V_std=V_std, std_fact=std_fact,
+                          C_std=C_std, per_bond=per_bond,
+                          sp=sp, ap=ap)
+        rows_json[name] = dict(A=A, nb=nb, V_std=fmt(V_std), std_fact=fmt(std_fact),
+                               C_std=fmt(C_std), per_bond=fmt(per_bond),
+                               sp=fmt(sp), ap=fmt(ap))
         print(f"{name:<8}{A:<3}{nb:<8}{mp.nstr(V_std,8):<14}{mp.nstr(std_fact,8):<14}"
               f"{mp.nstr(C_std,8):<14}{mp.nstr(per_bond,7):<13}")
 
     # 1. A=2 (single bond) -> connected part must vanish.
     all_ok &= rec("A2_single_bond_connected_zero",
-                  abs(rows["2H"]["C_std"]) < 1e-30,
-                  f"2H C_std={rows['2H']['C_std']:.2e} (one bond: nothing to connect)")
+                  abs(rows["2H"]["C_std"]) < mp.mpf("1e-30"),
+                  f"2H C_std={float(rows['2H']['C_std']):.2e} (one bond: nothing to connect)")
 
     # 2. A>=3 -> connected channel is NON-EMPTY. It is NOT monotone in bond count,
     #    and the per-bond value SHRINKS for heavy nuclei — the honest finding: the
@@ -187,11 +191,11 @@ def main() -> int:
     per_bond = {k: rows[k]["per_bond"] for k in a3plus}
     monotone = (a3plus["3He"] < a3plus["4He"] < a3plus["6Li"] < a3plus["12C"])
     all_ok &= rec("connected_channel_nonempty_A3plus",
-                  all(v > 1e-6 for v in a3plus.values()),
-                  f"|C_std|>0 for all A>=3 {[round(v,3) for v in a3plus.values()]} "
+                  all(v > mp.mpf("1e-6") for v in a3plus.values()),
+                  f"|C_std|>0 for all A>=3 {[round(float(v),3) for v in a3plus.values()]} "
                   f"(extensive channel NON-EMPTY, localized to std (2,1) rep)")
     print(f"  [OBS ] non_monotone_and_per_bond_shrink: monotone_in_bonds={monotone}; "
-          f"per-bond C_std {[(k, round(per_bond[k],4)) for k in per_bond]} — shrinks "
+          f"per-bond C_std {[(k, round(float(per_bond[k]),4)) for k in per_bond]} — shrinks "
           f"for heavy nuclei (fixed-H_3 braid does NOT sustain extensivity; consistent "
           f"with r18k det non-monotonicity + light-nuclei breakdown)")
 
@@ -199,12 +203,12 @@ def main() -> int:
     #    connected contribution vs the 1-dim (factorized) parts, to show the
     #    extensive piece is carried by the non-abelian std rep.
     he4 = rows["4He"]
-    disc_1dim = float(W[(3,)] * mp.mpf(he4["sp"]) + W[(1, 1, 1)] * mp.mpf(he4["ap"]))
-    conn_std = float(W[(2, 1)] * mp.mpf(he4["C_std"]))
+    disc_1dim = W[(3,)] * he4["sp"] + W[(1, 1, 1)] * he4["ap"]
+    conn_std = W[(2, 1)] * he4["C_std"]
     all_ok &= rec("extensive_piece_in_nonabelian_std_channel",
-                  abs(conn_std) > 1e-6,
-                  f"4He: W_(2,1)*C_std={conn_std:.5f} (connected, non-abelian) vs "
-                  f"1-dim factorized parts {disc_1dim:.5f} — extensive binding is the std connected part")
+                  abs(conn_std) > mp.mpf("1e-6"),
+                  f"4He: W_(2,1)*C_std={float(conn_std):.5f} (connected, non-abelian) vs "
+                  f"1-dim factorized parts {float(disc_1dim):.5f} — extensive binding is the std connected part")
 
     verdict = ("MECHANISM LOCALIZED (no closure): the extensive/connected binding "
                "channel is the STANDARD (2,1) rep — the non-abelian transfer-matrix "
@@ -244,9 +248,9 @@ def main() -> int:
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "assertions": assertions,
         "allPassed": all_ok,
-        "result": {"q0": mp.nstr(Q0, 20), "W_21": float(W[(2, 1)]), "nuclei": rows,
+        "result": {"q0": mp.nstr(Q0, 20), "W_21": fmt(W[(2, 1)]), "nuclei": rows_json,
                    "non_monotone_in_bond_count": not monotone,
-                   "per_bond_C_std": {k: per_bond[k] for k in per_bond},
+                   "per_bond_C_std": {k: fmt(per_bond[k]) for k in per_bond},
                    "verdict": verdict},
         "context": {
             "builds_on": "wlambda_transfer_matrix_connected_probe.py + design note",
