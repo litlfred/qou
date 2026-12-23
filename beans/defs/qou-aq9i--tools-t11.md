@@ -74,3 +74,8 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 - 7 split-pdf-by-chapter.py: unused (publish uses the platform's); retired in qou PR 17853.
 - 8 language-trap-audit.ts: older fork, identical findings; retired in qou PR 17863, skill repointed.
 - Remaining: qa-agent-entry.ts (cat-harness-tools pipeline), lake-cache-refresh.yml (no platform copy; cleanup hazard).
+
+## 2026-12-23 01:40Z — files 9–10 of T11; the list is worked through
+- 9 qa-agent-entry.ts: platform copy has the fork's guards (tests ported); qou PR 17871 makes qou's a wrapper that installs the Lean layer first (library-Lean blocks keep lean + lean_statement), fork + 2 tests to fsh-guts.
+- 10 lake-cache-refresh.yml: not a fork — no platform copy exists (cat-harness-tools and sci carry no lake-cache workflow). It is dispatch-only and its cleanup job only reports prune candidates, never deletes (lines 134–209). Stays qou's own, like lean-build-bg.sh. No change.
+- Open PRs with the merge steward: 17770, 17853, 17863, 17871. Close this bean when they merge.
