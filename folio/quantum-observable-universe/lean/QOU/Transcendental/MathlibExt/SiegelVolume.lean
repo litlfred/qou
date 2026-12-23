@@ -80,7 +80,8 @@ theorem volume_siegelFrames_lt_top (t u Q : ℝ) (n : ℕ) :
         linearIndependent_iff_sqLen_pos posDef_ip, and_assoc]
       exact ⟨fun ⟨h1, h2, h3⟩ => ⟨h1, h2.1, h2.2, h3⟩, fun ⟨h1, h2, h2', h3⟩ => ⟨h1, ⟨h2, h2'⟩, h3⟩⟩
     rw [e]
-    refine ((MeasurableSet.iInter fun i => measurableSet_lt measurable_const (measurable_sqLen i)).inter
+    refine ((MeasurableSet.iInter fun i =>
+      measurableSet_lt measurable_const (measurable_sqLen i)).inter
       ((MeasurableSet.iInter fun i => .iInter fun j => .iInter fun _ => measurableSet_le
         (measurable_coeff i j).norm measurable_const).inter
       (MeasurableSet.iInter fun i => .iInter fun j => .iInter fun _ => measurableSet_le
@@ -149,7 +150,8 @@ theorem volume_siegelFrames_lt_top (t u Q : ℝ) (n : ℕ) :
       rw [Module.finrank_pi_fintype]
       simp only [finrank_euclideanSpace, Fintype.card_fin, sum_const, card_univ, smul_eq_mul]
       rw [pow_mul, hrQ, abs_of_nonneg (by positivity)]
-  have volume_siegelFrames_fiber_le {n : ℕ} {t u : ℝ} (hu : 0 ≤ u) {v : EuclideanSpace ℝ (Fin (n + 1))}
+  have volume_siegelFrames_fiber_le {n : ℕ} {t u : ℝ} (hu : 0 ≤ u)
+      {v : EuclideanSpace ℝ (Fin (n + 1))}
       (hv : v ≠ 0) :
       volume {w : Fin n → EuclideanSpace ℝ (Fin (n + 1)) |
           (Fin.cons v w : Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1))) ∈

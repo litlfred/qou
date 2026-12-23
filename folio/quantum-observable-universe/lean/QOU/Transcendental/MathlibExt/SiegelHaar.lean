@@ -147,7 +147,8 @@ theorem measure_siegelSLR_lt_top [MeasurableSpace (SLR n)] [BorelSpace (SLR n)]
     have := (stdB n).toBasis.constr_basis ℝ b i
     rwa [OrthonormalBasis.coe_toBasis] at this
   have frameMap_comp (g : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))
-      (b : Fin n → EuclideanSpace ℝ (Fin n)) : frameMap n (fun i => g (b i)) = g ∘L frameMap n b := by
+      (b : Fin n → EuclideanSpace ℝ (Fin n)) :
+      frameMap n (fun i => g (b i)) = g ∘L frameMap n b := by
     refine ContinuousLinearMap.coe_injective ((stdB n).toBasis.ext fun i => ?_)
     simp only [OrthonormalBasis.coe_toBasis, ContinuousLinearMap.coe_coe,
       ContinuousLinearMap.comp_apply, frameMap_std]
@@ -175,7 +176,8 @@ theorem measure_siegelSLR_lt_top [MeasurableSpace (SLR n)] [BorelSpace (SLR n)]
     funext i
     simp only [Function.comp_apply, OrthonormalBasis.coe_toBasis, ContinuousLinearMap.coe_coe,
       frameMap_std]
-  have orth_eq_gramSchmidt {b : Fin n → EuclideanSpace ℝ (Fin n)} (hb : LinearIndependent ℝ b) (i : Fin n) :
+  have orth_eq_gramSchmidt {b : Fin n → EuclideanSpace ℝ (Fin n)} (hb : LinearIndependent ℝ b)
+      (i : Fin n) :
       orth (ip _) b i = InnerProductSpace.gramSchmidt ℝ b i := by
     refine orth_unique (fun i j => inner ℝ (InnerProductSpace.gramSchmidt ℝ b j) (b i) /
       ‖InnerProductSpace.gramSchmidt ℝ b j‖ ^ 2) (fun i => ?_)
@@ -287,7 +289,8 @@ theorem measure_siegelSLR_lt_top [MeasurableSpace (SLR n)] [BorelSpace (SLR n)]
     rw [e]
     refine Measurable.ite (measurableSet_lt measurable_const continuous_det_frameMap.measurable)
       ?_ measurable_const
-    exact ((continuous_det_frameMap.measurable.pow_const _).inv).smul (frameMap n).continuous.measurable
+    exact ((continuous_det_frameMap.measurable.pow_const _).inv).smul
+      (frameMap n).continuous.measurable
   have coneMeasure_apply {A : Set (SLR n)} (hA : MeasurableSet A) :
       coneMeasure n A = volume (toSLR ⁻¹' A ∩ coneFrames n) := by
     rw [coneMeasure, Measure.map_apply measurable_toSLR hA,
