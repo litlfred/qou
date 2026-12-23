@@ -331,4 +331,35 @@ theorem primitive_eq_zero {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra 
   haveI := s.2.to_subtype
   rw [primitive_eq_zero_of_fg hm hy', map_zero]
 
+/-- **Twisting by an abelian group does not move primitive classes.**  Let `d : G → U` be a
+homomorphism to an abelian group and `m ≥ 2`.  For a primitive class `x` of `H_m(G; k)`, `k` a
+semisimple `ℚ`-algebra, the homomorphism `g ↦ (g, d g)` sends `x` where `g ↦ (g, 1)` does:
+`(g, d g)` is `(id × d)` of the diagonal, the diagonal sends `x` to `inl x + inr x`, and `d_* x`
+is a primitive class of `U`, so zero. -/
+theorem homologyMap_prod_primitive {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+    {G U : Type} [Group G] [CommGroup U] (d : G →* U) {m : ℕ} (hm : 2 ≤ m)
+    {x : groupHomology (Rep.trivial k G k) m} (hx : x ∈ primitiveHomology k G m) :
+    homologyMap k ((MonoidHom.id G).prod d) m x = homologyMap k (MonoidHom.inl G U) m x := by
+  have e : (MonoidHom.id G).prod d =
+      ((MonoidHom.id G).prodMap d).comp ((MonoidHom.id G).prod (MonoidHom.id G)) := by
+    ext g <;> simp
+  have el : ((MonoidHom.id G).prodMap d).comp (MonoidHom.inl G G) = MonoidHom.inl G U := by
+    ext g <;> simp
+  have er : ((MonoidHom.id G).prodMap d).comp (MonoidHom.inr G G) =
+      (MonoidHom.inr G U).comp d := by
+    ext g <;> simp
+  rw [e, homologyMap_comp, (mem_primitiveHomology k).1 hx, map_add, ← homologyMap_comp,
+    ← homologyMap_comp, el, er, homologyMap_comp,
+    primitive_eq_zero hm (map_mem_primitiveHomology k d hx), map_zero, add_zero]
+
+/-- The form used for block matrices: if `Ψ : G × U → H` is a homomorphism, `g ↦ Ψ (g, d g)` and
+`g ↦ Ψ (g, 1)` agree on primitive classes of degree `≥ 2`. -/
+theorem homologyMap_twist_primitive {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+    {G U H : Type} [Group G] [CommGroup U] [Group H] (Ψ : G × U →* H) (d : G →* U) {m : ℕ}
+    (hm : 2 ≤ m) {x : groupHomology (Rep.trivial k G k) m}
+    (hx : x ∈ primitiveHomology k G m) :
+    homologyMap k (Ψ.comp ((MonoidHom.id G).prod d)) m x =
+      homologyMap k (Ψ.comp (MonoidHom.inl G U)) m x := by
+  rw [homologyMap_comp, homologyMap_comp, homologyMap_prod_primitive d hm hx]
+
 end KTheory
