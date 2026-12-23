@@ -126,7 +126,7 @@ lemma exists_chart_bounds : ∃ C : ℝ, 0 ≤ C ∧ (∀ x, ‖pull a x‖ ≤ 
     ∀ x, ‖curl (pull a) x‖ ≤ C * h1 x ^ 2 := by
   have hf := contDiff_fld ha hρc hρ
   obtain ⟨Ξ, hΞ⟩ := (compact_fld (ρ := ρ) (a := a)).exists_bound_of_continuous hf.continuous
-  obtain ⟨M, hM0, b1, b2, b3⟩ := exists_bounds hρ ha.continuous hρc.continuous
+  obtain ⟨M, hM0, b1, b2, b3⟩ := exists_bounds (ξ := ξ) hρ ha.continuous hρc.continuous
     ⟨Ξ, fun x hx => by rw [h.eq_fld hρ hx]; exact hΞ x⟩
   refine ⟨2 * M + 4 * M * M, by positivity, fun x => ?_, fun x => ?_⟩
   · have := h1_pos x
@@ -135,6 +135,7 @@ lemma exists_chart_bounds : ∃ C : ℝ, 0 ≤ C ∧ (∀ x, ‖pull a x‖ ≤ 
   · refine (norm_curl_pull_le h ha hρ b2 b3 x).trans (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _))
     linarith
 
+omit hρc hρ in
 lemma curl_pull_eq (x : E3) : curl (pull a) x = den ρ x • vel ξ x := curl_pull h ha x
 
 /-- The helicity `∫ α(ξ) dμ` in the chart. -/
@@ -142,12 +143,35 @@ lemma helicity_chart : helicity (curl (pull a)) (pull a) = ∫ p, ⟪a p, ξ p�
   have hm : AEStronglyMeasurable (fun p : Sph 4 => ⟪a p, ξ p⟫) (Measure.map sphS (chartVol ρ)) := by
     have h1 : Measurable fun p : Sph 4 => a p :=
       (ha.continuous.comp continuous_subtype_val).measurable
-    exact (h1.inner (measurable_field ha hρc hρ h)).aestronglyMeasurable
+    exact ((continuous_inner (𝕜 := ℝ)).measurable.comp
+      (h1.prodMk (measurable_field ha hρc hρ h))).aestronglyMeasurable
   rw [volS_eq_map hρc.continuous, integral_map continuous_sphS.measurable.aemeasurable hm,
     integral_chartVol hρc.continuous hρ, helicity]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only
-  rw [curl_pull_eq ha hρc hρ h, smul_dotProduct, dotProduct_comm, pull_dot_vel h, smul_eq_mul]
+  rw [curl_pull_eq ha h, smul_dotProduct, dotProduct_comm, pull_dot_vel h, smul_eq_mul]
+  rfl
+
+omit ha hρc hρ h in
+lemma measurable_gauss_pair {X v : Sph 4 → E3} (hX : Measurable X) (hv : Measurable v) :
+    Measurable fun p : Sph 4 × Sph 4 => gauss (X p.1) (X p.2) (v p.1) (v p.2) := by
+  have hq : Measurable fun p : Sph 4 × Sph 4 => ((X p.1, X p.2), (v p.1, v p.2)) :=
+    ((hX.comp measurable_fst).prodMk (hX.comp measurable_snd)).prodMk
+      ((hv.comp measurable_fst).prodMk (hv.comp measurable_snd))
+  have h2 := measurable_gauss.comp hq
+  exact h2
+
+omit ha h in
+lemma integral_volS_prod {F : Sph 4 × Sph 4 → ℝ} (hF : Measurable F) :
+    ∫ p, F p ∂(volS ρ).prod (volS ρ) =
+      ∫ z : E3 × E3, den ρ z.1 * den ρ z.2 * F (sphS z.1, sphS z.2) := by
+  have hs := continuous_sphS.measurable
+  have hmap : (volS ρ).prod (volS ρ) =
+      Measure.map (Prod.map sphS sphS) ((chartVol ρ).prod (chartVol ρ)) := by
+    haveI : SFinite (Measure.map sphS (chartVol ρ)) := inferInstance
+    rw [volS_eq_map hρc.continuous, Measure.map_prod_map _ _ hs hs]
+  rw [hmap, integral_map (hs.prodMap hs).aemeasurable hF.aestronglyMeasurable,
+    integral_chartVol_prod hρc.continuous hρ]
   rfl
 
 /-- The pair density has the integral `∫ α(ξ) dμ`. -/
@@ -159,26 +183,14 @@ lemma integral_pair {P : Set (Sph 4)} (hPm : MeasurableSet P) (hP : volS ρ P = 
     (measurable_ster.comp measurable_subtype_coe).indicator hPm.compl
   have hv : Measurable (velS P ξ) :=
     (measurable_Dster measurable_subtype_coe (measurable_field ha hρc hρ h)).indicator hPm.compl
-  have hq : Measurable fun p : Sph 4 × Sph 4 => ((pos P p.1, pos P p.2), (velS P ξ p.1, velS P ξ p.2)) :=
-    ((hX.comp measurable_fst).prodMk (hX.comp measurable_snd)).prodMk
-      ((hv.comp measurable_fst).prodMk (hv.comp measurable_snd))
-  have hF : Measurable fun p : Sph 4 × Sph 4 =>
-      gauss (pos P p.1) (pos P p.2) (velS P ξ p.1) (velS P ξ p.2) := measurable_gauss.comp hq
-  have hs := continuous_sphS.measurable
-  have hmap : (volS ρ).prod (volS ρ) =
-      Measure.map (Prod.map sphS sphS) ((chartVol ρ).prod (chartVol ρ)) := by
-    haveI : SFinite (Measure.map sphS (chartVol ρ)) := inferInstance
-    rw [volS_eq_map hρc.continuous, Measure.map_prod_map _ _ hs hs]
-  rw [← helicity_chart ha hρc hρ h, helicity_decay (contDiff_pull ha) hC b1 b2, hmap,
-    integral_map (hs.prodMap hs).aemeasurable hF.aestronglyMeasurable,
-    integral_chartVol_prod hρc.continuous hρ]
+  rw [integral_volS_prod hρc hρ (measurable_gauss_pair hX hv), ← helicity_chart ha hρc hρ h,
+    helicity_decay (contDiff_pull ha) hC b1 b2]
   have hN := ae_notMem hρc hρ hPm hP
   have hN1 : ∀ᵐ z : E3 × E3, sphS z.1 ∉ P := Measure.quasiMeasurePreserving_fst.ae hN
   have hN2 : ∀ᵐ z : E3 × E3, sphS z.2 ∉ P := Measure.quasiMeasurePreserving_snd.ae hN
   refine integral_congr_ae ?_
   filter_upwards [hN1, hN2] with z z1 z2
-  rw [curl_pull_eq ha hρc hρ h, curl_pull_eq ha hρc hρ h, gauss_smul]
-  simp only [Prod.map_fst, Prod.map_snd]
+  rw [curl_pull_eq ha h, curl_pull_eq ha h, gauss_smul]
   rw [pos_sphS z1, pos_sphS z2, velS_sphS z1, velS_sphS z2]
 
 include hg
@@ -209,7 +221,7 @@ lemma dominated : ∃ C : ℝ≥0∞, C < ⊤ ∧ Dominated (sphereTrack ha hρc
   · rw [pos_sphS hx, velS_sphS hx]
     have h0 := den_pos hρ x
     have e1 : ENNReal.ofReal (den ρ x) * ‖vel ξ x‖ₑ = ‖curl (pull a) x‖ₑ := by
-      rw [curl_pull_eq ha hρc hρ h, enorm_smul, Real.enorm_eq_ofReal h0.le]
+      rw [curl_pull_eq ha h, enorm_smul, Real.enorm_eq_ofReal h0.le]
     have e2 : ‖curl (pull a) x‖ₑ ≤ ENNReal.ofReal C * ENNReal.ofReal (h1 x ^ 2) := by
       rw [← ofReal_norm, ← ENNReal.ofReal_mul hC]
       exact ENNReal.ofReal_le_ofReal (b2 x)
