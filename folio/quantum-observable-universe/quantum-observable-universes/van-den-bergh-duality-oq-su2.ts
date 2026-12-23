@@ -7,16 +7,9 @@ export default theorem({
       date: "2026-12-23",
       body:
         "In Lean the derived functors are Mathlib's `Functor.leftDerived` and the groups $\\mathrm{Ext}^i$ are " +
-        "`CategoryTheory.Abelian.Ext`. The formal step holds in any abelian category with enough projectives, for any object $M$ and " +
+        "`CategoryTheory.Abelian.Ext`; $N^\\nu$ is `twistBimodule`. The formal step holds in any abelian category with enough projectives, for any object $M$ and " +
         "any $d$ with $\\mathrm{Ext}^i(M, P) = 0$ for $i < d$ and $P$ projective, and $\\mathrm{Ext}^{d+1}(M, -) = 0$ " +
         "(`MathlibExt/QuantumKoszul/DerivedShift.lean`).",
-    },
-    {
-      kind: "caveat",
-      date: "2026-12-23",
-      body:
-        "The paragraph on Hochschild homology is a remark. It uses that an exact equivalence of categories commutes with left derived " +
-        "functors, which is not in the Lean statement.",
     },
   ],
   label: "thm:van-den-bergh-duality-oq-su2",

@@ -72,15 +72,6 @@ def twistedQuotientIso : twistedQuotient σ ≅ extFunctorObj (ModuleCat.of (A �
     obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective x
     exact (topMap_comp h f.hom x).symm
 
-omit [HasExt.{u} (ModuleCat.{u} (A ⊗[R] Aᵐᵒᵖ))] in
-/-- Isomorphic functors have isomorphic left derived functors. -/
-def leftDerivedIso {F G : ModuleCat.{u} (A ⊗[R] Aᵐᵒᵖ) ⥤ AddCommGrpCat.{u}} [F.Additive] [G.Additive] (e : F ≅ G) (j : ℕ) :
-    F.leftDerived j ≅ G.leftDerived j where
-  hom := NatTrans.leftDerived e.hom j
-  inv := NatTrans.leftDerived e.inv j
-  hom_inv_id := by rw [← NatTrans.leftDerived_comp, e.hom_inv_id, NatTrans.leftDerived_id]
-  inv_hom_id := by rw [← NatTrans.leftDerived_comp, e.inv_hom_id, NatTrans.leftDerived_id]
-
 include h t hT
 
 /-- **Van den Bergh duality**: `Extⁱ (A, N)` is the `j`-th left derived functor of `N ↦ N_σ` for `i + j = 3`, naturally in

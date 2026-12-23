@@ -908,6 +908,7 @@ import MathlibExt.QuantumKoszul.ExtClassNaturality
 import MathlibExt.QuantumKoszul.DerivedShift
 import MathlibExt.QuantumKoszul.ProjectiveCoefficients
 import MathlibExt.QuantumKoszul.VanDenBergh
+import MathlibExt.QuantumKoszul.Hochschild
 import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Dualizing

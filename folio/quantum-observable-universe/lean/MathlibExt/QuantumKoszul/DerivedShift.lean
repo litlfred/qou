@@ -424,4 +424,12 @@ end Derived
 
 end Shift
 
+/-- Isomorphic functors have isomorphic left derived functors. -/
+def leftDerivedIso {C : Type*} [Category C] [Abelian C] [HasProjectiveResolutions C] {D : Type*} [Category D] [Abelian D]
+    {F G : C ⥤ D} [F.Additive] [G.Additive] (e : F ≅ G) (j : ℕ) : F.leftDerived j ≅ G.leftDerived j where
+  hom := NatTrans.leftDerived e.hom j
+  inv := NatTrans.leftDerived e.inv j
+  hom_inv_id := by rw [← NatTrans.leftDerived_comp, e.hom_inv_id, NatTrans.leftDerived_id]
+  inv_hom_id := by rw [← NatTrans.leftDerived_comp, e.inv_hom_id, NatTrans.leftDerived_id]
+
 end MathlibExt.QuantumKoszul
