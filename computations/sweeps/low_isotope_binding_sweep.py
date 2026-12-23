@@ -116,35 +116,35 @@ c_alpha_alpha_MEV = M_E_MEV * VOL_7_2_1   # ≈ 2.4269 MeV — derived, not fit 
 
 # ── AME2020 binding energies (Z ≤ 10) ────────────────────────────
 # B in MeV, source: AME2020 table; A = Z + N.
-AME: list[tuple[str, int, int, float]] = [
+AME: list[tuple[str, int, int, mp.mpf]] = [
     # (symbol, Z, N, B_MeV)
-    ("1H",   1, 0,   0.000),   # proton, no binding
-    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV),
-    ("3H",   1, 2,   _NI.AME2020_B_H3_MEV),
-    ("3He",  2, 1,   _NI.AME2020_B_He3_MEV),
+    ("1H",   1, 0,  mp.mpf(0)),   # proton, no binding
+    ("2H",   1, 1,  mp.mpf(str(_NI.AME2020_B_H2_MEV))),
+    ("3H",   1, 2,  mp.mpf(str(_NI.AME2020_B_H3_MEV))),
+    ("3He",  2, 1,  mp.mpf(str(_NI.AME2020_B_He3_MEV))),
     ("4He",  2, 2,  AME_B_HE4_MEV_VALIDATION),
-    ("6Li",  3, 3,  _NI.AME2020_B_Li6_MEV),
-    ("7Li",  3, 4,  _NI.AME2020_B_Li7_MEV),
-    ("8Be",  4, 4,  _NI.AME2020_B_Be8_MEV),  # unstable (10⁻¹⁶ s)
-    ("9Be",  4, 5,  _NI.AME2020_B_Be9_MEV),
-    ("10Be", 4, 6,  _NI.AME2020_B_Be10_MEV),
-    ("10B",  5, 5,  _NI.AME2020_B_B10_MEV),
-    ("11B",  5, 6,  _NI.AME2020_B_B11_MEV),
-    ("12C",  6, 6,  _NI.AME2020_B_C12_MEV),
-    ("13C",  6, 7,  _NI.AME2020_B_C13_MEV),
-    ("14N",  7, 7, _NI.AME2020_B_N14_MEV),
-    ("15N",  7, 8, _NI.AME2020_B_N15_MEV),
-    ("16O",  8, 8, _NI.AME2020_B_O16_MEV),
-    ("17O",  8, 9, _NI.AME2020_B_O17_MEV),
-    ("18O",  8, 10, _NI.AME2020_B_O18_MEV),
-    ("19F",  9, 10, _NI.AME2020_B_F19_MEV),
-    ("20Ne", 10, 10, _NI.AME2020_B_Ne20_MEV),
-    ("21Ne", 10, 11, _NI.AME2020_B_Ne21_MEV),
-    ("22Ne", 10, 12, _NI.AME2020_B_Ne22_MEV),
+    ("6Li",  3, 3,  mp.mpf(str(_NI.AME2020_B_Li6_MEV))),
+    ("7Li",  3, 4,  mp.mpf(str(_NI.AME2020_B_Li7_MEV))),
+    ("8Be",  4, 4,  mp.mpf(str(_NI.AME2020_B_Be8_MEV))),  # unstable (10⁻¹⁶ s)
+    ("9Be",  4, 5,  mp.mpf(str(_NI.AME2020_B_Be9_MEV))),
+    ("10Be", 4, 6,  mp.mpf(str(_NI.AME2020_B_Be10_MEV))),
+    ("10B",  5, 5,  mp.mpf(str(_NI.AME2020_B_B10_MEV))),
+    ("11B",  5, 6,  mp.mpf(str(_NI.AME2020_B_B11_MEV))),
+    ("12C",  6, 6,  mp.mpf(str(_NI.AME2020_B_C12_MEV))),
+    ("13C",  6, 7,  mp.mpf(str(_NI.AME2020_B_C13_MEV))),
+    ("14N",  7, 7,  mp.mpf(str(_NI.AME2020_B_N14_MEV))),
+    ("15N",  7, 8,  mp.mpf(str(_NI.AME2020_B_N15_MEV))),
+    ("16O",  8, 8,  mp.mpf(str(_NI.AME2020_B_O16_MEV))),
+    ("17O",  8, 9,  mp.mpf(str(_NI.AME2020_B_O17_MEV))),
+    ("18O",  8, 10, mp.mpf(str(_NI.AME2020_B_O18_MEV))),
+    ("19F",  9, 10, mp.mpf(str(_NI.AME2020_B_F19_MEV))),
+    ("20Ne", 10, 10, mp.mpf(str(_NI.AME2020_B_Ne20_MEV))),
+    ("21Ne", 10, 11, mp.mpf(str(_NI.AME2020_B_Ne21_MEV))),
+    ("22Ne", 10, 12, mp.mpf(str(_NI.AME2020_B_Ne22_MEV))),
 ]
 
 
-def strategy_A_census(symbol: str, Z: int, N: int) -> tuple[float | None, str]:
+def strategy_A_census(symbol: str, Z: int, N: int) -> tuple[mp.mpf | None, str]:
     """Light atoms with named census knot for the atomic link."""
     A = Z + N
     if A == 2:
@@ -159,7 +159,7 @@ def strategy_A_census(symbol: str, Z: int, N: int) -> tuple[float | None, str]:
     return None, ""
 
 
-def _alpha_chain_binding(n_alpha: int) -> float:
+def _alpha_chain_binding(n_alpha: int) -> mp.mpf:
     """Closed-form α-chain binding for n_α alpha clusters with
     all-pairs coupling c_αα (= m_e · Vol(7²_1)):
 
@@ -172,7 +172,7 @@ def _alpha_chain_binding(n_alpha: int) -> float:
     return n_alpha * B_4HE_MEV + n_pairs * c_alpha_alpha_MEV
 
 
-def strategy_B_alpha_cluster(symbol: str, Z: int, N: int) -> tuple[float | None, str]:
+def strategy_B_alpha_cluster(symbol: str, Z: int, N: int) -> tuple[mp.mpf | None, str]:
     """α-chain atoms (A = 4 n_α, Z = N = 2 n_α)."""
     A = Z + N
     if Z != N or A % 4 != 0:
@@ -185,7 +185,7 @@ def strategy_B_alpha_cluster(symbol: str, Z: int, N: int) -> tuple[float | None,
     return B_pred, f"α-cluster:n_α={n_alpha},pairs={n_pairs}"
 
 
-def strategy_C_partial_shell(symbol: str, Z: int, N: int) -> tuple[float | None, str]:
+def strategy_C_partial_shell(symbol: str, Z: int, N: int) -> tuple[mp.mpf | None, str]:
     """Linear interpolation between nearest α-chain anchors.
 
     Shell-filling fraction f = (A - A_below) / (A_above - A_below)
@@ -213,29 +213,29 @@ def strategy_C_partial_shell(symbol: str, Z: int, N: int) -> tuple[float | None,
     n_above = A_above // 4
     B_below = _alpha_chain_binding(n_below)
     B_above = _alpha_chain_binding(n_above)
-    frac = (A - A_below) / (A_above - A_below)
+    frac = mp.mpf(A - A_below) / mp.mpf(A_above - A_below)
     B_pred = B_below + frac * (B_above - B_below)
     return B_pred, (
-        f"partial-shell:f={frac:.3f} from A={A_below}→{A_above}"
+        f"partial-shell:f={float(frac):.3f} from A={A_below}→{A_above}"
     )
 
 
-def predict(symbol: str, Z: int, N: int) -> tuple[float, str]:
+def predict(symbol: str, Z: int, N: int) -> tuple[mp.mpf, str]:
     """Apply strategies A → B → C in order; return the first that fires."""
     for strat in (strategy_A_census, strategy_B_alpha_cluster, strategy_C_partial_shell):
         B_pred, tag = strat(symbol, Z, N)
         if B_pred is not None:
             return B_pred, tag
-    return 0.0, "none"
+    return mp.mpf(0), "none"
 
 
 def main() -> int:
     rows = []
-    print(f"\n  Substrate q_0 = {Q0:.6f}")
-    print(f"  m_e = {M_E_MEV:.6f} MeV, 2m_e = {2*M_E_MEV:.6f} MeV")
-    print(f"  Vol(Borromean) = 8G ≈ {VOL_BORROMEAN:.4f}")
-    print(f"  Vol(6_2) ≈ {VOL_6_2:.4f}, Vol(8_11) ≈ {VOL_8_11:.4f}")
-    print(f"  c_αα = m_e · Vol(7²_1) ≈ {c_alpha_alpha_MEV:.4f} MeV\n")
+    print(f"\n  Substrate q_0 = {float(Q0):.6f}")
+    print(f"  m_e = {float(M_E_MEV):.6f} MeV, 2m_e = {float(2*M_E_MEV):.6f} MeV")
+    print(f"  Vol(Borromean) = 8G ≈ {float(VOL_BORROMEAN):.4f}")
+    print(f"  Vol(6_2) ≈ {float(VOL_6_2):.4f}, Vol(8_11) ≈ {float(VOL_8_11):.4f}")
+    print(f"  c_αα = m_e · Vol(7²_1) ≈ {float(c_alpha_alpha_MEV):.4f} MeV\n")
 
     header = f"  {'atom':>6} {'A':>3} {'B_AME':>10} {'B_pred':>10} {'err_%':>8}  strategy"
     print(header)
@@ -245,12 +245,12 @@ def main() -> int:
         A = Z + N
         B_pred, tag = predict(symbol, Z, N)
         if B_ame == 0 and B_pred == 0:
-            err_pct = 0.0
+            err_pct = mp.mpf(0)
         elif B_ame == 0:
-            err_pct = float("inf")
+            err_pct = mp.inf
         else:
-            err_pct = 100.0 * (B_pred - B_ame) / B_ame
-        print(f"  {symbol:>6} {A:>3} {B_ame:>10.4f} {B_pred:>10.4f} {err_pct:>+8.2f}  {tag}")
+            err_pct = mp.mpf(100) * (B_pred - B_ame) / B_ame
+        print(f"  {symbol:>6} {A:>3} {float(B_ame):>10.4f} {float(B_pred):>10.4f} {float(err_pct):>+8.2f}  {tag}")
         rows.append({
             "symbol": symbol,
             "Z": Z,
@@ -275,10 +275,10 @@ def main() -> int:
         ok = [r for r in group if r["B_AME_MeV"] > 0]
         if not ok:
             continue
-        abs_errs = [abs(r["error_pct"]) for r in ok if abs(r["error_pct"]) != float("inf")]
-        mean_err = sum(abs_errs) / len(abs_errs) if abs_errs else 0
-        max_err = max(abs_errs) if abs_errs else 0
-        print(f"    {key:>18}: n={len(ok):>2}  mean|err|={mean_err:>6.2f}%  max|err|={max_err:>6.2f}%")
+        abs_errs = [abs(r["error_pct"]) for r in ok if abs(r["error_pct"]) != mp.inf]
+        mean_err = sum(abs_errs) / mp.mpf(len(abs_errs)) if abs_errs else mp.mpf(0)
+        max_err = max(abs_errs) if abs_errs else mp.mpf(0)
+        print(f"    {key:>18}: n={len(ok):>2}  mean|err|={float(mean_err):>6.2f}%  max|err|={float(max_err):>6.2f}%")
         stats[key] = {"n": len(ok), "mean_abs_err_pct": mean_err, "max_abs_err_pct": max_err}
 
     witness = {

@@ -52,11 +52,15 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
+import mpmath as mp
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps()
 
 
 def main() -> int:
@@ -87,17 +91,16 @@ def main() -> int:
     print("\n  genus scan (|chi|/(4*Area) vs 1/(pi*b_1)):")
     rows = []
     for gg in (4, 5, 6, 7):
-        mg = float(meas_gb)  # constant 1/(8pi)
-        mb = float(meas_b1.subs(g, gg))
-        same = abs(mg - mb) < 1e-12
-        rows.append({"g": gg, "gauss_bonnet": mg, "b1_reading": mb, "same": same})
-        print(f"    g={gg}: |chi|/(4Area)={mg:.7f}  1/(pi*b1)={mb:.7f}  "
+        mg = mp.mpf(1) / (8 * mp.pi)  # constant 1/(8pi)
+        mb = mp.mpf(1) / (2 * mp.pi * gg)
+        same = abs(mg - mb) < mp.mpf("1e-12")
+        rows.append({"g": gg, "gauss_bonnet": fmt(mg), "b1_reading": fmt(mb), "same": same})
+        print(f"    g={gg}: |chi|/(4Area)={float(mg):.7f}  1/(pi*b1)={float(mb):.7f}  "
               f"{'SAME' if same else 'DIFFER'}")
 
     # Bring specifics
     bring = {"g": 4, "chi": -6, "b1": 8, "Area_over_pi": 12}
-    bring_ok = (float(sp.Rational(6, 4) / (12 * sp.pi)) - float(1 / (8 * sp.pi))) == 0 \
-        or abs(6 / (4 * 12 * _NI.PI) - 1 / (8 * _NI.PI)) < 1e-15
+    bring_ok = sp.simplify(sp.Rational(6, 4) / (12 * sp.pi) - sp.Rational(1, 8) / sp.pi) == 0
     print(f"\n  Bring: g=4, chi=-6, Area=12pi -> |chi|/(4*Area) = 6/(48pi) = 1/(8pi): {bring_ok}")
 
     ok = bool(gb_area_ok and loop_unit_ok and meas_gb_ok and coincide == [4] and bring_ok)

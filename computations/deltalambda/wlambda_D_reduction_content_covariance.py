@@ -179,16 +179,16 @@ def main() -> int:
             D_ok = False
         if cov > 0:
             cov_ok = False
-        ratio = float(Fraction(wnum, math.factorial(k)) / Fraction(T1, math.factorial(k)))
-        rows.append((k, int(T2), int(T3), float(ratio)))
+        ratio = Fraction(wnum, T1)
+        rows.append((k, int(T2), int(T3), ratio))
         print(f"{k:>3} {int(T2):>4} {str(T3<0):>8} {str(4*T3<=T1):>7} "
-              f"{str(4*T3<=T1 and wnum>=e3num):>5} {str(cov<=0):>6} {ratio:>12.4f}")
+              f"{str(4*T3<=T1 and wnum>=e3num):>5} {str(cov<=0):>6} {float(ratio):>12.4f}")
 
     print(f"\npositive control (χ-identities = direct skew counts, all λ): {pc_ok}")
     print(f"T₂ = Σ(f^λ)²χ₂ = 0 exactly (conjugation): {t2_zero}")
     print(f"T₃ = Σ(f^λ)²χ₃ < 0 strictly (⇔ Cov(f^λ,Σc²) ≤ 0): {t3_neg and cov_ok}")
     print(f"⇒ (D) ⇔ 4T₃ ≤ T₁  holds (k≤{KMAX}): {D_ok}")
-    print(f"E[f^{{λ/(2,1)}}]/E[f^λ] → 1/3⁺  (stronger than (D)'s 1/4): last = {rows[-1][3]:.4f}")
+    print(f"E[f^{{λ/(2,1)}}]/E[f^λ] → 1/3⁺  (stronger than (D)'s 1/4): last = {float(rows[-1][3]):.4f}")
     print("\nRESIDUAL OPEN KERNEL: Cov_Planch(f^λ, Σ_□ c(□)²) ≤ 0 (verified k≤20 here, k≤32 total;")
     print("no closed form for T₃ ⇒ must be proved as an anti-correlation, not by comparing forms).")
 
@@ -196,7 +196,10 @@ def main() -> int:
     print(f"\nRESULT: (D) rigorously reduced to the covariance kernel (positive-controlled): {ok}")
 
     try:
+        import mpmath as mp
+        from _precision import fmt, set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps()
         w = WitnessBuilder("wlambda-D-reduction-content-covariance", engine="python-exact")
         w.set_description(
             "Rigorous reduction of the Δ_λ growth sub-lemma (D) w_std=E_Planch[f^{λ/(2,1)}] ≥ "
@@ -217,7 +220,9 @@ def main() -> int:
         w.add_data("T3_strictly_negative", bool(t3_neg and cov_ok))
         w.add_data("D_equiv_4T3_le_T1", bool(D_ok))
         w.add_data("kernel", "Cov_Planch(f^lambda, sum_cell content^2) <= 0")
-        w.add_data("table", [{"k": r[0], "T2": r[1], "T3": r[2], "E_sk21_over_E_f": r[3]} for r in rows])
+        w.add_data("table", [{"k": r[0], "T2": r[1], "T3": r[2],
+                              "E_sk21_over_E_f": fmt(mp.mpf(r[3].numerator) / mp.mpf(r[3].denominator))}
+                             for r in rows])
         w.add_assertion(
             "D_reduced_to_content_covariance_kernel",
             computed=str(int(ok)), expected="1", tolerance=0,
