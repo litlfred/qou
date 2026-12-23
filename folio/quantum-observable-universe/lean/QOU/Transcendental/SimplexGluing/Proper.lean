@@ -1,14 +1,13 @@
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Core.SimplexGluingSupport
-import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # SimplexGluing: a simplex maps properly to the glued space
 
-* `Glue.isProperMap_pt`: the map from one simplex to the glued space is continuous, closed, and has finite
-  fibres, so it is proper. There may be infinitely many simplices, glued in any way.
+* `Glue.isClosedMap_pt`: the map from one simplex to the glued space is continuous, closed, and has finite
+  fibres. So it is proper. There may be infinitely many simplices, glued in any way.
 
-Archimedean step: T3 `Glue.isProperMap_pt`
+Archimedean step: T3 `Glue.isClosedMap_pt`
 -/
 
 set_option autoImplicit false
@@ -19,9 +18,11 @@ namespace QOU.Core.SimplexGluing.Glue
 
 open Point
 
-/-- **A simplex maps properly to the glued space.** -/
-theorem isProperMap_pt {T I : Type*} [Fintype I] [DecidableEq I] {c : ℕ} (G : Glue T I) (t : T) :
-    IsProperMap (pt G t : Point I ℝ c → Space G ℝ c) := by
+/-- **A simplex maps to the glued space by a closed map with finite fibres.** -/
+theorem isClosedMap_pt {T I : Type*} [Fintype I] [DecidableEq I] {c : ℕ} (G : Glue T I) (t : T) :
+    Continuous (pt G t : Point I ℝ c → Space G ℝ c) ∧
+      IsClosedMap (pt G t : Point I ℝ c → Space G ℝ c) ∧
+        ∀ y : Space G ℝ c, (pt G t ⁻¹' {y}).Finite := by
   have heq := (isOpen_nbhdSet (G := G) (R := ℝ) (c := c)).1
   have hco : ∀ i, Continuous fun p : Point I ℝ c => p.coord i := fun i =>
     (continuous_apply i).comp continuous_induced_dom
@@ -60,7 +61,7 @@ theorem isProperMap_pt {T I : Type*} [Fintype I] [DecidableEq I] {c : ℕ} (G : 
     · have h4 : τ i ∈ q.supp := hp' (mem_supp.2 (show p'.coord (τ i) ≠ 0 from (mem_supp (p := p'.map τ⁻¹)).1 hi))
       rw [h1] at h4
       exact mem_supp.2 (by have := mem_supp.1 h4; rwa [map_coord] at this)
-  refine isProperMap_iff_isClosedMap_and_compact_fibers.2 ⟨hc, fun C hC => ?_, fun y => ?_⟩
+  refine ⟨hc, fun C hC => ?_, fun y => ?_⟩
   · -- Closed: test in every simplex.
     refine isOpen_compl_iff.1 ?_
     change IsOpen (Quot.mk _ ⁻¹' (pt G t '' C)ᶜ)
@@ -79,7 +80,6 @@ theorem isProperMap_pt {T I : Type*} [Fintype I] [DecidableEq I] {c : ℕ} (G : 
     rw [e]
     exact (isClosed_iUnion_of_finite fun τ => (hN s τ).inter (hC.preimage (hmap _))).isOpen_compl
   · -- Finite fibres.
-    refine Finite.isCompact ?_
     obtain ⟨⟨s, q⟩, rfl⟩ := Quot.exists_rep y
     refine (finite_range fun τ : Equiv.Perm I => q.map τ⁻¹).subset fun p hp => ?_
     obtain ⟨τ, h1, -⟩ := hrel s p q ((heq _ _ _ _).1 hp)
