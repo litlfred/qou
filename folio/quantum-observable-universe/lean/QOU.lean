@@ -2578,6 +2578,7 @@ import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.PreBlochPlace
+import QOU.MassTheory.PreBlochPrincipalPlace
 import QOU.MassTheory.PreBlochSymmetry
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin

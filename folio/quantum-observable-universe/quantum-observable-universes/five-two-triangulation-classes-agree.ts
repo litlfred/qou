@@ -15,7 +15,7 @@ export default corollary({
       kind: "status",
       date: "2026-12-23",
       body:
-        "Statement completed: exact difference, equality with a root of x^2 - x + 1, order 3 over the trace field. Lean: `QOU/MassTheory/FiveTwoTriangulationDifference.lean` (`five_two_comparison_statement`), on `PreBlochSymmetry.lean` (Dupont–Sah symmetries over a commutative ring) and `PreBlochPlace.lean` (maps from a place). Standard axioms only. The Dupont–Sah symmetry, cited until now, is proved.",
+        "Statement completed: exact difference, equality with a root of x^2 - x + 1, order 3 over the trace field. Lean: `QOU/MassTheory/FiveTwoTriangulationDifference.lean` (`five_two_comparison_statement`), on `PreBlochSymmetry.lean` (Dupont–Sah symmetries over a commutative ring), `PreBlochPlace.lean` (maps from a place) and `PreBlochPrincipalPlace.lean` (the place of a principal prime). Standard axioms only. The Dupont–Sah symmetry, cited until now, is proved.",
     },
     {
       kind: "status",

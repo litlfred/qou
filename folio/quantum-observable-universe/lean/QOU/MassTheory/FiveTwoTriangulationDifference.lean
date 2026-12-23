@@ -1,7 +1,7 @@
 import QOU.MassTheory.FiveTwoTriangulationComparison
-import QOU.MassTheory.PreBlochPlace
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.RingHoms
+import QOU.MassTheory.PreBlochPrincipalPlace
+import Mathlib.Algebra.Polynomial.Eval.Irreducible
+import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.RingTheory.AdjoinRoot
 
 /-!
@@ -16,10 +16,10 @@ because `θ = 1 − y⁻¹`. The element `2σ` is killed by `3`, and it decides 
 
 * if `x² − x + 1` has a root in `F`, then `2σ = 0` and the two classes are **equal**
   (`layeredClass_eq_fiveTwoClass`). This covers `ℂ`, and needs no other hypothesis on `F`.
-* if `F` maps to `ℚ₅`, then `2σ ≠ 0` and the two classes are **different**
-  (`layeredClass_ne_of_padic`). The trace field `ℚ[y]/(y³ − 2y² + 3y − 1)` does, since `y = 2` is a
-  simple root modulo `5`, and the difference has order exactly `3`
-  (`addOrderOf_difference`, `five_two_comparison_statement`).
+* if `F` has a place with values in `ℤ/5`, then `2σ ≠ 0`, the two classes are **different**, and
+  the difference has order `3` (`addOrderOf_difference`). The trace field
+  `ℚ[y]/(y³ − 2y² + 3y − 1)` has one: in `ℤ[y]` the element `y − 2` divides `5` and generates the
+  kernel of `y ↦ 2 ∈ ℤ/5` (`exists_traceField_place`, `five_two_comparison_statement`).
 
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
 -- Ref: [dupont-sah1982] Dupont, Sah, Scissors congruences II, J. Pure Appl. Algebra 25 (1982) 159-195.
@@ -113,68 +113,96 @@ theorem layeredClass_ne_of_place {k A : Type*} [CommRing k] [Nontrivial k] [AddC
 
 end General
 
-/-- The place of `ℚ_p` given by `ℤ_p` and reduction modulo `p`. -/
-noncomputable def padicPlace (p : ℕ) [Fact p.Prime] : Place ℚ_[p] (ZMod p) where
-  O := PadicInt.subring p
-  res := PadicInt.toZMod
-  total {x y} h := by
-    by_contra hc
-    push_neg at hc
-    obtain ⟨hx, hy⟩ := hc
-    have hx' : 1 < ‖x‖ := not_le.1 hx
-    have hy' : 1 < ‖y‖ := not_le.1 hy
-    have := congrArg norm h
-    rw [norm_mul, norm_one] at this
-    nlinarith
-  unit {x y} h hx hr := by
-    let z : ℤ_[p] := ⟨x, hx⟩
-    have hx2 : ‖x‖ = 1 := by
-      by_contra hne
-      have hlt : ‖z‖ < 1 := lt_of_le_of_ne (PadicInt.norm_le_one z) hne
-      have : z ∈ RingHom.ker (PadicInt.toZMod (p := p)) := by
-        rw [PadicInt.ker_toZMod, IsLocalRing.mem_maximalIdeal, PadicInt.mem_nonunits]
-        exact hlt
-      exact hr this
-    have := congrArg norm h
-    rw [norm_mul, norm_one, hx2, one_mul] at this
-    exact this.le
+/-- **The difference of the two `5₂` classes has order `3`** over every commutative ring with a
+place whose residues lie in `ℤ/5`. -/
+theorem addOrderOf_difference {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
+    (P : Place F (ZMod 5)) {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
+    addOrderOf (layeredClass (y ^ 2 - y + 1) - fiveTwoClass y) = 3 := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact (1 < 5) := ⟨by decide⟩
+  refine addOrderOf_eq_prime ?_
+    (sub_ne_zero.2 (layeredClass_ne_of_place hy P modFive (by decide)))
+  rw [layeredClass_eq_add hy, add_sub_cancel_left]
+  exact three_smul_two_smul_reflSum hy
 
-instance fact_prime_five : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+section TraceField
 
-/-- **The two `5₂` classes are different** over every commutative ring that maps to `ℚ₅`. -/
-theorem layeredClass_ne_of_padic {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
-    (σ : F →+* ℚ_[5]) {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
-    layeredClass (y ^ 2 - y + 1) ≠ fiveTwoClass y :=
-  layeredClass_ne_of_place hy ((padicPlace 5).comap σ) modFive (by decide)
+/-- The cubic of the shape `y`, over `ℤ`. -/
+noncomputable def shapeCubic : ℤ[X] := X ^ 3 - 2 * X ^ 2 + 3 * X - 1
 
-/-- `y³ − 2y² + 3y − 1` has a root in `ℚ₅`, congruent to `2`. -/
-theorem exists_padic_root : ∃ y : ℚ_[5], y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0 := by
-  let f : ℤ[X] := X ^ 3 - 2 * X ^ 2 + 3 * X - 1
-  have e1 : f.aeval (2 : ℤ_[5]) = 5 := by
-    simp [f, map_ofNat]; norm_num
-  have e2 : f.derivative.aeval (2 : ℤ_[5]) = ((7 : ℤ) : ℤ_[5]) := by
-    simp [f, derivative_pow, map_ofNat]; norm_num
-  have e3 : ‖((7 : ℤ) : ℤ_[5])‖ = 1 :=
-    le_antisymm (PadicInt.norm_le_one _) (not_lt.1 fun h => by
-      rw [PadicInt.norm_intCast_lt_one_iff] at h
-      norm_num at h)
-  have e4 : ‖(5 : ℤ_[5])‖ < 1 := by
-    exact_mod_cast (PadicInt.norm_intCast_lt_one_iff (p := 5) (z := 5)).2 (by norm_num)
-  obtain ⟨z, hz, -⟩ := hensels_lemma (F := f) (a := (2 : ℤ_[5])) (by
-    rw [e1, e2, e3, one_pow]; exact e4)
-  refine ⟨z, ?_⟩
-  have h : z ^ 3 - 2 * z ^ 2 + 3 * z - 1 = 0 := by simpa [f, map_ofNat] using hz
-  exact_mod_cast congrArg (PadicInt.Coe.ringHom (p := 5)) h
+theorem shapeCubic_monic : shapeCubic.Monic := by
+  unfold shapeCubic; monicity!
+
+theorem shapeCubic_natDegree : shapeCubic.natDegree = 3 := by
+  unfold shapeCubic; compute_degree!
+
+theorem shapeCubic_irreducible : Irreducible shapeCubic := by
+  have key : ∀ a : ZMod 2, a ^ 3 - 2 * a ^ 2 + 3 * a - 1 ≠ 0 := by decide
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  refine shapeCubic_monic.irreducible_of_irreducible_map (Int.castRingHom (ZMod 2)) _ ?_
+  have hd : (shapeCubic.map (Int.castRingHom (ZMod 2))).natDegree = 3 := by
+    rw [shapeCubic_monic.natDegree_map, shapeCubic_natDegree]
+  rw [(shapeCubic_monic.map _).irreducible_iff_roots_eq_zero_of_degree_le_three
+    (by rw [hd]; norm_num) hd.le, Multiset.eq_zero_iff_forall_notMem]
+  intro a ha
+  have h := (mem_roots'.1 ha).2
+  simp only [shapeCubic, IsRoot.def, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul,
+    Polynomial.map_pow, map_X, Polynomial.map_one, Polynomial.map_ofNat, eval_sub, eval_add,
+    eval_mul, eval_pow, eval_X, eval_one, eval_ofNat] at h
+  exact key a h
+
+/-- The order `ℤ[y]` of the trace field. -/
+abbrev ShapeOrder : Type := AdjoinRoot shapeCubic
+
+instance : IsDomain ShapeOrder := AdjoinRoot.isDomain_of_prime shapeCubic_irreducible.prime
+
+instance : IsNoetherianRing ShapeOrder := inferInstanceAs (IsNoetherianRing (_ ⧸ _))
+
+instance : CharZero ShapeOrder := by
+  refine charZero_of_injective_ringHom (f := AdjoinRoot.of shapeCubic)
+    ((injective_iff_map_eq_zero _).2 fun n hn => ?_)
+  by_contra h0
+  refine shapeCubic_monic.not_dvd_of_natDegree_lt (C_ne_zero.2 h0) ?_ (AdjoinRoot.mk_eq_zero.1 hn)
+  rw [natDegree_C, shapeCubic_natDegree]; norm_num
+
+theorem shapeOrder_root : (AdjoinRoot.root shapeCubic) ^ 3 - 2 * (AdjoinRoot.root shapeCubic) ^ 2 +
+    3 * (AdjoinRoot.root shapeCubic) - 1 = 0 := by
+  have h := AdjoinRoot.eval₂_root shapeCubic
+  simpa [shapeCubic, eval₂_sub, eval₂_add] using h
+
+/-- Reduction `ℤ[y] → ℤ/5`, `y ↦ 2`. -/
+noncomputable def shapeResidue : ShapeOrder →+* ZMod 5 :=
+  AdjoinRoot.lift (Int.castRingHom (ZMod 5)) 2 (by
+    simp only [shapeCubic, eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_one,
+      eval₂_ofNat]
+    decide)
+
+/-- The kernel of the reduction is generated by `y − 2`, which divides `5`. -/
+theorem shapeResidue_eq_zero_iff (a : ShapeOrder) :
+    shapeResidue a = 0 ↔ AdjoinRoot.root shapeCubic - 2 ∣ a := by
+  constructor
+  · obtain ⟨g, rfl⟩ := AdjoinRoot.mk_surjective a
+    intro h
+    obtain ⟨q, hq⟩ := X_sub_C_dvd_sub_C_eval (a := (2 : ℤ)) (p := g)
+    have h5 : (5 : ℤ) ∣ g.eval 2 := by
+      refine (ZMod.intCast_zmod_eq_zero_iff_dvd _ 5).1 ?_
+      rw [shapeResidue, AdjoinRoot.lift_mk] at h
+      rw [← h, ← eq_intCast (Int.castRingHom (ZMod 5)), ← eval₂_at_apply]
+      norm_num
+    obtain ⟨m, hm⟩ := h5
+    have e : g = (X - C 2) * q + C (5 * m) := by rw [← hq, hm]; ring
+    rw [e, map_add, map_mul]
+    refine dvd_add (Dvd.dvd.mul_right (by simp [map_ofNat]) _) ?_
+    refine ⟨-(AdjoinRoot.root shapeCubic ^ 2 + 3) * AdjoinRoot.mk shapeCubic (C m), ?_⟩
+    have e2 : AdjoinRoot.mk shapeCubic (C (5 * m)) = 5 * AdjoinRoot.mk shapeCubic (C m) := by
+      rw [C_mul, map_mul]; congr 1
+    rw [e2]
+    linear_combination (AdjoinRoot.mk shapeCubic (C m)) * shapeOrder_root
+  · rintro ⟨b, rfl⟩
+    simp [shapeResidue, map_ofNat]
 
 /-- The trace field `ℚ[y]/(y³ − 2y² + 3y − 1)` of `S³ ∖ 5₂`. -/
 abbrev TraceField : Type := AdjoinRoot (X ^ 3 - 2 * X ^ 2 + 3 * X - 1 : ℚ[X])
-
-theorem exists_traceField_hom : Nonempty (TraceField →+* ℚ_[5]) := by
-  obtain ⟨y, hy⟩ := exists_padic_root
-  exact ⟨AdjoinRoot.lift (algebraMap ℚ ℚ_[5]) y (by simpa [eval₂_sub, eval₂_add] using hy)⟩
-
-instance : Nontrivial TraceField :=
-  exists_traceField_hom.some.domain_nontrivial
 
 theorem traceField_root :
     (AdjoinRoot.root _ : TraceField) ^ 3 - 2 * (AdjoinRoot.root _ : TraceField) ^ 2 +
@@ -182,15 +210,22 @@ theorem traceField_root :
   have h := AdjoinRoot.eval₂_root (X ^ 3 - 2 * X ^ 2 + 3 * X - 1 : ℚ[X])
   simpa [eval₂_sub, eval₂_add] using h
 
-/-- **The difference of the two `5₂` classes has order `3`** over every commutative ring that maps
-to `ℚ₅`. -/
-theorem addOrderOf_difference {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
-    (σ : F →+* ℚ_[5]) {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
-    addOrderOf (layeredClass (y ^ 2 - y + 1) - fiveTwoClass y) = 3 := by
-  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-  refine addOrderOf_eq_prime ?_ (sub_ne_zero.2 (layeredClass_ne_of_padic σ hy))
-  rw [layeredClass_eq_add hy, add_sub_cancel_left]
-  exact three_smul_two_smul_reflSum hy
+instance : Nontrivial TraceField := by
+  refine AdjoinRoot.nontrivial _ (ne_of_gt ?_)
+  rw [show (X ^ 3 - 2 * X ^ 2 + 3 * X - 1 : ℚ[X]).degree = 3 by compute_degree!]
+  decide
+
+/-- **The trace field has a place with values in `ℤ/5`**, at which `y` has residue `2`. -/
+theorem exists_traceField_place : Nonempty (Place TraceField (ZMod 5)) := by
+  have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+  have : (RingHom.ker shapeResidue).IsPrime := RingHom.ker_isPrime _
+  refine exists_place_of_charZero shapeResidue (fun a h => isUnit_iff_ne_zero.2 h)
+    shapeResidue_eq_zero_iff fun K _ _ ι => ⟨AdjoinRoot.lift (algebraMap ℚ K)
+      (ι (AdjoinRoot.root _)) ?_⟩
+  have h := congrArg ι shapeOrder_root
+  simpa [eval₂_sub, eval₂_add, map_ofNat] using h
+
+end TraceField
 
 /-- **Comparison of the two `5₂` classes.** (1) They differ by `2([y] + [1 − y])`, which `3` kills.
 (2) They are equal if `x² − x + 1` has a root in `F`. (3) Over the trace field they are different,
@@ -204,12 +239,17 @@ theorem five_two_comparison_statement {F : Type*} [CommRing F] [Nontrivial F] [D
       fiveTwoClass (AdjoinRoot.root _ : TraceField)) = 3 :=
   ⟨⟨layeredClass_eq_add hy, three_smul_two_smul_reflSum hy⟩,
     fun _ hζ => layeredClass_eq_fiveTwoClass hy hζ,
-    addOrderOf_difference exists_traceField_hom.some traceField_root⟩
+    addOrderOf_difference exists_traceField_place.some traceField_root⟩
 
 /-- Over `ℚ` the constant `[x] + [1 − x]` is not killed by `2`: the `2`-adic place has residue field
 `ℤ/2`. So the vanishing over an algebraically closed field does not descend to `ℚ`. -/
-theorem two_smul_reflSum_rat : (2 : ℕ) • reflSum (2 : ℚ) ≠ 0 :=
-  two_smul_reflSum_ne ((padicPlace 2).comap (algebraMap ℚ ℚ_[2])) modTwo (by decide)
+theorem two_smul_reflSum_rat : (2 : ℕ) • reflSum (2 : ℚ) ≠ 0 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : (RingHom.ker (Int.castRingHom (ZMod 2))).IsPrime := RingHom.ker_isPrime _
+  obtain ⟨P⟩ := exists_place_of_charZero (F := ℚ) (Int.castRingHom (ZMod 2))
+    (fun a h => isUnit_iff_ne_zero.2 h) (π := 2)
+    (fun a => ZMod.intCast_zmod_eq_zero_iff_dvd a 2) fun K _ _ _ => ⟨algebraMap ℚ K⟩
+  exact two_smul_reflSum_ne P modTwo (by decide)
     (isUnit_iff_ne_zero.2 (by norm_num)) (isUnit_iff_ne_zero.2 (by norm_num))
 
 end QOU.Archimedean.FiveTwoTriangulationDifference

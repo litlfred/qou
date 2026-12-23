@@ -24,12 +24,12 @@ with coefficients $3, -2, -3, 2, -1, 2, -1$. Hence $6[\theta] = 6[y]$, and so $6
 
 *Item 2.* Let $\zeta^2 - \zeta + 1 = 0$. Then $1 - \zeta = \zeta^{-1}$, so $\sigma(\zeta) = \langle \zeta \rangle$. The product $(y - \zeta)(y - \zeta^{-1}) = y^2 - y + 1 = \varepsilon$ is a unit, so $\sigma(y) = \sigma(\zeta)$. Likewise $(1 - y\zeta)(1 - y\zeta^{-1}) = \varepsilon$ is a unit, so $2\langle\zeta\rangle = 0$ by the relation above with $a = y$ and $b = \zeta$. Hence $2\sigma(y) = 0$.
 
-*Item 3.* It is enough to find an additive map to $\mathbb{Z}/3$ that does not kill $2\sigma(y)$. The polynomial $y^3 - 2y^2 + 3y - 1$ has the simple root $2$ modulo $5$, so the trace field embeds in $\mathbb{Q}_5$, and every element of it has a residue in $\mathbb{F}_5 \cup \{\infty\}$. Define $g$ on residues by
+*Item 3.* It is enough to find an additive map to $\mathbb{Z}/3$ that does not kill $2\sigma(y)$. The polynomial $y^3 - 2y^2 + 3y - 1$ is irreducible modulo $2$, so $A = \mathbb{Z}[y]$ is a domain. In $A$ we have $(y-2)(y^2+3) = -5$, so $y - 2$ generates the kernel $\mathfrak{p}$ of the map $A \to \mathbb{F}_5$, $y \mapsto 2$. The local ring $A_{\mathfrak{p}}$ is a Noetherian domain with a principal maximal ideal, hence a valuation ring of the trace field, and every element of the trace field has a residue in $\mathbb{F}_5 \cup \{\infty\}$. Define $g$ on residues by
 
 $$
   g(0) = 1,\quad g(1) = 0,\quad g(2) = 1,\quad g(3) = -1,\quad g(4) = 0,\quad g(\infty) = -1 \qquad \text{in } \mathbb{Z}/3 .
 $$
 
-Then $g(x^{-1}) = -g(x)$ and $g(1-x) = 1 - g(x)$, and $g$ satisfies the five-term relation at the pairs of distinct residues other than $0$, $1$ and $\infty$. If a residue is $0$, $1$ or $\infty$, or if $x$ and $y$ have the same residue, the five-term relation follows from these two symmetries and $3 = 0$. So $[x] \mapsto g(x \bmod 5)$ is well defined on $\mathcal{P}$. It sends $\sigma(y)$ to $1$ and $2\sigma(y)$ to $2 \neq 0$. By item 1 the difference has order $3$. $\square$
+Then $g(x^{-1}) = -g(x)$ and $g(1-x) = 1 - g(x)$, and $g$ satisfies the five-term relation at the pairs of distinct residues other than $0$, $1$ and $\infty$. If a residue is $0$, $1$ or $\infty$, or if $x$ and $y$ have the same residue, the five-term relation follows from these two symmetries and $3 = 0$. So $[x] \mapsto g(x \bmod \mathfrak{p})$ is well defined on $\mathcal{P}$. It sends $\sigma(y)$ to $1$ and $2\sigma(y)$ to $2 \neq 0$. By item 1 the difference has order $3$. $\square$
 
 **Remark (not part of the proved statement).** Every regulator into a torsion-free group takes the same value on both classes; for the Bloch–Wigner function this gives $D(2[\theta] + 2[\varepsilon]) = D(3[y]) = \mathrm{Vol}(5_2)$. The difference of order $3$ is invisible to the volume.
