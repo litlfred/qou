@@ -174,9 +174,9 @@ theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
   have hg : ∀ θ x, g θ x = x + θ.1 • (z' - z) := fun θ x => rfl
   have e1 : zz 1 = z' := by simp [zz]
   rw [← e1]
-  refine h.transport (b := fun _ => b) (zz := zz) (sh := fun _ e => (e : Others N a b).1.1)
+  refine h.transport (a := fun _ => a) (b := fun _ => b) (zz := zz) (sh := fun _ e => (e : Others N a b).1.1)
     (th := fun _ e => (e : Others N a b).1.2) (edgeSet_others N a b) (edgeSet_others N a b)
-    (straight_const _) (fun _ => straight_const _) (fun _ => straight_const _)
+    (straight_const _) (straight_const _) (fun _ => straight_const _) (fun _ => straight_const _)
     (fun _ => hostSystem hab) g (fun x => by simp [hg]) (fun x => ⟨x, z' - z, fun θ => hg θ x⟩)
     (fun θ x y e => by simpa [hg] using e)
     (fun θ φ c => ⟨φ, c + φ (θ.1 • (z' - z)), 1, one_pos, fun x => by rw [hg, map_add]; ring⟩)

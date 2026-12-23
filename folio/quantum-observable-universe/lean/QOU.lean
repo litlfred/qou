@@ -3504,6 +3504,7 @@ import BraidKnotOctonion.Topology.PL.ConnectedSum.DirectedEdges
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
 import BraidKnotOctonion.Topology.PL.ConnectedSum.AffineIsotopy
 import BraidKnotOctonion.Topology.PL.ConnectedSum.ArcUnique
+import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeMotion
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Slide
 import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs

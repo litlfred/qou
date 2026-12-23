@@ -145,23 +145,23 @@ def Carries (M : PolygonalLink ℝ E) (P : ArcClass E) (N : Set (E × E)) (a b z
 /-- **The arc moves with the host.** The maps `g θ` start at the identity, keep the arc on its edge,
 and keep a ball around `z` inside a ball around `zz θ`, which stays away from the rest of the
 host. -/
-theorem Carries.transport {M : PolygonalLink ℝ E} {M₁ : ArcClass E} {N N' : Set (E × E)} {a z : E}
-    {J : Type*} [Finite J] {b zz : unitInterval → E} {sh th : unitInterval → J → E}
-    (h : Carries M M₁ N a (b 0) z)
-    (hN : N \ {(a, b 0)} = edgeSet (sh 0) (th 0)) (hN' : N' \ {(a, b 1)} = edgeSet (sh 1) (th 1))
-    (cb : Straight b) (cs : ∀ j, Straight fun θ => sh θ j)
+theorem Carries.transport {M : PolygonalLink ℝ E} {M₁ : ArcClass E} {N N' : Set (E × E)} {z : E}
+    {J : Type*} [Finite J] {a b zz : unitInterval → E} {sh th : unitInterval → J → E}
+    (h : Carries M M₁ N (a 0) (b 0) z)
+    (hN : N \ {(a 0, b 0)} = edgeSet (sh 0) (th 0)) (hN' : N' \ {(a 1, b 1)} = edgeSet (sh 1) (th 1))
+    (ca : Straight a) (cb : Straight b) (cs : ∀ j, Straight fun θ => sh θ j)
     (ct : ∀ j, Straight fun θ => th θ j)
-    (H : ∀ θ, EdgeSystem ℝ (fun o : Option J => o.elim a (sh θ)) (fun o => o.elim (b θ) (th θ)))
+    (H : ∀ θ, EdgeSystem ℝ (fun o : Option J => o.elim (a θ) (sh θ)) (fun o => o.elim (b θ) (th θ)))
     (g : unitInterval → E →ᵃ[ℝ] E) (g0 : ∀ x, g 0 x = x) (cg : ∀ x, Straight fun θ => g θ x)
     (hg : ∀ θ, Function.Injective (g θ))
     (hpl : ∀ θ, ∀ φ : E →ₗ[ℝ] ℝ, ∀ c, ∃ (ψ : E →ₗ[ℝ] ℝ) (d k : ℝ), 0 < k ∧
       ∀ x, ψ (g θ x) - d = k * (φ x - c))
     {ε₀ C δ : ℝ} (hε₀ : 0 < ε₀) (hC : 0 < C) (hδ : 0 < δ)
-    (hP : ∀ θ p q, p ∈ ball z ε₀ → q ∈ ball z ε₀ → Placed a (b 0) p q →
-      Placed a (b θ) (g θ p) (g θ q))
+    (hP : ∀ θ p q, p ∈ ball z ε₀ → q ∈ ball z ε₀ → Placed (a 0) (b 0) p q →
+      Placed (a θ) (b θ) (g θ p) (g θ q))
     (hball : ∀ θ, ∀ ε, ∀ x ∈ ball z ε, g θ x ∈ ball (zz θ) (C * ε))
     (hdis : ∀ θ j, Disjoint (ball (zz θ) δ) (segment ℝ (sh θ j) (th θ j))) :
-    Carries M M₁ N' a (b 1) (zz 1) := by
+    Carries M M₁ N' (a 1) (b 1) (zz 1) := by
   intro ε hε
   set η := min ε₀ (min (δ / C) (ε / C))
   have hη : 0 < η := lt_min hε₀ (lt_min (div_pos hδ hC) (div_pos hε hC))
@@ -180,9 +180,9 @@ theorem Carries.transport {M : PolygonalLink ℝ E} {M₁ : ArcClass E} {N N' : 
     rw [← image_segment (𝕜 := ℝ) (g θ)] at hx
     obtain ⟨y, hy, rfl⟩ := hx
     exact hball θ η y (hb i hy)
-  have P : ∀ θ, Placed a (b θ) (g θ p) (g θ q) := fun θ =>
+  have P : ∀ θ, Placed (a θ) (b θ) (g θ p) (g θ q) := fun θ =>
     hP θ p q (ball_subset_ball h1 (hT.start_ball hb)) (ball_subset_ball h1 (hT.end_ball hb)) hpq
-  have S : ∀ θ, EdgeSystem ℝ (IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
+  have S : ∀ θ, EdgeSystem ℝ (IsTangle.insS (sh θ) (a θ) (fun i => g θ (s i)) (g θ q))
       (IsTangle.insT (th θ) (b θ) (fun i => g θ (t i)) (g θ p)) := fun θ =>
     (T θ).edgeSystem_ins (H θ) (P θ) fun j i =>
       ((hdis θ j).mono_left ((seg θ i).trans (ball_subset_ball h2))).symm
@@ -190,14 +190,14 @@ theorem Carries.transport {M : PolygonalLink ℝ E} {M₁ : ArcClass E} {N N' : 
   refine ⟨n, _, _, _, _, K', T 1, P 1, fun i => (seg 1 i).trans (ball_subset_ball h3),
     Relation.EqvGen.trans _ _ _ hK ?_, ?_, M₁.move g g0 cg hg T hK₁⟩
   · refine EdgeSystem.deltaEquiv_of_straight
-      (fun θ => IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
+      (fun θ => IsTangle.insS (sh θ) (a θ) (fun i => g θ (s i)) (g θ q))
       (fun θ => IsTangle.insT (th θ) (b θ) (fun i => g θ (t i)) (g θ p)) ?_ ?_ S ?_ eK'
     · rintro (j | i | o)
       · exact cs j
       · exact cg (s i)
       · cases o
         · exact cg q
-        · exact straight_const _
+        · exact ca
     · rintro (j | i | o)
       · exact ct j
       · exact cg (t i)

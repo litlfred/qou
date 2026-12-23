@@ -293,9 +293,9 @@ theorem carries_turn {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : IsDelta 
   have := H
   rw [← f0] at H e0
   rw [← f1] at e1 ⊢
-  refine Carries.transport (b := fun θ => turnV a b c (f θ)) (zz := zz)
+  refine Carries.transport (a := fun _ => a) (b := fun θ => turnV a b c (f θ)) (zz := zz)
     (sh := fun θ => turnS N a b c (turnV a b c (f θ))) (th := fun _ => turnT N a b c)
-    H e0 e1 cV ?_ (fun _ => straight_const _) (fun θ => turn_system h hb hc (hf θ)) g ?_ ?_ ?_ ?_
+    H e0 e1 (straight_const _) cV ?_ (fun _ => straight_const _) (fun θ => turn_system h hb hc (hf θ)) g ?_ ?_ ?_ ?_
     (ε₀ := 1) (C := C) one_pos (by positivity) hδ ?_ ?_ ?_
   · rintro (e | o)
     · exact straight_const _
