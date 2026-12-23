@@ -2,6 +2,9 @@ import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.A5VoltageMapChi
 import BraidKnotOctonion.AlternantDiagram
 import BraidKnotOctonion.AngleStructureUniqueness
+import BraidKnotOctonion.AntisymmetriserFullTwist
+import BraidKnotOctonion.ColourChannels
+import BraidKnotOctonion.SlNFramingColourFactor
 import BraidKnotOctonion.BorromeanCanonicalTraceDerivation
 import BraidKnotOctonion.BorromeanThreeCuspNZHessian
 import BraidKnotOctonion.BorromeanTowerConvergence
