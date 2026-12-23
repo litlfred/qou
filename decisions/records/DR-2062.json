@@ -2,14 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-2062",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Correct the two forbidden orbital pairs in the β-decay table (⁶⁰Co, ¹³⁷Cs), fix the text and add four sources, as a draft PR",
-  "decides": "Correct the two forbidden orbital pairs in the β-decay table (⁶⁰Co, ¹³⁷Cs), fix the text and add four sources, as a draft PR",
-  "statement": "Correct the two forbidden orbital pairs in the β-decay table (⁶⁰Co 1f5/2 → 1f7/2, S = 1/48; ¹³⁷Cs 1h11/2 → 1g7/2, S = 1/96), re-score, fix the tritium two-body-current sentence, note the tritium cancellation, state the classifier's scope, and add four sources, as a draft PR.",
+  "kind": "standing-rule",
+  "title": "Record errata E4.3, E5.4, E5.5 and E7.1 in the Foth–Leitner edition (Propositions 4.1, 5.1 and 5.6, Theorem 7.2), with the Lean proofs, and open and merge the pull request",
+  "decides": "Record errata E4.3, E5.4, E5.5 and E7.1 in the Foth–Leitner edition (Propositions 4.1, 5.1 and 5.6, Theorem 7.2), with the Lean proofs, and open and merge the pull request",
+  "statement": "Record errata E4.3, E5.4, E5.5 and E7.1 in the Foth–Leitner edition (Propositions 4.1, 5.1 and 5.6, Theorem 7.2), with the Lean proofs, and open and merge the pull request.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "nuclear"
+    "swarm"
   ],
   "participants": [
     {
@@ -29,19 +29,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/dff1746b2/docs/coordination/owner-rulings.md#L17",
-      "quote": "Fix pairs, text and sources"
+      "ref": "docs/coordination/owner-rulings.md#L1791",
+      "url": "https://github.com/litlfred/qou/blob/8c2eb39a2/docs/coordination/owner-rulings.md#L1791",
+      "quote": "Open it, merge when checks pass"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6y4DKXqZzw6PiwqFTqogyt"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "docs/audits/2026-12-22-potassium-54-gamow-teller-review.md"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQ7MCTqrKePTuf4jnCww3Ye"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -54,25 +48,18 @@
       "task": "Process_DecisionLog#Task_Decide"
     },
     {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 17"
-    },
-    {
       "at": "2026-12-22",
-      "transition": "clean",
+      "transition": "backfill",
       "by": "agent:ledger-keeper",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "title shortened"
+      "note": "from owner-rulings.md line 1791"
     }
   ],
-  "summary": "Correct the two forbidden orbital pairs in the β-decay table (⁶⁰Co, ¹³⁷Cs), fix the text and add four sources, as a draft PR",
+  "summary": "Record errata E4.3, E5.4, E5.5 and E7.1 in the Foth–Leitner edition (Propositions 4.1, 5.1 and 5.6, Theorem 7.2), with the Lean proofs, and open and merge the pull request",
   "createdAt": "2026-12-22",
-  "priority": "high",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1791",
   "tags": {
     "roles": [
       "adjudicator",
