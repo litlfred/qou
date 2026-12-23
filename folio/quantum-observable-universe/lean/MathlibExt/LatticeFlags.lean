@@ -331,4 +331,151 @@ theorem ex_sub (hN : 0 < N) (b : ℤ) {d : ℕ} (hd : d ≤ N) (i : Fin N) :
     simp only [ex, h1, h2, hr]
     split_ifs <;> omega
 
+omit [IsLocalRing O] in
+theorem map_D_L₀ (b : ℤ) :
+    (L₀ O K N).map ((D K N ϖ b : (Fin N → K) →ₗ[K] (Fin N → K)).restrictScalars O) =
+      std K N ϖ b := by
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩; exact D_mem_std ϖ b hy
+  · intro hx
+    exact ⟨(D K N ϖ b).symm x, D_symm_mem_L₀ ϖ b hx, (D K N ϖ b).apply_symm_apply x⟩
+
+omit [IsLocalRing O] in
+theorem u_sub_one_mul (a : ℤ) :
+    ((u K ϖ ^ (a - 1) : Kˣ) : K) * algebraMap O K ϖ = ((u K ϖ ^ a : Kˣ) : K) := by
+  rw [← coe_u, ← Units.val_mul, ← zpow_add_one, sub_add_cancel]
+
+variable (N) in
+/-- The coordinates kept by `std (b - N + d)` inside `std b`: a cyclic interval of length `d`
+starting at `b % N`. -/
+def kept (b : ℤ) (d : ℕ) : Set (Fin N) := {i | ((i : ℕ) + (N - (b % N).toNat)) % N < d}
+
+/-- The standard lattices between `ϖ • std b` and `std b` are the images of coordinate
+subspaces. -/
+theorem map_D_lat (hmax : 𝔪 = Ideal.span {ϖ}) (hN : 0 < N) (b : ℤ) {d : ℕ} (hd : d ≤ N) :
+    (lat K (span k ((fun i => (Pi.single i 1 : Fin N → k)) '' kept N b d))).map
+      ((D K N ϖ b : (Fin N → K) →ₗ[K] (Fin N → K)).restrictScalars O) =
+      std K N ϖ (b - N + d) := by
+  ext x
+  change x ∈ (lat K _).map (((D K N ϖ b).restrictScalars O : (Fin N → K) ≃ₗ[O] _) :
+    (Fin N → K) →ₗ[O] _) ↔ _
+  rw [Submodule.mem_map_equiv, mem_std, mem_lat]
+  simp only [mem_span_single_image]
+  constructor
+  · rintro ⟨y, hy, hyx⟩ i
+    have hyi := congrFun hyx i
+    change algebraMap O K (y i) = (D K N ϖ b).symm x i at hyi
+    rw [D_symm_apply] at hyi
+    rw [ex_sub hN b hd i]
+    by_cases hi : i ∈ kept N b d
+    · rw [if_pos (show ((i : ℕ) + (N - (b % N).toNat)) % N < d from hi), sub_zero, ← hyi]; exact ⟨y i, rfl⟩
+    · rw [if_neg (show ¬ (((i : ℕ) + (N - (b % N).toNat)) % N < d) from hi)]
+      have h0 := hy i hi
+      rw [π_apply, IsLocalRing.residue_eq_zero_iff, hmax, Ideal.mem_span_singleton'] at h0
+      obtain ⟨z, hz⟩ := h0
+      refine ⟨z, ?_⟩
+      have := u_sub_one_mul (K := K) ϖ (ex N b i)
+      refine (IsLocalization.Away.algebraMap_isUnit (S := K) ϖ).mul_left_inj.1 ?_
+      change algebraMap O K z * algebraMap O K ϖ = _
+      rw [← map_mul, hz, hyi, ← this]
+      ring
+  · intro hx
+    have hx' : ∀ i, ∃ c : O, algebraMap O K c = ((u K ϖ ^ ex N b i : Kˣ) : K) * x i ∧
+        (i ∉ kept N b d → c ∈ 𝔪) := by
+      intro i
+      obtain ⟨c, hc⟩ := hx i
+      rw [ex_sub hN b hd i] at hc
+      by_cases hi : i ∈ kept N b d
+      · rw [if_pos (show ((i : ℕ) + (N - (b % N).toNat)) % N < d from hi), sub_zero] at hc
+        exact ⟨c, hc, fun h => absurd hi h⟩
+      · rw [if_neg (show ¬ (((i : ℕ) + (N - (b % N).toNat)) % N < d) from hi)] at hc
+        refine ⟨c * ϖ, ?_, fun _ => Ideal.mul_mem_left _ _ (hmax ▸ Ideal.subset_span rfl)⟩
+        change algebraMap O K c = _ at hc
+        rw [map_mul, hc, mul_assoc, mul_comm (x i), ← mul_assoc, u_sub_one_mul]
+    refine ⟨fun i => (hx' i).choose, fun i hi => ?_, funext fun i => (hx' i).choose_spec.1⟩
+    rw [π_apply, IsLocalRing.residue_eq_zero_iff]
+    exact (hx' i).choose_spec.2 hi
+
+/-! ## Every chain below `std b` is a translate of a standard chain -/
+
+variable (O) in
+/-- The action of automorphisms of `K^N` on `O`-lattices. -/
+def act (g : (Fin N → K) ≃ₗ[K] (Fin N → K)) (L : Submodule O (Fin N → K)) :
+    Submodule O (Fin N → K) :=
+  L.map ((g : (Fin N → K) →ₗ[K] (Fin N → K)).restrictScalars O)
+
+omit [IsLocalRing O] [IsLocalization.Away ϖ K] in
+theorem act_mul (g g' : (Fin N → K) ≃ₗ[K] (Fin N → K)) (L : Submodule O (Fin N → K)) :
+    act O (g * g') L = act O g (act O g' L) := by
+  rw [act, act, act, ← Submodule.map_comp]; rfl
+
+omit [IsLocalRing O] [IsLocalization.Away ϖ K] in
+theorem act_one (L : Submodule O (Fin N → K)) : act O 1 L = L := by
+  rw [act]; exact Submodule.map_id L
+
+omit [IsLocalRing O] [IsLocalization.Away ϖ K] in
+theorem act_inv_act (g : (Fin N → K) ≃ₗ[K] (Fin N → K)) (L : Submodule O (Fin N → K)) :
+    act O g⁻¹ (act O g L) = L := by rw [← act_mul, inv_mul_cancel, act_one]
+
+theorem Lifts.act_lat {h : (Fin N → K) ≃ₗ[K] (Fin N → K)} {e : (Fin N → k) ≃ₗ[k] (Fin N → k)}
+    (hl : Lifts K h e) (U : Submodule k (Fin N → k)) :
+    act O h (lat K U) = lat K (U.map (e : (Fin N → k) →ₗ[k] (Fin N → k))) := hl.map_lat U
+
+omit [IsLocalRing O] [Algebra O K] [IsLocalization.Away ϖ K] in
+theorem image_rot (hN : 0 < N) (b : ℤ) (d : ℕ) :
+    haveI : NeZero N := ⟨by omega⟩
+    (Equiv.addRight (⟨(b % N).toNat, by have := Int.emod_lt_of_pos b (by omega : (0 : ℤ) < N); omega⟩ : Fin N)) ''
+      {t | (t : ℕ) < d} = kept N b d := by
+  haveI : NeZero N := ⟨by omega⟩
+  ext i
+  rw [Set.mem_image_equiv]
+  simp only [Equiv.addRight_symm, Equiv.coe_addRight, Set.mem_setOf_eq, kept]
+  rw [← sub_eq_add_neg, Fin.coe_sub, add_comm]
+
+/-- **Chains below a standard lattice.**  If `G` contains transvections `ϖ²`-close to any given
+one, every chain of lattices between `𝔪 • std b` and `std b` is the image under some `g ∈ G`
+fixing `std b` of a chain of standard lattices `std (b - N + d)`, `d ≤ N`. -/
+theorem exists_act_chain (hmax : 𝔪 = Ideal.span {ϖ}) (hN : 0 < N)
+    (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)))
+    (hG : ∀ (j : Fin N) (v : Fin N → K), v j = 0 → ∃ (v' : Fin N → K) (hv' : v' j = 0),
+      τ j v' hv' ∈ G ∧ ∀ i, ∃ c : O, v' i - v i = algebraMap O K (ϖ ^ 2 * c))
+    (b : ℤ) (cs : List (Submodule O (Fin N → K))) (hcs : cs.Pairwise (· ≤ ·))
+    (hlo : ∀ L ∈ cs, 𝔪 • std K N ϖ b ≤ L) (hhi : ∀ L ∈ cs, L ≤ std K N ϖ b) :
+    ∃ g ∈ G, act O g (std K N ϖ b) = std K N ϖ b ∧
+      ∀ L ∈ cs, ∃ d ≤ N, act O g (std K N ϖ (b - N + d)) = L := by
+  haveI : NeZero N := ⟨by omega⟩
+  have hD0 : act O (D K N ϖ b) (L₀ O K N) = std K N ϖ b := map_D_L₀ ϖ b
+  have hD0' : act O (D K N ϖ b)⁻¹ (std K N ϖ b) = L₀ O K N := by rw [← hD0, act_inv_act]
+  let M : Submodule O (Fin N → K) → Submodule O (Fin N → K) := fun L => act O (D K N ϖ b)⁻¹ L
+  have hMlo : ∀ L ∈ cs, 𝔪 • L₀ O K N ≤ M L := fun L hL => by
+    rw [← hD0']
+    exact (Submodule.map_smul'' _ _ _).symm.le.trans (Submodule.map_mono (hlo L hL))
+  have hMhi : ∀ L ∈ cs, M L ≤ L₀ O K N := fun L hL => by
+    rw [← hD0']; exact Submodule.map_mono (hhi L hL)
+  let Us := cs.map fun L => sub K (M L)
+  have hUs : Us.reverse.Pairwise (· ≥ ·) := by
+    rw [List.pairwise_reverse, List.pairwise_map]
+    exact hcs.imp fun h => sub_mono (Submodule.map_mono h)
+  set r' : Fin N := ⟨(b % N).toNat, by have := Int.emod_lt_of_pos b (by omega : (0 : ℤ) < N); omega⟩
+  obtain ⟨e, he, hce⟩ := FlagBasis.exists_elem_map_chain (Equiv.addRight r') Us.reverse hUs
+  obtain ⟨g₁, hg₁, hl⟩ := exists_lift ϖ hmax G hG b he
+  have hconj : ∀ L, act O g₁ L = act O (D K N ϖ b) (act O ((D K N ϖ b)⁻¹ * g₁ * (D K N ϖ b)) (M L)) := fun L => by
+    simp only [M, ← act_mul]; congr 1; group
+  refine ⟨g₁⁻¹, inv_mem hg₁, ?_, fun L hL => ?_⟩
+  · have : act O g₁ (std K N ϖ b) = std K N ϖ b := by
+      rw [hconj, show M (std K N ϖ b) = L₀ O K N from hD0', ← lat_top (K := K) (N := N) (O := O),
+        hl.act_lat, Submodule.map_top, LinearEquiv.range, lat_top]
+      exact hD0
+    rw [← this, act_inv_act, this]
+  · obtain ⟨d, hd, hed⟩ := hce (sub K (M L)) (List.mem_reverse.2 (List.mem_map_of_mem hL))
+    refine ⟨d, hd, ?_⟩
+    have : act O g₁ L = std K N ϖ (b - N + d) := by
+      rw [hconj, ← lat_sub (hMlo L hL) (hMhi L hL), hl.act_lat, hed,
+        show (fun t => (Pi.single ((Equiv.addRight r') t) 1 : Fin N → k)) =
+          (fun i => (Pi.single i 1 : Fin N → k)) ∘ (Equiv.addRight r') from rfl,
+        Set.image_comp, image_rot hN b d]
+      exact map_D_lat ϖ hmax hN b hd
+    rw [← this, act_inv_act]
+
 end LatticeFlags
