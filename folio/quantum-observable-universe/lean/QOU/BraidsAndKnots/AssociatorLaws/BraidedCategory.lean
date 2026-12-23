@@ -49,11 +49,12 @@ inductive WhiskerMap : ∀ {X Y : C}, (End X →+* End Y) → Prop
 
 /-- An associator on the endomorphism rings of a monoidal additive category which also
 intertwines the morphisms of the category. -/
-structure CatAssociator extends Associator (endClass C) where
+structure CatAssociator extends AssociatorOn (endClass C) where
   /-- The pairs `(A, A')` for which intertwining is required. -/
   Joint : ∀ {X Y : C}, End X → End Y → Prop
   /-- The half-twist intertwines morphisms. -/
-  e_comp : ∀ {X Y : C} (f : X ⟶ Y) (A : X ⟶ X) (A' : Y ⟶ Y), A ≫ f = f ≫ A' →
+  e_comp : ∀ {X Y : C} (f : X ⟶ Y) (A : X ⟶ X) (A' : Y ⟶ Y),
+    (show End X from A) ∈ Dom X → (show End Y from A') ∈ Dom Y → A ≫ f = f ≫ A' →
     (show X ⟶ X from e (X := X) A) ≫ f = f ≫ (show Y ⟶ Y from e (X := Y) A')
   /-- The associator intertwines morphisms. -/
   Φ_comp : ∀ {X Y : C} (f : X ⟶ Y) (A B : X ⟶ X) (A' B' : Y ⟶ Y)
@@ -87,6 +88,10 @@ structure AdmFamily (Ψ : CatAssociator C) (I : InfBraiding C) where
 namespace AdmFamily
 
 variable {Ψ : CatAssociator C} {I : InfBraiding C} (F : AdmFamily Ψ I)
+
+/-- The half-twist is defined on the family. -/
+theorem dom {X : C} {A : End X} (h : A ∈ F.S X) : A ∈ Ψ.Dom X :=
+  Ψ.dom_of_adm (X := X) (F.adm h)
 
 /-- `Φ` on the family. -/
 def Φ {X : C} (A B : End X) (hA : A ∈ F.S X) (hB : B ∈ F.S X) : End X :=
@@ -310,15 +315,17 @@ end Unit
 section Braiding
 
 /-- The deformed braiding `e(−t) ≫ β`. -/
-def braid (Ψ : CatAssociator C) (I : InfBraiding C) (X Y : C) : X ⊗ Y ≅ Y ⊗ X :=
+def braid (F : AdmFamily Ψ I) (X Y : C) : X ⊗ Y ≅ Y ⊗ X :=
   Iso.mk (X := X ⊗ Y) (Y := X ⊗ Y) (Ψ.e (X := X ⊗ Y) (-I.t X Y)) (Ψ.e (X := X ⊗ Y) (I.t X Y))
-    (Ψ.mul_neg (X := X ⊗ Y) (I.t X Y)) (Ψ.neg_mul (X := X ⊗ Y) (I.t X Y)) ≪≫ β_ X Y
+    (Ψ.mul_neg (X := X ⊗ Y) (F.dom (F.t_mem X Y)))
+    (Ψ.neg_mul (X := X ⊗ Y) (F.dom (F.t_mem X Y))) ≪≫ β_ X Y
 
 /-- The deformed braiding is natural. -/
-theorem braid_natural (Ψ : CatAssociator C) (I : InfBraiding C) {X X' Y Y' : C} (f : X ⟶ X')
-    (g : Y ⟶ Y') : (f ⊗ₘ g) ≫ (braid Ψ I X' Y').hom = (braid Ψ I X Y).hom ≫ (g ⊗ₘ f) := by
+theorem braid_natural (F : AdmFamily Ψ I) {X X' Y Y' : C} (f : X ⟶ X')
+    (g : Y ⟶ Y') : (f ⊗ₘ g) ≫ (braid F X' Y').hom = (braid F X Y).hom ≫ (g ⊗ₘ f) := by
   have n := I.natural f g
   have h := Ψ.e_comp (f ⊗ₘ g) (-(I.t X Y : X ⊗ Y ⟶ X ⊗ Y)) (-(I.t X' Y' : X' ⊗ Y' ⟶ X' ⊗ Y'))
+    (F.dom (neg_mem (F.t_mem X Y))) (F.dom (neg_mem (F.t_mem X' Y')))
     (by rw [Preadditive.neg_comp, Preadditive.comp_neg]; exact congrArg _ n.symm)
   change (f ⊗ₘ g) ≫ (show X' ⊗ Y' ⟶ X' ⊗ Y' from Ψ.e (X := X' ⊗ Y') (-I.t X' Y')) ≫ (β_ X' Y').hom
     = ((show X ⊗ Y ⟶ X ⊗ Y from Ψ.e (X := X ⊗ Y) (-I.t X Y)) ≫ (β_ X Y).hom) ≫ (g ⊗ₘ f)
@@ -329,10 +336,11 @@ variable (X Y Z : C)
 
 omit [SymmetricCategory C] in
 /-- Moving the half-twist across an isomorphism. -/
-theorem slide_e {P Q : C} (i : P ≅ Q) (A : End Q) (A' : End P) (a : A' = conj i A) :
+theorem slide_e {P Q : C} (i : P ≅ Q) (A : End Q) (A' : End P) (hA : A ∈ Ψ.Dom Q)
+    (hA' : A' ∈ Ψ.Dom P) (a : A' = conj i A) :
     i.hom ≫ (show Q ⟶ Q from Ψ.e (X := Q) A) = (show P ⟶ P from Ψ.e (X := P) A') ≫ i.hom := by
   subst a
-  exact (Ψ.e_comp i.hom (conj i A) A (by simp [conj])).symm
+  exact (Ψ.e_comp i.hom (conj i A) A hA' hA (by simp [conj])).symm
 
 omit [MonoidalPreadditive C] in
 /-- `t₁₂ + t₂₃ + t₁₃` commutes with each summand. -/

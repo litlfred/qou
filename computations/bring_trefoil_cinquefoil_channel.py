@@ -43,14 +43,14 @@ import sys
 from math import gcd
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
+import mpmath as mp  # noqa: E402
+from _precision import fmt  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
-SQRT5 = np.sqrt(5.0)
+_WORK_DPS = 70
 BRINGS_GENUS = 4
 
 
@@ -70,7 +70,13 @@ def embeddable_pairs() -> list[tuple[int, int]]:
 
 
 def main() -> None:
+    with mp.workdps(_WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("bring-trefoil-cinquefoil-channel", engine="python")
+    sqrt5 = mp.sqrt(5)
 
     print("=" * 72)
     print("The trefoil + cinquefoil channel in Bring's Σ₄  (H₂S 1/√5 geometry)")
@@ -94,17 +100,17 @@ def main() -> None:
     quintic_branch_points = 5     # ℤ₅-orbit {1,ζ₅,…,ζ₅⁴}
 
     # ζ₅ and the quadratic Gauss sum over its orbit
-    z5 = np.exp(2j * np.pi / 5)
-    gauss = sum(z5 ** (k * k) for k in range(5))          # Σ ζ₅^{k²}
+    z5 = mp.exp(mp.mpc(0, 2 * mp.pi / 5))
+    gauss = sum((z5 ** (k * k) for k in range(5)), mp.mpc(0))  # Σ ζ₅^{k²}
     gauss_sq = gauss ** 2
-    inv_sqrt5 = 1.0 / SQRT5
+    inv_sqrt5 = mp.mpf(1) / sqrt5
 
-    print(f"  ζ₅ = exp(2πi/5) = {z5:.6f},  ζ₅⁵ = {z5**5:.3f}")
-    print(f"  Gauss sum g = Σ_(k=0..4) ζ₅^(k²) = {gauss.real:.6f}"
-          f"{gauss.imag:+.1e}i")
-    print(f"            g  =? √5 = {SQRT5:.6f}   (Δ={abs(gauss.real-SQRT5):.2e})")
-    print(f"            g² =? 5  : {gauss_sq.real:.6f}{gauss_sq.imag:+.1e}i")
-    print(f"  Bring constant 1/√5 = {inv_sqrt5:.6f}")
+    print(f"  ζ₅ = exp(2πi/5) = {mp.nstr(z5, 7)},  ζ₅⁵ = {mp.nstr(z5**5, 4)}")
+    print(f"  Gauss sum g = Σ_(k=0..4) ζ₅^(k²) = {mp.nstr(gauss.real, 7)}"
+          f"+{mp.nstr(gauss.imag, 3)}i")
+    print(f"            g  =? √5 = {mp.nstr(sqrt5, 7)}   (Δ={mp.nstr(abs(gauss.real-sqrt5), 3)})")
+    print(f"            g² =? 5  : {mp.nstr(gauss_sq.real, 7)}+{mp.nstr(gauss_sq.imag, 3)}i")
+    print(f"  Bring constant 1/√5 = {mp.nstr(inv_sqrt5, 7)}")
     print()
     print("  ⇒ chiral channel (trefoil) and ζ₅ (cinquefoil) are two distinct")
     print("    torus knots in the SAME Σ₄, linked by Aut(B)=S₅; the quintic")
@@ -131,12 +137,12 @@ def main() -> None:
     w.add_data("embeddable_pairs", [list(p) for p in pairs])
     w.add_data("color_tube_cubic_roots", int(color_tube_roots))
     w.add_data("quintic_branch_points", int(quintic_branch_points))
-    w.add_data("zeta5_re", float(z5.real))
-    w.add_data("zeta5_im", float(z5.imag))
-    w.add_data("gauss_sum", float(gauss.real))
-    w.add_data("gauss_sum_sq", float(gauss_sq.real))
-    w.add_data("sqrt5", float(SQRT5))
-    w.add_data("inv_sqrt5_bring", float(inv_sqrt5))
+    w.add_data("zeta5_re", fmt(z5.real))
+    w.add_data("zeta5_im", fmt(z5.imag))
+    w.add_data("gauss_sum", fmt(gauss.real))
+    w.add_data("gauss_sum_sq", fmt(gauss_sq.real))
+    w.add_data("sqrt5", fmt(sqrt5))
+    w.add_data("inv_sqrt5_bring", fmt(inv_sqrt5))
 
     w.add_assertion(
         "chiral channel = trefoil T_(2,3) has Seifert genus 1",
@@ -164,13 +170,13 @@ def main() -> None:
     )
     w.add_assertion(
         "quadratic Gauss sum over ℤ₅-orbit squares to 5 (g²=5)",
-        computed=bool(abs(gauss_sq.real - 5.0) < 1e-9
-                      and abs(gauss_sq.imag) < 1e-9),
+        computed=bool(abs(gauss_sq.real - 5) < mp.mpf("1e-50")
+                      and abs(gauss_sq.imag) < mp.mpf("1e-50")),
         expected=True, source="g=Σζ₅^(k²), p=5≡1 mod 4 ⇒ g²=5",
     )
     w.add_assertion(
         "Gauss sum g = +√5 (archimedean projection)",
-        computed=bool(abs(gauss.real - SQRT5) < 1e-9),
+        computed=bool(abs(gauss.real - sqrt5) < mp.mpf("1e-50")),
         expected=True, source="g=√5 for p=5≡1 mod 4",
     )
     w.add_data(
