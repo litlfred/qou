@@ -240,6 +240,7 @@ import BraidKnotOctonion.Topology.PL.TriangleParam
 import BraidKnotOctonion.Topology.PL.Unknot
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.TwistedQuantumDimension
+import BraidKnotOctonion.TwoRowYoungRule
 import BraidKnotOctonion.Vassiliev.BraidSingularSetup
 import BraidKnotOctonion.Vassiliev.DrinfeldKohnoBraidToChordJet
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
@@ -552,6 +553,7 @@ import MathlibExt.RothSelection
 import MathlibExt.RothTaylorBound
 import MathlibExt.RothVariableSplit
 import MathlibExt.SL2ChebyshevTrace
+import MathlibExt.StephensonZhang
 import MathlibExt.SchenstedCascadeRightInverse
 import MathlibExt.SchenstedDescent
 import MathlibExt.SchenstedGrowth
