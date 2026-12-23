@@ -1736,6 +1736,7 @@ import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
 import QOU.Core.CosetAverageInvariant
 import QOU.Core.CrushedGluing
+import QOU.Core.CrushedPaths
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
