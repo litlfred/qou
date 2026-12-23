@@ -1935,22 +1935,17 @@
   "MathlibExt/DirichletApprox.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the lattice-ring theory: it shows that the infinite places of a number field K are places on its mixed space and that O_K is a lattice ring there with fraction field K, and it obtains Dirichlet approximation from the general PlaceNorm.exists_approx with the integral basis. The statements name K, its ring of integers and its places, so there is no ring to restate them over; the proofs are in PlaceNorm.lean and PlaceApprox.lean, over a commutative star ring."
   },
   "MathlibExt/NumberFieldReduction.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of reduction theory for a lattice ring: exists_siegel_cover and finite_quot are one-line applications of PlaceNorm.exists_siegel_cover and PlaceNorm.finite_quot (PlaceReduction.lean, over a commutative star ring and a domain R with fraction ring L). The statements name K, O_K, its infinite places and the mixed space, so there is no ring to restate them over."
   },
   "MathlibExt/NumberFieldSiegelFinite.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
-  },
-  "MathlibExt/StarGramSchmidtOrth.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the finiteness of Siegel sets for a lattice ring: finite_siegel_equiv and finite_siegel_equiv_denom apply PlaceNorm.finite_siegel_coords and PlaceNorm.finite_siegel_equiv_denom (PlaceSiegelFinite.lean, over a commutative star ring). The statements name K, O_K and GL_N(O_K), so there is no ring to restate them over."
   },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
@@ -2289,6 +2284,61 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
    "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "field-class": 10,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "field-class": 7,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
+   "field-class": 5,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field-class": 5,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field-class": 6,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
+   "field-class": 3,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

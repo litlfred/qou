@@ -14,10 +14,10 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A]
+variable [CompleteSpace A]
 
-theorem summable_eulerTerm {q : 𝕜} (hq : ‖q‖ < 1) (z : 𝕜) :
+theorem summable_eulerTerm {q : A} (hq : ‖q‖ < 1) (z : A) :
     Summable fun n => ‖eulerTerm q z n‖ := by
   refine summable_of_step (l := 0) hq one_pos ?_ (eulerTerm_step hq z)
   simpa using ((tendsto_pow_atTop_nhds_zero_of_norm_lt_one hq).const_mul z).norm

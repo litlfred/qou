@@ -1597,16 +1597,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/lr_fusion_self_conj_test.py",
-      "witnesses": [
-        "computations/lr-fusion-self-conj-test.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/m_p_borromean_verification_50dps.py",
       "witnesses": [
         "computations/m-p-borromean-verification-50dps.witness.json"
