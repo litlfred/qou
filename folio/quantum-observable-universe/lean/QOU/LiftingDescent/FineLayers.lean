@@ -25,7 +25,6 @@ universe w u
 namespace QOU.LiftingDescent
 
 open CategoryTheory Opposite TopologicalSpace CentralExtension.Cech MathlibExt.AdicDeformation
-open scoped TensorProduct
 
 variable {X : Type u} [TopologicalSpace X] {I : Type w} {R : Type w} [CommRing R] {𝔞 : Ideal R}
   {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R} {U : I → Opens X}
@@ -43,7 +42,7 @@ def additive (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R) : (Opens X)ᵒᵖ ⥤
 theorem exists_layer_contraction [𝔞.IsMaximal] (hfg : 𝔞.FG)
     (h𝔞 : ∀ (T : (Opens X)ᵒᵖ), ∀ r ∈ 𝔞, algebraMap R (𝒪.obj T) r = 0)
     (K : Contraction (additive 𝒪) U) (n : ℕ) : Nonempty (Contraction (layer 𝔞 𝒪 n) U) := by
-  obtain ⟨ι, _, m, c, hc⟩ := exists_coordinates hfg (n + 1)
+  obtain ⟨ι, _, m, c, hc⟩ := exists_combine_coord hfg n
   let g : ∀ T, R ⧸ 𝔞 →ₐ[R] 𝒪.obj T := fun T => Ideal.Quotient.liftₐ 𝔞 (Algebra.ofId R _) (h𝔞 T)
   let p : ∀ T : Opens X, (∀ i, 𝒪.obj (op (T ⊓ U i))) → 𝒪.obj (op T) := fun T f =>
     Multiplicative.toAdd (K.P T fun i => Multiplicative.ofAdd (f i))
@@ -56,34 +55,17 @@ theorem exists_layer_contraction [𝔞.IsMaximal] (hfg : 𝔞.FG)
   have p_res : ∀ (T : Opens X) (x : 𝒪.obj (op T)),
       p T (fun i => (𝒪.map (homOfLE (inf_le_left : T ⊓ U i ≤ T)).op).hom x) = x := fun T x =>
     congrArg Multiplicative.toAdd (K.restrict T (Multiplicative.ofAdd x))
-  let q : ∀ T : Opens X, (∀ i, LayerGroup 𝔞 n (𝒪.obj (op (T ⊓ U i)))) →
-      LayerGroup 𝔞 n (𝒪.obj (op T)) := fun T f =>
-    Multiplicative.ofAdd (∑ a, m a ⊗ₜ[R] p T fun i => coordMap (c a) (g _) (f i).toAdd)
-  have q_mul : ∀ T f f', q T (fun i => f i * f' i) = q T f * q T f' := fun T f f' => by
-    refine congrArg Multiplicative.ofAdd ?_
-    rw [toAdd_ofAdd, toAdd_ofAdd, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [← TensorProduct.tmul_add, ← p_add]
-    refine congrArg (m a ⊗ₜ[R] p T ·) (funext fun i => ?_)
-    exact map_add (coordMap (c a) (g _)) _ _
-  have q_nat : ∀ {T T' : Opens X} (φ : T ⟶ T')
-      (f : ∀ i, LayerGroup 𝔞 n (𝒪.obj (op (T' ⊓ U i)))),
-      LayerGroup.map 𝔞 n (𝒪.map φ.op).hom (q T' f) = q T fun i =>
-        LayerGroup.map 𝔞 n (𝒪.map (homOfLE (inf_le_inf_right (U i) (leOfHom φ))).op).hom (f i) :=
-    fun {T T'} φ f => by
-      refine congrArg Multiplicative.ofAdd ?_
-      refine (map_sum ((𝒪.map φ.op).hom.toLinearMap.lTensor _) _ _).trans ?_
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine congrArg (m a ⊗ₜ[R] ·) ((p_nat φ _).trans ?_)
-      exact congrArg (p T) (funext fun i => map_coordMap (c a) (g _) (g _) _ _)
-  have q_res : ∀ (T : Opens X) (x : LayerGroup 𝔞 n (𝒪.obj (op T))),
-      q T (fun i => LayerGroup.map 𝔞 n (𝒪.map (homOfLE (inf_le_left : T ⊓ U i ≤ T)).op).hom x) =
-        x := fun T x => by
-    refine congrArg Multiplicative.ofAdd (Eq.trans ?_ (sum_coordMap hc (g (op T)) x.toAdd))
-    refine Finset.sum_congr rfl fun a _ => congrArg (m a ⊗ₜ[R] ·) ?_
-    refine Eq.trans ?_ (p_res T _)
-    exact congrArg (p T) (funext fun i => (map_coordMap (c a) (g _) (g _) _ _).symm)
-  exact ⟨⟨q, q_mul, q_nat, q_res⟩⟩
+  refine ⟨⟨fun T f => combine m fun a => p T fun i => (coord (c a) (g _) (f i)).toAdd,
+    fun T f f' => ?_, fun {T T'} φ f => ?_, fun T x => ?_⟩⟩
+  · refine Eq.trans ?_ (combine_add m _ _)
+    exact congrArg (combine m) (funext fun a =>
+      (congrArg (p T) (funext fun i => congrArg Multiplicative.toAdd
+        (map_mul (coord (c a) (g _)) _ _))).trans (p_add T _ _))
+  · refine (map_combine m (𝒪.map φ.op).hom _).trans (congrArg (combine m) (funext fun a => ?_))
+    exact (p_nat φ _).trans (congrArg (p T) (funext fun i => map_coord (c a) (g _) (g _) _ (f i)))
+  · refine Eq.trans (congrArg (combine m) (funext fun a => ?_)) (hc (g (op T)) x)
+    exact (congrArg (p T) (funext fun i => (map_coord (c a) (g _) (g _) _ x).symm)).trans
+      (p_res T _)
 
 /-- **A sheaf whose additive Čech complexes are contractible on all covers is fine relative to
 `𝔞`.** -/

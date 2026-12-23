@@ -309,6 +309,41 @@ theorem sum_coordMap {ι : Type w} [Fintype ι] {m : ι → grPiece 𝔞 n}
     have e1 : g (Ideal.Quotient.mk 𝔞 (r a)) = algebraMap R O (r a) := g.commutes (r a)
     rw [coordMap_tmul, ← hr a, e1, ← Algebra.smul_def, smul_tmul]
 
+/-- `∑ₐ mₐ ⊗ xₐ`, in the layer. -/
+noncomputable def combine {ι : Type w} [Fintype ι] (m : ι → grPiece 𝔞 (n + 1)) (x : ι → O) :
+    LayerGroup 𝔞 n O := Multiplicative.ofAdd (∑ a, m a ⊗ₜ[R] x a)
+
+/-- A coordinate as a homomorphism from the layer. -/
+noncomputable def coord (c : grPiece 𝔞 (n + 1) →ₗ[R] R ⧸ 𝔞) (g : R ⧸ 𝔞 →ₐ[R] O) :
+    LayerGroup 𝔞 n O →* Multiplicative O :=
+  AddMonoidHom.toMultiplicative (coordMap c g).toAddMonoidHom
+
+variable {ι : Type w} [Fintype ι]
+
+theorem combine_add (m : ι → grPiece 𝔞 (n + 1)) (x y : ι → O) :
+    combine m (fun a => x a + y a) = combine m x * combine m y := by
+  refine congrArg Multiplicative.ofAdd (Eq.trans ?_ Finset.sum_add_distrib)
+  exact Finset.sum_congr rfl fun a _ => tmul_add _ _ _
+
+theorem map_combine (m : ι → grPiece 𝔞 (n + 1)) (f : O →ₐ[R] P) (x : ι → O) :
+    LayerGroup.map 𝔞 n f (combine m x) = combine m fun a => f (x a) :=
+  congrArg Multiplicative.ofAdd (map_sum (f.toLinearMap.lTensor (grPiece 𝔞 (n + 1))) _ _)
+
+theorem map_coord (c : grPiece 𝔞 (n + 1) →ₗ[R] R ⧸ 𝔞) (g : R ⧸ 𝔞 →ₐ[R] O) (g' : R ⧸ 𝔞 →ₐ[R] P)
+    (f : O →ₐ[R] P) (z : LayerGroup 𝔞 n O) :
+    f (coord c g z).toAdd = (coord c g' (LayerGroup.map 𝔞 n f z)).toAdd :=
+  map_coordMap c g g' f z.toAdd
+
+/-- **The layers have finitely many coordinates**, natural in `O`: coordinates `c a` with values in
+`R/𝔞` and elements `m a` with `z = ∑ₐ mₐ ⊗ cₐ(z)` for every `z`. -/
+theorem exists_combine_coord [𝔞.IsMaximal] (h : 𝔞.FG) (n : ℕ) :
+    ∃ (ι : Type w) (_ : Fintype ι) (m : ι → grPiece 𝔞 (n + 1))
+      (c : ι → grPiece 𝔞 (n + 1) →ₗ[R] R ⧸ 𝔞),
+      ∀ {O : Type w} [CommRing O] [Algebra R O] (g : R ⧸ 𝔞 →ₐ[R] O) (z : LayerGroup 𝔞 n O),
+        combine m (fun a => (coord (c a) g z).toAdd) = z := by
+  obtain ⟨ι, i, m, c, hc⟩ := exists_coordinates h (n + 1)
+  exact ⟨ι, i, m, c, fun g z => congrArg Multiplicative.ofAdd (sum_coordMap hc g z.toAdd)⟩
+
 end Coordinates
 
 end MathlibExt.AdicDeformation
