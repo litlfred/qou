@@ -6,8 +6,8 @@ status: in-progress
 type: task
 parent: qou-pddf
 priority: normal
-created_at: 2026-12-23T16:20:00Z
-updated_at: 2026-12-23T16:20:00Z
+created_at: 2026-12-23T15:48:00Z
+updated_at: 2026-12-23T15:48:00Z
 ---
 
 Owner 2026-12-23: If a proof is over a field, reprove COMMRING r.
