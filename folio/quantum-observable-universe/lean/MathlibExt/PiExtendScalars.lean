@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.TensorProduct.Pi
+import Mathlib.RingTheory.Flat.Basic
 
 /-!
 # Extension of scalars of an endomorphism of `ι → R`
@@ -41,5 +42,19 @@ theorem det_extendPi (f : (ι → R) →ₗ[R] ι → R) :
     LinearMap.det (extendPi A f) = algebraMap R A (LinearMap.det f) := by
   rw [extendPi, LinearEquiv.conj_apply, LinearMap.comp_assoc, LinearMap.det_conj,
     LinearMap.det_baseChange]
+
+/-- Over a flat algebra, a linearly independent family of `ι → R` stays linearly independent in
+`ι → A` after applying `algebraMap` to the coordinates. For a field `K` every `K`-algebra is
+flat, so `K`-independent vectors of `K^N` stay independent over `K ⊗ ℝ`. -/
+theorem linearIndependent_algebraMap [Module.Flat R A] {κ : Type*} {x : κ → ι → R}
+    (hx : LinearIndependent R x) :
+    LinearIndependent A fun l i => algebraMap R A (x l i) := by
+  have h := Module.Flat.linearIndependent_one_tmul (S := A) hx
+  have := h.map' (TensorProduct.piScalarRight R A A ι).toLinearMap
+    (TensorProduct.piScalarRight R A A ι).ker
+  convert this using 1
+  funext l
+  funext i
+  simp [Algebra.algebraMap_eq_smul_one]
 
 end LinearMap
