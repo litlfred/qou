@@ -1,4 +1,5 @@
 import QOU.Transcendental.WeilRH.CurveRH
+import QOU.MathlibExt.CurveRH.Statement
 
 /-!
 # The Riemann hypothesis and the field of constants
@@ -23,13 +24,6 @@ variable {k : Type*} [Field k] [Finite k] {F : Type*} [Field F] [Algebra k F] [A
   [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
   [Algebra.IsSeparable (RatFunc k) F]
 
-theorem sqrt_card_pow {K : Type*} [Field K] [Algebra k K] [FiniteDimensional k K] (s : ℕ) :
-    √(Nat.card K : ℝ) ^ s = √(Nat.card k : ℝ) ^ (Module.finrank k K * s) := by
-  rw [Module.natCard_eq_pow_finrank (K := k) (V := K), Nat.cast_pow, pow_mul]
-  congr 1
-  rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity), ← mul_pow,
-    Real.mul_self_sqrt (Nat.cast_nonneg _)]
-
 section constExt
 
 variable {K : Type*} [Field K] [Finite K] [Algebra k K] [FiniteDimensional k K]
@@ -50,13 +44,27 @@ theorem curveRH_of_constExt (hX : algebraMap K[X] F' X = algebraMap F F' (algebr
     CurveRH k F := by
   haveI : Algebra.IsSeparable k K := inferInstance
   have hK := ConstExt.constants_closed (k := k) (F := F) K F' hk
-  refine curveRH_of_lower_bound' (m := Module.finrank k K) Module.finrank_pos.ne'
-    (2 * genus K F') 1 fun s hs => ?_
-  have h1 := (abs_le.1 (abs_placeCount_sub_le hK h hs)).1
-  rw [placeCount_constExt hX, sqrt_card_pow (k := k),
-    Module.natCard_eq_pow_finrank (K := k) (V := K), Nat.cast_pow, ← pow_mul] at h1
+  refine curveRH_of_lower_bound (m := Module.finrank k K) Module.finrank_pos.ne'
+    (2 * genus K F') 1 fun r hr => ?_
+  have h1 := sq_placeCount_sub_le hK h (r := 2 * r) (by omega)
+  have hqK : (Nat.card K : ℝ) = (Nat.card k : ℝ) ^ Module.finrank k K := by
+    rw [Module.natCard_eq_pow_finrank (K := k) (V := K), Nat.cast_pow]
+  rw [placeCount_constExt hX, hqK] at h1
+  have h1' : ((placeCount k F (2 * Module.finrank k K * r) : ℝ) -
+      (Nat.card k : ℝ) ^ (2 * Module.finrank k K * r) - 1) ^ 2 ≤
+      ((2 * genus K F' : ℝ) * (Nat.card k : ℝ) ^ (Module.finrank k K * r)) ^ 2 :=
+    calc _ = ((placeCount k F (Module.finrank k K * (2 * r)) : ℝ) -
+          ((Nat.card k : ℝ) ^ Module.finrank k K) ^ (2 * r) - 1) ^ 2 := by
+            rw [show 2 * Module.finrank k K * r = Module.finrank k K * (2 * r) by ring]; ring
+      _ ≤ _ := h1
+      _ = _ := by ring
+  have h2 := le_of_sq_sub_le
+    (x := (placeCount k F (2 * Module.finrank k K * r) : ℝ))
+    (c := (Nat.card k : ℝ) ^ (2 * Module.finrank k K * r) + 1)
+    (B := (2 * genus K F' : ℝ) * (Nat.card k : ℝ) ^ (Module.finrank k K * r)) (by positivity)
+    (by convert h1' using 2; ring)
   rw [constDeg_eq_one k F hk, Nat.cast_one, one_mul]
-  linarith
+  nlinarith [h2]
 
 end constExt
 
@@ -111,14 +119,30 @@ theorem curveRH_of_subconstants (hX : algebraMap K[X] F X = algebraMap k[X] F X)
     CurveRH k F := by
   have he : constDeg k F = Module.finrank k K := by
     rw [← period_eq_constDeg, period_eq_finrank k F K hK]
-  refine curveRH_of_lower_bound' (m := Module.finrank k K) Module.finrank_pos.ne'
-    (Module.finrank k K * (2 * genus K F)) 1 fun s hs => ?_
-  have h1 := (abs_le.1 (abs_placeCount_sub_le hK h hs)).1
-  rw [placeCount_mul_finrank hX, he, Nat.cast_mul, mul_assoc, ← mul_sub]
-  refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-  rw [sqrt_card_pow (k := k), Module.natCard_eq_pow_finrank (K := k) (V := K), Nat.cast_pow,
-    ← pow_mul] at h1
-  linarith
+  refine curveRH_of_lower_bound (m := Module.finrank k K) Module.finrank_pos.ne'
+    (Module.finrank k K * (2 * genus K F)) 1 fun r hr => ?_
+  have h1 := sq_placeCount_sub_le hK h (r := 2 * r) (by omega)
+  have hqK : (Nat.card K : ℝ) = (Nat.card k : ℝ) ^ Module.finrank k K := by
+    rw [Module.natCard_eq_pow_finrank (K := k) (V := K), Nat.cast_pow]
+  rw [hqK] at h1
+  have h1' : ((placeCount K F (2 * r) : ℝ) -
+      (Nat.card k : ℝ) ^ (2 * Module.finrank k K * r) - 1) ^ 2 ≤
+      ((2 * genus K F : ℝ) * (Nat.card k : ℝ) ^ (Module.finrank k K * r)) ^ 2 :=
+    calc _ = ((placeCount K F (2 * r) : ℝ) -
+          ((Nat.card k : ℝ) ^ Module.finrank k K) ^ (2 * r) - 1) ^ 2 := by ring
+      _ ≤ _ := h1
+      _ = _ := by ring
+  have h2 := le_of_sq_sub_le
+    (x := (placeCount K F (2 * r) : ℝ))
+    (c := (Nat.card k : ℝ) ^ (2 * Module.finrank k K * r) + 1)
+    (B := (2 * genus K F : ℝ) * (Nat.card k : ℝ) ^ (Module.finrank k K * r)) (by positivity)
+    (by convert h1' using 2; ring)
+  rw [show 2 * Module.finrank k K * r = Module.finrank k K * (2 * r) by ring,
+    placeCount_mul_finrank hX, he]
+  push_cast
+  have hc : (0 : ℝ) ≤ Module.finrank k K := Nat.cast_nonneg _
+  rw [show Module.finrank k K * (2 * r) = 2 * Module.finrank k K * r by ring]
+  nlinarith [mul_le_mul_of_nonneg_left h2 hc]
 
 end subconstants
 

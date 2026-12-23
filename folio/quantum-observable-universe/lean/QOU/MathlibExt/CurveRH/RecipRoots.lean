@@ -1,11 +1,11 @@
-import QOU.Transcendental.WeilRH.CurveRH
+import QOU.MathlibExt.CurveRH.Statement
 
 /-!
 # Every ordering of the reciprocal roots
 
 `exists_recipRoots` produces one family `α` of reciprocal roots of `L`. Here the same facts are
 proved for every family `α` with `∏ (X - α_i) = X ^ (2 g) L(1 / X)`, whatever its index type:
-the point counts, the pairing `α ↦ q / α`, and `|α_i| = √q` under the Riemann hypothesis.
+the point counts, the pairing `α ↦ q / α`, and `|α_i|² = q` under the Riemann hypothesis.
 -/
 
 set_option autoImplicit false
@@ -98,11 +98,11 @@ theorem exists_recipRoots_family {ι : Type*} [Fintype ι] (hι : Fintype.card �
   rw [← reverse_map_int, hβ, reverse_prod_one_sub _ _ (ne_zero_of_pairing hσ)]
   exact e.prod_comp fun i => X - C (β i)
 
-/-- **`|α_i| = √q`** for every such family, under the Riemann hypothesis. -/
-theorem norm_recipRoots_family {ι : Type*} [Fintype ι] {α : ι → ℂ}
+/-- **`|α_i|² = q`** for every such family, under the Riemann hypothesis. -/
+theorem normSq_recipRoots_family {ι : Type*} [Fintype ι] {α : ι → ℂ}
     (hα : ∏ i, (X - C (α i)) = (lPoly k F).reverse.map (Int.castRingHom ℂ))
-    (h : CurveRH k F) (i : ι) : ‖α i‖ = √(Nat.card k : ℝ) := by
+    (h : CurveRH k F) (i : ι) : Complex.normSq (α i) = Nat.card k := by
   obtain ⟨h1, -, σ, hσ⟩ := recipRoots_family hα
-  exact (curveRH_iff_norm (ne_zero_of_pairing hσ) h1).1 h i
+  exact (curveRH_iff_normSq (ne_zero_of_pairing hσ) h1).1 h i
 
 end RiemannRoch

@@ -2135,6 +2135,32 @@
    "field-class": 5,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field-class": 5,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field-class": 6,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
+   "field-class": 3,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

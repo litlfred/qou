@@ -67,7 +67,7 @@ theorem curveRH_of_galois (H : OneFieldLowerBound.{u})
   set g := genus k E with hg
   set n := Module.finrank (RatFunc k) F with hn
   have hq1 : 1 < Nat.card k := Finite.one_lt_card
-  refine curveRH_of_lower_bound' (m := 2 * d) (by positivity) ((n : ℝ) * (2 * g + 1))
+  refine curveRH_of_lower_bound (m := d) hd0.ne' ((n : ℝ) * (2 * g + 1))
     ((g + 1) ^ 2 + 1) fun r hr => ?_
   have hr0 : 0 < r := by omega
   obtain ⟨K, _, _, _, hK⟩ := exists_extension k (n := 2 * d * r) (by positivity)
@@ -100,8 +100,7 @@ theorem curveRH_of_galois (H : OneFieldLowerBound.{u})
     (exists_rational_place hXE v (by rw [hK]; exact ⟨2 * r, by ring⟩)) q₀ hcard hbig
   rw [placeCount_constExt hXF, hK, mul_one, hgE] at key
   have hle : Module.finrank (RatFunc K) (K ⊗[k] F) ≤ n := ConstExt.finrank_le hXF
-  have hsq : √(Nat.card k : ℝ) ^ (2 * d * r) = q₀ := by
-    rw [mul_assoc, pow_mul, Real.sq_sqrt (Nat.cast_nonneg _), hq₀, Nat.cast_pow]
+  have hsq : (Nat.card k : ℝ) ^ (d * r) = q₀ := by rw [hq₀, Nat.cast_pow]
   have hsq' : (Nat.card k : ℝ) ^ (2 * d * r) = (q₀ : ℝ) ^ 2 := by
     rw [hq₀, Nat.cast_pow, ← pow_mul]; ring_nf
   rw [constDeg_eq_one k F hkF, hsq, hsq', Nat.cast_one, one_mul]

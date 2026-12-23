@@ -2514,12 +2514,14 @@ import QOU.MathlibExt.Hyperelliptic.GenusTwo
 import QOU.Transcendental.CurveZeta.EulerProduct
 import QOU.Transcendental.CurveZeta.EulerProductCurve
 import QOU.Transcendental.WeilRH.PowerSumsRe
+import QOU.MathlibExt.CurveRH.Statement
+import QOU.MathlibExt.CurveRH.RecipRoots
+import QOU.MathlibExt.CurveRH.LocalZeta
 import QOU.Transcendental.WeilRH.CurveRH
-import QOU.Transcendental.CurveRH.RecipRoots
 import QOU.Transcendental.CurveRH.LocalZeta
-import QOU.Transcendental.CurveRH.ConstantDescent
+import QOU.MathlibExt.CurveRH.ConstantDescent
 import QOU.MathlibExt.CurveRH.ConstExtGalois
-import QOU.Transcendental.CurveRH.RationalPlace
+import QOU.MathlibExt.CurveRH.RationalPlace
 import QOU.MathlibExt.CurveRH.OneField
 import QOU.MathlibExt.CurveRH.BringZeta
 import QOU.MathlibExt.Bombieri.TwistedNoDec

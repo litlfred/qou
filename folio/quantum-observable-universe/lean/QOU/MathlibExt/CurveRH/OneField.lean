@@ -1,4 +1,4 @@
-import QOU.Transcendental.CurveRH.RationalPlace
+import QOU.MathlibExt.CurveRH.RationalPlace
 import QOU.Transcendental.CurveRH.LocalZeta
 import QOU.MathlibExt.FunctionFieldGenus.Rational
 

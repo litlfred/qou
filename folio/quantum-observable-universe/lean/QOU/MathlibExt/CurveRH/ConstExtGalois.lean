@@ -1,4 +1,4 @@
-import QOU.Transcendental.CurveRH.ConstantDescent
+import QOU.MathlibExt.CurveRH.ConstantDescent
 import Mathlib.FieldTheory.Galois.Basic
 
 /-!
