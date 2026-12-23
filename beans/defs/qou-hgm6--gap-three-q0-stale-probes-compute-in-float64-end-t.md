@@ -2,14 +2,14 @@
 # qou-hgm6
 $schema: bean/1.0.0
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T02:45:28Z
-updated_at: 2026-12-23T04:12:00Z
+updated_at: 2026-12-23T06:52:00Z
 parent: qou-2002
 ---
 
@@ -103,3 +103,5 @@ On main 34df18fb90d two of the three float64 producers are already fixed: `probe
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to upgrade the 3 end-to-end float64 q0-stale probes (`rho_binding_constancy_probe.py`, `a3_magnitude_berezinian_crossterm_probe.py`, `saddle_offset_zero_location_probe.py`) to full arbitrary-precision `mpmath`/exact arithmetic with canonical `q0` provenance.
 - **2026-12-23 Full Resolution (`#17983`, head `d4f13b881f15`, Ready, Refs `#17972`):** Verified `a3_magnitude_berezinian_crossterm_probe.py` already exact on `main` (`#17247`), and upgraded both remaining end-to-end float64 probes (`rho_binding_constancy_probe.py` `5 -> 0` raw f64 + 10x faster 70-dps Wenzl bridge; `saddle_offset_zero_location_probe.py` `32 -> 0` raw f64 via `exact_algebraic.real_roots_mp` at 70 dps; total **-37 raw f64 fields**; 9/9 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 235 open PRs).
+
+- **2026-12-23T06:52:00Z (antigravity swarm):** Completed — PR `#17983` merged onto `origin/main` (commit `068154111`), and linked GitHub Issue `#17972` closed.

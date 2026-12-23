@@ -2,7 +2,7 @@
 # qou-0png
 $schema: bean/1.0.0
 title: 'sdx8 slice 7/8: exact roots, fits and identifications in computations/qbeta (56 files)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-23T01:47:00Z
+updated_at: 2026-12-23T06:52:00Z
 parent: qou-sdx8
 ---
 
@@ -101,3 +101,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched exact root/fit/identify drain across `computations/qbeta/` (zero overlap with open PRs; never editing `nonexact-compute-baseline.json` or `nonexact-compute-exclusions.json` in parallel PRs).
 - **2026-12-23 Full Clean Sweep (`#17892`, head `edb49be9e09c`, Ready, Refs `#17883`):** 45/56 original files already drained on `origin/main`; PR `#17892` drains all 6 remaining runnable non-PSLQ non-drifted files (`11 rootfind + 1 precision + 2 saddle-exactness -> 0`; 5 witnesses restamped, 4 bit-for-bit identical + 1 exact algebraic improvement `3.14e-71 -> 0.0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 211 open PRs). Remaining 5 files triaged: 2 PSLQ studies (`qbeta_h4_sign_block_proof_search.py`, `qbeta_residue_followup_pslq_periods.py`), 1 pre-existing upstream drift (`qbeta_c3_barodd_knot_operator_gram_probe.py`), 1 missing `pyhecke_native` (`qbeta_knot_operator_ilp_h6_tower_probe.py`), 1 slow >60s `mnewton` (`qbeta_ck_local_taylor_around_u0_probe.py`).
+
+- **2026-12-23T06:52:00Z (antigravity swarm):** PR `#17892` (100% of fast runnable `computations/qbeta/` + `computations/probes/h2plus/` `sdx8` slice 7/8 targets) **MERGED** onto `origin/main`. Releasing claim (`in-progress -> todo`) for any remaining blocked/slow/upstream-drifted slice-7 probes.
