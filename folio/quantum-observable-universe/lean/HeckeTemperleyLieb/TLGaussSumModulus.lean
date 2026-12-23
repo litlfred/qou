@@ -80,14 +80,15 @@ theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : _root_.MathlibEx
     exact absurd (mem_range.mpr (by omega)) h0
 
 /-- **One level of the tower: functional equation and modulus together.** At level `ℓ = k + 2`
-with `ω` a primitive `4ℓ`-th root of unity and any Markov tower with `δε = 1`:
+with `ω` a regular root of unity of order `4ℓ`, `[1], …, [ℓ-1]` units, and any Markov tower with `δε = 1`:
 1. the braid-derived modular relation `δ·(S T)³ = −G·S²` holds (the level-`ℓ` functional
    equation), and
 2. the scalar `G` in it satisfies `G(ω)·G(ω⁻¹) = 2ℓ` (modulus `√(2ℓ)` over `ℂ`).
 
 Nothing here concerns the zeros of `ζ`. -/
-theorem level_functional_equation_and_modulus {K : Type*} [Field K] (ω : Kˣ) (k : ℕ)
-    (hω : IsPrimitiveRoot ω (4 * (k + 2))) {ε : K}
+theorem level_functional_equation_and_modulus {K : Type*} [CommRing K] (ω : Kˣ) (k : ℕ)
+    (hω : _root_.MathlibExt.RegularRoot ω (4 * (k + 2)))
+    (hu : ∀ j, 0 < j → j < k + 2 → IsUnit (qIntBal (ω ^ 2) j)) {ε : K}
     (T : QOU.MathlibExt.TemperleyLiebMarkov.MarkovTower
       (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
@@ -95,7 +96,7 @@ theorem level_functional_equation_and_modulus {K : Type*} [Field K] (ω : Kˣ) (
         (-TLRootOfUnity.gaussSum ω (2 * (k + 2))) •
           (TLBraidedModular.braidS (ω : K) T k * TLBraidedModular.braidS (ω : K) T k) ∧
       TLRootOfUnity.gaussSum ω (2 * (k + 2)) * TLRootOfUnity.gaussSum ω⁻¹ (2 * (k + 2)) = ((2 * (k + 2) : ℕ) : K) :=
-  ⟨TLBraidedModular.braid_modular_relation ω k hω T hε, gaussSum_mul_gaussSum_inv hω.regularRoot⟩
+  ⟨TLBraidedModular.braid_modular_relation ω k hω hu T hε, gaussSum_mul_gaussSum_inv hω⟩
 
 /-- **Non-vacuity.** Over `𝔽₁₇` with `ω = 2` (a primitive `8`-th root, level `ℓ = 2`), the norm
 identity reads `G(2)·G(2⁻¹) = 4`. -/

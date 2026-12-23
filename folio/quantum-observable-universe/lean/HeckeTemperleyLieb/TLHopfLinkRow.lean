@@ -14,13 +14,13 @@ Bean `hkmt`. `TLVacuumRowFromJonesWenzl` gives the vacuum row `S_{0,j}`. This fi
   `δ^{n+2}·τ_{n+1}((p_n ⊗ 1)·hopfW_{n+1}) = [n+2]·(A^{2(n+2)} + A^{−2(n+2)})`, which is the
   quantum integer `[2(n+2)]` at `q = A²`. The two components have linking number one and no
   self-crossings, so there is no framing correction.
-* `hopf_row_eq_sMatrix`: at `A = ω` with `ζ = ω²` a primitive `2(k+2)`-th root of unity this is
+* `hopf_row_eq_sMatrix`: at `A = ω` with `ζ = ω²` a root of level `k` (`LevelRoot`) this is
   the entry `S_{1,n+1}` of `TLRootOfUnity.sMatrix`.
 
 The proof is a recursion through the Wenzl identity
 `e_n·(p_n ⊗ 1)·e_n = ([n+2]/[n+1])·(p_{n−1} ⊗ 1 ⊗ 1)·e_n`; no topology is assumed.
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring.
 
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
 -/
@@ -212,7 +212,7 @@ end
 
 section RootOfUnity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity QOU.HeckeTemperleyLieb.TLVacuumRow
 
@@ -220,22 +220,19 @@ theorem coe_sq_zpow (ω : Kˣ) (m : ℕ) : (((ω ^ 2) ^ (m : ℤ) : Kˣ) : K) = 
   rw [zpow_natCast, ← pow_mul, Units.val_pow_eq_pow_val]
 
 theorem coe_sq_zpow_neg (ω : Kˣ) (m : ℕ) :
-    (((ω ^ 2) ^ (-(m : ℤ)) : Kˣ) : K) = (ω : K)⁻¹ ^ (2 * m) := by
-  rw [zpow_neg, zpow_natCast, ← pow_mul, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val,
-    inv_pow]
+    (((ω ^ 2) ^ (-(m : ℤ)) : Kˣ) : K) = ((ω⁻¹ : Kˣ) : K) ^ (2 * m) := by
+  rw [zpow_neg, zpow_natCast, ← pow_mul, ← inv_pow, Units.val_pow_eq_pow_val]
 
-/-- `[2m] = [m]·(ζ^m + ζ^{−m})` with `ζ = ω²`. -/
-theorem qInt_two_mul (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2))) (m : ℕ) :
-    qIntBal (ω ^ 2) (2 * m) = qIntBal (ω ^ 2) m * ((ω : K) ^ (2 * m) + (ω : K)⁻¹ ^ (2 * m)) := by
-  apply cancel_regular (qDelta_regular k hζ.regularRoot)
-  rw [qDelta_mul_qInt, ← mul_assoc, qDelta_mul_qInt, coe_sq_zpow, coe_sq_zpow_neg, coe_sq_zpow,
-    coe_sq_zpow_neg]
+/-- `[2m] = [m]·(ζ^m + ζ^{−m})` with `ζ = ω²`, for every unit `ω`. -/
+theorem qInt_two_mul (ω : Kˣ) (m : ℕ) :
+    qIntBal (ω ^ 2) (2 * m) =
+      qIntBal (ω ^ 2) m * ((ω : K) ^ (2 * m) + ((ω⁻¹ : Kˣ) : K) ^ (2 * m)) := by
+  rw [two_mul m, qInt_add, coe_sq_zpow, coe_sq_zpow_neg, two_mul m]
   ring
 
-/-- **The row `S_{1,j}` from braiding.** At `A = ω`, `ζ = ω²` a primitive `2(k+2)`-th root of
-unity, for any Markov trace with `δε = 1`, the Hopf link of one strand with `p_n` on `n + 1 ≤ k`
+/-- **The row `S_{1,j}` from braiding.** At `A = ω`, `ζ = ω²` a root of level `k`, for any Markov trace with `δε = 1`, the Hopf link of one strand with `p_n` on `n + 1 ≤ k`
 strands is the `S`-matrix entry `S_{1,n+1} = [2(n+2)]`. -/
-theorem hopf_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2)))
+theorem hopf_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : LevelRoot (ω ^ 2) k)
     {ε : K} (T : MarkovTower (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) (n : ℕ) (hn : n + 1 ≤ k) :
     (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ^ (n + 2) *
@@ -243,15 +240,15 @@ theorem hopf_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2)
           hopfW (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (ω : K) (n + 1)) =
       sMatrix (ω ^ 2) k ⟨1, by omega⟩ ⟨n + 1, by omega⟩ := by
   have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + Ring.inverse (ω : K) ^ 2 := by
-    rw [Ring.inverse_eq_inv', Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
+    rw [Ring.inverse_unit, ← inv_pow, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
   have hg : ∀ j < n + 1, IsUnit (qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1)) :=
-    fun j hj => by rw [qint_eq_qInt]; exact (qInt_ne_zero k hζ (by omega) (by omega)).isUnit
+    fun j hj => hζ.isUnit_qint (by omega) (by omega)
   have h := hopf_trace T ω.isUnit hδ hε (n + 1) hg
-  rw [Ring.inverse_eq_inv'] at h
+  rw [Ring.inverse_unit] at h
   rw [show wQ _ (n + 1) = incl _ n (jw _ n) from rfl] at h
   rw [h, qint_eq_qInt]
   simp only [sMatrix]
-  rw [show (1 + 1) * (n + 1 + 1) = 2 * (n + 1 + 1) by ring, qInt_two_mul ω k hζ]
+  rw [show (1 + 1) * (n + 1 + 1) = 2 * (n + 1 + 1) by ring, qInt_two_mul]
 
 end RootOfUnity
 
