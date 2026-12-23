@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.MellinGrowth.NormMellinLe
 import QOU.Transcendental.MathlibExt.MellinGrowth.IntegrableOnExpMul
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+import QOU.Transcendental.Zeta.WeilPositivity.ZetaKernelIsBigO
 
 /-!
 # Growth of the completed zeta function
@@ -15,16 +15,6 @@ set_option autoImplicit false
 namespace QOU.Transcendental.Zeta.Weil
 
 open MeasureTheory Set Filter Topology MellinGrowth HurwitzZeta
-
-/-- The kernel whose Mellin transform is `Λ₀` decays exponentially. -/
-theorem zetaKernel_isBigO : ∃ p : ℝ, 0 < p ∧
-    (hurwitzEvenFEPair 0).f_modif =O[atTop] fun t => Real.exp (-p * t) := by
-  obtain ⟨p, hp, h⟩ := isBigO_atTop_evenKernel_sub 0
-  refine ⟨p, hp, Asymptotics.IsBigO.congr' (f₁ := fun t => ((evenKernel 0 t - 1 : ℝ) : ℂ)) ?_ ?_
-    EventuallyEq.rfl⟩
-  · simpa using Complex.isBigO_ofReal_left.mpr h
-  · filter_upwards [eventually_gt_atTop 1] with t ht
-    simp [WeakFEPair.f_modif, hurwitzEvenFEPair, ht, not_lt.mpr ht.le, indicator]
 
 /-- `Λ₀(s) = O(exp(C|s|²))` in the half plane `Re s ≥ 0`. -/
 theorem completedZeta₀_bound : ∃ A C : ℝ, 0 < C ∧ 0 ≤ A ∧ ∀ s : ℂ, 0 ≤ s.re →

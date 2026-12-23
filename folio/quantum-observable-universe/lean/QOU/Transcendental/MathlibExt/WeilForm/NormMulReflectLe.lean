@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.LaplaceTest.Decay
 import QOU.Transcendental.MathlibExt.LaplaceTest.CompSub
+import QOU.Transcendental.MathlibExt.WeilForm.ReReflect
 
 /-!
 # Weil's form for an arbitrary set of zeros
@@ -23,14 +24,6 @@ open LaplaceTest Complex ComplexConjugate
 /-- The term at `ρ` of Weil's form for the multiplicity function `m` and the transform `F`. -/
 noncomputable def term (m : ℂ → ℕ) (F : ℂ → ℂ) (ρ : ℂ) : ℂ :=
   (m ρ : ℂ) * (F ρ * conj (F (1 - conj ρ)))
-
-/-- Reflection in the line `Re s = 1/2` negates the distance from it. -/
-theorem re_reflect (ρ : ℂ) : (1 - conj ρ).re - 1 / 2 = -(ρ.re - 1 / 2) := by simp; ring
-
-/-- Reflection in the line `Re s = 1/2` preserves the distance to `1/2`. -/
-theorem dist_reflect (ρ : ℂ) : ‖(1 - conj ρ) - 1 / 2‖ = ‖ρ - 1 / 2‖ := by
-  rw [show (1 - conj ρ) - 1 / 2 = -conj (ρ - 1 / 2) by
-    simp only [map_sub, map_div₀, map_one, map_ofNat]; ring, norm_neg, norm_conj]
 
 /-- On a vertical strip about the line `Re s = 1/2`, the product `F(ρ) F(1 - conj ρ)` decays faster
 than every power. -/
