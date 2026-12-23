@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-22T22:52:32Z
+updated_at: 2026-12-23T00:53:36Z
 parent: qou-aajn
 ---
 
@@ -23,3 +23,7 @@ The plan is at /mnt/project-files/milestone-drain-2026-12-22/r8nu-split-plan.md 
 ## 2026-12-22 22:52Z — owner approved the plan
 
 litlfred chose "Approve, complements follow citations" on the card "Approve this plan for splitting the mass-theory chapter?". The plan is /mnt/project-files/milestone-drain-2026-12-22/r8nu-split-plan.md. The Vassiliev, Jucys–Murphy and crystal complements go to Part III. The move waits for #17515, #17668 and #17697 to merge; at 22:53Z all three are still open. It is done as a pure git mv commit followed by the manifest, link and baseline edits.
+
+## 2026-12-23 00:22Z — the post-wall tier goes to Volume II chapter 12C
+
+litlfred chose "New chapter 12C in Volume II" on the card "Put the post-wall tier in a third Volume II chapter instead?". The 2026-12-18 ruling makes Volume III the comparison quarantine, and other Volume II chapters cite the post-wall blocks 47 times. So the post-wall tier (424 blocks, with the Vassiliev, Jucys–Murphy and crystal complements) becomes a new Volume II chapter placed after 12B. The rest of the plan is unchanged. Both rulings are recorded in owner-rulings.md by PR #17855 (issue #17854). The move still waits for #17668.

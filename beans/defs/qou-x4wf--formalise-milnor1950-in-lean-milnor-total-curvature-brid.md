@@ -1,5 +1,6 @@
 ---
 # qou-x4wf
+$schema: bean/1.0.0
 title: Formalise milnor1950 in Lean (prop:milnor-total-curvature-bridge, provedIn)
 status: scrapped
 type: task

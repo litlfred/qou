@@ -1,5 +1,6 @@
 ---
 # qou-mcgr
+$schema: bean/1.0.0
 title: Prove the h-adic unital Gröbner basis theorem (completed algebras)
 status: in-progress
 type: task
