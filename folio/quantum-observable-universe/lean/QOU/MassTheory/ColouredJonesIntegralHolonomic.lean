@@ -422,12 +422,40 @@ theorem cjField_mem (D : Bundled.{u}) (d : ℕ) : ∃ p : Zq, qToS p = cjField D
   exact h
 
 /-- **The coloured Jones function** `J_D(d) ∈ ℤ[q^{±1}]`, coloured by the representation of dimension
-`d + 1`, framing-corrected, with value `[d + 1]` at the unknot. -/
+`d + 1`, framing-corrected. Its value at the unknot is `[d + 1]` (`cj_unknot`). -/
 noncomputable def cj (D : Bundled.{u}) (d : ℕ) : Zq := (cjField_mem D d).choose
 
 /-- `cj` is the state sum. -/
 theorem cj_spec (D : Bundled.{u}) (d : ℕ) : qToS (cj D d) = cjField D d :=
   (cjField_mem D d).choose_spec
+
+/-- The round circle: one edge, joined to itself by one full turn. -/
+def unknotDiagram : Bundled.{u} where
+  E := PUnit
+  code := ⟨0, {(PUnit.unit, PUnit.unit, 1)}⟩
+
+/-- **The value at the unknot** is the quantum dimension `[d + 1] = q^d + q^{d-2} + ⋯ + q^{-d}`. -/
+theorem cj_unknot (d : ℕ) :
+    cj unknotDiagram.{u} d = ∑ r ∈ Finset.range (d + 1), T ((d : ℤ) - 2 * r) := by
+  apply qToS_injective
+  rw [cj_spec, cjField, normValue, map_sum]
+  simp only [qToS_T]
+  rw [Finset.sum_range fun r : ℕ => sq ^ (2 * ((d : ℤ) - 2 * r))]
+  have hw : writhe unknotDiagram.{u}.code = 0 := by simp [writhe, unknotDiagram]
+  rw [hw, zpow_zero, Units.val_one, one_mul]
+  change ∑ L : PUnit → Fin (d + 1), _ = _
+  rw [← (Equiv.funUnique PUnit (Fin (d + 1))).sum_comp]
+  refine Finset.sum_congr rfl fun L _ => ?_
+  have h1 := coe_qWtUOf_zpow sq sq⁻¹ sq_mul_inv d (L PUnit.unit) 1
+  have h2 : ∏ e, uf (rModelOf sq sq⁻¹ sq_mul_inv d) unknotDiagram.{u}.code e L = 1 :=
+    Finset.prod_eq_one fun e _ => if_pos
+      (Or.inr ⟨_, Multiset.mem_singleton_self _, Or.inl (by cases e; rfl)⟩)
+  rw [weight, h2, mul_one]
+  simp only [xw, jw, unknotDiagram, Multiset.map_zero, Multiset.prod_zero, one_mul,
+    Multiset.map_singleton, Multiset.prod_singleton, if_true]
+  refine h1.trans ?_
+  rw [mul_one, zpowOf_eq]
+  rfl
 
 /-- **`cj` is a Reidemeister invariant.** -/
 theorem cj_eq {D D' : Bundled.{u}} (h : ReidemeisterEquiv D D') : cj D = cj D' := by
