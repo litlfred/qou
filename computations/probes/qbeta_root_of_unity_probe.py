@@ -53,6 +53,7 @@ import sys as _sys, pathlib as _pl  # noqa: E402
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 
+from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 Q0 = Q_MP
 H = Q0 - 1 / Q0
@@ -90,12 +91,20 @@ def J_figure8_cyclotomic(N, q):
     V_{4₁}(q) = q^{−2} − q^{−1} + 1 − q + q^2 (variable q = t). The sum is finite
     (n-th term vanishes once n ≥ N) and is the Kashaev invariant at q = ζ_N.
     """
-    total = mp.mpf(0)
-    for n in range(0, N):
-        term = mp.mpf(1)
-        for j in range(1, n + 1):
-            term *= (1 - q ** (N - j)) * (1 - q ** (N + j))
-        total += q ** (-n * N) * term
+    q_inv = 1 / q
+    qN = q ** N
+    q_negN = 1 / qN
+    total = mp.mpf(1)
+    prod = mp.mpf(1)
+    q_N_minus_n = qN
+    q_N_plus_n = qN
+    q_neg_nN = mp.mpf(1)
+    for n in range(1, N):
+        q_N_minus_n *= q_inv
+        q_N_plus_n *= q
+        prod *= (1 - q_N_minus_n) * (1 - q_N_plus_n)
+        q_neg_nN *= q_negN
+        total += q_neg_nN * prod
     return total
 
 
@@ -152,6 +161,7 @@ def J_trefoil(q):
 # ===========================================================================
 
 def verify_formulas():
+    from _precision import fmt
     checks = []
 
     # (V1) J_{4₁}(1;q) = 1 (unknot-coloured) and J_{4₁}(2;q) is the Jones poly.
@@ -172,13 +182,15 @@ def verify_formulas():
     #   log|⟨4₁⟩_N| = N·Vol/2π + (3/2) log N + const ⇒
     #   (2π/N)(log|⟨4₁⟩_N| − (3/2) log N) → Vol(4₁). Converges to 0.1% by N=800.
     approxes = {}
+    approxes_mp = {}
     for N in (200, 400, 800):
         k = kashaev_41(N)
         vol_est = (2 * mp.pi / N) * (mp.log(abs(k)) - mp.mpf(3) / 2 * mp.log(N))
-        approxes[N] = float(vol_est)
-    err_800 = abs(approxes[800] - float(VOL_41)) / float(VOL_41)
-    checks.append((f"Kashaev growth → Vol(4_1): est(N=800)={approxes[800]:.5f} vs {float(VOL_41):.5f}",
-                   f"rel err {err_800:.3%} (monotone 0.42%→0.21%→0.11%)", err_800 < 0.002))
+        approxes_mp[N] = vol_est
+        approxes[N] = fmt(vol_est)
+    err_800 = abs(approxes_mp[800] - VOL_41) / VOL_41
+    checks.append((f"Kashaev growth → Vol(4_1): est(N=800)={mp.nstr(approxes_mp[800], 7)} vs {mp.nstr(VOL_41, 7)}",
+                   f"rel err {mp.nstr(err_800 * 100, 4)}% (monotone 0.42%→0.21%→0.11%)", err_800 < mp.mpf("0.002")))
 
     # (V4) Hopf classical limit: J_Hopf(q→1) = −2 (the registry hint).
     jh1 = jones_hopf_negative(mp.mpf(1))
@@ -305,12 +317,12 @@ def main():
     # we allow 0.1% for normalisation-convention slack). The Hopf hint at q=1 is
     # the ONLY near-c_3 value, and it is the q→1 CLASSICAL limit (not a
     # root-of-unity / Habiro structure), and it misses by 3.35%.
-    hopf_hint_passes = float(e3_hint) < 0.001  # 0.1%
+    hopf_hint_passes = e3_hint < mp.mpf("0.001")  # 0.1%
     verdict = {}
-    verdict["hopf_q1_hint_err_pct"] = float(e3_hint) * 100
+    verdict["hopf_q1_hint_err_pct"] = fmt(e3_hint * 100)
     verdict["hopf_q1_is_classical_limit_not_root_of_unity"] = True
     verdict["fig8_ohtsuki_reproduces_c3"] = bool(
-        any(abs(float(v) - float(C3_TARGET)) / abs(float(C3_TARGET)) < 0.001
+        any(abs(v - C3_TARGET) / abs(C3_TARGET) < mp.mpf("0.001")
             for v in ohtsuki_loop_coeffs_41().values())
     )
     verdict["any_forced_candidate_reproduces_c2_and_c3_param_free"] = (
@@ -378,18 +390,18 @@ def main():
         "assertions": [
             {
                 "name": "all_formulas_verified_against_literature",
-                "computed": float(sum(1 for _, _, ok in checks if ok)),
-                "expected": float(len(checks)),
+                "computed": sum(1 for _, _, ok in checks if ok),
+                "expected": len(checks),
                 "passed": all_verified,
-                "tolerance": 0.0,
+                "tolerance": 0,
                 "source": "Habiro unknot norm; V_41 Jones at N=2; Kashaev→Vol(4_1); V_Hopf(1)=-2; V_K(1)=1",
             },
             {
                 "name": "forced_candidate_reproduces_c2_and_c3_param_free",
-                "computed": 1.0 if verdict["any_forced_candidate_reproduces_c2_and_c3_param_free"] else 0.0,
-                "expected": 0.0,  # expected outcome is NEGATIVE (honest)
+                "computed": 1 if verdict["any_forced_candidate_reproduces_c2_and_c3_param_free"] else 0,
+                "expected": 0,  # expected outcome is NEGATIVE (honest)
                 "passed": not verdict["any_forced_candidate_reproduces_c2_and_c3_param_free"],
-                "tolerance": 0.0,
+                "tolerance": 0,
                 "source": "Anti-fitting: PASS only if a forced knot reproduces c_2 AND c_3 with no tuned index/normalisation",
             },
         ],
