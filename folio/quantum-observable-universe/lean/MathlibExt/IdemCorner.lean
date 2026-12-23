@@ -61,3 +61,48 @@ def cornerUnitsHom {G : Type*} [Group G] (f : G →* Rˣ) (hf : ∀ g, Commute e
   (Units.map (he.cornerHom ((Units.coeHom R).comp f) hf)).comp (toUnits : G ≃* Gˣ).toMonoidHom
 
 end IsIdempotentElem
+
+/-! ## Conjugating an idempotent and its corner representation by a unit -/
+
+namespace IsIdempotentElem
+
+variable {R : Type*} [Monoid R] {e : R}
+
+/-- The conjugate `U e U⁻¹` of an idempotent by a unit is an idempotent. -/
+theorem conj (he : IsIdempotentElem e) (U : Rˣ) :
+    IsIdempotentElem ((U : R) * e * (U⁻¹ : Rˣ)) := by
+  unfold IsIdempotentElem
+  calc (U : R) * e * (U⁻¹ : Rˣ) * ((U : R) * e * (U⁻¹ : Rˣ))
+      = (U : R) * e * (((U⁻¹ : Rˣ) : R) * U) * e * (U⁻¹ : Rˣ) := by simp only [mul_assoc]
+    _ = (U : R) * e * (U⁻¹ : Rˣ) := by rw [Units.inv_mul, mul_one, mul_assoc (U : R) e e, he.eq]
+
+/-- If `U` carries `f` to `f'` (`U f(g) = f'(g) U`) and `f` commutes with `e`, then `f'` commutes
+with `U e U⁻¹`. -/
+theorem commute_conj {G : Type*} {f f' : G → R} (U : Rˣ)
+    (hU : ∀ g, (U : R) * f g = f' g * U) (hf : ∀ g, Commute e (f g)) (g : G) :
+    Commute ((U : R) * e * (U⁻¹ : Rˣ)) (f' g) := by
+  have hU' : f' g = (U : R) * f g * (U⁻¹ : Rˣ) := by
+    rw [hU g, mul_assoc, Units.mul_inv, mul_one]
+  show (U : R) * e * (U⁻¹ : Rˣ) * f' g = f' g * ((U : R) * e * (U⁻¹ : Rˣ))
+  rw [hU']
+  calc (U : R) * e * (U⁻¹ : Rˣ) * ((U : R) * f g * (U⁻¹ : Rˣ))
+      = (U : R) * (e * f g) * (U⁻¹ : Rˣ) := by
+        simp only [mul_assoc]; rw [← mul_assoc ((U⁻¹ : Rˣ) : R) (U : R), Units.inv_mul, one_mul]
+    _ = (U : R) * (f g * e) * (U⁻¹ : Rˣ) := by rw [(hf g).eq]
+    _ = (U : R) * f g * (U⁻¹ : Rˣ) * ((U : R) * e * (U⁻¹ : Rˣ)) := by
+        simp only [mul_assoc]; rw [← mul_assoc ((U⁻¹ : Rˣ) : R) (U : R), Units.inv_mul, one_mul]
+
+/-- **Conjugate corner representations.** If a unit `U` carries `f` to `f'` and `f` commutes with
+the idempotent `e`, the corner representations of `f` at `e` and of `f'` at `U e U⁻¹` are
+conjugate by `U`: `f'(g) (U e U⁻¹) = U (f(g) e) U⁻¹`. -/
+theorem cornerHom_conj {G : Type*} [Monoid G] (he : IsIdempotentElem e) (U : Rˣ)
+    {f f' : G →* R} (hU : ∀ g, (U : R) * f g = f' g * U) (hf : ∀ g, Commute e (f g)) (g : G) :
+    ((he.conj U).cornerHom f' (commute_conj U hU hf) g).1 =
+      (U : R) * (he.cornerHom f hf g).1 * (U⁻¹ : Rˣ) := by
+  rw [cornerHom_apply, cornerHom_apply]
+  have hU' : f' g = (U : R) * f g * (U⁻¹ : Rˣ) := by
+    rw [hU g, mul_assoc, Units.mul_inv, mul_one]
+  rw [hU']
+  simp only [mul_assoc]; rw [← mul_assoc ((U⁻¹ : Rˣ) : R) (U : R), Units.inv_mul, one_mul]
+
+end IsIdempotentElem
