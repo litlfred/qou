@@ -175,6 +175,17 @@ structure QuasiBicharacter {G R : Type*} [CommMonoid G] [CommRing R] (φ : UnitC
 
 variable {G : Type*} [CommMonoid G]
 
+/-- The braiding `F(x, y) / F(y, x)` of a 2-cochain is a quasi-bicharacter for its coboundary. -/
+def QuasiBicharacter.ofCochain (F : UnitCochain G R) :
+    QuasiBicharacter (UnitCocycle₃.ofCochain F) where
+  toFun := F.braid
+  mul_left x y z := by
+    rw [← mul_div_assoc, eq_div_iff_mul_eq']
+    exact F.braid_mul_left x y z
+  mul_right x y z := by
+    rw [← mul_div_assoc, eq_div_iff_mul_eq']
+    exact F.braid_mul_right x y z
+
 theorem hexagonLeft_group {φ : UnitCocycle₃ G R} (χ : QuasiBicharacter φ) :
     HexagonLeft (groupMul R G) (units₃ φ) (units₂ χ.toFun) :=
   Units.ext <| functional_ext₃ fun x y z => by

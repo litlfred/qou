@@ -131,15 +131,15 @@
    "block_id": "prop-sec-001-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-001-03",
    "claim_id": "arxiv-math-9802116v1#proposition:2.5",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:mul_comm_of_homogeneous",
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_braid",
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_left",
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_right"
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleCategory.lean:gradedSymmetric",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleCategory.lean:braided",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleCategory.lean:twisted_braided_comm",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:mul_comm_of_homogeneous"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Proved, for every commutative monoid G over any commutative ring: braided commutativity on homogeneous elements, R(x,y)R(y,x) = 1 and both hexagon identities (10). Not proved: the statement that G-graded modules form a symmetric monoidal category with these factors.",
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G over any commutative ring, with graded modules taken as comodules over (R[G], phi) in the universe of R. The comodules over any dual quasi-bialgebra are proved to form a monoidal category, braided for any dual quasitriangular structure.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
