@@ -5,12 +5,12 @@ export default proposition({
     {
       kind: "note",
       date: "2026-12-23",
-      body: "Lean (bean qou-bxbr): `QOU.LinkCarrier.positive_fullTwist_least` proves the whole statement on closed braids modulo the Markov moves, with the HOMFLY polynomial from the Hecke algebra trace; axioms propext, Classical.choice, Quot.sound. Not covered: diagrams of $T_{3,5}$ that are not closed braids. That the crossing number over all diagrams is $10$ is cited in rem:box-braid-irreducibility-interpretation; its proof needs a link-diagram model with Alexander's and Markov's theorems (beans qou-1js9, qou-37dd) and is tracked by bean qou-bxbr.",
+      body: "Lean (bean qou-bxbr): `QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal` (`QOU/BraidsAndKnots/GenBraid/CrossingNumber.lean`) proves the whole statement for polygonal links in $\\mathbb{R}^3$ up to Δ-equivalence: part 1 from `positive_fullTwist_least` and `braidClosureEquiv`, the lower bound of part 2 from `length_le_doublePoints`, the diagram with $c$ crossings from `exists_regular_closureLink`. The bounds for diagrams are `stateBounds`, stated for any family of states that satisfies the skein relation. Axioms: propext, Classical.choice, Quot.sound.",
     },
   ],
   label: "prop:box-braid-irreducibility",
   title:
-    "Positive closed braids with a full twist are minimal; the $T_{3,5}$ box braid",
+    "Positive closed braids with a full twist are minimal diagrams; the $T_{3,5}$ box braid",
   tags: [
     "neutrino",
     "stability",
@@ -22,7 +22,7 @@ export default proposition({
     "photon",
     "virtual-particles",
   ],
-  lean: { ref: "qou:QOU.LinkCarrier.positive_fullTwist_least",
+  lean: { ref: "qou:QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal",
     validation: "leanok",
   },
   // rem:electron-immortality dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
@@ -30,6 +30,8 @@ export default proposition({
   // downstream of a conjecture.
   cites: ["franks1987", "morton1986"],
   uses: [
+    "def:polygonal-link-type",
+    "prop:markov-theorem",
     "rem:virtual-particles-exceptional-divisor",
     "ex:photon-wavefront"
   ],

@@ -44,6 +44,8 @@ export default chapter({
         "tower-quantum-pressure-pointer",
         "reeb-pressure-braided-monodromy",
         "fusion-graph-reeb-laplacian",
+        "kesten-amenability",
+        "kesten-amenability-proof",
         "kesten-fusion-gap",
       ],
     }),
