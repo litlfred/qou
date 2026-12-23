@@ -533,6 +533,9 @@ import MathlibExt.Electrical.ElectricalCells
 import QOU.Transcendental.MathlibExt.ElectricalCellRegularLimit
 import QOU.Transcendental.MathlibExt.ElectricalCellHomeo
 import QOU.Transcendental.MathlibExt.ElectricalCellSymplectic
+import QOU.Transcendental.MathlibExt.SquareLog
+import QOU.Transcendental.MathlibExt.HalfPlaneLog
+import QOU.Transcendental.MathlibExt.HalfPlaneCrossing
 import MathlibExt.Electrical.ElectricalRepresentation
 import MathlibExt.Electrical.ElectricalResponse
 import MathlibExt.Electrical.ElectricalPlanar
