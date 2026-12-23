@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-springer-from-point-counts-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:springer-from-point-counts-scope",
+  "kind": "remark",
+  "title": "What Springer's theorem from point counts does not say",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-springer-from-point-counts",
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-springer-from-point-counts",
+  "cites": [
+    "references/borho-macpherson1983"
+  ],
+  "tags": [
+    "springer-correspondence",
+    "springer-fibre",
+    "prior-art"
+  ],
+  "text": "springer-from-point-counts-scope.md",
+  "provenance": "authored"
+}

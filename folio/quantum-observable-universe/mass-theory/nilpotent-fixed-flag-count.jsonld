@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nilpotent-fixed-flag-count",
+  "kind": "proposition",
+  "title": "Complete flags fixed by a nilpotent matrix",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nilpotent-fixed-flag-count"
+  ],
+  "tags": [
+    "springer-fibre",
+    "point-count",
+    "a-function"
+  ],
+  "leanRef": "qou:QOU.Springer.card_fullFlag",
+  "text": "nilpotent-fixed-flag-count.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-springer-from-point-counts",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:springer-from-point-counts",
+  "kind": "theorem",
+  "title": "Springer's theorem for $GL_n$ from point counts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-springer-from-point-counts"
+  ],
+  "cites": [
+    "references/shoji2019"
+  ],
+  "tags": [
+    "springer-correspondence",
+    "springer-fibre",
+    "specht-module"
+  ],
+  "leanRef": "qou:QOU.Springer.springerThm21_of_pointCounts",
+  "text": "springer-from-point-counts.md",
+  "provenance": "authored"
+}
