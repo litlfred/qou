@@ -686,10 +686,11 @@
    "claim_id": "arxiv-math-9802116v1#proposition:6.1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Comeasuring.lean:quasiPresented"
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Comeasuring.lean:quasiPresented",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/NoAntipode.lean:isEmpty_quasiAntipode_comeasuring"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved for every monoid G, 3-cocycle with values in the units of a commutative ring and finite homogeneous basis, as a dual quasi-bialgebra. The paper says dual quasi-Hopf algebra but gives no antipode, and none is proved here.",
+   "lean_note": "Proved for every monoid G, 3-cocycle with values in the units of a commutative ring and finite homogeneous basis, as a dual quasi-bialgebra. The paper says dual quasi-Hopf algebra; that is false as printed, because no antipode exists over a nonzero ring for a nonempty basis (isEmpty_quasiAntipode_comeasuring).",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -716,10 +717,11 @@
    "lean_status": "proved-here",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:quasitriangular",
-    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Quasitriangular.lean:quasitriangularOfGroup"
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Quasitriangular.lean:quasitriangularOfGroup",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/NoAntipode.lean:isEmpty_quasiAntipode_comm"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved for every commutative monoid G and every quasi-bicharacter, including that the functional is well defined on the quotient, which the paper omits.",
+   "lean_note": "Proved for every commutative monoid G and every quasi-bicharacter, including that the functional is well defined on the quotient, which the paper omits. As in 6.1 there is no antipode (isEmpty_quasiAntipode_comm).",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -782,10 +784,11 @@
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:diag_comm",
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:diag_comeasure",
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:existsUnique_diagLift",
-    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:groupLike_diag"
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:groupLike_diag",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/NoAntipode.lean:isEmpty_quasiAntipode_diag"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved with the universal property of the associative algebra with the printed relations, as a bialgebra. The paper says Hopf algebra but gives no antipode, and none is proved here.",
+   "lean_note": "Proved with the universal property of the associative algebra with the printed relations, as a bialgebra. The paper says Hopf algebra; that is false as printed, because no antipode exists (isEmpty_quasiAntipode_diag).",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -814,10 +817,11 @@
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_relation",
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_form",
     "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_trilinear",
-    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:comeasuringComodule"
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:comeasuringComodule",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/NoAntipode.lean:isEmpty_quasiAntipode_reduced"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved, with the preserved bilinear and trilinear forms, as a dual quasi-bialgebra over which the algebra is a comodule quasialgebra.",
+   "lean_note": "Proved, with the preserved bilinear and trilinear forms, as a dual quasi-bialgebra over which the algebra is a comodule quasialgebra. An antipode need not exist, for example for R[x]/(x^2) (isEmpty_quasiAntipode_reduced).",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {

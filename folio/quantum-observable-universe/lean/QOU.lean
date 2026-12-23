@@ -925,6 +925,7 @@ import MathlibExt.DualQuasiBialgebra.ComeasuringCoaction
 import MathlibExt.DualQuasiBialgebra.ComeasuringExamples
 import MathlibExt.DualQuasiBialgebra.ComoduleTensor
 import MathlibExt.DualQuasiBialgebra.ComoduleCategory
+import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
