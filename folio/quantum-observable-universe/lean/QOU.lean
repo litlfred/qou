@@ -1070,6 +1070,7 @@ import MathlibExt.HomogeneousRegular
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import MathlibExt.SubspaceExcision
+import MathlibExt.TorsionFreeDependence
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision

@@ -41,7 +41,7 @@ centralizer + Hoefsmit matrix units) is tracked as bean `R2-inst` under
 state is represented, per §3b-tax, by a content-bearing structure with no
 instance yet built.
 
-Base ring: a generic field `K` (§7c — algebraic, no archimedean input).
+Base ring: a generic commutative ring `K` (§7c — algebraic, no archimedean input).
 
 LaTeX label: `prop:hecke-wedderburn-markov`
 References: Jimbo (1986) `[jimbo1986]`, Hoefsmit (1974) `[hoefsmit1974]`,
@@ -60,7 +60,7 @@ is the weighted character sum `∑_λ w_λ χ_λ`.  A term of this structure is
 the *hypothesis* "quantum Schur–Weyl holds for `H`"; the R2 results below
 are proved from it. -/
 structure HeckeWedderburnData
-    (K : Type*) [Field K]
+    (K : Type*) [CommRing K]
     (Part : Type*) [Fintype Part]
     (H : Type*) [Ring H] [Algebra K H] where
   /-- `d_λ = #SYT(λ)`, the dimension of the Specht module `S^λ`. -/
@@ -74,7 +74,7 @@ structure HeckeWedderburnData
   /-- The Markov trace is the weighted character sum `tr_M = ∑_λ w_λ χ_λ`. -/
   markov_eq : ∀ h, markov h = ∑ l, weight l * ((iso h) l).trace
 
-variable {K : Type*} [Field K] {Part : Type*} [Fintype Part]
+variable {K : Type*} [CommRing K] {Part : Type*} [Fintype Part]
   {H : Type*} [Ring H] [Algebra K H]
 
 /-- **Partition function at the identity = `∑_λ d_λ w_λ`.**  The Markov
