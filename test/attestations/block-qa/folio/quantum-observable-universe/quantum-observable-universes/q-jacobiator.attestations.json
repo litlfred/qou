@@ -297,8 +297,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T12:57:28.000Z",
-        "reviewed_sha": "9fa1ca8b119d3f6eda2ed1e91acb99e49a966cdb",
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. q_jacobiator_statement: any commutative ring, q a unit different from 1; the witness is nonzero exactly when p(1-p) is (darboux_jac_ne_zero_iff)."
       }

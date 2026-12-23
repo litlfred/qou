@@ -19,8 +19,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T12:57:28.000Z",
-        "reviewed_sha": "9fa1ca8b119d3f6eda2ed1e91acb99e49a966cdb",
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/Core/FccBragg.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. fcc_bragg_reflection: part 2 over any commutative ring under LaueRoot (omega^N = -1, omega^(2j) - 1 regular for 0 < j < N), LaueRoot.of_isPrimitiveRoot for a domain; the other parts as before."
       }
