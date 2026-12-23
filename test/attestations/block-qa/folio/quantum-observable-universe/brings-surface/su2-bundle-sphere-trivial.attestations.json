@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/su2-bundle-sphere-trivial",
+    "path": "folio/quantum-observable-universe/brings-surface/su2-bundle-sphere-trivial"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "07212872292e",
+          "ts": "56385d01ca14",
+          "lean": "406dc29d8201",
+          "lean_statement": "81abfddaef38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:14:11.143Z",
+        "reviewed_sha": "2c1a1b1bc7956617875c66370a8ae98d94a50eb9",
+        "evidence": "Independent review 2026-12-22 (second pass): hypotheses, conclusion and proof steps match the Lean; requested wording fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "d4ff01c4c8ea",
+          "ts": "735d8687df75",
+          "lean": "b7dced2ab316",
+          "lean_statement": "6957e738c7cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e5d072cb73ac14e93e4f4bbe85dd1498ff455c90",
+        "evidence": "Independent reading 2026-12-23 and author's reading: sphere_bundles_trivial states the continuous case, the C^n case, that SU(2) is a Lie group and its homeomorphism with the unit sphere of C^2 of real dimension 4; the narrative gives the hemisphere argument, the smoothing and the first-row coordinates as in the Lean."
+      }
+    ]
+  }
+}

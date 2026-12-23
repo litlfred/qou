@@ -384,6 +384,22 @@
           "reviewed_at": "2026-12-11T15:34:12.379Z",
           "md": "8842034da540"
         }
+      },
+      {
+        "field_hash": {
+          "md": "26b42ef66b61",
+          "ts": "9db108463045",
+          "lean": "e3b34e2b6428",
+          "lean_statement": "95c159017c79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "60b48563ee0772344189732e0f0ee13c5a3ba32e",
+        "evidence": "Independent reading (project file lane2-reading-2026-12-23/fivetwo-cusp-and-odd/review.md): polynomials, shapes and both cusp exponent rows of the table agree with GeneratedCertified and with cusp41, cusp52, cusp61, cusp72 for all four knots; hyperbolic_knot_shape_fields proves the edge equations and both cusp equations at every root."
       }
     ]
   }

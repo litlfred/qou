@@ -39,6 +39,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "41042939d9c5",
+          "ts": "50d9045df1fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T14:49:23.000Z",
+        "reviewed_sha": "90f5ac42b8ee2bd29b99be91212a5b15c0e6347c",
+        "evidence": "Read statement, narrative proof and BraidKnotOctonion/KnottedClosureDetection.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. knot_eigenbasis_detection: nonzero commutative ring, q and all 1 - q^m units. Weights are units (jones_markov_trace_closure), elimination of the last factor one_mem_of_runWord, ideal statement card_mem_of_component, non-vanishing from the zero ideal, sameCycle_runWord, runWord_ne_unknot at q = 2. The connected sum remark rests on prop:closed-braid-connected-sum."
       }
     ],
     "proof-substantive": [

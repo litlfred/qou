@@ -315,7 +315,9 @@ theorem conv_comm_of_isProductLaw (hR : NoNilpotentTorsion R) (hH : DistProduct.
 /-! ### Proposition 6.2.13 without the commutativity hypothesis -/
 
 /-- **Proposition 6.2.13 (Integration), for one-dimensional laws `H_i` over a ring without
-nilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem. -/
+nilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem.
+
+Cited result: leitner2005-thesis#proposition:6.2.13 (part; missing: the k-module isomorphism of D with Dist(H) itself; this gives D ≅ Dist(G) for a law G that is one-geometric over H) -/
 theorem integration (hR : NoNilpotentTorsion R) {p : ℕ} [hp : Fact p.Prime] [CharP R p]
     (hH : DistProduct.IsProductLaw H) {S : DistIntegration.SkewData (R := R) (ι := ι) p}
     (hgs : S.IsGS H) (hm : S.IsStronglyMultiplicative H) :

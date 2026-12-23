@@ -4,7 +4,7 @@ export default remark({
   interprets: "prop:q-casimir-exists",
   label: "rem:q-casimir-eigenvalue",
   title: "The eigenvalue of the $q$-Casimir on $V_j$",
-  uses: ["prop:q-casimir-exists"],
+  uses: ["prop:q-casimir-exists", "prop:q-casimir-unique", "prop:q-casimir-centre"],
   cites: ["kassel1995"],
   authorNotes: [
     {
