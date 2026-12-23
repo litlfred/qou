@@ -112,12 +112,17 @@ theorem fact_unit {x : ℕ} (hx : x < N) : IsUnit (sFact r x) := by
   rw [← fact_refl hr (by omega : x ≤ N - 1)] at h2
   exact isUnit_of_mul_isUnit_left h2
 
-variable (r) in
-/-- `1/∏_{k≤n} (s^k - s^{-k})`, for `n < N`. -/
-noncomputable def fI (n : ℕ) : R := Ring.inverse (sFact r n)
+variable (r N) in
+/-- `1/[n]!`, `[n]! = ∏_{k≤n} (s^k - s^{-k})`, for `n < N`: by `[n]! [N-1-n]! = [N-1]!` it is a multiple of `[N-1-n]!`. -/
+def fI (n : ℕ) : R := ⅟(N : R) * (-1) ^ (N - 1) * zp r ((N - 1) * N) * sFact r (N - 1 - n)
 
 include hr in
-theorem fact_mul_fI {x : ℕ} (hx : x < N) : sFact r x * fI r x = 1 := Ring.mul_inverse_cancel _ (fact_unit hr hx)
+theorem fact_mul_fI {x : ℕ} (hx : x < N) : sFact r x * fI r N x = 1 := by
+  have h1 := fact_refl hr (by omega : x ≤ N - 1)
+  have h2 := fact_top hr
+  have h3 : ⅟(N : R) * N = 1 := invOf_mul_self _
+  rw [fI]
+  linear_combination (⅟(N : R) * (-1) ^ (N - 1) * zp r ((N - 1) * N)) * h1 - ⅟(N : R) * h2 + h3
 
 include hr in
 /-- `[n+i choose n] = [N-1-n choose i]`. -/
@@ -133,11 +138,11 @@ theorem sBinom_refl {n i : ℕ} (h : n + i < N) : sBinom r (i + n) n = sBinom r 
   linear_combination sFact r (N - 1 - n - i) * h1 + h3 - h4 - sFact r n * h2
 
 omit [NeZero N] in
-theorem sBinom_div {n k : ℕ} (h : k ≤ n) (h1 : sFact r k * fI r k = 1) (h2 : sFact r (n - k) * fI r (n - k) = 1)
-    (h3 : sFact r n * fI r n = 1) : fI r k * fI r (n - k) = fI r n * sBinom r n k := by
+theorem sBinom_div {n k : ℕ} (h : k ≤ n) (h1 : sFact r k * fI r N k = 1) (h2 : sFact r (n - k) * fI r N (n - k) = 1)
+    (h3 : sFact r n * fI r N n = 1) : fI r N k * fI r N (n - k) = fI r N n * sBinom r n k := by
   have h4 := sBinom_fact r h
-  linear_combination (-fI r k * fI r (n - k)) * h3 + (fI r n * fI r k * fI r (n - k)) * (-h4) +
-    (fI r n * sBinom r n k) * (sFact r (n - k) * fI r (n - k) * h1 + h2)
+  linear_combination (-fI r N k * fI r N (n - k)) * h3 + (fI r N n * fI r N k * fI r N (n - k)) * (-h4) +
+    (fI r N n * sBinom r n k) * (sFact r (n - k) * fI r N (n - k) * h1 + h2)
 
 theorem zp_pow4 (r : Rˣ) (k : ℤ) : zp (r ^ 4) k = zp r (4 * k) := by
   rw [zp, zp, zpow_mul]; norm_cast
@@ -146,7 +151,7 @@ theorem zp_pow4_inv (r : Rˣ) (k : ℤ) : zp ((r ^ 4)⁻¹) k = zp r (-4 * k) :=
   rw [zp, zp, zpow_mul, zpow_neg]; norm_cast
 
 include hr in
-theorem pochInv_eq {n : ℕ} (h : n < N) : pochInv (r ^ 4) N n = (-1) ^ n * zp r (-(n * (n + 1))) * fI r n := by
+theorem pochInv_eq {n : ℕ} (h : n < N) : pochInv (r ^ 4) N n = (-1) ^ n * zp r (-(n * (n + 1))) * fI r N n := by
   have h1 : pochInv (r ^ 4) N n * ((-1) ^ n * zp r (n * (n + 1)) * sFact r n) = 1 := by
     rw [← poch_eq, pochInv, mul_assoc, mul_comm (∏ k ∈ Ico _ _, _)]
     simp only [zp_pow4]
@@ -154,11 +159,11 @@ theorem pochInv_eq {n : ℕ} (h : n < N) : pochInv (r ^ 4) N n = (-1) ^ n * zp r
   have h2 := fact_mul_fI hr h
   have h3 : zp r ((n : ℤ) * (n + 1)) * zp r (-(n * (n + 1))) = 1 := by rw [← zp_add, add_neg_cancel, zp_zero]
   have h4 : ((-1 : R) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; simp
-  linear_combination ((-1) ^ n * zp r (-(n * (n + 1))) * fI r n) * h1 - pochInv (r ^ 4) N n *
+  linear_combination ((-1) ^ n * zp r (-(n * (n + 1))) * fI r N n) * h1 - pochInv (r ^ 4) N n *
     (h4 + (-1) ^ n * (-1) ^ n * h3 + (-1) ^ n * (-1) ^ n * zp r (n * (n + 1)) * zp r (-(n * (n + 1))) * h2)
 
 include hr in
-theorem pochInv_inv_eq {n : ℕ} (h : n < N) : pochInv ((r ^ 4)⁻¹) N n = zp r (n * (n + 1)) * fI r n := by
+theorem pochInv_inv_eq {n : ℕ} (h : n < N) : pochInv ((r ^ 4)⁻¹) N n = zp r (n * (n + 1)) * fI r N n := by
   have h0 : ∏ k ∈ range (N - 1), (1 - zp r (-4 * (k + 1))) = N := by
     rw [← prod_eq hr, ← prod_range_reflect]
     refine prod_congr rfl fun k hk => ?_
@@ -171,7 +176,7 @@ theorem pochInv_inv_eq {n : ℕ} (h : n < N) : pochInv ((r ^ 4)⁻¹) N n = zp r
     rw [prod_range_mul_prod_Ico _ (by omega : n ≤ N - 1), h0, invOf_mul_self]
   have h2 := fact_mul_fI hr h
   have h3 : zp r ((n : ℤ) * (n + 1)) * zp r (-(n * (n + 1))) = 1 := by rw [← zp_add, add_neg_cancel, zp_zero]
-  linear_combination (zp r (n * (n + 1)) * fI r n) * h1 - pochInv ((r ^ 4)⁻¹) N n *
+  linear_combination (zp r (n * (n + 1)) * fI r N n) * h1 - pochInv ((r ^ 4)⁻¹) N n *
     (h3 + zp r (n * (n + 1)) * zp r (-(n * (n + 1))) * h2)
 
 end MathlibExt.KashaevJones

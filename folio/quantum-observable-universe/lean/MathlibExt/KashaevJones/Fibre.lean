@@ -180,20 +180,22 @@ theorem pTr_ampL_right (f : Op R (J × ι)) (g : Op R J) : pTr (f * ampL g) = pT
 
 omit [Fintype ι] in
 theorem slice_ampL (g : Op R J) (x : ι) (v : J × ι →₀ R) : slice x (ampL g v) = g (slice x v) := by
-  classical
   suffices h : slice x ∘ₗ ampL g = g ∘ₗ slice x from LinearMap.congr_fun h v
   refine lhom_ext' fun ⟨a, y⟩ => LinearMap.ext_ring ?_
   simp only [LinearMap.comp_apply, lsingle_apply, ampL_single]
-  have h1 : (slice x (single (a, y) 1) : J →₀ R) = if y = x then single a 1 else 0 := by
-    ext b
-    by_cases h : y = x <;> by_cases h' : a = b <;> simp [h, h']
-  rw [h1]
   ext b
   rw [slice_apply]
   by_cases h : y = x
   · subst h
-    simpa using mapDomain_apply (f := fun a : J => (a, y)) (fun _ _ h => (Prod.mk.inj h).1) _ b
-  · rw [if_neg h, map_zero, mapDomain_notin_range]
+    have h1 : (slice y (single (a, y) 1) : J →₀ R) = single a 1 := by
+      ext b
+      by_cases h' : a = b <;> simp [h']
+    rw [h1]
+    exact mapDomain_apply (f := fun a : J => (a, y)) (fun _ _ h => (Prod.mk.inj h).1) _ b
+  · have h1 : (slice x (single (a, y) 1) : J →₀ R) = 0 := by
+      ext b
+      simp [h]
+    rw [h1, map_zero, mapDomain_notin_range]
     · rfl
     · rintro ⟨c, hc⟩; exact h (Prod.mk.inj hc).2
 

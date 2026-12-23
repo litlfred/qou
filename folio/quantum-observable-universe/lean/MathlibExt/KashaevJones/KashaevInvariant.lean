@@ -10,7 +10,7 @@ Let `R` be a commutative ring, `N ≥ 1` invertible in `R`, and `r` a unit of `R
 
 * `kashaevEnh`: `S_K = (R_K, μ_K, -s, 1)` is an enhanced Yang–Baxter operator.
 * `kashaevEnh_openInv`: `T_{S_K,1}(b) = colouredJones N r b · id` for every braid `b`.
-* `theorem_4_9`: `T_{S_K,1}(b) = T_{S_J,1}(b)`.
+* `openInv_kashaev_eq_jones`: `T_{S_K,1}(b) = T_{S_J,1}(b)`.
 
 The statement holds for every braid and is an equality of operators on `R^N`; `colouredJones N r` depends only on the Markov
 class of the braid (`colouredJones_markov`). Markov's theorem, which turns Markov classes into isotopy classes of links, is
@@ -74,7 +74,7 @@ enhanced operator `(R_J, μ_J, s^{(N²-1)/2}, 1)` of the `N`-dimensional coloure
 `s^{N²-1}` in place of `s^{(N²-1)/2}`.)
 
 Cited result: arxiv-math-9905075v2#theorem:4.9 -/
-theorem theorem_4_9 (J K : Enhanced R (Fin N))
+theorem openInv_kashaev_eq_jones (J K : Enhanced R (Fin N))
     (hJ : J.br.1 = jonesOp r N ∧ J.mu = jonesMu r N ∧ J.al = r ^ ((N : ℤ) ^ 2 - 1) ∧ J.be = 1)
     (hK : K.br.1 = kashaevOp r N ∧ K.mu = kashaevMu r N ∧ K.al = -(r ^ 2) ∧ K.be = 1)
     (n : ℕ) (b : BraidGroup n) : K.openInv n b = J.openInv n b := by

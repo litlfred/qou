@@ -70,8 +70,8 @@ theorem coef_eq (c z : ℤ) {g p v w : ℕ} (hN : g + p + 1 = N) (hv : v < N) (h
     kashaevCoef r N (c + v) (c + g + 1 + N * z) c (c + g + 1 + w) =
       if v ≤ g ∧ w ≤ p then
         N * zp r (4 * (-g + (g + 1) * (g + 1 + w - v))) *
-          (((-1) ^ (g - v) * zp r (-((g - v : ℕ) * ((g - v : ℕ) + 1))) * fI r (g - v)) * (zp r (v * (v + 1)) * fI r v) *
-            ((-1) ^ (p - w) * zp r (-((p - w : ℕ) * ((p - w : ℕ) + 1))) * fI r (p - w)) * (zp r (w * (w + 1)) * fI r w))
+          (((-1) ^ (g - v) * zp r (-((g - v : ℕ) * ((g - v : ℕ) + 1))) * fI r N (g - v)) * (zp r (v * (v + 1)) * fI r N v) *
+            ((-1) ^ (p - w) * zp r (-((p - w : ℕ) * ((p - w : ℕ) + 1))) * fI r N (p - w)) * (zp r (w * (w + 1)) * fI r N w))
       else 0 := by
   have h2 : res N (c + v - c) = v := res_eq 0 hv (by ring)
   have h4 : res N (c + g + 1 + w - (c + g + 1 + N * z)) = w := res_eq (-z) hw (by ring)
@@ -130,7 +130,7 @@ theorem kashaev_sum (c z k j : ℤ) {g p : ℕ} (hN : g + p + 1 = N) :
   have hp := fact_mul_fI hr (by omega : p < N)
   have e2 : ∀ v ∈ range N, ∀ w ∈ range N, zp r (-4 * k * (c + v) + 4 * (c + g + 1 + w) * j) *
         kashaevCoef r N (c + v) (c + g + 1 + N * z) c (c + g + 1 + w) =
-      N * (-1) ^ (g + p) * fI r g * fI r p * zp r (-4 * k * c + 4 * (c + g + 1) * j +
+      N * (-1) ^ (g + p) * fI r N g * fI r N p * zp r (-4 * k * c + 4 * (c + g + 1) * j +
         4 * (-g + (g + 1) * (g + 1)) - g * (g + 1) - p * (p + 1)) *
       ((if v ≤ g then sBinom r g v * (-1) ^ v * zp r (2 * (-2 * k - g - 1) * v) else 0) *
         (if w ≤ p then sBinom r p w * (-1) ^ w * zp r (2 * (p + 1 + 2 * j + 2 * (g + 1)) * w) else 0)) := by
@@ -156,7 +156,7 @@ theorem kashaev_sum (c z k j : ℤ) {g p : ℕ} (hN : g + p + 1 = N) :
           (zp r (2 * (-2 * k - g - 1) * v) * zp r (2 * (p + 1 + 2 * j + 2 * (g + 1)) * w)) := by
       simp only [← zp_add]
       congr 1; push_cast [h1, h2]; ring
-    calc _ = (N : R) * ((-1) ^ (g - v) * (-1) ^ (p - w)) * (fI r v * fI r (g - v)) * (fI r w * fI r (p - w)) *
+    calc _ = (N : R) * ((-1) ^ (g - v) * (-1) ^ (p - w)) * (fI r N v * fI r N (g - v)) * (fI r N w * fI r N (p - w)) *
           (zp r (-4 * k * (c + v) + 4 * (c + g + 1 + w) * j) * (zp r (4 * (-g + (g + 1) * (g + 1 + w - v))) *
           (zp r (-((g - v : ℕ) * ((g - v : ℕ) + 1))) * zp r (v * (v + 1)) *
             zp r (-((p - w : ℕ) * ((p - w : ℕ) + 1))) * zp r (w * (w + 1))))) := by ring
@@ -175,7 +175,7 @@ theorem kashaev_sum (c z k j : ℤ) {g p : ℕ} (hN : g + p + 1 = N) :
       ∏ t ∈ range p, (1 - zp r (4 * (j + g + 2 + t))) := by
     refine prod_congr rfl fun t _ => ?_
     rw [neg_one_mul, ← sub_eq_add_neg]; congr 2; ring
-  have e5 : (N : R) * (-1) ^ (g + p) * fI r g * fI r p = zp r (N * (N - 1)) := by
+  have e5 : (N : R) * (-1) ^ (g + p) * fI r N g * fI r N p = zp r (N * (N - 1)) := by
     have h1 := fact_top hr
     have h2 := fact_refl hr (by omega : g ≤ N - 1)
     rw [show N - 1 - g = p by omega] at h2
@@ -183,8 +183,8 @@ theorem kashaev_sum (c z k j : ℤ) {g p : ℕ} (hN : g + p + 1 = N) :
     rw [show N - 1 = g + p by omega] at h1 h2
     rw [show (N : ℤ) * (N - 1) = (N - 1) * N by ring]
     conv_lhs => rw [h1, ← h2]
-    linear_combination (zp r ((N - 1) * N) * sFact r g * sFact r p * fI r g * fI r p) * h4 +
-      (zp r ((N - 1) * N) * sFact r p * fI r p) * hg + zp r ((N - 1) * N) * hp
+    linear_combination (zp r ((N - 1) * N) * sFact r g * sFact r p * fI r N g * fI r N p) * h4 +
+      (zp r ((N - 1) * N) * sFact r p * fI r N p) * hg + zp r ((N - 1) * N) * hp
   rw [e3, e4, e5, ← zp_add]
   congr 2; ring
 

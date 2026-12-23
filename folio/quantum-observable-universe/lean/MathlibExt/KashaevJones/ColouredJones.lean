@@ -121,10 +121,15 @@ theorem jonesGen_scalar (n : ℕ) (b : BraidGroup n) : ∃ c : ℤ[T;T⁻¹], (j
   exact ⟨_, rfl⟩
 
 /-- The coloured Jones polynomial of a braid, in `ℤ[T, T⁻¹]`, `s = T²`. -/
-noncomputable def jonesPoly (b : Σ n, BraidGroup n) : ℤ[T;T⁻¹] := (jonesGen_scalar N b.1 b.2).choose
+noncomputable def jonesPoly (b : Σ n, BraidGroup n) : ℤ[T;T⁻¹] :=
+  (jonesGen N).openInv b.1 b.2 (single ((PUnit.unit, 0) : Strand (Fin N) 0 × Fin N) 1) (PUnit.unit, 0)
 
-theorem jonesGen_openInv (n : ℕ) (b : BraidGroup n) : (jonesGen N).openInv n b = jonesPoly N ⟨n, b⟩ • 1 :=
-  (jonesGen_scalar N n b).choose_spec
+theorem jonesGen_openInv (n : ℕ) (b : BraidGroup n) : (jonesGen N).openInv n b = jonesPoly N ⟨n, b⟩ • 1 := by
+  obtain ⟨c, hc⟩ := jonesGen_scalar N n b
+  have h : jonesPoly N ⟨n, b⟩ = c := by
+    rw [jonesPoly, hc, LinearMap.smul_apply, Module.End.one_apply, Finsupp.smul_apply, smul_eq_mul]
+    exact (congrArg (c * ·) Finsupp.single_eq_same).trans (mul_one c)
+  rw [h, hc]
 
 instance : Nonempty (Strand (Fin N) 1) := ⟨((PUnit.unit, 0) : Strand (Fin N) 0 × Fin N)⟩
 
