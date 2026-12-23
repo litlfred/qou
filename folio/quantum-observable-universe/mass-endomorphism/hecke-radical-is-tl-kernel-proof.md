@@ -10,7 +10,11 @@ $q$ on a pair in a common row. The skein relator $U_i = q\sigma_i + 1$ vanishes 
 other eigenvalue $-q^{-1}$. The map $\theta$ exchanges $q$ and $-q^{-1}$.
 
 Throughout, $K$ has characteristic zero, $q \ne 0$ is not a root of unity, and
-$\mathrm{tr}$ is the Markov trace at $z = q^3/(q^2+1)$.
+$\mathrm{tr}$ is the Markov trace at $z = q^3/(q^2+1)$. Some of the results used below are stated
+over $\mathbb{C}$. They hold over $K$: the algebras, the trace and the seminormal
+matrices are defined over the subfield $\mathbb{Q}(q) \subseteq K$, this subfield embeds in $\mathbb{C}$
+with $q$ going to a number that is not a root of unity, and ranks and dimensions of linear
+systems do not change when a field is extended.
 
 **Step 1: $\theta$ is an algebra involution.** Put $h = q - q^{-1}$. The relation
 $\sigma_i^2 = h\sigma_i + 1$ yields $\sigma_i(\sigma_i - h) = 1$, so
@@ -29,29 +33,33 @@ $\sigma_i \mapsto q - e_i$.** The radical is a two-sided ideal, because
 $\mathrm{tr}$ is cyclic. Constructing a surjection from Temperley–Lieb onto the quotient and
 counting dimensions establishes the isomorphism.
 
-*A surjection $TL \to H/\mathrm{rad}$.* Let $\rho$ be Jimbo's representation of
-$H_n(q)$ on $V^{\otimes(n+1)}$ with $\dim V = 2$ \cite{jimbo1986}. In it,
+*A surjection $TL \to H/\mathrm{rad}$.* Let $\rho$ be the representation of
+$H_n(q)$ on $V^{\otimes(n+1)}$ with $\dim V = 2$ of [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality). In it,
 $q - \rho(\sigma_i)$ is the action of the Temperley–Lieb generator $e_i$ on the $i$-th and
 $(i+1)$-th tensor factors, so the elements $q - \rho(\sigma_i)$ satisfy all the
-Temperley–Lieb relations. The Markov trace at this $z$ is a normalised quantum trace in
-this representation: $\mathrm{tr}(x) = (1+q^2)^{-(n+1)}\,\mathrm{Tr}(K^{\otimes(n+1)}\rho(x))$
-for a diagonal $K$ with $\mathrm{Tr}\,K = 1 + q^2$. So if $\rho(x) = 0$, then
+Temperley–Lieb relations; they are checked in the proof of [the Jones–Markov theorem](#thm:jones-markov-trace). The Markov trace at this $z$ is a normalised quantum trace in
+this representation, by [the construction of the trace](#thm:markov-trace-ring-level):
+$\mathrm{tr}(x) = (1+q^2)^{-(n+1)}\,\mathrm{Tr}(D^{\otimes(n+1)}\rho(x))$
+for a diagonal $D$ with $\mathrm{Tr}\,D = 1 + q^2$. So if $\rho(x) = 0$, then
 $\mathrm{tr}(xy) = 0$ for every $y$, that is $\ker\rho \subseteq \mathrm{rad}$.
 Therefore every Temperley–Lieb relation, evaluated at $e_i \mapsto q - \sigma_i$, holds
 modulo $\mathrm{rad}$. This gives an algebra map
 $\psi \colon TL_{n+1}(\delta) \to H_n(q)/\mathrm{rad}$ with $e_i \mapsto q - \sigma_i$.
 It is surjective, because $\sigma_i = q - (q - \sigma_i)$.
 
-*Dimensions.* The Jones normal forms span $TL_{n+1}$, so
-$\dim TL_{n+1} \le C_{n+1}$ \cite{jones1987}. On the other side, $H_n(q)$ is split
+*Dimensions.* The Jones normal forms span $TL_{n+1}$ and there are $C_{n+1}$ of them,
+which is shown in the proof of [the Jones–Markov theorem](#thm:jones-markov-trace). So
+$\dim TL_{n+1} \le C_{n+1}$. On the other side, by
+[the semisimplicity criterion](#prop:hecke-semisimple-criterion), part (ii), $H_n(q)$ is split
 semisimple with blocks $\mathrm{End}(V_\lambda)$, $\lambda \vdash n+1$, and
 $\mathrm{tr} = \sum_\lambda y_\lambda\chi_\lambda$. The trace form of each matrix block
 is nondegenerate. So an element lies in $\mathrm{rad}$ exactly when its components
 vanish in every block with $y_\lambda \ne 0$, and
 $H_n(q)/\mathrm{rad} \cong \bigoplus_{y_\lambda \ne 0}\mathrm{End}(V_\lambda)$. By
+the formula $y_\lambda = s_\lambda(q, q^{-1})/[2]_q^{\,n+1}$ of
+[the Jones–Markov theorem](#thm:jones-markov-trace), of which
 [the vanishing of the antisymmetriser weight](#prop:convention-d-kills-antisymmetriser)
-and Wenzl's formula for the Markov weights \cite{wenzl1988} (the two-row survival
-is worked out in the Temperley--Lieb remark of the chapter *Mass Analysis*),
+is the first case,
 $y_\lambda$ vanishes identically for three or more rows. It equals
 $[n-2k+2]_q/[2]_q^{\,n+1}$ for $\lambda = (n+1-k, k)$, which is nonzero because $q$ is
 not a root of unity. The squared dimensions of the two-row shapes sum to $C_{n+1}$. A

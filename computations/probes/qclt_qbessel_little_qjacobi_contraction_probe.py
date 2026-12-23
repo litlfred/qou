@@ -382,11 +382,37 @@ def main() -> int:
     w5_tower = mp.mpf("-0.25") * y_h3[(3,)] + mp.mpf("-0.25") * y_h3[(1, 1, 1)]
     w3_exact_quarter_err = abs(w3_tower - mp.mpf("-0.25"))
     target_r31 = w3_tower / w1_tower
+    def _bisect_bracket(fn, lo: mp.mpf, hi: mp.mpf) -> mp.mpf:
+        """Unique real root of fn on rational bracket [lo, hi] with proved sign change (sdx8)."""
+        dps = mp.mp.dps
+        with mp.workdps(dps + 15):
+            x0, x1 = mp.mpf(lo), mp.mpf(hi)
+            f0, f1 = fn(x0), fn(x1)
+            if not ((f0 < 0 < f1) or (f1 < 0 < f0)):
+                raise ValueError(f"no proved sign change on [{lo}, {hi}]")
+            up = f0 < 0
+            tol = mp.mpf(10) ** -(dps + 2)
+            while x1 - x0 > tol:
+                mid = (x0 + x1) / 2
+                if mid == x0 or mid == x1:
+                    break
+                fm = fn(mid)
+                if fm == 0:
+                    x0 = x1 = mid
+                    break
+                if (fm > 0) == up:
+                    x1 = mid
+                else:
+                    x0 = mid
+            r = (x0 + x1) / 2
+        return +r
+
     # Matches qbeta_reeb_tower_jacobi_anger_physical_weight.solve_single_x(physical_W(q0)):
-    # x* = 4.4316178326907767... with canonical Wenzl residual 0.14270918886059173...
-    x_bessel = mp.findroot(
+    # x* = 4.4316178326907767... in rational bracket [44/10, 45/10]
+    x_bessel = _bisect_bracket(
         lambda xv: mp.besselj(3, xv) - target_r31 * mp.besselj(1, xv),
-        mp.mpf("4.43"),
+        mp.mpf(44) / 10,
+        mp.mpf(45) / 10,
     )
     pred_r51_bessel = mp.besselj(5, x_bessel) / mp.besselj(1, x_bessel)
     obs_r51 = w5_tower / w1_tower
@@ -397,9 +423,10 @@ def main() -> int:
         wv = (one - q_disk) * xv / two
         return (wv**ell) / _qpoch_fin(q_disk, q_disk, ell) * _hahn_exton_1phi1(wv, q_disk**ell, q_disk)
 
-    x_he = mp.findroot(
+    x_he = _bisect_bracket(
         lambda xv: _he_j_full(3, xv) - target_r31 * _he_j_full(1, xv),
-        x_bessel,
+        mp.mpf(46) / 10,
+        mp.mpf(47) / 10,
     )
     pred_r51_he = _he_j_full(5, x_he) / _he_j_full(1, x_he)
     res_hahn_exton = abs(pred_r51_he - obs_r51) / abs(obs_r51)
@@ -412,12 +439,12 @@ def main() -> int:
         )
 
     grid_z = [mp.mpf(k) / mp.mpf(50) for k in range(1, 50)]
-    br_z = (mp.mpf("0.3"), mp.mpf("0.7"))
+    br_z = (mp.mpf(3) / 10, mp.mpf(7) / 10)
     for z_a, z_b in zip(grid_z[:-1], grid_z[1:]):
         if _lqj_zonal_clear(z_a) * _lqj_zonal_clear(z_b) <= 0:
             br_z = (z_a, z_b)
             break
-    zeta_lqj = mp.findroot(_lqj_zonal_clear, br_z, solver="anderson")
+    zeta_lqj = _bisect_bracket(_lqj_zonal_clear, br_z[0], br_z[1])
     pred_r51_lqj = _little_q_jacobi(5, zeta_lqj, one, one, q_disk) / _little_q_jacobi(
         1, zeta_lqj, one, one, q_disk
     )
@@ -432,9 +459,10 @@ def main() -> int:
             * _little_q_jacobi(l_cut - ell, (q_disk**l_cut) * (wv**2), q_disk**ell, one, q_disk)
         )
 
-    x_koorn12 = mp.findroot(
+    x_koorn12 = _bisect_bracket(
         lambda xv: _koornwinder_l12(3, xv) - target_r31 * _koornwinder_l12(1, xv),
-        x_he,
+        mp.mpf(97) / 10,
+        mp.mpf(98) / 10,
     )
     pred_r51_koorn12 = _koornwinder_l12(5, x_koorn12) / _koornwinder_l12(1, x_koorn12)
     res_koornwinder_l12 = abs(pred_r51_koorn12 - obs_r51) / abs(obs_r51)

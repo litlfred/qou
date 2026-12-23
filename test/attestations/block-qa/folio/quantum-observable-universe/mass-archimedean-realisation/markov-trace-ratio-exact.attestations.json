@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact",
-    "path": "folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/depth-stratified-frobenius-reciprocity",
-    "path": "folio/quantum-observable-universe/mass-theory/depth-stratified-frobenius-reciprocity"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
