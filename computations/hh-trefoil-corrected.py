@@ -45,7 +45,9 @@ import math, sys
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi0, HA as h, q_int
+from _precision import set_compute_dps
+set_compute_dps()
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as h
 from witness_base import WitnessBuilder
 
 z = q0**3 / (q0**2 + 1)
@@ -55,23 +57,24 @@ def qint(k):
     return (q0**k - qi0**k) / h
 
 def qfact(n):
-    r = 1.0
+    r = mp.mpf(1)
     for k in range(1, n+1):
         r *= qint(k)
     return r
 
 nf3 = qfact(3)
 dim_std = qint(2)  # [2]_q, NOT [3]_q
-w_sym_raw = 1.0 / nf3
+w_sym_raw = mp.mpf(1) / nf3
 w_std_raw = dim_std**2 / nf3
-w_alt_raw = 1.0 / nf3
+w_alt_raw = mp.mpf(1) / nf3
 w_total = w_sym_raw + w_std_raw + w_alt_raw
 w_sym = w_sym_raw / w_total
 w_std = w_std_raw / w_total
 w_alt = w_alt_raw / w_total
 
 TWO_Q = q0 + qi0
-from hecke_core import alpha_em, E_MOL as E_mol
+from hecke_core import alpha_em, E_MOL as _E_MOL_RAW
+E_mol = mp.mpf(str(_E_MOL_RAW))
 
 NF_NAMES = ["gamma", "s0", "s1", "L+", "L-", "e-"]
 # 6th weight is the Ocneanu value on the longest element:
@@ -79,7 +82,7 @@ NF_NAMES = ["gamma", "s0", "s1", "L+", "L-", "e-"]
 # defining Markov property tr(x T_n y) = z tr(xy) plus T^2 = h T + 1.
 # z^3 (the z^len(w) guess) is NOT a trace: it is non-cyclic, so the
 # Gram tr(b_i b_j) comes out asymmetric. Bean qou-isu5.
-TR_M = [1.0, z, z, z**2, z**2, h * z**2 + z]
+TR_M = [mp.mpf(1), z, z, z**2, z**2, h * z**2 + z]
 
 print("=" * 70)
 print("H x TREFOIL x H (CORRECTED from gluon branch)")
@@ -87,19 +90,19 @@ print("=" * 70)
 print("Corrections applied:")
 print("  1. Proton: B3 + uu(s0) + ud(s1) + 2*s0(gluon) + ud(s0)")
 print("  2. Neutron: B3 + ud(s0) + dd(s1inv) + L+L-(s0s1s1s0) + ud(s0)")
-print("  3. dim_std = [2]_q = {:.6f}".format(dim_std))
-print("  4. Weights: w_sym={:.4f}, w_std={:.4f}, w_alt={:.4f}".format(w_sym, w_std, w_alt))
-print("  5. E_mol = E_hartree/[2]_q^2 = {:.4f} eV".format(E_mol))
+print("  3. dim_std = [2]_q = {:.6f}".format(float(dim_std)))
+print("  4. Weights: w_sym={:.4f}, w_std={:.4f}, w_alt={:.4f}".format(float(w_sym), float(w_std), float(w_alt)))
+print("  5. E_mol = E_hartree/[2]_q^2 = {:.4f} eV".format(float(E_mol)))
 print()
 
 def hm(nf, c, d, g):
-    r = [0.0]*6
+    r = [mp.mpf(0)]*6
     if g == 0:
         t = [(0,[(1,c),(0,d)]),(1,[(1,c*h),(0,c),(1,d)]),(2,[(3,c),(2,d)]),(3,[(3,c*h),(2,c),(3,d)]),(4,[(5,c),(4,d)]),(5,[(5,c*h),(4,c),(5,d)])]
     else:
         t = [(0,[(2,c),(0,d)]),(1,[(4,c),(1,d)]),(2,[(2,c*h),(0,c),(2,d)]),(3,[(5,c),(3,d)]),(4,[(4,c*h),(1,c),(4,d)]),(5,[(5,c*h),(3,c),(5,d)])]
     for si, tgts in t:
-        if abs(nf[si]) < 1e-15: continue
+        if abs(nf[si]) < mp.mpf("1e-50"): continue
         for ti, co in tgts: r[ti] += nf[si] * co
     return r
 
@@ -107,17 +110,17 @@ def nf_tr(nf): return sum(nf[i]*TR_M[i] for i in range(6))
 
 def show(label, nf):
     t = nf_tr(nf)
-    Phi = mp.log(abs(t)) if abs(t) > 1e-300 else float('inf')
-    nf_str = ", ".join("{:+.6f}".format(v) for v in nf)
+    Phi = mp.log(abs(t)) if abs(t) > mp.mpf("1e-300") else mp.inf
+    nf_str = ", ".join("{:+.6f}".format(float(v)) for v in nf)
     print("  " + label)
     print("    NF = [" + nf_str + "]")
-    print("    net={:.6f}, tr_M={:.6e}, Phi_1={:.6f}".format(sum(nf), t, float(Phi)))
+    print("    net={:.6f}, tr_M={:.6e}, Phi_1={:.6f}".format(float(sum(nf)), float(t), float(Phi)))
     return t, Phi
 
 # ── Build corrected proton ────────────────────────────────────
 def build_proton():
     """Proton: B3 + uu(σ₀) + ud(σ₁ mixed) + 2×σ₀(gluon) + ud(σ₀ mixed)"""
-    nf = [1.0, 0, 0, 0, 0, 0]
+    nf = [mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0)]
     # B₃ = (σ₀σ₁⁻¹)³
     for _ in range(3):
         nf = hm(nf, 1, 0, 0)      # σ₀
@@ -133,7 +136,7 @@ def build_proton():
 # ── Build corrected neutron ───────────────────────────────────
 def build_neutron():
     """Neutron: B3 + ud(σ₀ mixed) + dd(σ₁⁻¹) + L₊L₋(σ₀σ₁σ₁σ₀) + ud(σ₀ mixed)"""
-    nf = [1.0, 0, 0, 0, 0, 0]
+    nf = [mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0)]
     for _ in range(3):
         nf = hm(nf, 1, 0, 0)
         nf = hm(nf, 1, -h, 1)
@@ -209,7 +212,7 @@ for label, ops in operators:
     nf = apply_H(nf)
 
     t = nf_tr(nf)
-    Phi = mp.log(abs(t)) if abs(t) > 1e-300 else float('inf')
+    Phi = mp.log(abs(t)) if abs(t) > mp.mpf("1e-300") else mp.inf
     bind = Phi_ub - Phi
     E = bind * E_mol
     writhe = sum(-1 if d < 0 else +1 for _, _, d in ops)
@@ -231,7 +234,7 @@ print("  {:>40s} {:>6s} {:>10s} {:>10s}".format("Operator", "w", "binding", "E(e
 print("  " + "-" * 70)
 print("  {:>40s} {:>6s} {:>10s} {:>10s}".format("unbonded", "0", "0", "0"))
 for label, w, bind, E in results:
-    marker = " <--" if 3.5 < E < 5.5 else ""
+    marker = " <--" if mp.mpf("3.5") < E < mp.mpf("5.5") else ""
     print("  {:>40s} {:>+6d} {:>10.6f} {:>10.4f}{}".format(
         label[:40], w, float(bind), float(E), marker))
 
@@ -247,14 +250,14 @@ w.set_description(
     "Neutron: L+L- gluon. dim_std = [2]_q."
 )
 w.set_content_block("def:h2-molecular-braid")
-w.add_parameter("q", q0)
-w.add_parameter("w_sym", w_sym)
-w.add_parameter("w_std", w_std)
-w.add_parameter("w_alt", w_alt)
-w.add_parameter("E_mol_eV", E_mol)
+w.add_parameter("q", mp.nstr(q0, 20))
+w.add_parameter("w_sym", mp.nstr(w_sym, 20))
+w.add_parameter("w_std", mp.nstr(w_std, 20))
+w.add_parameter("w_alt", mp.nstr(w_alt, 20))
+w.add_parameter("E_mol_eV", mp.nstr(E_mol, 20))
 
 for label, wr, bind, E in results:
-    w.add_data(label[:30], {"writhe": wr, "binding": float(bind), "E_eV": float(E)})
+    w.add_data(label[:30], {"writhe": wr, "binding": mp.nstr(bind, 20), "E_eV": mp.nstr(E, 20)})
 
 _save_silent_witness(w)
 print("Done.")

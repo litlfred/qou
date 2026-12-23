@@ -49,8 +49,11 @@ def stieltjes(nodes, weights, n):
 
 
 def main():
-    old = mp.mp.dps
-    mp.mp.dps = 3 * old
+    with mp.workdps(3 * mp.mp.dps):
+        _run_main()
+
+
+def _run_main():
     nodes = [p ** k for k in range(NODES)]
     a, b = stieltjes(nodes, [(1 - p) * t for t in nodes], NJ)
     n = NJ
@@ -99,7 +102,6 @@ def main():
               f"h ln[det(S^2 + x SJS/q)/det S^2] = {mp.nstr(h * mp.log(rhs), 18)}  f(x) = {mp.nstr(f(x), 18)}")
     print(f"  max relative |det - forest ratio| = {mp.nstr(worst, 3)} (identity exact); "
           f"truncation error vs f is F10b's (n = {n})")
-    mp.mp.dps = old
 
 
 if __name__ == "__main__":
