@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.Transcendental.MathlibExt.AmenableCollapse.Collapse
-import QOU.Transcendental.MathlibExt.AmenableCollapse.HahnBanach
+import MathlibExt.AmenableCollapse.Collapse
+import MathlibExt.AmenableCollapse.HahnBanach
 import MathlibExt.CuspChains.Simplices
 
 /-!

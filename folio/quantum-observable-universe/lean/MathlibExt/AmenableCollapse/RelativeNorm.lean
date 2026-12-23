@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.Transcendental.MathlibExt.AmenableCollapse.SingularNorm
+import MathlibExt.AmenableCollapse.SingularNorm
 import MathlibExt.CuspChains.StraightPrism
 
 /-!

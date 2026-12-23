@@ -54,9 +54,6 @@ def dg (w : Fin (d + 1) → Y ⊕ S) (y : Y) : ℤ := deg g.ω (Sum.elim g.L J.b
 /-- The signed volume over `B` of the simplex with vertices `w`. -/
 def vol (B : Set Y) (w : Fin (d + 1) → Y ⊕ S) : ℝ := ∫ y in B, (J.dg w y : ℝ) ∂ν
 
-/-- For vertices in `Y` this is the volume of the geometry. -/
-theorem vol_inl (B : Set Y) (v : Fin (d + 1) → Y) : J.vol B (Sum.inl ∘ v) = g.svol ν B v := rfl
-
 /-- **The signed volume of simplices with ideal vertices** is integrable, vanishes if two vertices are
 equal, and is invariant under `Γ`, alternating and a cocycle. -/
 theorem vol_cocycle [BorelSpace Y] (hν : g.NullPlanes ν) :

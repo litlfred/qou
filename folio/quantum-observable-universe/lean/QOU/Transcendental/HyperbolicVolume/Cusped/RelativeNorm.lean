@@ -1,9 +1,9 @@
 import QOU.Transcendental.HyperbolicVolume.Cusped.NormEqVolume
 import QOU.Transcendental.HyperbolicVolume.Cusped.CuspGroup
 import QOU.Transcendental.HyperbolicVolume.Cusped.Levels
-import QOU.Transcendental.MathlibExt.AmenableCollapse.RelativeNorm
+import MathlibExt.AmenableCollapse.RelativeNorm
 import QOU.Transcendental.MathlibExt.AmenableCollapse.CommGroupMean
-import QOU.Transcendental.MathlibExt.AmenableCollapse.ExistsCuspMeans
+import MathlibExt.AmenableCollapse.ExistsCuspMeans
 
 /-!
 # The relative simplicial norm of a hyperbolic 3-manifold with cusps
@@ -54,7 +54,7 @@ theorem CuspSystem.isGLB_relative {Γ S M : Type} [Group Γ] [MulAction Γ S] [M
   obtain ⟨m⟩ : Nonempty (CuspMeans H) := nonempty_cuspMeans H fun c => by
     letI : CommGroup (stabilizer Γ c) := { (inferInstance : Group (stabilizer Γ c)) with
       mul_comm := fun a b => Subtype.ext (h.commute_of_fix hfree a.2 b.2) }
-    exact groupAmenable_of_comm
+    exact exists_invariant_mean_of_comm.imp fun _ h => h.1
   obtain ⟨h1, h2⟩ := isGLB_relative_iff_lifts Q P m hl hu
   have h3 := (h2 _).2 (h.isGLB_l1 hfree hd (h1 (by norm_num)))
   convert h3 using 3

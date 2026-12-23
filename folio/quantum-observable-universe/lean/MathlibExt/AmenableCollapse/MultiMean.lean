@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.Transcendental.MathlibExt.Kesten.Mean
+import MathlibExt.Mean
 
 /-!
 # Averaging a bounded function of several points

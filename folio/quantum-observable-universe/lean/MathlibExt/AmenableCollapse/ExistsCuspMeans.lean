@@ -1,6 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.Transcendental.MathlibExt.AmenableCollapse.Collapse
-import QOU.Transcendental.MathlibExt.Kesten.Group
+import MathlibExt.AmenableCollapse.Collapse
 
 /-!
 # Invariant means on horoballs
