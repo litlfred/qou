@@ -16,9 +16,9 @@ COMP = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python")]
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 NB = [(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1),
       (-1, 0, 1), (-1, 0, -1), (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1)]
 
@@ -97,6 +97,7 @@ def readout_components(m):
 
 
 if __name__ == "__main__":
+    set_compute_dps(max(70, mp.mp.dps))
     ame = json.load(open(os.path.join(COMP, "data", "ame2020.json")), parse_float=str)["entries"]
     Bame = {int(e["Z"]): mp.mpf(str(e["binding_energy_total_keV"])) / 1000
             for e in ame if int(e["Z"]) == int(e["N"]) and int(e["Z"]) % 2 == 0

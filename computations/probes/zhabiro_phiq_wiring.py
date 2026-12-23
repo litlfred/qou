@@ -44,11 +44,12 @@ from pathlib import Path
 import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
-mp.mp.dps = 60
+sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 # substrate q_0 (proton-pinned) — canonical accessor, with literal fallback.
 try:
-    sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
     from qou_substrate.constants import q_at  # type: ignore
     Q0 = mp.mpf(str(q_at()))
     Q0_SOURCE = "qou_substrate.constants.q_at (proton pin)"
@@ -123,6 +124,11 @@ def P_eval(q: mp.mpf, m: int, z: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q0
     print("=" * 68)
     print("  z-Habiro → Φ_q numerical wiring (entry point)")

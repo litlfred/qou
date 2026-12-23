@@ -20,11 +20,12 @@ import mpmath as mp
 from sympy import Rational, N as symN
 from sympy.physics.quantum.cg import CG
 
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-mp.mp.dps = 40
+set_compute_dps(max(40, mp.mp.dps))
 
 W = json.load(open(REPO / "computations/probes/edge_isospin_channels/edge-isospin-channels.witness.json"))
 row = W["edge"]["V(2)^3 [ruled B]"]

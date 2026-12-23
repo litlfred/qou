@@ -64,7 +64,6 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
 WORK_DPS = 110
 OUT_DPS = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 AME_JSON_PATH = COMP / "data" / "ame2020.json"
 

@@ -24,7 +24,12 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # proton pin (owner directive 2026-08-07)
 
-mp.mp.dps = 70
+_SUB = Path(__file__).resolve().parents[1] / "substrate"
+if str(_SUB) not in sys.path:
+    sys.path.insert(0, str(_SUB))
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(70, mp.mp.dps))
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 ok = True
