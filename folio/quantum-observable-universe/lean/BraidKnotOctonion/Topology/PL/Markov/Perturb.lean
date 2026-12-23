@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.Topology.PL.Markov.Cone
+import BraidKnotOctonion.Topology.PL.Markov.Reduce
 
 set_option autoImplicit false
 
@@ -10,20 +10,25 @@ set_option autoImplicit false
 # A small change of the vertices of a closed braid
 
 Let the vertices of a closed braid move a little. The new polygons again form a closed braid, and it
-has the same class `Cls` as the old one (`PolygonalLink.IsBraided.exists_nhd`).
+is joined to the old one by isotopy steps through closed braids
+(`PolygonalLink.IsBraided.exists_nhd`).
 
 The vertices are moved one at a time. To move `v` to `w`, first insert `w` on the edge that leaves
-`v`, then remove `v`: these are two Δ-moves, and `cls_delta` applies to them when `w` avoids
-finitely many planes. A forbidden position `w` is reached from `v` by way of an allowed one, close to
-both. The triangles of the two Δ-moves are swept by edges of closed braids in the same neighbourhood,
-so they avoid all edges except the two at `v`, and for these two a plane through the three
-vertices `u, v, x` separates.
+`v`, then remove `v`. Both Δ-moves have only positively turning edges when `w` lies ahead of `v`, that
+is, when the edge `(v, w)` turns positively. The triangles are swept by edges of closed braids in the
+same neighbourhood, so they avoid all edges except the two at `v`, and for these two a plane through
+the three vertices `u, v, x` separates, when `w` is not in it. Any two positions near a vertex have
+such a point `w` in common: a point a little ahead of both, outside finitely many planes.
+
+## What is a DEFINITION here
+
+* `GoodEquiv L L'` : `L` and `L'` are closed braids joined by isotopy steps through closed braids.
 
 ## What is a THEOREM here
 
 * `eventually_plane` : the curve `v + (t, t², t³)` leaves every plane at once.
 * `Sys.eventually` : being an edge system with positive turns is an open condition on the vertices.
-* `cls_move_generic`, `cls_move` : moving one vertex.
+* `good_move_generic`, `good_move` : moving one vertex.
 * `PolygonalLink.IsBraided.exists_nhd` : moving all of them.
 
 No `sorry`, no axiom, no empirical input.
@@ -34,6 +39,24 @@ namespace QOU.MathlibExt.PL
 open Set PolygonalLink Topology
 
 variable {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} {a b u v w x z : Fin 3 → ℝ}
+
+/-- `L` and `L'` are closed braids joined by isotopy steps through closed braids. -/
+def GoodEquiv (L L' : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop :=
+  ∃ (h : L.IsBraided) (h' : L'.IsBraided),
+    Relation.EqvGen (fun B B' : ClosedBraidLink => GoodStep B.1 B'.1) ⟨L, h⟩ ⟨L', h'⟩
+
+lemma GoodEquiv.symm : GoodEquiv L L' → GoodEquiv L' L := fun ⟨h, h', e⟩ =>
+  ⟨h', h, Relation.EqvGen.symm _ _ e⟩
+
+lemma GoodEquiv.trans {L'' : PolygonalLink ℝ (Fin 3 → ℝ)} :
+    GoodEquiv L L' → GoodEquiv L' L'' → GoodEquiv L L'' := fun ⟨h, _, e⟩ ⟨_, h'', e'⟩ =>
+  ⟨h, h'', Relation.EqvGen.trans _ _ _ e e'⟩
+
+lemma GoodEquiv.step (h : L.IsBraided) (h' : L'.IsBraided) (e : GoodStep L L') : GoodEquiv L L' :=
+  ⟨h, h', Relation.EqvGen.rel _ _ e⟩
+
+lemma GoodEquiv.mk : GoodEquiv L L' → Mk L L' := fun ⟨h, h', e⟩ =>
+  ⟨h, h', e.mono fun _ _ => Or.inl⟩
 
 /-! ## Generic points -/
 
@@ -280,60 +303,38 @@ theorem Sys.eventually (h : Sys σ V) (hV : Pos σ V) :
 
 /-! ## Moving one vertex -/
 
-lemma frame_of_area (h : area a b x ≠ 0) : Frame a b x := by
-  intro u v e
-  have e0 := congrFun e 0
-  have e1 := congrFun e 1
-  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Pi.zero_apply] at e0 e1
-  have key : area a b x = (b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0) := by
-    unfold area turn; ring
-  constructor
-  · refine (mul_eq_zero.1 (show u * area a b x = 0 from ?_)).resolve_right h
-    rw [key]; linear_combination (x 1 - a 1) * e0 - (x 0 - a 0) * e1
-  · refine (mul_eq_zero.1 (show v * area a b x = 0 from ?_)).resolve_right h
-    rw [key]; linear_combination (b 0 - a 0) * e1 - (b 1 - a 1) * e0
-
 /-- `w` is in general position with respect to the corner `u, v, x`. -/
 structure Generic (u v x w : Fin 3 → ℝ) : Prop where
-  turn : turn v w ≠ 0
-  area₁ : area v x w ≠ 0
-  area₂ : area u w v ≠ 0
+  frame₁ : Frame v x w
+  frame₂ : Frame u w v
   plane : ∃ c₀ c₁ c₂ d : ℝ, c₀ * u 0 + c₁ * u 1 + c₂ * u 2 + d = 0 ∧
     c₀ * v 0 + c₁ * v 1 + c₂ * v 2 + d = 0 ∧ c₀ * x 0 + c₁ * x 1 + c₂ * x 2 + d = 0 ∧
     c₀ * w 0 + c₁ * w 1 + c₂ * w 2 + d ≠ 0
 
+/-- A point outside a plane through two different points is not on their line. -/
+lemma frame_of_plane {c₀ c₁ c₂ d : ℝ} (hab : a ≠ b) (ha : c₀ * a 0 + c₁ * a 1 + c₂ * a 2 + d = 0)
+    (hb : c₀ * b 0 + c₁ * b 1 + c₂ * b 2 + d = 0) (hw : c₀ * w 0 + c₁ * w 1 + c₂ * w 2 + d ≠ 0) :
+    Frame a b w := by
+  intro p q e
+  have e0 := congrFun e 0
+  have e1 := congrFun e 1
+  have e2 := congrFun e 2
+  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Pi.zero_apply] at e0 e1 e2
+  have hq : q = 0 := by
+    refine (mul_eq_zero.1 (show q * (c₀ * w 0 + c₁ * w 1 + c₂ * w 2 + d) = 0 from ?_)).resolve_right
+      hw
+    linear_combination c₀ * e0 + c₁ * e1 + c₂ * e2 + (p + q) * ha - p * hb
+  subst hq
+  rw [zero_smul, add_zero] at e
+  exact ⟨(smul_eq_zero.1 e).resolve_right (sub_ne_zero.2 hab.symm), rfl⟩
+
 /-- **Points in general position are everywhere.** -/
-theorem eventually_generic (huv : 0 < QOU.MathlibExt.PL.turn u v)
-    (hvx : 0 < QOU.MathlibExt.PL.turn v x) (v₀ : Fin 3 → ℝ) :
-    ∀ᶠ t in 𝓝[>] (0 : ℝ), Generic u v x (curve v₀ t) := by
+theorem eventually_generic (huv : u ≠ v) (hvx : v ≠ x) (p : Fin 3 → ℝ) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), Generic u v x (curve p t) := by
   obtain ⟨c₀, c₁, c₂, d, h, h1, h2, h3⟩ := exists_plane u v x
-  have g1 : -v 1 ≠ 0 ∨ v 0 ≠ 0 ∨ (0 : ℝ) ≠ 0 := by
-    by_contra hn
-    push_neg at hn
-    have : v 1 = 0 := neg_eq_zero.1 hn.1
-    unfold QOU.MathlibExt.PL.turn at hvx
-    rw [this, hn.2.1] at hvx; simp at hvx
-  have g2 : -(x 1 - v 1) ≠ 0 ∨ x 0 - v 0 ≠ 0 ∨ (0 : ℝ) ≠ 0 := by
-    by_contra hn
-    push_neg at hn
-    have e1 : x 1 = v 1 := by linarith [hn.1]
-    have e0 : x 0 = v 0 := by linarith [hn.2.1]
-    unfold QOU.MathlibExt.PL.turn at hvx
-    rw [e1, e0] at hvx; linarith
-  have g3 : v 1 - u 1 ≠ 0 ∨ -(v 0 - u 0) ≠ 0 ∨ (0 : ℝ) ≠ 0 := by
-    by_contra hn
-    push_neg at hn
-    have e1 : v 1 = u 1 := by linarith [hn.1]
-    have e0 : v 0 = u 0 := by linarith [hn.2.1]
-    unfold QOU.MathlibExt.PL.turn at huv
-    rw [e1, e0] at huv; linarith
-  filter_upwards [eventually_plane v₀ _ _ _ d h, eventually_plane v₀ _ _ _ 0 g1,
-    eventually_plane v₀ _ _ _ ((x 1 - v 1) * v 0 - (x 0 - v 0) * v 1) g2,
-    eventually_plane v₀ _ _ _ (-(v 1 - u 1) * u 0 + (v 0 - u 0) * u 1) g3] with t k0 k1 k2 k3
-  refine ⟨fun e => k1 ?_, fun e => k2 ?_, fun e => k3 ?_, c₀, c₁, c₂, d, h1, h2, h3, k0⟩
-  · unfold QOU.MathlibExt.PL.turn at e; linear_combination e
-  · unfold area QOU.MathlibExt.PL.turn at e; linear_combination e
-  · unfold area QOU.MathlibExt.PL.turn at e; linear_combination e
+  filter_upwards [eventually_plane p _ _ _ d h] with t k0
+  exact ⟨frame_of_plane hvx h2 h3 k0, (frame_of_plane huv h1 h2 k0).swap,
+    c₀, c₁, c₂, d, h1, h2, h3, k0⟩
 
 /-- A triangle is swept by the segments from one corner to the opposite side. -/
 lemma sweep (hz : z ∈ convexHull ℝ {v, x, w}) : ∃ y ∈ segment ℝ v w, z ∈ segment ℝ y x := by
@@ -364,14 +365,14 @@ lemma range_split (σ : Equiv.Perm I) (V : I → Fin 3 → ℝ) (k : I) {e : (Fi
   · rintro (⟨j, -, -, rfl⟩ | rfl | rfl)
     exacts [⟨j, rfl⟩, ⟨k, rfl⟩, ⟨σ k, rfl⟩]
 
-/-- **Moving one vertex to a point in general position.** The positions between the old and the new
-one all give closed braids. -/
-theorem cls_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
+/-- **Moving one vertex to a point ahead of it in general position.** The positions between the old
+and the new one all give closed braids. -/
+theorem good_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
       Sys σ (Function.update V (σ k) y) ∧ Pos σ (Function.update V (σ k) y))
-    (hw : Generic (V k) (V (σ k)) (V (σ (σ k))) w)
+    (hw : Generic (V k) (V (σ k)) (V (σ (σ k))) w) (hvw : 0 < turn (V (σ k)) w)
     (hL : L.dedges = edgeSet V (V ∘ σ))
     (hL' : L'.dedges = edgeSet (Function.update V (σ k) w) (Function.update V (σ k) w ∘ σ)) :
-    Cls L L' := by
+    GoodEquiv L L' := by
   have h0 := hU _ (left_mem_segment ℝ _ _)
   rw [Function.update_eq_self] at h0
   obtain ⟨hS, hP⟩ := h0
@@ -439,8 +440,8 @@ theorem cls_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
       exact h1 this
   have T₂ : ∀ j, j ≠ k → j ≠ σ k → convexHull ℝ {u, w, v} ∩ segment ℝ (V j) (V (σ j)) ⊆ {u} := by
     rintro j h1 h2 z ⟨hz, hz'⟩
-    rw [rot_hull, rot_hull] at hz
-    rw [show ({v, u, w} : Set (Fin 3 → ℝ)) = {v, u, w} from rfl] at hz
+    rw [show ({u, w, v} : Set (Fin 3 → ℝ)) = {v, u, w} by
+      ext y; simp only [mem_insert_iff, mem_singleton_iff]; tauto] at hz
     obtain ⟨y, hy, hz⟩ := sweep hz
     have hY := (hU y hy).1
     rw [segment_symm] at hz
@@ -454,12 +455,12 @@ theorem cls_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
       exact h2 this
     · exact h3
   -- insert `w` on the edge `(v, x)`
-  have nL : NoFlat L := by
-    intro e he; rw [hL] at he; obtain ⟨j, rfl⟩ := he; exact (hP j).ne'
-  have nL' : NoFlat L' := by
-    intro e he; rw [hL'] at he; obtain ⟨j, rfl⟩ := he; exact (hP' j).ne'
+  have nL : L.IsBraided := by
+    rw [isBraided_iff, hL]; rintro _ ⟨j, rfl⟩; exact hP j
+  have nL' : L'.IsBraided := by
+    rw [isBraided_iff, hL']; rintro _ ⟨j, rfl⟩; exact hP' j
   obtain ⟨M, hM⟩ := exists_isDelta_of_frame (L := L) (a := v) (b := x) (x := w)
-    (mL.2 (Or.inr (Or.inr rfl))) (frame_of_area hw.area₁) (by
+    (mL.2 (Or.inr (Or.inr rfl))) hw.frame₁ (by
       intro e he
       rcases mL.1 he with ⟨j, h1, h2, rfl⟩ | rfl | rfl
       · exact (T₁ j h1 h2).trans (singleton_subset_iff.2 (right_mem_segment ℝ _ _))
@@ -473,9 +474,15 @@ theorem cls_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
         subst h5
         exact ⟨α, β, h0, h1, by linarith, by module⟩
       · exact inter_subset_right)
-  have hwx : 0 < QOU.MathlibExt.PL.turn w x := by
+  have hwx : 0 < turn w x := by
     have := hP' (σ k); rwa [ups, up w n2.symm] at this
-  have nM : NoFlat M := noFlat_delta hM nL hw.turn hwx.ne'
+  have huw : 0 < turn u w := by
+    have := hP' k; rwa [ups, up w n1] at this
+  have nM : M.IsBraided := isBraided_iff.2 fun e he => by
+    rcases hM.cases he with he | rfl | rfl
+    · exact isBraided_iff.1 nL e he.1
+    · exact hvw
+    · exact hwx
   have uvx : ∀ {z}, z ∈ segment ℝ u v → z ∈ segment ℝ v x → z = v := fun h1 h2 =>
     hS.corner n1 rfl h1 h2
   have hxv : x ≠ v := (hS.ne (σ k)).symm
@@ -534,19 +541,44 @@ theorem cls_move_generic {k : I} (hU : ∀ y ∈ segment ℝ (V (σ k)) w,
         · exact Or.inr (Or.inr rfl)
         · exact Or.inl ⟨Or.inr (Or.inl rfl), b1⟩
         · exact Or.inr (Or.inl rfl)
-  exact (cls_delta nL nM hM (frame_of_area hw.area₁) hw.area₁).trans
-    (cls_delta nL' nM hM' (frame_of_area hw.area₂) hw.area₂).symm
+  exact (GoodEquiv.step nL nM (.delta _ _ _ hM (hP (σ k)) hvw hwx)).trans
+    (GoodEquiv.step nL' nM (.delta _ _ _ hM' huw (hP k) hvw)).symm
 
 /-- A set of vertices, given by balls around the vertices of `V₀`, in which all systems are closed
 braids. -/
 def Box (σ : Equiv.Perm I) (V₀ : I → Fin 3 → ℝ) (ε : ℝ) : Prop :=
   ∀ W : I → Fin 3 → ℝ, (∀ i, dist (W i) (V₀ i) < ε) → Sys σ W ∧ Pos σ W
 
+/-- **A point ahead** of all positions near a vertex. -/
+lemma exists_ahead (hp : 0 < turn u v) {ε : ℝ} (hε : 0 < ε) : ∃ c₀, dist c₀ u < ε ∧
+    ∀ᶠ y in 𝓝 u, 0 < turn y c₀ := by
+  have hn : 0 < u 0 ^ 2 + u 1 ^ 2 := by
+    by_contra h
+    have h0 : u 0 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
+    have h1 : u 1 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
+    unfold turn at hp; rw [h0, h1] at hp; simp at hp
+  have hc : Continuous fun s : ℝ => u + s • ![-u 1, u 0, 0] := by fun_prop
+  have h1 : ∀ᶠ s in 𝓝[>] (0 : ℝ), dist (u + s • ![-u 1, u 0, 0]) u < ε := by
+    refine nhdsWithin_le_nhds ?_
+    have := hc.tendsto 0
+    simp only [zero_smul, add_zero] at this
+    exact this.eventually (Metric.ball_mem_nhds _ hε)
+  obtain ⟨s, h1, h2⟩ := (h1.and self_mem_nhdsWithin).exists
+  refine ⟨_, h1, ?_⟩
+  have hc' : Continuous fun y : Fin 3 → ℝ => turn y (u + s • ![-u 1, u 0, 0]) := by
+    unfold turn; fun_prop
+  refine continuousAt_const.eventually_lt hc'.continuousAt ?_
+  have : turn u (u + s • ![-u 1, u 0, 0]) = s * (u 0 ^ 2 + u 1 ^ 2) := by
+    simp [turn]; ring
+  rw [this]
+  exact mul_pos h2 hn
+
 /-- **Moving one vertex.** -/
-theorem cls_move {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (hV : ∀ i, dist (V i) (V₀ i) < ε)
-    (i : I) (hw : dist w (V₀ i) < ε) (hL : L.dedges = edgeSet V (V ∘ σ))
+theorem good_move {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (hV : ∀ i, dist (V i) (V₀ i) < ε)
+    (i : I) (hw : dist w (V₀ i) < ε) {c₀ : Fin 3 → ℝ} (hc : dist c₀ (V₀ i) < ε)
+    (h1 : 0 < turn (V i) c₀) (h2 : 0 < turn w c₀) (hL : L.dedges = edgeSet V (V ∘ σ))
     (hL' : L'.dedges = edgeSet (Function.update V i w) (Function.update V i w ∘ σ)) :
-    Cls L L' := by
+    GoodEquiv L L' := by
   obtain ⟨k, rfl⟩ := σ.surjective i
   have near : ∀ {y}, dist y (V₀ (σ k)) < ε → ∀ j, dist (Function.update V (σ k) y j) (V₀ j) < ε := by
     intro y hy j
@@ -557,36 +589,45 @@ theorem cls_move {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (
       dist z (V₀ (σ k)) < ε := fun h h' z hz => (convex_ball _ ε).segment_subset h h' hz
   have hS := hB V hV
   have hS' := hB _ (near hw)
-  have n1 : k ≠ σ k := hS.1.succ_ne k
-  have n2 : σ (σ k) ≠ σ k := (hS.1.succ_ne (σ k)).symm
-  -- a point in general position for both positions
-  have g1 := eventually_generic (hS.2 k) (hS.2 (σ k)) (V (σ k))
-  have g2 := eventually_generic (hS'.2 k) (hS'.2 (σ k)) (V (σ k))
-  have g3 : ∀ᶠ t in 𝓝[>] (0 : ℝ), dist (curve (V (σ k)) t) (V₀ (σ k)) < ε := by
-    refine nhdsWithin_le_nhds ?_
-    have := (continuous_curve (V (σ k))).tendsto 0
-    rw [curve_zero] at this
-    exact this.eventually (Metric.isOpen_ball.mem_nhds (hV (σ k)))
-  obtain ⟨t, ⟨h1, h2⟩, h3⟩ := ((g1.and g2).and g3).exists
-  set c := curve (V (σ k)) t
-  obtain ⟨M, hM⟩ := (hB _ (near h3)).1.exists_link
-  refine (cls_move_generic (fun y hy => hB _ (near (seg (hV _) h3 y hy))) h1 hL hM).trans
-    (cls_move_generic (V := Function.update V (σ k) w) (w := c) (fun y hy => ?_) h2 hL' ?_).symm
+  -- a point ahead of both positions, in general position for both
+  have g1 := eventually_generic (hS.1.ne k) (hS.1.ne (σ k)) c₀
+  have g2 := eventually_generic (hS'.1.ne k) (hS'.1.ne (σ k)) c₀
+  have g0 := (continuous_curve c₀).tendsto 0
+  rw [curve_zero] at g0
+  have g3 : ∀ᶠ t in 𝓝[>] (0 : ℝ), dist (curve c₀ t) (V₀ (σ k)) < ε :=
+    nhdsWithin_le_nhds (g0.eventually (Metric.isOpen_ball.mem_nhds hc))
+  have g4 : ∀ y : Fin 3 → ℝ, 0 < turn y c₀ → ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < turn y (curve c₀ t) := by
+    intro y hy
+    have hc : Continuous fun z : Fin 3 → ℝ => turn y z := by unfold turn; fun_prop
+    exact nhdsWithin_le_nhds (g0.eventually (continuousAt_const.eventually_lt hc.continuousAt hy))
+  obtain ⟨t, ⟨h3, h4⟩, h5, h6, h7⟩ := ((g1.and g2).and (g3.and ((g4 _ h1).and (g4 _ h2)))).exists
+  set c := curve c₀ t
+  obtain ⟨M, hM⟩ := (hB _ (near h5)).1.exists_link
+  refine (good_move_generic (fun y hy => hB _ (near (seg (hV _) h5 y hy))) h3 h6 hL hM).trans
+    (good_move_generic (V := Function.update V (σ k) w) (w := c) (fun y hy => ?_) h4
+      (by rw [Function.update_self]; exact h7) hL' ?_).symm
   · rw [Function.update_idem]
     rw [Function.update_self] at hy
-    exact hB _ (near (seg hw h3 y hy))
+    exact hB _ (near (seg hw h5 y hy))
   · rw [Function.update_idem]; exact hM
 
 /-- **Moving all vertices.** -/
-theorem cls_box {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (hV : ∀ i, dist (V i) (V₀ i) < ε)
-    (hW : ∀ i, dist (W i) (V₀ i) < ε) (hL : L.dedges = edgeSet V (V ∘ σ))
-    (hL' : L'.dedges = edgeSet W (W ∘ σ)) : Cls L L' := by
+theorem good_box {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (hV : ∀ i, dist (V i) (V₀ i) < ε)
+    (hW : ∀ i, dist (W i) (V₀ i) < ε)
+    (hc : ∀ i, ∃ c₀, dist c₀ (V₀ i) < ε ∧ 0 < turn (V i) c₀ ∧ 0 < turn (W i) c₀) (hL : L.dedges = edgeSet V (V ∘ σ))
+    (hL' : L'.dedges = edgeSet W (W ∘ σ)) : GoodEquiv L L' := by
   haveI := Fintype.ofFinite I
   have key : ∀ S : Finset I, ∀ M : PolygonalLink ℝ (Fin 3 → ℝ),
-      M.dedges = edgeSet (S.piecewise W V) (S.piecewise W V ∘ σ) → Cls L M := by
+      M.dedges = edgeSet (S.piecewise W V) (S.piecewise W V ∘ σ) → GoodEquiv L M := by
     intro S
     induction S using Finset.induction_on with
-    | empty => intro M hM; rw [Finset.piecewise_empty] at hM; exact cls_same (hL.trans hM.symm)
+    | empty =>
+      intro M hM
+      rw [Finset.piecewise_empty] at hM
+      have hb : ∀ {N : PolygonalLink ℝ (Fin 3 → ℝ)}, N.dedges = edgeSet V (V ∘ σ) → N.IsBraided := by
+        intro N hN
+        rw [isBraided_iff, hN]; rintro _ ⟨j, rfl⟩; exact (hB V hV).2 j
+      exact GoodEquiv.step (hb hL) (hb hM) (.same (hL.trans hM.symm))
     | insert i S hi ih =>
       intro M hM
       have hn : ∀ j, dist (S.piecewise W V j) (V₀ j) < ε := fun j => by
@@ -595,16 +636,19 @@ theorem cls_box {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (h
         · rw [Finset.piecewise_eq_of_notMem _ _ _ h]; exact hV j
       obtain ⟨N, hN⟩ := (hB _ hn).1.exists_link
       rw [Finset.piecewise_insert] at hM
-      exact (ih N hN).trans (cls_move hB hn i (hW i) hN hM)
+      obtain ⟨c₀, h1, h2, h3⟩ := hc i
+      exact (ih N hN).trans (good_move hB hn i (hW i) h1
+        (by rw [Finset.piecewise_eq_of_notMem _ _ _ hi]; exact h2) h3 hN hM)
   exact key Finset.univ L' (by rw [Finset.piecewise_univ]; exact hL')
 
 end
 
-/-- **A small change of the vertices of a closed braid** does not change its class. -/
+/-- **A small change of the vertices of a closed braid** is an isotopy through
+closed braids. -/
 theorem PolygonalLink.IsBraided.exists_nhd (hL : L.IsBraided) :
     ∃ ε > 0, ∀ f : (Fin 3 → ℝ) → Fin 3 → ℝ, (∀ e ∈ L.dedges, dist (f e.1) e.1 < ε) →
       ∀ K : PolygonalLink ℝ (Fin 3 → ℝ), K.dedges = Prod.map f f '' L.dedges →
-        K.IsBraided ∧ Cls L K := by
+        GoodEquiv L K := by
   classical
   obtain ⟨σ, hσ⟩ := L.edgeSystem.exists_perm
   set V : L.dedges → Fin 3 → ℝ := fun e => e.1.1 with hV
@@ -616,17 +660,24 @@ theorem PolygonalLink.IsBraided.exists_nhd (hL : L.IsBraided) :
     have := isBraided_iff.1 hL _ e.2
     rwa [show e.1.2 = V (σ e) from hσ e] at this
   obtain ⟨ε, hε, hB⟩ := hS.eventually hP
-  refine ⟨ε, hε, fun f hf K hK => ?_⟩
+  have hahead : ∀ i, ∃ c₀, dist c₀ (V i) < ε ∧ ∀ᶠ y in 𝓝 (V i), 0 < turn y c₀ := fun i =>
+    exists_ahead (hP i) hε
+  choose c h1 h2 using hahead
+  have h3 : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ i, ∀ y, dist y (V i) < r → 0 < turn y (c i) := by
+    refine Filter.eventually_all.2 fun i => ?_
+    obtain ⟨r, hr, H⟩ := Metric.eventually_nhds_iff.1 (h2 i)
+    filter_upwards [Ioo_mem_nhdsGT hr] with r' hr' y hy
+    exact H (hy.trans hr'.2)
+  obtain ⟨r, h3, hr⟩ := (h3.and (Ioo_mem_nhdsGT hε)).exists
+  refine ⟨r, hr.1, fun f hf K hK => ?_⟩
   have hL0 : L.dedges = edgeSet V (V ∘ σ) := by
     conv_lhs => rw [← L.edgeSet_dedges]
     rw [e0]
   have hK' : K.dedges = edgeSet (f ∘ V) ((f ∘ V) ∘ σ) := by
     refine hK.trans ((congrArg (Prod.map f f '' ·) hL0).trans ?_)
     simp only [edgeSet, ← range_comp]; rfl
-  have hn : ∀ i, dist ((f ∘ V) i) (V i) < ε := fun i => hf _ i.2
-  refine ⟨isBraided_iff.2 ?_, cls_box hB (fun i => by rw [dist_self]; exact hε) hn hL0 hK'⟩
-  rw [hK']
-  rintro _ ⟨i, rfl⟩
-  exact (hB _ hn).2 i
+  have hn : ∀ i, dist ((f ∘ V) i) (V i) < r := fun i => hf _ i.2
+  exact good_box hB (fun i => by rw [dist_self]; exact hε) (fun i => (hn i).trans hr.2)
+    (fun i => ⟨c i, h1 i, h3 i _ (by rw [dist_self]; exact hr.1), h3 i _ (hn i)⟩) hL0 hK'
 
 end QOU.MathlibExt.PL

@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Markov.Perturb
+import BraidKnotOctonion.Topology.PL.Markov.Cone
 
 set_option autoImplicit false
 
@@ -70,6 +71,19 @@ lemma tilt_three {α β γ : ℝ} (h : α + β + γ = 1) (a b x : Fin 3 → ℝ)
   obtain rfl : α = 1 - β - γ := by linarith
   funext i
   fin_cases i <;> simp [tilt] <;> ring
+
+lemma frame_of_area (h : area a b x ≠ 0) : Frame a b x := by
+  intro u v e
+  have e0 := congrFun e 0
+  have e1 := congrFun e 1
+  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Pi.zero_apply] at e0 e1
+  have key : area a b x = (b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0) := by
+    unfold area turn; ring
+  constructor
+  · refine (mul_eq_zero.1 (show u * area a b x = 0 from ?_)).resolve_right h
+    rw [key]; linear_combination (x 1 - a 1) * e0 - (x 0 - a 0) * e1
+  · refine (mul_eq_zero.1 (show v * area a b x = 0 from ?_)).resolve_right h
+    rw [key]; linear_combination (b 0 - a 0) * e1 - (b 1 - a 1) * e0
 
 /-- **An edge** has turn different from zero after all small tilts. -/
 theorem turn_tilt (h : a ≠ b) : ∀ᶠ t in 𝓝[>] (0 : ℝ), turn (tilt t a) (tilt t b) ≠ 0 := by
@@ -220,7 +234,7 @@ theorem PolygonalLink.IsBraided.tilted (hL : L.IsBraided) : ∀ᶠ t in 𝓝[>] 
     rw [tilt_zero] at this
     exact this.eventually (Metric.ball_mem_nhds _ hε)
   filter_upwards [this] with t ht K hK
-  exact (H (tilt t) ht K hK).2
+  exact (H (tilt t) ht K hK).mk.cls
 
 /-- **Markov's theorem in space.** Two closed braids are related by isotopies through closed braids
 and stabilisations if and only if they are Δ-equivalent links. -/
