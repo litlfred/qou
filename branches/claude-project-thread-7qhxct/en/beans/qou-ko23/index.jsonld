@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ko23",
+  "dcterms:title": "Kuniba-Okado 2012, Theorem 2.3: the 3D R is the unique intertwiner of A_q(SL3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T19:53:53Z",
+  "dcterms:modified": "2026-12-23T19:53:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ko23--kuniba-okado-2012-theorem-2-3-3d-r-intertwiner.md"
+  },
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1208.1586v4#theorem:2.3. `theorem_2_3` in `MathlibExt/Tetrahedron/QuantumRIntertwiner.lean`, with A_q(SL3) in `QuantumSL3.lean`. Existence over every commutative ring with a unit q; uniqueness when no q^n - 1 (n >= 1) is a zero divisor."
+}
