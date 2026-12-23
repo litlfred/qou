@@ -2646,8 +2646,8 @@ theorem existsUnique_central_tauC (hqi : q * qi = 1) (t : QOU.SchurWeyl.Hecke K 
     ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
       (∀ x, t x = tauC hqi n (x * κ)) ∧ ∀ κ', (∀ x, t x = tauC hqi n (x * κ')) → κ' = κ := by
   let e := toIwahoriQ hqi n
-  have hq : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
-  obtain ⟨κ, h1, h2, h3⟩ := existsUnique_central_tau (mul_ne_zero hq hq)
+  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  obtain ⟨κ, h1, h2, h3⟩ := existsUnique_central_tau (hq.mul hq)
     (t.comp e.symm.toLinearEquiv.toLinearMap) (fun x y => by simp [ht (e.symm x)])
   refine ⟨e.symm κ, fun y => e.injective ?_, fun x => ?_, fun κ' h' => e.injective ?_⟩
   · simpa using h1 (e y)
