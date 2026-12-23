@@ -23,7 +23,9 @@ namespace QOU.HyperbolicVolume.Angled
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Archimedean.IdealPoincare
 open QOU.Core.MobiusDivisionRing
 
-/-- **The shapes of a complete metric solve the completeness equations.** -/
+/-- **The shapes of a complete metric solve the completeness equations.**
+Cited result: angled-survey#proposition:2.5 (part; missing: that solutions of the equations give a
+complete metric, which is the other direction of `GluingEquations`) -/
 theorem completenessEquations_of_conditions {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
     (hC : D.Conditions) : CompletenessEquations D.toGluing (shape D.angleOf) := by
   intro s N hs
