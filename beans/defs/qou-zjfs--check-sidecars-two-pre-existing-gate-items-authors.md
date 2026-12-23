@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:04:40Z
-updated_at: 2026-12-23T17:16:39Z
+updated_at: 2026-12-23T17:56:07Z
 parent: qou-5vkl
 ---
 
@@ -271,3 +271,5 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 2026-12-19 (drain thread): section 2 fixed in PR litlfred/qou#15775: the canonical-mass guard no longer matches 966 inside 92.966, and the lapsed exemption a78f1225dba6 for the precision-goals.md row is replaced by 5c5fd5f5bee0; its test was failing on main. Section 1 (stale top-level source_hashes, fix upstream in qa-sweep or change AGENTS.md wording) is a platform/owner call and stays open.
 
 2026-12-23: both original items are gone on today's tree (reported by thread "Prove σ–π mixing and find braid version"). Left: skills/local/integration-watcher.md line 208 and skills/local/qou-work-plan.md line 268 judge staleness by source_hashes; field_hash is the right field. Goes in the PR that shortens the qou guidance files (bean qou-ah50).
+
+2026-12-23: the wording fix is in qou PR 18484 (thread "Prove σ–π mixing and find braid version"), not in the guidance pull request.

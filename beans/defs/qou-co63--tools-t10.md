@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-23T17:12:37Z
+updated_at: 2026-12-23T17:58:44Z
 parent: qou-k3er
 ---
 
@@ -38,3 +38,5 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 Tranche 2 (2026-12-23). In folio-assistant-sci: #363 lean-restatement-audits (self-assuming, sibling-hypothesis, vacuous-existential), #364 lean-local-definition-audits (definition-collapsed, zero-placeholder, borrowed-name), #365 lean-assertion-audits (wide-axiom, empty-carrier, one-sided-binder), all merged; #366 adds self-proved-field, structure-word, uninhabited-class and the shared reader lean_text.py. Same findings on qou as the scripts they replace, over 20,006 files; the two known differences are listed in #364. Already in the platform, no port: lean-duplicate-fqn-audit (check-duplicate-decls.ts) and the sorry/axiom listing of lean-cited-not-proved-audit (lean-audit.ts). Not ported: lean-structure-field-law-audit (one structure at a time). Retire the qou copies after the re-pin; the re-pin waits on qou #18403, which the merge queue holds under the owner's 16:00Z accuracy limit.
 
 2026-12-23, tranche 3. folio-assistant-sci #368 (issue there): the platform checks check-duplicate-decls, check-mirror-drift and check-self-discharging-instances read no file and said 0 found; they now read the folio's packages. Found on qou main: 66 names declared in two library modules (32 module pairs that cannot be imported together; among them all of QOU.Mass.LinkingWeightWedderburn, declared in HeckeTemperleyLieb/ and QOU/MassTheory/), 26 of 133 block copies that differ from the library, 196 instances that prove their own claim (16 trivially). These counts are candidates; nothing in qou was changed. Next to open: Tool lean-name-audits (block names against the library: 533 of 535 pairs of lean-sibling-library-divergence-audit.py found again, the other two were a cut-off name and a name inside a comment; 14 more in other papers or with Greek letters). Replaces lean-sibling-library-divergence-audit.py and lean-name-surface-audit.py; check-duplicate-decls replaces lean-duplicate-fqn-audit.py.
+
+2026-12-23 17:58Z: 14 gates of scripts/lean-qa.py run the science-layer audits on a local branch (bundle round5 lane-R5-N4-pending/guidance-and-retire.bundle). When qou #18478 merges: rebase it, copy the 18 scripts of retire-list.txt to the Recycle Bin from a main checkout, remove them, open one PR. Kept: lean-self-assuming-audit (three probes read its output), lean-prop-field-carrier-audit (lean-prop-field-consumer-split reads it), lean-cited-not-proved-audit (no general equivalent), lean-duplicate-fqn-audit (strict ratchet). lean-ref-check.py is mostly qou's own agreement (issue #11069) and stays.
