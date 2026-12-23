@@ -252,6 +252,7 @@ export default chapter({
         "hecke-simple-modules-restricted",
         "hecke-simple-modules-restricted-proof",
         "hoefsmit-ew-cell-content",
+        "hoefsmit-ew-cell-content-proof",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
         "feynman-eigenbasis-decomposition-proof",
