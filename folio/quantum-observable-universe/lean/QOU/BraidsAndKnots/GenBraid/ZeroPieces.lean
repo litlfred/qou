@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.ZeroStretchCont
-import QOU.BraidsAndKnots.GenBraid.Subdivide
+import QOU.BraidsAndKnots.GenBraid.WordSlab
 import BraidKnotOctonion.PLCollinear
 import BraidKnotOctonion.Topology.PL.MoveVertexAt
 
@@ -268,6 +268,45 @@ theorem deltaEquiv_zero (B₀ : GenBraid n 0) (h₀ : B₀.Distinct) (B₁ : Gen
       (deltaEquiv_sLink (compLvl B₀.perm) (compLvl_injective _) half_pos' (half_lt_compLvl _)
         half_pos'.le)
       (Relation.EqvGen.symm _ _ (deltaEquiv_one_sq1 B₁ h₁ hpos B₀.perm hperm)))
+
+lemma stutIdx_zero {r : ℕ} (i : Fin (0 + r + 1)) : stutIdx 0 le_rfl r i = 0 :=
+  Fin.ext (by have := i.isLt; rw [stutIdx_val, Fin.val_zero]; split_ifs <;> omega)
+
+/-- **`deltaEquiv_stutter` with no condition on the number of pieces.** -/
+theorem deltaEquiv_stutter_all {K : ℕ} (B : GenBraid n K) (hB : B.Distinct) (b : ℕ) (hb : b ≤ K)
+    (r : ℕ) (B' : GenBraid n (K + r)) (hB' : B'.Distinct)
+    (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r i)) (hperm : B'.perm = B.perm) :
+    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') := by
+  rcases Nat.eq_zero_or_pos K with hK | hK
+  · subst hK
+    obtain rfl : b = 0 := by omega
+    have hc' : ∀ p i, B'.pos p i = (-lvl p, 0) := fun p i => by
+      rw [hpos, stutIdx_zero, B.pos_zero]
+    rcases Nat.eq_zero_or_pos r with hr | hr
+    · subst hr
+      refine deltaEquiv_of_pos_eq B B' (funext fun p => funext fun i => ?_) hperm hB hB'
+      rw [hc']
+      have : i = 0 := Fin.ext (by have := i.isLt; omega)
+      rw [this, B.pos_zero]
+    · let B1 := B.stutter 0 le_rfl 1
+      have hc1 : ∀ p i, B1.pos p i = (-lvl p, 0) := fun p i => by
+        show B.pos p (stutIdx 0 le_rfl 1 i) = _
+        rw [stutIdx_zero, B.pos_zero]
+      have hB1 : B1.Distinct := distinct_of_const B1 hc1
+      refine Relation.EqvGen.trans _ _ _ (deltaEquiv_zero B hB B1 hB1 hc1 rfl) ?_
+      refine deltaEquiv_stutter' B1 hB1 (by norm_num) 0 (Nat.zero_le _) (r - 1) (by omega) B' hB'
+        (fun p i => ?_) hperm
+      rw [hc', hc1]
+  · exact deltaEquiv_stutter B hB hK b hb r B' hB' hpos hperm
+
+/-- `deltaEquiv_stutter_all` for a braid with `K' = K + r` pieces. -/
+theorem deltaEquiv_stutter_all' {K K' : ℕ} (B : GenBraid n K) (hB : B.Distinct) (b : ℕ)
+    (hb : b ≤ K) (r : ℕ) (h : K + r = K') (B' : GenBraid n K') (hB' : B'.Distinct)
+    (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r (Fin.cast (by omega) i)))
+    (hperm : B'.perm = B.perm) :
+    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') := by
+  subst h
+  exact deltaEquiv_stutter_all B hB b hb r B' hB' hpos hperm
 
 end GenBraid
 

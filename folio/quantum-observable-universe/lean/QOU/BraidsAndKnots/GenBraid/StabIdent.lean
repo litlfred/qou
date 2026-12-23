@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import QOU.BraidsAndKnots.GenBraid.StabCut
 import QOU.BraidsAndKnots.GenBraid.WordSlab
 import QOU.BraidsAndKnots.GenBraid.StabLift
+import QOU.BraidsAndKnots.GenBraid.ZeroPieces
 
 set_option autoImplicit false
 
@@ -74,9 +75,19 @@ noncomputable def BOst : GenBraid (k + 1) (2 * w.length + 2) where
     rw [this]; exact (geomBraid w).pos_last p
   pos_fst_le p j := (geomBraid w).pos_fst_le _ _
 
-lemma BOst_distinct (hw : w ≠ []) : (BOst w).Distinct :=
-  (distinct_iff _).2 (distinctPos_stutter (geomBraid w) (geomBraid_distinct w)
-    (by have := List.length_pos_of_ne_nil hw; omega) (2 * w.length) le_rfl 2)
+lemma BOst_distinct : (BOst w).Distinct := by
+  by_cases hw : w = []
+  · subst hw
+    refine distinct_of_const _ fun p i => ?_
+    show (geomBraid ([] : BraidWord (k + 1))).pos p _ = _
+    have : stutIdx (2 * ([] : BraidWord (k + 1)).length) le_rfl 2 i = 0 := Fin.ext (by
+      have h := (stutIdx (2 * ([] : BraidWord (k + 1)).length) le_rfl 2 i).isLt
+      have hl : ([] : BraidWord (k + 1)).length = 0 := rfl
+      rw [Fin.val_zero]; omega)
+    rw [this]
+    exact (geomBraid ([] : BraidWord (k + 1))).pos_zero p
+  · exact (distinct_iff _).2 (distinctPos_stutter (geomBraid w) (geomBraid_distinct w)
+      (by have := List.length_pos_of_ne_nil hw; omega) (2 * w.length) le_rfl 2)
 
 /-- The old braid with as many pieces as the stabilised braid. -/
 noncomputable def BO : GenBraid (k + 1) (KS w b) := castK (KS_eq w b).symm (BOst w)
@@ -493,12 +504,12 @@ lemma φS_eq_mS_iff (a : Fin (reps (BZ w b).perm).card) :
     apply rep_eq_of_sameCycle (B1 w b).perm
     exact ((φS_spec w b a).trans (sameCycle_nLo_of w b h)).trans (mS_spec w b).symm
 
-lemma BZ_distinct (hw : w ≠ []) : (BZ w b).Distinct :=
-  GenBraid.distinct_toZ _ (castK_distinct _ (BOst_distinct w hw))
+lemma BZ_distinct : (BZ w b).Distinct :=
+  GenBraid.distinct_toZ _ (castK_distinct _ (BOst_distinct w))
 
 /-- **The stabilised closure is Δ-equivalent to the closure of the old braid.** -/
-theorem deltaEquiv_LS_BZ (hw : w ≠ []) :
-    DeltaEquiv (LS w b) ((BZ w b).genClosure (BZ_distinct w b hw)) := by
+theorem deltaEquiv_LS_BZ :
+    DeltaEquiv (LS w b) ((BZ w b).genClosure (BZ_distinct w b)) := by
   have hP := two_le_period w b
   obtain ⟨X, hX⟩ : ∃ X, X = (period (B1 w b).perm nLo - 2) * (KS w b + 5) := ⟨_, rfl⟩
   have hlen : (lN w b).length = X + 2 * (KS w b + 5) := by
@@ -514,7 +525,7 @@ theorem deltaEquiv_LS_BZ (hw : w ≠ []) :
   refine Relation.EqvGen.trans _ _ _ hd (Relation.EqvGen.symm _ _ ?_)
   have key : ∀ a : Fin (reps (BZ w b).perm).card, ∃ r : ℕ,
       L'.comp (Fin.cast hk (φS w b a)) =
-        (((BZ w b).genClosure (BZ_distinct w b hw)).comp a).rotateBy r := by
+        (((BZ w b).genClosure (BZ_distinct w b)).comp a).rotateBy r := by
     intro a
     rw [hc, GenBraidZ.genClosure_comp, GenBraidZ.comp, polyOf_eq_ofList]
     by_cases h : (endPerm w).SameCycle (repOf (BZ w b).perm a) (Fin.last k)
@@ -538,16 +549,15 @@ theorem deltaEquiv_LS_BZ (hw : w ≠ []) :
   exact Relation.EqvGen.rel _ _ (Move.relabel _ L'
     ((Equiv.ofBijective _ (φS_bijective w b)).trans (finCongr hk)) r (fun a => hr a))
 
-/-- **Markov stabilisation (S3f)**, for a non-empty word: the closure of `w σ_k^{±1}` is
-Δ-equivalent to the closure of `w`. -/
-theorem deltaEquiv_closureLink_stabW (hw : w ≠ []) :
+/-- **Markov stabilisation (S3f)**: the closure of `w σ_k^{±1}` is Δ-equivalent to the closure
+of `w`. -/
+theorem deltaEquiv_closureLink_stabW :
     DeltaEquiv (closureLink (stabW w b)) (closureLink w) := by
   have h1 := closureLink_stab_lift w b
-  have h2 := deltaEquiv_LS_BZ w b hw
-  have h3 := deltaEquiv_stutter (geomBraid w) (geomBraid_distinct w)
-    (by have := List.length_pos_of_ne_nil hw; omega) (2 * w.length) le_rfl 2 (BOst w)
-    (BOst_distinct w hw) (fun _ _ => rfl) rfl
-  have e1 : (BZ w b).genClosure (BZ_distinct w b hw) = (BOst w).genClosure (BOst_distinct w hw) :=
+  have h2 := deltaEquiv_LS_BZ w b
+  have h3 := deltaEquiv_stutter_all (geomBraid w) (geomBraid_distinct w) (2 * w.length) le_rfl 2
+    (BOst w) (BOst_distinct w) (fun _ _ => rfl) rfl
+  have e1 : (BZ w b).genClosure (BZ_distinct w b) = (BOst w).genClosure (BOst_distinct w) :=
     (genClosure_toZ _ _).trans (genClosure_castK _ _ _)
   rw [e1] at h2
   rw [closureLink_eq_genClosure w]
