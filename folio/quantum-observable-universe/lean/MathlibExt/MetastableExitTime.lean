@@ -8,23 +8,24 @@ import MathlibExt.ReversibleChainPotential
 # Metastable exit times of a finite reversible Markov chain
 
 Let `M` be a set of metastable points of an irreducible reversible chain: from every point outside
-`M` the set `M` is reached before returning with probability at least `b`, while from `x ∈ M` another
-point of `M` is reached before returning with probability at most `α`. The valley `A(x)` of `x ∈ M`
-consists of the points whose next visit to `M` is most likely at `x`.
+`M` the set `M` is reached before returning with probability at least `b`, while from `x ∈ M`
+another point of `M` is reached before returning with probability at most `α`. The valley `A(x)` of
+`x ∈ M` consists of the points whose next visit to `M` is most likely at `x`.
 
 `mean_exit_time` computes the mean time `E` from `x ∈ M` to a set `J ⊆ M` that omits `x`. With
-`e = ℙˣ[τ_J < τ_x]`, the product `μ(x) e E` differs from the weight `μ(A(x))` of the valley by at most
-`|M| (|Γ| α / b + c δ) μ(x)`. Here `c μ(m)` bounds the weight of the valley of `m`, and `e` is at most
-`δ` times the escape probability `ℙᵐ[τ_J < τ_m]` of every other point `m` of `M` outside `J`. So the
-mean time is `μ(A(x)) / (μ(x) e)` up to a factor that tends to one.
+`e = ℙˣ[τ_J < τ_x]`, the product `μ(x) e E` differs from the weight `μ(A(x))` of the valley by at
+most `|M| (|Γ| α / b + c δ) μ(x)`. Here `c μ(m)` bounds the weight of the valley of `m`, and `e` is
+at most `δ` times the escape probability `ℙᵐ[τ_J < τ_m]` of every other point `m` of `M` outside
+`J`. So the mean time is `μ(A(x)) / (μ(x) e)` up to a factor that tends to one.
 
 The hypothesis with `δ` is needed. Theorem 1.3 of the paper takes for `J` the points of `M` heavier
-than `x`, and that does not imply it: `MathlibExt/MetastableExitCounterexample.lean` has a chain with
-a point of `M` that is lighter than `x` and harder to leave, and there the formula is wrong by a
-tenth.
+than `x`, and that does not imply it: `MathlibExt/MetastableExitCounterexample.lean` has a chain
+with a point of `M` that is lighter than `x` and harder to leave, and there the formula is wrong by
+a tenth.
 
--- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein, Metastability
---      and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228 (2002), 219–255,
+-- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein,
+--      Metastability and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228
+--      (2002), 219–255,
 --      Theorem 3.5.
 -/
 
@@ -144,12 +145,9 @@ theorem le_card_mul_step [IsArtinianRing R] (hP : IsChain P)
     calc b ≤ M.card * step P (H x) z * b := le_mul_of_one_le_left hb0 hmax
       _ ≤ _ := mul_le_mul_of_nonneg_left h4 (zero_le_one.trans hmax)
 
-/-- **The mean metastable exit time.** Let `x ∈ M` and `J ⊆ M` with `x ∉ J`, let `w` be the mean time
-to reach `J`, and let `1 - step P h x` be the probability of reaching `J` before returning to `x`.
-Suppose the chain leaves every other point `m` of `M` outside `J` for `J` more easily than `x`, by a
-factor `δ`. Then the product of the weight of `x`, this probability and the mean time from `x` is the
-weight of the valley of `x`, up to `|M| (|Γ| α / b + c δ) μ x`. -/
-theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : IsChain P)
+/-- **The potential of `x` is close to the indicator function of its valley**, inside the valley and
+outside it. The hypotheses are those of `mean_exit_time`. -/
+theorem valley_bounds [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : IsChain P)
     (hμ : IsReversible P μ) (hH : ∀ m ∈ M, IsPotential P {m} (M.erase m) (H m))
     {b α δ c : R} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
     (hb : ∀ z, z ∉ M → ∀ g, IsPotential P M {z} g → b ≤ step P g z)
@@ -159,8 +157,10 @@ theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : 
     (hh : IsPotential P {x} J h) (hw : IsMeanTime P J w) (hhα : 1 - step P h x ≤ α)
     (hδ0 : 0 ≤ δ) (hδ : ∀ m ∈ M, m ≠ x → m ∉ J → ∀ f, IsPotential P {m} J f →
       1 - step P h x ≤ δ * (1 - step P f m)) :
-    b * |μ x * (1 - step P h x) * w x - ∑ y with InValley P M H x y, μ y| ≤
-      M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x := by
+    b * (∑ y with InValley P M H x y, μ y - ∑ y with InValley P M H x y, μ y * h y) ≤
+        M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x ∧
+      b * ∑ y with ¬InValley P M H x y, μ y * h y ≤
+        M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x := by
   have hM : M.Nonempty := ⟨x, hx⟩
   have hxJ : x ∉ J := fun h => (mem_erase.1 (hJM h)).1 rfl
   have hne : ({x} ∪ J : Finset Γ).Nonempty := ⟨x, by simp⟩
@@ -189,10 +189,7 @@ theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : 
           mul_le_mul_of_nonneg_right (le_card_mul_step hP hH hb0 hb1 hb hm hym hy hK hg) hk0
       _ = M.card * (μ y * step P g y * (1 - k y)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (one_sub_potential_le hP hμ hmK hym hk hg hf) hcard
-  rw [mul_meanTime hμ hh hw]
   set V := univ.filter fun y => InValley P M H x y with hV
-  have hsplit : ∑ y, μ y * h y = ∑ y ∈ V, μ y * h y + ∑ y ∈ Vᶜ, μ y * h y :=
-    (sum_add_sum_compl V _).symm
   -- inside the valley of `x`
   have hin : b * (∑ y ∈ V, μ y - ∑ y ∈ V, μ y * h y) ≤
       Fintype.card Γ * (M.card * (α * μ x)) := by
@@ -207,8 +204,6 @@ theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : 
     · rw [nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (card_le_univ V))
         (mul_nonneg hcard (mul_nonneg hα0 hμx.le))
-  have hinle : ∑ y ∈ V, μ y * h y ≤ ∑ y ∈ V, μ y := sum_le_sum fun y _ =>
-    mul_le_of_le_one_right (hμ.pos y).le (hh1 y)
   -- outside the valley of `x`
   have hdeep : ∀ m ∈ M, m ≠ x → μ m * h m ≤ δ * μ x := by
     intro m hm hmx
@@ -293,20 +288,90 @@ theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : 
     rw [sum_add_distrib, ← mul_sum _ _ b, sum_const, nsmul_eq_mul]
     exact add_le_add (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (card_le_univ _))
       (mul_nonneg hcard (mul_nonneg hα0 hμx.le))) (mul_le_mul_of_nonneg_left hfar hb0)
-  have hout0 : 0 ≤ ∑ y ∈ Vᶜ, μ y * h y :=
-    sum_nonneg fun y _ => mul_nonneg (hμ.pos y).le (hh0 y)
   have hcδ : 0 ≤ b * (M.card * (c * δ * μ x)) := by
     refine mul_nonneg hb0 (mul_nonneg hcard (mul_nonneg (mul_nonneg hc0 hδ0) hμx.le))
   have hrhs : M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x =
       Fintype.card Γ * (M.card * (α * μ x)) + b * (M.card * (c * δ * μ x)) := by ring
-  rw [hrhs, hsplit, ← abs_of_nonneg hb0, ← abs_mul, abs_of_nonneg hb0, abs_le]
-  constructor
-  · have := mul_nonneg hb0 hout0
-    linarith [mul_add b (∑ y ∈ V, μ y * h y) (∑ y ∈ Vᶜ, μ y * h y),
-      mul_sub b (∑ y ∈ V, μ y) (∑ y ∈ V, μ y * h y),
-      mul_sub b (∑ y ∈ V, μ y * h y + ∑ y ∈ Vᶜ, μ y * h y) (∑ y ∈ V, μ y)]
-  · have := mul_le_mul_of_nonneg_left hinle hb0
-    linarith [mul_add b (∑ y ∈ V, μ y * h y) (∑ y ∈ Vᶜ, μ y * h y),
-      mul_sub b (∑ y ∈ V, μ y * h y + ∑ y ∈ Vᶜ, μ y * h y) (∑ y ∈ V, μ y)]
+  have hcompl : (univ.filter fun y => ¬InValley P M H x y) = Vᶜ := (compl_filter _).symm
+  rw [hrhs, hcompl]
+  exact ⟨by linarith, hout'⟩
+
+/-- **The mean metastable exit time.** Let `x ∈ M` and `J ⊆ M` with `x ∉ J`, let `w` be the mean
+time to reach `J`, and let `1 - step P h x` be the probability of reaching `J` before returning to
+`x`. Suppose the chain leaves every other point `m` of `M` outside `J` for `J` more easily than `x`,
+by a factor `δ`. Then the product of the weight of `x`, this probability and the mean time from `x`
+is the weight of the valley of `x`, up to `|M| (|Γ| α / b + c δ) μ x`. -/
+theorem mean_exit_time [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : IsChain P)
+    (hμ : IsReversible P μ) (hH : ∀ m ∈ M, IsPotential P {m} (M.erase m) (H m))
+    {b α δ c : R} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
+    (hb : ∀ z, z ∉ M → ∀ g, IsPotential P M {z} g → b ≤ step P g z)
+    {x : Γ} (hx : x ∈ M) (hα : ∀ m ∈ M, m ≠ x → ∀ g, IsPotential P {m} {x} g → step P g x ≤ α)
+    (hc : ∀ m ∈ M, ∑ y with InValley P M H m y, μ y ≤ c * μ m)
+    {J : Finset Γ} (hJM : J ⊆ M.erase x) {h w : Γ → R}
+    (hh : IsPotential P {x} J h) (hw : IsMeanTime P J w) (hhα : 1 - step P h x ≤ α)
+    (hδ0 : 0 ≤ δ) (hδ : ∀ m ∈ M, m ≠ x → m ∉ J → ∀ f, IsPotential P {m} J f →
+      1 - step P h x ≤ δ * (1 - step P f m)) :
+    b * |μ x * (1 - step P h x) * w x - ∑ y with InValley P M H x y, μ y| ≤
+      M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x := by
+  have hne : ({x} ∪ J : Finset Γ).Nonempty := ⟨x, by simp⟩
+  have hh0 := hh.nonneg hP hne
+  have hh1 := hh.le_one hP hne
+  obtain ⟨h1, h2⟩ := valley_bounds hP hμ hH hb0 hb1 hb hx hα hc hJM hh hw hhα hδ0 hδ
+  have h3 : ∑ y with InValley P M H x y, μ y * h y ≤ ∑ y with InValley P M H x y, μ y :=
+    sum_le_sum fun y _ => mul_le_of_le_one_right (hμ.pos y).le (hh1 y)
+  have h4 : 0 ≤ ∑ y with ¬InValley P M H x y, μ y * h y :=
+    sum_nonneg fun y _ => mul_nonneg (hμ.pos y).le (hh0 y)
+  rw [mul_meanTime hμ hh hw, ← sum_filter_add_sum_filter_not univ (fun y => InValley P M H x y),
+    ← abs_of_nonneg hb0, ← abs_mul, abs_of_nonneg hb0, abs_le]
+  have h5 := mul_le_mul_of_nonneg_left h3 hb0
+  have h6 := mul_nonneg hb0 h4
+  rw [mul_sub] at h1
+  rw [mul_sub, mul_add]
+  constructor <;> linarith
+
+/-- **The weight of the square of the potential** is also the weight of the valley of `x`, up to
+twice the error of `mean_exit_time`. With `mul_potentialTime` this shows that the time `f x` in
+`exists_eigenvalue_near` is the mean exit time up to a factor that tends to one. -/
+theorem sum_sq_potential [IsArtinianRing R] [DecidableRel (InValley P M H)] (hP : IsChain P)
+    (hμ : IsReversible P μ) (hH : ∀ m ∈ M, IsPotential P {m} (M.erase m) (H m))
+    {b α δ c : R} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
+    (hb : ∀ z, z ∉ M → ∀ g, IsPotential P M {z} g → b ≤ step P g z)
+    {x : Γ} (hx : x ∈ M) (hα : ∀ m ∈ M, m ≠ x → ∀ g, IsPotential P {m} {x} g → step P g x ≤ α)
+    (hc : ∀ m ∈ M, ∑ y with InValley P M H m y, μ y ≤ c * μ m)
+    {J : Finset Γ} (hJM : J ⊆ M.erase x) {h w : Γ → R}
+    (hh : IsPotential P {x} J h) (hw : IsMeanTime P J w) (hhα : 1 - step P h x ≤ α)
+    (hδ0 : 0 ≤ δ) (hδ : ∀ m ∈ M, m ≠ x → m ∉ J → ∀ f, IsPotential P {m} J f →
+      1 - step P h x ≤ δ * (1 - step P f m)) :
+    b * |∑ y, μ y * h y ^ 2 - ∑ y with InValley P M H x y, μ y| ≤
+      2 * (M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x) := by
+  have hne : ({x} ∪ J : Finset Γ).Nonempty := ⟨x, by simp⟩
+  have hh0 := hh.nonneg hP hne
+  have hh1 := hh.le_one hP hne
+  obtain ⟨h1, h2⟩ := valley_bounds hP hμ hH hb0 hb1 hb hx hα hc hJM hh hw hhα hδ0 hδ
+  have h3 : ∑ y with InValley P M H x y, μ y * h y ^ 2 ≤ ∑ y with InValley P M H x y, μ y :=
+    sum_le_sum fun y _ => mul_le_of_le_one_right (hμ.pos y).le (pow_le_one₀ (hh0 y) (hh1 y))
+  have h4 : 0 ≤ ∑ y with ¬InValley P M H x y, μ y * h y ^ 2 :=
+    sum_nonneg fun y _ => mul_nonneg (hμ.pos y).le (sq_nonneg _)
+  have h5 : ∑ y with ¬InValley P M H x y, μ y * h y ^ 2 ≤
+      ∑ y with ¬InValley P M H x y, μ y * h y := sum_le_sum fun y _ =>
+    mul_le_mul_of_nonneg_left (pow_le_of_le_one (hh0 y) (hh1 y) two_ne_zero) (hμ.pos y).le
+  have h6 : 2 * ∑ y with InValley P M H x y, μ y * h y ≤
+      ∑ y with InValley P M H x y, μ y + ∑ y with InValley P M H x y, μ y * h y ^ 2 := by
+    rw [mul_sum, ← sum_add_distrib]
+    refine sum_le_sum fun y _ => ?_
+    have := mul_nonneg (hμ.pos y).le (sq_nonneg (1 - h y))
+    linarith [(by ring : μ y * (1 - h y) ^ 2 = μ y + μ y * h y ^ 2 - 2 * (μ y * h y))]
+  rw [← sum_filter_add_sum_filter_not univ (fun y => InValley P M H x y),
+    ← abs_of_nonneg hb0, ← abs_mul, abs_of_nonneg hb0, abs_le]
+  have e3 := mul_le_mul_of_nonneg_left h3 hb0
+  have e4 := mul_nonneg hb0 h4
+  have e5 := mul_le_mul_of_nonneg_left h5 hb0
+  have e6 := mul_le_mul_of_nonneg_left h6 hb0
+  have e7 : 0 ≤ M.card * (Fintype.card Γ * α + b * (c * δ)) * μ x :=
+    (mul_nonneg hb0 (sum_nonneg fun y _ => mul_nonneg (hμ.pos y).le (hh0 y))).trans h2
+  rw [mul_sub] at h1
+  rw [mul_add] at e6
+  rw [mul_sub, mul_add]
+  constructor <;> linarith
 
 end MathlibExt.ReversibleChain

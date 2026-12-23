@@ -14,20 +14,22 @@ time from `x` to the set `M(x)` of the metastable points of larger weight as
 `T_{x, M(x)} / R_x` up to a factor that tends to one, and an eigenvalue of `1 - P` that is the
 inverse of this mean time up to such a factor. Both fail for the chain below.
 
-The states are `0`, `1`, `2` with weights `t : 10 t : 10`, and `t` tends to zero. From `1` the chain
-moves to `2` with probability `t` and to `0` with probability `t³`; the way back from `0` has
+The states are `0`, `1`, `2` with weights `t : 10 t : 10`, and `t` tends to zero. From `1` the
+chain moves to `2` with probability `t` and to `0` with probability `t³`; the way back from `0` has
 probability `10 t³`. All three states are metastable, every valley is one point, and the hypotheses
 of the theorem hold with errors of order `t` (`escape_le`, `generic`, `weight_le`, `valley`). The
-published value for the mean time `E` from `1` to `2` is `1 / e`, where `e = t` is the probability of
-reaching `2` before returning to `1`. But `e E = 11 / 10` for every `t` (`ten_mul_escape_mul_meanTime`):
-the chain rarely visits `0`, but stays there long enough to add one tenth. Every eigenvalue
-`λ` of `1 - P` has `10 λ E ≤ 11 t` or `10 λ E ≥ 11` (`eigenvalue_gap`), so none is close to `1 / E`.
+published value for the mean time `E` from `1` to `2` is `1 / e`, where `e = t` is the probability
+of reaching `2` before returning to `1`. But `e E = 11 / 10` for every `t`
+(`ten_mul_escape_mul_meanTime`): the chain rarely visits `0`, but stays there long enough to add
+one tenth. Every eigenvalue `λ` of `1 - P` has `10 λ E ≤ 11 t` or `10 λ E ≥ 11` (`eigenvalue_gap`),
+so none is close to `1 / E`.
 
 The state `0` is lighter than `1`, so it is not in `M(1)`, yet it is harder to leave. The formula
 holds when no such state exists: see `mean_exit_time` in `MathlibExt/MetastableExitTime.lean`.
 
--- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein, Metastability
---      and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228 (2002), 219–255,
+-- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein,
+--      Metastability and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228
+--      (2002), 219–255,
 --      Definitions 1.1 and 1.2, Theorem 1.3.
 -/
 
@@ -243,8 +245,8 @@ theorem weight_le {x : Fin 3} (hx : x ≠ 2) : weight t x ≤ t * weight t 2 := 
   · simp [weight]; linarith
   · exact absurd rfl hx
 
-/-- **Every valley is one point**: the next state is most likely the present one. So the ratios `R_x`
-of the theorem are all one. -/
+/-- **Every valley is one point**: the next state is most likely the present one. So the ratios
+`R_x` of the theorem are all one. -/
 theorem valley {x z : Fin 3} (hxz : x ≠ z) : trans t z x < trans t z z := by
   have h2 := ten_mul_sq_le ht ht1
   have h3 := ten_mul_cube_le ht1

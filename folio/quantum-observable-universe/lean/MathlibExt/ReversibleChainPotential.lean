@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Hitting probabilities and mean hitting times of a finite reversible Markov chain
 
-A finite chain has transition weights `P x y ≥ 0` with row sums one, valued in an ordered commutative
+A finite chain has transition weights `P x y ≥ 0` with row sums one, in an ordered commutative
 ring. It is reversible for positive weights `μ` when `μ x * P x y = μ y * P y x`.
 
 * `IsPotential P A B h`: `h y` is the probability, from `y`, of being in `A` before `B` (time zero
@@ -33,8 +33,9 @@ The two tools are the maximum principle (`nonneg_of_superharmonic`) and Green's 
 (`green`). They give the mean exit time as a quotient (`mul_meanTime`), the symmetry of capacities
 (`capacity_symm`) and two bounds on potentials (`potential_mul_escape_le`, `one_sub_potential_le`).
 
--- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein, Metastability
---      and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228 (2002), 219–255.
+-- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein,
+--      Metastability and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228
+--      (2002), 219–255.
 -/
 
 set_option autoImplicit false
@@ -326,7 +327,8 @@ theorem IsMeanTime.isLUB [Archimedean R] (hP : IsChain P) (hJ : J.Nonempty) (hw 
       by_cases hy : y ∈ J
       · rw [hw.zero y hy, survival_succ, if_pos hy,
           sum_eq_zero fun k _ => by rw [survival_succ, if_pos hy]]; simp
-      · rw [sum_range_succ', hw.first_step y hy, survival_succ, survival_succ, if_neg hy, if_neg hy, ← step_mul]
+      · rw [sum_range_succ', hw.first_step y hy, survival_succ, survival_succ, if_neg hy,
+          if_neg hy, ← step_mul]
         have h0 : step P (survival P J 0) y = 1 := hP.step_const 1 y
         have h1 : ∑ k ∈ range n, survival P J (k + 1 + 1) y =
             step P (fun y => ∑ k ∈ range n, survival P J (k + 1) y) y := by
@@ -414,8 +416,8 @@ omit [IsStrictOrderedRing R] in
 /-- **The mean exit time.** With `h` the potential of `x` against `J`, so that `1 - step P h x` is
 the probability of reaching `J` before returning to `x`, the mean time from `x` to `J` times that
 probability is the weight of `h` relative to `x`. -/
-theorem mul_meanTime (hμ : IsReversible P μ) {x : Γ} (hh : IsPotential P {x} J h) (hw : IsMeanTime P J w) :
-    μ x * (1 - step P h x) * w x = ∑ y, μ y * h y := by
+theorem mul_meanTime (hμ : IsReversible P μ) {x : Γ} (hh : IsPotential P {x} J h)
+    (hw : IsMeanTime P J w) : μ x * (1 - step P h x) * w x = ∑ y, μ y * h y := by
   have h1 := green hμ w h
   rw [sum_eq_single x] at h1
   · rw [hh.one x (mem_singleton_self x)] at h1
