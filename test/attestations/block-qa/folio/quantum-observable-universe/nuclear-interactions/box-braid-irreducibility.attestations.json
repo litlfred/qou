@@ -249,6 +249,22 @@
         "reviewed_sha": "5276e11dc6d865ed17853685988a2a1ffde29ab4",
         "evidence": "Read the statement, the narrative proof and QOU/BraidsAndKnots/PositiveFullTwistCrossingNumber.lean with HomflyDegree.lean and HomflyFullTwist.lean side by side.",
         "notes": "Part 1 of positive_fullTwist_least is the general statement (positive w equal in the braid group to alpha times the full twist; every word with the same closure modulo the Markov moves has at least as many strands and letters); part 2 is the torus link case k >= n+1 with length k n; part 3 is T(3,5) with 3 and 10. The proof steps match: homfly_window, homfly_mem, eval_homfly and bottom_not_mem, homfly_top and symTrace_pos, length_sub_le, ascPow_eq_halfTwist_sq. No hypothesis beyond those in the statement; closed braids only, as the statement says."
+      },
+      {
+        "field_hash": {
+          "md": "3f77a1563d54",
+          "ts": "e1c1884d34df",
+          "lean": "715792106f11",
+          "lean_statement": "77a2660e35f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-code",
+          "version": "v1"
+        },
+        "reviewed_tree": "247d6f156dcb0235d26b994f390647a021c89101",
+        "evidence": "Compared with QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal: part 1 is its first clause (all n', all words w' with the same link type: n+1 <= n'+1 and letters >= letters), part 2 its second and third (every regular projection has finitely many double points, at least w.length; one has exactly w.length), the torus sentence the clause for k >= n+1 with length k*n and full twist, T(3,5) the last clause crossingNumber = 10. IsRegularProj and doublePoints are the diagram and the crossings of the text. No hypothesis beyond beta = alpha Delta^2 with alpha positive."
       }
     ],
     "proof-rater-strategy-clarity": [
