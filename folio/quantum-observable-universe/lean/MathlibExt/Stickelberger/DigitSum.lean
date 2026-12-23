@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Ring.GeomSum
@@ -37,12 +38,18 @@ open Finset
 
 namespace Stickelberger
 
+/-- The ring structure of a finite domain comes from a field structure. -/
+theorem exists_field (F : Type*) [inst : CommRing F] [IsDomain F] [Finite F] :
+    ∃ f : Field F, f.toCommRing = inst :=
+  ⟨(Finite.isField_of_domain F).toField, rfl⟩
+
 section PowerSums
-variable {F : Type*} [Field F] [Fintype F]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F]
 
 /-- `Σ_{x ∈ F} x^{q-2} (1 - x)^c = c` for `c < q - 1`. -/
 theorem sum_pow_mul_one_sub_pow (c : ℕ) (hc : c < Fintype.card F - 1) (h1 : 1 ≤ c) :
     ∑ x : F, x ^ (Fintype.card F - 2) * (1 - x) ^ c = (c : F) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   set q := Fintype.card F
   have hexp : ∀ x : F, x ^ (q - 2) * (1 - x) ^ c
       = ∑ j ∈ range (c + 1), (-1) ^ j * (c.choose j : F) * x ^ (q - 2 + j) := fun x => by
@@ -77,12 +84,13 @@ theorem sum_pow_mul_one_sub_pow (c : ℕ) (hc : c < Fintype.card F - 1) (h1 : 1 
 end PowerSums
 
 section Local
-variable {F : Type*} [Field F] [Fintype F] {O : Type*} [CommRing O] [IsDomain O]
-  {κ : Type*} [Field κ]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F] {O : Type*} [CommRing O] [IsDomain O]
+  {κ : Type*} [CommRing κ] [IsDomain κ]
 
 /-- Every additive character of `F` is a shift of a given primitive one. -/
 theorem exists_mulShift {ψ : AddChar F O} (hψ : ψ.IsPrimitive) (φ : AddChar F O) :
     ∃ c : F, φ = ψ.mulShift c := by
+  obtain ⟨_, rfl⟩ := exists_field F
   have hli : LinearIndependent O (fun f : AddChar F O => (f : F → O)) :=
     (linearIndependent_monoidHom (Multiplicative F) O).comp AddChar.toMonoidHom
       AddChar.toMonoidHomEquiv.injective
@@ -99,6 +107,7 @@ theorem exists_mulShift {ψ : AddChar F O} (hψ : ψ.IsPrimitive) (φ : AddChar 
 /-- Gauss sums of one character against two primitive additive characters are associated. -/
 theorem associated_gaussSum (χ : MulChar F O) {ψ φ : AddChar F O} (hψ : ψ.IsPrimitive)
     (hφ : φ ≠ 1) : Associated (gaussSum χ φ) (gaussSum χ ψ) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   obtain ⟨c, rfl⟩ := exists_mulShift hψ φ
   have hc : c ≠ 0 := by rintro rfl; exact hφ (AddChar.mulShift_zero ψ)
   have h := gaussSum_mulShift χ ψ (Units.mk0 c hc)
@@ -108,6 +117,7 @@ theorem associated_gaussSum (χ : MulChar F O) {ψ φ : AddChar F O} (hψ : ψ.I
 theorem associated_gaussSum_pow_char (p : ℕ) [Fact p.Prime] [CharP F p] (χ : MulChar F O)
     {ψ : AddChar F O} (hψ : ψ.IsPrimitive) :
     Associated (gaussSum (χ ^ p) ψ) (gaussSum χ ψ) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   let e : F ≃+* F := frobeniusEquiv F p
   let φ : AddChar F O := ψ.compAddMonoidHom (e.symm : F ≃+ F).toAddMonoidHom
@@ -140,6 +150,7 @@ include H
 omit [IsDomain O] in
 theorem red_pow (n : ℕ) (hn : n < Fintype.card F - 1) (h0 : n ≠ 0) (x : F) :
     red ((τ ^ n) x) = ι (x ^ (Fintype.card F - 1 - n)) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   by_cases hx : x = 0
   · rw [hx, zero_pow (by omega), MulChar.map_zero, map_zero, map_zero]
   · have h1 : red ((τ ^ n) x) * ι x ^ n = 1 := by
@@ -150,6 +161,7 @@ theorem red_pow (n : ℕ) (hn : n < Fintype.card F - 1) (h0 : n ≠ 0) (x : F) :
     exact mul_right_cancel₀ (pow_ne_zero n ((map_ne_zero ι).mpr hx)) (h1.trans h2.symm)
 
 theorem pow_ne_one (n : ℕ) (hn : n < Fintype.card F - 1) (h0 : n ≠ 0) : τ ^ n ≠ 1 := by
+  obtain ⟨_, rfl⟩ := exists_field F
   intro h
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Fˣ)
   have h1 := H.red_pow n hn h0 (g : F)
@@ -163,6 +175,7 @@ theorem pow_ne_one (n : ℕ) (hn : n < Fintype.card F - 1) (h0 : n ≠ 0) : τ ^
 /-- The Jacobi sum `J(τ, τ^n)` is a unit when `p ∤ n + 1`. -/
 theorem isUnit_jacobiSum (n : ℕ) (hn : n + 1 < Fintype.card F - 1) (h0 : n ≠ 0)
     (hp : ((n + 1 : ℕ) : F) ≠ 0) : IsUnit (jacobiSum τ (τ ^ n)) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   refine H.isUnit_of_red_ne_zero _ ?_
   have h1 : red (jacobiSum τ (τ ^ n)) = ι (((Fintype.card F - 1 - n : ℕ) : F)) := by
     rw [← sum_pow_mul_one_sub_pow (F := F) _ (by omega) (by omega), jacobiSum, map_sum, map_sum]
@@ -180,6 +193,7 @@ associated to `g(τ)^s`, where `s` is the sum of the base-`p` digits of `n`. -/
 theorem associated_gaussSum_pow (p : ℕ) [hp : Fact p.Prime] [CharP F p] {ψ : AddChar F O}
     (hψ : ψ.IsPrimitive) (n : ℕ) (hn : n < Fintype.card F - 1) :
     Associated (gaussSum (τ ^ n) ψ) (gaussSum τ ψ ^ (Nat.digits p n).sum) := by
+  obtain ⟨_, rfl⟩ := exists_field F
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     rcases Nat.eq_zero_or_pos n with rfl | h0
