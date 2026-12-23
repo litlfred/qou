@@ -941,7 +941,9 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
+import MathlibExt.CubicSplittingField
 import MathlibExt.CupEigenspace
+import MathlibExt.SquarefreeDiscriminant
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.GradedCommutativeSeries
 import MathlibExt.InjectionMeasurable
@@ -5223,6 +5225,7 @@ import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.CarlemanDiver
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.KernelMomentsEqSchwinger
 import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 import QOU.Transcendental.Knot.FenchelPolygon
+import QOU.Transcendental.Knot.FiveTwoCubicSignature
 import QOU.Transcendental.Knot.MilnorCrofton
 import QOU.Transcendental.Knot.MilnorCrofton.ContinuousInnerLeftPrime
 import QOU.Transcendental.Knot.MilnorCrofton.IsOpenPos
