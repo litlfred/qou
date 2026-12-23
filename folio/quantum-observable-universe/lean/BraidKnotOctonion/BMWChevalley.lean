@@ -27,7 +27,8 @@ By the RTT relation `Ř` commutes with `Σ_k L_ak ⊗ L_kb` (`commute_lOp₂`). 
 `E_ba - w E_{a'b'}` and `L_aa`, `L_bb` diagonal. Multiplying by `m ⊗ m`,
 `m² = (L_aa L_bb)⁻¹`, gives `Δ(f)` up to the scalar `z s⁻¹` (or `z (1 + q⁻²)`). The scalar is
 cancelled over `ℤ[s, s⁻¹]`, and the result is specialised (`commute_of_generic`). The operators `e`
-come cancelled `Ř⁻¹`. 
+come from `Ř⁻¹`.
+
 ## Base ring (§7c)
 
 Any commutative ring.
