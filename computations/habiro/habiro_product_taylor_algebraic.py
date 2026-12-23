@@ -307,7 +307,22 @@ def main():
     plancherel_num = mp.factorial(n) / q_factorial_mp(n, q0)
     vol_over_hsq = vol / eps
     bridge_numerical = float(plancherel_num * vol_over_hsq * (1+eps)*(1-eps/30))
-    bridge_exact = 127.729663744927  # from previous computation
+    # Direct exact evaluation of bridge = hab_A(q0) * denom(q0) / hab_B(q0) from a_m_polys
+    _hab_A_q0 = mp.mpf(0)
+    _hab_B_q0 = mp.mpf(0)
+    for _m, _poly in enumerate(a_m_polys):
+        _am = mp.mpf(0)
+        for (_deg,), _c in sp.Poly(_poly, u_var).as_dict().items():
+            _am += mp.mpf(int(_c)) * u0**_deg
+        _pA = mp.mpf(1)
+        _pB = mp.mpf(1)
+        for _j in range(1, _m + 1):
+            _pA *= (1 - q0**_j)
+            _pB *= (1 - u0**_j)
+        _hab_A_q0 += _am * _pA
+        _hab_B_q0 += _am * _pB
+    _denom_q0 = 4 * u0**21 + 4 * u0**19
+    bridge_exact = float(_hab_A_q0 * _denom_q0 / _hab_B_q0)
 
     print(f"  Bridge numerical (Plancherel×Vol/ℏ²×correction): {bridge_numerical:.10f}")
     print(f"  Bridge exact (hab_A/tr_M):                       {bridge_exact:.10f}")

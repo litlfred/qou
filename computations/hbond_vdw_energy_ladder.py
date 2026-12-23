@@ -54,7 +54,7 @@ sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
 from mpmath import mp  # noqa: E402
-mp.dps = 50
+_WORK_DPS = 70
 
 try:
     from q_parameter import q_at
@@ -86,6 +86,11 @@ DISPERSION_LIQUIDS = {
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("hbond-vdw-energy-ladder", engine="python")
     q = Q0
     h = q - 1.0 / q

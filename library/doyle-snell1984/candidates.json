@@ -11,7 +11,7 @@
  "provenance": {
   "title": "Random Walks and Electric Networks",
   "authors": "Peter G. Doyle, J. Laurie Snell",
-  "arxiv": "math/0001057v1",
+  "arxiv": {"id": "math/0001057", "version": "1"},
   "doi": "10.5948/UPO9781614440222"
  },
  "disposition": "fair-use directly cited results — full PDF stored in litlfred/qou-private",
