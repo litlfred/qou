@@ -2,13 +2,13 @@
 # qou-j34j
 $schema: bean/1.0.0
 title: 'ARCH (owner): the KG (JSON-LD + schema) is the AUTHORITY; .ts becomes a rendered artifact'
-status: todo
+status: draft
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T14:20:26Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-23T07:14:30Z
 parent: qou-n4r9
 ---
 
@@ -251,3 +251,7 @@ Standing architecture ruling, not a drainable task. Left as is. (thread "Draw th
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-23 — parked until the stability milestone closes
+
+Owner card tap 07:13:41Z 2026-12-23, verbatim option "Keep them parked" on "Keep six paused or design items parked until stabilization ends?" (thread "Drain the stability backlog chores"). Status set to draft, out of the stability count; set it back to todo when qou-5vkl closes.
