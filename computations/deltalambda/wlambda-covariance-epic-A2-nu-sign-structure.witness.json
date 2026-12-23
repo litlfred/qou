@@ -7,7 +7,7 @@
   "single_real_zero_observed": true,
   "nu1_always_negative": false,
   "tail_positivity": {
-   "max_T_over_n": 1.0,
+   "max_T_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "statement": "nu_v > 0 for all v >= T(n), with T(n)/n bounded (~<= 0.72 observed)"
   },
   "interpretation": "FMP <=> alpha = 0 is the ONLY real zero of M (M(-inf) = nu_1 < 0, M negative on the negative axis, positive above). Descartes counting alone cannot give this (too many coefficient sign changes); the observed mechanism is bulk-cancellation + long-hook tail positivity. New provable-shaped sub-target (TAIL): nu_v >= 0 for v > n/2 + O(1)."
@@ -20,7 +20,7 @@
    "v_max": 3,
    "neg_axis_zeros": [],
    "tail_pos_from": 3,
-   "tail_over_n": 1.0,
+   "tail_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -30,7 +30,7 @@
    "v_max": 4,
    "neg_axis_zeros": [],
    "tail_pos_from": 4,
-   "tail_over_n": 1.0,
+   "tail_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": false
   },
   {
@@ -40,7 +40,7 @@
    "v_max": 5,
    "neg_axis_zeros": [],
    "tail_pos_from": 5,
-   "tail_over_n": 1.0,
+   "tail_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -50,7 +50,7 @@
    "v_max": 6,
    "neg_axis_zeros": [],
    "tail_pos_from": 6,
-   "tail_over_n": 1.0,
+   "tail_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -60,7 +60,7 @@
    "v_max": 7,
    "neg_axis_zeros": [],
    "tail_pos_from": 7,
-   "tail_over_n": 1.0,
+   "tail_over_n": "1.00000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -70,7 +70,7 @@
    "v_max": 8,
    "neg_axis_zeros": [],
    "tail_pos_from": 7,
-   "tail_over_n": 0.875,
+   "tail_over_n": "0.875000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -80,7 +80,7 @@
    "v_max": 9,
    "neg_axis_zeros": [],
    "tail_pos_from": 8,
-   "tail_over_n": 0.8888888888888888,
+   "tail_over_n": "0.888888888888888888888888888888888888888888888888888888888889",
    "nu1_negative": true
   },
   {
@@ -90,7 +90,7 @@
    "v_max": 10,
    "neg_axis_zeros": [],
    "tail_pos_from": 8,
-   "tail_over_n": 0.8,
+   "tail_over_n": "0.800000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -100,7 +100,7 @@
    "v_max": 11,
    "neg_axis_zeros": [],
    "tail_pos_from": 9,
-   "tail_over_n": 0.8181818181818182,
+   "tail_over_n": "0.818181818181818181818181818181818181818181818181818181818182",
    "nu1_negative": true
   },
   {
@@ -110,7 +110,7 @@
    "v_max": 12,
    "neg_axis_zeros": [],
    "tail_pos_from": 9,
-   "tail_over_n": 0.75,
+   "tail_over_n": "0.750000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -120,7 +120,7 @@
    "v_max": 13,
    "neg_axis_zeros": [],
    "tail_pos_from": 10,
-   "tail_over_n": 0.7692307692307693,
+   "tail_over_n": "0.769230769230769230769230769230769230769230769230769230769231",
    "nu1_negative": true
   },
   {
@@ -130,7 +130,7 @@
    "v_max": 14,
    "neg_axis_zeros": [],
    "tail_pos_from": 10,
-   "tail_over_n": 0.7142857142857143,
+   "tail_over_n": "0.714285714285714285714285714285714285714285714285714285714286",
    "nu1_negative": true
   },
   {
@@ -140,7 +140,7 @@
    "v_max": 15,
    "neg_axis_zeros": [],
    "tail_pos_from": 11,
-   "tail_over_n": 0.7333333333333333,
+   "tail_over_n": "0.733333333333333333333333333333333333333333333333333333333333",
    "nu1_negative": true
   },
   {
@@ -150,7 +150,7 @@
    "v_max": 16,
    "neg_axis_zeros": [],
    "tail_pos_from": 11,
-   "tail_over_n": 0.6875,
+   "tail_over_n": "0.687500000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -160,7 +160,7 @@
    "v_max": 17,
    "neg_axis_zeros": [],
    "tail_pos_from": 12,
-   "tail_over_n": 0.7058823529411765,
+   "tail_over_n": "0.705882352941176470588235294117647058823529411764705882352941",
    "nu1_negative": true
   },
   {
@@ -170,7 +170,7 @@
    "v_max": 18,
    "neg_axis_zeros": [],
    "tail_pos_from": 12,
-   "tail_over_n": 0.6666666666666666,
+   "tail_over_n": "0.666666666666666666666666666666666666666666666666666666666667",
    "nu1_negative": true
   },
   {
@@ -180,7 +180,7 @@
    "v_max": 19,
    "neg_axis_zeros": [],
    "tail_pos_from": 12,
-   "tail_over_n": 0.631578947368421,
+   "tail_over_n": "0.631578947368421052631578947368421052631578947368421052631579",
    "nu1_negative": true
   },
   {
@@ -190,7 +190,7 @@
    "v_max": 20,
    "neg_axis_zeros": [],
    "tail_pos_from": 13,
-   "tail_over_n": 0.65,
+   "tail_over_n": "0.650000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -200,7 +200,7 @@
    "v_max": 21,
    "neg_axis_zeros": [],
    "tail_pos_from": 13,
-   "tail_over_n": 0.6190476190476191,
+   "tail_over_n": "0.619047619047619047619047619047619047619047619047619047619048",
    "nu1_negative": true
   },
   {
@@ -210,7 +210,7 @@
    "v_max": 22,
    "neg_axis_zeros": [],
    "tail_pos_from": 13,
-   "tail_over_n": 0.5909090909090909,
+   "tail_over_n": "0.590909090909090909090909090909090909090909090909090909090909",
    "nu1_negative": true
   },
   {
@@ -220,7 +220,7 @@
    "v_max": 23,
    "neg_axis_zeros": [],
    "tail_pos_from": 14,
-   "tail_over_n": 0.6086956521739131,
+   "tail_over_n": "0.608695652173913043478260869565217391304347826086956521739130",
    "nu1_negative": true
   },
   {
@@ -230,7 +230,7 @@
    "v_max": 24,
    "neg_axis_zeros": [],
    "tail_pos_from": 14,
-   "tail_over_n": 0.5833333333333334,
+   "tail_over_n": "0.583333333333333333333333333333333333333333333333333333333333",
    "nu1_negative": true
   },
   {
@@ -240,7 +240,7 @@
    "v_max": 25,
    "neg_axis_zeros": [],
    "tail_pos_from": 14,
-   "tail_over_n": 0.56,
+   "tail_over_n": "0.560000000000000000000000000000000000000000000000000000000000",
    "nu1_negative": true
   },
   {
@@ -250,7 +250,7 @@
    "v_max": 26,
    "neg_axis_zeros": [],
    "tail_pos_from": 15,
-   "tail_over_n": 0.5769230769230769,
+   "tail_over_n": "0.576923076923076923076923076923076923076923076923076923076923",
    "nu1_negative": true
   },
   {
@@ -260,7 +260,7 @@
    "v_max": 27,
    "neg_axis_zeros": [],
    "tail_pos_from": 15,
-   "tail_over_n": 0.5555555555555556,
+   "tail_over_n": "0.555555555555555555555555555555555555555555555555555555555556",
    "nu1_negative": true
   },
   {
@@ -270,7 +270,7 @@
    "v_max": 28,
    "neg_axis_zeros": [],
    "tail_pos_from": 15,
-   "tail_over_n": 0.5357142857142857,
+   "tail_over_n": "0.535714285714285714285714285714285714285714285714285714285714",
    "nu1_negative": true
   },
   {
@@ -280,7 +280,7 @@
    "v_max": 29,
    "neg_axis_zeros": [],
    "tail_pos_from": 16,
-   "tail_over_n": 0.5517241379310345,
+   "tail_over_n": "0.551724137931034482758620689655172413793103448275862068965517",
    "nu1_negative": true
   },
   {
@@ -290,17 +290,17 @@
    "v_max": 30,
    "neg_axis_zeros": [],
    "tail_pos_from": 16,
-   "tail_over_n": 0.5333333333333333,
+   "tail_over_n": "0.533333333333333333333333333333333333333333333333333333333333",
    "nu1_negative": true
   }
  ],
- "runtime_s": "2.975",
+ "runtime_s": "4.285",
  "scriptFile": "wlambda_covariance_epic_A2_nu_sign_structure_probe.py",
- "scriptHash": "f16105806de2",
- "scriptCommitSha": "unknown",
- "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+ "scriptHash": "c28183953a01",
+ "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+ "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
  "engine": "python",
- "computedAt": "2026-12-22T18:49:06.218152+00:00",
+ "computedAt": "2026-12-23T02:36:37.327137+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

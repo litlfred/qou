@@ -1,29 +1,64 @@
 {
   "engine": "sympy+snappy",
   "engineVersion": "sympy 1.14.0, snappy 3.3.2",
-  "computedAt": "2026-09-11T15:20:43.600107+00:00",
-  "commitSha": "c488bf68dfdf4cd5e213dfad755202a95189d741",
-  "assertions": [],
+  "computedAt": "2026-12-23T04:39:04.788847+00:00",
+  "commitSha": "bf165c071f185428786ca0f19a9a39bc14b7c0cf",
+  "assertions": [
+    {
+      "name": "sigma_a:sigma_x_is_P_minus_c_point",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sigma_b:sigma_x_is_P_minus_c_point",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "gauged_point_is_a_ptolemy_point",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "pure_gauge_torus_kernel_products_all_one",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "kernel_products_of_sigma_ratio_gauge_invariant_all_sigma",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 5090,
+  "durationMs": 2802,
   "computation": "ptolemy-duality-sigma-coboundary-test",
   "scriptFile": "ptolemy_duality_sigma_coboundary_test.py",
-  "scriptHash": "425540b9baa9",
-  "scriptCommitSha": "c488bf68dfdf4cd5e213dfad755202a95189d741",
+  "scriptHash": "cebf968fa5ac",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

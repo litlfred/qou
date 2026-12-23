@@ -98,12 +98,25 @@ B_AME = {
 # running mass_table_ppb.predict() in PR #1111.  For atoms not
 # covered by mass_table_ppb's ATOM_ASSIGN (5Li, 6Li, 7Li gap), use
 # None.
-# witness-copy-intentional: outputs recorded from mass_table_ppb.predict() in PR #1111.
+# Read live from committed `mass-table-ppb.witness.json` (B_pred_kashaev_only_MeV).
+def _load_kashaev_s_shell() -> dict[str, float]:
+    import json as _json
+    from pathlib import Path as _Path
+    w_path = _Path(__file__).resolve().parent / "mass-table-ppb.witness.json"
+    rows = _json.loads(w_path.read_text(encoding="utf-8"))["data"]["rows"]
+    return {
+        r["sym"]: float(r["B_pred_kashaev_only_MeV"])
+        for r in rows
+        if r["sym"] in ("2H", "3H", "3He", "4He")
+    }
+
+
+_KASHAEV_S_SHELL = _load_kashaev_s_shell()
 B_PRED_KASHAEV = {
-    "2H":    2.2488207948647343,
-    "3H":    8.46859838653302,
-    "3He":   7.48891930977096,
-    "4He":  29.95567723908384,
+    "2H":   _KASHAEV_S_SHELL["2H"],
+    "3H":   _KASHAEV_S_SHELL["3H"],
+    "3He":  _KASHAEV_S_SHELL["3He"],
+    "4He":  _KASHAEV_S_SHELL["4He"],
     "6Li":   None,   # A=5,6,7 gap per docs/audits/2026-05-24-a5-a7-isotope-wiring-gap.md
     "7Li":   None,
     # α-cluster rule (per mass_table_ppb.predict for "alpha" rule):

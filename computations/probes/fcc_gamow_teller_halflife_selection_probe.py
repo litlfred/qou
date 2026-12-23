@@ -21,7 +21,7 @@ formalized in `QOU/Nuclear/FccGamowTellerSelection.lean`:
      `tritonGamowTellerStrengthNum = 108` (`|M_GT|^2 = 3`), and
      `B_eff(3H) = 1 + 3 g_A^(0)(q_0)^2 = 5.721337264...`.
    - Verifies Mayer-Jensen single-particle pair factors `S_MJ(j_n, j_p) = 1/((2j_n+1)(2j_p+1))`:
-     `1/48` (`137Cs`), `1/12` (`90Sr`), `1/32` (`60Co`), and `1/100` (`210Bi`).
+     `1/96` (`137Cs`), `1/12` (`90Sr`), `1/48` (`60Co`), and `1/100` (`210Bi`).
 
 3. **Zero-Fit Conditional Nuclear Beta Half-Lives & Superallowed `Ft(0+ -> 0+)` (`85-dps`)**:
    - Uses Bring-Schwinger fixed-point `G_F(q_0)`, unitary Cayley `|V_ud(q_0)|`, reflection-depleted
@@ -29,13 +29,13 @@ formalized in `QOU/Nuclear/FccGamowTellerSelection.lean`:
        * Superallowed `Ft(0+ -> 0+)` (`|M_F|^2 = 2`): `3113.46 s` vs Hardy-Towner `3072.27 +/- 0.72 s`
          (`+1.34%` / `+0.0058 dex`).
        * `3H -> 3He` (`mirrorHalf`, `18.59202 keV`): `3.7712e8 s` vs `3.8878e8 s` (`-3.00%` / `-0.0132 dex`).
-       * `137Cs -> 137Ba*` (`1u`, `1h_{11/2} -> 2d_{3/2}`, `S_MJ = 1/48`): `1.0391e9 s` vs `9.490e8 s`
-         (`+9.49%` / `+0.0394 dex`).
+       * `137Cs -> 137Ba*` (`1u`, `1h_{11/2} -> 1g_{7/2}`, `S_MJ = 1/96`): `2.0782e9 s` vs `9.490e8 s`
+         (`+118.99%` / `+0.3404 dex`).
        * `90Sr -> 90Y` (`1u`, `2d_{5/2} -> 2p_{1/2}`, `S_MJ = 1/12`): `5.4048e8 s` vs `9.085e8 s`
          (`-40.51%` / `-0.2255 dex`).
        * `14C -> 14N` (`allowedGT`, `(P_q^coll)^3`): `5.1297e11 s` vs `1.7988e11 s` (`+0.455 dex`).
-       * `60Co -> 60Ni**` (`allowedGT` belt-crossed, `S_MJ = 1/32`, `P_q^coll`): `5.9165e7 s` vs
-         `1.6635e8 s` (`-0.449 dex`).
+       * `60Co -> 60Ni**` (`allowedGT` belt-crossed, `1f_{5/2} -> 1f_{7/2}`, `S_MJ = 1/48`, `P_q^coll`):
+         `8.8747e7 s` vs `1.6635e8 s` (`-0.273 dex`).
        * `210Bi -> 210Po` (`firstForbiddenNonUnique`, `S_MJ = 1/100`, `P_q^coll`): `1.3291e5 s` vs
          `4.3304e5 s` (`-0.513 dex`).
 
@@ -597,10 +597,10 @@ def main() -> int:
             "A": 60,
             "twoJi": 10,
             "twoJf": 8,
-            "transition": "5+ -> 4+ (1f_{7/2} -> 2p_{3/2}, Z'=28 belt crossing)",
+            "transition": "5+ -> 4+ (1f_{5/2} -> 1f_{7/2}, S_MJ = 1/48, Z'=28 belt crossing)",
             "q_beta_MeV": q_60co_gt_mev,
-            "s_mj_frac": Fraction(1, 32),
-            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(32)) * p_coll,
+            "s_mj_frac": Fraction(1, 48),
+            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(48)) * p_coll,
             "phase_space": allowed_coulomb_integral(28, 60, q_60co_gt_mev),
             "t_half_exp_s": mp.mpf("1.6635273e8"),
             "t_half_unc_s": mp.mpf("0.0001578e8"),
@@ -633,10 +633,10 @@ def main() -> int:
             "A": 137,
             "twoJi": 7,
             "twoJf": 11,
-            "transition": "7/2+ -> 11/2- (1u, 1h_{11/2} -> 2d_{3/2}, S_MJ = 1/48)",
+            "transition": "7/2+ -> 11/2- (1u, 1h_{11/2} -> 1g_{7/2}, S_MJ = 1/96)",
             "q_beta_MeV": q_137cs_1u_mev,
-            "s_mj_frac": Fraction(1, 48),
-            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(48)),
+            "s_mj_frac": Fraction(1, 96),
+            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(96)),
             "phase_space": unique_1u_coulomb_integral(56, 137, q_137cs_1u_mev),
             "t_half_exp_s": mp.mpf("9.490e8"),
             "t_half_unc_s": mp.mpf("0.009e8"),

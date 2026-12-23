@@ -1,15 +1,268 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-21T15:05:51.429319+00:00",
-  "commitSha": "aa14edb5f6729abb9630f9f744bb673edbf47c6f",
-  "assertions": [],
+  "computedAt": "2026-12-23T04:28:48.132874+00:00",
+  "commitSha": "396d3678b6ee3e635797d44d92c729cb6bf6f543",
+  "assertions": [
+    {
+      "name": "proton:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proton:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "neutron:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "deuteron:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "tritium:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-3:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:computed",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:decomposition_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:principal_part_at_zero_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:principal_part_at_roots_is_proper",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:dprime_nonzero_at_zero",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:nonzero_poles_are_roots_of_unity",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "helium-4:no_pole_at_q_eq_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 87,
+  "durationMs": 21,
   "computation": "term6-residues-at-roots",
   "scriptFile": "term6_residues_at_roots.py",
-  "scriptHash": "2283a3b86463",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "0b764a004271",
+  "scriptCommitSha": "396d3678b6ee3e635797d44d92c729cb6bf6f543",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,18 +270,28 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/term6_residues_at_roots.py"
+    ],
+    "reproduce": "python3 -u computations/term6_residues_at_roots.py"
   },
   "description": "Term 6 of thm:six-term-mass-formula-complete via partial-fraction polar split on the u-plane lift tr_M(u²): tr_M(u²) = entire(u) + A(u)/u^k + B(u)/Dprime(u), with Term 6 = B(u₀)/Dprime(u₀) the principal-part contribution at non-zero poles only.  This split avoids per-pole residue extraction; sp.div + one sp.series-based power-series inversion deliver the answer in seconds where sp.residue scaled polynomially in atom size and timed out at deuteron.  Evaluation enabled by the Markov-axiom recursive ascent (#508 / PR #516) returning tr_M as a symbolic rational function in q^{1/2}.",
   "contentBlock": "thm:six-term-mass-formula-complete",
   "parameters": {
-    "q0": "1.109978582751380807591669095610768879874499121873577636056718792510176",
-    "method": "partial_fraction_split_u_plane"
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "method": "partial_fraction_split_u_plane",
+    "output_digits": 50
   },
   "data": {
     "results": [
@@ -36,63 +299,151 @@
         "Z": 1,
         "N": 0,
         "A": 1,
-        "tr_M_u_symbolic_ops": 61,
+        "tr_M_u_symbolic_ops": 196,
         "denom_pole_order_at_zero": 18,
         "denom_factor_no_zero": "4*(u**4 + 1)**2",
         "closed_form_pole_order": null,
         "closed_form_match": null,
-        "entire_at_u0": "(2.023403942037746+0j)",
-        "pp_at_zero_at_u0": "(-0.8517941645329082+0j)",
-        "pp_at_roots_at_u0": "(-0.025850085047537143+0j)",
-        "term6_at_q0": "(-0.025850085047537143+0j)",
-        "term6_at_q0_real": -0.025850085047537143,
-        "term6_at_q0_imag": 0.0,
+        "entire_at_u0": "13.729408065149345389050733701723480818724157412642",
+        "pp_at_zero_at_u0": "-12.350427196567846332921555994144090874564178077337",
+        "pp_at_roots_at_u0": "-0.74965246637857713796383196080090401655975993467073",
+        "term6_at_q0": "-0.74965246637857713796383196080090401655975993467073",
+        "term6_at_q0_real": "-0.74965246637857713796383196080090401655975993467073",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
         "atom": "proton"
       },
       {
         "Z": 0,
         "N": 1,
         "A": 1,
-        "tr_M_u_symbolic_ops": 59,
+        "tr_M_u_symbolic_ops": 152,
         "denom_pole_order_at_zero": 18,
-        "denom_factor_no_zero": "4*(u**4 + 1)**2",
+        "denom_factor_no_zero": "4",
         "closed_form_pole_order": null,
         "closed_form_match": null,
-        "entire_at_u0": "(1.389078710670847+0j)",
-        "pp_at_zero_at_u0": "(-0.40133502255503745+0j)",
-        "pp_at_roots_at_u0": "0j",
-        "term6_at_q0": "0j",
-        "term6_at_q0_real": 0.0,
-        "term6_at_q0_imag": 0.0,
+        "entire_at_u0": "1.2928439630103048404267618012071211729344396220714",
+        "pp_at_zero_at_u0": "-0.81771044585462262792067156853211537337603198736270",
+        "pp_at_roots_at_u0": "0.0",
+        "term6_at_q0": "0.0",
+        "term6_at_q0_real": "0.0",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
         "atom": "neutron"
       },
       {
-        "atom": "deuteron",
         "Z": 1,
         "N": 1,
         "A": 2,
-        "error": "ValueError: LaurentQ.from_sympy: non-Laurent factor -(1 - 1/q**4)*(q - 1)**2/12 + 1/2 in (-q + 1/q)*(-(1 - 1/q**4)*(q - 1)**2/12 + 1/2)"
+        "tr_M_u_symbolic_ops": 6012,
+        "denom_pole_order_at_zero": 46,
+        "denom_factor_no_zero": "192*(u**4 + 1)**3",
+        "closed_form_pole_order": 40,
+        "closed_form_match": false,
+        "entire_at_u0": "-503.69015996034552519088298744195626597919510540265",
+        "pp_at_zero_at_u0": "-500.34888699315055936348803190104045730212179036951",
+        "pp_at_roots_at_u0": "1004.1910152927003161619636850407477894225881367368",
+        "term6_at_q0": "1004.1910152927003161619636850407477894225881367368",
+        "term6_at_q0_real": "1004.1910152927003161619636850407477894225881367368",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
+        "atom": "deuteron"
       },
       {
-        "atom": "tritium",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "error": "ValueError: LaurentQ.from_sympy: non-Laurent factor -(1 - 1/q**4)*(q - 1)**2/12 + 1/2 in (-q + 1/q)*(-(1 - 1/q**4)*(q - 1)**2/12 + 1/2)"
+        "tr_M_u_symbolic_ops": 59650,
+        "denom_pole_order_at_zero": 66,
+        "denom_factor_no_zero": "768*(u**4 + 1)**4",
+        "closed_form_pole_order": 61,
+        "closed_form_match": false,
+        "entire_at_u0": "10409.179605226959235867943843448979692966161154079",
+        "pp_at_zero_at_u0": "-28412.518431844316920555721996294535487797286533530",
+        "pp_at_roots_at_u0": "18003.367970659718656753135407064347664675191218254",
+        "term6_at_q0": "18003.367970659718656753135407064347664675191218254",
+        "term6_at_q0_real": "18003.367970659718656753135407064347664675191218254",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
+        "atom": "tritium"
       },
       {
-        "atom": "helium-3",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "error": "ValueError: LaurentQ.from_sympy: non-Laurent factor -(1 - 1/q**4)*(q - 1)**2/12 + 1/2 in (-q + 1/q)*(-(1 - 1/q**4)*(q - 1)**2/12 + 1/2)"
+        "tr_M_u_symbolic_ops": 29752,
+        "denom_pole_order_at_zero": 58,
+        "denom_factor_no_zero": "768*(u**4 + 1)**6",
+        "closed_form_pole_order": 58,
+        "closed_form_match": true,
+        "entire_at_u0": "230331.33045078178614540274697577285685581686810802",
+        "pp_at_zero_at_u0": "-69778.776028292803582161624364249539023567434998528",
+        "pp_at_roots_at_u0": "-160552.49582623532812686090365480786570199260223239",
+        "term6_at_q0": "-160552.49582623532812686090365480786570199260223239",
+        "term6_at_q0_real": "-160552.49582623532812686090365480786570199260223239",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
+        "atom": "helium-3"
       },
       {
-        "atom": "helium-4",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "error": "ValueError: LaurentQ.from_sympy: non-Laurent factor -(1 - 1/q**4)*(q - 1)**2/12 + 1/2 in (-q + 1/q)*(-(1 - 1/q**4)*(q - 1)**2/12 + 1/2)"
+        "tr_M_u_symbolic_ops": 273047,
+        "denom_pole_order_at_zero": 78,
+        "denom_factor_no_zero": "3072*(u**4 + 1)**7",
+        "closed_form_pole_order": 79,
+        "closed_form_match": false,
+        "entire_at_u0": "-4797054.5267050825027628224582882325045947999535287",
+        "pp_at_zero_at_u0": "-5059446.3060208956900989020841063116762424970733733",
+        "pp_at_roots_at_u0": "9856500.8439633958526291461065940935552479042965647",
+        "term6_at_q0": "9856500.8439633958526291461065940935552479042965647",
+        "term6_at_q0_real": "9856500.8439633958526291461065940935552479042965647",
+        "term6_at_q0_imag": "0",
+        "checks": {
+          "decomposition_exact": true,
+          "principal_part_at_zero_is_proper": true,
+          "principal_part_at_roots_is_proper": true,
+          "dprime_nonzero_at_zero": true,
+          "nonzero_poles_are_roots_of_unity": true,
+          "no_pole_at_q_eq_1": true
+        },
+        "atom": "helium-4"
       }
     ]
   },

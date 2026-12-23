@@ -22,16 +22,17 @@ Usage:
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
-import math
 import os
 from datetime import datetime, timezone
 from mpmath import mp
 
-from q_parameter import Q, Q_INV, HA, E_CROSS, S_SKEIN, HBAR_Q, LN_Q
-from experimental_constants import (
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
+from q_parameter import Q_MP as Q  # noqa: E402
+from experimental_constants import (  # noqa: E402
     M_E_MEV, M_P_MEV, M_N_MEV,
     M_E_MEV_ERR, M_P_MEV_ERR, M_N_MEV_ERR,
-    KAPPA, VOL_BORROMEAN,
 )
 
 # ── Load witness data ────────────────────────────────────────────
@@ -157,8 +158,8 @@ print(f"  Δ(obs) + Δ(virt) = {delta_obs + delta_virt:+.10f}  (= Δnet ✓)")
 
 # ── Observed values ──────────────────────────────────────────────
 print(f"\n── Observed (CODATA 2022) ──")
-print(f"  m_n − m_p      = {delta_m:.6f} ± {float(delta_m_err):.8f} MeV")
-print(f"  Q = m_n−m_p−m_e = {Q_decay:.6f} ± {float(Q_decay_err):.8f} MeV")
+print(f"  m_n − m_p      = {mp.nstr(delta_m, 8)} ± {mp.nstr(delta_m_err, 4)} MeV")
+print(f"  Q = m_n−m_p−m_e = {mp.nstr(Q_decay, 8)} ± {mp.nstr(Q_decay_err, 4)} MeV")
 
 # ── Energy scale scenarios ───────────────────────────────────────
 print(f"\n{'='*70}")
@@ -167,65 +168,65 @@ print(f"{'='*70}")
 
 print(f"\n  Scenario 1: E₀ = Q / |Δ(net)|  [all 6 terms]")
 print(f"    |Δ(net)| = {abs(delta_net):.10f}")
-print(f"    E₀ = {Q_decay:.6f} / {abs(delta_net):.10f} = {E0_net:.4f} MeV")
-print(f"    E₀ / m_e = {E0_net / M_E_MEV:.4f}")
+print(f"    E₀ = {mp.nstr(Q_decay, 8)} / {abs(delta_net):.10f} = {mp.nstr(E0_net, 6)} MeV")
+print(f"    E₀ / m_e = {mp.nstr(E0_net / M_E_MEV, 6)}")
 
 print(f"\n  Scenario 2: E₀ = Q / |Δ(ℓ≥2)|  [observable only: L₊, L₋, e⁻]")
 print(f"    |Δ(ℓ≥2)| = {abs(delta_obs):.10f}")
-print(f"    E₀ = {Q_decay:.6f} / {abs(delta_obs):.10f} = {E0_obs:.4f} MeV")
-print(f"    E₀ / m_e = {E0_obs / M_E_MEV:.4f}")
+print(f"    E₀ = {mp.nstr(Q_decay, 8)} / {abs(delta_obs):.10f} = {mp.nstr(E0_obs, 6)} MeV")
+print(f"    E₀ / m_e = {mp.nstr(E0_obs / M_E_MEV, 6)}")
 
 print(f"\n  Scenario 3: E₀ = Q / |ΔNF₊|  [positive terms only]")
 print(f"    |ΔNF₊| = {abs(delta_nf_pos):.10f}")
-print(f"    E₀ = {Q_decay:.6f} / {abs(delta_nf_pos):.10f} = {E0_pos:.4f} MeV")
-print(f"    E₀ / m_e = {E0_pos / M_E_MEV:.4f}")
+print(f"    E₀ = {mp.nstr(Q_decay, 8)} / {abs(delta_nf_pos):.10f} = {mp.nstr(E0_pos, 6)} MeV")
+print(f"    E₀ / m_e = {mp.nstr(E0_pos / M_E_MEV, 6)}")
 
 print(f"\n  Scenario 4: E₀ = Q / (|Δν| + |Δe⁻|)  [leptonic debts]")
 print(f"    |Δν| + |Δe⁻| = {abs(deltas['ν']) + abs(deltas['e⁻']):.10f}")
-print(f"    E₀ = {Q_decay:.6f} / {abs(deltas['ν']) + abs(deltas['e⁻']):.10f} = {E0_debt:.4f} MeV")
-print(f"    E₀ / m_e = {E0_debt / M_E_MEV:.4f}")
+print(f"    E₀ = {mp.nstr(Q_decay, 8)} / {abs(deltas['ν']) + abs(deltas['e⁻']):.10f} = {mp.nstr(E0_debt, 6)} MeV")
+print(f"    E₀ / m_e = {mp.nstr(E0_debt / M_E_MEV, 6)}")
 
 # ── Cross-predictions: use each E₀ to predict Q from other Δ ────
 print(f"\n── Cross-predictions ──")
-print(f"  Using E₀(net) = {E0_net:.4f} MeV:")
+print(f"  Using E₀(net) = {mp.nstr(E0_net, 6)} MeV:")
 Q_obs_pred = abs(delta_obs) * E0_net
 Q_pos_pred = abs(delta_nf_pos) * E0_net
 Q_neg_pred = abs(delta_nf_neg) * E0_net
-print(f"    Q_≥2 = |Δ(ℓ≥2)| × E₀ = {Q_obs_pred:.6f} MeV  ({Q_obs_pred/Q_decay*100:.1f}% of Q)")
-print(f"    Q₊   = |ΔNF₊| × E₀   = {Q_pos_pred:.6f} MeV  ({Q_pos_pred/Q_decay*100:.1f}% of Q)")
-print(f"    Q₋   = |ΔNF₋| × E₀   = {Q_neg_pred:.6f} MeV  ({Q_neg_pred/Q_decay*100:.1f}% of Q)")
+print(f"    Q_≥2 = |Δ(ℓ≥2)| × E₀ = {mp.nstr(Q_obs_pred, 8)} MeV  ({mp.nstr(Q_obs_pred/Q_decay*100, 5)}% of Q)")
+print(f"    Q₊   = |ΔNF₊| × E₀   = {mp.nstr(Q_pos_pred, 8)} MeV  ({mp.nstr(Q_pos_pred/Q_decay*100, 5)}% of Q)")
+print(f"    Q₋   = |ΔNF₋| × E₀   = {mp.nstr(Q_neg_pred, 8)} MeV  ({mp.nstr(Q_neg_pred/Q_decay*100, 5)}% of Q)")
 
-print(f"\n  Using E₀(obs) = {E0_obs:.4f} MeV:")
+print(f"\n  Using E₀(obs) = {mp.nstr(E0_obs, 6)} MeV:")
 Q_net_from_obs = abs(delta_net) * E0_obs
-print(f"    Q_net  = |Δnet| × E₀(obs) = {Q_net_from_obs:.6f} MeV  ({Q_net_from_obs/Q_decay*100:.1f}% of Q)")
+print(f"    Q_net  = |Δnet| × E₀(obs) = {mp.nstr(Q_net_from_obs, 8)} MeV  ({mp.nstr(Q_net_from_obs/Q_decay*100, 5)}% of Q)")
 Q_virt_from_obs = abs(delta_virt) * E0_obs
-print(f"    Q_virt = |Δvirt| × E₀(obs) = {Q_virt_from_obs:.6f} MeV")
+print(f"    Q_virt = |Δvirt| × E₀(obs) = {mp.nstr(Q_virt_from_obs, 8)} MeV")
 
 # ── Full energy budget ───────────────────────────────────────────
 print(f"\n── Full energy budget (all 6 terms × E₀(net)) ──")
-total_check = 0
+total_check = mp.mpf(0)
 for p in PARTICLES:
     energy = deltas[p] * E0_net * (-1 if delta_net < 0 else 1)
     total_check += energy
     ell = WORD_LENGTH[p]
     obs_tag = "obs" if ell >= 2 else "vrt"
-    print(f"  Δ({p:3s}) × E₀ = {energy:+.6f} MeV  (ℓ={ell}, {obs_tag}, {KNOT_NAME[p]})")
+    print(f"  Δ({p:3s}) × E₀ = {mp.nstr(energy, 8)} MeV  (ℓ={ell}, {obs_tag}, {KNOT_NAME[p]})")
 print(f"  {'─' * 55}")
-print(f"  Sum          = {total_check:+.6f} MeV")
-print(f"  Q (observed) = {Q_decay:+.6f} MeV")
+print(f"  Sum          = {mp.nstr(total_check, 8)} MeV")
+print(f"  Q (observed) = {mp.nstr(Q_decay, 8)} MeV")
 
 # ── Observable-only budget ───────────────────────────────────────
 print(f"\n── Observable energy budget (ℓ ≥ 2 terms × E₀(net)) ──")
-obs_total = 0
+obs_total = mp.mpf(0)
 for p in PARTICLES:
     if WORD_LENGTH[p] >= 2:
         energy = deltas[p] * E0_net * (-1 if delta_net < 0 else 1)
         obs_total += energy
-        print(f"  Δ({p:3s}) × E₀ = {energy:+.6f} MeV  ({KNOT_NAME[p]})")
+        print(f"  Δ({p:3s}) × E₀ = {mp.nstr(energy, 8)} MeV  ({KNOT_NAME[p]})")
 print(f"  {'─' * 55}")
-print(f"  Q_≥2         = {obs_total:+.6f} MeV")
-print(f"  Q (observed) = {Q_decay:+.6f} MeV")
-print(f"  Ratio Q_≥2/Q = {obs_total/Q_decay:.4f}")
+print(f"  Q_≥2         = {mp.nstr(obs_total, 8)} MeV")
+print(f"  Q (observed) = {mp.nstr(Q_decay, 8)} MeV")
+print(f"  Ratio Q_≥2/Q = {mp.nstr(obs_total/Q_decay, 6)}")
 
 # ── Summary table ────────────────────────────────────────────────
 print(f"\n{'='*70}")
@@ -239,7 +240,7 @@ for name, dval, e0val in [
     ("Positive |ΔNF₊|",       abs(delta_nf_pos), E0_pos),
     ("Leptonic |Δν|+|Δe⁻|",   abs(deltas["ν"])+abs(deltas["e⁻"]), E0_debt),
 ]:
-    print(f"  {name:<25s}  {dval:10.7f}  {e0val:10.4f}  {e0val/M_E_MEV:8.4f}")
+    print(f"  {name:<25s}  {dval:10.7f}  {mp.nstr(e0val, 6):>10s}  {mp.nstr(e0val/M_E_MEV, 6):>8s}")
 
 # ── Generate witness JSON ────────────────────────────────────────
 output = {
@@ -251,7 +252,7 @@ output = {
         "Includes NF₊/NF₋ decomposition and observable-only (ℓ≥2) scenarios."
     ),
     "timestamp": datetime.now(timezone.utc).isoformat(),
-    "q0": Q,
+    "q0": mp.nstr(Q, 50),
     "crossing_type": "typed (u-u, d-d, u-d)",
     "observed": {
         "m_n_MeV": M_N_MEV,
@@ -259,7 +260,7 @@ output = {
         "m_e_MeV": M_E_MEV,
         "delta_m_MeV": delta_m,
         "Q_decay_MeV": Q_decay,
-        "Q_decay_MeV_err": float(Q_decay_err),
+        "Q_decay_MeV_err": Q_decay_err,
     },
     "nucleon_nf": {
         "neutron": {p: neutron_nf[p] for p in PARTICLES},
