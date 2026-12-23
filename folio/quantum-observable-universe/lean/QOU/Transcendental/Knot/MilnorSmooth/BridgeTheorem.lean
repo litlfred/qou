@@ -16,8 +16,8 @@ every finite-dimensional real inner product space.
 * `IsTame L`: `L` is ambient isotopic to a smooth link; `representatives L` are the smooth links in its
   isotopy class.
 * `IsBridgeNumber L b`: `b` is the least number of maxima of a height function, over the
-  representatives of `L` and the directions with only nondegenerate critical points. A tame link has
-  exactly one (`IsTame.exists_isBridgeNumber`, `IsBridgeNumber.unique`).
+  representatives of `L` and the directions with only nondegenerate critical points. There is at most
+  one such `b` (`IsLeast.unique`), and `milnor_bridge` proves that a tame link has one.
 * `milnor_bridge`: **the infimum of the total curvature over `representatives L` is
   `2π b`, for `b` the bridge number of `L`**; `milnor_bridge_three` is the case `ℝ³`.
 
@@ -206,20 +206,10 @@ to `L`, attained by some representative and direction. -/
 def IsBridgeNumber (L : Set V) (b : ℕ) : Prop :=
   IsLeast {n | ∃ K ∈ representatives L, ∃ u, K.IsMorse u ∧ K.maxima u = n} b
 
-theorem IsBridgeNumber.unique {L : Set V} {b c : ℕ} (hb : IsBridgeNumber L b)
-    (hc : IsBridgeNumber L c) : b = c :=
-  IsLeast.unique hb hc
-
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
 lemma SmoothLink.ae_isMorse (K : SmoothLink V) : ∀ᵐ u ∂(volume : Measure V), K.IsMorse u :=
   ae_all_iff.2 fun c => ae_morse (K.contDiff_deriv c) (periodic_deriv (K.periodic c)) (K.regular c)
-
-/-- A tame link has a bridge number. -/
-theorem IsTame.exists_isBridgeNumber {L : Set V} (hL : IsTame L) : ∃ b, IsBridgeNumber L b := by
-  obtain ⟨K, hK⟩ := hL
-  obtain ⟨u, hu⟩ := K.ae_isMorse.exists
-  exact ⟨_, Nat.sInf_mem ⟨_, K, hK, u, hu, rfl⟩, fun _ h => Nat.sInf_le h⟩
 
 /-- **Milnor's lower bound**: every smooth representative has total curvature at least `2π b(L)`. -/
 theorem two_pi_mul_bridgeNumber_le {L : Set V} {b : ℕ} (hb : IsBridgeNumber L b) {K : SmoothLink V}
@@ -231,7 +221,11 @@ theorem two_pi_mul_bridgeNumber_le {L : Set V} {b : ℕ} (hb : IsBridgeNumber L 
 infimum of the total curvature over the smooth representatives of its isotopy class is `2π b(L)`. -/
 theorem milnor_bridge {L : Set V} (hL : IsTame L) : ∃ b, IsBridgeNumber L b ∧
     IsGLB (SmoothLink.totalCurvature '' representatives L) (2 * Real.pi * b) := by
-  obtain ⟨b, hbL⟩ := hL.exists_isBridgeNumber
+  -- a tame link has a bridge number
+  obtain ⟨b, hbL⟩ : ∃ b, IsBridgeNumber L b := by
+    obtain ⟨K, hK⟩ := hL
+    obtain ⟨u, hu⟩ := K.ae_isMorse.exists
+    exact ⟨_, Nat.sInf_mem ⟨_, K, hK, u, hu, rfl⟩, fun _ h => Nat.sInf_le h⟩
   refine ⟨b, hbL, ?_, fun x hx => ?_⟩
   · rintro _ ⟨K, hK, rfl⟩
     exact two_pi_mul_bridgeNumber_le hbL hK
