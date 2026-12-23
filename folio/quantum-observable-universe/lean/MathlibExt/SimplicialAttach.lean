@@ -1,4 +1,5 @@
 import MathlibExt.RelativeChains
+import MathlibExt.SubcomplexChains
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 import Mathlib.AlgebraicTopology.SimplicialSet.Degenerate
 import Mathlib.Data.Finite.Sigma
@@ -355,24 +356,10 @@ theorem finite_closure {T : Set (Σ n, K _⦋n⦌)} (hT : T.Finite) :
 
 /-- A chain lies in a finite subcomplex. -/
 theorem exists_finite_chain (z : ((chains k).obj K).X n) : ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
-    ∀ T', T ⊆ T' → ∃ z', ((chains k).map (closure T').ι).f n z' = z := by
-  let S : Submodule k (((chains k).obj K).X n) :=
-    { carrier := {z | ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
-        ∀ T', T ⊆ T' → ∃ z', ((chains k).map (closure T').ι).f n z' = z}
-      zero_mem' := ⟨∅, Set.finite_empty, fun T' _ => ⟨0, map_zero _⟩⟩
-      add_mem' := by
-        rintro a b ⟨T, hT, h⟩ ⟨U, hU, h'⟩
-        refine ⟨T ∪ U, hT.union hU, fun T' hT' => ?_⟩
-        obtain ⟨a', rfl⟩ := h T' (Set.subset_union_left.trans hT')
-        obtain ⟨b', rfl⟩ := h' T' (Set.subset_union_right.trans hT')
-        exact ⟨a' + b', map_add _ _ _⟩
-      smul_mem' := by
-        rintro c a ⟨T, hT, h⟩
-        refine ⟨T, hT, fun T' hT' => ?_⟩
-        obtain ⟨a', rfl⟩ := h T' hT'
-        exact ⟨c • a', map_smul (((chains k).map (closure T').ι).f n).hom _ _⟩ }
-  refine mem_of_single S (fun x => ⟨{⟨n, x⟩}, Set.finite_singleton _, fun T' hT' => ?_⟩) z
-  exact ⟨single ⟨x, mem_closure (hT' rfl)⟩, chains_map_single _ _⟩
+    ∀ T', T ⊆ T' → ∃ z', ((chains k).map (closure T').ι).f n z' = z :=
+  exists_finite_chain_lift (fun T => (closure T).ι)
+    (fun x => ⟨{⟨n, x⟩}, Set.finite_singleton _, fun T' hT' =>
+      ⟨⟨x, mem_closure (hT' rfl)⟩, rfl⟩⟩) z
 
 /-- A simplicial set with one vertex and no homology in positive degrees has the chains of a
 point. -/

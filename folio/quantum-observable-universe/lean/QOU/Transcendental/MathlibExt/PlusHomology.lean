@@ -1,6 +1,4 @@
-import QOU.Transcendental.MathlibExt.DoubleCylinderHomology
-import MathlibExt.NerveChains
-import QOU.Transcendental.MathlibExt.RealizationComparison
+import QOU.MathlibExt.PlusHomology.QuasiIsoToPoint
 
 /-!
 # The plus construction does not change homology
@@ -9,6 +7,8 @@ import QOU.Transcendental.MathlibExt.RealizationComparison
 * `plusSpace.quasiIso_incl`: `BP ⟶ BP⁺` is an isomorphism on homology with coefficients in any
   commutative ring, for every group `P`.
 * `plusSpace.homologyIso`: `H_n(P; k) ≅ H_n(BP⁺; k)`, natural in `P`.
+
+Archimedean step: T3 `homologyIso_naturality`
 -/
 
 open CategoryTheory Limits Opposite Simplicial ChainComplex
@@ -16,53 +16,6 @@ open CategoryTheory Limits Opposite Simplicial ChainComplex
 universe u
 
 variable {k : Type u} [CommRing k]
-
-namespace classifyingSpace
-
-variable {G H : Type u} [Group G] [Group H]
-
-variable (k) in
-/-- The comparison of inhomogeneous chains with the singular chains of the classifying space. -/
-noncomputable def compare (G : Type u) [Group G] :
-    groupHomology.inhomogeneousChains (Rep.trivial k G k) ⟶
-      (TopCat.chains k).obj (classifyingSpace G) :=
-  (groupHomology.nerveIso k G).inv ≫ SSet.compare k (nerve (SingleObj G))
-
-instance quasiIso_compare : QuasiIso (compare k G) := by
-  have := SSet.quasiIso_compare k (nerve (SingleObj G))
-  rw [compare]; infer_instance
-
-theorem compare_naturality (f : G →* H) :
-    groupHomology.chainsMap f (groupHomology.trivialMap k f) ≫ compare k H =
-      compare k G ≫ (TopCat.chains k).map (map f) := by
-  have := groupHomology.nerveIso_naturality (k := k) f
-  rw [compare, compare, Category.assoc, map, ← SSet.compare_naturality, ← Category.assoc,
-    ← Category.assoc]
-  congr 1
-  rw [Iso.comp_inv_eq, Category.assoc, this, Iso.inv_hom_id_assoc]
-
-/-- The nerve of an acyclic group has the homology of a point. -/
-theorem quasiIso_toPoint (hG : Group.IsAcyclic G) :
-    QuasiIso ((SSet.chains k).map (SSet.toPoint (nerve (SingleObj G)))) := by
-  refine SSet.quasiIso_of_acyclic ⟨fun x y => (groupHomology.barEquiv G 0).injective
-    (Subsingleton.elim _ _)⟩ ((groupHomology.barEquiv G 0).symm 1) (fun n => ?_) _
-  exact (hG k k n).of_iso
-    ((HomologicalComplex.homologyFunctor _ _ (n + 1)).mapIso (groupHomology.nerveIso k G))
-
-/-- An acyclic group has an acyclic classifying space. -/
-theorem quasiIso_of_isAcyclic (hG : Group.IsAcyclic G) :
-    QuasiIso ((TopCat.chains k).map (terminal.from (classifyingSpace G))) := by
-  have d := SSet.quasiIso_toTop (k := k) _ (quasiIso_toPoint hG)
-  have := SSet.contractibleSpace_toTop_stdSimplex.{u} 0
-  have : ContractibleSpace (⊤_ TopCat.{u} : TopCat.{u}) :=
-    (TopCat.homeoOfIso TopCat.terminalIsoPUnit.{u}).contractibleSpace
-  have e := TopCat.quasiIso_of_contractible (k := k) (terminal.from (SSet.toTop.{u}.obj Δ[0]))
-  have g : terminal.from (classifyingSpace G) = SSet.toTop.map (SSet.toPoint _) ≫ terminal.from _ :=
-    Subsingleton.elim _ _
-  rw [g, Functor.map_comp]
-  infer_instance
-
-end classifyingSpace
 
 namespace plusSpace
 
