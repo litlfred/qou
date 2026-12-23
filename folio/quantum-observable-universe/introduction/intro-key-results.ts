@@ -30,10 +30,11 @@ export default introduction({
   // scorecard generator writes from the same witnesses as ACCURACY.md (issue #10853).
   computation: {
     engine: "python+mpmath",
-    status: "verified",
+    status: "experimental",
     script: "scripts/generate-accuracy-scorecard.py",
     witness: "computations/accuracy/accuracy-headlines.witness.json",
-    engine: "python+mpmath",
-    status: "verified",
   },
+  authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "computation.status verified -> experimental: the witness records no check that could fail (work item qou-vfy1). Owner card tap 07:11:21Z 2026-12-23, verbatim option \"Relabel both as experimental\" on \"Relabel two 'verified' compute results whose witness checks nothing?\"." },
+  ],
 });

@@ -15,7 +15,8 @@
   "title": "Proof of the Gram determinant of the Markov trace on $H_n(R, q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant",
-    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
   "cites": [
     "references/jones1987",

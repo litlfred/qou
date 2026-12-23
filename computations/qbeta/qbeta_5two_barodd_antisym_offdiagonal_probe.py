@@ -71,7 +71,7 @@ import hashlib
 import json
 import subprocess
 from datetime import datetime, timezone
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
 # This producer hand-builds its assertion payload and `json.dump`s it, so
 # `Assertion.to_dict` -- where the declared-tolerance guard runs -- is never
@@ -81,7 +81,6 @@ from pathlib import Path
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-getcontext().prec = 60
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parent.parent
@@ -107,6 +106,12 @@ def _git_sha() -> str:
 
 
 def main() -> int:
+    with localcontext() as ctx:
+        ctx.prec = max(60, ctx.prec)
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     data = {}
 

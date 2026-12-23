@@ -25,7 +25,7 @@
     "lie-algebra",
     "groebner-basis"
   ],
-  "leanRef": "leitner2005:Leitner2005.Thesis.cor_3_2_2_pbw",
+  "leanRef": "leitner2005:GroebnerShirshov.PBW.nonempty_equiv_symmetric",
   "text": "pbw-corollary.md",
   "meta": {
     "paperNumber": "9",

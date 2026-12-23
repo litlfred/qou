@@ -99,5 +99,14 @@
     "chain": "the PROVED one-variable five-term identity, applied at (y_3,y_1) and (y_3,y_2), plus four elementary evaluations, gives Route 47's closed form and then the sum rule's stated target for A.",
     "open": "those four evaluations are not proved. They are branch bookkeeping on inversion, the anharmonic relation and the saddle branch equation.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route58_proof_path_probe.py",
+  "scriptHash": "14c1a043c6ea",
+  "scriptCommitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "commitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:36:31.579471+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
