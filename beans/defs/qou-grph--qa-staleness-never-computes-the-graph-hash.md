@@ -2,14 +2,14 @@
 # qou-grph
 $schema: bean/1.0.0
 title: qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-29T16:10:00Z
-updated_at: 2026-12-22T20:19:17Z
+updated_at: 2026-12-23T17:16:39Z
 parent: qou-5vkl
 ---
 
@@ -95,3 +95,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 — not in the pinned platform yet
 The mounted cat-harness-tools `pipeline/qa-staleness.ts` has no `graph` hash, so PR #2647 has not reached qou. This thread cannot read that repository. Left with the cross-repository items.
+
+2026-12-23 (thread "Clear the stabilization platform chores"): reproduced on current platform main with cat-harness-tools #2647 applied: after a two-criterion detangler sweep of authors-note, 5 of 5 blocks stale before and 5 of 5 fresh after. #2647 is marked ready and merges when its checks are green (owner 2026-12-23 15:59Z). It changes no accuracy or predicted value. Closes when qou's version update carries it; the known limit (the hash depends on the walk root) stays open.
