@@ -220,15 +220,15 @@
           "id": "agent:independent-review-2026-12-23",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T06:09:48Z",
-        "reviewed_sha": "d0a4df8d4587830a0d1529dd6bcea57a8078ffba",
+        "reviewed_at": "2026-12-23T06:17:24Z",
+        "reviewed_sha": "5bc9dddb5809833a8fc44b69ef5a02c0257f63ac",
         "field_hash": {
           "md": "5ba5d3829f80",
-          "ts": "14aab2e0e72e",
-          "proof_md": "12b5e0918954"
+          "ts": "50cdca6779d1",
+          "proof_md": "e6c3f7ad501c"
         },
         "result": "pass",
-        "evidence": "Second read, after the fail at 1383c5e546. The Lean files are unchanged since then (the diff touches only the .md and -proof.md), so the compilation and axiom check of the first verdict stand: propext, Classical.choice, Quot.sound; the content sibling (one alias) and QOU.lean as a whole were not compiled by the reviewer. STATEMENT, read again in full: maps of weight algebras are now defined as in WtAlg.Hom; Delta, Delta (x) id and id (x) Delta are evaluation at X (x) Y, (X (x) Y, Z) and (X, Y (x) Z), as in comulHat, comulLeft and comulRight (the last up to associativity); U is the algebra over k with the generators and relations, as Uq. The four parts agree with uq_rMatrix_braiding_structure as before. PROOF: the reason for the fail is gone. The new part 'Finite-dimensional modules' proves that K is diagonalisable with eigenvalues eps q^m, with no cited step, by the route of MathlibExt/UqSl2CompleteReducibility.lean. Checked by hand against the Lean: nilpotency of E and F; (q - q^-1)^r E^r F^r x = [r]! A_0...A_(r-1) x on ker E (e_pow_f_pow); a highest-weight vector from the kernel of A_j (exists_hw_of_kOp); the Casimir values and their distinctness (casVal_inj); the splitting and induction on dimension (hwSpan_eq_top); K = eps q^n on ker E (k_of_ker_e) and, by the exchange, K = eps q^-n on ker F; r = n - i <= n (e_pow_eq_zero); the string step with factor [r]! eps^r [n]...[n-r+1], nonzero for r <= n (hwSpan_eq_top_of_nil); type 1 gives eps = 1 and the projections P_a (exists_wtRep). The nonvanishing of the quantum integers is stated and used in the PBW step. The other parts of the proof are unchanged and were checked in the first read. OPTIONAL, no new review needed for these two clauses alone: say that the exchange of E with F and K with K^-1 leaves C unchanged, which the step on ker F uses (cas_symm); say that -q^n is not an integer power of q because 2 != 0, where type 1 gives eps = 1."
+        "evidence": "Third read: the diff from d0a4df8d45, which passed. The statement (.md) is unchanged. The proof gains two correct clauses: exchanging E with F and K with K^-1 leaves C unchanged (cas_symm), and -q^n = q^m would give m = n and 2 = 0, so type 1 gives eps = 1. The .ts note names the new file. uq_rMatrix_braiding_structure and Generic.genericOn moved to QuantumSl2FiniteDimBraiding.lean; the diff shows the same statement and proof, up to opened namespaces and the name of a universe variable. COMPILED at this commit by the reviewer, with no error: QuantumSl2CompletionEmbedding, QuantumSl2FiniteDimBraiding and the content sibling r-matrix-braiding-structure.lean; the other imports are unchanged and were built in the first read. #print axioms of the sibling's alias: propext, Classical.choice, Quot.sound. NOT compiled: QOU.lean as a whole. BASIS, from the second read at d0a4df8d45: the four parts of the statement agree with the theorem (weight algebras and their maps, type 1, the coefficient formula, the structure maps on the completions), and every step of the proof was checked by hand, with 'Finite-dimensional modules' checked against UqSl2CompleteReducibility.lean. No cited step remains."
       }
     ],
     "proof-rater-strategy-clarity": [
