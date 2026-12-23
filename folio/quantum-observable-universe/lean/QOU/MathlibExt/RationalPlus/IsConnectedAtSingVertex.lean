@@ -11,7 +11,7 @@ import QOU.Transcendental.MathlibExt.PlusFundamentalGroup
 * `subsingleton_kanPi_zero`
 -/
 
-open CategoryTheory Opposite Simplicial TensorProduct SSet groupHomology
+open CategoryTheory Opposite Simplicial SSet groupHomology
 
 universe u
 

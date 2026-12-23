@@ -1,3 +1,4 @@
+import MathlibExt.SubcomplexChains
 import QOU.Transcendental.MathlibExt.SmallChains.SdIterAffine
 
 /-!
@@ -28,7 +29,6 @@ noncomputable abbrev smallι (𝒰 : Set (Set X)) :
     (SSet.chains k).obj (small 𝒰).toSSet ⟶ (chains k).obj X := (SSet.chains k).map (small 𝒰).ι
 
 /-- The small chains, as a submodule. -/
-noncomputable def smallRange (𝒰 : Set (Set X)) (n : ℕ) : Submodule k (((chains k).obj X).X n) :=
-  LinearMap.range ((smallι k 𝒰).f n).hom
+noncomputable abbrev smallRange (𝒰 : Set (Set X)) (n : ℕ) := SSet.chainRange k (small 𝒰) n
 
 end TopCat

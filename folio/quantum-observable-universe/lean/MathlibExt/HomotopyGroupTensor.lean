@@ -1,13 +1,15 @@
-import QOU.Transcendental.MathlibExt.RationalPlus.HurewiczPiTmul
+import MathlibExt.HomotopyGroupFunctor
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Topology.Category.TopCat.Basic
 
 /-!
-# RationalPlus: `piTensor`
+# Homotopy groups with coefficients
 
 * `piTensor`: the map `k ⊗ π_(n+2)(X, x) → k ⊗ π_(n+2)(Y, y)` of a map of pointed spaces.
-* `piTensor_bijective`
+* `piTensor_bijective`: it is bijective if the map of homotopy groups is.
 -/
 
-open CategoryTheory Opposite Simplicial TensorProduct SSet groupHomology
+open CategoryTheory TensorProduct
 
 universe u
 
@@ -22,6 +24,7 @@ noncomputable def piTensor (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) (n : ℕ)
   AlgebraTensorModule.map LinearMap.id
     (MonoidHom.toAdditive (HomotopyGroupFunctor.homotopyGroupHom f.hom h)).toIntLinearMap
 
+/-- It is bijective if the map of homotopy groups is. -/
 theorem piTensor_bijective (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) (n : ℕ)
     (hf : Function.Bijective (HomotopyGroupFunctor.homotopyGroupMap (N := Fin (n + 2)) f.hom h)) :
     Function.Bijective (piTensor k f h n) := by

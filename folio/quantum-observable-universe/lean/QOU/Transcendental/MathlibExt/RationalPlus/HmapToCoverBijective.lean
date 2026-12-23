@@ -1,4 +1,4 @@
-import QOU.MathlibExt.RationalPlus.HmapNmapBijective
+import QOU.Transcendental.MathlibExt.RationalPlus.BglCover
 
 /-!
 # RationalPlus: `Hmap_toCover_bijective`

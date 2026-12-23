@@ -47,29 +47,11 @@ theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
 
 theorem exists_finite_singularChain (z : ((TopCat.chains k).obj (toTop.obj K)).X n) :
     ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
-    ∀ T', T ⊆ T' → ∃ z', ((TopCat.chains k).map (toTop.map (closure T').ι)).f n z' = z := by
-  let S : Submodule k (((TopCat.chains k).obj (toTop.obj K)).X n) :=
-    { carrier := {z | ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
-        ∀ T', T ⊆ T' → ∃ z', ((TopCat.chains k).map (toTop.map (closure T').ι)).f n z' = z}
-      zero_mem' := ⟨∅, Set.finite_empty, fun T' _ => ⟨0, map_zero _⟩⟩
-      add_mem' := by
-        rintro a b ⟨T, hT, h⟩ ⟨U, hU, h'⟩
-        refine ⟨T ∪ U, hT.union hU, fun T' hT' => ?_⟩
-        obtain ⟨a', rfl⟩ := h T' (Set.subset_union_left.trans hT')
-        obtain ⟨b', rfl⟩ := h' T' (Set.subset_union_right.trans hT')
-        exact ⟨a' + b', map_add _ _ _⟩
-      smul_mem' := by
-        rintro c a ⟨T, hT, h⟩
-        refine ⟨T, hT, fun T' hT' => ?_⟩
-        obtain ⟨a', rfl⟩ := h T' hT'
-        exact ⟨c • a',
-          map_smul (((TopCat.chains k).map (toTop.map (closure T').ι)).f n).hom _ _⟩ }
-  refine mem_of_single (K := TopCat.toSSet.obj (toTop.obj K)) S (fun x => ?_) z
-  obtain ⟨T, hT, h⟩ := exists_finite_singular (ofSing x)
-  refine ⟨T, hT, fun T' hT' => ?_⟩
-  obtain ⟨s', hs'⟩ := h T' hT'
-  exact ⟨single (TopCat.toSing s'),
-    (chains_map_single (TopCat.toSSet.map (toTop.map (closure T').ι)) _).trans
-      (congrArg single (congrArg ULift.up hs'))⟩
+    ∀ T', T ⊆ T' → ∃ z', ((TopCat.chains k).map (toTop.map (closure T').ι)).f n z' = z :=
+  exists_finite_chain_lift (fun T => TopCat.toSSet.map (toTop.map (closure T).ι)) (fun x => by
+    obtain ⟨T, hT, h⟩ := exists_finite_singular (ofSing x)
+    refine ⟨T, hT, fun T' hT' => ?_⟩
+    obtain ⟨s', hs'⟩ := h T' hT'
+    exact ⟨TopCat.toSing s', congrArg ULift.up hs'⟩) z
 
 end SSet

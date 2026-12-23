@@ -1,4 +1,5 @@
 import MathlibExt.HurewiczPrimitive
+import MathlibExt.NerveProduct
 
 /-!
 # Maps that are isomorphisms on homology
@@ -58,3 +59,23 @@ theorem mem_primH_map {x : X _⦋0⦌} {y : Y _⦋0⦌} (hxy : Hmap k g 0 (point
   rfl
 
 end SSet
+
+namespace KTheory
+
+open groupHomology SSet
+
+variable (k : Type u) [CommRing k]
+
+/-- An isomorphism of groups induces an isomorphism on the homology of the nerves. -/
+theorem Hmap_nmap_bijective {G H : Type u} [Group G] [Group H] (e : G ≃* H) (n : ℕ) :
+    Function.Bijective (Hmap k (nmap e.toMonoidHom) n) := by
+  refine Function.bijective_iff_has_inverse.2 ⟨Hmap k (nmap e.symm.toMonoidHom) n,
+    fun z => ?_, fun z => ?_⟩
+  · refine (Hmap_comp _ _ _ _).symm.trans ?_
+    rw [← nmap_comp, show e.symm.toMonoidHom.comp e.toMonoidHom = MonoidHom.id G from
+      MonoidHom.ext e.symm_apply_apply, nmap_id, Hmap_id]
+  · refine (Hmap_comp _ _ _ _).symm.trans ?_
+    rw [← nmap_comp, show e.toMonoidHom.comp e.symm.toMonoidHom = MonoidHom.id H from
+      MonoidHom.ext e.apply_symm_apply, nmap_id, Hmap_id]
+
+end KTheory

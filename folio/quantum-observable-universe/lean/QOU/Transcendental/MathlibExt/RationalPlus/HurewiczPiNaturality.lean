@@ -1,4 +1,5 @@
-import QOU.MathlibExt.RationalPlus.PiTensorBijective
+import MathlibExt.HomotopyGroupTensor
+import QOU.Transcendental.MathlibExt.RationalPlus.HurewiczPiTmul
 
 /-!
 # RationalPlus: `hurewiczPi_naturality`

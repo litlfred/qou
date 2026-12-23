@@ -44,7 +44,7 @@ theorem natTrans_mem_smallRange {n m : ℕ} (T : AcyclicModels.deg (chains.{u} k
 /-- The iterated subdivision is homotopic to the identity, by a homotopy that keeps small chains
 small. -/
 theorem exists_htpy (N : ℕ) (X : TopCat.{u}) :
-    ∃ H : ∀ n, ((chains.{u} k).obj X).X n →ₗ[k] ((chains k).obj X).X (n + 1),
+    ∃ H : ∀ n, ((chains.{u} k).obj X).X n ⟶ ((chains k).obj X).X (n + 1),
       (∀ 𝒰 n z, z ∈ smallRange 𝒰 n → H n z ∈ smallRange 𝒰 (n + 1)) ∧
       (∀ z, ((chains k).obj X).d 1 0 (H 0 z) = ((sdIter k N).app X).f 0 z - z) ∧
       ∀ n z, ((chains k).obj X).d (n + 2) (n + 1) (H (n + 1) z) +
@@ -53,9 +53,9 @@ theorem exists_htpy (N : ℕ) (X : TopCat.{u}) :
     (fun n => simplex.{u} n) (chainsFree k) (sdIter k N - 𝟙 _) ⟨0, by
       rw [map_zero]
       have h : ((sdIter k N).app _).f 0 (chainsFree k 0).gen = (chainsFree k 0).gen := by
-        rw [gen_eq, sdIter_affine, SSet.indiscrete.sd, LinearMap.id_coe, Function.iterate_id]; rfl
+        rw [gen_eq, sdIter_affine, SSet.indiscrete.sd]; exact congrArg _ (Function.iterate_fixed rfl N)
       exact (sub_eq_zero.mpr h).symm⟩ (fun n z hz => exists_boundary_simplex (n + 1) n z hz)
-  exact ⟨fun n => ((AcyclicModels.htpy (T := chains k) _ (chainsFree k) (sdIter k N - 𝟙 _) n).app X).hom,
+  exact ⟨fun n => ((AcyclicModels.htpy (T := chains k) _ (chainsFree k) (sdIter k N - 𝟙 _) n).app X),
     fun 𝒰 n z hz => natTrans_mem_smallRange _ hz,
     fun z => ConcreteCategory.congr_hom (NatTrans.congr_app a X) z,
     fun n z => ConcreteCategory.congr_hom (NatTrans.congr_app (b n) X) z⟩
@@ -93,15 +93,12 @@ theorem exists_sdIter_mem (𝒰 : Set (Set X)) (hc : ∀ x, ∃ U ∈ 𝒰, x �
       ConcreteCategory.congr_hom (HomologicalComplex.congr_hom ((sdIter k N).naturality f) n) _
     refine (congrArg (((sdIter k N).app X).f n) e).symm ▸ ?_
     rw [map_smul, e2, gen_eq, sdIter_affine]
-    refine Submodule.smul_mem _ _ ?_
-    have := Submodule.mem_map_of_mem (f := (((chains k).map f).f n).hom ∘ₗ
-      (((SSet.chains k).map (affine n)).f n).hom) (h N hN)
-    rw [Submodule.map_span] at this
-    refine Submodule.span_le.mpr ?_ this
-    rintro _ ⟨_, ⟨w, ⟨_, ⟨U, hU, rfl⟩, hw⟩, rfl⟩, rfl⟩
-    change ((chains k).map f).f n (((SSet.chains k).map (affine n)).f n (SSet.single w)) ∈ _
-    rw [SSet.chains_map_single]
-    refine (chains_map_toSing (k := k) (affineMap w) f).symm ▸ single_mem_smallRange _ ⟨U, hU, ?_⟩
+    refine (smallRange 𝒰 n).smul_mem _ ?_
+    have key := SSet.map_mem_chainRange (affine n ≫ toSSet.map f) (A := small 𝒰) ?_ (h N hN)
+    · rw [Functor.map_comp] at key
+      exact key
+    rintro w ⟨_, ⟨U, hU, rfl⟩, hw⟩
+    refine ⟨U, hU, ?_⟩
     rintro _ ⟨p, rfl⟩
     exact interior_subset (hw ⟨⟨p⟩, rfl⟩)
 
@@ -109,10 +106,7 @@ theorem exists_sdIter_mem (𝒰 : Set (Set X)) (hc : ∀ x, ∃ U ∈ 𝒰, x �
 one of the sets carry the homology of `X`. -/
 theorem isIso_homologyMap_small (𝒰 : Set (Set X)) (hc : ∀ x, ∃ U ∈ 𝒰, x ∈ interior U) (n : ℕ) :
     IsIso (HomologicalComplex.homologyMap (smallι k 𝒰) n) := by
-  have : Mono (smallι k 𝒰) := by
-    refine HomologicalComplex.mono_of_mono_f _ fun i => ?_
-    rw [ModuleCat.mono_iff_injective]
-    exact Finsupp.mapDomain_injective Subtype.val_injective
+  have : Mono (smallι k 𝒰) := SSet.mono_chains_subcomplex (small 𝒰)
   refine ChainComplex.isIso_homologyMap_of_mono _ (fun n z hz => ?_) n
   obtain ⟨N, hN⟩ := exists_sdIter_mem (k := k) 𝒰 hc z
   obtain ⟨H, hs, h0, h1⟩ := exists_htpy (k := k) N X

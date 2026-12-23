@@ -18,6 +18,6 @@ variable {k : Type u} [Ring k] {X : TopCat.{u}}
 
 theorem single_mem_smallRange {𝒰 : Set (Set X)} {n : ℕ} (s : (toSSet.obj X) _⦋n⦌)
     (h : s ∈ (small 𝒰).obj _) : SSet.single (k := k) s ∈ smallRange 𝒰 n :=
-  ⟨SSet.single (K := (small 𝒰).toSSet) ⟨s, h⟩, SSet.chains_map_single (small 𝒰).ι _⟩
+  SSet.single_mem_chainRange h
 
 end TopCat
