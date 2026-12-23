@@ -7118,6 +7118,7 @@ import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Columns
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.FundamentalMatrix
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.LocatedSums
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Summable
+import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.UnitOneSubPow
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.WeightedSummable
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
