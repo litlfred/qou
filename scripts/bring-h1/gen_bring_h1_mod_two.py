@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the bit tables of `QOU/BringsSurface/BringH1ModTwo.lean`.
+"""Generate the bit tables of `QOU/BringsSurface/BringH1ModTwo.lean` and `BringH1Cup.lean`.
 
 H^1 of Bring's regular map {5,4} over F_2: reads the dart tables of
 `QOU/BringsSurface/BringH1Standard.lean`, computes eight F_2-cycles adapted to the action
@@ -7,6 +7,8 @@ sgn (x) (std + std) of the generators S, A, eight dual cocycles, and the face-ch
 certificates for injectivity and equivariance, checks every certificate in exact integer
 arithmetic, and prints the Lean `def`s of the packed tables (bit `n` of a table `T` is
 `(T >>> n) % 2`).
+
+The last five tables (`arcT` onwards) belong to `BringH1Cup.lean`; they triangulate each pentagon by the fan from its least vertex.
 
 Usage: python3 scripts/bring-h1/gen_bring_h1_mod_two.py > tables.lean
 Needs: numpy, galois (pip install galois).
@@ -160,6 +162,77 @@ tabs={'wET':pack(wE),'wVT':pack(wV),
  'gST':pack([gam['S'][p][f] for p in range(8) for f in range(24)]),
  'gAT':pack([gam['A'][p][f] for p in range(8) for f in range(24)])}
 
+# ---- cup form tables ----
+def vrep(n):
+    o=[n]; 
+    for _ in range(3): o.append(rS[o[-1]])
+    return min(o)
+seq={}
+for f in range(24):
+    d=min(faces[f]); s=[d]
+    while rF[s[-1]]!=d: s.append(rF[s[-1]])
+    seq[f]=s
+for f,s in seq.items():
+    assert len(set(vrep(g) for g in s))==5
+    for i,g in enumerate(s): assert vrep(rA[g])==vrep(s[(i+1)%5])
+edges=[]; eid={}
+def addE(key,arc,u,v):
+    if key not in eid:
+        eid[key]=len(edges); a,b=sorted((u,v)); edges.append((arc,a,b))
+    return eid[key]
+for n in range(120):
+    if wE[n]: addE(('e',n),[n],vrep(n),vrep(rA[n]))
+tris=[]; triface=[]
+for f,s in seq.items():
+    vs=[vrep(g) for g in s]; k=vs.index(min(vs)); s2=s[k:]+s[:k]; vs2=vs[k:]+vs[:k]
+    def edge(i,j):  # vertices positions i<j in face
+        if j==i+1: return eid[('e',erep(s2[i]))]
+        if i==0 and j==4: return eid[('e',erep(s2[4]))]
+        assert i==0
+        return addE(('d',f,j),s2[0:j],vs2[0],vs2[j])
+    for i in range(1,4):
+        pos=sorted([0,i,i+1],key=lambda p: vs2[p])
+        a,b,c=pos
+        tris.append((vs2[a],vs2[b],vs2[c],edge(min(a,b),max(a,b)),edge(min(b,c),max(b,c)),edge(min(a,c),max(a,c))))
+        triface.append(f)
+assert len(edges)==108 and len(tris)==72
+arc=[[1 if n in edges[e][0] else 0 for n in range(120)] for e in range(108)]
+for t,(a,b,c,e1,e2,e3) in enumerate(tris):
+    assert edges[e1][1:]==(a,b) and edges[e2][1:]==(b,c) and edges[e3][1:]==(a,c)
+from collections import Counter
+cnt=Counter(e for t in tris for e in t[3:]); assert all(cnt[e]==2 for e in range(108))
+# F1 face certificate
+Fd2=np.array([[ (sum(1 for m in (e,rA[e]) if ft[m]==f))%2 for e in reps] for f in range(24)])
+phi=[]
+for t,(a,b,c,e1,e2,e3) in enumerate(tris):
+    r=lambda n: arc[e1][n]+arc[e2][n]+arc[e3][n]
+    v=np.array([(r(e)+r(rA[e]))%2 for e in reps])
+    x=solve(GF(Fd2).T,v); phi.append(list(x))
+    rr=lambda n: r(n)-x[ft[n]]
+    assert all((rr(n)+rr(rA[n]))%2==0 for n in range(120))
+# F2 orbit certificate
+for e,(ar,tl,hd) in enumerate(edges):
+    X=lambda n: arc[e][rA[n]]-arc[e][n]-(n==tl)-(n==hd)
+    for n in range(120):
+        assert (X(n)+X(rS[n])+X(rS[rS[n]])+X(rS[rS[rS[n]]]))%2==0
+# U table and Omega
+zyb=[[c for c in zT2[q]] for q in range(8)]
+U=[[sum(arc[e][n]*zyb[p][n] for n in range(120))%2 for e in range(108)] for p in range(8)]
+Om=[[sum(U[p][t[3]]*U[q][t[4]] for t in tris)%2 for q in range(8)] for p in range(8)]
+for p in range(8):
+    for q in range(8): assert Om[p][q]==(1 if (p//4!=q//4 and p%4!=q%4) else 0)
+def packB(vals):
+    v=0
+    for i,b in enumerate(vals): v|=(int(b)&255)<<(8*i)
+    return v
+tabs.update({
+ 'arcT':pack([arc[e][n] for e in range(108) for n in range(120)]),
+ 'phT':pack([phi[t][f] for t in range(72) for f in range(24)]),
+ 'uT':pack([U[p][e] for p in range(8) for e in range(108)]),
+ 'triT':packB([x for t in tris for x in t]),
+ 'edgT':packB([x for (_,a,b) in edges for x in (a,b)]),
+})
+
 DOCS = {
     "wET": "Edge representatives: bit `n` is `1` exactly when `n < rA n`.",
     "wVT": "Vertex representatives: bit `n` is `1` for the least index in its `⟨S⟩`-orbit.",
@@ -169,5 +242,10 @@ DOCS = {
     "byT": "Face coefficients of the injectivity certificate (bit `24 n + f`).",
     "gST": "Face coefficients of the equivariance certificate for `S` (bit `24 · ix p + f`).",
     "gAT": "Face coefficients of the equivariance certificate for `A` (bit `24 · ix p + f`).",
+    "arcT": "Arcs of the 108 edges of the fan triangulation, on darts (bit `120 e + n`).",
+    "phT": "Face coefficients of the triangle certificate (bit `24 t + f`).",
+    "uT": "Values of the eight cocycles on the 108 edges, modulo `2` (bit `108 · ix p + e`).",
+    "triT": "The 72 triangles: vertices `a < b < c` and edges `ab`, `bc`, `ac` (byte `6 t + i`).",
+    "edgT": "Ends of the 108 edges, smaller first, as vertex representatives (byte `2 e + i`).",
 }
 print("\n".join(f"/-- {DOCS[k]} -/\ndef {k} : ℕ :=\n  {hex(v)}\n" for k, v in tabs.items()))
