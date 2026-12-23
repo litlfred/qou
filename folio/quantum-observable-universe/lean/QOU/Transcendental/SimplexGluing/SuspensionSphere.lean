@@ -26,7 +26,7 @@ theorem exists_suspension_sphere :
   obtain ⟨Ψ, cΨ, -, -, -, cone, ray⟩ := exists_ball_map
   let V := Under fun _ : Pillowcase ℝ => (1 : ℝ)
   -- The Euclidean length.
-  let l : ℝ × ℂ → ℝ := fun q => √(q.1 ^ 2 + q.2.re ^ 2 + q.2.im ^ 2)
+  let l : ℝ × ℂ → ℝ := fun a => √(a.1 ^ 2 + a.2.re ^ 2 + a.2.im ^ 2)
   have lq : ∀ q, l q ^ 2 = q.1 ^ 2 + q.2.re ^ 2 + q.2.im ^ 2 := fun q => Real.sq_sqrt (by positivity)
   have l0 : ∀ q, 0 ≤ l q := fun q => Real.sqrt_nonneg _
   have cl : Continuous l := Real.continuous_sqrt.comp (((continuous_fst.pow 2).add
