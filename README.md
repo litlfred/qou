@@ -411,6 +411,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CosimplicialTwistedCocycle` | `CosimplicialTwistedCocycle.lean` |
 | `MathlibExt.CoveringMonodromy` | `CoveringMonodromy.lean` |
 | `MathlibExt.CoveringVoltage` | `CoveringVoltage.lean` |
+| `MathlibExt.CrossedGroupoid` | `CrossedGroupoid.lean` |
+| `MathlibExt.CrossedGroupoidDescent` | `CrossedGroupoidDescent.lean` |
+| `MathlibExt.CrossedGroupoidEquivalence` | `CrossedGroupoidEquivalence.lean` |
 | `MathlibExt.CrossingModelPairLocality` | `CrossingModelPairLocality.lean` |
 | `MathlibExt.CrossingMomentAlgebra` | `CrossingMomentAlgebra.lean` |
 | `MathlibExt.CrossingMomentHankel` | `CrossingMomentHankel.lean` |
@@ -453,6 +456,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DividedPowerSL2Tower` | `DividedPowerSL2Tower.lean` |
 | `MathlibExt.DomainWallZeroMode` | `DomainWallZeroMode.lean` |
 | `MathlibExt.DoublyPeriodicLiouville` | `DoublyPeriodicLiouville.lean` |
+| `MathlibExt.DualFamily` | `DualFamily.lean` |
 | `MathlibExt.DualSurjective` | `DualSurjective.lean` |
 | `MathlibExt.DworkExp` | `DworkExp.lean` |
 | `MathlibExt.EDCoherentLocality` | `EDCoherentLocality.lean` |
@@ -1011,6 +1015,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SiegelSetGL` | `SiegelSetGL.lean` |
 | `MathlibExt.SiegelUpperHalfSpace` | `SiegelUpperHalfSpace.lean` |
 | `MathlibExt.Sigma235FalseThetaExponent` | `Sigma235FalseThetaExponent.lean` |
+| `MathlibExt.SignedMatching` | `SignedMatching.lean` |
 | `MathlibExt.SignedMonomialBasis` | `SignedMonomialBasis.lean` |
 | `MathlibExt.SignedMonomialSeries` | `SignedMonomialSeries.lean` |
 | `MathlibExt.SignFlipResidue` | `SignFlipResidue.lean` |
@@ -1212,26 +1217,28 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AmenableCollapse.*` | `7 files` |
 | `MathlibExt.BostConnes.*` | `11 files` |
 | `MathlibExt.CategoryTheory.*` | `6 files` |
-| `MathlibExt.Cluster.*` | `21 files` |
+| `MathlibExt.Cluster.*` | `22 files` |
 | `MathlibExt.CuspChains.*` | `11 files` |
 | `MathlibExt.DualQuasiBialgebra.*` | `16 files` |
 | `MathlibExt.Electrical.*` | `102 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
+| `MathlibExt.KashaevJones.*` | `17 files` |
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
 | `MathlibExt.KLR.*` | `19 files` |
 | `MathlibExt.KZHolonomy.*` | `17 files` |
 | `MathlibExt.LieCohomology.*` | `37 files` |
-| `MathlibExt.LinearAlgebra.*` | `2 files` |
+| `MathlibExt.LinearAlgebra.*` | `3 files` |
 | `MathlibExt.LinkDiagram.*` | `6 files` |
 | `MathlibExt.LRSymmetry.*` | `10 files` |
+| `MathlibExt.MisraMiwa.*` | `5 files` |
 | `MathlibExt.ModifiedTrace.*` | `11 files` |
-| `MathlibExt.OneLoopTorsion.*` | `7 files` |
+| `MathlibExt.OneLoopTorsion.*` | `11 files` |
 | `MathlibExt.Order.*` | `1 files` |
-| `MathlibExt.PBWCrystal.*` | `23 files` |
+| `MathlibExt.PBWCrystal.*` | `24 files` |
 | `MathlibExt.PimsnerPopa.*` | `4 files` |
-| `MathlibExt.Polylog.*` | `2 files` |
+| `MathlibExt.Polylog.*` | `7 files` |
 | `MathlibExt.QHolonomic.*` | `3 files` |
 | `MathlibExt.QuantumCasimir.*` | `33 files` |
 | `MathlibExt.QuantumKoszul.*` | `16 files` |
@@ -1239,11 +1246,12 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.RigidDual.*` | `18 files` |
 | `MathlibExt.RingTheory.*` | `0 files` |
+| `MathlibExt.RootSystem.*` | `1 files` |
 | `MathlibExt.Smearing.*` | `6 files` |
 | `MathlibExt.Stickelberger.*` | `4 files` |
 | `MathlibExt.StraightDegree.*` | `7 files` |
 | `MathlibExt.SurrealNumbers.*` | `5 files` |
-| `MathlibExt.Tetrahedron.*` | `6 files` |
+| `MathlibExt.Tetrahedron.*` | `8 files` |
 | `MathlibExt.Toric.*` | `5 files` |
 | `MathlibExt.TwistedGroupAlgebra.*` | `14 files` |
 | `MathlibExt.WeightedGraph.*` | `1 files` |
