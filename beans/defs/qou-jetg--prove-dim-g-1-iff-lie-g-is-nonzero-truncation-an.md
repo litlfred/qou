@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove dim G >= 1 iff Lie(G) is nonzero, truncation and TG = G x Lie G (prop:jet-prolongation)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-23T09:07:00Z
 parent: qou-pcit
 ---
 qou-h7tg was closed while part of the result stayed cited. This bean holds that part.
@@ -28,3 +28,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - `MathlibExt.JetProlongation.jet_prolongation`: truncation, Hopf structure and splitting, TG = G ⋉ Lie(G) with the adjoint action, naturality, no nonzero left or right integral when dim G >= 1 in characteristic zero. Standard axioms only; smoothness and Cartier's theorem are not needed.
 - Independent agent review: warn at 2eeb052370, pass at 6584280b51; both recorded in the attestation store.
 - Next: full ratchet comparison, owner card, PR.
+
+2026-12-23 09:07Z: completed. PR https://github.com/litlfred/qou/pull/18060 is merged.
