@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T21:30:38Z
-updated_at: 2026-12-23T21:30:38Z
+updated_at: 2026-12-23T22:14:32Z
 ---
 
 Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight-borromean are the coloured Jones / Kashaev invariants at zeta_N, proved in Lean.
@@ -14,3 +14,8 @@ Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight
 - [ ] 4_1: closed braid (s1 s2^-1)^2, every colour, commutative ring; Kashaev's invariant; volume limit
 - [ ] B_3: coloured Jones from cables (Habiro 7.1), value at zeta_N, volume limit
 - [ ] B_3: cable definition = R-matrix definition, so the same for Kashaev's invariant of (s1 s2^-1)^3
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 22:40Z: cable = R-matrix definition for (s1 s2^-1)^3 proved in Lean (colouredJones_borromean, kashaev_borromean, volume_conjecture_borromeanBraid), over every commutative ring. Commit 2f837ee3f0 in /mnt/project-files/lane2-bundle-2026-12-22/cables.bundle, on top of PR 18525. Awaiting independent reading, then follow-up PR. PR 18525 handed to the merge steward.
