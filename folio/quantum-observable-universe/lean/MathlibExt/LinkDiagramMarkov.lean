@@ -1705,6 +1705,162 @@ theorem colAbsorb [Fintype E] (c : ℕ → E) (n : ℕ) (hinj : ∀ k k', k ≤ 
           · exact h1 ⟨k, hk, e⟩
           · exact h2 e.symm
 
+omit [DecidableEq E] in
+theorem others_last_split (f : Fin (m + 2) → E × E × ℤ) :
+    (others (Fin.last m : Fin (m + 1))).map f + {f (Fin.last m).castSucc} =
+      (Finset.univ.val : Multiset (Fin (m + 1))).map (f ∘ Fin.castSucc) := by
+  have h1 := univ_split (Fin.last m) f
+  rw [univ_cs, Multiset.map_add, Multiset.map_map, Multiset.map_singleton, Fin.succ_last,
+    Multiset.insert_eq_cons, ← Multiset.singleton_add, ← add_assoc] at h1
+  exact (add_right_cancel h1).symm
+
+/-- **Stabilisation is Reidemeister I**: the closure of `w σₘ^{±1}` on `m + 2` strands is the
+closure of `w` on `m + 1` strands. -/
+theorem stab_clo (w : List (Option (Fin m × Bool))) (s : Bool) :
+    ReidemeisterEquiv.{0} ⟨_, cc (w.map stL ++ [some (Fin.last m, s)])⟩ ⟨_, cc w⟩ := by
+  set N := w.length with hN
+  set W := w.map stL ++ [some (Fin.last m, s)]
+  have hW : W.length = N + 1 := by simp [W, hN]
+  let ρ : ℕ → Fin (m + 2) → Fin (N + 1 + 1) × Fin (m + 2) := can (N + 1)
+  let ρ' : ℕ → Fin (m + 1) → Fin (N + 1 + 1) × Fin (m + 2) := fun k => ρ k ∘ Fin.castSucc
+  have hρ : ∀ j j' p p', j ≤ N + 1 → j' ≤ N + 1 → ρ j p = ρ j' p' → j = j' ∧ p = p' := by
+    intro j j' p p' hj hj' e
+    simp only [ρ, can, Prod.mk.injEq, Fin.mk.injEq] at e
+    exact ⟨by omega, e.2⟩
+  have c0 := cc_embed W ρ (fun j j' p p' hj hj' e => hρ j j' p p' (hW ▸ hj) (hW ▸ hj') e)
+  have c4 := cc_embed w ρ' (fun j j' p p' hj hj' e => by
+    obtain ⟨h1, h2⟩ := hρ j j' _ _ (by omega) (by omega) e
+    exact ⟨h1, Fin.castSucc_injective _ h2⟩)
+  refine c0.trans (ReidemeisterEquiv.trans ?_ c4.symm)
+  set q := Fin.last (m + 1)
+  set m' : Fin (m + 2) := (Fin.last m).castSucc
+  have hq : (Fin.last m).succ = q := Fin.succ_last m
+  have hm'q : m' ≠ q := Fin.castSucc_ne_last _
+  set cq : ℕ → Fin (N + 1 + 1) × Fin (m + 2) := fun k => ρ k q
+  set D := wc w ρ' + lc (some (Fin.last m, s)) (ρ N) (ρ (N + 1)) + ic 1 (ρ (N + 1)) (ρ 0)
+  have e1 : clo W ρ = D + cd 0 ↑(col cq N) := by
+    rw [clo, wc_append, hW, wc_stL, List.length_map]
+    have : wc [some (Fin.last m, s)] (sh ρ N) =
+        lc (some (Fin.last m, s)) (ρ N) (ρ (N + 1)) + cd 0 0 := by
+      simp only [wc, sh, Nat.add_zero]
+    rw [this]
+    exact code_ext (by simp [D, cd]; abel) (by simp [D, cd]; abel)
+  have crFix : ∀ j p, ¬ (1 ≤ j ∧ j ≤ N ∧ p = q) → j ≤ N + 1 → cr cq N (ρ j p) = ρ j p := by
+    intro j p hjp hj
+    rw [cr, if_neg]
+    rintro ⟨k, hk, e⟩
+    obtain ⟨h1, h2⟩ := hρ _ _ _ _ (by omega) hj e
+    exact hjp ⟨by omega, by omega, h2.symm⟩
+  have crN : cr cq N (ρ N q) = ρ 0 q := by
+    rcases Nat.eq_zero_or_pos N with h0 | hpos
+    · rw [cr, if_neg (by rintro ⟨k, hk, _⟩; omega)]
+      exact Prod.ext (Fin.ext (by simp [ρ, can]; omega)) rfl
+    · rw [cr, if_pos ⟨N - 1, by omega, by simp only [cq]; rw [Nat.sub_add_cancel hpos]⟩]
+  have c1 := colAbsorb cq N (fun k k' hk hk' e => (hρ k k' q q (by omega) (by omega) e).1) D
+    (fun k hk hkN h => by
+      rw [occurs_add, occurs_add] at h
+      rcases h with (h | h) | h
+      · obtain ⟨j, p, hj, e⟩ := occurs_wc h
+        exact Fin.castSucc_ne_last p ((hρ _ _ _ _ (by omega) (by omega) e).2.symm)
+      · obtain ⟨p, e | e⟩ := occurs_lc h
+        · have := (hρ _ _ _ _ (by omega) (by omega) e).1; omega
+        · have := (hρ _ _ _ _ (by omega) (by omega) e).1; omega
+      · obtain ⟨p, e | e⟩ := occurs_ic h
+        · have := (hρ _ _ _ _ (by omega) (by omega) e).1; omega
+        · have := (hρ _ _ _ _ (by omega) (by omega) e).1; omega)
+    (fun _ => (occurs_add _ _ _).2 (.inl ((occurs_add _ _ _).2 (.inr (.inl ⟨lx (Fin.last m) s (ρ N) (ρ (N + 1)),
+      by simp [lc, cd], by cases s <;> simp [lx, Crossing.Mentions, hq, cq]⟩)))))
+  refine (c1.of_eq e1 rfl).trans ?_
+  -- the kink
+  set J := js (others (Fin.last m : Fin (m + 1))) (ρ N) (ρ (N + 1))
+  set Cl := (Finset.univ.val : Multiset (Fin (m + 1))).map fun p => (ρ (N + 1) p.castSucc, ρ 0 p.castSucc, (1 : ℤ))
+  set R := wc w ρ' + cd 0 J + cd 0 Cl
+  have e2 : D.map (cr cq N) = R + (ofXs {kink (ρ N m') (ρ (N + 1) m') (ρ (N + 1) q) (ρ 0 q) (!s) s} +
+      ofJs {(ρ (N + 1) q, ρ 0 q, kinkTurn (!s) s)}) := by
+    have hw : (wc w ρ').map (cr cq N) = wc w ρ' := Code.map_eq_self_of_occurs _ _ fun x hx => by
+      obtain ⟨j, p, hj, rfl⟩ := occurs_wc hx
+      exact crFix j _ (fun h => Fin.castSucc_ne_last p h.2.2) (by omega)
+    have hi : (ic 1 (ρ (N + 1)) (ρ 0)).map (cr cq N) = ic 1 (ρ (N + 1)) (ρ 0) :=
+      Code.map_eq_self_of_occurs _ _ fun x hx => by
+        obtain ⟨p, rfl | rfl⟩ := occurs_ic hx
+        · exact crFix _ p (by omega) le_rfl
+        · exact crFix 0 p (by omega) (by omega)
+    have hJ : J.map (Prod.map (cr cq N) (Prod.map (cr cq N) id)) = J := by
+      refine (Multiset.map_congr rfl fun j hj => ?_).trans (Multiset.map_id _)
+      obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 hj
+      have hpq : p ≠ q := hq ▸ (mem_others.1 hp).2
+      simp only [Prod.map, id, crFix N p (fun h => hpq h.2.2) (by omega),
+        crFix (N + 1) p (by omega) le_rfl]
+    have hx : (lx (Fin.last m) s (ρ N) (ρ (N + 1))).map (cr cq N) =
+        kink (ρ N m') (ρ (N + 1) m') (ρ (N + 1) q) (ρ 0 q) (!s) s := by
+      have f1 := crFix N m' (fun h => hm'q h.2.2) (by omega)
+      have f2 := crFix (N + 1) m' (by omega) le_rfl
+      have f3 := crFix (N + 1) q (by omega) le_rfl
+      cases s <;> simp [lx, kink, Crossing.map, hq, f1, f2, f3, crN, m']
+    rw [map_add, map_add, hw, hi]
+    have ht : kinkTurn (!s) s = 1 := by cases s <;> rfl
+    rw [ht]
+    refine code_ext ?_ ?_
+    · simp only [lc, Code.map, cd, add_xs, Multiset.map_singleton, hx, ic, R, ofXs, ofJs, add_zero,
+        zero_add, Multiset.map_zero]
+      try abel
+    · simp only [lc, Code.map, cd, add_js, Multiset.map_singleton, ic, R, ofXs, ofJs, add_zero,
+        zero_add, Multiset.map_zero, lj]
+      rw [show (others (Fin.last m : Fin (m + 1))).map (fun p => (ρ N p, ρ (N + 1) p, (0 : ℤ))) = J from rfl,
+        hJ, univ_cs, Multiset.map_add, Multiset.map_map, Multiset.map_singleton]
+      simp only [Cl, Function.comp_def]
+      abel
+  rw [e2]
+  have hRq : ∀ j, j ≤ N + 1 → ¬ R.Occurs (ρ j q) := by
+    intro j hj h
+    rw [occurs_add, occurs_add] at h
+    rcases h with (h | ⟨_, h, _⟩ | ⟨jj, hjj, hm⟩) | ⟨_, h, _⟩ | ⟨jj, hjj, hm⟩
+    · obtain ⟨j', p, hj', e⟩ := occurs_wc h
+      exact Fin.castSucc_ne_last p ((hρ _ _ _ _ hj (by omega) e).2.symm)
+    · simp [cd] at h
+    · obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 (show jj ∈ J from hjj)
+      have hpq : p ≠ q := hq ▸ (mem_others.1 hp).2
+      rcases hm with e | e
+      · exact hpq (hρ _ _ _ _ (by omega) hj e).2
+      · exact hpq (hρ _ _ _ _ (by omega) hj e).2
+    · simp [cd] at h
+    · obtain ⟨p, _, rfl⟩ := Multiset.mem_map.1 (show jj ∈ Cl from hjj)
+      rcases hm with e | e
+      · exact Fin.castSucc_ne_last p (hρ _ _ _ _ (by omega) hj e).2
+      · exact Fin.castSucc_ne_last p (hρ _ _ _ _ (by omega) hj e).2
+  have nq : ∀ j j', j ≤ N + 1 → j' ≤ N + 1 → ρ j m' ≠ ρ j' q := fun j j' hj hj' e =>
+    hm'q (hρ _ _ _ _ hj hj' e).2
+  have c2 := ReidemeisterEquiv.of_move (Move.r1 R (ρ N m') (ρ (N + 1) m') (ρ (N + 1) q) (ρ 0 q) (!s) s
+    (hRq _ le_rfl) (hRq 0 (by omega)) (fun e => by have := (hρ _ _ _ _ le_rfl (by omega) e).1; omega)
+    (by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
+      exact ⟨⟨nq _ _ (by omega) le_rfl, nq _ _ (by omega) (by omega)⟩,
+        ⟨nq _ _ le_rfl le_rfl, nq _ _ le_rfl (by omega)⟩⟩))
+  refine c2.symm.trans ?_
+  have fr : ∀ p q', ρ' (N + 1) p = ρ' (N + 1) q' → p = q' := fun p q' e =>
+    Fin.castSucc_injective _ (hρ _ _ _ _ le_rfl le_rfl e).2
+  have c3 := mrgRow (wc w ρ') (List.finRange (m + 1)) (List.nodup_finRange _) (ρ' N) (ρ' (N + 1)) (ρ' 0) 0 1
+    (fun p _ q' _ e => fr p q' e)
+    (fun p _ h => by
+      obtain ⟨j, p', hj, e⟩ := occurs_wc h
+      have := (hρ _ _ _ _ le_rfl (by omega) e).1; omega)
+    (fun p _ q' _ e => by have := (hρ _ _ _ _ le_rfl (by omega) e).1; omega)
+    (fun p _ q' _ e => by have := (hρ _ _ _ _ le_rfl (by omega) e).1; omega)
+  refine c3.of_eq ?_ ?_
+  · have h1 := others_last_split (fun p => (ρ N p, ρ (N + 1) p, (0 : ℤ)))
+    have h1' : J + {(ρ N m', ρ (N + 1) m', 0)} =
+        ↑((List.finRange (m + 1)).map fun p => (ρ' N p, ρ' (N + 1) p, (0 : ℤ))) :=
+      h1.trans (by rw [Fin.univ_val_map, List.ofFn_eq_map]; rfl)
+    have h2 : Cl = ↑((List.finRange (m + 1)).map fun p => (ρ' (N + 1) p, ρ' 0 p, (1 : ℤ))) := by
+      simp only [Cl]; rw [Fin.univ_val_map, List.ofFn_eq_map]; rfl
+    refine code_ext (by simp [R, cd, ofJs]) ?_
+    simp only [R, cd, ofJs, add_js]
+    rw [← h1', ← h2]
+    abel
+  · show _ = wc w ρ' + ic 1 (ρ' N) (ρ' 0)
+    rw [ic_eq]
+    rfl
+
 end Markov
 
 end PLDiagram
