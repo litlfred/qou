@@ -1,6 +1,5 @@
-import QOU.Transcendental.MathlibExt.SingularSphereBase
-import QOU.Transcendental.MathlibExt.PuncturedSphere
-import QOU.Transcendental.MathlibExt.SphereCharts
+import QOU.Transcendental.MathlibExt.SingularSuspension
+import QOU.Transcendental.MathlibExt.SphereLinePoints
 
 /-!
 # Homology of spheres
@@ -9,11 +8,10 @@ For a real inner product space `E` of dimension `n + 1`, any point `x₀` of its
 any commutative ring `k`: `H_n(S, x₀; k) ≅ k` (`sphere_top`) and `H_i(S, x₀; k) = 0` for `i ≠ n`
 (`sphere_ne`) (Hatcher, *Algebraic Topology*, Cor. 2.14).
 
-**Why.** Choose a pole `v ⊥ x₀`. The caps `S ∖ {v}` and `S ∖ {-v}` are open, contractible and
-cover `S`, and their intersection is homotopy equivalent to the unit sphere of `(ℝ ∙ v)ᗮ`, of one
-dimension less (`capEquiv`). Suspension (`MathlibExt.TripleChains.suspensionIso`) gives
-`H_{i+1}(S, x₀) ≅ H_i(S', y₀)` (`suspStep`) and `H_0(S, x₀) = 0`; induction ends at the
-two-point sphere of a line (`relH_twoPoint`).
+**Why.** Choose a pole `v ⊥ x₀` (`exists_pole`). Suspension
+(`MathlibExt.SingularSphere.suspStep`) gives `H_{i+1}(S, x₀) ≅ H_i(S', y₀)` for the unit sphere
+`S'` of `(ℝ ∙ v)ᗮ`, of one dimension less, and `H_0(S, x₀) = 0`; induction ends at the two-point
+sphere of a line (`relH_twoPoint`).
 -/
 
 set_option autoImplicit false
@@ -29,78 +27,10 @@ open Set Metric CategoryTheory CategoryTheory.Limits MathlibExt.SingularSubdivis
 
 variable (k : Type) [CommRing k]
 
-section step
+section zero
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v x₀ : sphere (0 : E) 1)
-
-/-- The sphere minus two antipodes is homotopy equivalent to the equator. -/
-def capEquiv : ContinuousMap.HomotopyEquiv (({v}ᶜ ∩ {-v}ᶜ : Set (sphere (0 : E) 1)))
-    (sphere (0 : (ℝ ∙ (v : E))ᗮ) 1) :=
-  (SphereCharts.puncturedHomeo v).toHomotopyEquiv.trans PuncturedSphere.homotopyEquiv
-
-variable (h1 : x₀ ≠ v) (h2 : x₀ ≠ -v)
-
-/-- The base point on the equator. -/
-def y₀ : sphere (0 : (ℝ ∙ (v : E))ᗮ) 1 := (capEquiv v).toFun ⟨x₀, h1, h2⟩
-
-omit [InnerProductSpace ℝ E] in
-theorem inf_eq (U V : Set (sphere (0 : E) 1)) (n : ℕ) :
-    (onSetCpx k ((inS U).inf (inS V))).N n = (onSetCpx k (inS (U ∩ V))).N n := by
-  show Finsupp.supported k k _ = Finsupp.supported k k _
-  congr 1
-  ext σ
-  exact ⟨fun ⟨⟨_, hU⟩, ⟨_, hV⟩⟩ => ⟨(), subset_inter hU hV⟩,
-    fun ⟨_, h⟩ => ⟨⟨(), h.trans inter_subset_left⟩, ⟨(), h.trans inter_subset_right⟩⟩⟩
-
-/-- **Suspension for spheres.** `H_{i+1}(S, x₀) ≅ H_i(S', y₀)` for the equator `S'` of the poles
-`±v`. -/
-def suspStep (i : ℕ) :
-    relH k (sphere (0 : E) 1) x₀ (i + 1) ≅ relH k (sphere (0 : (ℝ ∙ (v : E))ᗮ) 1)
-      (y₀ v x₀ h1 h2) i := by
-  let U : Set (sphere (0 : E) 1) := {v}ᶜ
-  let V : Set (sphere (0 : E) 1) := {-v}ᶜ
-  have hpt : ∀ {n} (σ : (singular (sphere (0 : E) 1)).S n), (inS {x₀}).P σ →
-      (inS U).P σ ∧ (inS V).P σ := fun σ ⟨_, h⟩ =>
-    ⟨⟨(), h.trans (singleton_subset_iff.2 h1)⟩, ⟨(), h.trans (singleton_subset_iff.2 h2)⟩⟩
-  have hL : ∀ {n : ℕ} (σ : (singular (sphere (0 : E) 1)).S n), ∃ r, Leb ((inS U).sup (inS V)) σ r :=
-    fun σ => by
-      have hU : ∀ x, ∃ b : Bool, cond b U V ∈ nhds x := fun x => by
-        by_cases hx : x = v
-        · refine ⟨false, isOpen_compl_singleton.mem_nhds ?_⟩
-          rw [hx]; exact SphereCharts.neg_ne v |>.symm
-        · exact ⟨true, isOpen_compl_singleton.mem_nhds hx⟩
-      obtain ⟨r, hr⟩ := exists_leb hU σ
-      refine ⟨r, fun a w hw => ?_⟩
-      obtain ⟨b, hb⟩ := hr a w hw
-      cases b
-      · exact Or.inr ⟨(), hb⟩
-      · exact Or.inl ⟨(), hb⟩
-  have aU := isZero_rel_contractible k (U := U) (x₀ := x₀) h1
-  have aV := isZero_rel_contractible k (U := V) (x₀ := x₀) h2
-  haveI := relMap_quasiIso_of_eq (P := onSetCpx k (inS {x₀})) (inf_eq k U V)
-  haveI := quasiIso_sub_pair k (P := {x₀}) (W := U ∩ V) (singleton_subset_iff.2 ⟨h1, h2⟩)
-  let P' : Set ↥(U ∩ V) := {w | (w : sphere (0 : E) 1) ∈ ({x₀} : Set (sphere (0 : E) 1))}
-  let g : C(P', ({y₀ v x₀ h1 h2} : Set (sphere (0 : (ℝ ∙ (v : E))ᗮ) 1))) :=
-    ⟨fun _ => ⟨y₀ v x₀ h1 h2, rfl⟩, by fun_prop⟩
-  let gi : C(({y₀ v x₀ h1 h2} : Set (sphere (0 : (ℝ ∙ (v : E))ᗮ) 1)), P') :=
-    ⟨fun _ => ⟨⟨x₀, h1, h2⟩, rfl⟩, by fun_prop⟩
-  let eA : ContinuousMap.HomotopyEquiv P' ({y₀ v x₀ h1 h2} : Set (sphere (0 : (ℝ ∙ (v : E))ᗮ) 1)) :=
-    (Homeomorph.mk ⟨g, gi, fun x => Subtype.ext (Subtype.ext x.2.symm),
-      fun x => Subtype.ext x.2.symm⟩ g.continuous gi.continuous).toHomotopyEquiv
-  have hAB : MapsTo (capEquiv v).toFun P' {y₀ v x₀ h1 h2} := fun w hw => by
-    have : w = ⟨x₀, h1, h2⟩ := Subtype.ext hw
-    rw [this]; rfl
-  have hg : ∀ x : P', ((eA.toFun x : _) : sphere (0 : (ℝ ∙ (v : E))ᗮ) 1) = (capEquiv v).toFun x :=
-    fun x => (hAB x.2).symm
-  haveI := quasiIso_relHom k (capEquiv v) eA hAB hg
-  exact suspensionIso (inS {x₀}) (inS U) (inS V) hpt hL aU aV i ≪≫
-    isoOfQuasiIsoAt (relMap (le_refl' _) (fun n => (inf_eq k U V n).le :
-      Le (onSetCpx k ((inS U).inf (inS V))) (onSetCpx k (inS (U ∩ V))))) i ≪≫
-    (isoOfQuasiIsoAt (relHom (sing k (val (U ∩ V)))
-      (carries_inS k (val (U ∩ V)) (A := P') (B := {x₀}) fun _ h => h)
-      (carries_val_top k (U ∩ V))) i).symm ≪≫
-    isoOfQuasiIsoAt (relHom (sing k (capEquiv v).toFun) (carries_inS k (capEquiv v).toFun hAB)
-      (carries_top k (capEquiv v).toFun)) i
+  (h1 : x₀ ≠ v) (h2 : x₀ ≠ -v)
 
 include h1 h2 in
 /-- `H_0(S, x₀) = 0` for a sphere with two poles `±v` other than `x₀`. -/
@@ -111,19 +41,14 @@ theorem relH_zero : IsZero (relH k (sphere (0 : E) 1) x₀ 0) := by
     ⟨⟨(), h.trans (singleton_subset_iff.2 h1)⟩, ⟨(), h.trans (singleton_subset_iff.2 h2)⟩⟩)
     (fun σ => ?_) (isZero_rel_contractible k (U := U) (x₀ := x₀) h1)
     (isZero_rel_contractible k (U := V) (x₀ := x₀) h2)
-  have hU : ∀ x, ∃ b : Bool, cond b U V ∈ nhds x := fun x => by
-    by_cases hx : x = v
-    · refine ⟨false, isOpen_compl_singleton.mem_nhds ?_⟩
-      rw [hx]; exact SphereCharts.neg_ne v |>.symm
-    · exact ⟨true, isOpen_compl_singleton.mem_nhds hx⟩
-  obtain ⟨r, hr⟩ := exists_leb hU σ
+  obtain ⟨r, hr⟩ := exists_leb (caps_nhds v) σ
   refine ⟨r, fun a w hw => ?_⟩
   obtain ⟨b, hb⟩ := hr a w hw
   cases b
   · exact Or.inr ⟨(), hb⟩
   · exact Or.inl ⟨(), hb⟩
 
-end step
+end zero
 
 section induction
 
@@ -182,20 +107,7 @@ theorem sphere_homology (n : ℕ) : ∀ (E : Type) [NormedAddCommGroup E] [Inner
     refine ⟨fun i hi => absurd hi (Nat.not_lt_zero i), fun j => ⟨?_⟩⟩
     have h11 := inner_self_one x₀
     have hs : ∀ x : sphere (0 : E) 1, x = x₀ ∨ x = -x₀ := two_points hE x₀
-    have hc : Continuous fun x : sphere (0 : E) 1 => inner ℝ (x₀ : E) (x : E) :=
-      continuous_const.inner continuous_subtype_val
-    have o0 : IsOpen ({x₀} : Set (sphere (0 : E) 1)) := by
-      convert isOpen_lt (continuous_const : Continuous fun _ : sphere (0 : E) 1 => (0 : ℝ)) hc using 1
-      ext x
-      rcases hs x with rfl | rfl
-      · simp [h11]
-      · simp [inner_neg_right, h11, SphereCharts.neg_ne x₀]
-    have o1 : IsOpen ({-x₀} : Set (sphere (0 : E) 1)) := by
-      convert isOpen_lt hc (continuous_const : Continuous fun _ : sphere (0 : E) 1 => (0 : ℝ)) using 1
-      ext x
-      rcases hs x with rfl | rfl
-      · simp [h11, (SphereCharts.neg_ne x).symm]
-      · simp [inner_neg_right, h11]
+    obtain ⟨o0, o1⟩ := line_points_open x₀ hs h11
     exact relH_twoPoint k (SphereCharts.neg_ne x₀).symm hs o0 o1 j
   | succ n ih =>
     intro E _ _ _ hE x₀

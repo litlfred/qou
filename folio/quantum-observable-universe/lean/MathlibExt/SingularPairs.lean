@@ -1,5 +1,5 @@
 import MathlibExt.TripleChains
-import QOU.Transcendental.MathlibExt.SingularNaturality
+import MathlibExt.SingularNaturality
 import Mathlib.Topology.Homotopy.Contractible
 
 /-!

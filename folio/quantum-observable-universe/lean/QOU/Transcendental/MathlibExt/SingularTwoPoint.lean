@@ -1,13 +1,13 @@
-import QOU.Transcendental.MathlibExt.SingularPairs
-import QOU.Transcendental.MathlibExt.SingularPoint
+import MathlibExt.SingularSphereBase
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 
 /-!
-# Homology relative to a point; the two-point space
+# The two-point space
 
-`relH k X x₀ i` is `H_i(X, x₀; k)`. A space `{x₀, x₁}` with both points open has
-`H_i(X, x₀) ≅ H_i(pt)` (`relH_twoPoint`), by excision onto the chains of `{x₁}`; this is the base of
-the computation of the homology of spheres.
+A space `{x₀, x₁}` with both points open has `H_i(X, x₀) ≅ H_i(pt)` (`relH_twoPoint`): every
+singular simplex lies in one point, so excision carries `C/C^{x₀}` onto the chains of `{x₁}`. The
+one archimedean input is the Lebesgue number lemma, through `MathlibExt.SingularLebesgue.exists_leb`.
+This is the base of the computation of the homology of spheres.
 -/
 
 set_option autoImplicit false
@@ -25,33 +25,9 @@ universe u
 
 variable (k : Type u) [CommRing k]
 
-/-- Homology of `X` relative to the point `x₀`. -/
-abbrev relH (X : Type u) [TopologicalSpace X] (x₀ : X) (i : ℕ) : ModuleCat.{u} k :=
-  (relCpx (onSetCpx k (inS {x₀})) (topCpx k (singular X))).homology i
-
-/-- Homology of a point. -/
-theorem point_homology_zero :
-    Nonempty ((fullCpx k (singular PUnit.{u + 1})).homology 0 ≅ ModuleCat.of k k) :=
-  ⟨MathlibExt.SingularPoint.homologyZero k⟩
-
-theorem point_homology_pos (i : ℕ) (hi : i ≠ 0) :
-    IsZero ((fullCpx k (singular PUnit.{u + 1})).homology i) :=
-  ((ChainComplex.alternatingConst_exactAt _ i hi).of_iso
-    (MathlibExt.SingularPoint.pointIso k).symm).isZero_homology
-
 section twoPoint
 
 variable {X : Type u} [TopologicalSpace X] {x₀ x₁ : X}
-
-theorem onSet_inf_bot (h01 : x₀ ≠ x₁) (n : ℕ) (y : (onSetCpx k ((inS {x₀}).inf (inS {x₁}))).N n) :
-    y = 0 := by
-  refine Subtype.ext ?_
-  have hy := (Finsupp.mem_supported k _).1 y.2
-  refine Finsupp.ext fun σ => ?_
-  by_contra hσ
-  obtain ⟨⟨_, h0⟩, ⟨_, h1⟩⟩ := hy (Finsupp.mem_support_iff.2 hσ)
-  let t : MathlibExt.LinearSimplices.Δ n := MathlibExt.LinearSimplices.vert n 0
-  exact h01 ((h0 ⟨t, rfl⟩).symm.trans (h1 ⟨t, rfl⟩))
 
 /-- **A space with two open points.** If `X = {x₀, x₁}` with both points open, then
 `H_i(X, x₀) ≅ H_i(pt)`. -/
