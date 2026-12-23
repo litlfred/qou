@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:42:00Z
-updated_at: 2026-12-22T22:42:00Z
+updated_at: 2026-12-23T00:00:33Z
 parent: qou-8e6n
 ---
 
@@ -21,4 +21,8 @@ Package 4 of `/mnt/project-files/weil-riemann-roch/PLAN.md`: N ≥ Q + 1 − C·
 Entry into qou waits for PR #17603 and for the owner's answer on a card.
 
 ## 2026-12-22T22:42Z — claimed (session_01Qmmkt9Hvw5479z7icGKYB6, thread "Prove the lower bound on curve point counts")
-Files go to the project folder as B*.lean; R*, Z* and C* are not edited. The twisted upper bound interface has been proposed to the thread "Prove Weil's bound for curves in Lean". Independent parts first: Galois closure, decomposition groups and Frobenius, counting identities.
+Files go to the project folder as G*.lean; R*, Z* and C* are not edited. The twisted upper bound interface has been proposed to the thread "Prove Weil's bound for curves in Lean". Independent parts first: Galois closure, decomposition groups and Frobenius, counting identities.
+
+## 2026-12-23 — proved (session_01Qmmkt9Hvw5479z7icGKYB6)
+
+G1–G11 compile in the project folder (weil-riemann-roch/G-README.md). RiemannRoch.lowerBound: N(F) ≥ q + 1 − ([F:k(x)] − 1)((2g_E+1)q₀ − 1) for F between k(x) and a Galois E with k closed in E, a rational place, #k = q₀², (g_E+1)² < q₀. Sorry-free on the standard axioms, no classical. Extra hypotheses vs W7's OneFieldLowerBound: DecidableEq on the places of E's two charts (from bombieri_twisted). Ported as QOU.MathlibExt.WeilLowerBound.* on branch claude/project-thread-xmx2lj (commit afb2efaad0, on top of claude/project-thread-q0e601); base-ring, pre-transcription and KG checks pass. No PR: waits for the owner's card.
