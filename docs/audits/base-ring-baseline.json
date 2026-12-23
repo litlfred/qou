@@ -724,10 +724,6 @@
   "HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/LinkingWeightWedderburn.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "HeckeTemperleyLieb/MacdonaldTelescope.lean": {
    "field-tactic": 4
   },
