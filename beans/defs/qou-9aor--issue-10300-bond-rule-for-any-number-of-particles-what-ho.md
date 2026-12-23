@@ -2,14 +2,14 @@
 # qou-9aor
 $schema: bean/1.0.0
 title: 'Issue #10300: Bond rule for any number of particles: what holds, and why the three-particle rule stops at N=3'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-23T12:38:58Z
 parent: qou-5vkl
 ---
 
@@ -56,3 +56,5 @@ Project thread: https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thr
 
 ## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
 The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.
+
+_2026-12-23T12:38:58Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
