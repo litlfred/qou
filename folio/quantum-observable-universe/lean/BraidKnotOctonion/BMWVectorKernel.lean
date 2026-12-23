@@ -228,12 +228,7 @@ theorem vector_linearIndependent {q q' r r' : K} (hd : ∀ i, d i * d i.rev = ε
   cases N with
   | zero =>
     have := subsingleton_TPow_zero (K := K) n
-    have hι : IsEmpty ι := ⟨fun i =>
-      one_ne_zero (α := K) (by
-        classical
-        have h1 := Fintype.linearIndependent_iff.mp hi (fun _ => 1)
-          (LinearMap.ext fun _ => Subsingleton.elim _ _) i
-        exact h1)⟩
+    have hι : IsEmpty ι := ⟨fun i => hi.ne_zero i (LinearMap.ext fun _ => Subsingleton.elim _ _)⟩
     exact linearIndependent_empty_type
   | succ N =>
     refine tensorRep_linearIndependent h hasON_stdForm (adj_rMat q q' hd) (adj_capCup hd)

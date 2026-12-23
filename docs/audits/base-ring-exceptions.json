@@ -94,6 +94,11 @@
    "reason": "Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. field_simp is used only to clear the factor 1/2 in the scalar identities of the spectral idempotents.",
    "field-tactic": 6
   },
+  "BraidKnotOctonion/KohnoBCDConjugation.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-066mo0",
+   "reason": "Hand-reviewed 2026-12-23: the intertwining relation is over any commutative ring (KohnoBCDIntertwiner), and the deformation theorem is over any complete normed field. Only the section on operator algebras closed under adjoints has an RCLike binder: it is about inner product spaces and a trace-orthonormal basis of the algebra. Over a ring this fails: the scalar matrices Z*1 in M_2(Z) are closed under transpose, but tr(1*1) = 2 is not a unit, so there is no dual basis for the trace form and the element U does not exist."
+  },
   "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",

@@ -20,8 +20,8 @@ are linearly independent over `L`.
 
 The closure `s` of `x x*` (`IsBMWRep.exists_close`) is read off in both representations. If
 `θ x = 0` then `s = 0`. In `ρ` the operator `x x*` is positive, and the closure of a positive
-operator vanishes only if the operator does (`PosRep.eq_zero_of_close`). No semisimplicity of the
-BMW algebra is used; it fails for some of the parameters that occur here.
+operator vanishes only if the operator does (`PosRep.eq_zero_of_close`). Semisimplicity of the BMW
+algebra is not used.
 -/
 
 namespace QOU.KohnoBCD
