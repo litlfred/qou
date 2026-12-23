@@ -19,10 +19,10 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T12:30:16.000Z",
-        "reviewed_sha": "411f105dce760bbe087585798c16d5dc2d4ca12f",
+        "reviewed_at": "2026-12-23T12:39:58.000Z",
+        "reviewed_sha": "19f173dca2b965952db805a606e716a633d2de75",
         "evidence": "Read statement, narrative proof and HeckeTemperleyLieb/TLRectFibreBasis.lean, TLRectFibreInvariants.lean, TLRectFibreFull.lean, RTL/Injective.lean and KaroubiTLEquivalence.lean side by side.",
-        "notes": "Reviewed by the agent that wrote the block. Item 1 is comodMaps_basis with RTL.card_general; item 2 is tlEquivComod and karoubiTLEquivComod. The proof paragraphs follow isComod_rho_oqSU2, rho_linearIndependent, rhoM_full (zigzag), torusPt and borelPt, eq_zero_of_neg (a), eq_zero_of_killed_of_ballot (b), isUnit_det_ballot, inv_full_ring. No hypothesis on quantum integers in either. Satisfiable: K = F_2, q = 1."
+        "notes": "Reviewed by the agent that wrote the block. Item 1 is comodMaps_basis with RTL.card_general; item 2 is tlEquivComod and karoubiTLEquivComod. The proof paragraphs follow isComod_rho_oqSU2, rho_linearIndependent, rhoM_full (zigzag), torusPt and borelPt, eq_zero_of_neg (a), eq_zero_of_killed_of_ballot (b), exists_combination (exists_solution_of_maximal), inv_full_ring. No hypothesis on quantum integers in either. Satisfiable: K = F_2, q = 1."
       }
     ]
   }

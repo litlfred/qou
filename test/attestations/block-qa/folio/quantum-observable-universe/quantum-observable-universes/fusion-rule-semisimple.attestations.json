@@ -69,8 +69,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T12:30:16.000Z",
-        "reviewed_sha": "411f105dce760bbe087585798c16d5dc2d4ca12f",
+        "reviewed_at": "2026-12-23T12:39:58.000Z",
+        "reviewed_sha": "19f173dca2b965952db805a606e716a633d2de75",
         "evidence": "Read statement, narrative proof and HeckeTemperleyLieb/TLRectFibreFusion.lean, QOU/MassTheory/BridgeAFusionSemisimple.lean and BridgeAFusionFreeness.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. fusion_of_monoidal_fibre: any commutative ring, q and delta units, faithful transcription into comodule maps. The converse is isUnit_of_fusion; 'why they agree' is cupCap_not_scalar."
       }
