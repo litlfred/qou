@@ -1,5 +1,6 @@
 import QOU.Transcendental.Zeta.GammaGaussSpectralDual.DeligneKoblitzOgusAtReflection
 import QOU.Transcendental.Zeta.GammaGaussSpectralDual
+import QOU.Transcendental.Zeta.GammaGaussSpectralDual.GaussTateTypeOfIsBalanced
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.NumberTheory.JacobiSum.Basic
@@ -20,17 +21,17 @@ Archimedean step: T2 gaussTate_of_gammaTate
 namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
 open BetaSystem Complex
 
-/-- **Rohrlich–Lang in dual form, the conditional half proved.** Under Stickelberger (cited) and
-the balanced form of Rohrlich's conjecture (named, open): a level-`N` `Γ` monomial of Tate type
+/-- **Rohrlich–Lang in dual form, the conditional half proved.** Under the
+balanced form of Rohrlich's conjecture (named, open): a level-`N` `Γ` monomial of Tate type
 has a matching Gauss monomial of Tate type, for every finite field and character of order `N`.
 The period side implies the spectral side; the converse is
 `gammaTate_of_gaussTate`. -/
-theorem gaussTate_of_gammaTate [StickelbergerTateType] [RohrlichBalancedForm]
-    {F : Type} [Field F] [Fintype F] {N : ℕ} (hN : 0 < N) {χ : MulChar F ℂ}
+theorem gaussTate_of_gammaTate [RohrlichBalancedForm]
+    {F : Type*} [Field F] [Fintype F] {N : ℕ} (hN : 0 < N) {χ : MulChar F ℂ}
     (hχ : orderOf χ = N) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive) {m : Monomial}
     (hm : IsLevel N m) (h : ∃ w : ℚ, GammaTateType m w) :
     GaussTateType N χ ψ m (weight m 1) :=
-  (StickelbergerTateType.tate_iff_balanced F N χ ψ hN hχ hψ m hm).mpr
+  gaussTateType_of_isBalanced hχ hψ hm
     (RohrlichBalancedForm.balanced_of_tate N m hN hm h)
 
 end QOU.Transcendental.Zeta.GammaGaussSpectralDual
