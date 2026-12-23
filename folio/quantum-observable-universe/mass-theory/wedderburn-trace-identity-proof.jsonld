@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "text": "wedderburn-trace-identity-proof.md",
   "provenance": "authored"

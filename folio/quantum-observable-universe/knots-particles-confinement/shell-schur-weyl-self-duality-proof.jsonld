@@ -15,7 +15,8 @@
   "title": "Proof of Schur-Weyl justification of shell-operator self-duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality",
-    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "cites": [
     "references/mathas1999"

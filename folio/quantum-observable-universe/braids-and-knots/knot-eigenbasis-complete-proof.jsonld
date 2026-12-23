@@ -21,7 +21,7 @@
     "references/jimbo1986",
     "references/wenzl1988"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition",
+  "leanRef": "qou:QOU.SchurWeyl.TensorTower.tensor_tower_complete",
   "leanVerified": true,
   "text": "knot-eigenbasis-complete-proof.md",
   "leanSource": "knot-eigenbasis-complete-proof.lean",
