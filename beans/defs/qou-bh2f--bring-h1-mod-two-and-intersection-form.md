@@ -2,7 +2,7 @@
 # qou-bh2f
 $schema: bean/1.0.0
 title: 'Lean: H¹ of Bring''s {5,4} map over a ring with 2 = 0, and its cup form, is the theta model V₄ × V₄'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
