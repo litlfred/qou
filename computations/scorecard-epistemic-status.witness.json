@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T23:39:31.306371+00:00",
-  "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+  "computedAt": "2026-12-23T13:57:46.538256+00:00",
+  "commitSha": "2591cc04e26d67ff5ac06d9fd7bdf0141df00093",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "69a761281d82",
-  "scriptCommitSha": "ddbdefb88b8ca1f3a7acd90bc9aeb370aaae7577",
+  "scriptHash": "507540f69bf4",
+  "scriptCommitSha": "d27f020e0a69ec8471c02907b2b7bde31fd12523",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -181,7 +181,7 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
+        "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
         "conjectures": [],
@@ -252,7 +252,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -304,7 +304,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -433,7 +433,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -458,7 +458,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -536,7 +536,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -593,7 +593,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -657,7 +657,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -785,7 +785,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -842,7 +842,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -941,7 +941,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -991,7 +991,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1068,7 +1068,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1132,7 +1132,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1411,7 +1411,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1448,7 +1448,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1488,7 +1488,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1532,7 +1532,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1638,7 +1638,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1710,7 +1710,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1862,17 +1862,11 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
-        "basis_excerpt": "class SharedSpinIsospinElement",
-        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows",
-        "conjectures": [
-          {
-            "label": "conj:shared-spin-isospin-element",
-            "md": "folio/quantum-observable-universe/eightfold-way/shared-spin-isospin-element.md",
-            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement",
-            "title": "One spin-isospin element for the magnetic and axial channels"
-          }
-        ],
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonTwoSectorState.lean",
+        "basis_excerpt": "theorem twoSector_reads_one_G",
+        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on reading the magnetic current as the undeformed one-body operator sum_i e_i sigma_z (def:constituent-magnetic-moment), whose neutron element is -G; not on conj:shared-spin-isospin-element, whose neutron element is -q^2 G [owner 2026-12-23]; both_close_iff shows one G cannot close this row and the axial row",
+        "conjectures": [],
+        "conjecture_missing": "reading the magnetic current as the undeformed one-body operator of def:constituent-magnetic-moment",
         "depends_on": [
           {
             "row": "g_a_zero",
@@ -2479,6 +2473,7 @@
     "conditional_without_paper_conjecture": [
       "m_tau_over_m_e",
       "charge_Q",
+      "mu_p_mu_n",
       "bbn_mass5_gap",
       "bbn_mass8_gap",
       "fusion_li6_sign",

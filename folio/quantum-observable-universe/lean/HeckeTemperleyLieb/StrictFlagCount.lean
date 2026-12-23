@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.HyperplaneCount
+import HeckeTemperleyLieb.FreeFlag
 import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.StandardYoungTableauBot
 
@@ -14,6 +15,7 @@ The Jordan type `λ` of `N` on `W` is recorded by the column lengths of `λ`:
 `dim N^j W − dim N^{j+1} W = λ'_j` (`JType`). We prove
 
 * `strictFlag_cols`: for `m = (λ'_0, λ'_1, …)` there is exactly one strict flag, `U_j = N^j W`;
+  (over any commutative ring this is `freeFlag_cols`);
 * `card_fullFlag`: over a field with `q` elements the number of complete flags is
   `f^λ q^{n(λ)} + O(q^{n(λ) − 1})`, uniformly in the field, where `f^λ` is the number of
   standard Young tableaux and `n(λ) = ∑ i λ_i`.
@@ -47,64 +49,34 @@ def JType (N : End F V) (W : Submodule F V) (c : ℕ → ℕ) : Prop :=
 
 variable (N : End F V)
 
-lemma map_pow_succ (W : Submodule F V) (j : ℕ) : W.map (N ^ (j + 1)) = (W.map (N ^ j)).map N := by
-  rw [pow_succ', ← Submodule.map_comp]; rfl
-
-lemma map_pow_succ' (W : Submodule F V) (j : ℕ) :
-    W.map (N ^ (j + 1)) = (W.map N).map (N ^ j) := by
-  rw [pow_succ, ← Submodule.map_comp]; rfl
-
-lemma map_pow_zero (W : Submodule F V) : W.map (N ^ 0) = W := by
-  rw [pow_zero]; exact Submodule.map_id W
-
-lemma map_pow_anti {W : Submodule F V} (hW : W.map N ≤ W) {i j : ℕ} (h : i ≤ j) :
-    W.map (N ^ j) ≤ W.map (N ^ i) := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact ((map_pow_succ' N W _).le.trans (Submodule.map_mono hW)).trans ih
-
 variable [FiniteDimensional F V]
 
+/-- Over a field, strict flags are the free strict flags of `FreeFlag`. -/
+lemma isStrictFlag_iff : ∀ (W : Submodule F V) (m : List ℕ) (l : List (Submodule F V)),
+    IsStrictFlag N W m l ↔ IsFreeFlag N W m l
+  | _, [], _ => Iff.rfl
+  | _, _ :: _, [] => Iff.rfl
+  | W, m :: μ, U :: l => by
+    rw [IsStrictFlag, IsFreeFlag, isStrictFlag_iff U μ l]
+    refine and_congr_left fun _ => and_congr_right fun _ => ⟨fun h => ?_, fun h => ⟨h.1, ?_⟩⟩
+    · exact (freeQuot_iff_finrank h.1 m).2 h.2
+    · exact (freeQuot_iff_finrank h.1 m).1 h
+
+/-- Over a field, the type by dimensions is the type by free quotients. -/
+lemma jType_iff_freeType {W : Submodule F V} (hW : W.map N ≤ W) (c : ℕ → ℕ) :
+    JType N W c ↔ FreeType N W c :=
+  and_congr_right fun _ => forall_congr' fun j =>
+    (freeQuot_iff_finrank (map_pow_anti N hW (Nat.le_succ j)) (c j)).symm
+
 /-- **The flag of a Jordan type is unique**: with codimensions the column lengths of the type,
-the only strict flag is `N W ≥ N² W ≥ …`. -/
+the only strict flag is `N W ≥ N² W ≥ …`. The case of a field of `freeFlag_cols`. -/
 theorem strictFlag_cols {W : Submodule F V} (hW : W.map N ≤ W) {c : ℕ → ℕ} (h : JType N W c) :
     ∀ (r j : ℕ) (_ : ∀ i, j + r ≤ i → c i = 0) (l : List (Submodule F V)),
       IsStrictFlag N (W.map (N ^ j)) ((List.range' j r).map c) l ↔
         l = (List.range' j r).map fun i => W.map (N ^ (i + 1)) := by
-  intro r
-  induction r with
-  | zero =>
-    intro j hc l
-    have hbot : W.map (N ^ j) = ⊥ := by
-      obtain ⟨s, hs⟩ := h.1
-      have hconst : ∀ i, finrank F (W.map (N ^ (j + i))) = finrank F (W.map (N ^ j)) := by
-        intro i
-        induction i with
-        | zero => rfl
-        | succ i ih => have := h.2 (j + i); rw [hc (j + i) (by omega)] at this; rw [← ih]; exact this
-      have h1 : W.map (N ^ (j + s)) = ⊥ :=
-        le_bot_iff.1 (hs ▸ map_pow_anti N hW (Nat.le_add_left s j))
-      have := hconst s
-      rw [h1, finrank_bot] at this
-      exact Submodule.finrank_eq_zero.1 this.symm
-    simp [IsStrictFlag, hbot]
-  | succ r ih =>
-    intro j hc l
-    rw [List.range'_succ, List.map_cons, List.map_cons]
-    cases l with
-    | nil => simp [IsStrictFlag]
-    | cons U l =>
-      rw [List.cons.injEq, IsStrictFlag]
-      constructor
-      · rintro ⟨⟨h1, h2, h3⟩, h4⟩
-        rw [← map_pow_succ] at h1
-        have hU : W.map (N ^ (j + 1)) = U :=
-          Submodule.eq_of_le_of_finrank_eq h1 (by have := h.2 j; omega)
-        rw [← hU] at h4
-        exact ⟨hU.symm, (ih (j + 1) (fun i hi => hc i (by omega)) l).1 h4⟩
-      · rintro ⟨rfl, h4⟩
-        exact ⟨⟨(map_pow_succ N W j).ge, map_pow_anti N hW (Nat.le_succ j), h.2 j⟩,
-          (ih (j + 1) (fun i hi => hc i (by omega)) l).2 h4⟩
+  intro r j hc l
+  rw [isStrictFlag_iff]
+  exact freeFlag_cols N hW ((jType_iff_freeType N hW c).1 h) r j hc l
 
 /-- There is exactly one strict flag whose codimensions are the column lengths. -/
 theorem flagCount_cols {W : Submodule F V} (hW : W.map N ≤ W) {c : ℕ → ℕ} (h : JType N W c)

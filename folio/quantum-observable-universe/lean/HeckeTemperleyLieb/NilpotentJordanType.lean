@@ -1,15 +1,20 @@
 import HeckeTemperleyLieb.StrictFlagCount
+import HeckeTemperleyLieb.NilpotentOverRing
 
 /-!
-# Jordan types of nilpotent endomorphisms, over any field
+# Jordan types of nilpotent endomorphisms over a field, by ranks
 
-With `JType` as in `StrictFlagCount` (the column lengths of the Jordan type):
+The Jordan form itself is proved over any ring in `NilpotentOverRing`. Here is what is special to
+fields: the ranks of the powers determine the class. With `JType` as in `StrictFlagCount` (the
+column lengths of the Jordan type):
 
-* `exists_jordanChains`: a nilpotent `N` on `W` has a spanning family `b (i, j)`, zero for
-  `i ≥ λ'_j`, with `N b(i, j) = b(i, j + 1)`;
+* `jType_iff_hasForm`: the type by ranks is the type of `NilpotentOverRing`;
 * `exists_equiv_of_jType`: two nilpotents of the same type are conjugate;
 * `exists_diagram`: every nilpotent has a Young diagram as its type;
-* `exists_nilpotent`: every Young diagram occurs.
+* `shift_rank`: the ranks of the powers of the shift, over any non-zero commutative ring.
+
+Over `ℤ` the first three fail: `e₂ ↦ e₁` and `e₂ ↦ 2 e₁` on `ℤ²` have the same ranks and are not
+conjugate, and the second has no Jordan form.
 -/
 
 open scoped BigOperators
@@ -29,131 +34,6 @@ lemma jType_anti {N : End F V} {W : Submodule F V} (hW : W.map N ≤ W) {c : ℕ
       finrank F (W.map N ⊔ Kj N W (j + 1) : Submodule F V) :=
     Submodule.finrank_mono (sup_le_sup_left (Kj_mono N W (Nat.le_succ j)) _)
   omega
-
-/-- **Jordan chains.** -/
-theorem exists_jordanChains (N : End F V) (s : ℕ) : ∀ (W : Submodule F V) (c : ℕ → ℕ),
-    W.map N ≤ W → W.map (N ^ s) = ⊥ → JType N W c →
-    ∃ b : ℕ × ℕ → V, (∀ i j, c j ≤ i → b (i, j) = 0) ∧ (∀ i j, N (b (i, j)) = b (i, j + 1)) ∧
-      span F (Set.range b) = W := by
-  induction s with
-  | zero =>
-    intro W c _ hs _
-    rw [map_pow_zero] at hs
-    refine ⟨fun _ => 0, fun _ _ _ => rfl, fun _ _ => map_zero N, ?_⟩
-    rw [hs, Submodule.span_eq_bot]
-    rintro _ ⟨_, rfl⟩; rfl
-  | succ s ih =>
-    intro W c hW hs hJ
-    have hJ' : JType N (W.map N) fun j => c (j + 1) :=
-      ⟨⟨s, by rw [← map_pow_succ', hs]⟩, fun j => by
-        rw [← map_pow_succ', ← map_pow_succ']; exact hJ.2 (j + 1)⟩
-    obtain ⟨b, hb0, hbN, hbs⟩ := ih (W.map N) _ (Submodule.map_mono hW)
-      (by rw [← map_pow_succ', hs]) hJ'
-    have hbmem : ∀ x, b x ∈ W.map N := fun x => hbs ▸ subset_span ⟨x, rfl⟩
-    choose u huW huN using fun i => hbmem (i, 0)
-    -- a complement `C` of `ker N ∩ N W` in `ker N ∩ W`
-    let K : Submodule F V := W ⊓ LinearMap.ker N
-    let K' : Submodule F V := W.map N ⊓ LinearMap.ker N
-    have hKK : K' ≤ K := inf_le_inf_right _ hW
-    obtain ⟨C, hC1, hC2⟩ : ∃ C : Submodule F V, K' ⊔ C = K ∧ finrank F K' + finrank F C =
-        finrank F K := by
-      obtain ⟨C, hC⟩ := Submodule.exists_isCompl (K'.submoduleOf K)
-      refine ⟨C.map K.subtype, ?_, ?_⟩
-      · have := congrArg (Submodule.map K.subtype) hC.sup_eq_top
-        rw [Submodule.map_sup, Submodule.map_subtype_top] at this
-        have hK' : (K'.submoduleOf K).map K.subtype = K' := by
-          show (K'.comap K.subtype).map K.subtype = K'
-          rw [map_comap_subtype, inf_eq_right.2 hKK]
-        rwa [hK'] at this
-      · rw [LinearEquiv.finrank_eq (equivMapOfInjective _ K.injective_subtype C).symm,
-          ← (submoduleOfEquivOfLe hKK).finrank_eq]
-        exact Submodule.finrank_add_eq_of_isCompl hC
-    have hKd : finrank F K = c 0 := by
-      have a := finrank_map_add W N
-      have b := hJ.2 0
-      rw [map_pow_zero, map_pow_succ', map_pow_zero] at b
-      change _ + finrank F K = _ at a
-      omega
-    have hKd' : finrank F K' = c 1 := by
-      have a := finrank_map_add (W.map N) N
-      have b := hJ'.2 0
-      rw [map_pow_zero, map_pow_succ', map_pow_zero] at b
-      change _ + finrank F K' = _ at a
-      dsimp only at b
-      rw [zero_add] at b
-      omega
-    have h10 : c 1 ≤ c 0 := jType_anti hW hJ (Nat.zero_le 1)
-    let B := finBasisOfFinrankEq F C (n := c 0 - c 1) (by omega)
-    let v : ℕ → V := fun i => if i < c 1 then u i else
-      if h : i - c 1 < c 0 - c 1 then (B ⟨i - c 1, h⟩ : V) else 0
-    let b' : ℕ × ℕ → V := fun x => Nat.casesOn x.2 (v x.1) fun j => b (x.1, j)
-    have hCK : C ≤ K := hC1 ▸ le_sup_right
-    have hvW : ∀ i, v i ∈ W := by
-      intro i
-      simp only [v]
-      split_ifs
-      · exact huW i
-      · exact (hCK (B _).2).1
-      · exact W.zero_mem
-    refine ⟨b', ?_, ?_, le_antisymm ?_ ?_⟩
-    · rintro i (_ | j) hi
-      · show v i = 0
-        simp only [v]
-        rw [if_neg (by omega), dif_neg (by omega)]
-      · exact hb0 i j hi
-    · rintro i (_ | j)
-      · show N (v i) = b (i, 0)
-        simp only [v]
-        split_ifs with h1 h2
-        · exact huN i
-        · rw [hb0 i 0 (by simpa using h1)]
-          exact (hCK (B _).2).2
-        · rw [hb0 i 0 (by simpa using h1), map_zero]
-      · exact hbN i j
-    · rw [Submodule.span_le]
-      rintro _ ⟨⟨i, _ | j⟩, rfl⟩
-      · exact hvW i
-      · exact hW (hbmem (i, j))
-    · -- spanning
-      set S := span F (Set.range b') with hS
-      have hbS : W.map N ≤ S := by
-        rw [← hbs, Submodule.span_le]
-        rintro _ ⟨⟨i, j⟩, rfl⟩
-        exact subset_span ⟨(i, j + 1), rfl⟩
-      have hCS : C ≤ S := by
-        have hBs := B.span_eq
-        have := congrArg (Submodule.map C.subtype) hBs
-        rw [Submodule.map_span, Submodule.map_subtype_top] at this
-        rw [← this, Submodule.span_le]
-        rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
-        refine subset_span ⟨(c 1 + i, 0), ?_⟩
-        show v (c 1 + i) = _
-        simp only [v]
-        rw [if_neg (by omega), dif_pos (by have := i.2; omega)]
-        have : (⟨c 1 + (i : ℕ) - c 1, by have := i.2; omega⟩ : Fin (c 0 - c 1)) = i :=
-          Fin.ext (by simp)
-        rw [this]; rfl
-      have hKS : K ≤ S := hC1 ▸ sup_le (inf_le_left.trans hbS) hCS
-      have hNS : W.map N ≤ S.map N := by
-        rw [← hbs, Submodule.span_le]
-        rintro _ ⟨⟨i, _ | j⟩, rfl⟩
-        · by_cases h1 : i < c 1
-          · refine ⟨v i, subset_span ⟨(i, 0), rfl⟩, ?_⟩
-            simp only [v]; rw [if_pos h1]; exact huN i
-          · rw [hb0 i 0 (by simpa using h1)]; exact Submodule.zero_mem _
-        · exact ⟨b (i, j), subset_span ⟨(i, j + 1), rfl⟩, hbN i j⟩
-      have hSW : S ≤ W := by
-        rw [hS, Submodule.span_le]
-        rintro _ ⟨⟨i, _ | j⟩, rfl⟩
-        · exact hvW i
-        · exact hW (hbmem (i, j))
-      intro w hw
-      obtain ⟨x, hx, hxw⟩ := hNS ⟨w, hw, rfl⟩
-      have : w - x ∈ K := ⟨W.sub_mem hw (hSW hx), by
-        show N (w - x) = 0
-        rw [map_sub, hxw, sub_self]⟩
-      have := S.add_mem (hKS this) hx
-      rwa [sub_add_cancel] at this
 
 omit [FiniteDimensional F V] in
 lemma jType_finrank {N : End F V} {W : Submodule F V} {c : ℕ → ℕ} (h : JType N W c) (j : ℕ) :
@@ -216,43 +96,6 @@ lemma jType_card {N : End F V} {μ : YoungDiagram} (h : JType N ⊤ μ.colLen) :
   rw [h2, finrank_bot, zero_add, sum_colLen_all μ (Nat.le_add_left _ _), finrank_top] at h1
   exact h1
 
-/-- **A Jordan basis**, indexed by the cells of the type: `N` moves each cell one column on. -/
-theorem exists_jordanBasis {N : End F V} {μ : YoungDiagram} (h : JType N ⊤ μ.colLen) :
-    ∃ b : Basis μ.cells F V, ∀ x : μ.cells,
-      N (b x) = if hx : (x.1.1, x.1.2 + 1) ∈ μ.cells then b ⟨_, hx⟩ else 0 := by
-  obtain ⟨s, hs⟩ := h.1
-  obtain ⟨b, h0, hN, hsp⟩ := exists_jordanChains N s ⊤ _ le_top hs h
-  have hz : ∀ x, x ∉ μ.cells → b x = 0 := fun x hx => h0 x.1 x.2 (by
-    by_contra hlt
-    exact hx ((YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_colLen.2 (by omega))))
-  have hsp' : ⊤ ≤ span F (Set.range fun x : μ.cells => b x) := by
-    rw [← hsp, Submodule.span_le]
-    rintro _ ⟨x, rfl⟩
-    by_cases hx : x ∈ μ.cells
-    · exact subset_span ⟨⟨x, hx⟩, rfl⟩
-    · rw [hz x hx]; exact Submodule.zero_mem _
-  refine ⟨basisOfTopLeSpanOfCardEqFinrank _ hsp' (by rw [Fintype.card_coe, jType_card h]),
-    fun x => ?_⟩
-  rw [coe_basisOfTopLeSpanOfCardEqFinrank]
-  split_ifs with hx
-  · exact hN _ _
-  · exact (hN _ _).trans (hz _ hx)
-
-/-- **Nilpotents of the same type are conjugate.** -/
-theorem exists_equiv_of_jType {N N' : End F V} {μ : YoungDiagram} (h : JType N ⊤ μ.colLen)
-    (h' : JType N' ⊤ μ.colLen) : ∃ e : V ≃ₗ[F] V, ∀ v, e (N v) = N' (e v) := by
-  obtain ⟨b, hb⟩ := exists_jordanBasis h
-  obtain ⟨b', hb'⟩ := exists_jordanBasis h'
-  let e := b.equiv b' (Equiv.refl _)
-  refine ⟨e, fun v => ?_⟩
-  have : e.toLinearMap ∘ₗ N = N' ∘ₗ e.toLinearMap := b.ext fun x => by
-    show e (N (b x)) = N' (e (b x))
-    rw [Basis.equiv_apply, Equiv.refl_apply, hb, hb']
-    split_ifs with hx
-    · rw [Basis.equiv_apply, Equiv.refl_apply]
-    · exact map_zero e
-  exact LinearMap.congr_fun this v
-
 /-- **Every nilpotent has a type.** -/
 theorem exists_diagram {N : End F V} (hN : IsNilpotent N) :
     ∃ μ : YoungDiagram, JType N ⊤ μ.colLen := by
@@ -293,28 +136,8 @@ theorem exists_diagram {N : End F V} (hN : IsNilpotent N) :
     omega
   exact ⟨μ, hμ ▸ hc⟩
 
-/-- The shift on functions on the cells of `μ`: `(N f)(i, j) = f(i, j + 1)`. -/
-def shift (F : Type) [Field F] (μ : YoungDiagram) : End F (μ.cells → F) where
-  toFun f x := if hx : (x.1.1, x.1.2 + 1) ∈ μ.cells then f ⟨_, hx⟩ else 0
-  map_add' f g := by funext x; dsimp only [Pi.add_apply]; split_ifs <;> simp
-  map_smul' a f := by funext x; dsimp only [Pi.smul_apply, RingHom.id_apply]; split_ifs <;> simp
-
-lemma shift_pow (μ : YoungDiagram) (j : ℕ) (f : μ.cells → F) (x : μ.cells) :
-    (shift F μ ^ j) f x = if hx : (x.1.1, x.1.2 + j) ∈ μ.cells then f ⟨_, hx⟩ else 0 := by
-  induction j generalizing x with
-  | zero => rw [pow_zero, dif_pos (show (x.1.1, x.1.2 + 0) ∈ μ.cells from x.2)]; rfl
-  | succ j ih =>
-    rw [pow_succ', Module.End.mul_apply]
-    show (if hx : _ then _ else _) = _
-    by_cases h1 : (x.1.1, x.1.2 + 1) ∈ μ.cells
-    · rw [dif_pos h1, ih]
-      simp only [add_assoc, add_comm 1 j]
-    · rw [dif_neg h1, dif_neg fun h => h1 ?_]
-      exact (YoungDiagram.mem_cells _).2 (μ.up_left_mem le_rfl (by omega)
-        ((YoungDiagram.mem_cells _).1 h))
-
 /-- `ker N^j` for the shift has a coordinate for each cell in the first `j` columns. -/
-lemma finrank_ker_shift (μ : YoungDiagram) (j : ℕ) :
+lemma finrank_ker_shift {F : Type} [CommRing F] [Nontrivial F] (μ : YoungDiagram) (j : ℕ) :
     finrank F (LinearMap.ker (shift F μ ^ j)) = ∑ i ∈ Finset.range j, μ.colLen i := by
   let I : Set μ.cells := {x | x.1.2 < j}
   have hker : LinearMap.ker (shift F μ ^ j) =
@@ -349,12 +172,46 @@ lemma finrank_ker_shift (μ : YoungDiagram) (j : ℕ) :
   · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hx
     exact ⟨⟨x, h1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _, h2⟩, rfl⟩
 
-/-- **Every Young diagram is the type of a nilpotent**, given by the ranks of its powers. -/
-theorem shift_rank (μ : YoungDiagram) (j : ℕ) :
+/-- **Every Young diagram is the type of a nilpotent**, given by the ranks of its powers, over any
+non-zero commutative ring. -/
+theorem shift_rank {F : Type} [CommRing F] [Nontrivial F] (μ : YoungDiagram) (j : ℕ) :
     finrank F (LinearMap.range (shift F μ ^ j)) + ∑ i ∈ Finset.range j, μ.colLen i =
       μ.cells.card := by
-  rw [← finrank_ker_shift (F := F), LinearMap.finrank_range_add_finrank_ker,
-    finrank_fintype_fun_eq_card, Fintype.card_coe]
+  let I : Set μ.cells := {x | (x.1.1, x.1.2 + j) ∈ μ.cells}
+  have hran : LinearMap.range (shift F μ ^ j) =
+      ⨅ i ∈ Iᶜ, LinearMap.ker (LinearMap.proj i : (μ.cells → F) →ₗ[F] F) := by
+    ext f
+    simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.proj_apply]
+    constructor
+    · rintro ⟨g, rfl⟩ x hx
+      rw [shift_pow]
+      exact dif_neg hx
+    · intro h
+      refine ⟨fun y => if hy : j ≤ y.1.2 then f ⟨(y.1.1, y.1.2 - j), (YoungDiagram.mem_cells _).2
+        (μ.up_left_mem le_rfl (Nat.sub_le _ _) ((YoungDiagram.mem_cells _).1 y.2))⟩ else 0, ?_⟩
+      funext x
+      rw [shift_pow]
+      by_cases hx : (x.1.1, x.1.2 + j) ∈ μ.cells
+      · rw [dif_pos hx, dif_pos (show j ≤ x.1.2 + j from Nat.le_add_left _ _)]
+        exact congrArg f (Subtype.ext (Prod.ext rfl (Nat.add_sub_cancel _ _)))
+      · rw [dif_neg hx]; exact (h x hx).symm
+  rw [hran, (LinearMap.iInfKerProjEquiv F (fun _ : μ.cells => F) (I := I) (J := Iᶜ)
+    disjoint_compl_right (by rw [Set.union_compl_self])).finrank_eq, finrank_fintype_fun_eq_card,
+    sum_colLen, ← Finset.filter_card_add_filter_neg_card_eq_card (s := μ.cells) (fun x => x.2 < j),
+    add_comm]
+  congr 1
+  rw [Fintype.card_subtype]
+  refine Finset.card_bij (fun x _ => (x.1.1, x.1.2 + j)) (fun x hx => ?_) (fun x _ y _ h => ?_)
+    fun y hy => ?_
+  · exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hx).2, not_lt.2 (Nat.le_add_left _ _)⟩
+  · have h' := Prod.ext_iff.1 h
+    exact Subtype.ext (Prod.ext h'.1 (Nat.add_right_cancel h'.2))
+  · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hy
+    have he : (y.1, y.2 - j + j) = y := Prod.ext rfl (Nat.sub_add_cancel (not_lt.1 h2))
+    refine ⟨⟨(y.1, y.2 - j), (YoungDiagram.mem_cells _).2 (μ.up_left_mem le_rfl (Nat.sub_le _ _)
+      ((YoungDiagram.mem_cells _).1 h1))⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, he⟩
+    show (y.1, y.2 - j + j) ∈ μ.cells
+    rw [he]; exact h1
 
 /-- The rank form of a type. -/
 theorem jType_iff_rank {N : End F V} {μ : YoungDiagram} (hμ : μ.cells.card = finrank F V) :
@@ -376,5 +233,58 @@ theorem jType_iff_rank {N : End F V} {μ : YoungDiagram} (hμ : μ.cells.card = 
       rw [Finset.sum_range_succ] at b
       rw [Submodule.map_top, Submodule.map_top]
       omega
+
+/-- The dimension of `N^j V ∩ ker N`. -/
+lemma finrank_jKer {N : End F V} {c : ℕ → ℕ} (h : JType N ⊤ c) (j : ℕ) :
+    finrank F (JKer N j) = c j := by
+  have a := finrank_map_add ((⊤ : Submodule F V).map (N ^ j)) N
+  have b := h.2 j
+  rw [map_pow_succ] at b
+  rw [Submodule.map_top] at a b
+  change _ + finrank F (JKer N j) = _ at a
+  omega
+
+/-- The number of blocks of size `j + 1`. -/
+lemma finrank_blocks {N : End F V} {c : ℕ → ℕ} (h : JType N ⊤ c) (j : ℕ) :
+    finrank F (Blocks N j) = c j - c (j + 1) := by
+  have a := Submodule.finrank_quotient_add_finrank ((JKer N (j + 1)).submoduleOf (JKer N j))
+  rw [(submoduleOfEquivOfLe (jKer_succ_le N j)).finrank_eq, finrank_jKer h, finrank_jKer h] at a
+  change finrank F (Blocks N j) + _ = _ at a
+  omega
+
+/-- **The type by ranks is the type of the Jordan form**, over a field. -/
+theorem jType_iff_hasForm {N : End F V} {μ : YoungDiagram} (hμ : μ.cells.card = finrank F V) :
+    JType N ⊤ μ.colLen ↔ HasForm N μ := by
+  constructor
+  · intro h
+    have hN : IsNilpotent N := by
+      obtain ⟨s, hs⟩ := h.1
+      rw [Submodule.map_top] at hs
+      exact ⟨s, LinearMap.range_eq_bot.1 hs⟩
+    refine (hasForm_iff hN μ).2 fun j => ⟨LinearEquiv.ofFinrankEq _ _ ?_⟩
+    rw [finrank_blocks h, finrank_fintype_fun_eq_card, card_rowsOf]
+  · rintro ⟨e, he⟩
+    refine (jType_iff_rank hμ).2 fun j => ?_
+    rw [← hμ, ← shift_rank (F := F) μ j]
+    congr 1
+    have hp : ∀ v, e ((N ^ j) v) = (shift F μ ^ j) (e v) := by
+      induction j with
+      | zero => intro v; rfl
+      | succ j ih => intro v; rw [pow_succ, pow_succ, Module.End.mul_apply, ih, he]; rfl
+    have hr : (LinearMap.range (N ^ j)).map e.toLinearMap = LinearMap.range (shift F μ ^ j) := by
+      ext y
+      constructor
+      · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
+        exact ⟨e x, (hp x).symm⟩
+      · rintro ⟨x, rfl⟩
+        exact ⟨_, ⟨e.symm x, rfl⟩, (hp _).trans (by rw [e.apply_symm_apply])⟩
+    rw [← hr]
+    exact (LinearEquiv.finrank_map_eq e _).symm
+
+/-- **Nilpotents of the same type are conjugate.** -/
+theorem exists_equiv_of_jType {N N' : End F V} {μ : YoungDiagram} (h : JType N ⊤ μ.colLen)
+    (h' : JType N' ⊤ μ.colLen) : ∃ e : V ≃ₗ[F] V, ∀ v, e (N v) = N' (e v) :=
+  exists_equiv_of_hasForm ((jType_iff_hasForm (jType_card h)).1 h)
+    ((jType_iff_hasForm (jType_card h')).1 h')
 
 end QOU.Springer

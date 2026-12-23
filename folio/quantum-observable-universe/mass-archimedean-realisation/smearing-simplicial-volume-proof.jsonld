@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-smearing-simplicial-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:smearing-simplicial-volume",
+  "kind": "proof",
+  "title": "Proof that smearing bounds the simplicial seminorm of a top class from above",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "leanRef": "qou:MathlibExt.Smearing.Straight.mul_gromovNorm_le",
+  "text": "smearing-simplicial-volume-proof.md",
+  "provenance": "authored"
+}
