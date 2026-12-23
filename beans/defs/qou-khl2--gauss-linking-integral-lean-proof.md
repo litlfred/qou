@@ -2,7 +2,7 @@
 # qou-khl2
 $schema: bean/1.0.0
 title: "Gauss's linking integral on R^3: integer, deformation invariant, crossing count (Lean proof)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T03:20:00Z
@@ -19,3 +19,5 @@ Not covered: the comparison with the homological linking number (intersection wi
 The owner has answered the card, and the pull request it approves, if any, is merged.
 
 2026-12-23 07:25Z: approved by litlfred (DR-2072), https://github.com/litlfred/qou/pull/18068 (issue 18067).
+
+Merged in https://github.com/litlfred/qou/pull/18068 on 2026-12-23.

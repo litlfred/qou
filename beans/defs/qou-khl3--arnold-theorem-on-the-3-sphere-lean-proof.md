@@ -2,7 +2,7 @@
 # qou-khl3
 $schema: bean/1.0.0
 title: "Arnold's theorem (helicity is the mean asymptotic linking number) on S^3 with any volume form: Lean proof"
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T03:55:00Z
@@ -23,3 +23,5 @@ Open: that the shortest geodesics of a Riemannian metric (Khesin 2003, Section 3
 The owner has answered the card, and the pull request it approves, if any, is merged.
 
 2026-12-23 07:25Z: approved by litlfred (DR-2072), https://github.com/litlfred/qou/pull/18068 (issue 18067).
+
+Merged in https://github.com/litlfred/qou/pull/18068 on 2026-12-23.

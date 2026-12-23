@@ -2,7 +2,7 @@
 # qou-khl1
 $schema: bean/1.0.0
 title: 'Khesin 2003, Theorem 2.5 (helicity is the mean asymptotic linking number) on R^3: Lean proof'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T02:20:00Z
@@ -21,3 +21,5 @@ The 3-sphere with any volume form is proved in qou-khl3. That Gauss's integral o
 The owner has answered the card, and the pull request it approves, if any, is merged.
 
 2026-12-23 07:25Z: approved by litlfred (DR-2072), https://github.com/litlfred/qou/pull/18068 (issue 18067).
+
+Merged in https://github.com/litlfred/qou/pull/18068 on 2026-12-23.
