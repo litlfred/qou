@@ -73,3 +73,5 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 - CyclotomicDegree + HasseDavenportRootOfUnity: ratio = 1 for p odd.
 - Open: the sign for p = 2 (needs second-order information); assembly over ℂ; Frobenius-invariant primitive ψ; reindexing c mod K, ρ = τ^{Ke}.
 - Gross–Koblitz thread confirmed (04:24Z) HD is this thread's; GK there is prime-field and analytic.
+
+- 2026-12-23 05:05Z: odd characteristic PROVED in Lean, standard axioms only. `HasseDavenport.hasse_Davenport_local` (local ring), `hasseDavenport_of_frob` (any char-0 domain), `hasseDavenport_complex` (ℂ, ringChar F ≠ 2), and `QOU…GammaGaussSpectralDual.hasseDavenportProduct_of_ringChar_ne_two`. Local branch `claude/hasse-davenport-stickelberger` (head b7676c4b7a), bundle at /mnt/project-files/hasse-davenport-lane/hasse-davenport-stickelberger.bundle (range b7b8dc177b..HEAD). Remaining: characteristic 2 sign (needs a mod-4 congruence), base-ring exceptions, gates, review, owner card. Waiting on the open-conjectures patch to land before any PR.
