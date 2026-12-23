@@ -144,27 +144,28 @@ def main() -> int:
     sol4 = lstsq(phi4, [logs[i] for i in idx])
     a4, p4, c04 = sol4[0], sol4[1], sol4[2]
 
-    c0_err = abs(float(c0_fit) - float(C0_EXACT))
-    vol_err = abs(float(a4 * 2 * mp.pi) - float(VOL_4_1)) / float(VOL_4_1)
+    c0_err = abs(c0_fit - C0_EXACT)
+    vol_err = abs(a4 * 2 * mp.pi - VOL_4_1) / VOL_4_1
     print(f"\n── Vol-fixed fit, {KMAX} × 1/N terms (tail N≥{tail_lo}, N_max={Ns[-1]}) ──")
     print(f"  power p   = {mp.nstr(p_fit, 12)}   (exact 3/2)")
-    print(f"  c₀        = {mp.nstr(c0_fit, 12)}   (exact {mp.nstr(C0_EXACT,12)}, err {c0_err:.2e})")
+    print(f"  c₀        = {mp.nstr(c0_fit, 12)}   (exact {mp.nstr(C0_EXACT,12)}, err {float(c0_err):.2e})")
     print(f"── free-slope cross-check ──")
-    print(f"  a·2π      = {mp.nstr(a4*2*mp.pi, 14)} (Vol {mp.nstr(VOL_4_1,14)}, rel {vol_err:.2e})")
+    print(f"  a·2π      = {mp.nstr(a4*2*mp.pi, 14)} (Vol {mp.nstr(VOL_4_1,14)}, rel {float(vol_err):.2e})")
     print(f"  power p   = {mp.nstr(p4, 12)}")
     print(f"  c₀        = {mp.nstr(c04, 12)}")
 
     # torsion readout on the KNOWN case: |τ_adj| = exp(2·c₀)  (this normalization)
     tau_measured = mp.e ** (2 * c0_fit)
-    tau_err = abs(float(tau_measured) - float(TAU_ADJ_4_1))
+    tau_err = abs(tau_measured - TAU_ADJ_4_1)
     print(f"\n  |τ_adj(4₁)| = exp(2c₀) = {mp.nstr(tau_measured, 12)}")
-    print(f"              1/√3      = {mp.nstr(TAU_ADJ_4_1, 12)}   (err {tau_err:.2e})")
+    print(f"              1/√3      = {mp.nstr(TAU_ADJ_4_1, 12)}   (err {float(tau_err):.2e})")
 
-    validated = (c0_err < 1e-6 and abs(float(p_fit) - 1.5) < 1e-5
-                 and vol_err < 1e-8 and tau_err < 1e-6)
+    p_err = abs(p_fit - mp.mpf(3) / 2)
+    validated = (c0_err < mp.mpf("1e-6") and p_err < mp.mpf("1e-5")
+                 and vol_err < mp.mpf("1e-8") and tau_err < mp.mpf("1e-6"))
     print(f"\nVERDICT: pipeline {'VALIDATED' if validated else 'NOT validated'} on 4₁ "
-          f"(c₀ err {c0_err:.1e}, p−3/2 {abs(float(p_fit)-1.5):.1e}, Vol rel {vol_err:.1e}, "
-          f"τ err {tau_err:.1e}) — "
+          f"(c₀ err {float(c0_err):.1e}, p−3/2 {float(p_err):.1e}, Vol rel {float(vol_err):.1e}, "
+          f"τ err {float(tau_err):.1e}) — "
           f"{'Borromean c₀ extraction trustworthy' if validated else 'investigate'}.")
 
     script_path = Path(__file__).resolve()
@@ -192,8 +193,11 @@ def main() -> int:
             "fit_vol_fixed": {"power_p": mp.nstr(p_fit,16), "c0": mp.nstr(c0_fit,16)},
             "fit_free_slope": {"vol_from_slope": mp.nstr(a4*2*mp.pi,16),
                                 "power_p": mp.nstr(p4,16), "c0": mp.nstr(c04,16)},
-            "c0_abs_err": c0_err, "vol_rel_err": vol_err,
-            "tau_adj_measured": mp.nstr(tau_measured,16), "tau_adj_exact_1_over_sqrt3": mp.nstr(TAU_ADJ_4_1,16), "tau_abs_err": tau_err,
+            "c0_abs_err": mp.nstr(c0_err, 30),
+            "vol_rel_err": mp.nstr(vol_err, 30),
+            "tau_adj_measured": mp.nstr(tau_measured,16),
+            "tau_adj_exact_1_over_sqrt3": mp.nstr(TAU_ADJ_4_1,16),
+            "tau_abs_err": mp.nstr(tau_err, 30),
             "pipeline_validated": bool(validated),
         },
     }

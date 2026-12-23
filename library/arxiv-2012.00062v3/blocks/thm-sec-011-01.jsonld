@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-011-31-the-41-knot-when-u0.md (p. 12-17)",
     "claim_id": "arxiv-2012.00062v3#theorem:9",
-    "lean_status": "stated"
+    "lean_status": "proved-here"
   }
 }

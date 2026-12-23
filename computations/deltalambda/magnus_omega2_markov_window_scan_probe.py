@@ -59,7 +59,6 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 WORK_DPS: int = 95
 OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 GRID: int = 4000
 BISECT_STEPS: int = 320
@@ -118,7 +117,6 @@ def peval(p: Poly, z: mp.mpf) -> mp.mpf:
 
 def main() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
     t0_ns = time.perf_counter_ns()
     results: list[dict[str, Any]] = []
     upstream_records: list[dict[str, Any]] = []

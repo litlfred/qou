@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations",
-    "path": "folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-polyjets-and-q-perturbations",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-polyjets-and-q-perturbations"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/transfer-matrix-difference-equation",
-    "path": "folio/quantum-observable-universe/mass-theory/transfer-matrix-difference-equation"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-matrix-difference-equation",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-matrix-difference-equation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
