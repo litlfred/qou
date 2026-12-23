@@ -109,6 +109,40 @@
         "reviewed_at": "2026-12-07T20:10:28.021Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "y_lambda_closed_form_wenzl_bridge over a field with q generic: q z_r = Q^r(1-Q)/(1-Q^r); the level r is unique; every Markov trace at z_r is Σ_λ (s_λ(1,…,Q^{r-1}) / Σ_μ d_μ s_μ) χ_λ. Statement unchanged; proof steps now use mul_div lemmas instead of field_simp."
+      },
+      {
+        "field_hash": {
+          "md": "08b80cc8d294",
+          "ts": "e17eca8c20bd",
+          "lean": "4e746fd5688b",
+          "lean_statement": "ef6efde91690"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "markov_coefficient_iff in QOU/MassTheory/MarkovTraceClosedForm.lean, y-lambda-closed-form-wenzl-bridge.md and -proof.md",
+        "notes": "Same statement: over a commutative ring with q and 1-q^m units and X(1-Q+qz)=qz, the coefficients are determined by the trace and equal the normalised hook-content product; hookContent_level gives the Schur polynomial at X=Q^r. Same route: uniqueness of the trace, weights at integer levels by adding a box, interpolation in z over the universal ring, projectors for uniqueness of the coefficients."
+      },
+      {
+        "field_hash": {
+          "md": "08b80cc8d294",
+          "ts": "e17eca8c20bd",
+          "lean": "4e746fd5688b",
+          "lean_statement": "ef6efde91690"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "markov_coefficient_iff in QOU/MassTheory/MarkovTraceClosedForm.lean, y-lambda-closed-form-wenzl-bridge.md and -proof.md",
+        "notes": "Same statement: over a commutative ring with q and 1-q^m units and X(1-Q+qz)=qz, the coefficients are determined by the trace and equal the normalised hook-content product; hookContent_level gives the Schur polynomial at X=Q^r. Same route: uniqueness of the trace, weights at integer levels by adding a box, interpolation in z over the universal ring, projectors for uniqueness of the coefficients."
       }
     ],
     "milnor-amalgamated-flow": [
