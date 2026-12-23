@@ -341,9 +341,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "BraidKnotOctonion/MolienFakeDegree.lean": {
-   "field-tactic": 3
-  },
   "BraidKnotOctonion/MolienSymmetrisingTrace.lean": {
    "field-class": 2,
    "field-tactic": 2
@@ -769,9 +766,6 @@
   },
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
-   "field-tactic": 1
   },
   "HeckeTemperleyLieb/QHookDimension.lean": {
    "field-class": 1
