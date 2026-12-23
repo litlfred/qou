@@ -159,6 +159,7 @@ import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.JucysMurphyMoments
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
+import BraidKnotOctonion.TemperleyLiebCommutantSL2
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
 import BraidKnotOctonion.RamificationParityMonodromy
