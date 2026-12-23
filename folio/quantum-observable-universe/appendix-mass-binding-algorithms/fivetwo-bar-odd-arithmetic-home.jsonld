@@ -12,9 +12,10 @@
   ],
   "label": "rem:fivetwo-bar-odd-arithmetic-home",
   "kind": "remark",
-  "title": "The bar-odd channel of $5_2$ is confined to the $\\sqrt{-23}$ line, and chirality is why the question is asked on $5_2$ rather than $4_1$",
+  "title": "The bar-odd channel of $5_2$ is confined to $\\mathbb{Q}(\\xi_3)\\cdot\\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",

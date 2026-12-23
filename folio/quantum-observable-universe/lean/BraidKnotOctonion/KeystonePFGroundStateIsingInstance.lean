@@ -15,7 +15,7 @@ set_option autoImplicit false
 [`KeystonePerronFrobeniusGroundState.lean`](KeystonePerronFrobeniusGroundState.lean)
 encodes Perron–Frobenius / Ocneanu–Wenzl up-to-scale uniqueness as a §3b-cond
 `Prop`-class and ships a `Unit`-block (`1 × 1`) model. This file inhabits the
-class over any ordered field `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`
+class over any ordered field `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
 (zero `ℝ` completion or `Real.sqrt` imports, §7c) with two multi-block McKay /
 fusion graphs:
 
@@ -37,7 +37,7 @@ namespace QOU.BraidKnot.Keystone
 
 section Ising
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The `SU(2)₂` fundamental fusion operator: the path-graph `A₃` adjacency over `R`. -/
 def isingN : Matrix (Fin 3) (Fin 3) R :=
@@ -50,7 +50,7 @@ def isingD (s2 : R) : Fin 3 → R := ![1, s2, 1]
 def isingRho (s2 : R) : R := s2
 
 /-- The `SU(2)₂` (Ising) instance of `PerronFrobeniusGroundState` over any ordered
-field carrying a positive square root `s2` of `2`. -/
+commutative ring carrying a positive square root `s2` of `2`. -/
 theorem instIsingPFGroundState (s2 : R) (hs2_pos : 0 < s2) (hs2_sq : s2 ^ 2 = 2) :
     PerronFrobeniusGroundState (isingN (R := R)) (isingRho s2) (isingD s2) where
   N_nonneg i j := by
@@ -82,7 +82,7 @@ end Ising
 
 section AffineD4
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The affine `D₄^{(1)}` (`K_{1,4}` star) McKay adjacency matrix on `5` vertices. -/
 def affineD4N : Matrix (Fin 5) (Fin 5) R :=
@@ -96,7 +96,7 @@ def affineD4N : Matrix (Fin 5) (Fin 5) R :=
 def affineD4D : Fin 5 → R := ![2, 1, 1, 1, 1]
 
 /-- Unconditional multi-block `PerronFrobeniusGroundState` instance over every ordered
-field `R` (including `ℚ`), realized on the `5`-block affine `D₄^{(1)}` star graph with
+commutative ring `R` (including `ℤ`), realized on the `5`-block affine `D₄^{(1)}` star graph with
 rational Frobenius eigenvalue `2` and non-constant positive weights `(2, 1, 1, 1, 1)`. -/
 instance instAffineD4PFGroundState :
     PerronFrobeniusGroundState (affineD4N (R := R)) (2 : R) (affineD4D (R := R)) where

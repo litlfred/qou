@@ -60,7 +60,7 @@ lemma pt_open (h0 : 0 < τ) (h1 : τ < 1) : pt a b τ ∈ openSegment ℝ a b :=
 
 /-- A triangle that is seen by two affine functionals is not degenerate. -/
 lemma frame_of {f g : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ}
-    (h : (f v - f u) * (g w - g u) - (f w - f u) * (g v - g u) ≠ 0) : Frame u v w := by
+    (h : (f v - f u) * (g w - g u) - (f w - f u) * (g v - g u) ≠ 0) : Frame ℝ u v w := by
   intro s t e
   have el : ∀ (F : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ), s * (F v - F u) + t * (F w - F u) = 0 := fun F => by
     have e1 : F.linear (s • (v - u) + t • (w - u)) = 0 := by rw [e, map_zero]

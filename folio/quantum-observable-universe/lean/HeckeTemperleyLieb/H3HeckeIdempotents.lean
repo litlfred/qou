@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
 
@@ -31,7 +30,7 @@ with q-dimension sum matching the regular representation
 
 **Base ring (§7c).** All content here is algebraic in `q`: the scalar
 invariants are rational functions of `q`, so the file is stated over a
-generic field `{R : Type*} [Field R]` (e.g. `ℚ(q)`), never specialised
+generic commutative ring `R` (e.g. `ℚ(q)`), never specialised
 to `ℝ`. There is no archimedean construct (no ordering, no `Real.*`);
 the substrate→archimedean evaluation at `q₀ ∈ ℝ` happens elsewhere.
 
@@ -40,7 +39,7 @@ LaTeX label: `rem:h3-hecke-idempotents`
 
 namespace QOU.BraidKnot
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## q-integers (local) -/
 
@@ -76,7 +75,7 @@ For n=3 with hook-lengths h(x):
 def dimQ_V3 (_q : R) : R := (1 : R)
 
 /-- q-dimension of `V_(2,1)` in H_3(q): `[2]_q = q + q⁻¹`. -/
-noncomputable def dimQ_V21 (q : R) : R := q + q⁻¹
+noncomputable def dimQ_V21 (q : R) : R := q + Ring.inverse q
 
 /-- q-dimension of `V_(1,1,1)` in H_3(q): `1`. -/
 def dimQ_V111 (_q : R) : R := (1 : R)
@@ -90,7 +89,7 @@ modulo the q-Plancherel weights `y_λ`. We record the simpler sum-of-
 dim_q identity:
 
   dim_q V_(3) + dim_q V_(2,1) + dim_q V_(1,1,1) = 2 + (q + q⁻¹)
-                                                  = q + q⁻¹ + 2
+                                                  = q + Ring.inverse q + 2
 
 This is a non-trivial substantive scalar identity in `q`. -/
 
@@ -98,7 +97,7 @@ This is a non-trivial substantive scalar identity in `q`. -/
 -- Ref: [wenzl1988] doi:10.1007/BF01239526
 /-- The sum of the three q-dimensions at H_3 equals `q + q⁻¹ + 2`. -/
 theorem dimQ_sum_H3 (q : R) :
-    dimQ_V3 q + dimQ_V21 q + dimQ_V111 q = q + q⁻¹ + 2 := by
+    dimQ_V3 q + dimQ_V21 q + dimQ_V111 q = q + Ring.inverse q + 2 := by
   unfold dimQ_V3 dimQ_V21 dimQ_V111
   ring
 
@@ -111,9 +110,9 @@ residual scalar is naturally `0` by the additive identity above. -/
 -- Ref: [leitner2026] rem:h3-hecke-idempotents
 -- Ref: [wenzl1988] doi:10.1007/BF01239526
 /-- The residual `(dim_q V_(3) + dim_q V_(2,1) + dim_q V_(1,1,1))
-    − (q + q⁻¹ + 2)` vanishes at every `q`. -/
+    − (q + Ring.inverse q + 2)` vanishes at every `q`. -/
 theorem qYoung_completeness_residual_H3 (q : R) :
-    (dimQ_V3 q + dimQ_V21 q + dimQ_V111 q) - (q + q⁻¹ + 2) = 0 := by
+    (dimQ_V3 q + dimQ_V21 q + dimQ_V111 q) - (q + Ring.inverse q + 2) = 0 := by
   rw [dimQ_sum_H3 q]
   ring
 
@@ -133,11 +132,11 @@ This is a concrete combinatorial assignment, not a vacuous Prop. -/
 def sigma_eigval_V3 (q : R) (_i : Fin 2) : R := q
 
 /-- σ_i eigenvalue on V_(1,1,1): always `-q⁻¹`. -/
-noncomputable def sigma_eigval_V111 (q : R) (_i : Fin 2) : R := -q⁻¹
+noncomputable def sigma_eigval_V111 (q : R) (_i : Fin 2) : R := -Ring.inverse q
 
 -- Ref: [leitner2026] rem:h3-hecke-idempotents
 -- Ref: [hoefsmit1974]
-omit [Field R] in
+omit [CommRing R] in
 /-- On V_(3), both generators have the same eigenvalue `q`. -/
 theorem sigma_eigval_V3_eq (q : R) (i : Fin 2) :
     sigma_eigval_V3 q i = q := rfl
@@ -146,7 +145,7 @@ theorem sigma_eigval_V3_eq (q : R) (i : Fin 2) :
 -- Ref: [hoefsmit1974]
 /-- On V_(1,1,1), both generators have the same eigenvalue `-q⁻¹`. -/
 theorem sigma_eigval_V111_eq (q : R) (i : Fin 2) :
-    sigma_eigval_V111 q i = -q⁻¹ := rfl
+    sigma_eigval_V111 q i = -Ring.inverse q := rfl
 
 /-! ## Status
 

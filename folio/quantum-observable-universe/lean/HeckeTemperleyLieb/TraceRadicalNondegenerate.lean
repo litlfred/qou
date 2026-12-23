@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Algebra.Equiv
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import HeckeTemperleyLieb.TemperleyLiebTower
 
 /-!
@@ -89,7 +90,7 @@ section Blocks
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {d : ι → Type*} [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)]
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The weighted block trace** `τ(a) = Σ_i y_i · tr(a_i)` on a finite product
 of matrix algebras.
@@ -113,7 +114,7 @@ with every weight nonzero, testing against `Pi.single j x` isolates one block an
 
 The weights are where the content is: this is the formal statement of "the trace
 sees every block". -/
-theorem weightedBlockTrace_traceRadical_eq_zero {y : ι → K} (hy : ∀ i, y i ≠ 0) :
+theorem weightedBlockTrace_traceRadical_eq_zero {y : ι → K} (hy : ∀ i, y i ∈ nonZeroDivisors K) :
     traceRadical (weightedBlockTrace (d := d) y) = {(0 : ∀ i, Matrix (d i) (d i) K)} := by
   ext a
   constructor
@@ -124,7 +125,7 @@ theorem weightedBlockTrace_traceRadical_eq_zero {y : ι → K} (hy : ∀ i, y i 
     rw [weightedBlockTrace, Finset.sum_eq_single j] at hb
     · have : y j * (a j * x).trace = 0 := by
         simpa [Pi.single_eq_same] using hb
-      exact (mul_eq_zero.mp this).resolve_left (hy j)
+      exact (mul_left_mem_nonZeroDivisors_eq_zero_iff (hy j)).mp this
     · intro i _ hij
       simp [Pi.single_eq_of_ne hij]
     · intro h
@@ -143,7 +144,7 @@ the identity of the `j`-th block, sitting at `j` and zero elsewhere.
 Stated so that `weightedBlockTrace_traceRadical_eq_zero`'s hypothesis is visibly
 load-bearing rather than decorative: with it the radical vanishes, without it —
 at any single index — it does not. -/
-theorem weightedBlockTrace_traceRadical_ne_zero {y : ι → K} {j : ι}
+theorem weightedBlockTrace_traceRadical_ne_zero [Nontrivial K] {y : ι → K} {j : ι}
     (hj : y j = 0) [Nonempty (d j)] :
     traceRadical (weightedBlockTrace (d := d) y)
       ≠ {(0 : ∀ i, Matrix (d i) (d i) K)} := by
@@ -197,20 +198,20 @@ section Packaged
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {d : ι → Type*} [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)]
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
 
 /-- **The shape the Temperley–Lieb application needs.**
 
 If `A` decomposes as a finite product of matrix algebras and `τ` is the weighted
 block trace pulled back along that decomposition, then `τ` has **zero radical**
-provided no weight vanishes.
+provided no weight is a zero divisor (over a field: no weight vanishes).
 
 Applied to `TL_n(δ)`: the two inputs are (i) the Wedderburn decomposition, still
 open, and (ii) `y_λ ≠ 0`, which `QOU.QBeta.TemperleyLiebTower.yw_pos` already
 supplies for `1 < q`. So this reduces the `⊇` half of
 `⟨relators⟩ = traceRadical tr_M` to the decomposition alone. -/
 theorem traceRadical_eq_zero_of_algEquiv_pi_matrix
-    (φ : A ≃ₐ[K] ∀ i, Matrix (d i) (d i) K) {y : ι → K} (hy : ∀ i, y i ≠ 0) :
+    (φ : A ≃ₐ[K] ∀ i, Matrix (d i) (d i) K) {y : ι → K} (hy : ∀ i, y i ∈ nonZeroDivisors K) :
     traceRadical (weightedBlockTrace (d := d) y ∘ φ) = {(0 : A)} := by
   rw [traceRadical_comp_algEquiv φ, weightedBlockTrace_traceRadical_eq_zero hy]
   ext a

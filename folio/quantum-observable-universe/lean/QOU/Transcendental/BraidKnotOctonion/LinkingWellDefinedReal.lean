@@ -35,8 +35,8 @@ lemma exists_edge_thickenings (h : Disjoint P.carrier Q.carrier) :
     intro i j
     have hd : Disjoint (P.edge i) (Q.edge j) :=
       h.mono (P.edge_subset_carrier i) (Q.edge_subset_carrier j)
-    obtain ⟨δ, hδ, hdd⟩ := hd.exists_thickenings (isCompact_segment' _ _)
-      (isCompact_segment' _ _).isClosed
+    obtain ⟨δ, hδ, hdd⟩ := hd.exists_thickenings (isCompact_segment₃ _ _)
+      (isCompact_segment₃ _ _).isClosed
     filter_upwards [Ioo_mem_nhdsGT hδ] with ε hε
     exact hdd.mono (thickening_mono hε.2.le _) (thickening_mono hε.2.le _)
   obtain ⟨ε, hε, hpos⟩ := ((Filter.eventually_all.2 fun i => Filter.eventually_all.2 (hev i)).and
