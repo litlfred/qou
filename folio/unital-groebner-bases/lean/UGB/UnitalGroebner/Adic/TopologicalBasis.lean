@@ -220,3 +220,160 @@ noncomputable def equivOfPrincipal (h : R) [IsAdicComplete (Ideal.span {h}) M]
   AdicCompletion.equivOfForallBijective _ φ (forall_bijective_of_principal h φ hreg h1)
 
 end UGB.Adic
+
+namespace AdicCompletion
+
+variable {R : Type*} [CommRing R] (J : Ideal R)
+variable {F M : Type*} [AddCommGroup F] [Module R F] [AddCommGroup M] [Module R M]
+
+/-- If `φ` is onto modulo `J`, it is onto `Jⁿ M` modulo `Jⁿ⁺¹ M`, from `Jⁿ F`. -/
+theorem exists_pow_smul_of_surjective (φ : F →ₗ[R] M)
+    (hs : ∀ m : M, ∃ x : F, m - φ x ∈ (J • ⊤ : Submodule R M)) (n : ℕ) {y : M}
+    (hy : y ∈ (J ^ n • ⊤ : Submodule R M)) :
+    ∃ x ∈ (J ^ n • ⊤ : Submodule R F), y - φ x ∈ (J ^ (n + 1) • ⊤ : Submodule R M) := by
+  refine Submodule.smul_induction_on
+    (p := fun y => ∃ x ∈ (J ^ n • ⊤ : Submodule R F), y - φ x ∈ (J ^ (n + 1) • ⊤ : Submodule R M))
+    hy ?_ ?_
+  · intro r hr y' _
+    obtain ⟨x', hx'⟩ := hs y'
+    refine ⟨r • x', Submodule.smul_mem_smul hr Submodule.mem_top, ?_⟩
+    rw [map_smul, ← smul_sub, pow_succ, Submodule.mul_smul]
+    exact Submodule.smul_mem_smul hr hx'
+  · rintro y₁ y₂ ⟨x₁, hx₁, h₁⟩ ⟨x₂, hx₂, h₂⟩
+    refine ⟨x₁ + x₂, Submodule.add_mem _ hx₁ hx₂, ?_⟩
+    rw [map_add, add_sub_add_comm]
+    exact Submodule.add_mem _ h₁ h₂
+
+/-- **Topological spanning, for any ideal `J`.** If `φ : F → M` is onto modulo `J`, then every
+element of `M` is the limit of `φ` of a `J`-adic Cauchy sequence: `of J M m` lies in the range
+of the completion of `φ`. No completeness or separatedness of `M` is needed for this. -/
+theorem of_mem_range_map_of_surjective (φ : F →ₗ[R] M)
+    (hs : ∀ m : M, ∃ x : F, m - φ x ∈ (J • ⊤ : Submodule R M)) (m : M) :
+    of J M m ∈ LinearMap.range (map J φ) := by
+  choose δ hδ hδ' using fun (n : ℕ) (y : M) (hy : y ∈ (J ^ n • ⊤ : Submodule R M)) =>
+    exists_pow_smul_of_surjective J φ hs n hy
+  let f : (n : ℕ) → {x : F // m - φ x ∈ (J ^ n • ⊤ : Submodule R M)} := fun n =>
+    Nat.rec ⟨0, by simp⟩ (fun n x => ⟨x.1 + δ n _ x.2, by
+      rw [map_add, ← sub_sub]; exact hδ' n _ x.2⟩) n
+  have hstep : ∀ n, (f (n + 1)).1 = (f n).1 + δ n _ (f n).2 := fun n => rfl
+  let s : AdicCauchySequence J F := AdicCauchySequence.mk J F (fun n => (f n).1) (by
+    intro n
+    show (f n).1 ≡ (f (n + 1)).1 [SMOD _]
+    rw [hstep, SModEq.sub_mem, sub_add_cancel_left, neg_mem_iff]
+    exact hδ n _ (f n).2)
+  refine ⟨mk J F s, ?_⟩
+  ext n
+  simp only [map_val_apply, mk_apply_coe, mkQ_apply,
+    LinearMap.reduceModIdeal_apply, of_apply]
+  rw [Submodule.Quotient.eq, ← neg_mem_iff, neg_sub]
+  exact (f n).2
+
+/-- **Step 2 in module form.** If `M` is `J`-adically complete and separated and `φ : F → M` is
+onto modulo `J`, then the completion of `φ`, read in `M`, is onto. -/
+theorem surjective_of_surjective_mod [IsAdicComplete J M] (φ : F →ₗ[R] M)
+    (hs : ∀ m : M, ∃ x : F, m - φ x ∈ (J • ⊤ : Submodule R M)) :
+    Function.Surjective ((LinearEquiv.ofBijective (of J M) (of_bijective J)).symm.toLinearMap ∘ₗ
+      (map J φ).restrictScalars R) := by
+  intro m
+  obtain ⟨x, hx⟩ := of_mem_range_map_of_surjective J φ hs m
+  refine ⟨x, ?_⟩
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
+    LinearEquiv.coe_coe]
+  rw [hx]
+  exact (LinearEquiv.ofBijective (of J M) (of_bijective J)).symm_apply_apply m
+
+end AdicCompletion
+
+namespace UGB.Adic
+
+variable {R : Type*} [CommRing R] (J : Ideal R)
+variable {M : Type*} [AddCommGroup M] [Module R M]
+
+/-- The `J`-adic closure of a submodule: `⋂ₙ (N + Jⁿ M)`. -/
+def adicClosure (N : Submodule R M) : Submodule R M := ⨅ n : ℕ, N ⊔ (J ^ n • ⊤ : Submodule R M)
+
+theorem le_adicClosure (N : Submodule R M) : N ≤ adicClosure J N :=
+  le_iInf fun _ => le_sup_left
+
+theorem mem_adicClosure_iff (N : Submodule R M) (x : M) :
+    x ∈ adicClosure J N ↔ ∀ n : ℕ, x ∈ N ⊔ (J ^ n • ⊤ : Submodule R M) := by
+  simp [adicClosure, Submodule.mem_iInf]
+
+theorem adicClosure_le_sup (N : Submodule R M) (n : ℕ) :
+    adicClosure J N ≤ N ⊔ (J ^ n • ⊤ : Submodule R M) :=
+  iInf_le _ n
+
+/-- The closure is closed. -/
+theorem adicClosure_adicClosure (N : Submodule R M) :
+    adicClosure J (adicClosure J N) = adicClosure J N := by
+  refine le_antisymm (le_iInf fun n => ?_) (le_adicClosure J _)
+  refine (iInf_le _ n).trans (sup_le (adicClosure_le_sup J N n) le_sup_right)
+
+theorem adicClosure_mono {N N' : Submodule R M} (h : N ≤ N') :
+    adicClosure J N ≤ adicClosure J N' :=
+  iInf_mono fun _ => sup_le_sup_right h _
+
+/-- In a quotient `M ⧸ N`, `Jⁿ • ⊤` is the image of `Jⁿ • ⊤`. -/
+theorem mem_smul_top_quotient (N : Submodule R M) (n : ℕ) (y : M ⧸ N) :
+    y ∈ (J ^ n • ⊤ : Submodule R (M ⧸ N)) ↔
+      ∃ a ∈ (J ^ n • ⊤ : Submodule R M), N.mkQ a = y := by
+  have : (J ^ n • ⊤ : Submodule R (M ⧸ N)) = (J ^ n • ⊤ : Submodule R M).map N.mkQ := by
+    rw [Submodule.map_smul'', Submodule.map_top, Submodule.range_mkQ]
+  rw [this, Submodule.mem_map]
+
+/-- A quotient of a `J`-adically precomplete module is precomplete. -/
+theorem isPrecomplete_quotient [IsPrecomplete J M] (N : Submodule R M) :
+    IsPrecomplete J (M ⧸ N) := by
+  refine ⟨fun f hf => ?_⟩
+  have hd : ∀ n, ∃ a ∈ (J ^ n • ⊤ : Submodule R M), N.mkQ a = f (n + 1) - f n := fun n => by
+    rw [← mem_smul_top_quotient]
+    have := hf (Nat.le_succ n)
+    rw [SModEq.sub_mem, ← neg_mem_iff, neg_sub] at this
+    exact this
+  choose a ha ha' using hd
+  obtain ⟨g₀, hg₀⟩ := N.mkQ_surjective (f 0)
+  let g : ℕ → M := fun n => g₀ + ∑ i ∈ Finset.range n, a i
+  have hg : ∀ n, N.mkQ (g n) = f n := by
+    intro n
+    induction n with
+    | zero => simp [g, hg₀]
+    | succ n ih =>
+      have : g (n + 1) = g n + a n := by simp [g, Finset.sum_range_succ, add_assoc]
+      rw [this, map_add, ih, ha', add_sub_cancel]
+  obtain ⟨L, hL⟩ := IsPrecomplete.prec (I := J) inferInstance (f := g) (by
+    refine (AdicCompletion.isAdicCauchy_iff (I := J) (M := M) g).mpr ?_
+    intro n
+    have : g (n + 1) = g n + a n := by simp [g, Finset.sum_range_succ, add_assoc]
+    rw [this, SModEq.sub_mem, sub_add_cancel_left, neg_mem_iff]
+    exact ha n)
+  refine ⟨N.mkQ L, fun n => ?_⟩
+  rw [← hg n]
+  have := hL n
+  rw [SModEq.sub_mem] at this ⊢
+  rw [← map_sub, mem_smul_top_quotient]
+  exact ⟨_, this, rfl⟩
+
+/-- A quotient by a closed submodule is `J`-adically separated. -/
+theorem isHausdorff_quotient (N : Submodule R M) (hN : adicClosure J N = N) :
+    IsHausdorff J (M ⧸ N) := by
+  refine ⟨fun y hy => ?_⟩
+  obtain ⟨x, rfl⟩ := N.mkQ_surjective y
+  rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, ← hN, mem_adicClosure_iff]
+  intro n
+  have := hy n
+  rw [SModEq.zero, mem_smul_top_quotient] at this
+  obtain ⟨a, ha, hax⟩ := this
+  have hxa : x - a ∈ N := by
+    rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_sub]
+    rw [Submodule.mkQ_apply] at hax
+    rw [hax]; exact sub_self _
+  have : x = (x - a) + a := by abel
+  rw [this]
+  exact Submodule.add_mem_sup hxa ha
+
+/-- A quotient of a `J`-adically complete module by a closed submodule is complete. -/
+theorem isAdicComplete_quotient [IsAdicComplete J M] (N : Submodule R M)
+    (hN : adicClosure J N = N) : IsAdicComplete J (M ⧸ N) :=
+  { isHausdorff_quotient J N hN, isPrecomplete_quotient J N with }
+
+end UGB.Adic
