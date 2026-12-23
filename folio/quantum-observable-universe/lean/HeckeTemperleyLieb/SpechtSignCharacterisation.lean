@@ -261,7 +261,6 @@ theorem exists_signVec_lift {V W : Type} [AddCommGroup V] [Module k V] [AddCommG
     (θ : V →ₗ[k] W) (hθ : ∀ g v, θ (ρ g v) = σ g (θ v)) (hs : Function.Surjective θ)
     (f : Fin n → ℕ) {w : W} (hw : w ∈ signVec σ f) (h0 : w ≠ 0) :
     ∃ v ∈ signVec ρ f, v ≠ 0 := by
-  classical
   obtain ⟨v, rfl⟩ := hs w
   let G : Finset (Perm (Fin n)) := Finset.univ.filter fun π => ∀ i, f (π i) = f i
   have hsg : ∀ π : Perm (Fin n), (Perm.sign π : ℤ) * (Perm.sign π : ℤ) = 1 := fun π => by

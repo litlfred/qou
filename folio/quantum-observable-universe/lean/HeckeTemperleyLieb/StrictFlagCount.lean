@@ -215,20 +215,25 @@ theorem jType_of_hypAt {W : Submodule F V} {c : ℕ → ℕ} (h : JType N W c)
 /-- Every hyperplane `U ≥ N W` lies in some `HypAt j`. -/
 theorem exists_hypAt {W : Submodule F V} {c : ℕ → ℕ} (h : JType N W c)
     {U : Submodule F V} (hU : U ∈ Hyper (W.map N) W) : ∃ j, U ∈ HypAt N W j := by
-  classical
   obtain ⟨s, hs⟩ := h.1
-  have hex : ∃ j, ¬ Kj N W j ≤ U := ⟨s, fun hK => by
+  have hsU : ¬ Kj N W s ≤ U := fun hK => by
     have : W ≤ U := fun x hx => hK ⟨hx, by
       have : (N ^ s) x ∈ W.map (N ^ s) := ⟨x, hx, rfl⟩
       rw [hs] at this
       exact this⟩
     have h1 := Submodule.finrank_mono this
     have h2 := hU.2.2
-    omega⟩
-  obtain ⟨j, hj⟩ : ∃ j, Nat.find hex = j + 1 := Nat.exists_eq_succ_of_ne_zero fun h0 =>
-    Nat.find_spec hex (by rw [h0, Kj_zero]; exact bot_le)
-  refine ⟨j, ⟨sup_le hU.1 (not_not.1 (Nat.find_min hex (by omega))), hU.2⟩, fun h' => ?_⟩
-  exact Nat.find_spec hex (hj ▸ le_sup_right.trans h'.1)
+    omega
+  -- the last `j` with `W ∩ ker N^j ≤ U`
+  obtain ⟨j, hj, hj'⟩ : ∃ j, Kj N W j ≤ U ∧ ¬ Kj N W (j + 1) ≤ U := by
+    by_contra hno
+    push_neg at hno
+    have hall : ∀ j, Kj N W j ≤ U := fun j => by
+      induction j with
+      | zero => rw [Kj_zero]; exact bot_le
+      | succ j ih => exact hno j ih
+    exact hsU (hall s)
+  exact ⟨j, ⟨sup_le hU.1 hj, hU.2⟩, fun h' => hj' (le_sup_right.trans h'.1)⟩
 
 omit [FiniteDimensional F V] in
 lemma hypAt_disjoint (W : Submodule F V) {i j : ℕ} (hij : i ≠ j) :
@@ -359,7 +364,6 @@ theorem card_fullFlag (n : ℕ) : ∀ μ : YoungDiagram, μ.cells.card = n → �
       |(flagCount N W (List.replicate n 1) : ℤ) -
           numStandardYoungTableaux μ * (Nat.card F : ℤ) ^ nStat μ| * Nat.card F ≤
         K * (Nat.card F : ℤ) ^ nStat μ := by
-  classical
   induction n with
   | zero =>
     intro μ hμ
@@ -394,38 +398,41 @@ theorem card_fullFlag (n : ℕ) : ∀ μ : YoungDiagram, μ.cells.card = n → �
       have := Finite.one_lt_card (α := F); push_cast [this.le]; rfl
     set q : ℤ := (Nat.card F : ℤ) with hqdef
     -- split the hyperplanes by the corner they remove
+    have hdisj : ∀ x ∈ cornerCells μ, ∀ y ∈ cornerCells μ, x ≠ y →
+        Disjoint (Set.toFinite (HypAt N W x.2)).toFinset
+          (Set.toFinite (HypAt N W y.2)).toFinset := by
+      intro x hx y hy hxy
+      have hx' := colLen_of_corner ((mem_cornerCells μ x).1 hx)
+      have hy' := colLen_of_corner ((mem_cornerCells μ y).1 hy)
+      have hne : x.2 ≠ y.2 := fun h => hxy (Prod.ext (by rw [h] at hx'; omega) h)
+      rw [Set.Finite.disjoint_toFinset]
+      exact hypAt_disjoint N W hne
     have hsplit : (flagCount N W (List.replicate (n + 1) 1) : ℤ) =
         ∑ x ∈ cornerCells μ, ∑ U ∈ (Set.toFinite (HypAt N W x.2)).toFinset,
           (flagCount N U (List.replicate n 1) : ℤ) := by
       rw [List.replicate_succ, flagCount_one_cons,
         finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _), Nat.cast_sum,
-        ← Finset.sum_biUnion]
-      · refine Finset.sum_congr (Finset.ext fun U => ?_) fun _ _ => rfl
-        rw [Set.Finite.mem_toFinset, Finset.mem_biUnion]
-        constructor
-        · intro hU
-          obtain ⟨j, hj⟩ := exists_hypAt N hJ hU
-          have hpos : 0 < Nat.card (HypAt N W j) := by
-            haveI : Nonempty (HypAt N W j) := ⟨⟨U, hj⟩⟩
-            exact Nat.card_pos
-          have hcard := card_hypAt N hW hJ j
-          have hlt : μ.colLen (j + 1) < μ.colLen j := by
-            have h2 : 1 < Nat.card F := Finite.one_lt_card
-            refine (Nat.pow_lt_pow_iff_right h2).1 ?_
-            have : 0 < Nat.card (HypAt N W j) * (Nat.card F - 1) :=
-              Nat.mul_pos hpos (by omega)
-            omega
-          exact ⟨_, (mem_cornerCells μ _).2 (corner_of_colLen_lt μ hlt),
-            (Set.Finite.mem_toFinset _).2 hj⟩
-        · rintro ⟨x, _, hU⟩
-          have := ((Set.Finite.mem_toFinset _).1 hU).1
-          exact ⟨le_sup_left.trans this.1, this.2⟩
-      · intro x hx y hy hxy
-        have hx' := colLen_of_corner ((mem_cornerCells μ x).1 hx)
-        have hy' := colLen_of_corner ((mem_cornerCells μ y).1 hy)
-        have hne : x.2 ≠ y.2 := fun h => hxy (Prod.ext (by rw [h] at hx'; omega) h)
-        rw [Function.onFun, Set.Finite.disjoint_toFinset]
-        exact hypAt_disjoint N W hne
+        ← Finset.sum_disjiUnion _ _ hdisj]
+      refine Finset.sum_congr (Finset.ext fun U => ?_) fun _ _ => rfl
+      rw [Set.Finite.mem_toFinset, Finset.mem_disjiUnion]
+      constructor
+      · intro hU
+        obtain ⟨j, hj⟩ := exists_hypAt N hJ hU
+        have hpos : 0 < Nat.card (HypAt N W j) := by
+          haveI : Nonempty (HypAt N W j) := ⟨⟨U, hj⟩⟩
+          exact Nat.card_pos
+        have hcard := card_hypAt N hW hJ j
+        have hlt : μ.colLen (j + 1) < μ.colLen j := by
+          have h2 : 1 < Nat.card F := Finite.one_lt_card
+          refine (Nat.pow_lt_pow_iff_right h2).1 ?_
+          have : 0 < Nat.card (HypAt N W j) * (Nat.card F - 1) :=
+            Nat.mul_pos hpos (by omega)
+          omega
+        exact ⟨_, (mem_cornerCells μ _).2 (corner_of_colLen_lt μ hlt),
+          (Set.Finite.mem_toFinset _).2 hj⟩
+      · rintro ⟨x, _, hU⟩
+        have := ((Set.Finite.mem_toFinset _).1 hU).1
+        exact ⟨le_sup_left.trans this.1, this.2⟩
     rw [hsplit, branching_finset μ (by omega), Nat.cast_sum, Finset.sum_mul, ← Finset.sum_sub_distrib,
       Finset.sum_mul]
     refine (mul_le_mul_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (by omega)).trans ?_

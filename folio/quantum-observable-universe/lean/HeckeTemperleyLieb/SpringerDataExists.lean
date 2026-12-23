@@ -39,7 +39,7 @@ noncomputable def ty (x : Unipotent k n) : YoungDiagram := (exists_hasJordanType
 
 lemma ty_spec (x : Unipotent k n) : HasJordanType x (ty x) := (exists_hasJordanType x).choose_spec
 
-lemma ty_conj (g : GL (Fin n) k) (x : Unipotent k n) : ty (conjU g x) = ty x :=
+lemma ty_conj (g : GLn k n) (x : Unipotent k n) : ty (conjU g x) = ty x :=
   hasJordanType_unique (ty_spec _) (hasJordanType_conj g (ty_spec x))
 
 /-- The type of the identity is one column. -/
@@ -47,8 +47,8 @@ lemma nStat_ty_one : nStat (ty (Unipotent.one : Unipotent k n)) = n * (n - 1) / 
   set μ := ty (Unipotent.one : Unipotent k n) with hμ
   obtain ⟨hc, hJ⟩ := (hasJordanType_iff (Unipotent.one : Unipotent k n) μ).1 (ty_spec _)
   have hnil : nil (Unipotent.one : Unipotent k n) = 0 := by
-    show Matrix.toLin' (((1 : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) - 1) = 0
-    rw [Units.val_one, sub_self, map_zero]
+    show ((1 : GLn k n) : End k (Fin n → k)) - 1 = 0
+    rw [Units.val_one, sub_self]
   have h0 := jType_finrank hJ 1
   rw [Finset.sum_range_one, pow_one, hnil, Submodule.map_zero, finrank_bot, zero_add,
     finrank_top, finrank_fin_fun] at h0
@@ -177,7 +177,9 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
     refine (jType_iff_rank (by rw [finrank_fin_fun, hc])).2 fun j => ?_
     have hle : ∑ i ∈ Finset.range j, (ty x).colLen i ≤ n := by
       rw [sum_colLen]; exact (Finset.card_filter_le _ _).trans hc.le
-    rw [hN j, (ty_spec x).2 j, finrank_fin_fun]
+    have hj := (ty_spec x).2 j
+    change finrank k (LinearMap.range (nil x ^ j)) = _ at hj
+    rw [hN j, hj, finrank_fin_fun]
     omega
   sign x ν f hν hf hd := by
     have hc : (ty x).cells.card = n := (ty_spec x).1

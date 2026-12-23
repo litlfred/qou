@@ -35,7 +35,6 @@ theorem exists_jordanChains (N : End F V) (s : ℕ) : ∀ (W : Submodule F V) (c
     W.map N ≤ W → W.map (N ^ s) = ⊥ → JType N W c →
     ∃ b : ℕ × ℕ → V, (∀ i j, c j ≤ i → b (i, j) = 0) ∧ (∀ i j, N (b (i, j)) = b (i, j + 1)) ∧
       span F (Set.range b) = W := by
-  classical
   induction s with
   | zero =>
     intro W c _ hs _
@@ -317,7 +316,6 @@ lemma shift_pow (μ : YoungDiagram) (j : ℕ) (f : μ.cells → F) (x : μ.cells
 /-- `ker N^j` for the shift has a coordinate for each cell in the first `j` columns. -/
 lemma finrank_ker_shift (μ : YoungDiagram) (j : ℕ) :
     finrank F (LinearMap.ker (shift F μ ^ j)) = ∑ i ∈ Finset.range j, μ.colLen i := by
-  classical
   let I : Set μ.cells := {x | x.1.2 < j}
   have hker : LinearMap.ker (shift F μ ^ j) =
       ⨅ i ∈ Iᶜ, LinearMap.ker (LinearMap.proj i : (μ.cells → F) →ₗ[F] F) := by

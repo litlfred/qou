@@ -42,7 +42,7 @@ variable {k : Type} [Field k] {n : ℕ}
 
 /-- The nilpotent `x − 1` as an endomorphism of `k^n`. -/
 noncomputable def nil (x : Unipotent k n) : End k (Fin n → k) :=
-  Matrix.toLin' ((x.1 : Matrix (Fin n) (Fin n) k) - 1)
+  (x.1 : End k (Fin n → k)) - 1
 
 /-- The columns of `ν` are the classes of `f`. -/
 def Carries (f : Fin n → ℕ) (ν : YoungDiagram) : Prop :=
@@ -55,7 +55,7 @@ structure PointCounts [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [Char
     (ringChar k = 0 ∨ ringChar F = ringChar k) → ringChar F ≠ S.ell →
     ∀ N : End F (Fin n → F),
       (∀ j, finrank F (LinearMap.range (N ^ j)) =
-        (((x.1 : Matrix (Fin n) (Fin n) k) - 1) ^ j).rank) →
+        finrank k (LinearMap.range (nil x ^ j))) →
       |(flagCount N ⊤ (List.replicate n 1) : ℤ) -
           finrank C (S.H x (2 * S.dim x)) * (Nat.card F : ℤ) ^ S.dim x| * Nat.card F ≤
         K * (Nat.card F : ℤ) ^ S.dim x
@@ -65,11 +65,6 @@ structure PointCounts [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [Char
 
 /-! ### Jordan types of unipotents -/
 
-lemma nil_pow_rank (x : Unipotent k n) (j : ℕ) :
-    finrank k (LinearMap.range (nil x ^ j)) =
-      (((x.1 : Matrix (Fin n) (Fin n) k) - 1) ^ j).rank := by
-  rw [nil, ← Matrix.toLin'_pow, Matrix.rank, ← Matrix.toLin'_apply']
-
 lemma hasJordanType_iff (x : Unipotent k n) (μ : YoungDiagram) :
     HasJordanType x μ ↔ μ.cells.card = n ∧ JType (nil x) ⊤ μ.colLen := by
   refine and_congr_right fun hμ => ?_
@@ -78,14 +73,13 @@ lemma hasJordanType_iff (x : Unipotent k n) (μ : YoungDiagram) :
   refine forall_congr' fun j => ?_
   have hle : ∑ i ∈ Finset.range j, μ.colLen i ≤ n := by
     rw [sum_colLen]; exact (Finset.card_filter_le _ _).trans hμ.le
-  rw [nil_pow_rank, finrank_fin_fun]
+  rw [finrank_fin_fun]
+  change finrank k (LinearMap.range (nil x ^ j)) = _ ↔ _
   omega
 
 /-- Every unipotent has a type. -/
 theorem exists_hasJordanType (x : Unipotent k n) : ∃ μ, HasJordanType x μ := by
-  obtain ⟨j, hj⟩ := x.2
-  obtain ⟨μ, hμ⟩ := exists_diagram (N := nil x) ⟨j, by
-    rw [nil, ← Matrix.toLin'_pow, hj, map_zero]⟩
+  obtain ⟨μ, hμ⟩ := exists_diagram (N := nil x) x.2
   exact ⟨μ, (hasJordanType_iff x μ).2 ⟨by rw [jType_card hμ, finrank_fin_fun], hμ⟩⟩
 
 /-- Unipotents of the same type are conjugate. -/
@@ -93,27 +87,12 @@ theorem exists_conj_of_hasJordanType {x y : Unipotent k n} {μ : YoungDiagram}
     (hx : HasJordanType x μ) (hy : HasJordanType y μ) : ∃ g, conjU g x = y := by
   obtain ⟨e, he⟩ := exists_equiv_of_jType ((hasJordanType_iff x μ).1 hx).2
     ((hasJordanType_iff y μ).1 hy).2
-  let A : Matrix (Fin n) (Fin n) k := LinearMap.toMatrix' e.toLinearMap
-  let B : Matrix (Fin n) (Fin n) k := LinearMap.toMatrix' e.symm.toLinearMap
-  have hAB : A * B = 1 := by
-    rw [← LinearMap.toMatrix'_comp, LinearEquiv.comp_symm, LinearMap.toMatrix'_id]
-  have hBA : B * A = 1 := by
-    rw [← LinearMap.toMatrix'_comp, LinearEquiv.symm_comp, LinearMap.toMatrix'_id]
-  let g : GL (Fin n) k := ⟨A, B, hAB, hBA⟩
-  have hcomp : e.toLinearMap ∘ₗ nil x = nil y ∘ₗ e.toLinearMap := LinearMap.ext he
-  have hmat : A * ((x.1 : Matrix (Fin n) (Fin n) k) - 1) =
-      ((y.1 : Matrix (Fin n) (Fin n) k) - 1) * A := by
-    have := congrArg LinearMap.toMatrix' hcomp
-    rwa [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp, nil, nil,
-      LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_toLin'] at this
-  refine ⟨g, Subtype.ext (Units.ext ?_)⟩
-  have h1 := conj_sub_one g x.1
-  have h2 : (g : Matrix (Fin n) (Fin n) k) * ((x.1 : Matrix (Fin n) (Fin n) k) - 1) *
-      ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) =
-      (y.1 : Matrix (Fin n) (Fin n) k) - 1 := by
-    show A * _ * B = _
-    rw [hmat, Matrix.mul_assoc, hAB, Matrix.mul_one]
-  exact sub_left_injective (h1.trans h2)
+  let g : GLn k n := LinearMap.GeneralLinearGroup.ofLinearEquiv e
+  have hcomp : (g : End k (Fin n → k)) * nil x = nil y * (g : End k (Fin n → k)) :=
+    LinearMap.ext he
+  refine ⟨g, Subtype.ext (Units.ext (sub_left_injective ((conj_sub_one g x.1).trans ?_)))⟩
+  show (g : End k (Fin n → k)) * nil x * ((g⁻¹ : GLn k n) : End k (Fin n → k)) = nil y
+  rw [hcomp, mul_assoc, Units.mul_inv, mul_one]
 
 /-- A nilpotent of a given type on `F^n`. -/
 theorem exists_nilpotent (F : Type) [Field F] {μ : YoungDiagram} (hμ : μ.cells.card = n) :
@@ -148,17 +127,12 @@ theorem exists_unipotent {μ : YoungDiagram} (hμ : μ.cells.card = n) :
   have hNs : N ^ s = 0 := by
     rw [Submodule.map_top] at hs
     exact LinearMap.range_eq_bot.1 hs
-  have hM : IsNilpotent (LinearMap.toMatrix' N) := ⟨s, by
-    have : Matrix.toLin' (LinearMap.toMatrix' N ^ s) = 0 := by
-      rw [Matrix.toLin'_pow, Matrix.toLin'_toMatrix', hNs]
-    exact Matrix.toLin'.map_eq_zero_iff.1 this⟩
+  have hM : IsNilpotent N := ⟨s, hNs⟩
   obtain ⟨u, hu⟩ := hM.isUnit_add_one
-  refine ⟨⟨u, by rw [hu, add_sub_cancel_right]; exact hM⟩, (hasJordanType_iff _ μ).2 ⟨hμ, ?_⟩⟩
-  have : nil ⟨u, by rw [hu, add_sub_cancel_right]; exact hM⟩ = N := by
-    rw [nil]
-    show Matrix.toLin' ((u : Matrix (Fin n) (Fin n) k) - 1) = N
-    rw [hu, add_sub_cancel_right, Matrix.toLin'_toMatrix']
-  rw [this]; exact hN
+  have hu' : (u : End k (Fin n → k)) - 1 = N := by rw [hu, add_sub_cancel_right]
+  exact ⟨⟨u, hu'.symm ▸ hM⟩, (hasJordanType_iff _ μ).2 ⟨hμ, by
+    show JType ((u : End k (Fin n → k)) - 1) ⊤ μ.colLen
+    rw [hu']; exact hN⟩⟩
 
 /-! ### Large finite fields of the right characteristic -/
 
@@ -273,6 +247,7 @@ theorem dim_and_finrank {S : SpringerData k n C} (hS : PointCounts S) {x : Unipo
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
     have a := (jType_iff_rank (by rw [finrank_fin_fun]; exact hx.1)).1 hN j
     have b := hx.2 j
+    change finrank k (LinearMap.range (nil x ^ j)) = _ at b
     rw [finrank_fin_fun] at a
     omega
   · exact hL F (Fin n → F) N ⊤ le_top hN (by rw [finrank_top, finrank_fin_fun])
