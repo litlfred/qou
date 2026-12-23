@@ -2401,6 +2401,7 @@ import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MappingTorusLetterPowers
+import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin

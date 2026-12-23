@@ -7,9 +7,9 @@ export default proof({
     "prop:he4-two-row-dominance",
     "def:two-row-stratum",
     "prop:y-lambda-closed-form-wenzl-bridge",
+    "prop:macdonald-hook-telescope",
     "prop:convention-d-kills-antisymmetriser",
   ],
-  cites: ["wenzl1988"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"which is cited; its Lean statement is pending.\"" },
   ],

@@ -17,10 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-he4-two-row-dominance",
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
-  ],
-  "cites": [
-    "references/wenzl1988"
   ],
   "text": "he4-two-row-dominance-proof.md",
   "provenance": "authored"

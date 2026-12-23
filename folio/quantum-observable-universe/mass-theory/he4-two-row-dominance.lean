@@ -30,10 +30,39 @@ Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 import Mathlib.Tactic.Linarith
 import BraidKnotOctonion.TwoRowStratum
 import QOU.MassTheory.TwoRowCapDerived
+import QOU.MassTheory.MarkovTraceClosedForm
 
 namespace QOU.BraidKnot.He4TwoRowDominance
 
 open Finset QOU.BraidKnot.TwoRowStratum QOU.QBeta.WenzlWeight QOU.MassTheory.TwoRowCap
+
+/-! ## The Markov trace on twelve strands is carried by the two-row diagrams
+
+The weights are not assumed here: `QOU.MassTheory.MarkovTraceClosedForm` proves that every Markov
+trace is the sum of the irreducible characters with the hook-content weights. -/
+
+section Trace
+
+open QOU.SchurWeyl QOU.MassTheory.MarkovTraceClosedForm
+open QOU.SchurWeyl.GenericParameter (GenericUnits)
+
+/-- **On `H_12(q)` the Markov trace at `z = q³/(q² + 1)` is the sum over the diagrams with at most
+two rows**, for every element `x`, in particular for the braid word of `⁴He`. The base is a
+commutative ring in which `q` and every `1 - q^m`, `m ≠ 0`, are units. -/
+theorem he4_trace_eq_two_row_sum {R : Type*} [CommRing R] {q qi z : R} (hqi : q * qi = 1)
+    (hg : GenericUnits q) (hz : z * (q ^ 2 + 1) = q ^ 3) (T : HeckeCoset.MarkovTraceFamily R q qi z)
+    (x : Hecke R q qi 11) :
+    T.tr 11 x = ∑ ν : {ν : YoungDiagram // ν.cells.card = 12} with ν.1.colLen 0 ≤ 2,
+      ocneanuWeight q z ν.1 * (SeminormalRep.seminormalRepOf q qi hqi hg 11 ν.2 x).trace :=
+  markov_trace_eq_sum_rows_le hqi hg (level_two hz) T 11 x
+
+/-- The weight of a diagram with at most two rows is a unit, so no two-row block is lost. -/
+theorem he4_weight_isUnit {R : Type*} [CommRing R] {q qi z : R} (hqi : q * qi = 1)
+    (hg : GenericUnits q) (hz : z * (q ^ 2 + 1) = q ^ 3) {ν : YoungDiagram}
+    (h : ν.colLen 0 ≤ 2) : IsUnit (ocneanuWeight q z ν) :=
+  isUnit_ocneanuWeight hqi hg (level_two hz) h
+
+end Trace
 
 /-! ## Unconditional convention-D two-row support (`ratio = 1`)
 

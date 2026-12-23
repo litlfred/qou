@@ -129,6 +129,40 @@
           "reviewed_at": "2026-12-07T18:40:16.153Z",
           "md": "cce0c0d71821"
         }
+      },
+      {
+        "field_hash": {
+          "md": "34f33352c663",
+          "ts": "3a51162a9259",
+          "lean": "e03bc3bce510",
+          "lean_statement": "505bce708dcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "he4_trace_eq_two_row_sum, he4_weight_isUnit in mass-theory/he4-two-row-dominance.lean, from markov_trace_eq_sum_rows_le",
+        "notes": "Same statement for every element of H_12(q) over a commutative ring with q and 1-q^m units at z=q^3/(q^2+1). Same route: the parameter is level 2, the first box of row 3 gives the zero factor, all factors are units for at most two rows. The numerical table is outside the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "34f33352c663",
+          "ts": "3a51162a9259",
+          "lean": "e03bc3bce510",
+          "lean_statement": "505bce708dcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "he4_trace_eq_two_row_sum, he4_weight_isUnit in mass-theory/he4-two-row-dominance.lean, from markov_trace_eq_sum_rows_le",
+        "notes": "Same statement for every element of H_12(q) over a commutative ring with q and 1-q^m units at z=q^3/(q^2+1). Same route: the parameter is level 2, the first box of row 3 gives the zero factor, all factors are units for at most two rows. The numerical table is outside the proposition."
       }
     ],
     "milnor-amalgamated-flow": [

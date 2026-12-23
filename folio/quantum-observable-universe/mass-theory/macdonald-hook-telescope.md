@@ -1,4 +1,4 @@
-*Let $Q = q^2$ and $X = q\,z\,/\,(1 - Q + q\,z)$. The Wenzl-bridge normalisation $Z_n$ telescopes identically to a geometric ratio:*
+*Let $K$ be a commutative ring, $n \ge 0$, and $Q, X \in K$ with $1 - Q^h$ a unit for $1 \le h \le n$. Let $s_{\mu, X}(Q) = Q^{n(\mu)} \prod_{x \in \mu} (1 - X Q^{c(x)})/(1 - Q^{h(x)})$ be the hook-content product and $f^\mu$ the number of standard tableaux of shape $\mu$. The normalisation $Z_n = \sum_{\mu \vdash n} f^\mu s_{\mu, X}(Q)$ telescopes identically to a geometric ratio:*
 
 $$
   \boxed{\;
@@ -6,7 +6,7 @@ $$
   \;}
 $$
 
-*Therefore, every Jones-Markov coefficient admits a single-product closed form:*
+*Now let $Q = q^2$ with $q$ and every $1 - q^m$, $m \neq 0$, units, and let $X\,(1 - Q + q z) = q z$. Then every coefficient of the Jones-Markov trace with parameter $z$ has a single-product closed form:*
 
 $$
   \boxed{\;
@@ -17,4 +17,4 @@ $$
   \;}
 $$
 
-This algebraic collapse removes the nested polynomial denominators entirely. It reduces evaluation cost from exponential series summation to a single $O(n)$ product over partition cells.
+The sum in the denominator of the [closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge) is gone. The cost of one coefficient falls from a sum over all partitions of $n$ to a single $O(n)$ product over the boxes of $\lambda$.

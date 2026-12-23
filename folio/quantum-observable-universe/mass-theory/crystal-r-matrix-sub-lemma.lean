@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SeminormalDiagonalPoleOrder
+import HeckeTemperleyLieb.SeminormalRep
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Tactic.Linarith
 
@@ -26,10 +27,10 @@ No crystal hypothesis is used. Until 2026-11-21 this block was stated
 conditional on `conj:crystal-graph-realization`, carried as a class whose field
 was the boxed identity itself.
 
-**Scope.** This is the diagonal entry. That the `(μ, ν)`-block of `σ_i` in
-the Wenzl decomposition acts on `v_T` with this diagonal entry is Hoefsmit's
-seminormal form (cited, not formalised here). Off-diagonal entries are not
-covered.
+`generator_diag_pole_order` states this for the matrix of `σ_i` in the seminormal
+representation `seminormalRepOf`, which is constructed in `SeminormalRep`.
+
+**Scope.** This is the diagonal entry. Off-diagonal entries are not covered.
 
 Ref: [hoefsmit1974] seminormal form; [wenzl1988] branching.
 -/
@@ -171,5 +172,41 @@ theorem seminormalDiag_pole_order_valuation
     rw [hm, seminormalDiag_of_ge_one hq m hd_ne, map_mul, map_pow, map_div₀,
       hv_q2_sub, hv_den, div_one, mul_one]
     exact pow_le_one₀ hvq_pos.le hvq.le
+
+/-! ## The entry of the generator in the seminormal representation -/
+
+open QOU.SchurWeyl QOU.SchurWeyl.Seminormal QOU.Mathlib TableauCells
+
+/-- The diagonal entry of `σ_i` at `T` in the seminormal representation is the seminormal
+parameter of the axial distance between the cells of `i + 1` and `i + 2`; generators are numbered
+from `0`. Over any commutative ring in which `q` and every `1 - q^m`, `m ≠ 0`, are units. -/
+theorem generator_diag {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
+    (hg : GenericParameter.GenericUnits q) {μ : YoungDiagram} {n : ℕ} (hμ : μ.cells.card = n + 1)
+    (i : Fin n) (T : StandardYoungTableau μ) :
+    SeminormalRep.seminormalRepOf q qi hqi hg n hμ (Hecke.σ R q qi n i) T T
+      = seminormalParam q (axialDist T (i + 1)) := by
+  rw [SeminormalRep.seminormalRepOf_σ, SeminormalRep.seminormalGen, SeminormalRep.genMat_diag]
+
+theorem seminormalParam_eq_diag (q : K) (ρ : ℤ) : seminormalParam q ρ = seminormalDiag q ρ := by
+  rw [seminormalParam, seminormalDiag, Ring.inverse_eq_inv',
+    GenericParameter.rzpow_eq_zpow, div_eq_mul_inv]
+
+/-- **Pole order of the generator at a tableau.** Let `v` be a valuation with `v q < 1`, so `q = 0`
+is the place, and let `ρ` be the axial distance of `T` at the generator. Then `ρ ≠ 0`; the diagonal
+entry has a simple pole when `ρ ≤ -1` and no pole when `ρ ≥ 1`. -/
+theorem generator_diag_pole_order {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) {q qi : K} (hqi : q * qi = 1) (hg : GenericParameter.GenericUnits q)
+    (hvq : v q < 1) {μ : YoungDiagram} {n : ℕ} (hμ : μ.cells.card = n + 1) (i : Fin n)
+    (T : StandardYoungTableau μ) :
+    axialDist T (i + 1) ≠ 0 ∧
+    (axialDist T (i + 1) ≤ -1 →
+      v (SeminormalRep.seminormalRepOf q qi hqi hg n hμ (Hecke.σ K q qi n i) T T) = (v q)⁻¹) ∧
+    (1 ≤ axialDist T (i + 1) →
+      v (SeminormalRep.seminormalRepOf q qi hqi hg n hμ (Hecke.σ K q qi n i) T T) ≤ 1) := by
+  have h0 : axialDist T (i + 1) ≠ 0 :=
+    axialDist_ne_zero T ⟨by omega, by omega⟩ ⟨by omega, by omega⟩
+  have h := seminormalDiag_pole_order_valuation v (left_ne_zero_of_mul_eq_one hqi) hvq _ h0
+  rw [generator_diag, seminormalParam_eq_diag]
+  exact ⟨h0, fun hn => (h.1 hn).1, fun hp => (h.2 hp).1⟩
 
 end QOU.BraidKnot.CrystalRMatrix

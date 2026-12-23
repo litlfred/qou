@@ -7,5 +7,5 @@ export default proof({
     "prop:macdonald-hook-telescope",
     "prop:y-lambda-closed-form-wenzl-bridge",
   ],
-  cites: ["macdonald1995", "stanley1999"],
+  cites: ["stanley1999"],
 });

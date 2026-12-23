@@ -73,6 +73,40 @@
         "reviewed_at": "2026-12-09T23:34:47.686Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: crystal-r-matrix-sub-lemma.lean proves non-vanishing of consecutive-entry SYT axial distance (syt_axial_distance_ne_zero), both factorisations (seminormalDiag_of_le_neg_one, seminormalDiag_of_ge_one), orientation at rho = +-1 (seminormalDiag_neg_one_and_one), and the boxed valuation pole-order indicator 1[rho <= -1] (seminormalDiag_pole_order_valuation), with Hoefsmit seminormal diagonal form cited to hoefsmit1974 as openly stated in .md and -proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "f3fb88d9fc26",
+          "ts": "403f8536051f",
+          "lean": "c09033f8b6fc",
+          "lean_statement": "15ff527ad039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "generator_diag_pole_order, generator_diag in mass-theory/crystal-r-matrix-sub-lemma.lean",
+        "notes": "Same statement for the diagonal entry of sigma_i in the seminormal representation; Lean allows any valuation with v(q)<1, the text takes k(q) with the order at 0. Same case split on the sign of the axial distance and the same factorisations; the axial distance is nonzero in both."
+      },
+      {
+        "field_hash": {
+          "md": "f3fb88d9fc26",
+          "ts": "403f8536051f",
+          "lean": "c09033f8b6fc",
+          "lean_statement": "15ff527ad039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
+        "evidence": "generator_diag_pole_order, generator_diag in mass-theory/crystal-r-matrix-sub-lemma.lean",
+        "notes": "Same statement for the diagonal entry of sigma_i in the seminormal representation; Lean allows any valuation with v(q)<1, the text takes k(q) with the order at 0. Same case split on the sign of the axial distance and the same factorisations; the axial distance is nonzero in both."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -34,7 +34,7 @@
     "axial-distance",
     "hecke-branching"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CrystalRMatrix.seminormalDiag_of_le_neg_one",
+  "leanRef": "qou:QOU.BraidKnot.CrystalRMatrix.generator_diag_pole_order",
   "text": "crystal-r-matrix-sub-lemma.md",
   "leanSource": "crystal-r-matrix-sub-lemma.lean",
   "provenance": "authored"
