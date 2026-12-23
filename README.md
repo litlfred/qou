@@ -837,13 +837,17 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.BruhatQuatrissonBlocks` | `BruhatQuatrissonBlocks.lean` |
 | `FothLeitner2003.Cited` | `Cited.lean` |
 | `FothLeitner2003.HP1` | `HP1.lean` |
+| `FothLeitner2003.HP1Field` | `HP1Field.lean` |
 | `FothLeitner2003.Iwasawa` | `Iwasawa.lean` |
 | `FothLeitner2003.KappaMultiplicative` | `KappaMultiplicative.lean` |
+| `FothLeitner2003.LeafRank` | `LeafRank.lean` |
 | `FothLeitner2003.LeavesErratum` | `LeavesErratum.lean` |
 | `FothLeitner2003.QuaternionicMatrices` | `QuaternionicMatrices.lean` |
+| `FothLeitner2003.QuatrissonAction` | `QuatrissonAction.lean` |
 | `FothLeitner2003.RankClassification` | `RankClassification.lean` |
 | `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
+| `FothLeitner2003.SchoutenJacobi` | `SchoutenJacobi.lean` |
 | `FothLeitner2003.SchoutenLie` | `SchoutenLie.lean` |
 | `FothLeitner2003.Sp2Basis` | `Sp2Basis.lean` |
 
