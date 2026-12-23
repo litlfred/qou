@@ -911,6 +911,10 @@ import MathlibExt.TwistedGroupAlgebra.Examples
 import MathlibExt.TwistedGroupAlgebra.OrderThree
 import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
 import MathlibExt.TwistedGroupAlgebra.InternalEnd
+import MathlibExt.DualQuasiBialgebra.Coinner
+import MathlibExt.DualQuasiBialgebra.Basic
+import MathlibExt.DualQuasiBialgebra.Twist
+import MathlibExt.DualQuasiBialgebra.ComoduleAlgebra
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
