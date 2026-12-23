@@ -132,3 +132,10 @@ Interfaces fixed today: the ranks come from dimensions alone (Milnor-Moore), so 
 - O_F to F: bean qou-kofk. It needs the stable theorem for every group commensurable with GL_N(O_F), compatible with inclusions and with conjugation by GL_N(F).
 
 Side task: PR #17812 (quasi-zeros) is held. An independent review found that UGB Theorem 2 links to `theorem2_free`, whose hypotheses differ from the statement; the owner has a card.
+
+**2026-12-23, 06:10Z. Borel's theorem for the ring of integers is proved in Lean, with no hypothesis left; not yet on main.** This replaces the 02:35Z list.
+
+- `KTheory.borelRankTheorem F : BorelRankTheorem F` for every number field F, and `KTheory.subsingleton_kGroup_even`, `KTheory.finrank_kGroup_odd` for Quillen's K_i(O_F) (x) Q, i >= 2. Compiled here from all threads' files in one tree (616 repository files): no `sorry`, axioms propext, Classical.choice, Quot.sound.
+- Commit: `/mnt/project-files/borel-rank-lean/assembly/borel-assembled.bundle`, branch `borel-assembled`, on main 9d6d81c4fc (431 new files, 6 changed). `README.md` in that folder lists the inputs and the order of pull requests.
+- Not done: ratchets, knowledge graph check and lint on the combined tree; pull requests (the owner's yes is needed); the narrative blocks still cite the theorem.
+- Open in mathematics: K_i(O_F) (x) Q = K_i(F) (x) Q for i >= 2 (qou-kofk). The general lemma is pushed on `claude/project-thread-7txkb2` (reported); the number-field case is being written.
