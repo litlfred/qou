@@ -9,7 +9,7 @@ import MathlibExt.RationalKGroup
 
 Let `π : G →* Q` and `π' : G' →* Q` be surjective homomorphisms of groups, and let `f : G →* G'` be a
 homomorphism over `Q`. If the map of the kernels is an isomorphism on homology with trivial coefficients in
-a commutative semisimple ring, then so is `f` (`KTheory.homologyMap_bijective_of_ker`).
+a commutative ring over which chains split, then so is `f` (`KTheory.homologyMap_bijective_of_ker`).
 
 The nerve of `G` is the quotient by the free action of `Q` of a simplicial set with the homology of the
 kernel. So this is the descent theorem for principal fibrations, and no spectral sequence is used.
@@ -163,7 +163,7 @@ def kerToCover : N π.ker ⟶ cover π where
       (congrFun (NatTrans.congr_app (toBG_naturality π) Δ) _).symm⟩
   naturality _ _ _ := rfl
 
-variable {k : Type u} [CommRing k] [IsSemisimpleRing k]
+variable {k : Type u} [CommRing k] [SSet.SplitChains k]
 
 include hπ in
 /-- **The covering has the homology of the kernel.** -/
