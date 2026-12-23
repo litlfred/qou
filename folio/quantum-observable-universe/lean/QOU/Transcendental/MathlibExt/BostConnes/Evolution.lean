@@ -107,7 +107,9 @@ theorem ext_mon (B : HeckeBasis μ e) {F : Type*} [NormedAddCommGroup F] [Normed
   | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy]
   | smul q x _ hx => rw [hq, hq, hx]
 
-/-- **The time evolution** `σ_t (μ_a e(γ) μ_b*) = (a/b)^{it} μ_a e(γ) μ_b*`. -/
+/-- **The time evolution**: `*`-homomorphisms `σ_t` with `σ_t (μ_a e(γ) μ_b*) = (a/b)^{it} μ_a e(γ) μ_b*`. This determines
+`σ` (`IsEvolution.unique`), and the group law (`IsEvolution.add`, `IsEvolution.zero`), with it that every `σ_t` is an
+automorphism, and strong continuity (`continuous_evolution`) follow. -/
 structure IsEvolution (μ : ℕ → H) (e : QmodZ → H) (σ : ℝ → Env hb →⋆ₐ[ℂ] Env hb) : Prop where
   cont : ∀ t, Continuous (σ t)
   mon : ∀ (t : ℝ) (a b : ℕ) (_ : 0 < a) (_ : 0 < b) (γ : QmodZ),

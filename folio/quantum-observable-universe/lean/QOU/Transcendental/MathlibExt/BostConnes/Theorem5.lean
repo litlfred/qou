@@ -17,8 +17,8 @@ The rational Hecke algebra `HeckeQ` of `(P_ℚ⁺, P_ℤ⁺)` with the time evol
 
 A state is a `ℂ`-linear functional on the complexified Hecke algebra, given by its restriction to `HeckeQ`
 (`IsKMS`). The version for the C*-dynamical system of the paper is `bostConnesThm5_cstar` in
-`Theorem5Final.lean`. The paper also finds the type of the factor that each state generates, which is not
-treated here.
+`Theorem5Final.lean`. The factors for `β > 1` are of type `I_∞` (`bostConnesThm5_typeOne`); type
+`III_1` for `β ≤ 1` is not treated.
 
 ## References
 - [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457

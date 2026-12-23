@@ -6,8 +6,9 @@ import Mathlib.Analysis.Normed.Group.Tannery
 
 As `β → ∞` the extreme KMS_β state `φ_{β,ρ}` of an embedding `ρ : ℚ^cycl → ℂ` converges on every element of the
 Hecke algebra to `ρ (θ x)`, where `θ : HeckeQ → ℚ^cycl` is the `ℚ`-linear map `arith` with `θ (e γ) = ζ_γ`
-(`tendsto_embState`). So the limit states take their values on the rational Hecke algebra in the cyclotomic
-field, and the Galois group acts on them through the values: `θ (α_g x) = g (θ x)` (`arith_symmetry`).
+(`tendsto_embState`). So these limits `φ_ρ^∞` take their values on the rational Hecke algebra in the cyclotomic
+field, and the Galois group acts on them through the values: `θ (α_g x) = g (θ x)` (`arith_symmetry`). That every
+KMS_∞ state, a weak limit of KMS_β states, is a mixture of these is not shown here.
 
 ## References
 - [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457

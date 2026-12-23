@@ -62,7 +62,7 @@
    "statement": "For 0 < β ≤ 1 there is a unique KMS_β state; for β > 1 the extreme KMS_β states are indexed by embeddings Q^cycl → C, with partition function ζ(β); Gal(Q^cycl/Q) acts and the symmetry is broken.",
    "lean": "BostConnes.bostConnesThm5_cstar",
    "lean_file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BostConnes/Theorem5Final.lean",
-   "status": "proved: BostConnes.bostConnesThm5_cstar for the C*-dynamical system, from BostConnes.bostConnesThm5 for the Hecke algebra; the zero-temperature limits are BostConnes.tendsto_embState and arith_symmetry; the types of the factors are not treated",
+   "status": "proved: BostConnes.bostConnesThm5_cstar for the C*-dynamical system, from BostConnes.bostConnesThm5 for the Hecke algebra; the zero-temperature limits are BostConnes.tendsto_embState and arith_symmetry; the factors for β > 1 are of type I_∞ (BostConnes.bostConnesThm5_typeOne); type III_1 for β ≤ 1 is not treated",
    "claim_id": "bost-connes1995#theorem:5",
    "lean_status": "proved-here",
    "lean_partial": [
