@@ -2,7 +2,7 @@ Let $\mathcal{C}_k$ be the level-$k$ semisimplified Temperley–Lieb category at
 $$
   h_j = \frac{j(j+2)}{4(k+2)},
 $$
-and only the exponent $h_j \in \mathbb{Q}$ enters below. Kirillov and Ostrik \cite{kirillov-ostrik2002} classify the connected commutative separable algebras in $\mathcal{C}_k$: they are $L_0$ at every level, $L_0 \oplus L_k$ when $4 \mid k$ (type $D_{2n}$), $L_0 \oplus L_6$ at $k = 10$ (type $E_6$), and $L_0 \oplus L_{10} \oplus L_{18} \oplus L_{28}$ at $k = 28$ (type $E_8$). These algebras are the "finite subgroups" of quantum $SU(2)$ at roots of unity, the $q$-analogue of McKay's correspondence \cite{mckay1980graphs}. The exact content proved here is the following.
+and only the exponent $h_j \in \mathbb{Q}$ enters below. A connected separable algebra in $\mathcal{C}_k$ on which the twist is trivial is [one of the following](#prop:separable-algebras-level-k): $L_0$ at every level, $L_0 \oplus L_k$ when $4 \mid k$ (type $D_{2n}$), $L_0 \oplus L_6$ at $k = 10$ (type $E_6$), or $L_0 \oplus L_{10} \oplus L_{18} \oplus L_{28}$ at $k = 28$ (type $E_8$). Kirillov and Ostrik \cite{kirillov-ostrik2002} show that each of these occurs and is commutative. These algebras are the "finite subgroups" of quantum $SU(2)$ at roots of unity, the $q$-analogue of McKay's correspondence \cite{mckay1980graphs}. The exact content proved here is the following.
 
 1. Every summand of such an algebra has $h_j \in \mathbb{Z}$. At $k = 28$ the labels with integer weight are exactly $0, 10, 18, 28$, the summands of the $E_8$ algebra. At $k = 16$, the Coxeter level of $E_7$, they are only $0$ and $16$. So the $E_7$ level carries the $D_{10}$ algebra and no algebra of $E_7$ shape.
 

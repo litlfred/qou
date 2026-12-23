@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/separable-algebras-level-k",
+    "path": "folio/quantum-observable-universe/brings-surface/separable-algebras-level-k"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2eaf9e4585a5",
+          "ts": "2e4191462e28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "98618ee39977ca2a2637ccc96cbbaa245a229052",
+        "evidence": "Compared statement and proof with HeckeTemperleyLieb.KirillovOstrik.kirillovOstrik_list_of_twist: Separable.regular (step 1), exists_level (step 2), no_affine (step 3), multiplicities (steps 4 to 7); same hypotheses.",
+        "notes": "Read by the author of the change."
+      }
+    ]
+  }
+}

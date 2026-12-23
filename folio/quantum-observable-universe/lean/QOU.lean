@@ -376,6 +376,7 @@ import HeckeTemperleyLieb.InterleavedWordClosures
 import HeckeTemperleyLieb.Irreducibility
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.KazhdanLusztigBasis
+import HeckeTemperleyLieb.KirillovOstrikEveryLevel
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.MacdonaldTelescope

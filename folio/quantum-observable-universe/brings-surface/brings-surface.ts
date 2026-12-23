@@ -295,6 +295,8 @@ export default chapter({
         "klein-icosahedral-quotient",
         "klein-icosahedral-quotient-proof",
         "klein-bring-icosahedral-bridge",
+        "separable-algebras-level-k",
+        "separable-algebras-level-k-proof",
         "kirillov-ostrik-ade-bring",
         "kirillov-ostrik-ade-bring-proof",
         "kirillov-ostrik-ade-bring-icosahedral-reading",

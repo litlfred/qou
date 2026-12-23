@@ -10,6 +10,7 @@ export default proposition({
     "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
   uses: [
     "conj:klein-bring-icosahedral-bridge",
+    "prop:separable-algebras-level-k",
   ],
   cites: ["kirillov-ostrik2002", "mckay1980graphs", "klein1888"],
   tags: [
@@ -22,6 +23,7 @@ export default proposition({
     "temperley-lieb",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Issue #18382: the list itself is now prop:separable-algebras-level-k, proved for every level. Only the existence and commutativity of the algebras and the list of local modules of the E8 algebra stay cited (bean qou-kos1)." },
     {
       kind: "status",
       date: "2026-12-05",
