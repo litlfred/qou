@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T06:34:17.787847+00:00",
-  "commitSha": "945cfb2cf3d0fb3af8db9e571fb3b416d6450c74",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:11:46.522905+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "refinement_search_completed",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 2,
   "computation": "flavor-split-xq-refinement",
   "scriptFile": "flavor_split_xq_refinement.py",
-  "scriptHash": "6bccd23e7b44",
-  "scriptCommitSha": "592fe76b52d8ec3f79c8f3fc50f4f93be1277551",
+  "scriptHash": "7741ceb5a4d4",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -47,11 +48,11 @@
     "mp_dps_runtime": "80"
   },
   "data": {
-    "baseline_residual_pct": "-0.127707388907",
-    "required_refinement_factor": "1.001278706892257260018565",
+    "baseline_residual_pct": "-0.127718964067",
+    "required_refinement_factor": "1.001278822940079875293297",
     "best_candidate": "(d3) 1 - h²·a (PSLQ-fit)",
-    "best_residual_ppb": "0.0",
-    "verdict": "BEST tested: '(d3) 1 - h²·a (PSLQ-fit)' at 0.0 ppb. Significant improvement over bare 10⁶ ppb but not yet at structural-identity level."
+    "best_residual_ppb": "-1.49478601345e-72",
+    "verdict": "BEST tested: '(d3) 1 - h²·a (PSLQ-fit)' at -1.49479e-72 ppb. Significant improvement over bare 10⁶ ppb but not yet at structural-identity level."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

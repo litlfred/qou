@@ -573,6 +573,7 @@ export default chapter({
         "crystal-r-matrix-sub-lemma",
         "crystal-r-matrix-sub-lemma-proof",
         "operator-valued-combiner-convergence",
+        "operator-valued-combiner-convergence-proof",
       ],
     }),
     section({
