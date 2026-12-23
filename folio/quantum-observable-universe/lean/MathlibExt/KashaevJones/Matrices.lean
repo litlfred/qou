@@ -1,4 +1,4 @@
-import MathlibExt.HasseSchmidtAndQDividedPowerRMatrix
+import MathlibExt.QuantumWeightReducibility
 import MathlibExt.KashaevJones.Fibre
 import Mathlib.Data.ZMod.Defs
 
@@ -38,7 +38,7 @@ def zp (r : Rˣ) (k : ℤ) : R := ((r ^ k : Rˣ) : R)
 
 /-- The Gaussian binomial `[n]!/([k]! [n-k]!)`, symmetric under `s ↦ s⁻¹`, for `s = r²`. -/
 def sBinom (r : Rˣ) (n k : ℕ) : R :=
-  zp r (-2 * k * ((n : ℤ) - k)) * HasseSchmidtAndQDividedPowerRMatrix.qBinom (zp r 4) n k
+  QuantumWeight.qBinom (r ^ 2) n k
 
 /-- The entry `(R_J)^{ij}_{j-n,i+n}`. -/
 def jonesCoef (r : Rˣ) (N : ℕ) (i j n : ℕ) : R :=
