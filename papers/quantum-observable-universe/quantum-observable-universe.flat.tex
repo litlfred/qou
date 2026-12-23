@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/dff1746b2477f62bb13a75e30b642bbd7bbaff95}{\texttt{dff1746b2}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/0b10f5d84e17837961ba0ea2ac5246ed1bcd0ca8}{\texttt{0b10f5d84}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/dff1746b2477f62bb13a75e30b642bbd7bbaff95}{\texttt{dff1746b2}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/0b10f5d84e17837961ba0ea2ac5246ed1bcd0ca8}{\texttt{0b10f5d84}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4996,7 +4996,7 @@ Only centrality of $\hat q$ in $A$ is used, so that multiplication by $\hat q$ i
   \label{prf:dirac-square-varying-parameter}
   \blockannot[compiled]{prf:dirac-square-varying-parameter}{QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter}{quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter-proof.md}
   \uses{prop:dirac-square-varying-parameter}
-All five items are identities in the ring $E$, which is not commutative. The only thing to keep track of is the order of factors: whenever $q^{-1}$ has to move past $N$ or $P$, the move costs a commutator, and the proposition records exactly where those commutators end up.
+All six items are identities in the ring $E$, which is not commutative. The only thing to keep track of is the order of factors: whenever $q^{-1}$ has to move past $N$ or $P$, the move costs a commutator, and the proposition records exactly where those commutators end up.
 
 \textbf{The square.} Write $\mathcal{D} = P + q^{-1}M$, which is the defining formula rearranged. Expanding gives $P^2 +\allowbreak{} P q^{-1} M +\allowbreak{} q^{-1} M P +\allowbreak{} q^{-1} M q^{-1} M$. In the second term, move $q^{-1}$ to the front: $P q^{-1} = q^{-1}P + [P, q^{-1}]$. In the last term, move the inner $q^{-1}$ to the left past $M$: $M q^{-1} = q^{-1}M + [M, q^{-1}]$. What remains in the right order is $P^2 + q^{-1}(PM + MP) + q^{-2}M^2$, the expression the square would have if $q$ were a scalar. The two commutators that were split off combine into $([P, q^{-1}] +\allowbreak{} q^{-1}[M, q^{-1}])\,M$, and the bracket is $[\mathcal{D}, q^{-1}]$: commuting $q^{-1}$ past $\mathcal{D} = P + q^{-1}M$ costs $[P, q^{-1}]$ from the first summand and $q^{-1}[M, q^{-1}]$ from the second, since $q^{-1}$ commutes with itself. That is item 1.
 
@@ -5449,7 +5449,7 @@ so $G \subseteq \mathrm{SU}(2)$.
   \label{lem:su2-emergence-volume-determinant}
   \blockannot[compiled]{lem:su2-emergence-volume-determinant}{QOU.StandardModel.su2_emergence_volume_determinant_of_preserves}{quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.md}
   \uses{conj:fibre-rank-naturality, conj:fibre-polynomial-growth, thm:su2-emergence}
-\textbf{Lemma (conditional on the \hyperref[conj:fibre-rank-naturality]{rank-naturality conjecture}, which the \hyperref[def:quantum-observable-universe]{Noetherian vacuum algebra} (condition 3(b), former \hyperref[conj:fibre-polynomial-growth]{N46}) implies through cited steps), through the rank-two setting of its parent theorem.}
+\textbf{Lemma.} The lemma is unconditional; its application to the tensor automorphisms of the fibre functor, in the rank-two setting of its parent theorem, is what rests on the \hyperref[conj:fibre-rank-naturality]{rank-naturality conjecture}, which the \hyperref[def:quantum-observable-universe]{Noetherian vacuum algebra} (condition 3(b), former \hyperref[conj:fibre-polynomial-growth]{N46}) implies through cited steps.
 
 Let $\tau(V) \cong R^2$ be the rank-two fibre over the commutative ring $R$, with volume form $\tau(\epsilon) \colon \Lambda^2 \tau(V) \to\allowbreak{} \tau(\mathbf{1}) =\allowbreak{} R$ whose value $c = \tau(\epsilon)(e_0 \wedge e_1)$ on the standard basis is not a zero divisor. If an endomorphism $g_V$ of $\tau(V)$ preserves the volume form, $\tau(\epsilon)(g_V v \wedge g_V w) =\allowbreak{} \tau(\epsilon)(v \wedge w)$ for all $v, w$, then $\det(g_V) = 1$. Consequently, a group $G$ acting on $\tau(V)$ by volume-preserving endomorphisms satisfies $G \subseteq \mathrm{SL}(2, R)$; over $R = \mathbb{C}$, $G \subseteq \mathrm{SL}(2, \mathbb{C})$.
 
@@ -7684,7 +7684,7 @@ The trace is the normalised weighted trace of the two-colour representation of J
   \uses{thm:markov-trace-ring-level}
 The trace is built from a concrete representation, so each property becomes a statement about matrices with entries in $R$; the only divisions are by the units $q$ and $1 + q^2$, carried as data.
 
-\textbf{The representation.} Let $W$ be the free $R$-module with basis indexed by two colours. On $W \otimes W$ the Jimbo matrix acts by $q$ on a pair of equal colours and, on a pair of different colours, by the $2 \times 2$ block with diagonal entries $0$ and $q - q^{-1}$ and off-diagonal entries $1$. It satisfies $\check R^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\check R +\allowbreak{} 1$, and the three-strand Yang–Baxter equation holds; both are entrywise identities in $R$. Placing $\check R$ on strands $i, i+1$ of $W^{\otimes(n+1)}$ therefore gives an algebra map $\rho \colon H_{n+1}(R, q) \to\allowbreak{} \mathrm{End}(W^{\otimes(n+1)})$. The two operators placed on strands $i, i+1$ and on strands $j, j+1$ with $\vert i - j\vert  \ge 2$ commute, because they act on disjoint tensor factors.
+\textbf{The representation.} Let $W$ be the free $R$-module with basis indexed by two colours. On $W \otimes W$ the Jimbo matrix acts by $q$ on a pair of equal colours and, on a pair of different colours, by the $2 \times 2$ block with off-diagonal entries $1$ and diagonal entries $q - q^{-1}$ on the pair whose existing strand has colour $0$ and new strand colour $1$, and $0$ on the reverse pair (the curl sums below depend on this placement). It satisfies $\check R^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\check R +\allowbreak{} 1$, and the three-strand Yang–Baxter equation holds; both are entrywise identities in $R$. Placing $\check R$ on strands $i, i+1$ of $W^{\otimes(n+1)}$ therefore gives an algebra map $\rho \colon H_{n+1}(R, q) \to\allowbreak{} \mathrm{End}(W^{\otimes(n+1)})$. The two operators placed on strands $i, i+1$ and on strands $j, j+1$ with $\vert i - j\vert  \ge 2$ commute, because they act on disjoint tensor factors.
 
 \textbf{The weighted trace.} Give colour $b \in \{0, 1\}$ the weight $q^{2b}$, and let $K$ be the diagonal operator multiplying a basis tensor by the product of the weights of its colours. The Jimbo matrix preserves the multiset of colours, so $K$ commutes with $\rho$. Put $\tau(x) = \mathrm{Tr}(K\rho(x))$. Commuting $K$ past $\rho$ and using cyclicity of the matrix trace gives the trace property. On $1$ the value is $(1 + q^2)^{n+1}$, the total weight of a strand raised to the number of strands.
 
@@ -9261,7 +9261,7 @@ q^2\bigl(1 - (1 - q_i)^2\bigr) - (2q - 1) = (2q - q\, q_i - 1)(q\, q_i - 1) = 0,
 \]
 
 \[
-\bigl(q(q - 1)\bigr)\bigl((1 - q_i) m_p\bigr) - (q - 1)^2 m_p = (q - 1) m_p (q\, q_i - 1) = 0,
+\bigl(q(q - 1)\bigr)\bigl((1 - q_i) m_p\bigr) - (q - 1)^2 m_p = (q - 1) m_p (1 - q\, q_i) = 0,
 \]
 and $(1 -\allowbreak{} q_i)^3 (q M_1) -\allowbreak{} (1 +\allowbreak{} q_i) =\allowbreak{} q\bigl((1 -\allowbreak{} q_i)^3 M_1 -\allowbreak{} q_i(1 +\allowbreak{} q_i)\bigr) +\allowbreak{} (1 +\allowbreak{} q_i)(q\, q_i -\allowbreak{} 1) =\allowbreak{} 0$.
 \end{proof}
@@ -11931,7 +11931,7 @@ The splitting $j^1 \circ \ell = \mathrm{id}_A$, with $j^1$ induced by $m$, is th
 
 Let $\Delta$ be a multiplicative comultiplication on $J^1(A)$ such that both jet sections $a \mapsto [a \otimes 1]$ and $a \mapsto [1 \otimes a]$ carry the coproduct of $A$ to $\Delta$. Write $I = \ker m$; every element of $I/I^2$ has square zero in $J^1(A)$.
 
-\emph{The group-like case, $A = k[t, t^{-1}]$.} Here $\Delta t^n = t^n \otimes t^n$. The coefficient of $t^0$ is a normalised Haar integral: applied to either factor of $t^n \otimes t^n$ it gives $1$ for $n = 0$ and $0$ otherwise. The images $[t^{-1} \otimes 1]$ and $[1 \otimes t]$ are group-like, and so is their product $h = [t^{-1} \otimes t]$, since $\Delta$ is multiplicative. Put $e = h - 1$. Since $m(t^{-1} \otimes t) = 1$, the element $e$ lies in $I/I^2$ and $e^2 = 0$. From $\Delta h = h \otimes h$ we get $\Delta e =\allowbreak{} e \otimes 1 +\allowbreak{} 1 \otimes e +\allowbreak{} e \otimes e$. When this is squared, every term with a factor $e^2$ drops out, and what remains is $0 = \Delta(e)^2 = 2\, e \otimes e$.
+\emph{The group-like case, $A = k[t, t^{-1}]$.} Here $\Delta t^n = t^n \otimes t^n$. The coefficient of $t^0$ is a normalised Haar integral: applied to either factor of $t^n \otimes t^n$ it gives $1$ for $n = 0$ and $0$ otherwise. The images $[t^{-1} \otimes 1]$ and $[1 \otimes t]$ are group-like, and so is their product $h = [t^{-1} \otimes t]$, since $\Delta$ is multiplicative. Put $e = h - 1$. Since $m(t^{-1} \otimes t) = 1$, the element $e$ lies in $I/I^2$ and $e^2 = 0$. Then $\Delta h = h \otimes h$ gives $\Delta e =\allowbreak{} e \otimes 1 +\allowbreak{} 1 \otimes e +\allowbreak{} e \otimes e$. When this is squared, every term with a factor $e^2$ drops out, and what remains is $0 = \Delta(e)^2 = 2\, e \otimes e$.
 
 \emph{The primitive case, $A = k[X]$.} Each of the two images of $X$ is primitive, and so is their difference $e = [X \otimes 1 - 1 \otimes X]$, since primitive elements form a subspace. This difference lies in $I/I^2$, so $e^2 = 0$, and again $0 =\allowbreak{} \Delta(e)^2 =\allowbreak{} (e \otimes 1 +\allowbreak{} 1 \otimes e)^2 =\allowbreak{} 2\, e \otimes e$. This algebra has no normalised Haar integral: invariance of $\int$ at $X$ reads $\int X + X \int 1 = \int X$, so $\int 1 = 0$.
 
@@ -15990,7 +15990,7 @@ the presentation; it is not an independent derivation of the Cartan data.}
   \item \emph{The six roots of $A_2$ are the elements $\{\pm\allowbreak{}\alpha_1, \pm\alpha_2, \pm(\alpha_1 +\allowbreak{} \alpha_2)\}$, where $\alpha_1, \alpha_2$
 are the simple roots associated to $T_1, T_2$.  Adjacent roots are
 $\pi/3$ apart, and the simple roots $\alpha_1, \alpha_2$ meet at
-$2\pi/3$ ($120°$), reflecting the Coxeter number $h = 3$ of $A_2$.  The Weyl
+$2\pi/3$ ($120°$), which is $\pi - \pi/m_{12}$ for the Coxeter exponent $m_{12} = 3$ of the braid relation $T_1T_2T_1 = T_2T_1T_2$.  The Weyl
 group $W(A_2) \cong S_3$ acts by permuting the three strands.}
   \item \emph{At $q = 1$ (the \refterm{classical-limit-functor}{classical limit}), $H_3(q)$ reduces to the group
 algebra $\mathbb{C}[S_3]$, and the $A_2$ root system is the standard
@@ -16015,7 +16015,7 @@ $(\lambda_1, \lambda_2) =\allowbreak{} (n_1 -\allowbreak{} n_3,\; n_2 -\allowbre
 \]
 
 The fundamental representation $\mathbf{3}$ has weights
-$\{(1,0), (0,1), (-1,-1)\}$, forming an equilateral triangle.
+$\{(1,0), (0,1), (-1,-1)\}$, forming an equilateral triangle in the Killing-form metric.
 The adjoint representation $\mathbf{8}$ has weights forming
 a regular hexagon with multiplicity $2$ at the origin.
 \end{proposition}
@@ -16070,7 +16070,7 @@ $(\lambda_1, \lambda_2) =\allowbreak{} (n_1 -\allowbreak{} n_3,\ n_2 -\allowbrea
 $e_1, e_2, e_3$ give $(1,0), (0,1), (-1,-1)$, and the formulas
 $I_3 =\allowbreak{} \tfrac12(\lambda_1 -\allowbreak{} \lambda_2)$, $Y = \tfrac13(\lambda_1 + \lambda_2)$
 send them to $(\tfrac12, \tfrac13)$, $(-\tfrac12, \tfrac13)$, $(0, -\tfrac23)$,
-the vertices of an equilateral triangle centred at the origin. The weights of
+the vertices of a triangle centred at the origin, with sides $1$, $\tfrac{\sqrt5}{2}$, $\tfrac{\sqrt5}{2}$ in these plain coordinates; rescaling $Y$ by $\tfrac{\sqrt3}{2}$, which gives the Killing-form metric on the weight plane, makes it equilateral. The weights of
 $\mathbf{3} \otimes \bar{\mathbf{3}}$ are the differences of two of these
 vertices: the six nonzero differences are the roots, a regular hexagon, and
 the three zero differences contribute $0$ three times, of which one is the
@@ -17206,7 +17206,7 @@ The central result is the \hyperref[prop:frobenius-lepton-meson-bridge]{Frobeniu
   \label{prop:frobenius-lepton-meson-bridge}
   \blockannot[compiled]{prop:frobenius-lepton-meson-bridge}{QOU.BraidsAndKnots.frobenius_lepton_meson_bridge}{quantum-observable-universe/braids-and-knots/frobenius-lepton-meson-bridge.md}
   \uses{prop:c-equals-bar-iff-all-1dim}
-Let the ground ring be an integral domain in which $[2]_q = q + q^{-1} \neq 0$. The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
+Let the ground ring be an integral domain in which $[2]_q = q + q^{-1}$ is a unit (non-zero suffices for the distinctness of the two one-dimensional representations; the splitting idempotents $(\sigma \pm q^{\mp 1})/[2]_q$ need the unit). The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
 
 \[
   V_{(2,1)} \big\downarrow_{H_2}
@@ -20757,8 +20757,6 @@ Let $\mathcal{S}_c \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$ be the \refterm{
 where $(\cdot)_{J^n}$ denotes the multiplicative integral of the pair prolonged to the $n$-jet level, $H = \mathrm{diag}(1,-1)$ generates the Cartan subalgebra, and $\lambda_{\mathrm{SW}}^{(n)}$ is the $n$-th prolonged Seiberg--Witten differential. Both sides are elements of the group. Since $\exp(2\pi i H) = 1$, the identity fixes the period $a_D^{(n)}$ only up to integer multiples of $2\pi i$; in particular the group element does not determine $\lvert a_D^{(n)}\rvert$. A $1$-form is integrated over a $1$-cycle, and $H_1(\mathcal{S}_c) = 0$, so the period is taken over the bounding cycle $\gamma$ and its value depends on which poles $\gamma$ encloses. The abelianisation hypothesis is not derived in this paper. The unprolonged objects are those of Seiberg and Witten: for $\mathcal{N}=2$ $SU(2)$ gauge theory with matter hypermultiplets, the periods $(a, a_D)$ of a meromorphic differential on a family of elliptic curves determine the exact low-energy metric and the masses of the stable BPS states \cite{seiberg-witten1994b}. Mathematically, a Seiberg--Witten differential is a meromorphic $1$-form $\lambda$ on the total space of an algebraically integrable system with $d\lambda = \sigma$, the symplectic form, so that its periods are special coordinates on the base \cite[§2]{donagi1997}.
 
 \textbf{Classical abelianisation, and what transporting it would require.} In the Seiberg--Witten setting the abelianisation is a statement about spectral curves. For a curve $E$, an effective divisor $D$ and $n\geq 2$, the total space is the moduli of pairs $(V,\varphi)$ with $V$ a rank-$n$ bundle of trivial determinant and $\varphi\colon V\to\allowbreak{} V\otimes\omega_E(D)$ traceless; the map to the base sends $(V,\varphi)$ to the coefficients of $\det(t\cdot I-\varphi)$, whose zero set is a spectral curve $C_b$ in the total space $S$ of $\omega_E(D)$. For generic $(V,\varphi)$ the sheaf $\mathrm{coker}(\varphi-\allowbreak{}\lambda\cdot\mathrm{Id})$, with $\lambda$ the tautological $1$-form on $S$, is a line bundle on $C_b$, so the fibre maps to $\mathrm{Pic}(C_b)$ (to a translate of $\mathrm{Prym}(C_b/E)$ for $SL(n)$), and the Seiberg--Witten differential is induced from $\lambda$ \cite[§3]{donagi1997}. A related abelianisation, on the side of flat connections, is the nonabelianisation map of spectral networks: for a nondegenerate spectral network subordinate to a branched cover $\Sigma\to C$, a twisted flat rank-$1$ connection on $\Sigma$ is carried to a twisted flat rank-$K$ connection on $C$ with flag data \cite[§10.1, §10.3]{arxiv-1204.4824v2}. For a single path, the transport of $Y'=A(t)Y$ with $Y(0)=I$ has a Magnus exponent $Y=\exp\Omega(t)$, and the Magnus series for $\Omega$ converges absolutely while $\int_0^t\lVert A(s)\rVert\,ds<\pi$ \cite[§2.7]{blanes-casas-oteo-ros2009}. None of these three settings is the one of the displayed identity above. Transporting either abelianisation would require checking that the restriction to $\mathcal{S}_c$ produces a spectral cover (a curve, a meromorphic Higgs field on it, and the cover $C_b$), that the multiplicative-integral abelianisation on $\mathcal{S}_c$ is the same operation as the flat-connection one on a branched cover, and that a surface-ordered multiplicative integral reduces there to a path-ordered one, which is the only case the Magnus criterion covers. None of these hypotheses is established in this paper.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proposition}[{Every principal SU(2)-bundle over the sphere is trivial}]
@@ -22197,7 +22195,7 @@ If $\hat\beta = T(2,2k)$ with $\vert k\vert  = 1$, both orientations bound an an
 \phantomsection\label{sec:cohomological-defect-preamble}
 The previous sections fixed which knots the genus-four arena admits; this section asks where a localised particle sits in the algebra itself. The proposal is that matter is a point at which the Frobenius trace $\int_A \colon A \to \mathbf{1}$, which defines the globally non-degenerate \refterm{frobenius-pairing}{Frobenius pairing}, fails locally, so that a particle is a class in local cohomology at that point.
 
-The section first fixes the objects. \hyperref[def:levi-form-defect]{The matter locus} is where the Levi form of the Frobenius form is nonzero; \hyperref[def:maximal-ideal-defect]{the maximal ideal} $\mathfrak{m}_1$ at the unit coordinate $z = 1$ localises there, giving \hyperref[def:local-cohomology-group]{the local cohomology group} $H^1_{\mathfrak{m}_1}(A)$, and \hyperref[def:unit-particle-state]{the unit particle state} $\mathrm{Li}_q(z)$ is defined as its generator through a $q$-differential equation. Two properties of this state are conjectures, not theorems: that its residue at $z = 1$ is one, \hyperref[conj:topological-charge-quantization]{quantising its topological charge}, and that its support is \hyperref[conj:defect-legendrian-knot]{a Legendrian knot}, tangent to the contact distribution.
+The section first fixes the objects. \hyperref[def:levi-form-defect]{The matter locus} is where the Levi form of the Frobenius form is nonzero; \hyperref[def:maximal-ideal-defect]{the maximal ideal} $\mathfrak{m}_1$ at the unit coordinate $z = 1$ localises there, giving \hyperref[def:local-cohomology-group]{the local cohomology group} $H^1_{\mathfrak{m}_1}(A)$, and \hyperref[def:unit-particle-state]{the unit particle state} $\mathrm{Li}_q(z)$ is defined by a $q$-differential equation and gives the class of $1/(z - 1)$ in that group. Two properties of this state are conjectures, not theorems: that its residue at $z = 1$ is one, \hyperref[conj:topological-charge-quantization]{quantising its topological charge}, and that its support is \hyperref[conj:defect-legendrian-knot]{a Legendrian knot}, tangent to the contact distribution.
 
 The remaining blocks are a detour into classical fluids, where the Levi form has a concrete meaning. For a velocity field on $\mathbb{R}^3$ or $\mathbb{T}^3$, \hyperref[prop:core-levi-form]{the core Levi form} proves that the Levi datum of the plane field orthogonal to the vorticity is the single scalar $\xi \cdot \mathrm{curl}\,\xi$. \hyperref[conj:levi-degeneracy]{The Levi degeneracy conjecture} proposes that its vanishing on the high-vorticity set prevents Navier–Stokes blow-up; a \hyperref[rem:core-levi-interpretation]{remark} limits that reading, a \hyperref[rem:townsend-biot-savart-strain]{Townsend computation} follows core flattening under Biot–Savart strain, and \hyperref[def:leray-profile]{the discretely self-similar Leray profile} is defined without any claim that one exists.
 
@@ -22210,28 +22208,28 @@ Let $\lambda$ be the Frobenius form of $A$ and, for a point $p$ in the spectral 
 
 \begin{definition}[{Maximal ideal at the unit coordinate}]
   \label{def:maximal-ideal-defect}
-  \blockannot[compiled]{def:maximal-ideal-defect}{QOU.AlgebraicSubstrate.MaximalIdealDefect}{quantum-observable-universe/brings-surface/maximal-ideal-defect.md}
+  \blockannot[compiled]{def:maximal-ideal-defect}{LocalCohomologyPrincipal.ker_evalOne}{quantum-observable-universe/brings-surface/maximal-ideal-defect.md}
   \uses{def:levi-form-defect}
-The \textbf{\defterm{maximal-ideal-defect}{maximal ideal}} $\mathfrak{m}_1 \subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\mathrm{ev}_1 : A \to k$ at the coordinate $z = 1$ in the spectral fiber. Write $A_{\mathfrak{m}_1}$ for the local ring at $\mathfrak{m}_1$.
+Let $R$ be a commutative ring and $A = R[z, z^{-1}]$. The \textbf{\defterm{maximal-ideal-defect}{maximal ideal}} $\mathfrak{m}_1 \subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\mathrm{ev}_1 : A \to R$ at $z = 1$. It is the ideal $(z - 1)$, and it is a maximal ideal exactly when $R$ is a field. Write $A_{\mathfrak{m}_1}$ for the local ring at $\mathfrak{m}_1$.
 \end{definition}
 
 \begin{definition}[{Local cohomology at the unit defect}]
   \label{def:local-cohomology-group}
-  \blockannot[compiled]{def:local-cohomology-group}{QOU.AlgebraicSubstrate.LocalCohomologyGroup}{quantum-observable-universe/brings-surface/local-cohomology-group.md}
+  \blockannot[compiled]{def:local-cohomology-group}{LocalCohomologyPrincipal.H1}{quantum-observable-universe/brings-surface/local-cohomology-group.md}
   \uses{def:maximal-ideal-defect}
-Let $\mathfrak{m}_1 \subset A$ be the \hyperref[def:maximal-ideal-defect]{maximal ideal at the unit coordinate}. The \textbf{\defterm{local-cohomology-group}{local cohomology group}} at the unit defect is $H^1_{\mathfrak{m}_1}(A) =\allowbreak{} R^1\Gamma_{\mathfrak{m}_1}(A)$.
+Let $\mathfrak{m}_1 =\allowbreak{} (z -\allowbreak{} 1) \subset A =\allowbreak{} R[z, z^{-1}]$ be the \hyperref[def:maximal-ideal-defect]{maximal ideal at the unit coordinate}. The \textbf{\defterm{local-cohomology-group}{local cohomology group}} at the unit defect is $H^1_{\mathfrak{m}_1}(A) =\allowbreak{} R^1\Gamma_{\mathfrak{m}_1}(A)$, where $\Gamma_{\mathfrak{m}_1}(M)$ consists of the elements of $M$ killed by a power of $z - 1$.
 \end{definition}
 
 \begin{definition}[{The unit particle state $\mathrm{Li}_q(z)$}]
   \label{def:unit-particle-state}
   \blockannot[compiled]{def:unit-particle-state}{QOU.AlgebraicSubstrate.UnitParticleState}{quantum-observable-universe/brings-surface/unit-particle-state.md}
-  \uses{def:local-cohomology-group}
-The \textbf{\defterm{unit-particle-state}{unit particle state}} $\mathrm{Li}_q(z)$ is the fundamental generator of $H^1_{\mathfrak{m}_1}(A)$. It uniquely satisfies the $q$-differential equation:
+  \uses{def:local-cohomology-group, rem:local-cohomology-group-remark}
+The \textbf{\defterm{unit-particle-state}{unit particle state}} $\mathrm{Li}_q(z)$ is defined, up to an additive constant, by the $q$-differential equation
 
 \[
   d_q \mathrm{Li}_q(z) = \frac{1}{\log_q z} dz
 \]
-where $\log_q z =\allowbreak{} (z^{\hbar_q} -\allowbreak{} 1)/\hbar_q$.
+where $\log_q z =\allowbreak{} (z^{\hbar_q} -\allowbreak{} 1)/\hbar_q$. Since $\log_q z = (z - 1) + O((z - 1)^2)$, the principal part of $1/\log_q z$ at $z = 1$ is $1/(z - 1)$. So the state gives the class of $1/(z - 1)$ in $H^1_{\mathfrak{m}_1}(A)$. This class does not generate the group, which is \hyperref[rem:local-cohomology-group-remark]{not finitely generated}.
 \end{definition}
 
 \begin{conjecture}[{Quantization of topological charge}]
@@ -22331,8 +22329,6 @@ Then $\mathrm{curl}\,u = u$, so $\omega = u$ and $\xi = (\sin z, \cos z, 0)$. Th
 This is the contrapositive of the Beirão da Veiga--Berselli theorem. The Lipschitz form of Constantin--Fefferman follows a fortiori. In words, blow-up forces the vorticity line field to lose $\tfrac{1}{2}$-Hölder control on the high-vorticity set.
 
 For a straight anti-parallel vortex pair the line field is constant, so this necessary condition fails and no blow-up occurs.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \phantomsection\label{rem:core-levi-interpretation}\phantomsection\label{rem:townsend-biot-savart-strain}\begin{definition}[{Discretely self-similar Leray profile}]
@@ -23269,8 +23265,6 @@ where $\Phi_q(z_i)$ gives the quantum dilogarithm (\hyperref[conj:quantum-diloga
 The analogous decomposition for morphisms supported along the recursive brane tower (\hyperref[def:recursive-brane-tower]{recursive brane tower}) is itself conjectural (\hyperref[conj:topological-mass]{Topological Decomposition of Mass}); only its upper bound is proved (\hyperref[prop:topological-mass-upper-bound]{upper bound}). That conjecture uses the \refterm{descent-involution}{descent projection} $\hat\tau_n$ and Frobenius categorical traces to split $\mathfrak{m}(\varrho)$ into descended and transient parts.
 
 The present conjecture concerns the vortex case: $\varrho$ forms a closed cycle whose support does not necessarily factor through a finite brane-tower extension. The holonomy $\mathrm{Hol}_{\nabla_A}$ along $\varrho_0$ (the flat gauge-field holonomy of the base-level connection) replaces the \refterm{descent}-trace part. The quantum-dilogarithm sum captures the transient blow-up contributions at the exceptional divisors of the brane boundary $\partial A$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proof}[{Proof (sketch): The Conjectural Topological Decomposition of Mass}]
@@ -23833,7 +23827,7 @@ On $(0,1)$ the two sides agree by definition. Outside it, one functional equatio
 \]
 so the right side at $x$ equals $-L(u)$, which is the definition of $L(x)$.
 
-\emph{The range $x > 1$.} Now $1 - x$ is negative and $\mathrm{Li}_2(x)$ is a value on the cut. The integral that defines it still converges, because its integrand has only a logarithmic singularity, at $s = 1/x$. Only real parts are needed. Put $a = \log x$ and $b = \log(x-1)$, the real part of $\log(1-x)$. For $u = 1/x$ we have $\log u = -a$ and $\log(1-u) = b - a$. The inversion identity on the cut is $\mathrm{Re}\,\mathrm{Li}_2(x) +\allowbreak{} \mathrm{Li}_2(u) =\allowbreak{} \tfrac{\pi^2}{3} -\allowbreak{} \tfrac12 a^2$ \cite{lewin1981}. The right side at $x$ plus $L(u)$ is
+\emph{The range $x > 1$.} Now $1 - x$ is negative and $\mathrm{Li}_2(x)$ is a value on the cut. The integral that defines it still converges, because its integrand has only a logarithmic singularity, at $s = 1/x$. Only real parts are needed. Put $a = \log x$ and $b = \log(x-1)$, the real part of $\log(1-x)$. Put $u = 1/x$; then $\log u = -a$ and $\log(1-u) = b - a$. The inversion identity on the cut is $\mathrm{Re}\,\mathrm{Li}_2(x) +\allowbreak{} \mathrm{Li}_2(u) =\allowbreak{} \tfrac{\pi^2}{3} -\allowbreak{} \tfrac12 a^2$ \cite{lewin1981}. The right side at $x$ plus $L(u)$ is
 
 \[
 \tfrac{\pi^2}{3} - \tfrac12 a^2 + \tfrac12 ab - \tfrac12 a\,(b-a) = \tfrac{\pi^2}{3} ,
@@ -25409,8 +25403,6 @@ The scope of this trace normalisation, the immediate Borromean
 corollary, the chirality of the weights, the notation distinctions,
 and the significance for the Borromean derivation are collected in
 \hyperref[rem:h3-markov-wenzl-weights-context]{the Wenzl-weights context}.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)}]
@@ -26494,8 +26486,6 @@ always $\geq 0$.}
 \emph{Verified to machine precision ($< 10^{-12}$) against explicit Hoefsmit
 seminormal matrix computation for all 191 partitions at $k = 3$ through
 $k = 11$.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{table}[htbp]
@@ -28380,8 +28370,6 @@ non-negative quotient, hence non-negative. $\square$
 Decoupling is the Brunnian content; the $k$-th power is what the product becomes under uniformity, and the two are stated separately because only the first is a hypothesis about the link.
 
 \textbf{The per-component value is a hypothesis here, not an import.} \hyperref[cor:knot-factor-amphicheiral]{Knot factor for Markov-amphicheiral knots: sum of positive squares} derives, under the block normalisation it states, $a_K = 1 - w_{\mathrm{alt}}(1 + h^2)$ rather than the displayed $1 - h^2$; that block records the difference as a normalisation question about the non-alternating blocks, not as a rearrangement. The two agree exactly when $w_{\mathrm{alt}}(1 + h^2) = h^2$, and at $w_{\mathrm{alt}} = 0$ every component is $1$, so the composite is $1$ for every $h$ and every $k$ and the corollary constrains $h$ not at all.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.
 \end{corollary}
 
 \begin{proof}[{Proof of Borromean-$k$ composite knot factor is $a = (1 - h^2)^k$}]
@@ -28408,7 +28396,7 @@ By the decoupling hypothesis $a_{\mathrm{Bor}_k} =\allowbreak{} \prod_{i=1}^{k} 
 \begin{enumerate}
   \item \emph{sum-to-identity — $\sum_{\lambda \vdash n} e_\lambda =\allowbreak{} 1$;}
   \item \emph{orthogonality — $e_\lambda e_\mu =\allowbreak{} \delta_{\lambda\mu} \, e_\lambda$, in particular idempotency $e_\lambda^2 = e_\lambda$;}
-  \item \emph{bar-invariance — $\overline{e_\lambda} = e_\lambda$ for every $\lambda$, self-conjugate or not;}
+  \item \emph{bar-invariance — $\overline{e_\lambda} = e_\lambda$ for every $\lambda$, self-conjugate or not, where the bar involution $q \mapsto q^{-1}$, $T_w \mapsto T_{w^{-1}}^{-1}$ is a ring automorphism when $K = k(q)$ with $q$ transcendental over $k$, and otherwise is read as the isomorphism $H_n(K, q) \to H_n(K, q^{-1})$;}
   \item \emph{conjugate pairing — $\#(e_\lambda) = e_{\lambda'}$ for every $\lambda$, so $\#$ fixes $e_\lambda$ exactly when $\lambda = \lambda'$}
 \end{enumerate}
 
@@ -28418,7 +28406,7 @@ By the decoupling hypothesis $a_{\mathrm{Bor}_k} =\allowbreak{} \prod_{i=1}^{k} 
 
 \textbf{Ground field.} No hypothesis on the characteristic is needed. The Wedderburn isomorphism is built by sending each block's matrix units to Lagrange polynomials in the Jucys–Murphy elements, which needs only that distinct tableaux have distinct content vectors and that $q^{2m} \neq 1$ for $0 < m \le 2n$. In particular the theorem holds over $K =\allowbreak{} \operatorname{Frac} R[q, q^{-1}]$ for any integral domain $R$, which covers $\mathbb{Q}(q)$ and $\mathbb{F}_p(q)$. Over $R[q, q^{-1}]$ itself $e_\lambda$ is not defined, because the denominators $q^{2m} - 1$ are not units.
 
-\textbf{Which involution pairs $\lambda$ with $\lambda'$.} The bar involution fixes every $e_\lambda$, so $\overline{e_\lambda} = e_{\lambda'}$ fails already at $n = 2$ whenever $\lambda \neq \lambda'$. The bar involution is the symmetry of non-abelian Stokes path reversal, whereas the sign twist pairs $\lambda$ with $\lambda'$ and relates the Markov trace at $q$ to the trace at $-q^{-1}$.
+\textbf{Which involution pairs $\lambda$ with $\lambda'$.} The bar involution fixes every $e_\lambda$, so $\overline{e_\lambda} = e_{\lambda'}$ fails already at $n = 2$ whenever $\lambda \neq \lambda'$. The sign twist pairs $\lambda$ with $\lambda'$ and relates the Markov trace at $q$ to the trace at $-q^{-1}$.
 
 \textbf{Content range in the inner product.} Taking the inner product over all admissible contents $\vert d\vert  \le n-1$ rather than over the boxes of $\lambda$ avoids repeated factors when two boxes on the same diagonal share a content (for example $\lambda = (2,2)$).
 \end{theorem}
@@ -28797,8 +28785,6 @@ Markov trace in Wedderburn form is Jones's \cite{jones1987}.
 \emph{The factor $a$ is multiplicative under concatenation of braids, equals $1$ at $q = 1$, and satisfies $a(\beta) =\allowbreak{} 1 +\allowbreak{} w_{\mathrm{m}}(\beta)\,h +\allowbreak{} O(h^2)$, where $w_{\mathrm{m}}(\beta) =\allowbreak{} \sum_c \mathrm{sign}(c)$ is the writhe counted over the marked crossings.}
 
 The identity requires no external phenomenological fitting. It is read as the per-crossing form of the \refterm{frobenius-self-pairing-chirality}{chirality factor} $a_K$; that identification with the normalised Frobenius self-pairing $\tau(\beta\beta^*)/\tau(1)$ is pending (\hyperref[conj:chirality-from-frobenius-self-pairing]{the Frobenius self-pairing chirality conjecture}). The value $h$ is forced by the algebra: $\sigma - \sigma^{-1} = h$ holds in $H_3(q)$ itself, so every one-dimensional channel gives the same difference. The symmetric channel is a normalisation, chosen because it restricts to the trivial character at $q = 1$. This identifies the "chirality content" as the deviation from involutive crossing behaviour encoded in $h$. All six crossing-pattern assignments tabulated in the chapter \emph{Mass Analysis} match this formula.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{proposition}
 
 \begin{table}[htbp]
@@ -28956,7 +28942,7 @@ tableaux, and RSK matches tableaux with involutions while preserving
 descents. Summing over shapes turns the dimension sum into the involution
 statistic. The two combinatorial inputs are the q-hook-length formula and
 the descent preservation of RSK on involutions; the remaining step rewrites
-the balanced convention into Stanley's. All three steps are checked in Lean.
+the balanced convention into Stanley's.
 
 Write $b(\lambda) =\allowbreak{} \sum_{i \geq 1} (i-\allowbreak{}1)\lambda_i$, so that
 $\mathrm{content}(\lambda) =\allowbreak{} b(\lambda') -\allowbreak{} b(\lambda)$ with $\lambda'$ the
@@ -29671,8 +29657,6 @@ Here $E(\varrho)$ is the classical Möbius energy
   ds dt,
 \]
 where $D(\varrho(s), \varrho(t))$ denotes the intrinsic arc-length distance along $\varrho$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{lemma}[{Classical limit of the Frobenius--Hopf kernel is the repulsive $1/r^2$}]
@@ -29847,19 +29831,19 @@ From the two kernel reductions, (R) with its constant $c$, and (N), linearity of
   C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)).
 \]
 
-\emph{Then $C(\varrho)$ is the Jones polynomial of $K$ (\hyperref[thm:jones-markov-trace]{Jones–Markov trace}),}
+\emph{A raw Markov trace depends on the braid, not only on its closure. With the writhe $e$ and strand count $n$ of $\beta_K$, the normalisation of \hyperref[prop:markov-pair-z2]{the Markov pair} turns $C(\varrho)$ into the Jones polynomial of $K$ (\hyperref[thm:jones-markov-trace]{Jones–Markov trace}),}
 
 \[
-  C(\varrho) \;=\; J_K(q).
+  q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) \;=\; J_K(q).
 \]
 
 \emph{Consequently}
 
 \[
-  J_K(q) \;=\; T_{\mathrm{reg}}(\varrho) \;-\; E_{\mathrm{cat}}(\varrho):
+  J_K(q) \;=\; q^{-2e}\,[2]_q^{\,n-1}\bigl(T_{\mathrm{reg}}(\varrho) \;-\; E_{\mathrm{cat}}(\varrho)\bigr):
 \]
 
-\emph{The fundamental Jones polynomial is exactly the self-energy that the Möbius renormalization subtracts. The fundamental Jones data embeds into the Möbius two-point data as its contact / diagonal term; the converse map loses the off-diagonal fusion content $\Delta(e_\lambda) =\allowbreak{} \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$.}
+\emph{Up to that normalisation, the fundamental Jones polynomial is exactly the self-energy that the Möbius renormalization subtracts. The fundamental Jones data embeds into the Möbius two-point data as its contact / diagonal term; the converse map loses the off-diagonal fusion content $\Delta(e_\lambda) =\allowbreak{} \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$.}
 \end{lemma}
 
 \begin{proof}[{Proof of Jones polynomial as the diagonal of the categorical Möbius kernel}]
@@ -30024,8 +30008,6 @@ Then the non-cocommutativity of the Hopf structure at $q \neq 1$ provides a cate
   \mathfrak{m}(\varrho) \longrightarrow \infty
   \quad\text{as } d \downarrow \lvert \hbar_q \rvert.
 \]
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{corollary}
 
 \begin{proof}[{Proof (Lean verified): Proof of Obstruction to self-intersection}]
@@ -31801,8 +31783,6 @@ number, where long orbit segments are closed by short paths whose contribution v
 limit \cite{komendarczyk2008}.
   \item \textbf{\refterm{classical-limit-functor}{Classical limit}.} As $q \to 1$, the circulations collapse ($[j]_q[j+1]_q \to j(j+1)$), the linking, writhe and twist are unchanged, and $\mathcal{H}_q$ simplifies to classical Moffatt helicity $H = \int v \cdot \omega\,dV$.
 \end{enumerate}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \phantomsection\label{rem:madelung-acoustic-metric}\phantomsection\label{rem:geodesic-vortices}\phantomsection\label{rem:hamilton-jacobi-phase}\phantomsection\label{rem:madelung-divisor-topology}\begin{definition}[{Unit layers of the $q$-NS classical limit: aether (vanishing $\nu_q$) and physical ($c_q$-rescaled, $\nu_{\mathrm{phys}} = 1/(2q)$)}]
@@ -31936,8 +31916,6 @@ It is expected that the observability axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad
   \item \emph{Tao's averaged Navier--Stokes barrier.} By Tao's theorem (\emph{J. Amer. Math. Soc.} \textbf{29} (2016), 601--674), any regularity argument for critical or supercritical 3D Navier--Stokes whose inputs are invariant under rotational, dilation, and Fourier-multiplier averaging of the bilinear advection operator $B(u, u) = P[(u \cdot \nabla)u]$ applies unchanged to an averaged operator $\tilde{B}(u, u)$ that admits finite-time blowup. Because $\mathrm{NS}(A) = e(\xi)$ is a purely topological invariant of $\mathcal{S}$ using no property of the PDE nonlinearity $B$, the condition $\mathrm{NS}(A) = 0$ cannot by itself constitute a deductive proof of classical 3D global regularity.
   \item \emph{Scaling branch at $q \to 1$.} Taking $q \to 1$ at fixed $\nu_q = (q - 1)/(2q)$ yields the inviscid Euler limit ($\nu_1 = 0$); viscous Navier--Stokes sits on the fixed-$\hbar_q$ scaling branch, and transferring internal $q > 1$ subcritical regularity or $q \to 1$ surface obstructions across that limit to 3D physical solutions remains an open bridge.
 \end{enumerate}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \phantomsection\label{rem:observability-fluid-context}\phantomsection\label{rem:observability-independent-motivation}\begin{table}[htbp]
@@ -33079,8 +33057,6 @@ Then on the Wedderburn block $V_\lambda$ of each partition $\lambda \vdash n$, w
   \mu_\lambda(q) = \sum_{\square \in \lambda}  [c(\square)]_q \, [c(\square) + 1]_q,
 \]
 where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the \hyperref[def:q-step]{symmetric $q$-integer}. In particular $\Delta_\xi^{(q)}$ is central. Its reading as the Reeb part of the $q$-Laplacian, through full twists and Reeb holonomy, is \hyperref[rem:q-heat-kernel-peter-weyl-reeb-reading]{the Reeb reading of the content-Casimir eigenvalue}.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of Content-Casimir eigenvalue of the $q$-heat kernel on Peter--Weyl components (archimedean)}]
@@ -35687,8 +35663,6 @@ satisfying the \textbf{stability condition}:
 
 The subscript $p$ specifies the localization point. The operator $\oplus$ denotes linking.
 
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. Categorical identities hold over an abstract coefficient ring; only their archimedean realisation is specialised here.
-
 \textbf{Scope.} The stability condition is not met by the Borromean braid model of the nucleons. The word $(\sigma_0\sigma_1^{-1})^3$ of def has three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} 3(q -\allowbreak{} q^{-1}) >\allowbreak{} 0$ for $q > 1$, and the same holds for the neutron. Whether the stability condition should be replaced by a confinement criterion, so that the Borromean nucleons are hadrons in the sense of this definition, is open.
 \end{definition}
 
@@ -35837,8 +35811,6 @@ As elements of $H_3(q)$, $\mathfrak{n}$ and the \hyperref[prop:categorical-proto
 \]
 
 They differ over $\mathbb{Z}[q, q^{-1}]$, and over any integral domain in which $q^2 \ne 1$ and $y^3 - 3y^2 + 1 \ne 0$. So $\mathfrak{n}$ and $\mathfrak{p}$ have the same word and different labelled traces.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The categorical identities hold over an abstract coefficient ring. Only the archimedean realization requires specialization.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of the categorical neutron}]
@@ -35998,8 +35970,6 @@ A \textbf{\refterm{stable-atom}{stable atom}} appends $Z$ electrons $e^-$ (\hype
   = 
   \mathcal{N}(Z, N)  \oplus  Z \cdot e^-,
 \]
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall and invokes real- and complex-analytic constructs, including real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical or $q$-deformation identities drawn upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \begin{definition}[{Atom word via Gröbner normal form, and its branch links}]
@@ -36856,8 +36826,6 @@ The sign convention follows the Skein relation
 \]
 
 The crossing energy is an un-traced Skein writhe functional in dimensionless \refterm{aether} units, distinct from the traced \hyperref[def:categorical-hamiltonian]{categorical Hamiltonian}. On the trivial $n$-strand braid $\mathfrak{E}_{\mathrm{cross}} = 0$, whereas the traced rest Hamiltonian is nonzero. A positive $\mathfrak{E}_{\mathrm{cross}}$ indicates that positive-crossing repulsion dominates; a negative value indicates that negative-crossing pairing dominates.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. The generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \phantomsection\label{rem:unit-circle-photonic-sector}\begin{proposition}[{Crossing reversal is the word part of the antiparticle}]
@@ -36897,7 +36865,7 @@ Every quantity in the statement is read from the crossings of a braid word, and 
 
 \emph{Item 2: the crossing energy.} By \hyperref[def:crossing-energy]{the crossing-energy definition}, $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} n_+\allowbreak{} q -\allowbreak{} n_-\allowbreak{} q^{-1}$, where $n_\pm$ count the positive and negative crossings. The mirror exchanges the two counts, so $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}^{\sigma}) =\allowbreak{} n_-\allowbreak{} q -\allowbreak{} n_+\allowbreak{} q^{-1}$. On the other side, substituting $q \leftrightarrow q^{-1}$ in $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})$ gives $n_+ q^{-1} - n_- q$, whose negative is $n_- q - n_+ q^{-1}$. The two agree. Crossing by crossing, a positive crossing's $q$ becomes the $-q^{-1}$ of a negative crossing, and conversely.
 
-\emph{Item 3: the Coulomb charge.} By \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, $Q = \tfrac12(n_+ - n_-)$, half the writhe. Exchanging $n_+$ and $n_-$ negates it, so $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. In the splitting of the crossing energy into channels, $Q$ is the coefficient of the symmetric weight $q + q^{-1}$, which carries the crossing sign; the antisymmetric weight $q - q^{-1}$ is multiplied by the crossing count $n_+ + n_-$, which the mirror leaves unchanged. For the proton, the \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ has mirror $(\sigma_0^{-1}\sigma_1)^3$. Conjugating by the half twist $\Delta$ of three strands, which satisfies $\Delta\sigma_0\Delta^{-1} =\allowbreak{} \sigma_1$ and $\Delta\sigma_1\Delta^{-1} =\allowbreak{} \sigma_0$, sends the mirror to $(\sigma_1^{-1}\sigma_0)^3$, a cyclic rotation of the original word. The mirror proton is therefore conjugate to the proton, with the same closure and the same trace, and its writhe $0$ gives $Q = 0$ on both sides. The \hyperref[def:antiparticle]{antiparticle} map is the mirror together with the dual strand weights, not a separate operation from the mirror.
+\emph{Item 3: the Coulomb charge.} By \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, $Q = \tfrac12(n_+ - n_-)$, half the writhe. Exchanging $n_+$ and $n_-$ negates it, so $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. In the splitting of the crossing energy into channels, $Q$ is the coefficient of the symmetric weight $q + q^{-1}$, which carries the crossing sign; the antisymmetric weight $q - q^{-1}$ is multiplied by half the crossing count, $\tfrac12(n_+ + n_-)$, which the mirror leaves unchanged. For the proton, the \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ has mirror $(\sigma_0^{-1}\sigma_1)^3$. Conjugating by the half twist $\Delta$ of three strands, which satisfies $\Delta\sigma_0\Delta^{-1} =\allowbreak{} \sigma_1$ and $\Delta\sigma_1\Delta^{-1} =\allowbreak{} \sigma_0$, sends the mirror to $(\sigma_1^{-1}\sigma_0)^3$, a cyclic rotation of the original word. The mirror proton is therefore conjugate to the proton, with the same closure and the same trace, and its writhe $0$ gives $Q = 0$ on both sides. The \hyperref[def:antiparticle]{antiparticle} map is the mirror together with the dual strand weights, not a separate operation from the mirror.
 
 Items 1 to 3 hold over any commutative ring: the trace agreement for every Markov trace of a Hecke family, the energy identity, the charge negation, and the conjugacy of the Borromean word to its mirror in any group with the braid relation. $\square$
 \end{proof}
@@ -37108,8 +37076,6 @@ The ratio of the antisymmetric (Coulomb) to symmetric (strong) Skein weights is:
 \]
 
 At $q = 1$, the asymmetry vanishes. As $q \to \infty$, the ratio approaches $1$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \phantomsection\label{rem:skein-crossing-asymmetry}\begin{proof}[{Proof (Lean verified): Proof of crossing asymmetry and the per-crossing Coulomb correction}]
@@ -38954,8 +38920,6 @@ One uses the conjecture to upgrade the heuristic \refterm{confinement-level}{con
   \;\iff\;
   (\mathfrak{M}_K)_d = 0 \;\;\text{for}\;\; d > \ell.
 \]
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proposition}[{The cemetery group is closed under induction}]
@@ -40193,8 +40157,6 @@ Consequently $\mathrm{confined}(\mathcal{B}_3, q)$ holds for $q > 1$ if and only
 
 \textbf{Canonical representative.}
 \emph{Among all closed-braid words in $[K]_M$, one chooses the one with the shortlex-minimal Gröbner--Shirshov normal form as the canonical representative $\mathrm{GS}(P)$. One computes the witness data $k_{\max}(P, q)$ on this representative. Two particles are equal if and only if their names are equal, which occurs if and only if $\mathrm{GS}(P_1) = \mathrm{GS}(P_2)$.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \phantomsection\label{ex:confined-particle-examples}\begin{definition}[{Collision transition and collision gap}]
@@ -40738,8 +40700,6 @@ When $\mathrm{tr}_M(\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)) \neq\allowbreak{} 
 \]
 
 Defined this way, $\rho_K$ carries no predictive content by itself; the relation becomes predictive once $\rho_K$ is specified without reference to $\mathfrak{m}(K)$, through its graded expansion.
-
-\textbf{Archimedean specialisation.} What follows operates on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluations at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical or $q$-deformation identities it employs hold over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \begin{conjecture}[{JSJ additivity of nucleon braids}]
@@ -41505,8 +41465,6 @@ The product lives in $H_3(q)$, which carries no strand weights. The coefficient 
 \]
 
 The reason is that the mirror basis is unitriangular over the standard basis: each crossing-reversed word is its standard word plus a combination of shorter ones \cite{kazhdan-lusztig1979}, and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} =\allowbreak{} \sigma_0\sigma_1\sigma_0 -\allowbreak{} h(\sigma_0\sigma_1 +\allowbreak{} \sigma_1\sigma_0) +\allowbreak{} h^2(\sigma_0 +\allowbreak{} \sigma_1) -\allowbreak{} h(1 +\allowbreak{} h^2)\mathbf{1}$ with $h = q - q^{-1}$. So the coordinate on the positron's word in the mirror basis and the coordinate on the electron's word in the standard basis are one linear functional on $H_3(q)$, and the product supplies the two words with equal amplitude. The Hecke product cannot distinguish the lepton channel from the antilepton channel. Which strand carries $\lambda$ and which $-\lambda$ is weight data outside the Hecke product, and charge conservation in $\gamma\gamma \to e^-e^+$ is the weight statement $\lambda + (-\lambda) = 0$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The underlying categorical identities hold over an abstract coefficient ring. Only their archimedean realisation is specialised.
 \end{definition}
 
 \phantomsection\label{rem:quark-antiquark-production-reduction}\phantomsection\label{rem:derived-atom-normal-form}\phantomsection\label{rem:hadron-interpretation}\phantomsection\label{rem:hadron-operations}\phantomsection\label{rem:knot-factorization}\phantomsection\label{rem:hadron-fibre-embedding-remark}\phantomsection\label{rem:knot-particle-generation-consequences}\phantomsection\label{rem:knot-particle-generation-interpretation}\phantomsection\label{rem:knot-particle-correspondence-hadron-reading}\phantomsection\label{rem:binding-knots-visual-inventory}\begin{table}[htbp]
@@ -44411,8 +44369,6 @@ $n$ amphicheiral pairs the product is $(1 - h^2)^n$, which tends
 to $0$, not to $1$, as $n \to \infty$ (at $q_0$, $h^2 \approx 0.044$
 gives $(1 - h^2)^{n} < 1/2$ once $n \geq 16$). So the pair product
 does not by itself recover the standard BW formula for heavy nuclei.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{conjecture}[{Geometric invariant $\mathrm{Geom}(K)$ as rigid dualizing evaluation}]
@@ -45414,8 +45370,6 @@ This is why an excited hydrogen atom is still hydrogen: the
 electron is still a trefoil (knot type unchanged by R-I).  But
 it is in a different state: the trefoil's writhe is different
 (embedding changed by R-I), and the binding energy differs.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proposition}[{Markov-trace normalization for $H_n(q)$}]
@@ -45739,8 +45693,6 @@ relative error}
 
 \emph{The error is amplified by the dimensionless factor
 $\mathcal{A} = M_{\mathrm{bound}}/B$.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of Binding-energy error amplification: $\mathcal{A} = M_{\mathrm{atom}}/B$}]
@@ -46336,8 +46288,6 @@ vanishes:}
 
 \emph{The consequences for the commutative atomic mass formula are in
 \hyperref[rem:commutative-chirality-two-term-formula]{the commutative two-term mass formula}.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{corollary}
 
 \begin{proof}[{Proof of Chirality term vanishes in the commutative QOU limit}]
@@ -47020,7 +46970,7 @@ so \textbf{zero} partitions of $9$ or $10$ realize the division-free quantum hoo
 [9]_q[10]_q = \sum_{r=0}^8 (9 - r)\,c_{2r+1}(q) = 9\,c_1(q) + 8\,c_3(q) + \cdots + c_{17}(q).
 \]
 
-Over any strict ordered commutative ring $S$, the formal $q$-derivative $D_q\bigl(q[9]_q[10]_q\bigr) :=\allowbreak{} \sum_{r=0}^8 (9 -\allowbreak{} r)\bigl((2r +\allowbreak{} 2)q^{2r+1} -\allowbreak{} 2r\,q^{-(2r+1)}\bigr)$ satisfies $D_q\bigl(q[9]_q[10]_q\bigr) \ge\allowbreak{} 90 >\allowbreak{} 0$ for all $q \ge 1$ (with $D_q > 748$ at $q = 110/100$ and $843 < D_q < 844$ at $q = 111/100$ over $\mathbb{Q}$), and the secant satisfies $90(q_2 -\allowbreak{} q_1) <\allowbreak{} q_2[9]_{q_2}[10]_{q_2} -\allowbreak{} q_1[9]_{q_1}[10]_{q_1}$ whenever $1 \le q_1 < q_2$.
+Over any strict ordered commutative ring $S$, the derivative in $q$ (the ordinary derivative, not Jackson's $q$-derivative) $D_q\bigl(q[9]_q[10]_q\bigr) :=\allowbreak{} \sum_{r=0}^8 (9 -\allowbreak{} r)\bigl((2r +\allowbreak{} 2)q^{2r+1} -\allowbreak{} 2r\,q^{-(2r+1)}\bigr)$ satisfies $D_q\bigl(q[9]_q[10]_q\bigr) \ge\allowbreak{} 90 >\allowbreak{} 0$ for all $q \ge 1$ (with $D_q > 748$ at $q = 110/100$ and $843 < D_q < 844$ at $q = 111/100$ over $\mathbb{Q}$), and the secant satisfies $90(q_2 -\allowbreak{} q_1) <\allowbreak{} q_2[9]_{q_2}[10]_{q_2} -\allowbreak{} q_1[9]_{q_1}[10]_{q_1}$ whenever $1 \le q_1 < q_2$.
 3. \emph{Uniform $\partial_A F > 0$, root uniqueness, and strict implicit $q$-monotonicity on $q \in [110/100, 112/100]$.} Let $F(T_0, H, K; A) :=\allowbreak{} A^3 -\allowbreak{} T_0 A^2 -\allowbreak{} H A +\allowbreak{} K$ and let $F_B(q, z_0, \mu_1; A) :=\allowbreak{} F\bigl(q[9]_q[10]_q +\allowbreak{} z_0, [2]_q\mu_1, [2]_q\mu_1 h^2; A\bigr)$. Over $R$, the loop coupling satisfies the chord identity $[2]_q(A -\allowbreak{} h^2) =\allowbreak{} (A +\allowbreak{} 4)[2]_q -\allowbreak{} [2]_q^3$. Over $\mathbb{Q}$, for every $q \in [110/100, 112/100]$ ($128 < q[9]_q[10]_q < 146$), every $z_0 \le 1$, and every $0 \le \mu_1 \le 1/3$:
 
 \begin{itemize}
@@ -48251,8 +48201,6 @@ Atomic braids are built from nucleon blocks on disjoint strand windows, joined b
 For words of this shape the factorisation governs atomic assembly; it does not apply to an interface letter that is a linear combination such as the colour-weighted $\sigma_g - h(\tfrac12 - \delta/4)$, whose Markov factor is not $z$. In the census sign assignment, adding a \refterm{categorical-proton}{proton} inserts a positive interface, scaling the trace by $z$. Adding a \refterm{categorical-neutron}{neutron} after a proton also inserts a positive interface. Adding a neutron to an existing neutron inserts a negative interface, scaling the trace by $z-h$.
 
 The structural interface identity completely determines the trace scaling. The empirical single-block extraction correction operates independently at a different structural level.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{proposition}
 
 \begin{proof}[{Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly}]
@@ -48706,8 +48654,6 @@ The Hecke algebra $H_n(R, q)$ and the Jones-Markov trace admit a direct probabil
 
 \textbf{(iv)} \emph{Independence and factorization.}
 \emph{The product formula factors as independent one-step expectations only when each generator occurs at most once in the word. Then the Markov property peels one generator at a time and $\mathrm{tr}_M(\sigma_{i_1}\cdots\sigma_{i_\ell}) =\allowbreak{} z^{\ell}$. When a generator repeats the factorisation fails: for $w = \sigma_1\sigma_2\sigma_1$, $\mathrm{tr}_M(w) = h z^2 + z$ with $h = q - q^{-1}$, not $z^3$. So in general a vertex volume is not determined locally; it depends on the other generators in the word.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{proposition}
 
 \begin{proof}[{Proof of Hecke generator as stochastic transition operator}]
@@ -48793,8 +48739,6 @@ The Markov trace of the nuclear braid is a link invariant that grows exponential
 \]
 
 \emph{where $\hat{V}_i = z \cdot a_i + b_i$ is the Markov-traced generator volume at $\sigma_i$. The product runs only over generators $i \leq p$ (those affected by the conversion of nucleon $p$ from \refterm{categorical-neutron}{neutron} to \refterm{categorical-proton}{proton}). Generators $i > p$ cancel exactly between parent and daughter, which is the part of the statement that follows from the trace factorisation; the identification with $\vert \mathcal{M}_q\vert ^2$ is the postulate.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realization is specialized here.
 \end{proposition}
 
 \begin{proof}[{Proof of the physical observable: ratio of Markov-traced generator volumes}]
@@ -48950,8 +48894,6 @@ with $\det C =\allowbreak{} -1 +\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allo
 \end{enumerate}
 
 \emph{The finite categorical trace degenerates to the standard discrete trace over the finite-dimensional angular momentum eigenbasis of the symmetric group.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -49240,9 +49182,6 @@ $\mathbb{R}_{>0}$, $P$ extends to all of $\mathbb{R}_{>0}$.
   \item \textbf{Negation transfer.}
 $\bigl(\exists q <\allowbreak{} a,\, q >\allowbreak{} 0 \land \neg P(q)\bigr) \iff \bigl(\exists q >\allowbreak{} a^{-1},\, \neg P(q)\bigr)$.
 \end{enumerate}
-
-\textbf{Archimedean specialisation.}
-What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at $q_0$. Categorical or $q$-deformation identities remain valid over an abstract coefficient ring. Only their archimedean realisation requires specialisation here.
 \end{proposition}
 
 \begin{proof}[{Proof of Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free}]
@@ -50036,8 +49975,6 @@ $n_{\mathrm{target}}\, y_0 \le\allowbreak{} t \cdot x^* =\allowbreak{} 0$. This 
   \item \emph{(Strong duality) $\langle T, \Phi^* \rangle =\allowbreak{} n_{\mathrm{target}}\, y_0^*$;}
   \item \emph{(Complementary slackness) $\Phi^*\bigl(T -\allowbreak{} y_0^* I -\allowbreak{} \sum_\lambda y_\lambda^* \pi_\lambda -\allowbreak{} \sum_i P_i Z_i^* P_i^{\top}\bigr) =\allowbreak{} \Phi^*\,(T -\allowbreak{} y_0^* I) =\allowbreak{} 0$.}
 \end{enumerate}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{proposition}
 
 \begin{proof}[{Proof of Confinement as semidefinite program with matrix Frobenius positivity}]
@@ -50318,8 +50255,6 @@ At the canonical Markov-trace operator-volume level, the two magic-shell sub-bra
 \textbf{Structural conclusion}
 
 No probed choice recovers the light-isotope binding uniformly; the ${}^3\mathrm{He}$ gap represents a structural deficit at $A=3$, not an operator-volume choice.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs (real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$). Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -51234,8 +51169,6 @@ Both sides are defined; the level map $j(n)$ is part of the conjecture. For each
 The obligation-(C) identification, the exhaustiveness of the cluster
 decomposition, and the physical framing are collected in
 \hyperref[rem:bond-order-eq-jet-degree-context]{the bond-order context}.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{conjecture}[{Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$}]
@@ -54859,8 +54792,6 @@ The categorical structural gap $\Delta_{\mathrm{cat}}(\mathfrak{H}) =\allowbreak
 The Markov trace $\tau$ is uniquely determined by the categorical axioms up to the choice of parameter $z$. Operator-volume conventions vary only the non-categorical regularizer. Differences in regularizer choices cancel into the identical $\Delta_{\mathrm{cat}}$ value.
 
 The Markov trace is not invariant under the \refterm{spin-involution}{spin involution} $\sigma_i \mapsto \sigma_i^{-1}$. At $z = q^3/(q^2+1)$, $\tau(\sigma_i) = q^3/(q^2+1)$ while $\tau(\sigma_i^{-1}) =\allowbreak{} 1/\bigl(q(q^2+\allowbreak{}1)\bigr)$. That involution respects the Hecke relation only together with $q \mapsto q^{-1}$, and $\tau$ is equivariant for that combined \refterm{bar-involution}{bar involution}, $\tau(\bar x) = \overline{\tau(x)}$. So spin invariance of the LP-dual selections does not follow from properties of $\tau$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{proposition}
 
 \begin{proof}[{Proof of Convention-independence of the structural gap}]
@@ -55129,7 +55060,7 @@ The \hyperref[def:bring-resolvent]{Bring resolvent} and the meson ratios attach 
 
 It opens with a \hyperref[rem:quantum-dilogarithm-stratified-partial-argument]{partial argument} for the stratified quantum dilogarithm conjecture; it proves the mutual orthogonality of the depth pieces and shows that one step cannot hold as written. The algebraic part follows. The \hyperref[def:delta-q-decoration]{$\delta_q$-decoration} records an element of $H_n(q)$ by its characters, with values in the \hyperref[def:q-dimension-layer]{$q$-dimension layer}, and the \hyperref[def:torus-knot-top-channel-decoration]{top-channel decoration} of a torus knot is the difference $q^{w} - q^{-w}$ between its value on the trivial representation and the bar conjugate. For $T_{2,k}$ this decoration is \hyperref[prop:alpha-basis-knot-delta-q]{$h\,[k]_q$}, and for any torus knot on its braid index it is \hyperref[prop:torus-knot-delta-q-writhe]{$h\,[w]_q$ at the writhe}. A remark shows that on four strands a force carrier does not select a single \refterm{wedderburn-decomposition}{Wedderburn} channel.
 
-The \hyperref[prop:alpha-shift-torus-knot]{shift exponent} is the maximal pole order at $q = 0$ over the irreducible characters of the torus braid. It equals $k(p-1)$, attained uniquely on the sign channel, and it is an invariant of the braid rather than of the knot. The \hyperref[prop:crystal-r-matrix-sub-lemma]{crystal $R$-matrix sub-lemma} explains pole orders at $q = 0$ for a boundary generator: a diagonal entry has a simple pole exactly when its axial distance is negative. The closing \hyperref[conj:operator-valued-combiner-convergence]{combiner conjecture} proposes that atomic characters peel one nucleon at a time with weights read from \refterm{littlewood-richardson-rule}{Littlewood–Richardson} data.
+The \hyperref[prop:alpha-shift-torus-knot]{shift exponent} is the maximal pole order at $q = 0$ over the irreducible characters of the torus braid. It equals $k(p-1)$, attained uniquely on the sign channel, and it is an invariant of the braid rather than of the knot. The \hyperref[prop:crystal-r-matrix-sub-lemma]{crystal $R$-matrix sub-lemma} explains pole orders at $q = 0$ for a boundary generator: a diagonal entry has a simple pole exactly when its axial distance is negative. The closing \hyperref[prop:operator-valued-combiner-convergence]{combiner recursion} shows that the Markov trace of the nuclear core peels one nucleon at a time: each new nucleon multiplies it by its bond factor $z + d$ times its own trace.
 
 \phantomsection\label{rem:quantum-dilogarithm-stratified-partial-argument}\begin{definition}[{$q$-dimension decoration $\delta_q : H_n(q) \to R^{|\mathrm{Par}(n)|}$ of the NF basis}]
   \label{def:delta-q-decoration}
@@ -55460,27 +55391,45 @@ The second factor takes the value $(-1)/(-1) = 1$ at $q = 0$, so $a_T(i)$ vanish
 Together, the two cases give pole order $1$ when $\rho \le -1$ and $0$ when $\rho \ge 1$, which is the indicator $\mathbf{1}[\rho_T(i) \le -1]$. No crystal structure is used: the pole order is read directly from the seminormal entry. Off-diagonal entries are not considered. ∎
 \end{proof}
 
-\begin{conjecture}[{Operator-valued combiner convergence: the Markov trace of the atomic braid assembles from the deuteron base case}]
-  \label{conj:operator-valued-combiner-convergence}
-  \blockannot[spec]{conj:operator-valued-combiner-convergence}{QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator.operator_valued_combiner_convergence}{quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.md}
-  \uses{prop:crystal-r-matrix-sub-lemma, prop:lr-coefficient-hecke}
-Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon \refterm{atomic-braid}{atomic braid} on $3A$ strands, read in $\mathbf{H}_{3A}(q)$, and write
+\begin{proposition}[{Combiner recursion: the Markov trace of the atomic braid peels one nucleon at a time}]
+  \label{prop:operator-valued-combiner-convergence}
+  \blockannot[compiled]{prop:operator-valued-combiner-convergence}{QOU.Mass.CombinerRecursion.tr_atomWord_succ_colimit}{quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.md}
+  \uses{def:atomic-braid}
+Let $\mathcal{B}_K \in \mathbf{H}_{3A}(q)$ be the electron-free nuclear core of the \refterm{atomic-braid}{atomic braid} of $A$ nucleons, three strands per nucleon. Nucleon $k$ is a word $B_k$ in the generators on strands $3k, 3k+1, 3k+2$, the proton word or the neutron word, and nucleons $k$ and $k+1$ are joined by the single interface letter $s_k = \sigma_{3k+2} + d_k$, one crossing plus a scalar:
 
 \[
-  \mathrm{cv}(A) := \mathrm{tr}_M(\beta_{\mathrm{atom}})
+  \mathcal{B}_K = B_0\, s_0\, B_1\, s_1 \cdots s_{A-2}\, B_{A-1}.
 \]
-for its \refterm{markov-trace}{Markov trace}, with $z = q^3/(q^2+1)$. There are weights $w(A)$, computed from the peel of one nucleon at level $A$ (the Littlewood–Richardson data of $\mathbf{H}_{3A+3}(q) \supseteq \mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and the join of the new nucleon to the rest), such that
+
+Write $\mathrm{cv}(A) :=\allowbreak{} \mathrm{tr}_M(\mathcal{B}_K)$ for its \refterm{markov-trace}{Markov trace} with parameter $z$, and $P_\nu(z) := \mathrm{tr}_M(B_\nu)$ for the trace of the proton or neutron word on three strands. Then adding nucleon $A$, of type $\nu$, joined by $s_{A-1}$, gives
 
 \[
-  \mathrm{cv}(A + 1) = w(A)\cdot\mathrm{cv}(A), \qquad A \ge 2.
+  \mathrm{cv}(A + 1) = w(A)\cdot\mathrm{cv}(A), \qquad w(A) = (z + d_{A-1})\, P_{\nu}(z), \qquad A \ge 2.
 \]
 
-Without the clause on what $w(A)$ is computed from, the identity is empty: whenever $\mathrm{cv}(A) \ne 0$ the quotient $w(A) :=\allowbreak{} \mathrm{cv}(A+\allowbreak{}1)/\mathrm{cv}(A)$ satisfies it. The content of the conjecture is that the quotient is computed from the peel alone, without the trace at full strand count $3A + 3$.
+The weight depends only on the new nucleon and the letter that joins it. It does not depend on $A$, on the nucleons already present, or on the Littlewood–Richardson data of the restriction $\mathbf{H}_{3A+3}(q) \supseteq \mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$. So the atomic Markov trace need not be recomputed at $3A$ strands for each isotope: it peels one nucleon at a time, bottoms out at the deuteron, computed directly in $\mathbf{H}_6$, and
 
-If it holds, the atomic Markov trace need not be recomputed at $3A$ strands for each isotope. It peels one nucleon at a time, bottoms out at the deuteron, computed directly in $\mathbf{H}_6$, and the per-isotope binding tower is the telescoping product $\mathrm{cv}(A) =\allowbreak{} \mathrm{cv}(2)\prod_{k=2}^{A-1} w(k)$.
+\[
+  \mathrm{cv}(A) = \mathrm{cv}(2)\prod_{k=2}^{A-1} w(k).
+\]
 
-\textbf{The join is a single crossing.} In the canonical atomic word, with strands counted from $0$, nucleon $k$ is joined to nucleon $k + 1$ by one weighted crossing on $\sigma_{3k-1}$, between the last strand of nucleon $k$ and the first strand of nucleon $k+1$. It is not the double braiding of a whole nucleon around the rest. That double braiding is central in $\mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and acts on each component $V_{\xi} \otimes V_{\mu}$ of the restriction of $V_{\lambda}$ by a scalar, a power of $q$ in the contents of $\lambda$, $\xi$ and $\mu$, so a weight built from it is a function of the Littlewood–Richardson data. The single crossing $\sigma_{3A-1}$ lies outside $\mathbf{H}_{3A}(q) \otimes \mathbf{H}_3(q)$ and changes the shape at level $3A$ of a Gelfand–Tsetlin path, so it mixes components with different $\xi$, and its contribution to the trace is not a function of $(\xi, \mu, \lambda)$ alone. A weight $w(A)$ for the actual join must use more of the peel than its Littlewood–Richardson multiplicities, and no such candidate is stated here.
-\end{conjecture}
+The statement holds for every Markov trace on the Iwahori–Hecke tower, at any parameter $z$, and in particular at $z = q^3/(q^2+1)$. The bond scalars $d_k$ and the nucleon words are inputs.
+\end{proposition}
+
+\begin{proof}[{Proof of the combiner recursion}]
+  \label{prf:operator-valued-combiner-convergence}
+  \blockannot[drafted]{prf:operator-valued-combiner-convergence}{}{quantum-observable-universe/mass-theory/operator-valued-combiner-convergence-proof.md}
+  \uses{prop:operator-valued-combiner-convergence, def:atomic-braid}
+The trace of the whole atom word factorises into one factor per nucleon and one factor per bond:
+
+\[
+  \mathrm{tr}_M(\mathcal{B}_K) = \prod_{k=0}^{A-2} (z + d_k) \cdot \prod_{k=0}^{A-1} P_{\nu_k}(z).
+\]
+
+Three facts about a Markov trace on the Hecke tower give this. First, if $a$ is built from the generators below level $n$ and $b$ from the generators at level $n$ and above, then $\mathrm{tr}_M(ab) =\allowbreak{} \mathrm{tr}_M(a)\,\mathrm{tr}_M(b)$. This is the algebraic form of the multiplicativity of link invariants under split union and connected sum, and it follows from the Markov property together with the structure $\mathbf{H}_{n+1} =\allowbreak{} \mathbf{H}_n +\allowbreak{} \mathbf{H}_n \sigma_n \mathbf{H}_n$ of the tower. Second, the interface letter $s_k = \sigma_{3k+2} + d_k$ has block material on both sides. Grouping it with everything to its left gives an element of the next level of the tower, and the Markov property $\mathrm{tr}_M(x\,\sigma_n) =\allowbreak{} z\,\mathrm{tr}_M(x)$ turns it into the factor $z + d_k$. Third, a nucleon block's trace does not depend on which three strands it sits on, because shifting a word by one strand is conjugation by a product of generators, and the trace is invariant under conjugation.
+
+The recursion is the quotient of two such products. The word for $A + 1$ nucleons has one more bond factor, $z + d_{A-1}$, and one more nucleon factor, $P_\nu(z)$, and every other factor is shared with the word for $A$ nucleons. So $\mathrm{cv}(A+\allowbreak{}1) =\allowbreak{} (z +\allowbreak{} d_{A-1})\,P_\nu(z)\,\mathrm{cv}(A)$. Applying this from $A = 2$ upward gives the telescoped product. No division is needed, so the identity holds over any commutative ring, also where $\mathrm{cv}(A)$ vanishes.
+\end{proof}
 
 \section{Confinement Normal-Form Forcing and the Per-Nucleon Shift}
 \label{sec:spectral-sequence-chirality-confinement-per-nucleon-shift}
@@ -55594,8 +55543,6 @@ Parts 1 and 2 are the classical duality and strict complementary slackness (Gold
 \textbf{Remarks (not part of the proof): the canonical pppnnn atom word}
 
 For the atom word with $Z \ge 1$ protons followed by $N \ge 1$ neutrons, part 3 holds with $\Delta_{\mathrm{resid}} = 0$ for a simpler reason than branching: the Markov trace of the word is a product of one factor per nucleon and one per bond, so its order at $q = 0$ is the sum of the orders of the factors and nothing can cancel. In the current Markov parameter the per-proton, per-neutron and constant terms of the pole order at $u = 0$ are $12$, $20$ and $14$, so the pole order is $12Z + 20N + 14$ (\hyperref[prop:per-nucleon-shift-additive-linearity]{per-nucleon additivity of the pole order}).
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of the LP-duality steps toward confinement → NF-structure forcing}]
@@ -57784,8 +57731,6 @@ Real shapes give a zero sum. The vanishing of the volume of a torus knot complem
 The Bloch-Wigner function reaches its maximum at the regular shape $z = e^{i\pi/3}$, yielding the Lobachevsky constant $v_3 \approx 1.01494$. The figure-eight knot $4_1$ comprises exactly two such tetrahedra, so $V(4_1) = 2 v_3 \approx 2.02988$. Among orientable cusped hyperbolic 3-manifolds this is the minimum volume, a theorem of Cao and Meyerhoff.
 
 \textbf{Reading.} In the model, the value $V(4_1)$ is used to calibrate the quantum of action $\hbar_q^2$ and so to fix the aether parameter $q_0$. This is a calibration choice, not a consequence of the proposition.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{proposition}
 
 \begin{conjecture}[{Compatibility of the local archimedean realisation $\tau_\infty$ with the global realization $\mathcal{R}_{\mathrm{top}}$ on QOU volume classes}]
@@ -57868,7 +57813,7 @@ For $\operatorname{Im} z > 0$ the $\theta_i$ are the dihedral angles of the tetr
   \uses{thm:flat-tetrahedron-zero-volume}
 \textbf{What the gluing equations do, and do not, decide}
 
-An ideal triangulation with shape parameters $z_1, \dots, z_N$ carries Thurston's gluing equations: one equation per edge class, asserting that the edge parameters around that edge multiply to $1$. A solution is \emph{geometric} when every $z_i$ lies in the upper half plane, and only then does the triangulation describe a hyperbolic structure \cite{martelli2016} (Prop.\textasciitilde{}14.1.7).
+An ideal triangulation with shape parameters $z_1, \dots, z_N$ carries Thurston's gluing equations: one equation per edge class, asserting that the edge parameters around that edge multiply to $1$. A solution is \emph{geometric} when every $z_i$ lies in the upper half plane; a geometric solution makes the triangulation describe a hyperbolic structure, possibly incomplete, which is complete when the cusp equations also hold \cite{martelli2016} (Prop.\textasciitilde{}14.1.7).
 
 It is tempting to treat the equations themselves as the test — to read "the gluing equations are satisfiable" as "the manifold is hyperbolic". They are not that test.
 
@@ -57897,7 +57842,7 @@ dihedral angles summing to $2\pi$ around each edge & $\mathrm{Im} z > 0$ \\
 \end{tabular}
 \end{adjustbox}
 
-The edge equations are algebraic identities in $\mathbb{C} \setminus \{0,1\}$ and descend to flat shapes without complaint. The angle conditions do not: the dihedral angles are the arguments of the edge parameters, and a flat tetrahedron has angles $0$ and $\pi$ rather than a genuine angle triple summing to $\pi$. \textbf{Positivity is what detects hyperbolicity; the equations are indifferent to it.}
+The edge equations are algebraic identities in $\mathbb{C} \setminus \{0,1\}$ and descend to flat shapes without complaint. The angle conditions do not: the dihedral angles are the arguments of the edge parameters, and a flat tetrahedron has angles $0$ and $\pi$ rather than a genuine angle triple summing to $\pi$. \textbf{Positivity is what a geometric solution needs; the equations are indifferent to it. (Failing positivity on one triangulation does not by itself show that a manifold is not hyperbolic.)}
 
 \textbf{Other torus knots behave the same way, over the fields one expects}
 
@@ -59541,8 +59486,6 @@ If lifted-crossing contributions factorize independently—the locality hypothes
 \]
 
 Each added crossing multiplies the mass. Geometric knots grow exponentially heavier. The expansion formalizes the semiclassical limit of the quantum dilogarithm operator acting at each Hecke generator, ordered by the quantum Planck constant. Taking the classical limit $\xi \to 0$ recovers the baseline Gröbner-Shirshov reduction.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -59582,8 +59525,6 @@ $n = c$ & $\xi^c \cdot \mathfrak{m}^{(c)}_{\mathrm{GB}}$ & full Thurston volume 
 \emph{The local factor $\eta(c)$ depends strictly on the individual crossing $c$, its sign, and the aether parameter $q$, completely independent of the broader configuration.}
 
 Locality requires that parallel transport of the shape parameter around multiple crossings accumulates zero phase. The Knizhnik--Zamolodchikov connection is flat at every level, because the infinitesimal braid relations that characterise flatness are homogeneous in the coefficients; what singles out the physical aether $q_0$ is not flatness but semisimplicity of the monodromy target $H_n(q_0)$, which holds because $q_0$ is not a root of unity. Because $q_0$ is real and greater than one, a Knizhnik--Zamolodchikov monodromy eigenvalue $e^{i\theta}$ at real level can never equal it; the level is necessarily non-unitary, $k +\allowbreak{} 2 =\allowbreak{} 2\pi i/\ln q_0 \approx\allowbreak{} 60.218\, i$ in the convention $q = e^{2\pi i/(k+2)}$. The property fails at roots of unity or at the golden-ratio degeneration threshold, identifying $q_0$ as the distinguished regime supporting exact exponential mass scaling.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 \end{conjecture}
 
 \begin{conjecture}[{The Hecke quadratic is the q-deformed branch-point monodromy of the colour cubic (Step 2 of the canonical chain as a conjecture)}]
@@ -60347,7 +60288,7 @@ $\beta_{\mathrm{D}} =\allowbreak{} \sigma_0 \in B_2$:
 $L = 1$, $\|\rho\|_{\mathrm{op}} =\allowbreak{} \vert q^{1/2}\vert \approx\allowbreak{} 1.0536$
 at $q_0 \approx 1.1100$, and
 $\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}) =\allowbreak{} z \approx\allowbreak{} 0.61269$
-(the level-0 Markov trace of the Hopf link, at the canonical weight
+(the level-0 Markov trace of the closure of $\sigma_0$, the unknot, at the canonical weight
 $z = q^3/(q^2+1)$).  Substituting,
 
 \[
@@ -61678,7 +61619,7 @@ Summing the \refterm{markov-trace}{Markov trace} along the \hyperref[prop:quantu
 
 \emph{and in particular $J_{K_1}/J_{K_2} =\allowbreak{} \mathrm{tr}_M(\beta_1)/\mathrm{tr}_M(\beta_2)$ when $w(\beta_1) = w(\beta_2)$.}
 
-\emph{The Gram matrix $G_{ij} =\allowbreak{} \mathrm{tr}_M(b_i \cdot b_j)$, the LP cost vectors $t_k = \mathrm{tr}_M(b_k)$, and the shadow prices $y^*$ from the operator-selection LP are exact up to a global scalar that cancels in every ratio and optimality condition.}
+\emph{The Gram matrix $G_{ij} =\allowbreak{} \mathrm{tr}_M(b_i \cdot b_j)$, the LP cost vectors $t_k = \mathrm{tr}_M(b_k)$, and the shadow prices $y^*$ from the operator-selection LP are exact up to the scalar $C(n,q)$ and the writhe factor of $J_K$, which cancel in every ratio and optimality condition among braids with the same strand count $n$ and the same writhe $w$; otherwise the writhe factor remains.}
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued physical observables at $q_0$.
 \end{proposition}
@@ -62422,8 +62363,6 @@ For a single nucleon ($A=1$), the $H_3(q)$ partitions $\{(3), (2,1), (1,1,1)\}$ 
 The remaining paragraphs are a physical reading of the decomposition and are pending. The additive-Wedderburn approximation sums the $A=1$ weights over each generator of the $A$-nucleon braid. This approximation discards all partitions with rows longer than 3, corresponding to inter-nucleon entanglement. For light atoms, the discarded weights remain negligible. For $A \ge 6$, the excluded boundary partitions $\lambda = (3A-1, 1)$ and pair partitions $\lambda = (3A-2, 2)$ accumulate massive $q$-hook products, causing the observed $5\%$--$20\%$ binding-energy drift in the approximation.
 
 Schur-Weyl duality isolates the physical origin of each correction into specific partition geometries. The base volume derives from the symmetric partition $(3A)$. The surface correction derives from the boundary partition $(3A-1, 1)$. The pair-crossing interaction derives from the $(3A-2, 2)$ pair partition. Magic shell-closure peaks derive from sharp hook-product factorization at rectangular partitions.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued physical observables at $q_0$.
 \end{proposition}
 
 \begin{proof}[{Proof of the Schur–Weyl decomposition of the atomic mass trace}]
@@ -63175,8 +63114,8 @@ For the \refterm{categorical-neutron}{neutron} the $u$-plane denominator
 $D_{\mathfrak{n}}(u) = 4u^{18}$ carries no cyclotomic root-of-unity factor,
 so its cyclotomic principal part vanishes identically, whereas for the
 \refterm{categorical-proton}{proton} the factor $(u^4 + 1)^2$ in
-$D_{\mathfrak{p}}(u) =\allowbreak{} 4u^{18}(u^4 +\allowbreak{} 1)^2$ contributes $-0.749652466379$ at
-$q = -1$.  These evaluations are a numerical cross-check of the identity stated above (the
+$D_{\mathfrak{p}}(u) =\allowbreak{} 4u^{18}(u^4 +\allowbreak{} 1)^2$, whose roots lie at $q = u^2 = \pm i$, contributes
+$-0.749652466379$ at $u = u_0$.  These evaluations are a numerical cross-check of the identity stated above (the
 witness normalises the denominator with an extra integer factor $c = 4$, which rescales
 $\widetilde N$ and changes nothing); they are not used as a premise, and
 the \refterm{categorical-proton}{proton} instance is recorded separately as
@@ -63614,9 +63553,9 @@ The full bridge
 $R_{\mathrm{alg}}(q) =\allowbreak{} \mathrm{bridge}(q) / (n!/[n]_q!)$
 is an exact rational function of $q$ (degree $226/97$ in $u$).
 The correction $S =\allowbreak{} R_{\mathrm{alg}} / (\mathrm{Vol}(4_1)/\hbar_q^2)$
-inherits transcendental dependence on $\mathrm{Vol}(4_1)$ and
-cannot be expressed as a closed-form rational function of $\hbar_q^2$
-from representation theory alone.
+involves $\mathrm{Vol}(4_1)$, which representation theory does not supply
+(whether $\mathrm{Vol}(4_1)$ is irrational is not known), and no closed form
+for it as a rational function of $\hbar_q^2$ is known.
 
 The identity relies on the elementary algebraic factorization $1-q^k = (1-u^k)(1+u^k)$; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard $q$-series identities to the physical structure.
 \end{proposition}
@@ -65387,8 +65326,6 @@ the baryon's internal Hecke algebra (3 quarks + gluon =
 \end{itemize}
 
 The parameters formerly fit to data are algebraic $q$-rationals. The volume, surface, and Coulomb terms derive from the per-nucleon Wedderburn channel product. The pairing term reflects the Chebyshev sign alternation of iterated Hecke generators, not Pauli exclusion. Binding energies are predicted without empirical inputs.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{conjecture}
 
 \begin{conjecture}[{Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity}]
@@ -65403,8 +65340,6 @@ The parameters formerly fit to data are algebraic $q$-rationals. The volume, sur
 \]
 
 \emph{the quantum factorial of $H_5(R, q)$.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proof}[{Proof (sketch; Lean verified): Proof of Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity}]
@@ -66277,8 +66212,6 @@ The same scalar argument on the sign representation, where $T_i$ acts by $-q^{-1
 \emph{so $F_{\mathrm{Pauli}}(\beta_\mathcal{K}) =\allowbreak{} (-1)^{w} q^{-2w}\, w_{(1^n)} / w_{(n)}$ whenever $w_{(n)}$ is invertible.}
 
 \emph{The factor $(-1)^w q^{-2w}$ is a unit of $R$ for every braid and depends only on the writhe. It never vanishes, so $F_{\mathrm{Pauli}}$ does not detect bosonic or fermionic content of $\beta_\mathcal{K}$.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of Pauli factor $F_{\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio}]
@@ -66410,8 +66343,6 @@ The flavor dressing functor composes with the shell dressing morphism at the \re
 Here $\Phi$ is the quark-content functor. The right-vertical arrow lifts a bare hadron mass to its electron-dressed atomic mass.
 
 The discrete-category framing ensures compatibility with other categorical constructions. Sums over flavors in hadronic mass formulas become natural transformations of functors rather than ad-hoc weighted sums.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.
 \end{definition}
 
 \begin{proposition}[{$S_3$-trivial share of the half-symmetric part of $H_4$ under $S_4 \downarrow S_3$ branching}]
@@ -66626,7 +66557,7 @@ Write $H_k$ for the subalgebra of $H_n(q)$ generated by $\sigma_1, \ldots, \sigm
 
 \textbf{Step 1: a trace that vanishes on the block words of all compositions is zero.} The one fact needed about the Hecke algebra is that a braid on $k + 1$ strands uses its last crossing at most once:
 $H_{k+1} \;=\allowbreak{}\; H_k \;+\allowbreak{}\; H_k\,\sigma_k\,H_k .$
-Let $c =\allowbreak{} \sigma_{n-1}\sigma_{n-2} \cdots \sigma_k$ be the run on the top strands, with $c = 1$ for $k = n$. It commutes with $H_{k-1}$, which lives on strands that $c$ does not touch. We show $\varphi(c\,v) = 0$ for every $v \in H_k$, by induction on $k$; the case $k = n$ is the claim. For $k = 1$, $v$ is a scalar and $c$ is itself a block word. For larger $k$ there are two kinds of $v$.
+Let $c =\allowbreak{} \sigma_{n-1}\sigma_{n-2} \cdots \sigma_k$ be the run on the top strands, with $c = 1$ for $k = n$. It commutes with $H_{k-1}$, which lives on strands that $c$ does not touch. Induction on $k$ gives $\varphi(c\,v) = 0$ for every $v \in H_k$; the case $k = n$ is the claim. For $k = 1$, $v$ is a scalar and $c$ is itself a block word. For larger $k$ there are two kinds of $v$.
 
 \begin{itemize}
   \item If $v \in H_{k-1}$, then $\varphi(c\,\cdot)$ is a trace on $H_{k-1}$, because $c$ commutes with $H_{k-1}$. Its value on a block word $w$ is the value of $\varphi$ on $c\,w$, which is a block word with one more block, so it is zero. By induction on the number of strands $\varphi(c\,\cdot)$ vanishes on $H_{k-1}$.
@@ -66663,8 +66594,6 @@ This is the type $A$ case of the theorem of Geck and Pfeiffer that traces on an 
 \]
 
 \emph{with $\Lambda_k$ the depth-$k$ stratum.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{conjecture}
 
 \begin{conjecture}[{Closed-form resummation of the categorical stratum prefactors $\alpha_k$ — geometric vs symmetric q-dilogarithm candidates}]
@@ -68277,8 +68206,6 @@ Three proved ingredients sit underneath. The section contains the proofs of the 
 The descended piece evaluates the basic topological trace. The \refterm{brane} tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the \refterm{aether}'s universal algebra representation overhead.
 
 The archimedean specialisation $\Phi_q(\vert \hat V_i\vert )$ breaks the exact Markov invariance of the algebraic trace. Replacing it with the rigorous Habiro-coefficient cyclotomic sum eliminates the isospin pathology at $q_0$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{conjecture}
 
 \phantomsection\label{rem:rho-k-graded-expansion}\begin{table}[htbp]
@@ -69074,8 +69001,6 @@ What is proved is only where the boundaries fall: by \hyperref[prop:pair-graph-r
 The earlier description of the regimes as "non-additive", because the Schur–Weyl and Bethe–Weizsäcker evaluations would count overlapping Wedderburn content, is not a well-posed statement: $B_{\mathrm{BW}+\chi}$ is a polynomial in $A$ and $Z$ with $q$-integer coefficients, not a sum over Wedderburn blocks, so there is no common index set on which an overlap could be shown or refuted.
 
 \textbf{Comparison (selection against the measured target; not a prediction).} Table 2 lists, per isotope, the error of each evaluation against AME \cite{ame2020}. The column marked regime-selected is chosen per isotope by the smaller AME deviation. This is post-hoc selection against the target—one discrete choice per branch—and therefore constitutes fitting. The statement that the selected regime agrees with AME to within $5\%$ for $A\le4$ uses a tolerance sized to its own largest miss ($^4$He, $-4.07\%$). The chirality factors in $B_{\mathrm{BW}+\chi}$ are assigned per isotope by hand. The readings "the Schur–Weyl evaluation applies to the light satellite topology of the deuteron" and "collective Wedderburn states dominate for the Borromean topologies at $A\ge3$" are physical glosses without a definition of "dominate".
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -69321,8 +69246,6 @@ ${}^4\mathrm{He}$ & $4$ & $83.09\%$ \\
 \]
 
 The interface coefficient $h$ diverges at $q=0$. A regularised Cesàro limit extracts the finite remainder. This separates the isospin-invariant aether background from the structural isospin violation.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
 \end{conjecture}
 
 \phantomsection\label{sec:six-term-crystal-isospin-chirality-option-e-isospin-preamble}
@@ -69489,7 +69412,7 @@ The common-scale hypothesis asserts that $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ ign
 
 \emph{where $h = q - q^{-1}$ is the Hecke deformation. All odd-$h$ coefficients vanish by $q \leftrightarrow q^{-1}$ symmetry.}
 
-The partition spectrum at $H_4(q)$ is $p(4) = 5$. The half-symmetric count over conjugate pairs yields exactly $5/2$. This structurally derives the leading volume-density term. The evaluation of higher $h^2$ corrections remains an active research direction.
+The $q = 1$ value $5/2$ is $\sum_\lambda f^\lambda / 4 = 10/4$, from the dimensions $1, 3, 2, 3, 1$ of the irreducible $H_4$-modules; that it equals $p(4)/2$ is a coincidence. The link to the leading volume-density term is not shown here. The evaluation of higher $h^2$ corrections remains an active research direction.
 \end{proposition}
 
 \begin{proof}[{Proof of Borromean baryon $\lambda_{\text{scale}}$ exact form $5/2 + (3/4)\,h^2$}]
@@ -71619,8 +71542,6 @@ Positivity of every $\hat{V}_i$ is sufficient for $P > 0$ but not necessary, and
   [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}},
 \]
 the $q$-analogue of the classical comparison $(A-1)! > 2^{A-1}$; it is not derived from the Markov trace, whose own estimate at $z = q^3/(q^2+1)$ reads $(A-1)! > ([2]_q\,q^{-2})^{A-1}$. The boxed inequality holds exactly when $A \geq 5$, for every $q > 1$. In the sequential build of \hyperref[prop:shell-closure-normal-form]{shell closure}, the trace of the full normal form changes sign at $A = 6$, one step later, and shell closures re-stabilise it; these are observations of the build, not consequences of the inequality.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs, real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical or $q$-deformation identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof (sketch): Proof of the Skein finiteness bound}]
@@ -72448,8 +72369,6 @@ The proof is conditional in three places, each named above: cost splitting and b
 \]
 
 \emph{In particular, the coarsest admissible level, the least $n$ at which the witnessed partition truncation satisfies $k_{\max}(P, q, n) \le n$, is computationally sufficient. Unfolding to any deeper level is superfluous for trace-class invariants.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
 
 \begin{proof}[{Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra}]
@@ -72795,8 +72714,6 @@ The second concerns the bar involution $q \mapsto q^{-1}$ at the canonical Marko
   \blockannot[compiled]{prop:n-equals-1-vacuous-magic}{QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime}{quantum-observable-universe/nuclear-interactions/n-equals-1-vacuous-magic.md}
   \uses{def:algebraic-primality}
 \emph{For every \refterm{aether} $q > 1$, the integer $n = 1$ is algebraically prime. Equivalently, the canonical state $\psi_1(q)$ is not in the closed span of any non-trivial tensor product of canonical states indexed by a decomposition $1 = n_1 + \cdots + n_k$ with $k \geq 2$ and $n_i \geq 1$. No such decomposition exists.}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall.
 \end{proposition}
 
 \begin{proof}[{Proof of Vacuous primality at $n = 1$}]
@@ -76877,8 +76794,6 @@ For the blocks of $H_3(q)$, the Boolean flag is recovered as the orbit-closure c
 \textbf{Correctness of the fold involution}
 
 The Type-B Cartan datum is obtained by folding. The KLR canonical basis is bar-invariant. The bar involution matches the chirality-reversal. Thus, $\sigma$ is the intrinsic fold.
-
-\textbf{Archimedean specialisation.} What follows invokes real- or complex-analytic constructs. Categorical identities remain valid over an abstract coefficient ring; their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proposition}[{qCPT: charge conjugation, parity and time reversal preserve the Markov trace with q exchanged for its inverse}]
@@ -77219,8 +77134,6 @@ satisfies $w_\lambda(q^{-1}) = w_\lambda(q)$ and $w_{\lambda^T}(q) = w_\lambda(q
 Let $\bar\cdot$ be the \refterm{bar-involution} sending $q \mapsto q^{-1}$. Any \refterm{hecke-normal-form}{Hecke normal form} produced by the pair-production engine is bar-invariant: $\overline{T_w} = T_w$.
 
 The companion statements for the Plancherel weights (bar invariance and transpose-pair equality) are proved: see prop.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall.
 \end{conjecture}
 
 \begin{proof}[{Proof (sketch): Bar-involution invariance}]
@@ -78545,8 +78458,6 @@ $\tfrac{3}{5}$ & imported uniform-ball self-energy; the braid supplies no charge
 \end{adjustbox}
 \emph{No continuous parameter is tuned, but three of the six inputs are selected or imported, so this is a standard-physics estimate with one conditional framework input; the Coulomb coefficient itself is not derived. Comparison only: on the mirror pair $^3\mathrm{H}$/$^3\mathrm{He}$ it gives $\Delta E_C \approx 0.847$ MeV against the $0.764$ MeV the measured masses require ($+10.9\%$). Solving for the exponent against measured radii gives $0.43$ at $^3\mathrm{H}$ and $0.53$ at $^3\mathrm{He}$ in place of $1/3$, and the alternatives to $3/5$ bracket the \refterm{observed-value}{observed value} ($3/5 \to 0.849$, $1/2 \to 0.707$ MeV).}
 \end{enumerate}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
 \phantomsection\label{rem:skein-binding-lagrangian-derivation}\begin{proposition}[{Beta-stability line under the Coulomb-plus-asymmetry binding shape}]
@@ -79046,7 +78957,7 @@ C_{\mathrm{kink}}(Z_z, N_z) - C_{\mathrm{kink}}(Z_z + 1, N_z - 1) = 4\bigl(|N_z 
 \]
 
 \begin{enumerate}
-  \item \emph{\refterm{lipkin-nogami-deformed-gap}{Racah--Lipkin--Nogami projected seniority gap and deformed Nilsson bounds}.} Define the four-times-cleared Racah seniority pairing energy $E_{\mathrm{sen},4}(G; \Omega, N_p, \nu) :=\allowbreak{} -G\,(N_p -\allowbreak{} \nu)(2\Omega +\allowbreak{} 2 -\allowbreak{} N_p -\allowbreak{} \nu) \in R$ \cite{bohr-mottelson-pines1958,gallagher-moszkowski1958} and the twice-cleared deformed Lipkin--Nogami pairing gap $\Delta_{\mathrm{LN},2}(w_{\mathrm{tet}}, s, \theta_{\mathrm{eff}}^2) :=\allowbreak{} (7 -\allowbreak{} \theta_{\mathrm{eff}}^2)\,w_{\mathrm{tet}}\,s \in R$ \cite{nilsson1955} (\hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{Nilsson quadrupole trace-zero law}, \hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit shape}). At twelve-neighbour Kramers degeneracy $\Omega = 6$, the centered three-point seniority gap around half-filling $N_p = 6$ equals $28\,w_{\mathrm{tet}}$ (lifting mean-field $3\,w_{\mathrm{tet}}$ to $\tfrac{7}{2} w_{\mathrm{tet}}$), and every bounded quadrupole attenuation $0 \le \theta_{\mathrm{eff}}^2 < 1$ interpolates strictly between the bare mean-field and spherical seniority limits:
+  \item \emph{\refterm{lipkin-nogami-deformed-gap}{Racah--Lipkin--Nogami projected seniority gap and deformed Nilsson bounds}.} Define the four-times-cleared Racah seniority pairing energy $E_{\mathrm{sen},4}(G; \Omega, N_p, \nu) :=\allowbreak{} -G\,(N_p -\allowbreak{} \nu)(2\Omega +\allowbreak{} 2 -\allowbreak{} N_p -\allowbreak{} \nu) \in R$ \cite{racah1943,bohr-mottelson-pines1958} and the twice-cleared deformed Lipkin--Nogami pairing gap $\Delta_{\mathrm{LN},2}(w_{\mathrm{tet}}, s, \theta_{\mathrm{eff}}^2) :=\allowbreak{} (7 -\allowbreak{} \theta_{\mathrm{eff}}^2)\,w_{\mathrm{tet}}\,s \in R$ \cite{nilsson1955} (\hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{Nilsson quadrupole trace-zero law}, \hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit shape}). At twelve-neighbour Kramers degeneracy $\Omega = 6$, the centered three-point seniority gap around half-filling $N_p = 6$ equals $28\,w_{\mathrm{tet}}$ (lifting mean-field $3\,w_{\mathrm{tet}}$ to $\tfrac{7}{2} w_{\mathrm{tet}}$), and every bounded quadrupole attenuation $0 \le \theta_{\mathrm{eff}}^2 < 1$ interpolates strictly between the bare mean-field and spherical seniority limits:
 \end{enumerate}
 
 \[
@@ -79056,7 +78967,7 @@ C_{\mathrm{kink}}(Z_z, N_z) - C_{\mathrm{kink}}(Z_z + 1, N_z - 1) = 4\bigl(|N_z 
 \]
 
 \begin{enumerate}
-  \item \emph{\refterm{neutral-atomic-tfs-qbeta-lift}{Neutral-atom versus bare-nuclear $Q_{\beta^-}$ boundary identity and Thomas--Fermi--Scott positivity}.} Define the neutral-atom mass $M_{\mathrm{atom}}(Z', N', B_{\mathrm{nuc}}, B_{\mathrm{el}}) :=\allowbreak{} Z'\,m_{\mathfrak{p}} +\allowbreak{} N'\,m_{\mathfrak{n}} -\allowbreak{} B_{\mathrm{nuc}} +\allowbreak{} Z'\,m_e -\allowbreak{} B_{\mathrm{el}} \in R$ and the twice-cleared Thomas--Fermi--Scott atomic electron binding $B_{e,2}^{\mathrm{TFS}}(E_h, c_{\mathrm{num}}, c_{\mathrm{den}}; r) :=\allowbreak{} E_h\,(2 c_{\mathrm{num}} r^7 -\allowbreak{} c_{\mathrm{den}} r^6) \in R$ \cite{thomas1927,bohr-wheeler1939}. Across every $\beta^-$ step $(Z, N) \to (Z + 1, N - 1)$ with $1 \le Z$ and $1 \le N$, the neutral-atom mass difference equals the bare-nuclear release $Q_n +\allowbreak{} (B_{\mathrm{dau}} -\allowbreak{} B_{\mathrm{par}})$ plus the atomic electron-shell rearrangement gain $B_e(Z + 1) - B_e(Z)$, and the cleared Thomas--Fermi--Scott rearrangement step is strictly positive:
+  \item \emph{\refterm{neutral-atomic-tfs-qbeta-lift}{Neutral-atom versus bare-nuclear $Q_{\beta^-}$ boundary identity and Thomas--Fermi--Scott positivity}.} Define the neutral-atom mass $M_{\mathrm{atom}}(Z', N', B_{\mathrm{nuc}}, B_{\mathrm{el}}) :=\allowbreak{} Z'\,m_{\mathfrak{p}} +\allowbreak{} N'\,m_{\mathfrak{n}} -\allowbreak{} B_{\mathrm{nuc}} +\allowbreak{} Z'\,m_e -\allowbreak{} B_{\mathrm{el}} \in R$ and the twice-cleared Thomas--Fermi--Scott atomic electron binding $B_{e,2}^{\mathrm{TFS}}(E_h, c_{\mathrm{num}}, c_{\mathrm{den}}; r) :=\allowbreak{} E_h\,(2 c_{\mathrm{num}} r^7 -\allowbreak{} c_{\mathrm{den}} r^6) \in R$ \cite{thomas1927,scott1952}. Across every $\beta^-$ step $(Z, N) \to (Z + 1, N - 1)$ with $1 \le Z$ and $1 \le N$, the neutral-atom mass difference equals the bare-nuclear release $Q_n +\allowbreak{} (B_{\mathrm{dau}} -\allowbreak{} B_{\mathrm{par}})$ plus the atomic electron-shell rearrangement gain $B_e(Z + 1) - B_e(Z)$, and the cleared Thomas--Fermi--Scott rearrangement step is strictly positive:
 \end{enumerate}
 
 \[
@@ -79322,8 +79233,6 @@ The \refterm{rigid-dualizing-complex}{rigid dualizing complex} $\omega_A^\bullet
 
 \textbf{Step 3: The CS/Vol duality.}
 For torus knots, $\mathrm{Vol} = 0$ and the representation variety consists of a single abelian flat connection. The evaluation of $\omega_A^\bullet$ on this connection yields the Chern--Simons functional. The duality $\mathrm{Vol}/\hbar_q^2 \leftrightarrow \mathrm{CS} \cdot \hbar_q^2$ follows from the self-duality of the rigid dualizing complex. Additivity follows from the fact that connected sum corresponds to tensor product in the Frobenius--Hopf category, and the volume form is a trace.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{conjecture}[{Aether $q_0$ identification via Stokes region of the generating function (over $\mathbb{Z}[q, q^{-1}]$)}]
@@ -79366,7 +79275,7 @@ satisfy the exact left-unit identities $\hat{A}'_\Delta =\allowbreak{} -\hat{z}\
 q_1 \cdot 1_A = 0 \qquad\text{and}\qquad Z Z' - Z' Z = \hbar \cdot 1_A,
 \]
 while in the first-order jet ring $A[\varepsilon]/(\varepsilon^2)$ the semi-multiplicative flow $\hat{z}(1_A +\allowbreak{} \varepsilon Z') =\allowbreak{} (1_R +\allowbreak{} \varepsilon \hbar)(1_A +\allowbreak{} \varepsilon Z')\hat{z}$ holds if and only if $\hat{z} Z' -\allowbreak{} Z' \hat{z} =\allowbreak{} \hbar \hat{z}$.
-3. \emph{Explicit $q$-shift representation annihilating the tetrahedral block.} On formal power series $F(x) =\allowbreak{} \sum_{n \ge 0} F_n x^n \in R[[x]]$, the multiplication operator $(\hat{Z}_{\mathrm{inv}} F)(x) =\allowbreak{} x F(x)$ and the $q^{-1}$-dilation operator $(\hat{Z}'' F)(x) = F(q^{-1} x)$ satisfy $\hat{Z}_{\mathrm{inv}} \circ \hat{Z}'' =\allowbreak{} q\,(\hat{Z}'' \circ \hat{Z}_{\mathrm{inv}})$. Over $R = \mathbb{Z}[[q]]$, the finite $N$-factor tetrahedral block $B_{\Delta,N}(z; q) =\allowbreak{} (q z^{-1}; q)_N =\allowbreak{} \sum_{n=0}^N q^n p_{N,n}(q) z^{-n}$ (\hyperref[prop:quantum-dilog-convergence]{convergence of the quantum dilogarithm}) satisfies at every degree $n \ge 0$
+3. \emph{Explicit $q$-shift representation annihilating the tetrahedral block.} On formal power series $F(x) =\allowbreak{} \sum_{n \ge 0} F_n x^n \in R[[x]]$, the multiplication operator $(\hat{Z}_{\mathrm{inv}} F)(x) =\allowbreak{} x F(x)$ and the $q^{-1}$-dilation operator $(\hat{Z}'' F)(x) = F(q^{-1} x)$ satisfy $\hat{Z}_{\mathrm{inv}} \circ \hat{Z}'' =\allowbreak{} q\,(\hat{Z}'' \circ \hat{Z}_{\mathrm{inv}})$. Over any commutative ring $R$ receiving $\mathbb{Z}[[q]]$ in which $q$ is a unit (for example the fraction field of $\mathbb{Z}[[q]]$; $\mathbb{Z}[[q]]$ itself has no $q^{-1}$), the finite $N$-factor tetrahedral block $B_{\Delta,N}(z; q) =\allowbreak{} (q z^{-1}; q)_N =\allowbreak{} \sum_{n=0}^N q^n p_{N,n}(q) z^{-n}$ (\hyperref[prop:quantum-dilog-convergence]{convergence of the quantum dilogarithm}) satisfies at every degree $n \ge 0$
 
 \[
 \bigl[(\hat{Z}'' + \hat{Z}_{\mathrm{inv}} - 1)\,B_{\Delta,N}\bigr]_n = q^N \bigl[\hat{Z}_{\mathrm{inv}} P_N\bigr]_n \equiv 0 \pmod{q^N},
@@ -80707,8 +80616,6 @@ The explicit geometry of this $\sqrt5$ is the provable scaffold \href{../brings-
 \textbf{Bring curve versus hyperelliptic quintic.} Distinguish the global \emph{Bring curve} (a genus-4 curve in $\mathbb{CP}^4$ whose $S_5$ characters fix the $2 \times 2$ Picard-Fuchs matrix and depth-2 recurrence for the mass tower) from the \emph{hyperelliptic quintic} $\mathcal{X}_5 \colon y^2 = x^5 - 1$. The latter is a genus-2 curve embedded within Bring's surface. The chiral normalisation specifically relies on the $\mathbb{Z}_5$ automorphism of this embedded quintic.
 
 The $\sqrt5$ is supplied by the $\mathbb{Z}_5$-orbit quadratic Gauss sum $\bigl(\sum_k \zeta_5^{k^2}\bigr)^2 =\allowbreak{} 5$ carried by the first Lagrange resolvent $w_1$ that embeds the hyperelliptic quintic $\mathcal{X}_5$. That structural scaffold is now established. Evaluating the exact analytic Picard-Lefschetz monodromy of the $\zeta_5$-residue on the homology of $y^2 = x^5 - 1$ to formally return precisely $1/\sqrt5$ and the $+2.1^\circ$ phase remains open.
-
-\textbf{Archimedean specialisation.} What follows invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proposition}[{Cleared $H_3(q)$ Wedderburn covalent baseline, Kutzelnigg inner-$p$-core hybridization switch, and weight-$3$ Bloch-$B_3$ nilpotent jet}]
@@ -82281,8 +82188,6 @@ The initial amplitudes $\vert \hat{v}_k(0)\vert $ are held fixed in the algebrai
 \textbf{What $\Omega(1) = +\infty$ does and does not mean.} $\Omega(q)$ is a supremum over all $t \geq 0$. A quantity can be unbounded on $[0, \infty)$ while bounded on every $[0, T]$, so divergence of $\Omega$ is not finite-time blow-up. The analogy with a second-order phase transition, with $q$ in the role of temperature and $\Omega$ as order parameter, is a heuristic; it is not derived from the QOU axioms.
 
 \textbf{Relation to classical finite-energy regularity.} Classical three-dimensional regularity asks whether smooth finite-energy data for the unforced Navier--Stokes equation with fixed viscosity can blow up in finite time. A discretely self-similar solution with $\vert V\vert \sim\allowbreak{} \vert y\vert ^{-1}$ has infinite global energy, so Part B bears on finite-energy blow-up only as a candidate local asymptotic profile near $(x_0, T^*)$; local asymptotics of this kind with profile continuous in $s$ with values in $L^3 \cap C^2$ are again excluded \cite{chae2013adss}. Part B records a local profile scenario that survives the exclusions listed above and remains open. Part A concerns an internal $q$-family whose unrescaled $q \to 1^+$ endpoint is inviscid Euler, so it does not reduce fixed-viscosity classical Navier--Stokes regularity to the limit $q \to 1^+$.
-
-\textbf{Archimedean specialisation.} What follows invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -82361,8 +82266,6 @@ The exponent depends on which turbulence closure is imposed on the enstrophy bud
 \]
 
 Neither closure is rigorous; the true $\alpha$ is fixed by the actual $q$-Navier--Stokes enstrophy spectrum (the turbulence-closure problem) and is open. The two values bracket it under their respective hypotheses.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \phantomsection\label{rem:ns-surreal-bound}\begin{conjecture}[{Universality of the critical exponent: dependence on $\chi(A)$ alone}]
@@ -82414,8 +82317,6 @@ At the posited collision time $T^*$, the conjecture proposes that vorticity conc
   \item \textbf{Cohomological scope.} Because $\dim \Sigma = 1$, direct sheaf cohomology $H^2(\Sigma, \mathcal{B})$ vanishes identically, so a non-zero restriction class in $H^2(\Sigma, \mathcal{B})$ does not exist; any topological witness of jet-prolongation discontinuity across $\Sigma$ must instead be formulated in relative cohomology $H^2_\Sigma(\mathcal{S}, \mathcal{B})$ or local cohomology.
   \item \textbf{Local-cohomology fibre.} At a collision point $p \in \Sigma$ where each filament carries the fundamental representation $V_{1/2}$, the local-cohomology fibre is modelled by $H^1_{\mathfrak{m}_p}(A) \cong\allowbreak{} V_{1/2} \oplus\allowbreak{} V_{1/2}$. Whether this algebraic fibre corresponds to a genuine finite-time singularity of a classical three-dimensional viscous flow remains open.
 \end{enumerate}
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic-to-archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{conjecture}[{q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$}]
@@ -82451,8 +82352,6 @@ Under the anti-parallel vortex-pair collision scenario of \hyperref[conj:ns-coun
 
 \textbf{Conjecture (q-Aubin--Lions).}
 Under the hypotheses above, there exists a subsequence $q_n \to 1$ such that $v_{q_n} \to v^*$ weakly in $L^2$. $v^*$ is a weak solution of the Euler equation (of the Navier--Stokes equation with viscosity $\nu$ for the modified family of Step 6), satisfies the energy inequality, and is smooth off a singular set of Hausdorff dimension $\leq 1$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic-to-archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{conjecture}[{Vorticity lower bound for anti-parallel filament collision as $q \to 1$}]
@@ -82553,8 +82452,6 @@ The conditional \hyperref[conj:vorticity-lower-bound]{vorticity lower bound} req
 \end{itemize}
 
 \emph{Geometric scope of $\kappa(t)$.} The core aspect ratio $\kappa(t)$ measures the cross-sectional core shape only and cannot be identified with a Levi-form condition number $\lambda_{\max}/\lambda_{\min}$. On the three-dimensional flow domain the Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ (\hyperref[prop:core-levi-form]{core Levi form}), so there is no eigenvalue pair and no condition number, and any direct blow-up implication from non-degenerate Levi data is refuted by steady Beltrami solutions (\hyperref[conj:levi-degeneracy]{Levi degeneracy conjecture}).
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic-to-archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \phantomsection\label{rem:root-of-unity-truncation-interpretation}\phantomsection\label{rem:tv-rt-string-net-root-of-unity-only}\phantomsection\label{rem:hyperbolic-overlap-saturation}\phantomsection\label{rem:crow-approach-amplification}\phantomsection\label{rem:q-ns-research-programme}\phantomsection\label{rem:q-metric-contact-deformation}\phantomsection\label{rem:unimodular-td-cometric-viscosity-reconciliation}\phantomsection\label{prose:outro-fluid-dynamics}
@@ -84312,8 +84209,6 @@ The same value of $S_{\mathrm{cell}}$ ties back to the \hyperref[def:operational
 \emph{the limiting ratio of the deep-tower mass to the Plancherel-weighted character residue.}
 
 \textbf{Scope.} $G_q$ is a dimensionless spectral invariant of the curvature-rank tail. It carries no $[\mathrm{length}]^3[\mathrm{mass}]^{-1}[\mathrm{time}]^{-2}$ content, and no derivation, dimensional bridge, or comparison against a measured gravitational coupling is offered here or elsewhere in this corpus. Whether it bears any relation to Newton's constant is open.
-
-\textbf{Archimedean specialisation.} What follows operates on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. The generic categorical and $q$-deformation identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.
 \end{conjecture}
 
 \begin{proof}[{Proof (sketch; Lean verified): Catalan's $G$ as the universal-residue prefactor of the unified mass formula}]
@@ -95056,7 +94951,7 @@ The three integrals run over the same interval, so the sum can be taken under th
 \prod_{j=1}^{3} (1 - y_j s) = 1 - 2s + 3s^2 - s^3 .
 \]
 
-\emph{It is positive.} The product equals $1 - s(1-s)(2-s)$. On $[0,1]$ we have $s(1-s) \le \tfrac14$ and $2 - s \le 2$, so the product is at least $\tfrac12$. The absolute value can be dropped, and no logarithm of zero occurs: for every $s$ in $[0,1]$
+\emph{It is positive.} The product equals $1 - s(1-s)(2-s)$. The bounds $s(1-s) \le \tfrac14$ and $2 - s \le 2$ hold on $[0,1]$, so the product is at least $\tfrac12$. The absolute value can be dropped, and no logarithm of zero occurs: for every $s$ in $[0,1]$
 
 \[
 \sum_{j=1}^{3} \mathrm{Re}\,\log(1 - y_j s) = \log\bigl(1 - 2s + 3s^2 - s^3\bigr) .
@@ -95110,8 +95005,8 @@ readings of the leading Stokes data are \textbf{four different integers}:
 the $\tau$-even sum $\mathrm{dt}^{+} +\allowbreak{} \mathrm{dt}^{-} =\allowbreak{} 7$, the two spectrum
 members $\mathrm{dt}^{+} = 4$ and $\mathrm{dt}^{-} = 3$, and the $\tau$-odd
 difference $\mathrm{dt}^{+} -\allowbreak{} \mathrm{dt}^{-} =\allowbreak{} 1$. These are pairwise
-distinct, so the amphichiral collapse — all four readings equal, as they are
-for $4_1$ — does not occur.
+distinct, so the amphichiral collapse, in which the two members agree and the
+odd difference vanishes (for $4_1$ the readings are $3, 3, 6, 0$), does not occur.
 
 \begin{quote}
 \textbf{The $7$ here is the $\tau$-even sum $4+3$ and nothing more.} It is not
@@ -99832,8 +99727,6 @@ The flat model fails the mixin at $n = 2$: two is nonzero, so $\mathrm{birthday}
 the mixin is \textbf{not derivable} from them — the six axioms are satisfiable together with the \emph{negation} of the added equation.
 \end{quote}
 
-An earlier form of this claim asserted that adding the matching $\ge$ "would kill the flat model outright". That assertion is now checked rather than asserted.
-
 \textbf{⚠ What is not claimed}
 
 That the mixin is \textbf{sufficient} to characterise Conway's birthday. It rules out \emph{the flat model}; it does not rule out every degenerate model, and whether the strengthened axiom set is categorical is open and untouched here.
@@ -101515,8 +101408,6 @@ ordered field $\mathbb{R}(\varepsilon) \subset \mathbf{No}$,}
  > 
 \varepsilon^3.
 \]
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{lemma}
 
 \begin{proof}[{Proof of Surreal squeeze: standard-scale cost dominates infinitesimal dissipation}]
@@ -104796,8 +104687,6 @@ Let $\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z$ be the \refterm{color-tube-coordi
 \end{equation}
 
 This identity defines the polynomial projection $\pi_z \colon R_z \times G_z \times B_z \to\allowbreak{} \mathbb{A}^1$, $(\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z) \mapsto\allowbreak{} z$. At a branch point $z_c$ where chiral sheets merge, the \refterm{exceptional-divisor}{exceptional divisor} is coordinatised by the limiting color vector. The observed spacetime value reads off $z_c$ from the color data via the identity above, providing a coordinate on the exceptional $\mathbb{P}^1(\mathbb{C})$.
-
-\textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{remark}
 
 \begin{remark}[{Status of a model estimate}]
@@ -105161,7 +105050,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:hq-bi-filtration]{def} & Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.HqBiFiltration.BiFiltration}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Hq\allowbreak{}Bi\allowbreak{}Filtration.\allowbreak{}Bi\allowbreak{}Filtration}} \\
 \hyperref[def:knot-particle-generation]{def} & Knot-particle generation from $T_{m,n}$ torus knot generators & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.KnotParticleGeneration}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Knot\allowbreak{}Particle\allowbreak{}Generation}} \\
 \hyperref[def:yekutieli-triple]{def} & Lifting triple mapping & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.YekutieliTriple}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Yekutieli\allowbreak{}Triple}} \\
-\hyperref[def:local-cohomology-group]{def} & Local cohomology at the unit defect & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LocalCohomologyGroup/QOU.AlgebraicSubstrate.LocalCohomologyGroup}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Local\allowbreak{}Cohomology\allowbreak{}Group}} \\
+\hyperref[def:local-cohomology-group]{def} & Local cohomology at the unit defect & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.LocalCohomologyPrincipal/LocalCohomologyPrincipal.H1}{\texttt{Local\allowbreak{}Cohomology\allowbreak{}Principal.\allowbreak{}H1}} \\
 \hyperref[def:local-shadow-ordering]{def} & Local shadow-price ordering $\preceq_q$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.LocalShadowOrdering/QOU.BraidKnot.LocalShadowOrdering}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Local\allowbreak{}Shadow\allowbreak{}Ordering}} \\
 \hyperref[def:localized-hadron]{def} & Localized hadron & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LocalizedHadron/QOU.LocalizedHadron}{\texttt{QOU.\allowbreak{}Localized\allowbreak{}Hadron}} \\
 \hyperref[def:localized-knot]{def} & Localized knot (knot at a point) & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.LocalizedKnot/QOU.LocalizedKnot}{\texttt{QOU.\allowbreak{}Localized\allowbreak{}Knot}} \\
@@ -105170,7 +105059,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:markov-axiom-recursive-ascent]{def} & Markov-axiom recursive ascent for atomic $\mathrm{tr}_M$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovPeel/QOU.Interactions.markov_peel}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}markov\_\allowbreak{}peel}} \\
 \hyperref[def:mass-identity]{def} & Mass (Frobenius form of the mass integrand) & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassTraceIdentity/QOU.Torsion.MassTraceIdentity.massIntegrand}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Mass\allowbreak{}Trace\allowbreak{}Identity.\allowbreak{}mass\allowbreak{}Integrand}} \\
 \hyperref[def:levi-form-defect]{def} & Matter as Frobenius failure via the Levi form & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LeviFormDefect/QOU.AlgebraicSubstrate.LeviFormDefect}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Levi\allowbreak{}Form\allowbreak{}Defect}} \\
-\hyperref[def:maximal-ideal-defect]{def} & Maximal ideal at the unit coordinate & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.MaximalIdealDefect/QOU.AlgebraicSubstrate.MaximalIdealDefect}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Maximal\allowbreak{}Ideal\allowbreak{}Defect}} \\
+\hyperref[def:maximal-ideal-defect]{def} & Maximal ideal at the unit coordinate & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.LocalCohomologyPrincipal/LocalCohomologyPrincipal.ker_evalOne}{\texttt{Local\allowbreak{}Cohomology\allowbreak{}Principal.\allowbreak{}ker\_\allowbreak{}eval\allowbreak{}One}} \\
 \hyperref[def:maximal-torus]{def} & Maximal torus and weight subcategory & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebExists/QOU.MaximalTorus}{\texttt{QOU.\allowbreak{}Maximal\allowbreak{}Torus}} \\
 \hyperref[def:categorical-meson]{def} & Meson (categorical) & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.CategoricalMeson/QOU.Torsion.CategoricalMeson}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Categorical\allowbreak{}Meson}} \\
 \hyperref[def:ch4-molecular-braid]{def} & Methane $CH_4$ as a molecular braid & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.Ch4MolecularBraid/QOU.Molecular.CH4Braid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}CH4\allowbreak{}Braid}} \\
@@ -105764,7 +105653,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:even-strand-generation]{prop} & One generation is the even part of five odd strands & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.OddExteriorAnomalyFreedom/QOU.StandardModel.OddExterior.evenExterior_cubic}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Odd\allowbreak{}Exterior.\allowbreak{}even\allowbreak{}Exterior\_\allowbreak{}cubic}} \\
 \hyperref[prop:neutral-lepton-fixes-charges]{prop} & One neutral lepton fixes every first-generation charge & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.NeutralLeptonFixesCharges/QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_iff}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Neutral\allowbreak{}Lepton\allowbreak{}Fixes\allowbreak{}Charges.\allowbreak{}neutral\_\allowbreak{}lepton\_\allowbreak{}iff}} \\
 \hyperref[prop:binding-functional-is-the-log]{prop} & Only the logarithmic binding functional is extensive; the linear rival fails by $-\alpha(1-x)(1-y)$ and carries a ceiling & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.InterfaceScalar/QOU.QBeta.InterfaceScalar.binding_functional_is_the_log_package}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Interface\allowbreak{}Scalar.\allowbreak{}binding\_\allowbreak{}functional\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}log\_\allowbreak{}package}} \\
-\hyperref[prop:operator-valued-combiner-convergence]{prop} & Operator-valued combiner convergence: $\chi^\lambda(\beta_{\mathrm{atom}})$ assembles from the deuteron base case & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator.operator_valued_combiner_convergence}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Operator\allowbreak{}Valued\allowbreak{}Combiner.\allowbreak{}Wenzl\allowbreak{}AOperator.\allowbreak{}operator\_\allowbreak{}valued\_\allowbreak{}combiner\_\allowbreak{}convergence}} \\
+\hyperref[prop:operator-valued-combiner-convergence]{prop} & Combiner recursion: the Markov trace of the atomic braid peels one nucleon at a time & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.CombinerRecursion/QOU.Mass.CombinerRecursion.tr_atomWord_succ_colimit}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Combiner\allowbreak{}Recursion.\allowbreak{}tr\_\allowbreak{}atom\allowbreak{}Word\_\allowbreak{}succ\_\allowbreak{}colimit}} \\
 \hyperref[prop:bring-orbifold-signatures]{prop} & Orbifold signatures of the symmetry quotients of Bring's surface & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringOrbifoldSignaturesStatement/QOU.Brings.OrbifoldSignatures.orbifold_signatures_statement}{\texttt{QOU.\allowbreak{}Brings.\allowbreak{}Orbifold\allowbreak{}Signatures.\allowbreak{}orbifold\_\allowbreak{}signatures\_\allowbreak{}statement}} \\
 \hyperref[prop:shell-structure-eigenvalues]{prop} & Orbital shells from eigenvalues of the photon-electron transfer matrix & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.ShellStructureEigenvalues/QOU.Archimedean.ShellEigenvaluesRing.shell_structure_eigenvalues_statement}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Shell\allowbreak{}Eigenvalues\allowbreak{}Ring.\allowbreak{}shell\_\allowbreak{}structure\_\allowbreak{}eigenvalues\_\allowbreak{}statement}} \\
 \hyperref[prop:jvw-tractable-orders]{prop} & Orders of the Jones-tractable points & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JonesTractableOrders/QOU.Information.JonesTractable.jvw_tractable_orders}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}Jones\allowbreak{}Tractable.\allowbreak{}jvw\_\allowbreak{}tractable\_\allowbreak{}orders}} \\
@@ -106547,12 +106436,12 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:knot-operator-energy]{def} & Knot operator energy (LP-dual shadow price) & q-Hyperbolic Geometry & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.KnotOperatorEnergy/QOU.BraidKnot.KnotOperatorEnergy}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Knot\allowbreak{}Operator\allowbreak{}Energy}} \\
 \hyperref[def:yekutieli-triple]{def} & Lifting triple mapping & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.YekutieliTriple}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Yekutieli\allowbreak{}Triple}} \\
 \hyperref[def:local-q-zeta-function]{def} & Local $q$-zeta function of Bring's curve & Braids and Knots & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.LocalQZetaFunction}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Local\allowbreak{}QZeta\allowbreak{}Function}} \\
-\hyperref[def:local-cohomology-group]{def} & Local cohomology at the unit defect & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LocalCohomologyGroup/QOU.AlgebraicSubstrate.LocalCohomologyGroup}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Local\allowbreak{}Cohomology\allowbreak{}Group}} \\
+\hyperref[def:local-cohomology-group]{def} & Local cohomology at the unit defect & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.LocalCohomologyPrincipal/LocalCohomologyPrincipal.H1}{\texttt{Local\allowbreak{}Cohomology\allowbreak{}Principal.\allowbreak{}H1}} \\
 \hyperref[def:local-shadow-ordering]{def} & Local shadow-price ordering $\preceq_q$ & q-Hyperbolic Geometry & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.LocalShadowOrdering/QOU.BraidKnot.LocalShadowOrdering}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Local\allowbreak{}Shadow\allowbreak{}Ordering}} \\
 \hyperref[def:localized-knot]{def} & Localized knot (knot at a point) & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.LocalizedKnot/QOU.LocalizedKnot}{\texttt{QOU.\allowbreak{}Localized\allowbreak{}Knot}} \\
 \hyperref[def:mass-identity]{def} & Mass (Frobenius form of the mass integrand) & The Mass Endomorphism & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassTraceIdentity/QOU.Torsion.MassTraceIdentity.massIntegrand}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Mass\allowbreak{}Trace\allowbreak{}Identity.\allowbreak{}mass\allowbreak{}Integrand}} \\
 \hyperref[def:levi-form-defect]{def} & Matter as Frobenius failure via the Levi form & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LeviFormDefect/QOU.AlgebraicSubstrate.LeviFormDefect}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Levi\allowbreak{}Form\allowbreak{}Defect}} \\
-\hyperref[def:maximal-ideal-defect]{def} & Maximal ideal at the unit coordinate & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.MaximalIdealDefect/QOU.AlgebraicSubstrate.MaximalIdealDefect}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Maximal\allowbreak{}Ideal\allowbreak{}Defect}} \\
+\hyperref[def:maximal-ideal-defect]{def} & Maximal ideal at the unit coordinate & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.LocalCohomologyPrincipal/LocalCohomologyPrincipal.ker_evalOne}{\texttt{Local\allowbreak{}Cohomology\allowbreak{}Principal.\allowbreak{}ker\_\allowbreak{}eval\allowbreak{}One}} \\
 \hyperref[def:maximal-torus]{def} & Maximal torus and weight subcategory & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebExists/QOU.MaximalTorus}{\texttt{QOU.\allowbreak{}Maximal\allowbreak{}Torus}} \\
 \hyperref[def:quantum-universe-model]{def} & Model of a Quantum Universe & Quantum Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.FunctorialQOUModelsAndNaturality/QOU.Core.FunctorialModels.QUModel}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Functorial\allowbreak{}Models.\allowbreak{}QUModel}} \\
 \hyperref[def:motivic-galois-character]{def} & Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MotivicGaloisCharacter}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Motivic\allowbreak{}Galois\allowbreak{}Character}} \\
@@ -110918,6 +110807,12 @@ Julian Schwinger.
 \newblock {On Quantum-Electrodynamics and the Magnetic Moment of the Electron}.
 \newblock {\em Physical Review}, 73(4):416--417, 1948.
 
+\bibitem{scott1952}
+J.~M.~C. Scott.
+\newblock {LXXXII. The binding energy of the Thomas-Fermi atom}.
+\newblock {\em The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 43(343):859--867, 1952.
+
 \bibitem{segal1947}
 Irving~E. Segal.
 \newblock {Postulates for general quantum mechanics}.
@@ -111777,7 +111672,7 @@ Every definition in the text, alphabetically (354 entries). Each term links to i
 \hangindent=1em\hyperref[def:labelled-mass-trace]{Labelled mass (colour $\boxtimes$ weak trace)}\dotfill\ref{def:labelled-mass-trace}, p.\,\pageref{def:labelled-mass-trace}\,\folioleanhref{QOU.MassTheory.LabelledMassTrace.labelledMass}{$\forall$}\par
 \hangindent=1em\hyperref[def:lepton]{Lepton}\dotfill\ref{def:lepton}, p.\,\pageref{def:lepton}\,\folioleanhref{QOU.StandardModel.Particles.Lepton}{$\forall$}\par
 \hangindent=1em\hyperref[def:yekutieli-triple]{Lifting triple mapping}\dotfill\ref{def:yekutieli-triple}, p.\,\pageref{def:yekutieli-triple}\,\folioleanhref{QOU.LiftingDescent.YekutieliTriple}{$\forall$}\par
-\hangindent=1em\hyperref[def:local-cohomology-group]{Local cohomology at the unit defect}\dotfill\ref{def:local-cohomology-group}, p.\,\pageref{def:local-cohomology-group}\,\folioleanhref{QOU.AlgebraicSubstrate.LocalCohomologyGroup}{$\forall$}\par
+\hangindent=1em\hyperref[def:local-cohomology-group]{Local cohomology at the unit defect}\dotfill\ref{def:local-cohomology-group}, p.\,\pageref{def:local-cohomology-group}\,\folioleanhref{LocalCohomologyPrincipal.H1}{$\forall$}\par
 \hangindent=1em\hyperref[def:local-q-zeta-function]{Local $q$-zeta function of Bring's curve}\dotfill\ref{def:local-q-zeta-function}, p.\,\pageref{def:local-q-zeta-function}\,\folioleanhref{QOU.BringsSurface.LocalQZetaFunction}{$\forall$}\par
 \hangindent=1em\hyperref[def:local-shadow-ordering]{Local shadow-price ordering $\preceq_q$}\dotfill\ref{def:local-shadow-ordering}, p.\,\pageref{def:local-shadow-ordering}\,\folioleanhref{QOU.BraidKnot.LocalShadowOrdering}{$\forall$}\par
 \hangindent=1em\hyperref[def:localized-hadron]{Localized hadron}\dotfill\ref{def:localized-hadron}, p.\,\pageref{def:localized-hadron}\,\folioleanhref{QOU.LocalizedHadron}{$\forall$}\par
@@ -111789,7 +111684,7 @@ Every definition in the text, alphabetically (354 entries). Each term links to i
 \hangindent=1em\hyperref[def:mass-identity]{Mass (Frobenius form of the mass integrand)}\dotfill\ref{def:mass-identity}, p.\,\pageref{def:mass-identity}\,\folioleanhref{QOU.Torsion.MassTraceIdentity.massIntegrand}{$\forall$}\par
 \hangindent=1em\hyperref[def:mass-side-kernel-formalize-first-gates]{Mass-side $\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$}\dotfill\ref{def:mass-side-kernel-formalize-first-gates}, p.\,\pageref{def:mass-side-kernel-formalize-first-gates}\,\folioleanhref{QOU.Mass.MassSideKernelFormalize.MassSideKernel}{$\forall$}\par
 \hangindent=1em\hyperref[def:levi-form-defect]{Matter as Frobenius failure via the Levi form}\dotfill\ref{def:levi-form-defect}, p.\,\pageref{def:levi-form-defect}\,\folioleanhref{QOU.AlgebraicSubstrate.LeviFormDefect}{$\forall$}\par
-\hangindent=1em\hyperref[def:maximal-ideal-defect]{Maximal ideal at the unit coordinate}\dotfill\ref{def:maximal-ideal-defect}, p.\,\pageref{def:maximal-ideal-defect}\,\folioleanhref{QOU.AlgebraicSubstrate.MaximalIdealDefect}{$\forall$}\par
+\hangindent=1em\hyperref[def:maximal-ideal-defect]{Maximal ideal at the unit coordinate}\dotfill\ref{def:maximal-ideal-defect}, p.\,\pageref{def:maximal-ideal-defect}\,\folioleanhref{LocalCohomologyPrincipal.ker_evalOne}{$\forall$}\par
 \hangindent=1em\hyperref[def:maximal-torus]{Maximal torus and weight subcategory}\dotfill\ref{def:maximal-torus}, p.\,\pageref{def:maximal-torus}\,\folioleanhref{QOU.MaximalTorus}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-meson]{Meson (categorical)}\dotfill\ref{def:categorical-meson}, p.\,\pageref{def:categorical-meson}\,\folioleanhref{QOU.Torsion.CategoricalMeson}{$\forall$}\par
 \hangindent=1em\hyperref[def:ch4-molecular-braid]{Methane $CH_4$ as a molecular braid}\dotfill\ref{def:ch4-molecular-braid}, p.\,\pageref{def:ch4-molecular-braid}\,\folioleanhref{QOU.Molecular.CH4Braid}{$\forall$}\par
