@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Bean `qou-a56g`: (i) and (iii) are proved in Lean for every subgroup $H$ of $S_5$. The cone points and the orbifold Euler characteristic come from counting orbits of $H$ on the cosets that are the cells (`QOU/BringsSurface/BringConePoints.lean`), and `MathlibExt/SubgroupsS5.lean` proves that every subgroup is conjugate to exactly one of 19. `quotient_signature` (`QOU/BringsSurface/BringQuotientClassification.lean`) puts the two together, so neither Burnside's lemma nor the enumeration probe is an input. Still open on the bean: the table of the reflecting quotients.",
+      body: "Bean `qou-a56g`: (i) and (iii) are proved in Lean for every subgroup $H$ of $S_5$. The cone points and the orbifold Euler characteristic come from counting orbits of $H$ on the cosets that are the cells (`QOU/BringsSurface/BringConePoints.lean`), and `MathlibExt/SubgroupsS5.lean` proves that every subgroup is conjugate to exactly one of 19. `quotient_signature` (`QOU/BringsSurface/BringQuotientClassification.lean`) puts the two together, so neither Burnside's lemma nor the enumeration probe is an input.",
     },
     {
       kind: "status",

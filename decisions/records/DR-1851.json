@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1851",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Add Milnor's theorem, the q-holonomic coloured Jones function, SU(2) itself and the Hecke blocks to the approved pull request",
+  "decides": "Add four more proved results to the approved pull request?",
+  "statement": "The pull request of DR-1850 also carries Milnor's theorem, the q-holonomicity of the coloured Jones function, the SU(2) results for the group itself and the block decomposition of H_n(q), and merges when its checks pass. The strict checks admit 27 matrix uses in SU2Group.lean and 60 uses of real analysis (17 for SU(2), 43 for Milnor's theorem).",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add them, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Add them, ask before merging",
+      "chosen": false
+    },
+    {
+      "label": "Leave them out for now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6hmN2FgkM2KnHxcAc78Z8c"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17836",
+      "url": "https://github.com/litlfred/qou/issues/17836"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Add Milnor's theorem, the q-holonomic coloured Jones function, SU(2) itself and the Hecke blocks to the approved pull request",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

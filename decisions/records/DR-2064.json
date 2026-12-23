@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2064",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge the Lean proof of Li–Wang Proposition 3.2 and Theorem 3.3 with ten temporary strangler admits",
+  "decides": "Open the Li–Wang PR with ten temporary strangler admits?",
+  "statement": "One pull request carries the Lean proof of Li–Wang Proposition 3.2 (the symbol {l, m} of a component of the A-polynomial curve is torsion in K₂ of its function field) and with it Theorem 3.3, with no hypothesis standing for a cited result. The ten new files under QOU/Core/MilnorK are admitted to the pre-transcription baseline and nine base-ring exception entries are added, both temporary; a bean tracks restating K₂ so the admits drain. It merges when its checks pass.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-3-thread",
+      "name": "Backlog lane 3 thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it only",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHakuUm7CoMePQJWWCU63HL"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the Lean proof of Li–Wang Proposition 3.2 and Theorem 3.3 with ten temporary strangler admits",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-3-thread",
+        "displayName": "Backlog lane 3 thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

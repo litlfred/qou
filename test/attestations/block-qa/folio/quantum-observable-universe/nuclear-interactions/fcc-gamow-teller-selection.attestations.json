@@ -85,6 +85,23 @@
         "reviewed_sha": "c1540f6c33b4b7699b787caabe5e9fdfbcda2096",
         "evidence": "Only change in #14929: the sector name \"superallowed 0⁺→0⁺\" in item 1 is typeset as \"superallowed $0^+ \\to 0^+$\" (Unicode superscripts moved into math mode). Same sector, same classifier output for (6, 8, 0, 0); no other text changed, and the .ts and .lean are untouched (ts hash d2c8fe2f87d6 as in the agreement-rereview-14400 pass). The earlier pass carries over.",
         "notes": "Re-review after PR #14929 (PDF typesetting only)."
+      },
+      {
+        "field_hash": {
+          "md": "ca07a30746e3",
+          "ts": "d2c8fe2f87d6",
+          "lean": "ced33cd2f96c",
+          "lean_statement": "e3155898db2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:beta-pairs-20261222",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:54:20.518Z",
+        "reviewed_sha": "bcf802ae6c74db0b9c808503ca365d8740b7195e",
+        "notes": "Re-read after #17786: item 4 and its proof state S(11,7)=1/96, S(5,1)=1/12, S(5,7)=1/48, S(9,9)=1/100, the four conjuncts of mayerJensenPairFactor_bounds_and_benchmarks; the added sentence in item 1 describes the inputs of classifyBetaSector. File compiled 2026-12-22."
       }
     ]
   }

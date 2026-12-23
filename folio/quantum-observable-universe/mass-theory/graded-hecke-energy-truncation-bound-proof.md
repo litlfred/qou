@@ -1,18 +1,11 @@
-The argument is conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence), which is a conjecture, and it asserts without proof that each grade $d$ of $P_K(q)$ corresponds to a single filtration level through crystal-operator depth and that the filtration terminates at $J^{\ell(K,q_0)+1}(q) = 0$.
+The grading of $\mathfrak{M}_K$ is preserved by the whole algebra, not only by its part of degree $0$, because the algebra has no other part. This is what makes the bound so strong.
 
-By [graded Markov trace existence](#conj:gs-graded-markov-trace-existence),
-the trace $\mathrm{tr}_M$ descends to a functional
-$\mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \to \mathbb{R}$
-at each level $\ell$ of the GS :refterm[confinement filtration]{#confinement-level} $J^\bullet(q)$
-at which $\mathrm{tr}_M$ vanishes on $J^{\ell+1}(q)$. By the
-homological boundedness of $\mathfrak{M}_K$ under the jet/filtration
-order — the defining content of the :refterm[confinement level]{#confinement-level} $\ell(K, q_0)$
-— the filtration terminates at $J^{\ell(K, q_0) + 1}(q) = 0$.
+*The pieces are submodules.* The generators of $\mathcal{R}_{c(\lambda)}$ are the $e(\boldsymbol{i})$, of degree $0$, the dots, of degree $2$, and the crossings $\psi_r e(\boldsymbol{i})$, of degree $0$, $1$ or $-2$. By [the level-one theorem](#thm:hecke-level-one-klr) every generator of nonzero degree is $0$. So each homogeneous piece $(\mathfrak{M}_K)_d$ is carried to itself by all generators, and is a submodule.
 
-Each grade $d \in \mathbb{Z}$ in $P_K(q)$ corresponds to one
-filtration level $\ell \in \{0, 1, \ldots, \ell(K, q_0)\}$ via the
-crystal-operator depth: the coefficient $c_d$ counts orthogonal
-Hom-channels in the grade-$d$ slice of $\mathfrak{M}_K$, and the
-slice is empty whenever $d > \ell(K, q_0)$. Hence at most
-$\ell(K, q_0) + 1$ grades carry nonzero coefficients.
-$\square$
+*Degrees come from generators.* Let $S$ be a set of homogeneous generators and $D$ the set of their degrees. The sum of the pieces of degree in $D$ is a submodule and contains $S$, so it is everything. The sum of all pieces is direct, so $(\mathfrak{M}_K)_d = 0$ for $d \notin D$.
+
+*Indecomposable modules.* If the piece of degree $c$ is nonzero, then $\mathfrak{M}_K$ is the direct sum of the submodules $(\mathfrak{M}_K)_c$ and $\bigoplus_{d \neq c} (\mathfrak{M}_K)_d$. For an indecomposable module the second is $0$.
+
+*Homomorphisms.* A homomorphism $P_d \to \mathfrak{M}_K$ sends the generators of $P_d$ to $(\mathfrak{M}_K)_d$. If this piece is $0$, so is the homomorphism, and the term of degree $d$ in $P_K(q)$ vanishes. So the nonzero terms are among the degrees that occur in $\mathfrak{M}_K$, which proves both bounds.
+
+*Every finite set of degrees occurs.* For a finite set $D$ of integers take one copy of the algebra $\mathcal{R}_{c(\lambda)}$ in each degree $d \in D$. The generators act within each copy and those of nonzero degree act by $0$, so this is a graded module, and its nonzero degrees are exactly $D$. $\square$
