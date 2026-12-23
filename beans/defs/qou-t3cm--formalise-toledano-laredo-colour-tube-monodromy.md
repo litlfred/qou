@@ -2,14 +2,14 @@
 # qou-t3cm
 $schema: bean/1.0.0
 title: Formalise the cited Kohno-Drinfeld theorem behind the colour-tube monodromy
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-23T06:00:46Z
+updated_at: 2026-12-23T16:45:00Z
 parent: qou-pcit
 ---
 
@@ -140,3 +140,5 @@ Commutative-ring rule, second pass: the reflection invariance of weight ranks (`
 Next: owner card (open and merge), once PR #18094 is on main and the branch is free.
 
 - 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.
+
+- 2026-12-23 16:45Z: CLOSED. PR #18374 merged 16:25:14Z as bf58af1439 (DR-2418). Proved in Lean: theorems for the colour-tube monodromy on three strands and the Casimir connection against the quantum Weyl group for every finite-dimensional sl_n-module. No sorry; axioms propext, Classical.choice, Quot.sound.
