@@ -141,61 +141,13 @@
   "BraidKnotOctonion/HconvConventionBridge.lean": {
    "field-tactic": 1
   },
-  "BraidKnotOctonion/HeckeAdditiveJucysMurphy.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedAdditiveJM.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedFullTwist.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedGenerators.lean": {
-   "field-class": 4,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedJMComm.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedJucysMurphy.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedSeminormalWeight.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedTheta.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedTransposition.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/HeckeCarrierSemisimple.lean": {
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeColimitFaithful.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/HeckeFullTwistProduct.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/HeckeInclInjective.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeIwahoriConventionBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 3
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyAdjacentNormalForm.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyCommutation.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyElements.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyReduction.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/HeckeMurphyYoung.lean": {
@@ -220,10 +172,6 @@
   "BraidKnotOctonion/HeckeSemisimpleGeneral.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/HeckeStableScalarCascade.lean": {
-   "field-class": 3,
-   "field-tactic": 5
-  },
   "BraidKnotOctonion/HeckeStandardBasisIndep.lean": {
    "field-class": 1
   },
@@ -232,12 +180,6 @@
   },
   "BraidKnotOctonion/HeckeTowerWitnessStrict.lean": {
    "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeTranspositionExpansion.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeTypeAInstance.lean": {
-   "field-class": 2
   },
   "BraidKnotOctonion/HeckeWedderburnAnyChar.lean": {
    "field-class": 1
@@ -1018,10 +960,7 @@
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
-   "field-class": 4
-  },
-  "QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean": {
-   "field-class": 1
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2,
@@ -1139,9 +1078,6 @@
    "field-class": 1
   },
   "QOU/BringsSurface/DescentComptonOrthogonalSplit.lean": {
-   "field-class": 1
-  },
-  "QOU/BringsSurface/DominationTowers.lean": {
    "field-class": 1
   },
   "QOU/BringsSurface/MetallicLPIdentities.lean": {
@@ -1470,9 +1406,6 @@
   "QOU/MassTheory/BondChannelTzParity.lean": {
    "field-tactic": 6
   },
-  "QOU/MassTheory/BorelProperTimeMoment.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/BorromeanA4TightSlice.lean": {
    "field-tactic": 1
   },
@@ -1707,10 +1640,6 @@
    "field-class": 1,
    "field-tactic": 2
   },
-  "QOU/MassTheory/SubsetCumulantRecursion.lean": {
-   "field-class": 2,
-   "field-tactic": 2
-  },
   "QOU/MassTheory/TauS5EquivarianceReduction.lean": {
    "field-class": 1
   },
@@ -1741,9 +1670,6 @@
   },
   "QOU/MassTheory/YLambdaSignThreshold.lean": {
    "field-tactic": 1
-  },
-  "QOU/MassTheory/YangMillsVacuumFlat.lean": {
-   "field-class": 4
   },
   "QOU/MassTheory/brings_euler_characteristic.lean": {
    "field-class": 4
