@@ -364,9 +364,11 @@
    "claim_id": "arxiv-hep-th-9310164v2#proposition:3.6",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/TwistedQuantumDimension.lean:qDimTwistedWith_twist_right"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BarrettWestburySpherical.lean:barrettWestbury_prop36"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Earlier link withdrawn, not this result: `qDimTwistedWith_twist_right`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",

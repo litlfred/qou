@@ -11,7 +11,7 @@ commutative ring.
 
 Applied to `GL(R) = ⋃ GL_N(R)`, this says that the K-groups defined in
 `MathlibExt.RationalKGroup` are determined by the groups `GL_N(R)` at finite level.  It holds for
-every commutative ring `R`, with no homological stability assumption.
+every ring `R`, with no homological stability assumption.
 
 * `KTheory.exists_primitive_homologyMap_eq`: primitive classes of `G` come from primitive classes
   of some `S j`.
@@ -99,7 +99,7 @@ end Union
 
 section StableGL
 
-variable (R : Type u) [CommRing R]
+variable (R : Type u) [Ring R]
 
 /-- `GL_N(R)` as a subgroup of `GL(R)`. -/
 noncomputable abbrev levelInStable (N : ℕ) : Subgroup (stableGL R) :=

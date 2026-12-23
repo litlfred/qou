@@ -6,7 +6,7 @@ $$
   = \frac{q - q^{-1}}{2}.
 $$
 
-*Consequently, the BW shadow-price coefficient for $\lambda$ is:*
+*Consequently, the scaled weight $C_\lambda := w_\lambda\,\mathrm{tr}(\sigma_g^{(\lambda)})/\dim(\lambda)$ is:*
 
 $$
   C_\lambda = w_\lambda \cdot \frac{h}{2}

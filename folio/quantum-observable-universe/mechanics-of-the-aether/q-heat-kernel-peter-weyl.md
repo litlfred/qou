@@ -9,5 +9,3 @@ $$
   \mu_\lambda(q) = \sum_{\square \in \lambda}  [c(\square)]_q \, [c(\square) + 1]_q,
 $$
 where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the [symmetric $q$-integer](#def:q-step). In particular $\Delta_\xi^{(q)}$ is central. Its reading as the Reeb part of the $q$-Laplacian, through full twists and Reeb holonomy, is [the Reeb reading of the content-Casimir eigenvalue](#rem:q-heat-kernel-peter-weyl-reeb-reading).
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

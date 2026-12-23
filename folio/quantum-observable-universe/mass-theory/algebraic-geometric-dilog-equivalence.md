@@ -173,11 +173,26 @@ bound), the exponential-domination tail on $[1, \infty)$
 $(0, \infty)$ are all hypothesis-free —
 the two standard majorant facts ($e^{-bt}$ and $t^{-2}$ integrable on
 $[1, \infty)$) are standard facts, not assumptions. The
-**definition-to-contour identity** — that the real-integral definition
-equals the Faddeev contour integral — remains a numerical pin
-($8 \times 10^{-29}$ against the validated contour evaluator) and is
-assumed nowhere above; the statement that the constructed integral extends
-to a full Faddeev $\Phi_b$ is open.
+**definition-to-contour identity** is a theorem too. For $b > 0$ and
+$0 < \mathrm{Re}\, w < b + b^{-1}$ put
+
+$$
+  G_b(w) \;=\; \exp\Bigl(-\int_{\mathbb{R} + ic}
+    \frac{e^{wt}}{(e^{bt} - 1)(e^{t/b} - 1)}\,\frac{dt}{t}\Bigr),
+$$
+
+with $c > 0$ small enough that the line runs below the other poles. Then
+$\Phi_b(x) = 1 / G_b\bigl(\tfrac{b + b^{-1}}{2} - ix\bigr)$ for every real $x$.
+To see this, subtract from the integrand a rational function with the same polar
+part at $t = 0$ and its only other pole below the real axis. That function has
+integral zero along the line, which runs above all its poles. The remainder has
+no pole between the line and the real axis, so its line moves down to the real
+axis, where the odd part cancels. The even part is the kernel above plus a
+multiple of $1/(1 + t^2)$, and the multiple gives the terms $\pi x^2/2$ and
+$\pi(b^2 + b^{-2})/24$ of the phase. The two shift
+equations of $G_b$ continue it to a meromorphic function of $w$, so $\Phi_b$
+extends to a full Faddeev $\Phi_b$ on $\mathbb{C}$ satisfying both
+modular-double shift equations.
 
 **Binding channel: conditional only**
 

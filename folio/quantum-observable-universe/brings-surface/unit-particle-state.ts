@@ -7,6 +7,6 @@ export default definition({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.UnitParticleState",
     validation: "not_checked",
   },
-  uses: ["def:local-cohomology-group"],
+  uses: ["def:local-cohomology-group", "rem:local-cohomology-group-remark"],
   tags: ["unit-particle", "q-polylogarithm", "generator", "local-cohomology"],
 });
