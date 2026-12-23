@@ -99,7 +99,7 @@ def main() -> int:
 
     w.add_assertion("j_at_q1_eq_128", computed=int(j1), expected=128, tolerance=0,
                     source="descartes-elliptic-curve.md classical limit j(1)=128")
-    w.add_assertion("j_at_q0_eq_129_86", computed=fmt(mp.nstr(jq0, 6)), expected=129.86,
+    w.add_assertion("j_at_q0_eq_129_86", computed=fmt(mp.nstr(jq0, 6)), expected=float(sp.Rational(12986, 100)),
                     tolerance=0.05, source="descartes-elliptic-curve.md j(q₀)=129.9")
     # |j − 1728| against 0, at full precision. `mp.nstr(j, 8)` renders 1728.xxxx
     # to 8 significant digits, i.e. an absolute resolution of 1.728e-4 -- so the
