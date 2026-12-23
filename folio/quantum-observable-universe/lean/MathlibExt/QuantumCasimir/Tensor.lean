@@ -163,14 +163,14 @@ noncomputable def tensorOf (ρ : QWt q a d (Module.End A M)) (σ : QWt q a d (Mo
 
 end Tensor
 
-/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`. -/
-theorem finrank_tensorOf {K : Type*} [Field K] [CharZero K] {q : Kˣ} {M N : Type*} [AddCommGroup M] [Module K M]
-    [FiniteDimensional K M] [AddCommGroup N] [Module K N] [FiniteDimensional K N]
-    (ρ : QWt q a d (Module.End K M)) (σ : QWt q a d (Module.End K N)) (hs hT) (μ : I → ℤ)
+/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`, for modules that are free of finite rank over a principal ideal domain. -/
+theorem finrank_tensorOf {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] {q : Rˣ} {M N : Type*} [AddCommGroup M]
+    [Module R M] [Module.Free R M] [Module.Finite R M] [AddCommGroup N] [Module R N] [Module.Free R N] [Module.Finite R N]
+    (ρ : QWt q a d (Module.End R M)) (σ : QWt q a d (Module.End R N)) (hs hT) (μ : I → ℤ)
     {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
-    Module.finrank K (LinearMap.range ((ρ.tensorOf σ hs hT).P μ)) =
-      ∑ ν ∈ S, Module.finrank K (LinearMap.range (ρ.P ν))
-        * Module.finrank K (LinearMap.range (σ.P (μ - ν))) :=
+    Module.finrank R (LinearMap.range ((ρ.tensorOf σ hs hT).P μ)) =
+      ∑ ν ∈ S, Module.finrank R (LinearMap.range (ρ.P ν))
+        * Module.finrank R (LinearMap.range (σ.P (μ - ν))) :=
   finrank_of_tP ρ σ μ rfl hS
 
 end QWt
