@@ -20,3 +20,7 @@ Found 2026-12-23 while proving `thm:dual-rigid-bimodule` (qou-rdcx). The example
 The example states what is proved, in Lean, for `O_q(SU(2))` over a commutative ring with q a unit, or is reworded after litlfred's card. No claim made.
 
 Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW. Route: for A = O_q(SL_2) over a commutative ring with q a unit, b and c are normal regular elements and A/(b, c) is the Laurent polynomial ring in a, so the trivial module has an explicit free resolution of length 3; its dual is again exact; then the Hopf structure carries Ext over A to Ext over the enveloping algebra. The physical last paragraph is outside the claim and goes on a card.
+
+## Progress 2026-12-23
+
+Proved as one theorem, `QOU.QuantumObservableUniverses.rigid_dualizing_oqSU2`, over any commutative ring and for any unit `q`, on the branch `claude/rigid-dualizing-quantum-sl2` (13b8cb0c55, contains the branch of qou-rdcx). Text, explanatory proof and corrected example are on the branch. KG check passes. Open: agreement reading, paper preflight, owner card, pull request after the one of qou-rdcx.
