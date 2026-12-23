@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T18:29:13Z
+updated_at: 2026-12-23T18:38:34Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +33,5 @@ Places that cite it:
 2026-12-23: claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE). First the Lean statement, then the second reader (R5-N7), then the proof.
 
 2026-12-23: claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE). First the Lean statement, then the second reader (R5-N7), then the proof.
+
+2026-12-23 (session_01Qmmkt7PMZNBmBucEeLrTrE, issue #18492): Theorem 1 of arXiv math/0406276 is stated in Lean, not proved. File QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/LinkingIntegral.lean, `DeTurckGluck.LinkingIntegrals`, branch claude/deturck-gluck-linking-2026-12-23 at 45c0392f8f. It compiles. Waiting for the second reader's comparison with the source before the proof starts.
