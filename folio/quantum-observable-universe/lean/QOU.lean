@@ -188,6 +188,7 @@ import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.SchurWeylLetterSwap
 import BraidKnotOctonion.TensorTowerDecomposition
 import BraidKnotOctonion.TensorTowerDetection
+import BraidKnotOctonion.TensorTowerComplete
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
 import BraidKnotOctonion.RamificationParityMonodromy

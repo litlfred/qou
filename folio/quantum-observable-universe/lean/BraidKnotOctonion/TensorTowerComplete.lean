@@ -5,6 +5,28 @@ import HeckeTemperleyLieb.SeminormalBridge
 
 /-!
 # The tensor tower of `V = R²` decomposes completely, over a commutative ring
+
+`n = m + 1`. `tensor_tower_decomposition` collects the statement of `prop:knot-eigenbasis-complete`:
+
+1. `H_n(q) ≅ ∏_λ End(S_λ)`, `S_λ` free on the standard tableaux;
+2. `H_n(q)` acts through the quotient `heckeToTL : H_n(q) → TL_n(q + q⁻¹)`, `σ_a ↦ q - e_a`, and `TL_n`
+   is isomorphic to the algebra of operators commuting with `E, F, K, K⁻¹`;
+3. `V^{⊗n} ≅ ⊕_λ M_λ ⊗ S_λ`, `M_λ = mult q λ`, zero if `λ` has more than two rows;
+4. `M_λ` is free with basis `v, Fv, …, F^d v`, `d = λ₁ - λ₂`, `Ev = 0`, `K F^k v = q^{d - 2k} F^k v`;
+5. `U_q(sl₂)` acts on `M_λ` by all endomorphisms, independently of the other `M_μ`.
+
+`mult_simple` and `seminormal_simple`: stable submodules are `I · M_λ` and `I · S_λ` for ideals `I`.
+`mult_hom_eq_zero` and `seminormal_hom_eq_zero`: no nonzero maps between different `λ`. Over a field
+these say simple and pairwise non-isomorphic.
+
+## Base ring (§7c)
+
+Any commutative ring in which `q` and `q^{2k} - 1`, `1 ≤ k ≤ max(n, 2)`, are units.
+
+-- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247–252
+-- Ref: [wenzl1988] H. Wenzl, Invent. Math. 92 (1988) 349–383
+
+LaTeX label: `prop:knot-eigenbasis-complete`
 -/
 
 set_option autoImplicit false

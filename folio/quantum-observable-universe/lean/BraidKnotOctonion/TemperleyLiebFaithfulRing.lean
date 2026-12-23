@@ -5,6 +5,18 @@ import BraidKnotOctonion.QuantumGLNotRootOfUnity
 
 /-!
 # The Temperley–Lieb algebra acts faithfully on `(R²)^{⊗n}`, over every commutative ring
+
+`tlAct_injective`: `TL_{m+1}(q + q⁻¹) → End((R²)^{⊗(m+1)})`, `e_a ↦ q - σ_a`, is injective for every
+unit `q` of every commutative ring `R`, roots of unity included. The operator `q - σ_a` is minus the
+operator of the diagram `U_a` at `q⁻¹` (`eEnd_eq_rho`), `TL_{m+1}` is the endomorphism algebra of the
+diagram category (`TLRect.toEnd_injective`), and the diagram operators are linearly independent
+(`TLRectFibre.rhoM_injective`).
+
+## Base ring (§7c)
+
+Any commutative ring.
+
+LaTeX label: `prop:knot-eigenbasis-complete`
 -/
 
 set_option autoImplicit false

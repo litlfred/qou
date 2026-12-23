@@ -2,7 +2,18 @@ import BraidKnotOctonion.TwoRowMultiplicity
 import BraidKnotOctonion.QuantumSl2SchurWeyl
 
 /-!
-# The tensor tower over a commutative ring
+# The commutant of `U_q(sl₂)` on `(R²)^{⊗n}` over a commutative ring
+
+`centralizer_opAlg`: an operator that commutes with `E`, `F` and the weight projections is the action
+of an element of the Hecke algebra. The coefficients of that element are read off on the vectors
+`E_{S b} v`, `v` the highest-weight vector of a multiplicity space (`exists_coeff`); the two operators
+then agree on `E_{S b} F^k v`, and these span.
+
+## Base ring (§7c)
+
+Any commutative ring in which `q^{2k} - 1`, `1 ≤ k ≤ n`, and `q + q⁻¹` are units.
+
+LaTeX label: `prop:knot-eigenbasis-complete`
 -/
 
 set_option autoImplicit false
