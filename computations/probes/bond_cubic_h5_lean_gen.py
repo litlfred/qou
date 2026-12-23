@@ -401,7 +401,7 @@ def main():
     for tag in tags:
         poly, main_ = render(tag)
         for out, src in ((OUTDIR / f"BondCubicY{tag}Poly.lean", poly),
-                         (HC.CORE / f"HeckeBlockBondCubicY{tag}.lean", HC.to_core(main_))):
+                         (HC.CORE / f"HeckeBlockBondCubicY{tag}.lean", TB.open_shared(HC.to_core(main_)))):
             if "--check" in sys.argv:
                 ok = out.exists() and out.read_text() == src
                 print(out.name, "is current" if ok else "is STALE")
