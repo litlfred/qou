@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-he4-two-row-dominance",
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
-    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
   "cites": [

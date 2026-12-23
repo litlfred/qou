@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
     "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
     "papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection",
-    "papers/quantum-observable-universe/blocks/def-confined-particle"
+    "papers/quantum-observable-universe/blocks/def-confined-particle",
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
   "cites": [
     "references/wenzl1988"
@@ -32,7 +33,7 @@
     "wedderburn-blocks",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.TwistBlockConstraints.twist_trace_constraint",
+  "leanRef": "qou:QOU.TwistBlockConstraints.twist_block_constraints",
   "text": "twist-block-constraints.md",
   "provenance": "authored"
 }

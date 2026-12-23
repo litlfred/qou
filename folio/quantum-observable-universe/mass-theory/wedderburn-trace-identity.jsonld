@@ -14,15 +14,15 @@
   "kind": "proposition",
   "title": "Markov-trace normalization for $H_n(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wedderburn-trace-identity"
   ],
   "cites": [
     "references/wenzl1988",
-    "references/jones1987",
-    "references/geckpfeiffer2000"
+    "references/jones1987"
   ],
   "tags": [
     "wedderburn",

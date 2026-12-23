@@ -23,7 +23,7 @@
     "references/fulton1997",
     "references/gunaydin-gursey1973"
   ],
-  "leanRef": "qou:RowCapObstruction.weyl_dim_alt_eq_zero_iff",
+  "leanRef": "qou:RowCapObstruction.row_cap_arithmetic",
   "text": "schur-weyl-eightfold.md",
   "provenance": "authored"
 }

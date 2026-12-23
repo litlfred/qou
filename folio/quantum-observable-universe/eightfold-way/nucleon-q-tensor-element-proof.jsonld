@@ -14,10 +14,11 @@
   "kind": "proof",
   "title": "Proof that the nucleon $q$-tensor element is one number",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element"
+    "papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "cites": [
-    "references/jimbo1986",
     "references/kirillov-reshetikhin1989"
   ],
   "text": "nucleon-q-tensor-element-proof.md",

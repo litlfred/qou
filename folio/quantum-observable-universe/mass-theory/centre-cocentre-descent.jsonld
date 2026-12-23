@@ -15,11 +15,8 @@
   "title": "Centre–cocentre splitting: $A = Z(A)\\oplus[A,A]$ gives a unique descended/transient split that every trace sees only through its central part",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hochschild-homology",
-    "papers/quantum-observable-universe/blocks/def-descent-involution"
-  ],
-  "cites": [
-    "references/geckpfeiffer2000",
-    "references/dipper-james1986"
+    "papers/quantum-observable-universe/blocks/def-descent-involution",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "tags": [
     "mass-endomorphism",
@@ -29,7 +26,7 @@
     "descent",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.MassCore.CentreCocentre.trace_eq_trace_desc",
+  "leanRef": "qou:QOU.MassCore.CentreCocentre.centre_cocentre_descent",
   "text": "centre-cocentre-descent.md",
   "leanSource": "centre-cocentre-descent.lean",
   "provenance": "authored"

@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the centre–cocentre splitting",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent"
+    "papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "text": "centre-cocentre-descent-proof.md",
   "provenance": "authored"
