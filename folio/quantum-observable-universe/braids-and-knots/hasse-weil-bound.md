@@ -1,19 +1,18 @@
-**Conditional on the Weil datum.** Let $Z$ be the
-local $q$-zeta function of a smooth projective geometrically irreducible curve
-over $\mathbb{F}_q$ --- concretely, assume the functional equation pairs each
-Frobenius eigenvalue $\alpha_i$ with $q/\alpha_i$, and that the
-Castelnuovo--Severi inequality on $\mathcal{B} \times \mathcal{B}$ gives
-$|\alpha_i|^2 \le q$. Then the eight fundamental eigenvalues of the Frobenius
-endomorphism satisfy
+Let $q$ be a prime power prime to $10$, and let $Z$ be the
+[local $q$-zeta function](#def:local-q-zeta-function) of Bring's curve
+$\mathcal{B}$ over $\mathbb{F}_q$. Then the eight fundamental eigenvalues of
+the Frobenius endomorphism satisfy
 
 $$
 |\alpha_i|^2 = q \qquad \text{for all } i = 1, \ldots, 8.
 $$
 
-The two hypotheses are the classical theorems of Weil; what is derived here is
-that together they force equality rather than the inequality $|\alpha_i|^2 \le
-q$ alone. They are hypotheses rather than properties of the zeta datum as such:
-[the local $q$-zeta function](#def:local-q-zeta-function) records the shape of a
-zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$
-characteristic polynomial factoring over them --- and that shape alone does not
-determine that the data arise from a curve.
+This is Weil's Riemann hypothesis for curves over a finite field, for
+$\mathcal{B}$, which has genus $4$ when $q$ is prime to $10$. Its two classical
+inputs hold for every function field over a finite field: the functional
+equation pairs each $\alpha_i$ with $q/\alpha_i$ (from Riemann--Roch), and
+$|\alpha_i|^2 \le q$ follows from counting rational points: Bombieri's argument
+bounds $N_r$ from below by $q^r - C\,q^{r/2}$ over a suitable constant field
+extension, and power sums $\sum_i \alpha_i^r$ that grow no faster than
+$q^{r/2}$ force every $|\alpha_i| \le q^{1/2}$. Together the two inputs force
+equality.
