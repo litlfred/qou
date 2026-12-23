@@ -9,7 +9,7 @@ tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T06:52:00Z
+updated_at: 2026-12-23T11:01:00Z
 parent: qou-sdx0
 ---
 
@@ -31,3 +31,5 @@ PR #17570 is on main. Ten saddle probes take their roots from the exact polynomi
 - **2026-12-23 Compute Batch 1 (`#17978`, head `390e6f46b7af`, Ready, Refs `#12609`):** Drained **9 compute scripts / 15 saddle-exactness hits** (`saddle-exactness-audit --scope compute`: `44/119 -> 36/104`, 8 files -> 0; 8/8 witnesses `max_rel = 0.000e+00`, all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 231 open PRs; zero `.lean` or `folio/` edits). Exhausts 100% of fast runnable open-PR-free algebraic/real-bracket saddle compute rootfinders (remaining 36 compute files triaged: 23 in open PRs, 4 historical-filename imports, 6 non-rootfinder exclusion candidates, 3 complex/slow/pre-crashing).
 
 - **2026-12-23T06:52:00Z (antigravity swarm):** Compute Batch 1 PR `#17978` (9 compute scripts / 15 saddle hits drained) **MERGED** onto `origin/main`. Releasing claim (`in-progress -> todo`) since remaining items are Lean/paper docs or exclusion/open-PR items.
+
+- **2026-12-23T11:01:00Z (antigravity swarm):** Post-merge Ready PR **`#18256`** (`Refs #17527`, `Refs #12609`, branch `antigravity/sdx8-rootfind-identify-saddle-batch2-2026-12-23`, head `d1555d06931d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **19 non-exact hits** (`6 saddle-compute + 1 rootfind + 8 fit + 1 identify + 3 precision`) across 5 probes (`tetraplectic_nahm` `saddle-compute 6->0`, `which_functional` exact Kronecker LP `gap -> 0.0`, `wedderburn_sdp_extreme_point` spectral certificate, `qbeta_residue_followup_pslq_periods` Legendre CF, `regular_rep_modulus_spread` exact H_3(q) Wedderburn-Artin `1+1+2+2` error `6.5e-20 -> 2.3e-41` & `>120s -> 22.6s`). Exhausts 100% of fast/moderate genuinely drainable `rootfind`/`identify`/`fit`/`saddle-compute` targets.

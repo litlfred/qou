@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-23T10:05:00Z
+updated_at: 2026-12-23T11:01:00Z
 parent: qou-sdx8
 ---
 
@@ -90,3 +90,5 @@ _2026-12-22T19:17:47Z_ — Batch 4 READY PR #17566 (Refs #17527, head `cdd412473
 - **2026-12-23T09:01:00Z (antigravity swarm):** All 4 `qou-o3rw` (`sdx8` slice 8) PRs (`#17528`, `#17543`, `#17557`, `#17566`) are now **MERGED** onto `origin/main`! Releasing claim (`in-progress -> todo`) for any remaining slow/blocked slice-8 tail.
 
 - **2026-12-23T10:05:00Z (antigravity swarm):** Post-merge Ready PR **`#18230`** (`Refs #17527`, branch `antigravity/sdx8-rootfind-identify-postmerge-2026-12-23`, head `ad9be74134a9`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 163 open PRs): drained **6 probes / 18 non-exact sites** (`4 rootfind + 5 fit + 7 identify + 2 precision`; exact `CRootOf` via `exact_algebraic`, `certified_poly_roots`, Legendre CF certification, 5 proved Bernoulli B_3 & Dirichlet L(3, chi_5) identities; 3/3 witnesses value-identical).
+
+- **2026-12-23T11:01:00Z (antigravity swarm):** Post-merge Ready PR **`#18256`** (`Refs #17527`, `Refs #12609`, branch `antigravity/sdx8-rootfind-identify-saddle-batch2-2026-12-23`, head `d1555d06931d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **19 non-exact hits** (`6 saddle-compute + 1 rootfind + 8 fit + 1 identify + 3 precision`) across 5 probes (`tetraplectic_nahm` `saddle-compute 6->0`, `which_functional` exact Kronecker LP `gap -> 0.0`, `wedderburn_sdp_extreme_point` spectral certificate, `qbeta_residue_followup_pslq_periods` Legendre CF, `regular_rep_modulus_spread` exact H_3(q) Wedderburn-Artin `1+1+2+2` error `6.5e-20 -> 2.3e-41` & `>120s -> 22.6s`). Exhausts 100% of fast/moderate genuinely drainable `rootfind`/`identify`/`fit`/`saddle-compute` targets.
