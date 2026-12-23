@@ -137,6 +137,7 @@ import BraidKnotOctonion.OS.Unique
 import BraidKnotOctonion.OS.Universal
 import BraidKnotOctonion.OcneanuMarkovStabilisation
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
+import BraidKnotOctonion.OcneanuRingTransfer
 import BraidKnotOctonion.OcneanuTraceFaithful
 import BraidKnotOctonion.OctonionCocycle
 import BraidKnotOctonion.OctonionDerivationProperties
@@ -565,6 +566,7 @@ import BraidKnotOctonion.Topology.PL.StdTriangleEdges
 import QOU.Transcendental.MathlibExt.FundamentalSet.MeasureLeOfDisjointImages
 import QOU.Transcendental.MathlibExt.FundamentalSet.VolumeStrip
 import QOU.Transcendental.MathlibExt.FundamentalSet
+import QOU.Transcendental.HyperbolicVolume.ConjH
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolSlab
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolEqTopOfSimilarity
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomApply
@@ -2837,6 +2839,7 @@ import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
+import QOU.MassTheory.MuonSeriesCollapse
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
@@ -3251,6 +3254,7 @@ import QOU.Nuclear.FccAlphaClusterSimplicialAndDimensionlessRatiosN44N47F4
 import QOU.Nuclear.FccGamowTellerSelection
 import QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4
 import QOU.Nuclear.FccOctahedralCavities
+import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiveTwoCuspShapeBarParity
@@ -3342,6 +3346,7 @@ import QOU.Nuclear.NFCounitGapOrder
 import QOU.Nuclear.NPCurrentLoopUnit
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPHookProjection
+import QOU.Nuclear.NPTraceReadingBound
 import QOU.Nuclear.NPSplitR2Structure
 import QOU.Nuclear.NPU1UnitCovariance
 import QOU.Nuclear.NeumannZagierCuspParity
@@ -6686,6 +6691,25 @@ import QOU.Transcendental.MathlibExt.FibreEuler
 import QOU.Transcendental.MathlibExt.FibreEulerBase
 import QOU.Transcendental.MathlibExt.FibreEulerStep
 import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
+import QOU.Transcendental.MathlibExt.LatticeGreen
+import QOU.Transcendental.MathlibExt.LatticeGreen.AeNeZero
+import QOU.Transcendental.MathlibExt.LatticeGreen.EqOfLaplacianEq
+import QOU.Transcendental.MathlibExt.LatticeGreen.IntegrableGreen
+import QOU.Transcendental.MathlibExt.LatticeGreen.IntegrableInvSymbol
+import QOU.Transcendental.MathlibExt.LatticeGreen.IntegrableMFourierMul
+import QOU.Transcendental.MathlibExt.LatticeGreen.IntegrableNormRpow
+import QOU.Transcendental.MathlibExt.LatticeGreen.IntegralMFourier
+import QOU.Transcendental.MathlibExt.LatticeGreen.MeasurePreservingTorusHom
+import QOU.Transcendental.MathlibExt.LatticeGreen.NormSqLe
+import QOU.Transcendental.MathlibExt.LatticeGreen.Poisson
+import QOU.Transcendental.MathlibExt.LatticeGreen.RiemannLebesgue
+import QOU.Transcendental.MathlibExt.LatticeGreen.Symbol
+import QOU.Transcendental.MathlibExt.LatticeGreen.SymbolPos
+import QOU.Transcendental.MathlibExt.LatticeGreen.Symmetry
+import QOU.Transcendental.MathlibExt.LatticeGreen.Tendsto
+import QOU.Transcendental.MathlibExt.LatticeGreen.MFourierTorusHom
+import QOU.Transcendental.MathlibExt.LatticeGreen.SurjectiveTorusHom
+import QOU.Transcendental.MathlibExt.LatticeGreen.TorusHom
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
 import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
@@ -7767,6 +7791,7 @@ import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.RadialModePos
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.BallRadiusEq
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.PiSqrtTwoBounds
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
+import QOU.Transcendental.Nuclear.FccLatticeGreen
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
