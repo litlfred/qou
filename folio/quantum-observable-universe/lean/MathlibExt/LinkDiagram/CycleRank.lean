@@ -30,18 +30,16 @@ structure Listing (π : Perm V) (n : ℕ) (k : Fin n → ℕ) (q : Fin n → ℕ
   surj : ∀ v, ∃ i, ∃ j ≤ k i, q i j = v
   inj : ∀ i i' j j', j ≤ k i → j' ≤ k i' → q i j = q i' j' → i = i' ∧ j = j'
 
-/-- **Listings exist**, with last elements that have a given property. -/
-theorem exists_listing (π : Perm V) (R : V → Prop) (hR : ∀ v, R v ∨ R (π v)) :
+/-- **Listings exist**, with last elements that have a given property, if each cycle has such an element. -/
+theorem exists_listing_of_cycle (π : Perm V) (R : V → Prop) (hR : ∀ v, ∃ w, π.SameCycle v w ∧ R w) :
     ∃ k q, Listing π (numCycles π) k q ∧ ∀ i, R (q i (k i)) := by
   let e : Quotient (SameCycle.setoid π) ≃ Fin (numCycles π) := Fintype.equivFin _
   have hl : ∀ i, ∃ v, e (Quotient.mk (SameCycle.setoid π) v) = i ∧ R v := fun i => by
     obtain ⟨v, hv⟩ := Quotient.exists_rep (e.symm i)
-    rcases hR v with h | h
-    · exact ⟨v, by rw [hv, apply_symm_apply], h⟩
-    · refine ⟨π v, ?_, h⟩
-      have : Quotient.mk (SameCycle.setoid π) (π v) = Quotient.mk (SameCycle.setoid π) v :=
-        Quotient.sound (sameCycle_apply_left.2 (SameCycle.refl π v))
-      rw [this, hv, apply_symm_apply]
+    obtain ⟨w, hw, h⟩ := hR v
+    refine ⟨w, ?_, h⟩
+    have : Quotient.mk (SameCycle.setoid π) w = Quotient.mk (SameCycle.setoid π) v := Quotient.sound hw.symm
+    rw [this, hv, apply_symm_apply]
   choose l hl hlR using hl
   have hP : ∀ v, 0 < minimalPeriod π v := fun v =>
     minimalPeriod_pos_of_mem_periodicPts (mk_mem_periodicPts (orderOf_pos π) (by
@@ -74,6 +72,25 @@ theorem exists_listing (π : Perm V) (R : V → Prop) (hR : ∀ v, R v ∨ R (π
     exact iterate_injOn_Iio_minimalPeriod (Set.mem_Iio.2 (by omega)) (Set.mem_Iio.2 (by omega)) (π.injective h)
   · change R (π^[minimalPeriod π (l i) - 1 + 1] (l i))
     rw [hend]; exact hlR i
+
+/-- **Listings exist**, with last elements that have a given property, if one of two neighbours always has it. -/
+theorem exists_listing (π : Perm V) (R : V → Prop) (hR : ∀ v, R v ∨ R (π v)) :
+    ∃ k q, Listing π (numCycles π) k q ∧ ∀ i, R (q i (k i)) :=
+  exists_listing_of_cycle π R fun v => (hR v).elim (fun h => ⟨v, SameCycle.refl π v, h⟩)
+    fun h => ⟨π v, sameCycle_apply_right.2 (SameCycle.refl π v), h⟩
+
+omit [Fintype V] [DecidableEq V] in
+/-- The cycles in another order. -/
+theorem Listing.reindex {π : Perm V} {n : ℕ} {k : Fin n → ℕ} {q : Fin n → ℕ → V} (h : Listing π n k q)
+    (e : Perm (Fin n)) : Listing π n (fun i => k (e i)) fun i => q (e i) where
+  step i := h.step (e i)
+  close i := h.close (e i)
+  surj v := by
+    obtain ⟨i, j, hj, hv⟩ := h.surj v
+    exact ⟨e.symm i, j, by rwa [apply_symm_apply], by rw [apply_symm_apply, hv]⟩
+  inj i i' j j' hj hj' hq := by
+    obtain ⟨h1, h2⟩ := h.inj _ _ _ _ hj hj' hq
+    exact ⟨e.injective h1, h2⟩
 
 /-- **The number of an element in the list.** -/
 theorem Listing.exists_rank {π : Perm V} {n : ℕ} {k : Fin n → ℕ} {q : Fin n → ℕ → V} (h : Listing π n k q) :
