@@ -16,11 +16,9 @@ The class `BindingClosureInput` bundles the two structural inputs:
   decomposition (`conj:bond-order-eq-jet-degree`, a conjecture since
   2026-11-21; assumed here);
 * `term_id` — obligation **(B)**, the per-term mass identity
-  `B_n = m_e · a_D^{(n)}` (the open input; equivalently the q-difference
-  kernel realising the prolongation symbol).
+  `B_n = m_e · a_D^{(n)}` (the open input).
 
-The residue form of `a_D^{(n)}` (obligation D) is
-`prop:sw-period-residue-sum`. (B) and (C) are open.
+The residue form of `a_D^{(n)}` is `prop:sw-period-residue-sum`; it is not used here. (B) and (C) are open.
 
 LaTeX label: `thm:binding-closure-conditional`.
 
@@ -43,7 +41,7 @@ class BindingClosureInput where
   maxOrder : ℕ
   /-- Electron-mass scale `m_e`. -/
   m_e : ℝ
-  /-- The `n`-th prolonged SW period `a_D^{(n)}` (residue sum, L1). -/
+  /-- The `n`-th prolonged SW period `a_D^{(n)}` . -/
   swPeriod : ℕ → ℝ
   /-- The `n`-body binding term `B_n`. -/
   bodyTerm : ℕ → ℝ
@@ -54,9 +52,9 @@ class BindingClosureInput where
   /-- (B) — open: each body term is `m_e` times the `n`-th SW period. -/
   term_id : ∀ n, bodyTerm n = m_e * swPeriod n
 
-/-- **Binding closure (conditional on B).** The total binding is `m_e`
+/-- **Binding closure (conditional on (C) and (B)).** The total binding is `m_e`
     times the sum of the prolonged Seiberg–Witten periods. Proved from the
-    class; the instance is input (B). -/
+    class; the instance supplies (C) and (B). -/
 -- Ref: [leitner2026] §mass-theory/binding-closure-conditional
 theorem binding_closure_conditional [H : BindingClosureInput] :
     H.total = H.m_e * ∑ n ∈ Finset.range H.maxOrder, H.swPeriod n := by
