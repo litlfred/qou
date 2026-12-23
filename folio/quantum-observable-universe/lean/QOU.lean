@@ -81,6 +81,7 @@ import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.LevelOneKLRHecke
 import BraidKnotOctonion.ConfinementLevelOfBraids
+import MathlibExt.CrystalBase
 import MathlibExt.KLR.Grading
 import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.HomflySkeinReference
