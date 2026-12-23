@@ -4844,6 +4844,13 @@ import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumQDilogValue
 import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumNegLogQPochhammer
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
+import QOU.Transcendental.BringsSurface.IsolatedFixedPoints
+import QOU.Transcendental.BringsSurface.LinearizingChart
+import QOU.Transcendental.BringsSurface.QuotientChart
+import QOU.Transcendental.BringsSurface.QuotientRiemannSurface
+import QOU.Transcendental.BringsSurface.QuotientProjection
+import QOU.Transcendental.BringsSurface.LocalMonodromy
+import QOU.Transcendental.BringsSurface.RegularLocusCovering
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
@@ -6135,6 +6142,7 @@ import QOU.Transcendental.MathlibExt.BorelWatsonSector.SectorCpowMapsTo
 import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
+import QOU.Transcendental.MathlibExt.FreeQuotientCovering
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
 import QOU.Transcendental.MathlibExt.CasimirDecomposition
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff.TendstoQIntAtTop
