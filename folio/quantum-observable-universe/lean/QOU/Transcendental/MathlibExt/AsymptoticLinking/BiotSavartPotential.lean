@@ -15,11 +15,13 @@ Write `pot i f = K_i ⋆ f`. Derivatives fall on `f`, so
 Archimedean step: T2 differentiation of a convolution with a locally integrable kernel
 -/
 
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open scoped Convolution
 open QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.AsymptoticLinking
+
+local infixl:74 " ⨯₃ " => crossProduct
 
 /-- The Euclidean length on `Fin 3 → ℝ`. -/
 noncomputable def nrm (z : E3) : ℝ := ‖WithLp.toLp 2 z‖

@@ -15,10 +15,12 @@ over `s` of `|z|⁻³` is `2 / (|u| A(t))`, and the integral of that over `t` is
 Archimedean step: T2 two explicit improper integrals on the line
 -/
 
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.AsymptoticLinking
+
+local infixl:74 " ⨯₃ " => crossProduct
 
 lemma sqrt_one_add_sq_pos (x : ℝ) : 0 < √(1 + x ^ 2) := Real.sqrt_pos.2 (by positivity)
 

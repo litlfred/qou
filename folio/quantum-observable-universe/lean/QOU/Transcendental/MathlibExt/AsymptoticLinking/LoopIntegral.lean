@@ -18,7 +18,7 @@ chords contribute at most `1/2` for every `x` and `y`.
 Archimedean step: T2 uniform bound of `∫_D |x - c|⁻² dx` and Tonelli's theorem
 -/
 
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open scoped ENNReal
 open QOU.FluidDynamics.KhesinHelicityR3
 

@@ -17,7 +17,7 @@ the helicity by the Biot–Savart formula.
 Archimedean step: T2 splitting of the loop integral and passage to the limit in `L¹(D × D)`
 -/
 
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open scoped ENNReal
 open QOU.FluidDynamics.KhesinHelicityR3
 

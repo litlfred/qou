@@ -19,7 +19,7 @@ is constant.
 Archimedean step: T2 Liouville's theorem by one Euler step
 -/
 
-open MeasureTheory Filter Topology Set Matrix
+open MeasureTheory Filter Topology Set
 open scoped NNReal ENNReal
 open QOU.FluidDynamics.KhesinHelicityR3
 
@@ -83,9 +83,6 @@ lemma step_surjective (hK : LipschitzWith K ξ) {h : ℝ} (hh : |h| * K < 1) :
   rw [step]
   exact (sub_eq_iff_eq_add.1 this).symm
 
-lemma det_id : (ContinuousLinearMap.id ℝ E3).det = 1 :=
-  LinearMap.det_id (A := ℝ) (M := E3)
-
 /-- The determinant of the Euler step is `1 + O(h²)` when `ξ` is divergence-free. -/
 lemma exists_det_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     (hdiv : ∀ y, div ξ y = 0) :
@@ -100,15 +97,15 @@ lemma exists_det_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     rw [this, mul_one]; exact hM x
   refine ⟨6 * M ^ 2 + 6 * M ^ 3, by positivity, fun h hh x => ?_⟩
   set a : Fin 3 → Fin 3 → ℝ := fun i j => fderiv ℝ ξ x (e j) i with hadef
-  have hdet : (ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x).det =
-      Matrix.det (Matrix.of fun i j => (if i = j then 1 else 0) + h * a i j) := by
-    rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix']
-    congr 1
-    ext i j
-    have he : (fun j' => if j' = j then (1 : ℝ) else 0) = e j := by
+  have hdet : ∀ L : E3 →ₗ[ℝ] E3, LinearMap.det L =
+      L (e 0) 0 * L (e 1) 1 * L (e 2) 2 - L (e 0) 0 * L (e 2) 1 * L (e 1) 2 -
+      L (e 1) 0 * L (e 0) 1 * L (e 2) 2 + L (e 1) 0 * L (e 2) 1 * L (e 0) 2 +
+      L (e 2) 0 * L (e 0) 1 * L (e 1) 2 - L (e 2) 0 * L (e 1) 1 * L (e 0) 2 := by
+    intro L
+    have he : ∀ j, (fun j' => if j' = j then (1 : ℝ) else 0) = e j := fun j => by
       ext k; simp [e, Pi.single_apply]
-    rw [LinearMap.toMatrix'_apply, he]
-    simp [hadef, e, Pi.single_apply]
+    rw [← LinearMap.det_toMatrix', (LinearMap.toMatrix' L).det_fin_three]
+    simp only [LinearMap.toMatrix'_apply, he]
   have htr : a 0 0 + a 1 1 + a 2 2 = 0 := by
     have := hdiv x
     rwa [div, Fin.sum_univ_three] at this
@@ -132,8 +129,11 @@ lemma exists_det_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     have := abs_le.1 (p3 0 2 1 0 2 1); have := abs_le.1 (p3 0 2 1 1 2 0)
     rw [abs_le]; constructor <;> linarith
   have e1 : (ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x).det - 1 = h ^ 2 * (m2 + h * m3) := by
-    rw [hdet, Matrix.det_fin_three]
-    simp [hm2, hm3]
+    have hL : ∀ i j, (ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x).toLinearMap (e j) i =
+        (e j : E3) i + h * a i j := fun i j => rfl
+    rw [ContinuousLinearMap.det, hdet]
+    simp only [hL]
+    simp [hm2, hm3, e]
     linear_combination h * htr
   rw [e1, abs_mul, abs_of_nonneg (sq_nonneg h), mul_comm]
   refine mul_le_mul_of_nonneg_right ((abs_add_le _ _).trans (add_le_add b2 ?_)) (sq_nonneg h)
@@ -171,6 +171,7 @@ lemma exists_step_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     have h1 : Continuous fun x => ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x :=
       continuous_const.add ((hξ.continuous_fderiv le_rfl).const_smul h)
     exact (ContinuousLinearMap.continuous_det.comp h1).abs
+  have det_id : (ContinuousLinearMap.id ℝ E3).det = 1 := LinearMap.det_id (A := ℝ) (M := E3)
   -- a function that agrees with `φ` off `N` has compact support
   have supp : ∀ {F : E3 → ℝ}, (∀ x ∉ N, F x = φ x) → HasCompactSupport F := fun {F} hF =>
     HasCompactSupport.intro (hN.union hφs) fun x hx => by
