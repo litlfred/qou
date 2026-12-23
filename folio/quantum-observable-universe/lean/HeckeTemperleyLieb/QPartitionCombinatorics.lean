@@ -77,7 +77,9 @@ theorem qBracket_add_inverse (q : R) (a b : ℕ) :
   simp only [qBracket_eq_inverse]
   ring
 
-section Field
+/-! ### Over a field
+
+Field forms below use `F`. -/
 
 variable {F : Type*} [Field F]
 
@@ -110,8 +112,6 @@ theorem qBracket_two {q : F} (_hq_ne : q ≠ 0) (h_denom_ne : q - q⁻¹ ≠ 0) 
 theorem qBracket_add (q : F) (_hq : q ≠ 0) (a b : ℕ) :
     qBracket q (a + b) = q ^ b * qBracket q a + q ^ (-(a : ℤ)) * qBracket q b := by
   rw [qBracket_add_inverse, Ring.inverse_eq_inv', zpow_neg, zpow_natCast, inv_pow]
-
-end Field
 
 /-- The **q-factorial** `[n]_q! = ∏_{k=1}^n [k]_q`.
 
@@ -283,7 +283,7 @@ noncomputable def qDim (q : R) (lam : Partition) : R :=
       1)
 
 /-- Over a field the dimension is the displayed quotient. -/
-theorem qDim_eq_div {F : Type*} [Field F] (q : F) (lam : Partition) :
+theorem qDim_eq_div (q : F) (lam : Partition) :
     qDim q lam = qFactorial q lam.size /
       (List.range lam.length).foldl
         (fun acc i =>
@@ -853,7 +853,7 @@ noncomputable def qBinom (q : R) (n k : ℕ) : R :=
   qFactorial q n * Ring.inverse (qFactorial q k * qFactorial q (n - k))
 
 /-- Over a field the binomial is the displayed quotient. -/
-theorem qBinom_eq_div {F : Type*} [Field F] (q : F) (n k : ℕ) :
+theorem qBinom_eq_div (q : F) (n k : ℕ) :
     qBinom q n k = qFactorial q n / (qFactorial q k * qFactorial q (n - k)) := by
   rw [qBinom, Ring.inverse_eq_inv', div_eq_mul_inv]
 
