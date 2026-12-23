@@ -13,6 +13,8 @@ Take the linearizing chart `ψ` at `p` onto `B(0, r)`
 (`QOU.BringsSurface.LinearizingChart.exists_linearizing_chart`), in which the stabiliser acts by
 the `k`-th roots of unity. Then `π x ↦ ψ(x)ᵏ` is a chart of `M/G` from `π(source ψ)` onto
 `B(0, rᵏ)` (`exists_quotient_chart`), with inverse `w ↦ π(ψ⁻¹(z))` for any `z` with `zᵏ = w`.
+The statement also records the rotation character `d` of the stabiliser, which takes every
+`k`-th root of unity.
 
 Two points of the source of `ψ` have the same image under `π` exactly when their coordinates
 have the same `k`-th power: by the slice property only the stabiliser can relate them, it acts by
@@ -52,7 +54,12 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
       (∀ z ∈ ψ.target, χ.symm (z ^ k) = Quotient.mk _ (ψ.symm z)) ∧
       (∀ x ∈ ψ.source,
         DifferentiableAt ℂ (fun w => ψ ((chartAt ℂ p).symm w)) (chartAt ℂ p x)) ∧
-      (∀ z ∈ ψ.target, DifferentiableAt ℂ (fun w => chartAt ℂ p (ψ.symm w)) z) := by
+      (∀ z ∈ ψ.target, DifferentiableAt ℂ (fun w => chartAt ℂ p (ψ.symm w)) z) ∧
+      ∃ d : MulAction.stabilizer G p →* ℂ, Injective d ∧
+        (∀ h : MulAction.stabilizer G p, ∀ x ∈ ψ.source,
+          (h : G) • x ∈ ψ.source ∧ ψ ((h : G) • x) = d h * ψ x) ∧
+        (∀ ζ : ℂ, ζ ^ k = 1 → ∃ h : MulAction.stabilizer G p, d h = ζ) ∧
+        k = Nat.card (MulAction.stabilizer G p) := by
   classical
   haveI : Fintype G := Fintype.ofFinite G
   haveI : ContinuousConstSMul G M := ⟨fun g => (hhol g).continuous⟩
@@ -191,7 +198,8 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
         rw [h]
         exact hpowopen _ (ψ.isOpen_image_of_subset_source
           (hUo.inter (hV.preimage continuous_quot_mk)) inter_subset_left) }
-  refine ⟨χ, ψ, r, k, hr, hk0, hpψ, hψp, hψt, hψs, rfl, rfl, hFπ, fun z hz => ?_, hhol1, hhol2⟩
+  refine ⟨χ, ψ, r, k, hr, hk0, hpψ, hψp, hψt, hψs, rfl, rfl, hFπ, fun z hz => ?_, hhol1, hhol2,
+    d, hdinj, hrot, hdsurj, Nat.card_eq_fintype_card.symm⟩
   have hz' : ‖z‖ < r := by rw [hψt, Metric.mem_ball, dist_zero_right] at hz; exact hz
   have hw : ‖z ^ k‖ < r ^ k := by
     rw [norm_pow]; exact pow_lt_pow_left₀ hz' (norm_nonneg _) hk0.ne'

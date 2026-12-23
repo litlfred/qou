@@ -47,7 +47,10 @@ theorem mdifferentiable_mk (hhol : ∀ g : G, MDifferentiable 𝓘(ℂ) 𝓘(ℂ
       (∀ x ∈ ψ.source,
         DifferentiableAt ℂ (fun w => ψ ((chartAt ℂ p).symm w)) (chartAt ℂ p x)) ∧
       (∀ z ∈ ψ.target, DifferentiableAt ℂ (fun w => chartAt ℂ p (ψ.symm w)) z) :=
-    fun p => (QuotientChart.exists_quotient_chart hhol p).choose_spec
+    fun p => by
+      obtain ⟨ψ, r, k, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -⟩ :=
+        (QuotientChart.exists_quotient_chart hhol p).choose_spec
+      exact ⟨ψ, r, k, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
   have hπeq : ∀ a b : M,
       Quotient.mk (MulAction.orbitRel G M) a = Quotient.mk (MulAction.orbitRel G M) b ↔
       ∃ g : G, g • b = a := fun a b =>
