@@ -3493,6 +3493,7 @@ import BraidKnotOctonion.Topology.PL.GenBraid.Closure
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.Isotopy
 import BraidKnotOctonion.Topology.PL.GenBraid.WordBridge
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
+import QOU.BraidsAndKnots.GenBraid.InnerStab
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
@@ -3519,10 +3520,13 @@ import BraidKnotOctonion.Topology.PL.Markov.Perturb
 import BraidKnotOctonion.Topology.PL.Markov.Reduce
 import BraidKnotOctonion.Topology.PL.Markov.Refine
 import BraidKnotOctonion.Topology.PL.Markov.Same
+import BraidKnotOctonion.Topology.PL.Markov.Shrink
 import BraidKnotOctonion.Topology.PL.Markov.Small
 import BraidKnotOctonion.Topology.PL.Markov.Stab
 import BraidKnotOctonion.Topology.PL.Markov.StabData
+import BraidKnotOctonion.Topology.PL.Markov.Steps
 import BraidKnotOctonion.Topology.PL.Markov.Subdivide
+import BraidKnotOctonion.Topology.PL.Markov.Tet
 import BraidKnotOctonion.Topology.PL.Markov.Throw
 import BraidKnotOctonion.Topology.PL.Markov.Wing
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
@@ -3585,6 +3589,7 @@ import QOU.BraidsAndKnots.Braiding.ExistsBraided
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollAngular
 import BraidKnotOctonion.Topology.PL.Braiding.AngularRead
+import BraidKnotOctonion.Topology.PL.Braiding.StabRead
 import BraidKnotOctonion.Topology.PL.Braiding.BentWord
 import BraidKnotOctonion.Topology.PL.Braiding.BentSectors
 import BraidKnotOctonion.Topology.PL.Braiding.AngularBraided
