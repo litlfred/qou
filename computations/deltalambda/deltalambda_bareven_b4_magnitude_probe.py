@@ -99,11 +99,12 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_COMP / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+from _precision import set_compute_dps  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from exact_algebraic import real_root_in  # noqa: E402
 
 COMP = str(_COMP)
-mp.mp.dps = 60
+set_compute_dps(60)
 
 # q0 label corrected (bean qou-9ugp): the read below resolves the PROTON pin,
 # so the old convention label described one this producer no longer follows.

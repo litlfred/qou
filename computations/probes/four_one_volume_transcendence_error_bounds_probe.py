@@ -59,8 +59,7 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 80
-set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
+set_compute_dps(max(WORK_DPS, mp.mp.dps))
 
 
 def fmt80(val: mp.mpf) -> str:

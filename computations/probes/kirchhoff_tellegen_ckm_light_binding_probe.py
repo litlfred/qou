@@ -71,7 +71,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 COMPUTE_DPS = 85
 OUTPUT_DPS = 50
 set_compute_dps(COMPUTE_DPS)
-mp.mp.dps = COMPUTE_DPS
 
 
 def fmt(x: mp.mpf, digits: int = OUTPUT_DPS) -> str:
@@ -103,7 +102,7 @@ def permute_square_matrix(mat: mp.matrix, perm: tuple[int, ...]) -> mp.matrix:
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
 
     one = mp.mpf(1)
     two = mp.mpf(2)

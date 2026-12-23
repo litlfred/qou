@@ -13,7 +13,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Not formalised in Lean: the hyperbolic example, the bound $v_3$ for the simplices of $\\mathbb{H}^3$, and the last inequality $\\lVert M \\rVert \\ge \\operatorname{Vol}(M)/v_3$, which is cited. The Euclidean example is formalised (`StraightDegree/Euclidean`). The Lean proves more than item 2: the orientation exists and is unique over every commutative ring (`Geom.Cover.exists_orientation`). That $M$ is a manifold is `Geom.Full.exists_chart_quot`, and that the integral of the degree is the signed volume is `Geom.svol_univ`.",
+      body: "The two examples are formalised in Lean: Euclidean space (`StraightDegree/Euclidean`) and $\\mathbb{H}^3$ (`StraightDegree/Hyperbolic`), with the bound $v_3$ for its simplices (`Hyperbolic.vol_hull_le`) and the last inequality (`Hyperbolic.volume_le_simplicialVolume`). Hyperbolic space of other dimensions is not. The Lean proves more than item 2: the orientation exists and is unique over every commutative ring (`Geom.Cover.exists_orientation`). That $M$ is a manifold is `Geom.Full.exists_chart_quot`, and that the integral of the degree is the signed volume is `Geom.svol_univ`.",
     },
   ],
   tags: ["simplicial-volume", "straightening", "fundamental-class", "local-degree", "hyperbolic-volume"],

@@ -58,6 +58,7 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
       ∃ d : MulAction.stabilizer G p →* ℂ, Injective d ∧
         (∀ h : MulAction.stabilizer G p, ∀ x ∈ ψ.source,
           (h : G) • x ∈ ψ.source ∧ ψ ((h : G) • x) = d h * ψ x) ∧
+        (∀ g : G, ∀ x ∈ ψ.source, g • x ∈ ψ.source → g ∈ MulAction.stabilizer G p) ∧
         (∀ ζ : ℂ, ζ ^ k = 1 → ∃ h : MulAction.stabilizer G p, d h = ζ) ∧
         k = Nat.card (MulAction.stabilizer G p) := by
   haveI : Fintype G := Fintype.ofFinite G
@@ -199,7 +200,7 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
         exact hpowopen _ (ψ.isOpen_image_of_subset_source
           (hUo.inter (hV.preimage continuous_quot_mk)) inter_subset_left) }
   refine ⟨χ, ψ, r, k, hr, hk0, hpψ, hψp, hψt, hψs, rfl, rfl, hFπ, fun z hz => ?_, hhol1, hhol2,
-    d, hdinj, hrot, hdsurj, Nat.card_eq_fintype_card.symm⟩
+    d, hdinj, hrot, hslice, hdsurj, Nat.card_eq_fintype_card.symm⟩
   have hz' : ‖z‖ < r := by rw [hψt, Metric.mem_ball, dist_zero_right] at hz; exact hz
   have hw : ‖z ^ k‖ < r ^ k := by
     rw [norm_pow]; exact pow_lt_pow_left₀ hz' (norm_nonneg _) hk0.ne'

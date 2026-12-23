@@ -76,15 +76,8 @@ _GUARD = 10
 
 
 def _with_dps(dps: int):
-    """Context manager via try/finally for working precision."""
-    class _C:
-        def __enter__(self):
-            self._prev = mp.dps
-            mp.dps = max(self._prev, dps + _GUARD)
-            return None
-        def __exit__(self, *a):
-            mp.dps = self._prev
-    return _C()
+    """Context manager for working precision with guard digits."""
+    return mp.workdps(max(mp.dps, dps + _GUARD))
 
 
 # ── Knot-volume computations (mpmath 50dps) ──────────────────────

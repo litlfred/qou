@@ -85,12 +85,16 @@ def real_root(qq):
     return certified_real_root([1, 0, A, B], -2, 0)
 
 def period(qq, kind):
-    A, B = AB(qq); e1 = real_root(qq)
-    if kind == "omega":
-        g = lambda x: 1/mp.sqrt(x**3 + A*x + B)
-    else:
-        g = lambda x: x/mp.sqrt(x**3 + A*x + B)
-    return mp.re(2*mp.quad(g, [e1, mp.inf]))
+    if kind != "omega":
+        raise ValueError(f"unsupported period kind: {kind!r}")
+    A, B = AB(qq)
+    e1 = real_root(qq)
+    # Exact factoring x^3 + A*x + B = (x - e1)(x - e2)(x - e3);
+    # 2 * int_{e1}^inf dx / sqrt((x - e1)(x - e2)(x - e3)) = 4 * R_F(0, e1 - e2, e1 - e3) (DLMF 19.25.1).
+    disc = mp.sqrt(mp.mpc(-3 * e1 * e1 - 4 * A))
+    e2 = (-e1 + disc) / 2
+    e3 = (-e1 - disc) / 2
+    return mp.re(4 * mp.elliprf(0, e1 - e2, e1 - e3))
 
 # ---- validate N via the 2nd-order Picard-Fuchs ODE on the (convergent) first-kind
 # period omega=∮dx/y.  varpi=∮x dx/y is 2nd-kind (divergent naive integral), so we

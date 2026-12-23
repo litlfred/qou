@@ -60,6 +60,21 @@
         "reviewed_at": "2026-12-14T21:14:47.901Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Changes: line 23 'checked together in Lean, as QOU.ParticleSPolyRelations.lepton_ladder' became 'verified together by direct computation' (name moved to .ts), same 'over any commutative ring' and normal-basis method as lean/QOU/StandardModel/ParticleSPolyRelations.lean lepton_ladder; line 25 'not formalised here' became 'used without proof' for the Phi_12/Phi_20 identification, so the scope caveat stays in prose. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d2c3ab2b3975",
+          "ts": "c174dc93886b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18260",
+          "version": "v1"
+        },
+        "reviewed_tree": "d3ca8049e03e40a9da2d0460a2eeeda2588005c8",
+        "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
+        "notes": "Recurrence, rung identifications, relation, evaluations with Phi_12 and Phi_20, Fibonacci expansion of every rung and the product formula for odd n are conjuncts of the Lean theorem. Reviewed by the author of the text, not by an independent reader."
       }
     ]
   }
