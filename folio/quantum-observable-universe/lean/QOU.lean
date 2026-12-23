@@ -3543,6 +3543,7 @@ import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.MarkovLink
 import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.GenBraid.BentRead
+import QOU.BraidsAndKnots.GenBraid.ReadsClosure
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
@@ -3570,6 +3571,7 @@ import BraidKnotOctonion.Topology.PL.Braiding.AngularRead
 import BraidKnotOctonion.Topology.PL.Braiding.BentWord
 import BraidKnotOctonion.Topology.PL.Braiding.BentSectors
 import BraidKnotOctonion.Topology.PL.Braiding.AngularBraided
+import BraidKnotOctonion.Topology.PL.Braiding.Reads
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollSimple
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollGraded
