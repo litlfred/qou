@@ -73,7 +73,11 @@ def d_dilog(z):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(60):
+        return _main_impl()
+
+
+def _main_impl() -> int:
     tol = mpf(10) ** -45
     gates = []
     # Exact upper-half root of y^3 - 2y^2 + 3y - 1 over Q (exact_algebraic, sdx8)

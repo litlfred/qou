@@ -221,7 +221,8 @@ def _measure(atom: str, Z: int, N: int):
     if not chi_path.exists():
         return None, (None, None, None), 0, 0
 
-    mp.mp.dps = 60
+    from _precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     cw = json.loads(chi_path.read_text(encoding="utf-8"))
     chi = {tuple(e["partition"]): mp.mpf(e["chi_lambda"])
            for e in cw.get("by_partition", []) if "chi_lambda" in e}

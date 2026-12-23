@@ -46,14 +46,12 @@ open QOU.Core.QPochhammerConvolution
 
 /-- **Theorem 1.7(a), (30)–(31)** -/
 theorem connection_formula (z u τ : ℂ) (h : Valid z u τ) : (V z u τ)⁻¹ * U z u τ = Mmat z u τ := by
-  have e_two : ∀ τ : ℂ, e (τ / 2) = e (τ / 4) ^ 2 := fun τ =>
-    ((addChar_pow eChar (τ / 4) 2).trans (congrArg e (by push_cast; ring))).symm
   obtain ⟨hτ, hD, hD', ht, ht', hl, -, -, hV⟩ := h
   have a1 := f1_eq hτ z u hD ht hl
   have a2 := f1_eq hτ (z + τ) u hD' ht' hl
   have b1 := fMinus1_eq hτ ht
   have b2 := fMinus1_eq hτ ht'
-  have c := M21_shift hτ z u hD hD' (by rw [← e_two]; exact hl) (ellipticFactor_ne_of_den hτ z u hD)
+  have c := M21_shift hτ z u
   have : U z u τ = V z u τ * Mmat z u τ := by
     ext i j
     change U z u τ i j = ∑ k, V z u τ i k * Mmat z u τ k j
