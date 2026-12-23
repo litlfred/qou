@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T09:22:00Z
+updated_at: 2026-12-23T11:07:00Z
 parent: qou-sdx0
 ---
 
@@ -63,3 +63,5 @@ _2026-12-22T22:07:08Z_ — Truncation Batch 4 READY PR #17684 (Refs #17565, head
 - **2026-12-23T08:52:00Z (antigravity swarm):** Post-merge Ready PR **`#18162`** (`Refs #17565`, branch `antigravity/sdx9-postmerge-batch8-2026-12-23`, head `fd01d7f8a`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 194 open PRs): drained **8 scripts / 43 non-exact sites -> 0** (`2 quadrature + 39 truncation + 2 precision`; exact partial-fraction `mp.e1` Pade[2/2] Laplace closed forms bit-for-bit identical + dynamic proved Poisson tail-bound cutoff `< 1e-10`; 5/6 witnesses bit-for-bit identical, 1/6 sharpened at 57th decimal digit).
 
 - **2026-12-23T09:22:00Z (antigravity swarm):** Moderate + closed-form Ready PR **`#18193`** (`Refs #17565`, branch `antigravity/sdx9-moderate-batch9-2026-12-23`, head `7c41bf9b5`, `KG-UPDATE: PASS`, 0 overlaps across 170 open PRs): drained **8 scripts / 22 non-exact sites -> 0** (`18 quadrature + 4 precision`) via exact Clausen/Lobachevsky antiderivatives (`kashaev_*`, tightening residuals at `1e-70`), Jacobi theta `mp.jtheta(3, ...)` (`f10f_theta_connection_probe`), exact classical beta-decay Fermi closed form (`error_isolation_probe`, `1.56e-61` match), exact rational generating functions (`nine_gap_review_checks`, `qbeta_channel_range_growth_class_probe`), and token rename (`h3_gram_degeneracy_block_identification_probe`).
+
+- **2026-12-23T11:07:00Z (antigravity swarm):** Batch 10 Ready PR **`#18259`** (`Refs #17565`, branch `antigravity/sdx9-postmerge-batch10-2026-12-23`, head `7b858c243461`, `MERGEABLE`, `KG-UPDATE: PASS`, all QA gates green, 0 overlaps across 177 open PRs): drained **11 sites across 3 scripts** (`lever1_color_eq_lambda_sw_rapidity` Carlson `elliprf`, `f3c_kenyon_ust_probe` exact `3F2` hypergeometric, `qbeta_c3_borel_pade_resummation_probe` exact partial-fraction `E_1` on `[0, inf)` recovering `4.04e-35` tail). **100% of fast/moderate (`<=180s`) non-tautological open-PR-free `qou-sdx9` targets on `origin/main` are now exhausted** (remaining tail triaged: ~20 intentional cross-checks, ~18 numeric/plotting/LP sweeps, ~16 `>175s`, ~8 broken/snappy/drifted).
