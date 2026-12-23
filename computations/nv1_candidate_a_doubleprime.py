@@ -292,7 +292,7 @@ def main():
         },
         "verdict": verdict,
         "verdict_note": verdict_note,
-        "timing_seconds": time.time() - start,
+        "timing_seconds": f"{time.time() - start:.6f}",
     }
 
     out_path = HERE / "nv1_candidate_a_doubleprime.witness.json"
