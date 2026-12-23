@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.InvariantPrimitive.TotalRhoHomog
+import QOU.Transcendental.MathlibExt.InvariantPrimitive.ExistsInvariantPrimitiveMem
 
 /-!
 # The invariant primitive of an invariant form with zero class
@@ -8,9 +8,11 @@ Let `Γ` act by continuous linear maps on a convex open set `U`, with a cutoff f
 cocycle, `(γ₀, …, γ_q) ↦ ∫ ω` over the straight simplex with vertices `x(γ₀), …, x(γ_q)`.  If this
 cocycle is the coboundary of an equivariant cochain, then `ω = dξ` with `ξ` a `Γ`-invariant form.
 This is the primitive of `SmoothForms.Cutoff.exists_primitive`, and further properties kept by its
-construction can be recorded in the same way.
+construction are recorded in the same way.
 
 * `SmoothForms.SmoothAction.totalRho`: the action on families of forms.
+* `SmoothForms.Cutoff.exists_invariant_primitive_mem`: the invariant primitive, with a further
+  property.
 * `SmoothForms.Cutoff.exists_invariant_primitive`: the invariant primitive.
 
 Archimedean step: T3 `SmoothForms.Cutoff.exists_invariant_primitive`
@@ -37,34 +39,10 @@ theorem exists_invariant_primitive (c : Cutoff A) (σ : Γ →* (F →L[ℝ] F))
     (hbΓ : ∀ g γ, b (fun i => g * γ i) = σ g (b γ))
     (hb : ∀ γ : Fin (q + 2) → Γ, simplexIntegral hU (q + 1) (x ∘ γ) η =
       ∑ i : Fin (q + 2), (-1 : ℤ) ^ (i : ℕ) • b (i.removeNth γ)) :
-    ∃ ξ ∈ (A.formsρ σ q).invariants, η = d ξ := by
-  have hh (g : Γ) : A.totalRho σ g (homog U (q + 1) η) = homog U (q + 1) η := by
-    rw [A.totalRho_homog, hηΓ g]
-  have hp (k : ℕ) (g : Γ) (γ : Fin k → Γ) :
-      coneProd F hU x k (fun i => g * γ i) (homog U (q + 1) η) =
-        A.totalRho σ g (coneProd F hU x k γ (homog U (q + 1) η)) := by
-    rw [A.totalRho_coneProd σ hU L hL x hx, hh]
-  have hf (k : ℕ) (w : (Fin (k + 1) → Γ) → TotalForms F U)
-      (hw : ∀ g γ, w (fun i => g * γ i) = A.totalRho σ g (w γ)) (g : Γ) (γ : Fin k → Γ) :
-      fill (c.totalAvg σ) k w (fun i => g * γ i) =
-        A.totalRho σ g (fill (c.totalAvg σ) k w γ) := by
-    funext n
-    refine Eq.trans ?_ ((c.averaging σ n).avg_smul g fun γ₀ => w (Fin.cons γ₀ γ) n).symm
-    refine congrArg (c.averaging σ n).avg (funext fun γ₀ => ?_)
-    refine Eq.trans ?_ (congrFun (hw g (Fin.cons (g⁻¹ * γ₀) γ)) n)
-    refine congrArg (fun y => w y n) (funext fun i => ?_)
-    refine Fin.cases ?_ (fun i => ?_) i
-    · exact (mul_inv_cancel_left g γ₀).symm
-    · rfl
-  obtain ⟨w, hw, hw'⟩ := c.exists_primitive σ hU x q η hη b hb
-    (fun k => {w | ∀ g γ, w (fun i => g * γ i) = A.totalRho σ g (w γ)})
-    (fun k w hw g γ => by
-      simp only [hp, hf k w hw, map_sub, map_zsmul, A.totalRho_totalD])
-    (fun g γ => by
-      simp only [hp, hbΓ, map_sub, map_zsmul, A.totalRho_constTotal])
-  refine ⟨_, fun g => ?_, hw'⟩
-  refine (congrFun (hf 0 w hw g Fin.elim0) q).symm.trans ?_
-  exact congrArg (fun y => fill (c.totalAvg σ) 0 w y q) (Subsingleton.elim _ _)
+    ∃ ξ ∈ (A.formsρ σ q).invariants, η = d ξ :=
+  have ⟨_, _, h, h'⟩ := c.exists_invariant_primitive_mem σ hU L hL x hx q η hη hηΓ b hbΓ hb
+    (fun _ => univ) (fun _ _ _ => mem_univ _) (mem_univ _)
+  ⟨_, h, h'⟩
 
 end Cutoff
 

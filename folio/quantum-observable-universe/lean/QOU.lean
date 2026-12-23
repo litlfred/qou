@@ -7258,6 +7258,7 @@ import QOU.Transcendental.MathlibExt.StraightSimplex
 import QOU.Transcendental.MathlibExt.PrimitiveDescent
 import QOU.Transcendental.MathlibExt.InvariantPrimitive
 import QOU.Transcendental.MathlibExt.AveragedForms
+import QOU.Transcendental.MathlibExt.PrimitiveGrowth
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

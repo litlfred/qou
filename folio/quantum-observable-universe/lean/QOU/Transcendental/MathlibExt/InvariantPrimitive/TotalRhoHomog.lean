@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.InvariantPrimitive.TotalRhoConstTotal
 
 /-!
-# The invariant primitive of an invariant form with zero class, step 6 of 7: `totalRho_homog`
+# The invariant primitive of an invariant form with zero class, step 6 of 8: `totalRho_homog`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantPrimitive`.
 

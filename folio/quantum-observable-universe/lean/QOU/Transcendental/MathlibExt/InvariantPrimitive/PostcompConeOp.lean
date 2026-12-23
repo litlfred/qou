@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.PrimitiveDescent
 
 /-!
-# The invariant primitive of an invariant form with zero class, step 1 of 7: `postcomp_coneOp`
+# The invariant primitive of an invariant form with zero class, step 1 of 8: `postcomp_coneOp`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantPrimitive`.
 

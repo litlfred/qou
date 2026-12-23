@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.InvariantPrimitive.FormsRhoConeOp
 
 /-!
-# The invariant primitive of an invariant form with zero class, step 4 of 7: `totalRho_coneProd`
+# The invariant primitive of an invariant form with zero class, step 4 of 8: `totalRho_coneProd`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantPrimitive`.
 

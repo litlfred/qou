@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.InvariantPrimitive.PostcompConeOp
 
 /-!
-# The invariant primitive of an invariant form with zero class, step 2 of 7: `totalRho_totalD`
+# The invariant primitive of an invariant form with zero class, step 2 of 8: `totalRho_totalD`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantPrimitive`.
 
