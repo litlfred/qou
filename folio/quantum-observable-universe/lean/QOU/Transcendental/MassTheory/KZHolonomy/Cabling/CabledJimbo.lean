@@ -84,7 +84,7 @@ theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParame
     push_cast
     rw [div_eq_iff hn]
     linear_combination h0
-  obtain ⟨C, hC1, hC2⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
+  obtain ⟨C, hC1, hC2, -⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
     (permResid_equivariant (blockPermRep d m k) c) κ
     (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hunit)
   obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := len m k) c κ hκ
