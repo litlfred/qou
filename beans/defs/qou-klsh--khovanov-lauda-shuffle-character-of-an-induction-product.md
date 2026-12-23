@@ -20,3 +20,6 @@ Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results
 ## Proved, not merged (2026-12-23 01:20Z)
 Proved in Lean over any commutative ring: the basis theorem (2.5), freeness of the KLR algebra over the block subalgebra on shuffles (2.16), the grading, graded induced modules, and their character as the quantum shuffle (2.20, `hasCharacter_ind`). Files: /mnt/project-files/milestone-drain-2026-12-22/round5/klr/ (PLACEMENT.md, klr-staging.patch).
 Next: when PR 17834 has merged, ask the owner with a card, then open the second PR. This bean closes when that PR merges.
+
+## In the merge queue (2026-12-23)
+Owner card answered 07:14:18Z, "Open it, merge when checks pass". Issue #18086, PR #18087, head 56bd5336d9, with the merge steward.
