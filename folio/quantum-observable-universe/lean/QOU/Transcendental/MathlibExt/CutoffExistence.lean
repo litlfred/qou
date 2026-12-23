@@ -106,20 +106,19 @@ theorem SmoothAction.IsProperlyDiscontinuous.nonempty_cutoff [FiniteDimensional 
     refine ⟨y, Or.inr hy, Or.inl (mem_iUnion₂.2 ⟨n, Finset.mem_range.2 hnm, subset_closure ?_⟩)⟩
     rw [← hbO n]
     exact hn
-  · classical
-    have hex : ∃ n, x ∈ A.saturation (K n) := by
+  · have hex : {n | x ∈ A.saturation (K n)}.Nonempty := by
       obtain ⟨n, hn⟩ := hKx x hx
       exact ⟨n, SetAction.subset_saturation (hKU n) hn⟩
-    obtain ⟨n, hn⟩ : ∃ n, Nat.find hex = n + 2 := by
+    obtain ⟨m, hm, hmin⟩ := wellFounded_lt.has_min _ hex
+    obtain ⟨n, rfl⟩ : ∃ n, m = n + 2 := by
       refine Nat.exists_eq_add_of_le' ?_
       by_contra h
-      obtain ⟨-, g, hg⟩ := SetAction.saturation_mono (hmono (Nat.lt_succ.1 (not_le.1 h)))
-        (Nat.find_spec hex)
+      obtain ⟨-, g, hg⟩ := SetAction.saturation_mono (hmono (Nat.lt_succ.1 (not_le.1 h))) hm
       rw [hK₁] at hg
       exact hg
-    obtain ⟨-, g, hg⟩ := hn ▸ Nat.find_spec hex
+    obtain ⟨-, g, hg⟩ := hm
     refine ⟨g, ?_⟩
-    have hxn : x ∉ A.saturation (K (n + 1)) := Nat.find_min hex (by omega)
+    have hxn : x ∉ A.saturation (K (n + 1)) := fun h => hmin _ h (by omega)
     have hgO : b n (A.act g x) ≠ 0 := by
       change A.act g x ∈ Function.support (b n)
       rw [hbO n]

@@ -435,6 +435,7 @@ import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyResolution
+import MathlibExt.HermitianPart
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
@@ -6957,6 +6958,7 @@ import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
+import QOU.Transcendental.MathlibExt.HermitianSquares
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

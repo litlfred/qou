@@ -33,20 +33,23 @@ structure LocalSection (p : E) where
   contDiffOn_coeff : ContDiffOn ℝ ∞ (fun x => σ (s x)) V
 
 open Classical in
-/-- The invariant form with a given value at `p`, as a function. -/
+/-- The invariant form with a given value at `p`, as a function.  Only its values on the orbit of
+`p` matter. -/
 noncomputable def extend (p : E) (α : E [⋀^Fin n]→L[ℝ] F) (x : E) : E [⋀^Fin n]→L[ℝ] F :=
-  if h : ∃ g, A.act g p = x then A.transport σ h.choose x α else 0
+  A.transport σ (Function.invFun (fun g => A.act g p) x) x α
 
 variable {A σ}
 
 theorem extend_act (hp : p ∈ U) {α : E [⋀^Fin n]→L[ℝ] F} (hα : α ∈ A.isotropyInvariants σ n p)
     (g : G) : A.extend σ p α (A.act g p) = A.transport σ g (A.act g p) α := by
-  have h : ∃ h, A.act h p = A.act g p := ⟨g, rfl⟩
-  have hk : A.act (g⁻¹ * h.choose) p = p := by
-    rw [A.mul_act _ _ p hp, h.choose_spec, A.act_inv_act g hp]
-  have h₁ := A.transport_mul σ g (g⁻¹ * h.choose) (A.mapsTo g hp) α
+  obtain ⟨h, hh, hg⟩ : ∃ h, Function.invFun (fun g => A.act g p) (A.act g p) = h ∧
+      A.act h p = A.act g p := ⟨_, rfl, Function.invFun_eq (f := fun g => A.act g p) ⟨g, rfl⟩⟩
+  have hk : A.act (g⁻¹ * h) p = p := by
+    rw [A.mul_act _ _ p hp, hg, A.act_inv_act g hp]
+  have h₁ := A.transport_mul σ g (g⁻¹ * h) (A.mapsTo g hp) α
   rw [mul_inv_cancel_left, A.act_inv_act g hp, hα _ hk] at h₁
-  exact (dif_pos h).trans h₁
+  unfold extend
+  rw [hh, h₁]
 
 end SmoothAction
 

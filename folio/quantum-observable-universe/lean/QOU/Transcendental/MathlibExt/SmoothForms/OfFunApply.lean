@@ -19,7 +19,6 @@ variable {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {F} {U : Opens E} {V : Opens E'} {W : Opens E''} {n : ℕ}
 
-open Classical in
 /-- The smooth form given by a function that is smooth on `U`. -/
 noncomputable def ofFun (η : E → E [⋀^Fin n]→L[ℝ] F) (h : ContDiffOn ℝ ∞ η U) :
     smoothForms F U n :=
