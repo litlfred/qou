@@ -1904,6 +1904,8 @@ import QOU.Core.TriangleFlip
 import QOU.Core.SurfaceGluing
 import QOU.Core.SurfaceBlock
 import QOU.Core.RowNames
+import QOU.Core.RowFlips
+import QOU.Core.RowTable
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering
