@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-12-23T02:07:00Z
+updated_at: 2026-12-23T02:29:00Z
 parent: qou-9nnz
 ---
 
@@ -1608,3 +1608,4 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched excision of `float()` casts on q-derived constants (`float(Q)`, `float(Q0)`, `float(HA_VAL)`, etc.) and float64 accumulators across `computations/` (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
 - **2026-12-23 Batch 1 (`#17924`, head `3176a21557a7`, Ready, Refs `#11337`):** Excised ~95 non-display `float()` casts + 4 bare-`Q` (`F64_IMPORT`) imports across 15 scripts in `computations/[m-z]*` & `probes/[m-z]*`, draining **-200 raw float64 witness fields** (+8 witnesses incl. `rt-w-sqrt-quantum-two-probe` `105 -> 0` and `m-p-m-e-li2q` `35 -> 0`; 14 witnesses restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 226 open PRs).
+- **2026-12-23 Batch 2 (`#17933`, head `7588226b5f61`, Ready, Refs `#11337`):** Excised 8 `F64_IMPORT` sites + ~65 non-display `float()` casts + 2 small-matrix numpy-on-`q` kernels across 15 scripts in `[m-z]*` (highlight: `yekutieli_mi_h2_extraction.py` upgraded H_3 to 70-dps `mpmath`, recovering 47 digits lost to float64 catastrophic cancellation and tightening `kappa_reproducible_from_recorded_tables` `1e-12 -> 1e-55`; `spectral_coordinates_all_atoms.py` drained `42 -> 0` raw f64 fields). Bonus: **-98 raw float64 witness fields** drained (+4 witnesses; cumulative Batches 1+2: 30 scripts, **-298 raw f64 fields**; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 232 open PRs). Also logged shared-lib finding: `computations/witness_polynomial.py` L57–58 (`_default_q0`) launders 17-digit `q_parameter.Q` into `sp.Rational(str(Q0_FLOAT))` despite importing `Q_50_DIGIT_STR` (needs dedicated PR with 20+ downstream witness regenerations).
