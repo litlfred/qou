@@ -364,7 +364,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
     # PR #10883 reworked as Conditional (owner card 2026-12-07 "Rework it as Conditional"): never Derived.
     "coulomb_3h_3he_fcc_poisson": ("Conditional", FCC_POISSON_LEAN, "class FccDiscretePoissonCoulombClass",
-                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, "
+                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), "
                                    "lattice Green function s (G(0) - 1) with Watson's origin value; "
                                    "conditional on FccDiscretePoissonCoulombClass"),
     # 2026-12-07 owner card 13:37Z ("Coulomb only, show binding cost", issue #12889): production
@@ -433,7 +433,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "beta_tm_rows": ("Conditional", FCC_GT_LEAN, "class BetaTransferMatrixPerQuarkScaleClass",
                      "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
                      "LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the "
-                     "three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
+                     "step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
     # Table 3.4a, six composite emitters: the scored ground-state Q (owner card 2026-12-21,
     # "Score the binding-difference route"); the skein rows above stay as the labelled baseline.
     "beta_3d_sylvester_rows": ("Conditional", COMPOSITE_BETA_LEAN, "class CompositeBetaShapeAndBenchmarkClass",

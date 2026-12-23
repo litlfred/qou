@@ -98,16 +98,46 @@ form for a neighbour distance `d`.
 
 * A reason for the factor `ħ_q`, or its removal. No value is proposed here.
 * The matrix element from the vertex. For the triton the spin and isospin values are already proved.
+* The cell radius `r₀ = (3/(2π))^{1/3} ƛ_π` behind the kinetic symmetry coefficient 13.14 MeV also takes `ƛ_π` as
+  the coordinate unit. Under N47 it would be 11.68 MeV. Rows that use 13.14 MeV were not changed here.
 * N47 itself, held by the N-table thread.
 * That the ³He–³H Coulomb energy is one rigid pair.
 
-## Paper changes proposed, not applied
+## Can the accuracy of the ³H/³He split be recovered?
 
-1. `conj:beta-transfer-matrix-per-quark-scale`: replace the quark partition by the three crossings of the
-   electron word, and state `ħ_q` as the conjectural part.
-2. `prop:trace-ratio-observable`: keep the cancellation as the proposition and retire the identification
-   with `|M_q|²`. Its dependents are `hadron-half-life-proof` item 3 and the six examples it lists.
-3. `conj:fcc-discrete-poisson-coulomb`: use the step of N47, or say that the row departs from N47.
+The owner asked (2026-12-23 13:56Z): *"See if we can recover the accuracy"*. No derived correction does it.
+All values below use the spacing of N47, `d = (3/2)ƛ_π = 2.121 fm`, and are compared with the AME2020 split 763.75 keV.
+
+| reading | keV | against AME2020 |
+|---|---|---|
+| lattice pair at the N47 spacing (the conjecture) | 693.2 | −9.2 % |
+| lattice pair, coordinate unit ƛ_π (departs from N47) | 735.2 | −3.7 % |
+| two point charges at distance `d` | 679.0 | −11.1 % |
+| pair density `e^{-r/a}`, `a = ƛ_π/2`, whose mean separation is `3a = d` | 1018.5 | +33 % |
+| Gaussian pair with r.m.s. separation `d` | 938.4 | +23 % |
+
+* **The comparison mixes two quantities.** The model value is a Coulomb energy; the measured number is the whole
+  binding difference. Nogga et al. (2003, AV18 + UIX) compute 677 keV for the point-charge Coulomb part, 648 keV with
+  proton size, 17 keV from magnetic moments, 14 keV from the neutron–proton mass difference and 65 keV from
+  charge-symmetry breaking: 744 keV in all. Friar, Payne and van Kolck (nucl-th/0408033) reach 760(22) keV with
+  648 + 28 + 14 + 65 + 5. Against the point-charge Coulomb part, 693.2 keV is 2.4 % high.
+* **Vacuum polarization** (Uehling potential at `d`) is the one extra term that needs no new choice. It adds 4.1 keV.
+* **The other terms are not derived.** The model's strong part is exactly charge symmetric at A = 3, and the magnetic
+  and kinetic terms need a three-nucleon wave function that the model does not have.
+* Adding the published terms (−29, +28, +14, +65, +5 keV) to 693.2 keV gives 776 keV, 1.6 % high and within
+  the published ±22 keV. That imports nuclear-force calculations, so it is a comparison and not a model value.
+* The two density rows show that the spread of the pair changes the answer by far more than the gap. Picking a spread
+  to hit the target would be a fit.
+
+## Paper changes applied
+
+Owner card 2026-12-23 13:56:32Z, *"Proofs and paper changes"*. The previous wording is in git at `734f22a83e`.
+
+1. `conj:beta-transfer-matrix-per-quark-scale`: the 3 counts the crossings of the electron word; `ħ_q` is the
+   conjectural part.
+2. `prop:trace-ratio-observable`: the cancellation is the proposition. `|M_q|²` is an input of `def:hadron-half-life`,
+   and the blocks that read the ratio as the matrix element now say so.
+3. `conj:fcc-discrete-poisson-coulomb`: the coordinate unit is `a = 3ƛ_π/(2√2)`.
 
 ## Literature
 
@@ -116,3 +146,6 @@ the neutron decay and inverse decay share one matrix element, as used in arXiv:1
 Green function: Watson 1939; Joyce 1998. The decay `3/(2π|x|)` is the standard random-walk asymptotic; it
 was checked here numerically at `(2,2,0)` and `(4,4,0)`. The books and the 1939 and 1998 papers are cited from
 memory and were not re-read; of the arXiv paper only the search entry was seen.
+
+For the ³H/³He split: Nogga et al., Phys. Rev. C 67, 034004 (nucl-th/0202037), table of contributions, and Friar, Payne
+and van Kolck (nucl-th/0408033). Both were read online on 2026-12-23 through a text extraction.
