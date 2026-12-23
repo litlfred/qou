@@ -1,4 +1,4 @@
-import MathlibExt.SingularSubdivision
+import QOU.Transcendental.MathlibExt.SingularSubdivision
 import MathlibExt.BarycentricSubdivisionDiameter
 
 /-!

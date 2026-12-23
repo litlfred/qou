@@ -453,13 +453,8 @@ import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.EulerCharExactSequence
-import MathlibExt.LinearSimplices
-import MathlibExt.MayerVietorisChains
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
-import MathlibExt.SingularSubdivision
-import MathlibExt.SmallChainsRetraction
-import MathlibExt.SmallSingularChains
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -5448,7 +5443,12 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGZero
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselJHasSum
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
 import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
+import QOU.Transcendental.MathlibExt.LinearSimplices
+import QOU.Transcendental.MathlibExt.MayerVietorisChains
 import QOU.Transcendental.MathlibExt.SchlafliBessel
+import QOU.Transcendental.MathlibExt.SingularSubdivision
+import QOU.Transcendental.MathlibExt.SmallChainsRetraction
+import QOU.Transcendental.MathlibExt.SmallSingularChains
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
 import QOU.Transcendental.MathlibExt.BorelCaratheodory

@@ -1,4 +1,4 @@
-import MathlibExt.SmallChainsRetraction
+import QOU.Transcendental.MathlibExt.SmallChainsRetraction
 import Mathlib.Algebra.Homology.QuasiIso
 import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian

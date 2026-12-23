@@ -1,5 +1,5 @@
 import MathlibExt.ConeSubdivisionChains
-import MathlibExt.LinearSimplices
+import QOU.Transcendental.MathlibExt.LinearSimplices
 
 /-!
 # Barycentric subdivision of singular chains

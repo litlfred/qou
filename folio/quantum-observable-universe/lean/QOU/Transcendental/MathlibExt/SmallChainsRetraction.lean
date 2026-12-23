@@ -1,4 +1,4 @@
-import MathlibExt.SmallSingularChains
+import QOU.Transcendental.MathlibExt.SmallSingularChains
 
 /-!
 # Small singular chains are a deformation retract of all singular chains
