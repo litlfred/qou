@@ -129,10 +129,10 @@ theorem character_one (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partitio
   rw [character_apply]
   simp
 
-theorem trace_eq_sum {ι M : Type*} [Fintype ι] [AddCommGroup M] [Module R M]
+theorem trace_eq_sum {ι M : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup M] [Module R M]
     (B : Module.Basis ι R M) (f : Module.End R M) :
     LinearMap.trace R M f = ∑ i, B.repr (f (B i)) i := by
-  classical
   exact (LinearMap.trace_eq_matrix_trace R B f).trans
     (Finset.sum_congr rfl fun i _ => LinearMap.toMatrix_apply _ _ _ _ _)
 
