@@ -9,6 +9,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:quantum-six-j-identities", "tbl:braid-operation-dispersion-table-data"],
-  cites: ["kirillov-reshetikhin1989", "koekoek-lesky-swarttouw2010"],
+  cites: ["kirillov-reshetikhin1989", "koekoek-lesky-swarttouw2010", "taylor-woodward2005"],
   tags: ["6j-symbols", "askey-scheme", "three-term-recurrence", "recoupling"],
 });

@@ -2879,9 +2879,9 @@ import QOU.MassTheory.QuarkAntiquarkProduction
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.RacahSchultenGordonBoundary
 import QOU.MassTheory.RacahSchultenGordonHalf
-import QOU.MassTheory.RacahSchultenGordonProof
 import QOU.MassTheory.RacahSchultenGordonRing
 import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.RacahSumLoopVariableBridge
 import QOU.MassTheory.RadialVolRhoMirrorTest
 import QOU.MassTheory.ReadingThreeChebyshevPeriod
 import QOU.MassTheory.ReadingThreeCrystalSign

@@ -14,22 +14,23 @@ $$
 
 2. *Multiplied by $(p;p)_n \prod_{i=1}^{3} (p^{a_0-a_i+1};p)_n$, the first identity holds with no assumption on $q$ except that it is a unit.*
 
-3. *Let $\delta$ be any element of $R$, and let $F, A, B, C$ and $P, Q, T$ be natural numbers with $F+A+B+C = P+Q+T$, $A, B, P, Q \ge 1$ and $B \le P$. Put $E = A + B - T$. Then*
+3. *Let $\delta$ be any element of $R$, and let $F, A, B, C$ and $P, Q, T$ be natural numbers with $F+A+B+C = P+Q+T$ and $A, B, P, Q \ge 1$. Put $E = A + B - T$. Then*
 
 $$
 \begin{aligned}
-K\,S(F,A,B,C;P,Q,T) ={}& [E]\,[P-F+1][P-C+1][Q-F+1][Q-C+1]\;S(F,A+1,B+1,C;P+1,Q+1,T)\\
-&{}+ [E+2]\,[T-A+1][T-B+1][A+1][B+1]\;S(F,A-1,B-1,C;P-1,Q-1,T),
+&[E]\,[P-F+1][Q-F+1][P-C+1][Q-C+1]\;S(F,A+1,B+1,C;P+1,Q+1,T)\\
+&{}+ K\;S(F,A,B,C;P,Q,T)\\
+&{}+ [E+2]\,[T-A+1][T-B+1][A+1][B+1]\;S(F,A-1,B-1,C;P-1,Q-1,T) \;=\; 0,
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-K ={}& [E][E+1][E+2]\,[Q-A][P-B+1] - [E]\,[T-A][A+2][P-F+1][P-C+1]\\
-&{}- [E+2]\,[T-B+1][B+1][Q-F][Q-C],
+K ={}& [E][E+1][E+2]\,[C+1][T-F] - [E]\,[T-A][T-B][P-C+1][Q-C+1]\\
+&{}- [E+2]\,[A+1][B+1][P-F][Q-F],
 \end{aligned}
 $$
 
 *where $[-n] = -[n]$, and $S$ is zero when its range of summation is empty.*
 
-The name and the parameters in item 1 are those of Koekoek, Lesky and Swarttouw \cite{koekoek-lesky-swarttouw2010}, with their $\delta$ written $\kappa$; the base is $q^2$, not $q$. The condition that $a_0$ is the largest of the $a_i$ costs nothing, because $S$ does not change when the $a_i$ are permuted or the $b_j$ are permuted. The identification is due to Kirillov and Reshetikhin \cite{kirillov-reshetikhin1989}. In item 3, $E$ is the colour of the edge shared by the faces with half perimeters $A$ and $B$. The three terms have the colours $E+2$, $E$, $E-2$ on this edge and the same colours on the other five. So item 3 is the recurrence of the recoupling matrix in its channel label, which is the entry for a crossing across channels in [the table of braid operations](#tbl:braid-operation-dispersion-table-data).
+The name and the parameters in item 1 are those of Koekoek, Lesky and Swarttouw \cite{koekoek-lesky-swarttouw2010}, with their $\delta$ written $\kappa$; the base is $q^2$, not $q$. The condition that $a_0$ is the largest of the $a_i$ costs nothing, because $S$ does not change when the $a_i$ are permuted or the $b_j$ are permuted. The identification is due to Kirillov and Reshetikhin \cite{kirillov-reshetikhin1989}. In item 3, $E$ is the colour of the edge shared by the faces with half perimeters $A$ and $B$. The three terms have the colours $E+2$, $E$, $E-2$ on this edge and the same colours on the other five. So item 3 is the recurrence of the recoupling matrix in its channel label. It is the $q$-analogue of the Schulten–Gordon recursion, stated for the unitary $6j$ symbol by Taylor and Woodward \cite[Prop. 4.1.1]{taylor-woodward2005}, and it is the entry for a crossing across channels in [the table of braid operations](#tbl:braid-operation-dispersion-table-data).

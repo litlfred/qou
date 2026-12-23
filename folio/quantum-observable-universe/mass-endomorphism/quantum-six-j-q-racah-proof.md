@@ -36,12 +36,16 @@ This is the relation $\sum a_i = \sum b_j$. It says that the hypergeometric seri
 
 *Items 1 and 2.* No division was needed above. So the comparison of terms, multiplied by the lower symbols, holds over every commutative ring that contains the unit $q$, and also at a root of unity or at $q = 1$. The Racah sum stops at $s = \min b_j$. The terms of the series with $a_0 + k > \min b_j$ are zero, because one of the upper symbols vanishes. Adding the terms gives item 2. The factors of the lower symbols with $k \le n$ are $1 - p^m$ with $1 \le m \le b_0$, so under the hypothesis of item 1 one may divide by them. The four upper parameters are $p^{-n}$, $\alpha\beta p^{n+1}$, $p^{-x}$, $\gamma\kappa p^{x+1}$ and the lower ones are $\alpha p$, $\beta\kappa p$, $\gamma p$, for the stated $\alpha, \beta, \gamma, \kappa$; the condition on $\beta\kappa$ is again $\sum a_i = \sum b_j$. These are the parameters of $R_n$.
 
-*Item 3.* A step from $E$ to $E+2$ raises $A, B, P, Q$ by one. It can be split into two half steps, one that raises $A$ and $P$ and one that raises $B$ and $Q$. Half steps are covered by the contiguous relation from the proof of [the pentagon identity](#prop:quantum-six-j-identities),
+*Item 3.* The three sums in item 3 are linked by two more sums, in which $C$ and $T$ are lowered by one. Write $S_{+}, S_0, S_{-}$ for the three sums at the colours $E+2$, $E$, $E-2$, and $S_0', S_{-}'$ for $S_0$ and $S_{-}$ with $C$ and $T$ lowered by one. The contiguous relations from the proof of [the pentagon identity](#prop:quantum-six-j-identities) give
 
 $$
-[Q-A][A+B-T+1]\,S = [P-F+1][P-C+1]\,S(A+1;P+1) + [T-B+1][B+1]\,S(B-1;Q-1),
+\begin{aligned}
+[T-F][E+1]\,S_0 &= [P-C+1][Q-C+1]\,S_0' - [A+1][B+1]\,S_{-}',\\
+[C+1][E+2]\,S_0' &= [T-A][T-B]\,S_0 - [P-F+1][Q-F+1]\,S_{+},\\
+[C+1][E]\,S_{-}' &= [T-A+1][T-B+1]\,S_{-} - [P-F][Q-F]\,S_0 .
+\end{aligned}
 $$
 
-where only the changed arguments are shown. It is used three times: at the given data, at the point $(A+1;P+1)$ with the two pairs exchanged, and at the point $(B-1;Q-1)$ with the two pairs exchanged. The second relation expresses $[P-B+1][E+2]\,S(A+1;P+1)$ through $S$ and its upper neighbour. The third expresses $[P-B+1][E]\,S(B-1;Q-1)$ through $S$ and its lower neighbour. Substituting both in the first gives item 3 multiplied by $[P-B+1]$.
+Multiply the first by $[C+1][E][E+2]$ and insert the other two. This gives item 3 with the stated coefficient $K$. Nothing is cancelled in this step.
 
-This computation takes place in the field of fractions of $\mathbb{Z}[X]$ at $\delta = X$. There $[P-B+1]$ is invertible, because $B \le P$, and can be cancelled. The result is an identity between polynomials in $X$ with integer coefficients, since every Racah sum is such a polynomial. Substituting $X = \delta$ gives it in $R$. $\square$
+The contiguous relations were proved in the field of fractions of $\mathbb{Z}[X]$ at $\delta = X$. Item 3 is an identity between polynomials in $X$ with integer coefficients, since every Racah sum is such a polynomial. Substituting $X = \delta$ gives it in $R$. $\square$
