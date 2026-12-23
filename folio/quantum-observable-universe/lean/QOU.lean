@@ -3537,6 +3537,8 @@ import QOU.BraidsAndKnots.GenBraid.MarkovLink
 import QOU.BraidsAndKnots.GenBraid.WordList
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordArch
 import QOU.BraidsAndKnots.GenBraid.WordSkew
+import QOU.BraidsAndKnots.GenBraid.WordRank
+import QOU.BraidsAndKnots.GenBraid.WordPic
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
