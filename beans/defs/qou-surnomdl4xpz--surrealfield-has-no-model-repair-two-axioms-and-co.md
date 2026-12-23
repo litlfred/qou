@@ -1,12 +1,11 @@
 ---
 # qou-surnomdl4xpz
-$schema: bean/1.0.0
 title: 'SurrealField has no model: repair two axioms and construct Conway''s surreals'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T05:38:49Z
-updated_at: 2026-12-23T06:03:05Z
+updated_at: 2026-12-23T14:19:36Z
 ---
 
 The class `SurrealField` (lean/QOU/Observations/Basic.lean) has no model: `isEmpty_surrealField` (Lean, axioms propext, Classical.choice, Quot.sound). So every theorem that assumes `[SurrealField K]` is empty.
@@ -29,3 +28,8 @@ Two of its axioms are false for Conway's surreal numbers, independently of each 
 ## 2026-12-23, backlog lane 2 (evening)
 
 Issue #18015. Lean: conway_gonshor_sign_expansion proved (standard axioms only), axioms repaired, instance surrealFieldConway. Branch lane2-surreal (local, awaiting owner card). Independent reading 2026-12-23: mathematics right, six small defects, being fixed.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR #18038 (https://github.com/litlfred/qou/pull/18038) merged into main at 2026-12-23T13:58:23Z, merge commit ad16360a258537b5e0560f2ca74ceba51cd7f9bf (card "Open and merge all", DR-1853). On its head 5199a75e75: 2,071 Lean modules compile with 0 errors, KG-UPDATE and paper-preflight pass, standard axioms only, independent reading done. Both axioms are repaired and the consumers build; the instance is surrealFieldConway; the sign-expansion theorem is conway_gonshor_sign_expansion with its own block, and the appendix no longer takes Gonshor's theorem as an input. All four items are done.
