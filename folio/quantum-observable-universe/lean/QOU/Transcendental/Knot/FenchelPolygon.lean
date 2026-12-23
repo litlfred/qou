@@ -50,9 +50,9 @@ two edges and `K = 2π`; since no merge increased `K`, the original `K ≥ 2π`.
 
 This proves Fenchel's inequality for closed polygons in any real inner product space, ℝ³
 included. It does not prove Milnor's bound `κ ≥ 2π b(L)` for `b(L) ≥ 2`, which needs the
-Crofton formula (an average over directions of the number of height maxima), nor the
-approximation of smooth curves by inscribed polygons, nor the upper bound. Those stay cited
-(Milnor 1950).
+Crofton formula (an average over directions of the number of height maxima), nor the upper bound.
+Milnor's theorem itself, for smooth links, is `MilnorSmooth.milnor_bridge`
+(`QOU/Transcendental/Knot/MilnorSmooth/BridgeTheorem.lean`).
 
 ## Base ring
 

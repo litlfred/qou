@@ -1,0 +1,3 @@
+*Let $q$ be nonzero and not a root of unity, and let $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) = H_n(R, q)$ be the [confinement filtration](#def:confinement-level). The image $T_w \in H_n(R, q)$ of a braid on $n$ strands lies in $J^\ell(q)$ if and only if $J^\ell(q) = H_n(R, q)$. So all closed braids on $n$ strands have the same :refterm[confinement level]{#confinement-level} at $q$: the least $\ell$ for which $E_\ell(q)$ is at least every block energy $E(\lambda, q)$, $\lambda \vdash n$.*
+
+The level therefore depends on a braid only through its number of strands. It separates elements of $H_n(R, q)$ that are not invertible, such as the block idempotents, whose levels are the positions of their energies.
