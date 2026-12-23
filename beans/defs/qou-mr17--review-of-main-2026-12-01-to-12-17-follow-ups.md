@@ -2,14 +2,14 @@
 # qou-mr17
 $schema: bean/1.0.0
 title: Review of main 2026-12-01 to 12-17 — follow-ups from the digest
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-23T17:40:00Z
 parent: qou-xip2
 ---
 
@@ -51,3 +51,7 @@ was added net (117 to 74); KG JSON-LD check and check:l1-complete pass.
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-xip2` by the owner-approved 2026-11-22 rule (orphans get a topical epic): review-of-main follow-ups; epic "Continuous Repo Backlog Drain". Old parent: none.
+
+## 2026-12-23 — claimed
+
+Claimed by thread "Prove the photon–electron spectral duality" (session https://claude.ai/code/session_01Qmmkt5rQBsdk5N7WYx8fWh): check every open item against current main and gather what is left for the owner. No math, no paper text and no scored value is changed.
