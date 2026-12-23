@@ -57,8 +57,10 @@ and neither is completeness of the hydrogen states.
 takes a finite measure `μ` on `x > 0` with total mass `1/(4p³)`, first moment `1/p`, `x ln x` integrable, and
 `∫ dμ/(x + k) = M(√(p² + k))` for all `k > 0`. It concludes
 `p ∫ x ln(x/p²) dμ = 2 + 4 ln 2 + Σ (2/k − I_k)`. The mass and the first moment are proved to be `‖v‖²`
-and `⟨v, T_p v⟩` (`DipoleNorm`, `DipoleForm`). The existence of `μ` is a hypothesis here; the thread "Prove hydrogen spectrum is
-complete" works on it.
+and `⟨v, T_p v⟩` (`DipoleNorm`, `DipoleForm`). The existence of `μ` is a hypothesis
+here. The thread "Prove hydrogen spectrum is complete" reports it proved, on the branch `claude/project-thread-5b6um8`
+that builds on this one: `DipoleStates.dipole_resolution` gives the measure, and `DipoleStates.bethe_log_states` writes the
+left side as a sum over the P levels plus an integral over the continuum.
 
 Excited states are not covered. For `nS` with `n ≥ 3` the integral needs principal values at the lower levels.
 
@@ -89,7 +91,7 @@ Open or cited:
    shells, and energy is not conserved in that state. Whether QOU accepts that sum is a question for the owner. The Bethe logarithm above is the
    low-energy part of the same kind of sum.
 2. The sum rule behind 3/8, and the dispersion relation with the pair-production rate behind −1/5, are cited, not proved.
-3. The measure `μ` of section 2, and the excited states.
+3. The excited states. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
 
 ## Literature
 
