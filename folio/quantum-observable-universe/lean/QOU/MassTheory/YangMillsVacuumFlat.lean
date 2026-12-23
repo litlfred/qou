@@ -13,7 +13,7 @@ instantons". This file proves the decomposition and isolates exactly what "on-sh
 
 ## Setting
 
-`V` is the space of curvature values (`Ω² ⊗ ad`), a module over a field `K` with `2 ≠ 0`,
+`V` is the space of curvature values (`Ω² ⊗ ad`), a module over a commutative ring `K` in which `2` is a unit,
 carrying
 
 * a symmetric bilinear pairing `B` (the `tr(X ∧ ⋆Y)` / `L²` pairing), and
@@ -24,7 +24,7 @@ the topological term `c₂ = ∫ tr(F ∧ F)`. `F⁺ = ½(F + ⋆F)`, `F⁻ = ½
 
 ## What is proved
 
-**Algebraic part (§1, any field with `2 ≠ 0`, no order, no analysis).**
+**Algebraic part (§1, any commutative ring with `2` a unit, no order, no analysis).**
 `F = F⁺ + F⁻`, `⋆F^± = ±F^±`, `B(F⁺, F⁻) = 0`, and the two Bogomolny identities
 
 * `action F = charge F + 2·B(F⁻, F⁻)` (`bogomolny_minus`; this is `rem:instanton-on-shell`);
@@ -48,13 +48,14 @@ The corpus's `categorical-self-duality-proof.md` argues from *minimising*, which
 theorem here uses; its statement says *critical point*, which is weaker (non-minimal
 Yang–Mills critical points exist).
 
-**Matrix instance (§3).** For matrix-valued curvature over an ordered field,
+**Matrix instance (§3).** For matrix-valued curvature over an ordered ring,
 `B X Y = tr(Xᵀ Y)` is positive definite (`traceForm_posDef`), so §2 applies to `tr(Fᵀ F)`.
 For an anti-Hermitian gauge algebra the physical pairing is `−tr(F F)`, which is this one
 because `Fᵀ = −F` there.
 
-Base ring §7c: generic `Field K` for §1; `[LinearOrder K] [IsStrictOrderedRing K]` only in
-§2–§3, where positivity is the content. No `ℝ`, no `ℂ`.
+Base ring §7c: a commutative ring throughout, with `2` a unit where a half is used; `[LinearOrder K]
+[IsStrictOrderedRing K]` only in §2–§3, where positivity is the content. The Bogomolny bound
+`abs_charge_le_action` needs no half. No `ℝ`, no `ℂ`.
 
 -- Ref: [leitner2026] quantum-observable-universes/instanton-on-shell.md
 -- Ref: [leitner2026] quantum-observable-universes/categorical-self-duality-proof.md
@@ -65,10 +66,10 @@ namespace QOU.Mass.YangMillsVacuumFlat
 
 open LinearMap (BilinForm)
 
-variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+variable {K : Type*} [CommRing K] {V : Type*} [AddCommGroup V] [Module K V]
 
 /-- A Hodge pairing: a symmetric bilinear form and an involutive isometry `⋆`. -/
-structure HodgePairing (K V : Type*) [Field K] [AddCommGroup V] [Module K V] where
+structure HodgePairing (K V : Type*) [CommRing K] [AddCommGroup V] [Module K V] where
   /-- The pairing `B(X, Y) = ∫ tr(X ∧ ⋆Y)`. -/
   B : BilinForm K V
   /-- The Hodge star on curvature values. -/
@@ -88,24 +89,24 @@ def action (F : V) : K := H.B F F
 def charge (F : V) : K := H.B F (H.star F)
 
 /-- Self-dual part `F⁺ = ½(F + ⋆F)`. -/
-def plus (F : V) : V := (2 : K)⁻¹ • (F + H.star F)
+noncomputable def plus (F : V) : V := Ring.inverse (2 : K) • (F + H.star F)
 
 /-- Anti-self-dual part `F⁻ = ½(F − ⋆F)`. -/
-def minus (F : V) : V := (2 : K)⁻¹ • (F - H.star F)
+noncomputable def minus (F : V) : V := Ring.inverse (2 : K) • (F - H.star F)
 
 /-- `F` is an instanton (self-dual): `F⁻ = 0`. -/
 def IsInstanton (F : V) : Prop := H.minus F = 0
 
-/-! ## §1 Algebra (any field with `2 ≠ 0`) -/
+/-! ## §1 Algebra (any commutative ring with `2` a unit) -/
 
-variable (h2 : (2 : K) ≠ 0)
+variable (h2 : IsUnit (2 : K))
 include h2
 
 theorem plus_add_minus (F : V) : H.plus F + H.minus F = F := by
   unfold plus minus
   rw [← smul_add]
   have : F + H.star F + (F - H.star F) = (2 : K) • F := by rw [two_smul]; abel
-  rw [this, smul_smul, inv_mul_cancel₀ h2, one_smul]
+  rw [this, smul_smul, Ring.inverse_mul_cancel _ h2, one_smul]
 
 omit h2 in
 theorem star_plus (F : V) : H.star (H.plus F) = H.plus F := by
@@ -123,7 +124,7 @@ theorem B_plus_minus (F : V) : H.B (H.plus F) (H.minus F) = 0 := by
   rw [H.star_plus, H.star_minus, map_neg] at h
   -- h : -B F⁺ F⁻ = B F⁺ F⁻
   have h' : (2 : K) * H.B (H.plus F) (H.minus F) = 0 := by linear_combination -h
-  exact (mul_eq_zero.mp h').resolve_left h2
+  exact h2.mul_right_eq_zero.mp h'
 
 theorem B_minus_plus (F : V) : H.B (H.minus F) (H.plus F) = 0 := by
   rw [H.B_symm]; exact H.B_plus_minus h2 F
@@ -167,7 +168,7 @@ theorem action_eq_charge_of_isInstanton {F : V} (hF : H.IsInstanton F) :
 
 omit h2
 
-/-- Positive definiteness of a bilinear form over an ordered field. -/
+/-- Positive definiteness of a bilinear form over an ordered ring. -/
 def PosDef [LinearOrder K] (B : BilinForm K V) : Prop :=
   ∀ x, 0 ≤ B x x ∧ (B x x = 0 → x = 0)
 
@@ -183,18 +184,20 @@ theorem action_eq_zero_iff (hB : PosDef H.B) (F : V) : H.action F = 0 ↔ F = 0 
   rintro rfl
   simp [action]
 
-/-- `|c₂| ≤ S`: the Bogomolny bound. -/
+/-- `|c₂| ≤ S`: the Bogomolny bound, from `B(F ± ⋆F, F ± ⋆F) = 2(S ± c₂) ≥ 0`. -/
 theorem abs_charge_le_action (hB : PosDef H.B) (F : V) : |H.charge F| ≤ H.action F := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  have hp := (hB (H.plus F)).1
-  have hm := (hB (H.minus F)).1
-  rw [abs_le, H.action_eq h2, H.charge_eq h2]
+  have hp := (hB (F + H.star F)).1
+  have hm := (hB (F - H.star F)).1
+  simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply, H.B_star,
+    H.B_symm (H.star F) F] at hp hm
+  unfold action charge
+  rw [abs_le]
   constructor <;> linarith
 
-/-- **Flat ⇔ instanton with vanishing charge.** -/
-theorem flat_iff_instanton_and_charge_zero (hB : PosDef H.B) (F : V) :
+omit [IsStrictOrderedRing K] in
+/-- **Flat ⇔ instanton with vanishing charge**, when `2` is a unit. -/
+theorem flat_iff_instanton_and_charge_zero (h2 : IsUnit (2 : K)) (hB : PosDef H.B) (F : V) :
     F = 0 ↔ (H.IsInstanton F ∧ H.charge F = 0) := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
   constructor
   · rintro rfl
     refine ⟨?_, ?_⟩
@@ -224,14 +227,14 @@ non-flat instanton of charge `1`. So the Euler–Lagrange (instanton) condition 
 give flatness; the vacuum does. -/
 
 /-- The one-dimensional Hodge pairing with `⋆ = id`. -/
-def trivialPairing (K : Type*) [Field K] : HodgePairing K K where
+def trivialPairing (K : Type*) [CommRing K] : HodgePairing K K where
   B := LinearMap.mul K K
   star := LinearMap.id
   B_symm := fun x y => mul_comm x y
   star_star := fun _ => rfl
   B_star := fun _ _ => rfl
 
-theorem instanton_not_flat (K : Type*) [Field K] :
+theorem instanton_not_flat (K : Type*) [CommRing K] [Nontrivial K] :
     (trivialPairing K).IsInstanton 1 ∧ (1 : K) ≠ 0 ∧ (trivialPairing K).charge 1 = 1 := by
   refine ⟨?_, one_ne_zero, ?_⟩
   · simp [HodgePairing.IsInstanton, HodgePairing.minus, trivialPairing]
