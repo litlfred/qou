@@ -54,3 +54,8 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
   * The obstacle is the norm step: needs 𝔐 = ker(A → ZMod p), with absNorm 𝔐 = p (easy, by surjectivity), and 𝔭A ⊆ 𝔐^{p-1} (ramification e = p−1, f = 1). That is the piece that needs real cyclotomic ramification theory in Mathlib.
   * Plus Galois conjugates σ_j ∈ Gal(K/ℚ(ζ_p)) acting on the Gauss sums (map_gaussSum from slice C), and p ≥ 5 (p = 2, 3 separately).
 - Size estimate: D'2 large (cyclotomic ramification, several hundred lines); D'4 medium.
+
+## Progress 2026-12-23 02:40Z — refined plan for the cyclotomic step (no ramification theory)
+- Work modulo p^N instead of in 𝓞_K: A_N = (ℤ/p^N)[λ]/(Φ_p(1+λ)), with the Teichmüller character ω : 𝔽_p → ℤ/p^N (done: `MathlibExt/TeichmullerLift.lean`, ω(x) = x̃^(p^(N-1))). In A_N, p ∈ λ^{p-1}A_N (Φ_p(1+λ) is Eisenstein) and ω(x) − x ∈ pA_N, so slice A applies with I = λ^M A_N: g(ω^{-a}) ≡ −λ^a/a!.
+- Norm step: x = α − β ∈ ℤ[ζ_{p-1}, ζ_p]. Each embedding φ_c of ℤ[ζ_{p-1}] → ℤ/p^N (ζ_{p-1} ↦ a Teichmüller root, one per conjugate) sends N_{K/L}(x) into p^{M_c}; the product over c is N_{K/ℚ}(x) mod p^N, so p^{ΣM_c} | N(x). Norm compatibility with base change plus N(λ) = ±p.
+- Then `NormBound.eq_zero_of_norm_lt` with the bound from slice C.
