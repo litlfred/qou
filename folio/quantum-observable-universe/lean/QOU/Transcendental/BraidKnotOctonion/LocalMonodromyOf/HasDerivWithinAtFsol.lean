@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.CseriesHcNeg
+import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.U2Spec
 
 /-!
 # Local monodromy for any residues, step 6: `F` solves the transport equation along `γ₀`

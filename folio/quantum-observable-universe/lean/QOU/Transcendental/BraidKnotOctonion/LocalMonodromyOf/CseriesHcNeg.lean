@@ -3,8 +3,8 @@ import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.KzFormGenPathZero
 /-!
 # Local monodromy for any residues, step 5: the exchange symmetry `H(−u) = P H(u) P`
 
-Also the candidate transport `F(t) = H(e^{iπt}) U(t)`, where `U` is the fundamental solution of
-the constant two-point equation `U' = θ Ω₀₁ U`, `θ = 2πiκ`.
+Also the two-point transport `U(t) = exp(t · θ Ω₀₁)`, `θ = 2πiκ`, and the candidate transport
+`F(t) = H(e^{iπt}) U(t)`.
 
 Archimedean step: T2 cseries_Hc_neg
 -/
@@ -41,12 +41,8 @@ lemma cseries_Hc_neg {P : Equiv.Perm (Fin (m + 2)) →* A} (hΩ : ∀ a b, Ω a 
 /-- `θ = 2πiκ`. -/
 noncomputable abbrev θk : ℂ := 2 * κ * (Real.pi * I)
 
-/-- The two-point transport: the fundamental solution of `U' = θ Ω₀₁ U`, `U(0) = 1`. -/
-noncomputable def U2 : ℝ → A :=
-  Classical.choose (exists_isFundSol (continuousOn_const (c := θk κ • Ω 0 1)))
-
-lemma U2_spec : IsFundSol (fun _ : ℝ => θk κ • Ω 0 1) (U2 Ω κ) :=
-  Classical.choose_spec (exists_isFundSol (continuousOn_const (c := θk κ • Ω 0 1)))
+/-- The two-point transport `U(t) = exp(t · 2πiκ Ω₀₁)`. -/
+noncomputable def U2 (t : ℝ) : A := NormedSpace.exp ℂ ((t : ℂ) • (θk κ • Ω 0 1))
 
 /-- The candidate transport `F(t) = H(e^{iπt}) · U(t)` along `γ₀`. -/
 noncomputable def Fsol (hNR : NonResonant (Mc Ω κ 0)) (t : ℝ) : A :=

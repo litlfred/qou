@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.Defs
+import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.BoundedOnHc
 
 /-!
 # Local monodromy for any residues, step 2: `M(u) = Σ Mₙ uⁿ` for `|u| < 3`
