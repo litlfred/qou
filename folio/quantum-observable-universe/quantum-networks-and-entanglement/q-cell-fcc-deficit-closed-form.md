@@ -1,4 +1,4 @@
-*Let $q \neq 0$ be real, write $[3]_q = q^2 + 1 + q^{-2}$, $[2]_{q^2} = q^2 + q^{-2}$ and $h = q - q^{-1}$, and take the regular hyperbolic tetrahedron and octahedron of edge $\ell = 2 \ln |q|$, so that $\cosh \ell = [2]_{q^2}/2$. Taking as inputs the classical vertex-figure formulas for the face angle and the dihedral angle of a regular hyperbolic polyhedron \cite{ratcliffe}, recalled below, their dihedral angles satisfy*
+*Let $q \neq 0$ be real with $q^2 \neq 1$, write $[3]_q = q^2 + 1 + q^{-2}$, $[2]_{q^2} = q^2 + q^{-2}$ and $h = q - q^{-1}$, and take a regular tetrahedron and a regular octahedron of edge $\ell = 2 \,\bigl|\ln |q|\bigr|$ in hyperbolic three-space, so that $\cosh \ell = [2]_{q^2}/2$. Both exist. Their dihedral angles, along every edge, satisfy*
 
 $$
   \cos \theta_T = \frac{[2]_{q^2}}{2\,[3]_q},
@@ -13,9 +13,9 @@ $$
   \qquad D(3) = 32 .
 $$
 
-*In particular $\delta > 0$ unless $q = \pm 1$.* Since $D$ is continuous with $D(3) = 32$, the identity gives $\delta^2/8 \approx h^4/64$, that is $\delta = h^2/(2\sqrt{2}) + O(h^4)$; this expansion is read off the identity and is not a separate claim of the proposition.
+*In particular $\delta > 0$.* Since $D$ is continuous with $D(3) = 32$, the identity gives $\delta^2/8 \approx h^4/64$, that is $\delta = h^2/(2\sqrt{2}) + O(h^4)$; this expansion is read off the identity and is not a separate claim of the proposition.
 
-The cosines are read off the vertex figure. The face angle $\alpha$ of an equilateral hyperbolic triangle of side $\ell$ has $\cos\alpha = \cosh\ell/(\cosh\ell + 1)$ (hyperbolic law of cosines), and the vertex figure of a regular polyhedron with $n$ faces at a vertex is a regular spherical $n$-gon of side $\alpha$ and angle $\theta$, with $\cos(\alpha/2)\sin(\theta/2) = \cos(\pi/n)$ \cite{ratcliffe}. The tetrahedron is $n = 3$ and the octahedron $n = 4$. These two vertex-figure formulas are cited inputs: the proposition computes from them and does not prove them.
+Here a regular tetrahedron is four points at mutual distance $\ell$, and a regular octahedron is three pairs of distinct opposite vertices, any two vertices of different pairs at distance $\ell$. The cosines can also be read off the vertex figure, for every regular polyhedron with triangular faces. The face angle $\alpha$ of an equilateral hyperbolic triangle of side $\ell$ has $\cos\alpha = \cosh\ell/(\cosh\ell + 1)$ (hyperbolic law of cosines), and the vertex figure of a regular polyhedron with $n$ faces at a vertex is a regular spherical $n$-gon of side $\alpha$ and angle $\theta$, with $\cos(\alpha/2)\sin(\theta/2) = \cos(\pi/n)$ (compare \cite{ratcliffe}). The tetrahedron is $n = 3$ and the octahedron $n = 4$. Both formulas are proved below, the second for every $n \geq 3$ and every face angle.
 
 The identity rests on $[3]_q - 3 = h^2$ and the polynomial identity
 
