@@ -12,17 +12,14 @@
   ],
   "label": "ex:rigid-dualizing-brings",
   "kind": "example",
-  "title": "Constructive rigid dualizing complex for Bring's coordinate ring",
+  "title": "The rigid dualizing complex of $\\mathcal{O}_q(\\mathrm{SU}(2))$ in small cases",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-  "cites": [
-    "references/woronowicz1988"
-  ],
   "tags": [
-    "brings-surface",
     "dualizing-complex",
     "constructive",
     "hochschild"
