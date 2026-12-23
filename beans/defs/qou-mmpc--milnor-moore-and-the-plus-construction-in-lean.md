@@ -34,5 +34,10 @@ For a perfect normal subgroup N of G: an acyclic group A with a homomorphism ont
 - Not proved: π_1 = G/N, the homology isomorphism, the universal property, K_1 agreement, functoriality in R, Künneth, the rational Hurewicz theorem for H-spaces.
 - Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib. An alternative to weigh with the lead thread: a simplicial-group model, where homotopy groups are homology of the Moore complex. It would change the agreed definition.
 
+## Agreed with the lead thread (2026-12-23)
+- The topological definition of K_n(R) stays the official one. A simplicial group may be used inside proofs only if the comparison is proved. If the topological route proves far more expensive at the rational Hurewicz step, stop and send the lead both lists of missing lemmas; changing the definition is the owner's decision, on a card.
+- The lead needs only the groups: K_n(R) functorial in R, and for n ≥ 1 a natural isomorphism K_n(R) ⊗ ℚ ≅ RationalK. Borel uses n ≥ 2, so K_1 agreement can come last.
+- For functoriality in R, use `mapUnits` and `kOneMap` from PR #17813. For π_1(BG) = G, try the covering EG → BG; lifting theory in the pinned Mathlib is unchecked.
+
 ## Done when
 K_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms.
