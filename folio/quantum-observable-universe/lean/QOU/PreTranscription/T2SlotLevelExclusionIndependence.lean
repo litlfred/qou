@@ -18,7 +18,7 @@ set_option autoImplicit false
   except `j + k = 2i`.
 * `Three`: on three levels the remaining coefficient `a` in `ψ₁² = a ψ₀ψ₂` is free. For every `a` the
   algebra is associative, weight-homogeneous and has the strictly ordered monomials as a basis.
-* `independence`: for every set `S` of levels there is a braiding of the levels that satisfies the
+* `independence`: for every decidable set `S` of levels there is a braiding of the levels that satisfies the
   Hecke and braid relations, commutes with every diagonal weight, and has exclusion exactly on `S`.
 * `exclusion_pair`, `verma_exclusion_collapse`: exclusion on the two top levels of a highest-weight
   string is compatible with the action of `E` and `F` only for the string of `V`; on the weights
@@ -271,11 +271,12 @@ theorem self_braiding_cases [NoZeroDivisors R] {q qi t : R} (hq : q * qi = 1)
   · exact Or.inl (sub_eq_zero.1 h)
   · exact Or.inr (eq_neg_of_add_eq_zero_left h)
 
-/-- **Independence.** Let the loop value `q + q⁻¹` be regular. For every set `S` of levels there is a
+/-- **Independence.** Let the loop value `q + q⁻¹` be regular. For every decidable set `S` of levels there is a
 braiding with the Hecke relation, the braid relation and all diagonal weights as symmetries, for
 which exclusion holds exactly on the levels in `S`. -/
 theorem independence [Nontrivial R] {q qi : R} (hq : q * qi = 1)
-    (hδ : ∀ y : R, (q + qi) * y = 0 → y = 0) (S : Set ι) :
+    (hδ : ∀ y : R, (q + qi) * y = 0 → y = 0) (S : Set ι)
+    [DecidablePred (· ∈ S)] :
     ∃ lam : ι → R,
       (∀ (f : ι → ι → R) (k l : ι), braid q qi lam (braid q qi lam f) k l
         = (q - qi) * braid q qi lam f k l + f k l) ∧
@@ -284,7 +285,6 @@ theorem independence [Nontrivial R] {q qi : R} (hq : q * qi = 1)
       (∀ (d : ι → R) (f : ι → ι → R) (k l : ι),
         braid q qi lam (fun a b => d a * d b * f a b) k l = d k * d l * braid q qi lam f k l) ∧
       ∀ m, Exclusion q qi lam m ↔ m ∈ S := by
-  classical
   let lam : ι → R := fun i => if i ∈ S then q else -qi
   have hlam : ∀ i, lam i * lam i = (q - qi) * lam i + 1 := by
     intro i
