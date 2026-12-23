@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/figure-eight-ideal-triangulation",
-    "path": "folio/quantum-observable-universe/mass-theory/figure-eight-ideal-triangulation"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-ideal-triangulation",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-ideal-triangulation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

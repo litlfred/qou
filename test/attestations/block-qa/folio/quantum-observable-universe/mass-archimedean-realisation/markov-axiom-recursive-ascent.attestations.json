@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/markov-axiom-recursive-ascent",
-    "path": "folio/quantum-observable-universe/mass-theory/markov-axiom-recursive-ascent"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-axiom-recursive-ascent",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-axiom-recursive-ascent"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
