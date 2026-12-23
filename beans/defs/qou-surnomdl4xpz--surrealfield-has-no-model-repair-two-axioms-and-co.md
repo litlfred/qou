@@ -1,0 +1,25 @@
+---
+# qou-surnomdl4xpz
+title: 'SurrealField has no model: repair two axioms and construct Conway''s surreals'
+status: in-progress
+type: task
+priority: high
+created_at: 2026-12-23T05:38:49Z
+updated_at: 2026-12-23T05:38:49Z
+---
+
+The class `SurrealField` (lean/QOU/Observations/Basic.lean) has no model: `isEmpty_surrealField` (Lean, axioms propext, Classical.choice, Quot.sound). So every theorem that assumes `[SurrealField K]` is empty.
+
+Two of its axioms are false for Conway's surreal numbers, independently of each other:
+
+1. `simplicity` compares older numbers on one side only (`y < x ↔ y < z`). At x = 1/2, z = 1 the hypothesis holds and the conclusion says that 1/2 is born before 1. Conway's axiom also needs `x < y ↔ z < y`.
+2. `birthday_avg_le` (b((x+y)/2) ≤ b(x) ♯ b(y) + 1) fails at x = 0, y = ω: ω/2 = {n | ω − n} is born on day ω·2. With simplicity repaired, this axiom alone still makes the class empty.
+
+`BirthdayField` without the last two axioms does have models (the flat and dyadic birthdays on ℝ*), so results over it are not affected.
+
+## Done when
+
+- [ ] Both axioms are replaced by true ones and the consumers build.
+- [ ] The surreal numbers of Mathlib are an instance: field (Conway's inverse), embedding of ℝ, ω, birthday, simplicity.
+- [ ] Conway–Gonshor: the value of a finite sign word is a dyadic rational born on day equal to its length, each dyadic arises once, and every other real is born on day ω.
+- [ ] The surreals appendix states this and no longer takes Gonshor's theorem as an input (owner card for the text).
