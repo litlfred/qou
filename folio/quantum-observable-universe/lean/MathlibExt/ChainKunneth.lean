@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Module.Projective
 import MathlibExt.ChainTensor
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.RingTheory.SimpleModule.Basic
@@ -518,6 +519,11 @@ theorem retZ_of_mem {n : ℕ} (z : Z A n) : retZ A n z = z := Subtype.ext (ret_o
 theorem prj_incl (n : ℕ) (y : A.homology n) : prj A n (incl A n y) = y := by
   change cls A n (retZ A n (sect A n y)) = y
   rw [retZ_of_mem, cls_sect]
+
+/-- The homology of a split complex of projective modules is projective. -/
+theorem projective_homology (n : ℕ) [Module.Projective k (A.X n)] :
+    Module.Projective k (A.homology n) :=
+  Module.Projective.of_split (incl A n) (prj A n) (LinearMap.ext (prj_incl A n))
 
 theorem dl_incl (m : ℕ) (y : A.homology (m + 1)) : dl A m (incl A (m + 1) y) = 0 :=
   (mem_Z_succ _).1 (sect A (m + 1) y).2

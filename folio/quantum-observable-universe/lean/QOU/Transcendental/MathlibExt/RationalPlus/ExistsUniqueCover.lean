@@ -21,9 +21,8 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
-include hk in
 /-- The Hurewicz map of the covering, with values in the homology of `E(R)`, is a bijection to the
 primitive classes. -/
 theorem exists_unique_cover (e : bglCover R) (n : ℕ) :
@@ -32,7 +31,7 @@ theorem exists_unique_cover (e : bglCover R) (n : ℕ) :
     (∀ z, nerveEquiv (elementaryGL R) k (n + 2) z ∈ primitiveHomology k (elementaryGL R) (n + 2) →
       ∃ t, Hmap k (toCover R) (n + 2) z = hurewiczPi k (bglCover R) e n t) ∧
     Function.Injective (hurewiczPi k (bglCover R) e n) := by
-  obtain ⟨h₁, h₂⟩ := hurewicz_cover R k hk e n
+  obtain ⟨h₁, h₂⟩ := hurewicz_cover R k e n
   let E : k ⊗[ℤ] Additive (HomotopyGroup.Pi (n + 2) (bglCover R) e) ≃ₗ[k]
       k ⊗[ℤ] Additive (KanPi (singVertex e) (n + 1)) :=
     AlgebraTensorModule.congr (LinearEquiv.refl k k)

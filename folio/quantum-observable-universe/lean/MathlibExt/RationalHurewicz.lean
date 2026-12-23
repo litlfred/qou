@@ -23,6 +23,9 @@ complexes. Let `V_n` be the primitive part of `H_n(X; k)`. There is a simplicial
 identity of `H_*(X)`, whose values are primitive. By `IsColorBialgebra.bijective_of_logId` the map
 `f` is an isomorphism on homology. By the rational Whitehead theorem it is an isomorphism on
 `k ⊗ π_*`.
+
+The result over `ℚ` gives the result over every commutative `ℚ`-algebra
+(`SSet.hurewiczTensor_of_rat`).
 -/
 
 open CategoryTheory Opposite Simplicial MonoidalCategory TensorProduct AlgebraicTopology

@@ -20,9 +20,9 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
-omit [Algebra ℚ k] [IsSemisimpleRing k] in
+omit [Algebra ℚ k] in
 /-- The Hurewicz map of the covering determines that of `BGL(R)⁺`. -/
 theorem kHurewicz_piTensor {e : bglCover R}
     (he : plusSpace.coverProj (stableGL R) e = plusSpace.pt (stableGL R)) (n : ℕ)

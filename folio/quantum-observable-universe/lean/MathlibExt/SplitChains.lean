@@ -116,4 +116,16 @@ theorem SplitChains.of_algebra (k₀ k : Type u) [CommRing k₀] [CommRing k] [A
     rw [← hsingle x, ← chainCoef_d, ht, ← chainCoef_d]
     exact congrArg (chainCoef φ K n) (hs (single x))⟩
 
+/-- The chains split over every commutative `ℚ`-algebra. -/
+instance (priority := 900) (k : Type u) [CommRing k] [Algebra ℚ k] : SplitChains k :=
+  haveI : IsSemisimpleRing (ULift.{u} ℚ) := (ULift.ringEquiv (R := ℚ)).symm.isSemisimpleRing
+  letI : Algebra (ULift.{u} ℚ) k := ((algebraMap ℚ k).comp ULift.ringEquiv.toRingHom).toAlgebra
+  SplitChains.of_algebra (ULift.{u} ℚ) k
+
+/-- The homology of a simplicial set is projective, if the chains split. -/
+instance (k : Type u) [CommRing k] [SplitChains k] (K : SSet.{u}) (n : ℕ) :
+    Module.Projective k (((chains k).obj K).homology n) :=
+  haveI : Module.Projective k (((chains k).obj K).X n) := .of_basis (chainsBasis K n)
+  projective_homology _ n
+
 end SSet

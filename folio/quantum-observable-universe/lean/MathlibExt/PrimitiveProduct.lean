@@ -80,7 +80,7 @@ theorem primitiveHomology_free_pi (r n : ℕ) :
       add_zero]
 
 /-- The product of two homomorphisms that are isomorphisms on homology is one. -/
-theorem homologyMap_prodMap_bijective [IsSemisimpleRing k] {G' H' : Type u} [Group G'] [Group H'] (f : G →* G')
+theorem homologyMap_prodMap_bijective [SSet.SplitChains k] {G' H' : Type u} [Group G'] [Group H'] (f : G →* G')
     (g : H →* H') (hf : ∀ n, Function.Bijective (homologyMap k f n))
     (hg : ∀ n, Function.Bijective (homologyMap k g n)) (n : ℕ) :
     Function.Bijective (homologyMap k (f.prodMap g) n) := by
@@ -90,7 +90,7 @@ theorem homologyMap_prodMap_bijective [IsSemisimpleRing k] {G' H' : Type u} [Gro
   exact (groupHomology.kunneth_bijective n).comp (ChainTensor.kunnethSrcMap_bijective _ _ hf hg n)
 
 /-- **Primitive classes are detected by an isomorphism on homology.** -/
-theorem mem_primitiveHomology_iff [IsSemisimpleRing k] (f : G →* H)
+theorem mem_primitiveHomology_iff [SSet.SplitChains k] (f : G →* H)
     (hf : ∀ n, Function.Bijective (homologyMap k f n)) {n : ℕ} {x : groupHomology (Rep.trivial k G k) n} :
     homologyMap k f n x ∈ primitiveHomology k H n ↔ x ∈ primitiveHomology k G n := by
   refine ⟨fun h => (homologyMap_prodMap_bijective k f f hf hf n).1 ?_, map_mem_primitiveHomology k f⟩

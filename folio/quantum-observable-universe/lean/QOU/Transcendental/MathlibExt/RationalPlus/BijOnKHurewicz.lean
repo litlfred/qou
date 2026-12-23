@@ -22,16 +22,15 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
-include hk in
 /-- **The rational K-groups are the primitive homology of `GL(R)`**: for `n ≥ 2` the Hurewicz map
 `k ⊗ K_n(R) → H_n(GL(R); k)` is injective and its image is the module of primitive classes. -/
 theorem bijOn_kHurewicz (n : ℕ) :
     Set.BijOn (kHurewicz R k n) Set.univ (primitiveHomology k (stableGL R) (n + 2)) := by
   obtain ⟨e, he⟩ : ∃ e, plusSpace.coverProj (stableGL R) e = plusSpace.pt (stableGL R) :=
     ⟨_, coneCover.proj_basePt (AcyclicCover.proj (stableGL R)) (AcyclicCover.mk_proj _)⟩
-  obtain ⟨h₁, h₂, h₃⟩ := exists_unique_cover R k hk e n
+  obtain ⟨h₁, h₂, h₃⟩ := exists_unique_cover R k e n
   have hq := piTensor_coverProj_bijective R k he n
   have hS := bijOn_primitiveHomology_elementary R k (n := n + 2) (by omega)
   refine ⟨fun s _ => ?_, ((injective_iff_map_eq_zero _).2 fun s hs => ?_).injOn, fun y hy => ?_⟩

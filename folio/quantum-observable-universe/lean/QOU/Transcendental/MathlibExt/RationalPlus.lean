@@ -18,17 +18,9 @@ universe u
 
 namespace KTheory
 
-open TopCat
-
-variable (R : Type u) [Ring R]
-
-variable (k : Type u) [CommRing k]
-
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
-
 /-- **`K_n(R) ⊗ ℚ` is the primitive part of `H_n(GL(R); ℚ)`**, for every ring `R` and `n ≥ 2`. -/
 noncomputable def rationalKEquiv (R : Type) [Ring R] (n : ℕ) :
     ℚ ⊗[ℤ] Additive (KGroupSucc R (n + 1)) ≃ₗ[ℚ] RationalK R (n + 2) :=
-  kPrimitiveEquiv R ℚ (fun q => ⟨q, rfl⟩) n
+  kPrimitiveEquiv R ℚ n
 
 end KTheory

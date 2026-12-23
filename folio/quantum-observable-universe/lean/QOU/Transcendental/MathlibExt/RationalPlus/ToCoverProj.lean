@@ -21,9 +21,9 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
-omit [Algebra ℚ k] [IsSemisimpleRing k] in
+omit [Algebra ℚ k] in
 /-- On the covering of `BGL(R)⁺`, the projection is given by the inclusion `E(R) → GL(R)`. -/
 theorem toCover_proj : toCover R ≫ toSSet.map (plusSpace.coverProj (stableGL R)) =
     nmap (elementaryGL R).subtype ≫ plusSpace.nerveTo (stableGL R) := by

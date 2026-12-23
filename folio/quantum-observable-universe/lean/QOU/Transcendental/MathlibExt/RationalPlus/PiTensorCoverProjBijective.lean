@@ -21,7 +21,7 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
 /-- **The rational Hurewicz map** `k ⊗ K_n(R) → H_n(GL(R); k)`, for `n ≥ 2`. -/
 noncomputable def kHurewicz (n : ℕ) : k ⊗[ℤ] Additive (KGroupSucc R (n + 1)) →ₗ[k]
@@ -29,7 +29,7 @@ noncomputable def kHurewicz (n : ℕ) : k ⊗[ℤ] Additive (KGroupSucc R (n + 1
   (plusSpace.homologyEquiv k (stableGL R) (n + 2)).toLinearMap ∘ₗ
     hurewiczPi k (bglPlus R) (plusSpace.pt (stableGL R)) n
 
-omit [Algebra ℚ k] [IsSemisimpleRing k] in
+omit [Algebra ℚ k] in
 theorem piTensor_coverProj_bijective {e : bglCover R}
     (he : plusSpace.coverProj (stableGL R) e = plusSpace.pt (stableGL R)) (n : ℕ) :
     Function.Bijective (piTensor k (plusSpace.coverProj (stableGL R)) he n) :=

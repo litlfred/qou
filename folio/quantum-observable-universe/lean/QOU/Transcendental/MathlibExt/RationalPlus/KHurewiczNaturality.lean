@@ -22,19 +22,19 @@ variable (R : Type u) [Ring R]
 
 variable (k : Type u) [CommRing k]
 
-variable [Algebra ℚ k] [IsSemisimpleRing k] (hk : Function.Surjective (algebraMap ℚ k))
+variable [Algebra ℚ k]
 
 /-- The isomorphism of `k ⊗ K_n(R)` with the primitive homology of `GL(R)`, for `n ≥ 2`. -/
 noncomputable def kPrimitiveEquiv (n : ℕ) : k ⊗[ℤ] Additive (KGroupSucc R (n + 1)) ≃ₗ[k]
     primitiveHomology k (stableGL R) (n + 2) :=
   LinearEquiv.ofBijective ((kHurewicz R k n).codRestrict _ fun t =>
-    (bijOn_kHurewicz R k hk n).mapsTo (Set.mem_univ t))
-    ⟨fun _ _ h => (bijOn_kHurewicz R k hk n).injOn (Set.mem_univ _) (Set.mem_univ _)
+    (bijOn_kHurewicz R k n).mapsTo (Set.mem_univ t))
+    ⟨fun _ _ h => (bijOn_kHurewicz R k n).injOn (Set.mem_univ _) (Set.mem_univ _)
       (congrArg Subtype.val h), fun y => by
-      obtain ⟨t, -, ht⟩ := (bijOn_kHurewicz R k hk n).surjOn y.2
+      obtain ⟨t, -, ht⟩ := (bijOn_kHurewicz R k n).surjOn y.2
       exact ⟨t, Subtype.ext ht⟩⟩
 
-omit [Algebra ℚ k] [IsSemisimpleRing k] in
+omit [Algebra ℚ k] in
 variable {R} in
 /-- The Hurewicz map is natural in the ring. -/
 theorem kHurewicz_naturality {S : Type u} [Ring S] (f : R →+* S) (n : ℕ)
