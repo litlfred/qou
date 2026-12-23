@@ -67,7 +67,7 @@ theorem sh_zero (ρ : ℕ → Fin (m + 1) → E) : sh ρ 0 = ρ := by funext k; 
 theorem wc_append (u v : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) :
     wc (u ++ v) ρ = wc u ρ + wc v (sh ρ u.length) := by
   induction u generalizing ρ with
-  | nil => simp only [List.nil_append, wc, List.length_nil, sh_zero]; exact code_ext (by simp [cd]) (by simp [cd])
+  | nil => simp only [List.nil_append, wc, List.length_nil, sh_zero]; exact code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel) (by simp [cd, ← Multiset.singleton_add] <;> abel)
   | cons x u ih =>
     simp only [List.cons_append, wc, ih, sh_sh, List.length_cons]
     rw [Nat.add_comm 1]
@@ -220,6 +220,116 @@ theorem relabel [Fintype E] {R : Code E} {w : List (Fin m × Bool)} {ρ ρ' : �
       · rw [h0]
       · rw [hn]
   exact key ▸ ReidemeisterEquiv.refl _
+
+/-! ### Contracting the joins of a row -/
+
+/-- Rename `mid p` to `bot p` for the strands `p ∈ S`. -/
+def rn (S : List (Fin (m + 1))) (mid bot : Fin (m + 1) → E) (x : E) : E :=
+  match S.find? fun p => decide (mid p = x) with
+  | some p => bot p
+  | none => x
+
+/-- A join between `mid p` and `bot p`, in either direction. -/
+def jn (dir : Bool) (mid bot : Fin (m + 1) → E) (p : Fin (m + 1)) : E × E × ℤ :=
+  if dir then (mid p, bot p, 0) else (bot p, mid p, 0)
+
+theorem rn_cons (p : Fin (m + 1)) (S : List (Fin (m + 1))) (mid bot : Fin (m + 1) → E) (x : E) :
+    rn (p :: S) mid bot x = if mid p = x then bot p else rn S mid bot x := by
+  unfold rn; by_cases h : mid p = x <;> simp [List.find?_cons, h]
+
+theorem rn_of_not_mem {S : List (Fin (m + 1))} {mid bot : Fin (m + 1) → E} {x : E}
+    (h : ∀ q ∈ S, mid q ≠ x) : rn S mid bot x = x := by
+  induction S with
+  | nil => rfl
+  | cons q S ih =>
+    rw [rn_cons, if_neg (h q (by simp))]
+    exact ih fun q' hq' => h q' (by simp [hq'])
+
+theorem rn_mid {S : List (Fin (m + 1))} {mid bot : Fin (m + 1) → E} (hinj : ∀ p ∈ S, ∀ q ∈ S, mid p = mid q → p = q)
+    {q : Fin (m + 1)} (hq : q ∈ S) : rn S mid bot (mid q) = bot q := by
+  induction S with
+  | nil => simp at hq
+  | cons p S ih =>
+    rw [rn_cons]
+    split_ifs with h
+    · rw [hinj p (by simp) q hq h]
+    · refine ih (fun a ha b hb => hinj a (by simp [ha]) b (by simp [hb])) ?_
+      rcases List.mem_cons.1 hq with rfl | hq
+      · exact absurd rfl h
+      · exact hq
+
+theorem rn_cases (S : List (Fin (m + 1))) (mid bot : Fin (m + 1) → E) (x : E) :
+    rn S mid bot x = x ∨ ∃ q ∈ S, rn S mid bot x = bot q := by
+  induction S with
+  | nil => exact .inl rfl
+  | cons q S ih =>
+    rw [rn_cons]
+    split_ifs
+    · exact .inr ⟨q, by simp, rfl⟩
+    · rcases ih with h | ⟨q', hq', h⟩
+      · exact .inl h
+      · exact .inr ⟨q', by simp [hq'], h⟩
+
+omit [DecidableEq E] in
+theorem occurs_map_of {F : Type u} (f : E → F) {D : Code E} {e : E} (h : D.Occurs e) :
+    (D.map f).Occurs (f e) := by
+  rcases h with ⟨x, hx, hm⟩ | ⟨j, hj, hm⟩
+  · refine .inl ⟨x.map f, Multiset.mem_map_of_mem _ hx, ?_⟩
+    rcases hm with h | h | h | h <;> simp [Crossing.map, Crossing.Mentions, h]
+  · refine .inr ⟨Prod.map f (Prod.map f id) j, Multiset.mem_map_of_mem _ hj, ?_⟩
+    rcases hm with h | h <;> simp [h]
+
+/-- **Contract the joins of a row**: joins between `mid p` and `bot p` for `p ∈ S`, where `mid p`
+occurs in `K` but not in `R`, are removed by renaming `mid p` to `bot p` in `K`. -/
+theorem absorbRow [Fintype E] (R K : Code E) (dir : Bool) (S : List (Fin (m + 1))) (hS : S.Nodup)
+    (mid bot : Fin (m + 1) → E) (hinj : ∀ p ∈ S, ∀ q ∈ S, mid p = mid q → p = q)
+    (hmb : ∀ p ∈ S, ∀ q ∈ S, mid p ≠ bot q) (hR : ∀ p ∈ S, ¬ R.Occurs (mid p))
+    (hK : ∀ p ∈ S, K.Occurs (mid p)) :
+    ReidemeisterEquiv ⟨E, R + K + cd 0 (S.map (jn dir mid bot))⟩ ⟨E, R + K.map (rn S mid bot)⟩ := by
+  induction S generalizing R with
+  | nil =>
+    have : K.map (rn [] mid bot) = K := by
+      have : rn [] mid bot = id := funext fun x => rfl
+      rw [this, Code.map_id]
+    rw [this]; exact .of_eq (.refl _) (code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel) (by simp [cd, ← Multiset.singleton_add] <;> abel)) rfl
+  | cons p S ih =>
+    simp only [List.nodup_cons] at hS
+    simp only [List.mem_cons, forall_eq_or_imp] at hinj hmb hR hK
+    have ih' := ih (R + cd 0 {jn dir mid bot p}) hS.2
+      (fun a ha b hb => hinj.2 a ha |>.2 b hb) (fun a ha b hb => (hmb.2 a ha).2 b hb)
+      (fun q hq h => by
+        rw [occurs_add] at h
+        rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+        · exact hR.2 q hq h
+        · simp [cd] at h
+        · simp only [cd, Multiset.mem_singleton] at hj; subst hj
+          unfold jn at hm
+          have hne : mid q ≠ mid p := fun e => hS.1 (hinj.2 q hq |>.1 e ▸ hq)
+          cases dir <;> simp at hm <;> rcases hm with hm | hm
+          · exact (hmb.2 q hq).1 hm.symm
+          · exact hne hm.symm
+          · exact hne hm.symm
+          · exact (hmb.2 q hq).1 hm.symm)
+      hK.2
+    refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq ih' (code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel)
+      (by simp [cd, ← Multiset.singleton_add] <;> abel)) rfl) ?_
+    have hp : ∀ q ∈ S, mid q ≠ mid p := fun q hq e => hS.1 (hinj.2 q hq |>.1 e ▸ hq)
+    have key := absorb R (K.map (rn S mid bot)) (bot p) (mid p) (hmb.1.1) hR.1
+      (by rw [← rn_of_not_mem (bot := bot) hp]; exact occurs_map_of _ hK.1)
+      {jn dir mid bot p} (by cases dir <;> simp [jn])
+    refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key (code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel)
+      (by simp [cd, ← Multiset.singleton_add] <;> abel)) rfl) (ReidemeisterEquiv.of_eq (.refl _) rfl ?_)
+    rw [Code.map_map]
+    refine Code.map_congr_occurs _ _ _ fun x _ => ?_
+    simp only [Function.comp_apply]
+    rw [rn_cons]
+    by_cases hx' : mid p = x
+    · subst hx'; rw [rn_of_not_mem hp, Function.update_self, if_pos rfl]
+    · rw [if_neg hx']
+      refine Function.update_of_ne ?_ _ _
+      rcases rn_cases S mid bot x with h | ⟨q, hq, h⟩
+      · rw [h]; exact Ne.symm hx'
+      · rw [h]; exact Ne.symm (hmb.2 q hq).1 |>.symm.symm ▸ fun e => (hmb.1.2 q hq) e.symm
 
 end Markov
 
