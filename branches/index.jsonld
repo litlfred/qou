@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-review-proof-text/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-review-proof-text/_build-record.json"
+      },
+      "slug": "claude-review-proof-text",
+      "branch": "claude/review-proof-text",
+      "commit": "668e4585572184a78d0eb048f0125aa37eacb6c7",
+      "builtAt": "2026-12-23T18:40:21Z",
+      "pr": 18477,
+      "title": "Clean up seven pages of proof text and re-read 93 review verdicts"
+    },
+    {
       "@id": "./claude-project-thread-eqj6vt/",
       "@type": [
         "prov:Entity",
