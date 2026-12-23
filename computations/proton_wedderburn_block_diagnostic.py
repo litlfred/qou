@@ -69,7 +69,7 @@ sys.path.insert(0, str(HERE))
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
-from q_parameter import Q as q0  # noqa: E402
+from q_parameter import Q_MP as q0  # noqa: E402
 
 
 def q_int(q, n):
@@ -118,8 +118,8 @@ def main():
     # Dominance test
     T1_dominant_lambda = max(T1_fractions, key=T1_fractions.get)
     T4_dominant_lambda = max(T4_fractions, key=T4_fractions.get)
-    T1_dominance_pct = float(T1_fractions[T1_dominant_lambda] * 100)
-    T4_dominance_pct = float(T4_fractions[T4_dominant_lambda] * 100)
+    T1_dominance_pct = T1_fractions[T1_dominant_lambda] * 100
+    T4_dominance_pct = T4_fractions[T4_dominant_lambda] * 100
 
     # The structure is "algebraic" if one λ has > 50% dominance
     T4_algebraic = T4_dominance_pct > 50
@@ -143,12 +143,12 @@ def main():
     print(f"  T1 fractional contributions (Markov trace):")
     for name, frac in T1_fractions.items():
         print(f"    {name:<10}: {mp.nstr(frac * 100, 6):>10}%")
-    print(f"  → dominant λ: {T1_dominant_lambda} at {T1_dominance_pct:.1f}%   ({'SPREAD' if T1_dominance_pct < 50 else 'CONCENTRATED'})")
+    print(f"  → dominant λ: {T1_dominant_lambda} at {mp.nstr(T1_dominance_pct, 4)}%   ({'SPREAD' if T1_dominance_pct < 50 else 'CONCENTRATED'})")
     print()
     print(f"  T4 fractional contributions (Frobenius co-Casimir):")
     for name, frac in T4_fractions.items():
         print(f"    {name:<10}: {mp.nstr(frac * 100, 6):>10}%")
-    print(f"  → dominant λ: {T4_dominant_lambda} at {T4_dominance_pct:.1f}%   "
+    print(f"  → dominant λ: {T4_dominant_lambda} at {mp.nstr(T4_dominance_pct, 4)}%   "
           f"({'CONCENTRATED (algebraic)' if T4_algebraic else 'SPREAD'})")
     print()
     print(f"  PR #1289 rectangular conjecture λ* = (A,A,A) for A=1:")
@@ -193,9 +193,9 @@ def main():
     w.add_data("T1_fractions", {name: mp.nstr(f * 100, 12) for name, f in T1_fractions.items()})
     w.add_data("T4_fractions", {name: mp.nstr(f * 100, 12) for name, f in T4_fractions.items()})
     w.add_data("T1_dominant_lambda", T1_dominant_lambda)
-    w.add_data("T1_dominance_pct", T1_dominance_pct)
+    w.add_data("T1_dominance_pct", mp.nstr(T1_dominance_pct, 15))
     w.add_data("T4_dominant_lambda", T4_dominant_lambda)
-    w.add_data("T4_dominance_pct", T4_dominance_pct)
+    w.add_data("T4_dominance_pct", mp.nstr(T4_dominance_pct, 15))
     w.add_data("pr1289_rectangular_conjecture_for_A1", {
         "predicted_lambda_star": pr1289_predicted,
         "T4_dominant_lambda": T4_dominant_lambda,
@@ -206,24 +206,24 @@ def main():
         "Vol_B3_over_hbar_q_sq": mp.nstr(geom, 20),
         "linking_weight_target": str(linking_target),
         "Vol_times_linking": mp.nstr(geom * linking_target, 20),
-        "matches_rho_K_within_0_1pct": float(abs(geom * linking_target - rho_K_target) / rho_K_target < mpf("0.001")),
+        "matches_rho_K_within_0_1pct": int(abs(geom * linking_target - rho_K_target) / rho_K_target < mpf("0.001")),
     })
 
     w.add_assertion(
         name="T4_algebraic_sign_partition_dominant",
-        computed=float(T4_dominance_pct > 50),
+        computed=int(T4_dominance_pct > 50),
         expected=1.0,
         tolerance=1e-12,
         source=(
             f"T4 = Σ 1/dim_q V_λ is dominated by λ = (1,1,1) at "
-            f"{T4_dominance_pct:.1f}% of total (since dim_q V_(1,1,1) = 1 exactly). "
+            f"{mp.nstr(T4_dominance_pct, 4)}% of total (since dim_q V_(1,1,1) = 1 exactly). "
             f"Confirms ALGEBRAIC structure visible on crystal bases."
         ),
     )
 
     w.add_assertion(
         name="pr1289_rectangular_conjecture_holds_at_proton",
-        computed=float(pr1289_match),
+        computed=int(pr1289_match),
         expected=1.0,
         tolerance=1e-12,
         source=(

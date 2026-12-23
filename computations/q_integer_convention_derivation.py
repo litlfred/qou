@@ -170,15 +170,15 @@ def main():
     # ---------------------------------------------------------------- H
     print("\n(H) THE q-vs-q^2 HAZARD — size of the mistake at the substrate anchor\n")
     q0 = sp.Rational("1.1099785827513808")  # proton pin (AGENTS.md default)
-    print(f"    q0 = {float(q0):.16f}")
+    print(f"    q0 = {sp.N(q0, 17)}")
     print(f"    {'k':>3}  {'balanced':>14}  {'geometric(q)':>14}  {'geo/bal':>10}   "
           f"{'geometric(q^2)*q^-(k-1)':>24}")
     for k in (2, 3, 5, 7):
-        b = float(bal(k, q0))
-        g = float(geo(k, q0))
-        gq2 = float(q0 ** (-(k - 1)) * geo(k, q0**2))
-        assert abs(gq2 - b) < 1e-12, (k, gq2, b)
-        print(f"    {k:>3}  {b:>14.9f}  {g:>14.9f}  {g/b:>10.6f}   {gq2:>24.9f}")
+        b = bal(k, q0)
+        g = geo(k, q0)
+        gq2 = q0 ** (-(k - 1)) * geo(k, q0**2)
+        assert sp.simplify(gq2 - b) == 0, (k, gq2, b)
+        print(f"    {k:>3}  {str(sp.N(b, 12)):>14}  {str(sp.N(g, 12)):>14}  {str(sp.N(g / b, 8)):>10}   {str(sp.N(gq2, 12)):>24}")
     print("\n    => using geometric where balanced is meant is a multiplicative")
     print("       error growing with k (7.9% at k=3, 19.3% at k=5 at this anchor):")
     print("       large enough to break any precision claim, small enough to look")

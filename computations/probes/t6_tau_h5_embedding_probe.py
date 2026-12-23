@@ -91,7 +91,7 @@ def main() -> int:
         word = [(1.0, 0.0, 0)] * 7  # σ_1^7
         V_data = per_generator_V_hat_general(n_strands, word)
         V_1 = V_data[0]["full"] if V_data else 0.0
-        in_radius = abs(V_1) < float(q0)
+        in_radius = bool(mp.fabs(mp.mpf(str(V_1))) < q0)
         print(f"  {n_strands:10d}  {V_1:+14.6f}  {'YES ✓' if in_radius else 'NO ✗':>25s}")
         results_by_n[n_strands] = {"V_1": V_1, "in_radius": in_radius}
     print()
@@ -122,11 +122,11 @@ def main() -> int:
         if not data["in_radius"]:
             print(f"  {n_strands:10d}  {data['V_1']:+10.4f}  {'DIVERGES':>12s}  {'—':>22s}")
             continue
-        m_tau_dim = -li2q_mpmath(-mp.fabs(mp.mpf(data["V_1"])), q0)
+        m_tau_dim = -li2q_mpmath(-mp.fabs(mp.mpf(str(data["V_1"]))), q0)
         ratio = m_tau_dim / m_e_dim_li2q
-        data["m_tau_dim"] = float(m_tau_dim)
-        data["ratio"] = float(ratio)
-        print(f"  {n_strands:10d}  {data['V_1']:+10.6f}  {float(m_tau_dim):+12.6f}  {float(ratio):+22.4f}")
+        data["m_tau_dim"] = m_tau_dim
+        data["ratio"] = ratio
+        print(f"  {n_strands:10d}  {data['V_1']:+10.6f}  {mp.nstr(m_tau_dim, 9):>12}  {mp.nstr(ratio, 9):>22}")
     print()
 
     print(f"  CODATA m_τ/m_e = {float(cal_tau_e):.4f}")
@@ -145,15 +145,15 @@ def main() -> int:
     print()
 
     if 5 in results_by_n and results_by_n[5]["in_radius"]:
-        ratio_h5 = mp.mpf(str(results_by_n[5]["ratio"]))
+        ratio_h5 = results_by_n[5]["ratio"]
         predicted_m_tau = ratio_h5 * xi_3_conjectural
         rel_err = (predicted_m_tau - cal_tau_e) / cal_tau_e * 100
         print(f"=== Tau closure check at H_5 ===")
-        print(f"  m_τ predicted = (ratio_h5) · ξ_3 = {float(ratio_h5):.4f} · {float(xi_3_conjectural):.4f}")
-        print(f"                = {float(predicted_m_tau):.4f}")
-        print(f"  CODATA        = {float(cal_tau_e):.4f}")
-        print(f"  Rel. error    = {float(rel_err):+.4f}%")
-        verdict = "CLOSE (< 5%)" if abs(float(rel_err)) < 5 else "OFF"
+        print(f"  m_τ predicted = (ratio_h5) · ξ_3 = {mp.nstr(ratio_h5, 8)} · {mp.nstr(xi_3_conjectural, 8)}")
+        print(f"                = {mp.nstr(predicted_m_tau, 8)}")
+        print(f"  CODATA        = {mp.nstr(cal_tau_e, 8)}")
+        print(f"  Rel. error    = {mp.nstr(rel_err, 6)}%")
+        verdict = "CLOSE (< 5%)" if mp.fabs(rel_err) < 5 else "OFF"
         print(f"  Verdict       = {verdict}")
     else:
         print(f"  Cannot compute tau closure: V̂_τ at H_5 not in convergence radius")
@@ -184,8 +184,8 @@ def main() -> int:
             str(n): {
                 "V_1": str(d["V_1"]),
                 "in_convergence_radius": d["in_radius"],
-                "m_tau_dim": d.get("m_tau_dim"),
-                "ratio_m_tau_over_m_e": d.get("ratio"),
+                "m_tau_dim": mp.nstr(d["m_tau_dim"], 17) if d.get("m_tau_dim") is not None else None,
+                "ratio_m_tau_over_m_e": mp.nstr(d["ratio"], 17) if d.get("ratio") is not None else None,
             }
             for n, d in results_by_n.items()
         },
