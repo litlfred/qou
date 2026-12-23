@@ -32,9 +32,10 @@ This is Koide's relation (1983), in Foot's form (1994).
 1. `tau_unique`: for `0 ≤ u_e ≤ u_μ`, at most one `u_τ > u_μ` satisfies K-b.
 2. `premises_leave_tau_free`: the other premises of `LeptonTwoRuleReading` (the volume rule for the muon and
    three unit conditions) do not constrain `u_τ`, except that the sum of the roots is a unit.
-3. `balance_independent`, `balance_independent_real`: over ℝ, for every `q ≠ 0, 1`, every `v > ħ_q²` and every
-   `u_e > 0` there is a muon obeying the volume rule, one tau for which the whole reading holds, and another for
-   which every premise except K-b holds. **So K-b is independent of the other premises of the reading.**
+3. `balance_independent`, `balance_independent_real`: over ℝ, take any `q` with `ħ_q ≠ 0`, any `v > ħ_q²` and
+   any `u_e > 0`, and let the volume rule give `u_μ`. Then every `u_τ > u_μ` satisfies all premises except K-b, and
+   exactly one of them, `2(u_e + u_μ) + √(3(u_e² + 4u_e u_μ + u_μ²))`, satisfies K-b. **So K-b is independent of the
+   other premises of the reading.**
 
 `QOU/MassTheory/Backing/KoideRationalNoGo.lean`:
 

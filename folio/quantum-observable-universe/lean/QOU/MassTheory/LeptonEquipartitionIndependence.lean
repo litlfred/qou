@@ -18,12 +18,14 @@ Koide's balance. Here the balance is separated from the rest.
 * `tau_unique`: above the muon the resolvent has at most one root, so the balance and `u_τ > u_μ`
   fix the tau.
 * `premises_leave_tau_free`: the other premises hold for every `u_τ` with a unit sum.
+* `premises_and_balance_iff`: every `u_τ > u_μ` satisfies the other premises, and exactly one of
+  them satisfies the balance.
 * `balance_independent`: for the same `q`, `v`, `u_e`, `u_μ` there is a tau heavier than the muon
   with which the whole reading holds, and another with which every other premise holds and the
   balance fails.
 
-The square root `r` of `3(u_e² + 4 u_e u_μ + u_μ²)` is a hypothesis of the last theorem; over `ℝ`
-it exists. No measured value is used.
+The square root `r` of `3(u_e² + 4 u_e u_μ + u_μ²)` is a hypothesis of the last two theorems;
+over `ℝ` it exists. No measured value is used.
 -/
 
 set_option autoImplicit false
@@ -92,27 +94,36 @@ theorem tau_unique {x y t t' : K} (hx : 0 ≤ x) (hxy : x ≤ y)
     have := mul_self_le_mul_self hx hxy
     nlinarith
 
-/-- **Independence.** Fix `q`, `v` and roots `0 < x < y` for the electron and the muon that obey
-the volume rule, over an ordered ring in which positive elements are units, and let `r > 0` with
-`r² = 3(x² + 4xy + y²)`. Then some tau above the muon satisfies the whole reading, and another tau
-above the muon satisfies every premise except the balance. -/
-theorem balance_independent (hU : ∀ a : K, 0 < a → IsUnit a) {q v x y r : K}
+/-- **Above the muon, only the balance selects the tau.** Fix `q`, `v` and roots `0 < x < y` for
+the electron and the muon that obey the volume rule, over an ordered ring in which positive
+elements are units, and let `r > 0` with `r² = 3(x² + 4xy + y²)`. Every `t > y` satisfies all the
+other premises, and it satisfies the balance exactly when `t = 2(x + y) + r`, which is above `y`. -/
+theorem premises_and_balance_iff (hU : ∀ a : K, 0 < a → IsUnit a) {q v x y r : K}
     (hx : 0 < x) (hxy : x < y) (hmu : MuonLeptonRelation q v (y ^ 2) (x ^ 2))
     (hr : 0 < r) (hr2 : r ^ 2 = 3 * (x ^ 2 + 4 * x * y + y ^ 2)) :
-    (∃ t, y < t ∧ LeptonTwoRuleReading q v ![x, y, t]) ∧
-      ∃ t, y < t ∧ PremisesWithoutBalance q v ![x, y, t] ∧ ¬ KoideBalance ![x, y, t] := by
+    y < 2 * (x + y) + r ∧ ∀ t, y < t → PremisesWithoutBalance q v ![x, y, t] ∧
+      (KoideBalance ![x, y, t] ↔ t = 2 * (x + y) + r) := by
   have hy : 0 < y := hx.trans hxy
   have h12 : ∀ a : K, 12 * a = 0 → a = 0 := fun a h =>
     (mul_eq_zero.mp h).resolve_left (by positivity)
   obtain ⟨h0, -, -, hlt⟩ :=
     (koide_discriminant_pos_and_upper_root_dominance x y hx.le hy.le (add_pos hx hy)).2 r hr2 hr
-  have prem : ∀ t, y < t → PremisesWithoutBalance q v ![x, y, t] := fun t ht =>
-    ⟨hmu, hU _ (add_pos (add_pos hx hy) (hy.trans ht)), hU _ two_pos, hU _ three_pos⟩
-  refine ⟨⟨_, hlt, reading_iff.mpr ⟨prem _ hlt, (balance_iff_resolvent h12 _ _ _).mpr h0⟩⟩,
-    ⟨2 * (x + y) + r + 1, hlt.trans (lt_add_one _), prem _ (hlt.trans (lt_add_one _)), ?_⟩⟩
-  intro hb
-  exact absurd (tau_unique hx.le hxy.le ((balance_iff_resolvent h12 _ _ _).mp hb) h0
-    (hlt.trans (lt_add_one _)) hlt) (lt_add_one _).ne'
+  refine ⟨hlt, fun t ht => ⟨⟨hmu, hU _ (add_pos (add_pos hx hy) (hy.trans ht)), hU _ two_pos,
+    hU _ three_pos⟩, ?_⟩⟩
+  rw [balance_iff_resolvent h12]
+  exact ⟨fun h => tau_unique hx.le hxy.le h h0 ht hlt, fun h => h ▸ h0⟩
+
+/-- **Independence.** Under the same hypotheses, some tau above the muon satisfies the whole
+reading, and another tau above the muon satisfies every premise except the balance. -/
+theorem balance_independent (hU : ∀ a : K, 0 < a → IsUnit a) {q v x y r : K}
+    (hx : 0 < x) (hxy : x < y) (hmu : MuonLeptonRelation q v (y ^ 2) (x ^ 2))
+    (hr : 0 < r) (hr2 : r ^ 2 = 3 * (x ^ 2 + 4 * x * y + y ^ 2)) :
+    (∃ t, y < t ∧ LeptonTwoRuleReading q v ![x, y, t]) ∧
+      ∃ t, y < t ∧ PremisesWithoutBalance q v ![x, y, t] ∧ ¬ KoideBalance ![x, y, t] := by
+  obtain ⟨hlt, H⟩ := premises_and_balance_iff hU hx hxy hmu hr hr2
+  have hlt' := hlt.trans (lt_add_one _)
+  exact ⟨⟨_, hlt, reading_iff.mpr ⟨(H _ hlt).1, (H _ hlt).2.mpr rfl⟩⟩,
+    ⟨_, hlt', (H _ hlt').1, fun h => (lt_add_one _).ne' ((H _ hlt').2.mp h)⟩⟩
 
 end Ordered
 
