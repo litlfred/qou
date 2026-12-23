@@ -1368,6 +1368,10 @@ import QOU.BraidsAndKnots.TLWallNumberFiltration
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.UnknottingByCrossingChanges
+import QOU.BraidsAndKnots.FreeProductWords
+import QOU.BraidsAndKnots.BraidModFullTwist
+import QOU.BraidsAndKnots.SelfDualBraid
+import QOU.BraidsAndKnots.VertexInversion
 import QOU.BraidsAndKnots.WeakDoubletChannelRankConstant
 import QOU.BraidsAndKnots.WeakDoubletFlatRank
 import QOU.BraidsAndKnots.WeakDoubletRankPolynomial
@@ -3829,6 +3833,8 @@ import QOU.StandardModel.EvenLeptonLadderS5Equivariance
 import QOU.StandardModel.ExtensivitySpinOrbitClassAndDiracG2
 import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourResidualS4Patterns
+import QOU.StandardModel.ParticleSelfDuality
+import QOU.StandardModel.PhotonElectronDuality
 import QOU.StandardModel.QHyperbolicKleinReactorZero
 import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.MuTauReflectionRows
