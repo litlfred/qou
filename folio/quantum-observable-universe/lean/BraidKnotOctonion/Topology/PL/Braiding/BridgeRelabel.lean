@@ -18,7 +18,10 @@ relabelling apart.
 
 ## What is a DEFINITION here
 
+* `Bridge.cycRep σ p` — the least point of the cycle of `σ` through `p`.
 * `Bridge.cyc σ p` — the index of the cycle of `σ` through `p`.
+* `Bridge.relShift σ τ a` — the least number of passes from the representative of cycle `a`
+  to the start of the matching renamed component (a finite search, `Nat.find`).
 * `Bridge.relV τ V` — the passes renamed by `τ`.
 
 ## What is a THEOREM here
@@ -53,31 +56,34 @@ lemma repOf_inj_of_sameCycle (σ : Equiv.Perm (Fin n)) {a b : Fin (reps σ).card
   simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
   exact ((reps σ).orderEmbOfFin rfl).injective (le_antisymm (ha _ h) (hb _ h.symm))
 
-lemma exists_repOf (σ : Equiv.Perm (Fin n)) (p : Fin n) :
-    ∃ a : Fin (reps σ).card, σ.SameCycle (repOf σ a) p := by
-  let C := Finset.univ.filter fun s => σ.SameCycle p s
-  have hC : C.Nonempty := ⟨p, by simp [C, Equiv.Perm.SameCycle.refl]⟩
-  have hmem := C.min'_mem hC
-  simp only [C, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
-  have hr : C.min' hC ∈ reps σ := by
-    simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and]
-    intro s hs
-    apply C.min'_le
-    simp only [C, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact hmem.trans hs
-  have hr' : C.min' hC ∈ Set.range ((reps σ).orderEmbOfFin rfl) := by
-    rw [Finset.range_orderEmbOfFin]; exact hr
-  obtain ⟨a, ha⟩ := hr'
-  refine ⟨a, ?_⟩
-  show σ.SameCycle ((reps σ).orderEmbOfFin rfl a) p
-  rw [ha]; exact hmem.symm
+/-- The least point of the cycle of `σ` through `p`. -/
+noncomputable def cycRep (σ : Equiv.Perm (Fin n)) (p : Fin n) : Fin n :=
+  (Finset.univ.filter fun s => σ.SameCycle p s).min' ⟨p, by simp [Equiv.Perm.SameCycle.refl]⟩
 
-/-- The index of the cycle of `σ` through `p`. -/
+lemma sameCycle_cycRep (σ : Equiv.Perm (Fin n)) (p : Fin n) : σ.SameCycle p (cycRep σ p) := by
+  have hmem := Finset.min'_mem (Finset.univ.filter fun s => σ.SameCycle p s)
+    ⟨p, by simp [Equiv.Perm.SameCycle.refl]⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hmem
+  exact hmem
+
+lemma cycRep_mem (σ : Equiv.Perm (Fin n)) (p : Fin n) : cycRep σ p ∈ reps σ := by
+  simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and]
+  intro s hs
+  apply Finset.min'_le
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact (sameCycle_cycRep σ p).trans hs
+
+/-- The index of the cycle of `σ` through `p`: the position of its least point among the
+representatives. -/
 noncomputable def cyc (σ : Equiv.Perm (Fin n)) (p : Fin n) : Fin (reps σ).card :=
-  (exists_repOf σ p).choose
+  ((reps σ).orderIsoOfFin rfl).symm ⟨cycRep σ p, cycRep_mem σ p⟩
 
-lemma cyc_spec (σ : Equiv.Perm (Fin n)) (p : Fin n) : σ.SameCycle (repOf σ (cyc σ p)) p :=
-  (exists_repOf σ p).choose_spec
+lemma repOf_cyc (σ : Equiv.Perm (Fin n)) (p : Fin n) : repOf σ (cyc σ p) = cycRep σ p := by
+  unfold repOf cyc
+  rw [← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+
+lemma cyc_spec (σ : Equiv.Perm (Fin n)) (p : Fin n) : σ.SameCycle (repOf σ (cyc σ p)) p := by
+  rw [repOf_cyc]; exact (sameCycle_cycRep σ p).symm
 
 lemma cyc_repOf (σ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) : cyc σ (repOf σ a) = a :=
   repOf_inj_of_sameCycle σ (cyc_spec σ _)
@@ -152,21 +158,32 @@ lemma cycMap_bijective (τ : Equiv.Perm (Fin n)) : Function.Bijective (cycMap σ
       rw [sameCycle_conj_iff]; simpa using h1
     rw [cyc_eq _ h2, cyc_repOf]
 
-lemma passComp_relV (hM : 3 ≤ M) (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) :
-    ∃ s, passComp M (τ⁻¹ * σ * τ) (relV τ V) (repOf _ (cycMap σ τ a)) =
-      (passComp M σ V (repOf σ a)).rotateBy s := by
-  set r' := repOf (τ⁻¹ * σ * τ) (cycMap σ τ a)
-  have hs : σ.SameCycle (repOf σ a) (τ r') := by
+lemma exists_pow_relV (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) :
+    ∃ m, (σ ^ m) (repOf σ a) = τ (repOf (τ⁻¹ * σ * τ) (cycMap σ τ a)) := by
+  have hs : σ.SameCycle (repOf σ a) (τ (repOf (τ⁻¹ * σ * τ) (cycMap σ τ a))) := by
     have := cyc_spec (τ⁻¹ * σ * τ) (τ⁻¹ (repOf σ a))
     rw [sameCycle_conj_iff] at this
     simpa using this.symm
-  obtain ⟨m0, hm0⟩ := hs.exists_nat_pow_eq
+  exact hs.exists_nat_pow_eq
+
+/-- The number of passes from the representative of cycle `a` to the image of the matching
+representative of the renamed closure: the least such number, found by a finite search. -/
+noncomputable def relShift (σ τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) : ℕ :=
+  Nat.find (exists_pow_relV (σ := σ) τ a)
+
+lemma passComp_relV (hM : 3 ≤ M) (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) :
+    passComp M (τ⁻¹ * σ * τ) (relV τ V) (repOf _ (cycMap σ τ a)) =
+      (passComp M σ V (repOf σ a)).rotateBy (relShift σ τ a * M) := by
+  set r' := repOf (τ⁻¹ * σ * τ) (cycMap σ τ a)
+  obtain ⟨m0, hm0⟩ := exists_pow_relV (σ := σ) τ a
   set ρ := repOf σ a
   set P := period σ ρ
   have hP := period_pos σ ρ
-  set m := m0 % P
-  have hm : (σ ^ m) ρ = τ r' := by rw [pow_mod_period, hm0]
-  have hmP : m < P := Nat.mod_lt _ hP
+  set m := relShift σ τ a
+  have hm : (σ ^ m) ρ = τ r' := Nat.find_spec (exists_pow_relV (σ := σ) τ a)
+  have hmP : m < P := lt_of_le_of_lt
+    (Nat.find_min' (exists_pow_relV (σ := σ) τ a) (show (σ ^ (m0 % P)) ρ = τ r' by
+      rw [pow_mod_period, hm0])) (Nat.mod_lt _ hP)
   have hper : period σ (τ r') = P := by
     rw [← hm]
     unfold period
@@ -174,8 +191,8 @@ lemma passComp_relV (hM : 3 ≤ M) (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).
       Function.minimalPeriod_pos_iff_mem_periodicPts.1 hP
     have := Function.minimalPeriod_apply_iterate hx m
     rwa [Equiv.Perm.iterate_eq_pow] at this
-  refine ⟨m * M, passComp_eq_rotateBy M hM σ _ V _ ρ r' (by rw [period_conj, hper]) _
-    fun i hi => ?_⟩
+  refine passComp_eq_rotateBy M hM σ _ V _ ρ r' (by rw [period_conj, hper]) _
+    fun i hi => ?_
   have hM0 : 0 < M := by omega
   obtain ⟨q, c, hc, rfl⟩ : ∃ q c, c < M ∧ i = q * M + c :=
     ⟨i / M, i % M, Nat.mod_lt _ hM0, by rw [Nat.mul_comm]; exact (Nat.div_add_mod i M).symm⟩
@@ -209,7 +226,7 @@ theorem deltaEquiv_passClosure_relV (hM : 3 ≤ M) (τ : Equiv.Perm (Fin n))
     DeltaEquiv (passClosure M σ V hM h)
       (passClosure M (τ⁻¹ * σ * τ) (relV τ V) hM (passInjective_relV τ h)) :=
   Relation.EqvGen.rel _ _ (Move.relabel _ _ (Equiv.ofBijective _ (cycMap_bijective τ))
-    (fun a => (passComp_relV hM τ a).choose) fun a => (passComp_relV hM τ a).choose_spec)
+    (fun a => relShift σ τ a * M) fun a => passComp_relV hM τ a)
 
 end Bridge
 
