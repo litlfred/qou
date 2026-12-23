@@ -819,6 +819,8 @@ import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.ArtinRepresentation
 import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.HeckeTraceCommutator
+import QOU.BraidsAndKnots.HeckeTraceMarkovCycles
+import QOU.BraidsAndKnots.HeckeTraceBrunnianMarkov
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
 import QOU.BraidsAndKnots.HeckeWordTransferBraid
