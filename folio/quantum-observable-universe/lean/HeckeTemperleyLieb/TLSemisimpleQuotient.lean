@@ -127,11 +127,11 @@ theorem qint_root_ne_zero {m : ℕ} (hm0 : 0 < m) (hm : m < k + 2) :
 theorem qint_root_top : qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) (k + 2) = 0 := by
   rw [qint_eq_qInt]
   have h := qDelta_mul_qInt ζ (k + 2)
-  have hp : ζ ^ (k + 2) = -1 := pow_half_eq_neg_one (by omega) hζ
+  have hp : ζ ^ (k + 2) = -1 := pow_half_eq_neg_one (by omega) hζ.regularRoot
   have hpos : ζ ^ (((k + 2 : ℕ)) : ℤ) = -1 := by rw [zpow_natCast, hp]
   have hneg : ζ ^ (-((k + 2 : ℕ) : ℤ)) = -1 := by rw [zpow_neg, hpos, inv_neg_one]
   rw [hpos, hneg, sub_self] at h
-  exact (mul_eq_zero.mp h).resolve_left (qDelta_ne_zero k hζ)
+  exact (mul_eq_zero.mp h).resolve_left (nonZeroDivisors.ne_zero (qDelta_regular k hζ.regularRoot))
 
 /-- `p_0, …, p_k` are defined. -/
 theorem jwSpec_root {n : ℕ} (hn : n ≤ k) : JWSpec ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n :=

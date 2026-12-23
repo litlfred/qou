@@ -33,46 +33,28 @@ No empirical input; no analysis; everything is over an arbitrary commutative dom
 
 namespace QOU.HeckeTemperleyLieb.TLGaussSumModulus
 
-open Finset
+open Finset MathlibExt
 open QOU.HeckeTemperleyLieb.TLRootOfUnity hiding gaussSum
 
-variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- For a nontrivial `N`-th root of unity `x` (`x ^ N = 1`, `x ≠ 1`) in a domain,
-`Σ_{b<N} x^b = 0`. -/
-theorem geom_sum_eq_zero_of_pow_eq_one {x : R} {N : ℕ} (hN : x ^ N = 1) (hx : x ≠ 1) :
-    ∑ b ∈ range N, x ^ b = 0 := by
-  have h := geom_sum_mul x N
-  rw [hN, sub_self] at h
-  exact (mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hx)
+variable {R : Type*} [CommRing R]
 
 /-- **Character orthogonality on `ℤ/2ℓ`.** With `ζ = ω²` a primitive `2ℓ`-th root of unity and
 `c < 2ℓ`, `Σ_{b<2ℓ} ζ^{bc}` equals `2ℓ` if `c = 0` and `0` otherwise. -/
-theorem sum_char_orth {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (c : ℕ)
+theorem sum_char_orth {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (c : ℕ)
     (hc : c < 2 * ℓ) :
     ∑ b ∈ range (2 * ℓ), (((ω ^ 2) ^ ((b : ℤ) * c) : Rˣ) : R) =
       if c = 0 then ((2 * ℓ : ℕ) : R) else 0 := by
-  have hζ : IsPrimitiveRoot ((ω ^ 2 : Rˣ) : R) (2 * ℓ) := by
-    have h2 : IsPrimitiveRoot (ω ^ 2) (4 * ℓ / 2) :=
-      hω.pow (by omega) (by omega)
-    rw [show 4 * ℓ / 2 = 2 * ℓ by omega] at h2
-    exact IsPrimitiveRoot.coe_units_iff.mpr h2
-  have hterm : ∀ b : ℕ, (((ω ^ 2) ^ ((b : ℤ) * c) : Rˣ) : R) =
-      ((((ω ^ 2 : Rˣ) : R)) ^ c) ^ b := by
-    intro b
-    rw [show ((b : ℤ) * c) = ((c * b : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
-      Units.val_pow_eq_pow_val, pow_mul]
-  simp_rw [hterm]
-  split_ifs with h0
-  · subst h0; simp
-  · apply geom_sum_eq_zero_of_pow_eq_one
-    · rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
-    · intro h1
-      exact h0 (Nat.eq_zero_of_dvd_of_lt (hζ.dvd_of_pow_eq_one c h1) hc)
+  have hζ : RegularRoot (ω ^ 2) (2 * ℓ) :=
+    RegularRoot.pow two_pos (by omega) (by rwa [← mul_assoc])
+  have h := sum_zpow_mul hζ (c : ℤ)
+  simp only [mul_comm (c : ℤ)] at h
+  rw [h]
+  refine if_congr ⟨fun hd => ?_, fun h0 => by simp [h0]⟩ rfl rfl
+  exact Nat.eq_zero_of_dvd_of_lt (Int.natCast_dvd_natCast.1 hd) hc
 
 /-- **Norm of the Gauss sum.** For `ω` a primitive `4ℓ`-th root of unity,
 `G(ω) · G(ω⁻¹) = 2ℓ` where `G(ω) = Σ_{c<2ℓ} ω^{c²}`. Over `ℂ` this is `|G|² = 2ℓ`. -/
-theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) :
+theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) :
     TLRootOfUnity.gaussSum ω (2 * ℓ) * TLRootOfUnity.gaussSum ω⁻¹ (2 * ℓ) = ((2 * ℓ : ℕ) : R) := by
   rcases Nat.eq_zero_or_pos ℓ with rfl | hℓ
   · simp [TLRootOfUnity.gaussSum]
@@ -86,7 +68,7 @@ theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot 
         (((ω ^ 2) ^ ((b : ℤ) * c) : Rˣ) : R) * ((ω ^ ((c : ℤ) ^ 2) : Rˣ) : R) := by
     rw [hinv, sum_mul]
     apply sum_congr rfl; intro b _
-    rw [sum_twisted_character hω (b : ℤ)]
+    rw [sum_twisted_character hω.primitive (b : ℤ)]
   rw [mul_comm, step, sum_comm]
   simp_rw [← sum_mul]
   rw [sum_eq_single 0]
@@ -113,12 +95,12 @@ theorem level_functional_equation_and_modulus {K : Type*} [Field K] (ω : Kˣ) (
         (-TLRootOfUnity.gaussSum ω (2 * (k + 2))) •
           (TLBraidedModular.braidS (ω : K) T k * TLBraidedModular.braidS (ω : K) T k) ∧
       TLRootOfUnity.gaussSum ω (2 * (k + 2)) * TLRootOfUnity.gaussSum ω⁻¹ (2 * (k + 2)) = ((2 * (k + 2) : ℕ) : K) :=
-  ⟨TLBraidedModular.braid_modular_relation ω k hω T hε, gaussSum_mul_gaussSum_inv hω⟩
+  ⟨TLBraidedModular.braid_modular_relation ω k hω T hε, gaussSum_mul_gaussSum_inv hω.regularRoot⟩
 
 /-- **Non-vacuity.** Over `𝔽₁₇` with `ω = 2` (a primitive `8`-th root, level `ℓ = 2`), the norm
 identity reads `G(2)·G(2⁻¹) = 4`. -/
 example : TLRootOfUnity.gaussSum two17 (2 * 2) * TLRootOfUnity.gaussSum two17⁻¹ (2 * 2) = ((2 * 2 : ℕ) : ZMod 17) :=
-  gaussSum_mul_gaussSum_inv (IsPrimitiveRoot.coe_units_iff.mp (by
-    simpa [two17] using two_isPrimitiveRoot_eight_zmod17))
+  gaussSum_mul_gaussSum_inv (IsPrimitiveRoot.regularRoot (IsPrimitiveRoot.coe_units_iff.mp (by
+    simpa [two17] using two_isPrimitiveRoot_eight_zmod17)))
 
 end QOU.HeckeTemperleyLieb.TLGaussSumModulus

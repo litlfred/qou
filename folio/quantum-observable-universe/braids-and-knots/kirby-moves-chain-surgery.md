@@ -14,7 +14,7 @@ with $S$ left-cancellable. Then a $\pm 1$-framed blow-up at any place in the cha
 $$
   \kappa_0 \sum_\lambda S_{0\lambda} S_{\lambda\mu} = c\,\delta_{\mu 0} :
 $$
-a $0$-framed unknot carrying the Kirby colour around a strand kills every colour on that strand except the vacuum. This is the algebraic core of handle-slide invariance. The $\mathrm{SU}(2)_k$ modular data satisfy all of these relations, at every level $k$ and over every integral domain containing a primitive $4(k+2)$-th root of unity, so the hypotheses are not vacuous.
+a $0$-framed unknot carrying the Kirby colour around a strand kills every colour on that strand except the vacuum. This is the algebraic core of handle-slide invariance. The $\mathrm{SU}(2)_k$ modular data satisfy all of these relations, at every level $k$ over every commutative ring containing an element $\omega$ of order $4(k+2)$ such that $\omega^j - 1$ is not a zero divisor for $0 < j < 4(k+2)$ (in an integral domain: a primitive $4(k+2)$-th root of unity), so the hypotheses are not vacuous.
 
 The surgery sum extends to weighted plumbing trees, and it is invariant, up to the same factors $p_\pm/\kappa_\pm$ and $c/\kappa_0$, under Neumann's blow-up and zero-weight moves at any vertex \cite{neumann1981}; the Poincaré homology sphere $\Sigma(2,3,5)$ arises as the boundary of the $E_8$ plumbing, whose linking matrix is proved unimodular, so that $\Sigma(2,3,5)$ is a homology sphere.
 

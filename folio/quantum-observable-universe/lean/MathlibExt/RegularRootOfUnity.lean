@@ -18,7 +18,8 @@ order `2` and `1 + 3 = 4`. What the proofs use is that `ζ^j - 1` is not a zero 
   that vanishes at the `N` points `ζ^j` is divisible by `∏ (T - ζ^j)`, which has larger degree, so
   it is zero;
 * `RegularRoot.pow_half` — `ζ^ℓ = -1` when `N = 2ℓ`;
-* `RegularRoot.pow`, `RegularRoot.inv` — powers `ζ^d` with `N = d·M`, and `ζ⁻¹`.
+* `RegularRoot.pow`, `RegularRoot.inv` — powers `ζ^d` with `N = d·M`, and `ζ⁻¹`;
+* `RegularRoot.zpow_of_primitive` — powers that still have order `N`.
 -/
 
 set_option autoImplicit false
@@ -149,6 +150,16 @@ theorem pow {d M : ℕ} (hd : 0 < d) (hM : 0 < M) (h : RegularRoot ζ (d * M)) :
   regular j h0 hj := by
     rw [Units.val_pow_eq_pow_val, ← pow_mul]
     exact h.regular (d * j) (Nat.mul_pos hd h0) (Nat.mul_lt_mul_of_pos_left hj hd)
+
+/-- A power of a regular root that still has order `N` is regular. -/
+theorem zpow_of_primitive (h : RegularRoot ζ N) {m : ℤ} (hp : IsPrimitiveRoot (ζ ^ m) N) :
+    RegularRoot (ζ ^ m) N where
+  primitive := hp
+  regular j h0 hj := by
+    rw [← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul]
+    refine h.zpow_regular (h0.trans hj) fun hd => hp.pow_ne_one_of_pos_of_lt h0.ne' hj ?_
+    rw [← zpow_natCast, ← zpow_mul]
+    exact (h.primitive.zpow_eq_one_iff_dvd _).2 hd
 
 theorem inv (h : RegularRoot ζ N) : RegularRoot ζ⁻¹ N where
   primitive := h.primitive.inv

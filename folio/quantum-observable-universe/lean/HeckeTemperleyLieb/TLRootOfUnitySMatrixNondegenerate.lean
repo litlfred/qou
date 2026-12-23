@@ -141,10 +141,10 @@ theorem tildeS_comm (ζ : Rˣ) (a b : ℕ) : tildeS ζ a b = tildeS ζ b a := by
   unfold tildeS; rw [mul_comm]
 
 /-- **Reflection** `c ↦ N − c` flips the sign of `S̃`. -/
-theorem tildeS_reflect {ζ : Rˣ} {N : ℕ} (hζ : RegularRoot ζ N) (a c : ℕ)
+theorem tildeS_reflect {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a c : ℕ)
     (hc : c ≤ N) : tildeS ζ a (N - c) = -tildeS ζ a c := by
   have h1 : ζ ^ ((a : ℤ) * N) = 1 :=
-    (hζ.primitive.zpow_eq_one_iff_dvd _).mpr (dvd_mul_left _ _)
+    (hζ.zpow_eq_one_iff_dvd _).mpr (dvd_mul_left _ _)
   have h2 : ζ ^ (-((a : ℤ) * N)) = 1 := by rw [zpow_neg, h1, inv_one]
   unfold tildeS
   rw [Nat.cast_sub hc]
@@ -176,7 +176,8 @@ theorem sum_full_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 *
   have hrefl : ∀ c, c ≤ N → f (N - c) = f c := by
     intro c hc
     simp only [hf]
-    rw [tildeS_reflect hζ a c hc, tildeS_comm ζ (N - c) b, tildeS_reflect hζ b c hc,
+    rw [tildeS_reflect hζ.primitive a c hc, tildeS_comm ζ (N - c) b,
+      tildeS_reflect hζ.primitive b c hc,
       tildeS_comm ζ b c]
     ring
   have hsplit : N = (k + 3) + (k + 1) := by omega
@@ -424,15 +425,15 @@ theorem sum_range_shift_int {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g
     rw [h]; simp only [sub_eq_add_neg]
 
 /-- `c ↦ ω^{c²}` has period `2ℓ` when `ω` is a primitive `4ℓ`-th root: `(t+2ℓ)² − t² = 4ℓ(t+ℓ)`. -/
-theorem sq_add_period_zpow {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (t : ℤ) :
+theorem sq_add_period_zpow {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (t : ℤ) :
     ω ^ ((t + ((2 * ℓ : ℕ) : ℤ)) ^ 2) = ω ^ (t ^ 2) := by
   have h : ω ^ (((4 * ℓ : ℕ) : ℤ) * (t + ℓ)) = 1 := by
-    rw [zpow_mul, zpow_natCast, hω.primitive.pow_eq_one, one_zpow]
+    rw [zpow_mul, zpow_natCast, hω.pow_eq_one, one_zpow]
   rw [show (t + ((2 * ℓ : ℕ) : ℤ)) ^ 2 = t ^ 2 + ((4 * ℓ : ℕ) : ℤ) * (t + ℓ) by push_cast; ring,
     zpow_add, h, mul_one]
 
 /-- **Completing the square.** `Σ_{c<2ℓ} ζ^{mc}·ω^{c²} = ω^{−m²}·G`, `ζ = ω²`. -/
-theorem sum_twisted_character {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (m : ℤ) :
+theorem sum_twisted_character {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (m : ℤ) :
     ∑ c ∈ range (2 * ℓ), (((ω ^ 2) ^ (m * c) : Rˣ) : R) * ((ω ^ ((c : ℤ) ^ 2) : Rˣ) : R) =
       ((ω ^ (-m ^ 2) : Rˣ) : R) * gaussSum ω (2 * ℓ) := by
   have hterm : ∀ c : ℕ, (((ω ^ 2) ^ (m * c) : Rˣ) : R) * ((ω ^ ((c : ℤ) ^ 2) : Rˣ) : R) =
@@ -447,11 +448,11 @@ theorem sum_twisted_character {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * 
     (fun t => congrArg Units.val (sq_add_period_zpow hω t)) m
 
 /-- The twist is invariant under the reflection `c ↦ 2ℓ − c`. -/
-theorem thetaW_reflect {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (c : ℕ)
+theorem thetaW_reflect {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (c : ℕ)
     (hc : c ≤ 2 * ℓ) : thetaW ω (2 * ℓ - c) = thetaW ω c := by
   unfold thetaW
   have h : ω ^ (((4 * ℓ : ℕ) : ℤ) * ((ℓ : ℤ) - c)) = 1 := by
-    rw [zpow_mul, zpow_natCast, hω.primitive.pow_eq_one, one_zpow]
+    rw [zpow_mul, zpow_natCast, hω.pow_eq_one, one_zpow]
   rw [Nat.cast_sub hc, show (((2 * ℓ : ℕ) : ℤ) - c) ^ 2 =
       (c : ℤ) ^ 2 + ((4 * ℓ : ℕ) : ℤ) * ((ℓ : ℤ) - c) by push_cast; ring, zpow_add, h, mul_one]
 
@@ -466,7 +467,8 @@ theorem sum_full_weighted_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : RegularRoo
   have hrefl : ∀ c, c ≤ N → f (N - c) = f c := by
     intro c hc
     simp only [hf]
-    rw [tildeS_reflect hζ a c hc, tildeS_comm ζ (N - c) b, tildeS_reflect hζ b c hc,
+    rw [tildeS_reflect hζ.primitive a c hc, tildeS_comm ζ (N - c) b,
+      tildeS_reflect hζ.primitive b c hc,
       tildeS_comm ζ b c, hw c hc]
     ring
   have hsplit : N = (k + 3) + (k + 1) := by omega
@@ -491,7 +493,7 @@ theorem val_sq_zpow (ω : Rˣ) (z : ℤ) : (((ω ^ 2) ^ z : Rˣ) : R) = ((ω ^ (
   rw [← zpow_natCast ω 2, ← zpow_mul]; norm_num
 
 /-- **Full twisted sum.** `Σ_{c<2ℓ} S̃(a,c)·ω^{c²}·S̃(c,b) = −2G·ω^{−a²−b²}·S̃(a,b)`. -/
-theorem sum_tildeS_twist_full {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (a b : ℕ) :
+theorem sum_tildeS_twist_full {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (a b : ℕ) :
     ∑ c ∈ range (2 * ℓ), tildeS (ω ^ 2) a c * thetaW ω c * tildeS (ω ^ 2) c b =
       -(2 * gaussSum ω (2 * ℓ)) * ((ω ^ (-((a : ℤ) ^ 2 + (b : ℤ) ^ 2)) : Rˣ) : R) *
         tildeS (ω ^ 2) a b := by
@@ -533,8 +535,8 @@ theorem tildeS_twist_tildeS {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k +
         tildeS (ω ^ 2) a b := by
   have hζ := regularRoot_sq k hω
   have h2 := two_regular k hζ
-  have hfull := sum_tildeS_twist_full hω a b
-  rw [sum_full_weighted_eq_two_mul_half k hζ (thetaW ω) (fun c hc => thetaW_reflect hω c hc)]
+  have hfull := sum_tildeS_twist_full hω.primitive a b
+  rw [sum_full_weighted_eq_two_mul_half k hζ (thetaW ω) (fun c hc => thetaW_reflect hω.primitive c hc)]
     at hfull
   apply cancel_regular h2
   rw [hfull]; ring

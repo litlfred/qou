@@ -82,14 +82,14 @@ theorem braidS_mul_self (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
     qDelta (ω ^ 2) ^ 2 • (braidS (ω : K) T k * braidS (ω : K) T k) =
       (-(2 * ((k : K) + 2))) • (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) K) := by
-  rw [braidS_eq_sMatrix ω k hζ T hε]; exact sMatrix_mul_self k hζ
+  rw [braidS_eq_sMatrix ω k hζ T hε]; exact sMatrix_mul_self k hζ.regularRoot
 
 /-- **Modularity.** The braid-derived `S`-matrix is nondegenerate. -/
 theorem braidS_det_ne_zero (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2))) {ε : K}
     (T : MarkovTower (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
     (braidS (ω : K) T k).det ≠ 0 := by
-  rw [braidS_eq_sMatrix ω k hζ T hε]; exact sMatrix_det_ne_zero k hζ
+  rw [braidS_eq_sMatrix ω k hζ T hε]; exact nonZeroDivisors.ne_zero (sMatrix_det_regular k hζ.regularRoot)
 
 /-- **The twist from braiding.** The ribbon element, the full twist `Δ²` on `n + 1` strands with
 one framing curl `A³` per strand (`markov_curl`), acts on `p_n` by `ω⁻¹·T_{n+1,n+1}`. -/
@@ -108,6 +108,6 @@ theorem braid_modular_relation (ω : Kˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4
     qDelta (ω ^ 2) • (braidS (ω : K) T k * tMatrix ω k) ^ 3 =
       (-gaussSum ω (2 * (k + 2))) • (braidS (ω : K) T k * braidS (ω : K) T k) := by
   rw [braidS_eq_sMatrix ω k (isPrimitiveRoot_sq k hω) T hε]
-  exact sMatrix_tMatrix_cube k hω
+  exact sMatrix_tMatrix_cube k hω.regularRoot
 
 end QOU.HeckeTemperleyLieb.TLBraidedModular
