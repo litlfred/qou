@@ -334,14 +334,14 @@ theorem exists_unframed_functional (m : ℕ) :
   exact key w []
 
 /-- Adding a strand multiplies the unframed value by `[2]`. -/
-theorem unframed_up (hu : IsUnit ((q : R) - (↑q⁻¹ : R))) {m : ℕ} (w : List (Fin m × Bool)) :
+theorem unframed_up (hu : (q : R) - (↑q⁻¹ : R) ∈ nonZeroDivisors R) {m : ℕ} (w : List (Fin m × Bool)) :
     unframed q V (up w) = ((q : R) + (↑q⁻¹ : R)) * unframed q V w := by
   have h := hV.skein (up w) [] (Fin.last m)
   have hs : ∀ b, V (bc (up w ++ [(Fin.last m, b)])) = V (bc w) :=
     fun b => (hV.inv (braidClosure_stab w b)).symm
   rw [hs, hs, List.append_nil] at h
   have : V (bc (up w)) = ((q : R) + (↑q⁻¹ : R)) * V (bc w) := by
-    refine hu.mul_left_cancel ?_
+    refine (mul_cancel_left_mem_nonZeroDivisors hu).1 ?_
     linear_combination -h
   rw [unframed, unframed, signedLength_up, this]; ring
 
@@ -375,7 +375,7 @@ theorem heckeWord_span {m : ℕ} {L L' : Hecke R (q : R) (↑q⁻¹ : R) m →�
   exact LinearMap.congr_fun e y
 
 /-- The value of `m + 1` circles is `[2]^m`. -/
-theorem unframed_nil (hu : IsUnit ((q : R) - (↑q⁻¹ : R))) : ∀ m : ℕ,
+theorem unframed_nil (hu : (q : R) - (↑q⁻¹ : R) ∈ nonZeroDivisors R) : ∀ m : ℕ,
     unframed q V ([] : List (Fin m × Bool)) = ((q : R) + (↑q⁻¹ : R)) ^ m
   | 0 => by simp [unframed, signedLength, hV.unknot]
   | m + 1 => by
@@ -383,25 +383,26 @@ theorem unframed_nil (hu : IsUnit ((q : R) - (↑q⁻¹ : R))) : ∀ m : ℕ,
     rw [unframed_nil hu m] at h
     rw [pow_succ']; exact h
 
-/-- **The Jones polynomial of a closed braid is its normalised Markov trace.** Every link-diagram
+/-- **The Jones polynomial of a closed braid is its normalised Markov trace.** Let `q + q⁻¹` be a unit
+and `q - q⁻¹` not a zero divisor. Every link-diagram
 invariant with the Jones skein relation and value `1` on the unknot takes the value
 `[2]^m q^{-2w} tr(β)` on the closure of a braid `β` on `m + 1` strands with exponent sum `w`. -/
-theorem jones_eq_trace (hq2 : GenericUnits (q : R))
+theorem jones_eq_trace (h2 : IsUnit ((q : R) + (↑q⁻¹ : R)))
+    (hu : (q : R) - (↑q⁻¹ : R) ∈ nonZeroDivisors R)
     (T : HeckeCoset.MarkovTraceFamily R (q : R) (↑q⁻¹ : R)
       ((q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)))
     {m : ℕ} (w : List (Fin m × Bool)) :
     V (bc w) = ((q : R) + (↑q⁻¹ : R)) ^ m * ((q ^ (-(2 * signedLength w)) : Rˣ) : R)
       * T.tr m (heckeWord (q : R) (↑q⁻¹ : R) w) := by
   have hqi : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
-  have h2 := isUnit_two (q : R) (↑q⁻¹ : R) hqi hq2
   have hi2 := Ring.mul_inverse_cancel _ h2
-  have hu : IsUnit ((q : R) - (↑q⁻¹ : R)) := by
-    have h := hq2 ((2 : ℕ) : ℤ) (by norm_num)
-    rw [rzpow_natCast] at h
-    have e : (1 : R) - (q : R) ^ 2 = ((q : R) - (↑q⁻¹ : R)) * -(q : R) := by
-      linear_combination -hqi
-    rw [e] at h
-    exact isUnit_of_mul_isUnit_left h
+  have hz2 : (q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)
+      = (q : R) ^ 2 * Ring.inverse ((q : R) + (↑q⁻¹ : R)) := by
+    have e : (q : R) ^ 2 + 1 = (q : R) * ((q : R) + (↑q⁻¹ : R)) := by linear_combination -hqi
+    have hs : IsUnit ((q : R) ^ 2 + 1) := e ▸ q.isUnit.mul h2
+    refine hs.mul_left_cancel ?_
+    linear_combination (q : R) ^ 3 * Ring.mul_inverse_cancel _ hs
+      - (q : R) ^ 2 * Ring.inverse ((q : R) + (↑q⁻¹ : R)) * e - (q : R) ^ 3 * hi2
   choose U hU using exists_unframed_functional hV
   let S : HeckeCoset.MarkovTraceFamily R (q : R) (↑q⁻¹ : R)
       ((q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)) :=
@@ -446,7 +447,7 @@ theorem jones_eq_trace (hq2 : GenericUnits (q : R))
             * Hecke.σ R (q : R) (↑q⁻¹ : R) (n + 1) (Fin.last n)) = (q : R) ^ 2 * U n x :=
           LinearMap.congr_fun h x
         rw [LinearMap.smul_apply, LinearMap.smul_apply, hx, smul_eq_mul, smul_eq_mul, pow_succ,
-          param_eq_sq_div_two (q : R) (↑q⁻¹ : R) hqi hq2]
+          hz2]
         ring }
   have h := HeckeCoset.markovTrace_unique T S m (heckeWord (q : R) (↑q⁻¹ : R) w)
   have h' : S.tr m (heckeWord (q : R) (↑q⁻¹ : R) w)
@@ -594,6 +595,15 @@ open QOU.Mathlib QOU.MathlibExt.TemperleyLieb QOU.QBeta.TemperleyLiebTower
 open QOU.SchurWeyl.TraceQuotGeneric QOU.SchurWeyl.JimboKernelGeneric QOU.SchurWeyl.MarkovWeights
 open QOU.IwahoriHecke.TLKernelEquality QOU.SchurWeyl.GenericParameter
 
+theorem isUnit_sub_inv {R : Type*} [CommRing R] {q : Rˣ} (hq2 : GenericUnits (q : R)) :
+    IsUnit ((q : R) - (↑q⁻¹ : R)) := by
+  have h := hq2 ((2 : ℕ) : ℤ) (by norm_num)
+  rw [rzpow_natCast] at h
+  have e : (1 : R) - (q : R) ^ 2 = ((q : R) - (↑q⁻¹ : R)) * -(q : R) := by
+    linear_combination -(Units.mul_inv q)
+  rw [e] at h
+  exact isUnit_of_mul_isUnit_left h
+
 /-- **Jones (1987), for every number of strands, with the link polynomial.** The Markov trace at
 `z = q³/(q²+1)` exists and is unique, with the block weights, radical and Temperley–Lieb quotient of
 `jones_markov_trace`; a function of link diagrams with the defining properties of the Jones
@@ -625,7 +635,8 @@ theorem jones_markov_trace_closure [Nontrivial R] (q : Rˣ) (hq2 : GenericUnits 
   obtain ⟨T, h₁, h₂, h₃, h₄⟩ := jones_markov_trace (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq2
   exact ⟨T, h₁, h₂, h₃, h₄,
     ⟨stateSum q, isJones_stateSum q (isUnit_two (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq2)⟩,
-    fun V hV m w => jones_eq_trace hV hq2 T w⟩
+    fun V hV m w => jones_eq_trace hV (isUnit_two (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq2)
+      (isUnit_sub_inv hq2).mem_nonZeroDivisors T w⟩
 
 /-- **The complex case.** For `q ∈ ℂ^×` not a root of unity every hypothesis of
 `jones_markov_trace_closure` holds, the separation of the blocks included, so the radical is the sum

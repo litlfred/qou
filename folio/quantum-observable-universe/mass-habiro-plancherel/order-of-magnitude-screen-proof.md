@@ -12,4 +12,4 @@
 
 All items hold over any linearly ordered field; the eventual statement in item 5 additionally needs the field to be Archimedean.
 
-The passage from item 3 to the infinite ladder $\prod_{k\ge2}(1+c_ku_0^k)$ needs $1+y\le e^y$ (analysis) and the convergence of $\sum_k|c_k|u_0^k$, which is not proved. $\blacksquare$
+The passage from item 3 to an infinite ladder is [the infinite-ladder proposition](#prop:infinite-ladder-screen). $\blacksquare$

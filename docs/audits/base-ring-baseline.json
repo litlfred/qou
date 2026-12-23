@@ -2023,9 +2023,6 @@
   "QOU/Core/MarkovBondRule.lean": {
    "field-class": 1
   },
-  "QOU/Core/MathConstants.lean": {
-   "field-tactic": 2
-  },
   "QOU/Core/NSymTraceAlgebra.lean": {
    "field-class": 3
   },
@@ -3093,7 +3090,7 @@
   },
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
    "field-class": 3,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "QOU/StandardModel/FeynmanPathIntegrals.lean": {
    "field-tactic": 1

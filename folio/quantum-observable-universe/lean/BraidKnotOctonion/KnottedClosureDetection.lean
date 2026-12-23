@@ -168,7 +168,10 @@ theorem runWord_ne_unknot (c : ℕ → Bool) (m : ℕ) :
     notRootOfUnity_iff_genericUnits.mp fun k hk => (one_lt_pow₀ one_lt_two hk.ne').ne'
   let q : ℚˣ := Units.mk0 2 two_ne_zero
   obtain ⟨T, -⟩ := jones_markov_trace_closure q hq
-  have hV : IsJones q (stateSum q) := isJones_stateSum q (by norm_num [q])
+  have h2q : IsUnit ((q : ℚ) + (↑q⁻¹ : ℚ)) := by norm_num [q]
+  have huq : (q : ℚ) - (↑q⁻¹ : ℚ) ∈ nonZeroDivisors ℚ :=
+    (isUnit_sub_inv (q := q) hq).mem_nonZeroDivisors
+  have hV : IsJones q (stateSum q) := isJones_stateSum q h2q
   have hz : (q : ℚ) ^ 3 * Ring.inverse ((q : ℚ) ^ 2 + 1) = 8 / 5 := by
     rw [Ring.inverse_eq_inv']; norm_num [q]
   -- one factor for each generator
@@ -193,7 +196,7 @@ theorem runWord_ne_unknot (c : ℕ → Bool) (m : ℕ) :
       * (8 / 5 * coefA ((q : ℚ) - ↑q⁻¹) (c k) + coefB ((q : ℚ) - ↑q⁻¹) (c k)), ?_, ?_, ?_⟩
     · cases h : c k <;> norm_num [q, ex, h, pw, coefA, coefB]
     · cases h : c k <;> norm_num [q, ex, h, pw, coefA, coefB]
-    · rw [jones_eq_trace hV hq T, jones_eq_trace hV hq T, ht, hp,
+    · rw [jones_eq_trace hV h2q huq T, jones_eq_trace hV h2q huq T, ht, hp,
         show (q : ℚ) + (↑q⁻¹ : ℚ) = 5 / 2 by norm_num [q], pow_succ]
       ring
   have key : ∀ k, 0 < stateSum q (bc (runWord c k)) ∧ stateSum q (bc (runWord c k)) ≤ 1 := by
