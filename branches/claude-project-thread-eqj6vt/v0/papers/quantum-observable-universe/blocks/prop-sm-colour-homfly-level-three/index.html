@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "The colour point of the Ocneanu trace keeps three rows and the colour singlet",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant"
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "cites": [
     "references/wenzl1988",
@@ -120,14 +121,23 @@ together with the vanishing criterion for the principal Schur specialisation
 gives the full row cap at every level <code class="language-math math-inline">N \ge 1</code>: <code class="language-math math-inline">w_\mu(q, z_N) = 0</code> exactly when
 <code class="language-math math-inline">\mu</code> has more than <code class="language-math math-inline">N</code> rows.</p>
 <p>Items (1) and (2), and the identification <code class="language-math math-inline">z_{N+1} = q^{2N+1}/[N+1]_Q</code> of the parameter <code class="language-math math-inline">Q^{N+1}/(q[N+1]_Q)</code>, hold over a generic commutative ring.</p>
-<p><strong>Scope.</strong> The weight family is the Markov trace on the Hecke tower at Markov parameter <code class="language-math math-inline">z</code>; over a field with <code class="language-math math-inline">q</code> generic it
-is a Markov trace at every <code class="language-math math-inline">z</code>. In HOMFLY variables, level <code class="language-math math-inline">N</code> is the point
-<code class="language-math math-inline">a = q^N</code>. Two cited facts identify it as the trace that factors through the image of <code class="language-math math-inline">H_n(q)</code> in
-<code class="language-math math-inline">\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)</code>, the <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> commutant: Wenzl's weight
-formula <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, as restated by Orellana <span class="cite" data-keys="orellana1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/orellana1998/">Orellana 1999</a>]</span>, and the quantum Schur–Weyl
-decomposition
-<code class="language-math math-inline">(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda</code>
-<span class="cite" data-keys="crampe-poulain-dandecy2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/crampe-poulain-dandecy2020/">Crampé and Poulain d'Andecy 2020</a>]</span>. That identification is cited from the literature and used here as an input. At <code class="language-math math-inline">N = 3</code>
+<p><strong>The trace at level <code class="language-math math-inline">N</code> is the trace of the colour representation.</strong> The weight family is the Markov
+trace on the Hecke tower at Markov parameter <code class="language-math math-inline">z</code>; over a field with <code class="language-math math-inline">q</code> generic it
+is a Markov trace at every <code class="language-math math-inline">z</code>. In HOMFLY variables, level <code class="language-math math-inline">N</code> is the point <code class="language-math math-inline">a = q^N</code>.
+Let <code class="language-math math-inline">H_n(q)</code> act on <code class="language-math math-inline">(K^N)^{\otimes n}</code> through the Jimbo braiding, for a commutative ring <code class="language-math math-inline">K</code> in which <code class="language-math math-inline">q</code> and
+<code class="language-math math-inline">[N]_Q</code> are units. <em>Every Markov trace with parameter <code class="language-math math-inline">z_N</code> is the normalised weighted trace of this action, with weight
+<code class="language-math math-inline">q^{2b}</code> on the colour <code class="language-math math-inline">b = 0, \dots, N-1</code>. So an element of <code class="language-math math-inline">H_n(q)</code> that acts as zero lies in the radical of
+the trace.</em></p>
+<p>The reason is uniqueness. The weighted trace is invariant under conjugation, since the braiding commutes with the
+diagonal weight. Closing the last strand multiplies it by <code class="language-math math-inline">\sum_b q^{2b} = [N]_Q</code> when the strand is free, and by
+<code class="language-math math-inline">q^{2N-1}</code> when it carries the last generator, because the curl sum over <code class="language-math math-inline">b</code> telescopes to a value that does not depend
+on the colour of the remaining strand. After dividing by <code class="language-math math-inline">[N]_Q^n</code> these are the rules of a Markov trace with
+parameter <code class="language-math math-inline">q^{2N-1}/[N]_Q = z_N</code>. The rules determine the trace of every word by induction on the number of strands, so there is
+only one such trace.</p>
+<p>Over a field, with <code class="language-math math-inline">q</code> not a root of unity, this trace has Wenzl's weights <span class="cite" data-keys="wenzl1988 orellana1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/orellana1998/">Orellana 1999</a>]</span>, and
+the image of <code class="language-math math-inline">H_n(q)</code> in <code class="language-math math-inline">\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)</code> is the <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> commutant, with
+<code class="language-math math-inline">(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda</code> by
+<a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur–Weyl duality</a> <span class="cite" data-keys="crampe-poulain-dandecy2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/crampe-poulain-dandecy2020/">Crampé and Poulain d'Andecy 2020</a>]</span>. At <code class="language-math math-inline">N = 3</code>
 the surviving shapes at <code class="language-math math-inline">n = 3</code> are <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code> and <code class="language-math math-inline">(1,1,1)</code>, matching
 <code class="language-math math-inline">(K^3)^{\otimes 3} = \mathrm{Sym}^3 \oplus 2\cdot\mathrm{ad} \oplus \Lambda^3</code> of
 <a href="../../../../../en/quantum-observable-universe/#prop:sm-colour-schur-weyl-commutant">the three-strand commutant</a>. The colour singlet <code class="language-math math-inline">\Lambda^3</code>
@@ -142,7 +152,7 @@ is killed at the two-row point and kept at the three-row point.</p>
 <dt>label</dt><dd>prop:sm-colour-homfly-level-three</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The colour point of the Ocneanu trace keeps three rows and the colour singlet</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/orellana1998</li><li>references/crampe-poulain-dandecy2020</li></ul></dd>
 <dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>color</li><li>hecke</li><li>markov-trace</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows</dd>

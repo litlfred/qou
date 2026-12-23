@@ -22,7 +22,7 @@
   ],
   "label": "prop:li11-depth-reduction",
   "kind": "proposition",
-  "title": "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol",
+  "title": "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bloch-group-quotient-construction"
   ],
@@ -38,7 +38,7 @@
     "exterior-square",
     "lean-construction"
   ],
-  "leanRef": "qou:QOU.Li11DepthReduction.Li11Data.dehnSuslin₂_li11_reduction",
+  "leanRef": "qou:QOU.Li11DepthReduction.li11_depth_reduction_full",
   "text": "li11-depth-reduction.md",
   "leanSource": "li11-depth-reduction.lean",
   "provenance": "authored"
@@ -83,15 +83,24 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-li11-depth-reduction</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:li11-depth-reduction">en/quantum-observable-universe/#prop:li11-depth-reduction</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition E.13</span> <strong>Weight-2 depth reduction of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code> at the level of the symbol.</strong> <em>Use Goncharov's convention <code class="language-math math-inline">\mathrm{Li}_{1,1}(x, y) = \sum_{0 &#x3C; m &#x3C; n} x^m y^n/(mn)</code>, with the first argument on the smaller index. Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code>, <code class="language-math math-inline">1-y</code> and <code class="language-math math-inline">1-xy</code> are units. Write <code class="language-math math-inline">\delta[u] = u \wedge (1-u)</code> for the Dehn–Suslin map into <code class="language-math math-inline">R^\times \wedge_{\mathbb{Z}} R^\times</code>, and</em></p>
+<p><span class="fa-block-kind">Proposition E.13</span> <strong>Weight-2 depth reduction of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code>.</strong> <em>Use Goncharov's convention <code class="language-math math-inline">\mathrm{Li}_{1,1}(x, y) = \sum_{0 &#x3C; m &#x3C; n} x^m y^n/(mn)</code>, with the first argument on the smaller index, and let <code class="language-math math-inline">\mathrm{Li}_2</code> be the principal branch of the dilogarithm on <code class="language-math math-inline">\mathbb{C} \setminus [1, \infty)</code>.</em></p>
+<ol>
+<li><em>For complex <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code> with <code class="language-math math-inline">|y| &#x3C; 1</code> and <code class="language-math math-inline">|xy| &#x3C; 1</code>, none of the three arguments below lies on the cut, and</em></li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{Li}_{1,1}(x, y) \;=\; \mathrm{Li}_2\Bigl(\frac{y(x-1)}{1-y}\Bigr) - \mathrm{Li}_2\Bigl(\frac{y}{y-1}\Bigr) - \mathrm{Li}_2(xy).</code></pre>
+<p><em>For <code class="language-math math-inline">x \neq 0, 1</code> the total differential of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code> is</em></p>
+<pre><code class="language-math math-display">  d\,\mathrm{Li}_{1,1} = \log(1-y)\,d\log(1-x) + \log(1-xy)\bigl(d\log x - d\log(1-x)\bigr) + \log(1-xy)\,d\log(1-y).</code></pre>
+<ol start="2">
+<li><em>The same identity holds for formal power series in <code class="language-math math-inline">y</code> over any commutative <code class="language-math math-inline">\mathbb{Q}</code>-algebra <code class="language-math math-inline">A</code> and any <code class="language-math math-inline">x \in A</code>, with <code class="language-math math-inline">\frac{1}{1-y} = \sum_n y^n</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code>, <code class="language-math math-inline">1-y</code> and <code class="language-math math-inline">1-xy</code> are units. Write <code class="language-math math-inline">\delta[u] = u \wedge (1-u)</code> for the Dehn–Suslin map into <code class="language-math math-inline">R^\times \wedge_{\mathbb{Z}} R^\times</code>, and</em></li>
+</ol>
 <pre><code class="language-math math-display">  S(x,y) = (1-y)\wedge(1-x) + (1-xy)\wedge x - (1-xy)\wedge(1-x) + (1-xy)\wedge(1-y).</code></pre>
 <p><em>Then</em></p>
 <pre><code class="language-math math-display">  \delta\Bigl[\tfrac{y(x-1)}{1-y}\Bigr] - \delta\Bigl[\tfrac{y}{y-1}\Bigr] - \delta[xy]
   \;=\; S(x,y) + (-1)\wedge(1-xy),</code></pre>
 <p><em>and <code class="language-math math-inline">2\cdot\bigl((-1)\wedge(1-xy)\bigr) = 0</code>, so the identity is exact in <code class="language-math math-inline">R^\times \wedge R^\times \otimes \mathbb{Q}</code>.</em></p>
-<p><code class="language-math math-inline">S(x,y)</code> is the alternating symbol of <code class="language-math math-inline">\mathrm{Li}_{1,1}(x,y)</code>, and <code class="language-math math-inline">\delta[u]</code> is the alternating symbol of <code class="language-math math-inline">\mathrm{Li}_2(u)</code>. So the proposition is the symbol-level form of the classical weight-<code class="language-math math-inline">2</code> depth reduction</p>
-<pre><code class="language-math math-display">  \mathrm{Li}_{1,1}(x, y) \;=\; \mathrm{Li}_2\Bigl(\frac{y(x-1)}{1-y}\Bigr) - \mathrm{Li}_2\Bigl(\frac{y}{y-1}\Bigr) - \mathrm{Li}_2(xy), \qquad |x|, |y| &#x3C; 1,</code></pre>
-<p>which expresses the depth-<code class="language-math math-inline">2</code> function through the classical dilogarithm <span class="cite" data-keys="gangl2016-weight4">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gangl2016-weight4/">Gangl 2016</a>, §1.1, §3.1]</span>. The convention matters: with the arguments of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code> in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for <code class="language-math math-inline">\mathrm{Li}_{1,1}</code>, of the classical <code class="language-math math-inline">q = 1</code> counterpart of the generation step in <a href="../../../../../en/quantum-observable-universe/#conj:depth-2-identification-bloch-suslin">the depth-2 identification</a>.</p>
+<p>The first identity is the classical weight-<code class="language-math math-inline">2</code> depth reduction <span class="cite" data-keys="gangl2016-weight4">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gangl2016-weight4/">Gangl 2016</a>, §1.1, §3.1]</span>: it expresses the depth-<code class="language-math math-inline">2</code> function through the classical dilogarithm. The convention matters: with the arguments of <code class="language-math math-inline">\mathrm{Li}_{1,1}</code> in the other order the formula is false. The first two arguments can lie outside the unit disc, where the series of <code class="language-math math-inline">\mathrm{Li}_2</code> diverges, so there the branch is needed.</p>
+<p>Item 3 is the symbol of item 1. The four terms of <code class="language-math math-inline">S(x, y)</code> are the four terms of the total differential, each <code class="language-math math-inline">\log a\, d\log b</code> read as <code class="language-math math-inline">a \wedge b</code>, so <code class="language-math math-inline">S(x,y)</code> is the alternating symbol of <code class="language-math math-inline">\mathrm{Li}_{1,1}(x,y)</code>, as <code class="language-math math-inline">\delta[u]</code> is the alternating symbol of <code class="language-math math-inline">\mathrm{Li}_2(u)</code>. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for <code class="language-math math-inline">\mathrm{Li}_{1,1}</code>, of the classical <code class="language-math math-inline">q = 1</code> counterpart of the generation step in <a href="../../../../../en/quantum-observable-universe/#conj:depth-2-identification-bloch-suslin">the depth-2 identification</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -101,11 +110,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dl>
 <dt>label</dt><dd>prop:li11-depth-reduction</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Weight-2 depth reduction of $\mathrm{Li}_{1,1}$ at the level of the symbol</dd>
+<dt>title</dt><dd>Weight-2 depth reduction of $\mathrm{Li}_{1,1}$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bloch-group-quotient-construction</dd>
 <dt>cites</dt><dd><ul><li>references/gangl2016-weight4</li><li>references/goncharov1995</li><li>references/suslin1991</li></ul></dd>
 <dt>tags</dt><dd><ul><li>multiple-polylogarithm</li><li>depth-reduction</li><li>bloch-group</li><li>exterior-square</li><li>lean-construction</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Li11DepthReduction.Li11Data.dehnSuslin₂_li11_reduction</dd>
+<dt>leanRef</dt><dd>qou:QOU.Li11DepthReduction.li11_depth_reduction_full</dd>
 <dt>text</dt><dd>li11-depth-reduction.md</dd>
 <dt>leanSource</dt><dd>li11-depth-reduction.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

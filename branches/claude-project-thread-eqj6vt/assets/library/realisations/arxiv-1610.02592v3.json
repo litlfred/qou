@@ -150,27 +150,22 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 6,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QOU/MassTheory"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

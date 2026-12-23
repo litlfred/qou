@@ -75,6 +75,51 @@
     "truncated": false,
     "layer": "L1"
    }
+  },
+  {
+   "claim": "agt-v3-n1-p17-p#theorem:5.1",
+   "kind": "theorem",
+   "number": "5.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/TwistKnotColouredJones.lean",
+      "line": 367
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.TwistKnotColouredJones",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.TwistKnotColouredJones/QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot",
+     "description": {
+      "layer": "L2",
+      "text": "**The coloured Jones polynomial of every twist knot, over any commutative ring** (Masbaum 2003,\nTheorem 5.1). For every unit `a` of a commutative ring `R`, every `p ∈ ℤ` and every colour of dimension\n`N = m + 1`, the value at `q = a` of the coloured Jones polynomial of the diagram `twistKnot p` is\n`[N] Σ_{i<N} f_{p,i} {N+1}{N-1}⋯{N+i}{N-i}`, with `f_{p,i} = twistCoeff a p i`."
+     },
+     "usedBy": [
+      {
+       "label": "thm:coloured-jones-twist-knots",
+       "title": "The coloured Jones polynomial of every twist knot",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-twist-knots.ts",
+       "how": "formalises",
+       "href": "en/quantum-observable-universe/#thm:coloured-jones-twist-knots"
+      }
+     ]
+    }
+   ],
+   "pages": "17-20",
+   "section": "The colored Jones polynomial of twist knots",
+   "sectionFile": "sections/sec-005-5-the-colored-jones-polynomial-of-twist-knots.md",
+   "block": "thm-sec-005-01",
+   "excerpt": {
+    "text": "The colored Jones polynomial of the twist knot Kp is given by J′ Kp(N) = ∞ X n=0 fKp,n {N −n}{N −n + 1} · · · {N + n} {N} , (49) where fKp,n = an(n+3)/2c′ n,p . (The sum is actually ﬁnite, the terms with n ≥N being all zero.) Note that since c′ n,p is a Laurent polynomial in a, so are the coeﬃcients fKp,n. For example, for the ﬁgure eight knot K−1, we have fK−1,n = 1, and for the left- handed tref",
+    "truncated": true,
+    "layer": "L1"
+   }
   }
  ],
  "overview": {
@@ -167,53 +212,65 @@
    {
     "claim": "agt-v3-n1-p17-p#theorem:5.1",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "5.1",
     "pages": "17-20",
-    "block": "thm-sec-005-01"
+    "block": "thm-sec-005-01",
+    "lean": [
+     {
+      "name": "QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.TwistKnotColouredJones/QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 1,
+   "proved": 2,
    "stated": 1,
-   "paper-cited": 7,
+   "paper-cited": 6,
    "none": 1
   },
   "notListed": {
    "remark": 6
   },
   "citedBy": {
-   "files": 9,
+   "files": 15,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/QCalculus",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QCalculus"
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779d5c1a70f5d868736ec2e863b5a43fa98de613/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/f9c4329e8aeba8700995a568b5c996ef6e8ecdf0/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

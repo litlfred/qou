@@ -128,7 +128,7 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-681","label":"Operations (681)"},{"href":"#mcp-tools-31","label":"MCP tools (31)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-705","label":"Operations (705)"},{"href":"#mcp-tools-31","label":"MCP tools (31)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -230,10 +230,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <li><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/openapi.json"><code class="language-plaintext highlighter-rouge">openapi.json</code></a> — OpenAPI 3.1.0, one operation per Tool. Open it in Swagger UI or Redoc, or generate a client from it. The paths are the Tools’ call contracts, not HTTP endpoints: each operation’s <code class="language-plaintext highlighter-rouge">x-invoke</code> says how the Tool is really reached.</li>
   <li><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/mcp-tools.json"><code class="language-plaintext highlighter-rouge">mcp-tools.json</code></a> — the answer an MCP server gives to <code class="language-plaintext highlighter-rouge">tools/list</code>: each tool’s name, description and input schema, read from the registrar that serves it.</li>
 </ul>
-<h2 id="operations-681">
+<h2 id="operations-705">
   
   
-    <a href="#operations-681" class="anchor-heading" aria-labelledby="operations-681"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (681)
+    <a href="#operations-705" class="anchor-heading" aria-labelledby="operations-705"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (705)
   
   
 </h2>
@@ -652,6 +652,174 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <tr>
       <td><a id="compute-qa-word-provenance-survey"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/qou/compute-qa-word-provenance-survey/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-word-provenance-survey</code></a></td>
       <td>compute-QA: word-provenance survey (informational)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-arity-conflation-candidates"></a><a href="../qou/content-audit-arity-conflation-candidates/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-arity-conflation-candidates</code></a></td>
+      <td>List arity-conflation candidates</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-block-manifest-audit"></a><a href="../qou/content-audit-block-manifest-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-block-manifest-audit</code></a></td>
+      <td>Find blocks the pipeline cannot load</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-braid-word-closure-check"></a><a href="../qou/content-audit-braid-word-closure-check/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-braid-word-closure-check</code></a></td>
+      <td>Check braid words against their table columns</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-circular-anchor-audit"></a><a href="../qou/content-audit-circular-anchor-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-circular-anchor-audit</code></a></td>
+      <td>Find probes whose confirmation is a round trip</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-definition-clarity-audit"></a><a href="../qou/content-audit-definition-clarity-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-definition-clarity-audit</code></a></td>
+      <td>Audit definitions for clarity</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-ega-sga-remarks-audit"></a><a href="../qou/content-audit-ega-sga-remarks-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-ega-sga-remarks-audit</code></a></td>
+      <td>Audit the spine, exercises and remarks of pure-mathematics chapters</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-fence-close-check"></a><a href="../qou/content-audit-fence-close-check/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-fence-close-check</code></a></td>
+      <td>Find fenced blocks that are never closed</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-glued-macro-scan"></a><a href="../qou/content-audit-glued-macro-scan/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-glued-macro-scan</code></a></td>
+      <td>Find LaTeX commands glued to the next letter</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-lean-orphan-audit"></a><a href="../qou/content-audit-lean-orphan-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-lean-orphan-audit</code></a></td>
+      <td>List Lean modules outside the umbrella import</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-lean-vacuity-axiom-audit"></a><a href="../qou/content-audit-lean-vacuity-axiom-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-lean-vacuity-axiom-audit</code></a></td>
+      <td>Find vacuous Lean proofs and provable axioms</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-negative-voice-audience-audit"></a><a href="../qou/content-audit-negative-voice-audience-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-negative-voice-audience-audit</code></a></td>
+      <td>Find internal discussion in paper prose</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-paper-commentary-audit"></a><a href="../qou/content-audit-paper-commentary-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-paper-commentary-audit</code></a></td>
+      <td>Find audit commentary in paper prose</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-prefixless-ref-audit"></a><a href="../qou/content-audit-prefixless-ref-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-prefixless-ref-audit</code></a></td>
+      <td>Resolve references that have no kind prefix</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-agent-entry"></a><a href="../qou/content-audit-qa-agent-entry/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-qa-agent-entry</code></a></td>
+      <td>Record an agent’s QA verdict on a block</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-content-audit"></a><a href="../qou/content-audit-qa-content-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-qa-content-audit</code></a></td>
+      <td>Hold the content-QA counts to their baseline</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-evidence-audit"></a><a href="../qou/content-audit-qa-evidence-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-qa-evidence-audit</code></a></td>
+      <td>Find QA verdicts that cite no evidence</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-evidence-migrate"></a><a href="../qou/content-audit-qa-evidence-migrate/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-qa-evidence-migrate</code></a></td>
+      <td>Preview moving misfiled verdict reasons</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-flag-preservation-audit"></a><a href="../qou/content-audit-qa-flag-preservation-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-qa-flag-preservation-audit</code></a></td>
+      <td>Find QA flags cleared without a reason</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-superseded-block-lean-audit"></a><a href="../qou/content-audit-superseded-block-lean-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-superseded-block-lean-audit</code></a></td>
+      <td>Find Lean that still states a superseded form</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-trace-convention-audit"></a><a href="../qou/content-audit-trace-convention-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-trace-convention-audit</code></a></td>
+      <td>Find trace values that name no convention</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-audit"></a><a href="../qou/content-audit-voice-leak-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-voice-leak-audit</code></a></td>
+      <td>Find formalisation talk and names in prose</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-diff"></a><a href="../qou/content-audit-voice-leak-diff/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-voice-leak-diff</code></a></td>
+      <td>List the voice leaks a branch adds</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-ratchet"></a><a href="../qou/content-audit-voice-leak-ratchet/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-voice-leak-ratchet</code></a></td>
+      <td>Hold the voice-leak counts to their baseline</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-witness-substitution-audit"></a><a href="../qou/content-audit-witness-substitution-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/content-audit-witness-substitution-audit</code></a></td>
+      <td>Trace quoted numbers to a producer</td>
       <td>—</td>
       <td>—</td>
       <td>shell</td>

@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
+    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51359283242"
+    "run": "51386771627"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/continual-progress",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "continual-progress",
-      "title": "/continual-progress — trackable, always-PR'd, continually-committed work",
-      "description": "Make in-flight work trackable by others in real time — open a PR from the first commit, push small coherent increments continuously (never hoard uncommitted work), keep a live status checklist in the PR body, and post brief intent on the PR + any overlapping sibling PRs. Use on any multi-step or long-running task, especially when siblings/agents or the author may need to follow, cherry-pick, or take over mid-flight.",
+      "title": "Continual Progress (qou overlay)",
+      "description": "qou overlay of the cat-harness `continual-progress` skill: open the pull request at the first commit, push small steps and keep its checklist current. Holds only qou's links and its exception for math pull requests.",
       "instructionsPath": "skills/local/continual-progress.md",
-      "instructionLines": 84,
+      "instructionLines": 36,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

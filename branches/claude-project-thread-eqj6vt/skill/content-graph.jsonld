@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
+    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51359283242"
+    "run": "51386771627"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/content-graph",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "content-graph",
-      "title": "Content & Lean Subgraph Graph — Editorial & KG Organisation Skill",
-      "description": "Editorial & Lean Knowledge-Graph organisation skill — analyses (1) the prose/content block graph (`uses[]`, `interprets`, `proofs`, `examples`), (2) the chapter/section reading-order graph (`H1..H7`), and (3) the Lean 4 module & Two-Tier Reservoir `lean_lib` import DAG (`L1..L6` via `scripts/lean-kg-detangler.py` and `scripts/lean-best-practices-lint.py`). Produces actionable reorganisation suggestions and implements approved moves.",
+      "title": "Content and Lean Graph (qou overlay)",
+      "description": "qou overlay of the cat-harness `content-graph` skill: analyse how blocks, chapters and sections depend on one another and suggest moves. Holds only qou's Lean module graph rules (L1 to L6), its map from chapters to Lean subgraphs, its commands and the moves already made.",
       "instructionsPath": "skills/local/content-graph.md",
-      "instructionLines": 481,
+      "instructionLines": 139,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

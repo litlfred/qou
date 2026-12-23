@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
+    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51359283242"
+    "run": "51386771627"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/document-intake",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "document-intake",
-      "title": "Document Intake",
-      "description": "Process uploaded documents (PDFs, scans, LaTeX, WHO L1/L2 guidelines, etc.) from library/ into structured content objects. Handles OCR extraction, environment detection, structural analysis, and content-object generation. Supports multi-stage pipelines: raw upload → extracted text → structured blocks → .ts/.md content objects.",
+      "title": "Document intake (qou overlay)",
+      "description": "qou overlay of the folio-assistant-core `document-intake` skill: turn an uploaded or fetched document in library/ into structured content. Use when a paper, scan or guideline is added or a cited result needs its source. Holds only qou's folder, fetch routes, licence rule, ledger rows, Lean pages, usefulness report and re-scan rule.",
       "instructionsPath": "skills/local/document-intake.md",
-      "instructionLines": 522,
+      "instructionLines": 457,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
+    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51359283242"
+    "run": "51386771627"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/proof-simplifier",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "proof-simplifier",
-      "title": "Proof Simplifier",
-      "description": "Analyse small clusters (2–4) of connected proofs to find simplifications: shared lemmas, redundant constructions, factored abstractions, or shorter proof paths through the dependency graph.",
+      "title": "Proof Simplifier (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `proof-simplifier` skill: find simplifications in clusters of 2 to 4 connected proofs. Holds only qou's validation commands and the wall between archimedean and categorical blocks.",
       "instructionsPath": "skills/local/proof-simplifier.md",
-      "instructionLines": 205,
+      "instructionLines": 35,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

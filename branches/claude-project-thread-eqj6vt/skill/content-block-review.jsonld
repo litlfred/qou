@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
+    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51359283242"
+    "run": "51386771627"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/content-block-review",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "content-block-review",
-      "title": "Content Block Review",
-      "description": "Reviews existing content blocks for adherence to all requirements — structural integrity, Lean proof rules, cross-reference consistency, status accuracy, and naming conventions. Flags violations with actionable diagnostics.",
+      "title": "Content Block Review (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `content-block-review` skill: review content blocks for structure, Lean rules, cross-references, status and naming. Holds only the checks and severities qou adds: the three-way result status, the model rules and the `QOU.*` namespace.",
       "instructionsPath": "skills/local/content-block-review.md",
-      "instructionLines": 182,
+      "instructionLines": 46,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
