@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-23T04:11:42Z
+updated_at: 2026-12-23T06:00:46Z
 parent: qou-pcit
 ---
 
@@ -108,3 +108,11 @@ Remaining for Theorem 7.1: Kohno-Drinfeld for higher spin (qou-86jb, PR #17531 i
 
 ## 2026-12-23 - plan for the last step of Theorem 7.1
 `KZHolonomy.Cabling.ghostBlock_conj` (qou-86jb, branch claude/project-thread-ulzdgk 9b5f4b4afe8) holds for every d and every element of the span of the permutations, so it applies to the symmetrisers. Next: Kohno-Drinfeld for gl_k on S^{mu_1} C^k (x) ... (x) S^{mu_n} C^k, then the comparison with `weylOp_eq_columnR`.
+
+## 2026-12-23 - Theorem 7.1 PROVED for numerical q, every finite-dimensional sl_n-module, every n
+Local branch rmatrix-local (backup bundle in /mnt/project-files/quantum-group-lane/t3cm-wip/), not yet on GitHub: it waits behind the open card for the Drinfeld-Kohno PR.
+`KZHolonomy.casimir_weyl`: for q = e^{2 pi i kappa} not a root of unity, V a finite-dimensional module of sl_{m+1} and W one of U_q(sl_{m+1}) with the same weight multiplicities, one linear isomorphism V = W carries the monodromy of the Casimir connection with coupling kappa/2 to Lusztig's operators. Axioms: propext, Classical.choice, Quot.sound.
+This is stronger than the citation at a number q; the block colour-tube-monodromy-quantum-weyl states the version over C[[h]], which is not proved yet.
+Layers: `polynomial_weyl` (polynomials in a matrix with fixed row degrees, from Drinfeld-Kohno for gl_n), `DirectSumCancellation.cancel` (cancellation of a summand of finite length, not in Mathlib), `MatrixDominance`, `MatrixMinors`, `MatrixPrimitive` (highest weights in polynomials), `QuantumCasimir/Comparison`, `RowsComparison` (from polynomials to all modules).
+Plan for C[[h]]: (1) a family of intertwiners that is continuous at kappa = 0, with an invertible limit; the cable part comes from `exists_conj_cable` in the Banach algebra of continuous functions of kappa; (2) linear algebra (Artin-Rees) turns the family into a formal intertwiner; (3) complete reducibility over C[[h]] and the same comparison argument.
+Strangler notes: `conj_all` and `conj_of_big` replace any separate argument for symmetric powers or for sl_2; candidates to retire after the merge: the sl_2-only route in DrinfeldKohnoSl2.
