@@ -6,7 +6,7 @@ import MathlibExt.KanComplex.Eilenberg
 A map `p : X ⟶ Y` is a Kan fibration if every horn in `X` has a filler over a given filler of its image
 (`SSet.HornLifting`, in terms of faces). Let `x` be a vertex of `X`, let `y` be its image and let `F`
 be the fibre over `y`. For Kan complexes `X` and `Y` this file has the boundary homomorphism
-`∂ : π_(n+2)(Y, y) → π_(n+1)(F, x)` (`SSet.boundary`) and proves that the sequence
+`∂ : π_(n+2)(Y, y) → π_(n+1)(F, x)` (`SSet.KanPi.boundary`) and proves that the sequence
 
 `… → π_(n+2)(X) → π_(n+2)(Y) → π_(n+1)(F) → π_(n+1)(X) → π_(n+1)(Y)`
 
@@ -216,7 +216,7 @@ theorem IsBoundary.isProd [HornLifting p] {s s' s'' : Sphere (p.app _ x) (n + 1)
 variable (p x n) [HornFilling Y] [HornLifting p]
 
 /-- **The boundary homomorphism** `π_(n+2)(Y) → π_(n+1)(F)` of a Kan fibration. -/
-noncomputable def boundary : KanPi (p.app _ x) (n + 1) →* KanPi (fibreVertex p x) n :=
+noncomputable def KanPi.boundary : KanPi (p.app _ x) (n + 1) →* KanPi (fibreVertex p x) n :=
   MonoidHom.mk' (Quotient.lift (s := Sphere.setoid _ (n + 1))
     (fun s => KanPi.mk (IsBoundary.exists s).choose) fun s s' h => KanPi.mk_eq.mpr
       ((IsBoundary.exists s).choose_spec.isProd IsBoundary.one (IsBoundary.exists s').choose_spec h))
@@ -230,8 +230,8 @@ noncomputable def boundary : KanPi (p.app _ x) (n + 1) →* KanPi (fibreVertex p
 
 variable {p x n}
 
-theorem boundary_mk {s : Sphere (p.app _ x) (n + 1)} {b : Sphere (fibreVertex p x) n}
-    (h : IsBoundary s b) : boundary p x n (KanPi.mk s) = KanPi.mk b :=
+theorem KanPi.boundary_mk {s : Sphere (p.app _ x) (n + 1)} {b : Sphere (fibreVertex p x) n}
+    (h : IsBoundary s b) : KanPi.boundary p x n (KanPi.mk s) = KanPi.mk b :=
   KanPi.mk_eq.mpr ((IsBoundary.exists s).choose_spec.isProd IsBoundary.one h
     (Sphere.IsProd.mul_one s))
 
@@ -283,7 +283,7 @@ theorem exact_fibre : (KanPi.map p x n).ker = (fibreMap p x n).range := by
     exact congrArg KanPi.mk (Subtype.ext (mem_fibre.mp b.1.2))
 
 /-- **Exactness at the homotopy groups of the fibre.** -/
-theorem exact_boundary_right : (fibreMap p x n).ker = (boundary p x n).range := by
+theorem exact_boundary_right : (fibreMap p x n).ker = (KanPi.boundary p x n).range := by
   ext b
   constructor
   · intro hb
@@ -293,7 +293,7 @@ theorem exact_boundary_right : (fibreMap p x n).ker = (boundary p x n).range := 
     have h₁ : ∀ i < n + 2, face i z = pt x (n + 1) := fun i hi =>
       (hz i (by omega)).trans (congrArg Subtype.val (if_neg (by omega)))
     have h₂ : face (n + 2) z = b.1.1 := (hz _ (by omega)).trans (congrArg Subtype.val (if_pos rfl))
-    refine ⟨KanPi.mk (Sphere.ofFaces (p.app _ z) fun i hi => ?_), boundary_mk ⟨z, rfl, h₁, h₂⟩⟩
+    refine ⟨KanPi.mk (Sphere.ofFaces (p.app _ z) fun i hi => ?_), KanPi.boundary_mk ⟨z, rfl, h₁, h₂⟩⟩
     rw [← app_face]
     by_cases h : i = n + 2
     · rw [h, h₂]
@@ -302,7 +302,7 @@ theorem exact_boundary_right : (fibreMap p x n).ker = (boundary p x n).range := 
   · rintro ⟨s, rfl⟩
     obtain ⟨s, rfl⟩ := KanPi.mk_surjective s
     obtain ⟨b, z, hz, h₁, h₂⟩ := IsBoundary.exists s
-    rw [boundary_mk ⟨z, hz, h₁, h₂⟩]
+    rw [KanPi.boundary_mk ⟨z, hz, h₁, h₂⟩]
     refine (Sphere.bounds_last_two.mp (Sphere.bounds_iff_face.mpr ⟨z, fun j hj => ?_⟩) :
       KanPi.mk (Sphere.map (fibre p (p.app _ x)).ι b) = KanPi.mk 1)
     by_cases h : j = n + 2
@@ -312,13 +312,13 @@ theorem exact_boundary_right : (fibreMap p x n).ker = (boundary p x n).range := 
       split_ifs <;> rfl
 
 /-- **Exactness at the homotopy groups of `Y`.** -/
-theorem exact_boundary_left : (boundary p x n).ker = (KanPi.map p x (n + 1)).range := by
+theorem exact_boundary_left : (KanPi.boundary p x n).ker = (KanPi.map p x (n + 1)).range := by
   ext s
   constructor
   · intro hs
     obtain ⟨s, rfl⟩ := KanPi.mk_surjective s
     obtain ⟨b, z, hz, h₁, h₂⟩ := IsBoundary.exists s
-    have hb : KanPi.mk b = 1 := (boundary_mk ⟨z, hz, h₁, h₂⟩).symm.trans hs
+    have hb : KanPi.mk b = 1 := (KanPi.boundary_mk ⟨z, hz, h₁, h₂⟩).symm.trans hs
     obtain ⟨w, hw⟩ := Sphere.bounds_iff_face.mp (Sphere.bounds_last hb)
     have hw₁ : ∀ i < n + 2, face i w.1 = pt x (n + 1) := fun i hi =>
       (congrArg Subtype.val (hw i (by omega))).trans
@@ -364,7 +364,7 @@ theorem exact_boundary_left : (boundary p x n).ker = (KanPi.map p x (n + 1)).ran
           exact app_pt p x _
   · rintro ⟨a, rfl⟩
     obtain ⟨a, rfl⟩ := KanPi.mk_surjective a
-    exact boundary_mk ⟨a.1, rfl, fun i _ => a.face_val i, a.face_val _⟩
+    exact KanPi.boundary_mk ⟨a.1, rfl, fun i _ => a.face_val i, a.face_val _⟩
 
 end Boundary
 
