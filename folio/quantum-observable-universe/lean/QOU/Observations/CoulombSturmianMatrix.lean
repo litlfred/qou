@@ -97,7 +97,7 @@ theorem weak_form {P : R[X]} (h : RadialCoulomb ν p b P) {J : R[X] →+ R}
 theorem energy_comm (J : R[X] →+ R) (P Q : R[X]) : energy ν p J P Q = energy ν p J Q P := by
   rw [energy, energy, mul_comm (theta ν p P), mul_comm P Q]
 
-section Matrix
+section MatrixElements
 
 variable {J : R[X] →+ R}
 
@@ -200,6 +200,6 @@ theorem hamiltonian_ne (hJ : IsRadialIntegral (2 * ν - 2) (2 * p) J) {m n : ℕ
     hamiltonian ν p b (p ^ 2) J (lag ν p n) (lag ν p m) = 0 := by
   rw [hamiltonian_apply hJ, coulomb_ne hJ h]; ring
 
-end Matrix
+end MatrixElements
 
 end QOU.Observations.CoulombRadialLadder
