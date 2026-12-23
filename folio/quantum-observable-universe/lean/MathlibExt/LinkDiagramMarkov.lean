@@ -1146,6 +1146,133 @@ theorem loc_braid (i j : Fin m) (hj : j.val = i.val + 1) :
     simp only [Code.ofXs, Code.map, triR, Multiset.insert_eq_cons, Multiset.map_cons,
       Multiset.map_singleton, Multiset.map_zero, Crossing.map, s0, s1, s2, t0, t1, t2, xT, xB, yT, yB]
 
+/-! ### Closures of words -/
+
+omit [DecidableEq E] in
+theorem occurs_ic {t : ℤ} {top bot : Fin (m + 1) → E} {e : E} (h : (ic t top bot).Occurs e) :
+    ∃ p, e = top p ∨ e = bot p := by
+  rcases h with ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+  · simp [ic, cd] at h
+  · simp only [ic, cd, Multiset.mem_map] at hj
+    obtain ⟨p, _, rfl⟩ := hj
+    exact ⟨p, by tauto⟩
+
+/-- The canonical rows of a word with `n` levels. -/
+def can (n : ℕ) (k : ℕ) (p : Fin (m + 1)) : Fin (n + 1) × Fin (m + 1) := (⟨min k n, by omega⟩, p)
+
+/-- The closure of a word with its canonical rows. -/
+def cc (w : List (Option (Fin m × Bool))) : Code (Fin (w.length + 1) × Fin (m + 1)) :=
+  clo w (can w.length)
+
+/-- Two words have **equivalent closures**. -/
+def CloEq (w w' : List (Option (Fin m × Bool))) : Prop :=
+  ReidemeisterEquiv.{0} ⟨_, cc w⟩ ⟨_, cc w'⟩
+
+theorem cloEq_equivalence : Equivalence (CloEq (m := m)) :=
+  ⟨fun _ => ReidemeisterEquiv.refl _, fun h => h.symm, fun h h' => h.trans h'⟩
+
+/-- **A closure does not depend on the names of its rows.** -/
+theorem cc_embed {F : Type} [Fintype F] [DecidableEq F] (w : List (Option (Fin m × Bool)))
+    (ρ : ℕ → Fin (m + 1) → F)
+    (hinj : ∀ k k' p p', k ≤ w.length → k' ≤ w.length → ρ k p = ρ k' p' → k = k' ∧ p = p') :
+    ReidemeisterEquiv ⟨_, cc w⟩ ⟨F, clo w ρ⟩ := by
+  let f : Fin (w.length + 1) × Fin (m + 1) → F := fun kp => ρ kp.1 kp.2
+  have hf : Function.Injective f := by
+    rintro ⟨k, p⟩ ⟨k', p'⟩ e
+    obtain ⟨e1, e2⟩ := hinj k k' p p' (by omega) (by omega) e
+    exact Prod.ext (Fin.ext e1) e2
+  refine (ReidemeisterEquiv.of_move (Move.embed ⟨f, hf⟩ (cc w))).trans (.of_eq (.refl _) rfl ?_)
+  have hc : ∀ k ≤ w.length, f ∘ can w.length k = ρ k := fun k hk => funext fun p => by
+    simp only [Function.comp_apply, f, can, Nat.min_eq_left hk]
+  simp only [cc, clo, map_add, wc_map, ic_map]
+  show wc w (fun k => f ∘ can w.length k) + ic 1 (f ∘ can w.length w.length) (f ∘ can w.length 0) = _
+  rw [wc_congr w (σ := ρ) fun k hk => hc k hk, hc _ le_rfl, hc 0 (Nat.zero_le _)]
+
+/-- The rows of `u ++ w' ++ v`: those outside `w'` are the rows of `u ++ w ++ v`, those inside are new. -/
+def spl (L a n n' : ℕ) (k : ℕ) (p : Fin (m + 1)) :
+    (Fin (L + 1) × Fin (m + 1)) ⊕ (Fin (n' + 1) × Fin (m + 1)) :=
+  if k < a + n' then (if k ≤ a then .inl (can L k p) else .inr (can n' (k - a) p))
+  else .inl (can L (k - n' + n) p)
+
+/-- **Local moves act inside closures.** -/
+theorem loc_clo (u w w' v : List (Option (Fin m × Bool))) (hw : 0 < w.length) (hw' : 0 < w'.length)
+    (h : Loc.{0} w w') :
+    CloEq (u ++ w ++ v) (u ++ w' ++ v) := by
+  set a := u.length with ha
+  set n := w.length with hn
+  set n' := w'.length with hn'
+  set b := v.length with hb
+  set L := a + n + b with hLd
+  have hL : (u ++ w ++ v).length = L := by simp only [List.length_append]; omega
+  have hL' : (u ++ w' ++ v).length = a + n' + b := by simp only [List.length_append]; omega
+  let ρ : ℕ → Fin (m + 1) → (Fin (L + 1) × Fin (m + 1)) ⊕ (Fin (n' + 1) × Fin (m + 1)) :=
+    fun k p => .inl (can L k p)
+  let ρ' := spl (m := m) L a n n'
+  have i1 := cc_embed (u ++ w ++ v) ρ (by
+    intro k k' p p' hk hk' e
+    rw [hL] at hk hk'
+    simp only [ρ, can, Sum.inl.injEq, Prod.mk.injEq, Fin.mk.injEq] at e
+    exact ⟨by omega, e.2⟩)
+  have i2 := cc_embed (u ++ w' ++ v) ρ' (by
+    intro k k' p p' hk hk' e
+    rw [hL'] at hk hk'
+    simp only [ρ', spl, can] at e
+    split_ifs at e <;> simp only [Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, Prod.mk.injEq,
+      Fin.mk.injEq] at e <;> exact ⟨by omega, e.2⟩)
+  refine i1.trans (ReidemeisterEquiv.trans ?_ i2.symm)
+  set R := wc u ρ + wc v (sh ρ (a + n)) + ic 1 (ρ L) (ρ 0)
+  have eu : wc u ρ' = wc u ρ := wc_congr u fun k hk => funext fun p => by
+    simp only [ρ', ρ, spl, if_pos (show k < a + n' by omega), if_pos (show k ≤ a from hk)]
+  have ev : wc v (sh ρ' (a + n')) = wc v (sh ρ (a + n)) := wc_congr v fun k hk => funext fun p => by
+    simp only [sh, ρ', ρ, spl, if_neg (show ¬ a + n' + k < a + n' by omega),
+      show a + n' + k - n' + n = a + n + k by omega]
+  have eL : ρ' (a + n' + b) = ρ L := funext fun p => by
+    simp only [ρ', ρ, spl, if_neg (show ¬ a + n' + b < a + n' by omega),
+      show a + n' + b - n' + n = L by omega]
+  have e0 : ρ' 0 = ρ 0 := funext fun p => by
+    simp only [ρ', ρ, spl, if_pos (show 0 < a + n' by omega), if_pos (Nat.zero_le a)]
+  have d1 : clo (u ++ w ++ v) ρ = R + wc w (sh ρ a) := by
+    rw [clo, wc_append, wc_append, hL]
+    simp only [List.length_append]
+    exact code_ext (by simp [R]; abel) (by simp [R]; abel)
+  have d2 : clo (u ++ w' ++ v) ρ' = R + wc w' (sh ρ' a) := by
+    rw [clo, wc_append, wc_append, hL']
+    simp only [List.length_append]
+    rw [eu, ev, eL, e0]
+    exact code_ext (by simp [R]; abel) (by simp [R]; abel)
+  rw [d1, d2]
+  have hRρ : ∀ e, R.Occurs e → ∃ k p, (k ≤ a ∨ a + n ≤ k) ∧ k ≤ L ∧ e = ρ k p := by
+    intro e he
+    rw [occurs_add, occurs_add] at he
+    rcases he with (he | he) | he
+    · obtain ⟨k, p, hk, rfl⟩ := occurs_wc he
+      exact ⟨k, p, .inl hk, by omega, rfl⟩
+    · obtain ⟨k, p, hk, rfl⟩ := occurs_wc he
+      exact ⟨a + n + k, p, .inr (by omega), by omega, rfl⟩
+    · obtain ⟨p, rfl | rfl⟩ := occurs_ic he
+      exacts [⟨L, p, .inr (by omega), le_rfl, rfl⟩, ⟨0, p, .inl (Nat.zero_le _), Nat.zero_le _, rfl⟩]
+  refine h _ R (sh ρ a) (sh ρ' a) ⟨?_, ?_⟩ ⟨?_, ?_⟩ ?_ ?_
+  · intro k k' p p' hk hk' e
+    simp only [sh, ρ, can, Sum.inl.injEq, Prod.mk.injEq, Fin.mk.injEq] at e
+    exact ⟨by omega, e.2⟩
+  · intro k p hk hkn he
+    obtain ⟨k', p', hk', hkL, e⟩ := hRρ _ he
+    simp only [sh, ρ, can, Sum.inl.injEq, Prod.mk.injEq, Fin.mk.injEq] at e
+    omega
+  · intro k k' p p' hk hk' e
+    simp only [sh, ρ', spl, can] at e
+    split_ifs at e <;> simp only [Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, Prod.mk.injEq,
+      Fin.mk.injEq] at e <;> exact ⟨by omega, e.2⟩
+  · intro k p hk hkn he
+    obtain ⟨k', p', _, _, e⟩ := hRρ _ he
+    simp only [sh, ρ', ρ, spl, if_pos (show a + k < a + n' by omega),
+      if_neg (show ¬ a + k ≤ a by omega), reduceCtorEq] at e
+  · funext p
+    simp only [sh, ρ', ρ, spl, if_pos (show a + 0 < a + n' by omega), if_pos (show a + 0 ≤ a by omega)]
+  · funext p
+    show spl L a n n' (a + n') p = Sum.inl (can L (a + n) p)
+    rw [spl, if_neg (lt_irrefl _), Nat.add_sub_cancel]
+
 end Markov
 
 end PLDiagram
