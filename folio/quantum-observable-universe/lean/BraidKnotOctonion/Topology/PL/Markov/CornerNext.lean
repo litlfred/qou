@@ -129,11 +129,10 @@ theorem Corner.tet₂ (h : Corner R a b m d z) (hR : R.Finite) (hL : L.IsBraided
   obtain ⟨θ, hθ, H⟩ := exists_thin (isClosed_edges hR) (disjoint_left.2 fun y hy hy' => by
     obtain ⟨f, hf, hy'⟩ := mem_iUnion₂.1 hy'
     exact h.near2 f hf y hy hy')
-  have c1 : Continuous fun ε => turn d (pt b z ε) := by unfold turn pt; fun_prop
-  have c2 : Continuous fun ε => turn (pt b z ε) m := by unfold turn pt; fun_prop
   obtain ⟨ε, ⟨⟨q1, q2⟩, q3⟩, h0, h1⟩ :=
-    (((ev_pos c1 (by simpa using t5)).and (ev_pos c2 (by simpa using t3))).and (ev_dist b z hθ)).and
+    (((ev_pos (f := fun ε => turn d (pt b z ε)) (by unfold turn pt; fun_prop) (by simpa using t5)).and (ev_pos (f := fun ε => turn (pt b z ε) m) (by unfold turn pt; fun_prop) (by simpa using t3))).and (ev_dist b z hθ)).and
       (Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)) |>.exists
+  beta_reduce at q1 q2
   have eP : bc b a m d ![1 - ε * (α + β + γ), ε * α, ε * β, ε * γ] = pt b z ε := by
     rw [hz]; simp only [bc, pt, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; module
   have hP : Sum1 ![1 - ε * (α + β + γ), ε * α, ε * β, ε * γ] := by

@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearOfContinuous
 import BraidKnotOctonion.Topology.PL.Markov.Reduce
 
 set_option autoImplicit false
@@ -70,12 +71,14 @@ lemma eventually_poly {P : Polynomial ℝ} (hP : P ≠ 0) : ∀ᶠ t in 𝓝[>] 
 /-- The point `v + (t, t², t³)`. -/
 def curve (v : Fin 3 → ℝ) (t : ℝ) : Fin 3 → ℝ := ![v 0 + t, v 1 + t ^ 2, v 2 + t ^ 3]
 
-lemma continuous_curve (v : Fin 3 → ℝ) : Continuous (curve v) := by
-  refine continuous_pi fun i => ?_
-  fin_cases i <;> simp only [curve] <;> simp <;> fun_prop
-
 lemma curve_zero (v : Fin 3 → ℝ) : curve v 0 = v := by
   funext i; fin_cases i <;> simp [curve]
+
+lemma near_curve (v : Fin 3 → ℝ) {P : (Fin 3 → ℝ) → Prop} (h : ∀ᶠ y in 𝓝 v, P y) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), P (curve v t) := by
+  refine nhdsWithin_le_nhds (near_of_continuous (f := curve v) ?_ (by rwa [curve_zero]))
+  refine continuous_pi fun i => ?_
+  fin_cases i <;> simp only [curve] <;> simp <;> fun_prop
 
 /-- **The curve leaves every plane at once.** -/
 theorem eventually_plane (v : Fin 3 → ℝ) (c₀ c₁ c₂ d : ℝ) (h : c₀ ≠ 0 ∨ c₁ ≠ 0 ∨ c₂ ≠ 0) :
@@ -245,18 +248,16 @@ lemma near_seg {a b a' b' z : Fin 3 → ℝ} {ε : ℝ} (ha : dist a' a < ε) (h
   module
 
 /-- **Disjoint segments stay disjoint** when their ends move a little. -/
-lemma eventually_disjoint_seg {X : Type*} [TopologicalSpace X] {x₀ : X} {a b c d : X → Fin 3 → ℝ}
-    (ha : Continuous a) (hb : Continuous b) (hc : Continuous c) (hd : Continuous d)
-    (h : Disjoint (segment ℝ (a x₀) (b x₀)) (segment ℝ (c x₀) (d x₀))) :
-    ∀ᶠ x in 𝓝 x₀, Disjoint (segment ℝ (a x) (b x)) (segment ℝ (c x) (d x)) := by
-  have hcp : IsCompact (segment ℝ (a x₀) (b x₀)) := by
-    rw [← convexHull_pair]; exact Set.Finite.isCompact_convexHull (by simp)
-  have hcl : IsClosed (segment ℝ (c x₀) (d x₀)) := by
-    rw [← convexHull_pair]; exact (Set.Finite.isCompact_convexHull (by simp)).isClosed
+lemma eventually_disjoint_seg {a b c d : Fin 3 → ℝ} (h : Disjoint (segment ℝ a b) (segment ℝ c d)) :
+    ∀ᶠ q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) in 𝓝 (a, b, c, d),
+      Disjoint (segment ℝ q.1 q.2.1) (segment ℝ q.2.2.1 q.2.2.2) := by
+  have hcp := (Set.toFinite {a, b}).isCompact_convexHull
+  have hcl := ((Set.toFinite {c, d}).isCompact_convexHull).isClosed
+  rw [convexHull_pair] at hcp hcl
   obtain ⟨δ, hδ, h'⟩ := h.exists_thickenings hcp hcl
-  have ev : ∀ {f : X → Fin 3 → ℝ}, Continuous f → ∀ᶠ x in 𝓝 x₀, dist (f x) (f x₀) < δ :=
-    fun hf => (hf.tendsto x₀).eventually (Metric.ball_mem_nhds _ hδ)
-  filter_upwards [ev ha, ev hb, ev hc, ev hd] with x h1 h2 h3 h4
+  filter_upwards [Metric.ball_mem_nhds (a, b, c, d) hδ] with q hq
+  simp only [Metric.mem_ball, Prod.dist_eq, max_lt_iff] at hq
+  obtain ⟨h1, h2, h3, h4⟩ := hq
   refine disjoint_left.2 fun z hz hz' => ?_
   obtain ⟨y, hy, hy'⟩ := near_seg h1 h2 hz
   obtain ⟨y₂, hy₂, hy₂'⟩ := near_seg h3 h4 hz'
@@ -270,30 +271,30 @@ def Pos (σ : Equiv.Perm I) (V : I → Fin 3 → ℝ) : Prop := ∀ i, 0 < turn 
 theorem Sys.eventually (h : Sys σ V) (hV : Pos σ V) :
     ∃ ε > 0, ∀ W : I → Fin 3 → ℝ, (∀ i, dist (W i) (V i) < ε) → Sys σ W ∧ Pos σ W := by
   haveI := Fintype.ofFinite I
-  have cv : ∀ i, Continuous fun W : I → Fin 3 → ℝ => W i := fun i => continuous_apply i
   have h1 : ∀ᶠ W in 𝓝 V, ∀ i, Disjoint (segment ℝ (W i - W (σ i)) (W (σ i) - W (σ (σ i))))
       (segment ℝ (0 : Fin 3 → ℝ) 0) := by
-    refine Filter.eventually_all.2 fun i => eventually_disjoint_seg ((cv _).sub (cv _))
-      ((cv _).sub (cv _)) continuous_const continuous_const ?_
+    refine Filter.eventually_all.2 fun i => near_of_continuous (x₀ := V)
+      (f := fun W : I → Fin 3 → ℝ => (W i - W (σ i), W (σ i) - W (σ (σ i)), (0 : Fin 3 → ℝ),
+        (0 : Fin 3 → ℝ))) (by fun_prop) (eventually_disjoint_seg ?_)
     rw [segment_same, disjoint_singleton_right]
     exact h.direction i
   have h2 : ∀ᶠ W in 𝓝 V, ∀ i j, i ≠ j → σ i ≠ j → σ j ≠ i →
       Disjoint (segment ℝ (W i) (W (σ i))) (segment ℝ (W j) (W (σ j))) := by
     refine Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => ?_
     by_cases hc : i ≠ j ∧ σ i ≠ j ∧ σ j ≠ i
-    · filter_upwards [eventually_disjoint_seg (x₀ := V) (cv i) (cv (σ i)) (cv j) (cv (σ j))
-        (disjoint_left.2 fun z hz hz' => by
+    · filter_upwards [near_of_continuous (x₀ := V)
+        (f := fun W : I → Fin 3 → ℝ => (W i, W (σ i), W j, W (σ j))) (by fun_prop)
+        (eventually_disjoint_seg (disjoint_left.2 fun z hz hz' => by
           rcases EdgeSystem.meet h hc.1 hz hz' with ⟨h3, h4⟩ | ⟨h3, h4⟩
           · exact hc.2.1 (EdgeSystem.start_injective h (h3.symm.trans h4))
-          · exact hc.2.2 (EdgeSystem.start_injective h (h4.symm.trans h3)))] with W hW _ _ _
+          · exact hc.2.2 (EdgeSystem.start_injective h (h4.symm.trans h3))))] with W hW _ _ _
       exact hW
     · filter_upwards with W h3 h4 h5
       exact absurd ⟨h3, h4, h5⟩ hc
   have h3 : ∀ᶠ W in 𝓝 V, Pos σ W := by
     refine Filter.eventually_all.2 fun i => ?_
-    have hc : Continuous fun W : I → Fin 3 → ℝ => turn (W i) (W (σ i)) := by
-      unfold turn; fun_prop
-    exact continuousAt_const.eventually_lt hc.continuousAt (hV i)
+    exact near_of_continuous (f := fun W : I → Fin 3 → ℝ => turn (W i) (W (σ i))) (P := (0 < ·))
+      (by unfold turn; fun_prop) (lt_mem_nhds (hV i))
   obtain ⟨ε, hε, H⟩ := Metric.eventually_nhds_iff.1 ((h1.and h2).and h3)
   refine ⟨ε, hε, fun W hW => ?_⟩
   obtain ⟨⟨k1, k2⟩, k3⟩ := H ((dist_pi_lt_iff hε).2 hW)
@@ -557,21 +558,18 @@ lemma exists_ahead (hp : 0 < turn u v) {ε : ℝ} (hε : 0 < ε) : ∃ c₀, dis
     have h0 : u 0 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
     have h1 : u 1 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
     unfold turn at hp; rw [h0, h1] at hp; simp at hp
-  have hc : Continuous fun s : ℝ => u + s • ![-u 1, u 0, 0] := by fun_prop
   have h1 : ∀ᶠ s in 𝓝[>] (0 : ℝ), dist (u + s • ![-u 1, u 0, 0]) u < ε := by
-    refine nhdsWithin_le_nhds ?_
-    have := hc.tendsto 0
-    simp only [zero_smul, add_zero] at this
-    exact this.eventually (Metric.ball_mem_nhds _ hε)
+    refine nhdsWithin_le_nhds (near_of_continuous (f := fun s : ℝ => u + s • ![-u 1, u 0, 0])
+      (P := fun y => dist y u < ε) (by fun_prop) ?_)
+    simp only [zero_smul, add_zero]
+    exact Metric.ball_mem_nhds _ hε
   obtain ⟨s, h1, h2⟩ := (h1.and self_mem_nhdsWithin).exists
   refine ⟨_, h1, ?_⟩
-  have hc' : Continuous fun y : Fin 3 → ℝ => turn y (u + s • ![-u 1, u 0, 0]) := by
-    unfold turn; fun_prop
-  refine continuousAt_const.eventually_lt hc'.continuousAt ?_
+  refine near_of_continuous (f := fun y : Fin 3 → ℝ => turn y (u + s • ![-u 1, u 0, 0]))
+    (P := (0 < ·)) (by unfold turn; fun_prop) (lt_mem_nhds ?_)
   have : turn u (u + s • ![-u 1, u 0, 0]) = s * (u 0 ^ 2 + u 1 ^ 2) := by
     simp [turn]; ring
-  rw [this]
-  exact mul_pos h2 hn
+  exact lt_of_lt_of_eq (mul_pos h2 hn) this.symm
 
 /-- **Moving one vertex.** -/
 theorem good_move {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) (hV : ∀ i, dist (V i) (V₀ i) < ε)
@@ -592,14 +590,12 @@ theorem good_move {V₀ : I → Fin 3 → ℝ} {ε : ℝ} (hB : Box σ V₀ ε) 
   -- a point ahead of both positions, in general position for both
   have g1 := eventually_generic (hS.1.ne k) (hS.1.ne (σ k)) c₀
   have g2 := eventually_generic (hS'.1.ne k) (hS'.1.ne (σ k)) c₀
-  have g0 := (continuous_curve c₀).tendsto 0
-  rw [curve_zero] at g0
   have g3 : ∀ᶠ t in 𝓝[>] (0 : ℝ), dist (curve c₀ t) (V₀ (σ k)) < ε :=
-    nhdsWithin_le_nhds (g0.eventually (Metric.isOpen_ball.mem_nhds hc))
+    near_curve c₀ (Metric.isOpen_ball.mem_nhds hc)
   have g4 : ∀ y : Fin 3 → ℝ, 0 < turn y c₀ → ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < turn y (curve c₀ t) := by
     intro y hy
-    have hc : Continuous fun z : Fin 3 → ℝ => turn y z := by unfold turn; fun_prop
-    exact nhdsWithin_le_nhds (g0.eventually (continuousAt_const.eventually_lt hc.continuousAt hy))
+    exact near_curve c₀ (near_of_continuous (f := fun z : Fin 3 → ℝ => turn y z) (P := (0 < ·))
+      (by unfold turn; fun_prop) (lt_mem_nhds hy))
   obtain ⟨t, ⟨h3, h4⟩, h5, h6, h7⟩ := ((g1.and g2).and (g3.and ((g4 _ h1).and (g4 _ h2)))).exists
   set c := curve c₀ t
   obtain ⟨M, hM⟩ := (hB _ (near h5)).1.exists_link

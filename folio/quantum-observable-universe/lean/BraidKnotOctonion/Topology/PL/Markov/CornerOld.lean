@@ -218,22 +218,20 @@ theorem Corner.tet₁ (h : Corner R a b m d z) (hR : R.Finite) (hL : L.IsBraided
   obtain ⟨θ, hθ, H⟩ := exists_thin (isClosed_edges hR) (disjoint_left.2 fun y hy hy' => by
     obtain ⟨f, hf, hy'⟩ := mem_iUnion₂.1 hy'
     exact h.near2 f hf y hy hy')
-  have c1 : Continuous fun ε => turn d (pt b a ε) := by unfold turn pt; fun_prop
-  have c2 : Continuous fun ε => turn (pt b a ε) m := by unfold turn pt; fun_prop
-  have dbl : Tendsto (fun ε : ℝ => 2 * ε) (𝓝[>] 0) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-    · have : Tendsto (fun ε : ℝ => 2 * ε) (𝓝 0) (𝓝 (2 * 0)) := (continuous_const.mul continuous_id).tendsto 0
-      rw [mul_zero] at this; exact this.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with ε hε
-      have : 0 < ε := hε
-      exact mem_Ioi.2 (by positivity)
-  have ev1 := ev_pos c1 (by simpa using t5)
-  have ev2 := ev_pos c2 (by simpa using t3)
+  have dbl : ∀ {P : ℝ → Prop}, (∀ᶠ ε in 𝓝[>] (0 : ℝ), P ε) → ∀ᶠ ε in 𝓝[>] (0 : ℝ), P (2 * ε) := by
+    intro P hP
+    rw [eventually_nhdsWithin_iff] at hP ⊢
+    have := near_of_continuous (x₀ := (0 : ℝ)) (f := fun ε : ℝ => 2 * ε)
+      (P := fun x => x ∈ Ioi (0 : ℝ) → P x) (by fun_prop) (by simpa only [mul_zero] using hP)
+    exact this.mono fun ε h1 h2 => h1 (mem_Ioi.2 (mul_pos two_pos h2))
+  have ev1 := ev_pos (f := fun ε => turn d (pt b a ε)) (by unfold turn pt; fun_prop) (by simpa using t5)
+  have ev2 := ev_pos (f := fun ε => turn (pt b a ε) m) (by unfold turn pt; fun_prop) (by simpa using t3)
   have ev3 := ev_dist b a hθ
   obtain ⟨ε, ⟨⟨⟨q1, q1'⟩, q2, q2'⟩, q3, q3'⟩, h0, h1⟩ :=
-    ((((ev1.and (dbl.eventually ev1)).and (ev2.and (dbl.eventually ev2))).and
-      (ev3.and (dbl.eventually ev3))).and
+    ((((ev1.and (dbl ev1)).and (ev2.and (dbl ev2))).and
+      (ev3.and (dbl ev3))).and
       (Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num))).exists
+  beta_reduce at q1 q1' q2 q2'
   have eP : bc b a m d ![1 - 2 * ε, 2 * ε, 0, 0] = pt b a (2 * ε) := bc_P _
   have eQ : bc b a m d ![1 - ε, ε, 0, 0] = pt b a ε := bc_P _
   have hP := bp1 h0 h1 g1 g2 hB

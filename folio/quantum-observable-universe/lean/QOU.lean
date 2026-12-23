@@ -3507,6 +3507,7 @@ import QOU.BraidsAndKnots.GenBraid.BraidLink
 import BraidKnotOctonion.Topology.PL.ConnectedSum.DirectedEdges
 import BraidKnotOctonion.Topology.PL.Markov.Apex
 import BraidKnotOctonion.Topology.PL.Markov.Cone
+import BraidKnotOctonion.Topology.PL.Markov.Coord
 import BraidKnotOctonion.Topology.PL.Markov.Corner
 import BraidKnotOctonion.Topology.PL.Markov.CornerNext
 import BraidKnotOctonion.Topology.PL.Markov.CornerOf
@@ -5794,6 +5795,13 @@ import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.StdSimplexCompact
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
+import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataOf
+import QOU.Transcendental.BraidKnotOctonion.Markov.ConvexFree
+import QOU.Transcendental.BraidKnotOctonion.Markov.DeltaInductionSmall
+import QOU.Transcendental.BraidKnotOctonion.Markov.GoodInductionSmall
+import QOU.Transcendental.BraidKnotOctonion.Markov.GoodStepInduction
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearOfContinuous
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearPos
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace

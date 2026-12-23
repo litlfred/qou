@@ -303,23 +303,20 @@ theorem tet_right (hL : L.IsBraided) (hL' : L'.IsBraided) (h : IsDelta L M a b m
   -- the small change
   obtain ⟨ε, hε, H⟩ := hL'.exists_moved
   obtain ⟨c₀, c₁, c₂, c₃, hc, ha0, hb0, hm0⟩ := exists_plane a b m
-  have hcv : Tendsto (curve d) (𝓝[>] 0) (𝓝 d) := by
-    have := (continuous_curve d).tendsto 0
-    rw [curve_zero] at this; exact this.mono_left nhdsWithin_le_nhds
   have hR' : R.Finite := L.dedges_finite.subset hRL
   have E1 := eventually_plane d _ _ _ c₃ hc
   have E2 : ∀ᶠ y in 𝓝 d, Disjoint (convexHull ℝ {m, b, y}) (⋃ e ∈ R, segment ℝ e.1 e.2) :=
-    (Continuous.tendsto (f := fun y : Fin 3 → ℝ => (m, b, y)) (by fun_prop) d).eventually
+    near_of_continuous (f := fun y : Fin 3 → ℝ => (m, b, y)) (by fun_prop)
       (eventually_disjoint_tri (isClosed_edges hR') near2)
   have E3 : ∀ᶠ y in 𝓝 d, Disjoint (convexHull ℝ {m, y, y}) ((fun c : ℝ => pt b z c) '' Ici 0) :=
-    (Continuous.tendsto (f := fun y : Fin 3 → ℝ => (m, y, y)) (by fun_prop) d).eventually
+    near_of_continuous (f := fun y : Fin 3 → ℝ => (m, y, y)) (by fun_prop)
       (eventually_disjoint_tri hray ray2)
   have E4 : ∀ᶠ y in 𝓝 d, 0 < turn m y :=
-    (Continuous.tendsto (f := fun y => turn m y) (by unfold turn; fun_prop) d).eventually (lt_mem_nhds hmd)
+    near_of_continuous (f := fun y => turn m y) (P := (0 < ·)) (by unfold turn; fun_prop) (lt_mem_nhds hmd)
   have E5 : ∀ᶠ y in 𝓝 d, 0 < turn y b :=
-    (Continuous.tendsto (f := fun y => turn y b) (by unfold turn; fun_prop) d).eventually (lt_mem_nhds hdb)
+    near_of_continuous (f := fun y => turn y b) (P := (0 < ·)) (by unfold turn; fun_prop) (lt_mem_nhds hdb)
   have E6 : ∀ᶠ y in 𝓝 d, dist y d < ε := Metric.ball_mem_nhds d hε
-  obtain ⟨t, k1, k2, k3, k4, k5, k6⟩ := (E1.and (hcv.eventually
+  obtain ⟨t, k1, k2, k3, k4, k5, k6⟩ := (E1.and (near_curve d
     (E2.and (E3.and (E4.and (E5.and E6)))))).exists
   set d' := curve d t
   -- the moved link

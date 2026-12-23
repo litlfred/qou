@@ -31,8 +31,6 @@ def rad (x : Fin 3 → ℝ) : ℝ := x 0 * x 0 + x 1 * x 1
 
 lemma rad_nonneg (x : Fin 3 → ℝ) : 0 ≤ rad x := add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
 
-lemma continuous_rad : Continuous rad := by unfold rad; fun_prop
-
 lemma rad_pos_of_turn {x y : Fin 3 → ℝ} (h : 0 < turn x y) : 0 < rad x := by
   refine (rad_nonneg x).lt_of_ne fun e => ?_
   have h0 : x 0 = 0 := by unfold rad at e; nlinarith [mul_self_nonneg (x 0), mul_self_nonneg (x 1)]
@@ -55,13 +53,14 @@ lemma rad_pos_seg {x y z : Fin 3 → ℝ} (h : 0 < turn x y) (hz : z ∈ segment
 /-- Finitely many edges that turn have a positive distance from the axis. -/
 lemma exists_rad_lt (hS : S.Finite) (h : ∀ e ∈ S, 0 < turn e.1 e.2) :
     ∃ d, 0 < d ∧ ∀ e ∈ S, ∀ z ∈ segment ℝ e.1 e.2, d ≤ rad z := by
-  have hK : IsCompact (⋃ e ∈ S, segment ℝ e.1 e.2) := hS.isCompact_biUnion fun e _ => by
-    rw [segment_eq_image]; exact isCompact_Icc.image (by fun_prop)
+  have hK := hS.isCompact_biUnion (f := fun e => segment ℝ e.1 e.2) fun e _ => by
+    have := (Set.toFinite {e.1, e.2}).isCompact_convexHull
+    rwa [convexHull_pair] at this
   rcases (⋃ e ∈ S, segment ℝ e.1 e.2).eq_empty_or_nonempty with h0 | h0
   · refine ⟨1, one_pos, fun e he z hz => ?_⟩
     have : z ∈ ⋃ e ∈ S, segment ℝ e.1 e.2 := mem_biUnion he hz
     rw [h0] at this; exact this.elim
-  · obtain ⟨x, hx, hm⟩ := hK.exists_isMinOn h0 continuous_rad.continuousOn
+  · obtain ⟨x, hx, hm⟩ := hK.exists_isMinOn h0 (f := rad) (by unfold rad; fun_prop)
     obtain ⟨e, he, hz⟩ := mem_iUnion₂.1 hx
     exact ⟨rad x, rad_pos_seg (h e he) hz, fun e he z hz => hm (mem_biUnion he hz)⟩
 

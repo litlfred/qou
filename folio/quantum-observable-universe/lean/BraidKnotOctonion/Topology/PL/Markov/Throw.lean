@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.Markov.ConvexFree
 import BraidKnotOctonion.Topology.PL.Markov.Wing
 
 set_option autoImplicit false
@@ -327,15 +328,15 @@ theorem Throw.comm (h₁ : Throw L a b l₁ L₁) (h₂ : Throw L a' b' l₂ L�
 
 /-! ## The triangle of a Δ-move as an obstacle -/
 
-lemma leaves_of_top (h : ∀ᶠ d₁ in atTop, Clear O a b d₁ p) :
+lemma leaves_of_top (h : ∃ M : ℝ, ∀ d₁, M < d₁ → Clear O a b d₁ p) :
     ∃ u v : ℝ, u < v ∧ ∀ d₁ ∈ Ioo u v, Clear O a b d₁ p := by
-  obtain ⟨M, hM⟩ := eventually_atTop.1 h
-  exact ⟨M, M + 1, by linarith, fun d hd => hM d hd.1.le⟩
+  obtain ⟨M, hM⟩ := h
+  exact ⟨M, M + 1, by linarith, fun d hd => hM d hd.1⟩
 
-lemma leaves_of_bot (h : ∀ᶠ d₁ in atBot, Clear O a b d₁ p) :
+lemma leaves_of_bot (h : ∃ M : ℝ, ∀ d₁, d₁ < M → Clear O a b d₁ p) :
     ∃ u v : ℝ, u < v ∧ ∀ d₁ ∈ Ioo u v, Clear O a b d₁ p := by
-  obtain ⟨M, hM⟩ := eventually_atBot.1 h
-  exact ⟨M - 1, M, by linarith, fun d hd => hM d hd.2.le⟩
+  obtain ⟨M, hM⟩ := h
+  exact ⟨M - 1, M, by linarith, fun d hd => hM d hd.2⟩
 
 /-- **A triangle that meets the edge at most in one corner leaves heights clear.** -/
 theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame a' b' x)
@@ -343,7 +344,7 @@ theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame a' b' x)
       (p = a' ∨ p = b') ∧ convexHull ℝ {a', b', x} ∩ segment ℝ a b ⊆ {p}) :
     Leaves (convexHull ℝ {a', b', x}) a b := by
   intro p hp
-  have hcomp : IsCompact (convexHull ℝ {a', b', x}) := Set.Finite.isCompact_convexHull (by simp)
+  have hcomp := (Set.toFinite {a', b', x}).isCompact_convexHull
   by_cases hpT : p ∈ convexHull ℝ {a', b', x}
   · obtain ⟨h1, h2⟩ := h p hp hpT
     obtain ⟨u₁, u₂, hF', e⟩ : ∃ u₁ u₂, Frame p u₁ u₂ ∧
@@ -359,16 +360,16 @@ theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame a' b' x)
         convexHull ℝ {s, t, beyond d m η} ∩ convexHull ℝ {p, u₁, u₂} ⊆ segment ℝ a b :=
       fun h s hs t ht m hm η hη => (h s hs t ht m hm η hη).trans (singleton_subset_iff.2 hp)
     rcases triangle_touch h0 hp hF' h2 with h3 | h3
-    · obtain ⟨M, hM⟩ := eventually_atTop.1 h3
+    · obtain ⟨M, hM⟩ := h3
       refine ⟨M, M + 1, by linarith, fun d₁ hd => ⟨d₁ - M, by linarith [hd.1],
         fun d s t m η hd' hs ht hm _ _ _ hη _ => ?_⟩⟩
       exact key (hM d (by linarith [(abs_lt.1 hd').1])) s hs t ht m hm η hη
-    · obtain ⟨M, hM⟩ := eventually_atBot.1 h3
+    · obtain ⟨M, hM⟩ := h3
       refine ⟨M - 1, M, by linarith, fun d₁ hd => ⟨M - d₁, by linarith [hd.2],
         fun d s t m η hd' hs ht hm _ _ _ hη _ => ?_⟩⟩
       exact key (hM d (by linarith [(abs_lt.1 hd').2])) s hs t ht m hm η hη
   · rcases convex_free (convex_convexHull ℝ _) hcomp hpT with h3 | h3
-    · exact leaves_of_top (h3.mono fun d hd => clear_of_disjoint hcomp.isClosed hd)
-    · exact leaves_of_bot (h3.mono fun d hd => clear_of_disjoint hcomp.isClosed hd)
+    · exact leaves_of_top (h3.imp fun _ h3 d hd => clear_of_disjoint hcomp.isClosed (h3 d hd))
+    · exact leaves_of_bot (h3.imp fun _ h3 d hd => clear_of_disjoint hcomp.isClosed (h3 d hd))
 
 end QOU.MathlibExt.PL
