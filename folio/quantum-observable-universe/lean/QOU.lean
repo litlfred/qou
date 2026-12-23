@@ -1175,6 +1175,7 @@ import MathlibExt.Smearing.Smear
 import MathlibExt.Smearing.SmearBounds
 import MathlibExt.Smearing.StraightFamily
 import MathlibExt.CuspChains.Alt
+import MathlibExt.CuspChains.Depth
 import MathlibExt.CuspChains.Lift
 import MathlibExt.CuspChains.Orbits
 import MathlibExt.CuspChains.Prism
@@ -8030,6 +8031,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
 import QOU.Core.HyperbolicVolume.Cancel
 import QOU.Core.HyperbolicVolume.Coordinates
 import QOU.Core.HyperbolicVolume.HermAct
+import QOU.Core.HyperbolicVolume.Det4Perm
 import QOU.Core.HyperbolicVolume.HoroForm
 import QOU.Core.HyperbolicVolume.LorentzForm
 import QOU.Core.HyperbolicVolume.Planar

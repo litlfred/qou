@@ -3,6 +3,7 @@ import QOU.Transcendental.MathlibExt.CuspSmearing.RoundingExists
 import QOU.Transcendental.MathlibExt.CuspSmearing.Estimate
 import QOU.Transcendental.MathlibExt.CuspRank
 import MathlibExt.CuspChains.Proportional
+import MathlibExt.CuspChains.Depth
 
 /-!
 # The norm of cycles of cusp tuples is at most their volume divided by `V`
@@ -66,10 +67,10 @@ theorem Horo.exists_rep_le {G Γ S Y M : Type} [Group G] [MeasurableSpace G] [Me
   obtain ⟨K, hK, C₀, hC₀⟩ := H.exists_rounding μ hf hinj hinv hfree (fun c => (hβ c).measurable)
     hmeas φ hφ hD hDf hDc
   -- the smeared cycle
-  obtain ⟨r₀, hr₀⟩ := H.exists_le y₀
+  obtain ⟨r₀, hr₀⟩ := exists_le_of_disjoint H.disj y₀
   obtain ⟨ρ, hρ, hi⟩ := hinj y₀
   obtain ⟨w, hw, hw0, hwV⟩ := exists_smeared_cycle μ K φ hφ H.inv (p := y₀)
-    (fun c => (hβ c).measurable.comp (hmeas y₀)) H.exists_le hC₀ hD hDf hDc
+    (fun c => (hβ c).measurable.comp (hmeas y₀)) (exists_le_of_disjoint H.disj) hC₀ hD hDf hDc
     (U := {g : G | dist (g • y₀) y₀ < ρ})
     ((hmeas y₀) (isOpen_ball (x := y₀) (ε := ρ)).measurableSet) (hpos ρ hρ)
     (fun γ γ' g hg g' hg' he => by
@@ -123,9 +124,14 @@ theorem Horo.exists_rep_le {G Γ S Y M : Type} [Group G] [MeasurableSpace G] [Me
         rw [H.inv] at this
         exact absurd hy (not_lt.2 this)
       conv := fun c n v hv t => hconv c _ n v hv t }
-  exact CuspChains.exists_rep_le (fun c hc => pairing_eq_zero h1 h2 h3 h4 hc)
+  obtain ⟨m, c, hm, hcz, hle⟩ := CuspChains.exists_rep_le (fun c hc => pairing_eq_zero h1 h2 h3 h4 hc)
     (pow_ne_zero 2 (Nat.factorial_ne_zero _))
     (Q.exists_proportional hE hloc (hA'.image p.continuous) (hApc.image p p.continuous.continuousOn)
       ⟨_, mem_image_of_mem p hy₀⟩ hz hw) hw0 hwV
+  refine ⟨m⁻¹ • c, ?_, ?_⟩
+  · have := Submodule.smul_mem _ m⁻¹ hcz
+    rwa [smul_sub, inv_smul_smul₀ hm] at this
+  · rw [l1_smul, abs_inv, mul_left_comm, inv_mul_le_iff₀ (abs_pos.2 hm), ← abs_mul]
+    exact hle
 
 end MathlibExt.CuspChains

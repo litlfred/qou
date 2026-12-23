@@ -27,16 +27,6 @@ namespace QOU.HyperbolicVolume
 
 open Complex Set Filter Topology QOU.FluidDynamics MathlibExt.CuspChains
 
-/-- The null vector of an ideal point is determined up to scale. -/
-theorem liftB_smul_injective {r r' : ℝ} (hr : r ≠ 0) {b b' : Option ℂ}
-    (h : r • liftB b = r' • liftB b') : b = b' := by
-  by_contra hne
-  have h1 := Bf_liftB_pos hne
-  have h2 : r * Bf (liftB b') (liftB b) = r' * Bf (liftB b') (liftB b') := by
-    rw [← Bf_smul_right, ← Bf_smul_right, h]
-  rw [Bf_self, Q_liftB, mul_zero, Bf_comm] at h2
-  exact mul_ne_zero hr h1.ne' h2
-
 /-- **The volume of ideal tetrahedra is approached by smeared tetrahedra.** -/
 theorem cuspidal_iVol {S : Type} (pt : S → Option ℂ) {κ : S → ℝ} (hκ : ∀ c, 0 < κ c) :
     Cuspidal SL2 (fun c => horo (κ c • liftB (pt c))) basePt (Equiv.swap (2 : Fin 4) 3)

@@ -51,7 +51,7 @@ theorem CuspSystem.isGLB_l1 {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction
   have h1 : ∀ s : Fin 4 → S, ¬ Function.Injective s → iVol (pt ∘ s) = 0 := fun s hn =>
     (iVol_symmetry _).1 fun hi => hn hi.of_comp
   have h2 : ∀ (γ : Γ) (s : Fin 4 → S), iVol (pt ∘ (γ • s)) = iVol (pt ∘ s) := fun γ s => by
-    have : pt ∘ (γ • s) = smulB (φ γ) ∘ (pt ∘ s) := funext fun i => h.pt_smul γ (s i)
+    have : pt ∘ (γ • s) = smulB (φ γ) ∘ (pt ∘ s) := funext fun i => h.toHoro.2.1 γ (s i)
     rw [this, (iVol_symmetry _).2.1]
   have h3 : ∀ (s : Fin 4 → S) (π : Equiv.Perm (Fin 4)),
       iVol (pt ∘ (s ∘ π)) = ((Equiv.Perm.sign π : ℤ) : ℝ) * iVol (pt ∘ s) := fun s π =>
@@ -92,20 +92,21 @@ theorem CuspSystem.isGLB_l1 {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction
     have hu : (univ : Set S) = ⋃ n : ℕ, {c | ∃ y ∈ Metric.closedBall basePt (n : ℝ),
         horo (cuspVec pt κ c) y < 0} := by
       ext c
-      obtain ⟨y, -, hy⟩ := h.toHoro.ray c basePt (-1 - horo (cuspVec pt κ c) basePt)
+      obtain ⟨y, -, hy⟩ := h.toHoro.1.ray c basePt (-1 - horo (cuspVec pt κ c) basePt)
       obtain ⟨n, hn⟩ := exists_nat_ge (dist y basePt)
       simp only [mem_univ, mem_iUnion, true_iff]
       exact ⟨n, y, hn, by linarith⟩
     exact countable_univ_iff.1 (hu ▸ countable_iUnion fun n =>
-      (h.toHoro.finite_of_isCompact (isCompact_closedBall _ _)).countable)
+      (h.toHoro.1.finite_of_isCompact (isCompact_closedBall _ _)).countable)
   let η : Measure SL2 := Measure.haar
   haveI : η.IsMulRightInvariant := isMulRightInvariant_SL2 η
   have key : ∀ V₀, 0 ≤ V₀ → V₀ < V →
       V₀ * b ≤ |Finsupp.linearCombination ℝ (fun s : Fin 4 → S => iVol (pt ∘ s)) z| := by
     intro V₀ h0 hV₀
-    obtain ⟨c, hcz, hle⟩ := MathlibExt.CuspChains.Horo.exists_rep_le (G := SL2) η h.toHoro
-      (h.free2 hfree) hc hs hp hfree (straightH3 fun γ => ⟨φ γ, h.act γ⟩)
-      (fun c r n v hv t => horo_straight_lt (h.causal c) (h.ne_zero c) hv t)
+    obtain ⟨c, hcz, hle⟩ := MathlibExt.CuspChains.Horo.exists_rep_le (G := SL2) η h.toHoro.1
+      (h.toHoro.2.2 hfree) hc hs hp hfree (straightH3 fun γ => ⟨φ γ, h.act γ⟩)
+      (fun c r n v hv t => horo_straight_lt ((causal_liftB _).smul (h.pos c).le)
+        (smul_ne_zero (h.pos c).ne' (liftB_ne_zero _)) hv t)
       (fun A hA => exists_isPreconnected_superset hA) (E := EuclideanSpace ℝ (Fin 3)) (n := 1)
       (by simp) (fun x => Hyperbolic.full.exists_chart_quot hc.isLocalHomeomorph hs x)
       (fun y => (continuous_smulH_left y).measurable) φ h.act

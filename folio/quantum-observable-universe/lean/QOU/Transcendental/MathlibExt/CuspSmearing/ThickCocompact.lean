@@ -25,13 +25,11 @@ theorem Horo.exists_isCompact {Γ S Y : Type} [Group Γ] [MulAction Γ S] [Metri
   refine ⟨cthickening |L| A, hA.cthickening, fun y hy => ?_⟩
   by_cases hc : ∃ c, β c y < 0
   · obtain ⟨c, hc⟩ := hc
-    obtain ⟨y', hd, hy'⟩ := H.ray c y (-β c y)
-    rw [add_neg_cancel] at hy'
-    obtain ⟨γ, hγ⟩ := h y' (H.nonneg_of_eq_zero hy')
+    obtain ⟨y', hd, -, hy'⟩ := H.exists_proj hc
+    obtain ⟨γ, hγ⟩ := h y' hy'
     refine ⟨γ, mem_cthickening_of_dist_le _ (γ • y') _ _ hγ ?_⟩
     rw [dist_smul]
     refine hd.trans ?_
-    rw [abs_neg, abs_of_neg hc]
     linarith [hy c, le_abs_self L]
   · obtain ⟨γ, hγ⟩ := h y fun c => not_lt.1 fun h' => hc ⟨c, h'⟩
     exact ⟨γ, self_subset_cthickening _ hγ⟩

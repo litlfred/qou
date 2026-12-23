@@ -34,13 +34,11 @@ theorem Horo.exists_finite_cover {Γ S Y : Type} [Group Γ] [MulAction Γ S] [Me
       rw [hy', hc]; norm_num⟩
   by_cases hc : ∃ c, β c y < 0
   · obtain ⟨c, hc⟩ := hc
-    obtain ⟨y', hd, hy'⟩ := H.ray c y (-β c y)
-    rw [add_neg_cancel] at hy'
-    obtain ⟨γ, hγ⟩ := h y' (H.nonneg_of_eq_zero hy')
+    obtain ⟨y', hd, hy', hy''⟩ := H.exists_proj hc
+    obtain ⟨γ, hγ⟩ := h y' hy''
     have h0 : β (γ • c) (γ • y') = 0 := by rw [H.inv, hy']
     refine ⟨γ, Or.inr (mem_iUnion₂.2 ⟨γ • c, ⟨_, hγ, h0⟩, _, hγ, h0, by rwa [H.inv], ?_⟩)⟩
-    rw [dist_smul, H.inv]
-    rwa [abs_of_pos (neg_pos.2 hc)] at hd
+    rwa [dist_smul, H.inv]
   · obtain ⟨γ, hγ⟩ := h y fun c => not_lt.1 fun h' => hc ⟨c, h'⟩
     exact ⟨γ, Or.inl hγ⟩
 

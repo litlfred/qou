@@ -19,7 +19,7 @@ open MeasureTheory Set
 
 /-- **A set with disjoint translates is not larger than a set that meets each of its orbits.** -/
 theorem measure_le_of_translates {G Γ : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [Countable Γ] (φ : Γ → G) {E F : Set G}
+    (μ : MeasureTheory.Measure G) [μ.IsMulLeftInvariant] [Countable Γ] (φ : Γ → G) {E F : Set G}
     (hE : MeasurableSet E) (hF : MeasurableSet F) (hcov : ∀ g ∈ E, ∃ γ, φ γ * g ∈ F)
     (hdis : ∀ γ γ', ∀ g ∈ E, ∀ g' ∈ E, φ γ * g = φ γ' * g' → γ = γ') : μ E ≤ μ F := by
   let P : Γ → Set G := fun γ => ((φ γ)⁻¹ * ·) ⁻¹' E ∩ F

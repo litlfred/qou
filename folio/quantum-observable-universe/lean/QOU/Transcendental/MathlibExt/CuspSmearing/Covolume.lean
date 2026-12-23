@@ -23,7 +23,7 @@ open MeasureTheory Set
 
 /-- **The elements that move a point into a set of finite measure have finite measure.** -/
 theorem measure_smul_mem_ne_top {G Y : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
-    [MeasurableInv G] (μ : Measure G) [SFinite μ] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
+    [MeasurableInv G] (μ : MeasureTheory.Measure G) [SFinite μ] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
     [MulAction G Y] [MeasurableSpace Y] (ν : Measure Y) [SFinite ν]
     (hm : Measurable fun x : G × Y => x.1 • x.2)
     (hν : ∀ (g : G) E, MeasurableSet E → ν ((g • ·) ⁻¹' E) = ν E) {y₀ : Y}

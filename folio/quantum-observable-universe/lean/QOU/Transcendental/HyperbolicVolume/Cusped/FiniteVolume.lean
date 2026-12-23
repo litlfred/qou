@@ -24,14 +24,6 @@ namespace QOU.HyperbolicVolume
 
 open Set MeasureTheory Complex QOU.FluidDynamics MathlibExt.CuspChains
 
-/-- Each ideal point can be moved to infinity. -/
-theorem exists_smulB_eq_none (b : Option ℂ) : ∃ g : SL2, smulB g b = none := by
-  cases b with
-  | none => exact ⟨1, smulB_one _⟩
-  | some z =>
-    refine ⟨mkSL 0 1 (-1) z (by ring), ?_⟩
-    rw [smulB_some, ent_mkSL, if_pos (by simp [ofE])]
-
 /-- **A set of finite volume meets every orbit.** -/
 theorem CuspSystem.exists_finite_volume {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction Γ H3]
     {φ : Γ → SL2} {pt : S → Option ℂ} {κ : S → ℝ} (h : CuspSystem φ pt κ) :
@@ -39,12 +31,17 @@ theorem CuspSystem.exists_finite_volume {Γ S : Type} [Group Γ] [MulAction Γ S
   haveI : IsIsometricSMul Γ H3 := ⟨fun γ => Isometry.of_dist_eq fun y y' => by
     rw [← h.act, ← h.act, dist_smulH]⟩
   obtain ⟨A, hA, hAc⟩ := h.thick
-  obtain ⟨T, hT, hc⟩ := h.toHoro.exists_finite_cover hA hAc
+  obtain ⟨T, hT, hc⟩ := h.toHoro.1.exists_finite_cover hA hAc
   have hAv : H3.vol A < ⊤ := by
     obtain ⟨r, hr, hs⟩ := hA.isBounded.subset_ball_lt 0 basePt
     exact (measure_mono hs).trans_lt (by rw [H3.vol_ball _ hr]; exact ENNReal.ofReal_lt_top)
   have hcv : ∀ c ∈ T, H3.vol (MathlibExt.CuspChains.above (fun c => horo (cuspVec pt κ c)) A c) < ⊤ := fun c _ => by
-    obtain ⟨g, hg⟩ := exists_smulB_eq_none (pt c)
+    -- move the cusp to infinity
+    obtain ⟨g, hg⟩ : ∃ g : SL2, smulB g (pt c) = none := by
+      cases pt c with
+      | none => exact ⟨1, smulB_one _⟩
+      | some z => exact ⟨mkSL 0 1 (-1) z (by ring), by
+          rw [smulB_some, ent_mkSL, if_pos (by simp [ofE])]⟩
     obtain ⟨q, hq, e⟩ := liftB_smulB g (pt c)
     have hκ : 0 < κ c * q⁻¹ := mul_pos (h.pos c) (inv_pos.2 hq)
     have hh : ∀ y : H3, horo (cuspVec pt κ c) y = Real.log (κ c * q⁻¹ / (smulH g y).t) := fun y => by

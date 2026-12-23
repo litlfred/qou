@@ -13,7 +13,7 @@ argument uses: the functions are permuted by `Γ`, change by at most the distanc
 raised and lowered at unit speed, the horoballs are disjoint, and the part of `Y` outside all horoballs
 is compact modulo `Γ`.
 
-Archimedean step: T3 Horo.exists_le
+Archimedean step: T3 Horo.exists_proj
 -/
 
 set_option autoImplicit false
@@ -31,26 +31,21 @@ structure Horo (Γ : Type) {S Y : Type} [Group Γ] [MulAction Γ S] [MetricSpace
 
 variable {Γ S Y : Type} [Group Γ] [MulAction Γ S] [MetricSpace Y] [MulAction Γ Y] {β : S → Y → ℝ}
 
-theorem Horo.exists_le (H : Horo Γ β) (y : Y) : ∃ r, ∀ c, -r ≤ β c y := by
-  by_cases h : ∃ c, β c y < 0
-  · obtain ⟨c, hc⟩ := h
-    refine ⟨-β c y, fun c' => ?_⟩
-    rw [neg_neg]
-    by_cases h' : β c' y < 0
-    · rw [H.disj c' c y h' hc]
-    · exact hc.le.trans (not_lt.1 h')
-  · exact ⟨0, fun c => by simpa using not_lt.1 fun hc => h ⟨c, hc⟩⟩
-
-/-- A point on one horosphere lies in no horoball. -/
-theorem Horo.nonneg_of_eq_zero (H : Horo Γ β) {c : S} {y : Y} (hy : β c y = 0) (c' : S) :
-    0 ≤ β c' y := by
+/-- **Projection to a horosphere.** A point in a horoball is at distance at most its depth from a point on
+the horosphere, and this point lies in no horoball. -/
+theorem Horo.exists_proj (H : Horo Γ β) {c : S} {y : Y} (hc : β c y < 0) :
+    ∃ y', dist y y' ≤ -β c y ∧ β c y' = 0 ∧ ∀ c', 0 ≤ β c' y' := by
+  obtain ⟨y', hd, hy⟩ := H.ray c y (-β c y)
+  rw [add_neg_cancel] at hy
+  rw [abs_of_pos (neg_pos.2 hc)] at hd
+  refine ⟨y', hd, hy, fun c' => ?_⟩
   by_contra hn
   have hn := not_le.1 hn
-  obtain ⟨z, hz, hzc⟩ := H.ray c y (β c' y / 2)
+  obtain ⟨z, hz, hzc⟩ := H.ray c y' (β c' y' / 2)
   have h1 : β c z < 0 := by rw [hzc, hy]; linarith
   have h2 : β c' z < 0 := by
-    have := H.lip c' z y
-    rw [abs_of_neg (show β c' y / 2 < 0 by linarith)] at hz
+    have := H.lip c' z y'
+    rw [abs_of_neg (show β c' y' / 2 < 0 by linarith)] at hz
     rw [dist_comm] at this
     linarith
   rw [H.disj c' c z h2 h1, hy] at hn

@@ -25,7 +25,7 @@ open Complex Set MeasureTheory Topology QOU.FluidDynamics
 def basePt : H3 := ⟨0, 1, one_pos⟩
 
 /-- **The elements that move `(0, 1)` into a set of finite volume have finite measure.** -/
-theorem measure_smulH_mem_ne_top (μ : Measure SL2) [μ.IsHaarMeasure] [μ.IsMulRightInvariant]
+theorem measure_smulH_mem_ne_top (μ : MeasureTheory.Measure SL2) [μ.IsHaarMeasure] [μ.IsMulRightInvariant]
     {F : Set H3} (hF : MeasurableSet F) (hfF : H3.vol F ≠ ⊤) : μ {g : SL2 | g • basePt ∈ F} ≠ ⊤ := by
   haveI : IsLocallyFiniteMeasure H3.vol := ⟨fun y => ⟨Metric.ball y 1, Metric.ball_mem_nhds y one_pos, by
     rw [H3.vol_ball y one_pos]; exact ENNReal.ofReal_lt_top⟩⟩
