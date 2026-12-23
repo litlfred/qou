@@ -12,7 +12,7 @@ degree `m`,
 * `ι (N + 1) ∘ φ N` acts as the inclusion `B N ≤ B (N + 1)`, and
 * `φ N ∘ ι N ∘ α N` acts as `α (N + 1)` composed with the inclusion `A N ≤ A (N + 1)`.
 
-Then, over a semisimple ring, `F` induces a bijection between the primitive classes of
+Then, if the chains over `k` split, `F` induces a bijection between the primitive classes of
 `H_m(G)` and of `H_m(H)`: `KTheory.primitive_bijective_of_tower`.
 
 This is the shape of the comparison between `GL(R)` and `GL(K)` for a Dedekind domain `R` with
@@ -55,7 +55,7 @@ theorem homologyMap_subtype_inclusion {N M : ℕ} (h : S N ≤ S M) {m : ℕ}
 
 end Tower
 
-variable [IsSemisimpleRing k]
+variable [SSet.SplitChains k]
 
 variable {G H : Type u} [Group G] [Group H] (F : G →* H) {A : ℕ → Subgroup G}
   {B : ℕ → Subgroup H} (hF : ∀ N, A N ≤ (B N).comap F)

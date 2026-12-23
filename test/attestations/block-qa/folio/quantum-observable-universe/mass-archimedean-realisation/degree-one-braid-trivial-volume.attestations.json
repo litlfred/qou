@@ -125,6 +125,38 @@
         "reviewed_at": "2026-12-11T21:08:17.246Z",
         "reviewed_sha": "b0b1fab9e43362b9c1c82863b80984b0e6e4afb1",
         "evidence": "R3, scope = new 2026-12-11 D2 authorNote only (.md unchanged; block stays case (c) provedIn martelli2016, tracking qou-xes2; latest full review pass by r3-left stands). QOU.MathlibExt.PL.GeomBraid.closureLink_of_length_le_one (lean/QOU/Transcendental/BraidKnotOctonion/DegreeOneClosureComponents.lean:45) compiles, axioms propext/Classical.choice/Quot.sound: for w of length ≤1, (closureLink w).k = n - length (n for 1, n-1 for σ_i^{±1}, as the .md says) and every component whose representative is not loIdx of a crossing is DeltaEquiv to the unknot. The note says exactly that and lists what stays cited (crossing component unknotted, splitness, non-hyperbolicity). Accurate."
+      },
+      {
+        "field_hash": {
+          "md": "7183208e49a2",
+          "ts": "17bd2272c5e4",
+          "lean": "4800f36bd227",
+          "lean_statement": "9d79f8207f7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-1",
+          "version": "v1"
+        },
+        "reviewed_tree": "914d06011b7217741de3bc5a054eac186397a888",
+        "evidence": "Clause by clause: 'at most once, so no complete hyperbolic structure of finite volume' is the first part of QOU.Photon.support_words_not_hyperbolic; clause 1 (a missing generator: split, no complete structure of any volume, any word) its second part; clause 2 (each once: the unknot) its third part; closure of one crossing = U_(n-1) is one_crossing_unlink; the photon's vertex word is vertex_word_unknot. No hypotheses beyond the statement; axioms propext, Classical.choice, Quot.sound. The proof text follows the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "7183208e49a2",
+          "ts": "17bd2272c5e4",
+          "lean": "4800f36bd227",
+          "lean_statement": "9d79f8207f7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-1",
+          "version": "v1"
+        },
+        "reviewed_tree": "914d06011b7217741de3bc5a054eac186397a888",
+        "evidence": "Clause by clause: 'at most once, so no complete hyperbolic structure of finite volume' is the first part of QOU.Photon.support_words_not_hyperbolic; clause 1 (a missing generator: split, no complete structure of any volume, any word) its second part; clause 2 (each once: the unknot) its third part; closure of one crossing = U_(n-1) is one_crossing_unlink; the photon's vertex word is vertex_word_unknot. No hypotheses beyond the statement; axioms propext, Classical.choice, Quot.sound. The proof text follows the Lean steps."
       }
     ],
     "milnor-amalgamated-flow": [

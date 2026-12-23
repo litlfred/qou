@@ -10,6 +10,7 @@ export default remark({
   interprets: "prop:brings-is-qou",
   uses: [
     "prop:brings-is-qou",
+    "def:quantum-observable-universe",
     "thm:qu-to-qou",
     "prop:yekutieli-lifting",
     "prop:tangent-torsor-lifting",

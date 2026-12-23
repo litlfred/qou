@@ -26,6 +26,7 @@ export default proposition({
     "term-5",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Closed form of the framing change, no remainder. Lean: `framing_change_exact` in `QOU/BraidsAndKnots/RibbonTwistExact.lean`, applied to `trace_mul_fullTwist_zpow`." },
     {
       kind: "status",
       date: "2026-12-22",
