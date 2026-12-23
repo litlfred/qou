@@ -133,8 +133,8 @@ def _main() -> int:
     assertions.append(
         {
             "name": "iota_odd_flip",
-            "computed": float(flip_resid),
-            "expected": 0.0,
+            "computed": str(flip_resid),
+            "expected": "0",
             "passed": flip_resid < Decimal("1e-30"),
             "tolerance": _tol(1e-30),
             "source": "ω(β⁻¹,q,p) = −ω(β,p,q) on committed block products "
@@ -164,8 +164,8 @@ def _main() -> int:
     assertions.append(
         {
             "name": "antisym_offdiag_is_bar_odd_home",
-            "computed": float(max_dev),
-            "expected": 0.0,
+            "computed": str(max_dev),
+            "expected": "0",
             "passed": max_dev < Decimal("1e-12"),
             "tolerance": _tol(1e-12),
             "source": "N_odd = ½(N − Nᵀ): the committed antisymmetric assembly "
@@ -190,8 +190,8 @@ def _main() -> int:
     assertions.append(
         {
             "name": "bar_odd_home_is_anchor_smooth",
-            "computed": float(barodd_swing),
-            "expected": 0.0,
+            "computed": str(barodd_swing),
+            "expected": "0",
             "passed": barodd_swing < Decimal("1e-4"),  # << c₃'s 3.47e-2
             "tolerance": _tol(1e-4),
             "source": "|Im Ẑ_odd(proton) − Im Ẑ_odd(muon)| / |Im Ẑ_odd(muon)| "
@@ -201,10 +201,10 @@ def _main() -> int:
     assertions.append(
         {
             "name": "c3_swing_exceeds_barodd_home_swing",
-            "computed": float(ratio),
-            "expected": 1.0,
+            "computed": str(ratio),
+            "expected": "1",
             "passed": ratio > Decimal("100"),
-            "tolerance": 1e9,  # one-sided: pass iff ratio > 100
+            "tolerance": _tol(1e9),  # one-sided: pass iff ratio > 100
             "source": "(c₃ cross-anchor swing 3.47%) / (bar-odd home swing): "
             "quantitative scope-(a) — the anchor-smooth bar-odd object cannot "
             "alone realize the percent-level c₃ swing",
@@ -212,10 +212,10 @@ def _main() -> int:
     )
     data["anchor_swing"] = {
         "barodd_home_swing": str(barodd_swing),
-        "barodd_home_swing_ppm": float(barodd_swing * Decimal("1e6")),
-        "bareven_home_swing_ppm": float(bareven_swing * Decimal("1e6")),
+        "barodd_home_swing_ppm": str(barodd_swing * Decimal("1e6")),
+        "bareven_home_swing_ppm": str(bareven_swing * Decimal("1e6")),
         "c3_cross_anchor_swing": str(C3_SWING),
-        "ratio_c3_over_barodd": float(ratio),
+        "ratio_c3_over_barodd": str(ratio),
         "anchor_pair": "muon q₀ vs proton q₀ (same pair as the c₃ swing)",
     }
 
@@ -233,7 +233,7 @@ def _main() -> int:
         "The swing must come from the anchor-DEPENDENT meridian-holonomy "
         "deformation q₀↦u (the open link), not a smoother object choice. "
         "No fit; no c_k wired; comparison to observed only."
-        % (float(barodd_swing * Decimal("1e6")), float(ratio))
+        % (barodd_swing * Decimal("1e6"), ratio)
     )
 
     all_passed = all(a["passed"] for a in assertions)
