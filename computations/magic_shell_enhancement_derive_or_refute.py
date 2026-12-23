@@ -3,7 +3,7 @@
 magic_shell_enhancement_derive_or_refute.py — is the ⁴He magic-shell enhancement
 `M_need/z ≈ 2.52` DERIVED, or is it an anchor read?
 
-`prop:bk-coordination-multiplicity` (`content/.../mass-theory/bk-coordination-multiplicity.md`)
+`prop:bk-coordination-multiplicity` (`content/.../mass-habiro-plancherel/bk-coordination-multiplicity.md`)
 reads the jet-filtration body-order multiplicity off AME2020 as
 
     M_need(A) = B_AME / (m_e · Vol_A)

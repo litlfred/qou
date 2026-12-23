@@ -5,13 +5,13 @@ Story LEANNODES L2 (bean qou-obes), following the L1 probe (bean qou-hs14,
 scripts/lean-blocks-lake-probe.sh). L1 measured that Lake v4.24 accepts a
 `[[lean_lib]]` whose `srcDir` points outside the package (R2 PASS), but rejects
 kebab-case globs and module names in either spelling (R1 FAIL). The sibling
-files are kebab-case (`mass-theory/rho-k-h3a-refinement.lean`), and renaming
+files are kebab-case (`mass-archimedean-realisation/rho-k-h3a-refinement.lean`), and renaming
 them is ruled out: `no-orphan-lean` matches them to their `.ts`/`.md` by stem.
 
 So each library compiles a GENERATED shadow tree of identifier-safe symlinks:
 
     folio/quantum-observable-universe/lean/blocks-shadow/MassTheory/RhoKH3aRefinement.lean
-        -> ../../../mass-theory/rho-k-h3a-refinement.lean
+        -> ../../../mass-archimedean-realisation/rho-k-h3a-refinement.lean
 
 The shadow trees are build-time output: gitignored, rebuilt by `--write`, never
 committed. What IS committed is each lakefile's `[[lean_lib]]` block, between

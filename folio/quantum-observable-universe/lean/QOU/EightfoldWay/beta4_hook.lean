@@ -158,7 +158,7 @@ lives in the block's "Evaluation at q₀" paragraph, not in Lean (owner card 202
 "Extend the Dec 7 rule to all"; the former `LawvereCut.Cut ℚ` enclosures `w22ProtonCut`,
 `beta4ProtonCut` on the window `q ∈ [110997858 / 10⁸, 110997859 / 10⁸]` are archived in
 fsh-guts, `retired-lean/q0-windows-2026-12-11/`). -/
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/hook-weight-derivation.ts
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-archimedean-realisation/hook-weight-derivation.ts
 theorem beta4_hook :
     w22Rat 1 = 1 / 6 ∧
       beta4Rat 1 = -(1 / 12) ∧
@@ -191,7 +191,7 @@ end QOU.BaryonWeight
 namespace QOU.EightfoldWay
 
 /-- Namespace alias matching `lean.ref: "qou:QOU.EightfoldWay.beta4_hook"` in
-`folio/quantum-observable-universe/mass-theory/hook-weight-derivation.ts`. -/
+`folio/quantum-observable-universe/mass-archimedean-realisation/hook-weight-derivation.ts`. -/
 abbrev beta4_hook := @QOU.BaryonWeight.beta4_hook
 
 end QOU.EightfoldWay

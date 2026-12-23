@@ -73,9 +73,9 @@ from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
+with mp.workdps(max(60, mp.mp.dps)):
+    ME = mp.mpf(str(C.M_E_MEV))
+    QCOD = mp.mpf(str(C.Q_BETA_MEV))
 with mp.workdps(60):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
@@ -93,6 +93,11 @@ def departure_prefactor(q):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" KC19 × Φ_b bridge: push the geometric handles through the affine departure")
     print("=" * 78)

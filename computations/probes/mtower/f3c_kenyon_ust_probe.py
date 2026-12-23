@@ -36,7 +36,8 @@ f = M.tower_term_li2q
 
 
 def Lob(x):
-    return -mp.quad(lambda t: mp.log(2 * mp.sin(t)), [0, x])
+    """Exact Lobachevsky function Lambda(x) = -int_0^x log(2 sin t) dt = Cl_2(2x) / 2."""
+    return mp.clsin(2, 2 * x) / 2
 
 
 def Ti2(c):

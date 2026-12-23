@@ -209,6 +209,7 @@ export default chapter({
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
         "bring-orbifold-reflection-quotients",
+        "bring-orbifold-reflection-quotients-proof",
       ],
     }),
     section({
