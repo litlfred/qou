@@ -8,7 +8,7 @@ priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-23T08:45:00Z
+updated_at: 2026-12-23T10:30:00Z
 parent: qou-s028
 ---
 
@@ -56,3 +56,7 @@ PR 13817 (SM-36 operator audit) is a labelling audit, scope (a), no length conte
 
 ## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
 Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.
+
+## 2026-12-23 — result, thread "Restate five open investigations in Lean"
+Lean `QOU/Core/HorizonLockContent.lean`, sorry-free. Over a commutative ring with 2π, ħ, c units, the three laws of LCQHorizonPunctureAreaConjecture have exactly one solution (S, B, A) for every puncture entropy s, so the class as stated is satisfiable for every s and does not restrict it. Exact extensivity S = N·s fails for the Catalan singlet count over every nontrivial commutative ring. Open: an area defined independently of the laws. Without it the conjecture has no content to prove or refute.
+Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.

@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T08:45:00Z
+updated_at: 2026-12-23T10:30:00Z
 parent: qou-5vkl
 ---
 
@@ -49,3 +49,7 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
 Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.
+
+## 2026-12-23 — result, thread "Restate five open investigations in Lean"
+Lean `BraidKnotOctonion/MarkovTraceIsJimboTrace.lean`, sorry-free, over a commutative ring with q and q²+1 units: every Markov trace with z = q³/(q²+1) is the K-weighted trace of the Jimbo action, for every strand number. It follows from the existing uniqueness theorem. Still open here: regenerate the two stale zf9n witnesses and the side-by-side run of the two full-tower weights (compute work).
+Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T16:29:06Z
-updated_at: 2026-12-23T08:45:00Z
+updated_at: 2026-12-23T10:30:00Z
 parent: qou-s028
 ---
 
@@ -27,3 +27,7 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
 Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.
+
+## 2026-12-23 — result, thread "Restate five open investigations in Lean"
+Lean `QOU/MassTheory/VertexPowerChainSign.lean`, sorry-free. For the bare vertex V = σ₀σ₁⁻¹ and every pair of powers, the chain b₃ ≤ 0 when h² ≤ 1; when h² > 1 it is positive for one odd and one even positive power. For vertices between nucleons, the change of any functional of V^k is reduced to two ring elements (`dressed_difference`, `dressed_mixed_one_two`); their signs are NOT proved, so all-pairs for nucleons is still open. Transported (non-neighbour) bonds are not covered.
+Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
