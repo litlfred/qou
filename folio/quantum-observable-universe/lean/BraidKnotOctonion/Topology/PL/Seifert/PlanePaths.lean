@@ -406,7 +406,7 @@ theorem beside_cross {f : Φ} {c α γ : ℝ × ℝ} {s : ℝ} (hf : Ray t h f c
 /-! ## Functions that are constant near almost every point -/
 
 /-- `Q` has the value `m` at the points of `W` near `x`. -/
-def Near {M : Type*} (Q : ℝ × ℝ → M) (W : Set (ℝ × ℝ)) (x : ℝ × ℝ) (m : M) : Prop := Around x {y | y ∈ W → Q y = m}
+def NearValue {M : Type*} (Q : ℝ × ℝ → M) (W : Set (ℝ × ℝ)) (x : ℝ × ℝ) (m : M) : Prop := Around x {y | y ∈ W → Q y = m}
 
 /-- `W` contains the complement of finitely many lines. -/
 def OffLines (W : Set (ℝ × ℝ)) : Prop :=
@@ -458,26 +458,26 @@ lemma OffLines.exists_near (hW : OffLines W) {x : ℝ × ℝ} {O : Set (ℝ × �
   obtain ⟨p, h1, h2, -⟩ := hW.exists_mem finite_empty (fun l hl => hl.elim) hO
   exact ⟨p, h1, h2⟩
 
-lemma isOpen_near (n : M) : IsOpen {z | Near Q W z n} := by
-  have e : {z | Near Q W z n} = interior {y | y ∈ W → Q y = n} := by
+lemma isOpen_nearValue (n : M) : IsOpen {z | NearValue Q W z n} := by
+  have e : {z | NearValue Q W z n} = interior {y | y ∈ W → Q y = n} := by
     ext z; exact Metric.mem_nhds_iff.symm.trans mem_interior_iff_mem_nhds.symm
   rw [e]; exact isOpen_interior
 
-lemma Near.self {x : ℝ × ℝ} {m : M} (h : Near Q W x m) (hx : x ∈ W) : Q x = m := by
+lemma NearValue.self {x : ℝ × ℝ} {m : M} (h : NearValue Q W x m) (hx : x ∈ W) : Q x = m := by
   obtain ⟨r, hr, h⟩ := h
   exact h (Metric.mem_ball_self hr) hx
 
-lemma Near.unique (hW : OffLines W) {x : ℝ × ℝ} {m m' : M} (h : Near Q W x m) (h' : Near Q W x m') : m = m' := by
+lemma NearValue.unique (hW : OffLines W) {x : ℝ × ℝ} {m m' : M} (h : NearValue Q W x m) (h' : NearValue Q W x m') : m = m' := by
   obtain ⟨p, h1, h2⟩ := hW.exists_near (h.inter h')
   exact (h1.1 h2).symm.trans (h1.2 h2)
 
 /-- On a connected set there is only one value. -/
-lemma Near.eq_of_isPreconnected (hW : OffLines W) {s : Set (ℝ × ℝ)} (hs : IsPreconnected s) (h : ∀ x ∈ s, ∃ m, Near Q W x m)
-    {x y : ℝ × ℝ} (hx : x ∈ s) (hy : y ∈ s) {m m' : M} (h1 : Near Q W x m) (h2 : Near Q W y m') : m = m' := by
+lemma NearValue.eq_of_isPreconnected (hW : OffLines W) {s : Set (ℝ × ℝ)} (hs : IsPreconnected s) (h : ∀ x ∈ s, ∃ m, NearValue Q W x m)
+    {x y : ℝ × ℝ} (hx : x ∈ s) (hy : y ∈ s) {m m' : M} (h1 : NearValue Q W x m) (h2 : NearValue Q W y m') : m = m' := by
   by_contra hne
-  have o1 : ∀ n, IsOpen {z | Near Q W z n} := isOpen_near
-  have o2 : IsOpen {z | ∃ n, n ≠ m ∧ Near Q W z n} := by
-    have : {z | ∃ n, n ≠ m ∧ Near Q W z n} = ⋃ n, ⋃ _ : n ≠ m, {z | Near Q W z n} := by ext z; simp
+  have o1 : ∀ n, IsOpen {z | NearValue Q W z n} := isOpen_nearValue
+  have o2 : IsOpen {z | ∃ n, n ≠ m ∧ NearValue Q W z n} := by
+    have : {z | ∃ n, n ≠ m ∧ NearValue Q W z n} = ⋃ n, ⋃ _ : n ≠ m, {z | NearValue Q W z n} := by ext z; simp
     rw [this]; exact isOpen_iUnion fun n => isOpen_iUnion fun _ => o1 n
   obtain ⟨z, -, hz, n, hn, hz'⟩ := hs _ _ (o1 m) o2 (fun z hz => by
     obtain ⟨n, hn⟩ := h z hz
@@ -493,27 +493,27 @@ lemma mem_line {p q z : ℝ × ℝ} (h : z ∈ segment ℝ p q) : side q z p = 0
 
 /-- **A function that is constant near all points except finitely many** is constant on a convex open set. -/
 theorem near_const (hW : OffLines W) {Z : Set (ℝ × ℝ)} (hZ : Z.Finite) (hZW : ∀ z ∈ Z, z ∉ W) {U : Set (ℝ × ℝ)} (hU : Convex ℝ U)
-    (h : ∀ x ∈ U, x ∉ Z → ∃ m, Near Q W x m) (hO : IsOpen U) {p q : ℝ × ℝ} (hp : p ∈ U) (hq : q ∈ U) (hpW : p ∈ W) (hqW : q ∈ W) :
+    (h : ∀ x ∈ U, x ∉ Z → ∃ m, NearValue Q W x m) (hO : IsOpen U) {p q : ℝ × ℝ} (hp : p ∈ U) (hq : q ∈ U) (hpW : p ∈ W) (hqW : q ∈ W) :
     Q p = Q q := by
   obtain ⟨m, hm⟩ := h p hp fun hz => hZW p hz hpW
   obtain ⟨m', hm'⟩ := h q hq fun hz => hZW q hz hqW
   have e1 : Q p = m := hm.self hpW
   have e2 : Q q = m' := hm'.self hqW
-  have o1 : IsOpen {z | Near Q W z m} := isOpen_near m
+  have o1 : IsOpen {z | NearValue Q W z m} := isOpen_nearValue m
   obtain ⟨p', ⟨k1, k2⟩, -, k4⟩ := hW.exists_mem (hZ.image fun z => (q, z))
     (by rintro _ ⟨z, hz, rfl⟩ (e : q = z); exact hZW z hz (e ▸ hqW)) (Metric.isOpen_iff.1 (o1.inter hO) p ⟨hm, hp⟩)
   rw [e1, e2]
-  refine Near.eq_of_isPreconnected hW (convex_segment p' q).isPreconnected (fun x hx => h x (hU.segment_subset k2 hq hx) fun hz =>
+  refine NearValue.eq_of_isPreconnected hW (convex_segment p' q).isPreconnected (fun x hx => h x (hU.segment_subset k2 hq hx) fun hz =>
     k4 _ ⟨x, hz, rfl⟩ (mem_line hx)) (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _) k1 hm'
 
 /-- **Extension to all points off the edges**, constant along free segments. -/
 theorem exists_extension [Nonempty M] (hW : OffLines W) {Z : Set (ℝ × ℝ)} (hZ : Z.Finite) (hZW : ∀ z ∈ Z, z ∉ W)
-    (hU : Convex ℝ U) (hO : IsOpen U) (H : ∀ x ∈ U, x ∉ Z → (∀ g ∈ Ab, x ∉ segment ℝ (t g) (h g)) → ∃ m, Near Q W x m) :
+    (hU : Convex ℝ U) (hO : IsOpen U) (H : ∀ x ∈ U, x ∉ Z → (∀ g ∈ Ab, x ∉ segment ℝ (t g) (h g)) → ∃ m, NearValue Q W x m) :
     ∃ R : ℝ × ℝ → M, (∀ p ∈ U, p ∈ W → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → R p = Q p) ∧
-      (∀ p ∈ U, (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → Near Q W p (R p)) ∧
+      (∀ p ∈ U, (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → NearValue Q W p (R p)) ∧
       ∀ p ∈ U, ∀ q ∈ U, Free t h Ab p q → R p = R q := by
   have hcl : IsClosed (⋃ g ∈ Ab, segment ℝ (t g) (h g)) := (toFinite Ab).isClosed_biUnion fun g _ => isClosed_seg₂ _ _
-  have key : ∀ p, p ∈ U → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → ∃ m, Near Q W p m := by
+  have key : ∀ p, p ∈ U → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → ∃ m, NearValue Q W p m := by
     intro p hp hg
     obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 (hO.sdiff hcl) p ⟨hp, by simpa using hg⟩
     obtain ⟨p', h1, h2⟩ := hW.exists_near ⟨r, hr, subset_rfl⟩
@@ -523,9 +523,9 @@ theorem exists_extension [Nonempty M] (hW : OffLines W) {Z : Set (ℝ × ℝ)} (
     exact mem_iUnion₂.2 ⟨g, hg, hgx⟩
   choose! R hR using key
   refine ⟨R, fun p hp hpW hg => ((hR p hp hg).self hpW).symm, hR, fun p hp q hq hf => ?_⟩
-  have hx : ∀ x ∈ segment ℝ p q, Near Q W x (R x) := fun x hx =>
+  have hx : ∀ x ∈ segment ℝ p q, NearValue Q W x (R x) := fun x hx =>
     hR x (hU.segment_subset hp hq hx) fun g hg => Set.disjoint_left.1 (hf g hg) hx
-  exact Near.eq_of_isPreconnected hW (convex_segment p q).isPreconnected (fun x h' => ⟨_, hx x h'⟩) (left_mem_segment ℝ _ _)
+  exact NearValue.eq_of_isPreconnected hW (convex_segment p q).isPreconnected (fun x h' => ⟨_, hx x h'⟩) (left_mem_segment ℝ _ _)
     (right_mem_segment ℝ _ _) (hx p (left_mem_segment ℝ _ _)) (hx q (right_mem_segment ℝ _ _))
 
 end Near

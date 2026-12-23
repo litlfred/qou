@@ -47,7 +47,7 @@ lemma exists_lev (T : τ) : ∃ L : ℝ × ℝ → ℤ, (∀ p ∈ S.R T, p ∈ 
     ∀ p ∈ S.R T, ∀ q ∈ S.R T, Free S.t S.h (Above S T) p q → L p = L q := by
   obtain ⟨L, h1, -, h3⟩ := exists_extension (t := S.t) (h := S.h) (Ab := Above S T) (Q := S.lvl T) S.hW S.hZ S.hZW (S.convex T) (S.isOpen T)
     fun x hx hxZ hs => by
-      have key : (∃ m, S.Ev x fun y => y ∈ S.R T → S.lvl T y = m) → ∃ m, Near (S.lvl T) S.W x m := by
+      have key : (∃ m, S.Ev x fun y => y ∈ S.R T → S.lvl T y = m) → ∃ m, NearValue (S.lvl T) S.W x m := by
         rintro ⟨m, hm⟩
         refine ⟨m, ?_⟩
         exact Around.mono (Around.inter hm (around_of_isOpen (S.isOpen T) hx)) fun y ⟨h1, h2⟩ h3 => h1 h3 h2
