@@ -232,7 +232,8 @@ theorem step_bijective {S : Set (HeightOneSpectrum R)} (hp : p ∉ S) (D : Data 
     {n : ℕ} (hH : ∀ l : List ℤ, l ≠ [] → ∀ t ≤ n, Function.Bijective (KTheory.homologyMap k
       (Subgroup.inclusion (upd_mono hp D (stdSet_subset (p := p) (N := N) l))) t))
     {q : ℕ} (hq : q ≤ n) :
-    Function.Bijective (KTheory.homologyMap k (Subgroup.inclusion (upd_le hp D (stdAll N p))) q) := by
+    Function.Bijective
+      (KTheory.homologyMap k (Subgroup.inclusion (upd_le hp D (stdAll N p))) q) := by
   set G := Γ₀ R (insert p S) D
   have hdet : ∀ g ∈ G, ∃ c : (DedekindLocal.O p)ˣ,
       algebraMap _ K (c : DedekindLocal.O p) = LinearMap.det (g : V →ₗ[K] V) := by

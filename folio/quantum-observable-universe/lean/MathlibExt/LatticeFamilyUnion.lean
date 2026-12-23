@@ -116,7 +116,8 @@ theorem act_std_zero_eq {v : HeightOneSpectrum R} (g : V ≃ₗ[K] V)
     act (DedekindLocal.O v) g (std K N (DedekindLocal.ϖ v) 0) = std K N (DedekindLocal.ϖ v) 0 := by
   refine le_antisymm (act_std_zero_le g hg) ?_
   have h : act (DedekindLocal.O v) g (act (DedekindLocal.O v) g⁻¹
-      (std K N (DedekindLocal.ϖ v) 0)) ≤ act (DedekindLocal.O v) g (std K N (DedekindLocal.ϖ v) 0) :=
+      (std K N (DedekindLocal.ϖ v) 0)) ≤
+        act (DedekindLocal.O v) g (std K N (DedekindLocal.ϖ v) 0) :=
     Submodule.map_mono (act_std_zero_le g⁻¹ hg')
   rwa [← act_mul, mul_inv_cancel, act_one] at h
 
