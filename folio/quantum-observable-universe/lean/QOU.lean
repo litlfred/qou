@@ -7313,6 +7313,7 @@ import QOU.Transcendental.Observations.BianeConcentration
 import QOU.Transcendental.Observations.BianeConcentration.SecondMomentBound
 import QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate
 import BraidKnotOctonion.TransitionMomentCharacter
+import BraidKnotOctonion.MurphySimpleAnyRing
 import QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm

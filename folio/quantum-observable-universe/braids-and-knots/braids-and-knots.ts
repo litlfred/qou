@@ -235,6 +235,8 @@ export default chapter({
         "hecke-semisimple-criterion-proof",
         "murphy-basis",
         "murphy-basis-proof",
+        "hecke-simple-modules-restricted",
+        "hecke-simple-modules-restricted-proof",
         "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
