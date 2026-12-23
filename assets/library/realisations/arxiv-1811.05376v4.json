@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
-      "line": 91
+      "line": 93
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
      "description": {
       "layer": "L2",
-      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X) + 2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
+      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
      },
      "usedBy": [
       {
@@ -188,12 +188,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

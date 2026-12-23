@@ -38,7 +38,7 @@
     "3b-cond",
     "pre-archimedean"
   ],
-  "leanRef": "qou:QOU.BraidKnot.delta_tau_M_canonical_has_q2_minus_1_factor",
+  "leanRef": "qou:QOU.BraidKnot.delta_tau_M_canonical_eq_factor",
   "text": "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md",
   "leanSource": "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.lean",
   "provenance": "authored"
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor">en/quantum-observable-universe/#prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Conditional on canonical Markov weights: <code class="language-math math-inline">\Delta\mathrm{tr}_M^{\text{can}}(q)</code> factors <code class="language-math math-inline">(q^2 - 1)</code>.</strong> <strong>Canonical <code class="language-math math-inline">(q^2 - 1)</code> factor of the Markov trace difference</strong></p>
-<p>Assume given canonical Wenzl–Markov weights <code class="language-math math-inline">y_{(3)}(q)</code>, <code class="language-math math-inline">y_{(2,1)}(q)</code>, and <code class="language-math math-inline">y_{(1,1,1)}(q)</code> satisfying the dimension-normalisation axiom <code class="language-math math-inline">y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q) = 1</code> for <code class="language-math math-inline">q > 0</code>.</p>
+<p>Assume given canonical Wenzl–Markov weights <code class="language-math math-inline">y_{(3)}(q)</code>, <code class="language-math math-inline">y_{(2,1)}(q)</code>, and <code class="language-math math-inline">y_{(1,1,1)}(q)</code> satisfying the dimension normalisation <code class="language-math math-inline">y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q) = 1</code> for <code class="language-math math-inline">q > 0</code>. Write <code class="language-math math-inline">\chi_\lambda(q)</code> for the three rational functions given in <a href="../../../../../en/quantum-observable-universe/#conj:qbeta-per-block-chi-closed-forms">Per-block character closed forms</a>; that they are the characters of <code class="language-math math-inline">\Delta_{T_\beta}</code> is conjectural, and the result below speaks about <code class="language-math math-inline">\Delta_{T_\beta}</code> only under that conjecture.</p>
 <p>Define the canonical trace difference <code class="language-math math-inline">\Delta\mathrm{tr}_M^{\text{can}}(q)</code> as the weighted sum:</p>
 <pre><code class="language-math math-display">  \Delta\mathrm{tr}_M^{\text{can}}(q) =
   y_{(3)}(q) \chi_{(3)}(q)
@@ -86,13 +86,13 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \Delta\mathrm{tr}_M^{\text{can}}(q) = (q^2 - 1) P^{\text{can}}(q),</code></pre>
 <p>where</p>
 <pre><code class="language-math math-display">  P^{\text{can}}(q) = y_{(3)}(q) P_{(3)}(q) + y_{(2,1)}(q) P_{(2,1)}(q) + y_{(1,1,1)}(q) P_{(1,1,1)}(q).</code></pre>
-<p>Here <code class="language-math math-inline">P_\lambda(q)</code> are the per-block cofactors, <code class="language-math math-inline">\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)</code>. In particular, <code class="language-math math-inline">\Delta\mathrm{tr}_M^{\text{can}}(1) = 0</code>.</p>
-<p><strong>Cross-references</strong></p>
-<ul>
-<li>Parent block: <a href="../../../../../en/quantum-observable-universe/#conj:qbeta-per-block-chi-closed-forms">Per-block character closed forms for <code class="language-math math-inline">\chi_\lambda(\Delta_{T_\beta})(q)</code> over <code class="language-math math-inline">H_3(q)</code></a> (establishes the per-block <code class="language-math math-inline">\chi_\lambda</code> closed forms and states the canonical Markov-weight hypothesis).</li>
-<li>Sibling: <a href="../../../../../en/quantum-observable-universe/#prop:q-beta-over-e0-classical-vanishing"><code class="language-math math-inline">S(q) = \mathfrak{Q}_\beta(q)/E_0(q)</code> vanishes at the classical point <code class="language-math math-inline">q = 1</code></a> (shows the classical-point vanishing of the upstream object <code class="language-math math-inline">S(q) = \mathfrak{Q}_\beta/E_0</code>).</li>
-</ul>
-<p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs, physical observables, and numerical evaluation at the aether parameter <code class="language-math math-inline">q_0</code>. Generic categorical or <code class="language-math math-inline">q</code>-deformation identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.</p>
+<p>The per-block cofactors, with <code class="language-math math-inline">\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)</code>, are</p>
+<pre><code class="language-math math-display">  P_{(3)}(q) = -\frac{(q^2+1)^2}{4q},
+  \qquad
+  P_{(1,1,1)}(q) = -\frac{(q^2+1)^2}{4q^5},</code></pre>
+<pre><code class="language-math math-display">  P_{(2,1)}(q) = \frac{(q^4+1)\,(2q^{12} - 5q^{10} + 5q^{8} - 5q^{6} + 5q^{4} - 5q^{2} + 2)}{4q^9}.</code></pre>
+<p>In particular, <code class="language-math math-inline">\Delta\mathrm{tr}_M^{\text{can}}(1) = 0</code>.</p>
+<p>The factorisation holds for arbitrary weights; the normalisation is not used in it. The same vanishing at the classical point for <code class="language-math math-inline">\mathfrak{Q}_\beta/E_0</code> is <a href="../../../../../en/quantum-observable-universe/#prop:q-beta-over-e0-classical-vanishing">the classical-point proposition</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -106,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms</dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/hoefsmit1974</li></ul></dd>
 <dt>tags</dt><dd><ul><li>qbeta</li><li>delta-tau-M</li><li>canonical</li><li>conditional</li><li>3b-cond</li><li>pre-archimedean</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.delta_tau_M_canonical_has_q2_minus_1_factor</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.delta_tau_M_canonical_eq_factor</dd>
 <dt>text</dt><dd>qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md</dd>
 <dt>leanSource</dt><dd>qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

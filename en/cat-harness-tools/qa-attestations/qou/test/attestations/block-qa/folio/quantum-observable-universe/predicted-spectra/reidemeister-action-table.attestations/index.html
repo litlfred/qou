@@ -389,6 +389,24 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Library ref `QOU/Archimedean/reidemeister_action_table.lean:164` returns seven `claim_*` fields of `ReidemeisterActionTableContext` (self-assuming). The sibling `.lean:107` (different) proves T² − T·(q−q⁻¹) = 1 from the hypothesis T² = (q−q⁻¹)T + 1 (tautology), and encodes the table&#39;s preserved/changes columns as `def … : Prop` by cases (`True`/`False` carriers, claimed values as definitions). Table content has errors I checked: the Markov II row says tr × z for β ↦ βσₙ^{±1}, but tr(xσₙ⁻¹) = tr(x(σₙ − h)) = (z−h)·tr(x), and under convention D z − h = 1/(q(q²+1)) ≠ z; the R1 row and the Markov II row carry the same algebra (σᵢ ↦ σᵢσₙ) yet opposite Vol entries (\&quot;changes\&quot; vs \&quot;preserved\&quot;), and R1 cannot change a knot invariant such as volume; the \&quot;R2 (q-deformed)\&quot; row is the Hecke quadratic relation, which is a skein relation, not an isotopy move. Gauge weight q⁻¹ for a negative crossing (md:13) conflicts with ε ∈ {q, −q⁻¹} in `prop:antiparticle-crossing-reversal`&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1d109b97d4dc&quot;,
+        &quot;ts&quot;: &quot;89a6ae0215f3&quot;,
+        &quot;lean&quot;: &quot;fbccd8d3511e&quot;,
+        &quot;lean_statement&quot;: &quot;2992dcefe59e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:07:18.575Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7e496d03c9f27e43e5694b0a55c515f915cd38a8&quot;,
+      &quot;evidence&quot;: &quot;Trace column only: the conjuncts of QOU.MassTheory.Backing.BraidMoveTraces.reidemeister_trace_column are existence and uniqueness of the Ocneanu trace at each z; R2, R3 and far commutation; the Hecke relation and the crossing change; Markov I; Markov II with z and z - (q - 1/q). The sector columns are bookkeeping and the volume column is topology; neither is in Lean, as the text says of the first. The skein row in the crossing-energy normalisation is not in Lean. Axioms: propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;The reviewer also wrote the change.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

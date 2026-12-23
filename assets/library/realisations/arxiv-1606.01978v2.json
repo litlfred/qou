@@ -36,14 +36,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 49
+      "line": 50
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive",
      "description": {
       "layer": "L2",
-      "text": "The `A₂` transition map is an involution (the two words play symmetric roles)."
+      "text": "The `A₂` transition map is an involution (the two words play symmetric roles).\nthat the map relates the Lusztig data of the two words)"
      },
      "usedBy": []
     },
@@ -55,14 +55,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 62
+      "line": 64
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight",
      "description": {
       "layer": "L2",
-      "text": "The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`."
+      "text": "The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.\nthat the map relates the Lusztig data of the two words)"
      },
      "usedBy": []
     }
@@ -89,7 +89,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 105
+      "line": 107
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -108,14 +108,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 113
+      "line": 116
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight",
      "description": {
       "layer": "L2",
-      "text": "The `B₂` transition map preserves the weight `x α₁ + y α₂`."
+      "text": "The `B₂` transition map preserves the weight `x α₁ + y α₂`.\nthat the map relates the Lusztig data of the two words)"
      },
      "usedBy": []
     }
@@ -143,7 +143,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 72
+      "line": 74
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -162,7 +162,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 78
+      "line": 80
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -181,7 +181,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 93
+      "line": 95
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -215,7 +215,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 126
+      "line": 129
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -234,7 +234,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
-      "line": 135
+      "line": 138
      },
      "package": "qou",
      "module": "MathlibExt.CitedPBWCrystal",
@@ -467,7 +467,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

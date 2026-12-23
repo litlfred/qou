@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 49
+      "line": 52
      },
      "package": "qou",
      "module": "QOU.MassTheory.QEhrhartSegment",
@@ -44,14 +44,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 79
+      "line": 83
      },
      "package": "qou",
      "module": "QOU.MassTheory.QEhrhartSegment",
      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.chapoton_segment",
      "description": {
       "layer": "L2",
-      "text": "**Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`."
+      "text": "**Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`.\n\nlattice polytopes other than a segment)"
      },
      "usedBy": []
     }

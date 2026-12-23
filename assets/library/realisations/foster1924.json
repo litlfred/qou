@@ -8,14 +8,14 @@
    {
     "claim": "foster1924#theorem:1",
     "kind": "theorem",
-    "status": "none",
+    "status": "paper-cited",
     "number": "1",
     "pages": "259-261",
     "block": "thm-cited-01"
    }
   ],
   "tally": {
-   "none": 1
+   "paper-cited": 1
   },
   "notListed": {},
   "citedBy": {
@@ -24,12 +24,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

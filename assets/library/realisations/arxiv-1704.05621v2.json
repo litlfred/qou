@@ -17,14 +17,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 128
+      "line": 133
      },
      "package": "qou",
      "module": "QOU.MassTheory.QEhrhartSegment",
      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element",
      "description": {
       "layer": "L2",
-      "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`."
+      "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.\n\nposets with more than one element)"
      },
      "usedBy": []
     }

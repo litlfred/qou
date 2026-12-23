@@ -8,16 +8,10 @@
    {
     "claim": "arxiv-2412.04241v2#definition:1.1",
     "kind": "definition",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "1.1",
     "pages": "6-8",
-    "block": "def-sec-004-01",
-    "lean": [
-     {
-      "name": "ZetaFamily",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "def-sec-004-01"
    },
    {
     "claim": "arxiv-2412.04241v2#definition:1.3",
@@ -252,8 +246,7 @@
    }
   ],
   "tally": {
-   "ingest-linked": 1,
-   "paper-cited": 27,
+   "paper-cited": 28,
    "none": 2
   },
   "notListed": {
@@ -265,22 +258,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/speculative-open-problems/riemann-hypothesis-framing"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/speculative-open-problems/riemann-hypothesis-framing"
     }
    ]
   }

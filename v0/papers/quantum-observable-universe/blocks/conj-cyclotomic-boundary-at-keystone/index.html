@@ -158,6 +158,11 @@ magnitudes are not interpreted.</p>
 brackets nonzero, the hook-length definition above gives <code class="language-math math-inline">q^{m_n}D(n) = P_n(q)</code> for an explicit
 <code class="language-math math-inline">P_n \in \mathbb{Z}[q]</code>. In particular <code class="language-math math-inline">D(2) = D(3) = 0</code>, <code class="language-math math-inline">D(4) = q^{-2}\Phi_1^2\Phi_3</code> and
 <code class="language-math math-inline">D(5) = 2q^{-4}\Phi_1^2\Phi_2^2\Phi_3\Phi_6</code>, so the forward direction holds for every <code class="language-math math-inline">n \le 5</code>.
+For <code class="language-math math-inline">n = 4, 5, 6</code> these values need no hypothesis on <code class="language-math math-inline">q</code>: over every commutative ring and for every
+unit <code class="language-math math-inline">q</code>, the definition gives <code class="language-math math-inline">q^2D(4) = \Phi_1^2\Phi_3</code>, <code class="language-math math-inline">q^4D(5) = 2\Phi_1^2\Phi_2^2\Phi_3\Phi_6</code>
+and <code class="language-math math-inline">q^7D(6) = \Phi_1^2\Phi_5\,C_6</code>. Each shape's <code class="language-math math-inline">\dim_q(\lambda)</code> is computed once in
+<code class="language-math math-inline">\mathbb Z[q, q^{-1}]</code>, where the hook brackets are nonzero, and the identity is carried to any ring
+by the substitution <code class="language-math math-inline">q \mapsto q</code>.
 <em>The converse through <code class="language-math math-inline">n = 20</code>:</em> for <code class="language-math math-inline">6 \le n \le 20</code>, <code class="language-math math-inline">P_n</code> is not <code class="language-math math-inline">c\,q^j\prod_k\Phi_k</code>. The
 certificate is finite integer arithmetic: if <code class="language-math math-inline">P = c\,q^j\prod\Phi_k</code> and <code class="language-math math-inline">p \mid P(a)</code>,
 <code class="language-math math-inline">p \nmid a</code>, <code class="language-math math-inline">p \nmid P(b)</code>, then <code class="language-math math-inline">a^k \equiv 1 \pmod p</code> for some factor <code class="language-math math-inline">\Phi_k</code>, so the

@@ -70,13 +70,14 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:blowup-local-cohomology-origin">en/quantum-observable-universe/#rem:blowup-local-cohomology-origin</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark I.11.48</span> <strong>Local cohomology at the unit defect <code class="language-math math-inline">q = 1</code>.</strong> <strong>The local cohomology connection.</strong>
-The <a href="../../../../../en/quantum-observable-universe/#def:local-cohomology-group">local cohomology group</a> <code class="language-math math-inline">H^1_{\mathfrak{m}_1}(A)</code> at the unit defect <code class="language-math math-inline">z = 1</code> measures the algebraic obstruction to extending sections across the degenerate parameter fibre. At <code class="language-math math-inline">q = 1</code>, the defect locus <code class="language-math math-inline">\{z = 1\}</code> coincides with the unit parameter point:</p>
-<pre><code class="language-math math-display">  H^1_{\mathfrak{m}_1}(A)\big|_{q=1}
+The <a href="../../../../../en/quantum-observable-universe/#def:local-cohomology-group">local cohomology group</a> <code class="language-math math-inline">H^1_{\mathfrak{m}_1}(A)</code> at the unit defect <code class="language-math math-inline">z = 1</code> measures the algebraic obstruction to extending sections across the degenerate parameter fibre. For <code class="language-math math-inline">A = R[z, z^{-1}]</code> with <code class="language-math math-inline">R \neq 0</code> it does not vanish:</p>
+<pre><code class="language-math math-display">  H^1_{\mathfrak{m}_1}(A)
   = 
   R^1\Gamma_{\mathfrak{m}_1}(A)
+  \cong 
+  A[(z - 1)^{-1}] / A
    \neq  0.</code></pre>
-<p>This nonvanishing records the algebraic degeneration of the <code class="language-math math-inline">q</code>-deformed family at <code class="language-math math-inline">q = 1</code>, where the <code class="language-math math-inline">\mathfrak{m}_1</code>-torsion functor acquires a nontrivial derived functor, rather than establishing finite-time PDE blowup.</p>
-<p>For <code class="language-math math-inline">q > 1</code>, the shifted locus <code class="language-math math-inline">\{z = q^{-1}\} \neq \{z = 1\}</code> separates from the unit and <code class="language-math math-inline">H^1_{\mathfrak{m}_1}(A) = 0</code>, matching the non-degenerate regime of the <code class="language-math math-inline">q</code>-deformed model.</p>
+<p>This holds for every value of <code class="language-math math-inline">q</code>. The nonvanishing says that <code class="language-math math-inline">1/(z - 1)</code> does not extend across <code class="language-math math-inline">z = 1</code>; it does not establish finite-time PDE blowup.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 

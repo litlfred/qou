@@ -486,6 +486,23 @@
       &quot;reviewed_sha&quot;: &quot;8f52faea2e8650a1197d1ee9483e2136a185ff02&quot;,
       &quot;evidence&quot;: &quot;confinement-nf-partial-proof.lean:confinement_nf_partial_proof states T3 (dualityGap=0 with PrimalOptimal/DualOptimal), T1 (tight-at-every-optimum =&gt; activeSet) and T2 (Sub-lemma 2.1 as explicit hypothesis) for Nat.Partition n program, only hyp b&gt;=0; GoldmanTucker.lean farkas_fintype/exists_optimal_pair/homog_cert/row_dichotomy/goldman_tucker match proof.md Part 1/Part 2 steps; PartitionLP dual (u + sum b y, c&lt;=u+sum y a) matches narrative; compiled, axioms propext/Classical.choice/Quot.sound, no sorry&quot;,
       &quot;notes&quot;: &quot;Pass. Nit: sibling .lean header still says every theorem is definitional or class-conditional; stale.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5ca83d8d5671&quot;,
+        &quot;ts&quot;: &quot;5570fd29aee3&quot;,
+        &quot;lean&quot;: &quot;6e15f4cbcf56&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof gives, for the program indexed by Nat.Partition n with b &gt;= 0, one optimal pair with zero gap, every everywhere-tight constraint in the active set, and part 3 from the Sub-lemma 2.1 hypotheses. PartitionLP.Feasible/DualFeasible are the stated program and dual. I rechecked the Farkas certificates of parts 1 and 2.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ade06825&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1289,6 +1306,25 @@
       &quot;reviewed_at&quot;: &quot;2026-08-21T14:57:53.241Z&quot;,
       &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
       &quot;evidence&quot;: &quot;Full read of the 118-line partial proof (T1/T2/T3), both formal-theorem sections, the pppnnn verification and the archimedean note. prose parses aloud; noun chains stay within technical necessity.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5ca83d8d5671&quot;,
+        &quot;ts&quot;: &quot;5570fd29aee3&quot;,
+        &quot;lean&quot;: &quot;6e15f4cbcf56&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof gives, for the program indexed by Nat.Partition n with b &gt;= 0, one optimal pair with zero gap, every everywhere-tight constraint in the active set, and part 3 from the Sub-lemma 2.1 hypotheses. PartitionLP.Feasible/DualFeasible are the stated program and dual. I rechecked the Farkas certificates of parts 1 and 2.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ade06825&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

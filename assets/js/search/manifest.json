@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "d460a6ec09d8839fda63e8709636c4e0a0486d07771ad5335ad378bda717d3a7",
-    "entries": 12834,
-    "bytes": 53891786
+    "sha256": "64d43dc2465f1327a21c68cfd3b14cbb6004da50d3443d4f94cb9bfe7ebd0573",
+    "entries": 12840,
+    "bytes": 53984757
   },
   "scopes": [
     {
@@ -18,32 +18,32 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 9661,
-      "bytes": 37147690
+      "entries": 9667,
+      "bytes": 37155796
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 66230
+      "bytes": 81225
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 277037
+      "bytes": 292515
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 483,
-      "bytes": 12744285,
+      "bytes": 12792064,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 36783617
+        "bytes": 36897830
       }
     },
     {
@@ -51,7 +51,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 365753
+      "bytes": 366761
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3312352,
+      "bytes": 3317999,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10084008
+        "bytes": 10102355
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/4be8f1e7f02dd9e157efb7255ec5b74f7af2629b/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/a8e2dcc96b3e1b4426397015d6a4ea13e784efc7/search-index/"
 }

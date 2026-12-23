@@ -17,9 +17,10 @@
     "papers/quantum-observable-universe/blocks/prf-skew-poisson-integration"
   ],
   "cites": [
+    "references/leitner2005",
     "references/leitner2006"
   ],
-  "leanRef": "qou:FormalGroups.PBW.formalGroup_of_splay",
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistIntegration.integration",
   "text": "skew-poisson-integration.md",
   "provenance": "authored"
 }

@@ -17,14 +17,33 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranLemma21.lean",
-      "line": 100
+      "line": 102
      },
      "package": "qou",
      "module": "QOU.BraidsAndKnots.NguyenTranLemma21",
      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranLemma21/QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
      "description": {
       "layer": "L2",
-      "text": "**Nguyen–Tran (2021), Lemma 2.1.** Assume Tran's Lemmas 3.2 and 3.3 (`Tran32`, `Tran33`). If\n`P J_K ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^k L^l (A′_K)^{2m}` with `m ≥ 1`, then\n`𝔭_K ⊂ √ε(𝒜^σ_K)`. The witness is `Q = P^{r-1} R^m P`, which corrects the order of the source's\n`R^m P^r`; see the module docstring."
+      "text": "**Nguyen–Tran (2021), Lemma 2.1.** Assume Tran's Lemmas 3.2 and 3.3 (`Tran32`, `Tran33`). If\n`P J_K ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^k L^l (A′_K)^{2m}` with `m ≥ 1`, then\n`𝔭_K ⊂ √ε(𝒜^σ_K)`. The witness is `Q = P^{r-1} R^m P`, which corrects the order of the source's\n`R^m P^r`; see the module docstring.\nTran's Lemmas 3.2 and 3.3, assumed here)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.NguyenTranTorus.nguyen_tran_lemma_2_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranTorus.lean",
+      "line": 537
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.NguyenTranTorus",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.nguyen_tran_lemma_2_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Nguyen–Tran (2021), Lemma 2.1.** Let `J : ℤ → ℛ` and let `A = (L - 1) A'`. Suppose `P ∈ 𝒯`\nsatisfies `P J ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^a L^b (A')^{2m}`. Then `𝔭 ⊂ √ε(𝒜^σ)`,\nwhere `𝔭 = (A · 𝔱)^σ`. In the source `J` is the coloured Jones function of a knot and `A` its\nA-polynomial; neither fact is used."
      },
      "usedBy": []
     }
@@ -62,6 +81,11 @@
       "name": "QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranLemma21/QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1"
+     },
+     {
+      "name": "QOU.BraidsAndKnots.NguyenTranTorus.nguyen_tran_lemma_2_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.nguyen_tran_lemma_2_1"
      }
     ]
    }
@@ -72,22 +96,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 8,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

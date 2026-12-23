@@ -24,7 +24,8 @@
   "kind": "definition",
   "title": "The unit particle state $\\mathrm{Li}_q(z)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-local-cohomology-group"
+    "papers/quantum-observable-universe/blocks/def-local-cohomology-group",
+    "papers/quantum-observable-universe/blocks/rem-local-cohomology-group-remark"
   ],
   "tags": [
     "unit-particle",
@@ -35,9 +36,8 @@
   "defines": [
     "unit-particle-state"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.UnitParticleState",
+  "leanRef": "qou:UnitParticlePrincipalPart.unitForm",
   "text": "unit-particle-state.md",
-  "leanSource": "unit-particle-state.lean",
   "provenance": "authored"
 }
 </script>
@@ -72,9 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-unit-particle-state</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:unit-particle-state">en/quantum-observable-universe/#def:unit-particle-state</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.8.90</span> <strong>The unit particle state <code class="language-math math-inline">\mathrm{Li}_q(z)</code>.</strong> The <strong><dfn class="defterm" id="term-unit-particle-state">unit particle state</dfn></strong> <code class="language-math math-inline">\mathrm{Li}_q(z)</code> is the fundamental generator of <code class="language-math math-inline">H^1_{\mathfrak{m}_1}(A)</code>. It uniquely satisfies the <code class="language-math math-inline">q</code>-differential equation:</p>
+<p><span class="fa-block-kind">Definition I.8.90</span> <strong>The unit particle state <code class="language-math math-inline">\mathrm{Li}_q(z)</code>.</strong> The <strong><dfn class="defterm" id="term-unit-particle-state">unit particle state</dfn></strong> <code class="language-math math-inline">\mathrm{Li}_q(z)</code> is defined, up to an additive constant, by the <code class="language-math math-inline">q</code>-differential equation</p>
 <pre><code class="language-math math-display">  d_q \mathrm{Li}_q(z) = \frac{1}{\log_q z} dz</code></pre>
-<p>where <code class="language-math math-inline">\log_q z = (z^{\hbar_q} - 1)/\hbar_q</code>.</p>
+<p>where <code class="language-math math-inline">\log_q z = (z^{\hbar_q} - 1)/\hbar_q</code>. Since <code class="language-math math-inline">\log_q z = (z - 1) + O((z - 1)^2)</code>, the principal part of <code class="language-math math-inline">1/\log_q z</code> at <code class="language-math math-inline">z = 1</code> is <code class="language-math math-inline">1/(z - 1)</code>. So the state gives the class of <code class="language-math math-inline">1/(z - 1)</code> in <code class="language-math math-inline">H^1_{\mathfrak{m}_1}(A)</code>. This class does not generate the group, which is <a href="../../../../../en/quantum-observable-universe/#rem:local-cohomology-group-remark">not finitely generated</a>.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -85,12 +85,11 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:unit-particle-state</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>The unit particle state $\mathrm{Li}_q(z)$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-local-cohomology-group</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-local-cohomology-group</li><li>papers/quantum-observable-universe/blocks/rem-local-cohomology-group-remark</li></ul></dd>
 <dt>tags</dt><dd><ul><li>unit-particle</li><li>q-polylogarithm</li><li>generator</li><li>local-cohomology</li></ul></dd>
 <dt>defines</dt><dd>unit-particle-state</dd>
-<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.UnitParticleState</dd>
+<dt>leanRef</dt><dd>qou:UnitParticlePrincipalPart.unitForm</dd>
 <dt>text</dt><dd>unit-particle-state.md</dd>
-<dt>leanSource</dt><dd>unit-particle-state.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

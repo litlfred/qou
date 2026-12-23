@@ -340,6 +340,23 @@
       &quot;reviewed_sha&quot;: &quot;156644415cb344c47af7f75aabcb03a74a090aaa&quot;,
       &quot;evidence&quot;: &quot;Re-checked whole block against QOU.ParticleInteractions.confinement_sdp_optimal_pair (via _of_finrank). Statement: attainment, dual form (y0*,0,0), strong duality, CS Phi*(T-y0 I)=0 all in the conclusion; P_i arbitrary maps and Lambda/iota fintypes generalise the statement. Proof steps 1-6 match: step 1 = unused hypotheses in optimality branch; step 2 = endPair_eq_sum/inner_apply_eq_sum; step 3 items 1,3 = hPair, item 2 now justified (nT (v^T P_i u)^2 &gt;= 0, the content of endPSD_adjoint_conj), comparison = sum_le_sum with hmin; step 4 = hquad and hS.2 v with adjoint rewrite; step 6 = ext with hT symmetry. Remarks excluded.&quot;,
       &quot;notes&quot;: &quot;Step-3 item-2 gap closed; no remaining mismatch.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed05b8f74118&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.ParticleInteractions.confinement_sdp_optimal_pair: for symmetric T, PSD pi, nT &gt; 0, N &gt; 0 it gives primal feasibility and optimality, dual feasibility and optimality against all (y, y_lambda, Z_i), equal values and Phi*(T - y0 I) = 0. All hypotheses, including the real matrix model, are in the statement; the eigenvector proof is complete and mirrors the Lean.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ade06825&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -992,6 +1009,25 @@
       &quot;reviewed_at&quot;: &quot;2026-08-21T14:57:54.266Z&quot;,
       &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
       &quot;evidence&quot;: &quot;Full read of the proposition (confinement as an SDP), the primal, its three constraints, and the dual with shadow prices. prose parses aloud; noun chains stay within technical necessity.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed05b8f74118&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.ParticleInteractions.confinement_sdp_optimal_pair: for symmetric T, PSD pi, nT &gt; 0, N &gt; 0 it gives primal feasibility and optimality, dual feasibility and optimality against all (y, y_lambda, Z_i), equal values and Phi*(T - y0 I) = 0. All hypotheses, including the real matrix model, are in the statement; the eigenvector proof is complete and mirrors the Lean.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ade06825&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

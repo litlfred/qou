@@ -36,7 +36,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 116
+      "line": 119
      },
      "package": "qou",
      "module": "MathlibExt.CitedLatticeCounts",
@@ -55,14 +55,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 382
+      "line": 387
      },
      "package": "qou",
      "module": "MathlibExt.CitedLatticeCounts",
      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
      "description": {
       "layer": "L2",
-      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`."
+      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`.\nintegral polytopes other than the cuboctahedron)\n(instantiated); conway-sloane1997#display:p2374-fcc"
      },
      "usedBy": []
     }
@@ -1319,12 +1319,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

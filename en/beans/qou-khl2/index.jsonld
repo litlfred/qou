@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-khl2",
+  "dcterms:title": "Gauss's linking integral on R^3: integer, deformation invariant, crossing count (Lean proof)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T03:20:00Z",
+  "dcterms:modified": "2026-12-23T03:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-khl1/",
+    "dcterms:identifier": "qou-khl1",
+    "dcterms:title": "Khesin 2003, Theorem 2.5 (helicity is the mean asymptotic linking number) on R^3: Lean proof"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khl2--gauss-linking-integral-lean-proof.md"
+  },
+  "dcterms:description": "2026-12-23 03:20Z: proved in Lean (`MathlibExt.GaussLinking.gauss_linking`), for closed curves that are continuous and differentiable outside a countable set with bounded derivative: the integral of two disjoint curves is an integer; it is constant along continuous deformations through disjoint closed curves; it is the signed crossing count of every projection with finitely many, transversal crossings. Axioms propext, Classical.choice, Quot.sound. Corollary for the closed-up orbits of a flow: `exists_int_closedOrbit`. Files: /mnt/project-files/gauss-linking-lean-2026-12-23/. Text for review: https://claude.ai/artifact/9xtyHSjn8nSebzXV7sBGkw.\n\nNot covered: the comparison with the homological linking number (intersection with a surface), and linking numbers in other 3-manifolds.\n\n## Done when\n\nThe owner has answered the card, and the pull request it approves, if any, is merged."
+}

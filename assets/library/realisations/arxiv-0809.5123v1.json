@@ -126,7 +126,7 @@
     "block": "thm-sec-002-02",
     "lean": [
      {
-      "name": "a3_coordinator",
+      "name": "coordinator",
       "status": "unconfirmed"
      }
     ]
@@ -180,12 +180,12 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 1,
+   "files": 2,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

@@ -11,13 +11,13 @@
   }
  ],
  "current": {
-  "pages": 104385,
+  "pages": 104449,
   "counts": {
    "siteNav": 0,
-   "search": 85063,
-   "navbarRow": 85063,
-   "rail": 91190,
-   "translationMeta": 7095
+   "search": 85117,
+   "navbarRow": 85117,
+   "rail": 91248,
+   "translationMeta": 7096
   },
   "dirs": [
    "about",
@@ -40,12 +40,14 @@
    "id-lookup",
    "leitner2005-formal-groups",
    "ns",
+   "payload",
    "process",
    "qou",
    "quantum-observable-universe",
    "ru",
    "simulators",
    "skill",
+   "slices",
    "speculative-open-problems",
    "todo-items",
    "tools",
@@ -63,13 +65,13 @@
   ]
  },
  "candidate": {
-  "pages": 104444,
+  "pages": 104512,
   "counts": {
    "siteNav": 0,
-   "search": 85112,
-   "navbarRow": 85112,
-   "rail": 91243,
-   "translationMeta": 7091
+   "search": 85143,
+   "navbarRow": 85143,
+   "rail": 91278,
+   "translationMeta": 7093
   },
   "dirs": [
    "about",

@@ -12,19 +12,114 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QCalculus.GGMFigureEight.AllIndices.isSol_G0",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightAllIndices.lean",
+      "line": 395
+     },
+     "package": "qou",
+     "module": "QCalculus.GGMFigureEightAllIndices",
+     "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.isSol_G0",
+     "description": {
+      "layer": "L2",
+      "text": "**Eq. (49) for `G⁰`**, for every integer `m`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QCalculus.GGMFigureEight.AllIndices.isSol_G1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightAllIndices.lean",
+      "line": 417
+     },
+     "package": "qou",
+     "module": "QCalculus.GGMFigureEightAllIndices",
+     "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.isSol_G1",
+     "description": {
+      "layer": "L2",
+      "text": "**Eq. (49) for `G¹`**, for every integer `m` and every constant `e`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QCalculus.GGMFigureEight.AllIndices.casoratian",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightAllIndices.lean",
+      "line": 491
+     },
+     "package": "qou",
+     "module": "QCalculus.GGMFigureEightAllIndices",
+     "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.casoratian",
+     "description": {
+      "layer": "L2",
+      "text": "**Eqs. (52) and (54)** at `s = q`, for every integer `m` and every constant `e`: the\ndeterminant `G⁰_m G¹_{m+1} - G¹_m G⁰_{m+1}` of `W_m` is `2`. For a `2 × 2` array `W` with rows\n`(a, b)` and `(c, d)`, `W J Wᵀ = (ad - bc) J`, so (54) is the same statement."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QCalculus.GGMFigureEight.AllIndices.symmetry",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightAllIndices.lean",
+      "line": 529
+     },
+     "package": "qou",
+     "module": "QCalculus.GGMFigureEightAllIndices",
+     "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.symmetry",
+     "description": {
+      "layer": "L2",
+      "text": "**Eq. (53), corrected:** `W_m(q⁻¹) = (0 1; 1 0) W_{-m-1}(q) diag(1, -1)`, entry by entry. The\nfirst row of the left side is the second row of `W_{-m-1}(q)`, and the second is the first, with\nthe sign of the second column changed."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightAllIndices.lean",
+      "line": 613
+     },
+     "package": "qou",
+     "module": "QCalculus.GGMFigureEightAllIndices",
+     "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+     "description": {
+      "layer": "L2",
+      "text": "**Eq. (55)**, at `s = q` and at `s = q⁻¹`, for all integers `m, ℓ` and every constant `e`. The\n`(i, j)` entry of `W_m J W_ℓᵀ` is `G⁰_{m+i} G¹_{ℓ+j} - G¹_{m+i} G⁰_{ℓ+j}`, and it is twice the\n`(i, j)` entry of `P_{m,ℓ} ∈ SL(2, ℤ[T, T⁻¹])` (`det_P`) at `T = s`. The same `P_{m,ℓ}` serves both\nsides, every ring `R` and every `e`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QCalculus.GGMFigureEight.det_W",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 421
+      "line": 424
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.det_W",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (52):** `det W_m(q) = 2`."
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (52):** `det W_m(q) = 2`.\nthe symmetry in eq. 53, and negative indices)"
      },
      "usedBy": []
     },
@@ -36,14 +131,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 425
+      "line": 429
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`."
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`.\nthe symmetry in eq. 53, and negative indices)"
      },
      "usedBy": []
     },
@@ -55,14 +150,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 465
+      "line": 470
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose_SL",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a\npolynomial matrix `P ∈ SL(2, ℤ[q])`."
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a\npolynomial matrix `P ∈ SL(2, ℤ[q])`.\nthe symmetry in eq. 53, and negative indices)"
      },
      "usedBy": []
     }
@@ -108,6 +203,31 @@
     "pages": "12-17",
     "block": "thm-sec-011-01",
     "lean": [
+     {
+      "name": "QCalculus.GGMFigureEight.AllIndices.isSol_G0",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.isSol_G0"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.AllIndices.isSol_G1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.isSol_G1"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.AllIndices.casoratian",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.casoratian"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.AllIndices.symmetry",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.symmetry"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightAllIndices/QCalculus.GGMFigureEight.AllIndices.cocycle_SL"
+     },
      {
       "name": "QCalculus.GGMFigureEight.det_W",
       "status": "proved",
@@ -165,42 +285,42 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 39,
+   "files": 40,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QCalculus",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

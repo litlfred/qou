@@ -8,10 +8,16 @@
    {
     "claim": "milnor-hyperbolic#lemma:1",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1",
     "pages": "6-13",
-    "block": "lem-sec-000-01"
+    "block": "lem-sec-000-01",
+    "lean": [
+     {
+      "name": "milnor_lemma_one",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "milnor-hyperbolic#lemma:2",
@@ -30,7 +36,8 @@
    }
   ],
   "tally": {
-   "none": 3
+   "ingest-linked": 1,
+   "none": 2
   },
   "notListed": {
    "remark": 1

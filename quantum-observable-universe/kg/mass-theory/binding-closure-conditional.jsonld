@@ -12,10 +12,9 @@
   ],
   "label": "thm:binding-closure-conditional",
   "kind": "theorem",
-  "title": "Binding closure, conditional on the per-term mass identity",
+  "title": "Binding closure, conditional on the body-order series and the per-term mass identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
-    "papers/quantum-observable-universe/blocks/prop-binding-genfun-qdifference"
+    "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-binding-closure-conditional"

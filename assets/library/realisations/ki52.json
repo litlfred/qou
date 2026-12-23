@@ -8,20 +8,10 @@
    {
     "claim": "ki52#theorem:1.1",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "1.1",
     "pages": "1-5",
-    "block": "thm-sec-000-01",
-    "lean": [
-     {
-      "name": "cubic_ne_zero",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "ohtsuki_elim",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "thm-sec-000-01"
    },
    {
     "claim": "ki52#lemma:2.1",
@@ -249,8 +239,7 @@
    }
   ],
   "tally": {
-   "ingest-linked": 1,
-   "paper-cited": 28
+   "paper-cited": 29
   },
   "notListed": {
    "remark": 9

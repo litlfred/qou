@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean",
-      "line": 70
+      "line": 71
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalBraidFamily",

@@ -24,16 +24,10 @@
    {
     "claim": "sm10137-eng#theorem:3",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "3",
     "pages": "5-6",
-    "block": "thm-sec-002-01",
-    "lean": [
-     {
-      "name": "cs_margin_eventually",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "thm-sec-002-01"
    },
    {
     "claim": "sm10137-eng#lemma:1",
@@ -54,16 +48,10 @@
    {
     "claim": "sm10137-eng#lemma:3",
     "kind": "lemma",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "3",
     "pages": "5-6",
-    "block": "lem-sec-002-05",
-    "lean": [
-     {
-      "name": "cs_margin_eventually",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "lem-sec-002-05"
    },
    {
     "claim": "sm10137-eng#definition:1",
@@ -100,16 +88,10 @@
    {
     "claim": "sm10137-eng#theorem:3",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "3",
     "pages": "7-10",
-    "block": "thm-sec-004-02",
-    "lean": [
-     {
-      "name": "cs_margin_eventually",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "thm-sec-004-02"
    },
    {
     "claim": "sm10137-eng#proposition:1",
@@ -265,8 +247,7 @@
    }
   ],
   "tally": {
-   "ingest-linked": 3,
-   "paper-cited": 27
+   "paper-cited": 30
   },
   "notListed": {
    "remark": 3

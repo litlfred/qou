@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 115
+      "line": 119
      },
      "package": "qou",
      "module": "QOU.MassTheory.QEhrhartSegment",

@@ -404,6 +404,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:17:43.195Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/Confinement/AlgebraicPrimality.lean:135-147 one_isAlgebraicallyPrime: for all q:R, 1 &gt;= 1 and every NonTrivialDecomposition 1 (length&gt;=2, entries&gt;=1, sum=1) is refuted via sum &gt;= length (sum_ge_length_of_all_pos) -- the same vacuous-truth argument as -proof.md:3-10; Lean holds for all q (narrative q&gt;1, a harmless generalisation). The span predicate InTensorSpan is opaque (:79) but is never used, exactly as the narrative&#39;s vacuity requires.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0386bfa2cc13&quot;,
+        &quot;ts&quot;: &quot;378f3ac836f8&quot;,
+        &quot;lean&quot;: &quot;9c3bd937748d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime proves primality of 1 for every span predicate, so for tensorSpanAt q at every q &gt; 1, by sum &gt;= length &gt;= 2. This is the narrative&#39;s argument; the block discloses that the result is vacuous and marks the Lean trivial.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ae73965b&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1227,6 +1244,25 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall.&#39; -- the block&#39;s final line.&quot;,
       &quot;notes&quot;: &quot;ORPHANED AND DOUBLY WRONG: nothing follows, and nothing in the block is archimedean. The proposition quantifies over q&gt;1 but its proof (prf:n-equals-1-vacuous-magic) is pure positive-integer arithmetic in which q never appears -- the statement is vacuously true over any q. Third instance of this banner defect in this batch (with lp-confined.md and lp-stable.md).&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0386bfa2cc13&quot;,
+        &quot;ts&quot;: &quot;378f3ac836f8&quot;,
+        &quot;lean&quot;: &quot;9c3bd937748d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime proves primality of 1 for every span predicate, so for tensorSpanAt q at every q &gt; 1, by sum &gt;= length &gt;= 2. This is the narrative&#39;s argument; the block discloses that the result is vacuous and marks the Lean trivial.&quot;,
+      &quot;notes&quot;: &quot;Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:16:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;366441450d2b168a0f123f53dfbee049474a9a41&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-ae73965b&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

@@ -19541,7 +19541,7 @@
         }
       ],
       "skos:notation": "local-cohomology-group",
-      "skos:scopeNote": "Defined at def:local-cohomology-group (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup.",
+      "skos:scopeNote": "Defined at def:local-cohomology-group (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:LocalCohomologyPrincipal.H1.",
       "dcterms:source": "folio/quantum-observable-universe/brings-surface/local-cohomology-group.md#def:local-cohomology-group"
     },
     {
@@ -21014,7 +21014,7 @@
         }
       ],
       "skos:notation": "maximal-ideal-defect",
-      "skos:scopeNote": "Defined at def:maximal-ideal-defect (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.MaximalIdealDefect.",
+      "skos:scopeNote": "Defined at def:maximal-ideal-defect (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:LocalCohomologyPrincipal.ker_evalOne.",
       "dcterms:source": "folio/quantum-observable-universe/brings-surface/maximal-ideal-defect.md#def:maximal-ideal-defect"
     },
     {
@@ -37828,7 +37828,7 @@
         }
       ],
       "skos:notation": "unit-particle-state",
-      "skos:scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.UnitParticleState.",
+      "skos:scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:UnitParticlePrincipalPart.unitForm.",
       "dcterms:source": "folio/quantum-observable-universe/brings-surface/unit-particle-state.md#def:unit-particle-state"
     },
     {

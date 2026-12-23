@@ -8,16 +8,10 @@
    {
     "claim": "arxiv-2411.03801v2#theorem:1.1",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "paper-cited",
     "number": "1.1",
     "pages": "2-3",
-    "block": "thm-sec-001-01",
-    "lean": [
-     {
-      "name": "cubic_ne_zero",
-      "status": "unconfirmed"
-     }
-    ]
+    "block": "thm-sec-001-01"
    },
    {
     "claim": "arxiv-2411.03801v2#lemma:B",
@@ -29,8 +23,7 @@
    }
   ],
   "tally": {
-   "ingest-linked": 1,
-   "paper-cited": 1
+   "paper-cited": 2
   },
   "notListed": {
    "remark": 1
@@ -41,12 +34,12 @@
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

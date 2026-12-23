@@ -362,6 +362,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;Statement: given (C) B = Σ_n B_n and (B) B_n = m_e a_D^(n), then B = m_e Σ_n a_D^(n). Lean binding_closure_conditional [BindingClosureInput]: H.total = H.m_e * Σ_{n&lt;maxOrder} H.swPeriod n, from fields body_is_series (C) and term_id (B) by Finset.mul_sum; the narrative proof is the same substitute-and-factor argument. The second (residue) equality is cited to prop:sw-period-residue-sum, not reproved here, as the statement says.&quot;,
       &quot;notes&quot;: &quot;Independent statement/narrative/Lean agreement review, thread &#39;Drain mass-theory proofs, blocks a–h&#39; (bean qou-9x7j); the reviewer did not write this proof.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;baf20a02b336&quot;,
+        &quot;ts&quot;: &quot;2a53414e6c39&quot;,
+        &quot;lean&quot;: &quot;816e79dc892c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Given (C) B(K)=finite sum of B_n and (B) B_n=m_e a_D^(n): B(K)=m_e sum a_D^(n). If each period is an integral over a positively oriented boundary enclosing exactly the poles E_n, B(K)=2 pi i m_e sum of residues. Lean: binding_closure_conditional: from the class fields body_is_series and term_id over R, total=m_e*sum over range maxOrder of swPeriod. The residue form is not in it. First formula is distributivity over a finite sum; the second is the cited residue proposition applied termwise, whose hypotheses are stated. Both inputs are plainly marked as hypotheses.&quot;,
+      &quot;notes&quot;: &quot;Second independent read, by a reviewer agent that did not write the text.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:45:53.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a56f4df3&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1165,6 +1182,25 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Same sentence: a 42-word single clause whose subject is a 20-word gerund phrase (&#39;packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods&#39;) before the verb &#39;establishes&#39; ever arrives.&quot;,
       &quot;notes&quot;: &quot;NOT fixed - resolved by the deletion proposed under trap-closing-aphorism.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;baf20a02b336&quot;,
+        &quot;ts&quot;: &quot;2a53414e6c39&quot;,
+        &quot;lean&quot;: &quot;816e79dc892c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Given (C) B(K)=finite sum of B_n and (B) B_n=m_e a_D^(n): B(K)=m_e sum a_D^(n). If each period is an integral over a positively oriented boundary enclosing exactly the poles E_n, B(K)=2 pi i m_e sum of residues. Lean: binding_closure_conditional: from the class fields body_is_series and term_id over R, total=m_e*sum over range maxOrder of swPeriod. The residue form is not in it. First formula is distributivity over a finite sum; the second is the cited residue proposition applied termwise, whose hypotheses are stated. Both inputs are plainly marked as hypotheses.&quot;,
+      &quot;notes&quot;: &quot;Second independent read, by a reviewer agent that did not write the text.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:45:53.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a56f4df3&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

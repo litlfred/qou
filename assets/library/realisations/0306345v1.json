@@ -70,7 +70,7 @@
     "block": "thm-sec-004-04",
     "lean": [
      {
-      "name": "habiroTerm_bar_odd_eq_coeff_asymmetry",
+      "name": "habiro_theorem_4_5",
       "status": "unconfirmed"
      }
     ]

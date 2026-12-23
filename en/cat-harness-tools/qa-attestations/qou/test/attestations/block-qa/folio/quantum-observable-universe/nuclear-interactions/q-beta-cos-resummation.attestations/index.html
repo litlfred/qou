@@ -333,6 +333,59 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:25.930Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
       &quot;evidence&quot;: &quot;q-beta-cos-resummation.lean:513 q_beta_cos_resummation (formA*(tr M/2) = formA*cos alpha under class TransferMatrixEigenphase: tr=2cos alpha, det=1) matches the conditional trace identity; contraction :526 and bar defect markovZD_bar_ne :167, eigenphase_bar_even_sum :183, eigenphase_not_bar_odd :195 match the proof. Note: the class has no instance (only a circular rotation witness), and the narrative proof correctly states the posit as an open input; the ref decl itself is a one-line restatement of the class field.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;73aa46827756&quot;,
+        &quot;ts&quot;: &quot;fd9a74c9aeda&quot;,
+        &quot;lean&quot;: &quot;673cff044639&quot;,
+        &quot;lean_statement&quot;: &quot;e72f590d0c46&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:07:18.618Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7e496d03c9f27e43e5694b0a55c515f915cd38a8&quot;,
+      &quot;evidence&quot;: &quot;The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| &lt;= |Q|; half the trace is cos a when the characteristic polynomial over C has roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), nonzero for q &gt; 0, q != 1. The spectrum is assumed in both. Axioms: propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;The reviewer also wrote the change.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;73aa46827756&quot;,
+        &quot;ts&quot;: &quot;823a512effef&quot;,
+        &quot;lean&quot;: &quot;f2577965deae&quot;,
+        &quot;lean_statement&quot;: &quot;879d5280aada&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:31:00.468Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bde70aba6eebe1f9a2f00b57704d8004947b6a57&quot;,
+      &quot;evidence&quot;: &quot;The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| &lt;= |Q|; half the trace of an operator on a finite-dimensional complex space is cos a when its characteristic polynomial has exactly the roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), nonzero for q &gt; 0, q != 1. The spectrum is assumed in both text and Lean, and exists_hasEigenphase shows that it occurs. Axioms: propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;The reviewer also wrote the change.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;23023e1d7411&quot;,
+        &quot;ts&quot;: &quot;823a512effef&quot;,
+        &quot;lean&quot;: &quot;f2577965deae&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T23:15:16.470Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c34e3637da0f380850feee5dfdf960ee3a38f4df&quot;,
+      &quot;evidence&quot;: &quot;Fresh read of the merged text (main&#39;s wording of the bar-involution paragraph together with this branch&#39;s heading), its proof and the Lean. The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| &lt;= |Q|; half the trace of an operator on a finite-dimensional complex space is cos a when its characteristic polynomial has exactly the roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), and a(1/q) != -a(q), for q &gt; 0, q != 1. The text now restricts the last claim to q &gt; 0, which is the Lean hypothesis; z(1/q) = 1/(q^3+q) and z(1/q) != z(q) are markovZD_inv and markovZD_bar_ne. The spectrum is assumed in both text and Lean. The aside that equality holds exactly when q^4 = 1 is derived in the narrative proof and is not part of the Lean statement.&quot;,
+      &quot;notes&quot;: &quot;The reviewer also wrote this branch&#39;s change to the block; main&#39;s change to it came from another thread.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

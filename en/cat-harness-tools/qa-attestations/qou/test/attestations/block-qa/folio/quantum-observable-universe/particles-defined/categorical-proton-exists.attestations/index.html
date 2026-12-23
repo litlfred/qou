@@ -530,6 +530,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-15T15:20:39.155Z&quot;,
       &quot;reviewed_sha&quot;: &quot;8b350aedbeb0c62d3f58ca2a25557af06540b8d3&quot;,
       &quot;evidence&quot;: &quot;r3 review of 8b350aedb. Every claim of categorical-proton-exists.md maps to Lean: well-definedness and two-sided inverse (md:7) to CategoricalProton.exists_in_hecke; stable at 11/10 and for 1&lt;q&lt;=31/20, not stable at q=2 and for q&gt;=311/200 (conjuncts 4,5), stable iff sigmaPoly&lt;=0 (1), real root q* in (31/20,311/200) with stability exactly q&lt;=q* (6), only root &gt;1 (3) to CategoricalProton.lpStable_at_zD; LP-stable matches def:lp-stable (Gx&gt;=0, G=tr_M(b_i b_j)) via BorromeanLPStableAt on borromeanPow h 3, the witness of borromean_word_well_defined. 1.5548 labelled numerically (sympy root 1.554751). Compiled with LEAN_NUM_THREADS=1: BorromeanLPStability.lean, BorromeanLPStabilityReal.lean and the sibling, rc=0; axioms of lpStable_at_zD propext, Classical.choice, Quot.sound; exists_in_hecke propext, Quot.sound. Proof narrative correct and explanatory: q=2 channels -1301/400, -6091/800, channel-0 root 1.6588, rank 5 at z_D (det 0), cleared channels, B-P identity and s=q^2-1 monotonicity all check against channel*_zD, borromean_lpStable_zD_iff, sigmaPoly_neg_of_lt and the IVT step. All five r2 fixes confirmed. Nits, not blocking: sibling .lean body comment of CategoricalProton.exists still says the Borromean witness needs the Hecke NF infrastructure, which exists_in_hecke now supplies; md:9 &#39;it is not LP-stable for every q &gt; 1:&#39; reads ambiguously (intended: not for all q&gt;1).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e456da553146&quot;,
+        &quot;ts&quot;: &quot;47eacb8d5d4a&quot;,
+        &quot;lean&quot;: &quot;1e64b4a816f5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: The Borromean word has one universal normal-form coordinate vector in H_3(q); at z=q^3/(q^2+1), among q&gt;1, it is LP-stable exactly for q&lt;=q*, q* in (31/20,311/200). Lean: exists_in_hecke: a coordinate vector evaluating to the word in every algebra with the Hecke and braid relations, with two-sided inverse of s2. LP stability is the separate lpStable_at_zD. Recomputed exactly: channels of 1 and sigma_0 at q=2 are -1301/400 and -6091/800; all six positive at 11/10; stability matches sign of P at 399 rational q in (1,3.66]; root 1.55475.&quot;,
+      &quot;notes&quot;: &quot;Second independent read, by a reviewer agent that did not write the text.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:45:53.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a56f4df3&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1352,6 +1369,25 @@
       &quot;reviewed_at&quot;: &quot;2026-08-22T01:21:31.381Z&quot;,
       &quot;reviewed_sha&quot;: &quot;c89553933bdb17d728a43497564e0be1907ddd88&quot;,
       &quot;evidence&quot;: &quot;Full read: 2 prose sentences + display math + 4-sentence &#39;Archimedean specialisation&#39; banner.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e456da553146&quot;,
+        &quot;ts&quot;: &quot;47eacb8d5d4a&quot;,
+        &quot;lean&quot;: &quot;1e64b4a816f5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: The Borromean word has one universal normal-form coordinate vector in H_3(q); at z=q^3/(q^2+1), among q&gt;1, it is LP-stable exactly for q&lt;=q*, q* in (31/20,311/200). Lean: exists_in_hecke: a coordinate vector evaluating to the word in every algebra with the Hecke and braid relations, with two-sided inverse of s2. LP stability is the separate lpStable_at_zD. Recomputed exactly: channels of 1 and sigma_0 at q=2 are -1301/400 and -6091/800; all six positive at 11/10; stability matches sign of P at 399 rational q in (1,3.66]; root 1.55475.&quot;,
+      &quot;notes&quot;: &quot;Second independent read, by a reviewer agent that did not write the text.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:45:53.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a56f4df3&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

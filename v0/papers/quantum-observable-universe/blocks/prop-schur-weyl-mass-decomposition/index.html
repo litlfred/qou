@@ -43,7 +43,7 @@
     "partition",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur",
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition",
   "text": "schur-weyl-mass-decomposition.md",
   "leanSource": "schur-weyl-mass-decomposition.lean",
   "provenance": "authored"
@@ -91,11 +91,10 @@ addEventListener("DOMContentLoaded", () => {
   \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,3A}}
   \;=\;
   \frac{\prod_{x \in \lambda} [2 + c(x)]_q}{[2]_q^{\,3A}\, H_q(\lambda)},</code></pre>
-<p><em>where <code class="language-math math-inline">s_\lambda(q, q^{-1})</code> is the Schur polynomial in the two variables <code class="language-math math-inline">q, q^{-1}</code>, <code class="language-math math-inline">H_q(\lambda) = \prod_{x \in \lambda} [h(x)]_q</code> is the <code class="language-math math-inline">q</code>-hook product, <code class="language-math math-inline">c(x)</code> and <code class="language-math math-inline">h(x)</code> are the content and the hook length of the cell <code class="language-math math-inline">x</code>, <code class="language-math math-inline">[m]_q = (q^m - q^{-m})/(q - q^{-1})</code>, and <code class="language-math math-inline">\chi^\lambda</code> is the Specht-module character. In particular <code class="language-math math-inline">w_\lambda = 0</code> for every <code class="language-math math-inline">\lambda</code> with three or more rows.</em></p>
+<p><em>where <code class="language-math math-inline">s_\lambda(q, q^{-1})</code> is the Schur polynomial in the two variables <code class="language-math math-inline">q, q^{-1}</code>, <code class="language-math math-inline">H_q(\lambda) = \prod_{x \in \lambda} [h(x)]_q</code> is the <code class="language-math math-inline">q</code>-hook product, <code class="language-math math-inline">c(x)</code> and <code class="language-math math-inline">h(x)</code> are the content and the hook length of the cell <code class="language-math math-inline">x</code>, <code class="language-math math-inline">[m]_q = (q^m - q^{-m})/(q - q^{-1})</code>, and <code class="language-math math-inline">\chi^\lambda</code> is the character of the irreducible <code class="language-math math-inline">H_{3A}(q)</code>-module of shape <code class="language-math math-inline">\lambda</code>. In particular <code class="language-math math-inline">w_\lambda = 0</code> for every <code class="language-math math-inline">\lambda</code> with three or more rows.</em></p>
 <p>For a single nucleon (<code class="language-math math-inline">A=1</code>), the <code class="language-math math-inline">H_3(q)</code> partitions <code class="language-math math-inline">\{(3), (2,1), (1,1,1)\}</code> correspond to the symmetric, standard, and antisymmetric Wedderburn blocks. The weights are <code class="language-math math-inline">w_{(3)} = [4]_q/[2]_q^3</code>, <code class="language-math math-inline">w_{(2,1)} = [2]_q/[2]_q^3</code> and <code class="language-math math-inline">w_{(1,1,1)} = 0</code>, so the Markov trace sees the symmetric and standard blocks but gives the antisymmetric block zero weight. The weights therefore do not by themselves recover the three-parameter Wedderburn mass formula: its antisymmetric parameter is invisible to <code class="language-math math-inline">\mathrm{tr}_M</code>.</p>
 <p>The remaining paragraphs are a physical reading of the decomposition and are pending. The additive-Wedderburn approximation sums the <code class="language-math math-inline">A=1</code> weights over each generator of the <code class="language-math math-inline">A</code>-nucleon braid. This approximation discards all partitions with rows longer than 3, corresponding to inter-nucleon entanglement. For light atoms, the discarded weights remain negligible. For <code class="language-math math-inline">A \ge 6</code>, the excluded boundary partitions <code class="language-math math-inline">\lambda = (3A-1, 1)</code> and pair partitions <code class="language-math math-inline">\lambda = (3A-2, 2)</code> accumulate massive <code class="language-math math-inline">q</code>-hook products, causing the observed <code class="language-math math-inline">5\%</code>--<code class="language-math math-inline">20\%</code> binding-energy drift in the approximation.</p>
 <p>Schur-Weyl duality isolates the physical origin of each correction into specific partition geometries. The base volume derives from the symmetric partition <code class="language-math math-inline">(3A)</code>. The surface correction derives from the boundary partition <code class="language-math math-inline">(3A-1, 1)</code>. The pair-crossing interaction derives from the <code class="language-math math-inline">(3A-2, 2)</code> pair partition. Magic shell-closure peaks derive from sharp hook-product factorization at rectangular partitions.</p>
-<p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the algebraic→archimedean wall. It applies <code class="language-math math-inline">q</code>-deformation identities over an abstract coefficient ring and specializes them to real-valued physical observables at <code class="language-math math-inline">q_0</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -110,7 +109,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition</dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/jimbo1986</li><li>references/macdonald1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>schur-weyl</li><li>wedderburn</li><li>mass</li><li>hook-product</li><li>partition</li><li>hecke-algebra</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur</dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition</dd>
 <dt>text</dt><dd>schur-weyl-mass-decomposition.md</dd>
 <dt>leanSource</dt><dd>schur-weyl-mass-decomposition.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

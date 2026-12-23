@@ -10,7 +10,7 @@
       "title": "/prepare-merge",
       "description": "Full pre-merge workflow — rebase onto upstream, integrate new content, one-voice review, 100% Lean, then request a Copilot review",
       "instructionsPath": "skills/local/prepare-merge.md",
-      "instructionLines": 17,
+      "instructionLines": 23,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

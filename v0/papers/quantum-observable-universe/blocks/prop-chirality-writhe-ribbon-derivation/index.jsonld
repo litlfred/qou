@@ -23,8 +23,7 @@
   "cites": [
     "references/mathas1999",
     "references/kassel1995",
-    "references/jones1987",
-    "references/ram1997"
+    "references/jones1987"
   ],
   "tags": [
     "chirality",
@@ -34,7 +33,7 @@
     "derivation",
     "term-5"
   ],
-  "leanRef": "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
+  "leanRef": "qou:QOU.SchurWeyl.JucysMurphySpectrum.ribbon_framed_trace_remainder",
   "text": "chirality-writhe-ribbon-derivation.md",
   "provenance": "authored"
 }

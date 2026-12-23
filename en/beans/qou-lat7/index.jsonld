@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-lat7",
   "dcterms:title": "Prove the A_n coordinator polynomial (every n) and Milnor 1982 Lemma 1 (every integer n) in Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T23:15:01Z",
-  "dcterms:modified": "2026-12-23T00:24:26Z",
+  "dcterms:modified": "2026-12-23T03:05:14Z",
   "dcterms:isPartOf": {
     "@id": "../qou-fpjy/",
     "dcterms:identifier": "qou-fpjy",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lat7.md"
   },
-  "dcterms:description": "Proved by thread \"Clear stalled milestone items, part 1\" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE) on branch claude/lattice-growth-lobachevsky-2026-12-22; owner card posted. conway-sloane1997 equation 3.7 and display p2374, arxiv-0809.5123v1 Theorem 13: MathlibExt/RootLatticeGrowthA.lean. milnor-1982 Lemma 1: QOU/Transcendental/MathlibExt/LobachevskyMultiplication.lean. After PR #17736 merges, relink the library entries. conway-sloane1997 Theorem 2.4 is EhrhartMacdonaldReciprocity (PR #17611).\n\n2026-12-23: PR #17785 merged. Library entries relinked in PR #17825; close when it merges. Still open in the library: Conway-Sloane Theorem 2.6 and the transfer of Theorem 2.4 to a general lattice."
+  "dcterms:description": "Proved by thread \"Clear stalled milestone items, part 1\" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE) on branch claude/lattice-growth-lobachevsky-2026-12-22; owner card posted. conway-sloane1997 equation 3.7 and display p2374, arxiv-0809.5123v1 Theorem 13: MathlibExt/RootLatticeGrowthA.lean. milnor-1982 Lemma 1: QOU/Transcendental/MathlibExt/LobachevskyMultiplication.lean. After PR #17736 merges, relink the library entries. conway-sloane1997 Theorem 2.4 is EhrhartMacdonaldReciprocity (PR #17611).\n\n2026-12-23: PR #17785 merged. Library entries relinked in PR #17825; close when it merges. Still open in the library: Conway-Sloane Theorem 2.6 and the transfer of Theorem 2.4 to a general lattice.\n\n2026-12-23: PR #17825 merged (54e4c14b5f39). Conway-Sloane Theorems 2.4 and 2.6 and the shell formula in dimension 3 are proved for general lattices on branch claude/conway-sloane-lattices-2026-12-23 (card out). Close this bean when that branch merges.\n\n2026-12-23: PR #17917 merged at 02:54:47Z (470e37c1eb68). Conway-Sloane Theorems 2.4 and 2.6 and the shell formula in dimension 3 are on main for general lattices. Done."
 }

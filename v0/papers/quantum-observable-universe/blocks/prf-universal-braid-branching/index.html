@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof of Universal braid character formula via Young's lattice branching",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-universal-braid-branching"
+    "papers/quantum-observable-universe/blocks/prop-universal-braid-branching",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "text": "universal-braid-branching-proof.md",
   "provenance": "authored"
@@ -65,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Restriction.</strong> The braid <code class="language-math math-inline">K</code> lives in <code class="language-math math-inline">H_3(R, q)</code> (generators <code class="language-math math-inline">T_1, T_2</code>). The
 representation <code class="language-math math-inline">\rho_\lambda</code> of <code class="language-math math-inline">H_k(R, q)</code> restricts to <code class="language-math math-inline">H_3(R, q)</code>
 via the standard inclusion <code class="language-math math-inline">H_3(R, q) \hookrightarrow H_k(R, q)</code>
-on the first two generators. Restricting one step at a time, from <code class="language-math math-inline">H_j</code> to <code class="language-math math-inline">H_{j-1}</code>, removes one box of the diagram in every possible way (the Hoefsmit branching rule), so after <code class="language-math math-inline">k-3</code> steps the copies of <code class="language-math math-inline">\rho_\mu</code>, <code class="language-math math-inline">\mu \vdash 3</code>, are counted by the saturated chains from <code class="language-math math-inline">\mu</code> to <code class="language-math math-inline">\lambda</code> in Young's lattice:</p>
+on the first two generators. Restricting one step at a time, from <code class="language-math math-inline">H_j</code> to <code class="language-math math-inline">H_{j-1}</code>, removes one box of the diagram in every possible way. In <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit's basis</a> this can be seen directly. The generators of <code class="language-math math-inline">H_{j-1}</code> exchange only entries smaller than <code class="language-math math-inline">j</code>, so they never move the box that holds <code class="language-math math-inline">j</code>. The tableaux with <code class="language-math math-inline">j</code> in a fixed corner therefore span a submodule; deleting that corner identifies them with the standard tableaux of the smaller shape, and the matrix entries do not change, because they depend only on the contents of the boxes being exchanged. So after <code class="language-math math-inline">k-3</code> steps the copies of <code class="language-math math-inline">\rho_\mu</code>, <code class="language-math math-inline">\mu \vdash 3</code>, are counted by the saturated chains from <code class="language-math math-inline">\mu</code> to <code class="language-math math-inline">\lambda</code> in Young's lattice:</p>
 <pre><code class="language-math math-display">  \rho_\lambda \!\downarrow_{H_3}
   = \bigoplus_{\mu\,\vdash\,3} f^{\lambda/\mu} \cdot \rho_\mu .</code></pre>
 <p>The trace of <code class="language-math math-inline">K</code> on a direct sum is the sum of its traces on the summands, which is the displayed formula.</p>
@@ -101,7 +102,7 @@ on the first two generators. Restricting one step at a time, from <code class="l
 <dt>label</dt><dd>prf:universal-braid-branching</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Universal braid character formula via Young's lattice branching</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-universal-braid-branching</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-universal-braid-branching</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
 <dt>text</dt><dd>universal-braid-branching-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
