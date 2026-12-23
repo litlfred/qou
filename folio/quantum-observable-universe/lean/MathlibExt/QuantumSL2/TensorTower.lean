@@ -1,7 +1,9 @@
 import MathlibExt.QuantumSL2.NaturalEnd
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
@@ -13,10 +15,16 @@ Let `M m` be the `m`-th tensor power of a free module over a commutative ring `R
 (`TensorTower`). The torus, the raising and the lowering operator of quantum `SL₂` act on it (`torus`, `raise`, `lower`), and the
 cup `e₀ ⊗ e₁ - q⁻¹ e₁ ⊗ e₀` and its form generate the planar maps (`Planar`).
 
-* `mem_of_raise`, `mem_planarImage_of_raise`: every highest-weight vector is the image of `e₀ ⊗ ⋯ ⊗ e₀` under a planar map.
+* `divRaise`: the divided powers `E⁽ʲ⁾` of the raising operator, defined over any commutative ring.
+* `mem_of_divRaise`, `mem_planarImage_of_divRaise`: every tensor of weight `k ≥ 0` that all `E⁽ʲ⁾`, `j ≥ 1`, kill is the image of
+  `e₀ ⊗ ⋯ ⊗ e₀` under a planar map. This holds for every ring and every unit `q`.
+* `eq_zero_of_lower_iterate`: the lowering operator is injective on positive weights, if enough `q²ⁱ - 1` are not zero divisors.
+* `of_invariant`: a tensor that the torus fixes and that the raising and the lowering operator kill has weight `0`, and all
+  `E⁽ʲ⁾` kill it.
 * `Equivariant.planar`: a linear map `M a → M b` with `a + b = 2n` that commutes with the three operators is planar, if
-  `q²ʲ - 1` is not a zero divisor for `1 ≤ j < n`.
-* `Equivariant.eq_zero`: the case of odd `a + b`.
+  `q²ʲ - 1` is not a zero divisor for `j = 1` and for `j ≥ 2` with `2j ≤ n + 1`.
+* `Equivariant.eq_zero`: such a map is zero if `a + b` is odd and `qʲ - 1` is not a zero divisor for `j = 2` and for the odd
+  `j ≥ 3` with `3j ≤ a + b + 2`.
 * `equivariant_of_isPass`: a map that commutes with the operators given by a further strand, for the braiding and for its
   inverse, commutes with the three operators.
 -/
@@ -156,153 +164,275 @@ theorem proj_eq_zero : ∀ {m : ℕ} {k : ℤ} (v : M m), ((m : ℤ) < k ∨ k <
       rw [p₀_proj, map_zero]; exact proj_eq_zero _ (by push_cast at h; omega), by
       rw [p₁_proj, map_zero]; exact proj_eq_zero _ (by push_cast at h; omega)⟩
 
-/-- The commutation relation of the raising and the lowering operator. -/
-theorem raise_lower : ∀ (m : ℕ) (k : ℤ) (v : M m), T.proj m k v = v →
-    ((q : R) - ((q⁻¹ : Rˣ) : R)) • (T.raise q m (T.lower q m v) - T.lower q m (T.raise q m v)) =
-      (((q ^ k : Rˣ) : R) - ((q ^ (-k) : Rˣ) : R)) • v
-  | 0, k, v, h => by
+theorem eq_zero_of_unit_smul {N : Type*} [AddCommGroup N] [Module R N] (u : Rˣ) {x : N} (h : (u : R) • x = 0) : x = 0 := by
+  rw [← one_smul R x, ← u.inv_mul, mul_smul, h, smul_zero]
+
+/-- The divided power `E⁽ʲ⁾` of the raising operator, defined over any commutative ring. -/
+def divRaise : ∀ m, ℕ → (M m →ₗ[R] M m)
+  | _, 0 => LinearMap.id
+  | 0, _ + 1 => 0
+  | m + 1, j + 1 => (q : R) ^ (j + 1) • (T.i₀ m ∘ₗ divRaise m (j + 1) ∘ₗ T.p₀ m) + T.i₀ m ∘ₗ divRaise m j ∘ₗ T.p₁ m +
+      ((q⁻¹ : Rˣ) : R) ^ (j + 1) • (T.i₁ m ∘ₗ divRaise m (j + 1) ∘ₗ T.p₁ m)
+
+@[simp] theorem divRaise_zero (m : ℕ) (v : M m) : T.divRaise q m 0 v = v := by cases m <;> rfl
+@[simp] theorem p₀_divRaise (j : ℕ) (v : M (m + 1)) : T.p₀ m (T.divRaise q (m + 1) (j + 1) v) =
+    (q : R) ^ (j + 1) • T.divRaise q m (j + 1) (T.p₀ m v) + T.divRaise q m j (T.p₁ m v) := by simp [divRaise]
+theorem p₁_divRaise : ∀ (j : ℕ) (v : M (m + 1)), T.p₁ m (T.divRaise q (m + 1) j v) =
+    ((q⁻¹ : Rˣ) : R) ^ j • T.divRaise q m j (T.p₁ m v)
+  | 0, v => by simp
+  | j + 1, v => by simp [divRaise]
+
+theorem proj_divRaise : ∀ (m j : ℕ) (k : ℤ) (v : M m), T.proj m (k + 2 * j) (T.divRaise q m j v) = T.divRaise q m j (T.proj m k v)
+  | m, 0, k, v => by simp
+  | 0, j + 1, k, v => by simp [divRaise]
+  | m + 1, j + 1, k, v => T.ext_iff'.2 ⟨by
+      have h := proj_divRaise m j (k + 1) (T.p₁ m v)
+      rw [show k + 1 + 2 * (j : ℤ) = k + 2 * ((j + 1 : ℕ) : ℤ) - 1 by push_cast; ring] at h
+      rw [p₀_proj, p₀_divRaise, p₀_divRaise, p₀_proj, p₁_proj, map_add, map_smul, h,
+        show k + 2 * ((j + 1 : ℕ) : ℤ) - 1 = k - 1 + 2 * ((j + 1 : ℕ) : ℤ) by ring, proj_divRaise m (j + 1)], by
+      rw [p₁_proj, p₁_divRaise, p₁_divRaise, p₁_proj, map_smul,
+        show k + 2 * ((j + 1 : ℕ) : ℤ) + 1 = k + 1 + 2 * ((j + 1 : ℕ) : ℤ) by ring, proj_divRaise m (j + 1)]⟩
+
+/-- `(q - q⁻¹) E E⁽ʲ⁾ = (qʲ⁺¹ - q⁻ʲ⁻¹) E⁽ʲ⁺¹⁾`. -/
+theorem raise_divRaise : ∀ (m j : ℕ) (v : M m), ((q : R) - ((q⁻¹ : Rˣ) : R)) • T.raise q m (T.divRaise q m j v) =
+    ((q : R) ^ (j + 1) - ((q⁻¹ : Rˣ) : R) ^ (j + 1)) • T.divRaise q m (j + 1) v
+  | 0, j, v => by simp [raise, divRaise]
+  | m + 1, j, v => by
+    have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+    have hj : (q : R) ^ j * ((q⁻¹ : Rˣ) : R) ^ j = 1 := by rw [← mul_pow, hq, one_pow]
+    have r1 := raise_divRaise m j (T.p₁ m v)
+    have r0 := raise_divRaise m j (T.p₀ m v)
+    refine T.ext_iff'.2 ⟨?_, ?_⟩
+    · rcases j with _ | j
+      · simp only [divRaise_zero, zero_add, pow_one, map_smul, p₀_raise, p₀_divRaise] at r0 ⊢
+        linear_combination (norm := module) (q : R) • r0
+      · have r2 := raise_divRaise m j (T.p₁ m v)
+        simp only [map_smul, map_add, p₀_raise, p₀_divRaise, p₁_divRaise]
+        linear_combination (norm := (simp only [pow_succ]; module)) (q : R) ^ (j + 1 + 1) • r0 + (q : R) • r2
+    · simp only [map_smul, p₁_raise, p₁_divRaise]
+      linear_combination (norm := (simp only [pow_succ]; module)) ((q⁻¹ : Rˣ) : R) ^ (j + 1) • r1
+
+/-- The commutator of `E⁽ʲ⁺¹⁾` with the lowering operator on a tensor of weight `k`. -/
+theorem divRaise_lower : ∀ (m j : ℕ) (k : ℤ) (v : M m), T.proj m k v = v →
+    ((q : R) - ((q⁻¹ : Rˣ) : R)) • (T.divRaise q m (j + 1) (T.lower q m v) - T.lower q m (T.divRaise q m (j + 1) v)) =
+      (((q ^ (k + j) : Rˣ) : R) - ((q ^ (-(k + j)) : Rˣ) : R)) • T.divRaise q m j v
+  | 0, j, k, v, h => by
     by_cases hk : k = 0
-    · simp [hk, raise, lower]
+    · rcases j with _ | j <;> simp [hk, divRaise, lower]
     · have : v = 0 := by rw [← h]; simp [proj, hk]
       simp [this]
-  | m + 1, k, v, h => by
-    have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  | m + 1, j, k, v, h => by
     have h0 : T.proj m (k - 1) (T.p₀ m v) = T.p₀ m v := by rw [← p₀_proj, h]
     have h1 : T.proj m (k + 1) (T.p₁ m v) = T.p₁ m v := by rw [← p₁_proj, h]
-    have r0 := raise_lower m _ _ h0
-    have r1 := raise_lower m _ _ h1
-    have t0 : T.torus q⁻¹ m (T.p₀ m v) = ((q ^ (-(k - 1)) : Rˣ) : R) • T.p₀ m v := by
-      conv_lhs => rw [← h0]
-      rw [torus_proj, h0, inv_zpow, zpow_neg]
-    have t1 : T.torus q⁻¹ m (T.p₁ m v) = ((q ^ (-(k + 1)) : Rˣ) : R) • T.p₁ m v := by
-      conv_lhs => rw [← h1]
-      rw [torus_proj, h1, inv_zpow, zpow_neg]
-    have t2 : T.torus q⁻¹ m (T.raise q m (T.p₀ m v)) = ((q ^ (-(k + 1)) : Rˣ) : R) • T.raise q m (T.p₀ m v) := by
-      have : T.proj m (k + 1) (T.raise q m (T.p₀ m v)) = T.raise q m (T.p₀ m v) := by
-        rw [show k + 1 = k - 1 + 2 by ring, proj_raise, h0]
-      conv_lhs => rw [← this]
-      rw [torus_proj, this, inv_zpow, zpow_neg]
+    have tor : ∀ (l : ℤ) (w : M m), T.proj m l w = w → T.torus q⁻¹ m w = ((q ^ (-l) : Rˣ) : R) • w := fun l w hw => by
+      conv_lhs => rw [← hw]
+      rw [torus_proj, hw, inv_zpow, zpow_neg]
+    have t0 := tor _ _ h0
+    have t1 : T.torus q⁻¹ m (T.divRaise q m (j + 1) (T.p₀ m v)) = _ :=
+      tor (k - 1 + 2 * ((j + 1 : ℕ) : ℤ)) _ (by rw [proj_divRaise, h0])
+    have t2 : T.torus q⁻¹ m (T.divRaise q m j (T.p₁ m v)) = _ := tor (k + 1 + 2 * (j : ℤ)) _ (by rw [proj_divRaise, h1])
+    have r0 := divRaise_lower m j _ _ h0
+    have r1 := divRaise_lower m j _ _ h1
     obtain ⟨A, hA⟩ : ∃ A : R, A = ((q ^ k : Rˣ) : R) := ⟨_, rfl⟩
     obtain ⟨B, hB⟩ : ∃ B : R, B = ((q ^ (-k) : Rˣ) : R) := ⟨_, rfl⟩
-    have a1 : ((q ^ (k - 1) : Rˣ) : R) = A * ((q⁻¹ : Rˣ) : R) := by rw [hA, zpow_sub_one, Units.val_mul]
-    have a2 : ((q ^ (k + 1) : Rˣ) : R) = A * q := by rw [hA, zpow_add_one, Units.val_mul]
-    have b1 : ((q ^ (-(k - 1)) : Rˣ) : R) = B * q := by rw [hB, show -(k - 1) = -k + 1 by ring, zpow_add_one, Units.val_mul]
-    have b2 : ((q ^ (-(k + 1)) : Rˣ) : R) = B * ((q⁻¹ : Rˣ) : R) := by
-      rw [hB, show -(k + 1) = -k - 1 by ring, zpow_sub_one, Units.val_mul]
-    rw [b1] at t0
-    rw [b2] at t1 t2
-    rw [a1, b1] at r0
-    rw [a2, b2] at r1
-    rw [← hA, ← hB]
+    obtain ⟨x, hx⟩ : ∃ x : R, x = (q : R) := ⟨_, rfl⟩
+    obtain ⟨y, hy⟩ : ∃ y : R, y = ((q⁻¹ : Rˣ) : R) := ⟨_, rfl⟩
+    obtain ⟨X, hX⟩ : ∃ X : R, X = (q : R) ^ j := ⟨_, rfl⟩
+    obtain ⟨Y, hY⟩ : ∃ Y : R, Y = ((q⁻¹ : Rˣ) : R) ^ j := ⟨_, rfl⟩
+    have hq : x * y = 1 := by rw [hx, hy]; exact q.mul_inv
+    have hj : X * Y = 1 := by rw [hX, hY, ← mul_pow, ← hx, ← hy, hq, one_pow]
+    have up : ((q ^ (j : ℤ) : Rˣ) : R) = X := by rw [hX, zpow_natCast, Units.val_pow_eq_pow_val]
+    have dn : ((q ^ (-(j : ℤ)) : Rˣ) : R) = Y := by
+      rw [hY, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+    have e1 : ((q ^ (1 : ℤ) : Rˣ) : R) = x := by rw [zpow_one, hx]
+    have e2 : ((q ^ (-1 : ℤ) : Rˣ) : R) = y := by rw [zpow_neg_one, hy]
+    rw [show -(k - 1) = -k + 1 by ring, zpow_add, Units.val_mul, ← hB, e1] at t0
+    rw [show -(k - 1 + 2 * ((j + 1 : ℕ) : ℤ)) = -k + -j + -j + -1 by push_cast; ring, zpow_add, zpow_add, zpow_add,
+      Units.val_mul, Units.val_mul, Units.val_mul, ← hB, dn, e2] at t1
+    rw [show -(k + 1 + 2 * (j : ℤ)) = -k + -j + -j + -1 by ring, zpow_add, zpow_add, zpow_add,
+      Units.val_mul, Units.val_mul, Units.val_mul, ← hB, dn, e2] at t2
+    rw [show k - 1 + (j : ℤ) = k + j + -1 by ring, show -(k + (j : ℤ) + -1) = -k + -j + 1 by ring, zpow_add, zpow_add,
+      zpow_add, zpow_add, Units.val_mul, Units.val_mul, Units.val_mul, Units.val_mul, ← hA, ← hB, up, dn, e1, e2,
+      ← hx, ← hy] at r0
+    rw [show k + 1 + (j : ℤ) = k + j + 1 by ring, show -(k + (j : ℤ) + 1) = -k + -j + -1 by ring, zpow_add, zpow_add,
+      zpow_add, zpow_add, Units.val_mul, Units.val_mul, Units.val_mul, Units.val_mul, ← hA, ← hB, up, dn, e1, e2,
+      ← hx, ← hy] at r1
+    rw [show -(k + (j : ℤ)) = -k + -j by ring, zpow_add, zpow_add, Units.val_mul, Units.val_mul, ← hA, ← hB, up, dn]
     refine T.ext_iff'.2 ⟨?_, ?_⟩
-    · simp only [map_smul, map_sub, map_add, p₀_raise, p₀_lower, p₁_lower, t0]
-      linear_combination (norm := module) (q : R) • r0 + (A - B) • (hq • T.p₀ m v)
-    · simp only [map_smul, map_sub, map_add, p₀_raise, p₁_raise, p₁_lower, t0, t1, t2]
-      linear_combination (norm := module) ((q⁻¹ : Rˣ) : R) • r1 + (A - B) • (hq • T.p₁ m v)
+    · rcases j with _ | j
+      · have X1 : X = 1 := by rw [hX, pow_zero]
+        have Y1 : Y = 1 := by rw [hY, pow_zero]
+        simp only [map_smul, map_sub, map_add, p₀_divRaise, p₀_lower, p₁_lower, t0, divRaise_zero, zero_add, pow_one, ← hx,
+          ← hy, X1, Y1] at r0 ⊢
+        linear_combination (norm := module) x • r0 + (A - B) • (hq • T.p₀ m v)
+      · have r2 := divRaise_lower m j _ _ h1
+        have Xs : X = x ^ (j + 1) := by rw [hX, hx]
+        rw [show k + 1 + (j : ℤ) = k + ((j + 1 : ℕ) : ℤ) by push_cast; ring, show -(k + ((j + 1 : ℕ) : ℤ)) =
+          -k + -((j + 1 : ℕ) : ℤ) by ring, zpow_add, zpow_add, Units.val_mul, Units.val_mul, ← hA, ← hB, up, dn, ← hx,
+          ← hy] at r2
+        simp only [map_smul, map_sub, map_add, p₀_divRaise, p₀_lower, p₁_lower, t0, ← hx, ← hy, pow_succ x (j + 1), ← Xs]
+        linear_combination (norm := module) (X * x) • r0 + r2 +
+          (A * X * X - B) • (hq • T.divRaise q m (j + 1) (T.p₀ m v)) -
+          (B * x * x - B) • (hj • T.divRaise q m (j + 1) (T.p₀ m v))
+    · have Xs : X = x ^ j := by rw [hX, hx]
+      have Ys : Y = y ^ j := by rw [hY, hy]
+      simp only [map_smul, map_sub, map_add, p₁_divRaise, p₀_divRaise, p₁_lower, t0, t1, t2, ← hx, ← hy, pow_succ x j,
+        pow_succ y j, ← Xs, ← Ys]
+      linear_combination (norm := module) (Y * y) • r1 + (A * X * Y - B * Y * Y) • (hq • T.divRaise q m j (T.p₁ m v)) -
+        (B * Y * y * x * (x - y)) • (hj • T.divRaise q m (j + 1) (T.p₀ m v))
 
-/-- A tensor of weight `-1` that the raising operator kills is zero, if `q²ʲ - 1` is not a zero divisor for `2j ≤ m + 1`. -/
-theorem eq_zero_of_raise {m : ℕ} (hq : ∀ j : ℕ, 1 ≤ j → 2 * j ≤ m + 1 → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) {v : M m}
-    (hv : T.proj m (-1) v = v) (hE : T.raise q m v = 0) : v = 0 := by
-  let F : ℕ → M m := fun j => (T.lower q m)^[j] v
-  have F1 : ∀ j, F (j + 1) = T.lower q m (F j) := fun j => Function.iterate_succ_apply' _ _ _
-  have hF : ∀ j : ℕ, T.proj m (-1 - 2 * j) (F j) = F j := fun j => by
-    induction j with
-    | zero => simpa [F] using hv
-    | succ j ih => rw [F1, show (-1 - 2 * ((j + 1 : ℕ) : ℤ)) = -1 - 2 * j - 2 by push_cast; ring, proj_lower, ih]
-  let d : R := (q : R) - ((q⁻¹ : Rˣ) : R)
-  let c : ℕ → R := fun j => (q : R) ^ j - ((q⁻¹ : Rˣ) : R) ^ j
-  have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
-  have hc : ∀ j : ℕ, 1 ≤ j → 2 * j ≤ m + 1 → c j ∈ nonZeroDivisors R := fun j h1 h2 => by
-    have h : (q : R) ^ (2 * j) - 1 = q ^ j * c j := by
-      have : (q : R) ^ j * ((q⁻¹ : Rˣ) : R) ^ j = 1 := by rw [← mul_pow, hqq, one_pow]
-      simp only [c]; linear_combination this
-    have := hq j h1 h2
-    rw [h] at this
-    exact (mul_mem_nonZeroDivisors.1 this).2
-  -- `d² E Fʲ⁺¹ v = -(qʲ⁺¹ - q⁻ʲ⁻¹)² Fʲ v`
-  have key : ∀ j, (d * d) • T.raise q m (F (j + 1)) = -(c (j + 1) * c (j + 1)) • F j := fun j => by
-    induction j with
-    | zero =>
-      have h := T.raise_lower q m _ v hv
-      rw [hE, map_zero, sub_zero, neg_neg, zpow_one, zpow_neg_one] at h
-      have F0 : F 0 = v := rfl
-      rw [F1, F0, zero_add]
-      simp only [c, d, pow_one]
-      linear_combination (norm := module) ((q : R) - ((q⁻¹ : Rˣ) : R)) • h
-    | succ j ih =>
-      have h := T.raise_lower q m _ _ (hF (j + 1))
-      have ih' := congrArg (T.lower q m) ih
-      rw [map_smul, map_smul, ← F1] at ih'
-      rw [← F1] at h
-      have e1 : ((q ^ (-1 - 2 * ((j + 1 : ℕ) : ℤ)) : Rˣ) : R) =
-          ((q⁻¹ : Rˣ) : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R) := by
-        rw [show (-1 - 2 * ((j + 1 : ℕ) : ℤ)) = -((2 * (j + 1) + 1 : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast,
-          ← inv_pow, Units.val_pow_eq_pow_val]
-        ring
-      have e2 : ((q ^ (-(-1 - 2 * ((j + 1 : ℕ) : ℤ))) : Rˣ) : R) = (q : R) ^ (j + 1) * (q : R) ^ (j + 1) * q := by
-        rw [show -(-1 - 2 * ((j + 1 : ℕ) : ℤ)) = ((2 * (j + 1) + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
-          Units.val_pow_eq_pow_val]
-        ring
-      have e3 : c (j + 1 + 1) * c (j + 1 + 1) = c (j + 1) * c (j + 1) +
-          d * ((q : R) ^ (j + 1) * (q : R) ^ (j + 1) * q -
-            ((q⁻¹ : Rˣ) : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R)) := by
-        have e4 : (q : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R) ^ (j + 1) = 1 := by rw [← mul_pow, hqq, one_pow]
-        simp only [c, d, pow_succ _ (j + 1)]
-        generalize (q : R) ^ (j + 1) = x at *
-        generalize ((q⁻¹ : Rˣ) : R) ^ (j + 1) = y at *
-        linear_combination (x - y) ^ 2 * hqq
-      rw [e1, e2] at h
-      rw [e3]
-      linear_combination (norm := module) d • h + ih'
-  have hz : ∀ j, m ≤ 2 * j → F j = 0 := fun j hj => by
-    rw [← hF j]; exact T.proj_eq_zero _ (by omega)
-  have hs : ∀ n j, m ≤ 2 * (j + n) → F j = 0 := fun n => by
-    induction n with
-    | zero => exact fun j hj => hz j (by omega)
-    | succ n ih =>
-      intro j hj
-      by_cases h2 : m ≤ 2 * j
-      · exact hz j (by omega)
-      · have h3 := ih (j + 1) (by omega)
-        have h4 := key j
-        rw [h3, map_zero, smul_zero, neg_smul] at h4
-        have h5 := hc (j + 1) (by omega) (by omega)
-        exact T.smul_eq_zero_of_nzd (mul_mem h5 h5) (neg_eq_zero.1 h4.symm)
-  exact hs m 0 (by omega)
+/-- A tensor of weight `-w < 0` that all `E⁽ʲ⁾` with `j ≥ w` kill is zero. There is no condition on `q`. -/
+theorem eq_zero_of_divRaise : ∀ {m w : ℕ}, 1 ≤ w → ∀ {v : M m}, T.proj m (-w) v = v → (∀ j, w ≤ j → T.divRaise q m j v = 0) →
+    v = 0
+  | 0, w, hw, v, hv, _ => by rw [← hv]; exact T.proj_eq_zero _ (by push_cast; omega)
+  | m + 1, w, hw, v, hv, h => by
+    have w0 : T.proj m (-((w + 1 : ℕ) : ℤ)) (T.p₀ m v) = T.p₀ m v := by
+      rw [show -((w + 1 : ℕ) : ℤ) = -w - 1 by push_cast; ring, ← p₀_proj, hv]
+    have w1 : T.proj m (-w + 1) (T.p₁ m v) = T.p₁ m v := by rw [← p₁_proj, hv]
+    have y0 : ∀ j, w ≤ j → T.divRaise q m j (T.p₁ m v) = 0 := fun j hj => by
+      have := congrArg (T.p₁ m) (h j hj)
+      rw [p₁_divRaise, map_zero, ← Units.val_pow_eq_pow_val] at this
+      exact eq_zero_of_unit_smul _ this
+    have x1 : ∀ j, w ≤ j + 1 → (q : R) ^ (j + 1) • T.divRaise q m (j + 1) (T.p₀ m v) + T.divRaise q m j (T.p₁ m v) = 0 :=
+      fun j hj => by rw [← p₀_divRaise, h _ hj, map_zero]
+    have x0 : T.p₀ m v = 0 := eq_zero_of_divRaise (Nat.le_add_left 1 w) w0 fun j hj => by
+      obtain ⟨j, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+      have := x1 j (by omega)
+      rw [y0 j (by omega), add_zero, ← Units.val_pow_eq_pow_val] at this
+      exact eq_zero_of_unit_smul _ this
+    have y1 : ∀ j, w ≤ j + 1 → T.divRaise q m j (T.p₁ m v) = 0 := fun j hj => by
+      have := x1 j hj
+      rwa [x0, map_zero, smul_zero, zero_add] at this
+    refine T.ext_iff'.2 ⟨by rw [x0, map_zero], ?_⟩
+    rw [map_zero]
+    obtain ⟨w, rfl⟩ : ∃ i, w = i + 1 := ⟨w - 1, by omega⟩
+    rcases w with _ | w
+    · simpa using y1 0 le_rfl
+    · exact eq_zero_of_divRaise (Nat.le_add_left 1 w)
+        (by rwa [show -((w + 1 + 1 : ℕ) : ℤ) + 1 = -((w + 1 : ℕ) : ℤ) by push_cast; ring] at w1) fun j hj => y1 j (by omega)
 
 /-- **Highest-weight vectors.** Let `P m k` be submodules of `M m` that contain `u` for `m = k = 0`, are kept by `x ↦ x ⊗ e₀`,
 and in which every `y` in `P m (k + 1)` is the second coordinate of a highest-weight vector in `P (m + 1) k`. Then every tensor
-of weight `k ≥ 0` that the raising operator kills is in `P m k`. -/
-theorem mem_of_raise {P : ∀ m : ℕ, ℕ → Submodule R (M m)} (hu : T.u ∈ P 0 0) (h0 : ∀ m k x, x ∈ P m k → T.i₀ m x ∈ P (m + 1) (k + 1))
-    (h1 : ∀ m k y, y ∈ P m (k + 1) → ∃ z ∈ P (m + 1) k, T.p₁ m z = y ∧ T.proj (m + 1) k z = z ∧ T.raise q (m + 1) z = 0) :
-    ∀ {m k : ℕ}, (∀ j : ℕ, 1 ≤ j → 2 * j ≤ m → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) → ∀ {v : M m},
-      T.proj m k v = v → T.raise q m v = 0 → v ∈ P m k
-  | 0, k, _, v, hv, _ => by
+of weight `k ≥ 0` that all divided powers of the raising operator kill is in `P m k`. -/
+theorem mem_of_divRaise {P : ∀ m : ℕ, ℕ → Submodule R (M m)} (hu : T.u ∈ P 0 0) (h0 : ∀ m k x, x ∈ P m k → T.i₀ m x ∈ P (m + 1) (k + 1))
+    (h1 : ∀ m k y, y ∈ P m (k + 1) →
+      ∃ z ∈ P (m + 1) k, T.p₁ m z = y ∧ T.proj (m + 1) k z = z ∧ ∀ j, T.divRaise q (m + 1) (j + 1) z = 0) :
+    ∀ {m k : ℕ} {v : M m}, T.proj m k v = v → (∀ j, T.divRaise q m (j + 1) v = 0) → v ∈ P m k
+  | 0, k, v, hv, _ => by
     obtain ⟨r, rfl⟩ := T.exists_smul v
     rcases k with _ | k
     · exact (P 0 0).smul_mem r hu
     · rw [← hv, T.proj_eq_zero _ (by push_cast; omega)]; exact Submodule.zero_mem _
-  | m + 1, k, hq, v, hv, hE => by
+  | m + 1, k, v, hv, hE => by
     have w1 : T.proj m (k + 1 : ℕ) (T.p₁ m v) = T.p₁ m v := by rw [Nat.cast_succ, ← p₁_proj, hv]
-    have e1 : T.raise q m (T.p₁ m v) = 0 := by
-      have := congrArg (T.p₁ m) hE
-      rw [p₁_raise, map_zero] at this
-      rw [← one_smul R (T.raise q m _), ← q.mul_inv, mul_smul, this, smul_zero]
-    obtain ⟨z, hz, z1, z2, z3⟩ := h1 m k _ (mem_of_raise hu h0 h1 (fun j a b => hq j a (by omega)) w1 e1)
+    have e1 : ∀ j, T.divRaise q m (j + 1) (T.p₁ m v) = 0 := fun j => by
+      have := congrArg (T.p₁ m) (hE j)
+      rw [p₁_divRaise, map_zero, ← Units.val_pow_eq_pow_val] at this
+      exact eq_zero_of_unit_smul _ this
+    obtain ⟨z, hz, z1, z2, z3⟩ := h1 m k _ (mem_of_divRaise hu h0 h1 w1 e1)
     have w2 : T.proj (m + 1) k (v - z) = v - z := by rw [map_sub, hv, z2]
-    have e2 : T.raise q (m + 1) (v - z) = 0 := by rw [map_sub, hE, z3, sub_zero]
     have p1 : T.p₁ m (v - z) = 0 := by rw [map_sub, z1, sub_self]
-    have p2 : T.raise q m (T.p₀ m (v - z)) = 0 := by
-      have := congrArg (T.p₀ m) e2
-      rw [p₀_raise, map_zero, p1, add_zero] at this
-      rw [← one_smul R (T.raise q m _), ← q.inv_mul, mul_smul, this, smul_zero]
+    have p2 : ∀ j, T.divRaise q m (j + 1) (T.p₀ m (v - z)) = 0 := fun j => by
+      have := congrArg (T.p₀ m) (show T.divRaise q (m + 1) (j + 1) (v - z) = 0 by rw [map_sub, hE, z3, sub_zero])
+      rw [p₀_divRaise, map_zero, p1, map_zero, add_zero, ← Units.val_pow_eq_pow_val] at this
+      exact eq_zero_of_unit_smul _ this
     have p3 : T.proj m (k - 1) (T.p₀ m (v - z)) = T.p₀ m (v - z) := by rw [← p₀_proj, w2]
     have : v - z ∈ P (m + 1) k := by
       rw [← T.sum_eq m (v - z), p1, map_zero, add_zero]
       rcases k with _ | k
-      · rw [T.eq_zero_of_raise q (fun j a b => hq j a b) (by simpa using p3) p2, map_zero]; exact Submodule.zero_mem _
-      · exact h0 m k _ (mem_of_raise hu h0 h1 (fun j a b => hq j a (by omega)) (by simpa using p3) p2)
+      · have p4 : T.proj m (-(1 : ℕ)) (T.p₀ m (v - z)) = T.p₀ m (v - z) := by rwa [Nat.cast_zero, zero_sub] at p3
+        rw [T.eq_zero_of_divRaise q le_rfl p4 fun j hj => by
+          obtain ⟨j, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+          exact p2 j, map_zero]
+        exact Submodule.zero_mem _
+      · exact h0 m k _ (mem_of_divRaise hu h0 h1 (by rwa [Nat.cast_succ, add_sub_cancel_right] at p3) p2)
     simpa using Submodule.add_mem _ this hz
+
+include T in
+theorem eq_zero_of_smul_smul {c d : R} (h : ∀ z : R, c * z = 0 → d * z = 0 → z = 0) : ∀ {m : ℕ} {v : M m}, c • v = 0 → d • v = 0 → v = 0
+  | 0, v, h1, h2 => by
+    obtain ⟨s, rfl⟩ := T.exists_smul v
+    rw [smul_smul] at h1 h2
+    rw [h s (T.smul_u _ h1) (T.smul_u _ h2), zero_smul]
+  | m + 1, v, h1, h2 => by
+    refine (T.ext_iff').2 ⟨?_, ?_⟩ <;> rw [map_zero]
+    · exact eq_zero_of_smul_smul h (by rw [← map_smul, h1, map_zero]) (by rw [← map_smul, h2, map_zero])
+    · exact eq_zero_of_smul_smul h (by rw [← map_smul, h1, map_zero]) (by rw [← map_smul, h2, map_zero])
+
+theorem lower_iterate_succ (s : ℕ) (v : M m) : (T.lower q m)^[s + 1] v = T.lower q m ((T.lower q m)^[s] v) :=
+  Function.iterate_succ_apply' _ _ _
+
+theorem lower_iterate_smul (c : R) (s : ℕ) (v : M m) : (T.lower q m)^[s] (c • v) = c • (T.lower q m)^[s] v := by
+  induction s with
+  | zero => rfl
+  | succ s ih => rw [lower_iterate_succ, ih, map_smul, lower_iterate_succ]
+
+theorem lower_iterate_zero (s : ℕ) : (T.lower q m)^[s] 0 = 0 := by
+  simpa only [zero_smul] using T.lower_iterate_smul q 0 s 0
+
+theorem p₀_lower_iterate (s : ℕ) (v : M (m + 1)) : T.p₀ m ((T.lower q (m + 1))^[s] v) = (T.lower q m)^[s] (T.p₀ m v) := by
+  induction s with
+  | zero => rfl
+  | succ s ih => rw [lower_iterate_succ, p₀_lower, ih, lower_iterate_succ]
+
+theorem proj_lower_iterate {k : ℤ} {v : M m} (h : T.proj m k v = v) (s : ℕ) :
+    T.proj m (k - 2 * s) ((T.lower q m)^[s] v) = (T.lower q m)^[s] v := by
+  induction s with
+  | zero => simpa using h
+  | succ s ih => rw [lower_iterate_succ, show k - 2 * ((s + 1 : ℕ) : ℤ) = k - 2 * s - 2 by push_cast; ring, proj_lower, ih]
+
+theorem p₁_lower_iterate {k : ℤ} {v : M (m + 1)} (h : T.proj m k (T.p₀ m v) = T.p₀ m v) (s : ℕ) :
+    T.p₁ m ((T.lower q (m + 1))^[s + 1] v) = (T.lower q m)^[s + 1] (T.p₁ m v) +
+      (((q ^ (-k) : Rˣ) : R) * ∑ i ∈ Finset.range (s + 1), ((q : R) ^ 2) ^ i) • (T.lower q m)^[s] (T.p₀ m v) := by
+  have ht : ∀ s : ℕ, T.torus q⁻¹ m ((T.lower q m)^[s] (T.p₀ m v)) =
+      (((q ^ (-k) : Rˣ) : R) * ((q : R) ^ 2) ^ s) • (T.lower q m)^[s] (T.p₀ m v) := fun s => by
+    conv_lhs => rw [← T.proj_lower_iterate q h s]
+    rw [torus_proj, T.proj_lower_iterate q h s, inv_zpow, ← zpow_neg, show -(k - 2 * (s : ℤ)) = -k + ((2 * s : ℕ) : ℤ) by
+      push_cast; ring, zpow_add, Units.val_mul, zpow_natCast, Units.val_pow_eq_pow_val, pow_mul]
+  induction s with
+  | zero =>
+    have := ht 0
+    simp only [Function.iterate_zero, id_eq, pow_zero, mul_one] at this
+    simp [this, add_comm]
+  | succ s ih =>
+    rw [lower_iterate_succ, p₁_lower, ih, p₀_lower_iterate, ht, map_add, map_smul, ← lower_iterate_succ,
+      ← lower_iterate_succ, Finset.sum_range_succ _ (s + 1)]
+    module
+
+/-- **The lowering operator is injective on positive weights.** Let `v` have `a` factors `e₁` in each term, with `2a + s ≤ m`,
+and let the `s`-th power of the lowering operator kill `v`. If `c v = 0` and no nonzero scalar is killed by `c` and some
+`q²ⁱ - 1` with `1 ≤ i ≤ a + s`, then `v = 0`. -/
+theorem eq_zero_of_lower_iterate {c : R} : ∀ {m a s : ℕ}, 2 * a + s ≤ m →
+    (∀ i : ℕ, 1 ≤ i → i ≤ a + s → ∀ z : R, c * z = 0 → ((q : R) ^ (2 * i) - 1) * z = 0 → z = 0) → ∀ {v : M m}, c • v = 0 →
+      T.proj m (m - 2 * a) v = v → (T.lower q m)^[s] v = 0 → v = 0
+  | _, _, 0, _, _, _, _, _, h => h
+  | 0, _, s + 1, hm, _, _, _, _, _ => by omega
+  | m + 1, a, s + 1, hm, H, v, hc, hv, h => by
+    have w0 : T.proj m (m - 2 * a) (T.p₀ m v) = T.p₀ m v := by
+      rw [show (m : ℤ) - 2 * a = ((m + 1 : ℕ) : ℤ) - 2 * a - 1 by push_cast; ring, ← p₀_proj, hv]
+    have w1 : T.proj m (((m + 1 : ℕ) : ℤ) - 2 * a + 1) (T.p₁ m v) = T.p₁ m v := by rw [← p₁_proj, hv]
+    have c0 : c • T.p₀ m v = 0 := by rw [← map_smul, hc, map_zero]
+    have c1 : c • T.p₁ m v = 0 := by rw [← map_smul, hc, map_zero]
+    have x0 : (T.lower q m)^[s + 1] (T.p₀ m v) = 0 := by rw [← p₀_lower_iterate, h, map_zero]
+    have y0 := T.p₁_lower_iterate q w0 s
+    rw [h, map_zero] at y0
+    have y : T.p₁ m v = 0 := by
+      rcases a with _ | a
+      · rw [← w1]; exact T.proj_eq_zero _ (by push_cast; omega)
+      · refine eq_zero_of_lower_iterate (a := a) (s := s + 1 + 1) (by omega) (fun i i1 i2 => H i i1 (by omega)) c1 ?_ ?_
+        · rwa [show ((m + 1 : ℕ) : ℤ) - 2 * ((a + 1 : ℕ) : ℤ) + 1 = m - 2 * a by push_cast; ring] at w1
+        · have := congrArg (T.lower q m) y0
+          rw [map_zero, map_add, map_smul, ← lower_iterate_succ, ← lower_iterate_succ, x0, smul_zero, add_zero] at this
+          exact this.symm
+    have x1 : (T.lower q m)^[s] (T.p₀ m v) = 0 := by
+      refine T.eq_zero_of_smul_smul (H (s + 1) (by omega) (by omega)) ?_ ?_
+      · rw [← lower_iterate_smul, c0, lower_iterate_zero]
+      · rw [y, lower_iterate_zero, zero_add, mul_smul] at y0
+        replace y0 := eq_zero_of_unit_smul _ y0.symm
+        rw [pow_mul, ← geom_sum_mul, mul_comm, mul_smul, y0, smul_zero]
+    refine T.ext_iff'.2 ⟨?_, by rw [y, map_zero]⟩
+    rw [map_zero]
+    exact eq_zero_of_lower_iterate (by omega) (fun i i1 i2 => H i i1 (by omega)) c0 w0 x1
 
 /-- The map `x ↦ x ⊗ (e₀ ⊗ e₁ - q⁻¹ e₁ ⊗ e₀)`. -/
 def cupLast (m : ℕ) : M m →ₗ[R] M (m + 1 + 1) :=
@@ -407,15 +537,46 @@ theorem Planar.proj {a b : ℕ} {f : M a →ₗ[R] M b} (hf : T.Planar q f) :
   | add _ _ ih ih' => exact fun k v => by simp [ih, ih']
   | smul r _ ih => exact fun k v => by simp [ih]
 
+/-- Planar maps commute with the divided powers of the raising operator. -/
+theorem Planar.divRaise {a b : ℕ} {f : M a →ₗ[R] M b} (hf : T.Planar q f) :
+    ∀ j v, T.divRaise q b j (f v) = f (T.divRaise q a j v) := by
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hj : ∀ j : ℕ, (q : R) ^ j * ((q⁻¹ : Rˣ) : R) ^ j = 1 := fun j => by rw [← mul_pow, hq, one_pow]
+  induction hf with
+  | zero a b => exact fun _ _ => by simp
+  | id a => exact fun _ _ => rfl
+  | cup a =>
+    intro j v
+    rcases j with _ | _ | j
+    · simp
+    · refine T.ext_iff'.2 ⟨T.ext_iff'.2 ⟨?_, ?_⟩, T.ext_iff'.2 ⟨?_, ?_⟩⟩ <;>
+        simp [cupLast, p₁_divRaise, smul_smul]
+    · refine T.ext_iff'.2 ⟨T.ext_iff'.2 ⟨?_, ?_⟩, T.ext_iff'.2 ⟨?_, ?_⟩⟩ <;>
+        simp [cupLast, p₁_divRaise, smul_smul]
+      · linear_combination (norm := (simp only [pow_succ]; module)) (-(q : R) ^ (j + 1)) • (hq • T.divRaise q a (j + 1) v)
+      · linear_combination (norm := module) ((q⁻¹ : Rˣ) : R) • (hj (j + 1 + 1) • T.divRaise q a (j + 1 + 1) v)
+      · linear_combination (norm := module) hj (j + 1 + 1) • T.divRaise q a (j + 1 + 1) v
+  | cap a =>
+    intro j v
+    rcases j with _ | j
+    · simp
+    · simp [capLast, p₁_divRaise, smul_smul]
+      linear_combination (norm := (simp only [pow_succ]; module)) (-1 : R) • (hj (j + 1) • T.divRaise q a (j + 1) (T.p₀ a (T.p₁ (a + 1) v))) +
+        ((q⁻¹ : Rˣ) : R) • (hj (j + 1) • T.divRaise q a (j + 1) (T.p₁ a (T.p₀ (a + 1) v)))
+  | whisker _ ih => exact fun j v => T.ext_iff'.2 ⟨by cases j <;> simp [ih], by simp [p₁_divRaise, ih]⟩
+  | comp _ _ ih ih' => exact fun k v => by simp [ih, ih']
+  | add _ _ ih ih' => exact fun k v => by simp [ih, ih']
+  | smul r _ ih => exact fun k v => by simp [ih]
+
 variable (T) in
 /-- The tensor `e₀ ⊗ ⋯ ⊗ e₀`. -/
 def top : ∀ m, M m
   | 0 => T.u
   | m + 1 => T.i₀ m (top m)
 
-theorem raise_top : ∀ m, T.raise q m (T.top m) = 0
-  | 0 => rfl
-  | m + 1 => T.ext_iff'.2 ⟨by simp [top, raise_top m], by simp [top]⟩
+theorem divRaise_top : ∀ m j, T.divRaise q m (j + 1) (T.top m) = 0
+  | 0, _ => rfl
+  | m + 1, j => T.ext_iff'.2 ⟨by simp [top, divRaise_top m], by simp [top, p₁_divRaise]⟩
 
 theorem proj_top : ∀ m, T.proj m m (T.top m) = T.top m
   | 0 => by simp [TensorTower.proj]
@@ -429,106 +590,167 @@ def planarImage (m k : ℕ) : Submodule R (M m) where
   zero_mem' := ⟨0, .zero _ _, rfl⟩
   smul_mem' := fun r _ ⟨f, hf, h1⟩ => ⟨r • f, hf.smul r, by rw [LinearMap.smul_apply, h1]⟩
 
-/-- **Highest-weight vectors come from planar maps**, if `q²ʲ - 1` is not a zero divisor for `2 ≤ 2j ≤ m`. -/
-theorem mem_planarImage_of_raise {m k : ℕ} (hq : ∀ j : ℕ, 1 ≤ j → 2 * j ≤ m → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R)
-    {v : M m} (hv : T.proj m k v = v) (hE : T.raise q m v = 0) : v ∈ T.planarImage q m k := by
-  refine T.mem_of_raise q (P := T.planarImage q) ⟨_, .id 0, rfl⟩ ?_ ?_ hq hv hE
+/-- **Highest-weight vectors come from planar maps.** A tensor of weight `k ≥ 0` that all divided powers of the raising operator
+kill is the image of `e₀ ⊗ ⋯ ⊗ e₀` under a planar map. There is no condition on the ring or on `q`. -/
+theorem mem_planarImage_of_divRaise {m k : ℕ} {v : M m} (hv : T.proj m k v = v) (hE : ∀ j, T.divRaise q m (j + 1) v = 0) :
+    v ∈ T.planarImage q m k := by
+  refine T.mem_of_divRaise q (P := T.planarImage q) ⟨_, .id 0, rfl⟩ ?_ ?_ hv hE
   · rintro m k _ ⟨f, hf, rfl⟩
     exact ⟨T.whisker f, hf.whisker, T.ext_iff'.2 ⟨by simp [top], by simp [top]⟩⟩
   · rintro m k _ ⟨f, hf, rfl⟩
     have hg : T.Planar q (T.whisker f ∘ₗ T.cupLast q k) := (Planar.cup k).comp hf.whisker
-    refine ⟨_, ⟨_, hg, rfl⟩, by simp [cupLast, top], ?_, ?_⟩
+    refine ⟨_, ⟨_, hg, rfl⟩, by simp [cupLast, top], ?_, fun j => ?_⟩
     · rw [hg.proj, proj_top]
-    · rw [hg.equivariant.raise, raise_top, map_zero]
+    · rw [hg.divRaise, divRaise_top, map_zero]
 
-/-- A tensor that the torus fixes and the raising and lowering operators kill has weight `0`, if `qʲ - 1` is not a zero
-divisor for `1 ≤ j < m` with the parity of `m`. -/
-theorem proj_zero_of_invariant {m : ℕ} (hq : ∀ j : ℕ, 1 ≤ j → j < m → (m + j) % 2 = 0 → (q : R) ^ j - 1 ∈ nonZeroDivisors R)
-    {v : M m} (hK : T.torus q m v = v) (hE : T.raise q m v = 0) (hF : T.lower q m v = 0) : T.proj m 0 v = v := by
+/-- The tower with the two basis vectors exchanged. -/
+def flip (T : TensorTower R M) : TensorTower R M where
+  i₀ := T.i₁
+  i₁ := T.i₀
+  p₀ := T.p₁
+  p₁ := T.p₀
+  p₀_i₀ := T.p₁_i₁
+  p₀_i₁ := T.p₁_i₀
+  p₁_i₀ := T.p₀_i₁
+  p₁_i₁ := T.p₀_i₀
+  sum_eq m v := (add_comm _ _).trans (T.sum_eq m v)
+  u := T.u
+  exists_smul := T.exists_smul
+  smul_u := T.smul_u
+
+theorem flip_torus : ∀ (m : ℕ) (v : M m), T.flip.torus q⁻¹ m v = T.torus q m v
+  | 0, v => rfl
+  | m + 1, v => T.ext_iff'.2 ⟨by
+      rw [show T.p₀ m (T.flip.torus q⁻¹ (m + 1) v) = _ from T.flip.p₁_torus q⁻¹ v, flip_torus m, p₀_torus, inv_inv]; rfl, by
+      rw [show T.p₁ m (T.flip.torus q⁻¹ (m + 1) v) = _ from T.flip.p₀_torus q⁻¹ v, flip_torus m, p₁_torus]; rfl⟩
+
+theorem flip_proj : ∀ (m : ℕ) (k : ℤ) (v : M m), T.flip.proj m (-k) v = T.proj m k v
+  | 0, k, v => by simp [TensorTower.proj]
+  | m + 1, k, v => T.ext_iff'.2 ⟨by
+      rw [show T.p₀ m (T.flip.proj (m + 1) (-k) v) = _ from T.flip.p₁_proj (-k) v, show -k + 1 = -(k - 1) by ring,
+        flip_proj m, p₀_proj]; rfl, by
+      rw [show T.p₁ m (T.flip.proj (m + 1) (-k) v) = _ from T.flip.p₀_proj (-k) v, show -k - 1 = -(k + 1) by ring,
+        flip_proj m, p₁_proj]; rfl⟩
+
+/-- The raising operator is, up to the torus, the lowering operator of the exchanged tower for `q⁻¹`. -/
+theorem raise_torus_inv : ∀ (m : ℕ) (v : M m), T.raise q m (T.torus q⁻¹ m v) = (q : R) • T.flip.lower q⁻¹ m v
+  | 0, v => by simp [TensorTower.raise, TensorTower.lower]
+  | m + 1, v => T.ext_iff'.2 ⟨by
+      rw [map_smul, show T.p₀ m (T.flip.lower q⁻¹ (m + 1) v) = _ from T.flip.p₁_lower q⁻¹ v, p₀_raise, p₀_torus, p₁_torus,
+        map_smul, raise_torus_inv m, show T.flip.torus q⁻¹⁻¹ m = T.torus q⁻¹ m from LinearMap.ext (flip_torus (q := q⁻¹) m),
+        inv_inv]
+      change _ = (q : R) • (T.torus q⁻¹ m (T.p₁ m v) + T.flip.lower q⁻¹ m (T.p₀ m v))
+      linear_combination (norm := module) (q : R) • (q.mul_inv • T.flip.lower q⁻¹ m (T.p₀ m v)), by
+      rw [map_smul, show T.p₁ m (T.flip.lower q⁻¹ (m + 1) v) = _ from T.flip.p₀_lower q⁻¹ v, p₁_raise, p₁_torus,
+        map_smul, raise_torus_inv m, inv_inv, smul_smul, q.inv_mul, one_smul]; rfl⟩
+
+/-- A tensor that the torus fixes and the raising and lowering operators kill has weight `0`, and all divided powers of the raising
+operator kill it. The condition is: no nonzero scalar is killed by `qᵏ - 1` and `q²ⁱ - 1` with `k, i ≥ 1`, `k + 2i ≤ m + 2` and
+`k` of the parity of `m`. -/
+theorem of_invariant {m : ℕ} (hd : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
+    (H : ∀ k i : ℕ, 1 ≤ k → 1 ≤ i → k + 2 * i ≤ m + 2 → (m + k) % 2 = 0 → ∀ z : R, ((q : R) ^ k - 1) * z = 0 →
+      ((q : R) ^ (2 * i) - 1) * z = 0 → z = 0)
+    {v : M m} (hK : T.torus q m v = v) (hE : T.raise q m v = 0) (hF : T.lower q m v = 0) :
+    T.proj m 0 v = v ∧ ∀ j, T.divRaise q m (j + 1) v = 0 := by
+  have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  -- the lowering operator is injective on the weights `k ≥ 1`, for tensors that `qᵏ - 1` kills
+  have low : ∀ (T : TensorTower R M) (q : Rˣ), (∀ k i : ℕ, 1 ≤ k → 1 ≤ i → k + 2 * i ≤ m + 2 → (m + k) % 2 = 0 → ∀ z : R,
+      ((q : R) ^ k - 1) * z = 0 → ((q : R) ^ (2 * i) - 1) * z = 0 → z = 0) → ∀ (k : ℕ), 1 ≤ k → ∀ (w : M m),
+      ((q : R) ^ k - 1) • w = 0 → T.proj m k w = w → T.lower q m w = 0 → w = 0 := fun T q H k hk w h1 h2 h3 => by
+    by_cases h : (m : ℤ) < k ∨ (k : ℤ) < -(m : ℤ) ∨ ((m : ℤ) + k) % 2 = 1
+    · rw [← h2]; exact T.proj_eq_zero w h
+    · obtain ⟨a, ha⟩ : ∃ a, m = k + 2 * a := ⟨(m - k) / 2, by omega⟩
+      refine T.eq_zero_of_lower_iterate q (a := a) (s := 1) (by omega)
+        (fun i i1 i2 z z1 z2 => H k i hk i1 (by omega) (by omega) z z1 z2) h1 ?_ h3
+      rwa [show (m : ℤ) - 2 * a = k by omega]
   have key : ∀ k : ℤ, k ≠ 0 → T.proj m k v = 0 := fun k hk => by
-    by_cases h : (m : ℤ) < k ∨ k < -(m : ℤ) ∨ ((m : ℤ) + k) % 2 = 1
-    · exact T.proj_eq_zero v h
-    rcases m with _ | m
-    · exact T.proj_eq_zero v (by push_cast at h ⊢; omega)
-    have h0 : (((q ^ k : Rˣ) : R) - 1) • T.proj (m + 1) k v = 0 := by
-      rw [sub_smul, one_smul, ← proj_torus, hK, sub_self]
-    by_cases h1 : k = (m + 1 : ℕ)
-    · have h2 : T.lower q (m + 1) (T.proj (m + 1) k v) = 0 := by rw [← proj_lower, hF, map_zero]
-      have h3 : T.p₁ m (T.proj (m + 1) k v) = 0 := by rw [p₁_proj]; exact T.proj_eq_zero _ (by rw [h1]; push_cast; omega)
-      have h4 := congrArg (T.p₁ m) h2
-      rw [p₁_lower, h3, map_zero, add_zero, map_zero] at h4
-      refine T.ext_iff'.2 ⟨?_, by rw [h3, map_zero]⟩
-      have h5 := torus_inv_torus (T := T) (q := q⁻¹) m (T.p₀ m (T.proj (m + 1) k v))
-      rw [h4, map_zero] at h5
-      rw [← h5, map_zero]
-    by_cases h1' : k = -(m + 1 : ℕ)
-    · have h2 : T.raise q (m + 1) (T.proj (m + 1) k v) = 0 := by rw [← proj_raise, hE, map_zero]
-      have h3 : T.p₀ m (T.proj (m + 1) k v) = 0 := by rw [p₀_proj]; exact T.proj_eq_zero _ (by rw [h1']; push_cast; omega)
-      have h4 := congrArg (T.p₀ m) h2
-      rw [p₀_raise, h3, map_zero, smul_zero, zero_add, map_zero] at h4
-      exact T.ext_iff'.2 ⟨by rw [h3, map_zero], by rw [h4, map_zero]⟩
-    push_cast at h h1 h1'
+    have h0 : (((q ^ k : Rˣ) : R) - 1) • T.proj m k v = 0 := by rw [sub_smul, one_smul, ← proj_torus, hK, sub_self]
+    have hp : T.proj m k (T.proj m k v) = T.proj m k v := by rw [proj_proj, if_pos rfl]
     rcases Int.eq_nat_or_neg k with ⟨j, rfl | rfl⟩
     · rw [zpow_natCast, Units.val_pow_eq_pow_val] at h0
-      exact T.smul_eq_zero_of_nzd (hq j (by omega) (by omega) (by omega)) h0
-    · refine T.smul_eq_zero_of_nzd (hq j (by omega) (by omega) (by omega)) ?_
-      have h2 : (q : R) ^ j - 1 = -(q : R) ^ j * (((q ^ (-(j : ℤ)) : Rˣ) : R) - 1) := by
-        have : (q : R) ^ j * ((q ^ (-(j : ℤ)) : Rˣ) : R) = 1 := by
-          rw [zpow_neg, zpow_natCast, ← Units.val_pow_eq_pow_val, Units.mul_inv]
-        linear_combination this
-      rw [h2, mul_smul, h0, smul_zero]
-  refine sub_eq_zero.1 (T.eq_zero_of_proj fun k => ?_)
-  rw [map_sub, proj_proj]
-  by_cases hk : k = 0
-  · simp [hk]
-  · rw [if_neg hk, key k hk, sub_zero]
+      exact low T q H j (by omega) _ h0 hp (by rw [← proj_lower, hF, map_zero])
+    · refine low T.flip q⁻¹ (fun k i k1 i1 h2 h3 z z1 z2 => H k i k1 i1 h2 h3 z ?_ ?_) j (by omega) _ ?_ ?_ ?_
+      · have := (hqq ▸ mul_pow (q : R) ((q⁻¹ : Rˣ) : R) k : _)
+        rw [one_pow] at this
+        linear_combination (-(q : R) ^ k) * z1 - z * this
+      · have := (hqq ▸ mul_pow (q : R) ((q⁻¹ : Rˣ) : R) (2 * i) : _)
+        rw [one_pow] at this
+        linear_combination (-(q : R) ^ (2 * i)) * z2 - z * this
+      · rwa [zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val] at h0
+      · have := flip_proj (T := T) m (-(j : ℤ)) (T.proj m (-(j : ℤ)) v)
+        rw [neg_neg, hp] at this
+        exact this
+      · have h1 := raise_torus_inv (T := T) (q := q) m (T.proj m (-(j : ℤ)) v)
+        have h2 : T.torus q⁻¹ m (T.proj m (-(j : ℤ)) v) = ((q⁻¹ ^ (-(j : ℤ)) : Rˣ) : R) • T.proj m (-(j : ℤ)) v :=
+          T.torus_proj q⁻¹ m _ v
+        rw [h2, map_smul, ← proj_raise, hE, map_zero, smul_zero] at h1
+        exact eq_zero_of_unit_smul _ h1.symm
+  have hv : T.proj m 0 v = v := by
+    refine sub_eq_zero.1 (T.eq_zero_of_proj fun k => ?_)
+    rw [map_sub, proj_proj]
+    by_cases hk : k = 0
+    · simp [hk]
+    · rw [if_neg hk, key k hk, sub_zero]
+  have hdd : (q : R) - ((q⁻¹ : Rˣ) : R) ∈ nonZeroDivisors R := by
+    have h : (q : R) ^ 2 - 1 = q * ((q : R) - ((q⁻¹ : Rˣ) : R)) := by linear_combination hqq
+    rw [h] at hd
+    exact (mul_mem_nonZeroDivisors.1 hd).2
+  -- `u = E⁽ʲ⁺¹⁾ v` has weight `2j + 2`, and `q²ʲ⁺² - 1` and the lowering operator kill it
+  have step : ∀ j, T.raise q m (T.divRaise q m j v) = 0 → (j = 0 ∨ T.divRaise q m j v = 0) → T.divRaise q m (j + 1) v = 0 :=
+    fun j h1 h2 => by
+      refine low T q H (2 * (j + 1)) (by omega) _ ?_ ?_ ?_
+      · have := T.raise_divRaise q m j v
+        rw [h1, smul_zero] at this
+        have e : (q : R) ^ (2 * (j + 1)) - 1 = q ^ (j + 1) * ((q : R) ^ (j + 1) - ((q⁻¹ : Rˣ) : R) ^ (j + 1)) := by
+          have : (q : R) ^ (j + 1) * ((q⁻¹ : Rˣ) : R) ^ (j + 1) = 1 := by rw [← mul_pow, hqq, one_pow]
+          linear_combination this
+        rw [e, mul_smul, ← this, smul_zero]
+      · have := T.proj_divRaise q m (j + 1) 0 v
+        rwa [hv, zero_add, ← Nat.cast_ofNat, ← Nat.cast_mul] at this
+      · have := T.divRaise_lower q m j 0 v hv
+        rw [hF, map_zero, zero_sub, smul_neg] at this
+        refine T.smul_eq_zero_of_nzd hdd (neg_eq_zero.1 (this.trans ?_))
+        rcases h2 with rfl | h2
+        · simp
+        · rw [h2, smul_zero]
+  refine ⟨hv, fun j => ?_⟩
+  induction j with
+  | zero => exact step 0 (by simpa using hE) (Or.inl rfl)
+  | succ j ih => exact step (j + 1) (by rw [ih, map_zero]) (Or.inr ih)
 
-/-- If also `m` is even, such a tensor is the image of `1` under a planar map. -/
-theorem mem_planarImage_of_invariant {m : ℕ} (hm : m % 2 = 0)
-    (hq : ∀ j : ℕ, 1 ≤ j → 2 * j < m → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) {v : M m} (hK : T.torus q _ v = v) (hE : T.raise q _ v = 0) (hF : T.lower q _ v = 0) :
-    v ∈ T.planarImage q m 0 := by
-  have hv : T.proj m 0 v = v := T.proj_zero_of_invariant (fun j a b c => by
-    obtain ⟨i, rfl⟩ : ∃ i, j = 2 * i := ⟨j / 2, by omega⟩
-    exact hq i (by omega) (by omega)) hK hE hF
-  rcases m with _ | l
-  · exact mem_planarImage_of_raise (fun j a b => by omega) hv hE
-  -- the second coordinate `y` of `v` has weight `1` and is killed by the raising operator
-  have w1 : T.proj l (1 : ℕ) (T.p₁ l v) = T.p₁ l v := by
-    have := congrArg (T.p₁ l) hv
-    rwa [p₁_proj, zero_add] at this
-  have e1 : T.raise q l (T.p₁ l v) = 0 := by
-    have := congrArg (T.p₁ l) hE
-    rw [p₁_raise, map_zero] at this
-    rw [← one_smul R (T.raise q l _), ← q.mul_inv, mul_smul, this, smul_zero]
-  obtain ⟨f, hf, h1⟩ := mem_planarImage_of_raise (fun j a b => hq j a (by omega)) w1 e1
-  have hg : T.Planar q (T.whisker f ∘ₗ T.cupLast q 0) := (Planar.cup 0).comp hf.whisker
-  refine ⟨_, hg, sub_eq_zero.1 ?_⟩
-  obtain ⟨z, hz⟩ : ∃ z, z = (T.whisker f ∘ₗ T.cupLast q 0) (T.top 0) - v := ⟨_, rfl⟩
-  rw [← hz]
-  have z1 : T.p₁ l z = 0 := by rw [hz, map_sub, ← h1]; simp [cupLast, top]
-  have z2 : T.lower q (l + 1) z = 0 := by rw [hz, map_sub, hF, hg.equivariant.lower]; simp [lower]
-  have z3 := congrArg (T.p₁ l) z2
-  rw [p₁_lower, z1, map_zero, add_zero, map_zero] at z3
-  refine T.ext_iff'.2 ⟨?_, by rw [z1, map_zero]⟩
-  have h5 := torus_inv_torus (T := T) (q := q⁻¹) l (T.p₀ l z)
-  rw [z3, map_zero] at h5
-  rw [← h5, map_zero]
+/-- If also `m` is even, such a tensor is the image of `1` under a planar map. It is enough that `q²ʲ - 1` is not a zero divisor
+for `2 ≤ 2j ≤ m / 2 + 1`. -/
+theorem mem_planarImage_of_invariant {n : ℕ} (hq : ∀ j : ℕ, 1 ≤ j → 2 * j ≤ n + 1 → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R)
+    (h1 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) {v : M (2 * n)} (hK : T.torus q _ v = v) (hE : T.raise q _ v = 0)
+    (hF : T.lower q _ v = 0) : v ∈ T.planarImage q (2 * n) 0 := by
+  obtain ⟨hv, h⟩ := T.of_invariant h1 (fun k i k1 i1 h2 h3 z z1 z2 => by
+    obtain ⟨j, rfl⟩ : ∃ j, k = 2 * j := ⟨k / 2, by omega⟩
+    by_cases hj : 2 * j ≤ n + 1
+    · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff (hq j (by omega) hj)).1 z1
+    · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff (hq i i1 (by omega))).1 z2) hK hE hF
+  exact mem_planarImage_of_divRaise hv h
 
-/-- **Equivariant maps are planar.** Let `a + b = 2n` and let `q²ʲ - 1` not be a zero divisor for `1 ≤ j < n`. A linear map from
-`a` to `b` tensor factors that commutes with the torus, the raising and the lowering operator is planar. -/
-theorem Equivariant.planar : ∀ {a b n : ℕ}, a + b = 2 * n →
-    (∀ j : ℕ, 1 ≤ j → j < n → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) → ∀ {f : M a →ₗ[R] M b}, T.Equivariant q f →
+/-- **Equivariant maps are planar.** Let `a + b = 2n`, and let `q²ʲ - 1` not be a zero divisor for `j = 1` and for
+`2 ≤ 2j ≤ n + 1`. A linear map from `a` to `b` tensor factors that commutes with the torus, the raising and the lowering operator
+is planar. -/
+theorem Equivariant.planar (h1 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) : ∀ {a b n : ℕ}, a + b = 2 * n →
+    (∀ j : ℕ, 2 ≤ j → 2 * j ≤ n + 1 → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) → ∀ {f : M a →ₗ[R] M b}, T.Equivariant q f →
       T.Planar q f
   | 0, b, n, h, hq, f, hf => by
-    obtain ⟨g, hg, h1⟩ := mem_planarImage_of_invariant (v := f T.u) (by omega) (fun j x y => hq j x (by omega)) (by rw [hf.torus]; rfl)
+    obtain rfl : b = 2 * n := by omega
+    obtain ⟨g, hg, h2⟩ := mem_planarImage_of_invariant (v := f T.u) (fun j x y => by
+        rcases Nat.lt_or_ge j 2 with hj | hj
+        · obtain rfl : j = 1 := by omega
+          exact h1
+        · exact hq j hj y) h1 (by rw [hf.torus]; rfl)
       (by rw [hf.raise]; simp [TensorTower.raise]) (by rw [hf.lower]; simp [TensorTower.lower])
     have : g = f := LinearMap.ext fun v => by
       obtain ⟨r, rfl⟩ := T.exists_smul v
-      rw [map_smul, map_smul]; exact congrArg _ h1
+      rw [map_smul, map_smul]; exact congrArg _ h2
     exact this ▸ hg
   | a + 1, b, n, h, hq, f, hf => by
-    have h1 : T.Planar q (T.whisker f ∘ₗ T.cupLast q a) :=
-      Equivariant.planar (n := n) (by omega) hq ((equivariant_cupLast a).comp hf.whisker)
+    have h3 : T.Planar q (T.whisker f ∘ₗ T.cupLast q a) :=
+      Equivariant.planar h1 (n := n) (by omega) hq ((equivariant_cupLast a).comp hf.whisker)
     have h2 : f = (-(q : R)) • (T.capLast q b ∘ₗ T.whisker (T.whisker f ∘ₗ T.cupLast q a)) := LinearMap.ext fun v => by
       have hv := congrArg f (T.sum_eq a v)
       rw [map_add] at hv
@@ -536,21 +758,46 @@ theorem Equivariant.planar : ∀ {a b n : ℕ}, a + b = 2 * n →
       simp [capLast, cupLast, ← hv]
       linear_combination (norm := module) -(hq' • f (T.i₀ a (T.p₀ a v))) - (hq' • f (T.i₁ a (T.p₁ a v)))
     rw [h2]
-    exact (h1.whisker.comp (Planar.cap b)).smul _
+    exact (h3.whisker.comp (Planar.cap b)).smul _
 
-/-- If `a + b` is odd and `qʲ - 1` is not a zero divisor for the odd `j < a + b`, an equivariant map is zero. -/
-theorem Equivariant.eq_zero : ∀ {a b : ℕ}, (a + b) % 2 = 1 →
-    (∀ j : ℕ, j % 2 = 1 → j < a + b → (q : R) ^ j - 1 ∈ nonZeroDivisors R) → ∀ {f : M a →ₗ[R] M b}, T.Equivariant q f → f = 0
+/-- If `a + b` is odd, and `qʲ - 1` is not a zero divisor for the odd `j ≥ 3` with `3j ≤ a + b + 2`, an equivariant map is
+zero. -/
+theorem Equivariant.eq_zero (h1 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) : ∀ {a b : ℕ}, (a + b) % 2 = 1 →
+    (∀ j : ℕ, j % 2 = 1 → 3 ≤ j → 3 * j ≤ a + b + 2 → (q : R) ^ j - 1 ∈ nonZeroDivisors R) → ∀ {f : M a →ₗ[R] M b},
+      T.Equivariant q f → f = 0
   | 0, b, h, hq, f, hf => by
-    have h1 : f T.u = 0 := by
-      rw [← T.proj_zero_of_invariant (v := f T.u) (fun j a c d => hq j (by omega) (by omega)) (by rw [hf.torus]; rfl)
-        (by rw [hf.raise]; simp [TensorTower.raise]) (by rw [hf.lower]; simp [TensorTower.lower])]
-      exact T.proj_eq_zero _ (by omega)
+    have hq' : ∀ j : ℕ, j % 2 = 1 → 3 * j ≤ b + 2 → (q : R) ^ j - 1 ∈ nonZeroDivisors R := fun j x y => by
+      rcases Nat.lt_or_ge j 3 with hj | hj
+      · obtain rfl : j = 1 := by omega
+        rw [show (q : R) ^ 2 - 1 = (q + 1) * ((q : R) ^ 1 - 1) by ring] at h1
+        exact (mul_mem_nonZeroDivisors.1 h1).2
+      · exact hq j x hj (by omega)
+    have h2 : f T.u = 0 := by
+      rw [← (T.of_invariant (v := f T.u) h1 (fun k i k1 i1 h2 h3 z z1 z2 => ?_) (by rw [hf.torus]; rfl)
+        (by rw [hf.raise]; simp [TensorTower.raise]) (by rw [hf.lower]; simp [TensorTower.lower])).1]
+      · exact T.proj_eq_zero _ (by omega)
+      -- `qᵏ z = z` and `q²ⁱ z = z` give `qᵍ z = z` for the greatest common divisor `g`
+      · have p : ∀ n : ℕ, Function.IsPeriodicPt (fun x : R => q * x) n z ↔ ((q : R) ^ n - 1) * z = 0 := fun n => by
+          rw [Function.IsPeriodicPt, Function.IsFixedPt, mul_left_iterate, sub_mul, one_mul, sub_eq_zero]
+        have hg := (p _).1 (((p _).2 z1).gcd ((p _).2 z2))
+        have d1 : k.gcd (2 * i) % 2 = 1 := by
+          have := Nat.gcd_dvd_left k (2 * i)
+          obtain ⟨c, hc⟩ := this
+          rcases Nat.mod_two_eq_zero_or_one (k.gcd (2 * i)) with h4 | h4
+          · obtain ⟨e, he⟩ : ∃ e, k.gcd (2 * i) = 2 * e := ⟨_ / 2, (Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h4)).symm⟩
+            rw [he, mul_assoc] at hc
+            omega
+          · exact h4
+        have d2 : k.gcd (2 * i) ≤ k := Nat.le_of_dvd (by omega) (Nat.gcd_dvd_left _ _)
+        have d3 : k.gcd (2 * i) ≤ i := Nat.le_of_dvd (by omega)
+          (Nat.Coprime.dvd_of_dvd_mul_left
+            (show Nat.gcd _ 2 = 1 by rw [Nat.gcd_comm, Nat.gcd_rec, d1, Nat.gcd_one_left]) (Nat.gcd_dvd_right _ _))
+        exact (mul_left_mem_nonZeroDivisors_eq_zero_iff (hq' _ d1 (by omega))).1 hg
     refine LinearMap.ext fun v => ?_
     obtain ⟨r, rfl⟩ := T.exists_smul v
-    rw [map_smul, h1, smul_zero, LinearMap.zero_apply]
+    rw [map_smul, h2, smul_zero, LinearMap.zero_apply]
   | a + 1, b, h, hq, f, hf => by
-    have h1 : T.whisker f ∘ₗ T.cupLast q a = 0 := Equivariant.eq_zero (by omega) (fun j x y => hq j x (by omega))
+    have h1 : T.whisker f ∘ₗ T.cupLast q a = 0 := Equivariant.eq_zero h1 (by omega) (fun j x x' y => hq j x x' (by omega))
       ((equivariant_cupLast a).comp hf.whisker)
     have h2 : ∀ w, f (T.i₀ a w) = 0 ∧ f (T.i₁ a w) = 0 := fun w => by
       have h3 := LinearMap.congr_fun h1 w

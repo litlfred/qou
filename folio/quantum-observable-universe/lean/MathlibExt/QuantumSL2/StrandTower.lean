@@ -156,19 +156,19 @@ theorem equivariant_strandMap (hc : fibreCoeff F X b (β_ X X).hom = (r : R) •
     (passCoeff_comm b (strandMap_natural_inv F X f))
 
 /-- **Maps between strands are planar.** Let `n + m = 2l`, and let `q²ʲ - 1` not be a zero divisor for `j = 1` and for
-`1 ≤ j < l`. The image of every map from `n` to `m` tensor factors `X` is a planar map. -/
+`j ≥ 2` with `2j ≤ l + 1`. The image of every map from `n` to `m` tensor factors `X` is a planar map. -/
 theorem planar_strandMap (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q)
     (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) {n m l : ℕ} (hl : n + m = 2 * l)
-    (hq : ∀ j : ℕ, 1 ≤ j → j < l → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) (f : strands X n ⟶ strands X m) :
+    (hq : ∀ j : ℕ, 2 ≤ j → 2 * j ≤ l + 1 → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R) (f : strands X n ⟶ strands X m) :
     (strandTower b).Planar q (strandMap F X f).hom :=
-  (equivariant_strandMap F X b hc h2 f).planar hl hq
+  (equivariant_strandMap F X b hc h2 f).planar h2 hl hq
 
-/-- If `n + m` is odd and `qʲ - 1` is not a zero divisor for the odd `j < n + m`, the image is zero. -/
+/-- If `n + m` is odd and `qʲ - 1` is not a zero divisor for the odd `j ≥ 3` with `3j ≤ n + m + 2`, the image is zero. -/
 theorem strandMap_eq_zero (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q)
     (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) {n m : ℕ} (hl : (n + m) % 2 = 1)
-    (hq : ∀ j : ℕ, j % 2 = 1 → j < n + m → (q : R) ^ j - 1 ∈ nonZeroDivisors R) (f : strands X n ⟶ strands X m) :
+    (hq : ∀ j : ℕ, j % 2 = 1 → 3 ≤ j → 3 * j ≤ n + m + 2 → (q : R) ^ j - 1 ∈ nonZeroDivisors R) (f : strands X n ⟶ strands X m) :
     strandMap F X f = 0 :=
-  ModuleCat.hom_ext ((equivariant_strandMap F X b hc h2 f).eq_zero hl hq)
+  ModuleCat.hom_ext ((equivariant_strandMap F X b hc h2 f).eq_zero h2 hl hq)
 
 end Transcription
 
@@ -310,12 +310,12 @@ theorem exists_planarHom (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • brai
     exact ⟨s • f, hf.smul s, by rw [strandMap_smul]; rfl⟩
 
 /-- **There are no other maps.** Let `X` have a coform and a form with a snake identity, and let `F` be linear and injective on
-the maps from `n` to `m` factors `X`, with `n + m = 2l`. If `q²ʲ - 1` is not a zero divisor for `j = 1` and for `1 ≤ j < l`,
-every map from `n` to `m` factors `X` is planar. -/
+the maps from `n` to `m` factors `X`, with `n + m = 2l`. If `q²ʲ - 1` is not a zero divisor for `j = 1` and for `j ≥ 2` with
+`2j ≤ l + 1`, every map from `n` to `m` factors `X` is planar. -/
 theorem planarHom_of_braiding (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q)
     (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C)
     (h : coev ▷ X ≫ (α_ X X X).hom ≫ X ◁ ev = (λ_ X).hom ≫ (ρ_ X).inv) {n m l : ℕ} (hl : n + m = 2 * l)
-    (hq : ∀ j : ℕ, 1 ≤ j → j < l → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R)
+    (hq : ∀ j : ℕ, 2 ≤ j → 2 * j ≤ l + 1 → (q : R) ^ (2 * j) - 1 ∈ nonZeroDivisors R)
     (hF : ∀ f g : strands X n ⟶ strands X m, F.map f = F.map g → f = g) (f : strands X n ⟶ strands X m) :
     PlanarHom R coev ev f := by
   obtain ⟨g, hg, h1⟩ := exists_planarHom F b hc h2 coev ev h (planar_strandMap F X b hc h2 hl hq f)
