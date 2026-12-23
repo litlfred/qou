@@ -4924,7 +4924,6 @@ import QOU.Transcendental.FluidDynamics.DSSSingularSet.NotScaleCritical
 import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.Coords
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.CoordsInjective
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.CoshDist
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.CoshDistPt
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.Defs
@@ -4935,11 +4934,9 @@ import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.InstDist
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.IsOpenEmbeddingCoords
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.MemBallIff
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.RangeCoords
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Antideriv
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Defs
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.MeasurableEmbeddingCoords
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.VolBall
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.Axis
@@ -4958,7 +4955,6 @@ import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.GradCosh
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.HasDerivAtDist
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.InnerEAxis
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.InnerEPos
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.InnerEe
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.NormE
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.NormGradCosh
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.NormGradDist
@@ -4979,13 +4975,11 @@ import QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistLePi
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstDist
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstMetricSpace
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.IsClosedEmbeddingToSphere
-import QOU.Transcendental.FluidDynamics.Sphere3.Metric.IsEmbeddingV
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.MemBallIff
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.NormSubLeDist
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.NormSubSq
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.ToSphere
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.ToSphereSurjective
-import QOU.Transcendental.FluidDynamics.Sphere3.Metric.VInjective
 import QOU.Transcendental.FluidDynamics.Sphere3.Volume
 import QOU.Transcendental.FluidDynamics.Sphere3.Volume.Defs
 import QOU.Transcendental.FluidDynamics.Sphere3.Volume.E0
@@ -5380,7 +5374,6 @@ import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.Defs
 import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.MulVolumeSlabLe
 import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.PeriodicDeriv
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound
-import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AeRat
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AngleLeOfUnit
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AngleSumLe
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AngleUnitT
@@ -5410,9 +5403,6 @@ import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent.NormSqGraph
 import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent.UnitTSmul
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten.AbsInnerLeNormFlat
-import QOU.Transcendental.Knot.MilnorSmooth.Flatten.ContDiffFlat
-import QOU.Transcendental.Knot.MilnorSmooth.Flatten.ContDiffHeight
-import QOU.Transcendental.Knot.MilnorSmooth.Flatten.ContDiffPerp
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten.CurvFlatLe
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten.Defs
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten.FlatNeZero
@@ -5424,7 +5414,6 @@ import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.CarrierFlatten
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.ContDiffDeriv
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.Defs
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatFlat
-import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatOne
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.Flatten
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.HasDerivAtFlat
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.MilnorBridge

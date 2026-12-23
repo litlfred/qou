@@ -1,5 +1,5 @@
 import QOU.Transcendental.Knot.MilnorSmooth.Flatten.FlatNeZero
-import QOU.Transcendental.Knot.MilnorSmooth.Flatten.ContDiffFlat
+import QOU.Transcendental.Knot.MilnorSmooth.Flatten.Defs
 
 /-!
 # Flattening a smooth closed curve onto a line: `turn_near_crit`
@@ -32,8 +32,8 @@ lemma turn_near_crit [FiniteDimensional ℝ V] (hv0 : ∀ t, v t ≠ 0) (hu : �
       ∫ t in (c - r)..(c + r), ‖deriv (unitT fun s => flat u ε (v s)) t‖ ≤ Real.pi + η := by
   haveI := FiniteDimensional.complete ℝ V
   let w : ℝ → V := fun t => perp u (v t)
-  have hw : ContDiff ℝ 1 w := contDiff_perp hv u
-  have hf : ContDiff ℝ 1 fun t => ⟪u, v t⟫ := contDiff_height hv u
+  have hf : ContDiff ℝ 1 fun t => ⟪u, v t⟫ := contDiff_const.inner ℝ hv
+  have hw : ContDiff ℝ 1 w := hv.sub (hf.smul contDiff_const)
   let U : Set ℝ := {t | w t ≠ 0}
   have hU : IsOpen U := isOpen_ne_fun hw.continuous continuous_const
   have hcU : c ∈ U := by
@@ -125,7 +125,7 @@ lemma turn_near_crit [FiniteDimensional ℝ V] (hv0 : ∀ t, v t ≠ 0) (hu : �
     refine add_le_add (le_of_eq ?_) hCt.le
     simp only [G]; ring
   have hint1 : IntervalIntegrable G volume (c - r) (c + r) := (hGc.mono hIU).intervalIntegrable
-  have hT := contDiff_unitT (contDiff_flat hv u ε) fun t => flat_ne_zero hu hε.ne' (hv0 t)
+  have hT := contDiff_unitT ((hf.smul contDiff_const).add (contDiff_const.smul hw)) fun t => flat_ne_zero hu hε.ne' (hv0 t)
   calc ∫ t in (c - r)..(c + r), ‖deriv (unitT fun s => flat u ε (v s)) t‖
       ≤ ∫ t in (c - r)..(c + r), (σ * G t + C) :=
         intervalIntegral.integral_mono_on (by linarith)

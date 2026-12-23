@@ -1,5 +1,4 @@
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.CoordsInjective
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.RangeCoords
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.Coords
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.MemBallIff
 
 /-!
@@ -24,7 +23,10 @@ namespace H3
 /-- **The topology is that of the coordinates.** -/
 theorem isOpenEmbedding_coords : IsOpenEmbedding coords := by
   have hopen : IsOpen {x : ℂ × ℝ | 0 < x.2} := isOpen_lt continuous_const continuous_snd
-  refine ⟨⟨isInducing_iff_nhds.2 fun p => ?_, coords_injective⟩, by rw [range_coords]; exact hopen⟩
+  have hrange : range coords = {x : ℂ × ℝ | 0 < x.2} :=
+    Subset.antisymm (range_subset_iff.2 pos) fun x h => ⟨⟨x.1, x.2, h⟩, rfl⟩
+  refine ⟨⟨isInducing_iff_nhds.2 fun p => ?_, fun _ _ h =>
+    H3.ext (congrArg Prod.fst h) (congrArg Prod.snd h)⟩, hrange ▸ hopen⟩
   apply le_antisymm
   · -- the coordinates are continuous
     rw [← Filter.map_le_iff_le_comap]

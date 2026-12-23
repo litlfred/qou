@@ -1,5 +1,5 @@
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatFlat
-import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatOne
+import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.Defs
 
 /-!
 # Milnor's theorem: least total curvature is `2π` times the bridge number: `ambientIsotopic_flat`
@@ -37,6 +37,7 @@ lemma ambientIsotopic_flat {u : V} (hu : ‖u‖ = 1) {ε : ℝ} (hε : 0 < ε) 
     intro b hb
     unfold flat perp
     fun_prop
+  have flat_one : ∀ x : V, flat u 1 x = x := fun x => by rw [flat, perp, one_smul, add_sub_cancel]
   let H : (I × V) ≃ₜ (I × V) :=
     { toFun := fun p => (p.1, flat u (a p.1) p.2)
       invFun := fun p => (p.1, flat u (a p.1)⁻¹ p.2)

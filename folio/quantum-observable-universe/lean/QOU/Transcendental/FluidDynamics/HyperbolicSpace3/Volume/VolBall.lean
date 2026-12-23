@@ -1,4 +1,4 @@
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.MeasurableEmbeddingCoords
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Defs
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Antideriv
 
 /-!
@@ -35,7 +35,7 @@ theorem vol_ball (p : H3) {R : ℝ} (hR : 0 < R) :
         ‖x.1 - p.z‖ ^ 2 < 2 * x.2 * p.t * C - x.2 ^ 2 - p.t ^ 2} :=
       isOpen_lt (by fun_prop) (by fun_prop)
     exact (o1.inter o2).measurableSet
-  rw [vol, measurableEmbedding_coords.comap_apply, hS, coordVol, withDensity_apply _ hSm,
+  rw [vol, isOpenEmbedding_coords.measurableEmbedding.comap_apply, hS, coordVol, withDensity_apply _ hSm,
     ← lintegral_indicator hSm]
   have hdens : Measurable fun x : ℂ × ℝ => ENNReal.ofReal ((x.2 ^ 3)⁻¹) := by fun_prop
   rw [lintegral_prod_symm _ (hdens.indicator hSm).aemeasurable]

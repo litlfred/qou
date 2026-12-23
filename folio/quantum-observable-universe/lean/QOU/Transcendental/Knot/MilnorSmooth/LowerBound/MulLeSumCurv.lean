@@ -1,6 +1,6 @@
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AngleSumLe
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.EventuallyMaxNumLe
-import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.AeRat
+import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.Defs
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.LintegralCnt
 
 /-!
@@ -81,7 +81,9 @@ theorem mul_le_sum_curv {J : Type*} [Fintype J] {v : J → ℝ → V} (hv : ∀ 
     have hM : ∀ᵐ u ∂(volume : Measure V), ∀ c, Morse (v c) u :=
       ae_all_iff.2 fun c => ae_morse (hv c) (hper c) (hv0 c)
     have hQ : ∀ᵐ u ∂(volume : Measure V), ∀ c, ∀ q : ℚ, ⟪u, v c q⟫ ≠ 0 :=
-      ae_all_iff.2 fun c => ae_rat (hv0 c)
+      ae_all_iff.2 fun c => ae_all_iff.2 fun q => by
+        rw [ae_iff]
+        simpa only [not_not] using volume_hyperplane (hv0 c q)
     filter_upwards [hM, hQ, hb] with u h1 h2 h3
     refine le_liminf_of_le (by isBoundedDefault) ?_
     have h4 : ∀ᶠ n : ℕ in atTop, ∀ c, maxNum (v c) u ≤ cnt (v c) n u :=

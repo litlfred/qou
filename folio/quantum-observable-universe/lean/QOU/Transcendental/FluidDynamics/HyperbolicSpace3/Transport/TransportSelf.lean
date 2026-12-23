@@ -1,4 +1,4 @@
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.InnerEe
+import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.NormE
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport.TransportApply
 
 /-!
@@ -26,7 +26,7 @@ theorem transport_self (x : H3) : transport x x = LinearIsometryEquiv.refl ℝ T
   have hx := x.pos
   have ha : axis x x = (2 * x.t) • e := by rw [axis, sub_self, zero_add]
   rw [transport_apply, ha, norm_smul, norm_e, real_inner_smul_left, smul_smul, flip, inner_sub_right,
-    inner_smul_right, inner_ee, Real.norm_eq_abs, mul_pow, sq_abs, LinearIsometryEquiv.coe_refl,
+    inner_smul_right, real_inner_self_eq_norm_sq, norm_e, one_pow, Real.norm_eq_abs, mul_pow, sq_abs, LinearIsometryEquiv.coe_refl,
     id_eq, one_pow, mul_one, mul_one]
   have : 2 * (2 * x.t * (2 * ⟪e, v⟫ * 1 - ⟪e, v⟫)) / (2 * x.t) ^ 2 * (2 * x.t) = 2 * ⟪e, v⟫ := by
     field_simp; ring

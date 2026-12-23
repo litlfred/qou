@@ -68,7 +68,8 @@ theorem curv_flat_le [FiniteDimensional ℝ V] (hper : Function.Periodic v 1) (h
     have hta : t ≠ a + 1 := fun h => ha (by rw [← hper a, ← h]; exact h0)
     refine ht2 (Set.mem_iUnion₂.2 ⟨t, (hD t).2 ⟨⟨ht1.1, lt_of_le_of_ne ht1.2 hta⟩, h0⟩, ?_⟩)
     constructor <;> linarith
-  have hw : ContDiff ℝ 1 fun t => perp u (v t) := contDiff_perp hv u
+  have hf : ContDiff ℝ 1 fun t => ⟪u, v t⟫ := contDiff_const.inner ℝ hv
+  have hw : ContDiff ℝ 1 fun t => perp u (v t) := hv.sub (hf.smul contDiff_const)
   let B : ℝ → ℝ := fun t => ‖deriv (fun s => perp u (v s)) t
     - (⟪u, deriv v t⟫ / ⟪u, v t⟫) • perp u (v t)‖ / |⟪u, v t⟫|
   have hBc : ContinuousOn B Z := by
@@ -82,7 +83,7 @@ theorem curv_flat_le [FiniteDimensional ℝ V] (hper : Function.Periodic v 1) (h
     rw [le_div_iff₀ (by positivity)] at hε0
     nlinarith [abs_nonneg M]
   set F : ℝ → ℝ := fun t => ‖deriv (unitT fun s => flat u ε (v s)) t‖
-  have hT := contDiff_unitT (contDiff_flat hv u ε) fun t => flat_ne_zero hu hε.ne' (hv0 t)
+  have hT := contDiff_unitT ((hf.smul contDiff_const).add (contDiff_const.smul hw)) fun t => flat_ne_zero hu hε.ne' (hv0 t)
   have hFc : Continuous F := (hT.continuous_deriv le_rfl).norm
   have hFZ : ∀ t ∈ Z, F t ≤ ε * |M| := by
     intro t ht

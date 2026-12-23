@@ -1,5 +1,5 @@
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatFlat
-import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.FlatOne
+import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.Defs
 import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem.HasDerivAtFlat
 
 /-!
@@ -37,6 +37,8 @@ noncomputable def flatten (K : SmoothLink V) {u : V} (hu : ‖u‖ = 1) {ε : �
     exact flat_ne_zero hu hε.ne' (K.regular c t)
   injective c c' s t h := by
     refine K.injective c c' s t ?_
+    have flat_one : ∀ x : V, flat u 1 x = x := fun x => by
+      rw [flat, perp, one_smul, add_sub_cancel]
     have := congrArg (flat u ε⁻¹) h
     simpa only [flat_flat hu, inv_mul_cancel₀ hε.ne', flat_one] using this
 
