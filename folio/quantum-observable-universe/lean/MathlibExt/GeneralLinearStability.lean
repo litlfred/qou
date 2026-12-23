@@ -14,7 +14,8 @@ for `n ≥ 2 s (q + 1)`, for any commutative ring `k` of coefficients.
 * `KTheory.homologyMap_levelGL_bijective_of_le`: the same for `GL_m → GL_n`, `m ≤ n`.
 * `KTheory.homologyMap_levelGL_stableGL_bijective`: the same for `GL_n → GL`.
 * `killsUnimodular_of_chain`, `killsUnimodular_bezout`: the condition holds with `s = 1` for left
-  chain rings (division rings, valuation rings) and Bézout domains, so for fields, Euclidean domains and principal ideal domains.
+  chain rings (division rings, valuation rings) and Bézout domains, so for fields, Euclidean
+  domains and principal ideal domains.
 
 The group `GL_n(R)` is `KTheory.levelGL R n`, inside the units of the endomorphisms of `ℕ →₀ R`.
 -/
@@ -271,26 +272,36 @@ theorem homologyMap_levelGL_bijective {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimod
     have h3 : 2 * s * (q + 1) ≤ n := hn
     omega
 
-/-- Stability for `GL_m(R) → GL_n(R)`, `m ≤ n`. -/
-theorem homologyMap_levelGL_bijective_of_le {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimodular s R)
-    {q m n : ℕ} (hm : 2 * s * (q + 1) ≤ m) (hmn : m ≤ n) :
+omit [DecidableEq R] in
+/-- Stability in steps gives stability for `GL_m(R) → GL_n(R)`, `m ≤ n`. -/
+theorem bijective_of_steps {q N : ℕ} (h : ∀ n, N ≤ n → Function.Bijective
+      (homologyMap k (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q))
+    {m n : ℕ} (hm : N ≤ m) (hmn : m ≤ n) :
     Function.Bijective (homologyMap k (Subgroup.inclusion (levelGL_mono R hmn)) q) := by
   induction n, hmn using Nat.le_induction with
   | base =>
     convert Function.bijective_id using 1
     exact funext fun x => homologyMap_id k q x
   | succ n hmn ih =>
-    convert (homologyMap_levelGL_bijective k hs hR (hm.trans hmn)).comp ih using 1
+    convert (h n (hm.trans hmn)).comp ih using 1
     exact funext fun x => homologyMap_comp k (Subgroup.inclusion (levelGL_mono R hmn))
       (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q x
 
-theorem homologyMap_levelInStable_bijective {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimodular s R)
-    {q n : ℕ} (hn : 2 * s * (q + 1) ≤ n) :
+/-- Stability for `GL_m(R) → GL_n(R)`, `m ≤ n`. -/
+theorem homologyMap_levelGL_bijective_of_le {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimodular s R)
+    {q m n : ℕ} (hm : 2 * s * (q + 1) ≤ m) (hmn : m ≤ n) :
+    Function.Bijective (homologyMap k (Subgroup.inclusion (levelGL_mono R hmn)) q) :=
+  bijective_of_steps k (fun _ hn => homologyMap_levelGL_bijective k hs hR hn) hm hmn
+
+omit [DecidableEq R] in
+theorem levelInStable_bijective_of_steps {q N : ℕ} (hN : ∀ n, N ≤ n → Function.Bijective
+      (homologyMap k (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q))
+    {n : ℕ} (hn : N ≤ n) :
     Function.Bijective (homologyMap k (levelInStable R n).subtype q) := by
   have key : ∀ N (h : n ≤ N) (h' : levelInStable R n ≤ levelInStable R N),
       Function.Bijective (homologyMap k (Subgroup.inclusion h') q) := fun N h h' =>
     homologyMap_subgroupOf_bijective k (levelGL_mono R h)
-      (fun g hg => mem_stableGL.2 ⟨N, hg⟩) h' q (homologyMap_levelGL_bijective_of_le k hs hR hn h)
+      (fun g hg => mem_stableGL.2 ⟨N, hg⟩) h' q (bijective_of_steps k hN hn h)
   have hle : ∀ {a b}, a ≤ b → levelInStable R a ≤ levelInStable R b :=
     fun h _ hg => levelGL_mono R h hg
   constructor
@@ -320,14 +331,22 @@ variable (R) in
 theorem levelGL_le_stableGL (n : ℕ) : levelGL R n ≤ stableGL R :=
   fun _ hg => mem_stableGL.2 ⟨n, hg⟩
 
+omit [DecidableEq R] in
+/-- Stability in steps gives stability for `GL_n(R) → GL(R)`. -/
+theorem stableGL_bijective_of_steps {q N : ℕ} (hN : ∀ n, N ≤ n → Function.Bijective
+      (homologyMap k (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q))
+    {n : ℕ} (hn : N ≤ n) :
+    Function.Bijective (homologyMap k (Subgroup.inclusion (levelGL_le_stableGL R n)) q) := by
+  refine (Function.Bijective.of_comp_iff _ (homologyMap_equiv_bijective k
+    (Subgroup.subgroupOfEquivOfLe (levelGL_le_stableGL R n)) q)).1 ?_
+  convert levelInStable_bijective_of_steps k hN hn using 1
+  exact funext fun x => (homologyMap_comp k _ _ q x).symm
+
 /-- **The homology of `GL(R)` is reached at a finite level.**  Under the same conditions
 `H_q(GL_n(R); k) → H_q(GL(R); k)` is bijective for `n ≥ 2 s (q + 1)`. -/
 theorem homologyMap_levelGL_stableGL_bijective {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimodular s R)
     {q n : ℕ} (hn : 2 * s * (q + 1) ≤ n) :
-    Function.Bijective (homologyMap k (Subgroup.inclusion (levelGL_le_stableGL R n)) q) := by
-  refine (Function.Bijective.of_comp_iff _ (homologyMap_equiv_bijective k
-    (Subgroup.subgroupOfEquivOfLe (levelGL_le_stableGL R n)) q)).1 ?_
-  convert homologyMap_levelInStable_bijective k hs hR hn using 1
-  exact funext fun x => (homologyMap_comp k _ _ q x).symm
+    Function.Bijective (homologyMap k (Subgroup.inclusion (levelGL_le_stableGL R n)) q) :=
+  stableGL_bijective_of_steps k (fun _ hn => homologyMap_levelGL_bijective k hs hR hn) hn
 
 end KTheory

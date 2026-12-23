@@ -19,12 +19,13 @@ the pairs with `v ∈ A` and `φ ∈ B`.  The condition on the ring is
 
 * `KillsUnimodular s R`: every linear form on `R ^ (s + 1)` vanishes on some unimodular vector.
 
-It holds with `s = 1` for division rings and principal ideal domains.
+It holds with `s = 1` for division rings and principal ideal domains.  Rings of finite stable rank
+are treated in `MathlibExt.SplitFrames`.
 
 * `UnimodularPair.acyclic_pairs`: if `pairs A B` contains a simplex of length `2 s n + 1`, then its
   complex is acyclic in length `n`.
-* `UnimodularPair.exists_swaps_smul_eq`: under a similar bound, products of swaps act transitively on the
-  simplices of a given length.
+* `UnimodularPair.exists_swaps_map_eq`: under a similar bound, products of swaps act transitively
+  on the simplices of a given length.
 
 This plays the part of the connectivity theorem of W. van der Kallen, *Homology stability for
 linear groups*, Invent. Math. 60 (1980), for the split version of the complex used by R. Charney,
