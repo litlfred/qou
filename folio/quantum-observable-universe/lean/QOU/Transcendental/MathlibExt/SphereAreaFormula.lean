@@ -24,7 +24,7 @@ the determinant being the volume form of the standard basis applied to the three
 
 (`lintegral_toSphere_encard_eq_lintegral_abs_det`): integrating over the sphere the number of
 points of `U` that `u` sends to each direction gives the integral of the Jacobian of `u`, the
-triple product of `u` with its two partial derivatives. For the Gauss map of a pair of points on a
+triple product of `u` with its two partial derivatives. The same theorem bounds the surface measure of the set of directions that `u` reaches by that integral, so a map whose Jacobian vanishes almost everywhere on `U` (for instance on a null set `U`) reaches only a null set of directions. For the Gauss map of a pair of points on a
 closed curve this is the step from the average number of crossings of a projection to an integral
 over the torus.
 
@@ -55,6 +55,10 @@ theorem lintegral_toSphere_encard_eq_lintegral_abs_det
     (hu : ∀ p ∈ U, HasFDerivWithinAt u (u' p) U p) (hn : ∀ p ∈ U, ‖u p‖ = 1) :
     ∫⁻ v, ((U ∩ u ⁻¹' {(v : EuclideanSpace ℝ (Fin 3))}).encard : ℝ≥0∞)
         ∂(volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere =
+      ∫⁻ p in U, ENNReal.ofReal
+        |(EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![u p, u' p (1, 0), u' p (0, 1)]| ∧
+    (volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere
+        {v | (v : EuclideanSpace ℝ (Fin 3)) ∈ u '' U} ≤
       ∫⁻ p in U, ENNReal.ofReal
         |(EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![u p, u' p (1, 0), u' p (0, 1)]| := by
   -- coordinates `x ↦ (x₀, (x₁, x₂))`, a volume-preserving measurable equivalence
@@ -186,6 +190,37 @@ theorem lintegral_toSphere_encard_eq_lintegral_abs_det
         ∂(volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere := by
     refine lintegral_congr fun v => ?_
     simp only [ψ, norm_eq_of_mem_sphere v, inv_one, one_smul]
-  rw [← hsph', hsph, harea, hrhs, ← mul_assoc, h3, one_mul]
+  refine ⟨by rw [← hsph', hsph, harea, hrhs, ← mul_assoc, h3, one_mul], ?_⟩
+  -- the set of directions hit: its cone lies in the image of the cone map
+  have himg := addHaar_image_le_lintegral_abs_det_fderiv
+    (volume : Measure (EuclideanSpace ℝ (Fin 3))) hW hG
+  rw [hrhs] at himg
+  have hmp := (volume : Measure (EuclideanSpace ℝ (Fin 3))).measurePreserving_homeomorphUnitSphereProd
+  have hν : (Measure.volumeIoiPow (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - 1))
+      (Iio ⟨1, mem_Ioi.mpr one_pos⟩) = ENNReal.ofReal (1 / 3) := by
+    rw [Measure.volumeIoiPow_apply_Iio, finrank_euclideanSpace_fin]
+    norm_num
+  have hsub : (homeomorphUnitSphereProd (EuclideanSpace ℝ (Fin 3))) ⁻¹'
+        ({v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 | (v : EuclideanSpace ℝ (Fin 3)) ∈ u '' U} ×ˢ
+          Iio (⟨1, mem_Ioi.mpr one_pos⟩ : Ioi (0 : ℝ))) ⊆
+      ((↑) : ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 3))) → EuclideanSpace ℝ (Fin 3)) ⁻¹' (G '' W) := by
+    rintro x ⟨⟨p, hp, hpu⟩, hr⟩
+    have hx : (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := x.2
+    have hpu' : u p = ‖(x : EuclideanSpace ℝ (Fin 3))‖⁻¹ • (x : EuclideanSpace ℝ (Fin 3)) := hpu
+    have hr' : ‖(x : EuclideanSpace ℝ (Fin 3))‖ < 1 := hr
+    refine ⟨WithLp.toLp 2 ![‖(x : EuclideanSpace ℝ (Fin 3))‖, p.1, p.2],
+      (hmemW _).mpr ⟨⟨norm_pos_iff.mpr hx, hr'⟩, hp⟩, ?_⟩
+    change ‖(x : EuclideanSpace ℝ (Fin 3))‖ • u p = x
+    rw [hpu', smul_inv_smul₀ (norm_ne_zero_iff.mpr hx)]
+  have key : (volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere
+        {v | (v : EuclideanSpace ℝ (Fin 3)) ∈ u '' U} * ENNReal.ofReal (1 / 3) ≤
+      (∫⁻ p in U, ENNReal.ofReal |D p|) * ENNReal.ofReal (1 / 3) := by
+    rw [← hν, ← Measure.prod_prod, ← hmp.map_eq,
+      (Homeomorph.measurableEmbedding _).map_apply]
+    refine (measure_mono hsub).trans ?_
+    rw [(MeasurableEmbedding.subtype_coe (measurableSet_singleton _).compl).comap_apply,
+      hν, mul_comm]
+    exact (measure_mono (image_preimage_subset _ _)).trans himg
+  exact (ENNReal.mul_le_mul_right (by norm_num) ENNReal.ofReal_ne_top).mp key
 
 end MathlibExt
