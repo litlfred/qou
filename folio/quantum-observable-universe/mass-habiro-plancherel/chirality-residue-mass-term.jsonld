@@ -14,8 +14,7 @@
   "kind": "conjecture",
   "title": "Chirality / non-chirality split: $\\mathfrak{m} = \\mathfrak{m}^{\\mathrm{chir}} + \\mathfrak{m}^{\\neg\\mathrm{chir}}$ refining the unified mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
-    "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification"
+    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chirality-residue-mass-term-sketch"

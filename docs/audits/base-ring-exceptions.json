@@ -652,10 +652,10 @@
    "pr": "#11573",
    "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
   },
-  "MathlibExt/HasseDavenportTwo.lean": {
+  "MathlibExt/HasseDavenportNorm.lean": {
    "field-class": 1,
-   "pr": "#11573",
-   "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
+   "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values)",
+   "reason": "Only exists_pow_eq_one_of_lhs_eq_mul_rhs keeps [Field K] [NumberField K]: it is Kronecker's theorem (NumberField.Embeddings.pow_eq_one_of_norm_eq_one), which needs every conjugate of R, and the conjugates are the images under the embeddings K -> C only for a finite extension of Q. The finite field F is a finite integral domain (field structure derived), and every other value ring is a commutative domain."
   },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
@@ -677,6 +677,11 @@
    "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
+  },
+  "MathlibExt/NormBound.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 (Jakubec route, norm step)",
+   "reason": "The statement is about a number field K and its norm N_{K/Q}, whose product over the embeddings into C (Algebra.norm_eq_prod_embeddings) needs a separable field extension; there is no ring version of the conjugate product."
   },
   "MathlibExt/QuantumClassification.lean": {
    "field-class": 1,
@@ -997,11 +1002,6 @@
    "field-class": 8,
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
-  },
-  "QOU/Core/HasseDavenportProduct.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: F is the finite field of the Gauss sums (MulChar F C, AddChar F C, Fintype F); Hasse-Davenport is a statement about finite fields. The four binders are folded into one section variable."
   },
   "QOU/Core/HeckeBlockBondCubicY2111.lean": {
    "field-class": 1,
@@ -1739,37 +1739,12 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
-  "QOU/Observations/QCltMarkovCumulantBound.lean": {
-   "field-class": 3,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantSlopeSharp.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
   },
-  "QOU/Observations/QCltMarkovCumulants.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantsAllOrders.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovFourthMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovGapFactor.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1781,11 +1756,6 @@
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
   "QOU/Observations/QCltMarkovSecondMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovShift.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1930,22 +1900,17 @@
   "MathlibExt/DirichletApprox.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the lattice-ring theory: it shows that the infinite places of a number field K are places on its mixed space and that O_K is a lattice ring there with fraction field K, and it obtains Dirichlet approximation from the general PlaceNorm.exists_approx with the integral basis. The statements name K, its ring of integers and its places, so there is no ring to restate them over; the proofs are in PlaceNorm.lean and PlaceApprox.lean, over a commutative star ring."
   },
   "MathlibExt/NumberFieldReduction.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of reduction theory for a lattice ring: exists_siegel_cover and finite_quot are one-line applications of PlaceNorm.exists_siegel_cover and PlaceNorm.finite_quot (PlaceReduction.lean, over a commutative star ring and a domain R with fraction ring L). The statements name K, O_K, its infinite places and the mixed space, so there is no ring to restate them over."
   },
   "MathlibExt/NumberFieldSiegelFinite.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
-  },
-  "MathlibExt/StarGramSchmidtOrth.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the finiteness of Siegel sets for a lattice ring: finite_siegel_equiv and finite_siegel_equiv_denom apply PlaceNorm.finite_siegel_coords and PlaceNorm.finite_siegel_equiv_denom (PlaceSiegelFinite.lean, over a commutative star ring). The statements name K, O_K and GL_N(O_K), so there is no ring to restate them over."
   },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
@@ -2284,6 +2249,61 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
    "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "field-class": 10,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "field-class": 7,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
+   "field-class": 5,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field-class": 5,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field-class": 6,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
+   "field-class": 3,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
