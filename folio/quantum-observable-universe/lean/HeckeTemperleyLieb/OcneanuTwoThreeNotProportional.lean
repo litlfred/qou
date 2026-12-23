@@ -54,8 +54,8 @@ namespace QOU.Eightfold.OcneanuTwoThreeNotProportional
 
 variable {R : Type*} [CommRing R]
 
-/-- The balanced `q`-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − Ring.inverse q)`, the convention in
-which `[2]_q = q + Ring.inverse q` (AGENTS.md §7aa).
+/-- The balanced `q`-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`, the convention in
+which `[2]_q = q + q⁻¹` (AGENTS.md §7aa).
 
 > **This duplicates the canonical `QOU.QInteger.qIntBal`** and is kept only so
 > the proofs below can `simp [qb]` down to the literal body, exactly as
@@ -80,7 +80,7 @@ theorem isUnit_sub_inverse (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
     IsUnit (q - Ring.inverse q) :=
   QOU.Mass.QHookDimensionBalanced.sub_inverse_isUnit hq hq2
 
-/-- `[2]_q = q + Ring.inverse q` — the convention-fixing case (AGENTS.md §7aa). -/
+/-- `[2]_q = q + q⁻¹` — the convention-fixing case (AGENTS.md §7aa). -/
 theorem qb_two_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
     qb q 2 = q + Ring.inverse q := by
   rw [qb, eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (isUnit_sub_inverse q hq hq2)]
@@ -93,7 +93,7 @@ theorem qb_three_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
   rw [qb, eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (isUnit_sub_inverse q hq hq2)]
   linear_combination -((q - Ring.inverse q) * (Ring.mul_inverse_cancel _ hq))
 
-/-- `[4]_q = q³ + q + Ring.inverse q + q⁻³`. -/
+/-- `[4]_q = q³ + q + q⁻¹ + q⁻³`. -/
 theorem qb_four_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
     qb q 4 = q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 := by
   rw [qb, eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (isUnit_sub_inverse q hq hq2)]

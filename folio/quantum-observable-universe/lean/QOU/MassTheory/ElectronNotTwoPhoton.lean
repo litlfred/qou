@@ -51,7 +51,7 @@ noncomputable def photonMat (q a b c : R) : Matrix (Fin 2) (Fin 2) R :=
 /-- The electron `σ₀σ₁σ₀` in the two-dimensional block. -/
 noncomputable def electronMat (q : R) : Matrix (Fin 2) (Fin 2) R := S0 q * S1 q * S0 q
 
-/-- A photon under the trivial character `σᵢ ↦ q` (the vertex maps to `q·(Ring.inverse q) = 1`). -/
+/-- A photon under the trivial character `σᵢ ↦ q` (the vertex maps to `q·(q⁻¹) = 1`). -/
 def trivPhoton (q a b c : R) : R := 1 + q * (a + b) + c
 /-- A photon under the sign character `σᵢ ↦ -(Ring.inverse q)` (the vertex maps to `1`). -/
 noncomputable def signPhoton (q a b c : R) : R := 1 - (a + b) * Ring.inverse q + c

@@ -9,7 +9,7 @@ import QOU.BraidsAndKnots.YLambdaQSchur
 **Algebraic Laurent bar-parity invariant that prunes the Reeb-holonomy candidate class
 for the Q_β c_3 source (`qou-dk7p`).**
 
-In the algebraic Laurent variable `q` at a unit `q` of any commutative ring `K`,
+At a unit `q` of any commutative ring `K`,
 with one half written `Ring.inverse 2` (only the last statements need `2` to be a unit),
 the `k`-th Reeb holonomy components are `(q^k ± q^{-k}) / 2`, splitting by parity
 under the bar involution `q ↦ q⁻¹`:

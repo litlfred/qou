@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -26,7 +25,8 @@ The Hecke generator `σ`, with eigenvalues `q` on `Sym² V` and `-q⁻¹` on
   trivially with `V`, so that `c^(2N) · q² = 1` with `q = x^N`, `x, c > 0`,
   then `c = x⁻¹`, i.e. `c = q^(-1/N)`.
 
-The algebraic identities are stated over a generic field (`§7c`). Only the
+The algebraic identities are stated over any commutative ring in which the
+denominators are units (`§7c`). Only the
 forcing lemma needs an ordering, because it picks the positive root.
 
 -- Ref: [kassel1995] Kassel, *Quantum Groups*, ch. VIII (Jimbo R-matrix) and
@@ -38,73 +38,85 @@ namespace QOU.Braiding.SlNFraming
 
 section Generic
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Fundamental Casimir `C_F = (N² - 1)/(2N)` (normalisation `T_F = 1/2`). -/
-def casimirF (N : K) : K := (N ^ 2 - 1) / (2 * N)
+noncomputable def casimirF (N : K) : K := (N ^ 2 - 1) * Ring.inverse (2 * N)
 
 /-- Casimir of `Sym² V`: `(N-1)(N+2)/N`. -/
-def casimirSym (N : K) : K := (N - 1) * (N + 2) / N
+noncomputable def casimirSym (N : K) : K := (N - 1) * (N + 2) * Ring.inverse N
 
 /-- Casimir of `Λ² V`: `(N+1)(N-2)/N`. -/
-def casimirAnti (N : K) : K := (N + 1) * (N - 2) / N
+noncomputable def casimirAnti (N : K) : K := (N + 1) * (N - 2) * Ring.inverse N
 
 /-- One-gluon-exchange colour factor `(C₂(R) - 2 C_F)/2` on a summand `R`
 of `V ⊗ V`. -/
-def colourFactor (C₂ N : K) : K := (C₂ - 2 * casimirF N) / 2
+noncomputable def colourFactor (C₂ N : K) : K := (C₂ - 2 * casimirF N) * Ring.inverse 2
 
 /-- The sl_N symmetric exponent `1 - 1/N` is twice the sextet colour factor. -/
-theorem slExp_sym_eq (N : K) (hN : N ≠ 0) (h2 : (2 : K) ≠ 0) :
-    1 - 1 / N = 2 * colourFactor (casimirSym N) N := by
+theorem slExp_sym_eq (N : K) (hN : IsUnit N) (h2 : IsUnit (2 : K)) :
+    1 - Ring.inverse N = 2 * colourFactor (casimirSym N) N := by
+  have eN := Ring.mul_inverse_cancel _ hN
+  have e2 := Ring.mul_inverse_cancel _ h2
   unfold colourFactor casimirSym casimirF
-  field_simp
-  ring
+  rw [Ring.mul_inverse_rev]
+  linear_combination (-1) * eN + (Ring.inverse N*(N - 1)*(2*N*Ring.inverse 2 + 2*Ring.inverse 2
+    - 1)) * e2
 
 /-- The sl_N antisymmetric exponent `-(1 + 1/N)` is twice the antitriplet
 colour factor. -/
-theorem slExp_anti_eq (N : K) (hN : N ≠ 0) (h2 : (2 : K) ≠ 0) :
-    -(1 + 1 / N) = 2 * colourFactor (casimirAnti N) N := by
+theorem slExp_anti_eq (N : K) (hN : IsUnit N) (h2 : IsUnit (2 : K)) :
+    -(1 + Ring.inverse N) = 2 * colourFactor (casimirAnti N) N := by
+  have eN := Ring.mul_inverse_cancel _ hN
+  have e2 := Ring.mul_inverse_cancel _ h2
   unfold colourFactor casimirAnti casimirF
-  field_simp
-  ring
+  rw [Ring.mul_inverse_rev]
+  linear_combination (1) * eN + (Ring.inverse N*(N + 1)*(2*N*Ring.inverse 2 - 2*Ring.inverse 2 +
+    1)) * e2
 
 /-- The gl_N (Hecke) symmetric exponent `1` is `2 c_sym + 1/N`. -/
-theorem glExp_sym_eq (N : K) (hN : N ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (1 : K) = 2 * colourFactor (casimirSym N) N + 1 / N := by
+theorem glExp_sym_eq (N : K) (hN : IsUnit N) (h2 : IsUnit (2 : K)) :
+    (1 : K) = 2 * colourFactor (casimirSym N) N + Ring.inverse N := by
   rw [← slExp_sym_eq N hN h2]; ring
 
 /-- The gl_N (Hecke) antisymmetric exponent `-1` is `2 c_anti + 1/N`. -/
-theorem glExp_anti_eq (N : K) (hN : N ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (-1 : K) = 2 * colourFactor (casimirAnti N) N + 1 / N := by
+theorem glExp_anti_eq (N : K) (hN : IsUnit N) (h2 : IsUnit (2 : K)) :
+    (-1 : K) = 2 * colourFactor (casimirAnti N) N + Ring.inverse N := by
   rw [← slExp_anti_eq N hN h2]; ring
 
 /-- At `N = 3` the colour factors are `+1/3` (sextet) and `-2/3`
 (antitriplet). -/
-theorem colourFactor_three (h3 : (3 : K) ≠ 0) (h2 : (2 : K) ≠ 0) :
-    colourFactor (casimirSym (3 : K)) 3 = 1 / 3 ∧
-      colourFactor (casimirAnti (3 : K)) 3 = -2 / 3 := by
+theorem colourFactor_three (h3 : IsUnit (3 : K)) (h2 : IsUnit (2 : K)) :
+    colourFactor (casimirSym (3 : K)) 3 = Ring.inverse 3 ∧
+      colourFactor (casimirAnti (3 : K)) 3 = -2 * Ring.inverse 3 := by
+  have eN := Ring.mul_inverse_cancel _ h3
+  have e2 := Ring.mul_inverse_cancel _ h2
   unfold colourFactor casimirSym casimirAnti casimirF
-  constructor <;> (field_simp; ring)
+  rw [Ring.mul_inverse_rev]
+  constructor
+  · linear_combination (-Ring.inverse 3*(8*Ring.inverse 2 - 1)) * e2
+  · linear_combination (-2*Ring.inverse 3*(4*Ring.inverse 2 + 1)) * e2
 
 /-- The sl_N channel ratio `(1 + 1/N)/(1 - 1/N)` equals `2` iff `N = 3`
 (for `N ≠ 0, 1`). In gl_N the same ratio is `1` for every `N`. -/
-theorem sl_ratio_eq_two_iff (N : K) (hN : N ≠ 0) (hN1 : N - 1 ≠ 0) :
-    (1 + 1 / N) / (1 - 1 / N) = 2 ↔ N = 3 := by
-  have h1 : 1 - 1 / N ≠ 0 := by
-    rw [one_sub_div hN]; exact div_ne_zero hN1 hN
-  rw [div_eq_iff h1]
+theorem sl_ratio_eq_two_iff (N : K) (hN : IsUnit N) (hN1 : IsUnit (N - 1)) :
+    (1 + Ring.inverse N) * Ring.inverse (1 - Ring.inverse N) = 2 ↔ N = 3 := by
+  have eN := Ring.mul_inverse_cancel _ hN
+  have hu : IsUnit (1 - Ring.inverse N) := by
+    have h : 1 - Ring.inverse N = (N - 1) * Ring.inverse N := by linear_combination -eN
+    rw [h]
+    exact hN1.mul hN.ringInverse
+  rw [eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ hu]
   constructor
   · intro h
-    field_simp at h
-    linear_combination -h
-  · rintro rfl
-    field_simp
-    ring
+    linear_combination N * h + 3 * eN
+  · intro h
+    linear_combination Ring.inverse N * h - eN
 
 /-- The sum of the two sl_N log-exponents is `-2/N`, not `0`. The gl_N
 cancellation `|det σ| = 1` is the u₁ shift `2 · (1/N)`. -/
 theorem sl_exponent_sum (N : K) :
-    (1 - 1 / N) + (-(1 + 1 / N)) = -(2 / N) := by ring
+    (1 - Ring.inverse N) + (-(1 + Ring.inverse N)) = -(2 * Ring.inverse N) := by ring
 
 /-- Rescaling preserves a quadratic Hecke-type relation: if
 `(σ - a)(σ - b) = 0` in an algebra, then `(cσ - ca)(cσ - cb) = 0`.
@@ -126,7 +138,7 @@ end Generic
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Forcing.** With `q = x^N` (`x > 0`) the gl_N monodromy of `V` around
 the q-antisymmetric line `Λ^N_q V` is `q² = x^(2N)`. A rescaling `σ ↦ cσ`
@@ -134,13 +146,14 @@ multiplies it by `c^(2N)` (2N crossings). Requiring the colour singlet to
 braid trivially, `c^(2N) · x^(2N) = 1`, forces the unique positive solution
 `c = x⁻¹ = q^(-1/N)`. -/
 theorem forced_framing_eq_inv (n : ℕ) (hn : n ≠ 0) (c x : K) (hc : 0 < c)
-    (hx : 0 < x) (h : c ^ (2 * n) * (x ^ n) ^ 2 = 1) : c = x⁻¹ := by
+    (hx : 0 < x) (h : c ^ (2 * n) * (x ^ n) ^ 2 = 1) : c = Ring.inverse x := by
   have h' : (c * x) ^ (2 * n) = 1 := by
     rw [mul_pow, ← h]; ring
   have hcx : 0 ≤ c * x := (mul_pos hc hx).le
   have h2n : 2 * n ≠ 0 := by omega
   have : c * x = 1 := (pow_eq_one_iff_of_nonneg hcx h2n).1 h'
-  exact eq_inv_of_mul_eq_one_left this
+  have hu : IsUnit x := isUnit_of_mul_eq_one _ c (by rw [mul_comm]; exact this)
+  rw [← one_mul (Ring.inverse x), ← this, mul_assoc, Ring.mul_inverse_cancel _ hu, mul_one]
 
 end Ordered
 
