@@ -91,9 +91,12 @@ lemma IsRegularProj.exists_gap (hL : L.IsRegularProj) : ∃ ε > 0, ∀ z ∈ L.
   · rw [abs_sub_comm]
   · exact absurd rfl hxy'
 
-/-- **Short edges at the crossings.** -/
-theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
-    ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧ L'.carrier = L.carrier ∧ L'.Fine := by
+/-- **Short edges at the crossings**, with the new vertices off a finite set of the plane. -/
+theorem IsRegularProj.exists_fine_off (hL : L.IsRegularProj) {B : Set (ℝ × ℝ)} (hB : B.Finite) :
+    ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧ L'.carrier = L.carrier ∧ L'.Fine ∧
+      (∀ v : L'.Vtx, L'.pt v ∉ B ∨ ∃ p, L'.vert v = L.vert p) ∧
+      ∀ v : L'.Vtx, ∃ (q : L.Vtx) (s₁ s₂ : ℝ), 0 ≤ s₁ ∧ s₁ < s₂ ∧ s₂ ≤ 1 ∧
+        L'.vert v = at' (L.vert q, L.vert (L.succ q)) s₁ ∧ L'.vert (L'.succ v) = at' (L.vert q, L.vert (L.succ q)) s₂ := by
   obtain ⟨ε, hε, gap⟩ := hL.exists_gap
   set η := ε / 3 with hη
   have hη0 : 0 < η := by positivity
@@ -113,7 +116,7 @@ theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
     · exact ⟨a, ha, h, h1.symm⟩
   have hnear : ∀ x ∈ Z, ∃ (f : (Fin 3 → ℝ) × (Fin 3 → ℝ)) (t δ : ℝ),
       (∃ p : L.Vtx, f = (L.vert p, L.vert (L.succ p))) ∧ 0 < δ ∧ 0 < t - δ ∧ t + δ < 1 ∧
-      x = at' f t ∧ δ * dist f.1 f.2 < η := by
+      x = at' f t ∧ δ * dist f.1 f.2 < η ∧ pr (at' f (t - δ)) ∉ B ∧ pr (at' f (t + δ)) ∉ B := by
     intro x hx
     obtain ⟨y, hy, hxy, e⟩ := other x hx
     obtain ⟨p, hp⟩ := exists_seg hx.1
@@ -128,8 +131,19 @@ theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
     have m1 : m ≤ t := (min_le_left _ _).trans (min_le_left _ _)
     have m2 : m ≤ 1 - t := (min_le_left _ _).trans (min_le_right _ _)
     have m3 : m * d ≤ η := (le_div_iff₀ hd).1 (min_le_right _ _)
-    exact ⟨_, t, m / 2, ⟨p, rfl⟩, by linarith, by linarith, by linarith, ht, by nlinarith⟩
-  choose! f t δ hfp hδ0 hl hr hxt hδη using hnear
+    -- the forbidden values are finitely many
+    have hinj : Function.Injective fun s => pr (at' (L.vert p, L.vert (L.succ p)) s) := fun s s' h => by
+      have h1 : (s - s') • (L.pt (L.succ p) - L.pt p) = 0 := by
+        have h2 := sub_eq_zero.2 h
+        rw [← h2]; simp only [at', pt, map_add, map_smul]; module
+      exact sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 (hL.pt_ne p).symm))
+    have hF : ({r | pr (at' (L.vert p, L.vert (L.succ p)) (t - r)) ∈ B} ∪ {r | pr (at' (L.vert p, L.vert (L.succ p)) (t + r)) ∈ B}).Finite :=
+      (hB.preimage ((hinj.comp fun a b h => by simpa using h).injOn)).union
+        (hB.preimage ((hinj.comp fun a b h => by simpa using h).injOn))
+    obtain ⟨r, ⟨r0, r1⟩, hr⟩ := ((Ioo_infinite hm0).diff hF).nonempty
+    have hrd : r * d < η := (mul_lt_mul_of_pos_right r1 hd).trans_le m3
+    exact ⟨_, t, r, ⟨p, rfl⟩, r0, by linarith, by linarith, ht, hrd, fun h => hr (Or.inl h), fun h => hr (Or.inr h)⟩
+  choose! f t δ hfp hδ0 hl hr hxt hδη hB1 hB2 using hnear
   have hfn : ∀ x ∈ Z, (f x).1 ≠ (f x).2 := fun x hx => by
     obtain ⟨p, hp⟩ := hfp x hx; rw [hp]; exact vert_ne _
   have hdist : ∀ x ∈ Z, ∀ s, dist (at' (f x) s) x = |s - t x| * dist (f x).1 (f x).2 := fun x hx s => by
@@ -280,7 +294,16 @@ theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
     rcases seg_meet huv hz hz' with ⟨-, e⟩ | ⟨e, e'⟩
     · exact Or.inl (congrArg pr e)
     · exact Or.inr (by rw [e', e]; rfl)
-  refine ⟨M, g1, g2, hreg, ?_, ?_, ?_⟩
+  have hoff : ∀ v : M.Vtx, M.pt v ∉ B ∨ ∃ p, M.vert v = L.vert p := fun v => by
+    rcases g5 _ (mem_dedges_vert v) with h1 | ⟨y, h1⟩
+    · left
+      obtain ⟨x, hx, hs⟩ := mem_iUnion₂.1 h1
+      unfold pt
+      rcases hs with h | h
+      · change M.vert v = _ at h; rw [h]; exact hB1 x hx
+      · change M.vert v = _ at h; rw [h]; exact hB2 x hx
+    · exact Or.inr (exists_vtx' h1)
+  refine ⟨M, g1, g2, ⟨hreg, ?_, ?_, ?_⟩, hoff, part⟩
   · intro v w x y hx hy h hlt
     have hxy : x ≠ y := fun e => hlt.ne (by rw [e])
     obtain ⟨z1, z2⟩ := inZ hx hy h hxy
@@ -318,6 +341,12 @@ theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
     have k2 := Metric.mem_ball.1 (ball hx' hy' h' hxy' h2)
     have := dist_triangle_left (pr x) (pr x') a
     linarith
+
+/-- **A link with a regular projection has a subdivision with short edges at the crossings.** -/
+theorem IsRegularProj.exists_fine (hL : L.IsRegularProj) :
+    ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧ L'.carrier = L.carrier ∧ L'.Fine :=
+  let ⟨L', h1, h2, h3, _⟩ := hL.exists_fine_off finite_empty
+  ⟨L', h1, h2, h3⟩
 
 end PolygonalLink
 
