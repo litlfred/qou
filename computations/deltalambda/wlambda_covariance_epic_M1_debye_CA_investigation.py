@@ -35,7 +35,6 @@ from __future__ import annotations
 import sys
 import mpmath as mp
 
-mp.mp.dps = 40
 from _m1_io_constants import RHO_INF  # merged #5901 IO leading constants -- single source, see that module
 
 
@@ -83,50 +82,51 @@ def ingredients(theta, M):
 
 
 def main():
-    thetas = [int(t) for t in (sys.argv[1:] or ["80", "160", "320", "640", "1280", "2560"])]
-    print(f"# large-theta asymptotic constants of the descent-DPP; dps={mp.mp.dps}; NO float64")
-    print(f"# {'theta':>6} {'M':>4} {'VA/theta^2':>16} {'rho_P(n)':>14} {'rho-RHOinf':>13}")
-    rows = []
-    for th in thetas:
-        thm = mp.mpf(th)
-        M = int(mp.floor(2 * mp.sqrt(thm) + 10 * mp.power(thm, mp.mpf(1) / 6) + 12))
-        VA, VW, P, rho = ingredients(thm, M)
-        sA = VA / thm ** 2
-        rows.append((thm, sA, rho))
-        print(f"  {th:>6} {M:>4} {mp.nstr(sA,12):>16} {mp.nstr(rho,10):>14} "
-              f"{mp.nstr(rho - RHO_INF, 4):>13}")
-    print()
-    # Richardson: v_A = lim VA/theta^2; assume VA/theta^2 = v_A + c*theta^{-a}. Estimate a and v_A.
-    if len(rows) >= 3:
-        (t0, s0, _), (t1, s1, _), (t2, s2, _) = rows[-3], rows[-2], rows[-1]
-        # exponent from three points (geometric theta): a = log((s0-s1)/(s1-s2))/log(t1/t0)
-        d01 = s0 - s1; d12 = s1 - s2
-        if d01 != 0 and d12 != 0 and (d01 / d12) > 0:
-            a = mp.log(d01 / d12) / mp.log(t1 / t0)
-            # v_A extrapolation: s2 - d12 * (1/(r^a -1)) with r=t2/t1
-            r = t2 / t1
-            vA = s2 - d12 / (r ** a - 1)
-            print(f"# V_A/theta^2 fit:  exponent a = {mp.nstr(a,4)}  (kink worst-case 0.5)")
-            print(f"#   v_A (extrapolated limit) = {mp.nstr(vA,10)}")
-            CA = max(abs(s - vA) * mp.sqrt(t) for t, s, _ in rows)
-            print(f"#   C_A^emp = max |V_A/theta^2 - v_A|*sqrt(theta) = {mp.nstr(CA,6)}"
-                  "   (the constant Olver/Debye must dominate)")
-    # rho_P deviation exponent
-    print()
-    print("# rho_P(n) -> RHO_inf deviation, |rho-RHOinf|*theta^b:")
-    for b in (mp.mpf('0.5'), mp.mpf('1')):
-        vals = [abs(rw[2] - RHO_INF) * rw[0] ** b for rw in rows]
-        print(f"#   b={mp.nstr(b,2)}: " + " ".join(mp.nstr(v, 4) for v in vals)
-              + ("  (flat => that IS the exponent)" if b == 1 else ""))
-    print()
-    print("# VERDICT INPUTS: if v_A converges at ~theta^-1/2 with a SMALL C_A^emp and rho_P even")
-    print("#   faster, the true margin constant (~0.087, PR #5934) is tiny vs the 2.668 target.")
-    print("#   A rigorous Olver/Debye C_A is a small multiple of the true coefficient (Olver bounds")
-    print("#   are sharp), so closing (C<=2.668) is PLAUSIBLE -- but the verified number still needs")
-    print("#   the multi-page constant-tracking; this probe does not produce it.")
-    print("RESULT: true asymptotic constants pinned at large theta; feasibility assessed. qou-k5r5 OPEN.")
-    print("EXIT: 0")
-    return 0
+    with mp.workdps(max(40, mp.mp.dps)):
+        thetas = [int(t) for t in (sys.argv[1:] or ["80", "160", "320", "640", "1280", "2560"])]
+        print(f"# large-theta asymptotic constants of the descent-DPP; dps={mp.mp.dps}; NO float64")
+        print(f"# {'theta':>6} {'M':>4} {'VA/theta^2':>16} {'rho_P(n)':>14} {'rho-RHOinf':>13}")
+        rows = []
+        for th in thetas:
+            thm = mp.mpf(th)
+            M = int(mp.floor(2 * mp.sqrt(thm) + 10 * mp.power(thm, mp.mpf(1) / 6) + 12))
+            VA, VW, P, rho = ingredients(thm, M)
+            sA = VA / thm ** 2
+            rows.append((thm, sA, rho))
+            print(f"  {th:>6} {M:>4} {mp.nstr(sA,12):>16} {mp.nstr(rho,10):>14} "
+                  f"{mp.nstr(rho - RHO_INF, 4):>13}")
+        print()
+        # Richardson: v_A = lim VA/theta^2; assume VA/theta^2 = v_A + c*theta^{-a}. Estimate a and v_A.
+        if len(rows) >= 3:
+            (t0, s0, _), (t1, s1, _), (t2, s2, _) = rows[-3], rows[-2], rows[-1]
+            # exponent from three points (geometric theta): a = log((s0-s1)/(s1-s2))/log(t1/t0)
+            d01 = s0 - s1; d12 = s1 - s2
+            if d01 != 0 and d12 != 0 and (d01 / d12) > 0:
+                a = mp.log(d01 / d12) / mp.log(t1 / t0)
+                # v_A extrapolation: s2 - d12 * (1/(r^a -1)) with r=t2/t1
+                r = t2 / t1
+                vA = s2 - d12 / (r ** a - 1)
+                print(f"# V_A/theta^2 fit:  exponent a = {mp.nstr(a,4)}  (kink worst-case 0.5)")
+                print(f"#   v_A (extrapolated limit) = {mp.nstr(vA,10)}")
+                CA = max(abs(s - vA) * mp.sqrt(t) for t, s, _ in rows)
+                print(f"#   C_A^emp = max |V_A/theta^2 - v_A|*sqrt(theta) = {mp.nstr(CA,6)}"
+                      "   (the constant Olver/Debye must dominate)")
+        # rho_P deviation exponent
+        print()
+        print("# rho_P(n) -> RHO_inf deviation, |rho-RHOinf|*theta^b:")
+        for b in (mp.mpf('0.5'), mp.mpf('1')):
+            vals = [abs(rw[2] - RHO_INF) * rw[0] ** b for rw in rows]
+            print(f"#   b={mp.nstr(b,2)}: " + " ".join(mp.nstr(v, 4) for v in vals)
+                  + ("  (flat => that IS the exponent)" if b == 1 else ""))
+        print()
+        print("# VERDICT INPUTS: if v_A converges at ~theta^-1/2 with a SMALL C_A^emp and rho_P even")
+        print("#   faster, the true margin constant (~0.087, PR #5934) is tiny vs the 2.668 target.")
+        print("#   A rigorous Olver/Debye C_A is a small multiple of the true coefficient (Olver bounds")
+        print("#   are sharp), so closing (C<=2.668) is PLAUSIBLE -- but the verified number still needs")
+        print("#   the multi-page constant-tracking; this probe does not produce it.")
+        print("RESULT: true asymptotic constants pinned at large theta; feasibility assessed. qou-k5r5 OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

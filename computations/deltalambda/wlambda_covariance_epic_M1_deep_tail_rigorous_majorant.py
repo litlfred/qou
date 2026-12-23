@@ -36,7 +36,6 @@ NO float64 (mpmath.mpf). Nothing wired; no c_k; L2 unchanged. Gap OPEN.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 50
 
 
 def gA(k):
@@ -130,54 +129,55 @@ def deep_tail_majorant(theta, Xstar, M):
 
 
 def main():
-    print(f"# Deep-tail rigorous majorant for Var(Sum|c|); dps={mp.mp.dps}; NO float64")
-    print(f"# elementary bound Jbound(x) = min( theta^(|x|/2)/|x|! , 1 ) >= |J_x(2 sqrt th)|")
-    print(f"#   [(i) DLMF 10.14.4 + (ii) universal |J_n(real)|<=1; both corpus-free]")
-    print("#")
-    for theta in (mp.mpf(100), mp.mpf(256), mp.mpf(640)):
-        st = mp.sqrt(theta)
-        edge = 2 * st
-        Xstar = find_Xstar(theta, mp.mpf(10) ** (-20))   # Bdeep(X*) < 1e-20
-        M = Xstar + int(mp.ceil(2 * st)) + 40             # truncation past X* (Bdeep already <1e-20)
-        # (a) sanity: the rigorous bound dominates exact besselj across bulk+tail
-        grid = list(range(2, M, max(1, M // 40)))
-        worst = verify_bound(theta, grid)
-        # (b) rigorous FAR-tail upper bound (at least one index beyond X*)
-        tail = deep_tail_majorant(theta, Xstar, M)
-        # (c) RIGOROUS LOWER bound on V_A (non-negative terms => windowed partial sum is valid).
-        #     This is what makes the reported SHARE a genuine bound rather than a division by a
-        #     measured reference scale.
-        W = int(mp.ceil(2 * st))
-        VA_lo = VA_lower_bound(theta, W)
-        share = tail / VA_lo                      # rigorous: tail/V_A <= tail/VA_lo since V_A >= VA_lo
-        # (d) the region <= X* that still needs Olver (trivial |J|<=1 too crude there)
-        band_lo, band_hi = edge, Xstar
-        print(f"# theta={int(theta)}: edge 2sqrt={mp.nstr(edge,5)}, X* (factor<1e-20)={Xstar}, M={M}")
-        print(f"#   (a) max |besselj|/Jbound over grid = {mp.nstr(worst,4)}  (must be <=1 => "
-              f"{'OK' if worst <= 1 else 'FAIL'})")
-        print(f"#   (b) RIGOROUS far-tail ABSOLUTE bound (|x| or |y| > X*) <= {mp.nstr(tail,4)}")
-        print(f"#   (c) RIGOROUS LOWER bound V_A >= {mp.nstr(VA_lo,6)} (window |.|<={W}, non-neg terms)")
-        print(f"#       => RIGOROUS far-tail share  tail/V_A <= {mp.nstr(share,4)}")
-        print(f"#   (d) Olver-dependent region x in ({mp.nstr(band_lo,5)}, {Xstar}] (edge+transition+")
-        print(f"#       outer-bulk error) width {mp.nstr(band_hi-band_lo,4)} ~ O(sqrt(theta))")
+    with mp.workdps(max(50, mp.mp.dps)):
+        print(f"# Deep-tail rigorous majorant for Var(Sum|c|); dps={mp.mp.dps}; NO float64")
+        print(f"# elementary bound Jbound(x) = min( theta^(|x|/2)/|x|! , 1 ) >= |J_x(2 sqrt th)|")
+        print(f"#   [(i) DLMF 10.14.4 + (ii) universal |J_n(real)|<=1; both corpus-free]")
         print("#")
-    print("# VERDICT: the FAR tail (|x| > X*, where the DLMF-10.14.4 factor < 1e-20) contributes a")
-    print("#   RIGOROUSLY negligible amount to V_A, using only the corpus-free elementary bounds")
-    print("#   min(theta^{x/2}/x!, 1) >= |J_x(2sqrt th)|. NO Olver needed there. What the elementary")
-    print("#   bounds CANNOT resolve is the region |x| <= X* (~ 2sqrt th .. e sqrt th + O(sqrt th)):")
-    print("#   there |J|<=1 is too crude to see the O(theta^{-1/2}) Bessel->sine cancellation that sets")
-    print("#   C_A.")
-    print("# BUT NOTE (companion probe _pointwise_bound_insufficiency.py): supplying a sharper")
-    print("#   POINTWISE bound on that band -- Olver's uniform remainder included -- does NOT close it")
-    print("#   either. At theta=78 the pointwise route needs a remainder constant K<0.17115 against an")
-    print("#   O(1) Debye coefficient (~5.8x short; the 'K<0.058 / ~17x' once printed here was 2.943x")
-    print("#   too strict -- see _pointwise_shortfall_recomputed.py). The band needs the CANCELLATION")
-    print("#   (summation by parts / stationary phase), not a better magnitude bound. So this probe")
-    print("#   localises WHERE the work is, and the companion probe shows a citation will not do it.")
-    print("RESULT: far-tail |x|>X* pinned rigorously corpus-free (both directions); the O(sqrt th)-wide")
-    print("        band x<=X* needs the oscillatory cancellation, not a pointwise bound. qou-k5r5 OPEN.")
-    print("EXIT: 0")
-    return 0
+        for theta in (mp.mpf(100), mp.mpf(256), mp.mpf(640)):
+            st = mp.sqrt(theta)
+            edge = 2 * st
+            Xstar = find_Xstar(theta, mp.mpf(10) ** (-20))   # Bdeep(X*) < 1e-20
+            M = Xstar + int(mp.ceil(2 * st)) + 40             # truncation past X* (Bdeep already <1e-20)
+            # (a) sanity: the rigorous bound dominates exact besselj across bulk+tail
+            grid = list(range(2, M, max(1, M // 40)))
+            worst = verify_bound(theta, grid)
+            # (b) rigorous FAR-tail upper bound (at least one index beyond X*)
+            tail = deep_tail_majorant(theta, Xstar, M)
+            # (c) RIGOROUS LOWER bound on V_A (non-negative terms => windowed partial sum is valid).
+            #     This is what makes the reported SHARE a genuine bound rather than a division by a
+            #     measured reference scale.
+            W = int(mp.ceil(2 * st))
+            VA_lo = VA_lower_bound(theta, W)
+            share = tail / VA_lo                      # rigorous: tail/V_A <= tail/VA_lo since V_A >= VA_lo
+            # (d) the region <= X* that still needs Olver (trivial |J|<=1 too crude there)
+            band_lo, band_hi = edge, Xstar
+            print(f"# theta={int(theta)}: edge 2sqrt={mp.nstr(edge,5)}, X* (factor<1e-20)={Xstar}, M={M}")
+            print(f"#   (a) max |besselj|/Jbound over grid = {mp.nstr(worst,4)}  (must be <=1 => "
+                  f"{'OK' if worst <= 1 else 'FAIL'})")
+            print(f"#   (b) RIGOROUS far-tail ABSOLUTE bound (|x| or |y| > X*) <= {mp.nstr(tail,4)}")
+            print(f"#   (c) RIGOROUS LOWER bound V_A >= {mp.nstr(VA_lo,6)} (window |.|<={W}, non-neg terms)")
+            print(f"#       => RIGOROUS far-tail share  tail/V_A <= {mp.nstr(share,4)}")
+            print(f"#   (d) Olver-dependent region x in ({mp.nstr(band_lo,5)}, {Xstar}] (edge+transition+")
+            print(f"#       outer-bulk error) width {mp.nstr(band_hi-band_lo,4)} ~ O(sqrt(theta))")
+            print("#")
+        print("# VERDICT: the FAR tail (|x| > X*, where the DLMF-10.14.4 factor < 1e-20) contributes a")
+        print("#   RIGOROUSLY negligible amount to V_A, using only the corpus-free elementary bounds")
+        print("#   min(theta^{x/2}/x!, 1) >= |J_x(2sqrt th)|. NO Olver needed there. What the elementary")
+        print("#   bounds CANNOT resolve is the region |x| <= X* (~ 2sqrt th .. e sqrt th + O(sqrt th)):")
+        print("#   there |J|<=1 is too crude to see the O(theta^{-1/2}) Bessel->sine cancellation that sets")
+        print("#   C_A.")
+        print("# BUT NOTE (companion probe _pointwise_bound_insufficiency.py): supplying a sharper")
+        print("#   POINTWISE bound on that band -- Olver's uniform remainder included -- does NOT close it")
+        print("#   either. At theta=78 the pointwise route needs a remainder constant K<0.17115 against an")
+        print("#   O(1) Debye coefficient (~5.8x short; the 'K<0.058 / ~17x' once printed here was 2.943x")
+        print("#   too strict -- see _pointwise_shortfall_recomputed.py). The band needs the CANCELLATION")
+        print("#   (summation by parts / stationary phase), not a better magnitude bound. So this probe")
+        print("#   localises WHERE the work is, and the companion probe shows a citation will not do it.")
+        print("RESULT: far-tail |x|>X* pinned rigorously corpus-free (both directions); the O(sqrt th)-wide")
+        print("        band x<=X* needs the oscillatory cancellation, not a pointwise bound. qou-k5r5 OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

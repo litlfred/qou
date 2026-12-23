@@ -28,7 +28,6 @@ from pathlib import Path as _Path_cfc
 _sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
 from closed_form_cuts import u_hat_named  # noqa: E402
 
-mp.mp.dps = 40
 
 
 def partitions(n):
@@ -95,36 +94,37 @@ def PN_exact(n):
 
 
 def main():
-    nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 34
-    # limits as EXACT Chebyshev-U coefficients (sympy antiderivatives, split at the
-    # |.| kink), not theta-quadrature. Milestone qou-sdx0, bean sdx9.
-    P_lead = u_hat_named("absx", 3) / 3
-    twoD3 = u_hat_named("Omega", 3) - u_hat_named("absx", 3)
-    N_lead = -twoD3 / 3
-    kappa = P_lead - N_lead
-    print(f"# P_lead = {mp.nstr(P_lead,12)}  N_lead = {mp.nstr(N_lead,12)}  kappa = {mp.nstr(kappa,12)}")
-    print(f"# {'n':>3} {'dP=P_lead-p_n':>14} {'dN=N_lead-nu_n':>14} {'dN-dP(=k_n-k)':>14} {'dN/dP':>8} {'dP*sqrtn':>9} {'dN*sqrtn':>9}")
-    allNlagsP = True
-    for n in range(4, nmax + 1):
-        P, N = PN_exact(n)
-        pn = mp.mpf(P.numerator) / P.denominator / mp.power(n, mp.mpf(5) / 2)
-        nun = mp.mpf(N.numerator) / N.denominator / mp.power(n, mp.mpf(5) / 2)
-        dP = P_lead - pn
-        dN = N_lead - nun
-        gap = dN - dP
-        if gap <= 0 and n >= 13:
-            allNlagsP = False
-        ratio = dN / dP if dP != 0 else mp.mpf('nan')
-        print(f"  {n:>3} {mp.nstr(dP,8):>14} {mp.nstr(dN,8):>14} {mp.nstr(gap,8):>14} "
-              f"{mp.nstr(ratio,6):>8} {mp.nstr(dP*mp.sqrt(n),6):>9} {mp.nstr(dN*mp.sqrt(n),6):>9}")
-    print()
-    print("# dN - dP = kappa_n - kappa. 'N lags P' (dN >= dP) for n>=13 <=> kappa_n >= kappa.")
-    print("# If dP*sqrtn, dN*sqrtn -> constants a_P < a_N, both deficits ~ a/sqrt(n) and the")
-    print("#   gap ~ (a_N - a_P)/sqrt(n) > 0 -> the sign is the inequality a_N > a_P (leading")
-    print("#   1/sqrt(n) deficit coefficients). That is the concrete second-order target.")
-    print(f"RESULT: dN >= dP (N lags P) for all 13<=n<={nmax}: {allNlagsP}")
-    print("EXIT: 0")
-    return 0
+    with mp.workdps(max(40, mp.mp.dps)):
+        nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 34
+        # limits as EXACT Chebyshev-U coefficients (sympy antiderivatives, split at the
+        # |.| kink), not theta-quadrature. Milestone qou-sdx0, bean sdx9.
+        P_lead = u_hat_named("absx", 3) / 3
+        twoD3 = u_hat_named("Omega", 3) - u_hat_named("absx", 3)
+        N_lead = -twoD3 / 3
+        kappa = P_lead - N_lead
+        print(f"# P_lead = {mp.nstr(P_lead,12)}  N_lead = {mp.nstr(N_lead,12)}  kappa = {mp.nstr(kappa,12)}")
+        print(f"# {'n':>3} {'dP=P_lead-p_n':>14} {'dN=N_lead-nu_n':>14} {'dN-dP(=k_n-k)':>14} {'dN/dP':>8} {'dP*sqrtn':>9} {'dN*sqrtn':>9}")
+        allNlagsP = True
+        for n in range(4, nmax + 1):
+            P, N = PN_exact(n)
+            pn = mp.mpf(P.numerator) / P.denominator / mp.power(n, mp.mpf(5) / 2)
+            nun = mp.mpf(N.numerator) / N.denominator / mp.power(n, mp.mpf(5) / 2)
+            dP = P_lead - pn
+            dN = N_lead - nun
+            gap = dN - dP
+            if gap <= 0 and n >= 13:
+                allNlagsP = False
+            ratio = dN / dP if dP != 0 else mp.mpf('nan')
+            print(f"  {n:>3} {mp.nstr(dP,8):>14} {mp.nstr(dN,8):>14} {mp.nstr(gap,8):>14} "
+                  f"{mp.nstr(ratio,6):>8} {mp.nstr(dP*mp.sqrt(n),6):>9} {mp.nstr(dN*mp.sqrt(n),6):>9}")
+        print()
+        print("# dN - dP = kappa_n - kappa. 'N lags P' (dN >= dP) for n>=13 <=> kappa_n >= kappa.")
+        print("# If dP*sqrtn, dN*sqrtn -> constants a_P < a_N, both deficits ~ a/sqrt(n) and the")
+        print("#   gap ~ (a_N - a_P)/sqrt(n) > 0 -> the sign is the inequality a_N > a_P (leading")
+        print("#   1/sqrt(n) deficit coefficients). That is the concrete second-order target.")
+        print(f"RESULT: dN >= dP (N lags P) for all 13<=n<={nmax}: {allNlagsP}")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

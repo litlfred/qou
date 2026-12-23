@@ -44,7 +44,6 @@ from functools import lru_cache
 import sys
 import mpmath as mp
 
-mp.mp.dps = 60
 
 
 # ---------------------------------------------------------------- partitions / dim
@@ -157,60 +156,61 @@ def solve_N0(bound_fn, target_mpf):
 
 
 def main():
-    nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 40
-    kappa = mp.mpf(128) / (225 * mp.pi**2)
-    print(f"# kappa = 128/(225 pi^2) = {mp.nstr(kappa, 20)}")
-    print("#")
-    print("# EXACT margin to certify positive  vs  Fulman's error bounds")
-    print(f"# {'n':>3} {'kappa_n-kappa (exact)':>24} {'Thm1.2 40.1 n^-1/4':>20} "
-          f"{'Thm1.3 assembled':>18} {'bound/margin':>14}")
-    margins = {}
-    for n in range(13, nmax + 1):
-        cov = exact_M1(n)
-        kap = mp.mpf(cov.numerator) / cov.denominator / mp.power(n, mp.mpf(5) / 2)
-        diff = kap - kappa
-        margins[n] = diff
-        b12 = fulman_thm12(n)
-        b13 = fulman_thm13(n)
-        ratio = b12 / diff if diff > 0 else mp.inf
-        print(f"  {n:>3} {mp.nstr(diff, 10):>24} {mp.nstr(b12, 8):>20} "
-              f"{mp.nstr(b13, 8):>18} {mp.nstr(ratio, 6):>14}")
+    with mp.workdps(max(60, mp.mp.dps)):
+        nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+        kappa = mp.mpf(128) / (225 * mp.pi**2)
+        print(f"# kappa = 128/(225 pi^2) = {mp.nstr(kappa, 20)}")
+        print("#")
+        print("# EXACT margin to certify positive  vs  Fulman's error bounds")
+        print(f"# {'n':>3} {'kappa_n-kappa (exact)':>24} {'Thm1.2 40.1 n^-1/4':>20} "
+              f"{'Thm1.3 assembled':>18} {'bound/margin':>14}")
+        margins = {}
+        for n in range(13, nmax + 1):
+            cov = exact_M1(n)
+            kap = mp.mpf(cov.numerator) / cov.denominator / mp.power(n, mp.mpf(5) / 2)
+            diff = kap - kappa
+            margins[n] = diff
+            b12 = fulman_thm12(n)
+            b13 = fulman_thm13(n)
+            ratio = b12 / diff if diff > 0 else mp.inf
+            print(f"  {n:>3} {mp.nstr(diff, 10):>24} {mp.nstr(b12, 8):>20} "
+                  f"{mp.nstr(b13, 8):>18} {mp.nstr(ratio, 6):>14}")
 
-    # smallest exact margin observed on [13, nmax] -- a GENEROUS fixed target: the real
-    # target shrinks to 0, so any finite fixed target understates the difficulty.
-    min_margin = min(margins.values())
-    max_margin = max(margins.values())
-    print("#")
-    print(f"# exact margin kappa_n - kappa on [13,{nmax}]: min={mp.nstr(min_margin,6)}, "
-          f"max={mp.nstr(max_margin,6)} (target SHRINKS toward 0 as n->inf)")
-    print("#")
+        # smallest exact margin observed on [13, nmax] -- a GENEROUS fixed target: the real
+        # target shrinks to 0, so any finite fixed target understates the difficulty.
+        min_margin = min(margins.values())
+        max_margin = max(margins.values())
+        print("#")
+        print(f"# exact margin kappa_n - kappa on [13,{nmax}]: min={mp.nstr(min_margin,6)}, "
+              f"max={mp.nstr(max_margin,6)} (target SHRINKS toward 0 as n->inf)")
+        print("#")
 
-    # (3) vacuity: counterfactual N0 where each bound would first drop below the margin.
-    tgt = max_margin  # most generous: use the LARGEST margin in the window (~0.00156 peak)
-    print(f"# counterfactual N0 = smallest n with bound(n) < {mp.nstr(tgt,6)} "
-          f"(peak margin; a best case that STILL ignores the type mismatch):")
-    N0_12 = solve_N0(fulman_thm12, tgt)
-    N0_13 = solve_N0(fulman_thm13, tgt)
-    N0_conj40 = solve_N0(lambda n: conjectured_rate(n, 40.1), tgt)
-    N0_conj1 = solve_N0(lambda n: conjectured_rate(n, 1), tgt)
-    print(f"#   Thm 1.2  (40.1 n^-1/4, PROVED)          : N0 = {N0_12}")
-    print(f"#   Thm 1.3  (assembled Stein bound)        : N0 = {N0_13}")
-    print(f"#   conj. C n^-1/2, C=40.1 (UNPROVEN)       : N0 = {N0_conj40}")
-    print(f"#   conj. C n^-1/2, C=1    (optimistic)     : N0 = {N0_conj1}")
-    print("#")
-    print("# VERDICT (Track D):")
-    print("#  (1) TYPE MISMATCH, fatal & n-independent: Thm 1.2/1.3 bound a Kolmogorov")
-    print("#      distance of the MARGINAL W; a magnitude bound |kappa_n-kappa|<=B_n can")
-    print("#      NEVER prove the ONE-SIDED sign kappa_n-kappa>=0. Sign is not an error output.")
-    print("#  (2) WRONG STATISTIC: W ~ Sum c (in Lambda*); M_1 pairs omega3 with Sum h,")
-    print("#      which is NOT in Lambda*/not a J-eigenfunction. No Fulman formula reaches it.")
-    print("#  (3) VACUOUS at the n0=13 crossing: bound/margin ~ 1e4 there; even the")
-    print("#      counterfactual N0 (ignoring (1),(2)) is astronomically past 13.")
-    print("#  => Track D WALLS. The finite-n sign must come from a second-order-cumulant")
-    print("#     (Sniady genus-1) computation, NOT from Fulman's first-order Berry-Esseen.")
-    print("RESULT: Track-D Fulman-error route does NOT close kappa_n>=kappa; scope-(a) negative.")
-    print("EXIT: 0")
-    return 0
+        # (3) vacuity: counterfactual N0 where each bound would first drop below the margin.
+        tgt = max_margin  # most generous: use the LARGEST margin in the window (~0.00156 peak)
+        print(f"# counterfactual N0 = smallest n with bound(n) < {mp.nstr(tgt,6)} "
+              f"(peak margin; a best case that STILL ignores the type mismatch):")
+        N0_12 = solve_N0(fulman_thm12, tgt)
+        N0_13 = solve_N0(fulman_thm13, tgt)
+        N0_conj40 = solve_N0(lambda n: conjectured_rate(n, 40.1), tgt)
+        N0_conj1 = solve_N0(lambda n: conjectured_rate(n, 1), tgt)
+        print(f"#   Thm 1.2  (40.1 n^-1/4, PROVED)          : N0 = {N0_12}")
+        print(f"#   Thm 1.3  (assembled Stein bound)        : N0 = {N0_13}")
+        print(f"#   conj. C n^-1/2, C=40.1 (UNPROVEN)       : N0 = {N0_conj40}")
+        print(f"#   conj. C n^-1/2, C=1    (optimistic)     : N0 = {N0_conj1}")
+        print("#")
+        print("# VERDICT (Track D):")
+        print("#  (1) TYPE MISMATCH, fatal & n-independent: Thm 1.2/1.3 bound a Kolmogorov")
+        print("#      distance of the MARGINAL W; a magnitude bound |kappa_n-kappa|<=B_n can")
+        print("#      NEVER prove the ONE-SIDED sign kappa_n-kappa>=0. Sign is not an error output.")
+        print("#  (2) WRONG STATISTIC: W ~ Sum c (in Lambda*); M_1 pairs omega3 with Sum h,")
+        print("#      which is NOT in Lambda*/not a J-eigenfunction. No Fulman formula reaches it.")
+        print("#  (3) VACUOUS at the n0=13 crossing: bound/margin ~ 1e4 there; even the")
+        print("#      counterfactual N0 (ignoring (1),(2)) is astronomically past 13.")
+        print("#  => Track D WALLS. The finite-n sign must come from a second-order-cumulant")
+        print("#     (Sniady genus-1) computation, NOT from Fulman's first-order Berry-Esseen.")
+        print("RESULT: Track-D Fulman-error route does NOT close kappa_n>=kappa; scope-(a) negative.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

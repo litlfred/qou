@@ -46,114 +46,115 @@ from fractions import Fraction as F
 
 from mpmath import mp, mpf, nstr, power, sqrt
 
-mp.dps = 60
+with mp.workdps(max(60, mp.dps)):
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WINDOW = os.path.join(REPO, "computations", "deltalambda",
-                      "b1-kappa-window-extension.json")
+    REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    WINDOW = os.path.join(REPO, "computations", "deltalambda",
+                          "b1-kappa-window-extension.json")
 
-KAPPA_DERIVED = mpf(128) / (225 * mp.pi ** 2)   # VKLS Chebyshev-mode integral, PR #5428
-SQRT2_24 = sqrt(2) / 24                          # RETIRED 2026-08-21; the constant under test
-ONE_17 = mpf(1) / 17                             # the audit's other named neighbour
+    KAPPA_DERIVED = mpf(128) / (225 * mp.pi ** 2)   # VKLS Chebyshev-mode integral, PR #5428
+    SQRT2_24 = sqrt(2) / 24                          # RETIRED 2026-08-21; the constant under test
+    ONE_17 = mpf(1) / 17                             # the audit's other named neighbour
 
 
 def main():
-    if not os.path.exists(WINDOW):
-        print(f"FAIL: window file absent: {WINDOW}")
-        return 1
-    rows = json.load(open(WINDOW))["rows"]
+    with mp.workdps(max(60, mp.dps)):
+        if not os.path.exists(WINDOW):
+            print(f"FAIL: window file absent: {WINDOW}")
+            return 1
+        rows = json.load(open(WINDOW))["rows"]
 
-    checks = []
+        checks = []
 
-    # -- CONTROL: recompute kappa_n from the exact rational, do not trust the decimal ------
-    recomputed = []
-    ctrl_ok = True
-    worst = mpf(0)
-    for r in rows:
-        n = r["n"]
-        m1 = F(int(r["M1_num"]), int(r["M1_den"]))
-        kn = mpf(m1.numerator) / mpf(m1.denominator) / power(n, mpf(5) / 2)
-        stored = mpf(r["kappa_n"])
-        rel = abs(kn - stored) / stored
-        worst = max(worst, rel)
-        # the stored field is 26 significant digits; anything beyond serialisation noise fails
-        if rel > mpf(10) ** -24:
-            ctrl_ok = False
-        recomputed.append((n, kn))
-    checks.append(("CONTROL: stored kappa_n reproduced from the stored exact rational M_1",
-                   ctrl_ok,
-                   f"worst relative disagreement over {len(rows)} rows = {nstr(worst, 4)}"))
+        # -- CONTROL: recompute kappa_n from the exact rational, do not trust the decimal ------
+        recomputed = []
+        ctrl_ok = True
+        worst = mpf(0)
+        for r in rows:
+            n = r["n"]
+            m1 = F(int(r["M1_num"]), int(r["M1_den"]))
+            kn = mpf(m1.numerator) / mpf(m1.denominator) / power(n, mpf(5) / 2)
+            stored = mpf(r["kappa_n"])
+            rel = abs(kn - stored) / stored
+            worst = max(worst, rel)
+            # the stored field is 26 significant digits; anything beyond serialisation noise fails
+            if rel > mpf(10) ** -24:
+                ctrl_ok = False
+            recomputed.append((n, kn))
+        checks.append(("CONTROL: stored kappa_n reproduced from the stored exact rational M_1",
+                       ctrl_ok,
+                       f"worst relative disagreement over {len(rows)} rows = {nstr(worst, 4)}"))
 
-    if not ctrl_ok:
+        if not ctrl_ok:
+            for name, ok, detail in checks:
+                print(f"[{'PASS' if ok else 'FAIL'}] {name}\n        {detail}")
+            return 1
+
+        # -- CONTROL: the window must be strictly decreasing, or "crossing" is not well posed --
+        dec = all(recomputed[i][1] > recomputed[i + 1][1] for i in range(len(recomputed) - 1))
+        checks.append(("CONTROL: kappa_n strictly decreasing across the window",
+                       dec,
+                       f"n = {recomputed[0][0]}..{recomputed[-1][0]}; "
+                       f"{nstr(recomputed[0][1], 12)} -> {nstr(recomputed[-1][1], 12)}"))
+
+        # -- FINDING 1: the crossing of sqrt(2)/24 ---------------------------------------------
+        above = [n for n, k in recomputed if k > SQRT2_24]
+        below = [n for n, k in recomputed if k < SQRT2_24]
+        crossed = bool(above) and bool(below) and max(above) + 1 == min(below)
+        checks.append(("FINDING 1: kappa_n crosses sqrt(2)/24 INSIDE the committed window",
+                       crossed,
+                       f"above at n = {above}; below at n = {below}; "
+                       f"last-above n = {max(above) if above else None}, "
+                       f"first-below n = {min(below) if below else None}"))
+
+        # -- FINDING 2: 1/17 is NOT crossed -- the class verdict differs by constant ------------
+        still_above_17 = all(k > ONE_17 for _, k in recomputed)
+        checks.append(("FINDING 2: 1/17 is NOT crossed by n = 78 -- do not generalise FINDING 1",
+                       still_above_17,
+                       f"kappa_78 = {nstr(recomputed[-1][1], 12)} vs 1/17 = {nstr(ONE_17, 12)}; "
+                       f"margin {nstr((recomputed[-1][1] / ONE_17 - 1) * 100, 4)} %"))
+
+        # -- FINDING 3: the derived limit lies below BOTH, so both are transients ---------------
+        below_both = KAPPA_DERIVED < SQRT2_24 and KAPPA_DERIVED < ONE_17
+        checks.append(("FINDING 3: the DERIVED limit is below both, so both crossings are forced",
+                       below_both,
+                       f"kappa = 128/(225 pi^2) = {nstr(KAPPA_DERIVED, 12)} < "
+                       f"1/17 = {nstr(ONE_17, 12)} < sqrt(2)/24 = {nstr(SQRT2_24, 12)}"))
+
+        # -- FINDING 4: 0.0591 is a PEAK-region kappa_n, not kappa -----------------------------
+        # The peak (n = 32, kappa_32 = 0.0591961) is recorded exactly in
+        # m1-kappa-n-exact.witness.json; here we only need that the window sits well below it,
+        # which is what makes quoting ~0.0591 as "kappa" wrong by more than the claimed gap.
+        peak_region = mpf("0.0591961077")
+        gap_claimed = abs(peak_region - SQRT2_24) / peak_region          # the "0.3 %"
+        gap_true = abs(recomputed[-1][1] - KAPPA_DERIVED) / KAPPA_DERIVED
+        checks.append(("FINDING 4: ~0.0591 is kappa_n near its n=32 peak, not the limit kappa",
+                       recomputed[-1][1] < peak_region,
+                       f"peak kappa_32 = {nstr(peak_region, 10)}; kappa_78 = "
+                       f"{nstr(recomputed[-1][1], 10)}; distance peak->sqrt(2)/24 = "
+                       f"{nstr(gap_claimed * 100, 3)} % (the quoted '0.3 %'), but kappa_78 is "
+                       f"still {nstr(gap_true * 100, 3)} % above the DERIVED limit"))
+
+        print("kappa_n vs the two retired candidate constants, from the committed exact window")
+        print(f"  derived limit  kappa = 128/(225 pi^2) = {nstr(KAPPA_DERIVED, 14)}")
+        print(f"  candidate      sqrt(2)/24            = {nstr(SQRT2_24, 14)}   (retired 2026-08-21)")
+        print(f"  candidate      1/17                  = {nstr(ONE_17, 14)}   (named, never derived)")
+        print()
+        print(f"  {'n':>4} {'kappa_n':>26} {'vs sqrt(2)/24':>16} {'vs 1/17':>12}")
+        for n, k in recomputed:
+            print(f"  {n:>4} {nstr(k, 20):>26} "
+                  f"{nstr((k / SQRT2_24 - 1) * 100, 5):>16} {nstr((k / ONE_17 - 1) * 100, 5):>12}")
+        print()
+
         for name, ok, detail in checks:
-            print(f"[{'PASS' if ok else 'FAIL'}] {name}\n        {detail}")
-        return 1
+            print(f"[{'PASS' if ok else 'FAIL'}] {name}")
+            print(f"        {detail}")
 
-    # -- CONTROL: the window must be strictly decreasing, or "crossing" is not well posed --
-    dec = all(recomputed[i][1] > recomputed[i + 1][1] for i in range(len(recomputed) - 1))
-    checks.append(("CONTROL: kappa_n strictly decreasing across the window",
-                   dec,
-                   f"n = {recomputed[0][0]}..{recomputed[-1][0]}; "
-                   f"{nstr(recomputed[0][1], 12)} -> {nstr(recomputed[-1][1], 12)}"))
-
-    # -- FINDING 1: the crossing of sqrt(2)/24 ---------------------------------------------
-    above = [n for n, k in recomputed if k > SQRT2_24]
-    below = [n for n, k in recomputed if k < SQRT2_24]
-    crossed = bool(above) and bool(below) and max(above) + 1 == min(below)
-    checks.append(("FINDING 1: kappa_n crosses sqrt(2)/24 INSIDE the committed window",
-                   crossed,
-                   f"above at n = {above}; below at n = {below}; "
-                   f"last-above n = {max(above) if above else None}, "
-                   f"first-below n = {min(below) if below else None}"))
-
-    # -- FINDING 2: 1/17 is NOT crossed -- the class verdict differs by constant ------------
-    still_above_17 = all(k > ONE_17 for _, k in recomputed)
-    checks.append(("FINDING 2: 1/17 is NOT crossed by n = 78 -- do not generalise FINDING 1",
-                   still_above_17,
-                   f"kappa_78 = {nstr(recomputed[-1][1], 12)} vs 1/17 = {nstr(ONE_17, 12)}; "
-                   f"margin {nstr((recomputed[-1][1] / ONE_17 - 1) * 100, 4)} %"))
-
-    # -- FINDING 3: the derived limit lies below BOTH, so both are transients ---------------
-    below_both = KAPPA_DERIVED < SQRT2_24 and KAPPA_DERIVED < ONE_17
-    checks.append(("FINDING 3: the DERIVED limit is below both, so both crossings are forced",
-                   below_both,
-                   f"kappa = 128/(225 pi^2) = {nstr(KAPPA_DERIVED, 12)} < "
-                   f"1/17 = {nstr(ONE_17, 12)} < sqrt(2)/24 = {nstr(SQRT2_24, 12)}"))
-
-    # -- FINDING 4: 0.0591 is a PEAK-region kappa_n, not kappa -----------------------------
-    # The peak (n = 32, kappa_32 = 0.0591961) is recorded exactly in
-    # m1-kappa-n-exact.witness.json; here we only need that the window sits well below it,
-    # which is what makes quoting ~0.0591 as "kappa" wrong by more than the claimed gap.
-    peak_region = mpf("0.0591961077")
-    gap_claimed = abs(peak_region - SQRT2_24) / peak_region          # the "0.3 %"
-    gap_true = abs(recomputed[-1][1] - KAPPA_DERIVED) / KAPPA_DERIVED
-    checks.append(("FINDING 4: ~0.0591 is kappa_n near its n=32 peak, not the limit kappa",
-                   recomputed[-1][1] < peak_region,
-                   f"peak kappa_32 = {nstr(peak_region, 10)}; kappa_78 = "
-                   f"{nstr(recomputed[-1][1], 10)}; distance peak->sqrt(2)/24 = "
-                   f"{nstr(gap_claimed * 100, 3)} % (the quoted '0.3 %'), but kappa_78 is "
-                   f"still {nstr(gap_true * 100, 3)} % above the DERIVED limit"))
-
-    print("kappa_n vs the two retired candidate constants, from the committed exact window")
-    print(f"  derived limit  kappa = 128/(225 pi^2) = {nstr(KAPPA_DERIVED, 14)}")
-    print(f"  candidate      sqrt(2)/24            = {nstr(SQRT2_24, 14)}   (retired 2026-08-21)")
-    print(f"  candidate      1/17                  = {nstr(ONE_17, 14)}   (named, never derived)")
-    print()
-    print(f"  {'n':>4} {'kappa_n':>26} {'vs sqrt(2)/24':>16} {'vs 1/17':>12}")
-    for n, k in recomputed:
-        print(f"  {n:>4} {nstr(k, 20):>26} "
-              f"{nstr((k / SQRT2_24 - 1) * 100, 5):>16} {nstr((k / ONE_17 - 1) * 100, 5):>12}")
-    print()
-
-    for name, ok, detail in checks:
-        print(f"[{'PASS' if ok else 'FAIL'}] {name}")
-        print(f"        {detail}")
-
-    npass = sum(1 for _, ok, _ in checks if ok)
-    print(f"\n{npass}/{len(checks)} checks pass")
-    print("\nGap qou-k5r5 stays OPEN.  A constant being excluded is not a bound on kappa_n,")
-    print("and this file proves nothing about n > 78.")
-    return 0 if npass == len(checks) else 1
+        npass = sum(1 for _, ok, _ in checks if ok)
+        print(f"\n{npass}/{len(checks)} checks pass")
+        print("\nGap qou-k5r5 stays OPEN.  A constant being excluded is not a bound on kappa_n,")
+        print("and this file proves nothing about n > 78.")
+        return 0 if npass == len(checks) else 1
 
 
 if __name__ == "__main__":
