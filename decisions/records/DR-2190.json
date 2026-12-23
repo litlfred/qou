@@ -33,7 +33,7 @@
     },
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1805",
+      "ref": "docs/coordination/owner-rulings.md#L1814",
       "quote": "Remove both sets"
     }
   ],
@@ -51,7 +51,7 @@
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1805",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1814",
   "tags": {
     "roles": [
       "adjudicator",
