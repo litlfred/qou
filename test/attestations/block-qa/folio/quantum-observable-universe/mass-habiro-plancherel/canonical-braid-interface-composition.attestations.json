@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/canonical-braid-interface-composition",
-    "path": "folio/quantum-observable-universe/mass-theory/canonical-braid-interface-composition"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/canonical-braid-interface-composition",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/canonical-braid-interface-composition"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

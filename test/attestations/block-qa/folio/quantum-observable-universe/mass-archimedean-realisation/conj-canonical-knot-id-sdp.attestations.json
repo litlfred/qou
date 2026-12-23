@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp",
-    "path": "folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

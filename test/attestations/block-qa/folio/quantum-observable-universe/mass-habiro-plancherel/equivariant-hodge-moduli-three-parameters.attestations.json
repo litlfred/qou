@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters",
-    "path": "folio/quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/equivariant-hodge-moduli-three-parameters",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/equivariant-hodge-moduli-three-parameters"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
