@@ -23,6 +23,7 @@
     "classical",
     "knot-theory"
   ],
+  "leanRef": "qou:QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three",
   "text": "milnor-total-curvature-bridge.md",
   "provenance": "authored"
 }

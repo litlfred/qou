@@ -17,10 +17,14 @@
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup",
     "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act"
   ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-lie-derivative-formula"
+  ],
   "cites": [
     "references/fothleitner2003",
     "references/luweinstein1990"
   ],
+  "leanRef": "fothleitner2003:FothLeitner2003.QuatrissonAction.theorem_6_1_bracket",
   "text": "fl-lie-derivative-formula.md",
   "provenance": "authored"
 }

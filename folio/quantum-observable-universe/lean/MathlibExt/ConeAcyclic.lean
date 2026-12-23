@@ -226,4 +226,13 @@ theorem ConeAcyclic.glue {C₀ C₁ C₂ C D₀ D₁ D₂ D : ChainComplex (Modu
       simp only [map_add, F₁, F₂, comm_apply, hD.comm] at t ⊢
       refine Eq.trans ?_ (t.trans ?_) <;> abel
 
+/-- A complex of modules is exact at a degree if and only if it is so on elements. -/
+theorem isZero_homology_succ_iff (C : ChainComplex (ModuleCat.{u} k) ℕ)
+    (n : ℕ) : Limits.IsZero (C.homology (n + 1)) ↔
+      ∀ z, C.d (n + 1) n z = 0 → ∃ w, C.d (n + 2) (n + 1) w = z := by
+  rw [← HomologicalComplex.exactAt_iff_isZero_homology,
+    HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp),
+    ShortComplex.moduleCat_exact_iff]
+  rfl
+
 end ChainComplex

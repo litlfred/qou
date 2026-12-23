@@ -5,8 +5,12 @@ import FothLeitner2003.RankClassification
 import FothLeitner2003.RankCorrected
 import FothLeitner2003.Cited
 import FothLeitner2003.HP1
+import FothLeitner2003.HP1Field
 import FothLeitner2003.KappaMultiplicative
 import FothLeitner2003.LeavesErratum
 import FothLeitner2003.SchoutenLie
+import FothLeitner2003.SchoutenJacobi
 import FothLeitner2003.BruhatQuatrisson
 import FothLeitner2003.BruhatQuatrissonBlocks
+import FothLeitner2003.LeafRank
+import FothLeitner2003.QuatrissonAction
