@@ -29,8 +29,11 @@ $\mathrm{Vol}(S^3 \setminus K)$ from the algebraic data.
 The classical counterpart of this sentence is proved for the
 A-polynomial curve $Y$ of a knot rather than for $\mathfrak{B}(q)$:
 the regulator 1-form $\eta(l,m) = \log|l|\,d\arg m - \log|m|\,d\arg l$
-is exact on the hyperbolic component, and its loop integrals,
-divided by $4\pi^2$, lie in $\tfrac{1}{N}\mathbb{Z}$, where $N$ is the order
+is exact on the hyperbolic component away from the zeros and poles of
+$l$ and $m$, so its loop integrals vanish. The integrals of the companion form
+$\log|m|\,d\log|l| + \arg l\,d\arg m$, with $\arg l$ continued along the loop,
+over loops based at the discrete faithful character, where $m = 1$, lie in
+$\tfrac{4\pi^2}{N}\mathbb{Z}$, where $N$ is the order
 of the symbol $\{l,m\}$ in $K_2(\mathbb{C}(Y))$
 \cite[Thm. 3.3]{li-wang2006}. That theorem does not treat the quantum
 Bloch group, so the passage from $\mathfrak{B}(q)$ to the regulator
