@@ -16,11 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking",
     "papers/quantum-observable-universe/blocks/thm-gauss-linking-integral",
+    "papers/quantum-observable-universe/blocks/thm-arnold-sphere-asymptotic-linking",
     "papers/quantum-observable-universe/blocks/conj-helicity-conservation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking",
   "cites": [
-    "references/khesin2003"
+    "references/khesin2003",
+    "references/perelman2003"
   ],
   "tags": [
     "helicity",
