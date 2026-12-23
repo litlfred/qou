@@ -23,3 +23,10 @@ Statement as extracted (may be garbled by PDF extraction):
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+## Finding 2026-12-23 (lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ)
+The link is wrong. `FormalBridgeA.DrinfeldKohnoCited` is a comparison of the Drinfeld and Jimbo braidings on V^{(x)3} modulo h^N, and it is already proved (`DrinfeldKohnoThree.drinfeldKohnoCited`, for every N). It is not Theorem A.
+
+Theorem A (Drinfeld 1991, section 1, library page-002): for a deformation algebra g over k[[h]], k a field of characteristic 0, and a symmetric invariant t, there is a Phi that makes (Ug, Delta, eps, Phi, R = e^{ht/2}) a quasitriangular quasi-Hopf algebra, and it is unique up to a twist by a symmetric g-invariant F. This is not stated in Lean. Its existence part needs a rational associator to all orders.
+
+Putting the tag on `drinfeldKohnoCited` would make the audit say "proved" falsely. To do: state Theorem A itself, then prove it; correct the tag on `DrinfeldKohnoCited`. Not claimed.
