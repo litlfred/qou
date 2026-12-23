@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:skew-poisson-integration</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-skew-poisson-integration",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skew-poisson-integration",
+  "kind": "proof",
+  "title": "Proof of Integration of skewed-Poisson structures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration"
+  ],
+  "text": "skew-poisson-integration-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-skew-poisson-integration/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:skew-poisson-integration</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-skew-poisson-integration</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:skew-poisson-integration">en/quantum-observable-universe/#prf:skew-poisson-integration</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Integration of skewed-Poisson structures.</strong> The idea is that the relations make <code class="language-math math-inline">U</code> as large as <code class="language-math math-inline">\mathrm{Dist}(H)</code>, that the comultiplication survives, and that Cartier duality then turns <code class="language-math math-inline">U</code> into a formal group.</p>
+<p><strong>Size.</strong> Because <code class="language-math math-inline">\pi</code> is filtered, the leading word of <code class="language-math math-inline">\eta\zeta - \zeta\eta - \pi(\eta, \zeta)</code> is <code class="language-math math-inline">\eta\zeta</code>, and that of <code class="language-math math-inline">\eta^p - R(\eta)</code> is <code class="language-math math-inline">\eta^p</code>. By condition 3 the words that contain no leading word form a basis of <code class="language-math math-inline">U</code>. These are the non-decreasing words in which each letter occurs fewer than <code class="language-math math-inline">p</code> times. The same words form a basis of <code class="language-math math-inline">\mathrm{Dist}(H) = \bigotimes_i \mathrm{Dist}(H_i)</code>. Within one <code class="language-math math-inline">H_i</code> the relations of <code class="language-math math-inline">U</code> are those of <code class="language-math math-inline">\mathrm{Dist}(H_i)</code>, by condition 1. So <code class="language-math math-inline">U</code> contains the divided powers <code class="language-math math-inline">\delta_{x_i^m}</code> of each <code class="language-math math-inline">H_i</code>, and the ordered products <code class="language-math math-inline">\delta_J = \delta_{x_1^{J_1}} \cdots \delta_{x_n^{J_n}}</code> are a basis of <code class="language-math math-inline">U</code>.</p>
+<p><strong>Comultiplication.</strong> Let <code class="language-math math-inline">\Delta \colon T \to T \otimes T</code> be the algebra map that is the comultiplication of <code class="language-math math-inline">\mathrm{Dist}(H_i)</code> on the letters of <code class="language-math math-inline">H_i</code>. It descends to <code class="language-math math-inline">U</code> if it respects the relations. For <code class="language-math math-inline">\eta^p = R(\eta)</code>, and for two letters of the same <code class="language-math math-inline">H_i</code>, this holds because <code class="language-math math-inline">\mathrm{Dist}(H_i)</code> is a commutative bialgebra. For letters <code class="language-math math-inline">\eta > \zeta</code> of different <code class="language-math math-inline">H_i</code>, all letters that occur in <code class="language-math math-inline">\Delta\eta</code> are larger than those in <code class="language-math math-inline">\Delta\zeta</code>. For words <code class="language-math math-inline">f</code>, <code class="language-math math-inline">g</code> of this kind the commutator <code class="language-math math-inline">fg - gf</code> in <code class="language-math math-inline">U</code> is the value on <code class="language-math math-inline">(f, g)</code> of <code class="language-math math-inline">\pi</code>, extended by the bi-derivation law (<span class="cite" data-keys="leitner2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/leitner2005/">Leitner 2005</a>]</span>, Lemma 6.2.6). Hence <code class="language-math math-inline">\Delta\eta\,\Delta\zeta - \Delta\zeta\,\Delta\eta</code> is the expression in condition 4, which equals <code class="language-math math-inline">\Delta\pi(\eta, \zeta)</code>.</p>
+<p><strong>The formal group.</strong> Since <code class="language-math math-inline">\Delta</code> is multiplicative and <code class="language-math math-inline">\Delta\delta_{x_i^m} = \sum_{a+b=m} \delta_{x_i^a} \otimes \delta_{x_i^b}</code>, multiplying in the fixed order <code class="language-math math-inline">i = 1, \dots, n</code> gives <code class="language-math math-inline">\Delta\delta_J = \sum_{A+B=J} \delta_A \otimes \delta_B</code>. So the <code class="language-math math-inline">\delta_J</code> are a divided power basis. The linear map <code class="language-math math-inline">\varepsilon</code> with <code class="language-math math-inline">\varepsilon(\delta_0) = 1</code> and <code class="language-math math-inline">\varepsilon(\delta_J) = 0</code> for <code class="language-math math-inline">J \ne 0</code> is a counit. It is multiplicative: by induction on <code class="language-math math-inline">|A| + |B| > 0</code>, applying <code class="language-math math-inline">\varepsilon \otimes \varepsilon</code> to <code class="language-math math-inline">\Delta(\delta_A\delta_B) = \Delta\delta_A\,\Delta\delta_B</code> gives <code class="language-math math-inline">\varepsilon(\delta_A\delta_B) = 2\,\varepsilon(\delta_A\delta_B)</code>, hence <code class="language-math math-inline">0</code>. By Cartier duality <code class="language-math math-inline">U = \mathrm{Dist}(G)</code> for a formal group <code class="language-math math-inline">G</code>. The multiplication map <code class="language-math math-inline">\bigotimes_i \mathrm{Dist}(H_i) \to U</code> sends basis to basis and respects <code class="language-math math-inline">\Delta</code>, so it is dual to an isomorphism of formal varieties <code class="language-math math-inline">\prod_i H_i \to G</code>, which is the inclusion on each <code class="language-math math-inline">H_i</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Why the bracket is given on letters.</strong> In the printed theorem <code class="language-math math-inline">\pi</code> is a bi-derivation on the whole free product <code class="language-math math-inline">F</code> of the algebras <code class="language-math math-inline">\mathrm{Dist}(H_i)</code>, and it is strongly filtered: <code class="language-math math-inline">\pi(a, c)</code> has lower weight than <code class="language-math math-inline">ac</code>. For <code class="language-math math-inline">n \ge 2</code> this forces <code class="language-math math-inline">\pi = 0</code>, and then <code class="language-math math-inline">U</code> is commutative.</p>
+<p>To see this, expand <code class="language-math math-inline">\pi(ab, cd)</code> with the Leibniz rule first in one argument and then in the other. The two results must agree, and it follows that</p>
+<pre><code class="language-math math-display">[a, c]\,u\,\pi(b, d) = \pi(a, c)\,u\,[b, d] \qquad (a, b, c, d, u \in F).</code></pre>
+<p>Compare terms of highest weight. They multiply as in the free product of divided power algebras, which has the alternating products of the <code class="language-math math-inline">\delta_{x_i^m}</code>, <code class="language-math math-inline">m \ge 1</code>, as a basis. Take <code class="language-math math-inline">a = b = \delta_{x_1}</code>, <code class="language-math math-inline">c = d = \delta_{x_2}</code> and <code class="language-math math-inline">u = \delta_{x_1^N}\delta_{x_2^N}</code> with <code class="language-math math-inline">N</code> a large power of <code class="language-math math-inline">p</code>; then <code class="language-math math-inline">\delta_{x_i^m}\delta_{x_i^N} = \binom{m+N}{m}\delta_{x_i^{m+N}} + \cdots</code> with <code class="language-math math-inline">\binom{m+N}{m} \equiv 1</code> for <code class="language-math math-inline">m &#x3C; N</code>. Let <code class="language-math math-inline">z = \pi(\delta_{x_1}, \delta_{x_2})</code>, which has weight at most <code class="language-math math-inline">1</code>, and suppose <code class="language-math math-inline">z \ne 0</code>. On the left the highest terms include products that begin with <code class="language-math math-inline">\delta_{x_1}\delta_{x_2}</code>. On the right every highest term begins with <code class="language-math math-inline">\delta_{x_1^N}</code>, with <code class="language-math math-inline">\delta_{x_1^{N+1}}</code>, or with <code class="language-math math-inline">\delta_{x_l}</code> for some <code class="language-math math-inline">l \ge 2</code>. So <code class="language-math math-inline">z = 0</code>. Now let <code class="language-math math-inline">a</code> and <code class="language-math math-inline">c</code> be arbitrary, keep <code class="language-math math-inline">b</code>, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">u</code>, and let <code class="language-math math-inline">N</code> exceed the weight of <code class="language-math math-inline">\pi(a, c)</code>. The identity becomes <code class="language-math math-inline">0 = \pi(a, c)\,u\,[\delta_{x_1}, \delta_{x_2}]</code>, whose highest terms do not cancel unless <code class="language-math math-inline">\pi(a, c) = 0</code>.</p>
+<p>A bracket on letters, extended to words only modulo <code class="language-math math-inline">J</code>, avoids this and covers the non-commutative groups.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:skew-poisson-integration</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Integration of skewed-Poisson structures</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-skew-poisson-integration</dd>
+<dt>text</dt><dd>skew-poisson-integration-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-khl1",
+  "dcterms:title": "Khesin 2003, Theorem 2.5 (helicity is the mean asymptotic linking number) on R^3: Lean proof",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T02:20:00Z",
+  "dcterms:modified": "2026-12-23T02:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khl1--khesin-theorem-2-5-on-r3-lean-proof.md"
+  },
+  "dcterms:description": "`KhesinTheorem25` is a cited statement about free data on a 3-manifold.\n\n2026-12-23 02:20Z: proved on R^3 for every divergence-free C^1 field with compact support (`MathlibExt.AsymptoticLinking.asymptotic_linking`): existence of the flow, preservation of volume, Biot-Savart, mean ergodic theorem for two flows, convergence in L^1 as S and T go to infinity independently. Axioms propext, Classical.choice, Quot.sound. Files: /mnt/project-files/khesin-lean-2026-12-23/. Text for review: https://claude.ai/artifact/JPc4HS5cvGyKPiQ1ZKz7mV.\n\nOpen: closed simply connected 3-manifolds other than R^3 with compact support; that Gauss's integral of disjoint loops is an integer.\n\n## Done when\n\nThe owner has answered the card, and the pull request it approves, if any, is merged."
+}
