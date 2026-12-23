@@ -1,0 +1,16 @@
+{
+  "branch": "claude/project-thread-eqj6vt",
+  "sha": "779d5c1",
+  "built": "2026-12-23T16:24:37Z (built locally by an agent)",
+  "pr": "18384",
+  "prUrl": "https://github.com/litlfred/qou/pull/18384",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-eqj6vt",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/779d5c1a70f5d868736ec2e863b5a43fa98de613",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": []
+}
