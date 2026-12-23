@@ -1112,6 +1112,7 @@ import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.FineLayers
 import QOU.LiftingDescent.OneParameter
 import QOU.LiftingDescent.SmoothAlgebra
+import QOU.LiftingDescent.TangentTorsors
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
@@ -5537,6 +5538,7 @@ import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernCl
 import QOU.Transcendental.MathlibExt.CechRealContraction
 import QOU.Transcendental.MathlibExt.CechCircleClassesH2.ExistsUniqueIsChernClass
 import QOU.Transcendental.LiftingDescent.SmoothGluing
+import QOU.Transcendental.LiftingDescent.SmoothTangentTorsors
 import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
