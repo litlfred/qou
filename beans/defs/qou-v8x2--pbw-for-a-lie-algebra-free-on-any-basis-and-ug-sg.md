@@ -1,11 +1,11 @@
 ---
 # qou-v8x2
 title: PBW for a Lie algebra free on any basis, and U(g) ≅ S(g) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T01:03:11Z
-updated_at: 2026-12-23T08:00:04Z
+updated_at: 2026-12-23T08:52:30Z
 parent: qou-1o8n
 ---
 
@@ -23,3 +23,5 @@ Alternative route: the UGB library (NormalFormsRing.theorem2_unital + Buchberger
 2026-12-23: done locally at commit e2db247dc1 (not pushed; patch /mnt/project-files/ugb-pbw-general/pbw-general.patch). Corpus: general PBW (any linearly ordered basis) was already Leitner2005 PBW.lean cor_3_2_2. Added PBWUniversal.lean: equivUEA, pbwBasisUEA, pbwEquivSymmetric, free_of_free, nonempty_equiv_symmetric. cor:pbw restated for any basis; agreement reviewed twice (pass). Awaiting the owner's card on PR routing.
 
 2026-12-23: pushed into PR 17940 at d1650636c0 (owner card: Add PBW to PR 17940). Handed to the merge steward via the coordinator.
+
+2026-12-23: merged in PR 17940.

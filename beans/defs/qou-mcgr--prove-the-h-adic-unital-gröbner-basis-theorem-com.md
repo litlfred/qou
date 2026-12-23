@@ -1,12 +1,11 @@
 ---
 # qou-mcgr
-$schema: bean/1.0.0
 title: Prove the h-adic unital Gröbner basis theorem (completed algebras)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T00:09:02Z
-updated_at: 2026-12-23T02:46:58Z
+updated_at: 2026-12-23T08:52:44Z
 parent: qou-1o8n
 ---
 
@@ -34,3 +33,5 @@ All four steps proved in Lean on branch `claude/project-thread-qdy6sz` (sorry-fr
 Narrative: new section sec:ugb-hadic (5 blocks + intro). Validate OK, KG-UPDATE PASS. PR waits for the owner's card.
 
 PR: https://github.com/litlfred/qou/pull/17940 (draft, head bebcef72a8). Issue #17939.
+
+2026-12-23: merged in PR 17940.
