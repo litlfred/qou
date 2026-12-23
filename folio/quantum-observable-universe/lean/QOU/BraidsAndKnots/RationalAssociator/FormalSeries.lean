@@ -14,7 +14,8 @@ words in two letters to `ℚ`; `seriesTrunc φ N` is the sum of its terms of len
 * `AssocU4.second_hexagon`: Drinfeld's second hexagon, from the first.
 * `exists_series`: a sequence of polynomials with `Φ (N + 1) ≡ Φ N` modulo words of length `N` is the
   sequence of truncations of one series.
-* `exists_formal_extension_of_tower`: if there are associators over some field at every level, then every
+* `exists_formal_extension_of_tower`: if there are associators over some nontrivial commutative
+`ℚ`-algebra at every level, then every
   rational associator modulo words of length `d ≥ 3` extends to a formal one.
 
 -- Ref: [drinfeld1991] Leningrad Math. J. 2 (1991) 829–860, §5
@@ -137,10 +138,11 @@ theorem GL.congr {N : ℕ} {Φ Ψ : F2} (hG : QOU.BraidsAndKnots.RationalAssocia
   · simpa using tmul_mem_FF2 h (mem_FF_zero Φ)
   · simpa using tmul_mem_FF2 (mem_FF_zero Ψ) h
 
-/-- **Every rational associator extends to a formal one, given associators over a field at every level.**
+/-- **Every rational associator extends to a formal one, given associators over a nontrivial
+commutative `ℚ`-algebra at every level.**
 If `Φ` is a group-like associator modulo words of length `d ≥ 3`, there is a formal associator that
 agrees with `Φ` up to words of length `d`. -/
-theorem exists_formal_extension_of_tower {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+theorem exists_formal_extension_of_tower {K : Type*} [CommRing K] [Nontrivial K] [Algebra ℚ K]
     (hT : GroupLikeKAssociatorTower K expHalfTrunc) {d : ℕ} (hd : 3 ≤ d) {Φ : F2}
     (hA : AssocU4 d (expHalfTrunc d) Φ) (hG : QOU.BraidsAndKnots.RationalAssociator.GL d Φ) :
     ∃ φ, IsFormalAssociator φ ∧ Φ - seriesTrunc φ d ∈ FF d := by

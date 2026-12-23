@@ -1120,10 +1120,6 @@
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/QCasimirPairGenericQ.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
    "field-tactic": 1
   },

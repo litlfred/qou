@@ -6,7 +6,7 @@ import MathlibExt.PrimitiveExtension
 /-!
 # The primitive homology of `E(R)` and of `GL(R)`
 
-Let `R` be a ring and `k` a commutative semisimple `ℚ`-algebra. For `n ≥ 2` the inclusion
+Let `R` be a ring and `k` a commutative `ℚ`-algebra. For `n ≥ 2` the inclusion
 `E(R) → GL(R)` is a bijection from the primitive classes in `H_n(E(R); k)` to those in `H_n(GL(R); k)`
 (`KTheory.bijOn_primitiveHomology_elementary`, `KTheory.primitiveHomologyEquiv`).
 
@@ -121,7 +121,7 @@ theorem isUnit_natCast_of_rat [Algebra ℚ k] {m : ℕ} (hm : m ≠ 0) : IsUnit 
   have h := (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hm : (m : ℚ) ≠ 0)).map (algebraMap ℚ k)
   rwa [map_natCast] at h
 
-variable [IsSemisimpleRing k] [Algebra ℚ k]
+variable [SSet.SplitChains k] [Algebra ℚ k]
 
 /-- **The inverse image of a finitely generated subgroup of `K₁(R)`.** -/
 theorem bijOn_primitiveHomology_overK (B : Subgroup (KOne R)) [Group.FG B] (n : ℕ) :
@@ -194,7 +194,7 @@ theorem iSup_overK : ⨆ T : {T : Set (KOne R) // T.Finite}, overK (Subgroup.clo
 variable (R) in
 /-- **The primitive homology of `E(R)` and of `GL(R)`.** For `n ≥ 2` the inclusion induces a bijection from the
 primitive classes in `H_n(E(R); k)` to those in `H_n(GL(R); k)`, for every ring `R` and every commutative
-semisimple `ℚ`-algebra `k`. -/
+`ℚ`-algebra `k`. -/
 theorem bijOn_primitiveHomology_elementary {n : ℕ} (hn : 2 ≤ n) :
     Set.BijOn (homologyMap k (elementaryGL R).subtype n) (primitiveHomology k (elementaryGL R) n)
       (primitiveHomology k (stableGL R) n) := by
