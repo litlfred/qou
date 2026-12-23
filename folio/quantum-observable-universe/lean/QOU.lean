@@ -1904,6 +1904,8 @@ import QOU.Transcendental.SimplexGluing.PathGeneration
 import QOU.Transcendental.SimplexGluing.Relabel
 import QOU.Transcendental.SimplexGluing.Rescale
 import QOU.Transcendental.SimplexGluing.Collar
+import QOU.Transcendental.SimplexGluing.Absorb
+import QOU.Transcendental.SimplexGluing.Attach
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
