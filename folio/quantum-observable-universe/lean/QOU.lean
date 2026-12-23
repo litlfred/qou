@@ -747,6 +747,7 @@ import QOU.BraidsAndKnots.AssociatorLaws.BlockEnd
 import QOU.BraidsAndKnots.AssociatorLaws.BraidedCategory
 import QOU.BraidsAndKnots.AssociatorLaws.Duals
 import QOU.BraidsAndKnots.AssociatorLaws.ExactPairing
+import QOU.BraidsAndKnots.AssociatorLaws.Formal
 import QOU.BraidsAndKnots.AssociatorLaws.FourStrand
 import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding

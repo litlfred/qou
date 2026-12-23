@@ -44,7 +44,7 @@ def pairAlg (X Y : C) : FiniteAlg.{v} := ⟨End X × End Y⟩
 /-- An associator on finite-dimensional `ℂ`-algebras gives one on the endomorphism rings of `C`,
 natural in the morphisms of `C`. -/
 noncomputable def ofFinite : CatAssociator C where
-  toAssociator := Ψ.comap (endAlg C) (fun f => WhiskerMap C f) (by
+  toAssociatorOn := (Ψ.comap (endAlg C) (fun f => WhiskerMap C f) (by
     intro X Y f hf r
     cases hf with
     | right X Z =>
@@ -52,17 +52,17 @@ noncomputable def ofFinite : CatAssociator C where
       simp
     | left W X =>
       change W ◁ (r • 𝟙 X) = r • 𝟙 (W ⊗ X)
-      simp)
+      simp)).toAssociatorOn
   Joint {X Y} A A' := Ψ.Adm (X := pairAlg C X Y) (A, A') ∧
     Ψ.Adm (X := endAlg C (X ⊞ Y)) (blockHom X Y (A, A'))
-  e_comp {X Y} f A A' h := by
-    have c := Ψ.commute (X := endAlg C (X ⊞ Y)) ((offDiag_comm f A A').2 h)
+  e_comp {X Y} f A A' _ _ h := by
+    have c := Ψ.commute (X := endAlg C (X ⊞ Y)) (Ψ.mem_dom _) ((offDiag_comm f A A').2 h)
     have m := Ψ.map (X := pairAlg C X Y) (Y := endAlg C (X ⊞ Y)) (blockHom X Y)
-      (blockHom_smul X Y) (A, A')
+      (blockHom_smul X Y) (A, A') (Ψ.mem_dom _)
     have p1 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C X) (RingHom.fst _ _)
-      (fun _ => rfl) (A, A')
+      (fun _ => rfl) (A, A') (Ψ.mem_dom _)
     have p2 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C Y) (RingHom.snd _ _)
-      (fun _ => rfl) (A, A')
+      (fun _ => rfl) (A, A') (Ψ.mem_dom _)
     have c' := (offDiag_comm f _ _).1 ((congrArg (fun z => Commute (offDiag f) z) m).mpr c)
     exact (congrArg (fun z : X ⟶ X => z ≫ f) p1).symm.trans
       (c'.trans (congrArg (fun z : Y ⟶ Y => f ≫ z) p2))

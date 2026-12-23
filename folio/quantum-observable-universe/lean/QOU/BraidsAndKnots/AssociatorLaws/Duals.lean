@@ -54,7 +54,7 @@ instance NilIdeal.ideal_isTwoSided (N : NilIdeal C) (X : C) : (N.ideal X).IsTwoS
 variable [MonoidalPreadditive C] [SymmetricCategory C] {Ψ : CatAssociator C} {I : InfBraiding C}
 
 /-- If `f` kills `A` and `B`, it carries `Φ(A, B)` to `1`. -/
-theorem Associator.map_Φ_eq_one {𝒞 : RingClass} (Ψ : Associator 𝒞) {X Y : 𝒞.Obj}
+theorem AssociatorOn.map_Φ_eq_one {𝒞 : RingClass} (Ψ : AssociatorOn 𝒞) {X Y : 𝒞.Obj}
     (f : 𝒞.carrier X →+* 𝒞.carrier Y) (hf : 𝒞.Hom f) (A B : 𝒞.carrier X) (hA : Ψ.Adm A)
     (hB : Ψ.Adm B) (h0 : Ψ.Adm (0 : 𝒞.carrier Y)) (fA : f A = 0) (fB : f B = 0) :
     f (Ψ.Φ A B hA hB) = 1 := by

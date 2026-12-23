@@ -118,8 +118,8 @@ theorem conj_neg {P Q : C} (i : P ≅ Q) (A : End Q) : -conj i A = conj i (-A) :
 
 /-- **The first hexagon** for the deformed associator and braiding. -/
 theorem hexagon_forward :
-    (F.assoc X Y Z).hom ≫ (braid Ψ I X (Y ⊗ Z)).hom ≫ (F.assoc Y Z X).hom =
-      (braid Ψ I X Y).hom ▷ Z ≫ (F.assoc Y X Z).hom ≫ Y ◁ (braid Ψ I X Z).hom := by
+    (F.assoc X Y Z).hom ≫ (braid F X (Y ⊗ Z)).hom ≫ (F.assoc Y Z X).hom =
+      (braid F X Y).hom ▷ Z ≫ (F.assoc Y X Z).hom ≫ Y ◁ (braid F X Z).hom := by
   have m12 := F.t12_mem X Y Z
   have m23 := F.t23_mem X Y Z
   have m13 := F.t13_mem X Y Z
@@ -130,13 +130,15 @@ theorem hexagon_forward :
       E Ψ (-I.t12 X Y Z) ≫ R ≫ E Ψ (-I.t13 X Y Z) := F.hex1 X Y Z
   have h1 : (α_ X Y Z).hom ≫ E Ψ (-I.t X (Y ⊗ Z)) =
       E Ψ (-(I.t12 X Y Z + I.t13 X Y Z)) ≫ (α_ X Y Z).hom :=
-    slide_e (α_ X Y Z) _ _ (by rw [← I.t_right, conj_neg])
+    slide_e (α_ X Y Z) _ _ (F.dom (neg_mem (F.t_mem _ _)))
+      (F.dom (neg_mem (add_mem m12 m13))) (by rw [← I.t_right, conj_neg])
   have h2 : ((α_ X Y Z).hom ≫ (β_ X (Y ⊗ Z)).hom) ≫ (F.Φiso Y Z X).hom =
       Q ≫ (α_ X Y Z).hom ≫ (β_ X (Y ⊗ Z)).hom :=
     F.slide (α_ X Y Z ≪≫ β_ X (Y ⊗ Z)) (F.t12_mem _ _ _) (F.t23_mem _ _ _) m23 m13
       (rot_t12 I X Y Z) (rot_t23 I X Y Z)
   have h3 : E Ψ (-I.t X Y) ▷ Z = E Ψ (-I.t12 X Y Z) := by
     have := Ψ.map (X := X ⊗ Y) (Y := (X ⊗ Y) ⊗ Z) _ (.right (X ⊗ Y) Z) (-I.t X Y)
+      (F.dom (neg_mem (F.t_mem _ _)))
     exact this.trans (congrArg (E Ψ) (map_neg (whiskerRightHom _ Z) (I.t X Y)))
   have h4 : (β_ X Y).hom ▷ Z ≫ (F.Φiso Y X Z).hom = R ≫ (β_ X Y).hom ▷ Z :=
     F.slide (whiskerRightIso (β_ X Y) Z) (F.t12_mem _ _ _) (F.t23_mem _ _ _) m12 m13
@@ -144,10 +146,12 @@ theorem hexagon_forward :
   have h5 : ((β_ X Y).hom ▷ Z ≫ (α_ Y X Z).hom) ≫ Y ◁ E Ψ (-I.t X Z) =
       E Ψ (-I.t13 X Y Z) ≫ (β_ X Y).hom ▷ Z ≫ (α_ Y X Z).hom := by
     have := Ψ.map (X := X ⊗ Z) (Y := Y ⊗ X ⊗ Z) _ (.left Y (X ⊗ Z)) (-I.t X Z)
+      (F.dom (neg_mem (F.t_mem _ _)))
     have this : Y ◁ E Ψ (-I.t X Z) = E Ψ (-whiskerLeftHom Y _ (I.t X Z)) :=
       this.trans (congrArg (E Ψ) (map_neg (whiskerLeftHom Y _) (I.t X Z)))
     rw [this]
-    exact slide_e (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) _ _ (by rw [← conj_neg]; rfl)
+    exact slide_e (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) _ _
+      (F.dom (neg_mem (F.left_mem _ (F.t_mem _ _)))) (F.dom (neg_mem m13)) (by rw [← conj_neg]; rfl)
   change (P ≫ (α_ X Y Z).hom) ≫ (E Ψ (-I.t X (Y ⊗ Z)) ≫ (β_ X (Y ⊗ Z)).hom) ≫
       (F.Φiso Y Z X).hom ≫ (α_ Y Z X).hom =
     (E Ψ (-I.t X Y) ≫ (β_ X Y).hom) ▷ Z ≫ ((F.Φiso Y X Z).hom ≫ (α_ Y X Z).hom) ≫
@@ -172,8 +176,8 @@ theorem hexagon_forward :
 
 /-- **The second hexagon** for the deformed associator and braiding. -/
 theorem hexagon_reverse :
-    (F.assoc X Y Z).inv ≫ (braid Ψ I (X ⊗ Y) Z).hom ≫ (F.assoc Z X Y).inv =
-      X ◁ (braid Ψ I Y Z).hom ≫ (F.assoc X Z Y).inv ≫ (braid Ψ I X Z).hom ▷ Y := by
+    (F.assoc X Y Z).inv ≫ (braid F (X ⊗ Y) Z).hom ≫ (F.assoc Z X Y).inv =
+      X ◁ (braid F Y Z).hom ≫ (F.assoc X Z Y).inv ≫ (braid F X Z).hom ▷ Y := by
   have m12 := F.t12_mem X Y Z
   have m23 := F.t23_mem X Y Z
   have m13 := F.t13_mem X Y Z
@@ -190,20 +194,24 @@ theorem hexagon_reverse :
       (back_t23 I X Y Z) (back_t12 I X Y Z)
   have h3 : (α_ X Y Z).hom ≫ X ◁ E Ψ (-I.t Y Z) = E Ψ (-I.t23 X Y Z) ≫ (α_ X Y Z).hom := by
     have := Ψ.map (X := Y ⊗ Z) (Y := X ⊗ Y ⊗ Z) _ (.left X (Y ⊗ Z)) (-I.t Y Z)
+      (F.dom (neg_mem (F.t_mem _ _)))
     have this : X ◁ E Ψ (-I.t Y Z) = E Ψ (-whiskerLeftHom X _ (I.t Y Z)) :=
       this.trans (congrArg (E Ψ) (map_neg (whiskerLeftHom X _) (I.t Y Z)))
     rw [this]
-    exact slide_e (α_ X Y Z) _ _ (by rw [← conj_neg]; rfl)
+    exact slide_e (α_ X Y Z) _ _ (F.dom (neg_mem (F.left_mem _ (F.t_mem _ _))))
+      (F.dom (neg_mem m23)) (by rw [← conj_neg]; rfl)
   have h4 : (swap23 X Y Z).hom ≫ (F.Φiso X Z Y).inv = R ≫ (swap23 X Y Z).hom :=
     F.slide (swap23 X Y Z) (F.t23_mem _ _ _) (F.t12_mem _ _ _) m23 m13
       (swap23_t23 I X Y Z) (swap23_t12 I X Y Z)
   have h5 : (swap23 X Y Z).hom ≫ E Ψ (-I.t X Z) ▷ Y =
       E Ψ (-I.t13 X Y Z) ≫ (swap23 X Y Z).hom := by
     have := Ψ.map (X := X ⊗ Z) (Y := (X ⊗ Z) ⊗ Y) _ (.right (X ⊗ Z) Y) (-I.t X Z)
+      (F.dom (neg_mem (F.t_mem _ _)))
     have this : E Ψ (-I.t X Z) ▷ Y = E Ψ (-whiskerRightHom _ Y (I.t X Z)) :=
       this.trans (congrArg (E Ψ) (map_neg (whiskerRightHom _ Y) (I.t X Z)))
     rw [this]
-    exact slide_e (swap23 X Y Z) _ _ (by rw [← conj_neg, swap23_t12]; rfl)
+    exact slide_e (swap23 X Y Z) _ _ (F.dom (neg_mem (F.right_mem _ (F.t_mem _ _))))
+      (F.dom (neg_mem m13)) (by rw [← conj_neg, swap23_t12]; rfl)
   rw [← cancel_epi (α_ X Y Z).hom]
   change (α_ X Y Z).hom ≫ ((α_ X Y Z).inv ≫ P) ≫ (E Ψ (-I.t (X ⊗ Y) Z) ≫ (β_ (X ⊗ Y) Z).hom) ≫
       (α_ Z X Y).inv ≫ (F.Φiso Z X Y).inv =
@@ -265,12 +273,12 @@ instance : MonoidalCategory (Deformed F) where
 
 /-- **The deformed braided category.** -/
 instance : BraidedCategory (Deformed F) where
-  braiding X Y := AdmFamily.braid (C := C) Ψ I X Y
+  braiding X Y := AdmFamily.braid (C := C) F X Y
   braiding_naturality_right X _ _ f := by
-    have := AdmFamily.braid_natural Ψ I (𝟙 (X : C)) f
+    have := AdmFamily.braid_natural F (𝟙 (X : C)) f
     rwa [MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_id] at this
   braiding_naturality_left f Z := by
-    have := AdmFamily.braid_natural Ψ I f (𝟙 (Z : C))
+    have := AdmFamily.braid_natural F f (𝟙 (Z : C))
     rwa [MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_id] at this
   hexagon_forward X Y Z := F.hexagon_forward X Y Z
   hexagon_reverse X Y Z := F.hexagon_reverse X Y Z
