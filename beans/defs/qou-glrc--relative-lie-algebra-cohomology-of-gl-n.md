@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T06:50:00Z
+updated_at: 2026-12-23T06:58:00Z
 parent: qou-g7f9
 ---
 
@@ -103,7 +103,8 @@ Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 7ed81
 What is left:
 
 - [x] Merge of PR 17904.
-- [ ] The answer to the card of 05:25Z (28, 20 and 34 files), then a second pull request, for slices 11 to 16 and 18. It also adds the modules of both pull requests to `QOU.lean`.
+- [ ] The answer to the one card of the thread that leads Borel's theorem (06:54Z; it covers the 28, 20 and 35 files, and my own card is withdrawn), then a second pull request, for slices 11 to 16 and 18. It also adds the modules of both pull requests to `QOU.lean`.
 - [ ] Slice 17, once the `SmoothVectors*` files are on main.
 - [x] The step to `HermitianSquares.unitaryInvariants` (slice 18). A pull request for it needs a card.
 - [ ] A card and a pull request for the Kan complex files, once the files of the two branches below them are on main.
+- [ ] When merging main into `kan-homology` after `claude/project-thread-7txkb2` lands: take `PrimitiveProduct.lean` from the project files, `borel-rank-lean/assembly/`. `homologyMap_prodMap_bijective` is also stated in that branch's `PrimitiveTransfer.lean`.
