@@ -19,7 +19,7 @@ exponential, and states the KZ hypothesis in the per-level form.
    `F = Φ(y, y)`, and inversion gives `F² = 1`.) For `expHalfPoly = 1 + X/2 + X²/8` this fails
    at `y = 8z`, `z⁴ = 0`, `z³ ≠ 0`, so `not_assocU4_expHalfPoly`: there is **no** associator for
    `expHalfPoly` in `U4 N`, `N ≥ 4`, and `not_groupLikeKAssociatorTower_expHalfPoly`: the
-   constant tower `fun _ => expHalfPoly` is false over every domain `K` containing `ℚ`.
+   constant tower `fun _ => expHalfPoly` is false over every nontrivial commutative `ℚ`-algebra `K`.
    `tower_forces_square_law`: for any compatible family, `E_M(2y)² = E_M(y)⁴` whenever
    `y ^ N = 0`, `N ≤ M`. For a constant family this forces the square law at every nilpotency
    order (informally: `E = 1`); for `expHalfTrunc` it is consistent, since `expHalfTrunc M` is the
@@ -40,7 +40,8 @@ exponential, and states the KZ hypothesis in the per-level form.
 Nothing in this file is analytic: no limit, integral, `exp`, `π` or `ζ`. It used to sit behind
 the transcendental boundary as the interface to the analytic KZ construction
 (`AssociatorKZ.lean`, `DrinfeldAssociator.lean`). Under the per-theorem strangler (owner
-2026-12-04, bean `qou-tnz5`) it moved out: the statement is algebraic over any field `K`, and
+2026-12-04, bean `qou-tnz5`) it moved out: the statement is algebraic over any commutative
+`ℚ`-algebra `K`, and
 the only archimedean step, an instance `KZAssociatorExists ℂ` from KZ holonomy (T2), stays in
 `QOU/Transcendental/`. Audit:
 `docs/audits/2026-11-27-grt-action-pentagon-derivation.md` §17o, §17p.
@@ -135,32 +136,32 @@ theorem not_assocU4_expHalfPoly {N : ℕ} (hN : 4 ≤ N) (Φ : F2) :
     linear_combination algebraMap ℚ Tst (1 / 128) * h128 - z ^ 3 * hinv
   exact z_pow_three_ne h3
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- **The fixed-`E` tower is false for `expHalfPoly`, over every domain `K` containing `ℚ`.** By the descent,
-a tower would give a rational associator for `expHalfPoly` modulo `4`, which
-`not_assocU4_expHalfPoly` excludes. -/
-theorem not_groupLikeKAssociatorTower_expHalfPoly :
+/-- **The fixed-`E` tower is false for `expHalfPoly`, over every nontrivial
+commutative `ℚ`-algebra `K`.** By the descent, a tower would give a rational associator for
+`expHalfPoly` modulo `4`, which `not_assocU4_expHalfPoly` excludes. -/
+theorem not_groupLikeKAssociatorTower_expHalfPoly [Nontrivial K] :
     ¬ GroupLikeKAssociatorTower K (fun _ => expHalfPoly) := by
   intro hT
   obtain ⟨Φ, hA, -⟩ := rational_associator_of_tower (expFamily_const algebraMapInv_expHalfPoly) hT
     (by norm_num : 2 ≤ 4)
   exact not_assocU4_expHalfPoly le_rfl Φ hA
 
-/-- **The single-level form at level `4`, over every domain `K` containing `ℚ`**: no group-like
-`K`-associator for `expHalfPoly` modulo `4`. -/
-theorem not_exists_assocK_expHalfPoly_four :
+/-- **The single-level form at level `4`, over every nontrivial commutative `ℚ`-algebra `K`**:
+no group-like `K`-associator for `expHalfPoly` modulo `4`. -/
+theorem not_exists_assocK_expHalfPoly_four [Nontrivial K] :
     ¬ ∃ Ψ : K ⊗[ℚ] F2, AssocK K 4 expHalfPoly Ψ ∧ GLK K 4 Ψ := by
   rintro ⟨Ψ, hK, hG⟩
   obtain ⟨Φ, hA, -⟩ := rational_associator_of_groupLikeK (by norm_num : 2 ≤ 4)
     algebraMapInv_expHalfPoly hK hG
   exact not_assocU4_expHalfPoly le_rfl Φ hA
 
-/-- **What any tower forces on its exponentials.** If a tower exists over some domain `K` containing `ℚ` for a
-compatible family `E`, then at every level `M ≥ 2` and for every `y` with `y ^ N = 0`, `N ≤ M`,
+/-- **What any tower forces on its exponentials.** If a tower exists over some nontrivial
+commutative `ℚ`-algebra `K` for a compatible family `E`, then at every level `M ≥ 2` and for every `y` with `y ^ N = 0`, `N ≤ M`,
 in every commutative `ℚ`-algebra, `E_M(2y)² = E_M(y)⁴`. For a constant family `E` this is the
 square law on `E` for nilpotents of every order. -/
-theorem tower_forces_square_law {E : ℕ → F2} (hE : ExpFamily E)
+theorem tower_forces_square_law [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {C : Type*} [CommRing C] [Algebra ℚ C] (y : C)
     {N M : ℕ} (hy : y ^ N = 0) (hNM : N ≤ M) (hM : 2 ≤ M) :
     (eval (y + y) 0 (E M)) ^ 2 = (eval y 0 (E M)) ^ 4 := by
@@ -199,8 +200,9 @@ theorem kzAssociatorExists_iff_tower :
 
 /-- **Rational associators modulo every `N ≥ 2`, conditional on `KZAssociatorExists K`.**
 For the per-level exponential `expHalfTrunc N` there is a rational associator modulo `N`,
-group-like modulo `FF2 N`. Conditional; the class has no instance in this repository. -/
-theorem rational_associator_of_kz [KZAssociatorExists K] {N : ℕ} (hN : 2 ≤ N) :
+group-like modulo `FF2 N`. The instance for `ℂ` is in
+`QOU/Transcendental/BraidsAndKnots/NilAssociatorKZ.lean`. -/
+theorem rational_associator_of_kz [Nontrivial K] [KZAssociatorExists K] {N : ℕ} (hN : 2 ≤ N) :
     ∃ Φ : F2, AssocU4 N (expHalfTrunc N) Φ ∧ GL N Φ :=
   rational_associator_of_tower expFamily_expHalfTrunc (KZAssociatorExists.tower (K := K)) hN
 
