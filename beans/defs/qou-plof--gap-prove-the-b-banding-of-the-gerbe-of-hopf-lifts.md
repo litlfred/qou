@@ -27,3 +27,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 2026-12-23T10:01Z: litlfred chose "Split it into two theorems" on the card (DR-2311). Issue https://github.com/litlfred/qou/issues/18236, branch `claude/tangent-torsor-lifts` at e1b423d5cc, up to date with main, Lean recompiled. Independent reading requested; the pull request waits for litlfred's card.
 
 2026-12-23T10:45Z: branch `claude/tangent-torsor-lifts` at 232fa49d48, all checks clean, four independent readings pass (attestations committed). Card cmsg_01H9cBvdoT3vcjHkS7QAyTqgVX2xxQMiEUuQAsEjVzEfN3 asks litlfred to open and merge. Left open: `thm:qu-to-qou` assumes the lifting condition for the brane tower, which none of its items uses.
+
+2026-12-23T11:35Z: approved (DR-2312); PR https://github.com/litlfred/qou/pull/18267 is open. Close when it merges.
