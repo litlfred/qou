@@ -2,12 +2,12 @@
 # qou-hstb
 $schema: bean/1.0.0
 title: Homological stability for GL_N(R) in Lean, any coefficients, fields and rings of integers included
-status: in-progress
+status: completed
 type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:11:06Z
-updated_at: 2026-12-23T00:18:30Z
+updated_at: 2026-12-23T01:08:25Z
 parent: qou-g7f9
 ---
 
@@ -28,7 +28,7 @@ levelGL R N acts on sequences of pairs (v_i, φ_i) with φ_i(v_j) = δ_ij. Stabi
 6. finite stable rank (van der Kallen 1980), and sharper ranges
 
 ## Status
-Slices 1 to 6 compile on branch `claude/project-thread-7txkb2` (commit 97cbb72912), no sorry, axioms propext / Classical.choice / Quot.sound only. Not on main, no PR yet (owner card open); stacked on #17775.
+Slices 1 to 6 are on main (PR #17826, merged 2026-12-23), no sorry, axioms propext / Classical.choice / Quot.sound only.
 - `KTheory.homologyMap_levelGL_bijective_of_stableRange`: any ring of stable range s ≥ 1, range n ≥ 2q+s+1; `..._stableGL_...` for GL_n → GL.
 - `stableRange_one_of_isLocalRing`, `stableRange_two_of_isDedekindDomain` (range 2q+3).
 - `KTheory.homologyMap_levelGL_bijective`: rings with `KillsUnimodular s R`, range 2s(q+1); for s = 1 (principal ideal domains, Bézout domains) this is 2q+2, one better than stable range 2 gives.
