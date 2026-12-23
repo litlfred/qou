@@ -383,6 +383,9 @@ import HeckeTemperleyLieb.InterleavedWordClosures
 import HeckeTemperleyLieb.Irreducibility
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.KazhdanLusztigBasis
+import HeckeTemperleyLieb.KirillovOstrikEveryLevel
+import HeckeTemperleyLieb.KirillovOstrikTypeD
+import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.MacdonaldTelescope
@@ -1214,6 +1217,7 @@ import MathlibExt.QuantumKoszul.RigidComplex
 import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Dualizing
+import CompactQuantumMetrics.OqSU2HaarSpinHalf
 import MathlibExt.AdaptedMetric
 import MathlibExt.AdjointUnits
 import MathlibExt.AdjointQuantum
@@ -3742,6 +3746,8 @@ import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
 import QOU.PreTranscription.TraceMonoid.Dependence
+import QOU.PreTranscription.TraceMonoid.NormalForm
+import QOU.PreTranscription.TraceMonoid.PositiveBraids
 import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
@@ -8793,6 +8799,7 @@ import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.LieCohomologyComplexPlace.Stability
+import QOU.Transcendental.MathlibExt.LatticeGreen.Decay.CubicAndTetrahedral
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.NormOne
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
