@@ -81,14 +81,13 @@ theorem card_le_finrank_range_symm [Nontrivial R] (T : Finset X)
 /-- `#Stab(x)` divides `|G|`. -/
 theorem card_stab_dvd (x : X) :
     (Finset.univ.filter fun g : G => g⁻¹ • x = x).card ∣ Fintype.card G := by
-  classical
   have h : (Finset.univ.filter fun g : G => g⁻¹ • x = x) =
-      Finset.univ.filter fun g : G => g ∈ MulAction.stabilizer G x := by
-    ext g; simp only [Finset.mem_filter, Finset.mem_univ, true_and, MulAction.mem_stabilizer_iff]
+      Finset.univ.filter fun g : G => g • x = x := by
+    ext g; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨fun h => (inv_smul_eq_iff.mp h).symm, fun h => inv_smul_eq_iff.mpr h.symm⟩
-  rw [h, ← Fintype.card_subtype]
-  have := Subgroup.card_subgroup_dvd_card (MulAction.stabilizer G x)
-  simpa [Nat.card_eq_fintype_card] using this
+  rw [h, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card,
+    Nat.card_congr (Equiv.subtypeEquivRight fun g => (MulAction.mem_stabilizer_iff (a := x)).symm)]
+  exact Subgroup.card_subgroup_dvd_card (MulAction.stabilizer G x)
 
 /-- **Independent when `|G|` is a non-zero-divisor.** -/
 theorem linearIndependent_symm_single_of_card (T : Finset X)
