@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.JacobiSum.Basic
 import MathlibExt.HasseDavenportTwo
+import MathlibExt.HasseDavenportComplex
 
 /-!
 # The Hasse–Davenport product formula: the named statement and its reduction to orders `≥ 3`
@@ -70,6 +71,14 @@ theorem hasseDavenportProduct_of_three_le
   · exact hasseDavenportProduct_one ρ χ ψ
   · exact hasseDavenportProduct_two ρ χ ψ hρ hψ hχ
   · exact h n ρ χ ψ h3 hρ hψ hχ
+
+/-- **Hasse–Davenport product formula, odd characteristic (proved).** Proved in
+`MathlibExt.HasseDavenportComplex` from Stickelberger's congruence: the two sides agree up to a
+root of unity that is `1` modulo a prime above `p` and lies in a cyclotomic field of degree too
+small to contain a nontrivial `p`-power root of unity. -/
+theorem hasseDavenportProduct_of_ringChar_ne_two (hp : ringChar F ≠ 2) :
+    HasseDavenportProduct F :=
+  fun _ ρ χ ψ _ hρ hψ hχ => HasseDavenport.hasseDavenport_complex hp χ ρ ψ hρ hψ hχ
 
 end Spectral
 
