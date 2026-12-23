@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:49:53Z
-updated_at: 2026-12-23T11:01:43Z
+updated_at: 2026-12-23T17:12:46Z
 parent: qou-rtxm
 ---
 
@@ -413,3 +413,5 @@ PR #14752 merged; duplicate-name audit 0.
 2026-12-23: name clashes inside the QOU umbrella, found with a scan for equal full names and then checked by importing both files. Confirmed: `QOU.MathlibExt.PL.Polygon.mem_edge_iff` (`BraidKnotOctonion/PLInscribed` and `BraidKnotOctonion/Topology/PL/PieceInjective`), fixed on the branch of PR 18175; `QOU.Machinery.H4.mulNF` (`HeckeTemperleyLieb/MarkovTraceH4` and `QOU/MassTheory/MTower/HeckeH4Model`), open, and the two bodies differ. Same full name, import not tested because an olean was missing: `CentralExtension.Cech.val`, `LieCohomology.reTrace`, `MathlibExt.Electrical.RNetwork` (`RingKirchhoff`, `TopologicalFoldingRebound`), `OqSU2.counit_alpha/beta/gamma/delta`, `BlochWignerPositive.lob_sum_pos`, `PL.isCompact_segment'`. Until the clashes are gone `import QOU` cannot succeed. Two theorems with the same name and the same statement import together without an error.
 
 2026-12-23: reopened for the clashes in the note above.
+
+Re-measured on main 2026-12-23 with the repaired platform check check-duplicate-decls (folio-assistant-sci #368): 66 names in two library modules, 32 module pairs that cannot be imported together, 64 modules. All kinds of declaration are counted now, theorems too, and private ones are not. Largest groups: QOU.Mass.LinkingWeightWedderburn (a whole module, in HeckeTemperleyLieb/ and in QOU/MassTheory/), GammaGammaIsospinChannel and GammaGammaEscapesSingleCrossing (QOU/Core/ and QOU/MassTheory/).
