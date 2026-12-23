@@ -21,7 +21,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity",
     validation: "not_checked",
   },
-  uses: ["thm:wedderburn-mass-formula"],
+  uses: ["thm:wedderburn-mass-formula", "prop:torus-links-not-hyperbolic"],
   proofs: ["prf:thurston-volume-additivity"],
   cites: ["francaviglia2003", "thurston1978", "milnor1982", "gromov1982", "neumann-zagier1985"],
   tracking: ["qou-9xlm", "qou-6cbt", "qou-730x"],
