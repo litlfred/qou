@@ -1,10 +1,10 @@
 import MathlibExt.PBWCrystal.WeightMoves
 
 /-!
-# Saito's theorem: PBW monomials and `B(∞)` in simply laced finite type
+# Saito's theorem: PBW monomials and `B(∞)` in types A to F
 
-Let `C` be a simply laced Cartan matrix with positive definite form (`FinADE`: the types `A`, `D`, `E` and their sums), `K` a commutative
-ring, `q` a unit of `K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃_i` be Kashiwara's operators on `U_q^-(C)`, and `w` a reduced word
+Let `C` be a Cartan matrix with positive definite form (`PosDef`) whose bonds are simple or double (`Laced`): the types `A`, `B`, `C`, `D`, `E`,
+`F` and their sums. Let `K` be a commutative ring, `q` a unit of `K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃_i` be Kashiwara's operators on `U_q^-(C)`, and `w` a reduced word
 of the longest element.
 
 **Theorem** (`saito`; Saito 1994, Theorem 4.1.2; Salisbury–Schultze–Tingley, Theorem 2.12). The PBW monomials of `w` are a `K`-basis of
@@ -18,12 +18,14 @@ smaller weight (`lower`), and by induction the class of `x` lies in `B(∞)`. Na
 distinct because the monomials are independent. ∎
 
 So data on two reduced words of the longest element that are linked by braid moves give the same element of `B(∞)`, and only these do
-(`transition`). For one move this is Lemma 2.16 of Salisbury, Schultze and Tingley (`lemma_2_16_two`, `lemma_2_16_three`).
+(`transition`). For one move this is Lemma 2.16 of Salisbury, Schultze and Tingley (`lemma_2_16_two`, `lemma_2_16_three`), and Lemma 2.17 for four letters
+(`lemma_2_17_four`).
 
 *Moving a positive label to the front* (`reach`). Let the first positive label be at the letter `b`, after a letter `a` and a word `u`. If
-`a_{ab} = 0`, exchange the two letters. If `a_{ab} = −1` and `u(α_b) > 0`, then `uaba` is reduced, the word can be continued in this way, and the move
+`a_{ab} = 0`, exchange the two letters. For a simple bond and `u(α_b) > 0`, `uaba` is reduced, the word can be continued in this way, and the move
 `(0, n, n') ↦ (n + n', 0, n)` puts a positive label at the place of `a`. If `u(α_b) < 0`, then `u` can be changed to end in `b`, and the move
-`(0, 0, n) ↦ (n, 0, 0)` does so.
+`(0, 0, n) ↦ (n, 0, 0)` does so. For a double bond write `u = u'v`, up to moves, with `v` a word in `a`, `b` and `u'(α_a), u'(α_b) > 0`. Then `vab` can
+be continued to an alternating word of four letters, and the 4-term move makes its first label positive (`four_front`).
 
 -- Ref: Saito, *PBW basis of quantized universal enveloping algebras*, Publ. RIMS 30 (1994); Lusztig, *Introduction to quantum groups*, 42.1
 -/
@@ -67,29 +69,6 @@ variable {I : Type*} [Fintype I] [DecidableEq I] {C : SymmCartan I} {K : Type*} 
 local notation "U" => UqMinus C q
 local notation "𝐅" => UqMinus.F C q
 
-/-- A simply laced positive definite matrix has no triangles, so Lusztig's `T_i` are defined. -/
-theorem _root_.QuantumWeight.PBWCrystal.Weyl.FinADE.laced (H : FinADE (mat C)) : Laced C where
-  entry i j h := (H.off i j h).imp_right .inl
-  tree i j k h1 h2 h3 hj hk := by
-    by_contra h
-    have a1 := (H.off i j h1).resolve_left hj
-    have a2 := (H.off i k h2).resolve_left hk
-    have a3 := (H.off j k h3).resolve_left h
-    have a4 := (H.symm j i).trans a1
-    have a5 := (H.symm k i).trans a2
-    have a6 := (H.symm k j).trans a3
-    have hne : Weyl.e i + Weyl.e j + Weyl.e k ≠ 0 := by
-      intro h0
-      have := congrFun h0 i
-      simp [Weyl.e, h1, h2] at this
-    have := H.pos _ hne
-    simp only [map_add, LinearMap.add_apply, FinADE.e_dot, FinADE.mul_e, H.diag, a1, a2, a3, a4, a5, a6] at this
-    norm_num at this
-  short i j k h h1 h2 _ := by
-    have hij : i ≠ j := ne_of h (by norm_num)
-    have h3 : C.A i j = 0 ∨ C.A i j = -1 := H.off i j hij
-    omega
-
 /-! ### Weights -/
 
 /-- The height of a weight. -/
@@ -97,7 +76,7 @@ def ht (μ : I → ℤ) : ℤ := ∑ i, μ i
 
 section Weight
 
-variable (H : FinADE (mat C))
+variable (H : PosDef C)
 include H
 
 set_option linter.unusedSectionVars false in
@@ -106,7 +85,7 @@ theorem root_ht {v : I → ℤ} (h0 : 0 ≤ v) (h : v ≠ 0) : 1 ≤ ht v := by
   have h2 : ∑ i, v i = 0 := le_antisymm (by unfold ht at h1; omega) (Finset.sum_nonneg fun i _ => h0 i)
   exact h (funext fun i => (Finset.sum_eq_zero_iff_of_nonneg fun i _ => h0 i).1 h2 i (Finset.mem_univ i))
 
-theorem wtl_bound (x : List (I × ℕ)) (h : Red (mat C) (x.map Prod.fst)) : 0 ≤ ht (wtl C x) ∧ ∀ p ∈ x, (p.2 : ℤ) ≤ ht (wtl C x) := by
+theorem wtl_bound (x : List (I × ℕ)) (h : Red C (x.map Prod.fst)) : 0 ≤ ht (wtl C x) ∧ ∀ p ∈ x, (p.2 : ℤ) ≤ ht (wtl C x) := by
   induction x using List.reverseRecOn with
   | nil => simp [ht, wtl]
   | append_singleton x p ih =>
@@ -114,13 +93,13 @@ theorem wtl_bound (x : List (I × ℕ)) (h : Red (mat C) (x.map Prod.fst)) : 0 �
     rw [List.map_append] at h
     obtain ⟨h1, h2⟩ := H.red_snoc.1 h
     obtain ⟨h3, h4⟩ := ih h1
-    have h5 : 1 ≤ ht (act (mat C) (x.map Prod.fst) (Weyl.e j)) := root_ht H h2 fun h0 => by
-      have := H.root (x.map Prod.fst) j
-      rw [h0] at this; simp at this
-    have h6 : ht (wtl C (x ++ [(j, n)])) = ht (wtl C x) + n * ht (act (mat C) (x.map Prod.fst) (Weyl.e j)) := by
+    have h5 : 1 ≤ ht (act C (x.map Prod.fst) (Weyl.e j)) := root_ht H h2 fun h0 => by
+      have := PosDef.root (C := C) (x.map Prod.fst) j
+      exact this.ne h0
+    have h6 : ht (wtl C (x ++ [(j, n)])) = ht (wtl C x) + n * ht (act C (x.map Prod.fst) (Weyl.e j)) := by
       rw [wtl_append]
       simp only [wtl, map_zero, add_zero, map_zsmul, ht, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, Finset.mul_sum]
-    have h7 : (n : ℤ) ≤ n * ht (act (mat C) (x.map Prod.fst) (Weyl.e j)) := by nlinarith [Int.natCast_nonneg n]
+    have h7 : (n : ℤ) ≤ n * ht (act C (x.map Prod.fst) (Weyl.e j)) := by nlinarith [Int.natCast_nonneg n]
     rw [h6]
     refine ⟨by omega, fun p hp => ?_⟩
     rcases List.mem_append.1 hp with hp | hp
@@ -139,7 +118,7 @@ theorem finite_lab (w : List I) (N : ℕ) : {x : List (I × ℕ) | x.map Prod.fs
     simp only at h3; subst h3
     exact ⟨(n, t), ⟨h (a, n) (by simp), h4, fun p hp => h p (by simp [hp])⟩, rfl⟩
 
-theorem finite_wt {w : List I} (hw : Red (mat C) w) (μ : I → ℤ) : {x : Lab w | wtl C x.1 = μ}.Finite := by
+theorem finite_wt {w : List I} (hw : Red C w) (μ : I → ℤ) : {x : Lab w | wtl C x.1 = μ}.Finite := by
   refine Set.Finite.of_finite_image (f := Subtype.val) ((finite_lab w (ht μ).toNat).subset ?_) Subtype.val_injective.injOn
   rintro _ ⟨x, hx, rfl⟩
   refine ⟨x.2, fun p hp => ?_⟩
@@ -164,18 +143,62 @@ theorem first_pos (x : List (I × ℕ)) (h : ∃ p ∈ x, p.2 ≠ 0) :
       obtain ⟨z, b, n, t, h1, h2⟩ := ih (by simpa using h)
       exact ⟨(i, 0) :: z, b, n, t, by rw [h1]; rfl, by simpa using h2⟩
 
-theorem act_cancel (H : FinADE (mat C)) {l : List I} {f g : (I → ℤ) →ₗ[ℤ] (I → ℤ)} (h : act (mat C) l ∘ₗ f = act (mat C) l ∘ₗ g) :
+theorem act_cancel {l : List I} {f g : (I → ℤ) →ₗ[ℤ] (I → ℤ)} (h : act C l ∘ₗ f = act C l ∘ₗ g) :
     f = g := by
-  have h3 := H.act_reverse l.reverse
+  have h3 := PosDef.act_reverse (C := C) l.reverse
   rw [List.reverse_reverse] at h3
-  calc f = (act (mat C) l.reverse ∘ₗ act (mat C) l) ∘ₗ f := by rw [h3]; rfl
-    _ = act (mat C) l.reverse ∘ₗ (act (mat C) l ∘ₗ g) := by rw [← h]; rfl
-    _ = (act (mat C) l.reverse ∘ₗ act (mat C) l) ∘ₗ g := rfl
+  calc f = (act C l.reverse ∘ₗ act C l) ∘ₗ f := by rw [h3]; rfl
+    _ = act C l.reverse ∘ₗ (act C l ∘ₗ g) := by rw [← h]; rfl
+    _ = (act C l.reverse ∘ₗ act C l) ∘ₗ g := rfl
     _ = g := by rw [h3]; rfl
 
+/-- The labels after a reduced word `p` can be moved to a word that starts with `w`, if `pw` is reduced and the whole word is long. -/
+theorem tail_moves (H : PosDef C) (hL : Laced C) {p w : List I} {t : List (I × ℕ)} (hx : Long C (p ++ t.map Prod.fst)) (h : Red C (p ++ w)) :
+    ∃ y z : List (I × ℕ), y.map Prod.fst = w ∧ Relation.ReflTransGen (Mv C) t (y ++ z) := by
+  obtain ⟨m, hm⟩ := H.exists_long h
+  rw [List.append_assoc] at hm
+  have h1 : act C (t.map Prod.fst) = act C (w ++ m) := by
+    have h2 := H.long_unique hx hm
+    rw [act_append, act_append C p (w ++ m)] at h2
+    exact act_cancel h2
+  obtain ⟨y, hy, h2⟩ := lift_moves hL (H.matsumoto hx.1.right hm.1.right h1) t rfl
+  obtain ⟨y1, y2, rfl, h3, -⟩ := List.map_eq_append_iff.1 hy
+  exact ⟨y1, y2, h3, h2⟩
+
+/-- Data that are all zero on a word `u` with `u(α_b) < 0` can be moved to a word that ends in `b`. -/
+theorem end_moves (H : PosDef C) (hL : Laced C) {u : List (I × ℕ)} {b : I} (hu : ∀ p ∈ u, p.2 = 0) (hr : Red C (u.map Prod.fst))
+    (h : ¬0 ≤ act C (u.map Prod.fst) (Weyl.e b)) :
+    ∃ v : List (I × ℕ), (∀ p ∈ v, p.2 = 0) ∧ v.length + 1 = u.length ∧ Relation.ReflTransGen (Mv C) u (v ++ [(b, 0)]) := by
+  obtain ⟨v, v1, v2, v3⟩ := H.descend hr h
+  obtain ⟨y, hy, h2⟩ := lift_moves hL (H.matsumoto hr v1 v2.symm) u rfl
+  have hy0 := moves_zero h2 hu
+  obtain ⟨y1, y2, rfl, rfl, h4⟩ := List.map_eq_append_iff.1 hy
+  obtain ⟨p, y3, rfl, h5, h6⟩ := List.map_eq_cons_iff.1 h4
+  obtain rfl := List.map_eq_nil_iff.1 h6
+  obtain ⟨b', c⟩ := p
+  simp only at h5; subst h5
+  obtain rfl : c = 0 := hy0 (b', c) (by simp)
+  exact ⟨y1, fun p hp => hy0 p (by simp [hp]), by simpa using v3, h2⟩
+
+omit [Fintype I] [DecidableEq I] in
+/-- The 4-term move on data `(0, m, n, l) ≠ 0` makes the first label positive. -/
+theorem four_front {a b : I} (h : C.A a b = -1 ∧ C.A b a = -2 ∨ C.A a b = -2 ∧ C.A b a = -1) {m n l : ℕ} (h0 : m + n + l ≠ 0)
+    (u t : List (I × ℕ)) : ∃ (k : ℕ) (y : List (I × ℕ)), Mv C (u ++ [(a, 0), (b, m), (a, n), (b, l)] ++ t) (u ++ (b, k + 1) :: y) := by
+  rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
+  · have h1 := Mv.four u t a b h h' (0, m, n, l)
+    have h2 : (B2.M (0, m, n, l)).2.2.2 ≠ 0 := by simp only [B2.M, B2.pi2]; omega
+    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero h2
+    rw [hk] at h1
+    exact ⟨k, _, by simpa using h1⟩
+  · have h1 := Mv.four' u t b a h' h (l, n, m, 0)
+    have h2 : (B2.M (l, n, m, 0)).1 ≠ 0 := by simp only [B2.M, B2.pi1]; omega
+    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero h2
+    rw [hk] at h1
+    exact ⟨k, _, by simpa using h1⟩
+
 /-- **A positive label can be moved to the front.** -/
-theorem reach (H : FinADE (mat C)) (z : List (I × ℕ)) (b : I) (n : ℕ) (t : List (I × ℕ)) (h0 : ∀ p ∈ z, p.2 = 0)
-    (hx : Long (mat C) ((z ++ (b, n + 1) :: t).map Prod.fst)) :
+theorem reach (H : PosDef C) (hL : Laced C) (z : List (I × ℕ)) (b : I) (n : ℕ) (t : List (I × ℕ)) (h0 : ∀ p ∈ z, p.2 = 0)
+    (hx : Long C ((z ++ (b, n + 1) :: t).map Prod.fst)) :
     ∃ (i : I) (m : ℕ) (y : List (I × ℕ)), Relation.ReflTransGen (Mv C) (z ++ (b, n + 1) :: t) ((i, m + 1) :: y) := by
   induction hk : z.length using Nat.strong_induction_on generalizing z b n t with
   | _ k ih =>
@@ -191,67 +214,108 @@ theorem reach (H : FinADE (mat C)) (z : List (I × ℕ)) (b : I) (n : ℕ) (t : 
       Relation.ReflTransGen (Mv C) (u ++ [(a, 0)] ++ (b, n + 1) :: t) (z' ++ (b', n' + 1) :: t') →
       ∃ (i : I) (m : ℕ) (y : List (I × ℕ)), Relation.ReflTransGen (Mv C) (u ++ [(a, 0)] ++ (b, n + 1) :: t) ((i, m + 1) :: y) := by
     intro z' b' n' t' h1 h2 h3
-    obtain ⟨i, m, y, h4⟩ := ih _ h2 z' b' n' t' h1 (hx.congr H (moves_braid h3)) rfl
+    obtain ⟨i, m, y, h4⟩ := ih _ h2 z' b' n' t' h1 (hx.congr (moves_braid h3)) rfl
     exact ⟨i, m, y, h3.trans h4⟩
-  have hr : Red (mat C) ((u.map Prod.fst ++ [a]) ++ [b]) := by
-    have h1 : Red (mat C) (((u.map Prod.fst ++ [a]) ++ [b]) ++ t.map Prod.fst) := by simpa using hx.1
-    exact h1.left
+  have hx' : Long C ((u.map Prod.fst ++ [a] ++ [b]) ++ t.map Prod.fst) := by simpa using hx
+  have hr : Red C ((u.map Prod.fst ++ [a]) ++ [b]) := hx'.1.left
   obtain ⟨r1, r2⟩ := H.red_snoc.1 hr
   obtain ⟨r3, r4⟩ := H.red_snoc.1 r1
   have hab : a ≠ b := by
     rintro rfl
-    rw [act_snoc, LinearMap.comp_apply, H.s_e, map_neg] at r2
+    rw [act_snoc, LinearMap.comp_apply, PosDef.s_e, map_neg] at r2
     exact H.nonneg_iff_not.2 r2 r4
-  rcases H.off a b hab with h | h
+  rcases hL.entry a b hab with h | h
   · exact next u b n ((a, 0) :: t) hu (by omega) (.single (by simpa using Mv.two u t a b hab h 0 (n + 1)))
-  have h' : C.A b a = -1 := (H.symm b a).trans h
-  by_cases hub : 0 ≤ act (mat C) (u.map Prod.fst) (Weyl.e b)
-  · -- `u a b a` is reduced
-    have r5 : Red (mat C) ((u.map Prod.fst ++ [a]) ++ [b] ++ [a]) := H.red_snoc.2 ⟨hr, by
-      rw [act_snoc, act_snoc, LinearMap.comp_apply, LinearMap.comp_apply, H.ss_one h]; exact hub⟩
-    obtain ⟨m, hm⟩ := H.exists_long r5
-    have hx' : Long (mat C) ((u.map Prod.fst ++ [a] ++ [b]) ++ t.map Prod.fst) := by simpa using hx
-    have hm' : Long (mat C) ((u.map Prod.fst ++ [a] ++ [b]) ++ (a :: m)) := by simpa using hm
-    have h1 : act (mat C) (t.map Prod.fst) = act (mat C) (a :: m) := by
-      have h2 := H.long_unique hx' hm'
-      rw [act_append, act_append _ _ (a :: m)] at h2
-      exact act_cancel H h2
-    obtain ⟨y, hy, h2⟩ := lift_moves (H.matsumoto hx'.1.right hm'.1.right h1) t rfl
-    obtain ⟨p, y, rfl, h3, -⟩ := List.map_eq_cons_iff.1 hy
-    obtain ⟨a', c⟩ := p
-    simp only at h3; subst h3
-    have h4 := moves_context (u ++ [(a', 0), (b, n + 1)]) [] h2
-    have h5 := Mv.three u y a' b h (0, n + 1, c)
-    refine next u b (n + c) ((a', 0) :: (b, n + 1) :: y) hu (by omega) ?_
-    have h6 : A2.M (0, n + 1, c) = (n + 1, 0, n + c + 1) := by simp [A2.M]; omega
-    rw [h6] at h5
-    refine Relation.ReflTransGen.tail ?_ (by simpa using h5)
-    simpa using h4
-  · -- `u` can be changed to end in `b`
-    obtain ⟨v, v1, v2, v3⟩ := H.descend r3 hub
-    obtain ⟨y, hy, h2⟩ := lift_moves (H.matsumoto r3 v1 v2.symm) u rfl
-    have hy0 := moves_zero h2 hu
-    obtain ⟨y1, y2, rfl, rfl, h4⟩ := List.map_eq_append_iff.1 hy
-    obtain ⟨p, y3, rfl, h5, h6⟩ := List.map_eq_cons_iff.1 h4
-    obtain rfl := List.map_eq_nil_iff.1 h6
-    obtain ⟨b', c⟩ := p
-    simp only at h5; subst h5
-    obtain rfl : c = 0 := hy0 (b', c) (by simp)
-    have h7 := moves_context [] ((a, 0) :: (b', n + 1) :: t) h2
-    have h8 := Mv.three y1 t b' a h' (0, 0, n + 1)
-    have h9 : A2.M (0, 0, n + 1) = (0, 0, n + 1) := by simp [A2.M]
-    rw [h9] at h8
-    refine next y1 a n ((b', 0) :: (a, 0) :: t) (fun p hp => hy0 p (by simp [hp])) ?_ ?_
-    · have : (y1.map Prod.fst ++ [b']).length = (u.map Prod.fst).length := v3
-      simp at this; omega
-    · refine Relation.ReflTransGen.tail ?_ (by simpa using h8)
+  by_cases hs : C.A a b = -1 ∧ C.A b a = -1
+  · obtain ⟨h, h'⟩ := hs
+    by_cases hub : 0 ≤ act C (u.map Prod.fst) (Weyl.e b)
+    · -- `u a b a` is reduced
+      have r5 : Red C ((u.map Prod.fst ++ [a]) ++ [b] ++ [a]) := H.red_snoc.2 ⟨hr, by
+        rw [act_snoc, act_snoc, LinearMap.comp_apply, LinearMap.comp_apply, PosDef.ss_one h h']; exact hub⟩
+      obtain ⟨y, z, hy, h2⟩ := tail_moves H hL hx' r5
+      obtain ⟨p, y, rfl, h3, h4⟩ := List.map_eq_cons_iff.1 hy
+      obtain rfl := List.map_eq_nil_iff.1 h4
+      obtain ⟨a', c⟩ := p
+      simp only at h3; subst h3
+      have h4 := moves_context (u ++ [(a', 0), (b, n + 1)]) [] h2
+      have h5 := Mv.three u z a' b h h' (0, n + 1, c)
+      refine next u b (n + c) ((a', 0) :: (b, n + 1) :: z) hu (by omega) ?_
+      have h6 : A2.M (0, n + 1, c) = (n + 1, 0, n + c + 1) := by simp [A2.M]; omega
+      rw [h6] at h5
+      refine Relation.ReflTransGen.tail ?_ (by simpa using h5)
+      simpa using h4
+    · -- `u` can be changed to end in `b`
+      obtain ⟨v, hv, hl, h2⟩ := end_moves H hL hu r3 hub
+      have h7 := moves_context [] ((a, 0) :: (b, n + 1) :: t) h2
+      have h8 := Mv.three v t b a h' h (0, 0, n + 1)
+      have h9 : A2.M (0, 0, n + 1) = (0, 0, n + 1) := by simp [A2.M]
+      rw [h9] at h8
+      refine next v a n ((b, 0) :: (a, 0) :: t) hv (by omega) ?_
+      refine Relation.ReflTransGen.tail ?_ (by simpa using h8)
       simpa using h7
+  -- a double bond
+  have hd : C.A a b = -1 ∧ C.A b a = -2 ∨ C.A a b = -2 ∧ C.A b a = -1 := by
+    rcases h with h | h
+    · rcases hL.entry b a hab.symm with h1 | h1 | ⟨h1, -⟩
+      · rw [zero_symm h1] at h; omega
+      · exact absurd ⟨h, h1⟩ hs
+      · exact .inl ⟨h, h1⟩
+    · exact .inr h
+  by_cases hub : 0 ≤ act C (u.map Prod.fst) (Weyl.e b)
+  · -- `u a b a b` is reduced
+    have h5 : ∃ c : ℕ, s C a (s C b (Weyl.e a)) = Weyl.e a + (c : ℤ) • Weyl.e b := by
+      rcases hd with ⟨h, h'⟩ | ⟨h, h'⟩
+      · exact ⟨2, by simp only [PosDef.s_ne, map_sub, map_zsmul, h, h', C.diag]; push_cast; module⟩
+      · exact ⟨1, by simp only [PosDef.s_ne, map_sub, map_zsmul, h, h', C.diag]; push_cast; module⟩
+    obtain ⟨c, h5⟩ := h5
+    have r5 : Red C ((u.map Prod.fst ++ [a]) ++ [b] ++ [a]) := H.red_snoc.2 ⟨hr, by
+      rw [act_snoc, act_snoc, LinearMap.comp_apply, LinearMap.comp_apply, h5, map_add, map_zsmul]
+      exact add_nonneg r4 (smul_nonneg (Int.natCast_nonneg c) hub)⟩
+    have r6 : Red C ((u.map Prod.fst ++ [a]) ++ [b] ++ [a] ++ [b]) := H.red_snoc.2 ⟨r5, by
+      rw [act_snoc, act_snoc, act_snoc, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply, PosDef.sss_e hd]; exact hub⟩
+    rw [List.append_assoc _ [a] [b]] at r6
+    obtain ⟨y, z, hy, h2⟩ := tail_moves H hL hx' r6
+    match y, hy with
+    | [(a', c), (b', d)], hy =>
+      simp at hy; obtain ⟨rfl, rfl⟩ := hy
+      obtain ⟨k, y, h3⟩ := four_front hd (m := n + 1) (n := c) (l := d) (by omega) u z
+      have h4 := moves_context (u ++ [(a', 0), (b', n + 1)]) [] h2
+      refine next u b' k y hu (by omega) (.tail ?_ h3)
+      simpa using h4
+  · -- `u` can be changed to `v b`
+    obtain ⟨v, hv, hl, h2⟩ := end_moves H hL hu r3 hub
+    have h7 := moves_context [] ((a, 0) :: (b, n + 1) :: t) h2
+    have h7' : Relation.ReflTransGen (Mv C) (u ++ [(a, 0)] ++ (b, n + 1) :: t) (v ++ (b, 0) :: (a, 0) :: (b, n + 1) :: t) := by simpa using h7
+    have hx2 : Long C ((v.map Prod.fst ++ [b] ++ [a] ++ [b]) ++ t.map Prod.fst) := by
+      have h8 := hx.congr (moves_braid h7')
+      simpa using h8
+    have s4 := hx2.1.left
+    have s1 : Red C (v.map Prod.fst) := s4.left.left.left
+    by_cases hva : 0 ≤ act C (v.map Prod.fst) (Weyl.e a)
+    · -- `v b a b a` is reduced
+      have r5 : Red C ((v.map Prod.fst ++ [b] ++ [a] ++ [b]) ++ [a]) := H.red_snoc.2 ⟨s4, by
+        rw [act_snoc, act_snoc, act_snoc, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply, PosDef.sss_e (hd.symm.imp And.symm And.symm)]
+        exact hva⟩
+      obtain ⟨y, z, hy, h3⟩ := tail_moves H hL hx2 r5
+      match y, hy with
+      | [(a', c)], hy =>
+        simp at hy; subst hy
+        obtain ⟨k, y, h4⟩ := four_front (hd.symm.imp And.symm And.symm) (m := 0) (n := n + 1) (l := c) (by omega) v z
+        have h5 := moves_context (v ++ [(b, 0), (a', 0), (b, n + 1)]) [] h3
+        refine next v a' k y hv (by omega) (.tail (.trans h7' ?_) h4)
+        simpa using h5
+    · -- `v` can be changed to `w a`
+      obtain ⟨w, hw, hl', h3⟩ := end_moves H hL hv s1 hva
+      obtain ⟨k, y, h4⟩ := four_front hd (m := 0) (n := 0) (l := n + 1) (by omega) w t
+      have h5 := moves_context [] ((b, 0) :: (a, 0) :: (b, n + 1) :: t) h3
+      refine next w b k y hw (by omega) (.tail (.trans h7' ?_) h4)
+      simpa using h5
 
 /-! ### The lattice in `U_q^-` -/
 
 section Main
 
-variable (H : FinADE (mat C)) (hL : Laced C) (G : Good C q r) (S : Subring K)
+variable (H : PosDef C) (hL : Laced C) (G : Good C q r) (S : Subring K)
 
 /-- The `S`-span in `U_q^-` of the PBW monomials of the word `w` with weight `μ`. -/
 noncomputable abbrev LU (w : List I) (μ : I → ℤ) : Submodule S U := Lh S (fun x : Lab w => PP hL G x.1) (fun x => wtl C x.1) μ
@@ -274,7 +338,7 @@ theorem PP_mem_LU (x : List (I × ℕ)) : PP hL G x ∈ LU hL G S (x.map Prod.fs
 
 include H
 
-theorem mem_LU {w : List I} (hw : Red (mat C) w) {μ : I → ℤ} {u : U} : u ∈ LU hL G S w μ ↔ ι C q r u ∈ Lwt hL G S w μ := by
+theorem mem_LU {w : List I} (hw : Red C w) {μ : I → ℤ} {u : U} : u ∈ LU hL G S w μ ↔ ι C q r u ∈ Lwt hL G S w μ := by
   constructor
   · refine map_span (ι C q r).toLinearMap ?_ u
     rintro _ ⟨x, hx, rfl⟩
@@ -295,9 +359,9 @@ theorem mem_LU {w : List I} (hw : Red (mat C) w) {μ : I → ℤ} {u : U} : u �
         obtain ⟨u, hu, rfl⟩ := ha
         exact ⟨(c : K) • u, smul_mem' _ c.2 hu, map_smul _ _ _⟩
     obtain ⟨v, hv, h⟩ := key _ hu
-    rwa [← ι_injective r H.simply h]
+    rwa [← ι_injective r hL h]
 
-theorem eqv_LU {x y : List (I × ℕ)} (h : Eqv hL G S x y) (hx : Red (mat C) (x.map Prod.fst)) (hy : Red (mat C) (y.map Prod.fst)) :
+theorem eqv_LU {x y : List (I × ℕ)} (h : Eqv hL G S x y) (hx : Red C (x.map Prod.fst)) (hy : Red C (y.map Prod.fst)) :
     (∀ μ, LU hL G S (y.map Prod.fst) μ = LU hL G S (x.map Prod.fst) μ) ∧
       Cong q (LU hL G S (x.map Prod.fst) (wtl C x)) (PP hL G y) (PP hL G x) := by
   have h1 : ∀ μ, LU hL G S (y.map Prod.fst) μ = LU hL G S (x.map Prod.fst) μ := fun μ => by
@@ -315,22 +379,22 @@ variable (hS : AtZero S q) (k : ∀ i, KashiwaraOps C q i)
 include hS
 
 /-- All words of the longest element have the same spans. -/
-theorem LU_eq {w m : List I} (hw : Long (mat C) w) (hm : Long (mat C) m) (μ : I → ℤ) : LU hL G S w μ = LU hL G S m μ := by
+theorem LU_eq {w m : List I} (hw : Long C w) (hm : Long C m) (μ : I → ℤ) : LU hL G S w μ = LU hL G S m μ := by
   have h0 : (w.map fun i => (i, 0)).map Prod.fst = w := by rw [List.map_map]; exact List.map_id w
-  obtain ⟨y, hy, h1⟩ := lift_moves (H.long_braid hw hm) (w.map fun i => (i, 0)) h0
-  have := (eqv_LU (S := S) H (Eqv.of_moves (hL := hL) (G := G) H hS h1) (by rw [h0]; exact hw.1) (by rw [hy]; exact hm.1)).1 μ
+  obtain ⟨y, hy, h1⟩ := lift_moves hL (H.long_braid hw hm) (w.map fun i => (i, 0)) h0
+  have := (eqv_LU (S := S) H (Eqv.of_moves (hL := hL) (G := G) hS h1) (by rw [h0]; exact hw.1) (by rw [hy]; exact hm.1)).1 μ
   rw [h0, hy] at this; exact this.symm
 
-theorem f_PP {i : I} {t : List (I × ℕ)} (h : Red (mat C) (i :: t.map Prod.fst)) (n : ℕ) :
+theorem f_PP {i : I} {t : List (I × ℕ)} (h : Red C (i :: t.map Prod.fst)) (n : ℕ) :
     (k i).f (PP hL G ((i, n) :: t)) = PP hL G ((i, n + 1) :: t) := by
   obtain ⟨y, h1, -, h2⟩ := PP_cons hL G H (fun i => isUnit_qInt (hS.pow (C.d_pos i))) h
-  rw [h2, h2, (k i).f_dp n y (by rw [e_eq H.simply, h1])]
+  rw [h2, h2, (k i).f_dp n y (by rw [e_eq hL, h1])]
 
 omit H hS in
 theorem wtl_succ (i : I) (n : ℕ) (t : List (I × ℕ)) : wtl C ((i, n + 1) :: t) = wtl C ((i, n) :: t) + Weyl.e i := by
   simp only [wtl]; push_cast; module
 
-theorem f_mem {i : I} {m : List I} (h : Red (mat C) (i :: m)) {μ : I → ℤ} {u : U} (hu : u ∈ LU hL G S (i :: m) μ) :
+theorem f_mem {i : I} {m : List I} (h : Red C (i :: m)) {μ : I → ℤ} {u : U} (hu : u ∈ LU hL G S (i :: m) μ) :
     (k i).f u ∈ LU hL G S (i :: m) (μ + Weyl.e i) := by
   refine map_span (k i).f ?_ u hu
   rintro _ ⟨⟨x, hx⟩, hμ, rfl⟩
@@ -343,41 +407,41 @@ theorem f_mem {i : I} {m : List I} (h : Red (mat C) (i :: m)) {μ : I → ℤ} {
   exact PP_mem_LU ((a, n + 1) :: t)
 
 /-- `f̃_i` maps the class of a PBW monomial of a long word to such a class. -/
-theorem raise {x : List (I × ℕ)} (hx : Long (mat C) (x.map Prod.fst)) {θ : U}
+theorem raise {x : List (I × ℕ)} (hx : Long C (x.map Prod.fst)) {θ : U}
     (h : Cong q (LU hL G S (x.map Prod.fst) (wtl C x)) θ (PP hL G x)) (i : I) : ∃ y : List (I × ℕ),
       y.map Prod.fst = x.map Prod.fst ∧ Cong q (LU hL G S (y.map Prod.fst) (wtl C y)) ((k i).f θ) (PP hL G y) := by
-  obtain ⟨m, hm⟩ := H.exists_long (u := [i]) (H.red_snoc (l := []).2 ⟨red_nil, FinADE.e_nonneg i⟩)
-  have hm : Long (mat C) (i :: m) := hm
-  obtain ⟨x', hx', h1⟩ := lift_moves (H.long_braid hx hm) x rfl
+  obtain ⟨m, hm⟩ := H.exists_long (u := [i]) (H.red_snoc (l := []).2 ⟨red_nil, PosDef.e_nonneg i⟩)
+  have hm : Long C (i :: m) := hm
+  obtain ⟨x', hx', h1⟩ := lift_moves hL (H.long_braid hx hm) x rfl
   obtain ⟨p, t, rfl, h3, rfl⟩ := List.map_eq_cons_iff.1 hx'
   obtain ⟨a, n⟩ := p
   simp only at h3; subst h3
-  have h2 := Eqv.of_moves (hL := hL) (G := G) H hS h1
+  have h2 := Eqv.of_moves (hL := hL) (G := G) hS h1
   obtain ⟨h4, h5⟩ := eqv_LU H h2 hx.1 hm.1
   have h6 : Cong q (LU hL G S (a :: t.map Prod.fst) (wtl C ((a, n) :: t))) θ (PP hL G ((a, n) :: t)) := by
     have := h.trans h5.symm
     rw [← h4, ← h2.1] at this; exact this
   have h7 := h6.map (k a).f fun u hu => f_mem H hS k hm.1 hu
   rw [f_PP H hS k hm.1, ← wtl_succ] at h7
-  obtain ⟨y, hy, h8⟩ := lift_moves (H.long_braid (l := ((a, n + 1) :: t).map Prod.fst) hm hx) ((a, n + 1) :: t) rfl
-  have h9 := Eqv.of_moves (hL := hL) (G := G) H hS h8
+  obtain ⟨y, hy, h8⟩ := lift_moves hL (H.long_braid (l := ((a, n + 1) :: t).map Prod.fst) hm hx) ((a, n + 1) :: t) rfl
+  have h9 := Eqv.of_moves (hL := hL) (G := G) hS h8
   obtain ⟨h10, h11⟩ := eqv_LU H h9 hm.1 (by rw [hy]; exact hx.1)
   refine ⟨y, hy, ?_⟩
   rw [h10, h9.1]
   exact h7.trans h11.symm
 
 /-- The class of a PBW monomial of a long word with data that are not all zero is `f̃_i` of a class of smaller weight. -/
-theorem lower {x : List (I × ℕ)} (hx : Long (mat C) (x.map Prod.fst)) (h0 : ∃ p ∈ x, p.2 ≠ 0) : ∃ (i : I) (y : List (I × ℕ)),
+theorem lower {x : List (I × ℕ)} (hx : Long C (x.map Prod.fst)) (h0 : ∃ p ∈ x, p.2 ≠ 0) : ∃ (i : I) (y : List (I × ℕ)),
     y.map Prod.fst = x.map Prod.fst ∧ wtl C x = wtl C y + Weyl.e i ∧ ∀ θ, Cong q (LU hL G S (y.map Prod.fst) (wtl C y)) θ (PP hL G y) →
       Cong q (LU hL G S (x.map Prod.fst) (wtl C x)) ((k i).f θ) (PP hL G x) := by
   obtain ⟨z, b, n, t, hz, h1⟩ := first_pos x h0
-  obtain ⟨i, m, t', h2⟩ := reach H z b n t h1 (hz ▸ hx)
+  obtain ⟨i, m, t', h2⟩ := reach H hL z b n t h1 (hz ▸ hx)
   rw [← hz] at h2
-  have hm : Long (mat C) (i :: t'.map Prod.fst) := hx.congr H (moves_braid h2)
-  have h3 := Eqv.of_moves (hL := hL) (G := G) H hS h2
+  have hm : Long C (i :: t'.map Prod.fst) := hx.congr (moves_braid h2)
+  have h3 := Eqv.of_moves (hL := hL) (G := G) hS h2
   obtain ⟨h4, h5⟩ := eqv_LU H h3 hx.1 hm.1
-  obtain ⟨y, hy, h6⟩ := lift_moves (H.long_braid (l := ((i, m) :: t').map Prod.fst) hm hx) ((i, m) :: t') rfl
-  have h7 := Eqv.of_moves (hL := hL) (G := G) H hS h6
+  obtain ⟨y, hy, h6⟩ := lift_moves hL (H.long_braid (l := ((i, m) :: t').map Prod.fst) hm hx) ((i, m) :: t') rfl
+  have h7 := Eqv.of_moves (hL := hL) (G := G) hS h6
   obtain ⟨h8, h9⟩ := eqv_LU H h7 hm.1 (by rw [hy]; exact hx.1)
   refine ⟨i, y, hy, by rw [h7.1, ← wtl_succ, h3.1], fun θ h => ?_⟩
   rw [h8, h7.1] at h
@@ -390,8 +454,8 @@ theorem lower {x : List (I × ℕ)} (hx : Long (mat C) (x.map Prod.fst)) (h0 : �
 
 omit hS in
 /-- The PBW monomial with all data zero is `1`. -/
-theorem PP_zero (x : List (I × ℕ)) (hx : Red (mat C) (x.map Prod.fst)) (h0 : ∀ p ∈ x, p.2 = 0) : PP hL G x = 1 := by
-  refine ι_injective r H.simply ?_
+theorem PP_zero (x : List (I × ℕ)) (hx : Red C (x.map Prod.fst)) (h0 : ∀ p ∈ x, p.2 = 0) : PP hL G x = 1 := by
+  refine ι_injective r hL ?_
   rw [ι_PP hL G H hx, map_one]
   clear hx
   induction x with
@@ -402,13 +466,13 @@ theorem PP_zero (x : List (I × ℕ)) (hx : Red (mat C) (x.map Prod.fst)) (h0 : 
     change dp _ _ 0 * T hL G i ((braidData hL G).mon x) = 1
     rw [ih fun p hp => h0 p (by simp [hp]), map_one, dp_zero, one_mul]
 
-/-- **Saito's theorem.** Let `C` be simply laced of finite type (`A`, `D`, `E` and sums), `K` a commutative ring, `q` a unit of `K`, and `S` a
+/-- **Saito's theorem.** Let `C` be of finite type without `G₂` (types `A` to `F` and sums), `K` a commutative ring, `q` a unit of `K`, and `S` a
 subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃_i` be Kashiwara's operators on `U_q^-(C)` and `w` a reduced word of the longest
 element. Then the PBW monomials of `w` are linearly independent and span `U_q^-(C)`, their `S`-span is `L(∞)`, and their classes modulo
 `q L(∞)` are the elements of `B(∞)`, each once.
 Cited result: arxiv-1606.01978v2#theorem:2.12 (part; missing:
-the types `B`, `C`, `F` and `G`) -/
-theorem saito [Nontrivial K] {w : List I} (hw : Long (mat C) w) : IsPBWCrystal hL G S k w := by
+the type `G`) -/
+theorem saito [Nontrivial K] {w : List I} (hw : Long C w) : IsPBWCrystal hL G S k w := by
   have hu : ∀ i n, IsUnit (qInt (q ^ C.d i) (n + 1)) := fun i => isUnit_qInt (hS.pow (C.d_pos i))
   have hB := PP_independent hL G H hu w hw.1
   let x₀ : Lab w := ⟨w.map fun i => (i, 0), by rw [List.map_map]; exact List.map_id w⟩
@@ -424,8 +488,8 @@ theorem saito [Nontrivial K] {w : List I} (hw : Long (mat C) w) : IsPBWCrystal h
     have hle : ∀ (m : List I) (μ : I → ℤ), ∀ u ∈ LU hL G S m μ, u ∈ span K (Set.range fun x : Lab m => PP hL G x.1) := fun m μ =>
       map_span (L' := (span K (Set.range fun x : Lab m => PP hL G x.1)).restrictScalars S) LinearMap.id
         (by rintro _ ⟨x, -, rfl⟩; exact subset_span ⟨x, rfl⟩)
-    obtain ⟨m, hm⟩ := H.exists_long (u := [i]) (H.red_snoc (l := []).2 ⟨red_nil, FinADE.e_nonneg i⟩)
-    have hm : Long (mat C) (i :: m) := hm
+    obtain ⟨m, hm⟩ := H.exists_long (u := [i]) (H.red_snoc (l := []).2 ⟨red_nil, PosDef.e_nonneg i⟩)
+    have hm : Long C (i :: m) := hm
     have hs : ∀ v ∈ span K (Set.range fun x : Lab (i :: m) => PP hL G x.1), 𝐅 i * v ∈ span K (Set.range fun x : Lab w => PP hL G x.1) := by
       intro v hv
       induction hv using span_induction with
@@ -498,16 +562,16 @@ theorem saito [Nontrivial K] {w : List I} (hw : Long (mat C) w) : IsPBWCrystal h
     obtain ⟨v, hv⟩ := key (ht (wtl C x)).toNat x rfl (by have := h0 x rfl; omega)
     exact ⟨v, hv⟩
 
-/-! ### Lemma 2.16 -/
+/-! ### Lemmas 2.16 and 2.17 -/
 
 /-- **Transition maps.** Let braid moves lead from the data `x` on a reduced word of the longest element to the data `y` on another one.
 Then the two PBW monomials give the same element of `B(∞)`, and no other data on the second word give it. -/
-theorem transition [Nontrivial K] {x y : List (I × ℕ)} (hx : Long (mat C) (x.map Prod.fst)) (h : Relation.ReflTransGen (Mv C) x y) :
+theorem transition [Nontrivial K] {x y : List (I × ℕ)} (hx : Long C (x.map Prod.fst)) (h : Relation.ReflTransGen (Mv C) x y) :
     cls S q (fun i => (k i).f) 1 (PP hL G y) = cls S q (fun i => (k i).f) 1 (PP hL G x) ∧ ∀ z : List (I × ℕ),
       z.map Prod.fst = y.map Prod.fst → cls S q (fun i => (k i).f) 1 (PP hL G z) = cls S q (fun i => (k i).f) 1 (PP hL G x) → z = y := by
-  have hy : Long (mat C) (y.map Prod.fst) := hx.congr H (moves_braid h)
+  have hy : Long C (y.map Prod.fst) := hx.congr (moves_braid h)
   have h1 : cls S q (fun i => (k i).f) 1 (PP hL G y) = cls S q (fun i => (k i).f) 1 (PP hL G x) := by
-    obtain ⟨z, hz, h2⟩ := (eqv_LU (S := S) H (Eqv.of_moves (hL := hL) (G := G) H hS h) hx.1 hy.1).2
+    obtain ⟨z, hz, h2⟩ := (eqv_LU (S := S) H (Eqv.of_moves (hL := hL) (G := G) hS h) hx.1 hy.1).2
     refine cls_eq_iff.2 ⟨z, ?_, h2⟩
     rw [← (saito (hL := hL) (G := G) H hS k hx).lattice]
     refine span_mono ?_ hz
@@ -515,27 +579,42 @@ theorem transition [Nontrivial K] {x y : List (I × ℕ)} (hx : Long (mat C) (x.
   refine ⟨h1, fun z hz h2 => ?_⟩
   exact congrArg Subtype.val ((saito (hL := hL) (G := G) H hS k hy).bijOn.injOn (x₁ := ⟨z, hz⟩) (x₂ := ⟨y, rfl⟩) trivial trivial (h2.trans h1.symm))
 
-/-- **Lemma 2.16, 2-term move**, for a reduced word of the longest element in types `A`, `D`, `E`: the data of two adjacent commuting letters
+/-- **Lemma 2.16, 2-term move**, for a reduced word of the longest element in types `A` to `F`: the data of two adjacent commuting letters
 are exchanged, and no other label changes.
 Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-the types `B`, `C`, `F` and `G`) -/
+the type `G`) -/
 theorem lemma_2_16_two [Nontrivial K] {a b z : List (I × ℕ)} {i j : I} (hij : i ≠ j) (h : C.A i j = 0) {m n : ℕ}
-    (hx : Long (mat C) ((a ++ [(i, m), (j, n)] ++ b).map Prod.fst)) (hz : z.map Prod.fst = (a ++ [(j, n), (i, m)] ++ b).map Prod.fst)
+    (hx : Long C ((a ++ [(i, m), (j, n)] ++ b).map Prod.fst)) (hz : z.map Prod.fst = (a ++ [(j, n), (i, m)] ++ b).map Prod.fst)
     (hc : cls S q (fun i => (k i).f) 1 (PP hL G z) = cls S q (fun i => (k i).f) 1 (PP hL G (a ++ [(i, m), (j, n)] ++ b))) :
     z = a ++ [(j, n), (i, m)] ++ b :=
   (transition H hS k hx (.single (Mv.two a b i j hij h m n))).2 z hz hc
 
-/-- **Lemma 2.16, 3-term move**, for a reduced word of the longest element in types `A`, `D`, `E`, with the formulas of the paper: the labels
-`(c₁, c₁₂, c₂)` of three letters `i, j, i` with `a_{ij} = −1` become `(c₂', c₁₂', c₁')` on `j, i, j`, and no other label changes.
+/-- **Lemma 2.16, 3-term move**, for a reduced word of the longest element in types `A` to `F`, with the formulas of the paper: the labels
+`(c₁, c₁₂, c₂)` of three letters `i, j, i` with a simple bond become `(c₂', c₁₂', c₁')` on `j, i, j`, and no other label changes.
 Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-the types `B`, `C`, `F` and `G`) -/
-theorem lemma_2_16_three [Nontrivial K] {a b z : List (I × ℕ)} {i j : I} (h : C.A i j = -1) {c₁ c₁₂ c₂ : ℕ}
-    (hx : Long (mat C) ((a ++ [(i, c₁), (j, c₁₂), (i, c₂)] ++ b).map Prod.fst))
+the type `G`) -/
+theorem lemma_2_16_three [Nontrivial K] {a b z : List (I × ℕ)} {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) {c₁ c₁₂ c₂ : ℕ}
+    (hx : Long C ((a ++ [(i, c₁), (j, c₁₂), (i, c₂)] ++ b).map Prod.fst))
     (hz : z.map Prod.fst = a.map Prod.fst ++ [j, i, j] ++ b.map Prod.fst)
     (hc : cls S q (fun i => (k i).f) 1 (PP hL G z) = cls S q (fun i => (k i).f) 1 (PP hL G (a ++ [(i, c₁), (j, c₁₂), (i, c₂)] ++ b))) :
     ∃ c₁' c₁₂' c₂' : ℕ, z = a ++ [(j, c₂'), (i, c₁₂'), (j, c₁')] ++ b ∧ (c₁' : ℤ) = max (c₁₂ : ℤ) (c₁ + c₁₂ - c₂) ∧
       (c₁₂' : ℤ) = min (c₁ : ℤ) c₂ ∧ (c₂' : ℤ) = max (c₁₂ : ℤ) (c₂ + c₁₂ - c₁) :=
-  ⟨_, _, _, (transition H hS k hx (.single (Mv.three a b i j h (c₁, c₁₂, c₂)))).2 z (by rw [hz]; simp) hc, A2.M_eq c₁ c₁₂ c₂⟩
+  ⟨_, _, _, (transition H hS k hx (.single (Mv.three a b i j h h' (c₁, c₁₂, c₂)))).2 z (by rw [hz]; simp) hc, A2.M_eq c₁ c₁₂ c₂⟩
+
+/-- **Lemma 2.17, 4-term move**, for a reduced word of the longest element in types `B`, `C`, `F`, with the formulas of the paper: let `i` be the
+long end of a double bond and `j` the short one. The labels `(c₁, c₁₂, c₁₂₂, c₂)` of four letters `i, j, i, j` become `(c₂', c₁₂₂', c₁₂', c₁')` on
+`j, i, j, i`, and no other label changes.
+Cited result: arxiv-1606.01978v2#lemma:2.17 -/
+theorem lemma_2_17_four [Nontrivial K] {a b z : List (I × ℕ)} {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) {c₁ c₁₂ c₁₂₂ c₂ : ℕ}
+    (hx : Long C ((a ++ [(i, c₁), (j, c₁₂), (i, c₁₂₂), (j, c₂)] ++ b).map Prod.fst))
+    (hz : z.map Prod.fst = a.map Prod.fst ++ [j, i, j, i] ++ b.map Prod.fst)
+    (hc : cls S q (fun i => (k i).f) 1 (PP hL G z)
+      = cls S q (fun i => (k i).f) 1 (PP hL G (a ++ [(i, c₁), (j, c₁₂), (i, c₁₂₂), (j, c₂)] ++ b))) :
+    let p₁ : ℤ := min (min ((c₁ : ℤ) + c₁₂) (c₁ + c₂)) (c₁₂₂ + c₂)
+    let p₂ : ℤ := min (min (2 * (c₁ : ℤ) + c₁₂) (2 * c₁ + c₂)) (2 * c₁₂₂ + c₂)
+    ∃ c₁' c₁₂' c₁₂₂' c₂' : ℕ, z = a ++ [(j, c₂'), (i, c₁₂₂'), (j, c₁₂'), (i, c₁')] ++ b ∧ (c₁' : ℤ) = c₁ + c₁₂ + c₁₂₂ - p₁ ∧
+      (c₁₂' : ℤ) = 2 * p₁ - p₂ ∧ (c₁₂₂' : ℤ) = p₂ - p₁ ∧ (c₂' : ℤ) = c₁₂ + 2 * c₁₂₂ + c₂ - p₂ :=
+  ⟨_, _, _, _, (transition H hS k hx (.single (Mv.four a b i j h h' (c₁, c₁₂, c₁₂₂, c₂)))).2 z (by rw [hz]; simp) hc, B2.M_eq c₁ c₁₂ c₁₂₂ c₂⟩
 
 end Main
 

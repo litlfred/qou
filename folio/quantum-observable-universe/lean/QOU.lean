@@ -835,6 +835,7 @@ import MathlibExt.Cluster.QuantumClusterFunctor
 import MathlibExt.ChartCell
 import MathlibExt.ChartCellGood
 import MathlibExt.DimensionZero
+import MathlibExt.DualFamily
 import MathlibExt.CoefficientChange
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
@@ -2440,6 +2441,8 @@ import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.EdgeCrushing
 import QOU.Core.ExactJetRemainders
+import QOU.Core.HermitianCone
+import QOU.Core.HermitianFrame
 import QOU.Core.IdealGluingCyclesMap
 import QOU.Core.InvolutionReturn
 import QOU.Core.KerovTransitionFormula
@@ -6671,6 +6674,21 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TriangleVertexStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCocompact
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCompact
 import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
+import QOU.Transcendental.MassTheory.IdealTetSimplex
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ContinuousLift
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ContinuousOnToPt
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ExistsFrames
+import QOU.Transcendental.MassTheory.IdealTetSimplex.FaceFormsDual
+import QOU.Transcendental.MassTheory.IdealTetSimplex.FigureEightDiagramIsHyperbolic
+import QOU.Transcendental.MassTheory.IdealTetSimplex.FrameHomeo
+import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedSimplicesIsHyperbolic
+import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedTetsHomeomorph
+import QOU.Transcendental.MassTheory.IdealTetSimplex.IsHyperbolicOfHomeomorph
+import QOU.Transcendental.MassTheory.IdealTetSimplex.LiftToPt
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPt
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPtHermAct
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPtMem
+import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPtSmulLift
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneySubsetUpperHalfSpace
@@ -8466,6 +8484,7 @@ import BraidKnotOctonion.Topology.OneLoop.OhtsukiTakata
 import BraidKnotOctonion.Topology.OneLoop.OneLoopInvariant
 import BraidKnotOctonion.Topology.OneLoop.Pivot
 import BraidKnotOctonion.MurphySimpleAnyRing
+import BraidKnotOctonion.MurphyCrystal
 import QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm

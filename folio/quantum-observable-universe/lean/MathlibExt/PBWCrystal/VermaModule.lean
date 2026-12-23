@@ -3,7 +3,7 @@ import MathlibExt.PBWCrystal.LusztigAction
 /-!
 # The negative half inside the quantum group, and Kashiwara's `e'_i`
 
-Let the Cartan matrix `C` be simply laced (`Simply`), and `U = U_q^-(C)` over a commutative ring `K`.
+Let the Cartan matrix `C` have only simple and double bonds (`Laced`), and `U = U_q^-(C)` over a commutative ring `K`.
 
 * `der`: a linear map `d` on `U` with `d(1) = 0` and `d(F_j x) = χ_j F_j d(x) + δ_{ij} D(x)` exists when `D` satisfies
   three identities (`Der`) that say that the quantum Serre relations are respected. The proof is the usual one:
@@ -23,21 +23,6 @@ open UqMinus UqSl2Mod
 
 variable {I : Type*} [DecidableEq I] (C : SymmCartan I) {K : Type*} [CommRing K] (q : Kˣ) (r : I → K)
 
-/-- All bonds are simple. -/
-def Simply : Prop := ∀ i j, i ≠ j → C.A i j = 0 ∨ C.A i j = -1
-
-variable {C}
-
-omit [DecidableEq I] in
-theorem Simply.bond (hC : Simply C) {i j : I} (h : C.A i j = -1) : C.A j i = -1 ∧ C.d j = C.d i := by
-  have h1 := C.symm i j
-  have h2 := C.d_pos i
-  rcases hC j i (ne_of h (by norm_num)).symm with h3 | h3
-  · rw [zero_symm h3] at h; omega
-  · rw [h, h3] at h1; exact ⟨h3, by omega⟩
-
-variable (C)
-
 /-! ### Characters -/
 
 /-- `q^{−(α_i, α_j)}`, as a unit. -/
@@ -55,6 +40,12 @@ omit [DecidableEq I] in
 theorem chiU_one {i j : I} (h : C.A i j = -1) : (chiU C q i j : K) = ((q ^ C.d i : Kˣ) : K) := by
   rw [chiU, h, mul_neg, mul_one, neg_neg, zpow_natCast]
 omit [DecidableEq I] in
+theorem chiU_two {i j : I} (h : C.A i j = -2) : (chiU C q i j : K) = ((q ^ C.d i : Kˣ) : K) ^ 2 := by
+  have : -((C.d i : ℤ) * -2) = ((C.d i * 2 : ℕ) : ℤ) := by push_cast; ring
+  rw [chiU, h, this, zpow_natCast, pow_mul]; push_cast; rfl
+omit [DecidableEq I] in
+theorem chiU_symm (i j : I) : chiU C q i j = chiU C q j i := by rw [chiU, chiU, C.symm]
+omit [DecidableEq I] in
 theorem chiU_inv_self (i : I) : (((chiU C q i i)⁻¹ : Kˣ) : K) = ((q ^ C.d i : Kˣ) : K) ^ 2 := by
   have h := chiU_self (C := C) (q := q) i
   rw [pp, ← Units.val_pow_eq_pow_val] at h
@@ -64,6 +55,11 @@ theorem chiU_inv_zero {i j : I} (h : C.A i j = 0) : (((chiU C q i j)⁻¹ : Kˣ)
 omit [DecidableEq I] in
 theorem chiU_inv_one {i j : I} (h : C.A i j = -1) : (((chiU C q i j)⁻¹ : Kˣ) : K) = pp C q i := by
   rw [Units.ext (chiU_one h)]
+
+omit [DecidableEq I] in
+theorem chiU_inv_two {i j : I} (h : C.A i j = -2) : (((chiU C q i j)⁻¹ : Kˣ) : K) = pp C q i ^ 2 := by
+  have h1 : chiU C q i j = (q ^ C.d i) ^ 2 := Units.ext (by rw [chiU_two h]; push_cast; rfl)
+  rw [h1, pp, ← inv_pow, Units.val_pow_eq_pow_val]
 
 /-! ### Skew derivations -/
 
@@ -75,6 +71,10 @@ theorem F_comm {i j : I} (h : C.A i j = 0) : 𝐅 i * 𝐅 j = 𝐅 j * 𝐅 i :
 omit [DecidableEq I] in
 theorem F_serre {i j : I} (h : C.A i j = -1) : S (pp C q i) (𝐅 i) (𝐅 j) = 0 :=
   (ser_one h _ _).1 (UqMinus.serre C q (ne_of h (by norm_num)))
+
+omit [DecidableEq I] in
+theorem F_serre4 {i j : I} (h : C.A i j = -2) : S4 (pp C q i) (𝐅 i) (𝐅 j) = 0 :=
+  (ser_two h _ _).1 (UqMinus.serre C q (ne_of h (by norm_num)))
 
 /-- The operator `(a, b) ↦ (χ x a + D b, x b)` on `U × U`. -/
 def dbl {A : Type*} [Ring A] [Algebra K A] (χ : K) (D : A →ₗ[K] A) (x : A) : Module.End K (A × A) :=
@@ -90,12 +90,23 @@ structure Der (i : I) (χ : I → K) (D : U →ₗ[K] U) : Prop where
   one : ∀ k, C.A i k = -1 → ∀ v, pp C q i • (D (𝐅 i * (𝐅 k * v)) + χ i • (𝐅 i * D (𝐅 k * v)))
     - (1 + pp C q i ^ 2) • (D (𝐅 k * (𝐅 i * v)) + (χ i * χ k) • (𝐅 i * (𝐅 k * D v)))
     + (pp C q i * χ k) • (𝐅 k * D (𝐅 i * v) + χ i • (𝐅 k * (𝐅 i * D v))) = 0
+  two : ∀ k, C.A i k = -2 → ∀ v,
+    pp C q i ^ 2 • (D (𝐅 i * (𝐅 i * (𝐅 k * v))) + χ i • (𝐅 i * D (𝐅 i * (𝐅 k * v))) + χ i ^ 2 • (𝐅 i * (𝐅 i * D (𝐅 k * v))))
+    - (1 + pp C q i ^ 2 + pp C q i ^ 4) • (D (𝐅 i * (𝐅 k * (𝐅 i * v))) + χ i • (𝐅 i * D (𝐅 k * (𝐅 i * v)))
+      + (χ i ^ 2 * χ k) • (𝐅 i * (𝐅 i * (𝐅 k * D v))))
+    + (1 + pp C q i ^ 2 + pp C q i ^ 4) • (D (𝐅 k * (𝐅 i * (𝐅 i * v))) + (χ i * χ k) • (𝐅 i * (𝐅 k * D (𝐅 i * v)))
+      + (χ i ^ 2 * χ k) • (𝐅 i * (𝐅 k * (𝐅 i * D v))))
+    - (pp C q i ^ 2 * χ k) • (𝐅 k * D (𝐅 i * (𝐅 i * v)) + χ i • (𝐅 k * (𝐅 i * D (𝐅 i * v)))
+      + χ i ^ 2 • (𝐅 k * (𝐅 i * (𝐅 i * D v)))) = 0
   back : ∀ j, C.A j i = -1 → ∀ v, (pp C q j * χ j ^ 2) • (𝐅 j * (𝐅 j * D v))
     - ((1 + pp C q j ^ 2) * χ j) • (𝐅 j * D (𝐅 j * v)) + pp C q j • D (𝐅 j * (𝐅 j * v)) = 0
+  back2 : ∀ j, C.A j i = -2 → ∀ v, (pp C q j ^ 2 * χ j ^ 3) • (𝐅 j * (𝐅 j * (𝐅 j * D v)))
+    - ((1 + pp C q j ^ 2 + pp C q j ^ 4) * χ j ^ 2) • (𝐅 j * (𝐅 j * D (𝐅 j * v)))
+    + ((1 + pp C q j ^ 2 + pp C q j ^ 4) * χ j) • (𝐅 j * D (𝐅 j * (𝐅 j * v))) - pp C q j ^ 2 • D (𝐅 j * (𝐅 j * (𝐅 j * v))) = 0
 
-theorem Der.serre (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) (j k : I) (hjk : j ≠ k) :
+theorem Der.serre (hC : Laced C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) (j k : I) (hjk : j ≠ k) :
     serreElt C q j k (dbl (χ j) (if i = j then D else 0) (𝐅 j)) (dbl (χ k) (if i = k then D else 0) (𝐅 k)) = 0 := by
-  rcases hC j k hjk with h0 | h0
+  rcases hC.entry j k hjk with h0 | h0 | ⟨h0, -⟩
   · rw [ser_zero h0]
     have hc := F_comm (q := q) h0
     refine LinearMap.ext fun ⟨u, v⟩ => ?_
@@ -139,14 +150,37 @@ theorem Der.serre (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h 
     · simp only [if_neg hj, if_neg hk, LinearMap.zero_apply, add_zero, mul_smul_comm]
       linear_combination (norm := module) (χ j ^ 2 * χ k) • hu
 
+  · rw [ser_two h0]
+    have hc := F_serre4 (q := q) h0
+    refine LinearMap.ext fun ⟨u, v⟩ => ?_
+    have hu := congrArg (· * u) hc
+    have hv := congrArg (· * v) hc
+    simp only [S4, sub_mul, add_mul, smul_mul_assoc, mul_assoc, zero_mul] at hu hv
+    simp only [S4, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, dbl_apply,
+      LinearMap.zero_apply]
+    refine Prod.ext ?_ hv
+    simp only [Prod.fst_add, Prod.fst_sub, Prod.smul_fst, Prod.fst_zero]
+    by_cases hj : i = j
+    · subst hj
+      have := h.two k h0 v
+      simp only [if_true, if_neg hjk, LinearMap.zero_apply, add_zero, mul_add, mul_smul_comm] at this ⊢
+      linear_combination (norm := module) (χ i ^ 3 * χ k) • hu + this
+    by_cases hk : i = k
+    · subst hk
+      have := h.back2 j h0 v
+      simp only [if_true, if_neg hj, LinearMap.zero_apply, add_zero, mul_add, mul_smul_comm] at this ⊢
+      linear_combination (norm := module) (χ j ^ 3 * χ i) • hu + this
+    · simp only [if_neg hj, if_neg hk, LinearMap.zero_apply, add_zero, mul_smul_comm]
+      linear_combination (norm := module) (χ j ^ 3 * χ k) • hu
+
 /-- The skew derivation. -/
-noncomputable def der (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) : U →ₗ[K] U :=
+noncomputable def der (hC : Laced C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) : U →ₗ[K] U :=
   LinearMap.fst K _ _ ∘ₗ LinearMap.applyₗ (0, 1) ∘ₗ
     (UqMinus.lift C q (fun j => dbl (χ j) (if i = j then D else 0) (𝐅 j)) (h.serre hC)).toLinearMap
 
-theorem der_one (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) : der hC h 1 = 0 := by simp [der]
+theorem der_one (hC : Laced C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) : der hC h 1 = 0 := by simp [der]
 
-theorem der_F_mul (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) (j : I) (x : U) :
+theorem der_F_mul (hC : Laced C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h : Der i χ D) (j : I) (x : U) :
     der hC h (𝐅 j * x) = χ j • (𝐅 j * der hC h x) + if i = j then D x else 0 := by
   have key : (LinearMap.snd K _ _ ∘ₗ LinearMap.applyₗ (0, 1) ∘ₗ (UqMinus.lift C q
       (fun j => dbl (χ j) (if i = j then D else 0) (𝐅 j)) (h.serre hC)).toLinearMap) = LinearMap.id := by
@@ -165,23 +199,34 @@ theorem der_F_mul (hC : Simply C) {i : I} {χ : I → K} {D : U →ₗ[K] U} (h 
 /-! ### Kashiwara's `e'_i` -/
 
 omit [DecidableEq I] in
-theorem der_eK (hC : Simply C) (i : I) : Der (C := C) (q := q) i (fun j => (chiU C q i j : K)) LinearMap.id where
+theorem der_eK (i : I) : Der (C := C) (q := q) i (fun j => (chiU C q i j : K)) LinearMap.id where
   zero k h v := by simp [chiU_zero h]
   one k h v := by
     have hq := q_pp (C := C) (q := q) i
     simp only [LinearMap.id_apply, chiU_self, chiU_one h]
     linear_combination (norm := module) (1 + pp C q i ^ 2) • (hq • (𝐅 k * (𝐅 i * v))) - ((1 + pp C q i ^ 2) * pp C q i) • (hq • (𝐅 i * (𝐅 k * v)))
-  back j h v := by
+  two k h v := by
     have hq := q_pp (C := C) (q := q) i
-    obtain ⟨h1, h2⟩ := hC.bond h
-    simp only [LinearMap.id_apply, chiU_one h1, ← pp_eq h2]
-    linear_combination (norm := module) (((q ^ C.d i : Kˣ) : K) - pp C q i) • (hq • (𝐅 j * (𝐅 j * v)))
+    simp only [LinearMap.id_apply, chiU_self, chiU_two h]
+    generalize ((q ^ C.d i : Kˣ) : K) = u at *
+    generalize pp C q i = p at *
+    linear_combination (norm := module) (-u*p^7 - u*p^5 - u*p^3 - p^6 - p^4 - p^2) • (hq • (𝐅 i * (𝐅 i * (𝐅 k * v)))) + (u*p^7 + 2*u*p^5 + 2*u*p^3 + u*p + p^6 + 2*p^4 + 2*p^2 + 1) • (hq • (𝐅 i * (𝐅 k * (𝐅 i * v)))) + (-u*p^5 - u*p^3 - u*p - p^4 - p^2 - 1) • (hq • (𝐅 k * (𝐅 i * (𝐅 i * v))))
+  back j h v := by
+    have hq := q_pp (C := C) (q := q) j
+    simp only [LinearMap.id_apply, chiU_symm i j, chiU_one h]
+    linear_combination (norm := module) (((q ^ C.d j : Kˣ) : K) - pp C q j) • (hq • (𝐅 j * (𝐅 j * v)))
+  back2 j h v := by
+    have hq := q_pp (C := C) (q := q) j
+    simp only [LinearMap.id_apply, chiU_symm i j, chiU_two h]
+    generalize ((q ^ C.d j : Kˣ) : K) = u at *
+    generalize pp C q j = p at *
+    linear_combination (norm := module) (u^5*p + u^4 - u^3*p^3 - u^3*p - u^2*p^2 - u^2 + u*p^3 + p^2) • (hq • (𝐅 j * (𝐅 j * (𝐅 j * v))))
 
 /-- **Kashiwara's `e'_i`**: `e'_i(1) = 0` and `e'_i(F_j x) = δ_{ij} x + q^{−(α_i, α_j)} F_j e'_i(x)`. -/
-noncomputable def eK (hC : Simply C) (i : I) : U →ₗ[K] U := der hC (der_eK (q := q) hC i)
+noncomputable def eK (hC : Laced C) (i : I) : U →ₗ[K] U := der hC (der_eK (q := q) i)
 
-theorem eK_one (hC : Simply C) (i : I) : eK (q := q) hC i 1 = 0 := der_one _ _
-theorem eK_F_mul (hC : Simply C) (i j : I) (x : U) :
+theorem eK_one (hC : Laced C) (i : I) : eK (q := q) hC i 1 = 0 := der_one _ _
+theorem eK_F_mul (hC : Laced C) (i j : I) (x : U) :
     eK hC i (𝐅 j * x) = (if i = j then x else 0) + (chiU C q i j : K) • (𝐅 j * eK hC i x) := by
   rw [eK, der_F_mul, add_comm]; rfl
 
@@ -264,7 +309,7 @@ theorem kO_hV (i j : I) : kO C q i * hV C q r j = hV C q r j * kO C q i := by
   simp only [hV, Module.End.mul_apply, LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, h1, h2]
 
 omit [DecidableEq I] in
-theorem der_eV (hC : Simply C) (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
+theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
   zero k h v := by
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_zero h, chiU_inv_zero h, mul_smul_comm, mul_sub,
       one_smul]
@@ -279,29 +324,46 @@ theorem der_eV (hC : Simply C) (i : I) : Der (C := C) (q := q) i (fun _ => 1) (h
     linear_combination (norm := module) (r i * (1 + p ^ 2)) • (hq • (𝐅 i * (𝐅 k * a)))
       - (r i * p * (1 + p ^ 2)) • (hq • (𝐅 k * (𝐅 i * a)))
       - (r i * (u * p + 1)) • (hq • (𝐅 i * (𝐅 k * b))) + (r i * p * (u * p + 1)) • (hq • (𝐅 k * (𝐅 i * b)))
-  back j h v := by
+  two k h v := by
     have hq := q_pp (C := C) (q := q) i
-    obtain ⟨h1, h2⟩ := hC.bond h
-    simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_one h1, chiU_inv_one h1, ← pp_eq h2,
-      mul_smul_comm, mul_sub]
+    simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_two h, chiU_inv_two h, chiU_self,
+      chiU_inv_self, mul_smul_comm, mul_sub]
     generalize kO C q i v = a
     generalize lO C q i v = b
     generalize ((q ^ C.d i : Kˣ) : K) = u at *
     generalize pp C q i = p at *
+    linear_combination (norm := module) (u*p^5*r i + u*p^3*r i + u*p*r i + p^4*r i + p^2*r i + r i) • (hq • (𝐅 i * (𝐅 i * (𝐅 k * a)))) + (-u^3*p^3*r i - u^2*p^2*r i - u*p^3*r i - u*p*r i - p^2*r i - r i) • (hq • (𝐅 i * (𝐅 i * (𝐅 k * b)))) + (-u*p^7*r i - 2*u*p^5*r i - 2*u*p^3*r i - u*p*r i - p^6*r i - 2*p^4*r i - 2*p^2*r i - r i) • (hq • (𝐅 i * (𝐅 k * (𝐅 i * a)))) + (u^3*p^5*r i + u^3*p^3*r i + u^3*p*r i + u^2*p^4*r i + u^2*p^2*r i + u^2*r i + u*p^5*r i + u*p^3*r i + u*p*r i + p^4*r i + p^2*r i + r i) • (hq • (𝐅 i * (𝐅 k * (𝐅 i * b)))) + (u*p^7*r i + u*p^5*r i + u*p^3*r i + p^6*r i + p^4*r i + p^2*r i) • (hq • (𝐅 k * (𝐅 i * (𝐅 i * a)))) + (-u^3*p^5*r i - u^3*p^3*r i - u^2*p^4*r i - u^2*p^2*r i - u*p^3*r i - p^2*r i) • (hq • (𝐅 k * (𝐅 i * (𝐅 i * b))))
+  back j h v := by
+    have hq := q_pp (C := C) (q := q) j
+    simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_symm i j, chiU_one h, chiU_inv_one h,
+      mul_smul_comm, mul_sub]
+    generalize kO C q i v = a
+    generalize lO C q i v = b
+    generalize ((q ^ C.d j : Kˣ) : K) = u at *
+    generalize pp C q j = p at *
     linear_combination (norm := module) (r i * (u - p)) • (hq • (𝐅 j * (𝐅 j * a)))
+  back2 j h v := by
+    have hq := q_pp (C := C) (q := q) j
+    simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_symm i j, chiU_two h, chiU_inv_two h,
+      mul_smul_comm, mul_sub]
+    generalize kO C q i v = a
+    generalize lO C q i v = b
+    generalize ((q ^ C.d j : Kˣ) : K) = u at *
+    generalize pp C q j = p at *
+    linear_combination (norm := module) (-u^5*p*r i - u^4*r i + u^3*p^3*r i + u^3*p*r i + u^2*p^2*r i + u^2*r i - u*p^3*r i - p^2*r i) • (hq • (𝐅 j * (𝐅 j * (𝐅 j * a))))
 
 variable (q) in
 /-- The action of `E_i`. -/
-noncomputable def eV (hC : Simply C) (i : I) : Module.End K U := der hC (der_eV r hC i)
+noncomputable def eV (hC : Laced C) (i : I) : Module.End K U := der hC (der_eV r i)
 
-theorem eV_one (hC : Simply C) (i : I) : eV q r hC i 1 = 0 := der_one _ _
-theorem eV_F (hC : Simply C) (i j : I) (x : U) :
+theorem eV_one (hC : Laced C) (i : I) : eV q r hC i 1 = 0 := der_one _ _
+theorem eV_F (hC : Laced C) (i j : I) (x : U) :
     eV q r hC i (𝐅 j * x) = 𝐅 j * eV q r hC i x + if i = j then hV C q r i x else 0 := by
   rw [eV, der_F_mul, one_smul]
 
 variable (q) in
 /-- The operators of the Verma module. -/
-noncomputable def gV (hC : Simply C) : Gens I (Module.End K U) := ⟨eV q r hC, fun i => LinearMap.mulLeft K (𝐅 i), kV C q⟩
+noncomputable def gV (hC : Laced C) : Gens I (Module.End K U) := ⟨eV q r hC, fun i => LinearMap.mulLeft K (𝐅 i), kV C q⟩
 
 section SerreE
 
@@ -333,9 +395,34 @@ theorem S_comm_two (hu : u * p = 1) (h1 : y * f = f * y + c • (k - l)) (h2 : x
   simp only [S, add_mul, sub_mul, mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, h1, h2, h3, h4, e1, e2, e3, e4]
   linear_combination (norm := module) -(c * (u - p)) • (hu • (x * (x * l)))
 
+theorem S4_comm_one (hu : u * p = 1) (h1 : x * f = f * x + c • (k - l)) (h2 : y * f = f * y)
+    (h3 : k * x = u ^ 2 • (x * k)) (h4 : l * x = p ^ 2 • (x * l)) (h5 : k * y = p ^ 2 • (y * k)) (h6 : l * y = u ^ 2 • (y * l)) :
+    S4 p x y * f = f * S4 p x y := by
+  have e1 : ∀ z, x * (f * z) = f * (x * z) + c • (k * z - l * z) := fun z => by
+    rw [← mul_assoc, h1, add_mul, smul_mul_assoc, sub_mul, mul_assoc]
+  have e2 : ∀ z, y * (f * z) = f * (y * z) := fun z => by rw [← mul_assoc, h2, mul_assoc]
+  have e3 : ∀ z, k * (x * z) = u ^ 2 • (x * (k * z)) := fun z => by rw [← mul_assoc, h3, smul_mul_assoc, mul_assoc]
+  have e4 : ∀ z, l * (x * z) = p ^ 2 • (x * (l * z)) := fun z => by rw [← mul_assoc, h4, smul_mul_assoc, mul_assoc]
+  have e5 : ∀ z, k * (y * z) = p ^ 2 • (y * (k * z)) := fun z => by rw [← mul_assoc, h5, smul_mul_assoc, mul_assoc]
+  have e6 : ∀ z, l * (y * z) = u ^ 2 • (y * (l * z)) := fun z => by rw [← mul_assoc, h6, smul_mul_assoc, mul_assoc]
+  simp only [S4, add_mul, sub_mul, mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, h1, h2, h3, h4, h5, h6, e1, e2,
+    e3, e4, e5, e6]
+  linear_combination (norm := module) (u^3*p^3*c + u^2*p^2*c + u*p^3*c + u*p*c + p^2*c + c) • (hu • (x * (x * (y * k)))) + (-u*p^5*c - u*p^3*c - u*p*c - p^4*c - p^2*c - c) • (hu • (x * (x * (y * l)))) + (-u^3*p^5*c - u^3*p^3*c - u^3*p*c - u^2*p^4*c - u^2*p^2*c - u^2*c - u*p^5*c - u*p^3*c - u*p*c - p^4*c - p^2*c - c) • (hu • (x * (y * (x * k)))) + (u*p^7*c + 2*u*p^5*c + 2*u*p^3*c + u*p*c + p^6*c + 2*p^4*c + 2*p^2*c + c) • (hu • (x * (y * (x * l)))) + (u^3*p^5*c + u^3*p^3*c + u^2*p^4*c + u^2*p^2*c + u*p^3*c + p^2*c) • (hu • (y * (x * (x * k)))) + (-u*p^7*c - u*p^5*c - u*p^3*c - p^6*c - p^4*c - p^2*c) • (hu • (y * (x * (x * l))))
+
+theorem S4_comm_two (hu : u * p = 1) (h1 : y * f = f * y + c • (k - l)) (h2 : x * f = f * x)
+    (h3 : k * x = p ^ 2 • (x * k)) (h4 : l * x = u ^ 2 • (x * l)) :
+    S4 p x y * f = f * S4 p x y := by
+  have e1 : ∀ z, y * (f * z) = f * (y * z) + c • (k * z - l * z) := fun z => by
+    rw [← mul_assoc, h1, add_mul, smul_mul_assoc, sub_mul, mul_assoc]
+  have e2 : ∀ z, x * (f * z) = f * (x * z) := fun z => by rw [← mul_assoc, h2, mul_assoc]
+  have e3 : ∀ z, k * (x * z) = p ^ 2 • (x * (k * z)) := fun z => by rw [← mul_assoc, h3, smul_mul_assoc, mul_assoc]
+  have e4 : ∀ z, l * (x * z) = u ^ 2 • (x * (l * z)) := fun z => by rw [← mul_assoc, h4, smul_mul_assoc, mul_assoc]
+  simp only [S4, add_mul, sub_mul, mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, h1, h2, h3, h4, e1, e2, e3, e4]
+  linear_combination (norm := module) (u^5*p*c + u^4*c - u^3*p^3*c - u^3*p*c - u^2*p^2*c - u^2*c + u*p^3*c + p^2*c) • (hu • (x * (x * (x * l))))
+
 end SerreE
 
-theorem k_eV (hC : Simply C) (i j : I) : Wt (kV C q i) (chiU C q i j)⁻¹ (eV q r hC j) := by
+theorem k_eV (hC : Laced C) (i j : I) : Wt (kV C q i) (chiU C q i j)⁻¹ (eV q r hC j) := by
   refine linear_ext C q ?_ fun m x hx => ?_
   · change kO C q i (eV q r hC j 1) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r hC j (kO C q i 1)
     rw [eV_one, kO_one, map_zero, map_smul, eV_one, smul_zero, smul_zero]
@@ -353,13 +440,13 @@ theorem k_eV (hC : Simply C) (i j : I) : Wt (kV C q i) (chiU C q i j)⁻¹ (eV q
       simp only [mul_smul_comm, map_zero, add_zero]
       rw [smul_comm]
 
-theorem ef_eV (hC : Simply C) (i j : I) : eV q r hC i * LinearMap.mulLeft K (𝐅 j) =
+theorem ef_eV (hC : Laced C) (i j : I) : eV q r hC i * LinearMap.mulLeft K (𝐅 j) =
     LinearMap.mulLeft K (𝐅 j) * eV q r hC i + if i = j then hV C q r i else 0 := by
   refine LinearMap.ext fun x => ?_
   simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.mulLeft_apply, eV_F]
   split_ifs <;> rfl
 
-theorem serre_eV (hC : Simply C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV q r hC i) (eV q r hC j) = 0 := by
+theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV q r hC i) (eV q r hC j) = 0 := by
   -- an element that commutes with all `F_m` and kills `1` is zero
   have key : ∀ Z : Module.End K U, Z 1 = 0 → (∀ m, Z * LinearMap.mulLeft K (𝐅 m) = LinearMap.mulLeft K (𝐅 m) * Z) → Z = 0 := by
     intro Z h1 h2
@@ -376,7 +463,7 @@ theorem serre_eV (hC : Simply C) (i j : I) (hij : i ≠ j) : serreElt C q i j (e
     rwa [if_pos rfl] at this
   have hne : ∀ a b, a ≠ b → eV q r hC a * LinearMap.mulLeft K (𝐅 b) = LinearMap.mulLeft K (𝐅 b) * eV q r hC a := fun a b h => by
     rw [ef_eV, if_neg h, add_zero]
-  rcases hC i j hij with h | h
+  rcases hC.entry i j hij with h | h | ⟨h, -⟩
   · rw [ser_zero h, ← sub_eq_zero]
     have h' := zero_symm h
     have c0 : ∀ a b, C.A a b = 0 → ∀ x, hV C q r a (eV q r hC b x) = eV q r hC b (hV C q r a x) := fun a b h x => by
@@ -397,7 +484,6 @@ theorem serre_eV (hC : Simply C) (i j : I) (hij : i ≠ j) : serreElt C q i j (e
         rw [if_pos rfl, if_pos rfl, if_neg hij, if_neg hij, map_zero, c0 j i h']; abel
       · rw [if_neg h1, if_neg h1, if_neg h2, if_neg h2, map_zero, map_zero]; abel
   · rw [ser_one h]
-    obtain ⟨h', hd⟩ := hC.bond h
     have hq := q_pp (C := C) (q := q) i
     refine key _ ?_ fun m => ?_
     · change pp C q i • eV q r hC i (eV q r hC i (eV q r hC j 1)) - (1 + pp C q i ^ 2) • eV q r hC i (eV q r hC j (eV q r hC i 1))
@@ -409,11 +495,27 @@ theorem serre_eV (hC : Simply C) (i j : I) (hij : i ≠ j) : serreElt C q i j (e
         (by rw [hk, chiU_inv_one h]) (by rw [hl, chiU_one h])
     by_cases hj : j = m
     · subst hj
-      exact S_comm_two hq (hself j) (hne i j hij) (by rw [hk, chiU_inv_one h', pp_eq hd]) (by rw [hl, chiU_one h', hd])
+      exact S_comm_two hq (hself j) (hne i j hij) (by rw [hk, chiU_symm, chiU_inv_one h]) (by rw [hl, chiU_symm, chiU_one h])
     · exact S_comm_two (c := (0 : K)) (k := (0 : Module.End K U)) (l := (0 : Module.End K U)) hq (by rw [hne j m hj]; simp) (hne i m hi) (by simp) (by simp)
+  · rw [ser_two h]
+    have hq := q_pp (C := C) (q := q) i
+    refine key _ ?_ fun m => ?_
+    · change pp C q i ^ 2 • eV q r hC i (eV q r hC i (eV q r hC i (eV q r hC j 1)))
+        - (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r hC i (eV q r hC i (eV q r hC j (eV q r hC i 1)))
+        + (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r hC i (eV q r hC j (eV q r hC i (eV q r hC i 1)))
+        - pp C q i ^ 2 • eV q r hC j (eV q r hC i (eV q r hC i (eV q r hC i 1))) = 0
+      simp only [eV_one, map_zero, smul_zero, sub_zero, add_zero]
+    by_cases hi : i = m
+    · subst hi
+      exact S4_comm_one hq (hself i) (hne j i hij.symm) (by rw [hk, chiU_inv_self]) (by rw [hl, chiU_self])
+        (by rw [hk, chiU_inv_two h]) (by rw [hl, chiU_two h])
+    by_cases hj : j = m
+    · subst hj
+      exact S4_comm_two hq (hself j) (hne i j hij) (by rw [hk, chiU_symm, chiU_inv_two h]) (by rw [hl, chiU_symm, chiU_two h])
+    · exact S4_comm_two (c := (0 : K)) (k := (0 : Module.End K U)) (l := (0 : Module.End K U)) hq (by rw [hne j m hj]; simp) (hne i m hi) (by simp) (by simp)
 
 /-- **The Verma module of highest weight `−ρ`** is a module over the quantum group. -/
-theorem isUq_gV (hC : Simply C) : IsUq (A := Module.End K (UqMinus C q)) C q r (gV q r hC) where
+theorem isUq_gV (hC : Laced C) : IsUq (A := Module.End K (UqMinus C q)) C q r (gV q r hC) where
   kk i j := kV_comm i j
   ke i j := by
     have := k_eV (q := q) r hC i j
@@ -431,13 +533,13 @@ theorem isUq_gV (hC : Simply C) : IsUq (A := Module.End K (UqMinus C q)) C q r (
 
 variable (q) in
 /-- The Verma module. -/
-noncomputable def verma (hC : Simply C) : UqG C q r →ₐ[K] Module.End K U := UqG.lift (isUq_gV r hC)
+noncomputable def verma (hC : Laced C) : UqG C q r →ₐ[K] Module.End K U := UqG.lift (isUq_gV r hC)
 
-theorem verma_F (hC : Simply C) (i : I) : verma q r hC ((UqG.gen C q r).f i) = LinearMap.mulLeft K (𝐅 i) :=
+theorem verma_F (hC : Laced C) (i : I) : verma q r hC ((UqG.gen C q r).f i) = LinearMap.mulLeft K (𝐅 i) :=
   congrFun (congrArg Gens.f (UqG.map_lift (isUq_gV r hC))) i
-theorem verma_E (hC : Simply C) (i : I) : verma q r hC ((UqG.gen C q r).e i) = eV q r hC i :=
+theorem verma_E (hC : Laced C) (i : I) : verma q r hC ((UqG.gen C q r).e i) = eV q r hC i :=
   congrFun (congrArg Gens.e (UqG.map_lift (isUq_gV r hC))) i
-theorem verma_K (hC : Simply C) (i : I) : verma q r hC (((UqG.gen C q r).k i)⁻¹ : (UqG C q r)ˣ) = lO C q i :=
+theorem verma_K (hC : Laced C) (i : I) : verma q r hC (((UqG.gen C q r).k i)⁻¹ : (UqG C q r)ˣ) = lO C q i :=
   congrArg (fun u : (Module.End K U)ˣ => ((u⁻¹ : (Module.End K U)ˣ) : Module.End K U))
     (congrFun (congrArg Gens.k (UqG.map_lift (isUq_gV r hC))) i)
 
@@ -449,13 +551,13 @@ noncomputable def ι : U →ₐ[K] UqG C q r := UqMinus.lift C q (UqG.gen C q r)
 
 @[simp] theorem ι_F (i : I) : ι C q r (𝐅 i) = (UqG.gen C q r).f i := lift_F ..
 
-theorem verma_ι (hC : Simply C) (x : U) : verma q r hC (ι C q r x) = LinearMap.mulLeft K x := by
+theorem verma_ι (hC : Laced C) (x : U) : verma q r hC (ι C q r x) = LinearMap.mulLeft K x := by
   have : (verma q r hC).comp (ι C q r) = Algebra.lmul K U := UqMinus.hom_ext C q fun i => by
     rw [AlgHom.comp_apply, ι_F, verma_F]; rfl
   exact AlgHom.congr_fun this x
 
 /-- **`U_q^-` embeds in the quantum group.** -/
-theorem ι_injective (hC : Simply C) : Function.Injective (ι C q r) := fun x y h => by
+theorem ι_injective (hC : Laced C) : Function.Injective (ι C q r) := fun x y h => by
   have := congrArg (fun z => verma q r hC z 1) h
   simpa [verma_ι] using this
 
@@ -493,7 +595,7 @@ theorem qInt_sq (i : I) (n : ℕ) : qInt (q ^ C.d i) (n + 1) ^ 2 - qInt (q ^ C.d
   linear_combination r i ^ 2 * 2 * h1 - 2 * r i ^ 2 * a * b * hq
       - 2 * r i ^ 2 * h1 + (r i * (a ^ 2 * u - b ^ 2 * p)) * h2 + r i ^ 2 * (a ^ 2 + b ^ 2) * hq
 
-variable (hC : Simply C) (i : I)
+variable (hC : Laced C) (i : I)
 
 theorem eV_pow (n : ℕ) : eV q r hC i (𝐅 i ^ (n + 1)) = -(qInt (q ^ C.d i) (n + 1) ^ 2) • 𝐅 i ^ n := by
   have hk : ∀ n, kO C q i (𝐅 i ^ n) = pp C q i ^ (2 * n + 1) • 𝐅 i ^ n := by
