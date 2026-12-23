@@ -24,12 +24,58 @@ is needed to undo the step; walk back to the mark; remove it and move the head.
 
 open Turing
 
-namespace QOU.InformationTheory.Reversible
+namespace MathlibExt.ReversibleTape
 
 /-- A move of the head. -/
 inductive Move
   | stay | left | right
   deriving DecidableEq, Fintype
+
+/-! ### Local rules on a two-way infinite tape -/
+
+section general
+
+variable {C A : Type*}
+
+/-- Moving the head. -/
+def Move.shift {α : Type*} : Move → (ℤ → α) → ℤ → α
+  | .stay, T => T
+  | .left, T => fun i => T (i - 1)
+  | .right, T => fun i => T (i + 1)
+
+/-- One step of the machine with the rules `r`. A rule is chosen by the control symbol, the left neighbour
+of the scanned cell and the scanned cell. -/
+def stepOf (r : C → A → A → Option (C × A × Move)) (x : C × (ℤ → A)) : Option (C × (ℤ → A)) :=
+  (r x.1 (x.2 (-1)) (x.2 0)).map fun y => (y.1, y.2.2.shift (Function.update x.2 0 y.2.1))
+
+/-- What is known about the cells next to the head after a rule was used: the first two cells to the
+left of the head, and the first two cells from the head to the right. -/
+def after (l : A) (x : C × A × Move) : (Option A × Option A) × (Option A × Option A) :=
+  match x.2.2 with
+  | .stay => ((some l, none), (some x.2.1, none))
+  | .left => ((none, none), (some l, some x.2.1))
+  | .right => ((some x.2.1, some l), (none, none))
+
+/-- Two partially known cells that are certainly different. -/
+def Clash (u v : Option A) : Prop := ∃ a b, u = some a ∧ v = some b ∧ a ≠ b
+
+theorem clash_some {a b : A} : Clash (some a) (some b) ↔ a ≠ b := by simp [Clash]
+
+theorem clash_none_left {a : Option A} : ¬ Clash none a := by simp [Clash]
+
+theorem clash_none_right {a : Option A} : ¬ Clash a none := by simp [Clash]
+
+/-- Different rules lead to configurations with different control symbols, or with different contents of
+one of the four cells around the head. -/
+def Separated (r : C → A → A → Option (C × A × Move)) : Prop :=
+  ∀ ⦃c c' : C⦄ ⦃l l' s s' : A⦄ ⦃x x' : C × A × Move⦄, r c l s = some x → r c' l' s' = some x' →
+    (c, l, s) ≠ (c', l', s') →
+    x.1 ≠ x'.1 ∨ Clash (after l x).1.1 (after l' x').1.1 ∨ Clash (after l x).1.2 (after l' x').1.2 ∨
+      Clash (after l x).2.1 (after l' x').2.1 ∨ Clash (after l x).2.2 (after l' x').2.2
+
+end general
+
+/-! ### The rules -/
 
 variable (Γ Λ : Type*)
 
@@ -48,6 +94,7 @@ inductive Control
   | log (r : Record Γ Λ)
   | seek (r : Record Γ Λ)
   | back (q : Λ) (d : Move)
+  deriving Fintype
 
 variable {Γ Λ}
 
@@ -75,27 +122,6 @@ def rule : Control Γ Λ → Cell Γ Λ → Cell Γ Λ → Option (Control Γ Λ
   | .back q d, _, (s, h, true) => some (.main q d, (s, h, false), d)
   | _, _, _ => none
 
-/-- What is known about the cells next to the head after a rule was used: the first two cells to the
-left of the head, and the first two cells from the head to the right. -/
-def after (l : Cell Γ Λ) (x : Control Γ Λ × Cell Γ Λ × Move) :
-    (Option (Cell Γ Λ) × Option (Cell Γ Λ)) × (Option (Cell Γ Λ) × Option (Cell Γ Λ)) :=
-  match x.2.2 with
-  | .stay => ((some l, none), (some x.2.1, none))
-  | .left => ((none, none), (some l, some x.2.1))
-  | .right => ((some x.2.1, some l), (none, none))
-
-/-- Two partially known cells that are certainly different. -/
-def Clash (u v : Option (Cell Γ Λ)) : Prop := ∃ a b, u = some a ∧ v = some b ∧ a ≠ b
-
-omit [Inhabited Λ] in
-theorem clash_some {a b : Cell Γ Λ} : Clash (some a) (some b) ↔ a ≠ b := by simp [Clash]
-
-omit [Inhabited Λ] in
-theorem clash_none_left {a : Option (Cell Γ Λ)} : ¬ Clash none a := by simp [Clash]
-
-omit [Inhabited Λ] in
-theorem clash_none_right {a : Option (Cell Γ Λ)} : ¬ Clash a none := by simp [Clash]
-
 /-- The seven kinds of rules. -/
 theorem rule_cases {c : Control Γ Λ} {l s : Cell Γ Λ} {x : Control Γ Λ × Cell Γ Λ × Move}
     (h : rule M c l s = some x) :
@@ -122,11 +148,8 @@ theorem rule_cases {c : Control Γ Λ} {l s : Cell Γ Λ} {x : Control Γ Λ × 
 
 /-- **The machine is reversible, and locally so.** Different rules lead to configurations with
 different control symbols, or with different contents of one of the four cells around the head. -/
-theorem rule_separated {c c' : Control Γ Λ} {l l' s s' : Cell Γ Λ}
-    {x x' : Control Γ Λ × Cell Γ Λ × Move} (h : rule M c l s = some x) (h' : rule M c' l' s' = some x')
-    (hne : (c, l, s) ≠ (c', l', s')) :
-    x.1 ≠ x'.1 ∨ Clash (after l x).1.1 (after l' x').1.1 ∨ Clash (after l x).1.2 (after l' x').1.2 ∨
-      Clash (after l x).2.1 (after l' x').2.1 ∨ Clash (after l x).2.2 (after l' x').2.2 := by
+theorem rule_separated : Separated (rule M) := by
+  intro c c' l l' s s' x x' h h' hne
   by_contra hcon
   simp only [not_or, not_not] at hcon
   obtain ⟨h0, h1, h2, h3, h4⟩ := hcon
@@ -150,15 +173,8 @@ theorem rule_separated {c c' : Control Γ Λ} {l l' s s' : Cell Γ Λ}
 /-- A control symbol and a two-way infinite tape, seen from the head. -/
 abbrev Conf (Γ Λ : Type*) := Control Γ Λ × (ℤ → Cell Γ Λ)
 
-/-- Moving the head. -/
-def Move.shift {α : Type*} : Move → (ℤ → α) → ℤ → α
-  | .stay, T => T
-  | .left, T => fun i => T (i - 1)
-  | .right, T => fun i => T (i + 1)
-
 /-- One step of the reversible machine. -/
-def step (x : Conf Γ Λ) : Option (Conf Γ Λ) :=
-  (rule M x.1 (x.2 (-1)) (x.2 0)).map fun y => (y.1, y.2.2.shift (Function.update x.2 0 y.2.1))
+def step : Conf Γ Λ → Option (Conf Γ Λ) := stepOf (rule M)
 
 /-- The configuration `x` stands for the state `c` of the machine `M`: the symbols agree, there is no
 mark, and for some `k ≥ 0` exactly the cells up to `-k` have no history. -/
@@ -174,7 +190,7 @@ theorem step_view {c : Control Γ Λ} {T : ℤ → Cell Γ Λ} {p : ℤ}
     step M (c, view T p) = some (y.1, view (Function.update T p y.2.1)
       (match y.2.2 with | .stay => p | .left => p - 1 | .right => p + 1)) := by
   have h' : rule M c (view T p (-1)) (view T p 0) = some y := by simpa [view, ← sub_eq_add_neg] using h
-  simp only [step, h', Option.map_some, Option.some.injEq, Prod.mk.injEq, true_and]
+  simp only [step, stepOf, h', Option.map_some, Option.some.injEq, Prod.mk.injEq, true_and]
   funext i
   rcases y with ⟨a, b, _ | _ | _⟩ <;>
     simp only [Move.shift, view, Function.update_apply]
@@ -337,7 +353,7 @@ theorem step_respects : Respects (TM0.step M) (step M) Simulates := by
     change step M (.main q d, T) = none
     have h0 : rule M (.main q d) (T (-1)) (T 0) = none := by
       rw [hT0]; simp [rule, action, ha]
-    simp [step, h0]
+    simp [step, stepOf, h0]
   · have hstep : TM0.step M ⟨q, T₀⟩ = some ⟨q', nextTape a T₀⟩ := by simp only [TM0.step, ha]; cases a <;> rfl
     rw [hstep]
     obtain ⟨d', b, hact, hfin⟩ : ∃ (d' : Move) (b : Γ), action M q T₀.head = some (q', d', b) ∧
@@ -413,4 +429,4 @@ theorem eval_dom_iff (l : List Γ) :
     (Turing.eval (step M) (start l)).Dom ↔ (TM0.eval M l).Dom := by
   rw [tr_eval_dom (step_respects M) (simulates_start l)]; rfl
 
-end QOU.InformationTheory.Reversible
+end MathlibExt.ReversibleTape

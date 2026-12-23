@@ -237,10 +237,10 @@ end curve
 /-- **One turn of the circle runs through the whole list of flows.** For a finite list of Hamiltonians and
 a radius `M` there is a scale such that, for every larger one, a single perturbation carries `p / N` to
 `q / N` in one turn whenever the flows of the list, one after the other, carry `p` to `q` inside the ball
-of radius `M`. Nothing moves during the first sixth of the turn. -/
+of radius `M`. Nothing moves during the first sixth of the turn, nor during its second half. -/
 theorem exists_curve (L : List (ℝ × ℝ → ℝ)) (hL : ∀ f ∈ L, Good f) (M : ℝ) :
     ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N → ∃ K : Perturbation, ∀ p q : ℝ × ℝ, ‖p‖ ≤ M → Path M L p q →
-      ∃ z : ℝ → ℂ, z (2 * Real.pi) = toC ((N : ℝ)⁻¹ • q) ∧
+      ∃ z : ℝ → ℂ, (∀ θ ∈ Icc Real.pi (2 * Real.pi), z θ = toC ((N : ℝ)⁻¹ • q)) ∧
         (∀ θ ∈ Icc 0 (Real.pi / 3), z θ = toC ((N : ℝ)⁻¹ • p)) ∧
         ∀ θ ∈ Icc 0 (2 * Real.pi), ‖z θ‖ ≤ 1 / 2 ∧ HasDerivAt z (K.Y (cexp (θ * I), z θ)) θ := by
   have hg : ∀ j, Good (L.getD j 0) := fun j => by
@@ -262,13 +262,13 @@ theorem exists_curve (L : List (ℝ × ℝ → ℝ)) (hL : ∀ f ∈ L, Good f) 
   have hd := fun j hj t ht => ((hγ j hj).2.2 t ht).1
   have hb := fun j hj t ht => ((hγ j hj).2.2 t ht).2
   have hπ := Real.pi_pos
-  refine ⟨fun θ => toC ((N : ℝ)⁻¹ • curve n P γ θ), ?_, fun θ hθ => ?_, fun θ hθ => ⟨?_, ?_⟩⟩
-  · have : curve n P γ (2 * Real.pi) = q := by
-      have e : ∑ j ∈ Finset.range n, (γ j (σ n j (2 * Real.pi)) - P j) = P n - P 0 := by
+  refine ⟨fun θ => toC ((N : ℝ)⁻¹ • curve n P γ θ), fun θ hθ => ?_, fun θ hθ => ?_, fun θ hθ => ⟨?_, ?_⟩⟩
+  · have : curve n P γ θ = q := by
+      have e : ∑ j ∈ Finset.range n, (γ j (σ n j θ) - P j) = P n - P 0 := by
         rw [← Finset.sum_range_sub]
         exact Finset.sum_congr rfl fun j hj => by
           rw [Finset.mem_range] at hj
-          rw [σ_eq_one hj (by linarith) le_rfl, h1 j hj]
+          rw [σ_eq_one hj hθ.1 hθ.2, h1 j hj]
       rw [curve, e, ← hPn]; abel
     simp only [this]
   · have : curve n P γ θ = p := by
