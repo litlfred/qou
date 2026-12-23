@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T16:45:00Z
-updated_at: 2026-12-22T22:31:00Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-pcit
 ---
 
@@ -40,3 +40,7 @@ The smooth band is proved in Lean, waiting for an owner card (issue #17720; patc
 - `CechBand.smooth_class_eq_one` (QOU/Transcendental/LiftingDescent/CechH2SmoothBand.lean): nowhere-zero C^n functions, n <= infinity, on a sigma-compact Hausdorff smooth manifold, with the topological hypothesis on logarithms.
 
 Open: the holomorphic band, triangulability of closed surfaces, and the comparison with derived-functor cohomology.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): `CechBand.smooth_class_eq_one` for nowhere-zero smooth functions. The open items listed above stay open.

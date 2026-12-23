@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:18:35Z
-updated_at: 2026-12-22T23:04:00Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-c8p8
 ---
 
@@ -39,3 +39,7 @@ The non-abelian Stokes theorem for a smooth surface is proved in Lean (issue #17
 - `SurfaceStokes.boundary_eq_one`: zero curvature gives trivial holonomy.
 
 Open: piecewise smooth surfaces, forms on manifolds. The class `NonAbelianStokes` still assumes the identity for every form and every map, smooth or not; restating it for smooth data is a separate change.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): the non-abelian Stokes theorem for smooth surfaces, `QOU/Transcendental/MathlibExt/SurfaceStokes.lean`. Left: the class `NonAbelianStokes` assumes the identity for every form and map, smooth or not; restate it for smooth data and give the instance.

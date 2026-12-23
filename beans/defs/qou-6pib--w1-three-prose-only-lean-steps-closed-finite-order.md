@@ -2,13 +2,13 @@
 # qou-6pib
 $schema: bean/1.0.0
 title: 'W1: three prose-only Lean steps closed — finite order by pigeonhole, Mobius three-point rigidity, the gauge/spectral-curve dictionary'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:39:57Z
-updated_at: 2026-12-22T22:31:00Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-6qbv
 ---
 
@@ -102,3 +102,7 @@ Both remaining steps are proved in Lean, in general form; they wait for an owner
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Issue #17720; owner card posted.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done. On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): `MathlibExt/BranchLocusSymmetry.lean` and `MathlibExt/ProjectiveFrame.lean`.

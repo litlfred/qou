@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T00:11:25Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-swrm
 ---
 
@@ -692,3 +692,7 @@ Findings of the independent readers of 2026-12-22 (PRs #17660, #17697), older th
 
 
 2026-12-23 00:12Z heartbeat: 1,640 open; stabilization tree 131; cited-result Lean beans 27; the beans CLI runs. The other swarm has 53 ready PRs, 32 of them new; the new ones were sent to the steward. Dry lanes take from temporary-results/ALLOCATION.md first.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17790 merged; Littlewood theorem approved, PR next; lattice Green function (#17815) and Hecke character formula (#17828) proved, card next.
