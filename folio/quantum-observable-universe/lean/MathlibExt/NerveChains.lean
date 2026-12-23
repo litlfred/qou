@@ -44,10 +44,14 @@ theorem edge_eq_of_bar_eq {x y : (nerve (SingleObj G)) _⦋n⦌} (h : bar x = ba
     rw [edge_self, edge_self]
   | d + 1, i, j, hij, e => by
     let l : Fin n := ⟨i + d, by omega⟩
-    obtain rfl : j = l.succ := Fin.ext e
-    have hl : i ≤ l.castSucc := Nat.le_add_right _ _
+    have hj : j = l.succ := Fin.ext e
+    clear_value l
+    subst hj
+    have hd : (l.castSucc : ℕ) = i + d := by
+      rw [Fin.val_succ] at e; rw [Fin.coe_castSucc]; omega
+    have hl : i ≤ l.castSucc := Fin.le_def.mpr (by omega)
     rw [← edge_mul x hl (Fin.castSucc_lt_succ l).le, ← edge_mul y hl (Fin.castSucc_lt_succ l).le,
-      edge_eq_of_bar_eq h d i _ hl rfl]
+      edge_eq_of_bar_eq h d i _ hl hd]
     exact congrArg _ (congrFun h l)
 
 theorem bar_injective : Function.Injective (bar (G := G) (n := n)) := by
@@ -115,15 +119,19 @@ noncomputable def nerveIso (G : Type u) [Group G] :
       rintro _ n rfl
       refine ModuleCat.hom_ext ((SSet.chainsBasis (k := k) _ (n + 1)).ext fun x => ?_)
       have single (n : ℕ) (x : (nerve (SingleObj G)) _⦋n⦌) :
-          Finsupp.domLCongr (R := k) (M := k) (barEquiv G n) (SSet.single x) =
+          Finsupp.domLCongr (R := k) (M := k) (barEquiv G n) (SSet.single (k := k) x) =
             Finsupp.single (bar x) 1 := Finsupp.domLCongr_single _ _ _
       change (inhomogeneousChains (Rep.trivial k G k)).d (n + 1) n
-          (Finsupp.domLCongr (barEquiv G (n + 1)) (SSet.single x)) =
-        Finsupp.domLCongr (barEquiv G n)
+          (Finsupp.domLCongr (R := k) (M := k) (barEquiv G (n + 1)) (SSet.single (k := k) x)) =
+        Finsupp.domLCongr (R := k) (M := k) (barEquiv G n)
           (((SSet.chains k).obj (nerve (SingleObj G))).d (n + 1) n (SSet.single x))
-      rw [single, SSet.chains_d_single, inhomogeneousChains.d_def, inhomogeneousChains.d_single,
-        map_sum, Fin.sum_univ_succ]
-      simp only [map_zsmul]
-      sorry)
+      rw [single, SSet.chains_d_single, inhomogeneousChains.d_def, map_sum, Fin.sum_univ_succ]
+      refine (inhomogeneousChains.d_single (A := Rep.trivial k G k) n (bar x) (1 : k)).trans ?_
+      refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun i _ => ?_)
+      · refine Eq.trans ?_ (congrArg _ (one_smul ℤ _)).symm
+        rw [single, bar_δ_zero]; rfl
+      · refine Eq.trans ?_ (map_zsmul _ _ _).symm
+        rw [single, bar_δ_succ, ← Int.cast_smul_eq_zsmul k]
+        simp)
 
 end groupHomology
