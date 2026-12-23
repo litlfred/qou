@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-2192",
+  "id": "DR-2193",
   "status": "decided",
   "kind": "change-set",
   "title": "Open and merge a PR with Lean proofs of Haberland, Koblitz-Ogus, a Gauss-sum criterion and Gross-Koblitz",
