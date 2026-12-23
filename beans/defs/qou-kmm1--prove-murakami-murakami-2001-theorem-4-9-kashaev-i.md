@@ -1,7 +1,7 @@
 ---
 # qou-kmm1
 title: Prove Murakami–Murakami 2001, Theorem 4.9 in Lean (Kashaev's invariant is the coloured Jones polynomial at a root of unity)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ Second reading (2026-12-23, https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLr
 2026-12-23, proof complete (no sorry, standard axioms), on a local branch, not yet in a pull request. Files: `lean/MathlibExt/KashaevJones/` (copies in `/mnt/project-files/milestone-drain-2026-12-22/round5/murakami/`). Theorem 4.9 is `openInv_kashaev_eq_jones`, with the signed statement `theorem_4_9`; the only change since the signature is that `sBinom` is now written with the existing `QuantumWeight.qBinom`. Proposition 4.2 is `kashaev_twist`. Also proved: `kashaev_lhopital`, the invariant as a quotient of formal derivatives at the simple zero of the quantum dimension, for every braid (owner, 2026-12-07: "Murakami–Murakami show that the Kashaev invariant is exactly that limit, which is L'Hôpital in q. --> lean prove"). Markov's theorem is not proved; the invariance is for Markov equivalence of braids.
 
 2026-12-23, in PR 18510 (cb5e31c83b): also proved for links in R^3 (`murakami_murakami`, using `markovTheorem_linkTypes` and `alexanderTheorem_linkTypes` on main; this corrects the sentence above on Markov's theorem), and the comparison with the state sum of the closed diagram (`unnorm_eq_cj`, `kashaev_eq_cj`).
+
+2026-12-23 21:22Z: PR 18510 merged (069d178167). Done.
