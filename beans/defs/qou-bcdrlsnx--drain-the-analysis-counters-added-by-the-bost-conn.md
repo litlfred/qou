@@ -1,12 +1,11 @@
 ---
 # qou-bcdrlsnx
-$schema: bean/1.0.0
 title: Drain the analysis counters added by the Bost-Connes and type III_1 proofs
 status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T05:05:36Z
-updated_at: 2026-12-23T06:56:45Z
+updated_at: 2026-12-23T09:04:55Z
 ---
 
 Drain the real-analysis counters that the Bost-Connes, Kohno and type III_1 proofs add (issue #17946, branch claude/project-thread-7qhxct).
@@ -41,3 +40,8 @@ Drain:
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23: the counters of the next two sets drain here as well: RealNumbers.lean 20, ConwaySurrealField.lean 6 (surreals, #18015), NewtonShell.lean 9, HeliumHartree.lean 14 (helium, #18026). Total with Bost-Connes, type III and the Tauberian file: 615, measured with strangler-ratchet-diff on lane2-surreal.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 09:05Z (lane 2). Ring rule applied to the Bost-Connes files, commit 6ab05306a2 on lane2-ringpass (bundle ringpass.bundle in the project files, not yet pushed, no PR). Over a commutative ring now: universal property of the cyclotomic ring (RootSystem), periodic functions and the sieve identity (PeriodicFunctions), the Fourier transform on Q/Z (Fourier), and Prop. 18, basis and presentation of the Hecke algebra (HeckeRing). The complex and rational files are special cases of these. All 27 dependent files compile. The measured growth of the analysis counter for the batch on issue #18158 is +197 in 13 files (the card said about 210). Still open here: the drain itself.
