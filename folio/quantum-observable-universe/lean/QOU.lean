@@ -797,6 +797,7 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
 import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 import QOU.BraidsAndKnots.FigureEightJones
 import QOU.BraidsAndKnots.FigureEightJonesDegree
@@ -1104,7 +1105,6 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
-import QOU.BraidsAndKnots.TorusKnotT35CrossingAndBraidIndex
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.UnknottingByCrossingChanges

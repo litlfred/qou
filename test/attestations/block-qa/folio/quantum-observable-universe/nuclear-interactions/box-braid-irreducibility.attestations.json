@@ -231,6 +231,24 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "Class A/laundering: box-braid-irreducibility.lean:37-38 defines 'noncomputable def TorusKnot.crossingNumber (K) := min ((K.m - 1) * K.n) ((K.n - 1) * K.m)' and :58-59 'braidIndex := min K.m K.n'; photon_neutrino_requires_T35 (:103-107) is norm_num on these formulas. The .md:1 claim 'its 10 crossings are the fewest of any diagram of T_{3,5}' (Murasugi) and braid index 3 (Morton-Franks-Williams) are never stated in Lean; the theorems are baked into the definitions."
+      },
+      {
+        "field_hash": {
+          "md": "9aea3cfd87ff",
+          "ts": "8046ab6cab8e",
+          "lean": "009e79ee7c96",
+          "lean_statement": "f44e55d6bf76"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T01:47:02.860Z",
+        "reviewed_sha": "5276e11dc6d865ed17853685988a2a1ffde29ab4",
+        "evidence": "Read the statement, the narrative proof and QOU/BraidsAndKnots/PositiveFullTwistCrossingNumber.lean with HomflyDegree.lean and HomflyFullTwist.lean side by side.",
+        "notes": "Part 1 of positive_fullTwist_least is the general statement (positive w equal in the braid group to alpha times the full twist; every word with the same closure modulo the Markov moves has at least as many strands and letters); part 2 is the torus link case k >= n+1 with length k n; part 3 is T(3,5) with 3 and 10. The proof steps match: homfly_window, homfly_mem, eval_homfly and bottom_not_mem, homfly_top and symTrace_pos, length_sub_le, ascPow_eq_halfTwist_sq. No hypothesis beyond those in the statement; closed braids only, as the statement says."
       }
     ],
     "proof-rater-strategy-clarity": [
