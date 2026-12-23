@@ -2,11 +2,11 @@
 # qou-et5f
 $schema: bean/1.0.0
 title: 'GAP: colour-tube branch-point monodromy commutes with the Jimbo colour braiding (conj:colour-tube-monodromy-braided)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-22T21:50:06Z
-updated_at: 2026-11-29T10:43:01Z
+updated_at: 2026-12-23T16:45:00Z
 parent: qou-0uga
 ---
 
@@ -27,3 +27,5 @@ Owner card 2026-11-22: prove the singlet is kept by any braid-commuting map (don
 2026-12-23 (10:55Z): PROVED on the branch, not merged yet (thread "Prove cited quantum-group results in Lean"). `KZHolonomy.colour_tube_monodromy` (every number h with q = e^{2 pi i h} not a root of unity) and `KZHolonomy.colour_tube_monodromy_formal` (over C[[h]]): one isomorphism carries the KZ monodromy of three strands to R-check_12, R-check_23 and the Casimir monodromy of the standard half-turn to the explicit swap Tw q; along every conjugate braid it is G Tw G^-1 with G commuting with both braidings, and it fixes the singlet. General case: `tensor_monodromy_rev` and `tensor_formal`, n strands and k colours. Axioms: propext, Classical.choice, Quot.sound. 14 strangler ratchets clean. The paper block is redrafted as prop:colour-tube-monodromy-braided. Still needed: the owner's card, then the PR, after PR 18094 merges. Not formalised: the sheet map and the loop around a simple zero.
 
 - 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.
+
+- 2026-12-23 16:45Z: CLOSED. PR #18374 merged 16:25:14Z as bf58af1439 (DR-2418). Proved in Lean: the monodromy with the colour swap on three strands: one isomorphism carries it to the Jimbo braidings. Not in Lean, and said so in the text: the map from the base of the tube to the configuration of its three sheets. No sorry; axioms propext, Classical.choice, Quot.sound.

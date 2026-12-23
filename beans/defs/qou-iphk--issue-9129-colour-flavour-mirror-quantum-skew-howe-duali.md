@@ -2,14 +2,14 @@
 # qou-iphk
 $schema: bean/1.0.0
 title: 'Issue #9129: Colour–flavour mirror: quantum skew Howe duality on colour ⊗ flavour'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T16:45:00Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +44,5 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 `QOU.SkewHowe.quantum_skew_howe_duality` (`BraidKnotOctonion/SkewHowe/`): for any modules C, F over H_n(q), any n, any commutative ring with q and all 1 - q^m units, the q-exterior states are the sum over lambda of (pi_T C) x (pi_T' F), equivariant for commuting maps; `skewHoweGL` is the gl_d x gl_f case. No sorry; axioms propext, Classical.choice, Quot.sound. Paper: `prop:quantum-skew-howe-duality` with proof. Local branch only until PR 18094 merges and the owner says yes. Layer sizes: BalancedTensors ~370 lines, TableauUnits ~290, SkewHowe ~300.
 
 - 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.
+
+- 2026-12-23 16:45Z: CLOSED. PR #18374 merged 16:25:14Z as bf58af1439 (DR-2418). Proved in Lean: quantum skew Howe duality on n strands, over every commutative ring in which q and all 1 - q^m are units. No sorry; axioms propext, Classical.choice, Quot.sound.

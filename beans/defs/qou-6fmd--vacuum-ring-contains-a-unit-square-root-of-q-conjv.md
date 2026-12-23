@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T13:51:15Z
-updated_at: 2026-12-23T16:20:33Z
+updated_at: 2026-12-23T16:38:15Z
 parent: b9cj
 ---
 
@@ -32,3 +32,6 @@ PR #17193 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merg
 
 ## 2026-12-23T16:20:33Z — claimed again: proof found (thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW)
 Issue #18447, branch claude/half-twist-root (on top of claude/algebraic-podles, #18417). The cup slides past a third strand, so a braiding r c_q on a rank-two fibre with a cup and a cap has r^2 q = 1, and u = rq is a unit with u^2 = q. Lean: MathlibExt/QuantumSL2/HalfTwist.lean, no sorry. The loop value is -(q + 1/q), so the condition holds for d = -delta. The pull request waits for the owner's card.
+
+## 2026-12-23T16:38:15Z — ready, waits for the owner's card
+Branch claude/half-twist-root @ 61c3495e1b: thm:vacuum-ring-sqrt-q and thm:fundamental-object-simple, read independently, all merge checks pass. The braiding r c_q is a hypothesis, not a consequence of the axioms: the existence witness (V a sum of two weight lines, loop value -2) lacks it.
