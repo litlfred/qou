@@ -3492,6 +3492,7 @@ import QOU.Transcendental.BraidKnotOctonion.GenBraid.Isotopy
 import BraidKnotOctonion.Topology.PL.GenBraid.WordBridge
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 import QOU.BraidsAndKnots.GenBraid.Linear
+import QOU.BraidsAndKnots.GenBraid.StrandEquiv
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
 import QOU.BraidsAndKnots.GenBraid.WordSlab
@@ -3505,6 +3506,7 @@ import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
 import BraidKnotOctonion.Topology.PL.ConnectedSum.AffineIsotopy
 import BraidKnotOctonion.Topology.PL.ConnectedSum.ArcUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeMotion
+import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeRefine
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Slide
 import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs
