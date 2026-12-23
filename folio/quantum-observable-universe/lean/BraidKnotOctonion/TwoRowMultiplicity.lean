@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SchurWeylSeparatedRing
 import BraidKnotOctonion.QuantumTensorReducible
 import BraidKnotOctonion.TemperleyLiebDimCatalan
+import MathlibExt.UqSl2Modules
 
 /-!
 # The multiplicity spaces of two-row shapes over a commutative ring
@@ -636,6 +637,212 @@ theorem cupVec_mem {l : ℕ} (hl : 2 * l ≤ m + 1) :
       have h : 2 * j < m := by omega
       rw [cupVec, dif_pos h, braidEnd_comm (Or.inr (by simp; omega)), ih (by omega) a ha, map_smul]
   exact fun a => ⟨hcup l le_rfl a, htail l le_rfl a⟩
+
+/-! ## The weight vectors `F^k v` -/
+
+open QuantumWeight QuantumWeight.QWt
+
+/-- The number of ones minus the number of zeros in the standard word `k` is `d - 2k`. -/
+theorem slWt_stdWord {l d k : ℕ} (hc : 2 * l + d = m + 1) (hk : k ≤ d) :
+    slWt (QuantumGL.content (stdWord m l k)) 0 = (d : ℤ) - 2 * k := by
+  have e : ∀ w : Fin (m + 1) → Fin 2, slWt (QuantumGL.content w) 0
+      = ∑ i, (if w i = 1 then (1 : ℤ) else -1) := fun w => by
+    show ((QuantumGL.content w 1 : ℕ) : ℤ) - (QuantumGL.content w 0 : ℕ) = _
+    rw [QuantumGL.content_eq_sum, QuantumGL.content_eq_sum]
+    push_cast
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    generalize w i = y
+    fin_cases y <;> simp
+  let f : ℕ → ℤ := fun i =>
+    if i < 2 * l then (if i % 2 = 0 then 1 else -1) else if i + k < m + 1 then 1 else -1
+  have h1 : slWt (QuantumGL.content (stdWord m l k)) 0 = ∑ i ∈ Finset.range (m + 1), f i := by
+    rw [e, ← Fin.sum_univ_eq_sum_range]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [f, stdWord]
+    split_ifs <;> simp_all
+  have h2 : ∀ j, j ≤ l → ∑ i ∈ Finset.range (2 * j), f i = 0 := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      intro hj
+      rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ,
+        ih (by omega)]
+      simp only [f]
+      rw [if_pos (by omega), if_pos (by omega), if_pos (by omega), if_neg (by omega)]; norm_num
+  have h3 : ∀ i, i ∈ Finset.range (d - k) → f (2 * l + i) = 1 := fun i hi => by
+    have := Finset.mem_range.1 hi
+    simp only [f]; rw [if_neg (by omega), if_pos (by omega)]
+  have h4 : ∀ i, i ∈ Finset.range k → f (2 * l + (d - k) + i) = -1 := fun i hi => by
+    have := Finset.mem_range.1 hi
+    simp only [f]; rw [if_neg (by omega), if_neg (by omega)]
+  rw [h1, show m + 1 = 2 * l + (d - k) + k by omega, Finset.sum_range_add, Finset.sum_range_add,
+    h2 l le_rfl, Finset.sum_congr rfl h3, Finset.sum_congr rfl h4]
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  push_cast [hk]; ring
+
+/-- `(q - q⁻¹)[z] = q^z - q^{-z}`. -/
+theorem sub_mul_qIntZ (z : ℤ) : ((q : R) - ((q⁻¹ : Rˣ) : R)) * qIntZ q z
+    = ((q ^ z : Rˣ) : R) - ((q ^ (-z) : Rˣ) : R) := by
+  obtain ⟨n, rfl | rfl⟩ := z.eq_nat_or_neg
+  · rw [qIntZ_natCast, UqSl2Mod.sub_mul_qInt]; simp
+  · rw [qIntZ_neg_natCast, mul_neg, UqSl2Mod.sub_mul_qInt]; simp
+
+theorem isUnit_sub (h : SeparatedUpTo (R := R) q (m + 1)) :
+    IsUnit ((q : R) - ((q⁻¹ : Rˣ) : R)) := by
+  have e : (qpow2 q 1 - 1 : R) = q * ((q : R) - ((q⁻¹ : Rˣ) : R)) := by
+    rw [qpow2_one, mul_sub, Units.mul_inv]
+  exact isUnit_of_mul_isUnit_right (e ▸ isUnit_qpow2_one h)
+
+/-- `[n]` is a unit for `0 < n ≤ m + 1`. -/
+theorem isUnit_qInt (h : SeparatedUpTo (R := R) q (m + 1)) {n : ℕ} (h0 : n ≠ 0) (hn : n ≤ m + 1) :
+    IsUnit (UqSl2Mod.qInt q n : R) := by
+  have e := UqSl2Mod.sub_mul_qInt q n
+  have e2 : (qpow2 q n - 1 : R) = (q : R) ^ n * ((q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n) := by
+    rw [mul_sub, ← mul_pow, ← mul_pow, Units.mul_inv, one_pow, mul_pow]
+    unfold qpow2
+    rw [show (2 * (n : ℤ)) = ((n + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
+      Units.val_pow_eq_pow_val, pow_add]
+  have hu := h n (by exact_mod_cast h0) (by simpa using hn)
+  rw [e2, ← e] at hu
+  exact isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_right hu)
+
+/-- The generator of `M_λ`, scaled so that its coordinate at the standard word is `1`. -/
+def hwVec (q : Rˣ) (m l : ℕ) : Tensor R 2 (m + 1) :=
+  ((q⁻¹ : Rˣ) : R) ^ l • cupVec q m (stdWord m l 0) l
+
+theorem hwVec_mem (hl : 2 * l ≤ m + 1) : hwVec q m l ∈ cupSpace (R := R) q m l :=
+  Submodule.smul_mem _ _ (cupVec_mem hl)
+
+theorem hwVec_zero (hl : 2 * l ≤ m + 1) : hwVec q m l (stdWord m l 0) = (1 : R) := by
+  rw [hwVec, Pi.smul_apply, smul_eq_mul, cupVec_apply_self hl l le_rfl, ← mul_pow, Units.inv_mul,
+    one_pow]
+
+theorem hwVec_pos {k : ℕ} (hk0 : 0 < k) (hk : k + 2 * l ≤ m + 1) :
+    hwVec q m l (stdWord m l k) = (0 : R) := by
+  rw [hwVec, Pi.smul_apply, cupVec_apply_of_ne _ _ _ ⟨⟨m, by omega⟩, by simp only; omega, ?_⟩,
+    smul_zero]
+  simp only [stdWord]
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]; decide
+
+/-- `d - 2k` as a weight of `𝔰𝔩₂`. -/
+def wtv (d k : ℕ) : Fin 1 → ℤ := fun _ => (d : ℤ) - 2 * k
+
+/-- **A tensor of `cupSpace` of weight `d - 2k`** has only the coordinate `k`. -/
+theorem coord_of_weight (hc : 2 * l + d = m + 1) {k : ℕ} {x : Tensor R 2 (m + 1)}
+    {ν : Fin 1 → ℤ} (hν : (tens 1 q (m + 1)).P ν x = x) (hk : k ≤ d) (hne : ν 0 ≠ d - 2 * k) :
+    x (stdWord m l k) = 0 := by
+  rw [← hν, tens_P, if_neg]
+  intro h
+  exact hne (by rw [← h, slWt_stdWord hc hk])
+
+/-- The vector `F^k v`. -/
+def fVec (q : Rˣ) (m l k : ℕ) : Tensor R 2 (m + 1) :=
+  (tens 1 q (m + 1)).word (hwVec q m l) (List.replicate k 0)
+
+theorem fVec_zero : fVec q m l 0 = (hwVec q m l : Tensor R 2 (m + 1)) := rfl
+
+theorem fVec_succ (k : ℕ) : fVec q m l (k + 1) = (tens 1 q (m + 1)).F 0 (fVec (R := R) q m l k) :=
+  rfl
+
+theorem fVec_mem (hl : 2 * l ≤ m + 1) : ∀ k, fVec q m l k ∈ cupSpace (R := R) q m l
+  | 0 => hwVec_mem hl
+  | k + 1 => mem_cupSpace_of_commute comm_F (fVec_mem hl k)
+
+theorem P_hwVec (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) :
+    (tens 1 q (m + 1)).P (wtv d 0) (hwVec q m l) = (hwVec q m l : Tensor R 2 (m + 1)) := by
+  have hl : 2 * l ≤ m + 1 := by omega
+  rw [← sub_eq_zero]
+  funext w
+  refine coord_mem h2 hl ⊥ (Submodule.sub_mem _ (mem_cupSpace_of_commute (comm_P _)
+    (hwVec_mem hl)) (hwVec_mem hl)) (fun k hk => ?_) w
+  rw [Ideal.mem_bot, Pi.sub_apply, tens_P]
+  rcases Nat.eq_zero_or_pos k with rfl | h0
+  · rw [if_pos, sub_self]
+    funext i; rw [Subsingleton.elim i 0, slWt_stdWord hc (by omega)]; rfl
+  · rw [hwVec_pos h0 hk]; simp
+
+theorem wtOf_replicate (d k : ℕ) :
+    wtOf (cartanA 1) (wtv d 0) (List.replicate k 0) = wtv d k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [List.replicate_succ, wtOf, ih]
+    funext i
+    rw [Subsingleton.elim i 0]
+    show (d : ℤ) - 2 * k - cartanA 1 0 0 = (d : ℤ) - 2 * ((k + 1 : ℕ) : ℤ)
+    rw [cartanA_diag]; push_cast; ring
+
+theorem P_fVec (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) (k : ℕ) :
+    (tens 1 q (m + 1)).P (wtv d k) (fVec q m l k) = (fVec q m l k : Tensor R 2 (m + 1)) := by
+  have := P_word (P_hwVec (R := R) h2 hc) (List.replicate k 0)
+  rwa [wtOf_replicate] at this
+
+/-- **`v` is a highest-weight vector**: `E v = 0`. -/
+theorem E_hwVec (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) :
+    (tens 1 q (m + 1)).E 0 (hwVec q m l) = (0 : Tensor R 2 (m + 1)) := by
+  have hl : 2 * l ≤ m + 1 := by omega
+  have hw : (tens 1 q (m + 1)).P (wtv d 0 + root (cartanA 1) 0)
+      ((tens 1 q (m + 1)).E 0 (hwVec q m l)) = (tens 1 q (m + 1)).E 0 (hwVec (R := R) q m l) := by
+    have := LinearMap.congr_fun ((tens (A := R) 1 q (m + 1)).E_P 0 (wtv d 0)) (hwVec q m l)
+    rw [Module.End.mul_apply, Module.End.mul_apply, P_hwVec h2 hc] at this
+    exact this.symm
+  funext w
+  refine coord_mem h2 hl ⊥ (mem_cupSpace_of_commute comm_E (hwVec_mem hl)) (fun k hk => ?_) w
+  rw [Ideal.mem_bot]
+  refine coord_of_weight hc hw (by omega) ?_
+  show (d : ℤ) - 2 * ((0 : ℕ) : ℤ) + cartanA 1 0 0 ≠ _
+  rw [cartanA_diag]; push_cast; omega
+
+/-- `E F^{k+1} v = [k+1][d-k] F^k v`. -/
+theorem E_fVec_succ (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) : ∀ k, k ≤ d →
+    (tens 1 q (m + 1)).E 0 (fVec q m l (k + 1))
+      = (UqSl2Mod.qInt q (k + 1) * UqSl2Mod.qInt q (d - k) : R) • fVec q m l k := by
+  have key : ∀ k, (tens 1 q (m + 1)).E 0 (fVec q m l (k + 1))
+      = (tens 1 q (m + 1)).F 0 ((tens 1 q (m + 1)).E 0 (fVec q m l k))
+        + (qIntZ q ((d : ℤ) - 2 * k) : R) • fVec q m l k := fun k => by
+    have := E_F_word (P_hwVec (R := R) h2 hc) 0 0 (List.replicate k 0)
+    rw [if_pos rfl, wtOf_replicate, pow_one] at this
+    exact this
+  intro k
+  induction k with
+  | zero =>
+    intro _
+    rw [key, fVec_zero, E_hwVec h2 hc, map_zero, zero_add]
+    congr 1
+    simp [qIntZ_natCast]
+  | succ k ih =>
+    intro hk
+    rw [key, ih (by omega), map_smul, ← fVec_succ, ← add_smul]
+    congr 1
+    refine (isUnit_sub h).mul_left_cancel ((isUnit_sub h).mul_left_cancel ?_)
+    have e1 := UqSl2Mod.sub_mul_qInt q (k + 1)
+    have e2 := UqSl2Mod.sub_mul_qInt q (d - k)
+    have e3 := UqSl2Mod.sub_mul_qInt q (k + 1 + 1)
+    have e4 := UqSl2Mod.sub_mul_qInt q (d - (k + 1))
+    have e5 := sub_mul_qIntZ (R := R) (q := q) ((d : ℤ) - 2 * ((k + 1 : ℕ) : ℤ))
+    obtain ⟨j, rfl⟩ : ∃ j, d = k + 1 + j := ⟨d - (k + 1), by omega⟩
+    rw [show k + 1 + j - k = j + 1 by omega] at e2 ⊢
+    rw [show k + 1 + j - (k + 1) = j by omega] at e4 ⊢
+    have e6 : ((q ^ (((k + 1 + j : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ)) : Rˣ) : R)
+        = (q : R) ^ j * ((q⁻¹ : Rˣ) : R) ^ (k + 1) := by
+      rw [show ((k + 1 + j : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ) = (j : ℤ) + -((k + 1 : ℕ) : ℤ) by
+        push_cast; ring, zpow_add, zpow_neg, zpow_natCast, zpow_natCast, ← inv_pow]
+      push_cast; rfl
+    have e7 : ((q ^ (-(((k + 1 + j : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ))) : Rˣ) : R)
+        = (q : R) ^ (k + 1) * ((q⁻¹ : Rˣ) : R) ^ j := by
+      rw [show -(((k + 1 + j : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ)) = ((k + 1 : ℕ) : ℤ) + -(j : ℤ) by
+        push_cast; ring, zpow_add, zpow_neg, zpow_natCast, zpow_natCast, ← inv_pow]
+      push_cast; rfl
+    rw [e6, e7] at e5
+    set D : R := (q : R) - ((q⁻¹ : Rˣ) : R)
+    calc _ = (D * UqSl2Mod.qInt q (k + 1)) * (D * UqSl2Mod.qInt q (j + 1))
+          + D * (D * qIntZ q (((k + 1 + j : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ))) := by ring
+      _ = (D * UqSl2Mod.qInt q (k + 1 + 1)) * (D * UqSl2Mod.qInt q j) := by
+        rw [e1, e2, e3, e4, e5]; ring
+      _ = _ := by ring
 
 end
 
