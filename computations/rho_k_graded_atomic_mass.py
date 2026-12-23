@@ -56,7 +56,11 @@ from codata_constants import M_E_MEV  # noqa: E402 — CAL-1 anchor
 from canonical_mass import proton_mass_mev, neutron_mass_mev  # noqa: E402
 from hecke_core import atom_per_generator_volumes  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from codata_constants import M_C12_ATOMIC_MEV_VALIDATION, M_HE4_ATOMIC_MEV_VALIDATION  # noqa: E402  (AME registry)
+from codata_constants import (  # noqa: E402  (AME/CODATA registry)
+    M_C12_ATOMIC_MEV_VALIDATION,
+    M_HE4_ATOMIC_MEV_VALIDATION,
+    U_MEV,
+)
 
 set_compute_dps()
 
@@ -98,18 +102,30 @@ def atom_mass_graded(Z: int, N: int) -> dict:
 
 # Published comparison table (atomic-braid-mass.md Table 1; atomic masses,
 # validation targets only — CLASS-A acknowledged anchors, they enter NO
-# formula).
+# formula).  AME2020 atomic masses loaded from computations/data/ame2020.json
+# and converted via CODATA U_MEV.
+_AME2020_BY_ZA = {
+    (e["Z"], e["A"]): e
+    for e in json.loads((HERE / "data" / "ame2020.json").read_text(encoding="utf-8"))["entries"]
+}
+
+
+def _ame2020_atomic_mass_mev(Z: int, A: int) -> mp.mpf:
+    micro_u = mp.mpf(str(_AME2020_BY_ZA[(Z, A)]["atomic_mass_micro_u"]))
+    return micro_u * mp.mpf("1e-6") * mp.mpf(str(U_MEV))
+
+
 OBS_TABLE = [
     (1, "H", 1, _NI.M_H1_MEV_VALIDATION),
-    (2, "He", 4, float(M_HE4_ATOMIC_MEV_VALIDATION)),
-    (3, "Li", 7, 6535.367),
-    (4, "Be", 9, 8394.794),
-    (5, "B", 11, 10255.103),
-    (6, "C", 12, float(M_C12_ATOMIC_MEV_VALIDATION)),
-    (7, "N", 14, 13043.782),
-    (8, "O", 16, 14899.169),
-    (9, "F", 19, 17696.901),
-    (10, "Ne", 20, 18622.835),
+    (2, "He", 4, M_HE4_ATOMIC_MEV_VALIDATION),
+    (3, "Li", 7, _ame2020_atomic_mass_mev(3, 7)),
+    (4, "Be", 9, _ame2020_atomic_mass_mev(4, 9)),
+    (5, "B", 11, _ame2020_atomic_mass_mev(5, 11)),
+    (6, "C", 12, M_C12_ATOMIC_MEV_VALIDATION),
+    (7, "N", 14, _ame2020_atomic_mass_mev(7, 14)),
+    (8, "O", 16, _ame2020_atomic_mass_mev(8, 16)),
+    (9, "F", 19, _ame2020_atomic_mass_mev(9, 19)),
+    (10, "Ne", 20, _ame2020_atomic_mass_mev(10, 20)),
 ]
 
 
@@ -126,7 +142,7 @@ def main() -> int:
     rows, errs = [], []
     for Z, name, A, M_obs_f in OBS_TABLE:
         r = atom_mass_graded(Z, A - Z)
-        M_obs = mp.mpf(str(M_obs_f))
+        M_obs = M_obs_f if isinstance(M_obs_f, mp.mpf) else mp.mpf(str(M_obs_f))
         err_pct = 100 * (r["M_pred"] - M_obs) / M_obs
         resid = M_obs - r["M_pred"]  # the OPEN pair-gen+ remainder
         rows.append({
