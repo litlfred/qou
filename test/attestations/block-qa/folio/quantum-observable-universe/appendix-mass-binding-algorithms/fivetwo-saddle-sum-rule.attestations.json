@@ -234,6 +234,22 @@
           "reviewed_at": "2026-12-07T23:43:00.421Z",
           "md": "344cc89c3c5a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9e89b270b1d3",
+          "ts": "97013d4ae7ed",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
       }
     ]
   }

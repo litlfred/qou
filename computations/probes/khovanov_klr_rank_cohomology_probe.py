@@ -101,8 +101,8 @@ def compute_klr_dimensions() -> list[dict]:
     return out
 
 
-def search_decompositions(empirical_c: float, b_sq: float,
-                          alpha_max: float = 5.0) -> list[dict]:
+def search_decompositions(empirical_c: mpf, b_sq: mpf,
+                          alpha_max: int | mpf = 5) -> list[dict]:
     """For each tabulated integer source D, find α such that
     D - α·b² = empirical_c. Report candidates where |α| ≤ alpha_max."""
     sources = []
@@ -125,17 +125,18 @@ def search_decompositions(empirical_c: float, b_sq: float,
 
     out = []
     for label, D in sources:
-        alpha = (D - empirical_c) / b_sq
-        if abs(alpha) <= alpha_max:
-            is_near_integer = abs(alpha - round(alpha)) < 0.05
+        alpha = (mpf(D) - empirical_c) / b_sq
+        if abs(alpha) <= mpf(alpha_max):
+            is_near_integer = bool(abs(alpha - mp.nint(alpha)) < mpf("0.05"))
             out.append({
                 "source": label,
-                "D": float(D),
-                "alpha": float(alpha),
+                "D": int(D),
+                "alpha": fmt(alpha),
+                "_alpha_mp": alpha,
                 "near_integer": is_near_integer,
-                "decomposition": f"{D} - ({alpha:.4f})·b²",
+                "decomposition": f"{D} - ({float(alpha):.4f})·b²",
             })
-    out.sort(key=lambda r: abs(r["alpha"]))
+    out.sort(key=lambda r: abs(r["_alpha_mp"]))
     return out
 
 
@@ -143,17 +144,16 @@ def main():
     # Substrate b² at q_0
     b = mpf("0.86758406730705817865")
     b_sq = b * b
-    b_sq_f = float(b_sq)
 
     # Empirical c_k values (loaded live from sibling khovanov-at-q0-probe.witness.json)
     import json as _json
     _kh_w = _json.loads((Path(__file__).resolve().parent / "khovanov-at-q0-probe.witness.json").read_text(encoding="utf-8"))
-    empirical_c4 = float(_kh_w["data"]["c_k_comparison"]["c_4_empirical"])
-    empirical_c5 = float(_kh_w["data"]["c_k_comparison"]["c_5_empirical"])
+    empirical_c4 = mpf(str(_kh_w["data"]["c_k_comparison"]["c_4_empirical"]))
+    empirical_c5 = mpf(str(_kh_w["data"]["c_k_comparison"]["c_5_empirical"]))
 
     klr_dims = compute_klr_dimensions()
-    c4_decomps = search_decompositions(empirical_c4, b_sq_f, alpha_max=5)
-    c5_decomps = search_decompositions(empirical_c5, b_sq_f, alpha_max=20)
+    c4_decomps = search_decompositions(empirical_c4, b_sq, alpha_max=5)
+    c5_decomps = search_decompositions(empirical_c5, b_sq, alpha_max=20)
 
     # Pretty-print results
     print("=" * 78)
@@ -179,7 +179,7 @@ def main():
     print(f"{'source D':40} {'D':>8} {'α (D - α·b² = c_4)':>20} {'near-int':>10}")
     print("-" * 84)
     for r in c4_decomps[:10]:
-        print(f"{r['source']:40} {r['D']:>8.1f} {r['alpha']:>20.4f} "
+        print(f"{r['source']:40} {r['D']:>8.1f} {float(r['_alpha_mp']):>20.4f} "
               f"{'Y' if r['near_integer'] else '':>10}")
 
     print()
@@ -187,7 +187,7 @@ def main():
     print(f"{'source D':40} {'D':>8} {'α (D - α·b² = c_5)':>20} {'near-int':>10}")
     print("-" * 84)
     for r in c5_decomps[:10]:
-        print(f"{r['source']:40} {r['D']:>8.1f} {r['alpha']:>20.4f} "
+        print(f"{r['source']:40} {r['D']:>8.1f} {float(r['_alpha_mp']):>20.4f} "
               f"{'Y' if r['near_integer'] else '':>10}")
 
     print()
@@ -203,6 +203,11 @@ def main():
     print("The non-zero α values are the unresolved part: either")
     print("(a) higher-order strata contribute, or")
     print("(b) the categorical sources are evaluated away from q=1.")
+
+    def _clean_decomp(rows: list[dict]) -> list[dict]:
+        return [{k: v for k, v in r.items() if k != "_alpha_mp"} for r in rows]
+
+    c4_doc_form = -(b_sq + mpf("0.5"))
 
     # Emit witness
     w = WitnessBuilder("khovanov-klr-rank-cohomology-probe", engine="python")
@@ -221,17 +226,15 @@ def main():
         # below cannot drift apart from KHOVANOV_RANKS or from each other.
         "c_3_categorical_exact": KHOVANOV_RANKS["Hopf_pos"]["J_at_1"],
         "c_3_categorical_source": "J_Hopf(q=1)",
-        "c_4_empirical_exact_closure": empirical_c4,
-        "c_4_doc_categorical_form": -(float(b_sq) + 0.5),
-        "c_4_doc_residual_relative": float(
-            ((-(float(b_sq) + 0.5)) - empirical_c4) / empirical_c4
-        ),
-        "c_5_empirical_exact_closure": empirical_c5,
+        "c_4_empirical_exact_closure": fmt(empirical_c4),
+        "c_4_doc_categorical_form": fmt(c4_doc_form),
+        "c_4_doc_residual_relative": fmt((c4_doc_form - empirical_c4) / empirical_c4),
+        "c_5_empirical_exact_closure": fmt(empirical_c5),
         "c_5_conjecture_13": 13,
-        "c_5_conjecture_13_residual_relative": (13 - empirical_c5) / empirical_c5,
+        "c_5_conjecture_13_residual_relative": fmt((mpf(13) - empirical_c5) / empirical_c5),
     })
-    w.add_data("c_4_decompositions_top10", c4_decomps[:10])
-    w.add_data("c_5_decompositions_top10", c5_decomps[:10])
+    w.add_data("c_4_decompositions_top10", _clean_decomp(c4_decomps[:10]))
+    w.add_data("c_5_decompositions_top10", _clean_decomp(c5_decomps[:10]))
     # Was `computed=-2, expected=-2` (bean `qou-26f2`). Note what this script
     # does and does not hold: `empirical_c4` and `empirical_c5` are here as
     # literals, but there is NO empirical c_3 anywhere in it — so "matches
@@ -263,9 +266,9 @@ def main():
     )
     w.add_assertion(
         "c_5_within_2pct_of_13",
-        computed=float(abs(13 - empirical_c5) / empirical_c5),
-        expected=0,
-        tolerance=0.02,
+        computed=fmt(abs(mpf(13) - empirical_c5) / empirical_c5),
+        expected="0",
+        tolerance="0.02",
         source="cohomological-strata conjecture c_5 = 13 = Kh(Hopf)+Kh(Borr)+1",
     )
     w.save()
