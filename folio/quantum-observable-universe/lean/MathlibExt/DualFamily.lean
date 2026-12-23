@@ -6,9 +6,8 @@ import Mathlib.RingTheory.FiniteType
 
 Over a commutative ring `K`, let `E` be a module isomorphic to `ι → K` for a finite set `ι`. If linear functions `l k` and
 elements `R m` satisfy `l k (R m) = δ k m`, then `x = ∑ l m x • R m` for every `x`. The reason is that `x ↦ (l k x)` is a
-surjection between free modules of the same finite rank, and such a map is injective.
-
--- Ref: [orzech1971] (surjective endomorphisms of finite modules)
+surjection between free modules of the same finite rank, and such a map is injective
+(`OrzechProperty.injective_of_surjective_endomorphism` in Mathlib).
 -/
 
 set_option autoImplicit false
