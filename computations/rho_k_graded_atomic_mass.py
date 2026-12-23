@@ -199,9 +199,9 @@ def main() -> int:
     # a parameter. The statement is unchanged; only the false badge is removed.
     # Bean qou-ploj (LITERAL class).
     w.add_parameter("alpha_derived_not_fit", "pass (STRUCTURAL declaration, not measured: alpha = m_e*8*Catalan (prop:binding-scale-catalan))")
-    w.add_assertion("single_gen_mean_abs_err_pct", float(mean_err), 0.0,
+    w.add_assertion("single_gen_mean_abs_err_pct", mp.nstr(mean_err, 50), 0.0,
                     tolerance=0.5, unit="%")
-    w.add_assertion("single_gen_max_abs_err_pct", float(max_err), 0.0,
+    w.add_assertion("single_gen_max_abs_err_pct", mp.nstr(max_err, 50), 0.0,
                     tolerance=1.0, unit="%")
     # Was add_assertion(name, X, X) -- both slots the same literal, so `x == x`:
     # a DECLARATION about wiring that the code cannot verify about itself, wearing a

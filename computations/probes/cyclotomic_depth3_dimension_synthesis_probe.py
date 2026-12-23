@@ -149,7 +149,7 @@ def main() -> int:
             "expected_dim_K_minus_3_over_2": expected_dim,
             "observed_dim_after_orbit_relation": observed_dim,
             "dim_claim_matches": dim_match,
-            "direct_orbit_relation_residue": float(direct_residue),
+            "direct_orbit_relation_residue": mp.nstr(direct_residue, 50),
             "pslq_relation": (
                 list(relation_normalized)
                 if relation_normalized is not None else None
@@ -200,9 +200,9 @@ def main() -> int:
         )
         .add_assertion(
             name="orbit_sum_relation_direct_residue",
-            computed=float(max(
-                r['direct_orbit_relation_residue'] for r in results
-            )),
+            computed=mp.nstr(max(
+                mp.mpf(r['direct_orbit_relation_residue']) for r in results
+            ), 50),
             expected=0.0, tolerance=1e-40,
             unit=(
                 "max over K ∈ {5,7,11,13} of |2K²·Σ Cl_3(2πj/K) + "

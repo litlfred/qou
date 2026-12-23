@@ -229,7 +229,7 @@ def main() -> int:
     w.add_assertion(
         "baseline_S_emp_proton_matches_documented",
         computed=S_p_base,
-        expected=-27.76,
+        expected="-27.76",
         tolerance=0.1,
         source=(
             "PR #1876 baseline: pred(p) = m_e*Vol(B3)/hbar_q^2*lambda_A "

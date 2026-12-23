@@ -490,9 +490,13 @@ def main():
         source="Laska-Kraus-Connell offline; f_2 = 1 (mult I1), f_5 = 2 "
                "(additive IV, tame at p = 5).",
     )
+    import mpmath as _mp
+    _max_hasse_fr = max(Fraction(ap_E[p] * ap_E[p], 4 * p) for p in GOOD_PRIMES)
+    with _mp.workdps(max(60, _mp.mp.dps)):
+        _max_hasse_str = _mp.nstr(_mp.mpf(_max_hasse_fr.numerator) / _mp.mpf(_max_hasse_fr.denominator), 50)
     wb.add_assertion(
         "hasse_bound_all_primes",
-        computed=max(ap_E[p] * ap_E[p] / (4 * p) for p in GOOD_PRIMES),
+        computed=_max_hasse_str,
         expected=0.0, tolerance=1.0,
         source="a_p^2 <= 4p asserted per prime (exact integer check in-loop; "
                "this witness field records max a_p^2/4p < 1).",

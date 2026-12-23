@@ -378,7 +378,7 @@ def main():
         # float from the json string. Flagged by
         # compute_no_mpf_to_float_cast (mp.mpf -> float was a no-op).
         computed=h4_extract["h4_coefficient"],
-        expected=-0.75,
+        expected="-0.75",
         tolerance=TOL_FLOAT,
         source=(
             "Borromean Markov trace tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶) "
@@ -390,7 +390,7 @@ def main():
     w.add_assertion(
         "wenzl_weight_y_2_1_at_q_one_equals_quarter",
         computed=wenzl["derived_value"],
-        expected=0.25,
+        expected="0.25",
         tolerance=TOL_FLOAT,
         source=(
             "From the Frobenius expansion: h⁴-coeff(tr_M) = −3·y_{(2,1)}(0) "
@@ -403,7 +403,7 @@ def main():
     w.add_assertion(
         "wenzl_weight_equals_inverse_q_2_squared_at_q_one",
         computed=normalization["one_over_q_2_squared"],
-        expected=0.25,
+        expected="0.25",
         tolerance=TOL_FLOAT,
         source=(
             "1/[2]_q²|_{q=1} = 1/(q + q⁻¹)²|_{q=1} = 1/4 = "

@@ -164,7 +164,7 @@ def main() -> int:
         w.add_assertion(
             name="substrate_bound_MeV",
             computed=bound,
-            expected=3.88,
+            expected="3.88",
             tolerance=1e-2,
             unit="MeV",
             source=(

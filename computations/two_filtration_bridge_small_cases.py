@@ -113,7 +113,7 @@ def main() -> None:
     wb.add_assertion(
         "vol_4_1_equals_2_Cl2_pi3",
         computed=VOL_4_1,
-        expected=_NI.VOL_4_1_10DP,
+        expected=str(_NI.VOL_4_1_10DP),
         tolerance=1e-9,
         source="Vol(4₁) = 2·Cl₂(π/3) (thurston1978); anchors m_μ/m_e = Vol(4₁)/ℏ_q²",
     )

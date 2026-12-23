@@ -323,7 +323,7 @@ def main() -> int:
         computed=he3_R5_rel,
         # ³He has Z·N = 2 so R5 gives sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q
         # ≈ 1.514, not 1.222 → expected to be off by ~24 %
-        expected=0.24,
+        expected="0.24",
         tolerance=5e-2,
         source=(
             "³He has Z·N = 2 under R5, so the predicted residual is "
