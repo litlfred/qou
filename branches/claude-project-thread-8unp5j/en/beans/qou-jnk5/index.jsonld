@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jnk5",
+  "dcterms:title": "Prove Jones 1985 (s0273-0979-1985-15304-2) Theorems 2, 3, 12, 14, 16 and Definition 17 on closed braids",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T01:58:30Z",
+  "dcterms:modified": "2026-12-23T01:58:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a30t/",
+    "dcterms:identifier": "qou-a30t",
+    "dcterms:title": "Self-assuming context classes: one machine-checked criterion for four ledger patterns (46 live genuine entries)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jnk5--jones-1985-theorems-on-closed-braids.md"
+  },
+  "dcterms:description": "Claimed by thread \"Prove cited information and knot results in Lean\".\n\nProved on closed braids up to the Markov moves, standard axioms only, on top of PRs 17758 and 17782 (Theorem 15, Conway polynomial). Files: HeckeTemperleyLieb/SkeinInduction, JonesClosedBraid, JonesClosedBraidValues, JonesClosedBraidDerivative, QOU/BraidsAndKnots/LinkCarrierLinking. Backup: project files, round5/jones1985/jones.bundle. Waits for the owner card.\n\nThe step from closed braids to links up to isotopy (Alexander, Markov) is qou-bxeb, not this bean."
+}

@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-q-double-slit.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-8unp5j",
+    "sha": "6dc3036edd06a0016bb26085b05af15792d8bfa3",
+    "pr": "claude/project-thread-8unp5j",
+    "run": "51221332215"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-q-double-slit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-q-double-slit",
+      "path": "simulators/q_double_slit.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

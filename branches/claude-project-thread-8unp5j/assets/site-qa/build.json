@@ -1,0 +1,17 @@
+{
+ "$schema": "site-build-qa/v1",
+ "findings": [
+  {
+   "check": "coverage",
+   "detail": "en/cat-harness/library/qou/ (cat-harness declares `library`; qou has entries)"
+  },
+  {
+   "check": "coverage",
+   "detail": "en/cat-harness/tools/qou/ (cat-harness declares `tools`; qou has entries)"
+  },
+  {
+   "check": "coverage",
+   "detail": "en/cat-harness/translation-status/qou/ (cat-harness declares `translation-status`; qou has entries)"
+  }
+ ]
+}
