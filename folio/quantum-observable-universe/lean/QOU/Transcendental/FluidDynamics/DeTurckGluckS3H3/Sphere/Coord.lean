@@ -1,6 +1,6 @@
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Group
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Kernel
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.VectorCalculus
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Cross
 
 /-!
 # Real and imaginary part of a unit quaternion along the flows
@@ -17,34 +17,6 @@ open QOU.FluidDynamics.SingularGroup
 open QOU.FluidDynamics.DeTurckGluck (cross)
 
 namespace QOU.FluidDynamics
-
-/-- The cross product in coordinates. -/
-lemma cross_eq (u v : EuclideanSpace ℝ (Fin 3)) :
-    cross u v = !₂[u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0] := by
-  simp [cross, cross_apply]
-
-/-- A curve in `ℝⁿ` is differentiable when its coordinates are. -/
-lemma hasDerivAt_coords {n : ℕ} {f : ℝ → EuclideanSpace ℝ (Fin n)} {f' : EuclideanSpace ℝ (Fin n)} {t : ℝ}
-    (h : ∀ i, HasDerivAt (fun s => f s i) (f' i) t) : HasDerivAt f f' t :=
-  (PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin n => ℝ).symm.hasFDerivAt.comp_hasDerivAt t (hasDerivAt_pi.2 h)
-
-lemma hasDerivAt_coord' {n : ℕ} {f : ℝ → EuclideanSpace ℝ (Fin n)} {f' : EuclideanSpace ℝ (Fin n)} {t : ℝ}
-    (h : HasDerivAt f f' t) (i : Fin n) : HasDerivAt (fun s => f s i) (f' i) t :=
-  (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp_hasDerivAt t h
-
-lemma hasDerivAt_cross {u v : ℝ → EuclideanSpace ℝ (Fin 3)} {u' v' : EuclideanSpace ℝ (Fin 3)} {t : ℝ} (hu : HasDerivAt u u' t)
-    (hv : HasDerivAt v v' t) : HasDerivAt (fun s => cross (u s) (v s)) (cross u' (v t) + cross (u t) v') t := by
-  have a := hasDerivAt_coord' hu
-  have b := hasDerivAt_coord' hv
-  refine hasDerivAt_coords fun i => ?_
-  fin_cases i <;> simp only [cross_eq]
-  · exact (((a 1).mul (b 2)).sub ((a 2).mul (b 1))).congr_deriv (by simp; ring)
-  · exact (((a 2).mul (b 0)).sub ((a 0).mul (b 2))).congr_deriv (by simp; ring)
-  · exact (((a 0).mul (b 1)).sub ((a 1).mul (b 0))).congr_deriv (by simp; ring)
-
-lemma continuous_cross : Continuous fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) => cross p.1 p.2 := by
-  simp only [cross_eq]
-  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by fin_cases i <;> simp <;> fun_prop)
 
 namespace S3
 

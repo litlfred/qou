@@ -97,9 +97,6 @@ end general
 lemma continuous_im' (a : Fin 3) : Continuous (im' a) :=
   (continuous_re.smul continuous_const).add (continuous_cross.comp (continuous_const.prodMk continuous_im))
 
-lemma continuous_crossC {f g : S3 → T3} (hf : Continuous f) (hg : Continuous g) : Continuous fun z => cross (f z) (g z) :=
-  continuous_cross.comp (hf.prodMk hg)
-
 section fields
 
 variable {U W : S3 → T3} (hU : Continuous U) (hW : Continuous W)

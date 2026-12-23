@@ -109,13 +109,6 @@ lemma dch_mul (y x : H3) (v : T3) :
   field_simp
   ring
 
-lemma norm_cross_le (u v : T3) : ‖cross u v‖ ≤ ‖u‖ * ‖v‖ := by
-  refine abs_le_of_sq_le_sq' ?_ (by positivity) |>.2
-  rw [mul_pow, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, inner3, inner3, inner3]
-  simp only [cross_apply3]
-  simp
-  nlinarith [sq_nonneg (u 0 * v 0 + u 1 * v 1 + u 2 * v 2)]
-
 /-- The decomposition of the kernel. -/
 lemma cross_split (Y Z O : T3) {c C m : ℝ} (hc : c ≠ 0) :
     cross Y Z = cross (Y - (c / C) • O) (Z - (m / C) • O) + (c ^ 2 / C) • cross O (c⁻¹ • Z - (m / c ^ 2) • Y) := by

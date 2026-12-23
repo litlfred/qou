@@ -76,12 +76,6 @@ lemma hy_dhy (x : H3) (v : T3) : (inner ℝ (hy x) (dhy x v) : ℝ) = ch x * inn
   simp
   grind
 
-lemma norm_cross_sq (u v : T3) : ‖cross u v‖ ^ 2 = ‖u‖ ^ 2 * ‖v‖ ^ 2 - (inner ℝ u v : ℝ) ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, inner3, inner3, inner3, inner3]
-  simp only [cross_apply3]
-  simp
-  ring
-
 /-- `|O × ∂ₑO|² = c² - 1 - (∂ₑc)²`. -/
 lemma norm_main_sq (g : H3) (v : T3) (hv : ‖v‖ = 1) : ‖cross (hy g) (dhy g v)‖ ^ 2 = ch g ^ 2 - 1 - (inner ℝ (gch g) v : ℝ) ^ 2 := by
   rw [norm_cross_sq, norm_hy_sq, dhy_sq, hy_dhy, hv]; ring

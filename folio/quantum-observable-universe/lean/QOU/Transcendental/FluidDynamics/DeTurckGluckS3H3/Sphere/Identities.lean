@@ -71,13 +71,6 @@ lemma sum_ker (w : Fin 3 → T3) (v : T3) :
   generalize re z = c at *
   grind
 
-omit hz in
-lemma cross_apply3 (u v : T3) (i : Fin 3) : cross u v i = u (i + 1) * v (i + 2) - u (i + 2) * v (i + 1) := by
-  rw [cross_eq]; fin_cases i <;> simp
-
-omit hz in
-lemma bas_apply (a i : Fin 3) : bas a i = if i = a then 1 else 0 := by simp [bas]
-
 /-- **The curl of the kernel.** -/
 lemma sum_curl (w : Fin 3 → T3) (v : T3) :
     ∑ a, (cross (bas a) (ker' 1 a z v (w a)) - (((2 * kP (re z) + re z * kP' (re z)) * -im z a) * inner ℝ (im z) v +

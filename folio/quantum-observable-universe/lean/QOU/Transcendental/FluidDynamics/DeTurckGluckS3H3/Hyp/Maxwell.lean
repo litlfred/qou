@@ -67,9 +67,6 @@ lemma integrable_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 
 end general
 
-lemma continuous_crossC {f g : H3 → T3} (hf : Continuous f) (hg : Continuous g) : Continuous fun z => cross (f z) (g z) :=
-  continuous_cross.comp (hf.prodMk hg)
-
 lemma continuous_coord {U : H3 → T3} (hU : Continuous U) (i : Fin 3) : Continuous fun x => U x i :=
   (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp hU
 

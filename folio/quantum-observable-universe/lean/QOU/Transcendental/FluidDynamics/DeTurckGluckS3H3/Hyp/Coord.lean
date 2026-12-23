@@ -1,5 +1,5 @@
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Group
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Coord
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Cross
 
 /-!
 # The coordinates of the hyperboloid along the flows
@@ -19,14 +19,6 @@ open QOU.FluidDynamics.SingularGroup
 open QOU.FluidDynamics.DeTurckGluck (cross)
 
 namespace QOU.FluidDynamics
-
-lemma cross_apply3 (u v : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) : cross u v i = u (i + 1) * v (i + 2) - u (i + 2) * v (i + 1) := by
-  rw [cross_eq]; fin_cases i <;> simp
-
-lemma bas_apply (a i : Fin 3) : bas a i = if i = a then 1 else 0 := by simp [bas]
-
-lemma inner3 (a b : EuclideanSpace ℝ (Fin 3)) : inner ℝ a b = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
-  rw [PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
 
 namespace H3
 
