@@ -2,10 +2,10 @@
 # qou-r6r0
 $schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-23T13:10:00Z
 parent: qou-v2om
 ---
 
@@ -41,3 +41,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a derivation of the pairing strength G; the wired T = 1 bonus is a reading, not derived.
+
+## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
