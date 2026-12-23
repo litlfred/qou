@@ -559,6 +559,77 @@ theorem coeff_neg_k (h : Root u e) (hke : k < e) :
   rw [br_neg, show (-(k : ℤ) + 1) = -(k - 1) by ring, br_neg] at h1
   linear_combination -h1
 
+/-- The axial distance of the last two boxes. -/
+theorem dst_snoc_last {m : ℕ} (w : Fin (m + 1) → Fin k) (r : Fin k) :
+    -dst (snoc w r) (Fin.last m).castSucc (Fin.last m).succ
+      = pos w (m + 1) (w (Fin.last m)) - 1 - pos w (m + 1) r := by
+  let t := w (Fin.last m)
+  have hx : pos w (m + 1) = add (pos w m) t := by
+    funext r
+    have := pos_succ w (Fin.last m) r
+    rw [Fin.val_last] at this
+    rw [this, add]
+  have h4 : cnt (snoc w r) (Fin.last m).castSucc = pos w (m + 1) t - 1 := by
+    rw [cnt, Fin.coe_castSucc, Fin.val_last, pos_snoc w r (Nat.le_succ m), hx]
+    simp only [snoc, Fin.snoc_castSucc, add, if_true, t]
+    ring
+  have h5 : cnt (snoc w r) (Fin.last m).succ = pos w (m + 1) r := by
+    rw [Fin.succ_last, cnt, Fin.val_last, pos_snoc w r le_rfl]
+    simp only [snoc, Fin.snoc_last]
+  rw [dst, h4, h5]; ring
+
+/-- The diagonal entries of `π(x e_{m+1})` for `x ∈ H_{m+1}(q)`, summed over the extensions of a path with a
+weight that depends only on the end point. -/
+theorem sum_ext_projGen (V : (Fin k → ℤ) → R) (m : ℕ) (x : Hecke R (u : R) ((u⁻¹ : Rˣ) : R) m)
+    (w : Path e k (m + 1)) :
+    (∑ r, if hr : IsPath e (snoc w.1 r) then V (pos (snoc w.1 r) (m + 2))
+        * piRep k h hs (m + 1) (heckeIncl R (u : R) ((u⁻¹ : Rˣ) : R) m x
+          * projGen (u : R) ((u⁻¹ : Rˣ) : R) (Fin.last m)) (Pi.single ⟨_, hr⟩ 1) ⟨_, hr⟩ else 0)
+      = piRep k h hs m x (Pi.single w 1) w
+        * ∑ r, if Inside e (add (pos w.1 (m + 1)) r) then
+            coeff (u : R) ((u⁻¹ : Rˣ) : R)
+              (pos w.1 (m + 1) (w.1 (Fin.last m)) - 1 - pos w.1 (m + 1) r)
+              * V (add (pos w.1 (m + 1)) r) else 0 := by
+  rw [mul_sum]
+  refine sum_congr rfl fun r _ => ?_
+  by_cases hr : IsPath e (snoc w.1 r)
+  · rw [dif_pos hr, if_pos ((isPath_snoc _ _).1 hr).2, map_mul, Module.End.mul_apply,
+      piRep_incl_apply]
+    have h6 : res r (piRep k h hs (m + 1) (projGen (u : R) ((u⁻¹ : Rˣ) : R) (Fin.last m))
+        (Pi.single ⟨_, hr⟩ 1))
+        = coeff (u : R) ((u⁻¹ : Rˣ) : R) (pos w.1 (m + 1) (w.1 (Fin.last m)) - 1 - pos w.1 (m + 1) r)
+          • Pi.single w (1 : R) := by
+      funext v
+      rw [res, Pi.smul_apply, smul_eq_mul]
+      by_cases hv : IsPath e (snoc v.1 r)
+      · rw [dif_pos hv, piRep_projGen]
+        have h7 : (if hw : IsPath e (snoc v.1 r ∘ Equiv.swap (Fin.last m).castSucc (Fin.last m).succ)
+            then s (dst (snoc v.1 r) (Fin.last m).castSucc (Fin.last m).succ)
+              * (Pi.single (⟨_, hr⟩ : Path e k (m + 2)) (1 : R) : _ → R) ⟨_, hw⟩ else 0) = 0 := by
+          split_ifs with hw
+          · by_cases h8 : (⟨_, hw⟩ : Path e k (m + 2)) = ⟨_, hr⟩
+            · have h9 := congrFun (congrArg Subtype.val h8) (Fin.last (m + 1))
+              simp only [Function.comp_apply] at h9
+              rw [← Fin.succ_last, Equiv.swap_apply_right] at h9
+              have h10 : dst (snoc v.1 r) (Fin.last m).castSucc (Fin.last m).succ = 1 := by
+                rw [dst_eq (by simp), if_pos]
+                rw [h9, Fin.succ_last]
+                simp only [snoc, Fin.snoc_last]
+              rw [h10, hs.one, zero_mul]
+            · rw [Pi.single_eq_of_ne h8, mul_zero]
+          · rfl
+        rw [h7, add_zero]
+        by_cases hvw : v = w
+        · subst hvw; rw [Pi.single_eq_same, Pi.single_eq_same, dst_snoc_last]
+        · rw [Pi.single_eq_of_ne hvw, Pi.single_eq_of_ne
+            (fun h1 => hvw (snoc_injective (congrArg Subtype.val h1))), mul_zero, mul_zero]
+      · have hvw : v ≠ w := fun h1 => hv (h1 ▸ hr)
+        rw [dif_neg hv, Pi.single_eq_of_ne hvw, mul_zero]
+    rw [h6, map_smul, Pi.smul_apply, smul_eq_mul, pos_snoc_last]
+    ring
+  · rw [dif_neg hr, if_neg fun h4 => hr ((isPath_snoc _ _).2 ⟨w.2, h4⟩), mul_zero]
+
+include hk hke in
 /-- **`alcTrace` is a Markov trace with `tr(e_n) = a_{-k}(q)`.** -/
 theorem alcTrace_isMarkov : (alcTrace k h hs hk hke).IsMarkov
     (coeff (u : R) ((u⁻¹ : Rˣ) : R) (-k)) := by
@@ -576,63 +647,24 @@ theorem alcTrace_isMarkov : (alcTrace k h hs hk hke).IsMarkov
     have := pos_succ w.1 (Fin.last m) r
     rw [Fin.val_last] at this
     rw [this, add]
-  have hdst : ∀ r, -dst (snoc w.1 r) (Fin.last m).castSucc (Fin.last m).succ
-      = pos w.1 (m + 1) t - 1 - pos w.1 (m + 1) r := fun r => by
-    have h4 : cnt (snoc w.1 r) (Fin.last m).castSucc = pos w.1 (m + 1) t - 1 := by
-      rw [cnt, Fin.coe_castSucc, Fin.val_last, pos_snoc w.1 r (Nat.le_succ m), hx]
-      simp only [snoc, Fin.snoc_castSucc, add, if_true, t]
-      ring
-    have h5 : cnt (snoc w.1 r) (Fin.last m).succ = pos w.1 (m + 1) r := by
-      rw [Fin.succ_last, cnt, Fin.val_last, pos_snoc w.1 r le_rfl]
-      simp only [snoc, Fin.snoc_last]
-    rw [dst, h4, h5]; ring
-  have key : ∀ r, (if hr : IsPath e (snoc w.1 r) then wt e k u ⟨_, hr⟩
-        * piRep k h hs (m + 1) (heckeIncl R (u : R) ((u⁻¹ : Rˣ) : R) m x
-          * projGen (u : R) ((u⁻¹ : Rˣ) : R) (Fin.last m)) (Pi.single ⟨_, hr⟩ 1) ⟨_, hr⟩ else 0)
+  have key := sum_ext_projGen h hs (fun x => (br u 1 * Ring.inverse (br u k)) ^ (m + 2)
+    * (Ring.inverse (dim u fun r : Fin k => -((r : ℕ) : ℤ))) * dim u x) m x w
+  refine (sum_congr rfl fun r _ => ?_).trans (key.trans ?_)
+  · split_ifs
+    · rw [wt]
+    · rfl
+  have e1 : (∑ r, if Inside e (add (pos w.1 (m + 1)) r) then
+        coeff (u : R) ((u⁻¹ : Rˣ) : R) (pos w.1 (m + 1) t - 1 - pos w.1 (m + 1) r)
+          * ((br u 1 * Ring.inverse (br u k)) ^ (m + 2)
+            * (Ring.inverse (dim u fun r : Fin k => -((r : ℕ) : ℤ))) * dim u (add (pos w.1 (m + 1)) r)) else 0)
       = (br u 1 * Ring.inverse (br u k)) ^ (m + 2)
         * (Ring.inverse (dim u fun r : Fin k => -((r : ℕ) : ℤ)))
-        * piRep k h hs m x (Pi.single w 1) w
-        * (if Inside e (add (pos w.1 (m + 1)) r) then
+        * ∑ r, if Inside e (add (pos w.1 (m + 1)) r) then
             coeff (u : R) ((u⁻¹ : Rˣ) : R) (pos w.1 (m + 1) t - 1 - pos w.1 (m + 1) r)
-              * dim u (add (pos w.1 (m + 1)) r) else 0) := by
-    intro r
-    by_cases hr : IsPath e (snoc w.1 r)
-    · rw [dif_pos hr, if_pos ((isPath_snoc _ _).1 hr).2, map_mul, Module.End.mul_apply,
-        piRep_incl_apply]
-      have h6 : res r (piRep k h hs (m + 1) (projGen (u : R) ((u⁻¹ : Rˣ) : R) (Fin.last m))
-          (Pi.single ⟨_, hr⟩ 1))
-          = coeff (u : R) ((u⁻¹ : Rˣ) : R) (pos w.1 (m + 1) t - 1 - pos w.1 (m + 1) r)
-            • Pi.single w (1 : R) := by
-        funext v
-        rw [res, Pi.smul_apply, smul_eq_mul]
-        by_cases hv : IsPath e (snoc v.1 r)
-        · rw [dif_pos hv, piRep_projGen]
-          have h7 : (if hw : IsPath e (snoc v.1 r ∘ Equiv.swap (Fin.last m).castSucc (Fin.last m).succ)
-              then s (dst (snoc v.1 r) (Fin.last m).castSucc (Fin.last m).succ)
-                * (Pi.single (⟨_, hr⟩ : Path e k (m + 2)) (1 : R) : _ → R) ⟨_, hw⟩ else 0) = 0 := by
-            split_ifs with hw
-            · by_cases h8 : (⟨_, hw⟩ : Path e k (m + 2)) = ⟨_, hr⟩
-              · have h9 := congrFun (congrArg Subtype.val h8) (Fin.last (m + 1))
-                simp only [Function.comp_apply] at h9
-                rw [← Fin.succ_last, Equiv.swap_apply_right] at h9
-                have h10 : dst (snoc v.1 r) (Fin.last m).castSucc (Fin.last m).succ = 1 := by
-                  rw [dst_eq (by simp), if_pos]
-                  rw [h9, Fin.succ_last]
-                  simp only [snoc, Fin.snoc_last]
-                rw [h10, hs.one, zero_mul]
-              · rw [Pi.single_eq_of_ne h8, mul_zero]
-            · rfl
-          rw [h7, add_zero]
-          by_cases hvw : v = w
-          · subst hvw; rw [Pi.single_eq_same, Pi.single_eq_same, hdst]
-          · rw [Pi.single_eq_of_ne hvw, Pi.single_eq_of_ne
-              (fun h1 => hvw (snoc_injective (congrArg Subtype.val h1))), mul_zero, mul_zero]
-        · have hvw : v ≠ w := fun h1 => hv (h1 ▸ hr)
-          rw [dif_neg hv, Pi.single_eq_of_ne hvw, mul_zero]
-      rw [h6, map_smul, Pi.smul_apply, smul_eq_mul, wt, pos_snoc_last]
-      ring
-    · rw [dif_neg hr, if_neg fun h4 => hr ((isPath_snoc _ _).2 ⟨w.2, h4⟩), mul_zero]
-  rw [sum_congr rfl fun r _ => key r, ← mul_sum, wt]
+              * dim u (add (pos w.1 (m + 1)) r) else 0 := by
+    rw [mul_sum]
+    exact sum_congr rfl fun r _ => by split_ifs <;> ring
+  rw [e1, wt]
   have h4 := sum_coeff_dim h.sep h2 h.root h3 (hin (m + 1) le_rfl) t (hin m (Nat.le_succ m)) hx
   have h5 := coeff_neg_k hk h hke
   have h6 := Ring.mul_inverse_cancel _ (isUnit_br_k h hk hke)

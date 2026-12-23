@@ -84,7 +84,7 @@ theorem prod_eq_partial_fractions (S : Finset ι)
     linear_combination (q * (q ^ S.card + (q - qi) * A)) * ey
 
 /-- **`(q - q⁻¹) ∑_r ∏_{s ≠ r} (q z_r - q⁻¹ z_s)/(z_r - z_s) = q^k - q^{-k}`.** -/
-theorem sum_prod_ratio (hq : q * qi = 1) (S : Finset ι) (hu : ∀ s ∈ S, IsUnit (z s))
+theorem sum_prod_ratio (S : Finset ι) (hu : ∀ s ∈ S, IsUnit (z s))
     (hz : ∀ r ∈ S, ∀ s ∈ S, r ≠ s → IsUnit (z r - z s)) :
     (q - qi) * ∑ r ∈ S, ratio q qi z S r = q ^ S.card - qi ^ S.card := by
   have h := prod_eq_partial_fractions q qi z S hz 0 fun s hs => by
@@ -270,7 +270,7 @@ include hsep in
 /-- `∑_r (u - u⁻¹) dim(x + δ_r) = (u^k - u^{-k}) dim x`. -/
 theorem sum_dim {x : Fin k → ℤ} (hx : Inside e x) :
     br u 1 * ∑ r, dim u (add x r) = br u k * dim u x := by
-  have h := sum_prod_ratio (u : R) ((u⁻¹ : Rˣ) : R) (node u x) u.mul_inv univ
+  have h := sum_prod_ratio (u : R) ((u⁻¹ : Rˣ) : R) (node u x) univ
     (fun s _ => Units.isUnit _) fun r _ s _ h => isUnit_node_sub hsep hx h
   simp only [dim_add hsep hx, ← mul_sum]
   have h1 : br u 1 = (u : R) - ((u⁻¹ : Rˣ) : R) := by simp [br]
@@ -292,7 +292,7 @@ theorem sum_coeff_dim (h2 : IsUnit (1 + (u : R) ^ 2)) (he : qpow2 u e = 1) (h3 :
   have hk : 0 < k := lt_of_le_of_lt (Nat.zero_le _) t.isLt
   have hz : ∀ r ∈ univ.erase t, ∀ s ∈ univ.erase t, r ≠ s →
       IsUnit (node u x r - node u x s) := fun r _ s _ h => isUnit_node_sub hsep hx h
-  have h := sum_prod_ratio (u : R) ((u⁻¹ : Rˣ) : R) (node u x) u.mul_inv (univ.erase t)
+  have h := sum_prod_ratio (u : R) ((u⁻¹ : Rˣ) : R) (node u x) (univ.erase t)
     (fun s _ => Units.isUnit _) hz
   have hreg : ∀ d : ℤ, d ≠ 0 → d.natAbs ≤ e - 1 → IsUnit (num (u : R) ((u⁻¹ : Rˣ) : R) d) :=
     fun d hd hb => by

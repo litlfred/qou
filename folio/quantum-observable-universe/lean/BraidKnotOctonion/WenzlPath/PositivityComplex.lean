@@ -23,7 +23,7 @@ theorem scalars_complex : Scalars Complex.ofRealHom where
   nonneg_iff _ := Complex.zero_le_real
   star_map := Complex.conj_ofReal
   exists_of_star z hz := ⟨z.re, Complex.conj_eq_iff_re.1 hz⟩
-  exists_sqrt x hx := ⟨√x, Real.mul_self_sqrt hx⟩
+  exists_sqrt _ hx := (Real.isSquare_iff.2 hx).imp fun _ h => h.symm
 
 theorem genericUnits_real {p : ℝˣ} (hp : 0 < (p : ℝ)) (h1 : (p : ℝ) ≠ 1) : GenericUnits (p : ℝ) := by
   intro m hm
@@ -44,8 +44,7 @@ theorem coeff_real {p : ℝˣ} (hp : 0 < (p : ℝ)) (h1 : (p : ℝ) ≠ 1) {k : 
   have h4 : ((p ^ (2 * k) : ℝˣ) : ℝ) = ((p : ℝ) ^ 2) ^ k := by
     rw [Units.val_zpow_eq_zpow_val, zpow_mul]; rfl
   rw [h4, zpow_add_one₀ hQ.ne']
-  field_simp
-  ring
+  linear_combination -div_mul_cancel₀ (1 - ((p : ℝ) ^ 2) ^ k * (p : ℝ) ^ 2) (mul_ne_zero h3 h2)
 
 /-- **Wenzl 1988, Theorem 3.6(a), positivity, over `ℂ`.** -/
 theorem positive_iff_complex {p : ℝˣ} (hp : 0 < (p : ℝ)) (h1 : (p : ℝ) ≠ 1)
