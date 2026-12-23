@@ -148,7 +148,7 @@ section
 variable {I : Type*} [Finite I] {σ : Equiv.Perm I} {V W : I → Fin 3 → ℝ}
 
 /-- The edges `(V i, V (σ i))` are an edge system. -/
-def Sys (σ : Equiv.Perm I) (V : I → Fin 3 → ℝ) : Prop := EdgeSystem V (V ∘ σ)
+def Sys (σ : Equiv.Perm I) (V : I → Fin 3 → ℝ) : Prop := EdgeSystem ℝ V (V ∘ σ)
 
 omit [Finite I] in
 lemma Sys.ne (h : Sys σ V) (i : I) : V i ≠ V (σ i) := EdgeSystem.ne h i
