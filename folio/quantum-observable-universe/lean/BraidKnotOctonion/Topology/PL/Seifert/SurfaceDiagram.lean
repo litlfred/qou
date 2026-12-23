@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceCount
 
 set_option autoImplicit false
@@ -95,12 +96,12 @@ theorem isRegularProj : L.IsRegularProj := by
     rw [← e1] at h ⊢
     exact hS.eq_pos_of_pr hx h
 
-/-- **A diagram of the boundary with at most `1 - χ` independent colourings.** -/
+/-- **A diagram of the boundary with an index and at most `1 - χ` independent colourings.** -/
 theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
     ∃ (M : PolygonalLink ℝ (Fin 3 → ℝ)) (_ : Fintype M.doublePoints) (_ : DecidableEq M.doublePoints) (D : Shadow M.Vtx M.doublePoints)
       (ε : M.doublePoints → Bool), DeltaEquiv L M ∧ M.Fine ∧ D.Fits Finset.univ ε (fun p => M.vert p 2) ∧
       D.IsLift Finset.univ (fun p => M.vert p 2) M ∧ (∃ v₀, ∀ x, D.r v₀ ∉ D.hull x) ∧
-      ∀ (K : Type) [Field K] (v₀ : M.Vtx) [FiniteDimensional K (Col K D.σ D.a D.c ε v₀)],
+      (∃ n, IsIndex D.σ D.a D.c n) ∧ ∀ (K : Type) [Field K] (v₀ : M.Vtx) [FiniteDimensional K (Col K D.σ D.a D.c ε v₀)],
         (Module.finrank K (Col K D.σ D.a D.c ε v₀) : ℤ) ≤ 1 - S.euler := by
   -- the points where an interior edge meets a boundary edge
   set B : Set (ℝ × ℝ) := {y | ∃ (e : S.IE) (q : S.T × Fin 3), S.Bd q.1 q.2 ∧ y ∈ S.ed e.1.1 e.1.2 ∧ y ∈ S.ed q.1 q.2} with hB
@@ -343,7 +344,7 @@ theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
       rw [hr, hσ] at hx'
       have hvp : M.pt v = L.pt p := congrArg pr hv
       rw [← hvp]; exact hx'
-  exact ⟨M, _, _, D, ε, g1, hM, hfit, hlift, hV, fun K _ v₀ _ => H.finrank_le hS hn hc hL v₀⟩
+  exact ⟨M, _, _, D, ε, g1, hM, hfit, hlift, hV, (H.strands hS).exists_index, fun K _ v₀ _ => H.finrank_le hS hn hc hL v₀⟩
 
 end Generic
 
