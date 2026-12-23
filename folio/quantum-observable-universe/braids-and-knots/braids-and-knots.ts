@@ -113,6 +113,7 @@ export default chapter({
             "proton-normaliser-kl-coordinate",
             "borromean-word-minimal",
             "borromean-character-fibre",
+            "virtual-subword",
           ],
         }),
         section({
@@ -207,6 +208,9 @@ export default chapter({
         "braid-closure-geometry",
         "braid-closure-geometry-proof",
         "braid-closure-sim",
+        "embeddable-knot-operator",
+        "bond-order-le-three",
+        "bond-order-le-three-proof",
       ],
     }),
 
