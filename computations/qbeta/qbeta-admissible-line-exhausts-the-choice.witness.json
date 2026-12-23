@@ -60,7 +60,7 @@
     {
       "name": "the_published_value_sits_at_the_inadmissible_z_equals_1",
       "passed": true,
-      "detail": "tr_M(z=1)(Delta_S) is 0.16775687 % from CODATA -- the published 0.17 %, reproduced here from the character decomposition rather than from the closed form"
+      "detail": "tr_M(z=1)(Delta_S) is 0.16773767 % from CODATA -- the published 0.17 %, reproduced here from the character decomposition rather than from the closed form"
     }
   ],
   "markov_trace_in_character_basis": {
@@ -73,7 +73,7 @@
     "q**3/(q**2 + 1)"
   ],
   "beta_at_z_D_symbolic": "q**2/(q**2 + 1)**2",
-  "target_T": "0.1868936675566543413712045",
+  "target_T": "0.1868937033905672238561943",
   "beta_at_z_D": "0.2472978867480345984062206",
   "elements": [
     {
@@ -83,10 +83,10 @@
       "slope": "0.42039869980100587314",
       "value_at_z_q": "-0.21019934990050293657",
       "value_at_z_D": "-0.10623563984809279089",
-      "pct_z_q": "12.47002247",
-      "pct_z_D": "-43.15717529",
-      "beta_star_plus": "0.94456290574904191815",
-      "beta_star_minus": "0.055437094250958081849"
+      "pct_z_q": "12.47000091",
+      "pct_z_D": "-43.15718619",
+      "beta_star_plus": "0.94456299098696701032",
+      "beta_star_minus": "0.055437009013032989676"
     },
     {
       "element": "Delta_L",
@@ -95,10 +95,10 @@
       "slope": "0.41396082592866355452",
       "value_at_z_q": "-0.26038764179012080207",
       "value_at_z_D": "-0.15801600434149129806",
-      "pct_z_q": "39.32395099",
-      "pct_z_D": "-15.45138666",
-      "beta_star_plus": "1.080491875875843366",
-      "beta_star_minus": "0.17753847617970359477"
+      "pct_z_q": "39.32392428",
+      "pct_z_D": "-15.45140287",
+      "beta_star_plus": "1.0804919624393794255",
+      "beta_star_minus": "0.1775383896161675353"
     }
   ],
   "caveats": [
@@ -116,11 +116,11 @@
   ],
   "source": "bean qou-99qc (closing enumeration)",
   "scriptFile": "qbeta_admissible_line_exhausts_the_choice_probe.py",
-  "scriptHash": "0caa0756deef",
-  "scriptCommitSha": "unknown",
-  "commitSha": "dd24012b50573d407a5f3121a658cc2973846794",
+  "scriptHash": "aac5713909fc",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "engine": "python+sympy",
-  "computedAt": "2026-09-05T07:52:35.367443+00:00",
+  "computedAt": "2026-12-22T22:15:40.868686+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

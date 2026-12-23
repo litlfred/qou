@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/page-025.md (p. 25-25)",
     "claim_id": "hecke-alg#lemma:3.9",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

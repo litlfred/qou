@@ -15,7 +15,7 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 
 Upstream KG skill & governing BPMN processes:
 - `online-sequence-and-knot-databases` (`cat-harness` `authoring-core`);
-- `Process_EvidenceGatheringAndProvenance` (`processes/content/evidence-gathering-and-provenance.bpmn`);
+- `Process_QouEvidenceGatheringAndProvenance` (`processes/content/evidence-gathering-and-provenance.bpmn`);
 - `Process_ResearchDelegationAndNicheRouting` (`sdlc/processes/research-delegation-and-niche-routing.bpmn`).
 
 Owner directive (`2026-11-28`, bean `qou-oeis`):

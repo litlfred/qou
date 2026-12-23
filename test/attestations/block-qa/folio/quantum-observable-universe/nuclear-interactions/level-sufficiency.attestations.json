@@ -194,6 +194,23 @@
         "reviewed_at": "2026-12-07T18:40:36.050Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Steps 1-2 match new sibling level-sufficiency.lean: markovTrace_unfold_eq (iterated Hecke inclusion preserves every Markov trace family) and markovTrace_unfold_eq_of_unique (uses markovTrace_unique), generic CommRing, sorry-free. Statement lean.ref still names the self-assuming LevelSufficiency def and needs repointing."
+      },
+      {
+        "field_hash": {
+          "md": "96372f6bc32a",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.LevelSufficiencyTrace.markovTrace_unfold_eq_of_unique: for any two Markov trace families with the same z over a commutative ring, S.tr n1 (incl x) = T.tr n0 x for n0 <= n1, which is the displayed trace equality. The narrative gets it from uniqueness of the trace on H_{n0}, and Steps 2-3 carry it to normal forms and trace-class invariants.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -996,6 +1013,25 @@
         "reviewed_at": "2026-08-15T21:33:08.146Z",
         "reviewed_sha": "27d5b1cc8ff8adabb5571ed160d6f611d5656a64",
         "evidence": "Read full block in context (kind proposition); no nonspeakable syntax construction present."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "96372f6bc32a",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.LevelSufficiencyTrace.markovTrace_unfold_eq_of_unique: for any two Markov trace families with the same z over a commutative ring, S.tr n1 (incl x) = T.tr n0 x for n0 <= n1, which is the displayed trace equality. The narrative gets it from uniqueness of the trace on H_{n0}, and Steps 2-3 carry it to normal forms and trace-class invariants.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

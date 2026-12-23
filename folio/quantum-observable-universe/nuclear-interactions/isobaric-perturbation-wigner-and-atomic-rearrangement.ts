@@ -22,8 +22,8 @@ export default theorem({
     "nilsson1955",
     "strutinsky1967",
     "bohr-mottelson-pines1958",
-    "gallagher-moszkowski1958",
-    "bohr-wheeler1939",
+    "racah1943",
+    "scott1952",
     "moller1995",
   ],
   computation: {

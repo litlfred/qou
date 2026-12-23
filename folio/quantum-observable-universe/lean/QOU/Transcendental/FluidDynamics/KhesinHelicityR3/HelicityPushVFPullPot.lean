@@ -21,7 +21,8 @@ noncomputable def helicity (ξ A : E3 → E3) : ℝ := ∫ y, ξ y ⬝ᵥ A y
 transported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both
 sides are Bochner integrals, related by the change-of-variables formula).
 
-Cited result: helicity03mmj#theorem:2.2 (coordinate case, transported potential) -/
+Cited result: helicity03mmj#theorem:2.2 (part; missing:
+manifolds other than R^3) (coordinate case, transported potential) -/
 theorem helicity_pushVF_pullPot (φ : VolDiffeo) (ξ A : E3 → E3) :
     helicity (φ.pushVF ξ) (φ.pullPot A) = helicity ξ A := by
   unfold helicity
