@@ -48,7 +48,7 @@ G 3 (P04, P07, P09); T 16; P02 was read as W, set aside below. No sorry, axiom o
 
 ## Coverage
 
-With this pass every one of the 922 results in the sampler's population has had at least one RT-3 blind round trip.
+This pass completes the 80 results the sampler found not yet audited (population 922). A fresh sampler run on main after passes 43–46 merge will confirm whether any result is left.
 
 ## Owner decisions surfaced
 
