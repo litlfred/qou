@@ -76,7 +76,8 @@ def main() -> int:
     def log(m):
         print(f"  [{time.time()-t0:7.1f}s] {m}", flush=True)
 
-    mp.mp.dps = 30
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(30, mp.mp.dps))
     h = mp.mpf(HBAR_Q)
     failures, rows = [], []
 
