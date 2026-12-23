@@ -28,6 +28,8 @@ and computes their constant terms. This file treats all orders in `q`.
   ring-level record `Mat2` for the entries of `W` (`wEntries_eq`). The weight of `G¹` is `1` plus twice a series, so `G¹ = G⁰ + 2H` and every entry of
   `W J Wᵀ` is visibly even.
 * `det_stokesPlus`, `det_stokesMinus`: `det S^± = 1` when `2` is not a zero divisor in `R`.
+* `trp_stokesPlus_mul_stokesMinus`: `(S⁺)ᵀ S⁻ = 1` under the same condition.
+* `figureEight_stokes_all_orders`: the statements together.
 
 The identification of these series with the Stokes matrices of a resummed perturbative series is
 analytic, is cited in the base file, and is not used here.
@@ -303,5 +305,67 @@ theorem det_stokesMinus (h2 : IsLeftRegular (2 : R)) : (stokesMinus R).det = 1 :
   have h := halfCasoratian_eq_one h2
   simp only [stokesMinus, halfGram, Mat2.mul, Mat2.det, G_one_eq]
   linear_combination (G R 0 0 * H R 1 - H R 0 * G R 0 1 + 1) * h
+
+/-- **`(S⁺)ᵀ S⁻ = 1` to all orders in `q`**, e.g. over `ℤ`. The half `N` of `W J Wᵀ` is symmetric
+with determinant `-1`, so `N ε N = -ε` for the antisymmetric unit `ε`, which is the product of the
+two left factors. -/
+theorem trp_stokesPlus_mul_stokesMinus (h2 : IsLeftRegular (2 : R)) :
+    Mat2.mul (stokesPlus R).trp (stokesMinus R) = ⟨1, 0, 0, 1⟩ := by
+  have h := halfCasoratian_eq_one h2
+  have hN : (halfGram R).m00 * (halfGram R).m11 - (halfGram R).m01 * (halfGram R).m01 = -1 := by
+    simp only [halfGram, G_one_eq]
+    linear_combination (-(G R 0 0 * H R 1 - H R 0 * G R 0 1 + 1)) * h
+  have hs : (halfGram R).m10 = (halfGram R).m01 := rfl
+  simp only [stokesPlus, stokesMinus, Mat2.mul, Mat2.trp, hs]
+  congr 1
+  · linear_combination -hN
+  · ring1
+  · ring1
+  · linear_combination -hN
+
+variable (R)
+
+/-- `2 S⁺` in the base file is twice the integral record. -/
+theorem twoStokesPlus_eq : twoStokesPlus R =
+    !![2 * (stokesPlus R).m00, 2 * (stokesPlus R).m01;
+       2 * (stokesPlus R).m10, 2 * (stokesPlus R).m11] := by
+  refine Matrix.ext fun i j => ?_
+  fin_cases i <;> fin_cases j <;>
+    simp [twoStokesPlus, stokesPlus, halfGram, W, cst, Matrix.mul_apply, Fin.sum_univ_two,
+      Mat2.mul, G_one_eq] <;> ring1
+
+/-- `2 S⁻` in the base file is twice the integral record. -/
+theorem twoStokesMinus_eq : twoStokesMinus R =
+    !![2 * (stokesMinus R).m00, 2 * (stokesMinus R).m01;
+       2 * (stokesMinus R).m10, 2 * (stokesMinus R).m11] := by
+  refine Matrix.ext fun i j => ?_
+  fin_cases i <;> fin_cases j <;>
+    simp [twoStokesMinus, stokesMinus, halfGram, W, cst, Matrix.mul_apply, Fin.sum_univ_two,
+      Mat2.mul, G_one_eq] <;> ring1
+
+/-- **The Stokes matrices of `4₁`, to all orders in `q`.** The constant terms; the determinant
+`2` of two consecutive rows, for every row index; the matrices `2 S^±` are twice matrices of power
+series; and where `2` is not a zero divisor these have determinant `1` and `(S⁺)ᵀ S⁻ = 1`. -/
+theorem figureEight_stokes_all_orders :
+    ((W R).map constantCoeff = !![0, -2; 1, 1]
+        ∧ (twoStokesPlus R).map constantCoeff = !![2, 6; 0, 2]
+        ∧ (twoStokesMinus R).map constantCoeff = !![2, 0; -6, 2])
+      ∧ (∀ k, G R 0 k * G R 1 (k + 1) - G R 1 k * G R 0 (k + 1) = 2)
+      ∧ (twoStokesPlus R =
+          !![2 * (stokesPlus R).m00, 2 * (stokesPlus R).m01;
+             2 * (stokesPlus R).m10, 2 * (stokesPlus R).m11]
+        ∧ twoStokesMinus R =
+          !![2 * (stokesMinus R).m00, 2 * (stokesMinus R).m01;
+             2 * (stokesMinus R).m10, 2 * (stokesMinus R).m11])
+      ∧ (IsLeftRegular (2 : R) → (stokesPlus R).det = 1 ∧ (stokesMinus R).det = 1
+        ∧ Mat2.mul (stokesPlus R).trp (stokesMinus R) = ⟨1, 0, 0, 1⟩
+        ∧ ∀ Sp Sm : Matrix (Fin 2) (Fin 2) R,
+          (2 : R) • Sp = (twoStokesPlus R).map constantCoeff →
+          (2 : R) • Sm = (twoStokesMinus R).map constantCoeff →
+          Sp = !![1, 3; 0, 1] ∧ Sm = !![1, 0; -3, 1]) :=
+  ⟨⟨constantCoeff_W R, stokesPlus_zero R, stokesMinus_zero R⟩, casoratian_eq_two R,
+    ⟨twoStokesPlus_eq R, twoStokesMinus_eq R⟩,
+    fun h2 => ⟨det_stokesPlus h2, det_stokesMinus h2, trp_stokesPlus_mul_stokesMinus h2,
+      fun _ _ hp hm => figureEight_stokes_leading_halved R h2 hp hm⟩⟩
 
 end QCalculus.FigureEightStokesQSeries

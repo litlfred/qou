@@ -742,6 +742,9 @@ import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
 import QCalculus.FigureEightStokesDeterminant
+import QCalculus.FiveTwoStokesDeterminant
+import QCalculus.FiveTwoStokesQSeries
+import QCalculus.FiveTwoStokesSource
 import QCalculus.GGMFigureEightAllIndices
 import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerPochhammerModule
