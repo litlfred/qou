@@ -2500,6 +2500,8 @@ import QOU.MathlibExt.RiemannHurwitz.TraceDual
 import QOU.MathlibExt.RiemannHurwitz.Cotrace
 import QOU.MathlibExt.RiemannHurwitz.Formula
 import QOU.MathlibExt.RiemannHurwitz.Tame
+import QOU.MathlibExt.RiemannHurwitz.Galois
+import QOU.MathlibExt.RiemannHurwitz.GaloisFormula
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus
