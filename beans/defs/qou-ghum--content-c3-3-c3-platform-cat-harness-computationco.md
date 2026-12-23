@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-23T10:15:34Z
+updated_at: 2026-12-23T11:57:50Z
 parent: qou-5lsb
 ---
 
@@ -39,3 +39,5 @@ cat-harness-tools PR 2705 is green and on a merge card to the owner. Then the qo
 2026-12-23 08:15Z: the owner tapped 'Merge all three' at 08:01Z; cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340 are merged. The re-pin of qou is ready (issue #18147) and goes up after PR #18096 and the neutron-mass PR (#18133). Close this bean when it merges.
 
 2026-12-23: the three pyhecke workflows come to qou in PR #18216; then folio-assistant #3244 removes the old copies (owner merge).
+
+2026-12-23: re-pin merged (PR #18216), so nested unknown fields are reported. Not closed: `tsc -p folio` on main 722ebdae79f still gives 115 TS2353: renamedFrom on Section 46, proofs on ConjectureBlock 34, tracking on six block types 32, others 3. Next: declare these fields in the platform types.

@@ -2,13 +2,13 @@
 # qou-4rhu
 $schema: bean/1.0.0
 title: S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-23T08:52:19Z
+updated_at: 2026-12-23T11:57:50Z
 parent: qou-n4r9
 ---
 
@@ -76,3 +76,5 @@ litlfred/cat-harness-tools#2722 (project-owned layout list) is open and green, w
 2026-12-23: PR #18096 brought up to date with main (cd5eb91d199), in the merge queue.
 
 2026-12-23: PR #18096 merged. Remaining: folio-assistant #3244 after the re-pin PR (#18147).
+
+2026-12-23: closed. The re-pin (PR #18216) and litlfred/folio-assistant#3244 are merged (owner tap 11:56Z). On main 722ebdae79f `check-layout-norms.ts` exits 0 and lists the five owner-kept folders as known, no new one.
