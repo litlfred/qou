@@ -2746,6 +2746,26 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
    "reason": "Hand-reviewed 2026-12-23: finitely many maps to the modules of polynomials separate the vectors of a finite-dimensional module. It uses complete reducibility and a descending chain of subspaces."
+  },
+  "MathlibExt/CategoryTheory/Linear/Regular.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: one section, decomposition into indecomposables with multiplicities. Induction on the dimension of End, and Schur's lemma, which needs an algebraically closed field. Direct sums and generalised inverses are over a commutative ring."
+  },
+  "HeckeTemperleyLieb/FusionGraphOfFunctor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikTypeD.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
