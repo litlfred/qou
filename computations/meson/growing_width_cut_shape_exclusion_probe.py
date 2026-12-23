@@ -85,7 +85,6 @@ from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 60)
 
 Q = Q_MP
 E0 = mp.mpf(str(M_E_MEV)) / (Q * (Q - 1))

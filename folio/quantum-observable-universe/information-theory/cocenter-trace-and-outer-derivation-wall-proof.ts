@@ -8,6 +8,14 @@ export default proof({
   uses: [
     "prop:cocenter-trace-and-outer-derivation-wall",
     "prop:block-rigidity",
+    "prop:hoefsmit-seminormal-form",
   ],
-  cites: ["weibel1994", "geckpfeiffer2000", "jones1987"],
+  cites: ["weibel1994", "jones1987"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body: "The vanishing of HH^1 for generic q is proved in the text with matrix units instead of cited.",
+    },
+  ],
 });

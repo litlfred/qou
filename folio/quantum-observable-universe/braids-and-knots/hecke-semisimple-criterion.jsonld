@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-semisimple-criterion",
+  "kind": "proposition",
+  "title": "When the Hecke algebra $H_n(q)$ is semisimple",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-semisimple-criterion"
+  ],
+  "cites": [
+    "references/dipper-james1987",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "semisimple",
+    "seminormal",
+    "root-of-unity",
+    "wedderburn"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.SemisimpleCriterion.isSemisimpleRing_hecke_iff",
+  "text": "hecke-semisimple-criterion.md",
+  "provenance": "authored"
+}
