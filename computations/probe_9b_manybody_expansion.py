@@ -173,7 +173,7 @@ def main() -> int:
         rel_vs_transfer = abs(B_pred - B_pred_transfer) / abs(B_pred_transfer)
         w.add_assertion(
             name=f"closed_form_B_matches_transfer_{name}",
-            computed=float(rel_vs_transfer), expected=0.0, tolerance=1e-18,
+            computed=rel_vs_transfer, expected=0, tolerance=1e-18,
             source="B from the closed form vs B from the independent "
                    "transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ "
                    "in the canonical word vs 50-digit δ(q₀) here)",
@@ -220,7 +220,7 @@ def main() -> int:
         sum_err = abs(total - B_pred)
         w.add_assertion(
             name=f"expansion_sums_exactly_to_B_pred_{name}",
-            computed=float(sum_err), expected=0.0, tolerance=1e-40,
+            computed=sum_err, expected=0, tolerance=1e-40,
             source="finite inclusion–exclusion identity "
                    "1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps",
         )

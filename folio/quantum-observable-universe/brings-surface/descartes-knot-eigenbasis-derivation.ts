@@ -10,6 +10,6 @@ export default remark({
     "cor:descartes-braid-structure",
     "thm:jones-markov-trace",
     "prop:knot-eigenbasis-complete",
-    "conj:descartes-knot-eigenbasis-general-q",
+    "prop:descartes-knot-eigenbasis-general-q",
   ],
 });
