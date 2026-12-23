@@ -7,8 +7,8 @@ import MathlibExt.GromovSingularChains
 
 Archimedean step: T3 Quot.volume_le_gromovNorm
 
-If every geodesic simplex of `Y` has volume at most `v`, a closed oriented quotient `M` has `Vol(M) ≤ v ‖M‖`, where
-`‖M‖` is the simplicial volume of Gromov.
+If every geodesic simplex of `Y` has volume at most `v`, a closed oriented quotient `M` has `Vol(M)
+≤ v ‖M‖`, where `‖M‖` is the simplicial volume of Gromov.
 
 **Why.** Take the infimum over the cycles in the fundamental class.
 -/
@@ -23,9 +23,11 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.LinearSimplices MathlibExt.SubdivisionDetection
   MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
-  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass MathlibExt.FundamentalClass
+  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
+  MathlibExt.FundamentalClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y}
   {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] [MeasurableSpace M]
   [BorelSpace M] {p : C(Y, M)}
@@ -40,7 +42,8 @@ closed oriented quotient `M` has `Vol(M) ≤ v · ‖M‖`. -/
 theorem Geom.Quot.volume_le_gromovNorm {v : ℝ}
     (hv : ∀ u : Fin (m + 2) → Y, ν (g.hull u) ≤ ENNReal.ofReal v) (hv0 : 0 ≤ v) :
     μ univ ≤ ENNReal.ofReal
-      (v * GromovNorm.gromovNorm (TopCat.of M) (m + 1) (GromovSingularChains.toGromov ℝ M (m + 1) z.1)) := by
+      (v * GromovNorm.gromovNorm (TopCat.of M) (m + 1)
+        (GromovSingularChains.toGromov ℝ M (m + 1) z.1)) := by
   have hfin : μ univ ≠ ⊤ := ((h.volume_le_fund hg hν hf hμ ho hz hv hv0).trans_lt
     ENNReal.ofReal_lt_top).ne
   rw [← ENNReal.ofReal_toReal hfin]

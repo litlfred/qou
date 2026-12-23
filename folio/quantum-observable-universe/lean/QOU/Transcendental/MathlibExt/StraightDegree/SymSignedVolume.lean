@@ -5,7 +5,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeDefs
 
 Archimedean step: T3 Sym.svol
 
-A symmetry `f` with `f⁻¹ B = B` preserves the signed volume over `B`: substitute `f` in the integral.
+A symmetry `f` with `f⁻¹ B = B` preserves the signed volume over `B`: substitute `f` in the
+integral.
 -/
 
 set_option autoImplicit false
@@ -20,7 +21,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y}
 
 /-- A symmetry preserves the signed volume over an invariant set. -/

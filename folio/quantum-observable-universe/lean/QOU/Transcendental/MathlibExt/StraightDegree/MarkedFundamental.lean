@@ -5,8 +5,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.QuotientChart
 
 Archimedean step: T3 Cover.marks_of_fund
 
-Let `o` be the orientation of a compact quotient by marking simplices. The class at each point of a cycle `z`
-that represents the fundamental class for `o` is that of a marking simplex.
+Let `o` be the orientation of a compact quotient by marking simplices. The class at each point of a
+cycle `z` that represents the fundamental class for `o` is that of a marking simplex.
 -/
 
 set_option autoImplicit false
@@ -19,9 +19,11 @@ open Set Filter Topology Finsupp CategoryTheory MathlibExt.OrderedConeCocycle
   MathlibExt.LinearSimplices MathlibExt.SubdivisionDetection
   MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
-  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass MathlibExt.FundamentalClass
+  MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
+  MathlibExt.FundamentalClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) Y}
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] [T2Space Y] {g : Geom (m + 1) V Y}
   {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] {p : C(Y, M)}
   (h : g.Cover p) (hg : g.Full) 
   {o : Orientation ℝ M m} (ho : ∀ (y : M) (τ : C(Δ (m + 1), Y)) (x : Y) (H : g.Marks p y τ x),

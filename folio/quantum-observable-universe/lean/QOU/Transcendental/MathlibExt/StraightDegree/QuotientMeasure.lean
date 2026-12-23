@@ -5,8 +5,9 @@ import QOU.Transcendental.MathlibExt.StraightDegree.SectionVolume
 
 Archimedean step: T3 Quot.exists_measure
 
-There is a measure on `M` for which `p` is locally volume preserving, and it gives to `p(S)` the volume of `S` for
-each measurable `S` on which `p` is injective. So the volume of `M` is that of any fundamental domain.
+There is a measure on `M` for which `p` is locally volume preserving, and it gives to `p(S)` the
+volume of `S` for each measurable `S` on which `p` is injective. So the volume of `M` is that of
+any fundamental domain.
 -/
 
 set_option autoImplicit false
@@ -17,7 +18,8 @@ namespace MathlibExt.StraightDegree
 
 open Set Filter Topology MeasureTheory Function
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
   {p : C(Y, M)}
 

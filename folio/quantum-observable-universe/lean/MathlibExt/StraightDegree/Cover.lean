@@ -7,12 +7,12 @@ import QOU.Transcendental.MathlibExt.StraightDegree.ExistsConv
 /-!
 # Quotients of a geometry
 
-A *quotient* of a geometry on `Y` (`Geom.Cover`) is a surjective covering `p : Y → M` such that two points
-with the same image are related by a symmetry of the degree over `M`. An example is `M = Γ\Y` for a group `Γ`
-of symmetries that acts freely and properly discontinuously.
+A *quotient* of a geometry on `Y` (`Geom.Cover`) is a surjective covering `p : Y → M` such that two
+points with the same image are related by a symmetry of the degree over `M`. An example is `M =
+Γ\Y` for a group `Γ` of symmetries that acts freely and properly discontinuously.
 
-Simplices of `M` that avoid a point `y` become, after subdivision, images of simplices in convex sets of
-`Y` whose images stay away from `y` (`Geom.Cover.exists_leb`).
+Simplices of `M` that avoid a point `y` become, after subdivision, images of simplices in convex
+sets of `Y` whose images stay away from `y` (`Geom.Cover.exists_leb`).
 -/
 
 set_option autoImplicit false
@@ -25,10 +25,11 @@ open Set MathlibExt.OrderedConeCocycle MathlibExt.LinearSimplices MathlibExt.Sub
   MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {M : Type*} [TopologicalSpace M]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {M : Type*} [TopologicalSpace M]
 
 /-- `p` is a surjective covering whose fibres are orbits of symmetries of the degree over `M`. -/
-structure Geom.Cover (g : Geom d Y) (p : C(Y, M)) : Prop where
+structure Geom.Cover (g : Geom d V Y) (p : C(Y, M)) : Prop where
   cov : IsCoveringMap p
   surj : Function.Surjective p
   deck : ∀ y y', p y = p y' → ∃ f : Y ≃ₜ Y, g.DegSym f ∧ (∀ z, p (f z) = p z) ∧ f y = y'
@@ -41,10 +42,10 @@ def push (p : C(Y, M)) (V : Sieve (singular Y)) : Sieve (singular M) where
     exact ⟨τ.comp (linC w), V.act_mem w hτ, rfl⟩
 
 /-- The simplices of `Y` in a convex set whose image stays away from `y`. -/
-def Geom.awayM (g : Geom d Y) (p : C(Y, M)) (y : M) : Sieve (singular Y) :=
+def Geom.awayM (g : Geom d V Y) (p : C(Y, M)) (y : M) : Sieve (singular Y) :=
   inSets fun C : {C : Set Y // g.Conv C ∧ y ∉ closure (p '' C)} => C.1
 
-variable {g : Geom d Y} {p : C(Y, M)}
+variable {g : Geom d V Y} {p : C(Y, M)}
 
 /-- A simplex that avoids `y` becomes small and away from `y` after subdivision. -/
 theorem Geom.Cover.exists_leb [T2Space M] (h : g.Cover p) {y : M} {n : ℕ} (σ : (singular M).S n)

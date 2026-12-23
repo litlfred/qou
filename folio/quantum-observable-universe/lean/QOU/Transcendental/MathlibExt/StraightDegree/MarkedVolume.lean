@@ -6,7 +6,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.IntegrableDegree
 
 Archimedean step: T3 Quot.eventually_svol
 
-Over small measurable sets `A` around `y`, the signed volume of a marking simplex at `y` is the volume of `A`.
+Over small measurable sets `A` around `y`, the signed volume of a marking simplex at `y` is the
+volume of `A`.
 
 **Why.** The degree is `1` near the marked point, and `p` is injective on the hull.
 -/
@@ -23,7 +24,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y} {M : Type} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
   {p : C(Y, M)}
   (hf : g.FinHull ν)
@@ -35,7 +37,7 @@ theorem Geom.Quot.eventually_svol (h : g.Quot ν p) {μ : Measure M} (hμ : Desc
     (H : g.Marks p y τ x) :
     ∀ᶠ A in smalls y, g.svol ν (p ⁻¹' A) (vts τ) = (μ A).toReal ∧ μ A ≠ ⊤ := by
   let U := {x | (∀ j : Fin (m + 2), x ∉ g.hull (vts τ ∘ j.succAbove)) ∧ g.dg (vts τ) x = 1}
-  have hUo : IsOpen U := Geom.isOpen_dg H.det_ne_zero 1
+  have hUo : IsOpen U := Geom.isOpen_dg H.vol_ne_zero 1
   have hxU : x ∈ U := ⟨H.off, H.pos⟩
   have hU1 : ∀ q ∈ U, g.dg (vts τ) q = 1 := fun q hq => hq.2
   have hUh : U ⊆ g.hull (vts τ) := fun q hq => by

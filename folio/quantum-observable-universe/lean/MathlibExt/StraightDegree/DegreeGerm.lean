@@ -4,14 +4,15 @@ import Mathlib.Order.Filter.Germ.Basic
 /-!
 # The degree of a chain along a generic filter
 
-A filter `l` on `Y` is *generic* (`Geom.Generic`) if it avoids each hyperplane section
-`{y | L y ⬝ᵥ ψ = 0}`, `ψ ≠ 0`. Along a generic filter the degree is a cocycle: with values in germs
-along `l` of functions to any `k`-module `N`, the degree of a boundary is zero (`Geom.degGerm_sbd`). The
+A filter `l` on `Y` is *generic* (`Geom.Generic`) if it avoids each hyperplane section `{y | ψ (L
+y) = 0}`, `ψ ≠ 0`. Along a generic filter the degree is a cocycle: with values in germs along `l`
+of functions to any `k`-module `N`, the degree of a boundary is zero (`Geom.degGerm_sbd`). The
 filter of conull sets for a measure without mass on hyperplanes is generic, and so is a filter of
 small neighbourhoods of a point with finitely many hyperplanes removed.
 
-The degree of flat simplices is zero (`Geom.degGerm_flat`), and so is the degree along `l` of the simplices
-away from a point `x` if `l` is finer than the neighbourhoods of `x` (`Geom.degGerm_away`).
+The degree of flat simplices is zero (`Geom.degGerm_flat`), and so is the degree along `l` of the
+simplices away from a point `x` if `l` is finer than the neighbourhoods of `x`
+(`Geom.degGerm_away`).
 
 **Why.** The degree is a cocycle at every point off finitely many hyperplanes
 (`OrderedConeCocycle.sum_deg_faces`).
@@ -27,10 +28,11 @@ open Set Filter Finsupp MathlibExt.OrderedConeCocycle MathlibExt.LinearSimplices
   MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains MathlibExt.SingularAffine
   MathlibExt.MayerVietorisChains
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] (g : Geom d Y)
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] (g : Geom d V Y)
 
 /-- The filter avoids every hyperplane section. -/
-def Geom.Generic (l : Filter Y) : Prop := ∀ ψ : Fin (d + 1) → ℝ, ψ ≠ 0 → ∀ᶠ y in l, g.L y ⬝ᵥ ψ ≠ 0
+def Geom.Generic (l : Filter Y) : Prop := ∀ ψ : V →ₗ[ℝ] ℝ, ψ ≠ 0 → ∀ᶠ y in l, ψ (g.L y) ≠ 0
 
 /-- The filter contains every open set around `x`. -/
 def Near (l : Filter Y) (x : Y) : Prop := ∀ U : Set Y, IsOpen U → x ∈ U → U ∈ l
@@ -40,14 +42,15 @@ variable {g} {l : Filter Y}
 /-- **The cocycle identity at generic points.** -/
 theorem Geom.Generic.sum_dg (hl : g.Generic l) (u : Fin (d + 2) → Y) :
     ∀ᶠ y in l, ∑ j : Fin (d + 2), (-1 : ℤ) ^ (j : ℕ) * g.dg (u ∘ j.succAbove) y = 0 := by
-  have h : ∀ᶠ y in l, ∀ i j, i ≠ j → ¬ Special (g.L ∘ u) i j (g.L y) := by
+  have h : ∀ᶠ y in l, ∀ i j, i ≠ j → ¬ Special (K := ℝ) (g.L ∘ u) i j (g.L y) := by
     refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
     by_cases hij : i = j
     · exact Eventually.of_forall fun _ h => absurd hij h
-    · obtain ⟨ψ, hψ, hk⟩ := exists_kill_special (g.L ∘ u) hij
+    · haveI := g.finiteDimensional
+      obtain ⟨ψ, hψ, hk⟩ := exists_kill_special g.rank (g.L ∘ u) hij
       filter_upwards [hl ψ hψ] with y hy _ hs using hy (hk _ hs)
   filter_upwards [h] with y hy
-  exact sum_deg_faces (g.L ∘ u) g.φ (fun k => by simp [g.φ_L]) hy
+  exact sum_deg_faces g.top g.ω (g.L ∘ u) g.φ (fun k => by simp [g.φ_L]) hy
 
 variable {k : Type*} [CommRing k] {N : Type*} [AddCommGroup N] [Module k N] (n₀ : N)
 

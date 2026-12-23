@@ -10,21 +10,21 @@ import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 /-!
 # The local degree of a straight simplex
 
-Let `Y` be a Hausdorff space with a geometry of dimension `m + 1` that fills its hyperplane locally, `k`
-any commutative ring, and suppose `H_{m+1}(Y, Y ∖ x; k) ≅ k`.
+Let `Y` be a Hausdorff space with a geometry of dimension `m + 1` that fills its hyperplane
+locally, `k` any commutative ring, and suppose `H_{m+1}(Y, Y ∖ x; k) ≅ k`.
 
 * A simplex with straight faces and degree `±1` at `x` generates the local homology: its class
   corresponds to a unit of `k` (`Geom.isUnit_class`).
-* The class at `x` of any simplex `τ` with straight faces, off whose faces `x` lies, is its degree at `x`
-  times the class of a simplex of degree `1` (`Geom.class_eq`): the sign of the orientation of its vertices
-  if `x` is inside, and `0` if `x` is outside.
+* The class at `x` of any simplex `τ` with straight faces, off whose faces `x` lies, is its degree
+  at `x` times the class of a simplex of degree `1` (`Geom.class_eq`): the sign of the orientation
+  of its vertices if `x` is inside, and `0` if `x` is outside.
 
-**Why.** Let a combination `c` of such simplices be zero in the local homology, so `c = ∂b + p` with `p` away
-from `x`. Subdivide until the simplices of `p` lie in small convex sets away from `x`; these have degree
-zero near `x`, the flat simplices that subdivision produces on the faces have degree zero, and
-boundaries have degree zero at generic points. So the degree of `c` near `x` is zero
-(`Geom.degGerm_eq_zero`). For the unit, do this with coefficients in the residue field `k ⧸ I` of a maximal
-ideal `I` that would contain the class.
+**Why.** Let a combination `c` of such simplices be zero in the local homology, so `c = ∂b + p`
+with `p` away from `x`. Subdivide until the simplices of `p` lie in small convex sets away from
+`x`; these have degree zero near `x`, the flat simplices that subdivision produces on the faces
+have degree zero, and boundaries have degree zero at generic points. So the degree of `c` near `x`
+is zero (`Geom.degGerm_eq_zero`). For the unit, do this with coefficients in the residue field `k ⧸
+I` of a maximal ideal `I` that would contain the class.
 -/
 
 set_option autoImplicit false
@@ -40,7 +40,8 @@ open Set Filter Finsupp CategoryTheory MathlibExt.OrderedConeCocycle
   MathlibExt.LocalHomology MathlibExt.CycleClass
 
 /-- A simplex that avoids `x` becomes small and away from `x` after subdivision. -/
-theorem Geom.exists_leb_away {d : ℕ} {Y : Type*} [TopologicalSpace Y] [T2Space Y] (g : Geom d Y)
+theorem Geom.exists_leb_away {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] [T2Space Y] (g : Geom d V Y)
     {x : Y} {n : ℕ} (σ : (singular Y).S n) (h : (inS ({x}ᶜ : Set Y)).P σ) :
     ∃ r, Leb (g.away x) σ r := by
   refine SingularLebesgueLocal.exists_leb_of_range (X := Y) σ fun t => ?_
@@ -51,8 +52,9 @@ theorem Geom.exists_leb_away {d : ℕ} {Y : Type*} [TopologicalSpace Y] [T2Space
   exact ⟨⟨C, hC, fun hx => (hd.closure_left hV).le_bot ⟨closure_mono hCU hx, hxV⟩⟩,
     hCo.mem_nhds htC⟩
 
-variable {k : Type} [CommRing k] {m : ℕ} {Y : Type} [TopologicalSpace Y] [T2Space Y]
-  {g : Geom (m + 1) Y} {x : Y}
+variable {k : Type} [CommRing k] {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] [T2Space Y]
+  {g : Geom (m + 1) V Y} {x : Y}
 
 section detect
 
@@ -85,8 +87,8 @@ theorem Geom.degGerm_const {τ : C(Δ (m + 1), Y)}
     g.degGerm (k := k) l n₀ (sg k τ) = ((fun _ => g.dg (vts τ) x • n₀ : Y → N) : Germ l N) := by
   rw [Geom.degGerm_single]
   refine Germ.coe_eq.2 ?_
-  by_cases hD : (Matrix.of (g.L ∘ vts τ)).det = 0
-  · exact Eventually.of_forall fun y => by simp [Geom.dg, deg_of_det_eq_zero hD]
+  by_cases hD : g.ω (g.L ∘ vts τ) = 0
+  · exact Eventually.of_forall fun y => by simp [Geom.dg, deg_of_apply_eq_zero hD]
   · filter_upwards [hx _ (Geom.isOpen_dg hD (g.dg (vts τ) x)) ⟨hτ, rfl⟩] with y hy
     rw [hy.2]
 
@@ -138,7 +140,7 @@ theorem Geom.isUnit_class (e : relHS k Y {x}ᶜ (m + 1) ≅ ModuleCat.of k k) :
   rw [map_sub, map_smul, hG, sub_zero, Geom.degGerm_const hx' _ hx₀] at key
   have h1 : g.dg (vts τ₀) x • (1 : k ⧸ I) = 0 := const_germ_inj key
   have : (1 : k ⧸ I) = 0 := by
-    rcases Int.isUnit_iff.1 hd with h | h <;> simpa [h] using h1
+    rcases Int.isUnit_iff.1 hd with h | h <;> rw [h] at h1 <;> simp at h1
   exact hI.ne_top ((Ideal.eq_top_iff_one I).2 (Ideal.Quotient.eq_zero_iff_mem.1 this))
 
 include hg hd in

@@ -5,7 +5,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.IntegrableDegree
 
 Archimedean step: T3 Quot.cochain_union
 
-For disjoint `A` and `B`, with `B` measurable, the volume cochain over `A ∪ B` is the sum of those over `A` and over `B`.
+For disjoint `A` and `B`, with `B` measurable, the volume cochain over `A ∪ B` is the sum of those
+over `A` and over `B`.
 -/
 
 set_option autoImplicit false
@@ -20,7 +21,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
   {p : C(Y, M)}
   (h : g.Quot ν p) (hf : g.FinHull ν)

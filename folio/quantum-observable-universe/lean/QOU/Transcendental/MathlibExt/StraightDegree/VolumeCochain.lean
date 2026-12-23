@@ -5,8 +5,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.SymSignedVolume
 
 Archimedean step: T3 Quot.exists_cochain
 
-For each set `A ⊆ M` there is a real cochain of `M` whose value on a simplex is the signed volume over `A` of the
-straightening of any lift.
+For each set `A ⊆ M` there is a real cochain of `M` whose value on a simplex is the signed volume
+over `A` of the straightening of any lift.
 
 **Why.** Two lifts differ by a symmetry over `M`, and symmetries preserve the signed volume.
 -/
@@ -23,7 +23,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
 
 /-- **The volume cochain of a quotient.** For every set `A ⊆ M` there is a real cochain whose value

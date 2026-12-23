@@ -8,19 +8,19 @@ import QOU.Transcendental.MathlibExt.StraightDegree.ExistsChart
 /-!
 # The orientation of a quotient of a geometry
 
-Let `Y` be a Hausdorff space with a geometry of dimension `m + 1` that fills its hyperplane locally,
-`p : Y → M` a quotient, and `k` any commutative ring.
+Let `Y` be a Hausdorff space with a geometry of dimension `m + 1` that fills its hyperplane
+locally, `p : Y → M` a quotient, and `k` any commutative ring.
 
 * The class of a marking simplex generates `H_{m+1}(M, M ∖ y; k)` (`Geom.Marks.span_cls`).
 * It depends only on `y` (`Geom.Marks.cls_eq`).
-* So `M` has exactly one orientation over `k` whose class at each point is that of the marking simplices
-  (`Geom.Cover.exists_orientation`).
+* So `M` has exactly one orientation over `k` whose class at each point is that of the marking
+  simplices (`Geom.Cover.exists_orientation`).
 
-**Why.** In an open set `U ⊆ Y` on which `p` is injective, the local degree
-(`Geom.isUnit_class`, `Geom.class_eq`) says that a straight simplex of degree `1` at `x` generates the local
-homology, and that two of them have the same class. `U → M` is an open embedding, so its map of local
-homology is an isomorphism. Marking simplices at different points of a fibre differ by a symmetry. The
-same simplex marks all points near `y`, so the classes are locally consistent.
+**Why.** In an open set `U ⊆ Y` on which `p` is injective, the local degree (`Geom.isUnit_class`,
+`Geom.class_eq`) says that a straight simplex of degree `1` at `x` generates the local homology,
+and that two of them have the same class. `U → M` is an open embedding, so its map of local
+homology is an isomorphism. Marking simplices at different points of a fibre differ by a symmetry.
+The same simplex marks all points near `y`, so the classes are locally consistent.
 -/
 
 set_option autoImplicit false
@@ -37,7 +37,8 @@ open Set Topology CategoryTheory MathlibExt.OrderedConeCocycle
   MathlibExt.LocalSections
 
 /-- An open subset of a geometry that fills its hyperplane locally does so too. -/
-theorem Geom.Full.on {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} (hg : g.Full)
+theorem Geom.Full.on {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} (hg : g.Full)
     {U : Set Y} (hU : IsOpen U) : (g.on U).Full := fun y => by
   obtain ⟨W, hW, hyW, h⟩ := hg y
   obtain ⟨V, hV, rfl⟩ := g.ind.isOpen_iff.1 hU
@@ -45,7 +46,8 @@ theorem Geom.Full.on {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} (
   obtain ⟨z, rfl⟩ := h w hw.1 h1
   exact ⟨⟨z, hw.2⟩, rfl⟩
 
-variable {k : Type} [CommRing k] {m : ℕ} {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) Y}
+variable {k : Type} [CommRing k] {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) V Y}
   {M : Type} [TopologicalSpace M] {p : C(Y, M)}
 
 /-- `p` restricted to an open set on which it is injective. -/
@@ -68,8 +70,8 @@ theorem Geom.FaceStraight.on {τ : C(Δ (m + 1), Y)} (hτ : g.FaceStraight τ) {
     (h : range τ ⊆ U) : (g.on U).FaceStraight (corestrict τ h) := fun j t => hτ j t
 
 /-- The class of a marking simplex comes from a patch. -/
-theorem Geom.Marks.cls_eq_push {U : Set Y} (hi : InjOn p U) {τ : C(Δ (m + 1), Y)} (hτU : range τ ⊆ U)
-    {x : U} (H : g.Marks p (p x) τ x) :
+theorem Geom.Marks.cls_eq_push {U : Set Y} (hi : InjOn p U) {τ : C(Δ (m + 1), Y)}
+    (hτU : range τ ⊆ U) {x : U} (H : g.Marks p (p x) τ x) :
     H.cls (k := k) = pushHS k (patch p U) (patch_mapsTo hi x) (m + 1)
       (relCls (StraightDegree.off k x) m ((H.straight.on hτU).cyc fun j => H.off j)) := by
   refine Eq.trans ?_ (pushHS_relCls k (patch p U) (patch_mapsTo hi x) _).symm
@@ -120,7 +122,8 @@ theorem Geom.Marks.span_cls [T1Space M] (hp : IsLocalHomeomorph p) {y : M} {τ :
     (fun j => H.off j) (by rw [h1]; exact isUnit_one) e
   haveI := isIso_pushHS k (patch p U) (patch_isOpenEmbedding hp hU hi) x'
     (patch_mapsTo hi x') (m + 1)
-  have hbij := ConcreteCategory.bijective_of_isIso (pushHS k (patch p U) (patch_mapsTo hi x') (m + 1))
+  have hbij := ConcreteCategory.bijective_of_isIso
+    (pushHS k (patch p U) (patch_mapsTo hi x') (m + 1))
   rw [Geom.Marks.cls_eq_push (x := x') hi hτU H, eq_top_iff]
   rintro z -
   obtain ⟨w, rfl⟩ := hbij.2 z
@@ -135,11 +138,11 @@ theorem Geom.Marks.span_cls [T1Space M] (hp : IsLocalHomeomorph p) {y : M} {τ :
 omit [T2Space Y] in
 include hg in
 /-- Marking simplices exist. -/
-theorem Geom.Full.exists_marks (hp : IsLocalHomeomorph p) (x : Y) {V : Set Y} (hV : IsOpen V)
-    (hxV : x ∈ V) :
-    ∃ τ, g.Marks p (p x) τ x ∧ range τ ⊆ V := by
+theorem Geom.Full.exists_marks (hp : IsLocalHomeomorph p) (x : Y) {N : Set Y} (hN : IsOpen N)
+    (hxN : x ∈ N) :
+    ∃ τ, g.Marks p (p x) τ x ∧ range τ ⊆ N := by
   obtain ⟨e, hx, he⟩ := hp x
-  obtain ⟨τ, h1, h2, h3, h4, h5⟩ := hg.exists_small x (e.open_source.inter hV) ⟨hx, hxV⟩
+  obtain ⟨τ, h1, h2, h3, h4, h5⟩ := hg.exists_small x (e.open_source.inter hN) ⟨hx, hxN⟩
   exact ⟨τ, ⟨h1, rfl, ⟨e.source, e.open_source, by rw [he]; exact e.injOn,
     h4.trans inter_subset_left, h5.trans inter_subset_left⟩, h2, h3⟩, h4.trans inter_subset_right⟩
 

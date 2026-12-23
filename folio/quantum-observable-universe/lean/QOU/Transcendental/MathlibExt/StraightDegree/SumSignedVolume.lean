@@ -6,10 +6,11 @@ import MathlibExt.StraightDegree.DegreeGerm
 
 Archimedean step: T3 sum_svol
 
-The alternating sum of the signed volumes of the faces of a tuple of `d + 2` points is zero, over any
-set `B`.
+The alternating sum of the signed volumes of the faces of a tuple of `d + 2` points is zero, over
+any set `B`.
 
-**Why.** Integrate the cocycle identity of the degree, which holds off finitely many null hyperplanes.
+**Why.** Integrate the cocycle identity of the degree, which holds off finitely many null
+hyperplanes.
 -/
 
 set_option autoImplicit false
@@ -24,7 +25,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y] [BorelSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y}
 
 theorem Geom.sum_svol (hν : g.NullPlanes ν) (hf : g.FinHull ν) (B : Set Y) (u : Fin (d + 2) → Y) :

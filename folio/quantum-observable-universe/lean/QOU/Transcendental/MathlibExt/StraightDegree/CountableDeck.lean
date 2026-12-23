@@ -7,8 +7,8 @@ Archimedean step: T3 Quot.exists_countable_deck
 
 Countably many symmetries over `M` connect all points of each fibre of a quotient.
 
-**Why.** The set of pairs of points in the same fibre is second countable, and a symmetry that connects one pair
-connects all pairs near it.
+**Why.** The set of pairs of points in the same fibre is second countable, and a symmetry that
+connects one pair connects all pairs near it.
 -/
 
 set_option autoImplicit false
@@ -19,7 +19,8 @@ namespace MathlibExt.StraightDegree
 
 open Set Filter Topology MeasureTheory Function
 
-variable {d : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom d Y} [MeasurableSpace Y]
+variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
 
 /-- Countably many symmetries over `M` suffice to connect the points of each fibre. -/

@@ -6,8 +6,9 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCochain
 
 Archimedean step: T3 Quot.sum_svol_eq
 
-If the class at each point of a real cycle `z = ∑ aσ σ` of a compact quotient `M` is that of a marking simplex,
-then `∑ aσ vol(σ) = Vol(M)`, where `vol(σ)` is the signed volume of the straightening of a lift of `σ`.
+If the class at each point of a real cycle `z = ∑ aσ σ` of a compact quotient `M` is that of a
+marking simplex, then `∑ aσ vol(σ) = Vol(M)`, where `vol(σ)` is the signed volume of the
+straightening of a lift of `σ`.
 -/
 
 set_option autoImplicit false
@@ -22,7 +23,8 @@ open Set Filter Topology MeasureTheory Finsupp CategoryTheory MathlibExt.Ordered
   MathlibExt.MayerVietorisChains MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CycleClass
 
-variable {m : ℕ} {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) Y} [MeasurableSpace Y]
+variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {Y : Type} [TopologicalSpace Y] {g : Geom (m + 1) V Y} [MeasurableSpace Y]
   [BorelSpace Y] {ν : Measure Y} {M : Type} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
   {p : C(Y, M)}
   (h : g.Quot ν p) (hν : g.NullPlanes ν) (hf : g.FinHull ν)
@@ -34,13 +36,14 @@ theorem Geom.Quot.sum_svol_eq [T2Space M] [CompactSpace M] {μ : Measure M} (hμ
     (hz : ∀ y, ∃ (τ : C(Δ (m + 1), Y)) (x : Y) (H : g.Marks p y τ x),
       (toRelHS ℝ {y} (m + 1)).hom (absCls m z) = H.cls)
     (lft : C(Δ (m + 1), M) → C(Δ (m + 1), Y)) (hl : ∀ σ, p.comp (lft σ) = σ) :
-    μ univ = ENNReal.ofReal (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) := by
+    (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ := by
   obtain ⟨I, hI⟩ := h.exists_cochain
   obtain ⟨h1, h2⟩ := h.count hν hf hI hμ z hz
-  rw [← ENNReal.ofReal_toReal h2, ← h1]
-  congr 1
-  conv_lhs => rw [← Finsupp.sum_single z.1, Finsupp.sum, map_sum]
+  refine ⟨?_, h2⟩
+  rw [← h1]
+  conv_rhs => rw [← Finsupp.sum_single z.1, Finsupp.sum, map_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
+  symm
   have := hI univ (lft σ)
   rw [hl, preimage_univ] at this
   rw [← smul_single_one, map_smul, smul_eq_mul]
