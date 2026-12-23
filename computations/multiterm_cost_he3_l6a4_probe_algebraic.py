@@ -35,7 +35,6 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION, M_E_MEV  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 80
 
 
 def fmt60(x: mpf) -> str:

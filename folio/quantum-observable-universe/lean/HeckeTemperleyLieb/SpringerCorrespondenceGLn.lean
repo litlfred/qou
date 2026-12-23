@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.Specht
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Nilpotent.Basic
@@ -23,7 +23,7 @@ irreducible; (iii) `x ↦ H^{2d_x}(𝓑_x)` induces a bijection `G_uni/∼_G →
 
 ## What Mathlib has, and what is a named hypothesis
 
-Mathlib has `GL (Fin n) k`, `IsAlgClosed`, `ℚ_[ℓ]`, `AlgebraicClosure`, `Representation` and
+Mathlib has `LinearMap.GeneralLinearGroup k (Fin n → k)`, `IsAlgClosed`, `ℚ_[ℓ]`, `AlgebraicClosure`, `Representation` and
 `YoungDiagram`; the corpus has the Specht modules `S^μ ⊆ M^μ`
 (`QOU.BraidKnot.Specht.SpechtSubmodule`, with `S^{(n)}` trivial and `S^{(1^n)}` the sign, which
 is exactly Shoji's normalisation of `V_λ` in (2.1)). Mathlib lacks étale cohomology with `Q̄_ℓ`
@@ -54,7 +54,8 @@ Jordan type), which is what makes (iii) and (iv) compatible.
 
 ## Base ring (§7c)
 
-Matrices over the algebraically closed field `k` of the source. Cohomology and representations
+`GL_n(k)` is the group of units of `Module.End k (Fin n → k)`, `k` the algebraically closed
+field of the source. Cohomology and representations
 are over a field `C` standing for `Q̄_ℓ`, `ℓ ≠ char k` (the `ell` fields): `C` is any
 algebraically closed field of characteristic `0`, and the source's statement is the instance
 `C = AlgebraicClosure ℚ_[ℓ]`. `C` is a parameter rather than that closure only because
@@ -65,45 +66,38 @@ characteristic `0`" (the source itself remarks `Q̄_ℓ ≃ ℂ`).
 
 namespace QOU.Springer
 
-open QOU.BraidKnot.Specht Matrix
+open QOU.BraidKnot.Specht Module
 
 variable (k : Type) [Field k] (n : ℕ)
 
+/-- `GL_n(k)`, the units of `End(k^n)`. -/
+abbrev GLn : Type := LinearMap.GeneralLinearGroup k (Fin n → k)
+
 /-- The unipotent elements of `GL_n(k)`. -/
-def Unipotent : Type := {x : GL (Fin n) k // IsNilpotent ((x : Matrix (Fin n) (Fin n) k) - 1)}
+def Unipotent : Type := {x : GLn k n // IsNilpotent ((x : End k (Fin n → k)) - 1)}
 
 variable {k n}
 
-lemma conj_sub_one (g x : GL (Fin n) k) :
-    ((g * x * g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) - 1 =
-      (g : Matrix (Fin n) (Fin n) k) * ((x : Matrix (Fin n) (Fin n) k) - 1) * ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) := by
-  have h1 : (g : Matrix (Fin n) (Fin n) k) * ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k)
-      = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-  rw [Units.val_mul, Units.val_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, h1]
+lemma conj_sub_one (g x : GLn k n) :
+    ((g * x * g⁻¹ : GLn k n) : End k (Fin n → k)) - 1 =
+      (g : End k (Fin n → k)) * ((x : End k (Fin n → k)) - 1) *
+        ((g⁻¹ : GLn k n) : End k (Fin n → k)) := by
+  rw [Units.val_mul, Units.val_mul, mul_sub, sub_mul, mul_one, Units.mul_inv]
 
-lemma conj_pow_sub_one (g x : GL (Fin n) k) (j : ℕ) :
-    (((g * x * g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) - 1) ^ j =
-      (g : Matrix (Fin n) (Fin n) k) * ((x : Matrix (Fin n) (Fin n) k) - 1) ^ j *
-        ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) := by
-  rw [conj_sub_one]
-  induction j with
-  | zero =>
-    rw [pow_zero, pow_zero, Matrix.mul_one, ← Units.val_mul, mul_inv_cancel, Units.val_one]
-  | succ j ih =>
-    rw [pow_succ, ih, pow_succ]
-    have h : ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) * (g : Matrix (Fin n) (Fin n) k) = 1 := by
-      rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-    simp only [Matrix.mul_assoc]
-    rw [← Matrix.mul_assoc ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k), h, Matrix.one_mul]
+lemma conj_pow_sub_one (g x : GLn k n) (j : ℕ) :
+    (((g * x * g⁻¹ : GLn k n) : End k (Fin n → k)) - 1) ^ j =
+      (g : End k (Fin n → k)) * ((x : End k (Fin n → k)) - 1) ^ j *
+        ((g⁻¹ : GLn k n) : End k (Fin n → k)) := by
+  rw [conj_sub_one, Units.conj_pow]
 
 /-- Conjugates of unipotents are unipotent. -/
-theorem conj_unipotent (g : GL (Fin n) k) (x : Unipotent k n) :
-    IsNilpotent (((g * x.1 * g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) - 1) := by
+theorem conj_unipotent (g : GLn k n) (x : Unipotent k n) :
+    IsNilpotent (((g * x.1 * g⁻¹ : GLn k n) : End k (Fin n → k)) - 1) := by
   obtain ⟨j, hj⟩ := x.2
-  exact ⟨j, by rw [conj_pow_sub_one, hj, Matrix.mul_zero, Matrix.zero_mul]⟩
+  exact ⟨j, by rw [conj_pow_sub_one, hj, mul_zero, zero_mul]⟩
 
 /-- The conjugation action `x ↦ g x g⁻¹` on unipotents. -/
-def conjU (g : GL (Fin n) k) (x : Unipotent k n) : Unipotent k n :=
+def conjU (g : GLn k n) (x : Unipotent k n) : Unipotent k n :=
   ⟨g * x.1 * g⁻¹, conj_unipotent g x⟩
 
 /-- The identity is unipotent. -/
@@ -113,16 +107,30 @@ def Unipotent.one : Unipotent k n := ⟨1, ⟨1, by simp⟩⟩
 `rank (x − 1)^j = n − (number of cells of μ in its first j columns)`. -/
 def HasJordanType (x : Unipotent k n) (μ : YoungDiagram) : Prop :=
   μ.card = n ∧ ∀ j : ℕ,
-    (((x.1 : Matrix (Fin n) (Fin n) k) - 1) ^ j).rank = n - ∑ c ∈ Finset.range j, μ.colLen c
+    finrank k (LinearMap.range (((x.1 : End k (Fin n → k)) - 1) ^ j)) =
+      n - ∑ c ∈ Finset.range j, μ.colLen c
 
 /-- **Conjugate unipotents have the same Jordan type.** -/
-theorem hasJordanType_conj (g : GL (Fin n) k) {x : Unipotent k n} {μ : YoungDiagram}
+theorem hasJordanType_conj (g : GLn k n) {x : Unipotent k n} {μ : YoungDiagram}
     (h : HasJordanType x μ) : HasJordanType (conjU g x) μ := by
   refine ⟨h.1, fun j => ?_⟩
   rw [← h.2 j]
-  show ((((g * x.1 * g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) - 1) ^ j).rank = _
-  rw [conj_pow_sub_one, rank_mul_eq_left_of_isUnit_det _ _ (Matrix.isUnits_det_units _),
-    rank_mul_eq_right_of_isUnit_det _ _ (Matrix.isUnits_det_units _)]
+  show finrank k (LinearMap.range ((((g * x.1 * g⁻¹ : GLn k n) : End k (Fin n → k)) - 1) ^ j)) = _
+  rw [conj_pow_sub_one]
+  have hr : LinearMap.range ((g : End k (Fin n → k)) * ((x.1 : End k (Fin n → k)) - 1) ^ j *
+      ((g⁻¹ : GLn k n) : End k (Fin n → k))) =
+      (LinearMap.range (((x.1 : End k (Fin n → k)) - 1) ^ j)).map (g : End k (Fin n → k)) := by
+    ext v
+    constructor
+    · rintro ⟨w, rfl⟩
+      exact ⟨_, ⟨((g⁻¹ : GLn k n) : End k (Fin n → k)) w, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
+      refine ⟨(g : End k (Fin n → k)) w, ?_⟩
+      have h1 : ((g⁻¹ : GLn k n) : End k (Fin n → k)) ((g : End k (Fin n → k)) w) = w :=
+        LinearMap.congr_fun (Units.inv_mul g) w
+      simp only [Module.End.mul_apply, h1]
+  rw [hr]
+  exact LinearEquiv.finrank_map_eq (LinearMap.GeneralLinearGroup.generalLinearEquiv k _ g) _
 
 /-- Two representations of one group are isomorphic. -/
 def RepEquivalent {C G V W : Type} [CommRing C] [Group G] [AddCommGroup V] [Module C V]
