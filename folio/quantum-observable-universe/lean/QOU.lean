@@ -1906,6 +1906,9 @@ import QOU.Transcendental.SimplexGluing.Rescale
 import QOU.Transcendental.SimplexGluing.Collar
 import QOU.Transcendental.SimplexGluing.Absorb
 import QOU.Transcendental.SimplexGluing.Attach
+import QOU.Transcendental.SimplexGluing.AttachCell
+import QOU.Transcendental.SimplexGluing.TetrahedronCell
+import QOU.Transcendental.SimplexGluing.AttachTetrahedron
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
