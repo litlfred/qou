@@ -98,3 +98,27 @@ whole interval at every cut-off, k = 2 is cut to (1/36, 1/32) from 168 on.
   Six scored points. WARNING, selection: q0^(1/4) = A (the Kauffman bracket variable, A^4 = q) is on
   this list because ln(q0)/4 = 0.02609 was seen to lie in the k = 3 window after the window was
   known. A pass is a lead, not evidence. Prediction: only (k = 3, q0^(1/4)) passes at all cut-offs.
+
+# Addendum 6 (2026-12-23, third round, written before any run)
+
+Question: which premises would give the level energy, the integer k, and the size of t/ω. No
+measured value enters the first two probes. The last uses only the interval 1.10 < q < 1.12.
+
+Energy: `ω N + b t N(N+1) - t l(l+1) - κ t (2 l.s)`, t > 0, κ real. Property: MagicGaps in the
+Mayer-Jensen filling, as before.
+
+- **Y1.** b = 1, κ real: the exact set of (κ, ω/t). Known before: at κ = 2 it is (28, 36), at
+  κ = 3 it is (36, 44); 5/4 < κ < 4 is necessary. Prediction: one connected region and
+  ω/t > 25 everywhere.
+- **Y2.** b real as well: the infimum of ω/t. Prediction: no positive lower bound, because b can
+  carry the shell spacing.
+- **Y3.** The orbital and braiding terms in whole units T of ln q (whole ribbon twists on integer
+  l), ω = 1, b = 1. By Y1 this needs a T < 1/25. Prediction: impossible for q > 1.10.
+- **Y4.** Units T = r ln q with r = 1/n: list every (n, k), n = 1..12, k = 2, 3, for which the
+  first-order interval holds for some q in (1.10, 1.12), and for all q in it. Purpose: to see
+  whether the lead "a quarter twist with k = 3" is singled out. Prediction: it is not; (3, 2) also
+  passes for some q.
+- **Y5.** Pseudospin: the orbital part of (l, l+1/2) equals that of (l+n, l+n-1/2) exactly when
+  n = k. Known by hand calculation before this note, so it is not a prediction.
+
+A pass in Y4 is not evidence for a value of r or k. No result here selects k or r.

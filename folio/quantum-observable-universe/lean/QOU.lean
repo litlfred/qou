@@ -592,6 +592,8 @@ import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.LinearAlgebra.TwistedInvariants
+import MathlibExt.LinearAlgebra.SignEquations
+import MathlibExt.SignedMatching
 import MathlibExt.LaurentReciprocalQuadratic
 import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
@@ -2000,6 +2002,12 @@ import QOU.Core.AngledGluingPotential
 import QOU.Core.AngledGluingScaling
 import QOU.Core.AngledGluingCorner
 import QOU.Core.LinkFrame
+import QOU.Core.GluingLanes
+import QOU.Core.GluingParity
+import QOU.Core.GluingPieces
+import QOU.Core.GluingSigns
+import QOU.Core.GluingSpin
+import QOU.Core.GluingGauge
 import QOU.Core.IdealGluingCycles
 import QOU.Core.IdealGluingFree
 import QOU.Core.TetFaceCorners
@@ -2433,6 +2441,7 @@ import QOU.Core.TLBraidingQuadratic
 import QOU.Core.TaitEdgeWeight
 import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
+import QOU.Core.ConeQuadraticBounds
 import QOU.Core.CosetAverageInvariant
 import QOU.Core.CrushedGluing
 import QOU.Core.CrushedPaths
@@ -2441,6 +2450,7 @@ import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.EdgeCrushing
 import QOU.Core.ExactJetRemainders
+import QOU.Core.HalfSpaceGroup
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
 import QOU.Core.IdealGluingCyclesMap
@@ -3252,6 +3262,7 @@ import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.ThetaSlopeArithmetic
 import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.OneDeformationShellLadder
+import QOU.MassTheory.ShellLadderPremises
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
@@ -5962,6 +5973,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
@@ -9581,6 +9593,10 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 import QOU.Transcendental.HyperbolicVolume.Angled.Statement
 import QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization
 import QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Converse
+import QOU.Transcendental.HyperbolicVolume.Angled.Horospheres
+import QOU.Transcendental.HyperbolicVolume.Angled.ExpHolonomy
+import QOU.Transcendental.HyperbolicVolume.Angled.SideRatio
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexCount
@@ -9588,6 +9604,12 @@ import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle
 import QOU.Transcendental.HyperbolicVolume.Angled.Direction
 import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.TriangleCloses
+import QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.EdgeOfComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.FacePairing
+import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
+import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Defs
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement
 import QOU.Transcendental.BringsSurface.TriangleSurface.Statement
@@ -9696,3 +9718,13 @@ import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
+import MathlibExt.RibbonStrandCircle
+import MathlibExt.MurphyPowerSumAlgebra
+import BraidKnotOctonion.MortonMurphyPowerSums
+import MathlibExt.TwistTensor
+import BraidKnotOctonion.OS.Rotate
+import BraidKnotOctonion.OS.HalfBraiding
+import BraidKnotOctonion.OS.Letters
+import BraidKnotOctonion.OS.Braiding
+import BraidKnotOctonion.OS.Ribbon
+import BraidKnotOctonion.OS.MortonPowerSums

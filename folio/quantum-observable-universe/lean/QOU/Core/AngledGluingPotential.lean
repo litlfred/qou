@@ -1,22 +1,20 @@
 import QOU.Core.AngledGluingWalk
-import Mathlib.Algebra.Order.Group.OrderIso
-import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
 
 /-!
 # Potentials of a finite system of moves
 
-Two injective moves on a finite set carry weights in an ordered ring. If every closed walk has
-weight `0`, then the weights are the differences of a function: at `d` take the greatest weight of a
-walk that ends at `d`.
+Two injective moves on a finite set carry weights in a commutative group. If every closed walk has
+weight `0`, then the weights are the differences of a function: at `d` take the weight of a walk to
+`d` from the first element, in some numbering, that has one.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Core.AngledGluing
 
-variable {D : Type*} {R : Type*} [CommRing R] (a : Bool → D → D) (f : Bool → D → R)
+variable {D : Type*} {R : Type*} [AddCommGroup R] (a : Bool → D → D) (f : Bool → D → R)
 
 /-- There is a walk from `d` to `e` of weight `W`. -/
 inductive Reach (d : D) : D → R → Prop
@@ -74,34 +72,32 @@ theorem Reach.back [Finite D] (ha : ∀ b, Function.Injective (a b)) {d e : D} {
     exact ⟨_, hU.trans hV⟩
 
 /-- **Weights whose closed walks have weight `0` are differences of a potential.** -/
-theorem exists_potential [LinearOrder R] [IsStrictOrderedRing R] [Finite D]
-    (ha : ∀ b, Function.Injective (a b))
+theorem exists_potential [Finite D] (ha : ∀ b, Function.Injective (a b))
     (h0 : ∀ (d : D) (b : ℕ → Bool) (N : ℕ), walk a d b N = d →
       ∑ j ∈ Finset.range N, f (b j) (walk a d b j) = 0) :
     ∃ u : D → R, ∀ b d, u (a b d) = u d + f b d := by
+  obtain ⟨n, ⟨q⟩⟩ := Finite.exists_equiv_fin D
   have z : ∀ d W, Reach a f d d W → W = 0 := fun d W h => by
     obtain ⟨b, N, h1, h2⟩ := h.exists_walk
     rw [h2, h0 d b N h1]
-  have hfin : ∀ d, {W | ∃ e, Reach a f e d W}.Finite := fun d => by
-    have : {W | ∃ e, Reach a f e d W} = ⋃ e, {W | Reach a f e d W} := by
-      ext
-      simp
-    rw [this]
-    refine Set.finite_iUnion fun e => Set.Subsingleton.finite fun V hV W hW => ?_
-    obtain ⟨U, hU⟩ := Reach.back ha hV
-    linarith [z _ _ (Reach.trans hV hU), z _ _ (Reach.trans hW hU)]
-  have hl : ∀ d, ∃ u, IsGreatest {W | ∃ e, Reach a f e d W} u := fun d => by
-    obtain ⟨u, h1, h2⟩ := Set.exists_max_image _ id (hfin d) ⟨0, d, .refl⟩
-    exact ⟨u, h1, h2⟩
-  choose u hu using hl
-  refine ⟨u, fun b d => le_antisymm ?_ ((hu _).2 ?_)⟩
-  · obtain ⟨e, he⟩ := (hu (a b d)).1
-    obtain ⟨V, hV⟩ := Reach.back ha (Reach.refl.step (a := a) (f := f) (d := d) b)
-    have h1 := z _ _ ((Reach.refl.step b).trans hV)
-    have h2 := (hu d).2 ⟨e, he.trans hV⟩
-    linarith
-  · obtain ⟨e, he⟩ := (hu d).1
-    exact ⟨e, he.step b⟩
+  have hl : ∀ d, ∃ e W, Reach a f e d W ∧ ∀ e' W', Reach a f e' d W' → q e ≤ q e' := fun d => by
+    obtain ⟨e, ⟨W, h1⟩, h2⟩ := Set.exists_min_image {e | ∃ W, Reach a f e d W} q
+      (Set.toFinite _) ⟨d, 0, .refl⟩
+    exact ⟨e, W, h1, fun e' W' h' => h2 e' ⟨W', h'⟩⟩
+  choose e u hu hmin using hl
+  refine ⟨u, fun b d => ?_⟩
+  have s := (Reach.refl (a := a) (f := f) (d := d)).step b
+  obtain ⟨V, hV⟩ := Reach.back ha s
+  have he : e (a b d) = e d := q.injective
+    (le_antisymm (hmin _ _ _ ((hu d).trans s)) (hmin _ _ _ ((hu (a b d)).trans hV)))
+  have h1 := z _ _ (s.trans hV)
+  have h2 := hu (a b d)
+  rw [he] at h2
+  obtain ⟨U, hU⟩ := Reach.back ha h2
+  have h3 := z _ _ (h2.trans hU)
+  have h4 := z _ _ (((hu d).trans s).trans hU)
+  rw [zero_add] at h4
+  exact add_right_cancel (h3.trans h4.symm)
 
 /-- Minimal periods do not change under an injective change of names. -/
 theorem minimalPeriod_eq_of_injective {A B : Type*} {f : A → A} {g : B → B} {φ : A → B}
