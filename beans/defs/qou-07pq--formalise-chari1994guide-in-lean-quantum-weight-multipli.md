@@ -109,3 +109,7 @@ Branch claude/project-thread-ulzdgk at f357984bc69, merged with main dfed577d1c.
 
 ## 2026-12-23 - on the combined card
 Branch claude/project-thread-ulzdgk 9b5f4b4afe8, one owner card with qou-86jb. 14 strangler ratchets clean, KG-UPDATE PASS.
+
+## 2026-12-23 — PR #18094
+
+Weight multiplicities, complete reducibility and tensor products of U_q(g) for every finite type, q not a root of unity, are in PR #18094 (`MathlibExt/QuantumCasimir/`). Owner card tap 2026-12-23 07:22Z: "Open it, merge when checks pass" (DR-2417). Close after the merge.

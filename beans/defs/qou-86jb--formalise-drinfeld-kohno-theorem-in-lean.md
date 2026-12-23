@@ -50,3 +50,7 @@ Still open here: every finite-dimensional sl_2-module V on the KZ side, after th
 Branch claude/project-thread-ulzdgk 9b5f4b4afe8, owner's card posted (with qou-07pq and the R-matrix). `KZHolonomy.Cabling.drinfeld_kohno`: for q = e^{2 pi i kappa} not a root of unity there is one U_q(sl_2)-module tau on the space V, with the weight spaces of V, such that on every V^{(m+1)} the KZ monodromy is conjugate to sigma_j -> P_j R_{j,j+1}. Axioms: propext, Classical.choice, Quot.sound. The proposition prop:drinfeld-kohno-theorem points at it; its statement changed to q = e^{pi i lambda} for d Phi = omega Phi, with no scalar factor.
 Layer size: about 6,000 lines. Analytic side: 32 files in KZHolonomy/Cabling, one theorem each. Algebra over any commutative ring: BraidKnotOctonion/{SiteEmbedding, GhostStrands, SiteRMatrix, SiteFamily, SymPowerModel, WeightCorner, ModulePieces, CasimirSites, GhostCasimir, ClusterAssembly, BlockSites, GhostArrays, ModuleResidues, WordContent, FlipAlgebra} and others.
 Strangler debt: kzBlock_conj_cabledJimbo and kzBlock_conj_alg are close to special cases of ghostBlock_conj; exists_conj_of_continuous repeats the connectivity step of kz_conj_jimbo_complex; the old spin steps are special cases of drinfeld_kohno. Close after the merge.
+
+## 2026-12-23 — PR #18094
+
+`KZHolonomy.Cabling.drinfeld_kohno` (every finite-dimensional sl_2-module) is in PR #18094. Owner card tap 2026-12-23 07:22Z: "Open it, merge when checks pass" (DR-2417). Close after the merge.

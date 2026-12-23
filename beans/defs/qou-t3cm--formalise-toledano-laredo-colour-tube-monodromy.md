@@ -116,3 +116,17 @@ This is stronger than the citation at a number q; the block colour-tube-monodrom
 Layers: `polynomial_weyl` (polynomials in a matrix with fixed row degrees, from Drinfeld-Kohno for gl_n), `DirectSumCancellation.cancel` (cancellation of a summand of finite length, not in Mathlib), `MatrixDominance`, `MatrixMinors`, `MatrixPrimitive` (highest weights in polynomials), `QuantumCasimir/Comparison`, `RowsComparison` (from polynomials to all modules).
 Plan for C[[h]]: (1) a family of intertwiners that is continuous at kappa = 0, with an invertible limit; the cable part comes from `exists_conj_cable` in the Banach algebra of continuous functions of kappa; (2) linear algebra (Artin-Rees) turns the family into a formal intertwiner; (3) complete reducibility over C[[h]] and the same comparison argument.
 Strangler notes: `conj_all` and `conj_of_big` replace any separate argument for symmetric powers or for sl_2; candidates to retire after the merge: the sl_2-only route in DrinfeldKohnoSl2.
+
+## 2026-12-23 — the theorem is proved (thread "Prove the quantum Weyl group monodromy theorem")
+
+Toledano Laredo, Theorem 7.1 for sl_{m+1} is a Lean theorem, on a local branch stacked on PR #18094; its own PR waits for the owner's card. `KZHolonomy.quantumWeyl_monodromy` (`QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/QuantumWeylMonodromy.lean`), axioms propext, Classical.choice, Quot.sound:
+- over C[[h]]: for every finite-dimensional representation V of sl_{m+1} there is a U_h-module W, free over C[[h]], with the weight ranks of V; for every such W the monodromy of the Casimir connection on V[[h]] is isomorphic to the quantum Weyl group action on W;
+- at a number h with e^{2 pi i h} not a root of unity: the same for V and W over C.
+
+Route used (replaces the older plan): polynomials in a matrix (skew Howe / gl_k x gl_n duality) turn the Casimir connection into the KZ connection; Drinfeld-Kohno for polynomials (PR #18094) gives the numeric case for the modules `rows`; an intertwiner over convergent power series gives the formal case; complete reducibility and a lifting argument give every V.
+
+Layer sizes (lines of Lean): polynomials and minors in a matrix 2,900 (`BraidKnotOctonion/Matrix*`, `Polynomial*`, `Rows*`, `SymmetricRange`, `InitialWords`); q-symmetric words and skew sums 860; gl-modules, Casimir and Lusztig operators at q = 1 720; intertwiners over power series and over a PID 1,100 (`MathlibExt/`); analytic files 1,750 (`CasimirMonodromy/`); existence of the deformed module, all finite types, 160.
+
+Done-when (1) and (2) are met once the PR merges. For (3), only the strand compatibility of the intertwiner is left in conj:colour-tube-monodromy-braided.
+
+Strangler debt (owner's rule of 2026-12-23, "If a proof is over a field, reprove COMMRING r"): reproved over a commutative ring, with weakest hypotheses: weight decomposition of sl_2- and gl_n-modules (any finitely generated module over a ring that contains Q), weight projections, generic rows modules (q^r - 1 units), minors, divided powers, formal extension and intertwining. Still over a field: `MatrixPrimitive`, `RowsSeparate`, `RowsComparison`, `SymmetricRange`, `InjectiveIntertwiner`, `QuantumCasimir/Comparison`. For these the statement over a general ring is false for torsion modules (R/I with trivial action has no nonzero map to a free module over a domain R); the candidate true form is for submodules of free modules over a ring that contains Q.
