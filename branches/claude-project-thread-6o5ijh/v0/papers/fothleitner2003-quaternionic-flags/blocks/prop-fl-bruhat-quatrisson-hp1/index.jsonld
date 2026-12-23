@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-hp1",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fl-bruhat-quatrisson-hp1",
+  "kind": "proposition",
+  "title": "Proposition 4.1 (The Bruhat quatrisson structure on $\\mathbb{HP}^1$)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-hp1-kappa",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-quatrisson",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-bruhat-quatrisson-hp1"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.BruhatQuatrisson.prop_4_1",
+  "text": "fl-bruhat-quatrisson-hp1.md",
+  "provenance": "authored"
+}

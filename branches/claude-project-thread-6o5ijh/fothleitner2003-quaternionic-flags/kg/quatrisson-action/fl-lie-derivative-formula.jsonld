@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-lie-derivative-formula",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:fl-lie-derivative-formula",
+  "kind": "theorem",
+  "title": "Theorem 6.1 (Lie derivative along an infinitesimal action)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-lie-derivative-formula"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/luweinstein1990"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.QuatrissonAction.theorem_6_1_bracket",
+  "text": "fl-lie-derivative-formula.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1411.6062v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1411.6062v2#prop-sec-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-6",
+    "block": "prop-sec-003-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/b9315cd1a7f8828ae241d9ade9edf730bc9397c6/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b9315cd1a7f8828ae241d9ade9edf730bc9397c6/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b9315cd1a7f8828ae241d9ade9edf730bc9397c6/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Evaluation of State Integrals at Rational Points",
+  "reference": "garoufalidis-kashaev2015",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Rinat M. Kashaev"
+  ],
+  "issued": "2015",
+  "container": "Communications in Number Theory and Physics",
+  "url": "https://arxiv.org/abs/1411.6062"
+ }
+}
