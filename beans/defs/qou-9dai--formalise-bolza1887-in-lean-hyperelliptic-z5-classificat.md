@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-23T00:15:10Z
+updated_at: 2026-12-23T00:40:00Z
 parent: qou-pcit
 ---
 
@@ -46,3 +46,8 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.r
 
 ## 2026-12-23: abstract function field to equation, in Lean (not yet in the repo)
 Files H1–H8 in the project folder weil-riemann-roch/ (thread 'Prove the curve zeta function's rationality'). bolza_equation: k algebraically closed, 2 ≠ 0 ≠ 5, F of degree 2 over k(x), genus 2, σ⁵ = 1 ≠ σ preserving k(x) ⇒ F = k(x', y'), y'² = x'⁵ − 1. Uses HyperellipticZ5Uniqueness.hyperelliptic_z5_classification unchanged. Still cited: genus 2 ⇒ double cover of the line, and every automorphism preserves k(x). Porting into qou waits on the owner's card.
+
+
+
+## 2026-12-23: no cited step left (Lean, project folder, not yet in the repo)
+weil-riemann-roch/V1–V5: bolza_of_genus_two — k algebraically closed, 2 ≠ 0 ≠ 5, F any function field of genus 2, σ ∈ Aut_k(F) with σ⁵ = 1 ≠ σ ⇒ F = k(x', y'), y'² = x'⁵ − 1. The double cover is the canonical pencil and σ preserves it by Riemann–Roch. Port waits on the owner's card.
