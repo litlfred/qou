@@ -85,8 +85,9 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 TWO_Q = Q0 + 1/Q0
 B_PP = Q0**2/TWO_Q

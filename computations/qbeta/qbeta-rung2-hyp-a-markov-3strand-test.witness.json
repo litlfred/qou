@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:23:00.957249+00:00",
-  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "computedAt": "2026-12-23T07:34:52.973073+00:00",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "assertions": [
     {
       "name": "hypA_symbolic_and_numeric_verdicts_agree",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1069,
+  "durationMs": 1697,
   "computation": "qbeta-rung2-hyp-a-markov-3strand-test",
   "scriptFile": "qbeta_rung2_hypA_markov_3strand_test.py",
-  "scriptHash": "c6837d14a5ca",
-  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "scriptHash": "e9a84cabb59b",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -60,7 +60,7 @@
     "numerical_at_q0": {
       "rung_2_actual": "0.0004837163440454520352282205",
       "hypA_pred": "0.1866762224743481520022437",
-      "relative_gap": 384.92084963084744
+      "relative_gap": "384.92084963084742067247080228648025309261998546342"
     },
     "implications": "Hyp-A as literally stated (tr_M(1 ∈ H_3) / dim_q(V_1)) does NOT yield the rung-2 form. Possible refinements: (a) 'Markov trace at identity' may need a different interpretation (e.g. 3-cycle braid trace); (b) /[2]_q may still be dim_q(V_1), but the ℏ_q³ numerator's categorical source is OPEN; (c) Hyp-B (Wenzl p_3) and Hyp-C (Kauffman bracket) remain untested."
   }

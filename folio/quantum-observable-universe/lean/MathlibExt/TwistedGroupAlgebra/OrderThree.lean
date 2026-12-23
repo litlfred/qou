@@ -125,17 +125,17 @@ theorem orderThree_const_mem {a b c d : ZMod 2} (hH : a + b + c + d = 1) (hbc : 
   have := I.mul_mem_left (of _ 1 ((u⁻¹ : Rˣ) : R)) _ key
   rwa [of_one_mul, smul_of, ← hu, Units.inv_mul_cancel_left] at this
 
-/-- **Albuquerque–Majid, Proposition 5.3, simplicity**, with the hypothesis that the statement needs:
-for a Hadamard matrix of order two other than the two with `b = c = 1`, the algebra on `ℤ/3` is
-simple, over a field with `2 ≠ 0`.
+/-- **Albuquerque–Majid, Proposition 5.3, simplicity**, with the hypothesis that the statement needs,
+for a Hadamard matrix of order two other than the two with `b = c = 1`, over a commutative ring in
+which `2` is invertible: the two-sided ideals of the algebra on `ℤ/3` are the ideals of the ring, and
+the algebra is simple if and only if the ring is a field.
 
 Cited result: arxiv-math-9802116v1#proposition:5.3 -/
-theorem orderThree_isSimpleRing (hR : IsField R) (h2 : (2 : R) ≠ 0) {a b c d : ZMod 2}
+theorem orderThree_isSimpleRing_iff (h2 : IsUnit (2 : R)) {a b c d : ZMod 2}
     (hH : a + b + c + d = 1) (hbc : ¬ (b = 1 ∧ c = 1)) :
-    IsSimpleRing (TwistedGroupAlgebra (orderThree R a b c d)) := by
-  obtain ⟨t, ht⟩ := hR.mul_inv_cancel h2
-  exact isSimpleRing_of_const hR
-    (orderThree_const_mem hH hbc ⟨⟨2, t, ht, (mul_comm t 2).trans ht⟩, rfl⟩)
+    Function.Bijective (coeffIdeal (orderThree R a b c d)) ∧
+      (IsSimpleRing (TwistedGroupAlgebra (orderThree R a b c d)) ↔ IsField R) :=
+  isSimpleRing_iff_of_const (orderThree_const_mem hH hbc h2)
 
 /-- **Albuquerque–Majid, Proposition 5.3, non-associativity**, with the same hypothesis.
 
