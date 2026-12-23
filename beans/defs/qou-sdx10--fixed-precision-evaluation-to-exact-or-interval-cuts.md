@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T01:39:00Z
+updated_at: 2026-12-23T01:42:00Z
 parent: qou-sdx0
 ---
 
@@ -61,3 +61,4 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-23 Batch 37 FINAL `computations/probes/[t-z]*` SWEEP (`#17882`, head `e128081b10f6`, Ready):** Drained last 13 fast runnable pure-`precision` `computations/probes/[t-z]*` scripts (`14 -> 0`, 6 outputs restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 219 open PRs). **`computations/probes/[t-z]*` fast pure-`precision` sweep EXHAUSTED** (38 scripts / 43 sites across `#17864`, `#17882`). Cumulative `qou-sdx10`: 810 scripts, 927 `precision` sites drained across 36 Ready PRs.
 - **2026-12-23 Batch 38 FINAL `computations/deltalambda/[p-z]*` SWEEP (`#17884`, head `0d444f5142fa`, Ready):** Drained all 12 fast runnable pure-`precision` `computations/deltalambda/[p-z]*` scripts (`12 -> 0`, 12/12 bit-for-bit identical stdout; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps). **`computations/deltalambda/[p-z]*` fast pure-`precision` sweep EXHAUSTED.** Cumulative `qou-sdx10`: 822 scripts, 939 `precision` sites drained across 37 Ready PRs.
 - **2026-12-23 Batch 34 (`#17886`, head `2232fe058456`, Ready):** Drained 17 pure-`precision` scripts (`23 -> 0` across `barparity/`, `deltalambda/`, `eightfold/`, `hecke/`, `markov/`, `onedim/`, `docs/audits/scripts/`; 9 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 214 open PRs). Cumulative `qou-sdx10`: 839 scripts, 962 `precision` sites drained across 38 Ready PRs.
+- **2026-12-23 Batch 39 FINAL `computations/probes/[m-s]*` SWEEP (`#17889`, head `dd89011431b1`, Ready):** Drained last 16 fast runnable pure-`precision` `computations/probes/[m-s]*` scripts (`21 -> 0`, 10 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 210 open PRs). **`computations/probes/[m-s]*` EXHAUSTED — 100% of fast runnable pure-`precision` probes across ALL of `computations/probes/` (`a`-`z`), `computations/qbeta/`, `computations/*.py` root, `computations/deltalambda/[p-z]*`, and all other non-`deltalambda` subfolders EXHAUSTED!** Cumulative `qou-sdx10`: 855 scripts, 983 `precision` sites drained across 39 Ready PRs.

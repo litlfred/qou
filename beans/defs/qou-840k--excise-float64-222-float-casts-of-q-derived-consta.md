@@ -2,14 +2,14 @@
 # qou-840k
 $schema: bean/1.0.0
 title: 'EXCISE FLOAT64: 222 float()-casts of q-derived constants across 129 files; existing audit tier was too narrow and read clean'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-11-29T10:23:18Z
+updated_at: 2026-12-23T01:42:00Z
 parent: qou-9nnz
 ---
 
@@ -1605,3 +1605,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched excision of `float()` casts on q-derived constants (`float(Q)`, `float(Q0)`, `float(HA_VAL)`, etc.) and float64 accumulators across `computations/` (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
