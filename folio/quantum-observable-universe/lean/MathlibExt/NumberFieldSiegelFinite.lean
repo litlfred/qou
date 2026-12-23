@@ -24,6 +24,13 @@ variable {K : Type*} [Field K] [NumberField K]
 
 theorem intLattice_eq (N : ℕ) : intLattice K N = PlaceNorm.intLattice (𝓞 K) K N := rfl
 
+/-- In a Siegel frame the torus coordinates grow by at most a constant, in norm. -/
+theorem SiegelFrame.norm_le {N : ℕ} {ρ t c : ℝ} {v : ℕ → Fin N → mixedSpace K}
+    (h : SiegelFrame N ρ t c v) {i j : ℕ} (hij : i ≤ j) (hj : j < N) :
+    mixedEmbedding.norm (dot (gs v i) (gs v i)) ≤
+      max t 1 ^ N * mixedEmbedding.norm (dot (gs v j) (gs v j)) :=
+  PlaceNorm.SiegelFrame.norm_le (P := mixedPlaceNorm K) h hij hj
+
 /-! ## The group form -/
 
 theorem exists_smul_mem_intLattice {N : ℕ} (x : Fin N → K) :
