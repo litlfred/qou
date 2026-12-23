@@ -1,5 +1,5 @@
 **Reading the knot as the box of $\gamma\gamma \to \nu\nu^{\sigma}$.**
-Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. Since the crossing number $c(T_{3,5}) = 10$ is a topological invariant ([box-braid minimality](#prop:box-braid-irreducibility)), the reading would give:
+Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. The braid $(\sigma_0\sigma_1)^5$ has $10$ crossings, the fewest of any closed braid that represents $T_{3,5}$ ([box-braid minimality](#prop:box-braid-irreducibility)), and no other diagram of $T_{3,5}$ has fewer \cite{murasugi1996}. The reading would then give:
 
 1. The process cannot occur before Planck step $10$.
 2. No simpler mediator exists.
