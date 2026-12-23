@@ -1,6 +1,7 @@
 import MathlibExt.HasseDavenportNorm
 import MathlibExt.HermiteFract
 import MathlibExt.Stickelberger.GaussMonomial
+import MathlibExt.HasseDavenportFactorial
 
 /-!
 # The Hasse–Davenport product formula up to a root of unity
@@ -169,5 +170,104 @@ theorem exists_pow_eq_pow_hasseDavenport [CharZero D] (p : ℕ) [hp : Fact p.Pri
       rw [hX, hdivn, hd']
       congr 3
       ring
+
+/-- **The digit sums match.** If `n K + 1 = p^f` and `c < K`, the base-`p` digit sums satisfy
+`Σ_{j<n} s(c + jK) = s(nc) + Σ_{0<j<n} s(jK)`: Stickelberger's exponents of the two sides of the
+Hasse–Davenport formula agree, by `Stickelberger.digits_sum_eq` and `sum_fract_hasseDavenport`. -/
+theorem digitSum_hasseDavenport (p : ℕ) [hp : Fact p.Prime] {n K f : ℕ} (hnK : n * K + 1 = p ^ f)
+    (hn : 0 < n) {c : ℕ} (hc : c < K) :
+    ∑ j ∈ range n, (Nat.digits p (c + j * K)).sum =
+      (Nat.digits p (n * c)).sum + ∑ j ∈ range (n - 1), (Nat.digits p ((j + 1) * K)).sum := by
+  have hpn : p.Coprime n := by
+    refine (Nat.Prime.coprime_iff_not_dvd hp.out).2 fun h => ?_
+    have h1 : p ∣ p ^ f := by
+      rcases f with _ | f
+      · rw [pow_zero] at hnK
+        have : 1 ≤ n * K := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero hn.ne' (by omega))
+        omega
+      · exact dvd_pow_self p (Nat.succ_ne_zero f)
+    rw [← hnK] at h1
+    exact hp.out.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right (dvd_mul_of_dvd_left h K)).1 h1))
+  have hp1 := hp.out.one_lt
+  have hn0q : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+  have hK0 : (K : ℚ) ≠ 0 := by exact_mod_cast (show K ≠ 0 by omega)
+  have hN : ((p : ℚ) ^ f - 1) = (n : ℚ) * K := by
+    have := congrArg (Nat.cast (R := ℚ)) hnK
+    push_cast at this
+    linarith
+  have hKN : (K : ℚ) / ((p : ℚ) ^ f - 1) = 1 / n := by
+    rw [hN, div_eq_div_iff (mul_ne_zero hn0q hK0) hn0q]
+    ring
+  have hlt : ∀ A, A < n * K → A < p ^ f - 1 := fun A hA => by omega
+  apply Nat.cast_injective (R := ℚ)
+  simp only [Nat.cast_add, Nat.cast_sum]
+  rw [sum_congr rfl fun j hj => Stickelberger.digits_sum_eq p hp1 f _
+      (hlt _ (by rw [mem_range] at hj; nlinarith)),
+    Stickelberger.digits_sum_eq p hp1 f _ (hlt _ (by nlinarith)),
+    sum_congr rfl fun j hj => Stickelberger.digits_sum_eq p hp1 f _
+      (hlt _ (by rw [mem_range] at hj; have : j + 1 < n := by omega
+                 nlinarith))]
+  rw [← mul_sum, ← mul_sum, ← mul_add, sum_comm, sum_comm (s := range (n - 1)), ← sum_add_distrib]
+  congr 1
+  refine sum_congr rfl fun i _ => ?_
+  have hk : (p ^ i).Coprime n := Nat.Coprime.pow_left i hpn
+  have H := sum_fract_hasseDavenport hn hk ((p : ℚ) ^ i * c / ((p : ℚ) ^ f - 1))
+  convert H using 2
+  · rename_i j hj
+    congr 1
+    calc (p : ℚ) ^ i * (((c + j * K : ℕ) : ℚ) / ((p : ℚ) ^ f - 1))
+        = (p : ℚ) ^ i * c / ((p : ℚ) ^ f - 1) + j * p ^ i * (K / ((p : ℚ) ^ f - 1)) := by
+          push_cast; ring
+      _ = _ := by rw [hKN]; push_cast; ring
+  · congr 1
+    push_cast
+    ring
+  · refine sum_congr rfl fun j _ => ?_
+    congr 1
+    calc (p : ℚ) ^ i * ((((j + 1) * K : ℕ) : ℚ) / ((p : ℚ) ^ f - 1))
+        = (j + 1) * p ^ i * (K / ((p : ℚ) ^ f - 1)) := by push_cast; ring
+      _ = _ := by rw [hKN]; push_cast; ring
+
+open Nat in
+/-- **The leading coefficients match.** If `n K + 1 = p^f` and `c < K`, the products of digit
+factorials satisfy `D(nc) ∏_{0<j<n} D(jK) = n^{cn} ∏_{j<n} D(c + jK)` in `ZMod p`: Anton's
+congruence turns `DigitFactorial.unitFactorial_mul_identity` into digits, the signs agreeing because
+`(p-1) v_p(A!) = A - s(A)` and the digit sums match (`digitSum_hasseDavenport`). -/
+theorem digitFactorial_hasseDavenport (p : ℕ) [hp : Fact p.Prime] {n K f : ℕ}
+    (hnK : n * K + 1 = p ^ f) (hn : 0 < n) {c : ℕ} (hc : c < K) :
+    (Stickelberger.digitFactorial p (n * c) : ZMod p) *
+        ∏ j ∈ range (n - 1), (Stickelberger.digitFactorial p ((j + 1) * K) : ZMod p) =
+      (n : ZMod p) ^ (c * n) * ∏ j ∈ range n, (Stickelberger.digitFactorial p (c + j * K) : ZMod p) := by
+  have h := DigitFactorial.unitFactorial_mul_identity hnK hn hc.le
+  simp only [DigitFactorial.unitFactorial_eq, prod_mul_distrib, prod_pow_eq_pow_sum] at h
+  -- the signs agree
+  have hA : ∀ A, (p - 1) * padicValNat p A ! + (Nat.digits p A).sum = A := fun A => by
+    rw [sub_one_mul_padicValNat_factorial, Nat.sub_add_cancel (Nat.digit_sum_le p A)]
+  have hsum : n * c + ∑ j ∈ range (n - 1), (j + 1) * K = ∑ j ∈ range n, (c + j * K) := by
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    rw [sum_add_distrib, sum_const, card_range, smul_eq_mul, sum_range_succ', Nat.add_sub_cancel]
+    ring
+  have hs := digitSum_hasseDavenport p hnK hn hc
+  have e1 : ∑ j ∈ range n, (c + j * K) =
+      (p - 1) * ∑ j ∈ range n, padicValNat p (c + j * K) ! +
+        ∑ j ∈ range n, (Nat.digits p (c + j * K)).sum := by
+    rw [mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun j _ => (hA _).symm
+  have e2 : ∑ j ∈ range (n - 1), (j + 1) * K =
+      (p - 1) * ∑ j ∈ range (n - 1), padicValNat p ((j + 1) * K) ! +
+        ∑ j ∈ range (n - 1), (Nat.digits p ((j + 1) * K)).sum := by
+    rw [mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun j _ => (hA _).symm
+  have e3 := hA (n * c)
+  have hv : padicValNat p (n * c) ! + ∑ j ∈ range (n - 1), padicValNat p ((j + 1) * K) ! =
+      ∑ j ∈ range n, padicValNat p (c + j * K) ! := by
+    have hp1 : 0 < p - 1 := by have := hp.out.one_lt; omega
+    refine Nat.eq_of_mul_eq_mul_left hp1 ?_
+    rw [mul_add]
+    omega
+  rw [← hv, pow_add] at h
+  have hu : ((-1 : ZMod p) ^ padicValNat p (n * c) ! *
+      (-1) ^ ∑ j ∈ range (n - 1), padicValNat p ((j + 1) * K) !) ≠ 0 :=
+    mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
+  apply mul_left_cancel₀ hu
+  linear_combination h
 
 end HasseDavenport
