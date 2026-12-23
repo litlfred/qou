@@ -2244,25 +2244,10 @@
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
    "reason": "Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
   },
-  "BraidKnotOctonion/Sl2ToWeightModule.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
-   "reason": "Hand-reviewed 2026-12-23: the weight projections of a finite-dimensional sl2-module, from the diagonalisability of h. Over Z the operator h need not have a decomposition into eigenspaces."
-  },
   "BraidKnotOctonion/SymPowerModel.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
    "reason": "Hand-reviewed 2026-12-23: one section, the symmetriser (it divides by n!) and the existence of a simple summand of every highest weight. The operators on words are over a commutative ring."
-  },
-  "MathlibExt/Sl2WeightDecomposition.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
-   "reason": "Hand-reviewed 2026-12-23: h is diagonalisable with integer eigenvalues on every finite-dimensional sl2-module over a field of characteristic 0. The proof lifts a highest-weight vector of a nonzero quotient, and the statement fails over Z (eigenspaces need not span)."
-  },
-  "BraidKnotOctonion/GlWeights.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
-   "reason": "Hand-reviewed 2026-12-23: every finite-dimensional gl_n-module is the direct sum of its weight spaces. This is diagonalisability with integer eigenvalues, false over Z (eigenspaces need not span)."
   },
   "BraidKnotOctonion/MatrixPrimitive.lean": {
    "field-class": 1,
@@ -2273,11 +2258,6 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
    "reason": "Hand-reviewed 2026-12-23: the comparison of a classical and a quantum module with the same weight multiplicities uses complete reducibility on both sides, false over k[t]."
-  },
-  "BraidKnotOctonion/RowsGeneric.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
-   "reason": "Hand-reviewed 2026-12-23: the hypothesis is that q is not a root of unity, which makes the quantum integers units only over a field. The module itself (rowsQuantum) is over a commutative ring with these units as hypotheses."
   },
   "BraidKnotOctonion/RowsSeparate.lean": {
    "field-class": 1,
@@ -2303,11 +2283,6 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
    "reason": "Hand-reviewed 2026-12-23: the base ring is a principal ideal domain O; the field k is its residue field, where the dimension is taken."
-  },
-  "MathlibExt/WeightProjections.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
-   "reason": "Hand-reviewed 2026-12-23: projections to joint eigenspaces by Lagrange interpolation, which divides by the differences of the eigenvalues."
   },
   "MathlibExt/QuantumCasimir/Comparison.lean": {
    "field-class": 1,

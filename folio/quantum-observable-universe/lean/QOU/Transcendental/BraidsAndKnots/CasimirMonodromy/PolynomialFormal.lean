@@ -52,6 +52,8 @@ theorem sK_notRoot (n : ℕ) (hn : 0 < n) : (sK ^ 2) ^ n ≠ 1 := fun e => by
   rw [map_pow, map_pow, map_one, ev_sS, sC_sq] at h2
   exact notRoot_of_im (h := Complex.I) (by simp) n hn h2
 
+theorem sK_unit (n : ℕ) (hn : 0 < n) : IsUnit ((sK ^ 2) ^ n - 1) := isUnit_iff_ne_zero.2 (sub_ne_zero.2 (sK_notRoot n hn))
+
 variable {m n : ℕ}
 
 /-- The coefficients of the formal monodromy on `rows ν`, in the basis of monomials. -/
@@ -108,7 +110,7 @@ theorem exists_unit_disc (k : ℕ) : ∃ (r : ℝ) (hr : 0 < r), ∀ l ≤ k, Is
 theorem polynomial_formal (ν : Fin (n + 1) → ℕ) {N : ℕ}
     (hN : ∀ {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (j : Fin m), (rowsC m hκ ν).E j ^ N = 0) :
     ∃ U : (Module.End KS (rows KS m ν))ˣ, ∀ j : Fin m,
-      (U : Module.End KS (rows KS m ν)) * rowsMonoK ν j = (rowsF sK_mul sK_notRoot ν).lusztigT N j * U := by
+      (U : Module.End KS (rows KS m ν)) * rowsMonoK ν j = (rowsF sK_mul sK_unit ν).lusztigT N j * U := by
   obtain ⟨k, hk⟩ := ((rowWts m ν).biUnion fun μ => Finset.univ.image fun j => 2 * N + (μ j).toNat).exists_le
   have hk' : ∀ (j : Fin m), ∀ μ ∈ rowWts m ν, 2 * N + (μ j).toNat ≤ k := fun j μ hμ =>
     hk _ (Finset.mem_biUnion.2 ⟨μ, hμ, Finset.mem_image_of_mem _ (Finset.mem_univ j)⟩)
@@ -119,18 +121,18 @@ theorem polynomial_formal (ν : Fin (n + 1) → ℕ) {N : ℕ}
     (ev hr.le z.2.1 : Conv r hr.le →+* ℂ)) (exists_generic_ne hr) (rowsA r hr.le ν) B fun ⟨κ, h1, h2⟩ => by
       obtain ⟨U, hU⟩ := polynomial_weyl h2 ν (hN h2)
       refine ⟨coordE ℂ m ν U, ?_, fun j => ?_⟩
-      · exact det_unit_ne_zero ν U
+      · exact (isUnit_det_unit ν U).ne_zero
       · have h3 := hU j
         rw [mul_div_cancel_left₀ _ (two_ne_zero' ℂ)] at h3
         change _ * mapEnd (ev hr.le h1 : Conv r hr.le →+* ℂ) _ = mapEnd (ev hr.le h1 : Conv r hr.le →+* ℂ) _ * _
         rw [ev_rowsA, ← map_mul, h3, map_mul, ← coordE_rowsMap, map_rowT _ hu (hk' j)]
         change _ = coordE ℂ m ν (rowT (ev hr.le h1 (sS r hr.le)) (ev hr.le h1 (siS r hr.le)) N ν j) * _
         rw [ev_sS, ev_siS, rowsC, lusztigT_rowsQuantum]
-  obtain ⟨U, hU⟩ := exists_unit_of_det (toK_injective hr.le) ν hX hXA
+  obtain ⟨U, hU⟩ := exists_unit_of_det ν (isUnit_iff_ne_zero.2 fun h => hX (toK_injective hr.le (h.trans (map_zero _).symm))) hXA
   refine ⟨U, fun j => ?_⟩
   have hA : rowsMonoK ν j = (coordE KS m ν).symm (mapEnd (toK hr.le) (rowsA r hr.le ν j)) := congrArg (coordE KS m ν).symm (ext_ent fun a b => by
     rw [ent_mapEnd, ent_mapEnd, expand, ent_ofEnt, rowsA, ent_ofEnt]; rfl)
-  have hB : (rowsF sK_mul sK_notRoot ν).lusztigT N j = (coordE KS m ν).symm (mapEnd (toK hr.le) (B j)) := by
+  have hB : (rowsF sK_mul sK_unit ν).lusztigT N j = (coordE KS m ν).symm (mapEnd (toK hr.le) (B j)) := by
     rw [lusztigT_rowsF, ← coordE_rowsMap, map_rowT _ hu (hk' j)]
     exact ((coordE KS m ν).symm_apply_apply _).symm
   rw [hA, hB]
