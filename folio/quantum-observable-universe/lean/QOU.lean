@@ -2695,6 +2695,8 @@ import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.LeptonTwoRuleReading
+import QOU.MassTheory.LeptonEquipartitionIndependence
+import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonQuantumVolume
@@ -6007,6 +6009,7 @@ import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.KoideCentralEntropy
+import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
