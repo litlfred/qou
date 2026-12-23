@@ -70,7 +70,8 @@ at most 24 cosets in `PSL₂(ℤ[i])` (`exists_borGroup_mul_rep`), its three cus
   simplicial volume" has proved it for a cusped quotient of `ℍ³` in files that are not on this
   branch (`CuspSystem.isGLB_l1`). For the nucleon block two of its
   hypotheses are open here: the representation is injective, and the action on `ℍ³` is free. Both are
-  proved on other branches (issue #18369 and pull request #18313).
+  proved on other branches (issue #18369 and pull request #18313), for the representation from the two
+  ideal octahedra; `injective_of_holonomy` carries the first over to the representation used here.
 * That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
   Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
   cited.

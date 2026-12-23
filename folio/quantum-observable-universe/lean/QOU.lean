@@ -7997,6 +7997,7 @@ import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
 import QOU.Core.HyperbolicVolume.Cancel
 import QOU.Core.HyperbolicVolume.BorromeanIndex
+import QOU.Core.HyperbolicVolume.BorromeanCompare
 import QOU.Core.HyperbolicVolume.BorromeanCusps
 import QOU.Core.HyperbolicVolume.BorromeanRep
 import QOU.Core.HyperbolicVolume.GaussianHoroballs
