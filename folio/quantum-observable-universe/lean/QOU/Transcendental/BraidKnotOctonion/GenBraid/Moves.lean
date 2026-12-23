@@ -308,6 +308,221 @@ theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) (huv : u ++ v 
   rw [closureLink_eq_genClosure, closureLink_eq_genClosure]
   exact Relation.EqvGen.symm _ _ chain
 
+/-! ## Far commutation -/
+
+section far
+
+variable {c d : BraidCrossing n} (hfar : c.gen.val + 2 ≤ d.gen.val ∨ d.gen.val + 2 ≤ c.gen.val)
+include hfar
+
+lemma far_ne : loIdx d.gen ≠ loIdx c.gen ∧ loIdx d.gen ≠ hiIdx c.gen ∧
+    hiIdx d.gen ≠ loIdx c.gen ∧ hiIdx d.gen ≠ hiIdx c.gen := by
+  simp only [ne_eq, Fin.ext_iff, loIdx, hiIdx]
+  omega
+
+lemma far_symm : d.gen.val + 2 ≤ c.gen.val ∨ c.gen.val + 2 ≤ d.gen.val := hfar.symm
+
+/-- Disjoint pairs can be listed in either order. -/
+lemma pairSt_comm (A B C D : ℕ → ℝ × ℝ) :
+    pairSt c.gen A B (pairSt d.gen C D constSt) = pairSt d.gen C D (pairSt c.gen A B constSt) := by
+  obtain ⟨n1, n2, n3, n4⟩ := far_ne hfar
+  funext q k
+  rcases cls c.gen q with rfl | rfl | ⟨h1, h2⟩
+  · simp [pairSt, Ne.symm n1, Ne.symm n3]
+  · simp [pairSt, Ne.symm n2, Ne.symm n4, Ne.symm (loIdx_ne_hiIdx c.gen)]
+  · simp [pairSt, h1, h2]
+
+/-- **The word picture of `[c, d]`** for far generators: the pair of `c` crosses on the first two
+pieces, the pair of `d` on the last two. -/
+lemma wordPos_far (q : Fin n) {k : ℕ} (hk : k ≤ 4) :
+    wordPos [c, d] q k = pairSt c.gen (cA0 (sg c)) (cB0 (sg c))
+      (pairSt d.gen (cA3 (sg d)) (cB3 (sg d)) constSt) q k := by
+  obtain ⟨n1, n2, n3, n4⟩ := far_ne hfar
+  have hne := loIdx_ne_hiIdx c.gen
+  have hne' := loIdx_ne_hiIdx d.gen
+  have hl := lvl_lo_hi c.gen
+  have hl' := lvl_lo_hi d.gen
+  rcases cls c.gen q with rfl | rfl | ⟨h1, h2⟩
+  · have m1 := mid_other d (q := hiIdx c.gen) (Ne.symm n2) (Ne.symm n4)
+    have s1 := swap_other d (q := hiIdx c.gen) (Ne.symm n2) (Ne.symm n4)
+    interval_cases k <;>
+      simp [wordPos_two_zero, wordPos_two_one, wordPos_two_two, wordPos_two_three,
+        wordPos_two_four, mid_lo, swap_lo, m1, s1, pairSt, cA0, st5, hl] <;> ring
+  · have m1 := mid_other d (q := loIdx c.gen) (Ne.symm n1) (Ne.symm n3)
+    have s1 := swap_other d (q := loIdx c.gen) (Ne.symm n1) (Ne.symm n3)
+    interval_cases k <;>
+      simp [wordPos_two_zero, wordPos_two_one, wordPos_two_two, wordPos_two_three,
+        wordPos_two_four, mid_hi, swap_hi, m1, s1, pairSt, cB0, st5, Ne.symm hne, hl] <;> ring
+  · have s0 := swap_other c h1 h2
+    have m0 := mid_other c h1 h2
+    rcases cls d.gen q with rfl | rfl | ⟨h3, h4⟩
+    · interval_cases k <;>
+        simp [wordPos_two_zero, wordPos_two_one, wordPos_two_two, wordPos_two_three,
+          wordPos_two_four, s0, m0, mid_lo, swap_lo, pairSt, cA3, st5, n1, n2, hl'] <;> ring
+    · interval_cases k <;>
+        simp [wordPos_two_zero, wordPos_two_one, wordPos_two_two, wordPos_two_three,
+          wordPos_two_four, s0, m0, mid_hi, swap_hi, pairSt, cB3, st5, n3, n4, Ne.symm hne',
+          hl'] <;> ring
+    · have s2 := swap_other d h3 h4
+      have m2 := mid_other d h3 h4
+      interval_cases k <;>
+        simp [wordPos_two_zero, wordPos_two_one, wordPos_two_two, wordPos_two_three,
+          wordPos_two_four, s0, m0, s2, m2, pairSt, constSt, h1, h2, h3, h4]
+
+lemma swap_comm_far : crossingSwap d * crossingSwap c = crossingSwap c * crossingSwap d := by
+  obtain ⟨n1, n2, n3, n4⟩ := far_ne hfar
+  ext q
+  simp only [Equiv.Perm.mul_apply]
+  rcases cls c.gen q with rfl | rfl | ⟨h1, h2⟩
+  · rw [swap_lo, swap_other d (Ne.symm n2) (Ne.symm n4), swap_other d (Ne.symm n1) (Ne.symm n3),
+      swap_lo]
+  · rw [swap_hi, swap_other d (Ne.symm n1) (Ne.symm n3), swap_other d (Ne.symm n2) (Ne.symm n4),
+      swap_hi]
+  · rw [swap_other c h1 h2]
+    rcases cls d.gen q with rfl | rfl | ⟨h3, h4⟩
+    · rw [swap_lo, swap_other c n3 n4]
+    · rw [swap_hi, swap_other c n1 n2]
+    · rw [swap_other d h3 h4, swap_other c h1 h2]
+
+end far
+
+/-- **Far commutation.** For generators at distance at least two, the closures of
+`u ++ [c, d] ++ v` and `u ++ [d, c] ++ v` are Δ-equivalent. -/
+theorem closureLink_far (u v : BraidWord n) (c d : BraidCrossing n)
+    (hfar : c.gen.val + 2 ≤ d.gen.val ∨ d.gen.val + 2 ≤ c.gen.val) :
+    DeltaEquiv (closureLink (u ++ [c, d] ++ v)) (closureLink (u ++ [d, c] ++ v)) := by
+  rw [List.append_assoc, List.append_assoc]
+  have hs2 : ([c, d] : BraidWord n).length = 2 := rfl
+  have hW1 : (u ++ ([c, d] ++ v)).length = u.length + v.length + 2 := by simp; omega
+  have hW2 : (u ++ ([d, c] ++ v)).length = u.length + v.length + 2 := by simp; omega
+  have hL : 2 * u.length + 4 ≤ 2 * (u ++ ([c, d] ++ v)).length := by omega
+  set W1 := u ++ ([c, d] ++ v) with hW1def
+  set W2 := u ++ ([d, c] ++ v) with hW2def
+  set B := geomBraid W1
+  have hB := geomBraid_distinct W1
+  set ε := sg c
+  set ε' := sg d
+  have hε : ε = 1 ∨ ε = -1 := sg_cases c
+  have hε' : ε' = 1 ∨ ε' = -1 := sg_cases d
+  set g := c.gen
+  set g' := d.gen
+  -- the states
+  set T0 := pairSt g (cA0 ε) (cB0 ε) (pairSt g' (cA3 ε') (cB3 ε') constSt)
+  set T1 := pairSt g (cA1 ε) (cB1 ε) (pairSt g' (cA2 ε') (cB2 ε') constSt)
+  set T2 := pairSt g (cA2 ε) (cB2 ε) (pairSt g' (cA1 ε') (cB1 ε') constSt)
+  set T3 := pairSt g (cA3 ε) (cB3 ε) (pairSt g' (cA0 ε') (cB0 ε') constSt)
+  have hT0 : ∀ q k, k ≤ 4 → wordPos [c, d] q k = T0 q k := fun q k hk => wordPos_far hfar q hk
+  have hT3 : ∀ q k, k ≤ 4 → wordPos [d, c] q k = T3 q k := fun q k hk => by
+    rw [wordPos_far (far_symm hfar) q hk, pairSt_comm (far_symm hfar)]
+  -- the steps
+  have ok0 := fun s hs => pairOK_far_01 ε hε s hs
+  have ok1 := fun s hs => pairOK_far_12 ε hε s hs
+  have ok2 := fun s hs => pairOK_far_23 ε hε s hs
+  have ok0' := fun s (hs : s ∈ Icc (0 : ℝ) 1) => pairOK_symm _ _ _ _ s
+    (pairOK_far_23 ε' hε' (1 - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
+  have ok1' := fun s (hs : s ∈ Icc (0 : ℝ) 1) => pairOK_symm _ _ _ _ s
+    (pairOK_far_12 ε' hε' (1 - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
+  have ok2' := fun s (hs : s ∈ Icc (0 : ℝ) 1) => pairOK_symm _ _ _ _ s
+    (pairOK_far_01 ε' hε' (1 - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
+  have S01 := double_slabDistinct g g' hfar _ _ _ _ _ _ _ _ ok0 ok0'
+  have S12 := double_slabDistinct g g' hfar _ _ _ _ _ _ _ _ ok1 ok1'
+  have S23 := double_slabDistinct g g' hfar _ _ _ _ _ _ _ _ ok2 ok2'
+  -- the ends of the slab
+  have e0 : ∀ q, T1 q 0 = T0 q 0 ∧ T2 q 0 = T0 q 0 ∧ T3 q 0 = T0 q 0 := fun q => by
+    simp only [T0, T1, T2, T3, pairSt, cA0, cA1, cA2, cA3, cB0, cB1, cB2, cB3, st5]
+    simp
+  have e4 : ∀ q, T1 q 4 = T0 q 4 ∧ T2 q 4 = T0 q 4 ∧ T3 q 4 = T0 q 4 := fun q => by
+    simp only [T0, T1, T2, T3, pairSt, cA0, cA1, cA2, cA3, cB0, cB1, cB2, cB3, st5]
+    simp
+  have hBa : ∀ p, T0 (endPerm u p) 0 = B.pos p ⟨2 * u.length, by omega⟩ := fun p => by
+    have := wordPos_slab u [c, d] v p (i := 0) (by simp)
+    simp only [Nat.add_zero] at this
+    rw [geomBraid_pos, this, hT0 _ _ (by norm_num)]
+  have hBa4 : ∀ p, T0 (endPerm u p) 4 = B.pos p ⟨2 * u.length + 4, by omega⟩ := fun p => by
+    have := wordPos_slab u [c, d] v p (i := 4) (by simp)
+    rw [geomBraid_pos, this, hT0 _ _ le_rfl]
+  have bd := fun (X Y : ℕ → ℝ × ℝ) (hXY : ∀ k ≤ 4, (X k).1 ∈ Icc (0 : ℝ) 1 ∧ (Y k).1 ∈ Icc (0 : ℝ) 1)
+      (X' Y' : ℕ → ℝ × ℝ)
+      (hXY' : ∀ k ≤ 4, (X' k).1 ∈ Icc (0 : ℝ) 1 ∧ (Y' k).1 ∈ Icc (0 : ℝ) 1) (q : Fin n) (k : ℕ)
+      (hk : k ≤ 4) =>
+    pairSt_fst_le g X Y (pairSt g' X' Y' constSt) 4 hXY
+      (fun q k hk => pairSt_fst_le' g' X' Y' hXY' q k hk) q k hk
+  have h10 : ∀ p, T1 (endPerm u p) 0 = B.pos p ⟨2 * u.length, by omega⟩ :=
+    fun p => by rw [(e0 _).1, hBa]
+  have h20 : ∀ p, T2 (endPerm u p) 0 = B.pos p ⟨2 * u.length, by omega⟩ :=
+    fun p => by rw [(e0 _).2.1, hBa]
+  have h30 : ∀ p, T3 (endPerm u p) 0 = B.pos p ⟨2 * u.length, by omega⟩ :=
+    fun p => by rw [(e0 _).2.2, hBa]
+  have h14 : ∀ p, T1 (endPerm u p) 4 = B.pos p ⟨2 * u.length + 4, by omega⟩ :=
+    fun p => by rw [(e4 _).1, hBa4]
+  have h24 : ∀ p, T2 (endPerm u p) 4 = B.pos p ⟨2 * u.length + 4, by omega⟩ :=
+    fun p => by rw [(e4 _).2.1, hBa4]
+  have h34 : ∀ p, T3 (endPerm u p) 4 = B.pos p ⟨2 * u.length + 4, by omega⟩ :=
+    fun p => by rw [(e4 _).2.2, hBa4]
+  set F0 := B.slabBraid _ 4 hL (fun p k => T0 (endPerm u p) k) hBa hBa4
+    (fun p k hk => bd _ _ (pairOK_bounds ok0).1 _ _ (pairOK_bounds ok0').1 _ k hk)
+  set F1 := B.slabBraid _ 4 hL (fun p k => T1 (endPerm u p) k)
+    h10 h14
+    (fun p k hk => bd _ _ (pairOK_bounds ok1).1 _ _ (pairOK_bounds ok1').1 _ k hk)
+  set F2 := B.slabBraid _ 4 hL (fun p k => T2 (endPerm u p) k)
+    h20 h24
+    (fun p k hk => bd _ _ (pairOK_bounds ok2).1 _ _ (pairOK_bounds ok2').1 _ k hk)
+  set F3 := B.slabBraid _ 4 hL (fun p k => T3 (endPerm u p) k)
+    h30 h34
+    (fun p k hk => bd _ _ (pairOK_bounds ok2).2 _ _ (pairOK_bounds ok2').2 _ k hk)
+  have hF0 : F0.Distinct := slabBraid_distinct _ _ _ _ _ _ _ _ hB
+    ((slabDistinct_left S01).comp (endPerm u))
+  have hF1 : F1.Distinct := slabBraid_distinct _ _ _ _ _ _ _ _ hB
+    ((slabDistinct_left S12).comp (endPerm u))
+  have hF2 : F2.Distinct := slabBraid_distinct _ _ _ _ _ _ _ _ hB
+    ((slabDistinct_left S23).comp (endPerm u))
+  have hF3 : F3.Distinct := slabBraid_distinct _ _ _ _ _ _ _ _ hB
+    ((slabDistinct_right S23).comp (endPerm u))
+  have e01 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+    (fun s hs => (S01 s hs).comp (endPerm u)) hF0 hF1
+  have e12 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+    (fun s hs => (S12 s hs).comp (endPerm u)) hF1 hF2
+  have e23 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+    (fun s hs => (S23 s hs).comp (endPerm u)) hF2 hF3
+  -- the first slab is the word picture of `[c, d]`
+  have eB0 : DeltaEquiv (B.genClosure hB) (F0.genClosure hF0) := by
+    refine deltaEquiv_of_pos_eq B F0 (funext fun p => funext fun i => ?_) rfl hB hF0
+    change B.pos p i = slabPos B (2 * u.length) 4 (fun p k => T0 (endPerm u p) k) p i
+    by_cases hi : 2 * u.length ≤ i.val ∧ i.val ≤ 2 * u.length + 4
+    · rw [slabPos_in B _ 4 _ p hi.1 hi.2, ← hT0 _ _ (by omega), geomBraid_pos]
+      have := wordPos_slab u [c, d] v p (i := i.val - 2 * u.length) (by simp; omega)
+      rw [show 2 * u.length + (i.val - 2 * u.length) = i.val by omega] at this
+      exact this
+    · exact (slabPos_out B _ 4 hL _ hBa hBa4 p (by omega)).symm
+  -- the last slab is the word picture of `[d, c]`
+  have e3B : DeltaEquiv (F3.genClosure hF3) ((geomBraid W2).genClosure (geomBraid_distinct W2)) := by
+    refine deltaEquiv_of_pos_eq' F3 (geomBraid W2) (by omega) (fun p i => ?_) ?_ hF3 _
+    · change wordPos W2 p i.val = slabPos B (2 * u.length) 4 (fun p k => T3 (endPerm u p) k) p _
+      by_cases h1 : i.val ≤ 2 * u.length
+      · rw [slabPos_out B _ 4 hL _ h30 h34 p (Or.inl (by simp; omega)), geomBraid_pos, Fin.coe_cast]
+        exact wordPos_append_le u _ _ p h1
+      · by_cases h2 : i.val ≤ 2 * u.length + 4
+        · rw [slabPos_in B _ 4 _ p (by simp; omega) (by simp; omega), Fin.coe_cast,
+            ← hT3 _ _ (by omega)]
+          have := wordPos_slab u [d, c] v p (i := i.val - 2 * u.length) (by simp; omega)
+          rw [show 2 * u.length + (i.val - 2 * u.length) = i.val by omega] at this
+          exact this
+        · rw [slabPos_out B _ 4 hL _ h30 h34 p (by simp; omega), geomBraid_pos, Fin.coe_cast]
+          have h3 := wordPos_suffix u [d, c] v p (i.val - 2 * u.length - 4)
+          have h4 := wordPos_suffix u [c, d] v p (i.val - 2 * u.length - 4)
+          rw [show (2 * u.length + 2 * ([d, c] : BraidWord n).length +
+            (i.val - 2 * u.length - 4)) = i.val by simp; omega] at h3
+          rw [show (2 * u.length + 2 * ([c, d] : BraidWord n).length +
+            (i.val - 2 * u.length - 4)) = i.val by simp; omega] at h4
+          rw [h3, h4, endPerm_two, endPerm_two, swap_comm_far hfar]
+    · show endPerm W2 = endPerm W1
+      rw [hW1def, hW2def, endPerm_append, endPerm_append, endPerm_append, endPerm_append,
+        endPerm_two, endPerm_two, swap_comm_far hfar]
+  have chain := Relation.EqvGen.trans _ _ _ eB0 (Relation.EqvGen.trans _ _ _ e01
+    (Relation.EqvGen.trans _ _ _ e12 (Relation.EqvGen.trans _ _ _ e23 e3B)))
+  rw [closureLink_eq_genClosure, closureLink_eq_genClosure]
+  exact chain
+
 end GeomBraid
 
 end QOU.MathlibExt.PL
