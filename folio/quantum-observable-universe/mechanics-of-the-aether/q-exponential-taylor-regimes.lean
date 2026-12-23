@@ -1,10 +1,11 @@
-import MathlibExt.QExponentialRegimes
+import QOU.Transcendental.MathlibExt.QExponential
 
 /-!
 # The `q`-exponential in every regime of `q`
 
 Backs `prop:q-exponential-taylor-regimes`. `coeff q n = 1 / [n]_q!`, and the radius is that of the power
-series `∑ xⁿ / [n]_q!`. Items 1, 2 and 5 are proved over more general fields in `MathlibExt`.
+series `∑ xⁿ / [n]_q!`. Items 1, 2 and 5 are proved over more general fields and rings in
+`QOU/Transcendental/MathlibExt/QExponential.lean` and `MathlibExt/QExponentialFormal.lean`.
 -/
 
 set_option autoImplicit false
@@ -14,11 +15,6 @@ open Filter Topology MathlibExt.QExponential FormalMultilinearSeries
 open scoped ENNReal NNReal
 
 namespace QOU.QExponentialRegimes
-
-theorem factorial_one (n : ℕ) : factorial (1 : ℂ) n = n.factorial := by
-  induction n with
-  | zero => simp [factorial]
-  | succ n ih => rw [factorial_succ, ih, bracket, Nat.factorial_succ]; simp; ring
 
 /-- **The `q`-exponential series for every complex `q`.** -/
 theorem q_exponential_regimes :

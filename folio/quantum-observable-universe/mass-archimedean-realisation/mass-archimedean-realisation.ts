@@ -546,6 +546,8 @@ export default chapter({
         "dim-master-pentagon",
         "demazure-fiber-markov-trace",
         "demazure-fiber-markov-trace-proof",
+        "demazure-standard-columns",
+        "demazure-standard-columns-proof",
         "demazure-fiber-share",
         "wenzl-bridge-jimbo-model",
         "wenzl-bridge-jimbo-model-proof",
