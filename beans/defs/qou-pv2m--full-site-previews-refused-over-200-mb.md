@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-23T08:15:28Z
+updated_at: 2026-12-23T09:13:31Z
 parent: qou-ufju
 ---
 
@@ -44,3 +44,5 @@ Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing,
 2026-12-23 08:16Z, third preview did not publish: run 51258088349 (branch 6o5ijh, which contains the trim rules of PR #17891) stored 220.6 MB, over the 200 MB limit. The live site was last built at 04:15Z, so everything main merged since counts as this branch's own. Largest parts kept: v0/papers 37.2 MB (2,730 files), en/cat-harness-tools 29.5 MB (659, mostly qa-attestations and document pages), _build-record.json 24.0, blocks 22.9, en/lean 13.7. Next steps: (1) rules in scripts/site-preview-borrow.txt for en/cat-harness-tools/* (sources test/attestations/*, index.lock.json) and v0/papers (one page per block, named by label, not by file name, so the ~ rule needs a label lookup); (2) publish main more often than the 7 to 8 hours a run now waits (51265574611, queued 06:25Z, building since 07:15Z).
 
 2026-12-23: rules for the check-record, footnote and block pages are written and self-tested (issue #17614, patch lane-R5-N4-pending/preview-borrow.patch). On the failed run's sizes they take off up to 29.5 MB for any branch, and up to 37 MB more when the branch changes no Lean file. Opens as a PR after #18096.
+
+2026-12-23 08:57Z: main's site run 51265574611 succeeded (published 08:19Z) and the index pages under library, tools and translation-status are live. Two previews published since (08:35Z, 08:38Z). The further trim rules (issue #17614) open in the tooling PR after #18163 and the re-pin.
