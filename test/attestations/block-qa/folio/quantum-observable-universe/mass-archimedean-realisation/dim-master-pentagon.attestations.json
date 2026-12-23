@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/dim-master-pentagon",
-    "path": "folio/quantum-observable-universe/mass-theory/dim-master-pentagon"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

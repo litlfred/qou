@@ -28,14 +28,15 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 1. **Generic $q > 1$ (QOU regime).**
  Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#conj:q-ns-wellposedness) models smooth evolution in this regime.
 2. **Root of unity $q = e^{i\pi/\kappa}$, bounded $\kappa \in \mathbb{Z}_{\geq 2}$.**
- Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. The Verlinde formula governs fusion:
+ Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. They form a [modular category](#prop:observable-mtc-modular), in which the [Verlinde formula](#prop:observable-mtc-verlinde) gives the fusion multiplicities:
 
  $$
-     N_{ij}^k
-     = \int_0^1 \frac{S_{ik}S_{jk}}{S_{0k}}dk,
+     N_{ij}^m
+     = \frac{1}{D^2} \sum_l \frac{S_{li}S_{lj}S_{lm}}{S_{l0}},
+     \qquad D^2 = \sum_l S_{l0}^2 .
    $$
 
- where $S$ is the modular $S$-matrix, yielding a modular tensor category at level $\kappa$.
+ Here $S$ is the matrix of Hopf links, and the sums run over the simple objects.
 3. **$q = 1$ (:refterm[classical limit]{#classical-limit-functor}).**
  Contains infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ damping disappear.
 

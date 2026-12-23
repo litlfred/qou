@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert",
-    "path": "folio/quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/meson-kaon-pion-hecke-seifert",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/meson-kaon-pion-hecke-seifert"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
