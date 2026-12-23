@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
-    "references/jimbo1986"
+    "references/jimbo1986",
+    "references/ram1991"
   ],
   "leanRef": "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality",
   "leanVerified": true,

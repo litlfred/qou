@@ -354,7 +354,6 @@ def main() -> int:
                      "per-handle measure — bare pi from the S-matrix; OFF the flat-torus determinant, on the "
                      "NONABELIAN S-matrix route (Front 2 / W_lambda keystone). NOT a determinant/torsion on the Jacobian."})
 
-    c3_err_max = float(c3_err_max)
     wb.add_assertion("controls_pass",
                      computed=1.0 if controls_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="zeta_Delta1(0)=-b1 reproduced; circle det zeta'_{S^1}(0)=-2logL (det'=L^2) "

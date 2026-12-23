@@ -66,7 +66,6 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, COMPUTE_DPS  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402  (proton-pinned, single source of truth)
 from q_parameter import Q_MP as Q0_MP  # noqa: E402  (high-precision mpf for the z eval)
 
 START = time.monotonic()

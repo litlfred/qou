@@ -104,7 +104,7 @@ with mp.workdps(max(80, mp.dps)):
           max_rec < mpf("1e-40"))
     results["recurrence"] = {
         "form": "c_k (1−q^k)(1−q^{ν+k}) = −q^{k−1} c_{k−1}",
-        "max_residual_vs_closed_form": float(max_rec),
+        "max_residual_vs_closed_form": mp.nstr(max_rec, 50),
         "order": "first-order q-difference (q-hypergeometric)",
     }
 
@@ -122,13 +122,13 @@ with mp.workdps(max(80, mp.dps)):
                 (1 - q1 ** k) * (1 - q1 ** (nu + k)))
             ordinary = mpf(-1) / (k * (nu + k))
             max_lim = max(max_lim, fabs(scaled - ordinary))
-            lim_tbl[f"nu={int(nu)},k={k}"] = float(ordinary)
+            lim_tbl[f"nu={int(nu)},k={k}"] = mp.nstr(ordinary, 50)
     check("scaled q-Bessel ratio (1−q)²·c_k/c_{k−1} → −1/(k(ν+k))  (q=1−1e-12, "
           "resid < 1e-9)", max_lim < mpf("1e-9"))
     results["q_to_1_limit"] = {
         "scaled_ratio": "(1−q)² · c_k/c_{k−1}",
         "ordinary_bessel_ratio": "−1/(k(ν+k))",
-        "max_residual_at_q_1m_1e-12": float(max_lim),
+        "max_residual_at_q_1m_1e-12": mp.nstr(max_lim, 50),
         "interpretation": "q-Bessel recurrence (★) degenerates to the ordinary "
                           "Bessel coefficient recurrence as q→1 (the SU_q(2)→SU(2) "
                           "/ E_q(2)→E(2) contraction).",
@@ -161,16 +161,16 @@ with mp.workdps(max(80, mp.dps)):
         inv_u = mpf(d["inv_u_substrate"])
         ratios = {k: ck[k + 1] / ck[k] for k in sorted(ck)[:-1]}
         tail_ratio = ratios[max(ratios)]          # c_10/c_9 (deepest tail)
-        rel = float(fabs(tail_ratio - inv_u) / inv_u)
-        tail_ok = rel < 0.05                       # within 5 % of the pole
+        rel = fabs(tail_ratio - inv_u) / inv_u
+        tail_ok = bool(rel < mpf("0.05"))         # within 5 % of the pole
         tail_info = {
-            "inv_u_substrate": float(inv_u),
-            "tail_ratio_c10_over_c9": float(tail_ratio),
-            "rel_error": rel,
-            "all_ratios": {f"c{k+1}/c{k}": float(v) for k, v in ratios.items()},
+            "inv_u_substrate": mp.nstr(inv_u, 50),
+            "tail_ratio_c10_over_c9": mp.nstr(tail_ratio, 50),
+            "rel_error": mp.nstr(rel, 50),
+            "all_ratios": {f"c{k+1}/c{k}": mp.nstr(v, 50) for k, v in ratios.items()},
         }
         print(f"  tail ratio c_10/c_9 = {float(tail_ratio):.4f}  vs  "
-              f"1/u_substrate = {float(inv_u):.4f}  (rel err {rel:.4f})")
+              f"1/u_substrate = {float(inv_u):.4f}  (rel err {float(rel):.4f})")
     check("#1839 tail ratio c_{k+1}/c_k → 1/u_substrate (the q-difference pole) "
           "within 5%", tail_ok)
     results["cfinite_contrast"] = {
