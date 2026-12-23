@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-!
 # The trace-form Casimir of a subalgebra of `End W`, as a projection
@@ -215,6 +216,131 @@ theorem contr2_casimirOp (h2 : (2 : K) ≠ 0) {r : ℕ} (X Y : Fin r → Module.
   rw [adj_smulRight] at h
   rw [← h]
   simp [casimirOp, contr2, map_sum]
+
+omit [FiniteDimensional K W] hsym in
+theorem contr2_tmul (φ : Module.Dual K W) (x y : W) : contr2 φ (x ⊗ₜ y) = φ y • x := by
+  simp [contr2]
+
+omit [FiniteDimensional K W] hsym in
+/-- A tensor of `W ⊗ W` is determined by its contractions on the second factor. -/
+theorem eq_of_contr2 {t t' : W ⊗[K] W} (h : ∀ φ, contr2 φ t = contr2 φ t') : t = t' := by
+  classical
+  let b := Module.Basis.ofVectorSpace K W
+  have key : ∀ (s : W ⊗[K] W) (i j), (b.tensorProduct b).repr s (i, j)
+      = b.coord i (contr2 (b.coord j) s) := by
+    intro s i j
+    induction s using TensorProduct.induction_on with
+    | zero => simp
+    | tmul x y =>
+      rw [Module.Basis.tensorProduct_repr_tmul_apply, contr2_tmul, map_smul]
+      simp [mul_comm]
+    | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  refine (b.tensorProduct b).repr.injective (Finsupp.ext fun ⟨i, j⟩ => ?_)
+  rw [key, key, h]
+
+omit hsym in
+/-- The Casimir tensor `c_B = Σ_i b_i♭ ⊗ b_i` of the form: `contr2 φ c_B = φ♭`. -/
+noncomputable def casimirTensor : W ⊗[K] W :=
+  ∑ i, (B.toDual hB).symm ((Module.finBasis K W).coord i) ⊗ₜ Module.finBasis K W i
+
+omit hsym in
+theorem contr2_casimirTensor (φ : Module.Dual K W) :
+    contr2 φ (casimirTensor B hB) = (B.toDual hB).symm φ := by
+  rw [casimirTensor, map_sum]
+  simp only [contr2_tmul, ← map_smul, ← map_sum]
+  congr 1
+  exact (Module.finBasis K W).sum_dual_apply_smul_coord φ
+
+omit hsym in
+/-- The contraction `K(v ⊗ u) = B(v, u) c_B`. -/
+noncomputable def contraction : Module.End K (W ⊗[K] W) :=
+  (TensorProduct.lift B).smulRight (casimirTensor B hB)
+
+/-- **`Ω = (P − K)/2`.** The trace-form Casimir of `so(B)` (`ε = 1`) or `sp(B)` (`ε = −1`) on
+`W ⊗ W` is half of the flip `P` minus the contraction `K`. -/
+theorem casimirOp_eq (h2 : (2 : K) ≠ 0) {r : ℕ} (X Y : Fin r → Module.End K W)
+    (hY : ∀ a, Y a ∈ skewSub B hB) (hspan : skewSub B hB ≤ Submodule.span K (Set.range X))
+    (hdual : ∀ a b, LinearMap.trace K W (X a * Y b) = if a = b then 1 else 0) :
+    casimirOp X Y
+      = (2 : K)⁻¹ • ((TensorProduct.comm K W W).toLinearMap - contraction B hB) := by
+  refine TensorProduct.ext' fun v u => eq_of_contr2 fun φ => ?_
+  rw [contr2_casimirOp B hB hsym h2 X Y hY hspan hdual]
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub,
+    LinearEquiv.coe_coe, TensorProduct.comm_tmul, contr2_tmul, contraction,
+    LinearMap.smulRight_apply, TensorProduct.lift.tmul, contr2_casimirTensor]
+
+/-! ## The relations of `P` and `K`, and the eigenvalues of `Ω` -/
+
+/-- `P c_B = ε c_B`. -/
+theorem comm_casimirTensor :
+    TensorProduct.comm K W W (casimirTensor B hB) = ε • casimirTensor B hB := by
+  refine eq_of_contr2 fun φ => ?_
+  rw [map_smul, contr2_casimirTensor, casimirTensor, map_sum, map_sum]
+  simp only [TensorProduct.comm_tmul, contr2_tmul]
+  set w := (B.toDual hB).symm φ
+  have h : ∀ i, φ ((B.toDual hB).symm ((Module.finBasis K W).coord i))
+      = ε * (Module.finBasis K W).coord i w := by
+    intro i
+    have e1 : φ ((B.toDual hB).symm ((Module.finBasis K W).coord i))
+        = B w ((B.toDual hB).symm ((Module.finBasis K W).coord i)) := by
+      rw [LinearMap.BilinForm.apply_toDual_symm_apply]
+    rw [e1, hsym, LinearMap.BilinForm.apply_toDual_symm_apply]
+  simp only [h, mul_smul, ← Finset.smul_sum]
+  congr 1
+  simpa only [Module.Basis.coord_apply] using (Module.finBasis K W).sum_repr w
+
+omit hsym in
+/-- `B(c_B) = dim W`. -/
+theorem lift_casimirTensor :
+    TensorProduct.lift B (casimirTensor B hB) = (Module.finrank K W : K) := by
+  rw [casimirTensor, map_sum]
+  simp only [TensorProduct.lift.tmul, LinearMap.BilinForm.apply_toDual_symm_apply,
+    Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+
+/-- `K P = ε K`. -/
+theorem contraction_comp_comm :
+    contraction B hB ∘ₗ (TensorProduct.comm K W W).toLinearMap = ε • contraction B hB := by
+  refine TensorProduct.ext' fun v u => ?_
+  simp only [contraction, LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.comm_tmul,
+    LinearMap.smulRight_apply, TensorProduct.lift.tmul, LinearMap.smul_apply, smul_smul, hsym u v]
+
+/-- `P K = ε K`. -/
+theorem comm_comp_contraction :
+    (TensorProduct.comm K W W).toLinearMap ∘ₗ contraction B hB = ε • contraction B hB := by
+  refine LinearMap.ext fun t => ?_
+  simp only [contraction, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.smulRight_apply,
+    map_smul, comm_casimirTensor B hB hsym, LinearMap.smul_apply, smul_comm ε]
+
+omit hsym in
+/-- `K² = (dim W) K`. -/
+theorem contraction_sq :
+    contraction B hB ∘ₗ contraction B hB = (Module.finrank K W : K) • contraction B hB := by
+  refine LinearMap.ext fun t => ?_
+  simp only [contraction, LinearMap.comp_apply, LinearMap.smulRight_apply, map_smul,
+    lift_casimirTensor, LinearMap.smul_apply, smul_comm ((TensorProduct.lift B) t)]
+
+/-- **The eigenvalue of `Ω` on the invariant line.** `Ω c_B = ((ε − dim W)/2) c_B`. -/
+theorem casimirOp_casimirTensor (h2 : (2 : K) ≠ 0) {r : ℕ} (X Y : Fin r → Module.End K W)
+    (hY : ∀ a, Y a ∈ skewSub B hB) (hspan : skewSub B hB ≤ Submodule.span K (Set.range X))
+    (hdual : ∀ a b, LinearMap.trace K W (X a * Y b) = if a = b then 1 else 0) :
+    casimirOp X Y (casimirTensor B hB)
+      = ((2 : K)⁻¹ * (ε - Module.finrank K W)) • casimirTensor B hB := by
+  rw [casimirOp_eq B hB hsym h2 X Y hY hspan hdual]
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, LinearEquiv.coe_coe,
+    comm_casimirTensor B hB hsym, contraction, LinearMap.smulRight_apply, lift_casimirTensor,
+    ← sub_smul, smul_smul]
+
+/-- **On the kernel of `K`, `Ω = P/2`**, so `Ω = 1/2` on the symmetric part and `−1/2` on the
+antisymmetric part of `ker K`. -/
+theorem casimirOp_of_contraction_eq_zero (h2 : (2 : K) ≠ 0) {r : ℕ}
+    (X Y : Fin r → Module.End K W)
+    (hY : ∀ a, Y a ∈ skewSub B hB) (hspan : skewSub B hB ≤ Submodule.span K (Set.range X))
+    (hdual : ∀ a b, LinearMap.trace K W (X a * Y b) = if a = b then 1 else 0)
+    {t : W ⊗[K] W} (ht : contraction B hB t = 0) :
+    casimirOp X Y t = (2 : K)⁻¹ • TensorProduct.comm K W W t := by
+  rw [casimirOp_eq B hB hsym h2 X Y hY hspan hdual]
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, LinearEquiv.coe_coe, ht, sub_zero]
 
 end Form
 
