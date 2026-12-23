@@ -107,21 +107,12 @@ noncomputable def awSwap : tensorChains k ⟶ prodChainsSwap k where
       rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, exch_naturality]
     rw [← Category.assoc, (aw k).naturality, Category.assoc, Category.assoc, h]
 
-theorem swap_naturality {C D C' D' : ChainComplex (ModuleCat.{u} k) ℕ} (f : C ⟶ C') (g : D ⟶ D') :
-    ChainTensor.map f g ≫ swap C' D' = swap C D ≫ ChainTensor.map g f := by
-  refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext (hom_ext_tmul fun p q h x y => ?_)
-  change swapAux C' D' n (mapAux f g n (ins C D p q h (x ⊗ₜ y))) =
-    mapAux g f n (swapAux C D n (ins C D p q h (x ⊗ₜ y)))
-  rw [mapAux_ins, TensorProduct.map_tmul, ← insT_eq h, ← insT_eq h, swapAux_insT, swapAux_insT,
-    insT_eq ((add_comm q p).trans h), insT_eq ((add_comm q p).trans h), map_smul, mapAux_ins,
-    TensorProduct.map_tmul]
-
 /-- The exchange of the factors with its sign, then the Alexander-Whitney map. -/
 noncomputable def swapAw : tensorChains k ⟶ prodChainsSwap k where
   app X := swap _ _ ≫ (aw k).app (X.2, X.1)
   naturality X Y f := by
     change ChainTensor.map ((chains k).map f.1) ((chains k).map f.2) ≫ _ ≫ _ = _
-    rw [← Category.assoc, swap_naturality, Category.assoc, Category.assoc]
+    rw [← Category.assoc, ChainTensor.swap_naturality, Category.assoc, Category.assoc]
     congr 1
     exact (aw k).naturality ((f.2, f.1) : (X.2, X.1) ⟶ (Y.2, Y.1))
 
@@ -151,5 +142,202 @@ theorem homologyMap_awSwap (X : SSet.{u} × SSet.{u}) (n : ℕ) :
     rw [← insT_eq rfl, swapAux_insT, mul_zero, pow_zero, one_smul]
   refine ((congrArg (((chains k).map (exch _ _)).f 0) e₁).trans (chains_map_single _ _)).trans ?_
   exact ((congrArg (((aw k).app ((Δ[0] : SSet.{u}), (Δ[0] : SSet.{u}))).f 0) e₂).trans e₁).symm
+
+/-! ### Associativity -/
+
+/-- The associativity of the product. -/
+def prodAssoc (K L M : SSet.{u}) : (K ⊗ L) ⊗ M ⟶ K ⊗ (L ⊗ M) where
+  app _ x := (x.1.1, (x.1.2, x.2))
+  naturality _ _ _ := rfl
+
+/-- The triple tensor product of chains. -/
+noncomputable abbrev tensorChains₃ :
+    (SSet.{u} × SSet.{u}) × SSet.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ :=
+  AcyclicModels.tensorPair (tensorChains k) (chains k)
+
+/-- The chains of the triple product. -/
+noncomputable def prodChains₃ :
+    (SSet.{u} × SSet.{u}) × SSet.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ where
+  obj X := (chains k).obj (X.1.1 ⊗ (X.1.2 ⊗ X.2))
+  map f := (chains k).map (f.1.1 ⊗ₘ (f.1.2 ⊗ₘ f.2))
+  map_id X := by
+    change (chains k).map (𝟙 X.1.1 ⊗ₘ (𝟙 X.1.2 ⊗ₘ 𝟙 X.2)) = _
+    rw [id_tensorHom_id, id_tensorHom_id, CategoryTheory.Functor.map_id]
+  map_comp f g := by
+    change (chains k).map ((f.1.1 ≫ g.1.1) ⊗ₘ ((f.1.2 ≫ g.1.2) ⊗ₘ (f.2 ≫ g.2))) = _
+    rw [← tensorHom_comp_tensorHom, ← tensorHom_comp_tensorHom, CategoryTheory.Functor.map_comp]
+
+/-- Three commutative squares in a row. -/
+theorem paste₃ {𝒞 : Type*} [Category 𝒞] {a b c d a' b' c' d' : 𝒞} {p : a ⟶ b} {q : b ⟶ c}
+    {r : c ⟶ d} {p' : a' ⟶ b'} {q' : b' ⟶ c'} {r' : c' ⟶ d'} {f₀ : a ⟶ a'} {f₁ : b ⟶ b'}
+    {f₂ : c ⟶ c'} {f₃ : d ⟶ d'} (h₁ : f₀ ≫ p' = p ≫ f₁) (h₂ : f₁ ≫ q' = q ≫ f₂)
+    (h₃ : f₂ ≫ r' = r ≫ f₃) : f₀ ≫ p' ≫ q' ≫ r' = (p ≫ q ≫ r) ≫ f₃ := by
+  rw [← Category.assoc, h₁, Category.assoc, ← Category.assoc f₁, h₂, Category.assoc, h₃,
+    Category.assoc, Category.assoc]
+
+/-- The Alexander-Whitney map of a pair, with its source and target written out. -/
+noncomputable def awPair (K L : SSet.{u}) :
+    ChainTensor.complex ((chains k).obj K) ((chains k).obj L) ⟶ (chains k).obj (K ⊗ L) :=
+  (aw k).app (K, L)
+
+theorem awPair_naturality {K K' L L' : SSet.{u}} (f : K ⟶ K') (g : L ⟶ L') :
+    ChainTensor.map ((chains k).map f) ((chains k).map g) ≫ awPair k K' L' =
+      awPair k K L ≫ (chains k).map (f ⊗ₘ g) :=
+  (aw k).naturality ((f, g) : (K, L) ⟶ (K', L'))
+
+/-- `(x ⊗ y) ⊗ z ↦ (x × y) × z`, in the chains of `K × (L × M)`. -/
+noncomputable def awTripleLeft (K L M : SSet.{u}) :
+    ChainTensor.complex (ChainTensor.complex ((chains k).obj K) ((chains k).obj L))
+      ((chains k).obj M) ⟶ (chains k).obj (K ⊗ (L ⊗ M)) :=
+  ChainTensor.map (awPair k K L) (𝟙 _) ≫ awPair k (K ⊗ L) M ≫ (chains k).map (prodAssoc K L M)
+
+theorem awTripleLeft_naturality {K K' L L' M M' : SSet.{u}} (f : K ⟶ K') (g : L ⟶ L')
+    (e : M ⟶ M') :
+    ChainTensor.map (ChainTensor.map ((chains k).map f) ((chains k).map g)) ((chains k).map e) ≫
+        awTripleLeft k K' L' M' =
+      awTripleLeft k K L M ≫ (chains k).map (f ⊗ₘ (g ⊗ₘ e)) := by
+  have h₁ : ChainTensor.map (ChainTensor.map ((chains k).map f) ((chains k).map g))
+        ((chains k).map e) ≫ ChainTensor.map (awPair k K' L') (𝟙 _) =
+      ChainTensor.map (awPair k K L) (𝟙 _) ≫
+        ChainTensor.map ((chains k).map (f ⊗ₘ g)) ((chains k).map e) := by
+    rw [← ChainTensor.map_comp, ← ChainTensor.map_comp, Category.comp_id, Category.id_comp,
+      awPair_naturality]
+  have h₂ : (chains k).map ((f ⊗ₘ g) ⊗ₘ e) ≫ (chains k).map (prodAssoc K' L' M') =
+      (chains k).map (prodAssoc K L M) ≫ (chains k).map (f ⊗ₘ (g ⊗ₘ e)) := by
+    rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
+    rfl
+  exact paste₃ h₁ (awPair_naturality k (f ⊗ₘ g) e) h₂
+
+/-- `(x ⊗ y) ⊗ z ↦ x × (y × z)`. -/
+noncomputable def awTriple (K L M : SSet.{u}) :
+    ChainTensor.complex (ChainTensor.complex ((chains k).obj K) ((chains k).obj L))
+      ((chains k).obj M) ⟶ (chains k).obj (K ⊗ (L ⊗ M)) :=
+  ChainTensor.assoc _ _ _ ≫ ChainTensor.map (𝟙 _) (awPair k L M) ≫ awPair k K (L ⊗ M)
+
+theorem awTriple_naturality {K K' L L' M M' : SSet.{u}} (f : K ⟶ K') (g : L ⟶ L') (e : M ⟶ M') :
+    ChainTensor.map (ChainTensor.map ((chains k).map f) ((chains k).map g)) ((chains k).map e) ≫
+        awTriple k K' L' M' =
+      awTriple k K L M ≫ (chains k).map (f ⊗ₘ (g ⊗ₘ e)) := by
+  have h : ChainTensor.map ((chains k).map f)
+        (ChainTensor.map ((chains k).map g) ((chains k).map e)) ≫
+        ChainTensor.map (𝟙 _) (awPair k L' M') =
+      ChainTensor.map (𝟙 _) (awPair k L M) ≫
+        ChainTensor.map ((chains k).map f) ((chains k).map (g ⊗ₘ e)) := by
+    rw [← ChainTensor.map_comp, ← ChainTensor.map_comp, Category.comp_id, Category.id_comp,
+      awPair_naturality]
+  exact paste₃ (ChainTensor.assoc_naturality _ _ _) h (awPair_naturality k f (g ⊗ₘ e))
+
+theorem tensorChains_map {X Y : SSet.{u} × SSet.{u}} (f : X ⟶ Y) : (tensorChains k).map f =
+    ChainTensor.map ((chains k).map f.1) ((chains k).map f.2) := rfl
+
+theorem awRight_naturality {X Y : (SSet.{u} × SSet.{u}) × SSet.{u}} (f : X ⟶ Y) :
+    ChainTensor.map ((tensorChains k).map f.1) ((chains k).map f.2) ≫
+        awTriple k Y.1.1 Y.1.2 Y.2 =
+      awTriple k X.1.1 X.1.2 X.2 ≫ (chains k).map (f.1.1 ⊗ₘ (f.1.2 ⊗ₘ f.2)) := by
+  rw [tensorChains_map]
+  exact awTriple_naturality k f.1.1 f.1.2 f.2
+
+/-- `awTriple`, as a map between the values of the two functors. -/
+noncomputable def awRightApp (X : (SSet.{u} × SSet.{u}) × SSet.{u}) :
+    (tensorChains₃ k).obj X ⟶ (prodChains₃ k).obj X := awTriple k X.1.1 X.1.2 X.2
+
+theorem awRightApp_naturality {X Y : (SSet.{u} × SSet.{u}) × SSet.{u}} (f : X ⟶ Y) :
+    (tensorChains₃ k).map f ≫ awRightApp k Y = awRightApp k X ≫ (prodChains₃ k).map f :=
+  awRight_naturality k f
+
+/-- `awTripleLeft`, as a map between the values of the two functors. -/
+noncomputable def awLeftApp (X : (SSet.{u} × SSet.{u}) × SSet.{u}) :
+    (tensorChains₃ k).obj X ⟶ (prodChains₃ k).obj X := awTripleLeft k X.1.1 X.1.2 X.2
+
+theorem awLeft_naturality {X Y : (SSet.{u} × SSet.{u}) × SSet.{u}} (f : X ⟶ Y) :
+    ChainTensor.map ((tensorChains k).map f.1) ((chains k).map f.2) ≫
+        awTripleLeft k Y.1.1 Y.1.2 Y.2 =
+      awTripleLeft k X.1.1 X.1.2 X.2 ≫ (chains k).map (f.1.1 ⊗ₘ (f.1.2 ⊗ₘ f.2)) := by
+  rw [tensorChains_map]
+  exact awTripleLeft_naturality k f.1.1 f.1.2 f.2
+
+theorem awLeftApp_naturality {X Y : (SSet.{u} × SSet.{u}) × SSet.{u}} (f : X ⟶ Y) :
+    (tensorChains₃ k).map f ≫ awLeftApp k Y = awLeftApp k X ≫ (prodChains₃ k).map f :=
+  awLeft_naturality k f
+
+/-- `(x ⊗ y) ⊗ z ↦ (x × y) × z`, for all triples. -/
+noncomputable def awLeft : tensorChains₃ k ⟶ prodChains₃ k where
+  app := awLeftApp k
+  naturality _ _ f := awLeftApp_naturality k f
+
+/-- `(x ⊗ y) ⊗ z ↦ x × (y × z)`, for all triples. -/
+noncomputable def awRight : tensorChains₃ k ⟶ prodChains₃ k where
+  app := awRightApp k
+  naturality _ _ f := awRightApp_naturality k f
+
+theorem prodChains₃_exact : AcyclicModels.ExactOnModels
+    (AcyclicModels.tensorModel (fun n (pq : ChainTensor.Pair n) =>
+      ((Δ[pq.1.1] : SSet.{u}), (Δ[pq.1.2] : SSet.{u})))
+      (fun n (_ : PUnit.{1}) => (Δ[n] : SSet.{u}))) (prodChains₃ k) :=
+  fun _ a n z hz => ((stdSimplexCone a.2.1.1.1).prod
+    ((stdSimplexCone a.2.1.1.2).prod (stdSimplexCone a.1.1.2))).exact n z hz
+
+variable {k} in
+theorem awPair_zero (K L : SSet.{u}) (x : K _⦋0⦌) (y : L _⦋0⦌) :
+    (awPair k K L).f 0 (ins _ _ 0 0 rfl (single x ⊗ₜ single y)) = single (K := K ⊗ L) (x, y) :=
+  aw₀_single (k := k) (K, L) x y
+
+variable {k} in
+/-- The generator `(x ⊗ y) ⊗ z` in degree zero. -/
+noncomputable def pt₃ {K L M : SSet.{u}} (x : K _⦋0⦌) (y : L _⦋0⦌) (z : M _⦋0⦌) :
+    (ChainTensor.complex (ChainTensor.complex ((chains k).obj K) ((chains k).obj L))
+      ((chains k).obj M)).X 0 :=
+  ins _ _ 0 0 rfl
+      (ins ((chains k).obj K) ((chains k).obj L) 0 0 rfl (single x ⊗ₜ single y) ⊗ₜ single z)
+
+theorem awTriple_zero {K L M : SSet.{u}} (x : K _⦋0⦌) (y : L _⦋0⦌) (z : M _⦋0⦌) :
+    (awTriple k K L M).f 0 (pt₃ x y z) = single (K := K ⊗ (L ⊗ M)) (x, (y, z)) := by
+  have e₁ : (ChainTensor.assoc _ _ _).f 0 (pt₃ (k := k) x y z) =
+      ins _ (complex ((chains k).obj L) ((chains k).obj M)) 0 0 rfl
+        (single x ⊗ₜ ins _ _ 0 0 rfl (single y ⊗ₜ single z)) :=
+    assocAux_ins (p := 0) (q := 0) (r := 0) (m := 0) (s := 0) (n := 0) rfl rfl rfl rfl _ _ _
+  have e₂ : (ChainTensor.map (𝟙 ((chains k).obj K)) (awPair k L M)).f 0
+      (ins _ (complex ((chains k).obj L) ((chains k).obj M)) 0 0 rfl
+        (single x ⊗ₜ ins _ _ 0 0 rfl (single y ⊗ₜ single z))) =
+      ins _ _ 0 0 rfl (single x ⊗ₜ single (K := L ⊗ M) (y, z)) :=
+    (mapAux_tmul _ _ _ _ _).trans (congrArg (fun t => ins ((chains k).obj K)
+      ((chains k).obj (L ⊗ M)) 0 0 rfl (single x ⊗ₜ t)) (awPair_zero L M y z))
+  refine (congrArg (fun t => (awPair k K (L ⊗ M)).f 0
+    ((ChainTensor.map (𝟙 ((chains k).obj K)) (awPair k L M)).f 0 t)) e₁).trans ?_
+  exact (congrArg ((awPair k K (L ⊗ M)).f 0) e₂).trans (awPair_zero K (L ⊗ M) x (y, z))
+
+theorem awTripleLeft_zero {K L M : SSet.{u}} (x : K _⦋0⦌) (y : L _⦋0⦌) (z : M _⦋0⦌) :
+    (awTripleLeft k K L M).f 0 (pt₃ x y z) = single (K := K ⊗ (L ⊗ M)) (x, (y, z)) := by
+  have e₂ : (ChainTensor.map (awPair k K L) (𝟙 ((chains k).obj M))).f 0 (pt₃ x y z) =
+      ins _ _ 0 0 rfl (single (K := K ⊗ L) (x, y) ⊗ₜ single z) :=
+    (mapAux_tmul _ _ _ _ _).trans (congrArg (fun t => ins ((chains k).obj (K ⊗ L))
+      ((chains k).obj M) 0 0 rfl (t ⊗ₜ single z)) (awPair_zero K L x y))
+  refine (congrArg (fun t => ((chains k).map (prodAssoc K L M)).f 0
+    ((awPair k (K ⊗ L) M).f 0 t)) e₂).trans ?_
+  exact (congrArg (((chains k).map (prodAssoc K L M)).f 0) (awPair_zero (K ⊗ L) M (x, y) z)).trans
+    (chains_map_single _ _)
+
+theorem homologyMap_awLeft (X : (SSet.{u} × SSet.{u}) × SSet.{u}) (n : ℕ) :
+    HomologicalComplex.homologyMap ((awLeft k).app X) n =
+      HomologicalComplex.homologyMap ((awRight k).app X) n := by
+  refine AcyclicModels.homologyMap_eq_of_family _
+    (AcyclicModels.FreeOnFamily.tensor (tensorFree k) fun n => (chainsFree n).toFamily)
+    (prodChains₃_exact k) (awLeft k) (awRight k) (fun a => ⟨0, ?_⟩) X n
+  obtain ⟨⟨⟨m, r⟩, h⟩, ⟨⟨p, q⟩, h'⟩, ⟨⟩⟩ := a
+  obtain ⟨rfl, rfl⟩ : m = 0 ∧ r = 0 := by
+    rw [Finset.mem_antidiagonal] at h
+    omega
+  obtain ⟨rfl, rfl⟩ : p = 0 ∧ q = 0 := by
+    rw [Finset.mem_antidiagonal] at h'
+    change p + q = 0 at h'
+    omega
+  rw [map_zero, eq_comm, sub_eq_zero]
+  let ι := yonedaEquiv (𝟙 (Δ[0] : SSet.{u}))
+  exact (awTripleLeft_zero k ι ι ι).trans (awTriple_zero k ι ι ι).symm
+
+theorem homologyMap_awTriple (K L M : SSet.{u}) (n : ℕ) :
+    HomologicalComplex.homologyMap (awTripleLeft k K L M) n =
+      HomologicalComplex.homologyMap (awTriple k K L M) n :=
+  homologyMap_awLeft k ((K, L), M) n
 
 end SSet

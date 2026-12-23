@@ -242,4 +242,36 @@ noncomputable def assoc : complex (complex A B) C ⟶ complex A (complex B C) wh
     rintro _ n rfl
     exact ModuleCat.hom_ext (hom_ext_tmul₃ fun p q r m h h' x y z => assocAux_bd h h' x y z)
 
+/-! ### Naturality -/
+
+variable {A' B' C' D' : ChainComplex (ModuleCat.{u} k) ℕ}
+
+theorem mapAux_tmul (f : C ⟶ C') (g : D ⟶ D') {p q n : ℕ} (h : p + q = n) (x : C.X p) (y : D.X q) :
+    mapAux f g n (ins C D p q h (x ⊗ₜ y)) = ins C' D' p q h (fl f p x ⊗ₜ fl g q y) := by
+  rw [mapAux_ins, TensorProduct.map_tmul]
+
+theorem swap_naturality (f : C ⟶ C') (g : D ⟶ D') :
+    map f g ≫ swap C' D' = swap C D ≫ map g f := by
+  refine HomologicalComplex.hom_ext _ _ fun n =>
+    ModuleCat.hom_ext (hom_ext_tmul fun p q h x y => ?_)
+  change swapAux C' D' n (mapAux f g n (ins C D p q h (x ⊗ₜ y))) =
+    mapAux g f n (swapAux C D n (ins C D p q h (x ⊗ₜ y)))
+  rw [mapAux_tmul, ← insT_eq h, ← insT_eq h, swapAux_insT, swapAux_insT,
+    insT_eq ((add_comm q p).trans h), insT_eq ((add_comm q p).trans h), map_smul, mapAux_tmul]
+
+theorem assoc_naturality (f : A ⟶ A') (g : B ⟶ B') (e : C ⟶ C') :
+    map (map f g) e ≫ assoc A' B' C' = assoc A B C ≫ map f (map g e) := by
+  refine HomologicalComplex.hom_ext _ _ fun n =>
+    ModuleCat.hom_ext (hom_ext_tmul₃ fun p q r m h h' x y z => ?_)
+  change assocAux A' B' C' n (mapAux (map f g) e n (ins (complex A B) C m r h'
+      (ins A B p q h (x ⊗ₜ y) ⊗ₜ z))) =
+    mapAux f (map g e) n (assocAux A B C n (ins (complex A B) C m r h'
+      (ins A B p q h (x ⊗ₜ y) ⊗ₜ z)))
+  have e₁ : fl (map f g) m (ins A B p q h (x ⊗ₜ y)) = ins A' B' p q h (fl f p x ⊗ₜ fl g q y) :=
+    mapAux_tmul f g h x y
+  have e₂ : fl (map g e) (q + r) (ins B C q r rfl (y ⊗ₜ z)) =
+      ins B' C' q r rfl (fl g q y ⊗ₜ fl e r z) := mapAux_tmul g e rfl y z
+  rw [mapAux_tmul, e₁, assocAux_ins h h' rfl (by omega), assocAux_ins h h' rfl (by omega),
+    mapAux_tmul, e₂]
+
 end ChainTensor
