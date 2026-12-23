@@ -16,3 +16,7 @@ Goal, in Lean: for A = O_q(SU(2)) over a commutative ring, q a unit, every bimod
 ## Done when
 The theorem is in the paper with an explanatory proof, read by another Claude, and merged after litlfred's card. The wording of condition 3 is litlfred's choice, on the same card.
 Claimed by the thread "Complete the universe chapter, blocks A–M" (branch `claude/rigid-dualizing-quantum-sl2`).
+
+## Progress 2026-12-23
+
+Proved: `QOU.QuantumObservableUniverses.vanDenBergh_oqSU2` (`Ext^i(A, N) = H_{3-i}(A, N^nu)`, natural in N, over any commutative ring and any unit q; `H_j = 0` for `j > 3`), branch `claude/van-den-bergh-duality-sl2` (2b2d876351), stacked on qou-rdbx. Text and explanatory proof are written; KG check passes. Open: agreement reading, ratchets, preflight, owner card (with the wording of condition 3).
