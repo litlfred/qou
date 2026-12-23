@@ -1,5 +1,6 @@
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Group
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Cross
+import QOU.Core.HalfSpaceGroup
 
 /-!
 # The coordinates of the hyperboloid along the flows
@@ -17,13 +18,14 @@ set_option autoImplicit false
 open MeasureTheory Set Real Topology
 open QOU.FluidDynamics.SingularGroup
 open QOU.FluidDynamics.DeTurckGluck (cross)
+open QOU.Core.HalfSpaceGroup
 
 namespace QOU.FluidDynamics
 
 namespace H3
 
-/-- `cosh d(x, 1)`. -/
-noncomputable def ch (x : H3) : ℝ := (x.z.re ^ 2 + x.z.im ^ 2 + x.t ^ 2 + 1) * x.t⁻¹ / 2
+/-- `cosh d(x, 1)`, the time coordinate on the hyperboloid. -/
+@[irreducible] noncomputable def ch (x : H3) : ℝ := cosh (dist x 1)
 
 /-- The space coordinates on the hyperboloid. -/
 noncomputable def hy (x : H3) : T3 := !₂[x.z.re * x.t⁻¹, x.z.im * x.t⁻¹, (x.z.re ^ 2 + x.z.im ^ 2 + x.t ^ 2 - 1) * x.t⁻¹ / 2]
@@ -34,33 +36,35 @@ lemma re_eq (x : H3) : x.z.re = x.t * hy x 0 := by
 lemma im_eq (x : H3) : x.z.im = x.t * hy x 1 := by
   have := x.pos.ne'; simp [hy]; field_simp
 
+lemma ch_eq (x : H3) : ch x = (x.z.re ^ 2 + x.z.im ^ 2 + x.t ^ 2 + 1) * x.t⁻¹ / 2 := by
+  have := x.pos.ne'
+  rw [ch, cosh_dist, one_z, one_t, sub_zero, Complex.sq_norm, Complex.normSq_apply]; field_simp; ring
+
+lemma ch_core (x : H3) : ch x = C (1 / 2) x.z.re x.z.im x.t x.t⁻¹ := by rw [ch_eq, C]; ring
+
+lemma hy_core (x : H3) : hy x 2 = Y (1 / 2) x.z.re x.z.im x.t x.t⁻¹ := by simp [hy, Y]; ring
+
 /-- `t (c - Y₂) = 1`. -/
 lemma t_mul (x : H3) : x.t * (ch x - hy x 2) = 1 := by
-  have := x.pos.ne'; simp [hy, ch]; field_simp; ring
+  rw [ch_core, hy_core]; exact mul_sub_eq_one (by norm_num) (mul_inv_cancel₀ x.pos.ne')
 
 /-- `c² = 1 + |Y|²`. -/
 lemma ch_sq (x : H3) : ch x ^ 2 = 1 + (hy x 0 ^ 2 + hy x 1 ^ 2 + hy x 2 ^ 2) := by
-  have := x.pos.ne'; simp [hy, ch]; field_simp; ring
+  rw [ch_core, hy_core]; exact sq_eq (by norm_num) (mul_inv_cancel₀ x.pos.ne')
 
-lemma ch_pos (x : H3) : 0 < ch x := by have := x.pos; unfold ch; positivity
+lemma one_le_ch (x : H3) : 1 ≤ ch x := by rw [ch]; exact one_le_cosh _
+
+lemma ch_pos (x : H3) : 0 < ch x := by rw [ch]; exact cosh_pos _
 
 lemma norm_hy_sq (x : H3) : ‖hy x‖ ^ 2 = ch x ^ 2 - 1 := by
   rw [ch_sq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]; simp
 
-lemma one_le_ch (x : H3) : 1 ≤ ch x := by
-  have := ch_sq x; have := ch_pos x
-  nlinarith [sq_nonneg (hy x 0), sq_nonneg (hy x 1), sq_nonneg (hy x 2)]
-
-lemma ch_eq_cosh (x : H3) : ch x = cosh (dist x 1) := by
-  have := x.pos.ne'
-  rw [cosh_dist, one_z, one_t, sub_zero, Complex.sq_norm, Complex.normSq_apply, ch]; field_simp; ring
-
 lemma norm_hy (x : H3) : ‖hy x‖ = sinh (dist x 1) := by
   refine (pow_left_inj₀ (norm_nonneg _) (sinh_nonneg_iff.2 dist_nonneg) two_ne_zero).1 ?_
-  rw [norm_hy_sq, ch_eq_cosh, sinh_sq]
+  rw [norm_hy_sq, ch, sinh_sq]
 
 lemma one_lt_ch {x : H3} (h : x ≠ 1) : 1 < ch x := by
-  rw [ch_eq_cosh, one_lt_cosh]; exact (dist_pos.2 h).ne'
+  rw [ch, one_lt_cosh]; exact (dist_pos.2 h).ne'
 
 lemma continuous_re' : Continuous fun x : H3 => x.z.re := Complex.continuous_re.comp continuous_z
 lemma continuous_im' : Continuous fun x : H3 => x.z.im := Complex.continuous_im.comp continuous_z
@@ -68,7 +72,7 @@ lemma continuous_tinv : Continuous fun x : H3 => x.t⁻¹ := continuous_t.inv₀
 
 lemma continuous_ch : Continuous ch := by
   have h1 := continuous_re'; have h2 := continuous_im'; have h3 := continuous_t; have h4 := continuous_tinv
-  unfold ch; fun_prop
+  simp only [funext ch_eq]; fun_prop
 
 lemma continuous_hy : Continuous hy := by
   have h1 := continuous_re'; have h2 := continuous_im'; have h3 := continuous_t; have h4 := continuous_tinv
@@ -107,6 +111,7 @@ lemma hasDerivAt_tinv (a : Fin 3) (x : H3) : HasDerivAt (fun s => (flow a s * x)
   · simp
 
 lemma hasDerivAt_ch (a : Fin 3) (x : H3) : HasDerivAt (fun s => ch (flow a s * x)) (hy x a) 0 := by
+  simp only [ch_eq]
   obtain ⟨h0, h1, h2⟩ := hasDerivAt_flow a x
   have h3 := hasDerivAt_tinv a x
   refine (((((h0.pow 2).add (h1.pow 2)).add (h2.pow 2)).add_const 1 |>.mul h3).div_const 2).congr_deriv ?_
@@ -125,13 +130,13 @@ lemma hasDerivAt_hy (a : Fin 3) (x : H3) : HasDerivAt (fun s => hy (flow a s * x
   fin_cases i
   · refine k0.congr_deriv ?_
     simp only [flow_zero]
-    fin_cases a <;> simp [hy', hy, ch] <;> field_simp <;> ring
+    fin_cases a <;> simp [hy', hy, ch_eq] <;> field_simp <;> ring
   · refine k1.congr_deriv ?_
     simp only [flow_zero]
-    fin_cases a <;> simp [hy', hy, ch] <;> field_simp <;> ring
+    fin_cases a <;> simp [hy', hy, ch_eq] <;> field_simp <;> ring
   · refine k2.congr_deriv ?_
     simp only [flow_zero, Pi.pow_apply, Pi.add_apply]
-    fin_cases a <;> simp [hy', hy, ch] <;> field_simp <;> ring
+    fin_cases a <;> simp [hy', hy, ch_eq] <;> field_simp <;> ring
 
 lemma continuous_hy' (a : Fin 3) : Continuous (hy' a) := by
   have h1 := continuous_ch; have h2 := continuous_hy_apply 0; have h3 := continuous_hy_apply 1; have h4 := continuous_hy_apply 2

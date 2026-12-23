@@ -36,7 +36,7 @@ lemma hasDerivAt_cu (n : ℕ) (c : ℝ) : HasDerivAt (cu n) (cu' n c) c := by
   rw [cu', mul_comm]
 
 lemma continuous_cu' (n : ℕ) : Continuous (cu' n) :=
-  continuous_const.mul ((S3.smooth_st.continuous_deriv le_rfl).comp (by fun_prop))
+  continuous_const.mul (((smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl).comp (by fun_prop))
 
 lemma cu_one (n : ℕ) {c : ℝ} (h : 2 / ((n : ℝ) + 1) < c - 1) : cu n c = 1 ∧ cu' n c = 0 := by
   have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -49,7 +49,7 @@ lemma cu_zero (n : ℕ) {c : ℝ} (h : ((n : ℝ) + 1) * (c - 1) - 1 < 0) : cu n
 
 lemma arg_one_nhds (n : ℕ) : ∀ᶠ x in 𝓝 (1 : H3), ((n : ℝ) + 1) * (ch x - 1) - 1 < 0 := by
   have hc : Continuous fun x : H3 => ((n : ℝ) + 1) * (ch x - 1) - 1 := by have := continuous_ch; fun_prop
-  exact hc.continuousAt.eventually_lt continuousAt_const (by rw [ch_eq_cosh, dist_self, cosh_zero]; norm_num)
+  exact hc.continuousAt.eventually_lt continuousAt_const (by rw [ch, dist_self, cosh_zero]; norm_num)
 
 lemma arg_large {δ : ℝ} (hδ : 0 < δ) : ∀ᶠ n : ℕ in atTop, 2 / ((n : ℝ) + 1) < δ := by
   obtain ⟨N, hN⟩ := exists_nat_gt (2 / δ)
@@ -71,7 +71,7 @@ lemma flux_pos {x : H3} (h : x ≠ 1) : 0 < flux x := by
 lemma flux_eq {x : H3} (h : x ≠ 1) : flux x = 1 / (4 * π * sinh (dist x 1)) := by
   have hs := (sinh_pos_iff.2 (dist_pos.2 h)).ne'
   have := pi_ne_zero
-  rw [flux, ← norm_hy_sq, norm_hy, ch_eq_cosh, kq_cosh (dist_pos.2 h)]; field_simp
+  rw [flux, ← norm_hy_sq, norm_hy, ch, kq_cosh (dist_pos.2 h)]; field_simp
 
 lemma integral_cu_flux (n : ℕ) (hn : 1 ≤ n) : ∫ x, cu' n (ch x) * flux x ∂vol = 1 := by
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -88,7 +88,7 @@ lemma integral_cu_flux (n : ℕ) (hn : 1 ≤ n) : ∫ x, cu' n (ch x) * flux x �
     rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Metric.ball (1 : H3) 2) fun x hx => ?_]
     · refine integral_congr_ae (ae_restrict_of_ae ((ae_ne 1).mono fun x hx => ?_))
       beta_reduce
-      rw [flux_eq hx, ch_eq_cosh, one_div]
+      rw [flux_eq hx, ch, one_div]
     · rw [mem_ball_iff_ch two_pos, not_lt] at hx
       rw [(hzero _ (h2.trans_le hx)).2, zero_mul]
   let G : ℝ → ℝ := fun r => cu' n (cosh r) * (4 * π * sinh r)⁻¹

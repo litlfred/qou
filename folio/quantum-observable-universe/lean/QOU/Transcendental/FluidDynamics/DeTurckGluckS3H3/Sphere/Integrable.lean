@@ -13,6 +13,7 @@ Archimedean step: T3 integrability of a singularity of order two in dimension th
 
 set_option autoImplicit false
 
+open QOU.Core
 open MeasureTheory Set Real Topology Filter
 open QOU.FluidDynamics.SingularGroup
 open QOU.FluidDynamics.DeTurckGluck (cross)
@@ -75,18 +76,14 @@ theorem integrable_of_bound {E : Type*} [NormedAddCommGroup E] {f : S3 → E} (h
         rw [setLIntegral_const, Real.volume_Ioo]
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
 
-lemma den_le_one {c ρ : ℝ} (hc : -1 ≤ c) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) : den c ρ ≤ 1 := by
-  have := mul_nonneg h0 (sub_nonneg.2 h1)
-  unfold den; nlinarith
-
 lemma one_le_kJ {c : ℝ} (h0 : -1 ≤ c) (h1 : c < 1) : 1 ≤ kJ c := by
   have hi : IntervalIntegrable (fun ρ => (ρ * (1 - ρ)) ^ 0 / den c ρ ^ (0 + 1)) volume 0 1 := by
     refine ContinuousOn.intervalIntegrable (ContinuousOn.div (by fun_prop) (by unfold den; fun_prop) fun ρ hρ => ?_)
     rw [uIcc_of_le zero_le_one] at hρ
-    exact pow_ne_zero _ (den_pos h1 hρ.1 hρ.2).ne'
+    exact pow_ne_zero _ (ConeQuadraticBounds.pos h1 hρ.1 hρ.2).ne'
   have := intervalIntegral.integral_mono_on zero_le_one (intervalIntegrable_const (c := (1 : ℝ))) hi fun ρ hρ => by
     rw [pow_zero, zero_add, pow_one]
-    exact (one_le_div (den_pos h1 hρ.1 hρ.2)).2 (den_le_one h0 hρ.1 hρ.2)
+    exact (one_le_div (ConeQuadraticBounds.pos h1 hρ.1 hρ.2)).2 (ConeQuadraticBounds.le_one h0 hρ.1 hρ.2)
   simpa [kJ, kInt] using this
 
 variable {z : S3} (hz : z ≠ 1)
@@ -98,7 +95,7 @@ lemma one_le_J : 1 ≤ kJ (re z) := one_le_kJ (neg_one_le_re z) (re_lt hz)
 lemma P_nonneg : 0 ≤ kP (re z) := by
   unfold kP kInt
   refine mul_nonneg two_pos.le (intervalIntegral.integral_nonneg zero_le_one fun ρ hρ => ?_)
-  have := den_pos (re_lt hz) hρ.1 hρ.2
+  have : 0 < den (re z) ρ := ConeQuadraticBounds.pos (re_lt hz) hρ.1 hρ.2
   have := mul_nonneg hρ.1 (sub_nonneg.2 hρ.2)
   positivity
 

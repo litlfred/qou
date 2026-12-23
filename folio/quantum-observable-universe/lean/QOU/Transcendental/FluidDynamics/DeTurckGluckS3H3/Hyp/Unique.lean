@@ -137,10 +137,10 @@ lemma hasDerivAt_cv (n : ℕ) (c : ℝ) : HasDerivAt (cv n) (cv' n c) c := by
   refine ((S3.hasDerivAt_st _).comp c h1).congr_deriv ?_
   rw [cv']; ring
 
-lemma continuous_cv (n : ℕ) : Continuous (cv n) := S3.smooth_st.continuous.comp (by fun_prop)
+lemma continuous_cv (n : ℕ) : Continuous (cv n) := smoothTransition.continuous.comp (by fun_prop)
 
 lemma continuous_cv' (n : ℕ) : Continuous (cv' n) :=
-  (((S3.smooth_st.continuous_deriv le_rfl).comp (by fun_prop)).div_const _).neg
+  ((((smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl).comp (by fun_prop)).div_const _).neg
 
 lemma cv_eventually (c : ℝ) : ∀ᶠ n : ℕ in atTop, cv n c = 1 ∧ cv' n c = 0 := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_gt_atTop c] with n hn
@@ -150,7 +150,7 @@ lemma cv_eventually (c : ℝ) : ∀ᶠ n : ℕ in atTop, cv n c = 1 ∧ cv' n c 
   exact ⟨smoothTransition.one_of_one_le h.le, by rw [cv', S3.deriv_st_one h, zero_div, neg_zero]⟩
 
 lemma cv_bound : ∃ K, ∀ (n : ℕ) (c : ℝ), 0 ≤ c → |cv' n c| * c ≤ K := by
-  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1) (S3.smooth_st.continuous_deriv le_rfl).continuousOn
+  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1) ((smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl).continuousOn
   have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0 (by simp))
   refine ⟨2 * K, fun n c hc => ?_⟩
   have hn : (0 : ℝ) < n + 1 := by positivity
@@ -164,11 +164,6 @@ lemma cv_bound : ∃ K, ∀ (n : ℕ) (c : ℝ), 0 ≤ c → |cv' n c| * c ≤ K
       rw [mem_Icc, not_and_or, not_le, not_le] at h
       exact h.elim S3.deriv_st_neg S3.deriv_st_one
     rw [cv', this]; simp; exact hK0
-
-lemma cv_support (n : ℕ) {c : ℝ} (h : 2 * ((n : ℝ) + 1) < c) : cv n c = 0 := by
-  refine smoothTransition.zero_of_nonpos ?_
-  have : 2 ≤ c / ((n : ℝ) + 1) := (le_div_iff₀ (by positivity)).2 h.le
-  linarith
 
 /-- **A field of finite energy without divergence and curl is zero.** -/
 theorem eq_zero (h : CDiff 1 W) (h2 : MemLp W 2 vol) (hd : ∀ x, div W x = 0) (hc : ∀ x, curl W x = 0) (y : H3) : W y = 0 := by
@@ -187,7 +182,9 @@ theorem eq_zero (h : CDiff 1 W) (h2 : MemLp W 2 vol) (hd : ∀ x, div W x = 0) (
     have c1 : Continuous fun x : H3 => cv n (ch x) := (continuous_cv n).comp cc
     have c2 : Continuous fun x : H3 => cv' n (ch x) := (continuous_cv' n).comp cc
     have hf := hasFlow_stress h hψ (c1.div cc hc0) ((c2.div cc hc0).sub (c1.div (cc.pow 2) fun x => pow_ne_zero 2 (hc0 x)))
-    have hz : ∀ x : H3, x ∉ {x : H3 | ch x ≤ 2 * ((n : ℝ) + 1)} → cv n (ch x) = 0 := fun x hx => cv_support n (not_le.1 hx)
+    have hz : ∀ x : H3, x ∉ {x : H3 | ch x ≤ 2 * ((n : ℝ) + 1)} → cv n (ch x) = 0 := fun x hx => by
+      have h : 2 ≤ ch x / ((n : ℝ) + 1) := (le_div_iff₀ (by positivity)).2 (not_le.1 hx).le
+      exact smoothTransition.zero_of_nonpos (by linarith)
     have hz' : ∀ x : H3, x ∉ {x : H3 | ch x ≤ 2 * ((n : ℝ) + 1)} → cv' n (ch x) = 0 := fun x hx => by
       have : 2 - ch x / ((n : ℝ) + 1) < 0 := by
         have : 2 < ch x / ((n : ℝ) + 1) := (lt_div_iff₀ (by positivity)).2 (not_le.1 hx)

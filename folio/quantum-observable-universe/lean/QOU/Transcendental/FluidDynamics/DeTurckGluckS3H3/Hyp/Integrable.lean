@@ -28,13 +28,14 @@ lemma isCompact_ch_le (C : ℝ) : IsCompact {x : H3 | ch x ≤ C} := by
       have h := x.pos
       refine ⟨?_, h.le⟩
       change ‖x.z‖ ^ 2 + x.t ^ 2 + 1 ≤ 2 * C * x.t
-      have hx' : (x.z.re ^ 2 + x.z.im ^ 2 + x.t ^ 2 + 1) * x.t⁻¹ / 2 ≤ C := hx
+      have hx' : (x.z.re ^ 2 + x.z.im ^ 2 + x.t ^ 2 + 1) * x.t⁻¹ / 2 ≤ C := (ch_eq x).symm.trans_le hx
       rw [div_le_iff₀ two_pos, ← div_eq_mul_inv, div_le_iff₀ h] at hx'
       rw [Complex.sq_norm, Complex.normSq_apply]; linarith
     · rintro ⟨h1, h2⟩
       have hp : 0 < p.2 := lt_of_le_of_ne h2 fun h => by
         rw [← h] at h1; nlinarith [sq_nonneg ‖p.1‖]
       refine ⟨⟨p.1, p.2, hp⟩, ?_, rfl⟩
+      refine (ch_eq _).trans_le ?_
       change (p.1.re ^ 2 + p.1.im ^ 2 + p.2 ^ 2 + 1) * p.2⁻¹ / 2 ≤ C
       rw [Complex.sq_norm, Complex.normSq_apply] at h1
       rw [div_le_iff₀ two_pos, ← div_eq_mul_inv, div_le_iff₀ hp]; linarith
@@ -57,7 +58,7 @@ lemma isCompact_ch_le (C : ℝ) : IsCompact {x : H3 | ch x ≤ C} := by
     exact max_le h4 h3
 
 lemma mem_ball_iff_ch {x : H3} {R : ℝ} (hR : 0 < R) : x ∈ Metric.ball 1 R ↔ ch x < cosh R := by
-  rw [Metric.mem_ball, ch_eq_cosh, cosh_lt_cosh, abs_of_nonneg dist_nonneg, abs_of_pos hR]
+  rw [Metric.mem_ball, ch, cosh_lt_cosh, abs_of_nonneg dist_nonneg, abs_of_pos hR]
 
 lemma vol_singleton (x : H3) : vol {x} = 0 := DeTurckGluck.hyperbolicSpace.vol_singleton x
 
@@ -174,10 +175,10 @@ lemma norm_gch (x : H3) : ‖gch x‖ = ‖hy x‖ := by
   grind
 
 lemma kq_mul {x : H3} (h : x ≠ 1) : kq (ch x) * ‖hy x‖ ^ 3 = 1 := by
-  rw [ch_eq_cosh, norm_hy, kq_cosh (dist_pos.2 h), inv_mul_cancel₀ (pow_ne_zero 3 (sinh_pos_iff.2 (dist_pos.2 h)).ne')]
+  rw [ch, norm_hy, kq_cosh (dist_pos.2 h), inv_mul_cancel₀ (pow_ne_zero 3 (sinh_pos_iff.2 (dist_pos.2 h)).ne')]
 
 lemma kq_pos {x : H3} (h : x ≠ 1) : 0 < kq (ch x) := by
-  rw [ch_eq_cosh, kq_cosh (dist_pos.2 h)]; have := sinh_pos_iff.2 (dist_pos.2 h); positivity
+  rw [ch, kq_cosh (dist_pos.2 h)]; have := sinh_pos_iff.2 (dist_pos.2 h); positivity
 
 theorem locallyIntegrable_kerL : LocallyIntegrable kerL vol := by
   refine locallyIntegrable_of_bound (g := fun x => ch x * (‖crossL‖ * ‖dhyL x‖)) (aesm_of_continuousOn

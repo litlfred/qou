@@ -37,10 +37,8 @@ lemma continuous_arg (n : ℕ) : Continuous (arg n) := by
   have := continuous_re
   unfold arg; fun_prop
 
-lemma smooth_st : ContDiff ℝ 1 smoothTransition := smoothTransition.contDiff
-
 lemma hasDerivAt_st (x : ℝ) : HasDerivAt smoothTransition (deriv smoothTransition x) x :=
-  (smooth_st.differentiable le_rfl x).hasDerivAt
+  ((smoothTransition.contDiff (n := 1)).differentiable le_rfl x).hasDerivAt
 
 lemma deriv_st_neg {x : ℝ} (h : x < 0) : deriv smoothTransition x = 0 := by
   have : smoothTransition =ᶠ[𝓝 x] fun _ => 0 := (gt_mem_nhds h).mono fun y hy => smoothTransition.zero_of_nonpos (le_of_lt hy)
@@ -53,10 +51,10 @@ lemma deriv_st_one {x : ℝ} (h : 1 < x) : deriv smoothTransition x = 0 := by
 lemma deriv_st_nonneg (x : ℝ) : 0 ≤ deriv smoothTransition x := smoothTransition.monotone.deriv_nonneg
 
 lemma continuous_cutD (n : ℕ) : Continuous (cutD n) :=
-  continuous_const.mul ((smooth_st.continuous_deriv le_rfl).comp (continuous_arg n))
+  continuous_const.mul (((smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl).comp (continuous_arg n))
 
 lemma hasFlow_cut_n (n : ℕ) : HasFlow flow (cut n) fun a z => cutD n z * -im z a where
-  cont := smooth_st.continuous.comp (continuous_arg n)
+  cont := smoothTransition.continuous.comp (continuous_arg n)
   cont' a := (continuous_cutD n).mul ((EuclideanSpace.proj (𝕜 := ℝ) a).continuous.comp continuous_im).neg
   deriv a z := by
     have h := (((hasDerivAt_re a z).const_sub 1).const_mul ((n : ℝ) + 1)).sub_const 1

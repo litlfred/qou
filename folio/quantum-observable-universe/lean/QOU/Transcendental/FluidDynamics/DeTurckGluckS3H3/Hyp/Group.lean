@@ -22,26 +22,22 @@ open QOU.FluidDynamics.SingularGroup
 
 namespace QOU.FluidDynamics.H3
 
-@[ext] lemma ext' {x y : H3} (h : x.z = y.z) (h' : x.t = y.t) : x = y := by
-  cases x; cases y; simp only at h h'; subst h; subst h'; rfl
+/-- The product: the maps `w ↦ z + t w` are composed. -/
+@[simps] noncomputable instance instMul : Mul H3 := ⟨fun x y => ⟨x.z + x.t * y.z, x.t * y.t, mul_pos x.pos y.pos⟩⟩
+
+/-- The base point `i` is the identity. -/
+@[simps] noncomputable instance instOne : One H3 := ⟨⟨0, 1, one_pos⟩⟩
+
+/-- The inverse map. -/
+@[simps] noncomputable instance instInv : Inv H3 := ⟨fun x => ⟨-(x.t⁻¹ : ℝ) * x.z, x.t⁻¹, inv_pos.2 x.pos⟩⟩
 
 noncomputable instance : Group H3 where
-  mul x y := ⟨x.z + x.t * y.z, x.t * y.t, mul_pos x.pos y.pos⟩
-  one := ⟨0, 1, one_pos⟩
-  inv x := ⟨-(x.t⁻¹ : ℝ) * x.z, x.t⁻¹, inv_pos.2 x.pos⟩
-  mul_assoc x y z := ext' (by change (x.z + x.t * y.z) + ((x.t * y.t : ℝ) : ℂ) * z.z = x.z + x.t * (y.z + y.t * z.z); push_cast; ring)
+  mul_assoc x y z := H3.ext (by change (x.z + x.t * y.z) + ((x.t * y.t : ℝ) : ℂ) * z.z = x.z + x.t * (y.z + y.t * z.z); push_cast; ring)
     (mul_assoc _ _ _)
-  one_mul x := ext' (by change (0 : ℂ) + ((1 : ℝ) : ℂ) * x.z = x.z; simp) (one_mul _)
-  mul_one x := ext' (by change x.z + x.t * (0 : ℂ) = x.z; simp) (mul_one _)
-  inv_mul_cancel x := ext' (by
+  one_mul x := H3.ext (by change (0 : ℂ) + ((1 : ℝ) : ℂ) * x.z = x.z; simp) (one_mul _)
+  mul_one x := H3.ext (by change x.z + x.t * (0 : ℂ) = x.z; simp) (mul_one _)
+  inv_mul_cancel x := H3.ext (by
     change -((x.t⁻¹ : ℝ) : ℂ) * x.z + ((x.t⁻¹ : ℝ) : ℂ) * x.z = 0; ring) (inv_mul_cancel₀ x.pos.ne')
-
-lemma mul_z (x y : H3) : (x * y).z = x.z + x.t * y.z := rfl
-lemma mul_t (x y : H3) : (x * y).t = x.t * y.t := rfl
-lemma one_z : (1 : H3).z = 0 := rfl
-lemma one_t : (1 : H3).t = 1 := rfl
-lemma inv_z (x : H3) : (x⁻¹).z = -(x.t⁻¹ : ℝ) * x.z := rfl
-lemma inv_t (x : H3) : (x⁻¹).t = x.t⁻¹ := rfl
 
 lemma continuous_z : Continuous H3.z := continuous_fst.comp isOpenEmbedding_coords.continuous
 
@@ -99,7 +95,7 @@ instance : vol.IsMulLeftInvariant where
           have e2 : x.t = h.t * p.2 := congrArg Prod.snd e
           have hp : 0 < p.2 := (mul_pos_iff_of_pos_left hb).1 (e2 ▸ x.pos)
           refine ⟨⟨p.1, p.2, hp⟩, ?_, rfl⟩
-          have : h * ⟨p.1, p.2, hp⟩ = x := ext' e1.symm e2.symm
+          have : h * ⟨p.1, p.2, hp⟩ = x := H3.ext e1.symm e2.symm
           change h * ⟨p.1, p.2, hp⟩ ∈ s
           rwa [this]
       by_cases hp : p ∈ coords '' ((fun x => h * x) ⁻¹' s)
@@ -120,7 +116,7 @@ noncomputable def flow (a : Fin 3) (s : ℝ) : H3 :=
 
 lemma flows : Flows flow where
   add a s t := by
-    fin_cases a <;> refine ext' ?_ ?_ <;> simp [flow, mul_z, mul_t, exp_add] <;> apply Complex.ext <;> simp
+    fin_cases a <;> refine H3.ext ?_ ?_ <;> simp [flow, mul_z, mul_t, exp_add] <;> apply Complex.ext <;> simp
   cont a := isOpenEmbedding_coords.isEmbedding.continuous_iff.2 (by
     have : (coords ∘ flow a) = fun s => (((if a = 0 then s else 0 : ℝ) : ℂ) + ((if a = 1 then s else 0 : ℝ) : ℂ) * Complex.I,
         if a = 2 then exp s else 1) := funext fun s => by

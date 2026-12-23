@@ -19,7 +19,7 @@ open QOU.FluidDynamics.DeTurckGluck (cross)
 
 namespace QOU.FluidDynamics.H3
 
-lemma ch_one : ch 1 = 1 := by rw [ch_eq_cosh, dist_self, cosh_zero]
+lemma ch_one : ch 1 = 1 := by rw [ch, dist_self, cosh_zero]
 
 lemma hy_one : hy 1 = 0 := by ext i; fin_cases i <;> simp [hy, one_z, one_t]
 
@@ -195,7 +195,7 @@ lemma supp_of {E : Type*} [Zero E] {U : H3 → T3} (hU : HasCompactSupport U) {f
 theorem sum_div (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : div (conv kerL V) y = 0 := by
   have hU : Continuous (tr V y) := (h.hasFlow y).cont
   have hW : ∀ a, Continuous (tr' V y a) := (h.hasFlow y).cont'
-  have sU : HasCompactSupport (tr V y) := hasCompactSupport_mul hs y
+  have sU : HasCompactSupport (tr V y) := isCompact_tsupport_mul hs y
   have sW : ∀ a, HasCompactSupport (tr' V y a) := (h.hasFlow y).hasCompactSupport flows sU
   have hK := fun a => integrable_apply locallyIntegrable_kerL (hW a) (sW a)
   have hB := integrable_apply locallyIntegrable_kerL hU sU
@@ -237,7 +237,7 @@ theorem sum_maxwell (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) :
     curl (conv kerL V) y - grad (conv (dotL kq) V) y = (4 * π) • V y := by
   have hU : Continuous (tr V y) := (h.hasFlow y).cont
   have hW : ∀ a, Continuous (tr' V y a) := (h.hasFlow y).cont'
-  have sU : HasCompactSupport (tr V y) := hasCompactSupport_mul hs y
+  have sU : HasCompactSupport (tr V y) := isCompact_tsupport_mul hs y
   have sW : ∀ a, HasCompactSupport (tr' V y a) := (h.hasFlow y).hasCompactSupport flows sU
   have hK := fun a => integrable_apply locallyIntegrable_kerL (hW a) (sW a)
   have hQ := fun a => integrable_apply locallyIntegrable_dotL (hW a) (sW a)
@@ -318,7 +318,7 @@ theorem sum_maxwell (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) :
 theorem conv_pot (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : pot V y = -(1 / (4 * π)) * conv (dotL kq) V y := by
   have hU : Continuous (tr V y) := (h.hasFlow y).cont
   have hW : ∀ a, Continuous (tr' V y a) := (h.hasFlow y).cont'
-  have sU : HasCompactSupport (tr V y) := hasCompactSupport_mul hs y
+  have sU : HasCompactSupport (tr V y) := isCompact_tsupport_mul hs y
   have hdiv : Continuous fun x => div V (y * x) := by
     simp only [div_eq]
     exact (continuous_finset_sum _ fun a _ => continuous_coord
@@ -385,7 +385,7 @@ theorem conv_grad {f : H3 → ℝ} (h : CDiff 1 f) (hV : ∀ x, V x = grad f x) 
     (y : H3) : conv kerL V y = 0 := by
   have hU := (h.hasFlow y).cont
   have hW := (h.hasFlow y).cont'
-  have sU := hasCompactSupport_mul hsf y
+  have sU : HasCompactSupport fun x => f (y * x) := isCompact_tsupport_mul hsf y
   have e : ∀ x, x ≠ 1 → ∑ a, (f (y * x) • ker' a x (row a x) (row' a a x) + (D f (y * x) (fr a x) : ℝ) • ker x (row a x)) =
       kerL x (V (y * x)) := fun x hx => by
     rw [Finset.sum_add_distrib, ← Finset.smul_sum, sum_ker_row hx, smul_zero, zero_add, kerL_apply, hV, grad,
@@ -396,7 +396,7 @@ theorem conv_grad {f : H3 → ℝ} (h : CDiff 1 f) (hV : ∀ x, V x = grad f x) 
     (fun a => hU.continuousOn.smul (continuousOn_ker (continuous_row a)))
     (fun a => (hU.continuousOn.smul (continuousOn_ker' (continuous_row a) (continuous_row' a a) a)).add
       ((hW a).continuousOn.smul (continuousOn_ker (continuous_row a)))) (fun a x hx => ?_) (fun a => sU.smul_right)
-    ((integrable_apply locallyIntegrable_kerL (hc.comp (continuous_const.mul continuous_id)) (hasCompactSupport_mul hs y)).congr
+    ((integrable_apply locallyIntegrable_kerL (hc.comp (continuous_const.mul continuous_id)) (isCompact_tsupport_mul hs y)).congr
       ((ae_ne 1).mono fun x hx => (e x hx).symm)) ?_
   · rw [neg_zero, integral_congr_ae ((ae_ne 1).mono e)] at key
     exact key

@@ -87,7 +87,7 @@ lemma kernel_eq (y : H3) {x : H3} (hx : x ≠ 1) (v : T3) :
       (1 / (4 * π)) • ker x v := by
   have hs := (sinh_pos_iff.2 (dist_pos.2 hx)).ne'
   have h1 : deriv (DeTurckGluck.kernel .hyperbolic) (dist (y * x) y) • gradDist (y * x) y = -((1 / (4 * π) * kp (ch x)) • hy x) := by
-    rw [gradDist, gradCosh_mul, norm_neg, norm_hy, dist_mul, deriv_kernel (dist_pos.2 hx), ← ch_eq_cosh, smul_neg, smul_neg, smul_smul,
+    rw [gradDist, gradCosh_mul, norm_neg, norm_hy, dist_mul, deriv_kernel (dist_pos.2 hx), ← ch, smul_neg, smul_neg, smul_smul,
       mul_assoc, mul_inv_cancel₀ hs, mul_one]
   have h2 := t_mul x
   have h3 := ch_sq x
@@ -121,7 +121,7 @@ noncomputable def kf (c : ℝ) : ℝ := c * ((c ^ 2 - 1) * kq c)
 
 lemma kf_eq {x : H3} (hx : x ≠ 1) : kf (ch x) = cosh (dist x 1) / sinh (dist x 1) := by
   have hs := (sinh_pos_iff.2 (dist_pos.2 hx)).ne'
-  rw [kf, ← norm_hy_sq, norm_hy, ch_eq_cosh, kq_cosh (dist_pos.2 hx)]; field_simp
+  rw [kf, ← norm_hy_sq, norm_hy, ch, kq_cosh (dist_pos.2 hx)]; field_simp
 
 lemma hasDerivAt_kf {c : ℝ} (hc : 1 < c) : HasDerivAt kf (-kq c) c := by
   have h0 : c ^ 2 - 1 ≠ 0 := by nlinarith

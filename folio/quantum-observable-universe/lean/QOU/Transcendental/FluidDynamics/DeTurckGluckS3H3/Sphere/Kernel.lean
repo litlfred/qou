@@ -1,3 +1,4 @@
+import QOU.Core.ConeQuadraticBounds
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.ConeKernel
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
@@ -16,6 +17,7 @@ Archimedean step: T2 the kernels as integrals with a parameter
 set_option autoImplicit false
 
 open MeasureTheory Set Real Topology Filter
+open QOU.Core
 
 namespace QOU.FluidDynamics.S3
 
@@ -34,17 +36,6 @@ noncomputable def kP (c : ℝ) : ℝ := 2 * kInt 1 c
 /-- The derivative of `p`. -/
 noncomputable def kP' (c : ℝ) : ℝ := 8 * kInt 2 c
 
-lemma den_lower {c m ρ : ℝ} (hm : c ≤ m) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) : (1 - max m 0) / 2 ≤ den c ρ := by
-  have h2 : 0 ≤ ρ * (1 - ρ) := mul_nonneg h0 (sub_nonneg.2 h1)
-  have h3 : ρ * (1 - ρ) ≤ 1 / 4 := by nlinarith [sq_nonneg (ρ - 1 / 2)]
-  have h4 : ρ * (1 - ρ) * c ≤ 1 / 4 * max m 0 :=
-    (mul_le_mul_of_nonneg_left (hm.trans (le_max_left _ _)) h2).trans (mul_le_mul_of_nonneg_right h3 (le_max_right _ _))
-  unfold den
-  nlinarith
-
-lemma den_pos {c ρ : ℝ} (hc : c < 1) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) : 0 < den c ρ :=
-  lt_of_lt_of_le (by have := max_lt hc one_pos; linarith) (den_lower le_rfl h0 h1)
-
 lemma hasDerivAt_kInt (k : ℕ) {c : ℝ} (hc : c < 1) : HasDerivAt (kInt k) (2 * (k + 1) * kInt (k + 1) c) c := by
   set m := (c + 1) / 2 with hm
   have hm1 : m < 1 := by linarith
@@ -56,7 +47,7 @@ lemma hasDerivAt_kInt (k : ℕ) {c : ℝ} (hc : c < 1) : HasDerivAt (kInt k) (2 
   have hcont : ∀ (j l : ℕ) (x : ℝ), x < 1 → ContinuousOn (fun ρ => (ρ * (1 - ρ)) ^ j / den x ρ ^ l) (uIcc 0 1) := fun j l x hx => by
     refine ContinuousOn.div (by fun_prop) (by unfold den; fun_prop) fun ρ hρ => ?_
     rw [uIcc_of_le zero_le_one] at hρ
-    exact pow_ne_zero _ (den_pos hx hρ.1 hρ.2).ne'
+    exact pow_ne_zero _ (ConeQuadraticBounds.pos hx hρ.1 hρ.2).ne'
   have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (a := 0) (b := 1)
     (F := fun x ρ => (ρ * (1 - ρ)) ^ k / den x ρ ^ (k + 1))
     (F' := fun x ρ => 2 * (k + 1) * ((ρ * (1 - ρ)) ^ (k + 1) / den x ρ ^ (k + 1 + 1))) (x₀ := c)
@@ -71,7 +62,9 @@ lemma hasDerivAt_kInt (k : ℕ) {c : ℝ} (hc : c < 1) : HasDerivAt (kInt k) (2 
     rw [kInt, ← intervalIntegral.integral_const_mul]
   · obtain ⟨h0, h1⟩ := hin ρ hρ
     rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hx
-    have hd := den_lower (c := x) (m := m) (by linarith) h0 h1
+    have hd : (1 - max m 0) / 2 ≤ den x ρ := by
+      have := ConeQuadraticBounds.lower (c := x) (m := m) (by linarith) h0 h1
+      unfold den; linarith
     have h2 : 0 ≤ ρ * (1 - ρ) := mul_nonneg h0 (sub_nonneg.2 h1)
     have h3 : ρ * (1 - ρ) ≤ 1 := by nlinarith
     have hdp : 0 < den x ρ := hδ0.trans_le hd
@@ -80,7 +73,7 @@ lemma hasDerivAt_kInt (k : ℕ) {c : ℝ} (hc : c < 1) : HasDerivAt (kInt k) (2 
       (pow_le_pow_left₀ hδ0.le hd _)) (by positivity)
   · obtain ⟨h0, h1⟩ := hin ρ hρ
     rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hx
-    have hdp := (den_pos (c := x) (by linarith) h0 h1).ne'
+    have hdp : den x ρ ≠ 0 := (ConeQuadraticBounds.pos (c := x) (by linarith) h0 h1).ne'
     have e : HasDerivAt (fun x => den x ρ) (-(2 * ρ * (1 - ρ))) x := by
       have := ((hasDerivAt_id x).const_mul (2 * ρ * (1 - ρ))).const_sub (ρ ^ 2 + (1 - ρ) ^ 2)
       simpa [den] using this

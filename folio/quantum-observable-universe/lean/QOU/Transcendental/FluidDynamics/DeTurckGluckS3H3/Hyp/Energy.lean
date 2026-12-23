@@ -35,7 +35,7 @@ theorem integral_dir (h : CDiff 1 V) (hs : HasCompactSupport V) (hd : ∀ x, div
         have := (hasDerivAt_coord' (hasDerivAt_rot a x (hV.deriv a x)) a).smul (hg.deriv a x)
         simpa only [flow_zero] using this⟩
   have hfl : ∀ a, Flows fun _ : Unit => flow a := fun a => ⟨fun _ => flows.add a, fun _ => flows.cont a⟩
-  have hsr : ∀ a, HasCompactSupport fun x => rot x (V (y * x)) a • g x := fun a => supp_of (hasCompactSupport_mul hs y) fun x hx => by
+  have hsr : ∀ a, HasCompactSupport fun x => rot x (V (y * x)) a • g x := fun a => supp_of (isCompact_tsupport_mul hs y) fun x hx => by
     rw [hx]; fin_cases a <;> simp [rot]
   have h1 : ∫ x, ∑ a, (rot x (V (y * x)) a • g' a x + rot' a x (V (y * x)) (D V (y * x) (fr a x)) a • g x) ∂vol = 0 :=
     (integral_finset_sum _ fun a _ => ((hf a).cont' ()).integrable_of_hasCompactSupport ((hf a).hasCompactSupport (hfl a) (hsr a) ())).trans
@@ -95,7 +95,7 @@ lemma ch_mul (y x : H3) : ch (y * x) = ch y⁻¹ * ch x - inner ℝ (hy y⁻¹) 
   have h1 := y.pos.ne'
   have h2 := x.pos.ne'
   rw [inner3]
-  simp [ch, hy, mul_z, mul_t, inv_z, inv_t]
+  simp [ch_eq, hy, mul_z, mul_t, inv_z, inv_t]
   field_simp
   ring
 
@@ -105,7 +105,7 @@ lemma dch_mul (y x : H3) (v : T3) :
   have h1 := y.pos.ne'
   have h2 := x.pos.ne'
   rw [inner3, inner3, inner3]
-  simp [ch, hy, gch, dhy, mul_z, mul_t, inv_z, inv_t]
+  simp [ch_eq, hy, gch, dhy, mul_z, mul_t, inv_z, inv_t]
   field_simp
   ring
 
@@ -245,14 +245,14 @@ theorem BS_decay (h : CDiff 1 V) (hs : HasCompactSupport V) (hd : ∀ x, div V x
   have hMx : ∀ x, V x ≠ 0 → ch x ≤ M' := fun x hx => (le_abs_self _).trans ((hM x (subset_tsupport V hx)).trans (le_max_left _ _))
   set K₁ := (1 / (4 * π)) * (28 * M' ^ 2 * A * (4 * M' ^ 2) * vol.real (tsupport V)) with hK₁
   have inv_ch : ∀ y : H3, ch y⁻¹ = ch y := fun y => by
-    rw [ch_eq_cosh, ch_eq_cosh, ← dist_mul y y⁻¹, mul_inv_cancel, dist_comm]
+    rw [ch, ch, ← dist_mul y y⁻¹, mul_inv_cancel, dist_comm]
   have far : ∀ y, 4 * M' ≤ ch y → ‖BS V y‖ ≤ K₁ / ch y ^ 2 := fun y hyc => by
     have hcy := ch_pos y
-    have i1 := integrable_apply locallyIntegrable_kerL (h.hasFlow y).cont (hasCompactSupport_mul hs y)
+    have i1 := integrable_apply locallyIntegrable_kerL (h.hasFlow y).cont (isCompact_tsupport_mul hs y)
     have e0 : ∫ x, dkl x (V (y * x)) ∂vol = 0 := by
       rw [← integral_dir h hs hd y hasFlow_kl]; simp only [sum_kl]
     have i2 : Integrable (fun x => dkl x (V (y * x))) vol := by
-      refine Continuous.integrable_of_hasCompactSupport ?_ (supp_of (hasCompactSupport_mul hs y) fun x hx => by
+      refine Continuous.integrable_of_hasCompactSupport ?_ (supp_of (isCompact_tsupport_mul hs y) fun x hx => by
         rw [hx]; simp [dkl, dhy])
       have c1 := (h.hasFlow y).cont
       have c2 := continuous_ch
@@ -322,7 +322,7 @@ lemma integrable_ch : Integrable (fun x : H3 => (ch x ^ 4)⁻¹) vol := by
     have hR : (0 : ℝ) < n + 1 := by positivity
     calc _ = ∫⁻ x in Metric.ball (1 : H3) (n + 1), ENNReal.ofReal ((cosh (dist x 1) ^ 4)⁻¹) ∂vol := by
           refine lintegral_congr fun x => ?_
-          rw [← ofReal_norm, ch_eq_cosh, Real.norm_of_nonneg (by positivity)]
+          rw [← ofReal_norm, ch, Real.norm_of_nonneg (by positivity)]
       _ = ∫⁻ r in Ioo 0 ((n : ℝ) + 1), ENNReal.ofReal (DeTurckGluck.sphereArea .hyperbolic r) * ENNReal.ofReal ((cosh r ^ 4)⁻¹) := by
           have e := lintegral_withDensity_eq_lintegral_mul (volume.restrict (Ioo 0 ((n : ℝ) + 1)))
             (f := fun r => ENNReal.ofReal (DeTurckGluck.sphereArea .hyperbolic r)) (by unfold DeTurckGluck.sphereArea; fun_prop) hm

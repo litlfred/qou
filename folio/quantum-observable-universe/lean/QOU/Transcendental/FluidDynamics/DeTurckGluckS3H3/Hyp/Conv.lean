@@ -31,7 +31,7 @@ lemma isOpen_half : IsOpen half := isOpen_lt continuous_const (EuclideanSpace.pr
 lemma pos'_mem (x : H3) : pos' x ∈ half := by simp [half, pos', x.pos]
 
 lemma ofPos_pos' (x : H3) : ofPos (pos' x) = x := by
-  rw [ofPos, dif_pos (show 0 < pos' x 2 from pos'_mem x)]; exact ext' (by simp [pos']) (by simp [pos'])
+  rw [ofPos, dif_pos (show 0 < pos' x 2 from pos'_mem x)]; exact H3.ext (by simp [pos']) (by simp [pos'])
 
 lemma pos'_ofPos {x : T3} (hx : x ∈ half) : pos' (ofPos x) = x := by
   rw [ofPos, dif_pos (show 0 < x 2 from hx)]; ext i; fin_cases i <;> simp [pos']
@@ -163,7 +163,7 @@ lemma CDiff.hasFlow (h : CDiff 1 V) (y : H3) : HasFlow flow (fun x => V (y * x))
 
 omit [NormedSpace ℝ E] in
 /-- The support of `x ↦ V(y x)` is compact. -/
-lemma hasCompactSupport_mul (hs : HasCompactSupport V) (y : H3) : HasCompactSupport fun x => V (y * x) :=
+lemma isCompact_tsupport_mul (hs : HasCompactSupport V) (y : H3) : IsCompact (tsupport fun x => V (y * x)) :=
   hs.comp_homeomorph (Homeomorph.mulLeft y)
 
 /-- The convolution. -/
@@ -173,7 +173,7 @@ variable {K : H3 → E →L[ℝ] F}
 
 lemma hasDerivAt_conv_flow (hK : LocallyIntegrable K vol) (h : CDiff 1 V) (hs : HasCompactSupport V) (a : Fin 3) (y : H3) :
     HasDerivAt (fun s => conv K V (y * flow a s)) (∫ x, K x (D V (y * x) (fr a x)) ∂vol) 0 := by
-  have := hasDerivAt_conv (μ := vol) flows (h.hasFlow y) (hasCompactSupport_mul hs y) hK a
+  have := hasDerivAt_conv (μ := vol) flows (h.hasFlow y) (isCompact_tsupport_mul hs y) hK a
   simpa only [conv, mul_assoc] using this
 
 /-- **The convolution is of class `Cⁿ`.** -/

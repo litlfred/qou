@@ -25,11 +25,9 @@ lemma tendsto_re : Tendsto re (𝓝[≠] 1) (𝓝 1) := by
   rw [re_eq_one.2 rfl] at this
   exact this.mono_left nhdsWithin_le_nhds
 
-lemma im_one : im 1 = 0 := by ext i; fin_cases i <;> simp [im, one_v]
-
 lemma tendsto_im : Tendsto im (𝓝[≠] 1) (𝓝 0) := by
   have := continuous_im.tendsto (1 : S3)
-  rw [im_one] at this
+  rw [show im 1 = 0 by ext i; fin_cases i <;> simp [im, one_v]] at this
   exact this.mono_left nhdsWithin_le_nhds
 
 lemma ne_opp_nhds : ∀ᶠ z in 𝓝[≠] (1 : S3), z ≠ 1 ∧ z ≠ opp := by

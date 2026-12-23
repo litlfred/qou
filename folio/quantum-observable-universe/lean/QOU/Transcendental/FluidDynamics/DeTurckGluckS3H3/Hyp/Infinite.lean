@@ -19,40 +19,52 @@ set_option autoImplicit false
 open MeasureTheory Set Real Topology Filter
 open QOU.FluidDynamics.SingularGroup
 open QOU.FluidDynamics.DeTurckGluck (cross)
+open QOU.Core.HalfSpaceGroup
 
 namespace QOU.FluidDynamics.H3
 
 /-- Left translations act linearly on the hyperboloid. -/
 lemma hy_mul (g p : H3) : hy (g * p) = ch p • hy g + dhy g (hy p) := by
-  have h1 := g.pos.ne'
-  have h2 := p.pos.ne'
+  have hg := mul_inv_cancel₀ g.pos.ne'
+  have hh : 2 * (1 / 2 : ℝ) = 1 := by norm_num
   refine PiLp.ext fun i => ?_
-  simp only [ch, hy, dhy, mul_z, mul_t, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-  fin_cases i <;> simp <;> field_simp <;> ring
+  fin_cases i
+  · have h := Y₀_mul (a := g.z.re) (x := p.z.re) (y := p.z.im) (s := p.t) (v := p.t⁻¹) hh hg
+    rw [← ch_core, ← hy_core] at h
+    simpa [dhy, hy, mul_comm] using h
+  · have h := Y₀_mul (a := g.z.im) (x := p.z.im) (y := p.z.re) (s := p.t) (v := p.t⁻¹) hh hg
+    rw [C_comm, Y_comm, ← ch_core, ← hy_core] at h
+    simpa [dhy, hy, mul_comm] using h
+  · have h := Y_mul (a := g.z.re) (b := g.z.im) (x := p.z.re) (y := p.z.im) (s := p.t) (v := p.t⁻¹) hh hg
+    rw [← ch_core, ← hy_core, ← hy_core] at h
+    change hy (g * p) 2 = ch p * hy g 2 + (g.t * (hy g 0 * hy p 0 + hy g 1 * hy p 1 + hy p 2) - hy g 2 * hy p 2)
+    rw [hy_core (g * p)]
+    refine Eq.trans ?_ h
+    simp [mul_comm]
 
 lemma dhy_mul (g p : H3) (v : T3) : dhy (g * p) v = (inner ℝ (gch p) v : ℝ) • hy g + dhy g (dhy p v) := by
   have h1 := g.pos.ne'
   have h2 := p.pos.ne'
   refine PiLp.ext fun i => ?_
-  simp only [inner3, ch, gch, hy, dhy, mul_z, mul_t, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  simp only [inner3, ch_eq, gch, hy, dhy, mul_z, mul_t, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   fin_cases i <;> simp <;> field_simp <;> ring
 
 lemma ch_mul' (g p : H3) : ch (g * p) = ch g * ch p + inner ℝ (gch g) (hy p) := by
-  have h1 := g.pos.ne'
-  have h2 := p.pos.ne'
-  rw [inner3]
-  simp [ch, gch, hy, mul_z, mul_t]
-  field_simp
-  ring
+  have h := C_mul (h := 1 / 2) (a := g.z.re) (b := g.z.im) (x := p.z.re) (y := p.z.im) (s := p.t) (v := p.t⁻¹) (by norm_num)
+    (mul_inv_cancel₀ g.pos.ne')
+  rw [← hy_core, ← ch_core, ← ch_core] at h
+  rw [inner3, ch_core (g * p)]
+  simpa [gch, show hy p 0 = p.z.re * p.t⁻¹ from rfl, show hy p 1 = p.z.im * p.t⁻¹ from rfl, show hy g 0 = g.z.re * g.t⁻¹ from rfl,
+    show hy g 1 = g.z.im * g.t⁻¹ from rfl, mul_comm] using h
 
 lemma gch_inv (y : H3) : gch y⁻¹ = -hy y := by
   have h1 := y.pos.ne'
   refine PiLp.ext fun i => ?_
-  fin_cases i <;> simp [gch, hy, ch, inv_z, inv_t] <;> field_simp <;> try ring
+  fin_cases i <;> simp [gch, hy, ch_eq, inv_z, inv_t] <;> field_simp; ring
 
 lemma ch_inv (y : H3) : ch y⁻¹ = ch y := by
-  have h1 := y.pos.ne'
-  simp [ch, inv_z, inv_t]; field_simp; ring
+  have h := C_inv (h := 1 / 2) (a := y.z.re) (b := y.z.im) (mul_inv_cancel₀ y.pos.ne')
+  rw [ch_core, ch_core y, ← h]; simp
 
 lemma dhy_inner (x : H3) (v w : T3) : (inner ℝ (dhy x v) (dhy x w) : ℝ) = inner ℝ v w + inner ℝ (gch x) v * inner ℝ (gch x) w := by
   have h2 := t_mul x
@@ -169,6 +181,7 @@ lemma cdiff_hy (n : ℕ∞) (i : Fin 3) : CDiff n fun p => hy p i := by
 lemma cdiff_ch (n : ℕ∞) : CDiff n ch := by
   have h0 := cdiff_re n; have h1 := cdiff_im n; have h2 := cdiff_t n; have h3 := cdiff_tinv n
   unfold CDiff at *
+  simp only [ch_eq]
   exact ((((h0.pow 2).add (h1.pow 2)).add (h2.pow 2)).add contDiffOn_const).mul h3 |>.div_const 2
 
 lemma cdiff_bu (n : ℕ∞) : CDiff n bu :=
@@ -283,11 +296,11 @@ lemma BS_bf_lower : ∃ κ : ℝ, 0 < κ ∧ ∀ (i : Fin 3) (y : H3), 8 ≤ ch 
     rw [div_eq_mul_one_div, mul_comm]
     exact mul_le_mul_of_nonneg_right (h7.trans h5) (bu0 _)
   have cby : Continuous fun x => bu (y * x) := cb.comp (continuous_const.mul continuous_id)
-  have ib : Integrable (fun x => bu (y * x)) vol := cby.integrable_of_hasCompactSupport (hasCompactSupport_mul hasCompactSupport_bu y)
+  have ib : Integrable (fun x => bu (y * x)) vol := cby.integrable_of_hasCompactSupport (isCompact_tsupport_mul hasCompactSupport_bu y)
   have iw : Integrable w vol := (ib.const_mul 2).mono' ((aesm_of_continuousOn continuousOn_kp).mul cby.aestronglyMeasurable)
     (Eventually.of_forall fun x => by rw [Real.norm_of_nonneg (w1 x).1]; exact (w1 x).2.1)
   have hs := hasCompactSupport_bf i
-  have i1 := integrable_apply locallyIntegrable_kerL ((cdiff_bf 1 i).hasFlow y).cont (hasCompactSupport_mul hs y)
+  have i1 := integrable_apply locallyIntegrable_kerL ((cdiff_bf 1 i).hasFlow y).cont (isCompact_tsupport_mul hs y)
   have e1 : ∀ x, kerL x (bf i (y * x)) = w x • M + w x • E x := fun x => by rw [kerL_apply, ker_bf]
   have iE : Integrable (fun x => w x • E x) vol :=
     (i1.sub (iw.smul_const M)).congr (Eventually.of_forall fun x => by simp only [Pi.sub_apply, e1, add_sub_cancel_left])
@@ -358,8 +371,8 @@ lemma not_integrable_ch {f : H3 → ℝ} (hf : Integrable f vol) (hf0 : ∀ y, 0
       _ ≤ ∫⁻ x in Metric.ball (1 : H3) (8 + n), ENNReal.ofReal (f x) ∂vol := by
           refine lintegral_mono fun x => ?_
           by_cases hx : dist x 1 ∈ Ici (8 : ℝ)
-          · rw [hG, indicator_of_mem hx, ← ch_eq_cosh]
-            exact ENNReal.ofReal_le_ofReal (h x (by rw [ch_eq_cosh]; exact h8 hx))
+          · rw [hG, indicator_of_mem hx, ← ch]
+            exact ENNReal.ofReal_le_ofReal (h x (by rw [ch]; exact h8 hx))
           · rw [hG, indicator_of_notMem hx]; exact zero_le _
       _ ≤ I := setLIntegral_le_lintegral _ _
   have hp : ENNReal.ofReal (2 * π * κ) ≠ 0 := (ENNReal.ofReal_pos.2 (by positivity)).ne'
