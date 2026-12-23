@@ -563,6 +563,8 @@ import MathlibExt.AffineRelativeChains
 import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
+import QOU.Transcendental.MathlibExt.ArnoldSphere.CarriedFlow
+import QOU.Transcendental.MathlibExt.ArnoldSphere.ClosedManifold
 import QOU.Transcendental.MathlibExt.SphereCoveringLift
 import QOU.Transcendental.MathlibExt.SplitSphereCut
 import MathlibExt.SplitSphereEssential
@@ -1482,6 +1484,7 @@ import QOU.BringsSurface.TorusEvaluationBlockRank
 import QOU.BringsSurface.TraceCochainObstructions
 import QOU.BringsSurface.TwistSignTorsor
 import QOU.BringsSurface.W12SeifertData
+import QOU.BringsSurface.WeierstrassFreeData
 import QOU.BringsSurface.WignerAxiom
 import QOU.BringsSurface.zeta5_residue_monodromy
 import QOU.Chemistry.CoulsonBentRow2Hybridization
@@ -7264,6 +7267,8 @@ import QOU.Transcendental.MathlibExt.AsymptoticLinking.KhesinTheoremR3
 import QOU.Transcendental.MathlibExt.GaussLinking.GaussTheorem
 import QOU.Transcendental.MathlibExt.ArnoldSphere.ArnoldInteger
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
+import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData
+import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData.HelicityEqZeroOfUnlinked
 import QOU.Transcendental.MathlibExt.LiouvilleThird
 import QOU.Transcendental.MathlibExt.LiouvilleThird.FiniteInterOfLocallyIsolated
 import QOU.Transcendental.MathlibExt.LiouvilleThird.ExistsCleanRadius
