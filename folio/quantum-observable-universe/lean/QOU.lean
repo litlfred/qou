@@ -1712,6 +1712,7 @@ import QOU.Core.TrigStep
 import QOU.Core.TwistFillingNZAlgebra
 import QOU.Core.TwistFillingQuadratic
 import QOU.Core.TwoBlockUnits
+import QOU.Core.TwoBridgeDiagram
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TwoRoutesProtonMassAlgebra
 import QOU.Core.TwoStageFunctionalAdd
