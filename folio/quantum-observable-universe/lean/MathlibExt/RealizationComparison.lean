@@ -77,13 +77,14 @@ theorem exists_finite_chain (z : ((chains k).obj K).X n) : ∃ T : Set (Σ n, K 
   refine mem_of_single S (fun x => ⟨{⟨n, x⟩}, Set.finite_singleton _, fun T' hT' => ?_⟩) z
   exact ⟨single ⟨x, mem_closure (hT' rfl)⟩, chains_map_single _ _⟩
 
-/-- A singular simplex of the realization lies in the realization of a finite subcomplex. -/
-theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
-    ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
-      ∀ T', T ⊆ T' → ∃ s' : TopCat.simplex.{u} n ⟶ toTop.obj (closure T' : SSet.{u}),
-        s' ≫ toTop.map (closure T').ι = s := by
-  have hc : IsCompact (Set.range s) := isCompact_range s.hom.continuous
-  refine ⟨cell '' Set.range s, finite_of_isCompact _ hc, fun T' hT' => ?_⟩
+/-- A map from a compact space to the realization lifts to the realization of a finite
+subcomplex. -/
+theorem exists_finite_lift {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
+    (s : C(Z, toTop.obj K)) : ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
+      ∀ T', T ⊆ T' → ∃ s' : C(Z, toTop.obj (closure T' : SSet.{u})),
+        ∀ z, toTop.map (closure T').ι (s' z) = s z := by
+  refine ⟨cell '' Set.range s, finite_of_isCompact _ (isCompact_range s.continuous),
+    fun T' hT' => ?_⟩
   have em := isClosedEmbedding_toTop_map (closure T').ι
   have ran (t) : ∃ p, toTop.map (closure T').ι p = s t := by
     obtain ⟨m, y, r, hy, hr, e⟩ := exists_normalForm (s t)
@@ -91,9 +92,17 @@ theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
       hT' ⟨s t, ⟨t, rfl⟩, by rw [← e, cell_pointOf hy hr]⟩
     exact ⟨pointOf ⟨y, mem_closure hm⟩ r, (toTop_map_pointOf _ _ _).trans e⟩
   choose g hg using ran
-  refine ⟨TopCat.ofHom ⟨g, em.isInducing.continuous_iff.mpr
-    (s.hom.continuous.congr fun t => (hg t).symm)⟩, ?_⟩
-  exact TopCat.hom_ext (ContinuousMap.ext hg)
+  exact ⟨⟨g, em.isInducing.continuous_iff.mpr (s.continuous.congr fun t => (hg t).symm)⟩, hg⟩
+
+/-- A singular simplex of the realization lies in the realization of a finite subcomplex. -/
+theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
+    ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧
+      ∀ T', T ⊆ T' → ∃ s' : TopCat.simplex.{u} n ⟶ toTop.obj (closure T' : SSet.{u}),
+        s' ≫ toTop.map (closure T').ι = s := by
+  obtain ⟨T, hT, h⟩ := exists_finite_lift s.hom
+  refine ⟨T, hT, fun T' hT' => ?_⟩
+  obtain ⟨s', hs'⟩ := h T' hT'
+  exact ⟨TopCat.ofHom s', TopCat.hom_ext (ContinuousMap.ext hs')⟩
 
 theorem exists_finite_singularChain (z : ((TopCat.chains k).obj (toTop.obj K)).X n) :
     ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧

@@ -7,6 +7,7 @@ import MathlibExt.RealizationHomology
 * `SSet.quasiIso_compare_stdSimplex`: the comparison map of a standard simplex.
 * `SSet.isAttach_boundary`: the standard simplex is an attachment to its boundary.
 * `SSet.isAttach_remove`: removing a nondegenerate simplex that is a face of no other one.
+* `SSet.attach_induction`: induction on the attachments of a finite simplicial set.
 * `SSet.quasiIso_compare_of_finite`: the comparison map of a simplicial set with finitely many
   nondegenerate simplices.
 -/
@@ -227,15 +228,18 @@ theorem finite_boundary (m : ℕ) :
   obtain rfl : x = y := eq_of_heq e₂
   rfl
 
-/-- The comparison map of a finite simplicial set is a quasi-isomorphism, by induction on the
-dimension and the number of nondegenerate simplices. -/
-theorem quasiIso_compare_of_finite_dim (d : ℕ) : ∀ (N : ℕ) (K : SSet.{u})
+/-- Induction on the attachments of a finite simplicial set, by dimension and by the number of
+nondegenerate simplices. -/
+theorem attach_induction_dim {motive : SSet.{u} → Prop}
+    (empty : ∀ K : SSet.{u}, (∀ n, IsEmpty (K _⦋n⦌)) → motive K)
+    (attach : ∀ (m : ℕ) (F K : SSet.{u}) (f : F ⟶ K) (y : K _⦋m⦌), IsAttach f y →
+      motive (SSet.boundary.{u} m) → motive F → motive K) (d : ℕ) : ∀ (N : ℕ) (K : SSet.{u})
     (_ : ∀ n, d ≤ n → K.nonDegenerate n = ∅) (_ : Finite (Σ n, K.nonDegenerate n))
-    (_ : Nat.card (Σ n, K.nonDegenerate n) = N), QuasiIso (compare k K) := by
+    (_ : Nat.card (Σ n, K.nonDegenerate n) = N), motive K := by
   induction d with
   | zero =>
     exact fun N K h _ _ =>
-      quasiIso_compare_of_isEmpty (isEmpty_of_nonDegenerate fun n => h n (Nat.zero_le n))
+      empty K (isEmpty_of_nonDegenerate fun n => h n (Nat.zero_le n))
   | succ d ih =>
     intro N
     induction N using Nat.strong_induction_on with
@@ -272,23 +276,42 @@ theorem quasiIso_compare_of_finite_dim (d : ℕ) : ∀ (N : ℕ) (K : SSet.{u})
           Set.eq_empty_of_forall_notMem fun x hx => Set.eq_empty_iff_forall_notMem.mp (h n hn) x.1
             ((Subcomplex.mem_nonDegenerate_iff _ _).mp hx)) fin' rfl
         have c₁ := ih _ (SSet.boundary.{u} d) (nonDegenerate_boundary d) (finite_boundary d) rfl
-        have B := isAttach_boundary.{u} d
-        let q : Δ[d] ⟶ K := yonedaEquiv.symm y
-        have hq : q.app _ (topSimplex d) = y := yonedaEquiv.apply_symm_apply y
-        let p : (SSet.boundary.{u} d : SSet.{u}) ⟶ SSet.remove y :=
-          { app := fun n x => ⟨q.app n x.1, by
-              obtain ⟨a, ha⟩ := A.exists_app_boundary q hq (n := n.unop.len) x
-              exact ha ▸ a.2⟩
-            naturality := fun n l φ => funext fun x =>
-              Subtype.ext (FunctorToTypes.naturality _ _ q φ x.1) }
-        exact B.quasiIso_compare A p q rfl hq c₁ (quasiIso_compare_stdSimplex d) c₃
+        exact attach d _ K _ y A c₁ c₃
+
+/-- Induction on the attachments of a finite simplicial set. -/
+theorem attach_induction {motive : SSet.{u} → Prop}
+    (empty : ∀ K : SSet.{u}, (∀ n, IsEmpty (K _⦋n⦌)) → motive K)
+    (attach : ∀ (m : ℕ) (F K : SSet.{u}) (f : F ⟶ K) (y : K _⦋m⦌), IsAttach f y →
+      motive (SSet.boundary.{u} m) → motive F → motive K)
+    (K : SSet.{u}) [Finite (Σ n, K.nonDegenerate n)] : motive K := by
+  obtain ⟨d, hd⟩ := (Set.finite_range fun z : Σ n, K.nonDegenerate n => z.1).bddAbove
+  refine attach_induction_dim empty attach (d + 1) _ K (fun n hn => ?_) inferInstance rfl
+  exact Set.eq_empty_of_forall_notMem fun x hx =>
+    absurd (hd ⟨⟨n, x, hx⟩, rfl⟩) (not_le.mpr hn)
+
+/-- The map of attachments given by the characteristic map of the attached simplex. -/
+theorem IsAttach.exists_boundary_map {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m⦌} (A : IsAttach f y) :
+    ∃ p : (SSet.boundary.{u} m : SSet.{u}) ⟶ F,
+      (SSet.boundary.{u} m).ι ≫ yonedaEquiv.symm y = p ≫ f := by
+  have hq : (yonedaEquiv.symm y).app _ (topSimplex m) = y := yonedaEquiv.apply_symm_apply y
+  have := A.mono
+  have inj (n : SimplexCategoryᵒᵖ) : Function.Injective (f.app n) :=
+    (mono_iff_injective _).mp inferInstance
+  choose g hg using fun (n : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} m : SSet.{u}).obj n) =>
+    A.exists_app_boundary _ hq (n := n.unop.len) x
+  refine ⟨{ app := g, naturality := fun n l φ => funext fun x => inj l ?_ }, ?_⟩
+  · refine (hg l _).trans (Eq.trans ?_ (FunctorToTypes.naturality _ _ f φ (g n x)).symm)
+    exact (FunctorToTypes.naturality _ _ (yonedaEquiv.symm y) φ x.1).trans
+      (congrArg (K.map φ) (hg n x).symm)
+  · exact NatTrans.ext (funext fun n => funext fun x => (hg n x).symm)
 
 /-- The comparison map of a simplicial set with finitely many nondegenerate simplices is a
 quasi-isomorphism. -/
 theorem quasiIso_compare_of_finite [Finite (Σ n, K.nonDegenerate n)] : QuasiIso (compare k K) := by
-  obtain ⟨d, hd⟩ := (Set.finite_range fun z : Σ n, K.nonDegenerate n => z.1).bddAbove
-  refine quasiIso_compare_of_finite_dim (d + 1) _ K (fun n hn => ?_) inferInstance rfl
-  exact Set.eq_empty_of_forall_notMem fun x hx =>
-    absurd (hd ⟨⟨n, x, hx⟩, rfl⟩) (not_le.mpr hn)
+  refine attach_induction (motive := fun K => QuasiIso (compare k K))
+    (fun K h => quasiIso_compare_of_isEmpty h) (fun m F K f y A c₁ c₃ => ?_) K
+  obtain ⟨p, hp⟩ := A.exists_boundary_map
+  exact (isAttach_boundary.{u} m).quasiIso_compare A p _ hp (yonedaEquiv.apply_symm_apply y) c₁
+    (quasiIso_compare_stdSimplex m) c₃
 
 end SSet
