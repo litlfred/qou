@@ -1,5 +1,5 @@
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.ArcHessian
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.Pivot
+import BraidKnotOctonion.Topology.OneLoop.ArcHessian
+import BraidKnotOctonion.Topology.OneLoop.Pivot
 
 /-!
 # The gluing Jacobian of a 2-bridge knot is the Hessian of the potential

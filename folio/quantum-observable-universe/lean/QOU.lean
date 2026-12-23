@@ -1849,6 +1849,7 @@ import QOU.Core.TwoBridgeGluingEquations
 import QOU.Core.TwoBridgeFlattening
 import QOU.Core.TwoBridgeKnot
 import QOU.Core.TwoBridgePotential
+import QOU.Core.TwoBridgePtolemy
 import QOU.Core.TwoBridgeSegmentVariables
 import QOU.Core.TwoBridgeSegments
 import QOU.Core.TwoBridgeTable
@@ -4360,10 +4361,6 @@ import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Cycl
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Term2EqOfConjReal
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Term6EqOfConjReal
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.NotConjOfDivergentReal
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.ArcHessian
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.GluingJacobian
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.OneLoopInvariant
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.Pivot
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.IsKZSolG
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.IsKZSolGX
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.MulConst
@@ -7258,6 +7255,11 @@ import QOU.Transcendental.Observations.BianeConcentration
 import QOU.Transcendental.Observations.BianeConcentration.SecondMomentBound
 import QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate
 import BraidKnotOctonion.TransitionMomentCharacter
+import BraidKnotOctonion.Topology.OneLoop.ArcHessian
+import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
+import BraidKnotOctonion.Topology.OneLoop.GluingJacobian
+import BraidKnotOctonion.Topology.OneLoop.OneLoopInvariant
+import BraidKnotOctonion.Topology.OneLoop.Pivot
 import QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm

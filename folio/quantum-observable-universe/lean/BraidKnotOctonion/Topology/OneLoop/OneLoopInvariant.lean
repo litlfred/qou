@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.GluingJacobian
+import BraidKnotOctonion.Topology.OneLoop.GluingJacobian
 import QOU.Core.TwoBridgeFlattening
 
 /-!

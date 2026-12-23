@@ -51,6 +51,7 @@ theorem quad_eq : ∀ b, quad ax = 0 ∧ quad (e0a b) = qa b ∧ quad (e0b b) = 
 variable {M : Type*} [CommMonoid M]
 
 /-- The six edges of a tetrahedron. -/
+@[to_additive]
 theorem prod_six (b : Bool) (F : Sym2 (Fin 4) → M) :
     ∏ e ∈ univ.filter (fun e => ¬ e.IsDiag), F e =
       F ax * (F (e0a b) * (F (e0b b) * (F (e1a b) * (F (e1b b) * F eab)))) := by
