@@ -8,8 +8,8 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.gb_spectral_sequence_full",
     validation: "leanok",
   },
-  uses: ["def:hecke-normal-form", "prop:hecke-standard-basis"],
-  cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
+  uses: ["def:hecke-normal-form"],
+  cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
     "cohomology",
