@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:58:45Z
+updated_at: 2026-12-23T18:19:36Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,7 @@ Places that cite it:
 
 
 2026-12-23 17:59Z: claimed by thread "Prove volume additivity over blocks" (recorded by the swarm manager, since that thread cannot push to beans). Statement written in /mnt/project-files/cited-hyperbolic-2026-12-23/; second reader: lane 3.
+
+
+
+2026-12-23 18:20Z: PROVED in Lean (volumeMaximization; standard axioms only). Statement read by lane 3 before the proof. Files in /mnt/project-files/cited-hyperbolic-2026-12-23/angled/; the commit is local, and a PR waits for a second branch (card to litlfred). The step from the gluing equations to a complete metric is qou-evb4.
