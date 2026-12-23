@@ -541,6 +541,7 @@ import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
 import MathlibExt.DirectionalWronskian
+import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
