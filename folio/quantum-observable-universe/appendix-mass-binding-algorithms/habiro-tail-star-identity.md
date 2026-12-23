@@ -1,4 +1,4 @@
-*Let $R$ be a field and $a \in R$ with $a \neq 0$. Write
+*Let $R$ be a commutative ring and $a \in R$ a unit. Write
 $\bar q = a^{2}$ and $\tilde q = a^{-2}$, let $(\,q;q)_n = \prod_{j=1}^{n}(1-q^{j})$
 denote the $q$-Pochhammer symbol, let $[n,k]_q$ denote the Gaussian binomial
 coefficient, and let $C_n(a)$ be the $n$-th Masbaum cyclotomic coefficient of
@@ -23,7 +23,7 @@ linear one, and simultaneously exchanges $\bar q \leftrightarrow \tilde q$.
 
 Two inversion lemmas supply the collapse, one for each factor.
 
-**Bar-inversion of the Gaussian binomial.** For $q \neq 0$,
+**Bar-inversion of the Gaussian binomial.** For a unit $q$,
 
 $$
 [n,k]_q \;=\; q^{\,k(n-k)}\,[n,k]_{q^{-1}}.
@@ -35,7 +35,7 @@ $k^{2}$ cancels. Multiplying by the overall $a^{-(5n^{2}+7n)}$ leaves
 $-2(n+1)(n+k)$, that is, exactly
 $(\bar q)^{-n(n+1)}\cdot(\bar q^{-1})^{k(n+1)}$.
 
-**Bar-inversion of the squared Pochhammer.** For $q \neq 0$,
+**Bar-inversion of the squared Pochhammer.** For a unit $q$,
 
 $$
 (\,q;q)_n^{2} \;=\; q^{\,n(n+1)}\,(\,q^{-1};q^{-1})_n^{2}.
