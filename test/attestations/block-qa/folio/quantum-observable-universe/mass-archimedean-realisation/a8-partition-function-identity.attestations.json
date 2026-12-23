@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/a8-partition-function-identity",
-    "path": "folio/quantum-observable-universe/mass-theory/a8-partition-function-identity"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/a8-partition-function-identity",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/a8-partition-function-identity"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
