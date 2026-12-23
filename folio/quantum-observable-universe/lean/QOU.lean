@@ -3883,6 +3883,7 @@ import QOU.BraidsAndKnots.GenBraid.StabIdent
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
+import QOU.BraidsAndKnots.ConwayDegreeBound
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Tangle
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
