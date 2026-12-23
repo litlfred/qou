@@ -128,7 +128,7 @@ end strip
 theorem edgeSystem (hK : 0 < K) (hx : StrictMono x) (hx0 : x 0 = 0) (σ : Equiv.Perm (Fin n))
     (h0 : ∀ p, P p 0 = (-lam p, ζ p)) (hl : ∀ p, P p (Fin.last K) = (-lam (σ p), ζ (σ p)))
     (hy : ∀ p j, (P p j).1 ≤ -1) (hlam : ∀ r, 0 < lam r) (hsep : ArcSep lam ζ)
-    (hD : Distinct P) : EdgeSystem (lS x P lam ζ) (lT x P lam ζ) := by
+    (hD : Distinct P) : EdgeSystem ℝ (lS x P lam ζ) (lT x P lam ζ) := by
   have hm : 0 ≤ x (Fin.last K) := by rw [← hx0]; exact hx.monotone (Fin.zero_le _)
   refine ⟨?_, ?_, ?_⟩
   · rintro (⟨p, k⟩ | ⟨r, j⟩) (⟨p', k'⟩ | ⟨r', j'⟩) u u' hu hu' h
@@ -259,7 +259,7 @@ theorem edgeSystem_mix (hK : 0 < K) (hx : StrictMono x) (hx0 : x 0 = 0) (σ : Eq
     (hy₀ : ∀ p j, (P₀ p j).1 ≤ -1) (hy₁ : ∀ p j, (P₁ p j).1 ≤ -1)
     (hlam₀ : ∀ r, 0 < lam₀ r) (hlam₁ : ∀ r, 0 < lam₁ r) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     (hsep : ArcSep (mixF t lam₀ lam₁) (mixF t ζ₀ ζ₁)) (hD : Distinct (mixP t P₀ P₁)) :
-    EdgeSystem (lS x (mixP t P₀ P₁) (mixF t lam₀ lam₁) (mixF t ζ₀ ζ₁))
+    EdgeSystem ℝ (lS x (mixP t P₀ P₁) (mixF t lam₀ lam₁) (mixF t ζ₀ ζ₁))
       (lT x (mixP t P₀ P₁) (mixF t lam₀ lam₁) (mixF t ζ₀ ζ₁)) := by
   obtain ⟨ht0, ht1⟩ := ht
   refine edgeSystem hK hx hx0 σ (fun p => ?_) (fun p => ?_) (fun p j => ?_) (fun r => ?_) hsep hD

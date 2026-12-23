@@ -26,7 +26,7 @@ theorem vol_lin_null {x : Fin 4 → ℝ} (hx : x ≠ 0) : H3.vol {p : H3 | lin x
     {q | x 0 * (‖q.1‖ ^ 2 + q.2 ^ 2) + x 1 * q.1.re + x 2 * q.1.im + x 3 = 0} with hAdef
   have hA : MeasurableSet A :=
     (isClosed_eq (by fun_prop) continuous_const).measurableSet
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply]
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
   have hM : H3.coords '' {p : H3 | lin x (liftH p) = 0} ⊆ A := by
     rintro _ ⟨p, hp, rfl⟩
     simp only [mem_setOf_eq, lin, liftH] at hp

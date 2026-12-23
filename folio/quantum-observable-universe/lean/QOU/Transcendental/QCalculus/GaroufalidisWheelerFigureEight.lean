@@ -315,7 +315,7 @@ theorem M21_add_two (z u τ : ℂ) : M21 z u (τ + 2) = M21 z u τ := by
 
 theorem jfac_T2 (τ : ℂ) : jfac T2 τ = 1 := by simp [jfac, T2]
 
-theorem actT_T2 (τ : ℂ) : actT T2 τ = τ + 2 := by simp [actT, jfac, T2]
+theorem actT_T2 (τ : ℂ) : actT T2 τ = τ + 2 := by simp [actT, nfac, jfac, T2]
 
 /-- **The `T²` clause of (32)**, for every `(z, u, τ)`. -/
 theorem monodromyLaw_T2 (z u τ : ℂ) : MonodromyLawAt kappa kappa (P := ℂ) Mmat T2 z u τ := by

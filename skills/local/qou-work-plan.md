@@ -265,7 +265,8 @@ user's last message, not the most recently mentioned file.
       The QA pipeline depends on `*.qa.json` sidecars and
       `computations/*.witness.json` files staying
       in sync with the source they audit. Sidecars are stale
-      when `source_hashes.{md,ts,lean}` or
+      when `criteria.<crit>[-1].field_hash.{md,ts,lean}` (not the
+      top-level `source_hashes`, which can lag behind current entries) or
       `criteria.<crit>[-1].reviewer.script_hash` (both 12-char
       SHA-256 prefixes) drift from the current file contents;
       refresh by deleting the stale `criteria.<crit>` entry from

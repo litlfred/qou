@@ -74,7 +74,7 @@ for the migration roadmap and Policy B rationale.
 
     So: do not consume this as a Markov parameter. Use `markovZax_real`, which is
     convention D. -/
-def markovZax {R : Type*} [Field R] (u : R) : R := u / (u^2 + 1)
+noncomputable def markovZax {R : Type*} [CommRing R] (u : R) : R := u * Ring.inverse (u ^ 2 + 1)
 
 /-- **Archimedean specialisation** of `markovZax` over `ℝ`, in **convention D**:
     `z_D q = q³/(q² + 1) = q² · markovZax q`.

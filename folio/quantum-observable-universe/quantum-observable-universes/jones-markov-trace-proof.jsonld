@@ -17,13 +17,14 @@
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "cites": [
     "references/jones1987",
     "references/jimbo1986"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
+  "leanRef": "qou:QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing",
   "leanVerified": true,
   "text": "jones-markov-trace-proof.md",
   "provenance": "authored"

@@ -14,6 +14,8 @@ independently (`exists_tendsto_avg₂`), and the limit has the integral of `f`.
 
 Mathlib has the mean ergodic theorem for one contraction of a Hilbert space. The steps here are:
 `L²` to `L¹` by density, and a discrete time to a continuous one.
+
+Archimedean step: T3 exists_tendsto_avg
 -/
 
 open MeasureTheory Filter Topology Set

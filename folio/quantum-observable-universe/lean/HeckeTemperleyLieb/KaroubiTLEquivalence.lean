@@ -4,8 +4,8 @@ import Mathlib.CategoryTheory.Idempotents.Karoubi
 /-!
 # The Temperley–Lieb category is the category of tensor powers of `K²` as comodules (M9a)
 
-Milestones M7 and M8 give a functor `ρ : TLCat K δ ⥤ ModuleCat K` (`rhoF`), faithful over a
-domain (`rhoF_faithful`), whose maps are exactly the `O(SU_p(2))`-comodule maps between the word
+Milestones M7 and M8 give a functor `ρ : TLCat K δ ⥤ ModuleCat K` (`rhoF`), faithful
+(`rhoF_faithful`), whose maps are exactly the `O(SU_p(2))`-comodule maps between the word
 modules `(K²)^{⊗n}`, `p = q⁻¹` (`isComod_iff_exists`). This file packages the two facts as one
 equivalence of categories and passes it to idempotent completions.
 
@@ -27,10 +27,10 @@ past one another here, since every statement only composes `K`-linear maps.
 * `rhoC hq hδ hp : TLCat K δ ⥤ TPComod K p`, the fibre functor with its comodule structure;
   `rhoC` is additive and `K`-linear.
 * `rhoC_full` (every comodule map comes from `TLCat`; this is `isComod_iff_exists`, the first
-  fundamental theorem, and needs every `[k]` to be a unit), `rhoC_faithful` (over a domain,
+  fundamental theorem), `rhoC_faithful` (over any commutative ring,
   `rhoM_injective`), `rhoC_essSurj` (`rhoC` is the identity on strand counts).
-* `tlEquivComod : TLCat K δ ≌ TPComod K p`, under: `q` a unit, `δ = −(q + q⁻¹)`, `p = q⁻¹`,
-  every Chebyshev number `[k + 1]` a unit, and `K` a domain.
+* `tlEquivComod : TLCat K δ ≌ TPComod K p`, under: `q` a unit, `δ = −(q + q⁻¹)`, `p = q⁻¹`;
+  `K` is any commutative ring, and `q` may be a root of unity.
 * `karoubiMap F : Karoubi C ⥤ Karoubi D` for any functor `F`, and its fullness, faithfulness and
   essential surjectivity when `F` has them; hence `karoubiEquiv`.
 * `karoubiTLEquivComod : Karoubi (TLCat K δ) ≌ Karoubi (TPComod K p)`, the **M9a** statement.
@@ -61,8 +61,6 @@ used in the corpus; `IsComod` is defined on the word modules only).
 * Direct sums: neither `TLCat K δ` nor `TPComod K p` has biproducts here, so the equivalence is of
   Karoubi envelopes, not of additive envelopes.
 * M10: monoidal and braided structure of the equivalence, and `p_n ↦ V_n`.
-* Faithfulness over a ring that is not a domain (the diagram maps `ρ(d)` need not be linearly
-  independent there).
 
 -- Ref: [lehrer-zhang] G. I. Lehrer, R. B. Zhang, *Strongly multiplicity free modules for Lie
 -- algebras and quantum groups*, J. Algebra 306 (2006); [frenkel-khovanov1997] I. Frenkel,
@@ -177,38 +175,37 @@ on objects). -/
 theorem rhoC_essSurj : (rhoC hq hδ hp).EssSurj where
   mem_essImage Y := ⟨⟨Y.n⟩, ⟨Iso.refl _⟩⟩
 
-/-- **Fullness (M8, first fundamental theorem).** If every Chebyshev number `[k + 1]` at
-`δ = −(q + q⁻¹)` is a unit, every comodule map `(K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for a morphism
+/-- **Fullness (M8, first fundamental theorem).** Every comodule map `(K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for a morphism
 `f : n → m` of `TLCat K δ` (`isComod_iff_exists`). -/
-theorem rhoC_full (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) : (rhoC hq hδ hp).Full where
+theorem rhoC_full : (rhoC hq hδ hp).Full where
   map_surjective {X Y} g := by
-    obtain ⟨f, hf⟩ := (isComod_iff_exists hq hδ hp X.n Y.n (fun k _ => hg k) g.1).1 g.2
+    obtain ⟨f, hf⟩ := (isComod_iff_exists hq hδ hp X.n Y.n g.1).1 g.2
     exact ⟨f, TPComod.hom_ext hf⟩
 
-/-- **Faithfulness (M7).** Over a domain, `ρ` is injective on every `Hom(n, m)`
+/-- **Faithfulness (M7).** `ρ` is injective on every `Hom(n, m)`
 (`rhoM_injective`: the diagram maps are linearly independent). -/
-theorem rhoC_faithful [IsDomain K] : (rhoC hq hδ hp).Faithful where
+theorem rhoC_faithful : (rhoC hq hδ hp).Faithful where
   map_injective {X Y} _ _ h := rhoM_injective hq hδ X.n Y.n (congrArg Subtype.val h)
 
 /-- `rhoC` is an equivalence of categories: full, faithful and essentially surjective. -/
-theorem rhoC_isEquivalence [IsDomain K] (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) :
+theorem rhoC_isEquivalence :
     (rhoC hq hδ hp).IsEquivalence where
   faithful := rhoC_faithful hq hδ hp
-  full := rhoC_full hq hδ hp hg
+  full := rhoC_full hq hδ hp
   essSurj := rhoC_essSurj hq hδ hp
 
 /-- **The Temperley–Lieb category is the category of tensor powers of `K²` with the
-`O(SU_p(2))`-comodule maps.** Over a domain `K`, with `q` a unit, `δ = −(q + q⁻¹)`, `p = q⁻¹` and
-every `[k + 1]` a unit, `rhoC : TLCat K δ ⥤ TPComod K p` is an equivalence. Fullness is the first
+`O(SU_p(2))`-comodule maps.** Over a commutative ring `K`, with `q` a unit, `δ = −(q + q⁻¹)` and
+`p = q⁻¹`, `rhoC : TLCat K δ ⥤ TPComod K p` is an equivalence. Fullness is the first
 fundamental theorem of invariant theory for `U_q(sl₂)` (quantum Schur–Weyl duality); faithfulness
 is the linear independence of the Temperley–Lieb diagram maps. -/
-noncomputable def tlEquivComod [IsDomain K] (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) :
+noncomputable def tlEquivComod :
     TLCat K δ ≌ TPComod K p :=
-  haveI := rhoC_isEquivalence hq hδ hp hg
+  haveI := rhoC_isEquivalence hq hδ hp
   (rhoC hq hδ hp).asEquivalence
 
-theorem tlEquivComod_functor [IsDomain K] (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) :
-    (tlEquivComod hq hδ hp hg).functor = rhoC hq hδ hp := rfl
+theorem tlEquivComod_functor :
+    (tlEquivComod hq hδ hp).functor = rhoC hq hδ hp := rfl
 
 end Equiv
 
@@ -287,19 +284,19 @@ variable {K : Type u} [CommRing K] {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + 
   {p : Kˣ} (hp : (p : K) = Ring.inverse q)
 
 /-- **M9a: the Karoubi envelope of the Temperley–Lieb category is the category of comodule
-summands of tensor powers.** Over a domain `K`, with `q` a unit, `δ = −(q + q⁻¹)`, `p = q⁻¹` and
-every `[k + 1]` a unit, `Karoubi (TLCat K δ)` is equivalent to `Karoubi (TPComod K p)`: the pairs
+summands of tensor powers.** Over a commutative ring `K`, with `q` a unit, `δ = −(q + q⁻¹)` and
+`p = q⁻¹`, `Karoubi (TLCat K δ)` is equivalent to `Karoubi (TPComod K p)`: the pairs
 `(n, e)` with `e` an idempotent `O(SU_p(2))`-comodule endomorphism of `(K²)^{⊗n}`, i.e. the
 comodule direct summands `e((K²)^{⊗n})` with the comodule maps between them. The functor is
 `ρ` on Jones–Wenzl-type idempotents: `(n, e) ↦ (n, ρ(e))`. That every finite comodule arises
 this way (M9b) is not claimed. -/
-noncomputable def karoubiTLEquivComod [IsDomain K] (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) :
+noncomputable def karoubiTLEquivComod :
     Karoubi (TLCat K δ) ≌ Karoubi (TPComod K p) :=
-  karoubiEquiv (tlEquivComod hq hδ hp hg)
+  karoubiEquiv (tlEquivComod hq hδ hp)
 
 /-- The equivalence is `ρ` applied to idempotents: it sends `(n, e)` to `(n, ρ(e))`. -/
-theorem karoubiTLEquivComod_functor [IsDomain K] (hg : ∀ k : ℕ, IsUnit (qint δ (k + 1))) :
-    (karoubiTLEquivComod hq hδ hp hg).functor = karoubiMap (rhoC hq hδ hp) := rfl
+theorem karoubiTLEquivComod_functor :
+    (karoubiTLEquivComod hq hδ hp).functor = karoubiMap (rhoC hq hδ hp) := rfl
 
 end M9a
 
@@ -310,7 +307,7 @@ envelope of `TLCat` is equivalent to that of `TPComod`. -/
 noncomputable example :
     Karoubi (TLCat ℚ (-((2 : ℚ) + Ring.inverse 2))) ≌
       Karoubi (TPComod ℚ (Units.mk0 (Ring.inverse 2) (by norm_num))) :=
-  karoubiTLEquivComod (q := (2 : ℚ)) (by norm_num) rfl rfl (fun k => isUnit_qint_two k)
+  karoubiTLEquivComod (q := (2 : ℚ)) (by norm_num) rfl rfl
 
 /-- At `q = 2` the hypotheses of fullness hold, and every comodule map
 `(ℚ²)^{⊗n} → (ℚ²)^{⊗m}` (here as a morphism of `TPComod`) is `ρ` of a Temperley–Lieb morphism. -/
@@ -318,7 +315,7 @@ example (n m : ℕ)
     (g : (⟨n⟩ : TPComod ℚ (Units.mk0 (Ring.inverse 2) (by norm_num))) ⟶ ⟨m⟩) :
     ∃ f : (⟨n⟩ : TLCat ℚ (-((2 : ℚ) + Ring.inverse 2))) ⟶ ⟨m⟩,
       (rhoC (q := (2 : ℚ)) (by norm_num) rfl rfl).map f = g :=
-  (rhoC_full (q := (2 : ℚ)) (by norm_num) rfl rfl (fun k => isUnit_qint_two k)).map_surjective g
+  (rhoC_full (q := (2 : ℚ)) (by norm_num) rfl rfl).map_surjective g
 
 /-- The hom-sets of the last example are inhabited by diagram maps: the cup
 `ρ(∪) : (ℚ²)^{⊗0} → (ℚ²)^{⊗2}` is a morphism of `TPComod` at `q = 2` (M8). -/
@@ -328,6 +325,6 @@ noncomputable example : (⟨0⟩ : TPComod ℚ (Units.mk0 (Ring.inverse 2) (by n
 /-- The equivalence of the un-completed categories at `q = 2`. -/
 noncomputable example :
     TLCat ℚ (-((2 : ℚ) + Ring.inverse 2)) ≌ TPComod ℚ (Units.mk0 (Ring.inverse 2) (by norm_num)) :=
-  tlEquivComod (q := (2 : ℚ)) (by norm_num) rfl rfl (fun k => isUnit_qint_two k)
+  tlEquivComod (q := (2 : ℚ)) (by norm_num) rfl rfl
 
 end QOU.HeckeTemperleyLieb.TLRectFibre

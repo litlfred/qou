@@ -20,7 +20,8 @@ open QOU.FluidDynamics in
 /-- **The inversion preserves hyperbolic volume.** -/
 theorem vol_image_invH {S : Set H3} (hS : MeasurableSet S) : H3.vol (invH '' S) = H3.vol S := by
   set A := H3.coords '' S with hA
-  have hAm : MeasurableSet A := H3.measurableEmbedding_coords.measurableSet_image.2 hS
+  have hAm : MeasurableSet A :=
+    H3.isOpenEmbedding_coords.measurableEmbedding.measurableSet_image.2 hS
   have hApos : ∀ x ∈ A, 0 < x.2 := by rintro _ ⟨q, _, rfl⟩; exact q.pos
   have hne : ∀ x ∈ A, x ≠ 0 := fun x hx h => by
     have := hApos x hx; rw [h] at this; simp at this
@@ -39,7 +40,8 @@ theorem vol_image_invH {S : Set H3} (hS : MeasurableSet S) : H3.vol (invH '' S) 
     rw [hB]; exact (measurable_inv3 hAm).inter (measurableSet_lt measurable_const measurable_snd)
   have hinj : InjOn inv3 A := fun x hx y hy h => by
     rw [← inv3_inv3 x (hApos x hx), h, inv3_inv3 y (hApos y hy)]
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply, H3.measurableEmbedding_coords.comap_apply,
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
+    H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
     himg, H3.coordVol, withDensity_apply _ hBm, withDensity_apply _ hAm,
     lintegral_image_eq_lintegral_abs_det_fderiv_mul (volume.prod volume) hAm
       (fun x hx => (hasFDerivAt_inv3 (hne x hx)).hasFDerivWithinAt) hinj]

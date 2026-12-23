@@ -8,13 +8,12 @@ into irreducibles, in each of these settings:*
 
 1. *$\mathrm{SL}(V)$ over $R$, when $3$ is a unit of $R$: the stable submodules of $\ker e$ are exactly the $I(V \otimes V^*) \cap \ker e$, for $I$ an ideal of $R$. Over a field these are $0$ and $\ker e$.*
 2. *$\mathrm{SU}(3)$ over $\mathbb{C}$: the only stable complex subspaces of $\ker e$ are $0$ and $\ker e$.*
-3. *$U_q(\mathfrak{sl}_3)$ for real $q \neq 0$ with $q^2 \neq 1$: the only submodules of $\ker e$ are $0$ and $\ker e$.*
+3. *$U_q(\mathfrak{sl}_3)$ over $R$, when $q$ and $[3]_q = q^2 + 1 + q^{-2}$ are units of $R$: the submodules of $V \otimes V^*$ are exactly the $I \cdot \ker e \oplus J \cdot \operatorname{im} c$, for $I$ and $J$ ideals of $R$. So for every real $q \neq 0$ the only submodules of $\ker e$ are $0$ and $\ker e$.*
 
 > **Scope.** The idempotent algebra of the splitting is valid in any linear
 > category over a commutative ring. Items 1 to 3 hold for $V$ of any rank
-> $n \ge 1$, with $3$ replaced by $n$ and $8$ by $n^2 - 1$, and item 3 holds
-> over any commutative ring in which $q$, $q^3 - 1$, $q^4 - 1$ and
-> $\sum_{a<n} q^{2a}$ are units, with the submodules again given by ideals.
+> $n \ge 1$, with $3$ replaced by $n$, $8$ by $n^2 - 1$ and $[3]_q$ by
+> $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}$. No condition is put on the order of $q$.
 > The weight table below follows from the narrative argument of the proof.
 > The decomposition under $\mathrm{SU}(3)$ is classical \cite{fulton-harris1991}.
 
@@ -77,10 +76,10 @@ The idempotent algebra holds in any $k$-linear category: given
 $c\colon U \to W$ and $e\colon W \to U$ with $e \circ c = d \cdot 1_U$ and
 $d \neq 0$, the maps $p$ and $1 - p$ are complementary idempotents,
 $p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet carries the
-adjoint action of $U_q(\mathfrak{sl}_3)$ on $V \otimes V^* = \operatorname{End}(V)$:
-$K_i \cdot x = K_i x K_i^{-1}$, $E_i \cdot x = E_i x - (K_i x K_i^{-1}) E_i$ and
-$F_i \cdot x = (F_i x - x F_i) K_i$, with the generators in the vector
-representation. By item 3 it is irreducible.
+action of $U_q(\mathfrak{sl}_3)$ on $V \otimes V^* = \operatorname{End}(V)$ given by the
+coproduct $\Delta(E_i) = E_i \otimes K_i + 1 \otimes E_i$,
+$\Delta(F_i) = F_i \otimes 1 + K_i^{-1} \otimes F_i$ and the antipode, with the generators in the
+vector representation. By item 3 it is irreducible.
 
 **Conditional on $N = 3$.**
 This decomposition requires a three-dimensional fundamental
