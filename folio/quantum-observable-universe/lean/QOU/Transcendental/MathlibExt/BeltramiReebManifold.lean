@@ -1,6 +1,7 @@
 import MathlibExt.AdaptedMetric
 import QOU.Transcendental.MathlibExt.ContactManifold
 import QOU.Transcendental.MathlibExt.ManifoldFormBundle
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 /-!
 # Beltrami fields and Reeb fields on 3-manifolds
@@ -102,11 +103,11 @@ theorem IsContactForm.eq_reeb [FiniteDimensional ℝ E] (hE : Module.finrank ℝ
 
 theorem IsContactForm.form_reeb [FiniteDimensional ℝ E] (hE : Module.finrank ℝ E = 3)
     (hα : α.IsContactForm) (x : M) : α x ![hα.reeb hE x] = 1 :=
-  ReebVector.oneForm_reeb _
+  ReebVector.oneForm_reeb (a := (α x).toAlternatingMap) (b := (α.extDeriv x).toAlternatingMap) _
 
 theorem IsContactForm.extDeriv_reeb [FiniteDimensional ℝ E] (hE : Module.finrank ℝ E = 3)
     (hα : α.IsContactForm) (x : M) (w : TangentSpace I x) : α.extDeriv x ![hα.reeb hE x, w] = 0 :=
-  ReebVector.contract_reeb _ w
+  ReebVector.contract_reeb (a := (α x).toAlternatingMap) (b := (α.extDeriv x).toAlternatingMap) _ w
 
 /-- **A rotational Beltrami field is a positive multiple of a Reeb field**: the Reeb field of `g (X, ·)` is
 `X / g (X, X)`. -/
@@ -142,9 +143,9 @@ theorem contDiffOn_apply {k : ℕ} {s : Set E} {A : E → E [⋀^Fin k]→L[ℝ]
 variable [I.Boundaryless] [IsManifold I ∞ M]
 
 /-- A form in a chart, through the trivialisation of the tangent bundle. -/
-theorem inChart_apply {k : ℕ} (ω : ManifoldForm I M ℝ k) (x₀ : M) {z : E}
+theorem inChart_apply {k : ℕ} (η : ManifoldForm I M ℝ k) (x₀ : M) {z : E}
     (hz : z ∈ (extChartAt I x₀).target) (v : Fin k → E) :
-    ω.inChart x₀ z v = ω ((extChartAt I x₀).symm z)
+    η.inChart x₀ z v = η ((extChartAt I x₀).symm z)
       (fun i => (trivializationAt E (TangentSpace I) x₀).symmL ℝ ((extChartAt I x₀).symm z) (v i)) := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by simp)
   have hy : (extChartAt I x₀).symm z ∈ (chartAt H x₀).source := by
@@ -159,6 +160,7 @@ def chartReeb (b : Module.Basis (Fin 3) ℝ E) (α : ManifoldForm I M ℝ 1) (x�
   (lin (α.inChart x₀ z) (ReebVector.reebRaw b (α.extDeriv.inChart x₀ z).toAlternatingMap))⁻¹ •
     ReebVector.reebRaw b (α.extDeriv.inChart x₀ z).toAlternatingMap
 
+omit [FiniteDimensional ℝ E] in
 theorem chart_ne_zero (b : Module.Basis (Fin 3) ℝ E) (hα : α.IsContactForm) (x₀ : M) {z : E}
     (hz : z ∈ (extChartAt I x₀).target) :
     lin (α.inChart x₀ z) (ReebVector.reebRaw b (α.extDeriv.inChart x₀ z).toAlternatingMap) ≠ 0 := by
@@ -174,7 +176,7 @@ theorem chart_ne_zero (b : Module.Basis (Fin 3) ℝ E) (hα : α.IsContactForm) 
   have hb' : ∀ i, b' i = e.symmL ℝ y (b i) := fun i => rfl
   have h1 : ReebVector.vol b (α.inChart x₀ z).toAlternatingMap
       (α.extDeriv.inChart x₀ z).toAlternatingMap = 0 := by
-    rw [← ReebVector.oneForm_reebRaw]; exact (lin_apply _ _).symm.trans h0
+    rw [← ReebVector.oneForm_reebRaw]; exact (lin_apply (E := E) _ _).symm.trans h0
   rw [ReebVector.vol, ReebVector.wedge12_apply] at h1
   refine hα y (ContinuousAlternatingMap.toAlternatingMap_injective
     (ReebVector.eq_zero_of_frame b' _ ?_))
@@ -221,12 +223,15 @@ theorem exists_beltrami_of_contact [SigmaCompactSpace M] [T2Space M] (hE : Modul
       IsRotationalBeltrami (fun x => g.inner x) (ManifoldForm.wedge α α.extDeriv) (hα.reeb hE)
         (fun _ => 1) α := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by simp)
+  have : IsManifold I (∞ + 1) M := by
+    rw [show (∞ + 1 : WithTop ℕ∞) = ∞ from rfl]; infer_instance
   have : ContMDiffVectorBundle ∞ E (TangentSpace I : M → Type _) I :=
     TangentBundle.contMDiffVectorBundle (n := ∞)
   let b := Module.finBasisOfFinrankEq ℝ E hE
   have hA : ∀ x₀, ContDiffOn ℝ ∞ (fun z => lin (α.inChart x₀ z)) (extChartAt I x₀).target := fun x₀ =>
     contDiffOn_clm_apply.2 fun v => by simp only [lin_apply]; exact contDiffOn_apply (hs x₀) _
-  have hB : α.extDeriv.IsSmoothForm ∞ := hs.extDeriv (r := ∞) (by simp) (by simp) (by simp)
+  have hB : α.extDeriv.IsSmoothForm ∞ := hs.extDeriv (r := ∞)
+    (by rw [minSmoothness_of_isRCLikeNormedField]; exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)) (by simp) (by simp)
   have hraw : ∀ x₀, ContDiffOn ℝ ∞
       (fun z => ReebVector.reebRaw b (α.extDeriv.inChart x₀ z).toAlternatingMap) (extChartAt I x₀).target :=
     fun x₀ => (((contDiffOn_apply (hB x₀) _).smul contDiffOn_const).sub
@@ -242,31 +247,30 @@ theorem exists_beltrami_of_contact [SigmaCompactSpace M] [T2Space M] (hE : Modul
       ContMDiffOn I 𝓘(ℝ, W) ∞ u (trivializationAt E (TangentSpace I) x₀).baseSet := by
     intro W _ _ x₀ u w hw huw
     rw [base]
-    refine (hw.contMDiffOn.comp (contMDiffOn_extChartAt (I := I) (n := ∞) (x := x₀))
-      fun y hy => (extChartAt I x₀).map_source (by rwa [extChartAt_source])).congr fun y hy => ?_ |>.mono
-        (by rw [extChartAt_source])
-    have hy' : y ∈ (extChartAt I x₀).source := by rwa [extChartAt_source]
-    have := huw _ ((extChartAt I x₀).map_source hy')
-    rwa [(extChartAt I x₀).left_inv hy'] at this
+    have hφ : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I x₀) (extChartAt I x₀).source := by
+      rw [extChartAt_source]; exact contMDiffOn_extChartAt
+    refine (hw.contMDiffOn.comp hφ fun y hy => (extChartAt I x₀).map_source hy).congr fun y hy => ?_
+    have := huw _ ((extChartAt I x₀).map_source hy)
+    rwa [(extChartAt I x₀).left_inv hy] at this
   obtain ⟨g, hg⟩ := MathlibExt.AdaptedMetric.exists_metric (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (fun x => lin (α x)) (fun x => hα.reeb hE x)
-    (fun x => (lin_apply _ _).trans (hα.form_reeb hE x))
+    (V := (TangentSpace I : M → Type _)) (fun x => (lin (E := E) (α x) : TangentSpace I x →L[ℝ] ℝ)) (fun x => hα.reeb hE x)
+    (fun x => (lin_apply (E := E) _ _).trans (hα.form_reeb hE x))
     (fun x₀ => go x₀ _ _ (hA x₀) fun z hz => by
       ext v
       rw [lin_apply, inChart_apply α x₀ hz]
-      refine (lin_apply _ _).trans ?_
+      refine (lin_apply (E := E) _ _).trans ?_
       congr 1; funext i; fin_cases i; rfl)
     (fun x₀ => go x₀ _ _ (hR x₀) fun z hz => chartReeb_eq hE b hα x₀ hz)
-  refine ⟨g, fun x v => ((hg x v).trans (lin_apply _ _)).symm, fun x v w => ?_, fun _ => one_ne_zero, hα,
+  refine ⟨g, fun x v => ((hg x v).trans (lin_apply (E := E) _ _)).symm, fun x v w => ?_, fun _ => one_ne_zero, hα,
     fun x h0 => ?_⟩
   · rw [one_mul, wedge_apply, hα.form_reeb hE, hα.extDeriv_reeb hE,
       show α.extDeriv x ![v, hα.reeb hE x] = 0 from
         (ReebVector.two_antisymm (α.extDeriv x).toAlternatingMap _ _).trans
           ((congrArg Neg.neg (hα.extDeriv_reeb hE x v)).trans neg_zero)]
     ring
-  · have := hα.form_reeb hE x
-    rw [h0, ← lin_apply] at this
-    exact zero_ne_one ((map_zero _).symm.trans this)
+  · have h1 : lin (E := E) (α x) (hα.reeb hE x) = 1 := (lin_apply (E := E) _ _).trans (hα.form_reeb hE x)
+    exact zero_ne_one ((map_zero (lin (E := E) (α x))).symm.trans
+      ((congrArg (lin (E := E) (α x)) h0).symm.trans h1))
 
 end ManifoldForm
 
