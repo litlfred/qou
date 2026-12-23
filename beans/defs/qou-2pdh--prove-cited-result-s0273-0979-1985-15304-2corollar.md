@@ -1,7 +1,7 @@
 ---
 # qou-2pdh
 title: Prove cited result s0273-0979-1985-15304-2#corollary:24 (no reference key) in Lean
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
@@ -25,3 +25,5 @@ Statement as extracted (may be garbled by PDF extraction):
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
 
 2026-12-23T17:43:32Z, lane R5-N7: the corollary is false as printed (`corollary_24_counterexample`). The corrected form, bound 8 in place of 6.5, was already proved without extra hypotheses: `QOU.LinkCarrier.ne_four_braid_of_norm`. The citation tag sat on the module header, next to `Z10`, so the audit read it as unproved; the tag is now on the theorem (branch tmp-quad, next pull request of this lane).
+
+2026-12-23T20:07Z: the moved citation line reached main in PR 18496 (eb95b75240). Done.

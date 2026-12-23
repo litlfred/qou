@@ -2,7 +2,7 @@
 # qou-lzis
 $schema: bean/1.0.0
 title: State Proposition 7.1 of habiro2000 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Reading of the source. The extracted text sets R'_n = R_n/[n]!. With that normal
 2026-12-23T18:45Z, lane R5-N7: **proved**. `QOU.HeckeTemperleyLieb.TLRect.habiroProp71 : HabiroProp71 A hδ` (HeckeTemperleyLieb/HabiroProp71.lean), over any commutative ring K with a unit A, no sorry, only the standard axioms. The citation tag now sits on this proof. Route: <R_l,R_m,R_n> is cyclic in its colours and vanishes when the third colour exceeds the second; for equal colours two of the R_n are replaced by z^n, each clasp of cables contributes an R-matrix entry prod (1 - a^(-+2k)), and the closure of R_n on 2n strands is a product over its eigenvalues. Lean-only; it goes in a pull request of its own after PR 18468 merges.
 
 2026-12-23: PR 18496 (issue 18495), Lean only.
+
+2026-12-23T20:07Z: PR 18496 merged into main (eb95b75240). Done.
