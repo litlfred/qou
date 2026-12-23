@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that the diagram of the box braid gives its skein tree (prop:box-braid-irreducibility)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-23T14:08:43Z
+updated_at: 2026-12-23T17:24:41Z
 parent: qou-pcit
 ---
 qou-i2nx was closed while part of the result stayed cited. This bean holds that part.
@@ -59,3 +59,5 @@ Plan (no virtual codes, no Seifert surfaces, no Whitney index):
 Follow-up, not part of this bean: prf:em-coupling-projection (mass-theory, an earlier chapter) still cites murasugi1996 for the crossing number p(m-1) of T_{m,p}; `crossingNumber_torus` proves it for every p >= m.
 
 2026-12-23: slice 1 merged, PR #18084 (16:27Z, DR-2094): the bound for closed braids. Slice 2 (every link diagram) stays open here.
+
+**2026-12-23, session_01Qmmkt7PMZNBmBucEeLrTrE.** Merged in #18435 (c5c2751e58); issue #18331 is closed. The skein tree of the box braid is proved from its diagram.
