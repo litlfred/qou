@@ -38,10 +38,11 @@
    "elsewhere": 3
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 110,
-   "proved-here": 6
+   "doc-cited-in-lean-unlinked-claim": 114,
+   "proved-here": 1,
+   "stated": 1
   },
-  "needs_lean_proof": 110
+  "needs_lean_proof": 114
  },
  "candidates": [
   {
@@ -284,9 +285,13 @@
    "claim_id": "hecke-alg#theorem:1.11",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf"
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwRegularRepGeneral.lean:basisTw",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwGeneralCoxeter.lean:Tw_mul_T_of_lt",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TwGeneralCoxeter.lean:Tw_mul_T_of_gt"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Earlier link withdrawn, not this result: `colSuperstandard_trans_dOf`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -1048,11 +1053,11 @@
    "block_id": "thm-page-024-02",
    "block_iri": "library/hecke-alg/blocks/thm-page-024-02",
    "claim_id": "hecke-alg#theorem:1.11",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": false,
+   "lean_note": "This text is a definition that extraction attached to Theorem 1.11. No Lean is linked. Earlier link withdrawn, not this result: `colSuperstandard_trans_dOf`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "example",
@@ -1097,15 +1102,13 @@
    "block_id": "prop-page-025-01",
    "block_iri": "library/hecke-alg/blocks/prop-page-025-01",
    "claim_id": "hecke-alg#proposition:3.7",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/IwahoriHecke/BruhatConverse.lean:reflLe_mul_simple_of_ascent",
-    "folio/quantum-observable-universe/lean/QOU/IwahoriHecke/BruhatReflection.lean:reflLe_refl",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SkewSYT.lean:getD_eq_getElem'",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/DominanceIsBruhat.lean:refTab_dOf_bruhatLe",
-    "folio/quantum-observable-universe/lean/QOU/Machinery/BruhatRankCriterion.lean:rk_eq_card"
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/DominanceIsBruhat.lean:dominance_iff_bruhatLe"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved when the shape is a partition (`dominance_iff_bruhatLe`); the source allows a composition. Earlier links withdrawn, not this result: `reflLe_mul_simple_of_ascent`, `reflLe_refl`, `getD_eq_getElem'`, `refTab_dOf_bruhatLe`, `rk_eq_card`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -1128,11 +1131,11 @@
    "block_id": "cor-page-025-02",
    "block_iri": "library/hecke-alg/blocks/cor-page-025-02",
    "claim_id": "hecke-alg#corollary:3.8",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/DominanceIsBruhat.lean:refTab_dOf_bruhatLe"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `refTab_dOf_bruhatLe`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",
@@ -1155,11 +1158,11 @@
    "block_id": "lem-page-025-03",
    "block_iri": "library/hecke-alg/blocks/lem-page-025-03",
    "claim_id": "hecke-alg#lemma:3.9",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `colSuperstandard_trans_dOf`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -1319,12 +1322,11 @@
    "block_id": "lem-page-027-03",
    "block_iri": "library/hecke-alg/blocks/lem-page-027-03",
    "claim_id": "hecke-alg#lemma:3.14",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/HeckeMurphyYoung.lean:colSuperstandard_trans_dOf",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/RowStandardTableau.lean:isRowStandard_of_no_second_column"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result: `colSuperstandard_trans_dOf`, `isRowStandard_of_no_second_column`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",
