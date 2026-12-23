@@ -22,6 +22,7 @@ composite of Δ-moves across the two halves, up to inserting `y` on an edge.
 
 * `Frame.bary_unique` : barycentric coordinates in the triangle are unique.
 * `IsDelta.cut_a`, `IsDelta.cut_b`, `IsDelta.cut_x` : **the three cuts**, from `a`, `b` and `x`.
+* `IsDelta.cut_x'` : the cut from `x` with its new side in the other direction.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -96,6 +97,16 @@ lemma cut_x₂ (h : Frame a b x) {s : ℝ} (hs : s ≠ 1) : Frame x b ((1 - s) �
     have h3 : v * (1 - s) = 0 := by linarith [h2.1, h2.2]
     have hv := (mul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 hs.symm)
     exact ⟨by linarith [h2.2], hv⟩
+
+lemma cut_x₃ (h : Frame a b x) {s : ℝ} (hs : s ≠ 1) : Frame ((1 - s) • a + s • b) b x :=
+  fun u v e => by
+    have h2 := h (u * (1 - s) - v * s) v (by rw [← e]; module)
+    have h3 := h2.1
+    rw [h2.2, zero_mul, sub_zero] at h3
+    exact ⟨(mul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 hs.symm), h2.2⟩
+
+lemma cut_x₄ (h : Frame a b x) {s : ℝ} (hs : s ≠ 0) : Frame a x ((1 - s) • a + s • b) :=
+  (h.cut_x₁ hs).swap
 
 end Frame
 
@@ -388,6 +399,94 @@ theorem IsDelta.cut_x (h : IsDelta L L' a b x) (hF : Frame a b x) {s : ℝ} (h0 
     · exact absurd rfl h4
     · exact Or.inr (Or.inr rfl)
     · exact Or.inl ⟨Or.inr (Or.inr rfl), n1⟩
+
+/-- **The cut from `x`**, with the new edge `[y, x]` walked from `y` to `x`. -/
+theorem IsDelta.cut_x' (h : IsDelta L L' a b x) (hF : Frame a b x) {s : ℝ} (h0 : 0 < s)
+    (h1 : s < 1) : ∃ M M', IsDelta L M a b ((1 - s) • a + s • b) ∧
+      IsDelta M M' ((1 - s) • a + s • b) b x ∧ IsDelta L' M' a x ((1 - s) • a + s • b) := by
+  set y := (1 - s) • a + s • b with hy
+  have hyo : y ∈ openSegment ℝ a b := mem_openSegment_of h0 h1 a b
+  have hya : a ∈ convexHull ℝ {a, b, x} := subset_convexHull ℝ _ (by simp)
+  have hyb : b ∈ convexHull ℝ {a, b, x} := subset_convexHull ℝ _ (by simp)
+  have hyx : x ∈ convexHull ℝ {a, b, x} := subset_convexHull ℝ _ (by simp)
+  have hyy : y ∈ convexHull ℝ {a, b, x} :=
+    (convex_convexHull ℝ _).segment_subset hya hyb (openSegment_subset_segment ℝ _ _ hyo)
+  have sub : convexHull ℝ {y, b, x} ⊆ convexHull ℝ {a, b, x} :=
+    convexHull_min (by rintro z (rfl | rfl | rfl) <;> assumption) (convex_convexHull ℝ _)
+  have sub' : convexHull ℝ {a, x, y} ⊆ convexHull ℝ {a, b, x} :=
+    convexHull_min (by rintro z (rfl | rfl | rfl) <;> assumption) (convex_convexHull ℝ _)
+  obtain ⟨M, hM⟩ := exists_isDelta_flat h.mem hyo
+  have hF1 : Frame y b x := hF.cut_x₃ h1.ne
+  have hF2 : Frame a x y := hF.cut_x₄ h0.ne'
+  obtain ⟨M', hM'⟩ := exists_isDelta_of_frame hM.cb hF1 (by
+    rintro e he z ⟨hz, hz'⟩
+    obtain ⟨α, β, γ, a1, a2, a3, a4, e1⟩ := mem_tri.1 hz
+    rcases hM.cases he with ⟨he, hne⟩ | rfl | rfl
+    · rcases h.meet he hne (sub hz) hz' with h6 | h6
+      · exfalso
+        have := hF.bary_unique (α := α * (1 - s)) (β := β + α * s) (γ := γ) (α' := 1) (β' := 0)
+          (γ' := 0) (by linarith) (by norm_num) (calc _ = z := by rw [← e1, hy]; module
+            _ = _ := by rw [h6]; module)
+        nlinarith [this.1]
+      · rw [h6]; exact right_mem_segment ℝ _ _
+    · obtain ⟨μ, ν, b1, b2, b3, e2⟩ := hz'
+      have := hF.bary_unique (α := α * (1 - s)) (β := β + α * s) (γ := γ)
+        (α' := μ + ν * (1 - s)) (β' := ν * s) (γ' := 0) (by linarith) (by linarith)
+        (by rw [← e1] at e2
+            rw [show (α * (1 - s)) • a + (β + α * s) • b + γ • x =
+              α • ((1 - s) • a + s • b) + β • b + γ • x by module, ← e2]; module)
+      have hμ : μ = 0 := by nlinarith [this.1, this.2.1, this.2.2]
+      have hν : ν = 1 := by linarith
+      rw [← e2, hν, hμ]
+      simp only [one_smul, zero_smul, zero_add]
+      exact left_mem_segment ℝ _ _
+    · exact hz')
+  obtain ⟨M'', hM''⟩ := exists_isDelta_of_frame h.ac hF2 (by
+    rintro e he z ⟨hz, hz'⟩
+    obtain ⟨α, β, γ, a1, a2, a3, a4, e1⟩ := mem_tri.1 hz
+    rcases h.cases he with ⟨he, hne⟩ | rfl | rfl
+    · rcases h.meet he hne (sub' hz) hz' with h6 | h6
+      · rw [h6]; exact left_mem_segment ℝ _ _
+      · exfalso
+        have := hF.bary_unique (α := α + γ * (1 - s)) (β := γ * s) (γ := β) (α' := 0) (β' := 1)
+          (γ' := 0) (by linarith) (by norm_num) (calc _ = z := by rw [← e1, hy]; module
+            _ = _ := by rw [h6]; module)
+        nlinarith [this.2.1]
+    · exact hz'
+    · obtain ⟨μ, ν, b1, b2, b3, e2⟩ := hz'
+      have := hF.bary_unique (α := α + γ * (1 - s)) (β := γ * s) (γ := β)
+        (α' := 0) (β' := ν) (γ' := μ) (by linarith) (by linarith)
+        (by rw [← e1] at e2
+            rw [show (α + γ * (1 - s)) • a + (γ * s) • b + β • x =
+              α • a + β • x + γ • ((1 - s) • a + s • b) by module, ← e2]; module)
+      have hγ : γ = 0 := by nlinarith [this.1, mul_nonneg a3 (show 0 ≤ 1 - s by linarith)]
+      have hν : ν = 0 := by rw [← this.2.1, hγ, zero_mul]
+      have hμ : μ = 1 := by linarith
+      rw [← e2, hν, hμ]
+      simp only [one_smul, zero_smul, add_zero]
+      exact right_mem_segment ℝ _ _)
+  refine ⟨M, M', hM, hM', hM''.mem, hM''.tri, ?_⟩
+  have key : ∀ e ∈ L.dedges, e ≠ (a, b) → e ≠ (y, b) ∧ e ≠ (a, x) := fun e he hne =>
+    ⟨fun h' => (h.not_mem_ax e he hne).2 (by rw [h']), fun h' => (h.not_mem_ax e he hne).1 (by rw [h'])⟩
+  have n1 : ((a, y) : E × E) ≠ (y, b) := fun e => hM.ca (congrArg Prod.fst e).symm
+  have n2 : ((x, b) : E × E) ≠ (a, x) := fun e => h.ca (congrArg Prod.fst e)
+  rw [hM'.eq, hM.eq, h.eq]
+  ext e
+  have := key e
+  simp only [mem_union, mem_diff, mem_insert_iff, mem_singleton_iff]
+  constructor
+  · rintro (⟨⟨h2, h3⟩ | rfl | rfl, h4⟩ | rfl | rfl)
+    · exact Or.inl ⟨Or.inl ⟨h2, h3⟩, (this h2 h3).2⟩
+    · exact Or.inr (Or.inl rfl)
+    · exact absurd rfl h4
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl ⟨Or.inr (Or.inr rfl), n2⟩
+  · rintro (⟨⟨h2, h3⟩ | rfl | rfl, h4⟩ | rfl | rfl)
+    · exact Or.inl ⟨Or.inl ⟨h2, h3⟩, (this h2 h3).1⟩
+    · exact absurd rfl h4
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl ⟨Or.inr (Or.inl rfl), n1⟩
+    · exact Or.inr (Or.inl rfl)
 
 end PolygonalLink
 
