@@ -23,10 +23,6 @@ open Set AffineMap Module
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-lemma det_ne_zero_of_injective {f : E →ₗ[ℝ] E} (h : Function.Injective f) :
-    LinearMap.det f ≠ 0 :=
-  (LinearEquiv.isUnit_det' (LinearEquiv.ofInjectiveEndo f h)).ne_zero
-
 /-- **An affine motion keeps the orientation.** -/
 lemma det_pos_of_path {g : unitInterval → E →ᵃ[ℝ] E} (g0 : ∀ x, g 0 x = x)
     (cg : ∀ x, Straight fun θ => g θ x) (hg : ∀ θ, Function.Injective (g θ)) (θ : unitInterval) :
@@ -50,6 +46,7 @@ lemma det_pos_of_path {g : unitInterval → E →ᵃ[ℝ] E} (g0 : ∀ x, g 0 x 
   by_contra h
   obtain ⟨θ', h'⟩ := intermediate_value_univ θ 0 hc
     ⟨not_lt.1 h, by simp only [h0]; exact zero_le_one⟩
-  exact det_ne_zero_of_injective ((g θ').linear_injective_iff.2 (hg θ')) h'
+  have inj := (g θ').linear_injective_iff.2 (hg θ')
+  exact (LinearEquiv.isUnit_det' (LinearEquiv.ofInjectiveEndo _ inj)).ne_zero h'
 
 end QOU.MathlibExt.PL

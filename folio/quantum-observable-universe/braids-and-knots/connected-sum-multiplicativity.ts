@@ -14,7 +14,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Lean: `QOU.MathlibExt.PL.GeomBraid.connected_sum_multiplicativity` (`QOU/BraidsAndKnots/ConnectedSum/ProductFormula.lean`) proves the statement for polygonal links in $\\mathbb{R}^3$ up to Δ-equivalence, with no citation and no hypothesis on the links. Step 1 is `SplitAt.unique`, step 2 is `exists_splitWord_of_isConnectedSum`, step 3 is `homflyBraid_split`. The polynomial `linkHomfly` has coefficients in any commutative ring with $q\\,q^{-1} = 1$ in which $q - q^{-1}$ is invertible; it has value 1 on the unknot (`linkHomfly_unknot`) and satisfies $v^{-1}P(L_+) - v\\,P(L_-) = (q - q^{-1})\\,P(L_0)$ on closed braids (`linkHomfly_skein`). Axioms: propext, Classical.choice, Quot.sound.",
+      body: "Lean: `QOU.MathlibExt.PL.GeomBraid.connected_sum_multiplicativity` (`QOU/BraidsAndKnots/ConnectedSum/ProductFormula.lean`) proves the statement for polygonal links in $\\mathbb{R}^3$ up to Δ-equivalence, with no citation and no hypothesis on the links. Step 1 is `SplitAt.unique`, step 2 is `exists_splitWord_of_isConnectedSum`, step 3 is `homflyBraid_split`. The last two parts of the theorem are the statements on the Markov trace: it is $P$ of the closure (`linkHomfly_close`), and it is multiplicative on split braids. The polynomial `linkHomfly` has coefficients in any commutative ring with $q\\,q^{-1} = 1$ in which $q - q^{-1}$ is invertible; it has value 1 on the unknot (`linkHomfly_unknot`) and satisfies $v^{-1}P(L_+) - v\\,P(L_-) = (q - q^{-1})\\,P(L_0)$ on closed braids (`linkHomfly_skein`). Axioms: propext, Classical.choice, Quot.sound.",
     },
     {
       kind: "status",

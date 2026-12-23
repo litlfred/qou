@@ -21,9 +21,6 @@ open Set Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-lemma Straight.continuous {f : unitInterval → E} (hf : Straight f) : Continuous f := by
-  obtain ⟨a, v, e⟩ := hf; rw [funext e]; fun_prop
-
 /-- Points of a moving segment stay away from a moving point that never lies on it. -/
 lemma exists_uniform_ball {z s t : unitInterval → E} (hz : Straight z) (hs : Straight s)
     (ht : Straight t) (h : ∀ θ, z θ ∉ segment ℝ (s θ) (t θ)) :
@@ -31,7 +28,9 @@ lemma exists_uniform_ball {z s t : unitInterval → E} (hz : Straight z) (hs : S
   let f : unitInterval × unitInterval → ℝ := fun x =>
     dist ((1 - x.2.1) • s x.1 + x.2.1 • t x.1) (z x.1)
   have hf : Continuous f := by
-    have := hz.continuous; have := hs.continuous; have := ht.continuous; fun_prop
+    have cont : ∀ {f : unitInterval → E}, Straight f → Continuous f := by
+      rintro f ⟨a, v, e⟩; rw [funext e]; fun_prop
+    have := cont hz; have := cont hs; have := cont ht; fun_prop
   obtain ⟨x, -, hx⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
   have mem : ∀ (θ u : unitInterval), (1 - u.1) • s θ + u.1 • t θ ∈ segment ℝ (s θ) (t θ) :=
     fun θ u => ⟨1 - u.1, u.1, by linarith [u.2.2], u.2.1, by ring, rfl⟩

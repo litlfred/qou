@@ -156,16 +156,24 @@ theorem linkJones_connectedSum {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}
   rw [linkJones, linkHomfly_connectedSum q qi zinv hqi hz h h0 h1 h2, _root_.map_mul]
   rfl
 
-/-- **The HOMFLY-PT and the Jones polynomial multiply under connected sum**
+/-- **The HOMFLY-PT and the Jones polynomial multiply under connected sum**, and so does the
+writhe-normalised Markov trace on braids split along one shared strand
 (`prop:connected-sum-multiplicativity`). -/
-theorem connected_sum_multiplicativity {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}
-    (h : IsConnectedSum L L₁ L₂) (h0 : 0 < L.k) (h1 : 0 < L₁.k) (h2 : 0 < L₂.k) :
-    linkHomfly q qi zinv hqi hz ⟨⟦L⟧, h0⟩ =
-        linkHomfly q qi zinv hqi hz ⟨⟦L₁⟧, h1⟩ * linkHomfly q qi zinv hqi hz ⟨⟦L₂⟧, h2⟩ ∧
-      linkJones q qi zinv hqi hz ⟨⟦L⟧, h0⟩ =
-        linkJones q qi zinv hqi hz ⟨⟦L₁⟧, h1⟩ * linkJones q qi zinv hqi hz ⟨⟦L₂⟧, h2⟩ :=
-  ⟨linkHomfly_connectedSum q qi zinv hqi hz h h0 h1 h2,
-    linkJones_connectedSum q qi zinv hqi hz h h0 h1 h2⟩
+theorem connected_sum_multiplicativity :
+    (∀ {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}, IsConnectedSum L L₁ L₂ →
+      ∀ (h0 : 0 < L.k) (h1 : 0 < L₁.k) (h2 : 0 < L₂.k),
+        linkHomfly q qi zinv hqi hz ⟨⟦L⟧, h0⟩ =
+          linkHomfly q qi zinv hqi hz ⟨⟦L₁⟧, h1⟩ * linkHomfly q qi zinv hqi hz ⟨⟦L₂⟧, h2⟩ ∧
+        linkJones q qi zinv hqi hz ⟨⟦L⟧, h0⟩ =
+          linkJones q qi zinv hqi hz ⟨⟦L₁⟧, h1⟩ * linkJones q qi zinv hqi hz ⟨⟦L₂⟧, h2⟩) ∧
+    (∀ a : AnyBraid,
+      linkHomfly q qi zinv hqi hz (linkTypes.close a) = homflyBraid q qi zinv hqi a) ∧
+    ∀ {m k : ℕ} (a : Braid m) (b : Braid k),
+      homflyBraid q qi zinv hqi ⟨m + k, split a b⟩ =
+        homflyBraid q qi zinv hqi ⟨m, a⟩ * homflyBraid q qi zinv hqi ⟨k, b⟩ :=
+  ⟨fun h h0 h1 h2 => ⟨linkHomfly_connectedSum q qi zinv hqi hz h h0 h1 h2,
+    linkJones_connectedSum q qi zinv hqi hz h h0 h1 h2⟩,
+    linkHomfly_close q qi zinv hqi hz, fun a b => by rw [homflyBraid_split]⟩
 
 end GeomBraid
 
