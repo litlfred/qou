@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-23T16:04:28Z
+updated_at: 2026-12-23T16:26:33Z
 parent: qou-k3er
 ---
 
@@ -34,3 +34,5 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 ## 2026-12-23 claimed (thread "Clear the stabilization platform chores"; owner approved the platform items 07:07Z and merging green work until 03:59Z on 12-24)
 
 2026-12-23: tranche 1 open, sci #362: tool lean-shape-audits replaces lean-constant-def-under-axiom-audit, lean-decoy-hypothesis-audit, lean-vacuous-theorem-scan, lean-self-assuming-tactic-mode-audit. Same findings on qou folio/ (0, 7, 1, 42). qou copies go to the Recycle Bin after the re-pin; scripts/lean-qa.py calls them at lines 115-131.
+
+Tranche 2 (2026-12-23). In folio-assistant-sci: #363 lean-restatement-audits (self-assuming, sibling-hypothesis, vacuous-existential), #364 lean-local-definition-audits (definition-collapsed, zero-placeholder, borrowed-name), #365 lean-assertion-audits (wide-axiom, empty-carrier, one-sided-binder), all merged; #366 adds self-proved-field, structure-word, uninhabited-class and the shared reader lean_text.py. Same findings on qou as the scripts they replace, over 20,006 files; the two known differences are listed in #364. Already in the platform, no port: lean-duplicate-fqn-audit (check-duplicate-decls.ts) and the sorry/axiom listing of lean-cited-not-proved-audit (lean-audit.ts). Not ported: lean-structure-field-law-audit (one structure at a time). Retire the qou copies after the re-pin; the re-pin waits on qou #18403, which the merge queue holds under the owner's 16:00Z accuracy limit.

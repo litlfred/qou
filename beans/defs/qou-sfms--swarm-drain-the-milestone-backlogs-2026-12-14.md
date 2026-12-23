@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T15:21:06Z
+updated_at: 2026-12-23T16:26:33Z
 parent: qou-swrm
 ---
 
@@ -756,3 +756,5 @@ Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close 
 
 
 2026-12-23 15:22Z heartbeat: 1,602 open; stabilization tree 120; cited-result Lean beans 15. The other swarm has 28 ready PRs; 27 new ones sent to the steward. The new thread "Prove PBW and crystal results for rank two" holds SST 2.16 and 2.17.
+
+Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 and the re-pin after it are held by the merge queue under the owner's accuracy limit; no value changes in it.
