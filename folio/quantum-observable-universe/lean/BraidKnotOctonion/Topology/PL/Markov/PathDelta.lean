@@ -2,8 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathDeltaGeom
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathAssembly
+import BraidKnotOctonion.Topology.PL.Markov.PathDeltaGeom
+import BraidKnotOctonion.Topology.PL.Markov.IndepClass
 
 set_option autoImplicit false
 
@@ -16,7 +16,7 @@ slides along its half-plane, with straight-line data, to the point of `[a, b]` o
 All the way the data are those of a closed braid (`angData_collapse`): within one sector the pieces
 on the new edges are the only ones that move, they meet each half-plane once (`chain_inj`), and the
 other pieces meet the triangle only at `a` or `b` (`IsDelta.meet`). At the end the data are an
-angular structure of `L`. So the class does not change (`locClass_segment`), and with independence
+angular structure of `L`. So the class does not change (`locClass_path`), and with independence
 (`Independent`) this is `DeltaTransport`.
 
 The setting is real: the turns are signed areas, positivity is an order condition, and the data are
@@ -344,7 +344,7 @@ theorem AngStruct.collapse (hMV : MoveVertexAll) (hΔ : IsDelta L L' a b x) (hab
   have hA1 : AngData S'.M S'.σ S'.d T := by simpa using hA 1 ⟨zero_le_one, le_rfl⟩
   let S : AngStruct L :=
     ⟨S'.m, S'.M, S'.σ, S'.d, T, hA1, sub_collapse hΔ hab hax hxb S'.ang S'.sub hspec hA1⟩
-  exact ⟨S, (locClass_segment (hMV S'.m S'.M S'.σ S'.d) hA (S'.locClass_cls hMV)
+  exact ⟨S, (locClass_path hMV (fun s hs => ⟨S'.d, hA s hs⟩) (S'.locClass_cls hMV)
     (S.locClass_cls hMV)).symm⟩
 
 /-- **Transport across a positive-turn Δ-move**, from independence. -/

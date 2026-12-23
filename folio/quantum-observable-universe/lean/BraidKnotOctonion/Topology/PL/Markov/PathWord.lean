@@ -2,7 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathSame
+import BraidKnotOctonion.Topology.PL.Markov.PathSame
+import QOU.Transcendental.BraidKnotOctonion.Markov.LtIffNear
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL
 
-open Set AngRead
+open Set AngRead Topology
 
 variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {d : ℕ → ℝ × ℝ} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
 
@@ -62,19 +63,9 @@ lemma det2_ne_zero_of_swaps (hs : SlabDistinct M σ D) {k : ℕ} (hk : k < M) {p
   · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
     simp only [a, b] at z2; linarith
 
-/-- The strict order of two values is kept by every point near enough. -/
-lemma eventually_lt_iff {X : Type*} [TopologicalSpace X] {f g : X → ℝ} (hf : Continuous f)
-    (hg : Continuous g) {x₀ : X} (hne : f x₀ ≠ g x₀) :
-    ∀ᶠ x in nhds x₀, (f x < g x ↔ f x₀ < g x₀) := by
-  rcases lt_or_gt_of_ne hne with h | h
-  · filter_upwards [hf.continuousAt.eventually_lt hg.continuousAt h] with x hx
-    exact ⟨fun _ => h, fun _ => hx⟩
-  · filter_upwards [hg.continuousAt.eventually_lt hf.continuousAt h] with x hx
-    exact ⟨fun h' => absurd (h'.trans hx) (lt_irrefl _), fun h' => absurd (h'.trans h) (lt_irrefl _)⟩
-
 /-- **Near generic data the word does not change.** -/
 theorem AngData.eventually_word (h : AngData M σ d D) (hG : AngRead.Generic M σ D) :
-    ∀ᶠ x in nhds (AngData.coords M D),
+    ∀ᶠ x in 𝓝 (AngData.coords M D),
       AngRead.Generic M σ (dataOf x) ∧ AngRead.word M σ (dataOf x) = AngRead.word M σ D := by
   have hM0 : 0 < M := by have := h.three; omega
   have hd : ∀ (p : Fin (m + 1)) (k : Fin M), dataOf (AngData.coords M D) p k = D p k :=
@@ -91,7 +82,7 @@ theorem AngData.eventually_word (h : AngData M σ d D) (hG : AngRead.Generic M �
     · exact hpq (hG.inj _ h1 p q e)
     · exact hpq (σ.injective (hG.inj 0 hM0 _ _ e))
   -- the order at the start, the order at the end, and the sign at a swap are kept
-  have hS : ∀ (k : Fin M) (p q : Fin (m + 1)), ∀ᶠ x in nhds (AngData.coords M D),
+  have hS : ∀ (k : Fin M) (p q : Fin (m + 1)), ∀ᶠ x in 𝓝 (AngData.coords M D),
       ((dataOf x q k).1 < (dataOf x p k).1 ↔ (D q k).1 < (D p k).1) ∧
       ((angDataNext M σ (dataOf x) p k).1 < (angDataNext M σ (dataOf x) q k).1 ↔
         (angDataNext M σ D p k).1 < (angDataNext M σ D q k).1) ∧
@@ -107,16 +98,12 @@ theorem AngData.eventually_word (h : AngData M σ d D) (hG : AngRead.Generic M �
       ((continuous_angDataNext_dataOf (σ := σ) p k).fst)
       ((continuous_angDataNext_dataOf (σ := σ) q k).fst)
       (by rw [hn, hn]; exact hinjn k p q hpq)
-    have hdet : Continuous fun x : Coord m M → ℝ =>
-        det2 ((dataOf x p k).1 - (dataOf x q k).1, (dataOf x p k).2 - (dataOf x q k).2)
-          ((angDataNext M σ (dataOf x) p k).1 - (angDataNext M σ (dataOf x) q k).1,
-            (angDataNext M σ (dataOf x) p k).2 - (angDataNext M σ (dataOf x) q k).2) := by
-      unfold det2
-      have a := AngData.continuous_dataOf (M := M) p k
-      have b := AngData.continuous_dataOf (M := M) q k
-      have c := continuous_angDataNext_dataOf (M := M) (σ := σ) p k
-      have e := continuous_angDataNext_dataOf (M := M) (σ := σ) q k
-      exact ((a.fst.sub b.fst).mul (c.snd.sub e.snd)).sub ((a.snd.sub b.snd).mul (c.fst.sub e.fst))
+    have a := AngData.continuous_dataOf (M := M) p k
+    have b := AngData.continuous_dataOf (M := M) q k
+    have c := continuous_angDataNext_dataOf (M := M) (σ := σ) p k
+    have e := continuous_angDataNext_dataOf (M := M) (σ := σ) q k
+    have hdet := ((a.fst.sub b.fst).mul (c.snd.sub e.snd)).sub
+      ((a.snd.sub b.snd).mul (c.fst.sub e.fst))
     by_cases hsw : Swaps M σ D k p q
     · have hne := det2_ne_zero_of_swaps h.slab k.2 hsw
       have c3 := eventually_lt_iff (x₀ := AngData.coords M D) continuous_const hdet

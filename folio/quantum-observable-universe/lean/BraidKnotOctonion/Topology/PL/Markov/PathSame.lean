@@ -3,7 +3,9 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Markov.StabData
-import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataOf
+import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataNext
+import QOU.Transcendental.BraidKnotOctonion.Markov.NeAlongNear
+import Mathlib.Topology.Algebra.MvPolynomial
 
 set_option autoImplicit false
 
@@ -34,7 +36,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL
 
-open Set MvPolynomial
+open Set MvPolynomial Topology
 
 namespace Path
 
@@ -72,13 +74,6 @@ lemma box_mono {x₀ y : ι → ℝ} {ε : ℝ} (hy : y ∈ Box x₀ ε) :
     calc |a - x₀ c| = |(a - y c) + (y c - x₀ c)| := by ring_nf
       _ ≤ |a - y c| + |y c - x₀ c| := abs_add_le _ _
       _ < ε := by linarith
-
-omit [Fintype ι] in
-lemma continuous_eval' (Q : MvPolynomial ι ℝ) : Continuous fun x : ι → ℝ => eval x Q := by
-  induction Q using MvPolynomial.induction_on with
-  | C a => simpa using continuous_const
-  | add p q hp hq => simpa using hp.add hq
-  | mul_X p i hp => simpa using hp.mul (continuous_apply i)
 
 variable (A G : (ι → ℝ) → Prop)
 
@@ -144,8 +139,8 @@ theorem reach_in_box [Fintype V] {Q : MvPolynomial ι ℝ} (hGQ : ∀ x, G x ↔
     {x₀ : ι → ℝ} {ε : ℝ} (hA : ∀ x ∈ Box x₀ ε, A x) {x y : ι → ℝ} (hx : x ∈ Box x₀ ε)
     (hy : y ∈ Box x₀ ε) (hGx : G x) (hGy : G y) : Relation.ReflTransGen (Step vert A G) x y := by
   obtain ⟨r₂, hr₂, hb⟩ := box_mono hy
-  have hopen : ∀ᶠ z in nhds y, eval z Q ≠ 0 :=
-    (continuous_eval' Q).continuousAt.eventually_ne ((hGQ y).1 hGy)
+  have hopen : ∀ᶠ z in 𝓝 y, eval z Q ≠ 0 :=
+    (MvPolynomial.continuous_eval Q).continuousAt.eventually_ne ((hGQ y).1 hGy)
   obtain ⟨r₁, hr₁, hQ⟩ := Metric.eventually_nhds_iff.1 hopen
   set r := min r₁ r₂ with hr
   have hr0 : 0 < r := lt_min hr₁ hr₂
@@ -280,43 +275,33 @@ lemma angDataNext_dataOf_coords (hM : 0 < M) (D : Fin (m + 1) → ℕ → ℝ ×
   · exact AngData.dataOf_coords D p h
   · exact AngData.dataOf_coords D (σ p) hM
 
-lemma continuous_angDataNext_dataOf (p : Fin (m + 1)) (k : ℕ) :
-    Continuous fun x : Coord m M → ℝ => angDataNext M σ (dataOf x) p k := by
-  unfold angDataNext
-  split_ifs
-  · exact AngData.continuous_dataOf p _
-  · exact AngData.continuous_dataOf _ _
-
 /-- **Near the data of a closed braid, all data are data of closed braids** (with the same
 half-planes and permutation). Slab-distinctness is open because the parameter of a sector runs over
 the compact interval `[0, 1]`. -/
 theorem AngData.eventually_angData (h : AngData M σ d D) :
-    ∀ᶠ x in nhds (AngData.coords M D), AngData M σ d (dataOf x) := by
+    ∀ᶠ x in 𝓝 (AngData.coords M D), AngData M σ d (dataOf x) := by
   have hM0 : 0 < M := by have := h.three; omega
-  let g : Fin (m + 1) → ℕ → (Coord m M → ℝ) × ℝ → ℝ × ℝ := fun p k z =>
-    (1 - z.2) • dataOf z.1 p k + z.2 • angDataNext M σ (dataOf z.1) p k
-  have hg : ∀ p k, Continuous (g p k) := fun p k =>
-    ((continuous_const.sub continuous_snd).smul ((AngData.continuous_dataOf p k).comp continuous_fst)).add
-      (continuous_snd.smul ((continuous_angDataNext_dataOf p k).comp continuous_fst))
-  have hslab : ∀ (k : Fin M) (p p' : Fin (m + 1)), ∀ᶠ x in nhds (AngData.coords M D),
-      p ≠ p' → ∀ t ∈ Icc (0 : ℝ) 1, g p k (x, t) - g p' k (x, t) ≠ 0 := by
+  have hslab : ∀ (k : Fin M) (p p' : Fin (m + 1)), ∀ᶠ x in 𝓝 (AngData.coords M D),
+      p ≠ p' → ∀ t ∈ Icc (0 : ℝ) 1,
+        (1 - t) • dataOf x p k + t • angDataNext M σ (dataOf x) p k ≠
+          (1 - t) • dataOf x p' k + t • angDataNext M σ (dataOf x) p' k := by
     intro k p p'
     by_cases hpp : p = p'
     · exact Filter.Eventually.of_forall fun _ h => (h hpp).elim
-    have := isCompact_Icc.eventually_forall_of_forall_eventually (x₀ := AngData.coords M D)
-      (P := fun x t => g p k (x, t) - g p' k (x, t) ≠ 0) fun t ht => by
-        refine (((hg p k).sub (hg p' k)).continuousAt).eventually_ne ?_
-        intro e
-        apply hpp
-        refine h.slab k k.2 t ht p p' (sub_eq_zero.1 ?_)
-        simpa [g, AngData.dataOf_coords D _ k.2, angDataNext_dataOf_coords hM0 D _ k] using e
-    filter_upwards [this] with x hx _ t ht using hx t ht
+    have hg := fun q => ((continuous_const (y := (1 : ℝ))).sub continuous_snd).smul
+      ((AngData.continuous_dataOf (M := M) q k).comp continuous_fst) |>.add
+        (continuous_snd.smul ((continuous_angDataNext_dataOf (M := M) (σ := σ) q k).comp
+          continuous_fst))
+    filter_upwards [eventually_ne_along (hg p) (hg p') isCompact_Icc
+      (x₀ := AngData.coords M D) fun t ht e => hpp <| h.slab k k.2 t ht p p' <| by
+        simpa [AngData.dataOf_coords D _ k.2, angDataNext_dataOf_coords hM0 D _ k] using e]
+      with x hx _ t ht using hx t ht
   have hall := Filter.eventually_all.2 fun k => Filter.eventually_all.2 fun p =>
     Filter.eventually_all.2 fun p' => hslab k p p'
   filter_upwards [hall, h.eventually_good] with x hx hpos
   refine ⟨h.three, hpos.1, h.det, h.sec, fun k hk t ht p p' e => ?_⟩
   by_contra hne
-  exact hx ⟨k, hk⟩ p p' hne t ht (sub_eq_zero.2 e)
+  exact hx ⟨k, hk⟩ p p' hne t ht e
 
 variable (M σ d) in
 /-- **One move of the path**: the data `D₀` and `D₁` differ only at strand `p` on half-plane `k`,

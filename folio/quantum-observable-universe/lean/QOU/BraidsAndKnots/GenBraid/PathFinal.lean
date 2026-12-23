@@ -2,8 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathDelta
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathMove
+import BraidKnotOctonion.Topology.PL.Markov.PathDelta
+import QOU.BraidsAndKnots.GenBraid.PathMove
 import BraidKnotOctonion.Topology.PL.Markov.IndepCommon
 import QOU.BraidsAndKnots.GenBraid.MarkovHard
 

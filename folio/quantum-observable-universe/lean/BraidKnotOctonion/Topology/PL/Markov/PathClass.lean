@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathWord
+import BraidKnotOctonion.Topology.PL.Markov.PathWord
 import BraidKnotOctonion.Topology.PL.Braiding.AngularEvents
 import QOU.BraidsAndKnots.GenBraid.ReadsClass
 
@@ -18,12 +18,10 @@ this closed braid is the same for all data in general position in a box around t
 braid (`box_class`); call it the class of those data (`LocClass`). Then:
 
 * `locClass_unique` — the class is unique;
-* `locClass_of_generic` — the class of generic data is the closure of their word;
-* `locClass_segment` — **along a straight segment of data of closed braids the class does not
-  change**: the class is locally constant along the segment, and `[0, 1]` is connected.
+* `locClass_of_generic` — the class of generic data is the closure of their word.
 
 No `sorry`, no axiom, no empirical input. The one-vertex move theorem enters as the hypothesis
-`MoveVertex`, until it is proved.
+`MoveVertex`; it is proved in `QOU.BraidsAndKnots.GenBraid.PathMove`.
 -/
 
 namespace QOU.MathlibExt.PL
@@ -142,43 +140,5 @@ lemma coords_mix (D₀ D₁ : Fin (m + 1) → ℕ → ℝ × ℝ) (s : ℝ) :
   funext v
   unfold AngData.coords
   split_ifs with hv <;> simp [hv]
-
-/-- **Along a straight segment of data of closed braids the class does not change.** -/
-theorem locClass_segment (hMV : MoveVertex M σ d)
-    (hA : ∀ s ∈ Icc (0 : ℝ) 1, AngData M σ d (fun q j => (1 - s) • D₀ q j + s • D₁ q j))
-    {β₀ β₁ : BraidClosure} (h₀ : LocClass M σ D₀ β₀) (h₁ : LocClass M σ D₁ β₁) : β₀ = β₁ := by
-  have hM : 3 ≤ M := (hA 0 ⟨le_rfl, zero_le_one⟩).three
-  set mix : ℝ → Fin (m + 1) → ℕ → ℝ × ℝ := fun s q j => (1 - s) • D₀ q j + s • D₁ q j with hmix
-  have hc : ∀ s : Icc (0 : ℝ) 1, ∃ β, LocClass M σ (mix s) β := fun s => box_class hMV (hA s s.2)
-  let f : Icc (0 : ℝ) 1 → BraidClosure := fun s => (hc s).choose
-  have hf : ∀ s : Icc (0 : ℝ) 1, LocClass M σ (mix s) (f s) := fun s => (hc s).choose_spec
-  have hcont : Continuous fun s : ℝ => AngData.coords M (mix s) := by
-    simp only [hmix, coords_mix]
-    fun_prop
-  have hlc : IsLocallyConstant f := by
-    rw [IsLocallyConstant.iff_eventually_eq]
-    intro s
-    obtain ⟨ε, hε, H⟩ := hf s
-    have hg : Continuous fun s' : Icc (0 : ℝ) 1 => AngData.coords M (mix s') :=
-      hcont.comp continuous_subtype_val
-    have hev : ∀ᶠ s' : Icc (0 : ℝ) 1 in nhds s, ∀ c,
-        |AngData.coords M (mix s') c - AngData.coords M (mix s) c| < ε / 2 := by
-      filter_upwards [hg.continuousAt.eventually (Metric.ball_mem_nhds _ (half_pos hε))] with s' hs'
-      intro c
-      have := (dist_pi_lt_iff (half_pos hε)).1 (Metric.mem_ball.1 hs') c
-      rwa [Real.dist_eq] at this
-    filter_upwards [hev] with s' hs'
-    obtain ⟨ε', hε', H'⟩ := hf s'
-    obtain ⟨x, hx, hx', hG⟩ := exists_general_common (σ := σ) hM hε hε' hs'
-    exact (H' x hx' hG).unique (H x hx hG)
-  haveI : PreconnectedSpace (Icc (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Icc
-  have e := hlc.apply_eq_of_isPreconnected isPreconnected_univ (x := ⟨0, le_rfl, zero_le_one⟩)
-    (y := ⟨1, zero_le_one, le_rfl⟩) (mem_univ _) (mem_univ _)
-  have e0 : mix 0 = D₀ := by funext q j; simp [hmix]
-  have e1 : mix 1 = D₁ := by funext q j; simp [hmix]
-  have k0 := hf ⟨0, le_rfl, zero_le_one⟩
-  have k1 := hf ⟨1, zero_le_one, le_rfl⟩
-  simp only [e0, e1] at k0 k1
-  rw [locClass_unique hM h₀ k0, e, locClass_unique hM h₁ k1]
 
 end QOU.MathlibExt.PL

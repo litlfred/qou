@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.Markov.PathAssembly
+import BraidKnotOctonion.Topology.PL.Markov.PathAssembly
 import QOU.BraidsAndKnots.GenBraid.MoveVertex
 
 set_option autoImplicit false
