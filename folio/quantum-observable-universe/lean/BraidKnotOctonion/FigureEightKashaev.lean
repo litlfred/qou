@@ -158,22 +158,15 @@ theorem colouredJones_figureEight (d : ℕ) (r : Rˣ) :
   rw [map_colour, hU]; rfl
 
 open QOU.BraidsAndKnots.KashaevLHopitalFigureEight in
-/-- **Kashaev's invariant of the figure-eight knot.** At a root `r` of `Φ_{4N}`, with `N` invertible, the invariant of
-Kashaev's enhanced operator on the braid `(σ₁σ₂⁻¹)²` is the sum `Σ_{k<N} ∏_{j=1}^{k} (1 - qʲ)(1 - q⁻ʲ)`, `q = r⁴`. -/
-theorem kashaev_figureEight {N : ℕ} [NeZero N] [Invertible (N : R)] {r : Rˣ}
-    (hr : (Polynomial.cyclotomic (4 * N) R).IsRoot (r : R)) :
-    (kashaevEnh hr).openInv 2 figureEightBraid
-      = kashaevFigureEight ((r : R) ^ 4) (((r⁻¹ : Rˣ) : R) ^ 4) N • 1 := by
+/-- **The coloured Jones polynomial of the figure-eight knot at `s^N = -1`**, `s = r²`, over every commutative ring, is the
+sum `Σ_{k<N} ∏_{j=1}^{k} (1 - qʲ)(1 - q⁻ʲ)`, `q = r⁴`. -/
+theorem colouredJones_figureEight_root {N : ℕ} [NeZero N] {r : Rˣ} (hr : (r : R) ^ (2 * N) = -1) :
+    colouredJones N r ⟨2, figureEightBraid⟩ = kashaevFigureEight ((r : R) ^ 4) (((r⁻¹ : Rˣ) : R) ^ 4) N := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne N)
   have hs : (r : R) ^ 2 * ((r⁻¹ : Rˣ) : R) ^ 2 = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
-  have hN : ((r : R) ^ 2) ^ (d + 1) = -1 := by
-    have h := half hr
-    rw [show (2 * ((d + 1 : ℕ) : ℤ)) = ((2 * (d + 1) : ℕ) : ℤ) by push_cast; ring, zp_natCast] at h
-    rw [← pow_mul]; exact h
-  have h := figureEight_cyclotomic_eq_kashaev hs (d + 1) hN
+  have h := figureEight_cyclotomic_eq_kashaev hs (d + 1) (by rw [← pow_mul]; exact hr)
   rw [← pow_mul, ← pow_mul] at h
-  rw [kashaevEnh_openInv, ← h]
-  congr 1
+  rw [← h]
   refine (colouredJones_figureEight d r).trans ?_
   refine sum_congr rfl fun i _ => prod_congr rfl fun j _ => ?_
   have hb : ∀ n : ℕ, QCalculus.MasbaumHabiro.br (r ^ 2) n
@@ -181,5 +174,16 @@ theorem kashaev_figureEight {N : ℕ} [NeZero N] [Invertible (N : R)] {r : Rˣ}
     rw [QCalculus.MasbaumHabiro.br, QOU.BraidsAndKnots.KashaevLHopitalFigureEight.br, ← inv_pow, Units.val_pow_eq_pow_val,
       Units.val_pow_eq_pow_val]
   rw [hb, hb]
+
+open QOU.BraidsAndKnots.KashaevLHopitalFigureEight in
+/-- **Kashaev's invariant of the figure-eight knot.** At a root `r` of `Φ_{4N}`, with `N` invertible, the invariant of
+Kashaev's enhanced operator on the braid `(σ₁σ₂⁻¹)²` is the sum `Σ_{k<N} ∏_{j=1}^{k} (1 - qʲ)(1 - q⁻ʲ)`, `q = r⁴`. -/
+theorem kashaev_figureEight {N : ℕ} [NeZero N] [Invertible (N : R)] {r : Rˣ}
+    (hr : (Polynomial.cyclotomic (4 * N) R).IsRoot (r : R)) :
+    (kashaevEnh hr).openInv 2 figureEightBraid
+      = kashaevFigureEight ((r : R) ^ 4) (((r⁻¹ : Rˣ) : R) ^ 4) N • 1 := by
+  have h := half hr
+  rw [show (2 * (N : ℤ)) = ((2 * N : ℕ) : ℤ) by push_cast; ring, zp_natCast] at h
+  rw [kashaevEnh_openInv, ← colouredJones_figureEight_root h]
 
 end QOU.Mass.QuantumSl2.FigureEightClosure
