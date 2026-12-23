@@ -1955,6 +1955,8 @@ import QOU.Transcendental.SimplexGluing.Merge
 import QOU.Transcendental.SimplexGluing.MergeModel
 import QOU.Transcendental.SimplexGluing.TriangleCharts
 import QOU.Transcendental.SimplexGluing.EndTiling
+import QOU.Transcendental.SimplexGluing.EndCylinder
+import QOU.Transcendental.SimplexGluing.SigmaPieces
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipModel
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
