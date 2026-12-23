@@ -67,7 +67,8 @@ The operators $J_2$ and $J_3$ commute because $J_2J_3$ is the full twist, which 
 central, and $J_2$ is invertible.
 
 *The words of content $uud$.* The three words $uud, udu, duu$ span an
-$H_3(q)$-module isomorphic to $S^{(3)} \oplus S^{(2,1)}$. On $S^{(3)}$ every
+$H_3(q)$-module isomorphic to $S^{(3)} \oplus S^{(2,1)}$, since this weight occurs
+once in $V_{(3)}$, once in $V_{(2,1)}$ and not in $V_{(1^3)}$. On $S^{(3)}$ every
 $\sigma_i$ is $q$, so $P_\Lambda$ vanishes there; cutting $P_{\Sigma^0}$ down to
 the other summand leaves the two projectors on $S^{(2,1)}$. So the traces are the
 same in both pictures:

@@ -2,26 +2,25 @@ The isotope $^{18}\mathrm{O}$ ($Z = 8$, $N = 10$, $A = 18$) is the canonical sin
 
 **$Z$-block (saturated)**
 
-The proton count $Z = 8$ is magic. By [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n$](../mass-endomorphism/categorical-neutrality-saturated-shells.md), the categorical mass at level $8$ is supported on a single self-conjugate partition. The relevant partition is
+The proton count $Z = 8$ is magic. By [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n$](../mass-endomorphism/categorical-neutrality-saturated-shells.md), the categorical mass at level $8$ is supported on self-conjugate partitions. There are two of these, $(3,3,2)$ and $(4,2,1,1)$. We take
 
 $$
-  \lambda_{Z=8} \;=\; (3, 2, 2, 1) \;=\; \lambda_{Z=8}'.
+  \lambda_{Z=8} \;=\; (3, 3, 2) \;=\; \lambda_{Z=8}'.
 $$
 
 The content sum is $c(\lambda_{Z=8}) = 0$. The Young diagram is symmetric under transposition:
 
 ```text
   ■ ■ ■
+  ■ ■ ■
   ■ ■
-  ■ ■
-  ■
 ```
 
 The full-twist $\Delta_8^2$ acts on $V_{\lambda_{Z=8}}$ by $q^{2c(\lambda_{Z=8})} = q^0 = 1$. The action is trivial, as the saturated-shell conjecture demands.
 
 **$N$-block (frayed)**
 
-The neutron count $N = 10$ is not magic. The categorical mass at level $10$ is not concentrated on a single self-conjugate partition. Instead, the Wedderburn support spreads over multiple non-self-conjugate $\mu \vdash 10$. Each contributes a non-trivial full-twist eigenvalue $q^{c(\mu)} \neq 1$. The neutron block is frayed. Its support on Young's lattice forms a thicket of competing partitions rather than a single self-conjugate diagram.
+The neutron count $N = 10$ is not magic. The categorical mass at level $10$ is not concentrated on a single self-conjugate partition. Instead, the Wedderburn support spreads over multiple non-self-conjugate $\mu \vdash 10$. Each contributes a non-trivial full-twist eigenvalue $q^{2c(\mu)} \neq 1$. The neutron block is frayed. Its support on Young's lattice forms a thicket of competing partitions rather than a single self-conjugate diagram.
 
 A representative non-self-conjugate partition is
 
@@ -48,7 +47,7 @@ The sum contains multiple non-zero $c^\nu$. The spread over $\nu$—the non-zero
 
 The diagrammatic illustration in this example block is schematically:
 
-- **Left half.** The symmetric $\lambda_{Z=8} = (3,2,2,1)$ Young diagram, marked as "self-conjugate, full-twist trivial, saturated".
+- **Left half.** The symmetric $\lambda_{Z=8} = (3,3,2)$ Young diagram, marked as "self-conjugate, full-twist trivial, saturated".
 - **Right half.** A fragment of Young's lattice between $\mu = (5,3,2)$ and $\mu' = (3,3,2,1,1)$, with edges marking the Pieri / branching arrows, marked as "frayed, full-twist non-trivial, non-saturated".
 - **Centre.** The LR-fusion arrow producing a spread over $\nu$ rather than a single $\nu_{ZN}$. The width of the spread gives the algebraic content of $\kappa$-leakage.
 
