@@ -75,49 +75,26 @@ lemma pt_left {a b : Fin 3 → ℝ} {κ τ : ℝ} (h : 0 < κ) :
   rw [← e]
   unfold pt; module
 
-/-- **One vertex** of the refinement is inserted. -/
-lemma SubdividedBy.insert (hL : L.IsBraided) (h : SubdividedBy L K) {y : Fin 3 → ℝ} (hy : y ∈ vset K)
-    (hy' : y ∉ vset L) : ∃ M, GoodEquiv L M ∧ SubdividedBy M K ∧ vset M = Set.insert y (vset L) := by
+/-- A vertex of the refinement that `L` does not have lies inside an edge of `L`. -/
+lemma SubdividedBy.exists_edge (h : SubdividedBy L K) {y : Fin 3 → ℝ} (hy : y ∈ vset K)
+    (hy' : y ∉ vset L) : ∃ a b κ, (a, b) ∈ L.dedges ∧ 0 < κ ∧ κ < 1 ∧ y = pt a b κ := by
   obtain ⟨⟨_, q⟩, hq, rfl⟩ := hy
-  simp only at hy' ⊢
   obtain ⟨a, b, hab, κ, κ', h0, h1, h2, e, -⟩ := h.edge _ hq
-  simp only at e
-  have k0 : 0 < κ := lt_of_le_of_ne h0 (by
-    rintro rfl; rw [pt_zero] at e; exact hy' (e ▸ ⟨_, hab, rfl⟩))
-  have k1 : κ < 1 := by linarith
+  simp only at e hy' ⊢
+  refine ⟨a, b, κ, hab, lt_of_le_of_ne h0 ?_, by linarith, e⟩
+  rintro rfl; rw [pt_zero] at e; exact hy' (e ▸ ⟨_, hab, rfl⟩)
+
+/-- After the insertion of a vertex of the refinement, it is still a refinement. -/
+lemma SubdividedBy.step (hL : L.IsBraided) (h : SubdividedBy L K) {M : PolygonalLink ℝ (Fin 3 → ℝ)}
+    {a b : Fin 3 → ℝ} {κ : ℝ} (hab : (a, b) ∈ L.dedges) (k0 : 0 < κ) (k1 : κ < 1)
+    (hy : pt a b κ ∈ vset K) (hM : IsDelta L M a b (pt a b κ)) :
+    SubdividedBy M K ∧ vset M = Set.insert (pt a b κ) (vset L) := by
+  obtain ⟨⟨y, q⟩, hq, hy⟩ := hy
+  simp only at hy
+  subst hy
   have t0 : 0 < turn a b := isBraided_iff.1 hL _ hab
   have hne := t0.ne'
-  subst e
-  have hya : pt a b κ ≠ a := fun e => k0.ne' (pt_inj hne (e.trans pt_zero.symm))
-  have hyb : pt a b κ ≠ b := fun e => k1.ne (pt_inj hne (e.trans pt_one.symm))
-  have hmem : pt a b κ ∈ segment ℝ a b := pt_mem h0 k1.le
-  have hseg : segment ℝ a (pt a b κ) ∩ segment ℝ (pt a b κ) b ⊆ {pt a b κ} := by
-    rintro z ⟨⟨α, β, g0, g1, g2, rfl⟩, α', β', g0', g1', g2', g3⟩
-    have e1 : α • a + β • pt a b κ = pt a b (β * κ) := by
-      obtain rfl : α = 1 - β := by linarith
-      unfold pt; module
-    have e2 : α' • pt a b κ + β' • b = pt a b (α' * κ + β') := by
-      obtain rfl : α' = 1 - β' := by linarith
-      unfold pt; module
-    have e3 := pt_inj hne (e2.symm.trans (g3.trans e1))
-    have : β = 1 := by nlinarith
-    rw [e1, this, one_mul]; rfl
-  obtain ⟨M, -, hM⟩ := exists_isDelta L hab hya hyb hseg (fun e he z hz => by
-    have : convexHull ℝ {a, b, pt a b κ} ⊆ segment ℝ a b := by
-      refine convexHull_min ?_ (convex_segment a b)
-      rintro z (rfl | rfl | rfl)
-      exacts [left_mem_segment ℝ _ _, right_mem_segment ℝ _ _, hmem]
-    exact this hz.1)
-  have t1 : 0 < turn a (pt a b κ) := by
-    have := turn_pt a b 0 κ
-    rw [pt_zero] at this; rw [this]; nlinarith
-  have t2 : 0 < turn (pt a b κ) b := by
-    have := turn_pt a b κ 1
-    rw [pt_one] at this; rw [this]; nlinarith
-  have bM : M.IsBraided := isBraided_iff.2 fun e he => by
-    rcases hM.cases he with he | rfl | rfl
-    exacts [isBraided_iff.1 hL e he.1, t1, t2]
-  refine ⟨M, GoodEquiv.step hL bM (.delta _ _ _ hM t0 t1 t2), ⟨fun e he => ?_, fun e he => ?_⟩, ?_⟩
+  refine ⟨⟨fun e he => ?_, fun e he => ?_⟩, ?_⟩
   · rcases hM.cases he with he | rfl | rfl
     exacts [h.vtx e he.1, h.vtx (a, b) hab, ⟨q, hq⟩]
   · obtain ⟨a', b', hab', τ, τ', g0, g1, g2, g3, g4⟩ := h.edge e he
@@ -165,6 +142,69 @@ lemma SubdividedBy.insert (hL : L.IsBraided) (h : SubdividedBy L K) {y : Fin 3 �
         · subst h'; exact ⟨_, hM.ac, rfl⟩
         · exact ⟨e, by rw [hM.eq]; exact Or.inl ⟨he, h'⟩, rfl⟩
 
+/-- A point inside of an edge can be inserted. -/
+lemma exists_isDelta_pt (hL : L.IsBraided) {a b : Fin 3 → ℝ} {κ : ℝ} (hab : (a, b) ∈ L.dedges)
+    (k0 : 0 < κ) (k1 : κ < 1) : ∃ M, IsDelta L M a b (pt a b κ) ∧ GoodEquiv L M := by
+  have t0 : 0 < turn a b := isBraided_iff.1 hL _ hab
+  obtain ⟨M, hM⟩ := exists_isDelta_flat (L := L) hab
+    (x := pt a b κ) ⟨1 - κ, κ, by linarith, k0, by ring, by unfold pt; module⟩
+  have t1 : 0 < turn a (pt a b κ) := by
+    have := turn_pt a b 0 κ
+    rw [pt_zero] at this; rw [this]; nlinarith
+  have t2 : 0 < turn (pt a b κ) b := by
+    have := turn_pt a b κ 1
+    rw [pt_one] at this; rw [this]; nlinarith
+  have bM : M.IsBraided := isBraided_iff.2 fun e he => by
+    rcases hM.cases he with he | rfl | rfl
+    exacts [isBraided_iff.1 hL e he.1, t1, t2]
+  exact ⟨M, hM, GoodEquiv.step hL bM (.delta _ _ _ hM t0 t1 t2)⟩
+
+/-- **One vertex** of the refinement is inserted. -/
+lemma SubdividedBy.insert (hL : L.IsBraided) (h : SubdividedBy L K) {y : Fin 3 → ℝ} (hy : y ∈ vset K)
+    (hy' : y ∉ vset L) : ∃ M, GoodEquiv L M ∧ SubdividedBy M K ∧ vset M = Set.insert y (vset L) := by
+  obtain ⟨a, b, κ, hab, k0, k1, rfl⟩ := h.exists_edge hy hy'
+  obtain ⟨M, hM, hg⟩ := exists_isDelta_pt hL hab k0 k1
+  exact ⟨M, hg, h.step hL hab k0 k1 hy hM⟩
+
+/-- A refinement without new vertices has the same edges. -/
+lemma SubdividedBy.eq_of_vset (hL : L.IsBraided) (h : SubdividedBy L K) (hsub : vset K ⊆ vset L) :
+    L.dedges = K.dedges := by
+  have h1 : ∀ e ∈ K.dedges, e ∈ L.dedges := by
+    intro e he
+    obtain ⟨a, b, hab, τ, τ', g0, g1, g2, g3, g4⟩ := h.edge e he
+    have hne : turn a b ≠ 0 := (isBraided_iff.1 hL _ hab).ne'
+    -- a vertex of `L` on the edge `(a, b)` is `a` or `b`
+    have key : ∀ s, 0 ≤ s → s ≤ 1 → pt a b s ∈ vset L → s = 0 ∨ s = 1 := by
+      rintro s s0 s1 ⟨f, hf, e⟩
+      by_cases hfe : f = (a, b)
+      · subst hfe; exact Or.inl (pt_inj hne (e.symm.trans pt_zero.symm))
+      · rcases dedges_meet hab hf (Ne.symm hfe) (pt_mem s0 s1)
+          (by rw [← e]; exact left_mem_segment ℝ _ _) with h' | h'
+        · exact Or.inr (pt_inj hne (h'.1.trans pt_one.symm))
+        · exact Or.inl (pt_inj hne (h'.1.trans pt_zero.symm))
+    have e1 : τ = 0 := (key τ g0 (by linarith) (g3 ▸ hsub ⟨e, he, rfl⟩)).resolve_right
+      (by linarith)
+    have e2 : τ' = 1 := (key τ' (by linarith) g2 (g4 ▸ hsub (end_mem_vset he))).resolve_left
+      (by linarith)
+    rw [e1, pt_zero] at g3
+    rw [e2, pt_one] at g4
+    rw [show e = (a, b) from Prod.ext g3 g4]; exact hab
+  refine Subset.antisymm (fun e he => ?_) h1
+  obtain ⟨q, hq⟩ := h.vtx e he
+  have := dedges_fst_unique (h1 _ hq) he
+  subst this; exact hq
+
+/-- The number of the new vertices goes down when one of them is inserted. -/
+lemma ncard_step {y : Fin 3 → ℝ} {M : PolygonalLink ℝ (Fin 3 → ℝ)} (hy : y ∈ vset K) (hy' : y ∉ vset L)
+    (h3 : vset M = Set.insert y (vset L)) :
+    (vset K \ vset M).ncard + 1 = (vset K \ vset L).ncard := by
+  rw [h3, show vset K \ Set.insert y (vset L) = (vset K \ vset L) \ {y} by
+    ext z
+    constructor
+    · rintro ⟨g1, g2⟩; exact ⟨⟨g1, fun h => g2 (Or.inr h)⟩, fun h => g2 (Or.inl h)⟩
+    · rintro ⟨⟨g1, g2⟩, g3⟩; exact ⟨g1, fun h => h.elim g3 g2⟩]
+  exact ncard_diff_singleton_add_one (s := vset K \ vset L) ⟨hy, hy'⟩ (vset_finite K).diff
+
 /-- **A closed braid is isotopic to its refinements** through closed braids. -/
 theorem SubdividedBy.good (hL : L.IsBraided) (h : SubdividedBy L K) : GoodEquiv L K := by
   obtain ⟨n, hn⟩ : ∃ n, (vset K \ vset L).ncard = n := ⟨_, rfl⟩
@@ -172,31 +212,7 @@ theorem SubdividedBy.good (hL : L.IsBraided) (h : SubdividedBy L K) : GoodEquiv 
   | zero =>
     have hf : (vset K \ vset L).Finite := (vset_finite K).diff
     have hsub : vset K ⊆ vset L := diff_eq_empty.1 ((ncard_eq_zero hf).1 hn)
-    have h1 : ∀ e ∈ K.dedges, e ∈ L.dedges := by
-      intro e he
-      obtain ⟨a, b, hab, τ, τ', g0, g1, g2, g3, g4⟩ := h.edge e he
-      have hne : turn a b ≠ 0 := (isBraided_iff.1 hL _ hab).ne'
-      -- a vertex of `L` on the edge `(a, b)` is `a` or `b`
-      have key : ∀ s, 0 ≤ s → s ≤ 1 → pt a b s ∈ vset L → s = 0 ∨ s = 1 := by
-        rintro s s0 s1 ⟨f, hf, e⟩
-        by_cases hfe : f = (a, b)
-        · subst hfe; exact Or.inl (pt_inj hne (e.symm.trans pt_zero.symm))
-        · rcases dedges_meet hab hf (Ne.symm hfe) (pt_mem s0 s1)
-            (by rw [← e]; exact left_mem_segment ℝ _ _) with h' | h'
-          · exact Or.inr (pt_inj hne (h'.1.trans pt_one.symm))
-          · exact Or.inl (pt_inj hne (h'.1.trans pt_zero.symm))
-      have e1 : τ = 0 := (key τ g0 (by linarith) (g3 ▸ hsub ⟨e, he, rfl⟩)).resolve_right
-        (by linarith)
-      have e2 : τ' = 1 := (key τ' (by linarith) g2 (g4 ▸ hsub (end_mem_vset he))).resolve_left
-        (by linarith)
-      rw [e1, pt_zero] at g3
-      rw [e2, pt_one] at g4
-      rw [show e = (a, b) from Prod.ext g3 g4]; exact hab
-    have h2 : L.dedges = K.dedges := by
-      refine Subset.antisymm (fun e he => ?_) h1
-      obtain ⟨q, hq⟩ := h.vtx e he
-      have := dedges_fst_unique (h1 _ hq) he
-      subst this; exact hq
+    have h2 := h.eq_of_vset hL hsub
     refine GoodEquiv.step hL ?_ (.same h2)
     rw [isBraided_iff, ← h2]; exact isBraided_iff.1 hL
   | succ n ih =>
@@ -204,12 +220,7 @@ theorem SubdividedBy.good (hL : L.IsBraided) (h : SubdividedBy L K) : GoodEquiv 
       rw [nonempty_iff_ne_empty]; intro e; rw [e, ncard_empty] at hn; omega
     obtain ⟨M, h1, h2, h3⟩ := h.insert hL hy hy'
     refine h1.trans (ih h1.2.1 h2 ?_)
-    rw [h3, show vset K \ Set.insert y (vset L) = (vset K \ vset L) \ {y} by
-      ext z
-      constructor
-      · rintro ⟨g1, g2⟩; exact ⟨⟨g1, fun h => g2 (Or.inr h)⟩, fun h => g2 (Or.inl h)⟩
-      · rintro ⟨⟨g1, g2⟩, g3⟩; exact ⟨g1, fun h => h.elim g3 g2⟩]
-    have := ncard_diff_singleton_add_one (s := vset K \ vset L) ⟨hy, hy'⟩ (vset_finite K).diff
+    have := ncard_step hy hy' h3
     omega
 
 end QOU.MathlibExt.PL

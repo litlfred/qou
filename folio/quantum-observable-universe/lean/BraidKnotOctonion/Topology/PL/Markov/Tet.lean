@@ -387,54 +387,6 @@ lemma ts4b : TS ![A, B, U₂, V₂] e1 e3 e1 e1 := by
   obtain rfl := zero_of_mul hA h0
   right; exact ⟨rfl, by linarith⟩
 
-variable {τ : ℝ} (hτ : 0 < τ) (hτ' : τ < 1) (hU' : 0 < U₂) (hV' : 0 < V₁)
-include hτ hτ' hU' hV'
-
-lemma ts5 : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] ![A, B, U₁, V₁] ![A, B, U₂, V₂] := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  have h5 : 0 ≤ β - δ := by
-    by_contra h; push_neg at h; nlinarith
-  have h6 : ε ≤ β - δ := le_of_mul_le_mul_right (by nlinarith) hV'
-  right; constructor <;> linarith
-
-lemma ts5' : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] ![A, B, U₂, V₂] e1 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  have h5 : β ≤ δ := by
-    refine le_of_mul_le_mul_right ?_ (hU'.trans hU)
-    nlinarith
-  have h6 : δ * (V₂ - V₁) ≤ 0 := by nlinarith
-  have h7 : δ = 0 := le_antisymm (by
-    by_contra h; push_neg at h; nlinarith [sub_pos.2 hV]) hd
-  have h8 : β = 0 := le_antisymm (h7 ▸ h5) hb
-  subst h7 h8
-  exfalso; nlinarith
-
-lemma ts5a : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] e0 e0 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  obtain rfl := zero_of_mul (hU'.trans hU) h2
-  left; exact ⟨rfl, zero_of_mul hτ (by linarith)⟩
-
-lemma ts5b : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] e1 e1 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  obtain rfl := zero_of_mul (hU'.trans hU) h2
-  exfalso; nlinarith
-
 end coords
 
 end QOU.MathlibExt.PL
