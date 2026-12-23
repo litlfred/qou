@@ -505,6 +505,7 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.JetProlongationTheorem
 import MathlibExt.LaurentReciprocalQuadratic
 import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
