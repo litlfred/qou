@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "1e87748eb7b6b50d52aab93dc1cf6893bfe24e1d",
+      "builtAt": "2026-12-23T08:20:29Z",
+      "pr": 18068,
+      "title": "Helicity and linking: Khesin's Theorem 2.5 on R^3, Gauss's linking integral, Arnold's theorem on S^3, proved in Lean"
+    },
+    {
       "@id": "./claude-cos-resummation-no-go-1797990875/",
       "@type": [
         "prov:Entity",
