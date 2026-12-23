@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-19T06:55:17.631246+00:00",
-  "commitSha": "522eed2946be976120ffb558c95ae4e02eac5f86",
+  "computedAt": "2026-12-23T02:21:23.972458+00:00",
+  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "assertions": [
     {
       "name": "μ–p substrate tension in band (PREDICTION at the proton pin, not an identity)",
@@ -66,11 +66,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 157,
   "computation": "mass-from-q-symbolic",
   "scriptFile": "mass-from-q-symbolic.py",
-  "scriptHash": "364fe431fa72",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "357f0f3c8ea0",
+  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -78,15 +78,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -106,7 +103,7 @@
     "HA": "0.209060298795639315430846213129674943859757495263024555381696",
     "E_×": "0.104530149397819657715423106564837471929878747631512277690848",
     "s_skein": "0.104388058259181637833117159349806602633660861250241876456011",
-    "z_markov": "0.6126880371464652"
+    "z_markov": "0.612688037146465251595829863945899248026308391545064759724287"
   },
   "data": {
     "P_proton_q0": {
