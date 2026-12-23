@@ -21,6 +21,8 @@ Plan for the statement (20:55Z): work in a ribbon category C linear over a commu
 
 Open question before the statement: Lean has no Homfly skein of the annulus. Closed m-braids around n strands can be written in the Hecke algebra H_(n+m) with the conditional expectation to H_n; the skein algebra itself, which Theorem 4.1 is about, needs a definition. The statement goes to a second reader before the proof starts.
 
+2026-12-23: Theorem 3.9 compiles (no sorry, standard axioms) as `morton_powerSum` in `lean/BraidKnotOctonion/MortonMurphyPowerSums.lean`, for every ribbon category linear over a commutative ring with the Homfly skein relation and twist v^-1. Not yet merged, and the statement has no second reader yet (asked "Clear stalled milestone items, part 1"; the proof was written before that reading). Still open: the same statement inside the oriented skein category `OS(z,t)`, which needs its braiding, duals and twist in Lean; and Theorem 4.1.
+
 ## Done when
 
 - The statements are read against the source by an agent other than their writer, who signs here.
