@@ -24,18 +24,19 @@ section Algebraic
 
 open Polynomial Algebra.IsAlgebraic QOU.KZ.FuchsianFormal
 
-variable {K : Type*} {F : Type*} [Field K] [Field F] [CharZero F] [Algebra K F] {c : F}
-  {A B D : Type*} [Ring A] [Algebra F A] [Ring B] [Algebra F B] [Ring D] [Algebra F D]
+variable {K : Type*} {F : Type*} [CommRing K] [IsDomain K] [CharZero K] [CommRing F] [Algebra K F]
+  {c : F} {A B D : Type*} [Ring A] [Algebra F A] [Ring B] [Algebra F B] [Ring D] [Algebra F D]
 
-/-- A transcendental multiple of an algebraic element is non-resonant. -/
-theorem nonResonant_smul (hc : Transcendental K c) {a : A} {p : K[X]} (hp : p ≠ 0)
-    (h : aeval a (p.map (algebraMap K F)) = 0) : NonResonant (c • a) :=
-  fun _ hk => bijective_natCast_sub_ad_smul_of_aeval hc hp h hk
+/-- A generic multiple of an algebraic element is non-resonant. Generic means that `q(c)` is a unit
+for every nonzero polynomial `q` over `K`. -/
+theorem nonResonant_smul (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {a : A} {p : K[X]}
+    (hp : p ≠ 0) (h : aeval a (p.map (algebraMap K F)) = 0) : NonResonant (c • a) :=
+  fun _ hk => bijective_natCast_sub_ad_smul hc hp h hk
 
 /-- The same for a pair, and for its image under a map of algebras. -/
-theorem nonResonant_smul_pair (hc : Transcendental K c) (φ : A × B →ₐ[F] D) {a : A} {b : B}
-    {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0) (h : aeval a (p.map (algebraMap K F)) = 0)
-    (h' : aeval b (q.map (algebraMap K F)) = 0) :
+theorem nonResonant_smul_pair (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) (φ : A × B →ₐ[F] D)
+    {a : A} {b : B} {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0)
+    (h : aeval a (p.map (algebraMap K F)) = 0) (h' : aeval b (q.map (algebraMap K F)) = 0) :
     NonResonant (c • a, c • b) ∧ NonResonant (φ (c • a, c • b)) := by
   have h0 := aeval_prodMk h h'
   have h1 := nonResonant_smul hc (mul_ne_zero hp hq) h0

@@ -3,17 +3,21 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import Mathlib.Algebra.Algebra.Tower
 import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Algebra.Algebra.Spectrum.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Spectrum
+import Mathlib.RingTheory.Polynomial.ScaleRoots
 
 /-!
-# The operator `k − ad(c a)` for `a` algebraic and `c` transcendental
+# The operator `k − ad(c a)` for `a` algebraic and `c` generic
 
-Let `K ⊆ F` be fields, `c ∈ F` transcendental over `K`, and `a` an element of an `F`-algebra `A` that is
-algebraic over `K`. Then for every integer `k ≥ 1` the map `x ↦ k x − (c a x − x c a)` is bijective
-(`bijective_natCast_sub_ad_smul`). It is `c (k/c − ad a)`. The operator `ad a` is a difference of
-two commuting algebraic operators, so a polynomial over `K` kills it, and `k/c` is not a root of that
-polynomial.
+Let `K → F` be commutative rings, `K` a domain of characteristic zero. Call `c ∈ F` *generic* over `K`
+when `q(c)` is a unit for every nonzero polynomial `q` over `K`. If `F` is a field, this says that `c`
+is transcendental over `K`.
+
+Let `a` be an element of an `F`-algebra `A` killed by a nonzero polynomial over `K`, and `c` generic.
+Then for every integer `k ≥ 1` the map `x ↦ k x − (c a x − x c a)` is bijective
+(`bijective_natCast_sub_ad_smul`). The operator `ad a` is a difference of two commuting algebraic
+operators, so a nonzero polynomial `T` over `K` kills it. The homogenised polynomial
+`P = Σ tᵢ c^{n-i} Xⁱ` kills `c · ad a`, and `P(k)` is a nonzero polynomial over `K` in `c`, hence a unit.
+Then `k − c · ad a` divides `P(k)`.
 
 An example is an integer matrix `a`, with `K = ℚ` and `F = ℂ`.
 -/
@@ -26,7 +30,7 @@ open Polynomial
 
 section Commuting
 
-variable {K : Type u} {A : Type w} [Field K] [Ring A] [Algebra K A]
+variable {K : Type u} {A : Type w} [CommRing K] [IsDomain K] [Ring A] [Algebra K A]
 
 /-- The difference of two commuting algebraic elements is algebraic. -/
 theorem isAlgebraic_sub {a b : A} (h : Commute a b) (ha : IsAlgebraic K a)
@@ -49,33 +53,81 @@ theorem isAlgebraic_sub {a b : A} (h : Commute a b) (ha : IsAlgebraic K a)
 
 end Commuting
 
-variable {K : Type u} {F : Type v} {A : Type w} [Field K] [Field F] [CharZero F] [Algebra K F]
-  [Ring A] [Algebra K A] [Algebra F A] [IsScalarTower K F A]
+variable {K : Type u} {F : Type v} {A : Type w} [CommRing K] [CommRing F] [Algebra K F]
+  [Ring A] [Algebra F A]
 
 variable (F) in
 /-- `x ↦ a x − x a`, as an `F`-linear operator. -/
 def adOp (a : A) : Module.End F A := LinearMap.mulLeft F a - LinearMap.mulRight F a
 
-omit [CharZero F] in
-/-- `t − T` is a unit when `p(T) = 0` and `p(t) ≠ 0`. -/
-theorem isUnit_algebraMap_sub {B : Type*} [Ring B] [Algebra F B] {T : B} {p : F[X]}
-    (hp : aeval T p = 0) {t : F} (ht : p.eval t ≠ 0) : IsUnit (algebraMap F B t - T) := by
-  by_contra h
-  have h1 := spectrum.subset_polynomial_aeval T p ⟨t, h, rfl⟩
-  rw [hp] at h1
-  exact h1 (by
-    change IsUnit (algebraMap F B (p.eval t) - 0)
-    rw [sub_zero]; exact (IsUnit.mk0 _ ht).map (algebraMap F B))
+/-- `t − T` is a unit when `p(T) = 0` and `p(t)` is a unit. -/
+theorem isUnit_algebraMap_sub {T : A} {p : F[X]} (hp : aeval T p = 0) {t : F}
+    (ht : IsUnit (p.eval t)) : IsUnit (algebraMap F A t - T) := by
+  obtain ⟨r, hr⟩ := X_sub_C_dvd_sub_C_eval (p := p) (a := t)
+  have h := congrArg (aeval T) hr
+  rw [map_sub, map_mul, map_sub, aeval_X, aeval_C, aeval_C, hp, zero_sub] at h
+  have hc : Commute (algebraMap F A t - T) (aeval T r) :=
+    (show Commute (algebraMap F A t) (aeval T r) from Algebra.commutes t _).sub_left
+      (by simpa using congrArg (aeval T) (mul_comm X r))
+  have e : (algebraMap F A t - T) * aeval T r = algebraMap F A (p.eval t) := by
+    rw [← neg_sub T, neg_mul, ← h, neg_neg]
+  exact (hc.isUnit_mul_iff.1 (e ▸ ht.map (algebraMap F A))).1
 
-/-- **`k − ad(c a)` is bijective** for `a` algebraic, `c` transcendental and `k ≥ 1`. -/
-theorem bijective_natCast_sub_ad_smul {c : F} (hc : Transcendental K c) {a : A}
-    (ha : IsAlgebraic K a) {k : ℕ} (hk : 0 < k) :
+/-- The homogenised value `Σ tᵢ kⁱ c^{n-i}` of a nonzero polynomial is a unit for `c` generic. -/
+theorem isUnit_eval_scaleRoots [IsDomain K] [CharZero K] [Nontrivial F] {c : F}
+    (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {p : K[X]} (hp : p ≠ 0) {k : ℕ} (hk : 0 < k) :
+    IsUnit (((p.map (algebraMap K F)).scaleRoots c).eval (k : F)) := by
+  have hl : p.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hp
+  have h1 : (algebraMap K F) p.leadingCoeff ≠ 0 := by
+    simpa using (hc (C p.leadingCoeff) (C_ne_zero.2 hl)).ne_zero
+  have h2 : (C : K →+* K[X]) p.leadingCoeff ≠ 0 := C_ne_zero.2 hl
+  -- the value is `q(c)` for `q = Σ tᵢ kⁱ X^{n-i}`
+  have e : aeval c (((p.map C).scaleRoots X).eval (k : K[X])) =
+      ((p.map (algebraMap K F)).scaleRoots c).eval (k : F) := by
+    have h3 : (aeval c : K[X] →ₐ[K] F).toRingHom (p.map C).leadingCoeff ≠ 0 := by
+      rw [leadingCoeff_map_of_leadingCoeff_ne_zero _ h2]
+      simpa using h1
+    have h4 := map_scaleRoots (p.map C) X (aeval c : K[X] →ₐ[K] F).toRingHom h3
+    have h5 : (p.map C).map (aeval c : K[X] →ₐ[K] F).toRingHom = p.map (algebraMap K F) := by
+      rw [Polynomial.map_map]
+      congr 1
+      ext x
+      simp
+    rw [h5] at h4
+    have h6 : (aeval c : K[X] →ₐ[K] F).toRingHom X = c := aeval_X c
+    rw [h6] at h4
+    rw [← h4]
+    exact (eval_natCast_map (aeval c : K[X] →ₐ[K] F).toRingHom _ k).symm
+  rw [← e]
+  refine hc _ fun h0 => ?_
+  -- its constant term is `t_n k^n`
+  have h7 := congrArg (evalRingHom (0 : K)) h0
+  have h8 : (evalRingHom (0 : K)) (p.map C).leadingCoeff ≠ 0 := by
+    rw [leadingCoeff_map_of_leadingCoeff_ne_zero _ h2]
+    simpa using hl
+  have h9 := map_scaleRoots (p.map C) X (evalRingHom (0 : K)) h8
+  have h10 : (p.map C).map (evalRingHom (0 : K)) = p := by
+    rw [Polynomial.map_map]
+    convert Polynomial.map_id
+    ext x
+    simp
+  rw [map_zero, ← eval_natCast_map, h9, h10] at h7
+  simp [scaleRoots_zero, hl, hk.ne'] at h7
+
+/-- **`k − ad(c a)` is bijective** for `a` killed by a nonzero polynomial over `K` and `c` generic. -/
+theorem bijective_natCast_sub_ad_smul [IsDomain K] [CharZero K] {c : F}
+    (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {a : A}
+    {p : K[X]} (hp : p ≠ 0) (h : aeval a (p.map (algebraMap K F)) = 0) {k : ℕ} (hk : 0 < k) :
     Function.Bijective fun x : A => (k : A) * x - (c • a * x - x * c • a) := by
-  have hc0 : c ≠ 0 := by rintro rfl; exact hc isAlgebraic_zero
+  rcases subsingleton_or_nontrivial F with hF | hF
+  · haveI := Module.subsingleton F A
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩
+  letI : Algebra K A := Algebra.compHom A (algebraMap K F)
+  haveI : IsScalarTower K F A := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  rw [aeval_map_algebraMap] at h
   have hL : IsAlgebraic K (LinearMap.mulLeft K a : Module.End K A) :=
-    ha.algHom (Algebra.lmul K A)
+    IsAlgebraic.algHom (Algebra.lmul K A) ⟨p, hp, h⟩
   have hR : IsAlgebraic K (LinearMap.mulRight K a : Module.End K A) := by
-    obtain ⟨p, hp, e⟩ := ha
     refine ⟨p, hp, LinearMap.ext fun x => ?_⟩
     have key : ∀ q : K[X], aeval (LinearMap.mulRight K a : Module.End K A) q x = x * aeval a q := by
       intro q
@@ -88,12 +140,12 @@ theorem bijective_natCast_sub_ad_smul {c : F} (hc : Transcendental K c) {a : A}
           | succ n ih => rw [pow_succ', Module.End.mul_apply, ih, pow_succ, ← mul_assoc]; rfl
         rw [aeval_monomial, aeval_monomial, Module.End.mul_apply, hpow,
           Module.algebraMap_end_apply, ← Algebra.smul_def, mul_smul_comm]
-    rw [key, e, mul_zero]; rfl
+    rw [key, h, mul_zero]; rfl
   have hLR : Commute (LinearMap.mulLeft K a : Module.End K A) (LinearMap.mulRight K a) :=
     LinearMap.ext fun x => (mul_assoc a x a).symm
-  obtain ⟨p, hp, e⟩ := isAlgebraic_sub hLR hL hR
+  obtain ⟨T, hT0, e⟩ := isAlgebraic_sub hLR hL hR
   -- the same polynomial kills `ad a` over `F`
-  have hT : aeval (adOp F a) (p.map (algebraMap K F)) = 0 := by
+  have hT : aeval (adOp F a) (T.map (algebraMap K F)) = 0 := by
     rw [aeval_map_algebraMap]
     refine LinearMap.ext fun x => ?_
     have key : ∀ q : K[X], aeval (adOp F a) q x =
@@ -112,36 +164,18 @@ theorem bijective_natCast_sub_ad_smul {c : F} (hc : Transcendental K c) {a : A}
           Module.algebraMap_end_apply]
         rfl
     rw [key, e]; rfl
-  have hk0 : (k : F) ≠ 0 := Nat.cast_ne_zero.2 hk.ne'
-  have ht : (p.map (algebraMap K F)).eval ((k : F) / c) ≠ 0 := by
-    rw [eval_map_algebraMap]
-    intro h
-    apply hc
-    have h1 : IsAlgebraic K ((k : F) / c) := ⟨p, hp, h⟩
-    have h2 : IsAlgebraic K (k : F) := isAlgebraic_nat k
-    have := h2.mul h1.inv
-    rwa [inv_div, mul_div_cancel₀ _ hk0] at this
-  have hu := isUnit_algebraMap_sub hT ht
-  have hu' := ((IsUnit.mk0 c hc0).map (algebraMap F (Module.End F A))).mul hu
-  rw [Module.End.isUnit_iff] at hu'
-  convert hu' using 1
+  have hP := scaleRoots_aeval_eq_zero (r := c) hT
+  have hu := (Module.End.isUnit_iff _).1
+    (isUnit_algebraMap_sub hP (isUnit_eval_scaleRoots hc hT0 hk))
+  convert hu using 1
   funext x
-  change (k : A) * x - (c • a * x - x * c • a) = c • (((k : F) / c) • x - (a * x - x * a))
-  rw [smul_sub, smul_smul, mul_div_cancel₀ _ hc0, smul_sub, smul_mul_assoc, mul_smul_comm,
-    Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
+  change (k : A) * x - (c • a * x - x * c • a) = (k : F) • x - c • (a * x - x * a)
+  rw [smul_sub, smul_mul_assoc, mul_smul_comm, Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
 
-omit [Algebra K A] [IsScalarTower K F A] in
-/-- The same, for an element of an `F`-algebra killed by a nonzero polynomial over `K`. -/
-theorem bijective_natCast_sub_ad_smul_of_aeval {c : F} (hc : Transcendental K c) {a : A}
-    {p : K[X]} (hp : p ≠ 0) (h : aeval a (p.map (algebraMap K F)) = 0) {k : ℕ} (hk : 0 < k) :
-    Function.Bijective fun x : A => (k : A) * x - (c • a * x - x * c • a) := by
-  letI : Algebra K A := Algebra.compHom A (algebraMap K F)
-  haveI : IsScalarTower K F A := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  exact bijective_natCast_sub_ad_smul hc ⟨p, hp, by rwa [aeval_map_algebraMap] at h⟩ hk
+variable {B D : Type*} [Ring B] [Algebra F B] [Ring D] [Algebra F D]
 
-omit [CharZero F] [Algebra K A] [IsScalarTower K F A] in
 /-- A pair of algebraic elements is algebraic. -/
-theorem aeval_prodMk {B : Type*} [Ring B] [Algebra F B] {a : A} {b : B} {p q : K[X]}
+theorem aeval_prodMk {a : A} {b : B} {p q : K[X]}
     (h : aeval a (p.map (algebraMap K F)) = 0) (h' : aeval b (q.map (algebraMap K F)) = 0) :
     aeval (a, b) ((p * q).map (algebraMap K F)) = 0 := by
   have e1 := aeval_algHom_apply (AlgHom.fst F A B) (a, b) ((p * q).map (algebraMap K F))
@@ -152,10 +186,8 @@ theorem aeval_prodMk {B : Type*} [Ring B] [Algebra F B] {a : A} {b : B} {p q : K
   · change aeval b _ = 0
     rw [Polynomial.map_mul, map_mul, h', mul_zero]
 
-omit [CharZero F] [Algebra K A] [IsScalarTower K F A] in
 /-- The image of a pair of algebraic elements under a map of algebras is algebraic. -/
-theorem aeval_pair {B D : Type*} [Ring B] [Algebra F B] [Ring D] [Algebra F D]
-    (φ : A × B →ₐ[F] D) {a : A} {b : B} {p q : K[X]}
+theorem aeval_pair (φ : A × B →ₐ[F] D) {a : A} {b : B} {p q : K[X]}
     (h : aeval a (p.map (algebraMap K F)) = 0) (h' : aeval b (q.map (algebraMap K F)) = 0) :
     aeval (φ (a, b)) ((p * q).map (algebraMap K F)) = 0 := by
   rw [aeval_algHom_apply, aeval_prodMk h h', map_zero]
