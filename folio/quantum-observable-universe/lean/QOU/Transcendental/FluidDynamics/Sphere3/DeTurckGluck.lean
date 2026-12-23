@@ -11,6 +11,11 @@ volume and the volume of its balls (`S3.vol_ball`), the parallel transport along
 Biot–Savart operator holds on it: on a compact set of the volume of a ball of radius `R ≤ π`, the norm
 is at most `(2 (1 - cos R) + (π - R) sin R)/π`.
 
+The bound itself holds for every `ConstCurvature3Space`: it uses only that the transport is by
+isometries, that the distance has unit gradient, and the volumes of balls. What makes it a statement
+about the Biot–Savart operator of this space is that `biotSavartM` is built from this transport and
+this gradient, which `S3.transport_parallel` and `S3.hasDerivAt_dist` identify.
+
 -- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
 -/
 

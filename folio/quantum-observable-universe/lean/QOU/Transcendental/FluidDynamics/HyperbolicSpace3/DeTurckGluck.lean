@@ -11,6 +11,11 @@ parallel transport along geodesics (`H3.transport_parallel`) and the gradient of
 (`H3.hasDerivAt_dist`). So the bound for the Biot–Savart operator holds on it: on a compact set of the
 volume of a ball of radius `R`, the norm is at most `sinh R`.
 
+The bound itself holds for every `ConstCurvature3Space`: it uses only that the transport is by
+isometries, that the distance has unit gradient, and the volumes of balls. What makes it a statement
+about the Biot–Savart operator of this space is that `biotSavartM` is built from this transport and
+this gradient, which `H3.transport_parallel` and `H3.hasDerivAt_dist` identify.
+
 -- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
 -/
 
