@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-e5cdx0-markov/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-e5cdx0-markov/_build-record.json"
+      },
+      "slug": "claude-project-thread-e5cdx0-markov",
+      "branch": "claude/project-thread-e5cdx0-markov",
+      "commit": "65b301fe4727054de6dedf752d73aaad291507c6",
+      "builtAt": "2026-12-23T12:15:54Z",
+      "pr": 18180,
+      "title": "Full proofs of Markov's and Alexander's theorems"
+    },
+    {
       "@id": "./claude-project-thread-ulzdgk/",
       "@type": [
         "prov:Entity",
@@ -16,8 +32,8 @@
       },
       "slug": "claude-project-thread-ulzdgk",
       "branch": "claude/project-thread-ulzdgk",
-      "commit": "d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2",
-      "builtAt": "2026-12-23T10:18:33Z",
+      "commit": "cc6509b73241486e2a3b04e78a905d4a260bc8db",
+      "builtAt": "2026-12-23T11:56:55Z",
       "pr": 18094,
       "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
     },
