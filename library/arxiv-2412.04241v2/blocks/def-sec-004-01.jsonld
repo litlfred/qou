@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "In-paper definition in sections/sec-004-14-the-habiro-ring-of-a-number-field.md",
     "claim_id": "arxiv-2412.04241v2#definition:1.1",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

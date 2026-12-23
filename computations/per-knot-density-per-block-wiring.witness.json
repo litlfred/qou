@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-07T10:32:50.551287+00:00",
-  "commitSha": "e0fa8d7e50029b30e2e972daf610417359aee37d",
+  "computedAt": "2026-12-22T22:12:52.457135+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "discipline_gate_per_block_reproduces_production",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "per-knot-density-per-block-wiring",
   "scriptFile": "per_knot_density_per_block_wiring.py",
   "scriptHash": "1773c9c962a6",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -68,8 +69,8 @@
         "geom_leading": "746.41800759796713899",
         "per_knot_density_per_block": "354.64821321835885568",
         "m_per_block_MeV": "181.22486481866476309",
-        "codata_MeV": "939.56542179",
-        "rel_err_per_block": "-0.807118418137"
+        "codata_MeV": "939.56542194",
+        "rel_err_per_block": "-0.807118418168"
       }
     },
     "linking_weight_h_series": {
@@ -86,10 +87,10 @@
       "neutron": "5.3306693065172691243"
     },
     "production_m_avg_MeV": "966.04982446659753566",
-    "production_gap_pct": "2.88960772106",
+    "production_gap_pct": "2.88960771284",
     "per_block_m_avg_MeV": "210.63128026762945551",
-    "per_block_gap_pct": "-77.566612765",
-    "recovered_fraction_pct": "-2584.33020163"
+    "per_block_gap_pct": "-77.5666127668",
+    "recovered_fraction_pct": "-2584.33020933"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
