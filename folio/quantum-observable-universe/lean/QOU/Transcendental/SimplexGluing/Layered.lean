@@ -39,7 +39,7 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
     ∃ (h : Glue.Space (E 0) ℝ 2 → ℝ) (J : ℕ → Point (Fin 4) ℝ 2 → Glue.Space (E 0) ℝ 2 × ℝ)
       (L : ℕ → S → Point (Fin 3) ℝ 2 → Glue.Space (E 0) ℝ 2 × ℝ)
       (Φ : Glue.Space (E 0) ℝ 2 × ℝ → X),
-      Continuous h ∧ (∀ i < N, Continuous (J i)) ∧ ContinuousOn Φ {x | 0 ≤ x.2 ∧ x.2 ≤ h x.1} ∧
+      Continuous h ∧ (∀ z, 0 ≤ h z) ∧ (∀ i < N, Continuous (J i)) ∧ ContinuousOn Φ {x | 0 ≤ x.2 ∧ x.2 ≤ h x.1} ∧
       (∀ x, (0 ≤ x.2 ∧ x.2 ≤ h x.1) ↔ ∃ i < N, ∃ p, J i p = x) ∧
       (∀ i < N, FlipMaps (f i) (g i) (J i) (fun s a => L i s (a.map (ρ i s))) (L (i + 1))) ∧
       (∀ s a, L 0 s a = (Glue.pt (E 0) s a, 0)) ∧ (∀ s a, (L N s a).2 = h (L N s a).1) ∧
@@ -238,7 +238,8 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
     · exact (h2 z fun p hp => hz ⟨p, hp⟩).ge
   refine ⟨fun z => ∑ j ∈ Finset.range N, H j z,
     fun i p => (q i p, ∑ j ∈ Finset.range i, H j (q i p) + min (p.coord 2) (p.coord 3)),
-    fun i s a => (μ i s a, ∑ j ∈ Finset.range i, H j (μ i s a)), Φ, cH N le_rfl, fun i hi => ?_, p1,
+    fun i s a => (μ i s a, ∑ j ∈ Finset.range i, H j (μ i s a)), Φ, cH N le_rfl,
+    fun z => Finset.sum_nonneg fun j hj => H0 j (Finset.mem_range.1 hj) z, fun i hi => ?_, p1,
     fun x => ⟨fun h => p5 x h.1 h.2, ?_⟩, fun i hi => ?_, fun s a => rfl, fun s a => rfl,
     (hP N le_rfl).1, (hP N le_rfl).2.2, (hP N le_rfl).2.1, p2, fun s a => ?_, fun s a => ?_⟩
   · have hc := (hQ i hi).1.continuous

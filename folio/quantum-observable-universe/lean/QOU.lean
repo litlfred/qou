@@ -1923,6 +1923,7 @@ import QOU.Transcendental.SimplexGluing.Isotopy
 import QOU.Transcendental.SimplexGluing.SurfaceFlip
 import QOU.Transcendental.SimplexGluing.Stack
 import QOU.Transcendental.SimplexGluing.Layered
+import QOU.Transcendental.SimplexGluing.Folded
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
