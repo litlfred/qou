@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-22T23:32:00Z
+updated_at: 2026-12-23T01:10:00Z
 parent: qou-g7f9
 ---
 
@@ -20,15 +20,15 @@ All in Lean, no sorry, no new axioms, stated as generally as they hold, compatib
 - [x] H^n(L, K, S; M) for any Lie algebra over any commutative ring, any module, relative to a subalgebra K and symmetries S (a group action, for instance), with functoriality.
 - [x] Symmetric pair L = K + P, trivial coefficients: the relative differential is zero and H^n is the module of K- and S-invariant alternating maps P^n -> M. Any commutative ring.
 - [x] gl(V)-invariant multilinear maps End(V)^n -> M for n <= rank V are exactly the combinations of the n! trace monomials, uniquely. Any commutative ring.
-- [ ] The trace monomial of a permutation is the product over its cycles of traces of products.
+- Dropped (the lead needs dimensions only): the trace monomial of a permutation as a product over its cycles.
 - [x] Alternating invariants in the stable range: one for each partition of n into distinct odd parts (as a module, any commutative ring, coefficients without 2-torsion).
-- [ ] The product: the exterior algebra on classes of degree 1, 3, 5, ..., and its generators.
+- Dropped (the lead needs dimensions only, Milnor-Moore gives the ranks): the cup product and named generators.
 - [x] Complex place, as a module: H^n(gl_N(C), u(N), U(N); M) for n <= N and a complex M is the functions from the partitions of n into distinct odd parts to M. Proved for the fixed points of any semilinear Lie involution over a quadratic ring extension.
-- [ ] Complex place with real coefficients.
-- [ ] Orthogonal invariants of symmetric endomorphisms in the stable range.
-- [ ] Real place: gl_N(R) relative to O(N). Generators in degrees 1, 5, 9, ...
-- [ ] Stability: restriction along gl_N -> gl_{N+1} is an isomorphism in the stable range and respects the generators.
-- [ ] Product formula for (prod g_v, prod K_v), and the passage to g^1, the kernel of the weighted sum of traces (asked for by the lead thread).
+- Not needed: complex place with real coefficients (the lead works with coefficients C).
+- [x] Orthogonal invariants of symmetric endomorphisms in the stable range.
+- [x] Real place: gl_N(R) relative to O(N), as a module: partitions of n into distinct parts congruent to 1 mod 4.
+- [x] Stability: restriction along gl_N -> gl_{N+1} is an isomorphism in the stable range.
+- [x] Product formula for (prod g_v, prod K_v), and the passage to g^1, the kernel of the weighted sum of traces (asked for by the lead thread).
 
 ## 2026-12-22 — first slice
 
@@ -43,3 +43,14 @@ Plan for the real place, over any commutative ring with 2 invertible, n <= rank 
 2. For labels (p, q) with all fibres 0 or 2, Hall's theorem picks one endpoint of each edge injectively, so after flips q = p o sigma.
 3. c(sigma) = f(S(e a, e sigma a)), S(i,j) = E_ij + E_ji, is a sign-twisted class function that does not change when single cycles are inverted. Inverting a cycle of length k = 3 mod 4 is conjugation by an odd permutation, so those vanish.
 4. Restricting the gl-invariants to symmetric endomorphisms gives c(sigma) = 2^(number of cycles) m(sigma), hence surjectivity.
+
+## 2026-12-23 — slices 6 to 10 (head 96af1a592b), the interface the lead asked for
+
+Final statements, in `QOU/Transcendental/MathlibExt/LieCohomologyPlaces/`, for finitely many real spaces V v and complex spaces W w of dimension at least N, coefficients in a finite-dimensional complex vector space M with trivial action, all n <= N:
+
+- `finrank_relCohomology_places` (`Dimension.lean`): dim_C H^n(g, K; M) = coeff n (placesSeries r1 r2 N) * dim_C M, with placesSeries = (prod_i (1 + X^(4i+1)))^r1 (prod_i (1 + X^(2i+1)))^r2.
+- `finrank_relCohomology_normOne` (`NormOne.lean`): the same for g^1, the kernel of sum tr X_v + 2 sum Re tr Y_w, with normOneSeries = (1+X)^(r1+r2-1) (prod_i (1 + X^(4i+5)))^r1 (prod_i (1 + X^(2i+3)))^r2. Needs N > 0 and at least one place.
+
+Both also give finite dimension. The algebra behind them is in `MathlibExt/LieCohomology/`: `Kunneth`, `KunnethInvariants`, `PairCount`, `ProductPair`, `UnimodularPair` (splitting off a trace form, any commutative ring), `PairDimension`, `PartitionSeries`, `PlaceCount`, `TraceForm`; stability in `Stability`. Axioms: propext, Classical.choice, Quot.sound. Lint and KG check pass.
+
+What is left: the pull request, which waits for the owner's card.
