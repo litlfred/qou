@@ -3543,6 +3543,7 @@ import QOU.Transcendental.MathlibExt.BostConnes.Mean
 import QOU.Transcendental.MathlibExt.BostConnes.Bounded
 import QOU.Transcendental.MathlibExt.BostConnes.Weighted
 import QOU.Transcendental.MathlibExt.BostConnes.Faithful
+import QOU.Transcendental.MathlibExt.BostConnes.Factor
 import QOU.Transcendental.MathlibExt.BostConnes.Reduced
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchDataReflectionSum

@@ -1,11 +1,13 @@
 import QOU.Transcendental.MathlibExt.BostConnes.TypeOne
+import QOU.Transcendental.MathlibExt.BostConnes.Factor
 import QOU.Transcendental.MathlibExt.BostConnes.GNSUnique
 
 /-!
 # Bost–Connes, Theorem 5
 
 The theorem for the C*-dynamical system (`bostConnesThm5_cstar`), and the type of the factors for `β > 1`
-(`bostConnesThm5_typeOne`). The type `III_1` of the factor for `β ≤ 1` is not treated.
+(`bostConnesThm5_typeOne`). For `β ≤ 1` the KMS state generates a factor (`bostConnesThm5_factor`); that its type is
+`III_1` is not proved here.
 
 The C*-algebra here is the universal one, the completion of the Hecke algebra in all of its states. Bost and
 Connes take the reduced one, the closure of the convolution operators on `ℓ²(Γ₀\Γ)`. The two agree
@@ -61,13 +63,27 @@ theorem bostConnesThm5_cstar :
 representation `π` on `ℓ²(ℕ*; ℓ²(ℕ*))` with cyclic unit vector `ω`. Such a representation is unique up to a unitary
 (`exists_unitary_of_cyclic`), so `π` is the GNS representation of `φ`. The von Neumann algebra `π(A)''` is the image of
 `B(ℓ²(ℕ*))` under the injective `*`-homomorphism `ample` (`ample_injective`) that lets an operator act on every
-summand. Since `ℓ²(ℕ*)` has infinite dimension (`not_finiteDimensional_fock`), this is a factor of type `I_∞`. The type
-`III_1` factor for `β ≤ 1` is not treated. -/
+summand. Since `ℓ²(ℕ*)` has infinite dimension (`not_finiteDimensional_fock`), this is a factor of type `I_∞`. The factor
+for `β ≤ 1` is `bostConnesThm5_factor`. -/
 theorem bostConnesThm5_typeOne {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ : IsEvolution heckeBasis.isBdd muH eH σ) {β : ℝ}
     (hβ : 1 < β) {φ : CHecke →L[ℂ] ℂ} (hφ : φ ∈ (kmsStatesCStar σ β).extremePoints ℝ) :
     ∃ (π : CHecke →⋆ₐ[ℂ] (Mult ℕ+ Fock →L[ℂ] Mult ℕ+ Fock)) (ω : Mult ℕ+ Fock), ‖ω‖ = 1 ∧
       (∀ x, φ x = inner ℂ ω (π x ω)) ∧ Dense (Set.range fun x => π x ω) ∧
       (Set.range π).centralizer.centralizer = Set.range (ample ℕ+ Fock) :=
   typeOne_of_extreme heckeBasis bostConnesProp18_heckeQ hσ hβ hφ
+
+/-- **Bost–Connes, Theorem 5, the factor for `β ≤ 1`.** The KMS_β state `φ` has a cyclic representation `(π, ω)`, and
+for every such representation the von Neumann algebra `π(A)''` is a factor: its centre consists of the scalars. That
+the type is `III_1` is not proved here. -/
+theorem bostConnesThm5_factor {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ : IsEvolution heckeBasis.isBdd muH eH σ) {β : ℝ}
+    (h0 : 0 < β) (h1 : β ≤ 1) {φ : CHecke →L[ℂ] ℂ} (hφ : φ ∈ kmsStatesCStar σ β) :
+    (∃ (K : Submodule ℂ (Hil HeckeQ)) (_ : CompleteSpace K) (π : CHecke →⋆ₐ[ℂ] (K →L[ℂ] K)) (ω : K),
+      (∀ x, φ x = inner ℂ ω (π x ω)) ∧ Dense (Set.range fun x => π x ω)) ∧
+    ∀ {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+      (π : CHecke →⋆ₐ[ℂ] (K →L[ℂ] K)) (ω : K), (∀ x, φ x = inner ℂ ω (π x ω)) →
+      Dense (Set.range fun x => π x ω) →
+      (Set.range π).centralizer.centralizer ∩ (Set.range π).centralizer = Set.range fun c : ℂ => c • 1 :=
+  And.intro (exists_gns hφ.1 hφ.2.1) fun _ _ hω hd => centre_of_unique hσ heckeBasis h0 hφ
+    (fun _ hψ => (existsUnique_kmsCStar hσ heckeBasis h0 (bostConnesThm5.1 β h0 h1)).unique hψ hφ) hω hd
 
 end BostConnes
