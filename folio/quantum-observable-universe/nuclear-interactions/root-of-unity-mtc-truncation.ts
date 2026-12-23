@@ -9,6 +9,7 @@ export default conjecture({
     "def:observable-mtc",
     "prop:observable-mtc-modular",
     "prop:observable-mtc-verlinde",
+    "prop:hecke-simple-modules-restricted",
   ],
   cites: [
     "kitaev2006",
@@ -27,6 +28,7 @@ export default conjecture({
     "tilting-modules",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The labelling of the simple modules in item 1 now points at prop:hecke-simple-modules-restricted, proved in Lean; the crystal structure on the labels stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Item 2 at q = e^{πi/ℓ} now points at the proofs merged in PR 18092 (TLGluedModularRoot, TLGluedFusion) instead of being only cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-15", body: "Restated (owner card \"All six as proposed\", 2026-12-15; issue #14952; answers the audit verdict FALSE of 2026-11-28): the simple H_n(q)-modules at a root of unity are labelled by e-restricted partitions (Ariki 2007 survey Thms 3.27, 3.31; Kleshchev's labelling, the transpose of Dipper–James's e-regular one), and the modular category is the tilting-module quotient of U_q(sl_2) (Andersen 1992; Bakalov–Kirillov 2001 §3.3); both are stated as cited items. The conjecture is now only the identification of its simple objects with the aether anyons. The lean.ref to the old stub carrier is dropped. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/." },
     { kind: "deprecated", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE (as stated). Simple H_n(q)-modules at q of order e are labelled by e-restricted partitions (Dipper–James), not by partitions with at most k−1 columns: n = 4, k = 2 gives 2 simples ((1⁴), (2,1,1)) against 1 partition. Module categories of cyclotomic KLR algebras are not modular tensor categories; Bakalov–Kirillov's MTCs come from quantum-group tilting modules modulo negligibles.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },

@@ -128,7 +128,7 @@ open GeomBraid (lvl one_le_lvl lvl_injective)
 /-- **The nested hexagons are an edge system.** -/
 theorem edgeSystem_hex {m : ℝ} {x : Fin n → ℝ} (hm : 0 ≤ m) (hx : ∀ q, 0 < x q)
     (hX : ∀ q, x q < lvl q + m) :
-    EdgeSystem (fun i : Fin n × Fin 6 => hexV (lvl i.1) (x i.1) (lvl i.1 + m) i.2)
+    EdgeSystem ℝ (fun i : Fin n × Fin 6 => hexV (lvl i.1) (x i.1) (lvl i.1 + m) i.2)
       (fun i => hexV (lvl i.1) (x i.1) (lvl i.1 + m) (i.2 + 1)) where
   inj := by
     rintro ⟨q, i⟩ ⟨q', j⟩ u v hu hv h
@@ -192,7 +192,7 @@ theorem deltaEquiv_straight_one (n : ℕ) :
       · exact ⟨i, rfl⟩
     · rintro ⟨i, rfl⟩
       exact ⟨Sum.inr i, rfl⟩
-  have Es : EdgeSystem (fun i : Fin n × Fin 5 => rotV 0 1 0 (lvl i.1) i.2)
+  have Es : EdgeSystem ℝ (fun i : Fin n × Fin 5 => rotV 0 1 0 (lvl i.1) i.2)
       (fun i : Fin n × Fin 5 => rotV 0 1 0 (lvl i.1) (i.2 + 1)) :=
   { inj := by
       rintro ⟨q, i⟩ ⟨q', j⟩ u v hu hv h
