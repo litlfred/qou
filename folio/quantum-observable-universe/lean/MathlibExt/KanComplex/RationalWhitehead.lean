@@ -5,7 +5,7 @@ import MathlibExt.TorsionIso
 /-!
 # The rational Whitehead theorem
 
-Let `k` be a commutative semisimple `ℚ`-algebra and let `f : X ⟶ Y` be a map of simply connected Kan
+Let `k` be a commutative `ℚ`-algebra and let `f : X ⟶ Y` be a map of simply connected Kan
 complexes. If `f` is an isomorphism on homology with coefficients `k`, then it is an isomorphism
 `k ⊗ π_j(X) → k ⊗ π_j(Y)` for all `j ≥ 2` (`SSet.bijective_pi_of_homology`).
 
@@ -47,7 +47,7 @@ theorem killedMap_base : (killedMap f x n).app _ (killed.base x n) = killed.base
   Subtype.ext (Prod.ext rfl (funext fun _ => map_one _))
 
 /-- **The map of the total spaces is an isomorphism on homology.** -/
-theorem bijective_killedMap [Algebra ℚ k] [IsSemisimpleRing k]
+theorem bijective_killedMap [Algebra ℚ k] [SSet.SplitChains k]
     (h : (KanPi.map f x (n + 1)).IsTorsionIso) (hf : ∀ m, Function.Bijective (hm ((chains k).map f) m))
     (m : ℕ) : Function.Bijective (hm ((chains k).map (killedMap f x n)) m) :=
   (killed.isPrincipal_proj x n).bijective_of_quotient (killedMap f x n) f rfl
@@ -94,7 +94,7 @@ theorem isTorsionIso_of_hurewicz [Algebra ℚ k] [Nontrivial k] (hX : IsConnecte
   exact funext fun t => (homologyMap_hurewiczTensor k x n f t).symm
 
 /-- The statement in the form for the induction on `d`. -/
-theorem isTorsionIso_aux [Algebra ℚ k] [IsSemisimpleRing k] [Nontrivial k] (d : ℕ) :
+theorem isTorsionIso_aux [Algebra ℚ k] [SSet.SplitChains k] [Nontrivial k] (d : ℕ) :
     ∀ (n : ℕ) {X Y : SSet.{u}} [HornFilling X] [HornFilling Y] (f : X ⟶ Y) (x : X _⦋0⦌),
       IsConnectedAt x → IsConnectedAt (f.app _ x) → (∀ i ≤ n, Subsingleton (KanPi x i)) →
       (∀ i ≤ n, Subsingleton (KanPi (f.app _ x) i)) →
@@ -158,10 +158,10 @@ theorem isTorsionIso_aux [Algebra ℚ k] [IsSemisimpleRing k] [Nontrivial k] (d 
     · rw [killedMap_base]
       exact fun i hi => killed.subsingleton_pi hi
 
-variable [Algebra ℚ k] [IsSemisimpleRing k]
+variable [Algebra ℚ k] [SSet.SplitChains k]
 
 /-- **The rational Whitehead theorem.** Let `f` be a map of simply connected Kan complexes that is an
-isomorphism on homology with coefficients in a nontrivial commutative semisimple `ℚ`-algebra. Then the
+isomorphism on homology with coefficients in a nontrivial commutative `ℚ`-algebra. Then the
 kernel and the cokernel of `f` on every homotopy group are torsion. -/
 theorem isTorsionIso_pi_of_homology [Nontrivial k] (hX : IsConnectedAt x) (hY : IsConnectedAt (f.app _ x))
     (h₁ : Subsingleton (KanPi x 0)) (h₂ : Subsingleton (KanPi (f.app _ x) 0))
