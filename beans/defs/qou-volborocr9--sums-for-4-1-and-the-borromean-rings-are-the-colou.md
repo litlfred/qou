@@ -1,0 +1,16 @@
+---
+# qou-volborocr9
+title: Sums for 4_1 and the Borromean rings are the coloured Jones invariants
+status: in-progress
+type: task
+priority: high
+created_at: 2026-12-23T21:30:38Z
+updated_at: 2026-12-23T21:30:38Z
+---
+
+Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight-borromean are the coloured Jones / Kashaev invariants at zeta_N, proved in Lean.
+
+## Done when
+- [ ] 4_1: closed braid (s1 s2^-1)^2, every colour, commutative ring; Kashaev's invariant; volume limit
+- [ ] B_3: coloured Jones from cables (Habiro 7.1), value at zeta_N, volume limit
+- [ ] B_3: cable definition = R-matrix definition, so the same for Kashaev's invariant of (s1 s2^-1)^3
