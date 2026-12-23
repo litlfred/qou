@@ -111,10 +111,10 @@ theorem lieDeriv_entries (ξ : 𝔤) :
   let c : ℂ →L[ℝ] ℂ := Complex.conjCLE
   refine ⟨lieDeriv_comp (p 0) ξ, lieDeriv_comp (p 1) ξ, ?_, ?_⟩
   · have : (fun u => (toSL2 u).c) = fun u => (-(c.comp (p 1))) (homeo u : ℂ²) :=
-      funext fun u => (toSL2_mem u).2
+      funext fun u => (isSU2.mem u).2
     rw [this]; exact lieDeriv_comp _ ξ
   · have : (fun u => (toSL2 u).d) = fun u => (c.comp (p 0)) (homeo u : ℂ²) :=
-      funext fun u => (toSL2_mem u).1
+      funext fun u => (isSU2.mem u).1
     rw [this]; exact lieDeriv_comp _ ξ
 
 /-- The matrix of an element of the Lie algebra of `SU(2)`: the entries of `u`, differentiated at
@@ -169,8 +169,8 @@ theorem entry_eq (u : SU₂) (i j : Fin 2) : u.1 i j = entryMap i j (homeo u : �
   fin_cases i <;> fin_cases j
   · rfl
   · rfl
-  · exact (toSL2_mem u).2
-  · exact (toSL2_mem u).1
+  · exact (isSU2.mem u).2
+  · exact (isSU2.mem u).1
 
 /-- The derivative at `u` of the matrix entry `(i, j)`, along `ζ`. -/
 noncomputable def dEntry (u : SU₂) (ζ : TangentSpace (𝓡 3) u) (i j : Fin 2) : ℂ :=
