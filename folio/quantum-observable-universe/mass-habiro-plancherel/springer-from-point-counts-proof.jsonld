@@ -15,7 +15,9 @@
   "title": "Proof: Springer's theorem for $GL_n$ from point counts",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-springer-from-point-counts",
-    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count"
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count",
+    "papers/quantum-observable-universe/blocks/thm-specht-module-recognition",
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-jordan-form-over-a-ring"
   ],
   "leanVerified": true,
   "text": "springer-from-point-counts-proof.md",

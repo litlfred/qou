@@ -5,7 +5,8 @@ import QOU.Transcendental.MathlibExt.SingularOpenMayerVietoris
 
 For a map `p : E → B` and a space `F`, call an open set `V ⊆ B` *good* (`Good`) when `V` and
 `p⁻¹(V)` have finite singular homology, bounded in some degree, and
-`χ(p⁻¹(V)) = χ(F) · χ(V)` from that degree on. If `A`, `B` and `A ∩ B` are good and `A`, `B`
+`ℓ(k) · χ(p⁻¹(V)) = χ(F) · χ(V)` from that degree on, where `ℓ(k)` is the length of the
+coefficient ring (`1` over a field). If `A`, `B` and `A ∩ B` are good and `A`, `B`
 are open, then `A ∪ B` is good (`Good.union`): apply Mayer–Vietoris
 (`MathlibExt.SingularOpenMayerVietoris.open_mayerVietoris`) in the base and, to the preimages,
 in the total space, and compare the two formulas term by term.
@@ -32,7 +33,8 @@ local notation "χ" => EulerCharExactSequence.eulerChar
 def Good (p : C(E, B)) (F : Type u) [TopologicalSpace F] (N : ℕ) (V : Set B) : Prop :=
   FinLen (cpx k V) ∧ FinLen (cpx k (p ⁻¹' V)) ∧ ∃ M, Bdd (cpx k V) M ∧
     Bdd (cpx k (p ⁻¹' V)) M ∧ ∀ M', M ≤ M' →
-      χ (cpx k (p ⁻¹' V)) M' = χ (fullCpx k (singular F)) N * χ (cpx k V) M'
+      EulerCharExactSequence.len (k := k) k * χ (cpx k (p ⁻¹' V)) M' =
+        χ (fullCpx k (singular F)) N * χ (cpx k V) M'
 
 /-- **The union of two good open sets with good intersection is good.** -/
 theorem Good.union {p : C(E, B)} {N : ℕ} {A B' : Set B} (hA : IsOpen A) (hB : IsOpen B')
@@ -52,9 +54,8 @@ theorem Good.union {p : C(E, B)} {N : ℕ} {A B' : Set B} (hA : IsOpen A) (hB : 
     (hB.preimage p.continuous) fEA fEB fEI (bEA.mono h1) (bEB.mono h2) (bEI.mono h3)
   refine ⟨f, by rw [preimage_union]; exact fE, M₀ + 1, b, by rw [preimage_union]; exact bE,
     fun M' hM' => ?_⟩
-  rw [preimage_union, hχE M' hM', hχ M' hM', hχA M' (by omega), hχB M' (by omega),
-    hχI M' (by omega)]
-  ring
+  rw [preimage_union, hχE M' hM', hχ M' hM']
+  linear_combination hχA M' (by omega) + hχB M' (by omega) - hχI M' (by omega)
 
 end MathlibExt.FibreEulerStep
 

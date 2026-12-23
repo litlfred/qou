@@ -150,7 +150,7 @@ def _run_main():
     da_at = dA_dL(mp.mpc(-1), mp.mpc(1))
     assertions.append({
         "name": "geometric_branch_L_eq_neg1_double_root_at_complete",
-        "computed": float(abs(a_at) + abs(da_at)),
+        "computed": mp.nstr(abs(a_at) + abs(da_at), 30),
         "expected": 0.0,
         "passed": bool(abs(a_at) < mp.mpf("1e-50") and abs(da_at) < mp.mpf("1e-50")),
         "tolerance": _tol(1e-50),
@@ -163,7 +163,7 @@ def _run_main():
     samples, closure = contour_v_samples(r, N)
     assertions.append({
         "name": "tracked_sqrt_branch_closes_single_valued",
-        "computed": float(closure),
+        "computed": mp.nstr(closure, 30),
         "expected": 0.0,
         "passed": bool(closure < mp.mpf("1e-40")),
         "tolerance": _tol(1e-40),
@@ -183,7 +183,7 @@ def _run_main():
     even_leak = max(abs(coeffs[0]), abs(coeffs[2]), abs(coeffs[4]), abs(coeffs[6]))
     assertions.append({
         "name": "even_v_coefficients_vanish_v_is_odd",
-        "computed": float(even_leak),
+        "computed": mp.nstr(even_leak, 30),
         "expected": 0.0,
         "passed": bool(even_leak < mp.mpf("1e-35")),
         "tolerance": _tol(1e-35),
@@ -290,7 +290,7 @@ def _run_main():
     print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}, default=_mpf_strict_json_default))
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: "
-              f"{a['computed']:.3e}")
+              f"{a['computed']}")
     print("  tau =", mp.nstr(tau, 25), "rec:", rec_tau)
     print("  v3  =", mp.nstr(v3, 25), "rec:", rec_v3)
     print("  ratio v3/(2tau) =", mp.nstr(ratio, 20))

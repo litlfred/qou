@@ -17,8 +17,9 @@ import f2c_gg_bond_links_probe as F2C  # noqa: E402  (q0, nucleon words)
 import mtower_fusion_engine as E  # noqa: E402  (F7)
 from flint import arb  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 mp = F2C.mp
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 Q0 = F2C.q
 KMAX = 3
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
@@ -111,7 +112,7 @@ def tau(k, q):
     return qi(k + 1, q) / qi(2, q) ** k
 
 
-def D_trunc(Rs, q):
+def D_partial_sum(Rs, q):
     f1 = fq(mp.mpf(1), q)
     return mp.fsum(tau(k, q) * (f1 - fq(1 / r, q)) for k, r in enumerate(Rs, start=1))
 
@@ -125,7 +126,7 @@ def run_q(q, K, label):
     f1 = fq(mp.mpf(1), q)
     out = []
     for KK in range(1, K + 1):
-        D = {w: D_trunc(R[w][:KK], q) for w in PAT}
+        D = {w: D_partial_sum(R[w][:KK], q) for w in PAT}
         rem = f1 * tail(KK, q)
         dnp = D["n"] - D["p"]
         out.append((KK, D, dnp, rem))

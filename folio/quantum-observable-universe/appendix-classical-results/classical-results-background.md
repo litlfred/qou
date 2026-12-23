@@ -4,7 +4,7 @@ Two kinds of classical mathematics appear in this paper. Results that a derivati
 
 **Kazhdan–Lusztig theory.** The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \cite{kazhdan-lusztig1979}, are used for the Borromean observable ([Borromean observable](#def:f-bor-borromean-observable)) and in the modular and positivity conjectures ([p-modular Hecke](#conj:on-p-modular-hecke), [haploid aether as a Q-system](#prop:haploid-aether-q-system)).
 
-**The Littlewood–Richardson rule.** Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \cite{macdonald1995}. The fusion process uses the rule in this form ([fusion process](#def:fusion-process), [double-magic fusion](#rem:diagrammatic-double-magic-lr-fusion-context)).
+**The Littlewood–Richardson rule.** Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \cite{macdonald1995}. The fusion process uses the rule in this form ([fusion process](#def:fusion-process)).
 
 **The Cauchy–Schwarz inequality.** For a positive state, $|\omega(a^*b)|^2 \le \omega(a^*a)\,\omega(b^*b)$ \cite{horn-johnson-2013}. It is used in the GNS embedding ([GNS embedding](#prf:algebraic-gns-embedding)) and in the Sobolev estimates of the fluid chapter ([spectral Sobolev](#prf:q-spectral-sobolev-sketch), [proof details](#rem:q-ns-proof-details)).
 

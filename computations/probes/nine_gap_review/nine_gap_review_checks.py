@@ -86,7 +86,8 @@ for kk in range(1, 5):   # kk copies of a, 5-kk of b
 check("A4b at most two distinct values on V(p1,p2,p3) forces 0 (2,3,5 invertible)", ok)
 
 # ---------- Part B (diagnostics only) ----------
-mp.dps = 30
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(30, mp.dps))
 q = +Q_MP; h = q - 1/q; hb = 1 - 1/q
 alpha = 1/mpf("137.035999177"); mpi = mpf("139.57039")
 print("B1 g_A: 5/4*[2]^2/4 =", mp.nstr(mpf(5)/4*(q+1/q)**2/4, 8), " doc's 5/4*(1+h^2/2) =", mp.nstr(mpf(5)/4*(1+h**2/2), 8))

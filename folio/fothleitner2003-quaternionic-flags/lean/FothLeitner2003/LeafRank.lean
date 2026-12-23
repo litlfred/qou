@@ -1,6 +1,5 @@
 import FothLeitner2003.BruhatQuatrissonBlocks
-import FothLeitner2003.RankClassification
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import FothLeitner2003.RankDomain
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
@@ -9,18 +8,25 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 `κ(g) = Ad_g Λ - Λ` is the right translate of the quatrisson form of `Sp(n)`. Let `g` be the
 rotation by `(c, s)` in the rows `i < j`, with `c s ≠ 0`. Then `Λ` splits as `ω_{ij}`, the sums
 `±(ω_{ir} ± ω_{jr})` over the other rows `r`, and terms fixed by `Ad_g`; so `κ(g)` is a sum of
-4-vectors on independent subspaces:
+4-vectors on independent summands:
 
 * one on the seven-dimensional span of `E^{ij}`, `S^{ij}` and the imaginary diagonal `H^{ij}`,
 * one on the eight-dimensional `V_{ir} ⊕ V_{jr}` for each `r`.
 
-Each has full rank (`contrSpan_xD`, `contrSpan_yW`), so `κ(g)` has rank `7 + 8 (n - 2)`
+Each has full rank (`full_xD`, `full_yW`), so `κ(g)` has rank `7 + 8 (n - 2)`
 (`rank_kappaR_rotG`), which is odd for every `n ≥ 2` (`exists_odd_rank`). Modulo the diagonal
 the first span drops to dimension four, and the image `ℵ` of `κ` has rank `4 + 8 (n - 2)`
 (`rank_alephR_rotG`). So Theorem 5.7 fails for every `n ≥ 3` and every pair of neighbouring rows
 (`theorem_5_7_as_printed`, `theorem_5_7_false`: erratum pair E5.3, adjudicated by the author
 2026-12-19; `LeavesErratum` is the case `n = 3` in coordinates). The rank is that of
-`RankClassification.rank`, the dimension of the image of contraction `⋀³ V* → V`.
+`RankClassification.rank`, the rank of the image of contraction `⋀³ V* → V`.
+
+The ground ring is any commutative ring in which the few numbers that occur (`2`, `c`, `s`,
+`1 + 3 s²`, `(c² - s²)³ - 1`) are nonzerodivisors. Two facts replace division: the image `W` of
+contraction contains a multiple `d V` by a nonzerodivisor (`Full`), which already forces its rank
+(`Full.finrank_eq`), and the frames have explicit left inverses, read off the matrix entries
+(`fr_left_inverse`, `frQ_left_inverse`). The conditions are needed: over `ℤ/4` with
+`c = 1`, `s = 2` and `n = 2` one has `c² + s² = 1` and `2 c s = 0`, and `κ(g) = 0`.
 
 -- Ref: [fothleitner2003] P. Foth, F. C. Leitner, quaternionic flag manifolds, §5, §7.
 -/
@@ -29,40 +35,16 @@ namespace FothLeitner2003.LeafRank
 
 open ExteriorAlgebra Quaternion
 open Matrix hiding map
-open RankClassification (contrVec contrSpan rank)
+open RankClassification (contrVec contrSpan rank contrVec_map contrVec_mem rank_map)
+open scoped nonZeroDivisors
 open BruhatQuatrisson
 
 /-! ### Rank and linear maps -/
 
 section General
 
-variable {K : Type*} [Field K] {V W : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W]
+variable {K : Type*} [CommRing K] {V W : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W]
   [Module K W]
-
-lemma cl_map (φ : V →ₗ[K] W) (d : Module.Dual K W) (x : ExteriorAlgebra K V) :
-    SchoutenLie.cl d (map φ x) = map φ (SchoutenLie.cl (d ∘ₗ φ) x) := by
-  have h : SchoutenLie.cl d ∘ₗ (map φ).toLinearMap =
-      (map φ).toLinearMap ∘ₗ SchoutenLie.cl (d ∘ₗ φ) := by
-    refine SchoutenLie.ext_ιMulti fun p v => ?_
-    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_apply_ιMulti]
-    rcases p with _ | p
-    · simp [SchoutenLie.cl_one]
-    · rw [SchoutenLie.cl_ιMulti, SchoutenLie.cl_ιMulti, map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_smul, map_apply_ιMulti]
-      rfl
-  exact LinearMap.congr_fun h x
-
-lemma contrVec_map (φ : V →ₗ[K] W) (x : ExteriorAlgebra K V) (α β γ : Module.Dual K W) :
-    contrVec (map φ x) α β γ = φ (contrVec x (α ∘ₗ φ) (β ∘ₗ φ) (γ ∘ₗ φ)) := by
-  change ιInv (SchoutenLie.cl γ (SchoutenLie.cl β (SchoutenLie.cl α (map φ x)))) = φ (ιInv
-    (SchoutenLie.cl (γ ∘ₗ φ) (SchoutenLie.cl (β ∘ₗ φ) (SchoutenLie.cl (α ∘ₗ φ) x))))
-  rw [cl_map, cl_map, cl_map]
-  exact LinearMap.congr_fun (ιInv_comp_map φ) _
-
-lemma contrVec_mem (x : ExteriorAlgebra K V) (α β γ : Module.Dual K V) :
-    contrVec x α β γ ∈ contrSpan x :=
-  Submodule.subset_span ⟨(α, β, γ), rfl⟩
 
 lemma contrVec_add (x y : ExteriorAlgebra K V) (α β γ : Module.Dual K V) :
     contrVec (x + y) α β γ = contrVec x α β γ + contrVec y α β γ := by
@@ -84,37 +66,36 @@ lemma contrVec_zero (x : ExteriorAlgebra K V) (β γ : Module.Dual K V) :
     contrVec x 0 β γ = 0 := by
   simp [contrVec]
 
-lemma contrSpan_smul {r : K} (hr : r ≠ 0) (x : ExteriorAlgebra K V) :
-    contrSpan (r • x) = contrSpan x := by
-  have h := contrVec_smul r x
-  apply le_antisymm
-  · refine Submodule.span_le.2 ?_
-    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
-    simp only [h]
-    exact Submodule.smul_mem _ _ (contrVec_mem _ _ _ _)
-  · refine Submodule.span_le.2 ?_
-    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
-    have := (contrSpan (r • x)).smul_mem r⁻¹ (contrVec_mem _ α β γ)
-    rwa [h, smul_smul, inv_mul_cancel₀ hr, one_smul] at this
+/-- `S` contains a multiple `d • V` of the module, `d` a nonzerodivisor. Over a field this means
+`S = ⊤`. -/
+def Full (S : Submodule K V) : Prop := ∃ d ∈ K⁰, ∀ v, d • v ∈ S
 
-/-- An injective linear map preserves the rank. -/
-theorem rank_map {φ : V →ₗ[K] W} (hφ : Function.Injective φ) (x : ExteriorAlgebra K V) :
-    rank (map φ x) = rank x := by
-  have h : contrSpan (map φ x) = (contrSpan x).map φ := by
-    apply le_antisymm
-    · refine Submodule.span_le.2 ?_
-      rintro _ ⟨⟨α, β, γ⟩, rfl⟩
-      simp only [contrVec_map]
-      exact Submodule.mem_map_of_mem (contrVec_mem _ _ _ _)
-    · rw [contrSpan, Submodule.map_span, Submodule.span_le]
-      rintro _ ⟨_, ⟨⟨α, β, γ⟩, rfl⟩, rfl⟩
-      obtain ⟨ψ, hψ⟩ := φ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 hφ)
-      have hd : ∀ d : Module.Dual K V, (d ∘ₗ ψ) ∘ₗ φ = d := fun d => by
-        rw [LinearMap.comp_assoc, hψ, LinearMap.comp_id]
-      have := contrVec_mem (map φ x) (α ∘ₗ ψ) (β ∘ₗ ψ) (γ ∘ₗ ψ)
-      rwa [contrVec_map, hd, hd, hd] at this
-  rw [rank, h, rank]
-  exact (Submodule.equivMapOfInjective φ hφ (contrSpan x)).finrank_eq.symm
+/-- A submodule that contains `d • V`, `d` a nonzerodivisor, has the rank of `V`: it lies between
+`V` and a copy of `V`. -/
+lemma Full.finrank_eq [Module.Free K V] {S : Submodule K V} (h : Full S) :
+    Module.finrank K S = Module.finrank K V := by
+  obtain ⟨d, hd, h⟩ := h
+  refine congrArg Cardinal.toNat (le_antisymm (Submodule.rank_le S) ?_)
+  refine LinearMap.rank_le_of_injective
+    ((LinearMap.lsmul K V d).codRestrict S h) fun a b hab => ?_
+  have h1 : d • a = d • b := congrArg Subtype.val hab
+  refine (Module.Free.chooseBasis K V).repr.injective (Finsupp.ext fun i => ?_)
+  have h2 := congrArg (fun v => (Module.Free.chooseBasis K V).repr v i) h1
+  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at h2
+  exact (mul_cancel_left_mem_nonZeroDivisors hd).1 h2
+
+lemma Full.smul {x : ExteriorAlgebra K V} (h : Full (contrSpan x)) {r : K} (hr : r ∈ K⁰) :
+    Full (contrSpan (r • x)) := by
+  obtain ⟨d, hd, h⟩ := h
+  refine ⟨r * d, Submonoid.mul_mem _ hr hd, fun v => ?_⟩
+  have h1 : contrSpan x ≤ (contrSpan (r • x)).comap (LinearMap.lsmul K V r) := by
+    refine Submodule.span_le.2 ?_
+    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
+    change r • contrVec x α β γ ∈ contrSpan (r • x)
+    rw [← contrVec_smul]
+    exact contrVec_mem _ _ _ _
+  rw [← smul_smul]
+  exact h1 (h v)
 
 /-- `det (α, β, γ)(x, y, z)`. -/
 def det3 (α β γ : Module.Dual K V) (x y z : V) : K :=
@@ -144,16 +125,18 @@ theorem contr_w4 (α β γ : Module.Dual K V) (a b c d : V) :
   module
 
 /-- A sum of multivectors of full rank on independent summands has full rank. -/
-theorem contrSpan_sum_eq_top {ι' : Type*} [Fintype ι'] [DecidableEq ι']
-    {x : ExteriorAlgebra K V} {y : ι' → ExteriorAlgebra K W} (hx : contrSpan x = ⊤)
-    (hy : ∀ r, contrSpan (y r) = ⊤) :
-    contrSpan (map (LinearMap.inl K V (ι' → W)) x +
-      ∑ r, map (LinearMap.inr K V (ι' → W) ∘ₗ LinearMap.single K (fun _ => W) r) (y r)) = ⊤ := by
+theorem full_sum {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    {x : ExteriorAlgebra K V} {y : ι' → ExteriorAlgebra K W} (hx : Full (contrSpan x))
+    (hy : ∀ r, Full (contrSpan (y r))) :
+    Full (contrSpan (map (LinearMap.inl K V (ι' → W)) x +
+      ∑ r, map (LinearMap.inr K V (ι' → W) ∘ₗ LinearMap.single K (fun _ => W) r) (y r))) := by
+  obtain ⟨d, hd, hx⟩ := hx
+  choose d' hd' hy using hy
   set z := map (LinearMap.inl K V (ι' → W)) x +
       ∑ r, map (LinearMap.inr K V (ι' → W) ∘ₗ LinearMap.single K (fun _ => W) r) (y r) with hz
-  have h1 : ∀ v : V, ((v, 0) : V × (ι' → W)) ∈ contrSpan z := by
-    have h : (⊤ : Submodule K V) ≤ (contrSpan z).comap (LinearMap.inl K V (ι' → W)) := by
-      rw [← hx, contrSpan, Submodule.span_le]
+  have h1 : ∀ v : V, ((d • v, 0) : V × (ι' → W)) ∈ contrSpan z := by
+    have h : contrSpan x ≤ (contrSpan z).comap (LinearMap.inl K V (ι' → W)) := by
+      refine Submodule.span_le.2 ?_
       rintro _ ⟨⟨α, β, γ⟩, rfl⟩
       have key : contrVec z (α ∘ₗ LinearMap.fst K V (ι' → W)) (β ∘ₗ LinearMap.fst K V (ι' → W))
           (γ ∘ₗ LinearMap.fst K V (ι' → W)) = LinearMap.inl K V (ι' → W) (contrVec x α β γ) := by
@@ -168,12 +151,12 @@ theorem contrSpan_sum_eq_top {ι' : Type*} [Fintype ι'] [DecidableEq ι']
       change _ ∈ contrSpan z
       rw [← key]
       exact contrVec_mem z _ _ _
-    exact fun v => h (Submodule.mem_top (x := v))
-  have h2 : ∀ (r : ι') (v : W), ((0, Pi.single r v) : V × (ι' → W)) ∈ contrSpan z := by
+    exact fun v => h (hx v)
+  have h2 : ∀ (r : ι') (v : W), ((0, Pi.single r (d' r • v)) : V × (ι' → W)) ∈ contrSpan z := by
     intro r
-    have h : (⊤ : Submodule K W) ≤ (contrSpan z).comap
+    have h : contrSpan (y r) ≤ (contrSpan z).comap
         (LinearMap.inr K V (ι' → W) ∘ₗ LinearMap.single K (fun _ => W) r) := by
-      rw [← hy r, contrSpan, Submodule.span_le]
+      refine Submodule.span_le.2 ?_
       rintro _ ⟨⟨α, β, γ⟩, rfl⟩
       let π : V × (ι' → W) →ₗ[K] W := LinearMap.proj r ∘ₗ LinearMap.snd K V (ι' → W)
       have hπ : ∀ d : Module.Dual K W, (d ∘ₗ π) ∘ₗ
@@ -195,14 +178,25 @@ theorem contrSpan_sum_eq_top {ι' : Type*} [Fintype ι'] [DecidableEq ι']
       change _ ∈ contrSpan z
       rw [← key]
       exact contrVec_mem z _ _ _
-    exact fun v => h (Submodule.mem_top (x := v))
-  refine eq_top_iff.2 fun ⟨v, w⟩ _ => ?_
-  have hs : ((v, w) : V × (ι' → W)) = (v, 0) + ∑ r, (0, Pi.single r (w r)) := by
+    exact fun v => h (hy r v)
+  refine ⟨d * ∏ r, d' r, Submonoid.mul_mem _ hd (Submonoid.prod_mem _ fun r _ => hd' r),
+    fun ⟨v, w⟩ => ?_⟩
+  have hs : (d * ∏ r, d' r) • ((v, w) : V × (ι' → W)) = (∏ r, d' r) • (d • v, 0) +
+      ∑ r, (d * ∏ r' ∈ Finset.univ.erase r, d' r') • (0, Pi.single r (d' r • w r)) := by
+    have h3 : ∀ r, d' r * ∏ r' ∈ Finset.univ.erase r, d' r' = ∏ r', d' r' := fun r =>
+      Finset.mul_prod_erase _ _ (Finset.mem_univ r)
     ext i
-    · simp [Prod.fst_sum]
-    · simp [Prod.snd_sum, Finset.sum_apply]
+    · simp [Prod.fst_sum, smul_smul, mul_comm]
+    · simp only [Prod.smul_snd, Prod.snd_add, Prod.snd_sum, Pi.add_apply, Finset.sum_apply,
+        Pi.smul_apply, Pi.zero_apply, smul_zero, zero_add]
+      rw [Finset.sum_eq_single i]
+      · rw [Pi.single_eq_same, smul_smul, ← h3 i]
+        congr 1; ring
+      · intro r _ hr; rw [Pi.single_eq_of_ne' hr, smul_zero]
+      · simp
   rw [hs]
-  exact add_mem (h1 v) (sum_mem fun r _ => h2 r _)
+  exact add_mem (Submodule.smul_mem _ _ (h1 v))
+    (sum_mem fun r _ => Submodule.smul_mem _ _ (h2 r _))
 
 end General
 
@@ -210,7 +204,7 @@ end General
 
 section Models
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Standard basis vector. -/
 def e {k : ℕ} (i : Fin k) : Fin k → K := Pi.single i 1
@@ -221,12 +215,16 @@ def ec {k : ℕ} (i : Fin k) : Module.Dual K (Fin k → K) := LinearMap.proj i
 lemma ec_e {k : ℕ} (i j : Fin k) : ec i (e j : Fin k → K) = if j = i then 1 else 0 := by
   simp [ec, e, Pi.single_apply, eq_comm]
 
-lemma eq_top_of_e {k : ℕ} (S : Submodule K (Fin k → K)) (h : ∀ i, e i ∈ S) : S = ⊤ := by
-  rw [eq_top_iff, ← (Pi.basisFun K (Fin k)).span_eq, Submodule.span_le]
-  rintro _ ⟨i, rfl⟩
-  have hb : (Pi.basisFun K (Fin k)) i = e i := by simp [e]
-  rw [hb]
-  exact h i
+lemma full_of_e {k : ℕ} {S : Submodule K (Fin k → K)} {d : K} (hd : d ∈ K⁰)
+    (h : ∀ i, d • e i ∈ S) : Full S := by
+  refine ⟨d, hd, fun v => ?_⟩
+  have h1 : (⊤ : Submodule K (Fin k → K)) ≤ S.comap (LinearMap.lsmul K (Fin k → K) d) := by
+    rw [← (Pi.basisFun K (Fin k)).span_eq, Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    have hb : (Pi.basisFun K (Fin k)) i = e i := by simp [e]
+    rw [hb]
+    exact h i
+  exact h1 (Submodule.mem_top (x := v))
 
 /-- The part of `κ` in `𝔰𝔭_2`: coordinates `0, …, 3` are `E, S_i, S_j, S_k`, and `4, 5, 6` are
 `H_i, H_j, H_k`. -/
@@ -249,70 +247,62 @@ local macro "contr_simp" d:ident : tactic =>
                add_zero, zero_add, sub_zero, zero_sub, neg_zero]
              module))
 
-theorem contrSpan_xD {a b : K} (hb : b ≠ 0) : contrSpan (xD a b) = ⊤ := by
+theorem full_xD {a b : K} (hb : b ∈ K⁰) : Full (contrSpan (xD a b)) := by
   set S := contrSpan (xD a b) with hS
   have mem : ∀ α β γ, contrVec (xD a b) α β γ ∈ S := contrVec_mem _
-  have hunit : ∀ (r : K) (v : Fin 7 → K), r ≠ 0 → r • v ∈ S → v ∈ S := fun r v hr h => by
-    simpa [smul_smul, inv_mul_cancel₀ hr] using S.smul_mem r⁻¹ h
-  have h0 : e 0 ∈ S := by
-    refine hunit (-b ^ 3) _ (neg_ne_zero.2 (pow_ne_zero 3 hb)) ?_
-    have h : contrVec (xD a b) (ec 4) (ec 5) (ec 6) = (-b ^ 3) • e 0 := by contr_simp xD
-    exact h ▸ mem _ _ _
-  have t1 : a • e 1 + b • e 4 ∈ S := by
-    refine hunit (b ^ 2) _ (pow_ne_zero 2 hb) ?_
+  have h0 : (b ^ 3) • e 0 ∈ S := by
+    have h : contrVec (xD a b) (ec 4) (ec 5) (ec 6) = -((b ^ 3) • e 0) := by contr_simp xD
+    exact S.neg_mem_iff.1 (h ▸ mem _ _ _)
+  have t1 : (b ^ 2) • (a • e 1 + b • e 4) ∈ S := by
     have h : contrVec (xD a b) (ec 0) (ec 5) (ec 6) = (b ^ 2) • (a • e 1 + b • e 4) := by
       contr_simp xD
     exact h ▸ mem _ _ _
-  have t2 : a • e 2 + b • e 5 ∈ S := by
-    refine hunit (-b ^ 2) _ (neg_ne_zero.2 (pow_ne_zero 2 hb)) ?_
-    have h : contrVec (xD a b) (ec 0) (ec 4) (ec 6) = (-b ^ 2) • (a • e 2 + b • e 5) := by
+  have t2 : (b ^ 2) • (a • e 2 + b • e 5) ∈ S := by
+    have h : contrVec (xD a b) (ec 0) (ec 4) (ec 6) = -((b ^ 2) • (a • e 2 + b • e 5)) := by
       contr_simp xD
-    exact h ▸ mem _ _ _
-  have t3 : a • e 3 + b • e 6 ∈ S := by
-    refine hunit (b ^ 2) _ (pow_ne_zero 2 hb) ?_
+    exact S.neg_mem_iff.1 (h ▸ mem _ _ _)
+  have t3 : (b ^ 2) • (a • e 3 + b • e 6) ∈ S := by
     have h : contrVec (xD a b) (ec 0) (ec 4) (ec 5) = (b ^ 2) • (a • e 3 + b • e 6) := by
       contr_simp xD
     exact h ▸ mem _ _ _
-  have h1 : e 1 ∈ S := by
+  -- `b² u = a² (b² t) - b² (a² t - u)` for `t = a u + b v`, then `b³ v = b² t - a (b² u)`.
+  have key : ∀ u v : Fin 7 → K, (b ^ 2) • (a • u + b • v) ∈ S →
+      (a ^ 2) • (a • u + b • v) - u ∈ S → (b ^ 3) • u ∈ S ∧ (b ^ 3) • v ∈ S := by
+    intro u v h1 h2
+    have h3 : (b ^ 2) • u ∈ S := by
+      have := S.sub_mem (S.smul_mem (a ^ 2) h1) (S.smul_mem (b ^ 2) h2)
+      convert this using 1; module
+    refine ⟨?_, ?_⟩
+    · convert S.smul_mem b h3 using 1; module
+    · convert S.sub_mem h1 (S.smul_mem a h3) using 1; module
+  obtain ⟨h1, h4⟩ := key _ _ t1 (by
     have h : contrVec (xD a b) (ec 0) (ec 2) (ec 3) =
         (a ^ 2) • (a • e 1 + b • e 4) - e 1 := by contr_simp xD
-    have := S.sub_mem (S.smul_mem (a ^ 2) t1) (h ▸ mem (ec 0) (ec 2) (ec 3))
-    simpa using this
-  have h2 : e 2 ∈ S := by
+    exact h ▸ mem _ _ _)
+  obtain ⟨h2, h5⟩ := key _ _ t2 (by
     have h : contrVec (xD a b) (ec 0) (ec 1) (ec 3) =
-        e 2 - (a ^ 2) • (a • e 2 + b • e 5) := by contr_simp xD
-    have := S.add_mem (S.smul_mem (a ^ 2) t2) (h ▸ mem (ec 0) (ec 1) (ec 3))
-    simpa using this
-  have h3 : e 3 ∈ S := by
+        -((a ^ 2) • (a • e 2 + b • e 5) - e 2) := by contr_simp xD
+    exact S.neg_mem_iff.1 (h ▸ mem _ _ _))
+  obtain ⟨h3, h6⟩ := key _ _ t3 (by
     have h : contrVec (xD a b) (ec 0) (ec 1) (ec 2) =
         (a ^ 2) • (a • e 3 + b • e 6) - e 3 := by contr_simp xD
-    have := S.sub_mem (S.smul_mem (a ^ 2) t3) (h ▸ mem (ec 0) (ec 1) (ec 2))
-    simpa using this
-  have h4 : e 4 ∈ S := hunit b _ hb (by simpa using S.sub_mem t1 (S.smul_mem a h1))
-  have h5 : e 5 ∈ S := hunit b _ hb (by simpa using S.sub_mem t2 (S.smul_mem a h2))
-  have h6 : e 6 ∈ S := hunit b _ hb (by simpa using S.sub_mem t3 (S.smul_mem a h3))
-  refine eq_top_of_e S fun i => ?_
+    exact h ▸ mem _ _ _)
+  refine full_of_e (d := b ^ 3) (Submonoid.pow_mem _ hb 3) fun i => ?_
   fin_cases i
   exacts [h0, h1, h2, h3, h4, h5, h6]
 
-/-- If `p a + q b` and `-q a + p b` lie in `S` and `p² + q² ≠ 0`, so do `a, b`. -/
-lemma pair_mem {V : Type*} [AddCommGroup V] [Module K V] (S : Submodule K V) (p q : K)
-    (hpq : p ^ 2 + q ^ 2 ≠ 0) (a b : V)
-    (h1 : p • a + q • b ∈ S) (h2 : (-q) • a + p • b ∈ S) : a ∈ S ∧ b ∈ S := by
-  have ha : a = (p ^ 2 + q ^ 2)⁻¹ • (p • (p • a + q • b) - q • ((-q) • a + p • b)) := by
-    have : p • (p • a + q • b) - q • ((-q) • a + p • b) = (p ^ 2 + q ^ 2) • a := by module
-    rw [this, smul_smul, inv_mul_cancel₀ hpq, one_smul]
-  have hb : b = (p ^ 2 + q ^ 2)⁻¹ • (q • (p • a + q • b) + p • ((-q) • a + p • b)) := by
-    have : q • (p • a + q • b) + p • ((-q) • a + p • b) = (p ^ 2 + q ^ 2) • b := by module
-    rw [this, smul_smul, inv_mul_cancel₀ hpq, one_smul]
+/-- If `p a + q b` and `-q a + p b` lie in `S`, so do `(p² + q²) a` and `(p² + q²) b`. -/
+lemma pair_mem {V : Type*} [AddCommGroup V] [Module K V] (S : Submodule K V) (p q : K) (a b : V)
+    (h1 : p • a + q • b ∈ S) (h2 : (-q) • a + p • b ∈ S) :
+    (p ^ 2 + q ^ 2) • a ∈ S ∧ (p ^ 2 + q ^ 2) • b ∈ S := by
   constructor
-  · rw [ha]; exact S.smul_mem _ (S.sub_mem (S.smul_mem _ h1) (S.smul_mem _ h2))
-  · rw [hb]; exact S.smul_mem _ (S.add_mem (S.smul_mem _ h1) (S.smul_mem _ h2))
+  · convert S.sub_mem (S.smul_mem p h1) (S.smul_mem q h2) using 1; module
+  · convert S.add_mem (S.smul_mem q h1) (S.smul_mem p h2) using 1; module
 
 set_option maxHeartbeats 1600000 in
-theorem contrSpan_yW {ε c s : K} (hε : ε ^ 2 = 1)
-    (h : (1 - c ^ 4 - ε * s ^ 4) ^ 2 + (c * s * (ε * s ^ 2 - c ^ 2)) ^ 2 ≠ 0) :
-    contrSpan (yW ε c s) = ⊤ := by
+theorem full_yW {ε c s : K} (hε : ε ^ 2 = 1)
+    (h : (1 - c ^ 4 - ε * s ^ 4) ^ 2 + (c * s * (ε * s ^ 2 - c ^ 2)) ^ 2 ∈ K⁰) :
+    Full (contrSpan (yW ε c s)) := by
   set S := contrSpan (yW ε c s) with hS
   have mem : ∀ α β γ, contrVec (yW ε c s) α β γ ∈ S := contrVec_mem _
   set p := 1 - c ^ 4 - ε * s ^ 4 with hp
@@ -347,13 +337,13 @@ theorem contrSpan_yW {ε c s : K} (hε : ε ^ 2 = 1)
     · rw [hq]; linear_combination (c * s ^ 3) * hε
     · rw [hp]; linear_combination (s ^ 4) * hε
   rw [hb] at b0 b1 b2 b3
-  obtain ⟨h0, h4⟩ := pair_mem S p q h _ _ (a0 ▸ mem _ _ _) (hu _ (b0 ▸ mem _ _ _))
-  obtain ⟨h1, h5⟩ := pair_mem S p q h _ _ (S.neg_mem_iff.1 (a1 ▸ mem _ _ _))
+  obtain ⟨h0, h4⟩ := pair_mem S p q _ _ (a0 ▸ mem _ _ _) (hu _ (b0 ▸ mem _ _ _))
+  obtain ⟨h1, h5⟩ := pair_mem S p q _ _ (S.neg_mem_iff.1 (a1 ▸ mem _ _ _))
     (hu _ (S.neg_mem_iff.1 (b1 ▸ mem _ _ _)))
-  obtain ⟨h2, h6⟩ := pair_mem S p q h _ _ (a2 ▸ mem _ _ _) (hu _ (b2 ▸ mem _ _ _))
-  obtain ⟨h3, h7⟩ := pair_mem S p q h _ _ (S.neg_mem_iff.1 (a3 ▸ mem _ _ _))
+  obtain ⟨h2, h6⟩ := pair_mem S p q _ _ (a2 ▸ mem _ _ _) (hu _ (b2 ▸ mem _ _ _))
+  obtain ⟨h3, h7⟩ := pair_mem S p q _ _ (S.neg_mem_iff.1 (a3 ▸ mem _ _ _))
     (hu _ (S.neg_mem_iff.1 (b3 ▸ mem _ _ _)))
-  refine eq_top_of_e S fun i => ?_
+  refine full_of_e h fun i => ?_
   fin_cases i
   exacts [h0, h1, h2, h3, h4, h5, h6, h7]
 
@@ -540,7 +530,7 @@ lemma sum_pairs {ι' M : Type*} [Fintype ι'] [LinearOrder ι'] [AddCommMonoid M
 
 section Rank
 
-variable {K : Type*} [Field K] {n : ℕ} {i j : Fin n}
+variable {K : Type*} [CommRing K] {n : ℕ} {i j : Fin n}
 
 /-- `𝔰𝔭_2` part of the frame. -/
 def frA (i j : Fin n) : (Fin 7 → K) →ₗ[K] Mat K n :=
@@ -589,7 +579,7 @@ lemma D_pq (hij : i ≠ j) (c s : K) {p q : Fin n} (h1 : p ≠ i) (h2 : p ≠ j)
   exact sub_self _
 
 /-- The sign of a pair of rows. -/
-def sg (K : Type*) [Field K] (p q : Fin n) : K := if p < q then 1 else if q < p then -1 else 0
+def sg (K : Type*) [CommRing K] (p q : Fin n) : K := if p < q then 1 else if q < p then -1 else 0
 
 lemma sg_sq {p q : Fin n} (h : p ≠ q) : sg K p q * sg K p q = 1 := by
   rcases lt_or_gt_of_ne h with h | h <;> simp [sg, h, h.not_gt]
@@ -615,58 +605,82 @@ lemma frB_apply_eq_zero {r : Fin n} (z : Fin 8 → K) {a b : Fin n} (ha : a ≠ 
   simp [frB, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
     ha, hb]
 
-/-- The entries off the diagonal determine all coordinates except those of `H^{ij}`. -/
-lemma fr_off_diag (hij : i ≠ j) {x : Fin 7 → K}
-    {y : {r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K}
-    (key : ∀ a b, a ≠ b → fr i j (x, y) a b = 0) :
-    (x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 0 ∧ x 3 = 0) ∧ y = 0 := by
+/-- The coordinates `E, S_i, S_j, S_k` and those of the other rows, read off the entries of a
+matrix off the diagonal. -/
+def offD (i j : Fin n) :
+    Mat K n →ₗ[K] (Fin 4 → K) × ({r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K) where
+  toFun X := (![(X i j).re, (X i j).imI, (X i j).imJ, (X i j).imK], fun r =>
+    ![(X i r).re, (X i r).imI, (X i r).imJ, (X i r).imK,
+      (X j r).re, (X j r).imI, (X j r).imJ, (X j r).imK])
+  map_add' X Y := by
+    refine Prod.ext (funext fun k => ?_) (funext fun r => funext fun k => ?_) <;>
+      fin_cases k <;> rfl
+  map_smul' t X := by
+    refine Prod.ext (funext fun k => ?_) (funext fun r => funext fun k => ?_) <;>
+      fin_cases k <;> rfl
+
+/-- The coordinates of `H^{ij}`, read off the entry at `(j, j)`. -/
+def onD (j : Fin n) : Mat K n →ₗ[K] (Fin 3 → K) where
+  toFun X := ![(X j j).imI, (X j j).imJ, (X j j).imK]
+  map_add' X Y := by funext k; fin_cases k <;> rfl
+  map_smul' t X := by funext k; fin_cases k <;> rfl
+
+/-- The entries off the diagonal give all coordinates except those of `H^{ij}`. -/
+lemma offD_fr (hij : i ≠ j) (x : Fin 7 → K) (y : {r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K) :
+    offD i j (fr i j (x, y)) = (![x 0, x 1, x 2, x 3], y) := by
   have hA0 : ∀ (z : Fin 7 → K) (a b : Fin n), b ≠ i → b ≠ j → frA i j z a b = 0 :=
     fun z a b hi hj => by
     simp [frA, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
       Hd_apply, hi, hj]
   have hy : ∀ (r : {r : Fin n // r ≠ i ∧ r ≠ j}) (a : Fin n), (a = i ∨ a = j) →
-      frB i j r (y r) a r = 0 := fun r a ha => by
+      fr i j (x, y) a r = frB i j r (y r) a r := fun r a ha => by
     have hne : ∀ r' : {r : Fin n // r ≠ i ∧ r ≠ j}, a ≠ r' := fun r' => by
       rcases ha with rfl | rfl
       exacts [r'.2.1.symm, r'.2.2.symm]
-    have := key a r (hne r)
-    rwa [fr_apply, hA0 _ _ _ r.2.1 r.2.2, zero_add, Finset.sum_eq_single r] at this
+    rw [fr_apply, hA0 _ _ _ r.2.1 r.2.2, zero_add, Finset.sum_eq_single r]
     · intro r' _ hr
       exact frB_apply_eq_zero _ (hne r') fun h' => hr (Subtype.ext h'.symm)
     · simp
-  refine ⟨?_, ?_⟩
-  · have hx1 := key i j hij
+  have hx : fr i j (x, y) i j = frA i j x i j := by
     rw [fr_apply, Finset.sum_eq_zero fun (r : {r : Fin n // r ≠ i ∧ r ≠ j}) _ =>
-      frB_apply_eq_zero _ r.2.1.symm r.2.2.symm, add_zero] at hx1
-    simpa [frA, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
-      Hd_apply, hij, hij.symm, Quaternion.ext_iff, unit] using hx1
-  · funext r k
-    have h1 := hy r i (Or.inl rfl)
-    have h2 := hy r j (Or.inr rfl)
-    simp [frB, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
-      hij, hij.symm, r.2.1, r.2.2, r.2.1.symm, r.2.2.symm, Quaternion.ext_iff, unit] at h1 h2
-    obtain ⟨a0, a1, a2, a3⟩ := h1
-    obtain ⟨a4, a5, a6, a7⟩ := h2
-    fin_cases k
-    exacts [a0, a1, a2, a3, a4, a5, a6, a7]
+      frB_apply_eq_zero _ r.2.1.symm r.2.2.symm, add_zero]
+  refine Prod.ext (funext fun k => ?_) (funext fun r => funext fun k => ?_)
+  · simp only [offD, LinearMap.coe_mk, AddHom.coe_mk, hx]
+    fin_cases k <;>
+      simp [frA, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
+        Hd_apply, hij, hij.symm, unit]
+  · simp only [offD, LinearMap.coe_mk, AddHom.coe_mk, hy r i (Or.inl rfl), hy r j (Or.inr rfl)]
+    fin_cases k <;>
+      simp [frB, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
+        hij, hij.symm, r.2.1, r.2.2, r.2.1.symm, r.2.2.symm, unit]
 
-lemma fr_injective (hij : i ≠ j) : Function.Injective (fr (K := K) i j) := by
-  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-  rintro ⟨x, y⟩ h
-  have key : ∀ a b, fr i j (x, y) a b = 0 := fun a b => by rw [h]; rfl
-  obtain ⟨⟨a0, a1, a2, a3⟩, hy⟩ := fr_off_diag hij fun a b _ => key a b
-  have hx2 := key j j
-  rw [fr_apply, Finset.sum_eq_zero fun (r : {r : Fin n // r ≠ i ∧ r ≠ j}) _ =>
-    frB_apply_eq_zero _ r.2.2.symm r.2.2.symm, add_zero] at hx2
-  simp [frA, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
-    Hd_apply, hij.symm, Quaternion.ext_iff, unit] at hx2
-  obtain ⟨a4, a5, a6⟩ := hx2
-  have hx : x = 0 := by
-    funext k
-    fin_cases k
-    exacts [a0, a1, a2, a3, a4, a5, a6]
-  rw [hx, hy]
-  rfl
+lemma onD_fr (hij : i ≠ j) (x : Fin 7 → K) (y : {r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K) :
+    onD j (fr i j (x, y)) = ![x 4, x 5, x 6] := by
+  have hx : fr i j (x, y) j j = frA i j x j j := by
+    rw [fr_apply, Finset.sum_eq_zero fun (r : {r : Fin n // r ≠ i ∧ r ≠ j}) _ =>
+      frB_apply_eq_zero _ r.2.2.symm r.2.2.symm, add_zero]
+  funext k
+  simp only [onD, LinearMap.coe_mk, AddHom.coe_mk, hx]
+  fin_cases k <;>
+    simp [frA, Fintype.linearCombination_apply, Fin.sum_univ_succ, Matrix.add_apply, E_apply,
+      Hd_apply, hij.symm, unit]
+
+/-- `K⁴ ⊕ K³ → K⁷`. -/
+def join (K : Type*) [CommRing K] : (Fin 4 → K) × (Fin 3 → K) →ₗ[K] (Fin 7 → K) where
+  toFun z := ![z.1 0, z.1 1, z.1 2, z.1 3, z.2 0, z.2 1, z.2 2]
+  map_add' x y := by funext k; fin_cases k <;> rfl
+  map_smul' r x := by funext k; fin_cases k <;> rfl
+
+/-- The frame has a left inverse, over every commutative ring. -/
+lemma fr_left_inverse (hij : i ≠ j) :
+    ((join K ∘ₗ (LinearMap.fst K _ _ ∘ₗ offD i j).prod (onD j)).prod
+      (LinearMap.snd K _ _ ∘ₗ offD i j)) ∘ₗ fr (K := K) i j = LinearMap.id := by
+  refine LinearMap.ext fun ⟨x, y⟩ => ?_
+  change (join K ((offD i j (fr i j (x, y))).1, onD j (fr i j (x, y))),
+    (offD i j (fr i j (x, y))).2) = (x, y)
+  rw [offD_fr hij, onD_fr hij]
+  refine Prod.ext (funext fun k => ?_) rfl
+  fin_cases k <;> rfl
 
 lemma map_map' {V W Z : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     [AddCommGroup Z] [Module K Z] (ψ : W →ₗ[K] Z) (φ : V →ₗ[K] W) (x : ExteriorAlgebra K V) :
@@ -729,7 +743,7 @@ theorem kappaR_rotG (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1) :
     rw [map_map', h3]
     exact D_r' hij.ne c s r.2.1 r.2.2
 
-lemma finrank_rows (hij : i ≠ j) :
+lemma finrank_rows [Nontrivial K] (hij : i ≠ j) :
     Module.finrank K ({r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K) = 8 * (n - 2) := by
   have hcard : Fintype.card {r : Fin n // r ≠ i ∧ r ≠ j} = n - 2 := by
     rw [Fintype.card_subtype]
@@ -741,53 +755,55 @@ lemma finrank_rows (hij : i ≠ j) :
     mul_comm]
 
 /-- The parts of `κ` in `V_{ir} ⊕ V_{jr}` have full rank. -/
-lemma contrSpan_rows (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
-    (hc : c ≠ 0) (hs : s ≠ 0) (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ≠ 0)
+lemma full_rows (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
+    (hc : c ∈ K⁰) (hs : s ∈ K⁰) (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ∈ K⁰)
     (r : {r : Fin n // r ≠ i ∧ r ≠ j}) :
-    contrSpan (sg K i r • yW (sg K i r * sg K j r) c s) = ⊤ := by
-  have hsi : sg K i r ≠ 0 := left_ne_zero_of_mul_eq_one (sg_sq r.2.1.symm)
-  rw [contrSpan_smul hsi]
+    Full (contrSpan (sg K i r • yW (sg K i r * sg K j r) c s)) := by
+  have hsi : sg K i r ∈ K⁰ := (isUnit_of_mul_eq_one _ _ (sg_sq r.2.1.symm)).mem_nonZeroDivisors
+  refine Full.smul ?_ hsi
   have hcase : sg K i r * sg K j r = 1 ∨
-      (sg K i r * sg K j r = -1 ∧ 1 + 3 * s ^ 2 ≠ 0) := by
+      (sg K i r * sg K j r = -1 ∧ 1 + 3 * s ^ 2 ∈ K⁰) := by
     rcases lt_or_gt_of_ne r.2.1 with h1 | h1 <;> rcases lt_or_gt_of_ne r.2.2 with h3 | h3
     · left; simp [sg, h1, h3, h1.not_gt, h3.not_gt]
     · exact absurd (h1.trans hij) h3.not_gt
     · right; exact ⟨by simp [sg, h1, h3, h3.not_gt], hm r h1 h3⟩
     · left; simp [sg, h1, h3]
+  have hc' : c ^ 2 = 1 - s ^ 2 := by linear_combination h
+  have e4 : c ^ 4 = (1 - s ^ 2) ^ 2 := by rw [← hc']; ring
   rcases hcase with he | ⟨he, h3⟩
   · rw [he]
-    refine contrSpan_yW (by ring) ?_
+    refine full_yW (by ring) ?_
     have : (1 - c ^ 4 - 1 * s ^ 4) ^ 2 + (c * s * (1 * s ^ 2 - c ^ 2)) ^ 2 = c ^ 2 * s ^ 2 := by
-      have hc' : c ^ 2 = 1 - s ^ 2 := by linear_combination h
-      have e4 : c ^ 4 = (1 - s ^ 2) ^ 2 := by rw [← hc']; ring
       rw [mul_pow, mul_pow, e4, hc']; ring
     rw [this]
-    exact mul_ne_zero (pow_ne_zero 2 hc) (pow_ne_zero 2 hs)
+    exact Submonoid.mul_mem _ (Submonoid.pow_mem _ hc 2) (Submonoid.pow_mem _ hs 2)
   · rw [he]
-    refine contrSpan_yW (by ring) ?_
+    refine full_yW (by ring) ?_
     have : (1 - c ^ 4 - -1 * s ^ 4) ^ 2 + (c * s * (-1 * s ^ 2 - c ^ 2)) ^ 2 =
         s ^ 2 * (1 + 3 * s ^ 2) := by
-      have hc' : c ^ 2 = 1 - s ^ 2 := by linear_combination h
-      have e4 : c ^ 4 = (1 - s ^ 2) ^ 2 := by rw [← hc']; ring
       rw [mul_pow, mul_pow, e4, hc']; ring
     rw [this]
-    exact mul_ne_zero (pow_ne_zero 2 hs) h3
+    exact Submonoid.mul_mem _ (Submonoid.pow_mem _ hs 2) h3
 
-/-- **The rank of `κ` at a rotation in two rows** is `7 + 8 (n - 2)`. For rows with a row between
-them the ground field must also satisfy `1 + 3 s² ≠ 0`, which holds in every ordered field. -/
-theorem rank_kappaR_rotG (h2 : (2 : K) ≠ 0) (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
-    (hc : c ≠ 0) (hs : s ≠ 0) (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ≠ 0) :
+/-- **The rank of `κ` at a rotation in two rows** is `7 + 8 (n - 2)`, over every commutative ring
+in which `2`, `c` and `s` are nonzerodivisors. For rows with a row between them `1 + 3 s²` must
+also be a nonzerodivisor, which holds in every ordered ring. -/
+theorem rank_kappaR_rotG [Nontrivial K] (h2 : (2 : K) ∈ K⁰) (hij : i < j) {c s : K}
+    (h : c ^ 2 + s ^ 2 = 1) (hc : c ∈ K⁰) (hs : s ∈ K⁰)
+    (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ∈ K⁰) :
     rank (kappaR (rotG i j c s)) = 7 + 8 * (n - 2) := by
-  rw [kappaR_rotG hij h, rank_map (fr_injective hij.ne), rank,
-    contrSpan_sum_eq_top (contrSpan_xD (mul_ne_zero (mul_ne_zero h2 hc) hs))
-      (contrSpan_rows hij h hc hs hm), finrank_top, Module.finrank_prod, finrank_rows hij.ne,
+  rw [kappaR_rotG hij h, rank_map (fr_left_inverse hij.ne), rank,
+    (full_sum (full_xD (Submonoid.mul_mem _ (Submonoid.mul_mem _ h2 hc) hs))
+      (full_rows hij h hc hs hm)).finrank_eq, Module.finrank_prod, finrank_rows hij.ne,
     Module.finrank_fin_fun]
 
-/-- Over an ordered field the rank is `7 + 8 (n - 2)` for every pair of rows. -/
-theorem rank_kappaR_rotG_of_ordered {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (hij : i < j) {c s : F} (h : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0) :
-    rank (kappaR (rotG i j c s)) = 7 + 8 * (n - 2) :=
-  rank_kappaR_rotG two_ne_zero hij h hc hs fun _ _ _ => by positivity
+/-- Over an ordered commutative ring the rank is `7 + 8 (n - 2)` for every pair of rows. -/
+theorem rank_kappaR_rotG_of_ordered {F : Type*} [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] (hij : i < j) {c s : F} (h : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0)
+    (hs : s ≠ 0) : rank (kappaR (rotG i j c s)) = 7 + 8 * (n - 2) :=
+  rank_kappaR_rotG (mem_nonZeroDivisors_of_ne_zero two_ne_zero) hij h
+    (mem_nonZeroDivisors_of_ne_zero hc) (mem_nonZeroDivisors_of_ne_zero hs) fun _ _ _ =>
+      mem_nonZeroDivisors_of_ne_zero (by positivity)
 
 /-- **For every `n ≥ 2` there is a point of `Sp(n)` at which `κ` has odd rank**; so the values of
 `κ` there do not span a space whose dimension is a multiple of four. -/
@@ -825,17 +841,24 @@ noncomputable def frQ (i j : Fin n) :
     (Fin 4 → K) × ({r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K) →ₗ[K] Mat K n ⧸ diagS K n :=
   (diagS K n).mkQ ∘ₗ fr i j ∘ₗ in47.prodMap LinearMap.id
 
-lemma frQ_injective (hij : i ≠ j) : Function.Injective (frQ (K := K) i j) := by
-  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-  rintro ⟨x, y⟩ h
-  have hd : fr i j (in47 x, y) ∈ diagS K n := (Submodule.Quotient.mk_eq_zero _).1 h
-  obtain ⟨⟨a0, a1, a2, a3⟩, hy⟩ := fr_off_diag hij hd.1
-  have hx : x = 0 := by
-    funext k
-    fin_cases k
-    exacts [a0, a1, a2, a3]
-  rw [hx, hy]
-  rfl
+lemma diagS_le_ker_offD (hij : i ≠ j) : diagS K n ≤ LinearMap.ker (offD i j) := by
+  rintro X ⟨h, -⟩
+  rw [LinearMap.mem_ker]
+  refine Prod.ext (funext fun k => ?_) (funext fun r => funext fun k => ?_)
+  · simp only [offD, LinearMap.coe_mk, AddHom.coe_mk, h i j hij]
+    fin_cases k <;> rfl
+  · simp only [offD, LinearMap.coe_mk, AddHom.coe_mk, h i r r.2.1.symm, h j r r.2.2.symm]
+    fin_cases k <;> rfl
+
+/-- The frame of `𝔰𝔭_n / 𝔰` has a left inverse, over every commutative ring. -/
+lemma frQ_left_inverse (hij : i ≠ j) :
+    (diagS K n).liftQ (offD i j) (diagS_le_ker_offD hij) ∘ₗ frQ (K := K) i j =
+      LinearMap.id := by
+  refine LinearMap.ext fun ⟨x, y⟩ => ?_
+  change offD i j (fr i j (in47 x, y)) = (x, y)
+  rw [offD_fr hij]
+  refine Prod.ext (funext fun k => ?_) rfl
+  fin_cases k <;> rfl
 
 lemma Hd_mem {u : ℍ[K]} (hu : star u = -u) : Hd i j u ∈ diagS K n := by
   refine ⟨fun p q hpq => ?_, fun p => ?_⟩
@@ -891,9 +914,9 @@ lemma map_pr47_xD (a b : K) :
       ring
   rw [h, sub_smul, one_smul]
 
-lemma contrSpan_vol {t : K} (ht : t ≠ 0) :
-    contrSpan (t • w4 (e 0) (e 1) (e 2) (e 3) : ExteriorAlgebra K (Fin 4 → K)) = ⊤ := by
-  rw [contrSpan_smul ht]
+lemma full_vol {t : K} (ht : t ∈ K⁰) :
+    Full (contrSpan (t • w4 (e 0) (e 1) (e 2) (e 3) : ExteriorAlgebra K (Fin 4 → K))) := by
+  refine Full.smul ?_ ht
   set S := contrSpan (w4 (e 0) (e 1) (e 2) (e 3) : ExteriorAlgebra K (Fin 4 → K)) with hS
   have mem : ∀ α β γ, contrVec (w4 (e 0) (e 1) (e 2) (e 3)) α β γ ∈ S := contrVec_mem _
   have h0 : contrVec (w4 (e 0) (e 1) (e 2) (e 3)) (ec 1) (ec 2) (ec 3) =
@@ -908,15 +931,18 @@ lemma contrSpan_vol {t : K} (ht : t ≠ 0) :
   have h3 : contrVec (w4 (e 0) (e 1) (e 2) (e 3)) (ec 0) (ec 1) (ec 2) =
       (e 3 : Fin 4 → K) := by
     rw [contr_w4]; simp (config := { decide := true }) [det3, ec_e]
-  refine eq_top_of_e S fun k => ?_
+  refine full_of_e (Submonoid.one_mem _) fun k => ?_
+  rw [one_smul]
   fin_cases k
   exacts [S.neg_mem_iff.1 (h0 ▸ mem _ _ _), h1 ▸ mem _ _ _, S.neg_mem_iff.1 (h2 ▸ mem _ _ _),
     h3 ▸ mem _ _ _]
 
-/-- **The rank of `ℵ` at a rotation in two rows** is `4 + 8 (n - 2)`. -/
-theorem rank_alephR_rotG (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
-    (hc : c ≠ 0) (hs : s ≠ 0) (hL : (c ^ 2 - s ^ 2) ^ 3 ≠ 1)
-    (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ≠ 0) :
+/-- **The rank of `ℵ` at a rotation in two rows** is `4 + 8 (n - 2)`, over every commutative
+ring in which `c`, `s`, `(c² - s²)³ - 1` and, for rows with a row between them, `1 + 3 s²` are
+nonzerodivisors. -/
+theorem rank_alephR_rotG [Nontrivial K] (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
+    (hc : c ∈ K⁰) (hs : s ∈ K⁰) (hL : (c ^ 2 - s ^ 2) ^ 3 - 1 ∈ K⁰)
+    (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ∈ K⁰) :
     rank (alephR (rotG i j c s)) = 4 + 8 * (n - 2) := by
   have hz : alephR (rotG i j c s) = map (frQ i j)
       (map (LinearMap.inl K (Fin 4 → K) ({r : Fin n // r ≠ i ∧ r ≠ j} → Fin 8 → K))
@@ -932,17 +958,19 @@ theorem rank_alephR_rotG (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
     rw [map_map']
     exact congrArg (fun φ => map φ _)
       (LinearMap.ext fun v => Prod.ext (LinearMap.map_zero (pr47 (K := K))) rfl)
-  rw [hz, rank_map (frQ_injective hij.ne), rank,
-    contrSpan_sum_eq_top (contrSpan_vol (sub_ne_zero.2 hL)) (contrSpan_rows hij h hc hs hm),
-    finrank_top, Module.finrank_prod, finrank_rows hij.ne, Module.finrank_fin_fun]
+  rw [hz, rank_map (frQ_left_inverse hij.ne), rank,
+    (full_sum (full_vol hL) (full_rows hij h hc hs hm)).finrank_eq,
+    Module.finrank_prod, finrank_rows hij.ne, Module.finrank_fin_fun]
 
-/-- Over an ordered field the rank of `ℵ` is `4 + 8 (n - 2)` for every pair of rows. -/
-theorem rank_alephR_rotG_of_ordered {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+/-- Over an ordered commutative ring the rank of `ℵ` is `4 + 8 (n - 2)` for every pair of rows. -/
+theorem rank_alephR_rotG_of_ordered {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
     (hij : i < j) {c s : F} (h : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0) :
     rank (alephR (rotG i j c s)) = 4 + 8 * (n - 2) := by
-  refine rank_alephR_rotG hij h hc hs (fun h1 => ?_) fun _ _ _ => by positivity
+  refine rank_alephR_rotG hij h (mem_nonZeroDivisors_of_ne_zero hc)
+    (mem_nonZeroDivisors_of_ne_zero hs) (mem_nonZeroDivisors_of_ne_zero fun h1 => ?_)
+    fun _ _ _ => mem_nonZeroDivisors_of_ne_zero (by positivity)
   have h2 : c ^ 2 - s ^ 2 = 1 := by
-    have h3 : (c ^ 2 - s ^ 2) ^ 3 = 1 ^ 3 := by rw [h1, one_pow]
+    have h3 : (c ^ 2 - s ^ 2) ^ 3 = 1 ^ 3 := by rw [sub_eq_zero.1 h1, one_pow]
     exact (Odd.strictMono_pow (by decide : Odd 3)).injective h3
   have h4 : 2 * s ^ 2 = 0 := by linear_combination h - h2
   exact hs (by simpa using h4)
