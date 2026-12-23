@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dsbl",
+  "dcterms:title": "Dupont–Sah symmetries of the pre-Bloch group, and the two 5_2 classes compared over the trace field",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T10:15:00Z",
+  "dcterms:modified": "2026-12-23T11:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dsbl.md"
+  },
+  "dcterms:description": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18240. The remark after cor:five-two-triangulation-classes-agree cited Dupont–Sah for the symmetries and left the trace field open. Proved in Lean on branch claude/project-thread-u2h2qw: QOU/MassTheory/{PreBlochSymmetry, PreBlochPlace, FiveTwoTriangulationDifference}.lean. Waits for the owner's card. Claimed by thread \"Prove all temporarily approved results\"."
+}

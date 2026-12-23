@@ -22,9 +22,10 @@
   ],
   "label": "rem:observable-mtc-remark",
   "kind": "remark",
-  "title": "Semisimplicity, simple objects and modularity at $q = \\zeta_N$",
+  "title": "Semisimplicity, simple objects and modularity at $q = e^{i\\pi/N}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observable-mtc"
+    "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-observable-mtc",
   "cites": [
@@ -65,7 +66,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-observable-mtc-remark</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:observable-mtc-remark">en/quantum-observable-universe/#rem:observable-mtc-remark</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.16.32</span> <strong>Semisimplicity, simple objects and modularity at <code class="language-math math-inline">q = \zeta_N</code>.</strong> At <code class="language-math math-inline">q = \zeta_N</code> the representation category <code class="language-math math-inline">\mathrm{Rep}(U_q(\mathfrak{su}_2))</code> is no longer semisimple; quotienting out the ideal of negligible morphisms yields the truncated category <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code>, with finitely many simple objects <code class="language-math math-inline">\mathbf{V}_0, \mathbf{V}_1, \ldots, \mathbf{V}_{N-2}</code> <span class="cite" data-keys="moore-seiberg1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/moore-seiberg1989/">Moore and Seiberg 1989</a>]</span>. The <a href="../../../../../en/quantum-observable-universe/#def:observable-mtc">observable modular tensor category</a> is <em>modular</em>: the <code class="language-math math-inline">S</code>-matrix <code class="language-math math-inline">S_{ij} = \mathrm{tr}(c_{\mathbf{V}_i, \mathbf{V}_j} \circ c_{\mathbf{V}_j, \mathbf{V}_i})</code> is non-degenerate.</p>
+<p><span class="fa-block-kind">Remark II.16.34</span> <strong>Semisimplicity, simple objects and modularity at <code class="language-math math-inline">q = e^{i\pi/N}</code>.</strong> At <code class="language-math math-inline">q = e^{i\pi/N}</code> the representation category <code class="language-math math-inline">\mathrm{Rep}(U_q(\mathfrak{su}_2))</code> is no longer semisimple. The quotient by the negligible morphisms repairs this: only the simple objects <code class="language-math math-inline">\mathbf{V}_0, \mathbf{V}_1, \ldots, \mathbf{V}_{N-2}</code> remain, and every object is built from them. By <a href="../../../../../en/quantum-observable-universe/#prop:observable-mtc-modular">modularity</a> the <code class="language-math math-inline">S</code>-matrix <code class="language-math math-inline">S_{ij} = \mathrm{tr}(c_{\mathbf{V}_i, \mathbf{V}_j} \circ c_{\mathbf{V}_j, \mathbf{V}_i})</code> is invertible: linking with circles separates the simple objects.</p>
+<p>The order of <code class="language-math math-inline">q</code> matters. Modularity needs <code class="language-math math-inline">q</code> of order exactly <code class="language-math math-inline">2N</code>. At a root <code class="language-math math-inline">q</code> of odd order <code class="language-math math-inline">N</code> the same <code class="language-math math-inline">N - 1</code> simple objects remain, but the matrix <code class="language-math math-inline">[(i+1)(j+1)]_q</code> is not invertible, with or without the signs: its last row is <code class="language-math math-inline">-1</code> times its first, because <code class="language-math math-inline">[(N-1)(j+1)]_q = -[j+1]_q</code>. In physics the parameter is often written as <code class="language-math math-inline">q^2 = e^{2\pi i/N}</code> <span class="cite" data-keys="moore-seiberg1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/moore-seiberg1989/">Moore and Seiberg 1989</a>]</span>, which is the same category.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -75,8 +77,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:observable-mtc-remark</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Semisimplicity, simple objects and modularity at $q = \zeta_N$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-observable-mtc</dd>
+<dt>title</dt><dd>Semisimplicity, simple objects and modularity at $q = e^{i\pi/N}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-observable-mtc</li><li>papers/quantum-observable-universe/blocks/prop-observable-mtc-modular</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-observable-mtc</dd>
 <dt>cites</dt><dd>references/moore-seiberg1989</dd>
 <dt>text</dt><dd>observable-mtc-remark.md</dd>

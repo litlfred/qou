@@ -82,18 +82,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:macdonald-hook-telescope">en/quantum-observable-universe/#prop:macdonald-hook-telescope</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.11.211</span> <strong>Macdonald hook-content telescope for <code class="language-math math-inline">Z_n</code> and clean <code class="language-math math-inline">y_\lambda</code> closed form.</strong> <em>Let <code class="language-math math-inline">Q = q^2</code> and <code class="language-math math-inline">X = q\,z\,/\,(1 - Q + q\,z)</code>. The Wenzl-bridge normalisation <code class="language-math math-inline">Z_n</code> telescopes identically to a geometric ratio:</em></p>
+<p><span class="fa-block-kind">Proposition II.11.211</span> <strong>Macdonald hook-content telescope for <code class="language-math math-inline">Z_n</code> and clean <code class="language-math math-inline">y_\lambda</code> closed form.</strong> <em>Let <code class="language-math math-inline">K</code> be a commutative ring, <code class="language-math math-inline">n \ge 0</code>, and <code class="language-math math-inline">Q, X \in K</code> with <code class="language-math math-inline">1 - Q^h</code> a unit for <code class="language-math math-inline">1 \le h \le n</code>. Let <code class="language-math math-inline">s_{\mu, X}(Q) = Q^{n(\mu)} \prod_{x \in \mu} (1 - X Q^{c(x)})/(1 - Q^{h(x)})</code> be the hook-content product and <code class="language-math math-inline">f^\mu</code> the number of standard tableaux of shape <code class="language-math math-inline">\mu</code>. The normalisation <code class="language-math math-inline">Z_n = \sum_{\mu \vdash n} f^\mu s_{\mu, X}(Q)</code> telescopes identically to a geometric ratio:</em></p>
 <pre><code class="language-math math-display">  \boxed{\;
     Z_n \;=\; \left(\frac{1 - X}{1 - Q}\right)^n.
   \;}</code></pre>
-<p><em>Therefore, every Jones-Markov coefficient admits a single-product closed form:</em></p>
+<p><em>Now let <code class="language-math math-inline">Q = q^2</code> with <code class="language-math math-inline">q</code> and every <code class="language-math math-inline">1 - q^m</code>, <code class="language-math math-inline">m \neq 0</code>, units, and let <code class="language-math math-inline">X\,(1 - Q + q z) = q z</code>. Then every coefficient of the Jones-Markov trace with parameter <code class="language-math math-inline">z</code> has a single-product closed form:</em></p>
 <pre><code class="language-math math-display">  \boxed{\;
     y_\lambda \;=\; Q^{n(\lambda)}
       \cdot \frac{(1 - Q)^n}{(1 - X)^n}
       \cdot \prod_{x \in \lambda}
         \frac{1 - X \cdot Q^{c(x)}}{1 - Q^{h(x)}}.
   \;}</code></pre>
-<p>This algebraic collapse removes the nested polynomial denominators entirely. It reduces evaluation cost from exponential series summation to a single <code class="language-math math-inline">O(n)</code> product over partition cells.</p>
+<p>The sum in the denominator of the <a href="../../../../../en/quantum-observable-universe/#prop:y-lambda-closed-form-wenzl-bridge">closed form for <code class="language-math math-inline">y_\lambda</code></a> is gone. The cost of one coefficient falls from a sum over all partitions of <code class="language-math math-inline">n</code> to a single <code class="language-math math-inline">O(n)</code> product over the boxes of <code class="language-math math-inline">\lambda</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

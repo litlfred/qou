@@ -25,7 +25,8 @@
   "title": "Proof of the Gram determinant of the Markov trace on $H_n(R, q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant",
-    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
   "cites": [
     "references/jones1987",
@@ -68,41 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of the Gram determinant of the Markov trace on <code class="language-math math-inline">H_n(R, q)</code>.</strong> The Markov trace differs from <code class="language-math math-inline">\tau</code> by one factor, and that factor is diagonal in the
 splitting of the algebra. So the determinant is the product of its diagonal entries.</p>
-<p><strong>Existence and uniqueness of the trace.</strong> Suppose that <code class="language-math math-inline">\mathrm{tr}_z</code> is a trace function on <code class="language-math math-inline">H_m</code>. The algebra
-<code class="language-math math-inline">H_{m+1}</code> is spanned by the elements <code class="language-math math-inline">a</code> and <code class="language-math math-inline">a \sigma_m b</code> with <code class="language-math math-inline">a, b \in H_m</code>, and a Markov trace on it must
-take the values <code class="language-math math-inline">\mathrm{tr}_z(a)</code> and <code class="language-math math-inline">z\, \mathrm{tr}_z(ba)</code> there. So there is at most one. There is one: <code class="language-math math-inline">H_{m+1}</code> is the
-direct sum of <code class="language-math math-inline">H_m</code> and <code class="language-math math-inline">H_m \otimes_{H_{m-1}} H_m</code>, by <code class="language-math math-inline">a \otimes b \mapsto a \sigma_m b</code>, so these values define a linear
-function, and the braid relation and the quadratic relation show that it is a trace function <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>.</p>
-<p><strong>(1) The factor.</strong> Write <code class="language-math math-inline">H = H_m</code>, <code class="language-math math-inline">H' = H_{m+1}</code> and <code class="language-math math-inline">\sigma = \sigma_m</code>, so that <code class="language-math math-inline">H'</code> is spanned by
-the elements <code class="language-math math-inline">a</code> and <code class="language-math math-inline">a \sigma b</code> with <code class="language-math math-inline">a, b \in H</code>. There is a map of <code class="language-math math-inline">H</code>-bimodules
-<code class="language-math math-inline">E \colon H' \to H</code> with <code class="language-math math-inline">E(a) = a</code> and <code class="language-math math-inline">E(a \sigma b) = 0</code>, and <code class="language-math math-inline">\tau = \tau \circ E</code>: this is the
-Markov property of <code class="language-math math-inline">\tau</code>, whose parameter is <code class="language-math math-inline">0</code>. Let <code class="language-math math-inline">L = \tilde L_{m+1} = \sigma + \sigma \tilde L_m \sigma</code>.
-Three facts are needed.</p>
-<p><em>(a) <code class="language-math math-inline">L</code> commutes with <code class="language-math math-inline">H</code>.</em> By induction it is enough to look at a generator <code class="language-math math-inline">\sigma_i</code> with <code class="language-math math-inline">i &#x3C; m</code>. For <code class="language-math math-inline">i &#x3C; m - 1</code> it
-commutes with <code class="language-math math-inline">\sigma</code>, and with <code class="language-math math-inline">\tilde L_m</code> by induction. For <code class="language-math math-inline">s = \sigma_{m-1}</code> write
-<code class="language-math math-inline">\tilde L_m = s + s \ell s</code> with <code class="language-math math-inline">\ell = \tilde L_{m-1}</code>, which commutes with <code class="language-math math-inline">\sigma</code>. Then
-<code class="language-math math-inline">L = \sigma + \sigma s \sigma + \sigma s \ell s \sigma</code>. By the braid relation</p>
-<pre><code class="language-math math-display">  (\sigma s \ell s \sigma)\, s \;=\; \sigma s \ell\, \sigma s \sigma \;=\; \sigma s \sigma\, \ell s \sigma \;=\; s\, (\sigma s \ell s \sigma) .</code></pre>
-<p>Put <code class="language-math math-inline">h = q - q^{-1}</code>. Then
-<code class="language-math math-inline">(\sigma + \sigma s \sigma) s = \sigma s + \sigma \sigma s \sigma = \sigma s + h\, \sigma s \sigma + s \sigma</code>,
-and <code class="language-math math-inline">s (\sigma + \sigma s \sigma) = s \sigma + \sigma s \sigma \sigma = s \sigma + h\, \sigma s \sigma + \sigma s</code>, which is the same.</p>
-<p><em>(b) <code class="language-math math-inline">E(L) = 0</code>.</em> First, <code class="language-math math-inline">E(\sigma u \sigma) = E'(u)</code> for <code class="language-math math-inline">u \in H</code>, where <code class="language-math math-inline">E' \colon H_m \to H_{m-1}</code> is
-the same map one step down. If <code class="language-math math-inline">u \in H_{m-1}</code>, then <code class="language-math math-inline">\sigma u \sigma = u \sigma^2 = u + h\, u \sigma</code>, and <code class="language-math math-inline">E</code>
-of this is <code class="language-math math-inline">u</code>. If <code class="language-math math-inline">u = a s b</code> with <code class="language-math math-inline">a, b \in H_{m-1}</code>, then
-<code class="language-math math-inline">\sigma u \sigma = a\, \sigma s \sigma\, b = a s\, \sigma\, s b</code>, and <code class="language-math math-inline">E</code> of this is <code class="language-math math-inline">0</code>. So
-<code class="language-math math-inline">E(L) = E(\sigma) + E(\sigma \tilde L_m \sigma) = E'(\tilde L_m)</code>, which is <code class="language-math math-inline">0</code> by induction. The induction
-starts at <code class="language-math math-inline">\tilde L_1 = 0</code>.</p>
-<p><em>(c) <code class="language-math math-inline">E(\sigma L) = 1</code>.</em> Indeed
-<code class="language-math math-inline">\sigma L = \sigma^2 + \sigma^2 \tilde L_m \sigma = 1 + h \sigma + h\, \sigma \tilde L_m \sigma + \tilde L_m \sigma</code>, and
-<code class="language-math math-inline">E</code> kills the last three terms, the third by (b).</p>
-<p>Let <code class="language-math math-inline">P_m = (1 + z \tilde L_1) \cdots (1 + z \tilde L_m)</code>, and suppose that
-<code class="language-math math-inline">\mathrm{tr}_z(x) = \tau(x P_m)</code> on <code class="language-math math-inline">H</code>. Both sides of the formula on <code class="language-math math-inline">H'</code> are linear, so it is enough to compare
-them on <code class="language-math math-inline">a</code> and on <code class="language-math math-inline">a \sigma b</code>. By (b),</p>
-<pre><code class="language-math math-display">  \tau(a P_{m+1}) = \tau\bigl(a P_m\, E(1 + zL)\bigr) = \tau(a P_m) = \mathrm{tr}_z(a) .</code></pre>
-<p>By (a) the factor <code class="language-math math-inline">1 + zL</code> moves past <code class="language-math math-inline">b P_m</code>, and by (c) <code class="language-math math-inline">E(\sigma (1 + zL)) = z</code>, so</p>
-<pre><code class="language-math math-display">  \tau(a \sigma b P_{m+1}) = \tau\bigl(a\, E(\sigma (1 + zL))\, b P_m\bigr) = z\, \tau(a b P_m)
-  = z\, \mathrm{tr}_z(ab) = \mathrm{tr}_z(a \sigma b) .</code></pre>
-<p>This is the induction step. For <code class="language-math math-inline">m = 1</code> both sides are the identity of <code class="language-math math-inline">R</code>.</p>
+<p><strong>(1) The factor.</strong> There is exactly one Markov trace with parameter <code class="language-math math-inline">z</code>, by <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-recursive-reducer">the recursive reducer</a>, whose proof constructs it as <code class="language-math math-inline">x \mapsto \tau(x P_n)</code> with <code class="language-math math-inline">P_n = (1 + z \tilde L_1) \cdots (1 + z \tilde L_n)</code>. This is the formula of (1). The reason is short. Passing from <code class="language-math math-inline">H_m</code> to <code class="language-math math-inline">H_{m+1}</code>, the element <code class="language-math math-inline">\tilde L_{m+1}</code> commutes with <code class="language-math math-inline">H_m</code>, has no component in <code class="language-math math-inline">H_m</code>, and <code class="language-math math-inline">\sigma_m \tilde L_{m+1}</code> has component <code class="language-math math-inline">1</code>. So the factor <code class="language-math math-inline">1 + z \tilde L_{m+1}</code> does not change the values on <code class="language-math math-inline">H_m</code>, and it gives <code class="language-math math-inline">\sigma_m</code> the value <code class="language-math math-inline">z</code>. The product <code class="language-math math-inline">P_n</code> is central in <code class="language-math math-inline">H_n</code>.</p>
 <p><strong>(2) The determinant.</strong> Put <code class="language-math math-inline">P = P_n</code>. Take <code class="language-math math-inline">f \colon S_n \to R</code> and <code class="language-math math-inline">x = \sum_w f(w) T_w</code>. By (1), and
 because <code class="language-math math-inline">\mathrm{tr}_z</code> and <code class="language-math math-inline">\tau</code> are trace functions,</p>
 <pre><code class="language-math math-display">  \sum_w \mathrm{tr}_z(T_v T_w) f(w) \;=\; \mathrm{tr}_z(x T_v) \;=\; \tau(P x\, T_v) .</code></pre>
@@ -138,7 +105,7 @@ partition <code class="language-math math-inline">(n)</code> has the contents <c
 <dt>label</dt><dd>prf:markov-trace-gram-determinant</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the Gram determinant of the Markov trace on $H_n(R, q)$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant</li><li>papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant</li><li>papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/tolmachov-zhylinskyi2025</li></ul></dd>
 <dt>text</dt><dd>markov-trace-gram-determinant-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

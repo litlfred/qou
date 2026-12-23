@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T01:15:00Z",
-  "dcterms:modified": "2026-12-17T01:32:18Z",
+  "dcterms:modified": "2026-12-23T09:27:37Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4r3o--formalise-connected-sum-multiplicativity-in-lean.md"
   },
-  "dcterms:description": "Block `prop:connected-sum-multiplicativity` (folio/quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.ts) is provedIn `lickorish1997` (Ch. 15, Prop. 15.3 (and Ch. 3 for the Jones specialisation)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-4r3o\"]`.\n\nThe block has no lean.ref yet.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.\n\n## 2026-12-17 — Closed in PR #15323\nRing-first Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`) merged onto `main` in PR `#15323`."
+  "dcterms:description": "Block `prop:connected-sum-multiplicativity` (folio/quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.ts) is provedIn `lickorish1997` (Ch. 15, Prop. 15.3 (and Ch. 3 for the Jones specialisation)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-4r3o\"]`.\n\nThe block has no lean.ref yet.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.\n\n## 2026-12-17 — Closed in PR #15323\nRing-first Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`) merged onto `main` in PR `#15323`.\n\n2026-12-23: prop:connected-sum-multiplicativity is proved in Lean with no citation: `QOU.MathlibExt.PL.GeomBraid.connected_sum_multiplicativity`, branch `claude/connected-sum-product-2026-12-23` (9bea48e6ed), any commutative ring with q and q - q^-1 invertible. Axioms propext, Classical.choice, Quot.sound. PR waits for the owner's card."
 }

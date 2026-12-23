@@ -34,14 +34,14 @@
    "claim": "arxiv-1301.1844v2#theorem:2.1",
    "kind": "theorem",
    "number": "2.1",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "QOU.MassTheory.QEhrhart.chapoton_segment",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
       "line": 83
@@ -51,7 +51,7 @@
      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.chapoton_segment",
      "description": {
       "layer": "L2",
-      "text": "**Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`.\n\nlattice polytopes other than a segment)"
+      "text": "**Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`.\n\nProved in part. Missing: lattice polytopes other than a segment."
      },
      "usedBy": []
     }
@@ -70,41 +70,85 @@
    {
     "claim": "arxiv-1301.1844v2#proposition:1.1",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.1",
-    "pages": "2-4"
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "exists_numerator",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:1.2",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.2",
-    "pages": "2-4"
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "existsUnique_triangulation",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "unique_min_of_edges",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "value_ne",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "printed_condition_fails",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:1.3",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.3",
-    "pages": "2-4"
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "series_mul_prod",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "simplex_poles",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "prod_dvd",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:1.4",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.4",
-    "pages": "2-4"
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "extreme_poles",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#theorem:2.1",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "2.1",
     "pages": "5-6",
     "lean": [
      {
       "name": "QOU.MassTheory.QEhrhart.chapoton_segment",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.chapoton_segment"
      }
     ]
@@ -112,119 +156,275 @@
    {
     "claim": "arxiv-1301.1844v2#theorem:2.5",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.5",
-    "pages": "6-7"
+    "pages": "6-7",
+    "lean": [
+     {
+      "name": "chapoton_reciprocity",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#lemma:2.6",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.6",
-    "pages": "6-7"
+    "pages": "6-7",
+    "lean": [
+     {
+      "name": "two_sided",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_expansion",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:3.2",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.2",
-    "pages": "8-8"
+    "pages": "8-8",
+    "lean": [
+     {
+      "name": "weight_reversal",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "series_reversal",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:3.4",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.4",
-    "pages": "8-9"
+    "pages": "8-9",
+    "lean": [
+     {
+      "name": "weight_pyramid",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "series_pyramid",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:3.5",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.5",
-    "pages": "9-9"
+    "pages": "9-9",
+    "lean": [
+     {
+      "name": "periodic",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_specialization",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "weight_eq_zero",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.1",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.1",
-    "pages": "9-11"
+    "pages": "9-11",
+    "lean": [
+     {
+      "name": "exists_unique_degree",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.2",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.2",
-    "pages": "9-11"
+    "pages": "9-11",
+    "lean": [
+     {
+      "name": "reciprocity",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "eval_numerator_neg",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "printed_weight_fails",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#conjecture:4.3",
     "kind": "conjecture",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.3",
-    "pages": "9-11"
+    "pages": "9-11",
+    "lean": [
+     {
+      "name": "chapoton_conjecture",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_reduced",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.5",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.5",
-    "pages": "11-12"
+    "pages": "11-12",
+    "lean": [
+     {
+      "name": "value_at_infinity",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_denominator",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#lemma:4.7",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.7",
-    "pages": "12-13"
+    "pages": "12-13",
+    "lean": [
+     {
+      "name": "binomial_series",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "qfact_mul_qrise",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "eval_binomial",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "binomial_series_ratFunc",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#lemma:4.8",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.8",
-    "pages": "12-13"
+    "pages": "12-13",
+    "lean": [
+     {
+      "name": "shift",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.9",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.9",
-    "pages": "12-13"
+    "pages": "12-13",
+    "lean": [
+     {
+      "name": "volume",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "leading_coeff",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.10",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.10",
-    "pages": "13-14"
+    "pages": "13-14",
+    "lean": [
+     {
+      "name": "series_addMin",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.11",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.11",
-    "pages": "13-14"
+    "pages": "13-14",
+    "lean": [
+     {
+      "name": "series_addMax",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:4.12",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.12",
-    "pages": "14-14"
+    "pages": "14-14",
+    "lean": [
+     {
+      "name": "macMahon",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "qEhrhart_grid",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-1301.1844v2#proposition:5.1",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "5.1",
-    "pages": "14-16"
+    "pages": "14-16",
+    "lean": [
+     {
+      "name": "special_value",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "clear_denominator",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 1,
-   "none": 20
+   "stated": 1,
+   "ingest-linked": 20
   },
   "notListed": {},
   "citedBy": {

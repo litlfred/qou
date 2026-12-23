@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-wmd8",
   "dcterms:title": "Prove the hook-content dimension formula for the modules in V^n",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T04:00:00Z",
-  "dcterms:modified": "2026-12-23T04:00:00Z",
+  "dcterms:modified": "2026-12-23T08:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-59vq/",
     "dcterms:identifier": "qou-59vq",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wmd8--dimension-of-the-weyl-modules.md"
   },
-  "dcterms:description": "Issue #17953, branch `claude/weyl-module-dimension`, on top of `claude/hecke-citations-linked` (qou-hcl7).\n\nNew `prop:weyl-module-dimension` (Lean `QOU.SchurWeyl.QuantumGL.weyl_module_dimension`): the dimension of the lambda-part is the number of semistandard tableaux with N letters, given by hook content, any field, q not a root of unity. `prop:schur-weyl-eightfold` now has one theorem for its whole statement (`eightfold_channels`) and no citation as a step.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+  "dcterms:description": "Issue #17953, branch `claude/weyl-module-dimension`, on top of `claude/hecke-citations-linked` (qou-hcl7).\n\nNew `prop:weyl-module-dimension` (Lean `QOU.SchurWeyl.QuantumGL.weyl_module_dimension`): the dimension of the lambda-part is the number of semistandard tableaux with N letters, given by hook content, any field, q not a root of unity. `prop:schur-weyl-eightfold` now has one theorem for its whole statement (`eightfold_channels`) and no citation as a step.\n\n## Done when\n\nThe pull request is merged (needs the owner's card).\n\nMerged in PR #18064 (8c1b1f821e), 2026-12-23."
 }

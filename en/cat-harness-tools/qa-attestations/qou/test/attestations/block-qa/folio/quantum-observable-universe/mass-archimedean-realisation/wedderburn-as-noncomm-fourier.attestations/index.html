@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -267,6 +267,40 @@
       &quot;reviewed_at&quot;: &quot;2026-12-07T20:10:27.893Z&quot;,
       &quot;reviewed_sha&quot;: &quot;010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0&quot;,
       &quot;evidence&quot;: &quot;Over any commutative ring: trace_form_eq_smul_trace (a trace-like linear form on M_d(R) is τ(E₀₀)·Tr); trace_inverse_fourier (τ x = Σ_λ p_λ Tr(x_λ) with p_λ = τ(E₀₀ in block λ), d_λ p_λ = P_λ = τ(e_λ), Σ P_λ = τ(1), p unique) — the P_λ/d_λ form with the denominator cleared; two_point_inverse_fourier with [2]_q a unit (inverse s): P₊ = (z+q⁻¹)s, P₋ = (q-z)s, P₊+P₋ = 1, qP₊ - q⁻¹P₋ = z, P₊(aq+b) + P₋(-aq⁻¹+b) = za+b.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9d76ce040c82&quot;,
+        &quot;ts&quot;: &quot;4c13e12362fd&quot;,
+        &quot;lean&quot;: &quot;e8d2da5b437b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q in C*, not a root of unity, the seminormal representations give an isomorphism F of H_n(q) onto a product of matrix algebras; every Markov trace is sum_lambda P_lambda/d_lambda Tr of the lambda coefficient, the weights sum to 1 and are unique. Lean: hecke_inverse_fourier: for every n+1 strands and every MarkovTraceFamily over C with q not a root of unity, the same isomorphism, expansion, sum of weights and uniqueness. Same hypotheses, conventions and conclusions, checked clause by clause; weights and expansion recomputed exactly at q = 2 for n = 2, 3, 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:04:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d4ebc53d0e06aabbaeecec76a9d31880257b0e3e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9d76ce040c82&quot;,
+        &quot;ts&quot;: &quot;4c13e12362fd&quot;,
+        &quot;lean&quot;: &quot;e8d2da5b437b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q in C*, not a root of unity, the seminormal representations give an isomorphism F of H_n(q) onto a product of matrix algebras; every Markov trace is sum_lambda P_lambda/d_lambda Tr of the lambda coefficient, the weights sum to 1 and are unique. Lean: hecke_inverse_fourier: onto the product of End(S^lambda), for every n+1 strands and every MarkovTraceFamily over C with q not a root of unity, the same isomorphism, expansion, sum of weights and uniqueness. Same hypotheses, conventions and conclusions, checked clause by clause; weights and expansion recomputed exactly at q = 2 for n = 2, 3, 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:12:43.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -902,6 +936,42 @@
       &quot;reviewed_at&quot;: &quot;2026-08-22T06:38:29.746Z&quot;,
       &quot;reviewed_sha&quot;: &quot;934ea7cd53e76f7107e79529f299ab7340fcd236&quot;,
       &quot;evidence&quot;: &quot;Full read (statement + cross-reference). Cross-reference closer is bookkeeping, not restatement (false-positive class).&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9d76ce040c82&quot;,
+        &quot;ts&quot;: &quot;4c13e12362fd&quot;,
+        &quot;lean&quot;: &quot;e8d2da5b437b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q in C*, not a root of unity, the seminormal representations give an isomorphism F of H_n(q) onto a product of matrix algebras; every Markov trace is sum_lambda P_lambda/d_lambda Tr of the lambda coefficient, the weights sum to 1 and are unique. Lean: hecke_inverse_fourier: for every n+1 strands and every MarkovTraceFamily over C with q not a root of unity, the same isomorphism, expansion, sum of weights and uniqueness. Same hypotheses, conventions and conclusions, checked clause by clause; weights and expansion recomputed exactly at q = 2 for n = 2, 3, 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:04:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d4ebc53d0e06aabbaeecec76a9d31880257b0e3e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9d76ce040c82&quot;,
+        &quot;ts&quot;: &quot;4c13e12362fd&quot;,
+        &quot;lean&quot;: &quot;e8d2da5b437b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q in C*, not a root of unity, the seminormal representations give an isomorphism F of H_n(q) onto a product of matrix algebras; every Markov trace is sum_lambda P_lambda/d_lambda Tr of the lambda coefficient, the weights sum to 1 and are unique. Lean: hecke_inverse_fourier: onto the product of End(S^lambda), for every n+1 strands and every MarkovTraceFamily over C with q not a root of unity, the same isomorphism, expansion, sum of weights and uniqueness. Same hypotheses, conventions and conclusions, checked clause by clause; weights and expansion recomputed exactly at q = 2 for n = 2, 3, 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:12:43.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

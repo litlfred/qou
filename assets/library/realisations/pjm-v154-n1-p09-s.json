@@ -7,14 +7,14 @@
    "claim": "pjm-v154-n1-p09-s#theorem:1",
    "kind": "theorem",
    "number": "1",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "BringLineStabilizer.stabilizer_iff",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringLineStabilizer.lean",
       "line": 978
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.BringLineStabilizer/BringLineStabilizer.stabilizer_iff",
      "description": {
       "layer": "L2",
-      "text": "**Riera–Rodríguez, Theorem 1.** The stabilizer of Bring's half-plane in `Sp(8, ℤ)` is the\nproduct of `S₅` and `Γ₀(5)`. The fixed half-plane itself is `mem_halfPlane_iff`, and the action of\nthe two groups on it is `act_line`.\n\nsatisfies no quadratic equation over the integers, which `mem_of_act_point` needs to give the\nlast sentence of the theorem)"
+      "text": "**Riera–Rodríguez, Theorem 1.** The stabilizer of Bring's half-plane in `Sp(8, ℤ)` is the\nproduct of `S₅` and `Γ₀(5)`. The fixed half-plane itself is `mem_halfPlane_iff`, and the action of\nthe two groups on it is `act_line`.\n\nProved in part. Missing: that the period `τ₀` of Bring's curve satisfies no quadratic equation over the integers, which `mem_of_act_point` needs to give the last sentence of the theorem."
      },
      "usedBy": []
     }
@@ -79,14 +79,14 @@
    "claim": "pjm-v154-n1-p09-s#theorem:3",
    "kind": "theorem",
    "number": "3",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "BringSchottkyRelation.sqrt_relation_ne",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean",
       "line": 776
@@ -96,7 +96,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.BringSchottkyRelation/BringSchottkyRelation.sqrt_relation_ne",
      "description": {
       "layer": "L2",
-      "text": "No choice of square roots satisfies the Schottky relation `√r₁ = √r₂ + √r₃` identically\nin `τ`, in any commutative ring that contains the series.\n\nhalf-plane, and that the differential form has one zero modulo the group N)"
+      "text": "No choice of square roots satisfies the Schottky relation `√r₁ = √r₂ + √r₃` identically\nin `τ`, in any commutative ring that contains the series.\n\nProved in part. Missing: the convergence of the series on the half-plane, and that the differential form has one zero modulo the group N."
      },
      "usedBy": []
     }
@@ -125,14 +125,14 @@
    {
     "claim": "pjm-v154-n1-p09-s#theorem:1",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "1",
     "pages": "7-7",
     "block": "thm-page-007-01",
     "lean": [
      {
       "name": "BringLineStabilizer.stabilizer_iff",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.BringLineStabilizer/BringLineStabilizer.stabilizer_iff"
      }
     ]
@@ -155,21 +155,22 @@
    {
     "claim": "pjm-v154-n1-p09-s#theorem:3",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "3",
     "pages": "15-15",
     "block": "thm-page-015-01",
     "lean": [
      {
       "name": "BringSchottkyRelation.sqrt_relation_ne",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.BringSchottkyRelation/BringSchottkyRelation.sqrt_relation_ne"
      }
     ]
    }
   ],
   "tally": {
-   "proved": 3,
+   "proved": 1,
+   "stated": 2,
    "paper-cited": 1
   },
   "notListed": {},
@@ -179,52 +180,52 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-standard-model",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/predicted-spectra",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/predicted-spectra"
     },
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

@@ -7,14 +7,14 @@
    "claim": "modularqholonomicmodules#theorem:1.2",
    "kind": "theorem",
    "number": "1.2",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "QCalculus.ModularCocycle.modularRel_of_generators",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerModularCocycle.lean",
       "line": 123
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.modularRel_of_generators",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Wheeler, Theorem 1.2(a), for any group.** If the modularity relation (6)\nholds for every element of a generating set, it holds for every element of the group.\npart b, the functional equations)"
+      "text": "**Garoufalidis–Wheeler, Theorem 1.2(a), for any group.** If the modularity relation (6)\nholds for every element of a generating set, it holds for every element of the group.\n\nProved in part. Missing: part b, the functional equations."
      },
      "usedBy": [
       {
@@ -42,7 +42,7 @@
      "form": "lean",
      "name": "QCalculus.ModularCocycle.gw_theorem_1_2_a",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerModularCocycle.lean",
       "line": 136
@@ -52,7 +52,7 @@
      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.gw_theorem_1_2_a",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Wheeler (2022), Theorem 1.2(a).** For any action of `SL₂(ℤ)` on points,\nany automorphy factors `D_U`, `D_V` (the weight-`κ_U` and weight-`κ_V` factors of the source)\nand any invertible-valued `U`, `V`: if the modularity relation (6) holds for `γ = S` and\n`γ = T`, it holds for every `γ ∈ SL₂(ℤ)`.\npart b, the functional equations)"
+      "text": "**Garoufalidis–Wheeler (2022), Theorem 1.2(a).** For any action of `SL₂(ℤ)` on points,\nany automorphy factors `D_U`, `D_V` (the weight-`κ_U` and weight-`κ_V` factors of the source)\nand any invertible-valued `U`, `V`: if the modularity relation (6) holds for `γ = S` and\n`γ = T`, it holds for every `γ ∈ SL₂(ℤ)`.\n\nProved in part. Missing: part b, the functional equations."
      },
      "usedBy": [
       {
@@ -436,19 +436,19 @@
    {
     "claim": "modularqholonomicmodules#theorem:1.2",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "1.2",
     "pages": "3-6",
     "block": "thm-sec-003-01",
     "lean": [
      {
       "name": "QCalculus.ModularCocycle.modularRel_of_generators",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.modularRel_of_generators"
      },
      {
       "name": "QCalculus.ModularCocycle.gw_theorem_1_2_a",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.gw_theorem_1_2_a"
      }
     ]
@@ -557,19 +557,19 @@
    {
     "claim": "modularqholonomicmodules#theorem:1.2",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "1.2",
     "pages": "7-12",
     "block": "thm-sec-005-04",
     "lean": [
      {
       "name": "QCalculus.ModularCocycle.modularRel_of_generators",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.modularRel_of_generators"
      },
      {
       "name": "QCalculus.ModularCocycle.gw_theorem_1_2_a",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.gw_theorem_1_2_a"
      }
     ]
@@ -784,8 +784,8 @@
    }
   ],
   "tally": {
-   "proved": 3,
-   "stated": 2,
+   "proved": 1,
+   "stated": 4,
    "none": 29
   },
   "notListed": {
@@ -797,57 +797,57 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/stochastic-mechanics"
     }
    ]
   }

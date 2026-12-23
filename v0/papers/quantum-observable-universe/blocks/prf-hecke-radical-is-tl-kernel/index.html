@@ -25,12 +25,11 @@
   "title": "Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\\theta$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel",
-    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
-  ],
-  "cites": [
-    "references/jimbo1986",
-    "references/jones1987",
-    "references/wenzl1988"
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "text": "hecke-radical-is-tl-kernel-proof.md",
   "provenance": "authored"
@@ -78,7 +77,11 @@ The twist is needed because the two quotients single out opposite eigenvalues of
 <code class="language-math math-inline">q</code> on a pair in a common row. The skein relator <code class="language-math math-inline">U_i = q\sigma_i + 1</code> vanishes on the
 other eigenvalue <code class="language-math math-inline">-q^{-1}</code>. The map <code class="language-math math-inline">\theta</code> exchanges <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>.</p>
 <p>Throughout, <code class="language-math math-inline">K</code> has characteristic zero, <code class="language-math math-inline">q \ne 0</code> is not a root of unity, and
-<code class="language-math math-inline">\mathrm{tr}</code> is the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code>.</p>
+<code class="language-math math-inline">\mathrm{tr}</code> is the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Some of the results used below are stated
+over <code class="language-math math-inline">\mathbb{C}</code>. They hold over <code class="language-math math-inline">K</code>: the algebras, the trace and the seminormal
+matrices are defined over the subfield <code class="language-math math-inline">\mathbb{Q}(q) \subseteq K</code>, this subfield embeds in <code class="language-math math-inline">\mathbb{C}</code>
+with <code class="language-math math-inline">q</code> going to a number that is not a root of unity, and ranks and dimensions of linear
+systems do not change when a field is extended.</p>
 <p><strong>Step 1: <code class="language-math math-inline">\theta</code> is an algebra involution.</strong> Put <code class="language-math math-inline">h = q - q^{-1}</code>. The relation
 <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code> yields <code class="language-math math-inline">\sigma_i(\sigma_i - h) = 1</code>, so
 <code class="language-math math-inline">-\sigma_i^{-1} = h - \sigma_i</code>. The elements <code class="language-math math-inline">\tau_i = h - \sigma_i</code> satisfy the same
@@ -94,28 +97,32 @@ eigenvalues it acts by <code class="language-math math-inline">q \mapsto h - q =
 <code class="language-math math-inline">\sigma_i \mapsto q - e_i</code>.</strong> The radical is a two-sided ideal, because
 <code class="language-math math-inline">\mathrm{tr}</code> is cyclic. Constructing a surjection from Temperley–Lieb onto the quotient and
 counting dimensions establishes the isomorphism.</p>
-<p><em>A surjection <code class="language-math math-inline">TL \to H/\mathrm{rad}</code>.</em> Let <code class="language-math math-inline">\rho</code> be Jimbo's representation of
-<code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes(n+1)}</code> with <code class="language-math math-inline">\dim V = 2</code> <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>. In it,
+<p><em>A surjection <code class="language-math math-inline">TL \to H/\mathrm{rad}</code>.</em> Let <code class="language-math math-inline">\rho</code> be the representation of
+<code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes(n+1)}</code> with <code class="language-math math-inline">\dim V = 2</code> of <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur–Weyl duality</a>. In it,
 <code class="language-math math-inline">q - \rho(\sigma_i)</code> is the action of the Temperley–Lieb generator <code class="language-math math-inline">e_i</code> on the <code class="language-math math-inline">i</code>-th and
 <code class="language-math math-inline">(i+1)</code>-th tensor factors, so the elements <code class="language-math math-inline">q - \rho(\sigma_i)</code> satisfy all the
-Temperley–Lieb relations. The Markov trace at this <code class="language-math math-inline">z</code> is a normalised quantum trace in
-this representation: <code class="language-math math-inline">\mathrm{tr}(x) = (1+q^2)^{-(n+1)}\,\mathrm{Tr}(K^{\otimes(n+1)}\rho(x))</code>
-for a diagonal <code class="language-math math-inline">K</code> with <code class="language-math math-inline">\mathrm{Tr}\,K = 1 + q^2</code>. So if <code class="language-math math-inline">\rho(x) = 0</code>, then
+Temperley–Lieb relations; they are checked in the proof of <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">the Jones–Markov theorem</a>. The Markov trace at this <code class="language-math math-inline">z</code> is a normalised quantum trace in
+this representation, by <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">the construction of the trace</a>:
+<code class="language-math math-inline">\mathrm{tr}(x) = (1+q^2)^{-(n+1)}\,\mathrm{Tr}(D^{\otimes(n+1)}\rho(x))</code>
+for a diagonal <code class="language-math math-inline">D</code> with <code class="language-math math-inline">\mathrm{Tr}\,D = 1 + q^2</code>. So if <code class="language-math math-inline">\rho(x) = 0</code>, then
 <code class="language-math math-inline">\mathrm{tr}(xy) = 0</code> for every <code class="language-math math-inline">y</code>, that is <code class="language-math math-inline">\ker\rho \subseteq \mathrm{rad}</code>.
 Therefore every Temperley–Lieb relation, evaluated at <code class="language-math math-inline">e_i \mapsto q - \sigma_i</code>, holds
 modulo <code class="language-math math-inline">\mathrm{rad}</code>. This gives an algebra map
 <code class="language-math math-inline">\psi \colon TL_{n+1}(\delta) \to H_n(q)/\mathrm{rad}</code> with <code class="language-math math-inline">e_i \mapsto q - \sigma_i</code>.
 It is surjective, because <code class="language-math math-inline">\sigma_i = q - (q - \sigma_i)</code>.</p>
-<p><em>Dimensions.</em> The Jones normal forms span <code class="language-math math-inline">TL_{n+1}</code>, so
-<code class="language-math math-inline">\dim TL_{n+1} \le C_{n+1}</code> <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. On the other side, <code class="language-math math-inline">H_n(q)</code> is split
+<p><em>Dimensions.</em> The Jones normal forms span <code class="language-math math-inline">TL_{n+1}</code> and there are <code class="language-math math-inline">C_{n+1}</code> of them,
+which is shown in the proof of <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">the Jones–Markov theorem</a>. So
+<code class="language-math math-inline">\dim TL_{n+1} \le C_{n+1}</code>. On the other side, by
+<a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the semisimplicity criterion</a>, part (ii), <code class="language-math math-inline">H_n(q)</code> is split
 semisimple with blocks <code class="language-math math-inline">\mathrm{End}(V_\lambda)</code>, <code class="language-math math-inline">\lambda \vdash n+1</code>, and
 <code class="language-math math-inline">\mathrm{tr} = \sum_\lambda y_\lambda\chi_\lambda</code>. The trace form of each matrix block
 is nondegenerate. So an element lies in <code class="language-math math-inline">\mathrm{rad}</code> exactly when its components
 vanish in every block with <code class="language-math math-inline">y_\lambda \ne 0</code>, and
 <code class="language-math math-inline">H_n(q)/\mathrm{rad} \cong \bigoplus_{y_\lambda \ne 0}\mathrm{End}(V_\lambda)</code>. By
+the formula <code class="language-math math-inline">y_\lambda = s_\lambda(q, q^{-1})/[2]_q^{\,n+1}</code> of
+<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">the Jones–Markov theorem</a>, of which
 <a href="../../../../../en/quantum-observable-universe/#prop:convention-d-kills-antisymmetriser">the vanishing of the antisymmetriser weight</a>
-and Wenzl's formula for the Markov weights <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span> (the two-row survival
-is worked out in the Temperley--Lieb remark of the chapter <em>Mass Analysis</em>),
+is the first case,
 <code class="language-math math-inline">y_\lambda</code> vanishes identically for three or more rows. It equals
 <code class="language-math math-inline">[n-2k+2]_q/[2]_q^{\,n+1}</code> for <code class="language-math math-inline">\lambda = (n+1-k, k)</code>, which is nonzero because <code class="language-math math-inline">q</code> is
 not a root of unity. The squared dimensions of the two-row shapes sum to <code class="language-math math-inline">C_{n+1}</code>. A
@@ -154,8 +161,7 @@ vanish on it. ∎</p>
 <dt>label</dt><dd>prf:hecke-radical-is-tl-kernel</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\theta$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</li><li>papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</li><li>papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
 <dt>text</dt><dd>hecke-radical-is-tl-kernel-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

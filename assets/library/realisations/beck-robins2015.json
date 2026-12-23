@@ -7,7 +7,7 @@
    "claim": "beck-robins2015#theorem:3.8",
    "kind": "theorem",
    "number": "3.8",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
@@ -52,7 +52,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
       "line": 387
@@ -62,7 +62,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
      "description": {
       "layer": "L2",
-      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`.\nintegral polytopes other than the cuboctahedron)\n(instantiated); conway-sloane1997#display:p2374-fcc"
+      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`.\n(instantiated); conway-sloane1997#display:p2374-fcc\n\nProved in part. Missing: integral polytopes other than the cuboctahedron."
      },
      "usedBy": []
     }
@@ -352,7 +352,7 @@
    {
     "claim": "beck-robins2015#theorem:3.8",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "3.8",
     "pages": "80-87",
     "block": "thm-sec-022-02",
@@ -369,7 +369,7 @@
      },
      {
       "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds"
      }
     ]
@@ -1306,8 +1306,7 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "stated": 1,
+   "stated": 2,
    "none": 144
   },
   "notListed": {
@@ -1319,12 +1318,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

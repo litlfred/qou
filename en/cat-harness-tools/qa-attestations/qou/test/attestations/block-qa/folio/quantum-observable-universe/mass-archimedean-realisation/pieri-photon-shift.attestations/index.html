@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/pieri-photon-shift&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/pieri-photon-shift&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/pieri-photon-shift&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/pieri-photon-shift&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;voice-scholarly-default&quot;: [
@@ -704,6 +704,40 @@
       &quot;reviewed_at&quot;: &quot;2026-11-23T11:19:22.345Z&quot;,
       &quot;reviewed_sha&quot;: &quot;5711c86a1cbcf12581ade51054871dee77743e75&quot;,
       &quot;evidence&quot;: &quot;Narrative proof (two-row photon, cases b&lt;=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1a561086f1b6&quot;,
+        &quot;ts&quot;: &quot;664ab8222aa8&quot;,
+        &quot;lean&quot;: &quot;5a295aee480e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:04:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d4ebc53d0e06aabbaeecec76a9d31880257b0e3e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1a561086f1b6&quot;,
+        &quot;ts&quot;: &quot;664ab8222aa8&quot;,
+        &quot;lean&quot;: &quot;5a295aee480e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:12:43.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -2519,6 +2553,42 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T16:07:04.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b7fc183094ee2ee0b28e69e9985cab712ba75c4a&quot;,
       &quot;evidence&quot;: &quot;Full read at b7fc183094e: statement split into b &lt;= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1a561086f1b6&quot;,
+        &quot;ts&quot;: &quot;664ab8222aa8&quot;,
+        &quot;lean&quot;: &quot;5a295aee480e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:04:29.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d4ebc53d0e06aabbaeecec76a9d31880257b0e3e&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1a561086f1b6&quot;,
+        &quot;ts&quot;: &quot;664ab8222aa8&quot;,
+        &quot;lean&quot;: &quot;5a295aee480e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:12:43.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

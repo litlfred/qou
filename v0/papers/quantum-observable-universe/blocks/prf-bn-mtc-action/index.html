@@ -26,6 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bn-mtc-action",
     "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
   "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple",
@@ -73,9 +74,7 @@ and <code class="language-math math-inline">\sigma_i \sigma_j = \sigma_j \sigma_
 the interchange law.</p>
 <p>Non-factorisation through <code class="language-math math-inline">S_n</code>: <code class="language-math math-inline">S_n</code> is <code class="language-math math-inline">B_n</code> modulo the relations <code class="language-math math-inline">\sigma_i^{\,2} = e</code>, so <code class="language-math math-inline">\rho_n</code> factors through <code class="language-math math-inline">S_n</code> exactly when every <code class="language-math math-inline">c_i^{\,2}</code> is the identity. Suppose some <code class="language-math math-inline">c_i^{\,2}</code> is the identity of <code class="language-math math-inline">\mathbf{V}^{\otimes n}</code>. It is <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}^{\,2}</code> on the factors <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code>, tensored with the identity of <code class="language-math math-inline">\mathbf{V}</code> on both sides, so the point is that these outer factors can be cancelled.</p>
 <p>Tensoring with <code class="language-math math-inline">\mathbf{V}</code> is faithful. The coevaluation <code class="language-math math-inline">\mathbf{1} \to \mathbf{V} \otimes \mathbf{V}^*</code> is not zero, because by the zig-zag identity it and the evaluation compose to the identity of <code class="language-math math-inline">\mathbf{V} \neq 0</code>. The unit <code class="language-math math-inline">\mathbf{1}</code> is simple, so the coevaluation is a monomorphism, and it splits because the category is semisimple: there is a map <code class="language-math math-inline">\mathbf{V} \otimes \mathbf{V}^* \to \mathbf{1}</code> whose composite with the coevaluation is the identity of <code class="language-math math-inline">\mathbf{1}</code>. A morphism <code class="language-math math-inline">f</code> is therefore recovered from <code class="language-math math-inline">\mathrm{id}_{\mathbf{V}} \otimes f</code>: tensor with <code class="language-math math-inline">\mathbf{V}^*</code>, then close the loop formed by <code class="language-math math-inline">\mathbf{V}</code> and <code class="language-math math-inline">\mathbf{V}^*</code> with these two maps. The braiding exchanges the two sides, so the same holds for <code class="language-math math-inline">f \otimes \mathrm{id}_{\mathbf{V}}</code>.</p>
-<p>Cancelling the outer factors one at a time gives <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}</code>, contradicting the hypothesis. Such <code class="language-math math-inline">\mathbf{V}</code> exist by the
-non-symmetric braiding clause of
-<a href="../../../../../en/quantum-observable-universe/#def:observable-mtc">the observable modular tensor category</a>.  Conversely, if
+<p>Cancelling the outer factors one at a time gives <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}</code>, contradicting the hypothesis. Such <code class="language-math math-inline">\mathbf{V}</code> exist: <a href="../../../../../en/quantum-observable-universe/#prop:observable-mtc-modular">the generating object <code class="language-math math-inline">\mathbf{V}_1</code> is one</a>.  Conversely, if
 <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}</code>, the operators <code class="language-math math-inline">c_i</code> satisfy the
 braid relations and <code class="language-math math-inline">c_i^{\,2} = \mathrm{id}</code>, which are the Coxeter relations
 of <code class="language-math math-inline">S_n</code>, so <code class="language-math math-inline">\rho_n</code> factors through <code class="language-math math-inline">S_n</code>. This direction needs no hypothesis on <code class="language-math math-inline">\mathbf{V}</code>.</p>
@@ -94,7 +93,7 @@ that distinguishes the braid <code class="language-math math-inline">\sigma_i</c
 <dt>label</dt><dd>prf:bn-mtc-action</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Braid group action on $\mathbf{V}^{\otimes n}$ does not factor through $S_n$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bn-mtc-action</li><li>papers/quantum-observable-universe/blocks/def-observable-mtc</li><li>papers/quantum-observable-universe/blocks/def-braid-group</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bn-mtc-action</li><li>papers/quantum-observable-universe/blocks/def-observable-mtc</li><li>papers/quantum-observable-universe/blocks/prop-observable-mtc-modular</li><li>papers/quantum-observable-universe/blocks/def-braid-group</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple</dd>
 <dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>bn-mtc-action-proof.md</dd>

@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/jet-tower-convergence",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/jet-tower-convergence (folio/quantum-observable-universe/mass-theory/jet-tower-convergence), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence (folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"

@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/lp-duality-hypothesis-class",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/lp-duality-hypothesis-class (folio/quantum-observable-universe/mass-theory/lp-duality-hypothesis-class), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class (folio/quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"

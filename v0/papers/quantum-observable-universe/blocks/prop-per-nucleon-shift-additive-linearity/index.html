@@ -37,7 +37,7 @@
     "canonical-pppnnn-ordering",
     "valuation"
   ],
-  "leanRef": "qou:QOU.MassTheory.AtomTracePoleOrder",
+  "leanRef": "qou:QOU.MassTheory.AtomTracePoleOrderCleared",
   "text": "per-nucleon-shift-additive-linearity.md",
   "provenance": "authored"
 }
@@ -77,8 +77,9 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  v\bigl(\mathrm{tr}_M W(Z, N)\bigr)
   \;=\; Z\,\bigl(v(P_p) + v(z)\bigr) \;+\; N\,\bigl(v(P_n) + v(z - h)\bigr) \;+\; \bigl(v(z + d_{pn}) - v(z) - v(z - h)\bigr),</code></pre>
 <p><em>where <code class="language-math math-inline">P_p</code> and <code class="language-math math-inline">P_n</code> are the traces of the proton and neutron words on three strands, whose averaged letters are <code class="language-math math-inline">\sigma - h/2</code>. In particular, at the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> with <code class="language-math math-inline">h = q - q^{-1}</code>, <code class="language-math math-inline">\delta = (q-1)^2(1 - q^{-4})/3</code> and <code class="language-math math-inline">q = u^2</code>, the pole order of <code class="language-math math-inline">\mathrm{tr}_M W(Z, N)</code> at <code class="language-math math-inline">u = 0</code> is</em></p>
-<pre><code class="language-math math-display">  \mathrm{ord}^{\mathrm{pole}}_{u=0}\, \mathrm{tr}_M W(Z, N) \;=\; 12Z + 20N + 14 .</code></pre>
-<p>Adding a proton raises the pole order by <code class="language-math math-inline">12</code> and adding a neutron raises it by <code class="language-math math-inline">20</code>, whatever the host nucleus. The exact symbolic traces at <code class="language-math math-inline">(Z, N) = (1,1), (2,1), (1,2), (2,2)</code> have pole orders <code class="language-math math-inline">46, 58, 66, 78</code> in <code class="language-math math-inline">u</code>, as the formula gives.</p>
+<pre><code class="language-math math-display">  \mathrm{ord}^{\mathrm{pole}}_{u=0}\, \mathrm{tr}_M W(Z, N) \;=\; 12Z + 20N + 14 ,</code></pre>
+<p><em>and its only other poles are at the four roots of <code class="language-math math-inline">u^4 + 1</code>, each of order exactly <code class="language-math math-inline">3Z + N - 1</code>.</em></p>
+<p>Adding a proton raises the pole order by <code class="language-math math-inline">12</code> and adding a neutron raises it by <code class="language-math math-inline">20</code>, whatever the host nucleus. The exact symbolic traces at <code class="language-math math-inline">(Z, N) = (1,1), (2,1), (1,2), (2,2)</code> have pole orders <code class="language-math math-inline">46, 58, 66, 78</code> at <code class="language-math math-inline">u = 0</code> and <code class="language-math math-inline">3, 6, 4, 7</code> at the roots of <code class="language-math math-inline">u^4 + 1</code>, as the two formulas give.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -92,7 +93,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-per-nucleon-shift-additive-linearity</dd>
 <dt>tags</dt><dd><ul><li>atomic-markov-trace</li><li>pole-order</li><li>per-nucleon-decomposition</li><li>additive-linearity</li><li>canonical-pppnnn-ordering</li><li>valuation</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.MassTheory.AtomTracePoleOrder</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.AtomTracePoleOrderCleared</dd>
 <dt>text</dt><dd>per-nucleon-shift-additive-linearity.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

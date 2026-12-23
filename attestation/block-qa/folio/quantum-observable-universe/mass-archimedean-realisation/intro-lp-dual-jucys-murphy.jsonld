@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/intro-lp-dual-jucys-murphy",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/intro-lp-dual-jucys-murphy",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/intro-lp-dual-jucys-murphy (folio/quantum-observable-universe/mass-theory/intro-lp-dual-jucys-murphy), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/intro-lp-dual-jucys-murphy",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/intro-lp-dual-jucys-murphy (folio/quantum-observable-universe/mass-archimedean-realisation/intro-lp-dual-jucys-murphy), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/intro-lp-dual-jucys-murphy.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"

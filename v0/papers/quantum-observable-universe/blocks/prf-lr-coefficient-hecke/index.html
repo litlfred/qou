@@ -24,10 +24,10 @@
   "kind": "proof",
   "title": "Proof of the Littlewood–Richardson rule for Iwahori–Hecke branching",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke"
+    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "cites": [
-    "references/wenzl1988",
     "references/ram1991",
     "references/macdonald1995"
   ],
@@ -67,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lr-coefficient-hecke">en/quantum-observable-universe/#prf:lr-coefficient-hecke</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of the Littlewood–Richardson rule for Iwahori–Hecke branching.</strong> Characters turn the restriction into an identity between functions, and the Frobenius formula turns that identity into the product of two Schur polynomials. So the proof has two halves: the Littlewood–Richardson rule for <code class="language-math math-inline">s_\mu s_\nu</code>, which is combinatorics, and the passage from characters to Schur polynomials, which uses the Hecke algebra only through the values of its characters on a few words.</p>
-<p><strong>Hypothesis.</strong> For <code class="language-math math-inline">q</code> not a root of unity, <code class="language-math math-inline">\mathbf{H}_n(q)</code> is semisimple <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>. At <code class="language-math math-inline">q = 1</code> it is the group algebra <code class="language-math math-inline">\mathbb{C}S_n</code>, which is semisimple by Maschke's theorem. Steps 1 to 4 treat <code class="language-math math-inline">q</code> not a root of unity, and Step 5 treats <code class="language-math math-inline">q = 1</code>. At roots of unity of small order the restriction is no longer a direct sum of irreducibles, and the statement has to be read in a Grothendieck group.</p>
+<p><strong>Hypothesis.</strong> For <code class="language-math math-inline">q</code> not a root of unity, and at <code class="language-math math-inline">q = 1</code>, where it is the group algebra <code class="language-math math-inline">\mathbb{C}S_n</code>, <code class="language-math math-inline">\mathbf{H}_n(q)</code> is semisimple by <a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the semisimplicity criterion</a>. Steps 1 to 4 treat <code class="language-math math-inline">q</code> not a root of unity, and Step 5 treats <code class="language-math math-inline">q = 1</code>. At roots of unity of small order the restriction is no longer a direct sum of irreducibles, and the statement has to be read in a Grothendieck group.</p>
 <p>Write <code class="language-math math-inline">n = n_1 + n_2</code>, and write <code class="language-math math-inline">m^\lambda_{\mu\nu}</code> for the multiplicity of <code class="language-math math-inline">V_\mu \boxtimes V_\nu</code> in the restriction of <code class="language-math math-inline">V_\lambda</code>. This is the dimension of a space of homomorphisms, so it is a non-negative integer. Write <code class="language-math math-inline">c^\lambda_{\mu\nu}</code> for the number of Littlewood–Richardson tableaux of shape <code class="language-math math-inline">\lambda/\mu</code> and content <code class="language-math math-inline">\nu</code>. The claim is that <code class="language-math math-inline">m^\lambda_{\mu\nu} = c^\lambda_{\mu\nu}</code>.</p>
 <p><strong>Step 1: the multiplicities are determined by characters on words.</strong> Taking traces on the restriction gives, for <code class="language-math math-inline">a \in \mathbf{H}_{n_1}(q)</code> on the first <code class="language-math math-inline">n_1</code> strands and <code class="language-math math-inline">b \in \mathbf{H}_{n_2}(q)</code> on the last <code class="language-math math-inline">n_2</code>,</p>
 <pre><code class="language-math math-display">  \chi^\lambda(a \otimes b) \;=\; \sum_{\mu, \nu} m^\lambda_{\mu\nu}\, \chi^\mu(a)\,\chi^\nu(b).</code></pre>
@@ -100,8 +100,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:lr-coefficient-hecke</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the Littlewood–Richardson rule for Iwahori–Hecke branching</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke</dd>
-<dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/ram1991</li><li>references/macdonald1995</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/ram1991</li><li>references/macdonald1995</li></ul></dd>
 <dt>text</dt><dd>lr-coefficient-hecke-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

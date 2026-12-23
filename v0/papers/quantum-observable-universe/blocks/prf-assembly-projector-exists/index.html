@@ -26,10 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-assembly-projector-exists",
     "papers/quantum-observable-universe/blocks/def-molecular-assembly-projector",
-    "papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra"
-  ],
-  "cites": [
-    "references/wenzl1988"
+    "papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "text": "assembly-projector-exists-proof.md",
   "provenance": "authored"
@@ -67,7 +65,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:assembly-projector-exists">en/quantum-observable-universe/#prf:assembly-projector-exists</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Existence of the symmetric-block assembly projector.</strong> The symmetric block is the one-dimensional representation on which every generator acts as <code class="language-math math-inline">q</code>. Projecting onto it averages over the whole Hecke algebra with weights chosen so that multiplying by any generator only rescales the average by <code class="language-math math-inline">q</code>. That property makes the square of the average a multiple of itself, and dividing by the multiple gives an idempotent. The divisor is a product of <code class="language-math math-inline">q</code>-integers, which is where genericity of <code class="language-math math-inline">q</code> enters.</p>
-<p><strong>The averaging element.</strong> The Hecke algebra <code class="language-math math-inline">H_N(q)</code>, with <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>, has a basis <code class="language-math math-inline">\{T_w\}_{w \in S_N}</code>: for each permutation <code class="language-math math-inline">w</code>, <code class="language-math math-inline">T_w</code> is the product of the generators along any reduced word for <code class="language-math math-inline">w</code>, which is well defined because reduced words are related by braid moves <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>. Write <code class="language-math math-inline">\ell(w)</code> for the length of <code class="language-math math-inline">w</code> and set</p>
+<p><strong>The averaging element.</strong> The Hecke algebra <code class="language-math math-inline">H_N(q)</code>, with <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>, has the <a href="../../../../../en/quantum-observable-universe/#prop:hecke-standard-basis">standard basis</a> <code class="language-math math-inline">\{T_w\}_{w \in S_N}</code>: for each permutation <code class="language-math math-inline">w</code>, <code class="language-math math-inline">T_w</code> is the product of the generators along any reduced word for <code class="language-math math-inline">w</code>, and every reduced word gives the same element. Write <code class="language-math math-inline">\ell(w)</code> for the length of <code class="language-math math-inline">w</code> and set</p>
 <pre><code class="language-math math-display">  x_N \;=\; \sum_{w \in S_N} q^{\ell(w)}\, T_w .</code></pre>
 <p><strong>Each generator rescales it by <code class="language-math math-inline">q</code>.</strong> Fix <code class="language-math math-inline">i</code> and split <code class="language-math math-inline">S_N</code> into pairs <code class="language-math math-inline">\{w, s_i w\}</code> with <code class="language-math math-inline">\ell(s_i w) = \ell(w) + 1</code>. Then <code class="language-math math-inline">\sigma_i T_w = T_{s_i w}</code>, and by the quadratic relation <code class="language-math math-inline">\sigma_i T_{s_i w} = \sigma_i^2 T_w = (q - q^{-1})T_{s_i w} + T_w</code>. Applied to the pair's contribution,</p>
 <pre><code class="language-math math-display">  \sigma_i\bigl(q^{\ell}T_w + q^{\ell+1}T_{s_i w}\bigr)
@@ -93,8 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:assembly-projector-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Existence of the symmetric-block assembly projector</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-assembly-projector-exists</li><li>papers/quantum-observable-universe/blocks/def-molecular-assembly-projector</li><li>papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra</li></ul></dd>
-<dt>cites</dt><dd>references/wenzl1988</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-assembly-projector-exists</li><li>papers/quantum-observable-universe/blocks/def-molecular-assembly-projector</li><li>papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra</li><li>papers/quantum-observable-universe/blocks/prop-hecke-standard-basis</li></ul></dd>
 <dt>text</dt><dd>assembly-projector-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gtvc--gromov-thurston-part-c-straight-simplex-volume-cou",
+  "dcterms:title": "Gromov–Thurston part (c): straight-simplex volume counting, Σ aσ vol(str σ) = Vol(M) and Vol(M) ≤ v‖M‖",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T09:15:00Z",
+  "dcterms:modified": "2026-12-23T09:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-volg/",
+    "dcterms:identifier": "qou-volg"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gtvc--gromov-thurston-part-c-straight-simplex-volume-cou.md"
+  },
+  "dcterms:description": "Part (c) of the Gromov–Thurston split, which removes the `CoverMultiplicativeVolume` hypothesis from qou-volg.\n- Plan: /mnt/project-files/gromov-thurston/PLAN.md.\n- Interfaces: /mnt/project-files/gromov-thurston/INTERFACES.md.\n\nIssue: #18166.\nBranch: claude/project-thread-34brrr @ 6fcdb23a82, owned by the straight-simplex thread.\n\nTheorem: `Geom.Quot.exists_fundamental_volume`.\n- It is stated for any geometry, with no matrices.\n- A closed quotient has a volume measure and an orientation such that Σ aσ vol(str σ) = Vol(M) for every real fundamental cycle.\n- It gives Vol(M) ≤ v‖M‖.\n\nNew block: `prop:straight-volume-fundamental-cycle`.\n\nState, 2026-12-23 09:01Z:\n- The Lean compiles with standard axioms only.\n- The final rule checks and an independent reading are running.\n- No PR yet: the owner is asked first.\n\nStacks on these PRs:\n- #18151, singular excision;\n- #18129, spheres and local homology of manifolds;\n- #18170, the fundamental class.\n\nPart (d), smearing (‖M‖ ≤ Vol/v₃), is a separate sibling thread."
+}

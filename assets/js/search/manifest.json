@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "8bccda38ca4097931dec77e9108dc50de63cf6e4316322070636fe89f635c489",
-    "entries": 13688,
-    "bytes": 59000295
+    "sha256": "7014a745b9d3bcaf285bffaa15f0b216f951c9a177aab5b35d0c95a53abd78c9",
+    "entries": 13689,
+    "bytes": 59124289
   },
   "scopes": [
     {
@@ -19,14 +19,14 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10515,
-      "bytes": 41980934
+      "bytes": 41995001
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 92073
+      "bytes": 101279
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 483,
-      "bytes": 12959718,
+      "bytes": 13041938,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 37264603
+        "bytes": 37448134
       }
     },
     {
@@ -51,14 +51,14 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 366761
+      "bytes": 368249
     },
     {
       "id": "doc-en-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
-      "entries": 3,
-      "bytes": 42315
+      "entries": 4,
+      "bytes": 57198
     },
     {
       "id": "doc-en-visualizer",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3335833,
+      "bytes": 3337970,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10153621
+        "bytes": 10159196
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/a86c707e75409ca09da63fc9edf8303c06a705e7/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/012c0ceaf061293c20c51cef6f5939adbfd7c1f7/search-index/"
 }

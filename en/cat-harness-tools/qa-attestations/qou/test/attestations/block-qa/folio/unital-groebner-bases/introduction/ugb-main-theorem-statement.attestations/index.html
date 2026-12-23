@@ -248,6 +248,41 @@
       &quot;reviewed_at&quot;: &quot;2026-12-12T02:43:19.629Z&quot;,
       &quot;reviewed_sha&quot;: &quot;eda26ca5d8d130865599219485d9221dec139d5a&quot;,
       &quot;evidence&quot;: &quot;Statement narrowed to the free associative algebra; matches UGB.UnitalGroebner.MainTheorem.theorem2_free (MainTheorem.lean:80), conclusions (1) quotient iso and (2) IsCompl. Read-only check; not compiled by reviewer.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1e9c4f5656b4&quot;,
+        &quot;ts&quot;: &quot;3d50ff88f0cd&quot;,
+        &quot;lean&quot;: &quot;674e22088220&quot;,
+        &quot;lean_statement&quot;: &quot;c9dd944a5287&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ca6cad950e60b5d300ff7d7352bd9feb32b22ace&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;ugb-main-theorem-statement.md note (c); NormalFormsRing.lean:259&quot;,
+      &quot;notes&quot;: &quot;theorem2_unital proves (1) and (2) for any R-algebra free on a well-ordered basis (R nonzero) with a unital Gröbner basis, which covers the block&#39;s free-algebra statement; hypotheses match Defs. 5.1-5.2 and are satisfiable. Agreement holds with Õ(G) read as Õ(I), as editorial note (c) says; that note is still marked as not settled by the author, and the narrative proof leaves the reading and part (1) implicit.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e8768222f5e9&quot;,
+        &quot;ts&quot;: &quot;611035f2e09a&quot;,
+        &quot;lean&quot;: &quot;674e22088220&quot;,
+        &quot;lean_statement&quot;: &quot;c9dd944a5287&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;de3d7a334fdd57f777bb2e42ad1bd2a6e42db5df&quot;,
+      &quot;evidence&quot;: &quot;NormalFormsRing.lean:259 theorem2_unital; Definitions.lean remainderModuleTilde, remainderModuleTilde_free&quot;,
+      &quot;notes&quot;: &quot;theorem2_unital proves (2) A = I + O~(I), direct, and (1) A/I = O~(I) for any A free over a nontrivial commutative ring on a well-ordered basis with a unital Gröbner basis. This contains the stated free-algebra case, with O~(G) defined as in the statement; R = 0 is trivial, and freeness is remainderModuleTilde_free. The narrative proof is sound and follows the same argument. Independent read-only review of c2ea8e4a2c.&quot;
     }
   ],
   &quot;voice-scholarly-default&quot;: [

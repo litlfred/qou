@@ -22,9 +22,12 @@
   ],
   "label": "prf:pieri-photon-shift",
   "kind": "proof",
-  "title": "Proof of Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)",
+  "title": "Proof that multiplication by a photon is a non-commutative Fourier shift (Pieri rule)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pieri-photon-shift"
+    "papers/quantum-observable-universe/blocks/prop-pieri-photon-shift",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume"
   ],
   "text": "pieri-photon-shift-proof.md",
   "provenance": "authored"
@@ -61,40 +64,23 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-pieri-photon-shift</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:pieri-photon-shift">en/quantum-observable-universe/#prf:pieri-photon-shift</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule).</strong> Let <code class="language-math math-inline">\gamma = \gamma(\varphi)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a>. Its
-degree-one specialisation <code class="language-math math-inline">\varphi_{01} = 0</code> is the element of the
-<a href="../../../../../en/quantum-observable-universe/#lem:degree-one-braid-trivial-volume">degree-one volume lemma</a>.
-Let <code class="language-math math-inline">\beta_m</code> be supported purely on the <code class="language-math math-inline">\lambda</code>-block. Here
-the <em>support</em> <code class="language-math math-inline">\mathrm{supp}(x)</code> of an element is the set of labels
-in the Young lattice indexing the isotypic components on which <code class="language-math math-inline">x</code>
-has a non-zero component, read through Schur–Weyl duality: at
-generic <code class="language-math math-inline">q</code>, the Hecke algebra <code class="language-math math-inline">H_n(q)</code> and <code class="language-math math-inline">\mathrm{SU}_q(2)</code>
-generate each other's commutant on <code class="language-math math-inline">V_\square^{\otimes n}</code>, where
-<code class="language-math math-inline">V_\square</code> is the two-dimensional fundamental representation, and
-the simple module <code class="language-math math-inline">V_\lambda</code> is matched with the
-<code class="language-math math-inline">\lambda</code>-isotypic component of the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> action
-<span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. The hypothesis on <code class="language-math math-inline">\beta_m</code> says its image lies
-in the <code class="language-math math-inline">V_\lambda</code>-isotypic component.</p>
-<p><strong>Step 1: reduction by linearity.</strong>
-Write <code class="language-math math-inline">\gamma\beta_m = \beta_m + \varphi_0\,\sigma_a\beta_m + \varphi_1\,\sigma_b\beta_m + \varphi_{01}\,\sigma_a\sigma_b^{-1}\beta_m</code>. Since <code class="language-math math-inline">\mathrm{supp}(x + y) \subseteq \mathrm{supp}(x) \cup \mathrm{supp}(y)</code>, it suffices to bound the support of each summand.</p>
-<p><strong>Case <code class="language-math math-inline">b \leq n - 1</code>.</strong> Every term lies in <code class="language-math math-inline">H_n(q)</code>; the vertex term does too, because <code class="language-math math-inline">\sigma_b^{-1} = \sigma_b - h</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. The central idempotent <code class="language-math math-inline">e_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> commutes with every element, and <code class="language-math math-inline">\beta_m = e_\lambda \beta_m</code>, so <code class="language-math math-inline">\gamma\beta_m = \gamma e_\lambda \beta_m = e_\lambda\gamma\beta_m</code>. Hence <code class="language-math math-inline">\mathrm{supp}(\gamma\beta_m) \subseteq \{\lambda\}</code>.</p>
-<p><strong>Case <code class="language-math math-inline">b = n</code>.</strong> All four terms lie in <code class="language-math math-inline">H_{n+1}(q) \supset H_n(q)</code>. Let <code class="language-math math-inline">e_\mu</code>, <code class="language-math math-inline">\mu \vdash n + 1</code>, be the central idempotents of <code class="language-math math-inline">H_{n+1}(q)</code>. By the branching rule for <code class="language-math math-inline">H_n(q) \subset H_{n+1}(q)</code> at generic <code class="language-math math-inline">q</code> (the same as for <code class="language-math math-inline">S_n \subset S_{n+1}</code>), <code class="language-math math-inline">e_\mu e_\lambda = 0</code> unless <code class="language-math math-inline">\mu \supset \lambda</code>. For any <code class="language-math math-inline">x \in H_{n+1}(q)</code>,</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that multiplication by a photon is a non-commutative Fourier shift (Pieri rule).</strong> A product can move the support only where the central idempotents allow it. Inside <code class="language-math math-inline">H_n(q)</code> they allow no move at all. One level up, the idempotent of a block <code class="language-math math-inline">\mu</code> of <code class="language-math math-inline">H_{n+1}(q)</code> meets the idempotent of a block <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">H_n(q)</code> only if <code class="language-math math-inline">\lambda</code> lies inside <code class="language-math math-inline">\mu</code>, because forgetting the largest entry of a tableau of shape <code class="language-math math-inline">\mu</code> removes one corner. The photon matters only through the strands that it touches.</p>
+<p>By <a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the semisimplicity criterion</a>, part (ii), <code class="language-math math-inline">H_n(q)</code> is the product of the matrix algebras of its seminormal representations <code class="language-math math-inline">S_\lambda</code>, <code class="language-math math-inline">\lambda \vdash n</code>. So it has the central idempotents <code class="language-math math-inline">e_\lambda</code>, with sum <code class="language-math math-inline">1</code>, and the hypothesis on <code class="language-math math-inline">\beta_m</code> says <code class="language-math math-inline">\beta_m = e_\lambda\beta_m</code>.</p>
+<p><strong>Case <code class="language-math math-inline">b \leq n - 1</code>.</strong> Every term of <code class="language-math math-inline">\gamma</code> lies in <code class="language-math math-inline">H_n(q)</code>; the vertex term <code class="language-math math-inline">\sigma_a\sigma_b^{-1}</code> does too, because <code class="language-math math-inline">\sigma_b^{-1} = \sigma_b - h</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. The central idempotent <code class="language-math math-inline">e_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> commutes with every element, and <code class="language-math math-inline">\beta_m = e_\lambda \beta_m</code>, so <code class="language-math math-inline">\gamma\beta_m = \gamma e_\lambda \beta_m = e_\lambda\gamma\beta_m</code>. Hence <code class="language-math math-inline">\mathrm{supp}(\gamma\beta_m) \subseteq \{\lambda\}</code>.</p>
+<p><strong>Case <code class="language-math math-inline">b = n</code>.</strong> All four terms lie in <code class="language-math math-inline">H_{n+1}(q) \supset H_n(q)</code>. Let <code class="language-math math-inline">e_\mu</code>, <code class="language-math math-inline">\mu \vdash n + 1</code>, be the central idempotents of <code class="language-math math-inline">H_{n+1}(q)</code>. The simple module <code class="language-math math-inline">S_\mu</code> of <code class="language-math math-inline">H_{n+1}(q)</code> has the seminormal basis of standard tableaux of shape <code class="language-math math-inline">\mu</code>. The generators of <code class="language-math math-inline">H_n(q)</code> do not move the box that contains <code class="language-math math-inline">n + 1</code>, and their matrix entries depend only on the contents of the other boxes. So the tableaux in which this box is a given corner of <code class="language-math math-inline">\mu</code> span a copy of the module of <code class="language-math math-inline">H_n(q)</code> on the remaining shape. Hence <code class="language-math math-inline">S_\mu</code>, restricted to <code class="language-math math-inline">H_n(q)</code>, is the sum of the <code class="language-math math-inline">S_\nu</code> with <code class="language-math math-inline">\nu \subset \mu</code>, <code class="language-math math-inline">\nu \vdash n</code>, and <code class="language-math math-inline">e_\mu e_\lambda = 0</code> unless <code class="language-math math-inline">\mu \supset \lambda</code>. For any <code class="language-math math-inline">x \in H_{n+1}(q)</code>,</p>
 <pre><code class="language-math math-display">  e_\mu\, x\, \beta_m \;=\; x\, e_\mu\, e_\lambda\, \beta_m ,</code></pre>
-<p>since <code class="language-math math-inline">e_\mu</code> is central. So <code class="language-math math-inline">e_\mu \gamma \beta_m = 0</code> unless <code class="language-math math-inline">\mu \supset \lambda</code>. The partitions <code class="language-math math-inline">\mu \vdash n + 1</code> with <code class="language-math math-inline">\mu \supset \lambda</code> are <code class="language-math math-inline">(\lambda_1 + 1, \lambda_2)</code>, <code class="language-math math-inline">(\lambda_1, \lambda_2 + 1)</code> when <code class="language-math math-inline">\lambda_2 &#x3C; \lambda_1</code>, and <code class="language-math math-inline">(\lambda_1, \lambda_2, 1)</code>. By Schur–Weyl duality for <code class="language-math math-inline">\mathrm{SU}_q(2)</code> <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>, <code class="language-math math-inline">H_{n+1}(q)</code> acts on <code class="language-math math-inline">V_\square^{\otimes(n+1)}</code> through its two-row quotient, so the three-row component acts by zero there. This gives the stated containment.</p>
+<p>since <code class="language-math math-inline">e_\mu</code> is central. So <code class="language-math math-inline">e_\mu \gamma \beta_m = 0</code> unless <code class="language-math math-inline">\mu \supset \lambda</code>. The partitions <code class="language-math math-inline">\mu \vdash n + 1</code> with <code class="language-math math-inline">\mu \supset \lambda</code> are <code class="language-math math-inline">(\lambda_1 + 1, \lambda_2)</code>, <code class="language-math math-inline">(\lambda_1, \lambda_2 + 1)</code> when <code class="language-math math-inline">\lambda_2 &#x3C; \lambda_1</code>, and <code class="language-math math-inline">(\lambda_1, \lambda_2, 1)</code> when <code class="language-math math-inline">\lambda_2 \geq 1</code>. By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur–Weyl duality</a> with <code class="language-math math-inline">N = 2</code>, the blocks of <code class="language-math math-inline">H_{n+1}(q)</code> with more than two rows act by zero on <code class="language-math math-inline">V_\square^{\otimes(n+1)}</code>, so the three-row component is zero there. This gives the stated containment.</p>
 <p><strong>Scope.</strong>
 The proposition gives a <em>containment</em> of supports, not equality. The
-actual coefficients are dictated by the <code class="language-math math-inline">\phi_i</code> and the Hecke-algebra
-6j-symbols (matrix elements of the basis change between the
-seminormal basis and the inclusion basis); they are not computed
-here. For the purposes of the QOU mass-formula pipeline, only the
-support statement is used: it bounds the spectral spread induced by a
-single photon coupling to one box.</p>
+components of <code class="language-math math-inline">\gamma\beta_m</code> in the allowed blocks depend on the weights
+<code class="language-math math-inline">\varphi</code> and on <code class="language-math math-inline">\beta_m</code>, and some of them can vanish. They are not
+computed here.</p>
 <p><strong>Relation to the volume vanishing.</strong> The
 <a href="../../../../../en/quantum-observable-universe/#lem:degree-one-braid-trivial-volume">degree-one volume lemma</a> says
 every braid word in the support of <code class="language-math math-inline">\gamma</code> has volume <code class="language-math math-inline">0</code>. The Pieri shift is the
 <em>representation-theoretic</em> counterpart: it tracks how <code class="language-math math-inline">\gamma</code> moves
 the Wedderburn support without itself contributing to the archimedean
-volume of <code class="language-math math-inline">\overline{\gamma}</code>. <code class="language-math math-inline">\blacksquare</code></p>
+volume of any word in the support of <code class="language-math math-inline">\gamma</code>. <code class="language-math math-inline">\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -104,8 +90,8 @@ volume of <code class="language-math math-inline">\overline{\gamma}</code>. <cod
 <dl>
 <dt>label</dt><dd>prf:pieri-photon-shift</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-pieri-photon-shift</dd>
+<dt>title</dt><dd>Proof that multiplication by a photon is a non-commutative Fourier shift (Pieri rule)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pieri-photon-shift</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li><li>papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume</li></ul></dd>
 <dt>text</dt><dd>pieri-photon-shift-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

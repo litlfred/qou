@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -250,6 +250,40 @@
       &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Lean macdonald_hook_telescope returns a field of class WenzlTelescopeData whose Z_n is an opaque defined as 0, so the class asserts 0 = ((1-X)/(1-Q))^n and is uninhabitable over any nontrivial ring: the theorem is vacuous. f^mu, the hook-content product and the sum over partitions never appear.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;44c9809afe39&quot;,
+        &quot;ts&quot;: &quot;4fc443390bbd&quot;,
+        &quot;lean&quot;: &quot;958911aeffd2&quot;,
+        &quot;lean_statement&quot;: &quot;45fb5ba7cb6a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;74e229d07af92a4837c41b11fddb4488dc17c161&quot;,
+      &quot;evidence&quot;: &quot;sum_dim_hookContent, ocneanuWeight_eq_hookContent, sum_dim_ocneanuWeight in BraidKnotOctonion/HookContentTelescope.lean; markov_coefficient_iff; block .md and -proof.md&quot;,
+      &quot;notes&quot;: &quot;First box: sum_dim_hookContent, same hypotheses (1-Q^h units for 1&lt;=h&lt;=n, any X). Second box: ocneanuWeight_eq_hookContent with markov_coefficient_iff. Same route: box-adding identity at X=Q^r, induction on n, interpolation in X, specialisation from Z[Q,X] localised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;44c9809afe39&quot;,
+        &quot;ts&quot;: &quot;4fc443390bbd&quot;,
+        &quot;lean&quot;: &quot;958911aeffd2&quot;,
+        &quot;lean_statement&quot;: &quot;45fb5ba7cb6a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;74e229d07af92a4837c41b11fddb4488dc17c161&quot;,
+      &quot;evidence&quot;: &quot;sum_dim_hookContent, ocneanuWeight_eq_hookContent, sum_dim_ocneanuWeight in BraidKnotOctonion/HookContentTelescope.lean; markov_coefficient_iff; block .md and -proof.md&quot;,
+      &quot;notes&quot;: &quot;First box: sum_dim_hookContent, same hypotheses (1-Q^h units for 1&lt;=h&lt;=n, any X). Second box: ocneanuWeight_eq_hookContent with markov_coefficient_iff. Same route: box-adding identity at X=Q^r, induction on n, interpolation in X, specialisation from Z[Q,X] localised.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

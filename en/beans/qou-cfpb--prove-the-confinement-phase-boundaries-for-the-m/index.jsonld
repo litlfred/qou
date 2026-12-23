@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-cfpb--prove-the-confinement-phase-boundaries-for-the-m",
   "dcterms:title": "Prove the confinement phase boundaries for the matrix-block algebra, and openness",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-22T23:55:00Z",
-  "dcterms:modified": "2026-12-22T23:55:00Z",
+  "dcterms:modified": "2026-12-23T10:22:22Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cfpb--prove-the-confinement-phase-boundaries-for-the-m.md"
   },
-  "dcterms:description": "qou-t3cf was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nThe boundary count and the analytic stability index are proved in PR 17454. Missing: the matrix-block algebra as an instance, and openness of the phases.\n\n## Done when\nThe block's statement is a Lean theorem with no cited step, no named hypothesis for it and standard axioms only, stated as generally as it holds.\n\nAssigned: Complete the Standard Model and isotope results.\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4."
+  "dcterms:description": "qou-t3cf was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nThe boundary count and the analytic stability index are proved in PR 17454. Missing: the matrix-block algebra as an instance, and openness of the phases.\n\n## Done when\nThe block's statement is a Lean theorem with no cited step, no named hypothesis for it and standard axioms only, stated as generally as it holds.\n\nAssigned: Complete the Standard Model and isotope results.\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4.\n\n## 2026-12-23 closed: already proved on main\nPR #17817 (merged 2026-12-23 02:54Z, bean qou-t3cf) holds both missing parts: QOU.Confinement.confinement_phases on main now contains the openness of the strictly feasible set (isOpen_strictlyFeasible) and the instance for a finite sum of operator blocks with the trace (isPositiveTrace_piTrace, isPositiveTrace_opTrace). Read on main at 1fbf694220 by thread \"Clear stalled milestone items, part 1\". The block's own text says that non-degeneracy at the aether parameters is not shown; that is a hypothesis of item 2, not a claim."
 }

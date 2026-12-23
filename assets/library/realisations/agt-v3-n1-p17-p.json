@@ -7,14 +7,14 @@
    "claim": "agt-v3-n1-p17-p#theorem:3.2",
    "kind": "theorem",
    "number": "3.2",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "QCalculus.MasbaumTwist.masbaum_theorem_3_2",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/MasbaumTwistCoefficients.lean",
       "line": 355
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/QCalculus.MasbaumTwistCoefficients/QCalculus.MasbaumTwist.masbaum_theorem_3_2",
      "description": {
       "layer": "L2",
-      "text": "**Masbaum (2003), Theorem 3.2, eq. (33).** Let `A` be an element of a field that is nonzero\nand not a root of unity (for instance the variable of `ℚ(A)`), and let `p ∈ ℤ`. If a series\n`ω^p = Σₙ dₙ Rₙ` in the basis `Rₙ(z) = ∏_{i<n}(z − λ_{2i})` takes the value `μ_{2m}^p` at every\nnode `λ_{2m}` (that is, `Σ_{n≤m} dₙ Rₙ(λ_{2m}) = μ_{2m}^p`, since `Rₙ(λ_{2m}) = 0` for `n > m`),\nthen its coefficients are Masbaum's\n`dₙ = c_{n,p} = (a − a⁻¹)^{−2n} Σ_{k=0}^{n} (−1)ᵏ μ_{2k}^p [2k+1] / ([n+k+1]! [n−k]!)`,\nand these coefficients do take those values.\n\nThat `ω^p` has this evaluation property is the skein-theoretic input the source recalls from\nBlanchet–Habegger–Masbaum–Vogel and Habiro (§2, eqs. (3)–(4)); it is the hypothesis here, not\nproved. Everything else in Theorem 3.2 is proved.\nthe skein theory that gives the values at the nodes)"
+      "text": "**Masbaum (2003), Theorem 3.2, eq. (33).** Let `A` be an element of a field that is nonzero\nand not a root of unity (for instance the variable of `ℚ(A)`), and let `p ∈ ℤ`. If a series\n`ω^p = Σₙ dₙ Rₙ` in the basis `Rₙ(z) = ∏_{i<n}(z − λ_{2i})` takes the value `μ_{2m}^p` at every\nnode `λ_{2m}` (that is, `Σ_{n≤m} dₙ Rₙ(λ_{2m}) = μ_{2m}^p`, since `Rₙ(λ_{2m}) = 0` for `n > m`),\nthen its coefficients are Masbaum's\n`dₙ = c_{n,p} = (a − a⁻¹)^{−2n} Σ_{k=0}^{n} (−1)ᵏ μ_{2k}^p [2k+1] / ([n+k+1]! [n−k]!)`,\nand these coefficients do take those values.\n\nThat `ω^p` has this evaluation property is the skein-theoretic input the source recalls from\nBlanchet–Habegger–Masbaum–Vogel and Habiro (§2, eqs. (3)–(4)); it is the hypothesis here, not\nproved. Everything else in Theorem 3.2 is proved.\n\nProved in part. Missing: the skein theory that gives the values at the nodes."
      },
      "usedBy": []
     }
@@ -114,14 +114,14 @@
    {
     "claim": "agt-v3-n1-p17-p#theorem:3.2",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "3.2",
     "pages": "9-12",
     "block": "thm-sec-003-02",
     "lean": [
      {
       "name": "QCalculus.MasbaumTwist.masbaum_theorem_3_2",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.MasbaumTwistCoefficients/QCalculus.MasbaumTwist.masbaum_theorem_3_2"
      }
     ]
@@ -174,7 +174,8 @@
    }
   ],
   "tally": {
-   "proved": 2,
+   "proved": 1,
+   "stated": 1,
    "paper-cited": 7,
    "none": 1
   },
@@ -187,32 +188,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

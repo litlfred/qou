@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-      "line": 115
+      "line": 111
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.KohnoThm128",
@@ -36,7 +36,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-      "line": 144
+      "line": 140
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.KohnoThm128",
@@ -55,7 +55,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-      "line": 154
+      "line": 150
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.KohnoThm128",
@@ -69,19 +69,38 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Mass.KohnoThm128.KohnoBCD",
+     "name": "QOU.Mass.KohnoThm128.KohnoSo",
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-      "line": 240
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoBCD.lean",
+      "line": 86
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.KohnoThm128",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128/QOU.Mass.KohnoThm128.KohnoBCD",
+     "module": "QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSo",
      "description": {
       "layer": "L2",
-      "text": "**Kohno, Thm 1.2.8, types B, C, D**, relative to the Jimbo data `D`: for every family of\nKZ transports `Usol κ j` along the half-turns (`Usol' = ω Usol`, `Usol(0) = 1`), the generator\nimages `θ_κ(σ_j) = P_{j,j+1} Usol κ j 1` are simultaneously conjugate, by one `U(κ)` analytic and\ninvertible near `κ = 0`, to `s(κ) T_{j,j+1}(e^{aκ})`, for some constant `a ≠ 0` and an analytic\nscalar `s` with `s(0) = 1`; and `T_{j,j+1}(q)` commutes with the multi-diagonal action of the\n`U_q(𝔤)` generators. Readings: module docstring."
+      "text": "**Kohno, Thm 1.2.8 for `so(N)`** (types B and D), on `n + 2` strands."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.KohnoThm128.KohnoSp",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoBCD.lean",
+      "line": 91
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSp",
+     "description": {
+      "layer": "L2",
+      "text": "**Kohno, Thm 1.2.8 for `sp(N)`**, `N` even (type C), on `n + 2` strands."
      },
      "usedBy": []
     }
@@ -123,9 +142,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128/QOU.Mass.KohnoThm128.KohnoThm128TypeA"
      },
      {
-      "name": "QOU.Mass.KohnoThm128.KohnoBCD",
+      "name": "QOU.Mass.KohnoThm128.KohnoSo",
       "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128/QOU.Mass.KohnoThm128.KohnoBCD"
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSo"
+     },
+     {
+      "name": "QOU.Mass.KohnoThm128.KohnoSp",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSp"
      }
     ]
    },
@@ -210,97 +234,97 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 49,
+   "files": 53,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/KZHolonomy",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/MathlibExt/KZHolonomy"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/MathlibExt/KZHolonomy"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Vassiliev",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/BraidKnotOctonion/Vassiliev"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/BraidKnotOctonion/Vassiliev"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/0e9a97a3b2dad14741004504a8b03d0b7166996c/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

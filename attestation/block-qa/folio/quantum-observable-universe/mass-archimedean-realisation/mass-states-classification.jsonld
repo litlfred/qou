@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mass-states-classification",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/mass-states-classification",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/mass-states-classification (folio/quantum-observable-universe/mass-theory/mass-states-classification), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/mass-states-classification",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/mass-states-classification (folio/quantum-observable-universe/mass-archimedean-realisation/mass-states-classification), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mass-states-classification.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"

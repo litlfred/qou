@@ -450,6 +450,23 @@
       &quot;reviewed_sha&quot;: &quot;65aafcb5adcdb90fac1da14c22517372bb642891&quot;,
       &quot;evidence&quot;: &quot;Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.&quot;,
       &quot;notes&quot;: &quot;Vol I particle-name sweep&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd2348e625e3&quot;,
+        &quot;ts&quot;: &quot;f7fa96e67d94&quot;,
+        &quot;lean&quot;: &quot;0673e6d13ed8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Over any commutative ring, for every z and h, the recursion computes a function of positive words that satisfies all Markov-trace rules, it is the only one, and both product laws hold. Lean: markov_trace_recursive_reducer: trWord satisfies IsMarkovTrace, uniqueness on supported words, the shared-strand law, the split law; termination by structural recursion. Same claims on words; polynomial dependence on z and h follows by taking R = Z[z,h]. The algorithm and product laws were also checked numerically.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:56:15.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9ddeca1c253403ef2e3c270760e05cc6fe917650&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -2150,6 +2167,25 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T21:15:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;c4b1ef208a8186da71efdd20590d5d28f6e54ed8&quot;,
       &quot;evidence&quot;: &quot;Re-read at c4b1ef2. c4b1ef2 changes the Statement to &#39;There is a terminating algorithm (proved in prose below; not formalised in Lean) ...&#39;; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of &#39;delegated to references&#39;, and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd2348e625e3&quot;,
+        &quot;ts&quot;: &quot;f7fa96e67d94&quot;,
+        &quot;lean&quot;: &quot;0673e6d13ed8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Over any commutative ring, for every z and h, the recursion computes a function of positive words that satisfies all Markov-trace rules, it is the only one, and both product laws hold. Lean: markov_trace_recursive_reducer: trWord satisfies IsMarkovTrace, uniqueness on supported words, the shared-strand law, the split law; termination by structural recursion. Same claims on words; polynomial dependence on z and h follows by taking R = Z[z,h]. The algorithm and product laws were also checked numerically.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T04:56:15.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9ddeca1c253403ef2e3c270760e05cc6fe917650&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

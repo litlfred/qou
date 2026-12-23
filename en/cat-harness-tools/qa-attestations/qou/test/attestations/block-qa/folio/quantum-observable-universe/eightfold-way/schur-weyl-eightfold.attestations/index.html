@@ -451,6 +451,72 @@
       &quot;reviewed_at&quot;: &quot;2026-12-17T02:17:07.272Z&quot;,
       &quot;reviewed_sha&quot;: &quot;af84e275b8978e8ff8aebb23d6817ac79281c312&quot;,
       &quot;notes&quot;: &quot;Re-review after jargon purge (#15325): .md:97,121 replaced &#39;scope-(b) exclusion&#39; with &#39;structural exclusion&#39; and dropped dangling tag &#39;(T3b)&#39;. Scoped statement, proof, and MathlibExt/RowCapObstruction.lean (weyl_dim_alt_eq_zero_iff, schur_weyl_cube_split_two_three, decuplet_forces_three, singlet_forces_three) are unchanged; agreement holds.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bad79e66490f&quot;,
+        &quot;ts&quot;: &quot;f470fbfafc3c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Conditional on dim V = 3, on the linked duality and on the cited hook-content formula, the decuplet, octet and singlet are the partners of H_3(q). Proved here: binom(N,3) = 0 exactly when N &lt; 3, and N^3 = binom(N+2,3) + 4 binom(N+1,3) + binom(N,3) for every N. Lean: row_cap_arithmetic: for every natural N, the alternating dimension is 0 iff N &lt; 3, N^3 is the sum of the symmetric, twice the mixed and the alternating dimensions, and the values are 4, 2, 0 at N = 2 and 10, 8, 1 at N = 3. The changed sentence is right: the linked statement is over the complex numbers and its formal proof is over any field. The changed Lean comment is also right, since the identity for all N is proved in the same file. The previous verdict stands.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T02:37:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e31ee0334d662046a6126487ee72d0d3ecd6104&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5f2d6591ae5f&quot;,
+        &quot;ts&quot;: &quot;2beed106efa6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: In V^3 the modules (3), (2,1), (1^3) have dimensions C(N+2,3), 2C(N+1,3), C(N,3) with multiplicities 1, 2, 1, totalling N^3; the alternating one is zero iff N&lt;3; at N=3 they are 10, 8, 1, and dimension 10 (or alternating dimension 1) forces N=3. Lean: eightfold_channels proves the duality on V^3, these dimensions for every d, the tableau counts 1, 2, 1, the vanishing criterion, the total, the values at d=2 and d=3 and the two pinning implications, for the actual modules. Every clause of the statement is a conjunct about the actual modules.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T03:23:44.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;149011783589bcdcd06e4215e02ab6cb30e63665&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bad79e66490f&quot;,
+        &quot;ts&quot;: &quot;f470fbfafc3c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: Conditional on dim V = 3, on the linked duality and on the cited hook-content formula, the decuplet, octet and singlet are the partners of H_3(q). Proved here: binom(N,3) = 0 exactly when N &lt; 3, and N^3 = binom(N+2,3) + 4 binom(N+1,3) + binom(N,3) for every N. Lean: row_cap_arithmetic: for every natural N, the alternating dimension is 0 iff N &lt; 3, N^3 is the sum of the symmetric, twice the mixed and the alternating dimensions, and the values are 4, 2, 0 at N = 2 and 10, 8, 1 at N = 3. The changed sentence is right: the linked statement is over the complex numbers and its formal proof is over any field. The changed Lean comment is also right, since the identity for all N is proved in the same file. The previous verdict stands.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T02:37:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e31ee0334d662046a6126487ee72d0d3ecd6104&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5f2d6591ae5f&quot;,
+        &quot;ts&quot;: &quot;2beed106efa6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: In V^3 the modules (3), (2,1), (1^3) have dimensions C(N+2,3), 2C(N+1,3), C(N,3) with multiplicities 1, 2, 1, totalling N^3; the alternating one is zero iff N&lt;3; at N=3 they are 10, 8, 1, and dimension 10 (or alternating dimension 1) forces N=3. Lean: eightfold_channels proves the duality on V^3, these dimensions for every d, the tableau counts 1, 2, 1, the vanishing criterion, the total, the values at d=2 and d=3 and the two pinning implications, for the actual modules. Every clause of the statement is a conjunct about the actual modules.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T03:23:44.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;149011783589bcdcd06e4215e02ab6cb30e63665&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

@@ -25,15 +25,15 @@
   "title": "The Jones--Markov weights $y_\\lambda$ are unique at generic $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique"
   ],
   "cites": [
     "references/geckpfeiffer2000",
-    "references/ram1991",
-    "references/dipper-james1987"
+    "references/ram1991"
   ],
   "tags": [
     "jones-markov",
@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>has exactly one solution <code class="language-math math-inline">(y_\lambda)</code>, for every <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda</code> holds for this <code class="language-math math-inline">(y_\lambda)</code> and no other. Evaluating at <code class="language-math math-inline">1</code> gives <code class="language-math math-inline">\sum_\lambda f^\lambda y_\lambda = 1</code>, with <code class="language-math math-inline">f^\lambda = \chi_\lambda(1)</code> the number of standard tableaux of shape <code class="language-math math-inline">\lambda</code>.</p>
 <p><em>Remark (small <code class="language-math math-inline">n</code>).</em> Write <code class="language-math math-inline">Q = q^2</code>, <code class="language-math math-inline">[k]_Q = 1 + Q + \cdots + Q^{k-1}</code>, and let <code class="language-math math-inline">B</code> be <code class="language-math math-inline">A</code> with row <code class="language-math math-inline">\mu</code> multiplied by <code class="language-math math-inline">q^{\,n - \mathrm{len}\,\mu}</code>. For <code class="language-math math-inline">n = 4, 5</code> there is a table <code class="language-math math-inline">N</code> of integer polynomials in <code class="language-math math-inline">Q</code> with</p>
 <pre><code class="language-math math-display">N\,B \;=\; B\,N \;=\; \pm\,[2]_Q [3]_Q \cdots [n]_Q \cdot \mathrm{id},</code></pre>
-<p>so there the table inverts whenever <code class="language-math math-inline">[k]_Q \neq 0</code> for <code class="language-math math-inline">2 \le k \le n</code>, which is the condition for <code class="language-math math-inline">H_n(q)</code> to be semisimple <span class="cite" data-keys="dipper-james1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1987/">Dipper and James 1987</a>]</span>. For <code class="language-math math-inline">n = 3</code>, <code class="language-math math-inline">\det A = -[2]_q[3]_q</code> with <code class="language-math math-inline">[k]_q</code> the symmetric <code class="language-math math-inline">q</code>-integers. Exact computation for <code class="language-math math-inline">n \le 5</code> gives <code class="language-math math-inline">\det A = \pm\, q^{-\sum_\mu (n - \mathrm{len}\,\mu)} \prod_{\mu \vdash n} \prod_i [\mu_i]_Q</code>, so the condition above is also necessary there. At <code class="language-math math-inline">Q = 1</code> the product is <code class="language-math math-inline">\prod_\mu \prod_i \mu_i</code>, which is <code class="language-math math-inline">|\det|</code> of the character table of <code class="language-math math-inline">S_n</code> (<code class="language-math math-inline">6</code>, <code class="language-math math-inline">96</code>, <code class="language-math math-inline">2880</code> for <code class="language-math math-inline">n = 3, 4, 5</code>). The determinant formula is a computation for these <code class="language-math math-inline">n</code> and is not used in the proof.</p>
+<p>so there the table inverts whenever <code class="language-math math-inline">[k]_Q \neq 0</code> for <code class="language-math math-inline">2 \le k \le n</code>, which is the <a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">condition</a> for <code class="language-math math-inline">H_n(q)</code> to be semisimple. For <code class="language-math math-inline">n = 3</code>, <code class="language-math math-inline">\det A = -[2]_q[3]_q</code> with <code class="language-math math-inline">[k]_q</code> the symmetric <code class="language-math math-inline">q</code>-integers. Exact computation for <code class="language-math math-inline">n \le 5</code> gives <code class="language-math math-inline">\det A = \pm\, q^{-\sum_\mu (n - \mathrm{len}\,\mu)} \prod_{\mu \vdash n} \prod_i [\mu_i]_Q</code>, so the condition above is also necessary there. At <code class="language-math math-inline">Q = 1</code> the product is <code class="language-math math-inline">\prod_\mu \prod_i \mu_i</code>, which is <code class="language-math math-inline">|\det|</code> of the character table of <code class="language-math math-inline">S_n</code> (<code class="language-math math-inline">6</code>, <code class="language-math math-inline">96</code>, <code class="language-math math-inline">2880</code> for <code class="language-math math-inline">n = 3, 4, 5</code>). The determinant formula is a computation for these <code class="language-math math-inline">n</code> and is not used in the proof.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -94,9 +94,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:jones-markov-weights-unique</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The Jones--Markov weights $y_\lambda$ are unique at generic $q$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique</dd>
-<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/ram1991</li><li>references/dipper-james1987</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/ram1991</li></ul></dd>
 <dt>tags</dt><dd><ul><li>jones-markov</li><li>character-table</li><li>linear-system</li><li>wedderburn</li><li>hecke</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.SchurWeyl.markov_eq_sum_iff</dd>
 <dt>text</dt><dd>jones-markov-weights-unique.md</dd>

@@ -26,11 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-categorical-descent",
     "papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent",
-    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
-  ],
-  "cites": [
-    "references/dipper-james1986",
-    "references/geckpfeiffer2000"
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "leanRef": "qou:QOU.MassTheory.DescentReadout.Markov.atomReadout_cocentre",
   "text": "mass-categorical-descent-proof.md",
@@ -73,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Item 2 follows at once: adding <code class="language-math math-inline">c\in[A,A]</code> changes no trace value, so it changes no function of the trace values. For a unit <code class="language-math math-inline">u</code>, the difference <code class="language-math math-inline">uxu^{-1}-x</code> is itself a commutator, <code class="language-math math-inline">(ux)u^{-1}-u^{-1}(ux)</code>, so conjugation is a special case.</p>
 <p>For item 3, the splitting writes every <code class="language-math math-inline">x</code> as <code class="language-math math-inline">\pi_Z x+(x-\pi_Z x)</code> with the second summand in <code class="language-math math-inline">[A,A]</code>. Additivity of <code class="language-math math-inline">\Phi</code> gives <code class="language-math math-inline">\Phi(x)=B^{\mathrm{desc}}(x)+B^{\mathrm{trans}}(x)</code>; nothing about <code class="language-math math-inline">\Phi</code> beyond additivity is used, so the split is derived rather than assumed. If <code class="language-math math-inline">\Phi</code> is a trace, item 1 kills the second summand. Conversely, if <code class="language-math math-inline">B^{\mathrm{trans}}</code> vanishes everywhere, apply it to a commutator <code class="language-math math-inline">c=ab-ba</code>: <code class="language-math math-inline">\pi_Z</code> kills <code class="language-math math-inline">c</code>, so <code class="language-math math-inline">B^{\mathrm{trans}}(c)=\Phi(c)</code>, and <code class="language-math math-inline">\Phi(ab)=\Phi(ba)</code>. A trace readout depends only on <code class="language-math math-inline">\pi_Z x</code> by item 2, since <code class="language-math math-inline">x</code> and <code class="language-math math-inline">\pi_Z x</code> differ by an element of <code class="language-math math-inline">[A,A]</code>.</p>
 <p>For item 4, a Markov trace satisfies <code class="language-math math-inline">\mathrm{tr}(ab)=\mathrm{tr}(ba)</code> by definition, and a ring homomorphism <code class="language-math math-inline">\varphi</code> to a commutative ring gives <code class="language-math math-inline">\varphi(ab)=\varphi(a)\varphi(b)=\varphi(b)\varphi(a)=\varphi(ba)</code>. A crossing <code class="language-math math-inline">\sigma_i</code> has the negative crossing as its two-sided inverse. If <code class="language-math math-inline">x-W_{\mathrm{atom}}\in[A,A]</code>, item 2 gives <code class="language-math math-inline">F(\mathrm{tr}_z(x))=F(\mathrm{tr}_z(W_{\mathrm{atom}}))</code>, and the factorisation of the atom-word trace into bond factors <code class="language-math math-inline">z+d_k</code> and nucleon factors <code class="language-math math-inline">P_p</code>, <code class="language-math math-inline">P_n</code> finishes the proof.</p>
-<p>The splitting hypothesis of item 3 holds for a finite product of matrix algebras with invertible block sizes (<a href="../../../../../en/quantum-observable-universe/#thm:centre-cocentre-descent">Centre–cocentre splitting</a>, item 6), and so for <code class="language-math math-inline">H_n(q)</code> wherever it is split semisimple with invertible block dimensions <span class="cite" data-keys="dipper-james1986 geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1986/">Dipper and James 1986</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>; items 1, 2 and 4 need no splitting.</p>
+<p>The splitting hypothesis of item 3 holds for a finite product of matrix algebras with invertible block sizes (<a href="../../../../../en/quantum-observable-universe/#thm:centre-cocentre-descent">Centre–cocentre splitting</a>, item 6), and so for <code class="language-math math-inline">H_n(q)</code> when <code class="language-math math-inline">q^{2k} - 1</code> is a unit for <code class="language-math math-inline">1 \leq k \leq n</code>, where it is such a product by <a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the semisimplicity criterion</a> (ii), and the block dimensions are invertible; items 1, 2 and 4 need no splitting.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -84,8 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:mass-categorical-descent</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that trace readouts descend to the cocentre</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mass-categorical-descent</li><li>papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent</li><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/dipper-james1986</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mass-categorical-descent</li><li>papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent</li><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.DescentReadout.Markov.atomReadout_cocentre</dd>
 <dt>text</dt><dd>mass-categorical-descent-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

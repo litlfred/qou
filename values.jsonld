@@ -968,12 +968,12 @@
     "folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.md"
    ],
    "formatted": "939.565",
-   "value": "939.56542179",
+   "value": "939.56542194",
    "provenance": {
     "file": "computations/codata-masses.witness.json",
     "path": "data.m_n_MeV",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "1385509af386"
+    "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+    "scriptHash": "fb5bb8368ab4"
    }
   },
   {
@@ -2051,12 +2051,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "0.04371",
-   "value": "0.0437062085325219894020193356773883097682139607135059387335512",
+   "value": "0.0437062085325219894020193356773883097682139607135061090359508",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.h_squared_hbond_ratio",
-    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
-    "scriptHash": "c6a6e3d6f2b9"
+    "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+    "scriptHash": "f9eed81d90b8"
    }
   },
   {
@@ -2067,12 +2067,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "-1",
-   "value": "-1.10744749158821047050600223005840605975245580899112771829433",
+   "value": "-1.10744749158821876572112930841799068677608495714308826100656",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.H2O_err_pct",
-    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
-    "scriptHash": "c6a6e3d6f2b9"
+    "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+    "scriptHash": "f9eed81d90b8"
    }
   },
   {
@@ -2083,12 +2083,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "40",
-   "value": "40.2097118499202302498577888231972449867568438564254863533671",
+   "value": "40.2097118499202302498577888231972449867568438564256203130747",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.H2O_L_pred_kJmol",
-    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
-    "scriptHash": "c6a6e3d6f2b9"
+    "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+    "scriptHash": "f9eed81d90b8"
    }
   },
   {

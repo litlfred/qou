@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/fluid-dynamics/observability-in-fluid-context",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/fluid-dynamics/observability-in-fluid-context (folio/quantum-observable-universe/fluid-dynamics/observability-in-fluid-context), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context (folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"

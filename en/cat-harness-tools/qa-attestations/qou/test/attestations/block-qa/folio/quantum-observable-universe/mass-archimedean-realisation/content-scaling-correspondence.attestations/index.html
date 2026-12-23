@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/content-scaling-correspondence&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/content-scaling-correspondence&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/content-scaling-correspondence&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-archimedean-realisation/content-scaling-correspondence&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;voice-scholarly-default&quot;: [
@@ -391,6 +391,22 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;Statement: on the seminormal basis, L_k v_T = q^{2c} v_T with c the content of the box holding k (generic q). Lean seminormalRep_qJM (K a field, q ≠ 0, NotRootOfUnity q): the seminormal representation sends qJM k to jmDiagVal q (k+1) = diagonal(q^(2·cellContent(cellOf T (k+1)))), the same eigenvalue with Lean&#39;s 0-based index. Narrative proof is the same induction L_{k+1} = σ_k L_k σ_k through the seminormal rational identity. The &#39;sorry&#39; strings in QJucysMurphyEigen.lean are in comments only.&quot;,
       &quot;notes&quot;: &quot;Independent statement/narrative/Lean agreement review, thread &#39;Drain mass-theory proofs, blocks a–h&#39; (bean qou-9x7j); the reviewer did not write this proof.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8a39b34933d8&quot;,
+        &quot;ts&quot;: &quot;c1f14c4a1927&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity, the Jucys-Murphy element L_k acts on the seminormal basis vector of a standard tableau T by q^(2c), where c = j - i is the content of the box of T holding k. The reading of content as a datum of the growth of T, and not as a weight, is now a remark outside the italic statement. Lean: seminormalRep_qJM: over any field, q nonzero and not a root of unity, for a diagram with n + 1 cells and every k &lt;= n, the seminormal matrix of the (k+1)-th Jucys-Murphy element is diagonal with entry q^(2 content) at T, for the cell holding k + 1. The displayed identity is the named theorem with the index shifted by one. The link now goes to the duality for general N, which fits the statement, where all shapes occur. The induction in the proof is correct and shows the cancellation that makes it work. The theorem uses only propext, Classical.choice and Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T02:37:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e31ee0334d662046a6126487ee72d0d3ecd6104&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1177,6 +1193,24 @@
       &quot;reviewed_at&quot;: &quot;2026-08-21T14:55:32.205Z&quot;,
       &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
       &quot;evidence&quot;: &quot;proposition, 123 w: read in full (Schur-Weyl content=m_j statement, 5-row content-&gt;BW-scaling table, closing pair-counting sentence). No trap construction in any of the ten categories.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8a39b34933d8&quot;,
+        &quot;ts&quot;: &quot;c1f14c4a1927&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Narrative: For q not a root of unity, the Jucys-Murphy element L_k acts on the seminormal basis vector of a standard tableau T by q^(2c), where c = j - i is the content of the box of T holding k. The reading of content as a datum of the growth of T, and not as a weight, is now a remark outside the italic statement. Lean: seminormalRep_qJM: over any field, q nonzero and not a root of unity, for a diagram with n + 1 cells and every k &lt;= n, the seminormal matrix of the (k+1)-th Jucys-Murphy element is diagonal with entry q^(2 content) at T, for the cell holding k + 1. The displayed identity is the named theorem with the index shifted by one. The link now goes to the duality for general N, which fits the statement, where all shapes occur. The induction in the proof is correct and shows the cancellation that makes it work. The theorem uses only propext, Classical.choice and Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T02:37:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e31ee0334d662046a6126487ee72d0d3ecd6104&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-a49d84de&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

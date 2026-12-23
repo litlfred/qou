@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-habiro-plancherel/crystal-r-matrix-sub-lemma&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-habiro-plancherel/crystal-r-matrix-sub-lemma&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -267,6 +267,57 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T23:34:47.686Z&quot;,
       &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
       &quot;notes&quot;: &quot;1-to-1 match verified: crystal-r-matrix-sub-lemma.lean proves non-vanishing of consecutive-entry SYT axial distance (syt_axial_distance_ne_zero), both factorisations (seminormalDiag_of_le_neg_one, seminormalDiag_of_ge_one), orientation at rho = +-1 (seminormalDiag_neg_one_and_one), and the boxed valuation pole-order indicator 1[rho &lt;= -1] (seminormalDiag_pole_order_valuation), with Hoefsmit seminormal diagonal form cited to hoefsmit1974 as openly stated in .md and -proof.md.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f3fb88d9fc26&quot;,
+        &quot;ts&quot;: &quot;403f8536051f&quot;,
+        &quot;lean&quot;: &quot;c09033f8b6fc&quot;,
+        &quot;lean_statement&quot;: &quot;15ff527ad039&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;74e229d07af92a4837c41b11fddb4488dc17c161&quot;,
+      &quot;evidence&quot;: &quot;generator_diag_pole_order, generator_diag in mass-theory/crystal-r-matrix-sub-lemma.lean&quot;,
+      &quot;notes&quot;: &quot;Same statement for the diagonal entry of sigma_i in the seminormal representation; Lean allows any valuation with v(q)&lt;1, the text takes k(q) with the order at 0. Same case split on the sign of the axial distance and the same factorisations; the axial distance is nonzero in both.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f3fb88d9fc26&quot;,
+        &quot;ts&quot;: &quot;403f8536051f&quot;,
+        &quot;lean&quot;: &quot;c09033f8b6fc&quot;,
+        &quot;lean_statement&quot;: &quot;15ff527ad039&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;74e229d07af92a4837c41b11fddb4488dc17c161&quot;,
+      &quot;evidence&quot;: &quot;generator_diag_pole_order, generator_diag in mass-theory/crystal-r-matrix-sub-lemma.lean&quot;,
+      &quot;notes&quot;: &quot;Same statement for the diagonal entry of sigma_i in the seminormal representation; Lean allows any valuation with v(q)&lt;1, the text takes k(q) with the order at 0. Same case split on the sign of the axial distance and the same factorisations; the axial distance is nonzero in both.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;aa4f403ddbc7&quot;,
+        &quot;ts&quot;: &quot;e1e4d0b76418&quot;,
+        &quot;lean&quot;: &quot;7eae454b00a5&quot;,
+        &quot;lean_statement&quot;: &quot;13e364cb2c3a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3baadfa6b5b75f54ab2168207f5c159d85fda7be&quot;,
+      &quot;evidence&quot;: &quot;generator_diag_pole_order: CommRing R, units q and 1-q^m, valuation v with v q &lt; 1; rho ≠ 0; v = (v q)^-1 for rho ≤ -1, v = (v q)^(2 rho - 1) for rho ≥ 1; generator_diag_pole_indicator is the boxed line&quot;,
+      &quot;notes&quot;: &quot;The written proof uses the same two identities without fractions (mul_param_neg, mul_param_pos) and v(1-q^n)=1.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

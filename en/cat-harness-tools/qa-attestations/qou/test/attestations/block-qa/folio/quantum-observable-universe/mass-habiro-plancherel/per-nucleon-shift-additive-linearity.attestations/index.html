@@ -197,8 +197,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-habiro-plancherel/per-nucleon-shift-additive-linearity&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-habiro-plancherel/per-nucleon-shift-additive-linearity&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;milnor-amalgamated-flow&quot;: [
@@ -231,6 +231,22 @@
         &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Read in full against QOU.MassTheory.AtomTracePoleOrderCleared and AtomTracePoleOrder. Product law and additivity: AtomTraceFactorisation.tr_atomWord, v_tr_atomWord_canonical. The proof&#39;s single cleared identity is atomTrace_cleared / tr_atomWord_cleared (same exponents 6Z+10N+7 and 3Z+N-1, same factors F_pn, (q^4+1)^(Z+N), G_p^Z, G_n^N); its two evaluations (-1)^(Z+N) and 12*2^(Z+N)*(-58)^Z*(-25)^N are atomNumerator_at_zero and atomNumerator_at_i, non-vanishing is atomNumerator_ne_zero; nucleon factors tie to NucleonWordTraceClosedForm via NucleonWordTraceClosedForm.protonPoly_conventionD_cleared, neutronPoly_conventionD_cleared. The last step (non-zero numerator, so cleared powers are the exact pole orders; u -&gt; u^2 doubles the order at 0 and is unramified at the roots of u^4+1) is elementary and stated in the narrative, not in Lean. lean-direct exit 0, axioms propext, Classical.choice, Quot.sound; no sorry.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T07:21:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bbd7ec0ce9151e3bbc4d168b5dc6f5036164072f&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;claude-code/proof-narrative-lean-equiv&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-23&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;19fb25411e3e&quot;,
+        &quot;ts&quot;: &quot;52d13b6b8d12&quot;
       }
     }
   ],
