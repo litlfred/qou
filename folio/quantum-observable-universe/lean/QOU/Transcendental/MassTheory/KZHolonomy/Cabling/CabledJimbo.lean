@@ -51,6 +51,27 @@ noncomputable abbrev blockPermRep (d m k : ℕ) :
     Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* MatN d (len m k) :=
   pairRep (m := m) (k := k) (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
 
+/-- If `e^{2πiκ}` is not a root of unity, `a - nκ` is invertible for `a > 0`: the collision residue is non-resonant. -/
+theorem isUnit_sub_of_notRoot {κ : ℂ} (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) (a : ℕ) (n : ℤ)
+    (ha : 0 < a) : IsUnit ((a : ℂ) - n * κ) := by
+  -- a rational coupling gives a root of unity
+  have hirr : ∀ r : ℚ, (r : ℂ) ≠ κ := by
+    rintro r rfl
+    refine hκ r.den r.den_pos ?_
+    have hd : (r.den : ℂ) ≠ 0 := Nat.cast_ne_zero.2 r.den_ne_zero
+    have hr : (r : ℂ) * r.den = r.num := by
+      rw [Rat.cast_def, div_mul_cancel₀ _ hd]
+    rw [qC, ← Complex.exp_nat_mul, show (r.den : ℂ) * (2 * (r : ℂ) * (Real.pi * Complex.I)) =
+      (r.num : ℂ) * (2 * Real.pi * Complex.I) by rw [← hr]; ring]
+    exact Complex.exp_int_mul_two_pi_mul_I _
+  refine isUnit_iff_ne_zero.2 fun h0 => ?_
+  have ha' : (a : ℂ) ≠ 0 := Nat.cast_ne_zero.2 ha.ne'
+  have hn : (n : ℂ) ≠ 0 := fun e => ha' (by simpa [e] using h0)
+  refine hirr ((a : ℚ) / n) ?_
+  push_cast
+  rw [div_eq_iff hn]
+  linear_combination h0
+
 /-- **Drinfeld–Kohno for `(ℂ^d)^{⊗(k+1)}` at every point.** -/
 theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) :
     ∃ U : (MatN d (len m k))ˣ,
@@ -66,24 +87,7 @@ theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParame
               (innerRes_equivariant (permResid_equivariant (blockPermRep d m k) c) a) (σ i) :
               (MatN d (len m k))ˣ) : MatN d (len m k))) =
         strandBraid (d := d) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U := by
-  -- a rational coupling gives a root of unity
-  have hirr : ∀ r : ℚ, (r : ℂ) ≠ κ := by
-    rintro r rfl
-    refine hκ r.den r.den_pos ?_
-    have hd : (r.den : ℂ) ≠ 0 := Nat.cast_ne_zero.2 r.den_ne_zero
-    have hr : (r : ℂ) * r.den = r.num := by
-      rw [Rat.cast_def, div_mul_cancel₀ _ hd]
-    rw [qC, ← Complex.exp_nat_mul, show (r.den : ℂ) * (2 * (r : ℂ) * (Real.pi * Complex.I)) =
-      (r.num : ℂ) * (2 * Real.pi * Complex.I) by rw [← hr]; ring]
-    exact Complex.exp_int_mul_two_pi_mul_I _
-  have hunit : ∀ (a : ℕ) (n : ℤ), 0 < a → IsUnit ((a : ℂ) - n * κ) := fun a n ha => by
-    refine isUnit_iff_ne_zero.2 fun h0 => ?_
-    have ha' : (a : ℂ) ≠ 0 := Nat.cast_ne_zero.2 ha.ne'
-    have hn : (n : ℂ) ≠ 0 := fun e => ha' (by simpa [e] using h0)
-    refine hirr ((a : ℚ) / n) ?_
-    push_cast
-    rw [div_eq_iff hn]
-    linear_combination h0
+  have hunit := isUnit_sub_of_notRoot hκ
   obtain ⟨C, hC1, hC2, -⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
     (permResid_equivariant (blockPermRep d m k) c) κ
     (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hunit)

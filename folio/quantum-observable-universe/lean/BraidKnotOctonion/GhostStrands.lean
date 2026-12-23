@@ -385,4 +385,99 @@ theorem diag_commute_realE (X : ∀ r : ℕ, (Fin r ↪ Fin n) → Module.End R 
       rw [realE_inn_real, realE_inn_real, diag_inn X _ (enum_strictMono S)]
     · rw [realE_inn_ghost _ (fun s hs => h ⟨s, hs⟩), realE_inn_ghost _ (fun s hs => h ⟨s, hs⟩), map_zero]
 
+/-! ### Corners -/
+
+/-- An operator on `(R^d)^{⊗r}`, acting on the words with real sites `ι` and by `0` on the others. -/
+noncomputable def cut (ι : Fin r ↪ Fin n) : Module.End R (Tensor R d r) →ₗ[R] Module.End R (Tensor R (d + 1) n) where
+  toFun X := inn R ι ∘ₗ X ∘ₗ out R ι
+  map_add' X Y := by rw [LinearMap.add_comp, LinearMap.comp_add]
+  map_smul' c X := by rw [LinearMap.smul_comp, LinearMap.comp_smul]; rfl
+
+theorem cut_apply (ι : Fin r ↪ Fin n) (X : Module.End R (Tensor R d r)) (ψ : Tensor R (d + 1) n) :
+    cut ι X ψ = inn R ι (X (out R ι ψ)) := rfl
+
+@[simp] theorem cut_inn (ι : Fin r ↪ Fin n) (X : Module.End R (Tensor R d r)) (φ : Tensor R d r) :
+    cut ι X (inn R ι φ) = inn R ι (X φ) := by rw [cut_apply, out_inn]
+
+theorem cut_mul (ι : Fin r ↪ Fin n) (X Y : Module.End R (Tensor R d r)) : cut ι (X * Y) = cut ι X * cut ι Y :=
+  LinearMap.ext fun ψ => by rw [Module.End.mul_apply, cut_apply ι Y, cut_inn]; rfl
+
+/-- If `Z` acts on the part `ι` by `X`, then `Z` times the projection to that part is the corner operator of `X`. -/
+theorem mul_cut (ι : Fin r ↪ Fin n) {Z : Module.End R (Tensor R (d + 1) n)} {X : Module.End R (Tensor R d r)}
+    (h : ∀ φ, Z (inn R ι φ) = inn R ι (X φ)) (Y : Module.End R (Tensor R d r)) : Z * cut ι Y = cut ι (X * Y) :=
+  LinearMap.ext fun _ => h _
+
+/-- The projection onto the words whose real sites are `S`, as a product. -/
+theorem prod_realE [DecidableEq (Fin n)] (S : Finset (Fin n)) (l : List (Fin n)) (ψ : Tensor R (d + 1) n)
+    (a : Fin n → Fin (d + 1)) :
+    ((∀ x ∈ l, (a x ≠ Fin.last d ↔ x ∈ S)) →
+      (l.map fun x => if x ∈ S then realE R d x else 1 - realE R d x).prod ψ a = ψ a) ∧
+    ((¬∀ x ∈ l, (a x ≠ Fin.last d ↔ x ∈ S)) →
+      (l.map fun x => if x ∈ S then realE R d x else 1 - realE R d x).prod ψ a = 0) := by
+  induction l with
+  | nil => exact ⟨fun _ => rfl, fun h => absurd (fun x hx => absurd hx (by simp)) h⟩
+  | cons y l ih =>
+    simp only [List.map_cons, List.prod_cons, Module.End.mul_apply, List.forall_mem_cons]
+    generalize (l.map fun x => if x ∈ S then realE R d x else 1 - realE R d x).prod ψ = χ at ih ⊢
+    have hy : (if y ∈ S then realE R d y else 1 - realE R d y) χ a =
+        if (a y ≠ Fin.last d ↔ y ∈ S) then χ a else 0 := by
+      by_cases h1 : y ∈ S <;> by_cases h2 : a y = Fin.last d <;>
+        simp [h1, h2, realE_apply]
+    rw [hy]
+    refine ⟨fun h => by rw [if_pos h.1]; exact ih.1 h.2, fun h => ?_⟩
+    split_ifs with h1
+    · exact ih.2 fun h2 => h ⟨h1, h2⟩
+    · rfl
+
+/-- **The projection onto a part lies in the algebra of the projections `realE`.** -/
+theorem cut_one_mem (ι : Fin r ↪ Fin n) :
+    cut ι (1 : Module.End R (Tensor R d r)) ∈ Algebra.adjoin R (Set.range (realE (n := n) R d)) := by
+  have e : cut ι (1 : Module.End R (Tensor R d r)) = ((List.finRange n).map fun x =>
+      if x ∈ Finset.univ.map ι then realE R d x else 1 - realE R d x).prod := by
+    refine LinearMap.ext fun ψ => funext fun a => ?_
+    have hS : ∀ x, x ∈ Finset.univ.map ι ↔ ∃ s, ι s = x := fun x => by simp
+    by_cases h : ∀ x, a x ≠ Fin.last d ↔ ∃ s, ι s = x
+    · rw [(prod_realE _ _ ψ a).1 fun x _ => by rw [hS]; exact h x]
+      obtain ⟨w, rfl⟩ := exists_wd ι h
+      exact inn_wd ι _ w
+    · rw [(prod_realE _ _ ψ a).2 fun h' => h fun x => by rw [← hS]; exact h' x (List.mem_finRange x)]
+      exact inn_off ι _ fun ⟨w, hw⟩ => h fun x => by rw [← hw]; exact wd_real_iff ι w x
+  rw [e]
+  refine list_prod_mem fun X hX => ?_
+  obtain ⟨x, -, rfl⟩ := List.mem_map.1 hX
+  split_ifs
+  · exact Algebra.subset_adjoin ⟨x, rfl⟩
+  · exact sub_mem (one_mem _) (Algebra.subset_adjoin ⟨x, rfl⟩)
+
+/-- What commutes with the projections `realE` commutes with the projection onto a part. -/
+theorem commute_cut_one (ι : Fin r ↪ Fin n) {Z : Module.End R (Tensor R (d + 1) n)}
+    (h : ∀ x, Commute Z (realE R d x)) : Commute Z (cut ι 1) := by
+  have := Algebra.adjoin_le (S := Subalgebra.centralizer R {Z}) (s := Set.range (realE (n := n) R d)) (by
+    rintro _ ⟨x, rfl⟩
+    exact Subalgebra.mem_centralizer_iff R |>.2 fun g hg => by rw [Set.mem_singleton_iff.1 hg]; exact h x)
+  exact (Subalgebra.mem_centralizer_iff R).1 (this (cut_one_mem ι)) Z rfl
+
+/-- `realE` on some of the factors. -/
+theorem siteEnd_realE {k : ℕ} (ι : Fin k ↪ Fin n) (x : Fin k) :
+    SiteEmbedding.siteEnd ι (realE R d x) = realE R d (ι x) := LinearMap.ext fun ψ => funext fun a => by
+  rw [SiteEmbedding.siteEnd_apply, realE_apply, realE_apply]
+  refine if_congr Iff.rfl rfl ?_
+  exact congrArg ψ (SiteEmbedding.repl_self ι a)
+
+/-- The braiding `gBraid` of two neighbouring factors goes to that of their images. -/
+theorem siteEnd_gBraid {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (q qi : R) {i : Fin k} {j : Fin m}
+    (h0 : ι i.castSucc = j.castSucc) (h1 : ι i.succ = j.succ) :
+    SiteEmbedding.siteEnd ι (gBraid (d := d) q qi i) = gBraid q qi j := by
+  have hb : SiteEmbedding.siteEnd ι (braidEnd (d := d + 1) q qi i) = braidEnd q qi j := by
+    rw [braidEnd, braidEnd, ← SiteEmbedding.endOf_siteHom, SiteEmbedding.siteHom_strandBraid ι q qi h0 h1]
+  have hp : SiteEmbedding.siteEnd ι (permHom R (d + 1) (k + 1) (Equiv.swap i.castSucc i.succ)) =
+      permHom R (d + 1) (m + 1) (Equiv.swap j.castSucc j.succ) := by
+    change SiteEmbedding.siteEnd ι (endOf R (d + 1) (k + 1) (permRepN _)) = endOf R (d + 1) (m + 1) (permRepN _)
+    rw [← SiteEmbedding.endOf_siteHom, SiteEmbedding.siteHom_perm ι (σ := Equiv.swap j.castSucc j.succ) (fun s => ?_)
+      fun x hx => ?_]
+    · rw [← h0, ← h1]; exact ι.injective.swap_apply _ _ s
+    · rw [← h0, ← h1]; exact Equiv.swap_apply_of_ne_of_ne (hx _).symm (hx _).symm
+  rw [gBraid, gBraid, map_add, map_mul, map_mul, map_mul, map_sub, map_mul, map_one, hb, hp, siteEnd_realE, siteEnd_realE,
+    h0, h1]
+
 end QOU.SchurWeyl.GhostStrands
