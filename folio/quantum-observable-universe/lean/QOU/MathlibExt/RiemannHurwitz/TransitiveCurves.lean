@@ -31,11 +31,7 @@ variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
   [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
   [Algebra.IsSeparable (RatFunc k) E]
 
-/-- **Transitive groups on `g³ - g` Weierstrass points: the curves.**
-
-Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: that the curve of genus 4 with a
-group of order 60 is Bring's; and that the meromorphic functions on a compact Riemann surface form
-such a function field) -/
+/-- **Transitive groups on `g³ - g` Weierstrass points: the curves.** -/
 theorem transitive_curves (hg : 3 ≤ genus k E)
     (hcard : (weierstrassSet k E (genus k E)).ncard = genus k E ^ 3 - genus k E)
     (G : Subgroup (E ≃ₐ[k] E)) [Finite G]

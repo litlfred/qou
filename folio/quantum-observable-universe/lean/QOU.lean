@@ -2548,6 +2548,7 @@ import QOU.MathlibExt.RiemannHurwitz.FourPointCover
 import QOU.MathlibExt.RiemannHurwitz.FourPointSymmetry
 import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder120
 import QOU.MathlibExt.RiemannHurwitz.TransitiveCurves
+import QOU.MathlibExt.RiemannHurwitz.FiniteAutomorphisms
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus

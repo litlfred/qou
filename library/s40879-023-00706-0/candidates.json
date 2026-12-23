@@ -426,6 +426,7 @@
    "claim_id": "s40879-023-00706-0#theorem:3.4",
    "lean_status": "stated",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean:transitive_aut",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean:transitive_curves",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean:transitive_cases",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean:exists_isKlein",
@@ -438,7 +439,7 @@
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean:IsBring.weierstrass_transitive"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by a finite group G, either g = 3 and G is isomorphic to S_4, or g = 3 and the curve is Klein's quartic, or g = 4 and the curve is Bring's curve, or g = 4 and G has order 60. Bring's curve satisfies the hypotheses. Not proved: that the last case gives Bring's curve too, and the link from Riemann surfaces to function fields. In the case S_4 the statement is about G, not the full automorphism group. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by the automorphism group, that group is finite, and either g = 3 and it is isomorphic to S_4, or g = 3 and the curve is Klein's quartic, or g = 4 and the curve is Bring's curve, or g = 4 and the group has order 60. The same holds for any finite subgroup that acts transitively. Bring's curve satisfies the hypotheses. Not proved: that the last case gives Bring's curve too, and the link from Riemann surfaces to function fields. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
    "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
