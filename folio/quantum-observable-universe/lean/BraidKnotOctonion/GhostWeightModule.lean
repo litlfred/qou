@@ -225,6 +225,27 @@ theorem siteEnd_mv (ι : Fin 1 ↪ Fin n) (u v : Fin d) :
     · rw [Function.update_of_ne (hx 0).symm]
     · rw [Subsingleton.elim t 0, Function.update_self, Function.comp_apply, Function.update_self]
 
+/-- `gBraid` on functions of words, for two real letters and one trivial letter. -/
+theorem gBraid_apply (s q qi : R) (j : Fin m) (ψ : Tensor R 3 (m + 1)) (c : Fin (m + 1) → Fin 3) :
+    gBraid (d := 2) s q qi j ψ c =
+      if c j.castSucc = 2 ∨ c j.succ = 2 then ψ (c ∘ Equiv.swap j.castSucc j.succ) else s * braidEnd q qi j ψ c := by
+  have hreal : ∀ ψ c, (realE R 2 j.castSucc * realE R 2 j.succ) ψ c =
+      if c j.castSucc = 2 ∨ c j.succ = 2 then 0 else ψ c := by
+    intro ψ c
+    rw [Module.End.mul_apply, realE_apply, realE_apply]
+    change (if c j.castSucc = 2 then 0 else if c j.succ = 2 then 0 else ψ c) = _
+    by_cases h1 : c j.castSucc = 2 <;> by_cases h2 : c j.succ = 2 <;> simp [h1, h2]
+  have hs : ((c ∘ Equiv.swap j.castSucc j.succ) j.castSucc = 2 ∨ (c ∘ Equiv.swap j.castSucc j.succ) j.succ = 2) ↔
+      (c j.castSucc = 2 ∨ c j.succ = 2) := by
+    rw [Function.comp_apply, Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right, or_comm]
+  rw [gBraid, LinearMap.add_apply, Pi.add_apply, Module.End.mul_apply (_ • _), Module.End.mul_apply (permHom _ _ _ _),
+    LinearMap.smul_apply, Pi.smul_apply, braidEnd_apply, permHom_apply]
+  change _ + ((1 - realE R 2 j.castSucc * realE R 2 j.succ : Module.End R (Tensor R 3 (m + 1))) ψ)
+    (c ∘ Equiv.swap j.castSucc j.succ) = _
+  rw [LinearMap.sub_apply, Pi.sub_apply, Module.End.one_apply, hreal, hreal, braidEnd_apply]
+  simp only [hs]
+  split_ifs <;> simp
+
 /-- **`s⁻¹ Ř` on two real letters and the flip otherwise is the braiding `P R` of `V₁ ⊕ V₀`.** -/
 theorem gBraid_eq (hsi : s * si = 1) {N : ℕ} (hN : 1 ≤ N) (j : Fin m) {ι ι' : Fin 1 ↪ Fin (m + 1)}
     (hι : ι 0 = j.castSucc) (hι' : ι' 0 = j.succ) (h : Disj ι ι') :
@@ -289,29 +310,10 @@ theorem gBraid_eq (hsi : s * si = 1) {N : ℕ} (hN : 1 ≤ N) (j : Fin m) {ι ι
       · rw [if_pos h1, if_neg h0, if_neg fun h => h0 h.1, smul_zero]
     · rw [if_neg h1, if_neg fun h => h1 h.2, smul_zero]
   rw [hbr, Function.comp_apply, Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]
-  have hL : gBraid (d := 2) si (s ^ 2) (si ^ 2) j ψ c =
-      if c j.castSucc = 2 ∨ c j.succ = 2 then ψ (c ∘ Equiv.swap j.castSucc j.succ)
-      else si * braidEnd (s ^ 2) (si ^ 2) j ψ c := by
-    have hreal : ∀ ψ c, (realE R 2 j.castSucc * realE R 2 j.succ) ψ c =
-        if c j.castSucc = 2 ∨ c j.succ = 2 then 0 else ψ c := by
-      intro ψ c
-      rw [Module.End.mul_apply, realE_apply, realE_apply]
-      change (if c j.castSucc = 2 then 0 else if c j.succ = 2 then 0 else ψ c) = _
-      by_cases h1 : c j.castSucc = 2 <;> by_cases h2 : c j.succ = 2 <;> simp [h1, h2]
-    have hs : ((c ∘ Equiv.swap j.castSucc j.succ) j.castSucc = 2 ∨ (c ∘ Equiv.swap j.castSucc j.succ) j.succ = 2) ↔
-        (c j.castSucc = 2 ∨ c j.succ = 2) := by
-      rw [Function.comp_apply, Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right, or_comm]
-    rw [gBraid, LinearMap.add_apply, Pi.add_apply, Module.End.mul_apply (_ • _), Module.End.mul_apply (permHom _ _ _ _),
-      LinearMap.smul_apply, Pi.smul_apply, braidEnd_apply, permHom_apply]
-    change _ + ((1 - realE R 2 j.castSucc * realE R 2 j.succ : Module.End R (Tensor R 3 (m + 1))) ψ)
-      (c ∘ Equiv.swap j.castSucc j.succ) = _
-    rw [LinearMap.sub_apply, Pi.sub_apply, Module.End.one_apply, hreal, hreal, braidEnd_apply]
-    simp only [hs]
-    split_ifs <;> simp
   have hz1 : zpowOf s si hsi 1 = s := by simpa using zpowOf_natCast s si hsi 1
   have hzm : zpowOf s si hsi (-1) = si := by simpa using zpowOf_neg_natCast s si hsi 1
   have hs : si * s ^ 2 = s := by rw [pow_two, ← mul_assoc, mul_comm si, hsi, one_mul]
-  rw [hL, braidEnd_apply]
+  rw [gBraid_apply, braidEnd_apply]
   by_cases he : c j.castSucc = c j.succ
   · have hw : c ∘ Equiv.swap j.castSucc j.succ = c := ((comp_swap_eq_iff c c).2 ⟨fun _ _ _ => rfl, he, he.symm⟩).symm
     rw [hw, he]
