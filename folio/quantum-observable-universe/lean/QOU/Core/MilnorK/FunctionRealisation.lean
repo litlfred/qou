@@ -17,7 +17,6 @@ set_option autoImplicit false
 
 namespace QOU.Core.MilnorK
 open MvPolynomial
-open scoped TensorProduct
 
 variable {F : Type*} [CommRing F] [IsDomain F] (P : Ideal (MvPolynomial (Fin 2) F)) [P.IsPrime]
 
@@ -31,9 +30,13 @@ def RepF {V : Type*} (e : MvPolynomial (Fin 2) F →+* (V → F)) (x : (Fraction
   ∃ p q : MvPolynomial (Fin 2) F, q ∉ P ∧ (x : FractionRing (MvPolynomial (Fin 2) F ⧸ P)) = mkK P p / mkK P q ∧
     ∀ y, e q y ≠ 0 ∧ (u y : F) * e q y = e p y
 
-/-- the Steinberg symbols among a group of nowhere zero functions -/
-def steinbergOf {V : Type*} (H : Subgroup (V → Fˣ)) : AddSubgroup (Additive H ⊗[ℤ] Additive H) :=
-  AddSubgroup.closure {t | ∃ f g : H, (∀ y, (f.1 y : F) + g.1 y = 1) ∧ t = Additive.ofMul f ⊗ₜ[ℤ] Additive.ofMul g}
+/-- the relations of `K₂` among a group of nowhere zero functions: bimultiplicativity, and the Steinberg
+symbols `{f, g}` with `f + g = 1` everywhere; `N {f, g}` lies in it exactly when `N {f, g} = 0` in the
+`K₂` of the group presented this way -/
+def steinbergOf {V : Type*} (H : Subgroup (V → Fˣ)) : AddSubgroup (FreeAbelianGroup (H × H)) :=
+  AddSubgroup.closure {t | (∃ a a' b : H, t = .of (a * a', b) - .of (a, b) - .of (a', b)) ∨
+    (∃ a b b' : H, t = .of (a, b * b') - .of (a, b) - .of (a, b')) ∨
+    ∃ f g : H, (∀ y, (f.1 y : F) + g.1 y = 1) ∧ t = .of (f, g)}
 
 variable {P}
 
@@ -99,7 +102,7 @@ theorem symbol_realise {ι : Type*} [SemilatticeSup ι] [OrderBot ι] {V : ι �
     (hex : ∀ x : (FractionRing (MvPolynomial (Fin 2) F ⧸ P))ˣ, ∃ i0, ∀ i, i0 ≤ i → ∃ u ∈ H i, RepF P (e i) x u)
     (l0 m0 : (FractionRing (MvPolynomial (Fin 2) F ⧸ P))ˣ) (N : ℕ) (hN : N • sym2 l0 m0 = 0) :
     ∃ i, ∃ f g : H i, RepF P (e i) l0 f ∧ RepF P (e i) m0 g ∧
-      N • (Additive.ofMul f ⊗ₜ[ℤ] Additive.ofMul g) ∈ steinbergOf (H i) := by
+      N • FreeAbelianGroup.of (f, g) ∈ steinbergOf (H i) := by
   set K := FractionRing (MvPolynomial (Fin 2) F ⧸ P)
   -- a representative for every member and every unit
   have hsel : ∀ (i : ι) (x : Kˣ), Nonempty {u : H i // (∃ u ∈ H i, RepF P (e i) x u) → RepF P (e i) x u} :=
@@ -109,9 +112,8 @@ theorem symbol_realise {ι : Type*} [SemilatticeSup ι] [OrderBot ι] {V : ι �
       {u : H i // (∃ u ∈ H i, RepF P (e i) x u) → RepF P (e i) x u}) := inferInstance
   let ψ := fun i x => (sel i x).1
   have hψ : ∀ i x, (∃ u ∈ H i, RepF P (e i) x u) → RepF P (e i) x (ψ i x) := fun i x => (sel i x).2
-  let Φ := fun i : ι => FreeAbelianGroup.lift fun xy : Kˣ × Kˣ =>
-    Additive.ofMul (ψ i xy.1) ⊗ₜ[ℤ] Additive.ofMul (ψ i xy.2)
-  have hΦ : ∀ i xy, Φ i (FreeAbelianGroup.of xy) = Additive.ofMul (ψ i xy.1) ⊗ₜ[ℤ] Additive.ofMul (ψ i xy.2) :=
+  let Φ := fun i : ι => FreeAbelianGroup.lift fun xy : Kˣ × Kˣ => FreeAbelianGroup.of (ψ i xy.1, ψ i xy.2)
+  have hΦ : ∀ i xy, Φ i (FreeAbelianGroup.of xy) = FreeAbelianGroup.of (ψ i xy.1, ψ i xy.2) :=
     fun i xy => FreeAbelianGroup.lift_apply_of _ _
   have two : ∀ a b : Kˣ, ∃ i0, ∀ i, i0 ≤ i → RepF P (e i) a (ψ i a) ∧ RepF P (e i) b (ψ i b) := by
     intro a b
@@ -127,18 +129,18 @@ theorem symbol_realise {ι : Type*} [SemilatticeSup ι] [OrderBot ι] {V : ι �
       · obtain ⟨i0, h1⟩ := two a a'
         refine ⟨i0, fun i hi => ?_⟩
         obtain ⟨ha, ha'⟩ := h1 i hi
-        rw [map_sub, map_sub, hΦ, hΦ, hΦ, mulψ i a a' ha ha', ofMul_mul, TensorProduct.add_tmul, sub_sub, sub_self]
-        exact zero_mem _
+        rw [map_sub, map_sub, hΦ, hΦ, hΦ, mulψ i a a' ha ha']
+        exact AddSubgroup.subset_closure (Or.inl ⟨_, _, _, rfl⟩)
       · obtain ⟨i0, h1⟩ := two b b'
         refine ⟨i0, fun i hi => ?_⟩
         obtain ⟨hb, hb'⟩ := h1 i hi
-        rw [map_sub, map_sub, hΦ, hΦ, hΦ, mulψ i b b' hb hb', ofMul_mul, TensorProduct.tmul_add, sub_sub, sub_self]
-        exact zero_mem _
+        rw [map_sub, map_sub, hΦ, hΦ, hΦ, mulψ i b b' hb hb']
+        exact AddSubgroup.subset_closure (Or.inr (Or.inl ⟨_, _, _, rfl⟩))
       · obtain ⟨i0, h1⟩ := two u v
         refine ⟨i0, fun i hi => ?_⟩
         obtain ⟨hu, hv⟩ := h1 i hi
         rw [hΦ]
-        exact AddSubgroup.subset_closure ⟨ψ i u, ψ i v, RepF.add_eq_one (hon i) hu hv huv, rfl⟩
+        exact AddSubgroup.subset_closure (Or.inr (Or.inr ⟨ψ i u, ψ i v, RepF.add_eq_one (hon i) hu hv huv, rfl⟩))
     | zero => exact ⟨⊥, fun i _ => by rw [map_zero]; exact zero_mem _⟩
     | add x y _ _ hx hy =>
       obtain ⟨A, hA⟩ := hx; obtain ⟨B, hB⟩ := hy

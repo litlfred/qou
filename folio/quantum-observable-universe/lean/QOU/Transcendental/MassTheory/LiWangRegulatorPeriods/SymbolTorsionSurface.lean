@@ -69,7 +69,20 @@ theorem symbol_torsion_surface {M : Type*} [TopologicalSpace M] [ChartedSpace �
         by rw [hx, mkK, mkK, map_one, map_one, div_one], fun y => ⟨by simp [evOn], by
           simp only [evOn, Pi.ringHom_apply, map_one, mul_one, Units.val_mk0]; exact (hev y).symm⟩⟩
     rw [RepF.unique (hon' T) hu r]; rfl
+  -- the relations among the representatives become Steinberg symbols in the tensor square
+  have hs' : N • (Additive.ofMul f ⊗ₜ[ℤ] Additive.ofMul g) ∈ steinberg (complOf (S ∪ T)) := by
+    let φ := FreeAbelianGroup.lift fun p : HoloUnits (complOf (S ∪ T)) × HoloUnits (complOf (S ∪ T)) =>
+      Additive.ofMul p.1 ⊗ₜ[ℤ] Additive.ofMul p.2
+    have hle : steinbergOf (HoloUnits (complOf (S ∪ T))) ≤ (steinberg (complOf (S ∪ T))).comap φ := by
+      refine (AddSubgroup.closure_le _).2 ?_
+      rintro _ (⟨a, a', b, rfl⟩ | ⟨a, b, b', rfl⟩ | ⟨u, v, h, rfl⟩) <;>
+        simp only [SetLike.mem_coe, AddSubgroup.mem_comap, map_sub, FreeAbelianGroup.lift_apply_of, φ]
+      · rw [ofMul_mul, TensorProduct.add_tmul, sub_sub, sub_self]; exact zero_mem _
+      · rw [ofMul_mul, TensorProduct.tmul_add, sub_sub, sub_self]; exact zero_mem _
+      · exact AddSubgroup.subset_closure ⟨u, v, h, rfl⟩
+    have := hle hs
+    rwa [AddSubgroup.mem_comap, map_nsmul, FreeAbelianGroup.lift_apply_of] at this
   refine ⟨S ∪ T, Finset.subset_union_left, f, g,
-    val l0 0 lT f hl hl0 (fun y => by simp) hf, val m0 1 mT g hm hm0 (fun y => by simp) hg, hs⟩
+    val l0 0 lT f hl hl0 (fun y => by simp) hf, val m0 1 mT g hm hm0 (fun y => by simp) hg, hs'⟩
 
 end QOU.MassTheory.LiWangRegulatorPeriods

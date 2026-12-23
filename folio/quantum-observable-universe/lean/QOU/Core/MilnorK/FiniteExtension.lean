@@ -32,8 +32,8 @@ def good (d : ℕ) : AddSubgroup (MilnorK3 E) where
   neg_mem' := by
     rintro a ⟨S, hS⟩
     refine ⟨S, fun T hT => ?_⟩
-    rw [QuotientAddGroup.mk_neg, hS T hT, ← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl fun π _ => by rw [map_neg, map_neg]
+    rw [QuotientAddGroup.mk_neg, hS T hT]
+    simp only [map_neg, Finset.sum_neg_distrib]
 
 variable {d : ℕ}
 theorem lowDeg_le_good : lowDeg K E d ≤ good K E d := by
