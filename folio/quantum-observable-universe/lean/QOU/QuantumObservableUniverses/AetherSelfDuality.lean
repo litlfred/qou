@@ -25,15 +25,15 @@ theorem aether_self_duality {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [M
     [Module.Projective R A] {lam : A →ₗ[R] R} (h : IsFrobenius lam) :
     (∃ φ : A ≃ₗ[R] Omega R A, (∀ a b, φ a b = lam (a * b)) ∧
       ((∀ a b, lam (a * b) = lam (b * a)) → ∀ x a y : A, φ (x * a * y) = x • op y • φ a)) ∧
-    (∃! ν : A ≃ₐ[R] A, (∀ a b, lam (a * b) = lam (b * ν a)) ∧
+    (∃! ν : A ≃ₐ[R] A, ∀ a b, lam (a * b) = lam (b * ν a)) ∧
+    (∀ ν : A ≃ₐ[R] A, (∀ a b, lam (a * b) = lam (b * ν a)) →
       ∃ ψ : A ≃ₗ[R] Omega R A, (∀ a b, ψ a b = lam (b * a)) ∧ ∀ x a y : A, ψ (x * a * ν y) = x • op y • ψ a) ∧
     (∀ lam' : A →ₗ[R] R, IsFrobenius lam' ↔ ∃! u : Aˣ, ∀ b, lam' b = lam (u * b)) ∧
     ((∀ a b, lam (a * b) = lam (b * a)) → ∀ u : A,
       (∀ a b, lam (u * (a * b)) = lam (u * (b * a))) ↔ u ∈ Set.center A) ∧
     ((∃ e : A ≃ₗ[R] Omega R A, ∀ x a y : A, e (x * a * y) = x • op y • e a) ↔
       ∃ lam' : A →ₗ[R] R, IsFrobenius lam' ∧ ∀ a b, lam' (a * b) = lam' (b * a)) := by
-  obtain ⟨ν, hν, huniq⟩ := h.existsUnique_nakayama
-  refine ⟨?_, ⟨ν, ⟨hν, h.exists_twisted_iso hν⟩, fun ν' h' => huniq ν' h'.1⟩, h.iff_unit, h.symm_iff_central,
+  refine ⟨?_, h.existsUnique_nakayama, fun _ => h.exists_twisted_iso, h.iff_unit, h.symm_iff_central,
     exists_bimodule_iso_iff⟩
   let φ : A ≃ₗ[R] Omega R A := LinearEquiv.ofBijective
     { toFun := fun a => (show Omega R A from lam ∘ₗ LinearMap.mulLeft R a)
