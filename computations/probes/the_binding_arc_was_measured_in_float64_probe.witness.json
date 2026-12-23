@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:19:19.004624+00:00",
-  "commitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "computedAt": "2026-12-23T09:57:45.623449+00:00",
+  "commitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "assertions": [
     {
       "name": "float(Q) loses q0 below ~1e-17 (the arc's real precision ceiling)",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 62,
   "computation": "the_binding_arc_was_measured_in_float64_probe",
   "scriptFile": "the_binding_arc_was_measured_in_float64_probe.py",
-  "scriptHash": "20917d031b12",
-  "scriptCommitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "scriptHash": "45dffa6ffd89",
+  "scriptCommitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,

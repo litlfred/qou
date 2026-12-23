@@ -31,7 +31,7 @@ export default proposition({
       date: "2026-12-22",
       body:
         "Proved instead of cited (`qou-q425`). `QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form` " +
-        "(`BraidKnotOctonion/RossoJonesForm.lean`) states the three parts for every $r = n + 1$, except the topological identifications (the full twist, the closure of $\\gamma^s$, the Jones polynomial as a link invariant) and the Adams-operation reading of the signs, over a field of " +
+        "(`BraidKnotOctonion/RossoJonesForm.lean`) states the three parts for every $r = n + 1$, except the topological identifications (the full twist, the closure of $\\gamma^s$, the Jones polynomial as a link invariant); the Adams-operation reading of the signs is QOU.SchurWeyl.PowerSumHooks.powerSum_eq_hooks, over every commutative ring. The three parts hold over a field of " +
         "characteristic zero with $q \\neq 0$ not a root of unity: existence and uniqueness of the Markov trace at " +
         "$z = q^3/(q^2+1) = q^2/[2]_q$; $[2]_q^r\\,\\mathrm{tr}_M = \\sum_\\lambda d_\\lambda \\chi_\\lambda$; the values " +
         "$d_\\lambda \\delta_{\\lambda\\mu}$ for any choice of minimal idempotents; the radical; that diagonality with the value " +
