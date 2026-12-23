@@ -27,6 +27,6 @@
     "evidence_location": "both",
     "evidence_locator": "In-paper proof in sections/sec-006-23-the-automorphism-group.md (p. 14-17) citing [22], [8], [18]",
     "claim_id": "s40879-023-00706-0#theorem:2.12",
-    "lean_status": "doc-cited-in-lean-unlinked-claim"
+    "lean_status": "proved-here"
   }
 }

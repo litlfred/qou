@@ -89,16 +89,16 @@ print("K3 crossings per component pair =", K3, " self-crossings =", self_cross)
 print("K4 components =", K4, "  K5 Seifert chi =", K5, "  K7 rotation orbit =", K7)
 
 # ---- K6: [PSL(2,Z[i]) : Gamma_L] = Vol(L)/covol --------------------------------------
-mp.mp.dps = 50
-G = mp.catalan
-V_oct = 8 * mp.clsin(2, mp.pi / 2) / 2          # 8*Lambda(pi/4), Lambda(t) = Cl2(2t)/2
-vol_bor = 2 * V_oct                             # Thurston: two regular ideal octahedra
-covol = 8 * mp.zeta(2) * G / (4 * mp.pi ** 2)  # Humbert, D = -4: |D|^{3/2} zeta_K(2)/(4 pi^2)
-K6 = vol_bor / covol
-print("V_oct =", V_oct, " (4G =", 4 * G, ")")
-print("covol PSL(2,Z[i]) =", covol, " (G/3 =", G / 3, ")")
-print("K6 index =", mp.nstr(K6, 40))
+with mp.workdps(max(50, mp.mp.dps)):
+    G = mp.catalan
+    V_oct = 8 * mp.clsin(2, mp.pi / 2) / 2          # 8*Lambda(pi/4), Lambda(t) = Cl2(2t)/2
+    vol_bor = 2 * V_oct                             # Thurston: two regular ideal octahedra
+    covol = 8 * mp.zeta(2) * G / (4 * mp.pi ** 2)  # Humbert, D = -4: |D|^{3/2} zeta_K(2)/(4 pi^2)
+    K6 = vol_bor / covol
+    print("V_oct =", V_oct, " (4G =", 4 * G, ")")
+    print("covol PSL(2,Z[i]) =", covol, " (G/3 =", G / 3, ")")
+    print("K6 index =", mp.nstr(K6, 40))
 
-print()
-print("SUMMARY  K1=%s K2=%s K3=%s K4=%s K5=%s K6=%s K7=%s"
-      % (K1, K2, sorted(K3.values()), K4, K5, mp.nstr(K6, 20), K7))
+    print()
+    print("SUMMARY  K1=%s K2=%s K3=%s K4=%s K5=%s K6=%s K7=%s"
+          % (K1, K2, sorted(K3.values()), K4, K5, mp.nstr(K6, 20), K7))

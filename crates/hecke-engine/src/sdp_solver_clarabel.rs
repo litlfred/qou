@@ -426,7 +426,7 @@ mod tests {
     #[test]
     fn proton_borromean_clarabel_alpha_one() {
         // Borromean braid in H_3: all blocks PSD ⇒ α* ≈ 1.
-        let q = 1.1097;
+        let q = crate::gram::Q_0;
         let report = solve_alpha_psd_clarabel(3, &[1, -2, 1, -2, 1, -2], q);
         assert!(
             report.alpha_star > 0.999,
@@ -440,7 +440,7 @@ mod tests {
     #[test]
     fn deuteron_clarabel_alpha_quantifies_gap() {
         // 6_2 in B_3: standard block NOT PSD ⇒ α* < 1.
-        let q = 1.1097;
+        let q = crate::gram::Q_0;
         let report = solve_alpha_psd_clarabel(3, &[1, -2, 1, 1, 1, -2], q);
         assert!(
             report.alpha_star >= 0.0 && report.alpha_star <= 1.0 + 1e-6,
@@ -449,7 +449,7 @@ mod tests {
             report.solver_status
         );
         assert!(
-            report.alpha_star < 0.9999,
+            report.alpha_star < 1.0 - 1e-4,
             "α* = {} expected < 1; status: {}",
             report.alpha_star,
             report.solver_status
@@ -462,7 +462,7 @@ mod tests {
         // produce the same α* as the f64 path on H_3 (where f64
         // hasn't yet accumulated meaningful rounding error).
         let q_str = "1.10998";
-        let q_f64: f64 = q_str.parse().unwrap();
+        let q_f64 = q_str.parse().unwrap();
         let braid = [1, -2, 1, -2, 1, -2]; // proton Borromean
 
         let r_f64 = solve_alpha_psd_clarabel(3, &braid, q_f64);
@@ -482,21 +482,21 @@ mod tests {
 
     #[test]
     fn clarabel_matches_bisection() {
-        // For Borromean and deuteron, Clarabel SDP and bisection
+        // For Borromean and deuteron, Clarabel SDP and the PSD
         // verifier should agree on α* to within tolerance.
-        use crate::sdp_verifier::solve_alpha_psd as bisection;
-        let q = 1.1097;
+        use crate::sdp_verifier::solve_alpha_psd;
+        let q = crate::gram::Q_0;
         for braid in [
             vec![1, -2, 1, -2, 1, -2],     // proton Borromean
             vec![1, -2, 1, 1, 1, -2],      // deuteron 6_2
             vec![-1, 2, -1, 2, -1, 2],     // ³He L6a4
         ] {
-            let bis = bisection(3, &braid, q);
+            let bis = solve_alpha_psd(3, &braid, q);
             let clar = solve_alpha_psd_clarabel(3, &braid, q);
             let diff = (bis.alpha_star - clar.alpha_star).abs();
             assert!(
                 diff < 1e-3,
-                "Bisection α*={:.6} vs Clarabel α*={:.6} for braid {:?} (diff {:.2e}); status {}",
+                "Verifier α*={:.6} vs Clarabel α*={:.6} for braid {:?} (diff {:.2e}); status {}",
                 bis.alpha_star,
                 clar.alpha_star,
                 braid,

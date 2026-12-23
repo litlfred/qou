@@ -4,19 +4,26 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.GroupTheory.Perm.Basic
+import MathlibExt.PairPatternWords
 
 /-!
 # QOU.Transcendental.Analysis.BlitvicTwoParameterClt
 
-The statement of Blitvić's extended non-commutative central limit theorem
-(arXiv:1205.4003v1, Theorem 2, p. 3), written out so that it can be cited
-precisely. **Only the statement is given here: it is not proved.** The proof
-(a combinatorial moment expansion plus an almost-sure law-of-large-numbers
-argument over the random commutation coefficients) is out of reach for now
-(bean `qou-w14u`).
+The definitions behind Blitvić's extended non-commutative central limit theorem
+(arXiv:1205.4003v1, Theorem 2, p. 3). The theorem is proved as `blitvic_theorem_2` in
+`QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2`.
 
-The statement is analytic (limits, a probability space over the coefficients),
-so it lives behind the `QOU/Transcendental/` boundary.
+The proof has three parts.
+
+1. *Algebra* (`MathlibExt.QCommutationWord`, `MathlibExt.QPairWord`). Sorting a word of pair pattern
+   `V` turns its moment into a product of one factor per pair of pairs, `t μ` for a crossing and
+   `t μ²` or `t` for a nesting, times the covariances of the pairs.
+2. *Counting* (`MathlibExt.PairPatternWords`). Words with a label that occurs once have moment `0`; the
+   others that are not pair partitions have fewer than `m / 2` labels and vanish in the limit.
+3. *Probability* (`QOU.Transcendental.MathlibExt.InjectionStrongLaw`). The averages of the products over
+   injections converge almost surely to the product of the means, which are `q` for a crossing and `t`
+   for a nesting. A nesting contains `μ²`, so only `E μ²` is available; the strong law used here needs
+   first moments only.
 
 ## Reading of the source
 
@@ -35,6 +42,8 @@ so it lives behind the `QOU/Transcendental/` boundary.
   changes nothing.
 * `P₂(2n)` is the set of fixed-point-free involutions of `Fin (2n)`; `cross`
   and `nest` are Definition 1 (§2.1, p. 5).
+* The source works in a ∗-algebra over `ℂ`, so `∗` is conjugate-linear; the theorem assumes
+  `StarModule ℂ A` for this. Of the state only `φ 1 = 1` is used, not positivity.
 * Theorem 2 fixes the sequence `b` before drawing `μ`, but the commutation
   relation (10) involves `μ`. The statement below lets `b` depend on the draw
   `ω` and assumes the hypotheses for every draw, which is implied by either
@@ -48,15 +57,12 @@ so it lives behind the `QOU/Transcendental/` boundary.
 namespace QOU.Transcendental.Analysis.BlitvicTwoParameterClt
 
 open MeasureTheory ProbabilityTheory Filter Topology
+open PairPatternWords
 
 variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
 
 /-- `b^ε` with `ε = true` meaning `∗`. -/
 def pw (b : A) (ε : Bool) : A := if ε then star b else b
-
-/-- A state on the ∗-algebra: unital, positive and hermitian on `a∗a`. -/
-def IsState (φ : A →ₗ[ℂ] ℂ) : Prop :=
-  φ 1 = 1 ∧ ∀ a : A, 0 ≤ (φ (star a * a)).re ∧ (φ (star a * a)).im = 0
 
 /-- The product of one block `b_i^{ε(1)} ⋯ b_i^{ε(k)}`. -/
 def blockProd (b : ℕ → A) (blk : ℕ × List Bool) : A :=
@@ -110,23 +116,6 @@ noncomputable def S (b : ℕ → A) (N : ℕ) : A :=
 noncomputable def moment (φ : A →ₗ[ℂ] ℂ) (b : ℕ → A) (N : ℕ) {m : ℕ} (ε : Fin m → Bool) : ℂ :=
   φ (List.ofFn (fun k => pw (S b N) (ε k))).prod
 
-/-- Pair partitions of `[m]`: fixed-point-free involutions. -/
-def IsPairPartition {m : ℕ} (V : Equiv.Perm (Fin m)) : Prop :=
-  ∀ x, V x ≠ x ∧ V (V x) = x
-
-instance {m : ℕ} : DecidablePred (@IsPairPartition m) := fun V => by
-  unfold IsPairPartition; infer_instance
-
-/-- Definition 1: the number of crossings `w_i < w_j < z_i < z_j`. -/
-def cross {m : ℕ} (V : Equiv.Perm (Fin m)) : ℕ :=
-  ((Finset.univ : Finset (Fin m × Fin m)).filter
-    (fun p => p.1 < p.2 ∧ p.2 < V p.1 ∧ V p.1 < V p.2)).card
-
-/-- Definition 1: the number of nestings `w_i < w_j < z_j < z_i`. -/
-def nest {m : ℕ} (V : Equiv.Perm (Fin m)) : ℕ :=
-  ((Finset.univ : Finset (Fin m × Fin m)).filter
-    (fun p => p.1 < p.2 ∧ p.2 < V p.2 ∧ V p.2 < V p.1)).card
-
 /-- The right-hand side of (13):
 `Σ_{V ∈ P₂(2n)} q^{cross V} t^{nest V} ∏_i φ(b^{ε(w_i)} b^{ε(z_i)})`.
 By Condition 2 (2) the covariance does not depend on the index, so `b 0` is used. -/
@@ -136,32 +125,5 @@ noncomputable def wickSum (q t : ℝ) (φ : A →ₗ[ℂ] ℂ) (b : ℕ → A) {
     ((q ^ cross V * t ^ nest V : ℝ) : ℂ) *
       ∏ w ∈ (Finset.univ : Finset (Fin (2 * n))).filter (fun w => w < V w),
         φ (pw (b 0) (ε w) * pw (b 0) (ε (V w)))
-
-/-- **Theorem 2 of arXiv:1205.4003v1, stated, not proved.** Fix `q ∈ ℝ`, `t > 0`
-and i.i.d. non-vanishing real coefficients `μ(i,j)` (`i < j`) with
-`E μ = q t⁻¹` and `E μ² = 1`. If, for every draw `ω`, the sequence `b ω`
-satisfies Condition 2 and the commutation relation (10) with the coefficients
-filled in from `μ(ω)` by (8)–(9), then for almost every draw the odd mixed
-moments of `S_N` tend to `0` (12) and the even ones tend to the
-`q^{cross} t^{nest}`-weighted pair-partition sum (13). -/
-def Statement : Prop :=
-  ∀ (A : Type) [Ring A] [StarRing A] [Algebra ℂ A]
-    (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (q t : ℝ) (μ : ℕ → ℕ → Ω → ℝ) (φ : A →ₗ[ℂ] ℂ) (b : Ω → ℕ → A),
-    0 < t →
-    iIndepFun (fun p : {p : ℕ × ℕ // p.1 < p.2} => μ p.1.1 p.1.2) P →
-    (∀ i j, i < j → IdentDistrib (μ i j) (μ 0 1) P P) →
-    (∀ i j ω, i < j → μ i j ω ≠ 0) →
-    Integrable (μ 0 1) P → Integrable (fun ω => μ 0 1 ω ^ 2) P →
-    ∫ ω, μ 0 1 ω ∂P = q * t⁻¹ →
-    ∫ ω, μ 0 1 ω ^ 2 ∂P = 1 →
-    IsState φ →
-    (∀ ω, Condition2 φ (b ω)) →
-    (∀ ω, Commutation (fill t (fun i j => μ i j ω)) (b ω)) →
-    ∀ᵐ ω ∂P, ∀ (n : ℕ),
-      (∀ ε : Fin (2 * n + 1) → Bool,
-        Tendsto (fun N => moment φ (b ω) N ε) atTop (𝓝 0)) ∧
-      (∀ ε : Fin (2 * n) → Bool,
-        Tendsto (fun N => moment φ (b ω) N ε) atTop (𝓝 (wickSum q t φ (b ω) ε)))
 
 end QOU.Transcendental.Analysis.BlitvicTwoParameterClt

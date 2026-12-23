@@ -1,17 +1,17 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-23T05:46:29.856359+00:00",
-  "commitSha": "5ea65c2c1b3efec751334306fec224a76f80b92c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T19:38:29.038752+00:00",
+  "commitSha": "d728f3c2caa720c205be8ce712543d95f28d31ce",
   "assertions": [
     {
-      "name": "rearrangement = direct series at x=0.5 -- 0.0",
+      "name": "rearrangement = direct series at x=0.5 -- 3.48e-69",
       "computed": "true",
       "expected": "true",
       "passed": true
     },
     {
-      "name": "rearrangement = direct series at x=(0.15 + 0.259808j) -- 0.0",
+      "name": "rearrangement = direct series at x=(0.15 + 0.259808j) -- 1.17e-69",
       "computed": "true",
       "expected": "true",
       "passed": true
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 65,
   "computation": "q-volume-carrier",
   "scriptFile": "q_volume_carrier_probe.py",
-  "scriptHash": "c4d1dce44a40",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "01333266be39",
+  "scriptCommitSha": "d728f3c2caa720c205be8ce712543d95f28d31ce",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,9 +54,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -99,10 +101,10 @@
     },
     "limit_rate_rel": {
       "1.01": "0.000307029443213245",
-      "1.001": "3.16723775334676e-5"
+      "1.001": "3.16723775350174e-5"
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "default proton pin; muon pin evaluated as labelled comparison arm (E1)",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "default proton pin; muon pin evaluated as labelled comparison arm (E1)"
 }

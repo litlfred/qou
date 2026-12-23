@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
+          "ref": "71db940441b643351da4e45dfb53f7aae1b234a9",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
-              "evidence": "litlfred 2026-12-22 21:24Z in the QOU project thread \"Catch unresolved value tokens in rendering\" tapped \"Yes, merge both and re-pin\" on the decision card \"Merge sci PRs 328 and 332, then re-pin qou's sci?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDb6Nsxfjc3VH7GHGAdGWvk): merge litlfred/folio-assistant-sci#328 (literature-formalisation-verdict/v1) and #332 (staged-conjecture-log/v1), then re-pin qou's folio-assistant-sci to them."
+              "ref": "71db940441b643351da4e45dfb53f7aae1b234a9",
+              "evidence": "litlfred tapped \"Yes, merge, re-pin, switch\" at 2026-12-22 23:07Z on the decision card \"Merge sci PR 336, then re-pin qou and retire its fork?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgKfa3zerazjgvGeM19cG2mb), and \"Yes, regenerate it\" at 23:05Z on \"Regenerate the paper's index of definitions to fix 61 broken links?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgAReqSFay3H54pBChUE2K1w), in the QOU project thread \"Catch unresolved value tokens in rendering\": merge litlfred/folio-assistant-sci#336 (refresh-authors-note) and #338 (generate-index --out/--headings) and re-pin qou's folio-assistant-sci to them (beans qou-aq9i, qou-bb2z)."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "41ebb0c947307df19b5c2f5adc19f6501ea88990",
+          "ref": "c1f4c4d4729b7a142029b2a744ed52860035c94b",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -195,8 +195,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "41ebb0c947307df19b5c2f5adc19f6501ea88990",
-              "evidence": "litlfred tapped \"Yes, merge, re-pin, switch\" at 2026-12-22 22:19Z on the decision card \"Merge cat-harness-tools PR 2715, then re-pin and switch qou?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCbb889empQMw9HSQ3zGZyA) in the QOU project thread \"Catch unresolved value tokens in rendering\": merge cat-harness-tools PR 2715 (session primer: first-parent ahead count, scripts/session-start.d) and re-pin qou to it"
+              "ref": "c1f4c4d4729b7a142029b2a744ed52860035c94b",
+              "evidence": "litlfred tapped \"Yes, merge it\" at 2026-12-22 23:22Z on the decision card \"Merge cat-harness-tools PR 2717, the KG search finding?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYQf9rqAGZZnr321g9MBAo9), whose text said qou picks it up at its next cat-harness-tools re-pin, folded into the next one; in the QOU project thread \"Catch unresolved value tokens in rendering\". One commit past 41ebb0c (consented on 2026-12-22 22:19Z, PR 2715)."
             }
           }
         }
