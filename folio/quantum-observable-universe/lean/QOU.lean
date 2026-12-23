@@ -62,6 +62,7 @@ import BraidKnotOctonion.MarkovTraceJucysMurphy
 import BraidKnotOctonion.MarkovTraceGramDeterminant
 import BraidKnotOctonion.HeckeIntertwiner
 import BraidKnotOctonion.SiteReversal
+import MathlibExt.Polylog.DepthTwo
 import MathlibExt.SymmetricCasimir
 import BraidKnotOctonion.HeckeCharacterTable
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes
@@ -7456,6 +7457,11 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit.CLiTwoExtOfRealMul
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit.ContinuousAtLiTwoKernel
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit.HasDerivAtCLiTwoExtRadial
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.LiOneOne
+import QOU.Transcendental.QCalculus.LiOneOne.DepthReduction
+import QOU.Transcendental.QCalculus.LiOneOne.DerivFirst
+import QOU.Transcendental.QCalculus.LiOneOne.DilogSlope
+import QOU.Transcendental.QCalculus.LiOneOne.LogDiv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnCLiTwoExtHypothesesSatisfiable
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
