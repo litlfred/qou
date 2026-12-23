@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2310",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open and merge the pull requests for three sets of proved results: Toffoli and Hadamard, commutative rings, skewed-Poisson",
+  "decides": "Open and merge the pull requests for three sets of proved results: Toffoli and Hadamard, commutative rings, skewed-Poisson",
+  "statement": "Open and merge the pull requests for three sets of proved results: Toffoli and Hadamard gates are universal (a complete written proof in place of the citation of Shi), the field results over commutative rings (R-matrix braiding, Frobenius self-duality, invariants of sl2, Theorem 9 of Garoufalidis, Gu and Mariño, Euler's q-series, one-parameter deformations), and skewed-Poisson integration proved over commutative rings.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1878",
+      "quote": "Open and merge all three"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLhAj9TDPGuxyFKbCEn8yVK"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the pull requests for three sets of proved results: Toffoli and Hadamard, commutative rings, skewed-Poisson",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1878",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
