@@ -1732,11 +1732,16 @@ import QOU.Core.TaitEdgeWeight
 import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
 import QOU.Core.CosetAverageInvariant
+import QOU.Core.CrushedGluing
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
+import QOU.Core.EdgeCrushing
 import QOU.Core.IdealGluingCyclesMap
+import QOU.Core.InvolutionReturn
 import QOU.Core.KerovTransitionFormula
+import QOU.Core.OctahedralAlternating
+import QOU.Core.OctahedralCollapse
 import QOU.Core.QPochhammerHalfwayGrid
 import QOU.PreTranscription.T2CausalChiralitySheaf
 import QOU.PreTranscription.T0ChiralityPullback
