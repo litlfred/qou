@@ -294,6 +294,7 @@ import HeckeTemperleyLieb.BurnsideSpan
 import HeckeTemperleyLieb.ChannelRangeGrowthClass
 import HeckeTemperleyLieb.ColorCurveQIntegerForm
 import HeckeTemperleyLieb.ContentCasimir
+import HeckeTemperleyLieb.CoxeterCasimir
 import HeckeTemperleyLieb.CoxeterCommutingTransversal
 import HeckeTemperleyLieb.CrossingConvexity
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
@@ -747,6 +748,8 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.FourStrand
 import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
 import QOU.BraidsAndKnots.HAdicDrinfeld.Hexagon
+import QOU.BraidsAndKnots.HAdicDrinfeld.JimboComparison
+import QOU.BraidsAndKnots.HAdicDrinfeld.LieCasimir
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleAssociator
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleBraiding
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleCategory
@@ -795,6 +798,8 @@ import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding
 import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.AssociatorLaws.Scale
+import QOU.BraidsAndKnots.AssociatorLaws.StrandCongruence
+import QOU.BraidsAndKnots.AssociatorLaws.StrandHecke
 import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
