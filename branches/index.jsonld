@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "3c23895fb3ca2c92501b92999578997d8d48d7d8",
+      "builtAt": "2026-12-23T19:56:33Z",
+      "pr": 18500,
+      "title": "Twenty-two cited results proved or linked in Lean: modified traces, cellular algebras, central limit theorems"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
