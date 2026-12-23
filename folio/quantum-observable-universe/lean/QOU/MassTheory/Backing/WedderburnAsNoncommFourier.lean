@@ -4,14 +4,16 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import BraidKnotOctonion.JonesMarkovTraceAllStrands
 
 /-!
 # Backing for `prop:wedderburn-as-noncomm-fourier`
 
-The narrative proof cites the split semisimplicity of `H_n(q)` at generic `q`
-(Geck–Pfeiffer), i.e. the Wedderburn–Artin isomorphism
-`𝓕 : H_n(q) ≅ ⨁_l End(S^l)`, and proves the rest. This file proves that rest
-on the Fourier side `A = Π_λ M_{d_λ}(R)`, over any commutative ring `R`:
+`hecke_inverse_fourier` is the statement: on `H_{n+1}(q)` over `ℂ`, `q` not a root of unity, every
+Markov trace is the inverse Fourier sum over the blocks, with unique weights.
+`markov_trace_inverse_fourier` is the same without division over any commutative ring in which the
+blocks separate. The isomorphism onto the matrix blocks is
+`QOU.SchurWeyl.heckeProductOf_bijective`. The rest is on the Fourier side `Π_λ M_{d_λ}(R)`:
 
 * Step 2: a linear form `τ` on `M_d(R)` with `τ(XY) = τ(YX)` is
   `τ(E₀₀) · Tr` (`trace_form_eq_smul_trace`);
@@ -152,5 +154,102 @@ theorem two_point_inverse_fourier (q qi s z a b : K)
   · linear_combination hs
   · linear_combination z * hs
   · linear_combination (z * a + b) * hs
+
+/-! ## The Hecke algebra -/
+
+section Hecke
+
+open QOU.SchurWeyl QOU.SchurWeyl.GenericParameter QOU.Mathlib
+
+variable {R : Type*} [CommRing R]
+
+/-- A trace on a finite product of matrix algebras, over any index types: the inverse Fourier sum,
+with `d_λ p_λ = τ(e_λ)`, and the uniqueness of the weights. -/
+theorem trace_product_blocks {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → Type*}
+    [∀ l, Fintype (n l)] [∀ l, DecidableEq (n l)] [∀ l, Nonempty (n l)]
+    (τ : ((l : ι) → Matrix (n l) (n l) R) →ₗ[R] R) (hτ : ∀ x y, τ (x * y) = τ (y * x)) :
+    ∃ p : ι → R, (∀ x, τ x = ∑ l, p l * (x l).trace) ∧
+      (∀ l, (Fintype.card (n l) : R) * p l = τ (Pi.single l 1)) ∧
+      ∀ w : ι → R, (∀ x, τ x = ∑ l, w l * (x l).trace) → w = p := by
+  let i₀ : ∀ l, n l := fun l => Nonempty.some inferInstance
+  let τb : (l : ι) → Matrix (n l) (n l) R →ₗ[R] R :=
+    fun l => τ.comp (LinearMap.single R (fun l => Matrix (n l) (n l) R) l)
+  have hb : ∀ l X, τb l X = τb l (single (i₀ l) (i₀ l) 1) * X.trace := fun l X =>
+    trace_form_eq_smul_trace (τb l) (fun X Y => by
+      simp only [τb, LinearMap.comp_apply, LinearMap.coe_single]
+      rw [Pi.single_mul, Pi.single_mul, hτ]) (i₀ l) X
+  refine ⟨fun l => τb l (single (i₀ l) (i₀ l) 1), fun x => ?_, fun l => ?_, fun w hw => ?_⟩
+  · conv_lhs => rw [← Finset.univ_sum_single x, map_sum]
+    exact sum_congr rfl fun l _ => hb l (x l)
+  · rw [mul_comm, ← trace_one, ← hb]; rfl
+  · funext l
+    have h := hw (Pi.single l (single (i₀ l) (i₀ l) 1))
+    rw [sum_eq_single l (fun μ _ hμ => by simp [Pi.single_eq_of_ne hμ])
+      (fun h => absurd (mem_univ l) h)] at h
+    simpa using h.symm
+
+/-- **The Markov trace is an inverse Fourier sum on `H_{n+1}(q)`**, over a commutative ring in which
+the blocks separate. `F` is the Fourier transform `β ↦ (ρ_λ(β))_λ`, an isomorphism onto the product
+of the matrix algebras. -/
+theorem markov_trace_inverse_fourier {q qi z : R} (hqi : q * qi = 1) (hq2 : GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+    (T : HeckeCoset.MarkovTraceFamily R q qi z) :
+    ∃ p : Nat.Partition (n + 1) → R,
+      (∀ β, T.tr n β = ∑ lam, p lam * (heckeWedderburnOf q qi hqi hq2 n hsep β lam).trace) ∧
+      (∀ lam, (Fintype.card (StandardYoungTableau (partitionShape lam)) : R) * p lam
+        = T.tr n ((heckeWedderburnOf q qi hqi hq2 n hsep).symm (Pi.single lam 1))) ∧
+      ∑ lam, T.tr n ((heckeWedderburnOf q qi hqi hq2 n hsep).symm (Pi.single lam 1)) = 1 ∧
+      ∀ w : Nat.Partition (n + 1) → R,
+        (∀ β, T.tr n β = ∑ lam, w lam * (heckeWedderburnOf q qi hqi hq2 n hsep β lam).trace) →
+          w = p := by
+  haveI : ∀ lam : Nat.Partition (n + 1), Nonempty (StandardYoungTableau (partitionShape lam)) :=
+    fun lam => inferInstance
+  set F := heckeWedderburnOf q qi hqi hq2 n hsep
+  obtain ⟨p, h1, h2, h3⟩ := trace_product_blocks ((T.tr n).comp F.symm.toLinearMap) fun x y => by
+    simp only [LinearMap.comp_apply, AlgEquiv.toLinearMap_apply, map_mul]
+    exact T.tr_cyclic n _ _
+  refine ⟨p, fun β => ?_, h2, ?_, fun w hw => h3 w fun x => ?_⟩
+  · simpa using h1 (F β)
+  · rw [← map_sum, ← map_sum, Finset.univ_sum_single (fun _ => (1 : Matrix _ _ R)),
+      show (fun _ => 1 : (l : Nat.Partition (n + 1)) → Matrix (StandardYoungTableau (partitionShape l))
+        (StandardYoungTableau (partitionShape l)) R) = 1 from rfl, map_one, T.tr_one]
+  · simpa using hw (F.symm x)
+
+/-- **`prop:wedderburn-as-noncomm-fourier`.** Let `q ∈ ℂ`, `q ≠ 0`, not be a root of unity. The
+seminormal representations give an isomorphism `F` of `H_{n+1}(q)` onto the product of the matrix
+algebras of the blocks. With `P_λ = tr(e_λ)`, `e_λ` the central idempotent of the block `λ` and
+`d_λ` its dimension, every Markov trace is `tr(β) = ∑_λ (P_λ / d_λ) Tr F(β)_λ`; the weights sum to
+`1` and are the only ones. -/
+theorem hecke_inverse_fourier {q : ℂ} (hq0 : q ≠ 0) (hq2 : NotRootOfUnity q) {z : ℂ}
+    (T : HeckeCoset.MarkovTraceFamily ℂ q q⁻¹ z) (n : ℕ) :
+    ∃ F : Hecke ℂ q q⁻¹ n ≃ₐ[ℂ] ((lam : Nat.Partition (n + 1)) →
+        Matrix (StandardYoungTableau (partitionShape lam))
+          (StandardYoungTableau (partitionShape lam)) ℂ),
+      (∀ β lam, F β lam = SeminormalRep.seminormalRepOf q q⁻¹ (mul_inv_cancel₀ hq0)
+        (notRootOfUnity_iff_genericUnits.1 hq2) n (partitionShape_card_succ lam) β) ∧
+      (∀ β, T.tr n β = ∑ lam, T.tr n (F.symm (Pi.single lam 1))
+        / Fintype.card (StandardYoungTableau (partitionShape lam)) * (F β lam).trace) ∧
+      ∑ lam, T.tr n (F.symm (Pi.single lam 1)) = 1 ∧
+      ∀ w : Nat.Partition (n + 1) → ℂ,
+        (∀ β, T.tr n β = ∑ lam, w lam
+          / Fintype.card (StandardYoungTableau (partitionShape lam)) * (F β lam).trace) →
+        ∀ lam, w lam = T.tr n (F.symm (Pi.single lam 1)) := by
+  have hsep : ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m) := fun lam lam' h => by
+    obtain ⟨m, hm⟩ := contentPowSum_separates q hq0 hq2 n lam lam' h
+    refine ⟨m, isUnit_iff_ne_zero.2 (sub_ne_zero.2 ?_)⟩
+    simpa [contentPowSumR, rzpow_eq_zpow] using hm
+  have hd : ∀ lam : Nat.Partition (n + 1),
+      (Fintype.card (StandardYoungTableau (partitionShape lam)) : ℂ) ≠ 0 := fun lam =>
+    Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  obtain ⟨p, h1, h2, h3, h4⟩ := markov_trace_inverse_fourier (mul_inv_cancel₀ hq0)
+    (notRootOfUnity_iff_genericUnits.1 hq2) n hsep T
+  refine ⟨_, fun β lam => rfl, fun β => ?_, h3, fun w hw lam => ?_⟩
+  · rw [h1]
+    exact sum_congr rfl fun lam _ => by rw [← h2, mul_div_cancel_left₀ _ (hd lam)]
+  · rw [← h2, ← congrFun (h4 _ hw) lam, mul_div_cancel₀ _ (hd lam)]
+
+end Hecke
 
 end QOU.MassTheory.Backing.WedderburnAsNoncommFourier
