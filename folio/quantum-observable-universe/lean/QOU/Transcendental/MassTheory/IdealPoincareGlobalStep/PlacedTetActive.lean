@@ -36,7 +36,7 @@ open QOU.Archimedean.IdealPoincareFaceStep
 
 /-- **The faces through a point.** No three faces of a developed tetrahedron are active at a
 point, and two active faces stay active after crossing one of them. -/
-theorem placed_tet_active {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_tet_active {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (y : Fin 3 → ℝ) (j : TetIdx D.toGluing D.pair 0) (hy : y ∈ tetTile D.stdForms D.g 1 j) :
     (∀ a b c, y ∈ tetTile D.stdForms D.g 1 (tetCross j a) →
       y ∈ tetTile D.stdForms D.g 1 (tetCross j b) →
@@ -46,10 +46,10 @@ theorem placed_tet_active {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
       y ∈ tetTile D.stdForms D.g 1 (tetCross (tetCross j k) (D.perm j.1.1 k l)) := by
   have hwf := hC.wellFormed
   have hpp := hC.pair_partner
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, -, -⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, -, -⟩ := D.placed_vertex_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k x hx; exact ⟨d, hd, h1⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
     faceStep_of_conditions D hC i k hp
