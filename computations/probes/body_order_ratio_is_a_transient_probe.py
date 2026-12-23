@@ -81,9 +81,10 @@ for _p in (str(_R), str(_R / "substrate")):
         sys.path.insert(0, _p)
 
 import mpmath as mp                                              # noqa: E402
+from _precision import set_compute_dps                           # noqa: E402
 from substrate.codata_constants import ame_binding_mev as AME    # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(max(50, mp.mp.dps))
 CHECKS = []
 
 

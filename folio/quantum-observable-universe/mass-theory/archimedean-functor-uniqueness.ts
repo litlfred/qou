@@ -28,7 +28,6 @@ export default conjecture({
   ],
   uses: [
     "def:quantum-dilogarithm-volume",
-    "thm:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
     "conj:cosimplicial-crossed-groupoid",
   ],

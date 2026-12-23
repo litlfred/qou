@@ -283,21 +283,18 @@ noncomputable def hoefsmitDInv (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
                           + prf)
     out += lemmas
     for k in range(5):
-        cases = []
+        cases = []  # `simp` closes the zero entries; one line for each entry that is left
         for i in range(n):
             for j in range(n):
-                base = (f"  · simp [hoefsmitD, young42, youngP_{k + 1}, orth42, Matrix.diagonal_mul,\n"
-                        f"      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]")
                 if (i, j) in vals[k]:
                     kind, r = vals[k][(i, j)]
-                    P = YP[k][i, j]
-                    name = lem[(sp.srepr(P), kind, r)]
-                    base += f" <;>\n      linear_combination ({dstr(i)}) * {name} q hq"
-                cases.append(base)
+                    name = lem[(sp.srepr(YP[k][i, j]), kind, r)]
+                    cases.append(f"  · linear_combination ({dstr(i)}) * {name} q hq")
         out.append(OPTS + f"""/-- **Young to Hoefsmit**: `hoefsmitD · σ_{k + 1}^{{Young}} = σ_{k + 1}^{{orth}} · hoefsmitD`. -/
 theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
     hoefsmitD q * young42 {k} q = orth42 {k} q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young42, youngP_{k + 1}, orth42,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
 """ + "\n".join(cases) + "\n")
     out.append("end QOU.Mass.HoefsmitOrth42\n")
     return "\n".join(out)

@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Observations/BianeConcentration/CharactersConcentrate.lean",
+  "verdicts": {
+    "bianeTheorem2": {
+      "hash": "d4b4d3a4958d",
+      "pullback": {
+        "result": "no",
+        "evidence": "The statement has real powers q^(-l/2) and a fourth root of the error, so the final bound is real by content; the second moment identity is already a separate lemma."
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "Schur's lemma gives the second moment and Chebyshev's inequality is applied once per cycle type. The proof already replaces the non-commutative moments of the source; no shorter argument was found."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

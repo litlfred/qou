@@ -114,45 +114,15 @@ theorem sum_edge (p : Fin n → V) : ∑ i, edge p i = 0 := by
   simp only [edge, Finset.sum_sub_distrib]
   rw [Equiv.sum_comp (finRotate n) p, sub_self]
 
-open Fin.NatCast in
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Every generic height function on a closed polygon has a local maximum. -/
+/-- Every generic height function on a closed polygon has a local maximum: a highest vertex. -/
 theorem one_le_maxCount (p : Fin n → V) (hn : 0 < n) {u : V} (hu : Generic p u) :
     1 ≤ maxCount p u := by
-  cases n with
-  | zero => omega
-  | succ m =>
-  by_contra hlt
-  have h0 : maxCount p u = 0 := by omega
-  have hno : ∀ i, u ∉ lune (edge p i) (edge p (finRotate _ i)) := by
-    intro i hi
-    simp only [maxCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff] at h0
-    exact h0 (Finset.mem_univ i) hi
-  have step : ∀ i, 0 < ⟪u, edge p i⟫ → 0 < ⟪u, edge p (finRotate _ i)⟫ := by
-    intro i hi
-    rcases (hu (finRotate _ i)).lt_or_gt with h | h
-    · exact absurd ⟨hi, h⟩ (hno i)
-    · exact h
-  have hsum : ∑ i, ⟪u, edge p i⟫ = 0 := by rw [← inner_sum, sum_edge, inner_zero_right]
-  obtain ⟨i, hi⟩ : ∃ i, 0 < ⟪u, edge p i⟫ := by
-    by_contra h
-    push_neg at h
-    have : ∑ i, ⟪u, edge p i⟫ < 0 :=
-      Finset.sum_neg (fun i _ => lt_of_le_of_ne (h i) (hu i)) Finset.univ_nonempty
-    linarith
-  have hall : ∀ k : ℕ, 0 < ⟪u, edge p (i + (k : Fin (m + 1)))⟫ := by
-    intro k
-    induction k with
-    | zero => simpa using hi
-    | succ k ih =>
-      have := step _ ih
-      rw [finRotate_succ_apply] at this
-      rw [Nat.cast_succ, ← add_assoc]
-      exact this
-  have hpos : ∀ j, 0 < ⟪u, edge p j⟫ := fun j => by
-    have := hall (j - i).val
-    rwa [Fin.cast_val_eq_self, add_sub_cancel] at this
-  have : 0 < ∑ i, ⟪u, edge p i⟫ := Finset.sum_pos (fun j _ => hpos j) Finset.univ_nonempty
-  linarith
+  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨j, hj⟩ := Finite.exists_max fun j => ⟪u, p j⟫
+  obtain ⟨i, rfl⟩ := (finRotate n).surjective j
+  refine Finset.card_pos.2 ⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, ?_⟩⟩
+  · exact (hu i).symm.lt_of_le (by simpa [edge, inner_sub_right] using hj i)
+  · exact (hu _).lt_of_le (by simpa [edge, inner_sub_right] using hj (finRotate n (finRotate n i)))
 end Crofton
 end QOU.Transcendental.Knot.MilnorCrofton

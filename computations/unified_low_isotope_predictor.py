@@ -345,18 +345,22 @@ def k3_plus_tail_binding(Z, N, E_0):
 
 
 # Δm_shell (σ_shell ILP-derived per sigma-shell-categorical-identification)
-SIGMA_SHELL_BARE_AT_Q0 = {
-    2:  5.889176e-3,
-    8:  7.524648e-26,
-    20: 8.949636e-117,
-    28: 6.573605e-210,
-}
+def _load_sigma_shell_bare_at_q0() -> dict[int, mp.mpf]:
+    from sigma_shell_characterization import shell_shadow_price
+    out: dict[int, mp.mpf] = {}
+    for A_magic in (2, 8, 20, 28):
+        y_abs = mp.mpf(shell_shadow_price(A_magic)["shadow_price_abs"])
+        out[A_magic] = Q_0 * y_abs
+    return out
+
+
+SIGMA_SHELL_BARE_AT_Q0 = _load_sigma_shell_bare_at_q0()
 
 
 def delta_m_shell(Z, N, E_0):
     """Σ over A_magic ≤ A of y_shell · σ_shell · E_0."""
     A = Z + N
-    total = 0.0
+    total = mp.mpf(0)
     for A_magic, y_sigma in SIGMA_SHELL_BARE_AT_Q0.items():
         if A_magic <= A:
             total += y_sigma * E_0
