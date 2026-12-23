@@ -303,8 +303,8 @@ theorem exists_beside_corner {f g : Φ} {c α γ : ℝ × ℝ} (hf : Ray t h f c
   have ho' : ∀ k ∈ Ab, k ≠ g → k ≠ f → c ∉ segment ℝ (t k) (h k) := fun k h1 h2 h3 => ho k h1 h3 h2
   obtain ⟨a, a0, A⟩ := beside_corner_half (σ := 1) (n := n) hf hg hU (by linarith) (by linarith) ho
   obtain ⟨b, b0, B⟩ := beside_corner_half (σ := 1) (n := n) hg hf hU (by linarith) (by linarith) ho'
-  obtain ⟨a', a0', A'⟩ := beside_corner_half (σ := -1) (n := -n) hf hg hU (by rw [hn]; linarith) (by rw [hn]; linarith) (by norm_num) ho
-  obtain ⟨b', b0', B'⟩ := beside_corner_half (σ := -1) (n := -n) hg hf hU (by rw [hn]; linarith) (by rw [hn]; linarith) (by norm_num) ho'
+  obtain ⟨a', a0', A'⟩ := beside_corner_half (σ := -1) (n := -n) hf hg hU (by rw [hn]; linarith) (by rw [hn]; linarith) ho
+  obtain ⟨b', b0', B'⟩ := beside_corner_half (σ := -1) (n := -n) hg hf hU (by rw [hn]; linarith) (by rw [hn]; linarith) ho'
   set e := min (min a b) (min a' b') / 2 with he
   have hm : 0 < min (min a b) (min a' b') := lt_min (lt_min a0 b0) (lt_min a0' b0')
   have he0 : 0 < e := by positivity
