@@ -1,0 +1,20 @@
+---
+$schema: bean/1.0.0
+title: 'Prove that the figure-eight knot is hyperbolic and the Hopf link is not (lem:hyperbolic-volume-not-linear)'
+status: todo
+type: task
+priority: high
+created_at: 2026-12-23T11:47:36Z
+updated_at: 2026-12-23T11:47:36Z
+parent: qou-pcit
+---
+The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
+
+## Missing
+1. The complement of the figure-eight knot has a complete hyperbolic structure of finite nonzero volume (Thurston, two regular ideal tetrahedra).
+2. The complement of the Hopf link has none of finite volume (Martelli). Suggested route: it is covered by R^3 with deck group Z^2; two commuting isometries without fixed points leave a quotient of infinite volume, as in QOU.HyperbolicVolume.vol_eq_top_of_isometry.
+
+## Done when
+The block's statement is a Lean theorem with no cited step and standard axioms only.
+
+Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
