@@ -24,7 +24,7 @@ theorem kzAssociatorExists_le_ten (K : Type*) [CommRing K] [IsDomain K] [Algebra
 
 namespace KZTowerTarget
 
-variable (K : Type*) [Field K] [Algebra ℚ K]
+variable (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- `KZAssociatorExists K` reduces to the levels `N ≥ 11`. -/
 theorem kzAssociatorExists_of_eleven_le
