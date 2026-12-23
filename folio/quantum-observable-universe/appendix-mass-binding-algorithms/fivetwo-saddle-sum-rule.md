@@ -24,9 +24,9 @@ This is the *$5_2$ saddle sum rule*.
 
 **What the statement says**
 
-The left-hand side is the dilogarithm potential evaluated at all three
-tetrahedron shapes of the $5_2$ complement at once — the geometric shape $a$,
-its complex conjugate, and the real shape $t$. Summing over the three
+The left-hand side is the dilogarithm potential evaluated at the three roots
+of the saddle cubic at once — the geometric shape parameter $a$, its complex
+conjugate, and the real root $t$. Summing over the three
 embeddings of the trace field is a Galois trace, and the assertion is that this
 trace *closes*: it equals a combination of $\pi^{2}$, a squared logarithm, and
 a squared argument, with no dilogarithm left over.
@@ -65,7 +65,7 @@ supplies $t$, and the geometric root supplies $a$. It is not the assertion that
 $\mathrm{Li}_2^{\mathrm{ext}}$ is the corpus's integral continuation of the
 dilogarithm; it agrees with the principal branch off $[1,\infty)$ and extends
 across the cut so that the continuation used in the proof stays single-valued
-along the transport path between the three shapes.
+along the transport path between the three roots.
 
 The branch bookkeeping is where the $(\arg a - \pi)^{2}$ term comes from: it
 records how far the geometric shape's argument has been carried, and it is why
@@ -81,19 +81,20 @@ intermediate value theorem — so the closed form is a statement about the
 **actual** roots of $X^{3} - 2X^{2} + 3X - 1$, rather than about a structure
 that might be empty.
 
-**Why the shape field is the cubic field of discriminant $-23$ and not something smaller**
+**The shape field is cubic**
 
 The cubic $X^3 - 2X^2 + 3X - 1$ is irreducible over $\mathbb{Q}$ with
-discriminant $-23$, so its splitting field contains the imaginary quadratic
-subfield $\mathbb{Q}(\sqrt{-23})$. Contrast the figure-eight knot, whose shape
+discriminant $-23$. Its roots generate the cubic shape field, and the only
+quadratic field in the splitting field is $\mathbb{Q}(\sqrt{-23})$
+([the cubic field](#prop:fivetwo-cubic-field)). Contrast the figure-eight knot, whose shape
 field is the Eisenstein field $\mathbb{Q}(\sqrt{-3})$ and whose tetrahedra are
-regular. That extra arithmetic is exactly why the $5_2$ analysis does not reduce
-to the $4_1$ argument: the $4_1$ squeeze rests on positivity of
+regular. The $5_2$ analysis does not reduce to the $4_1$ argument for another
+reason: the $4_1$ squeeze rests on positivity of
 $\langle 4_1\rangle_N$, which $\langle 5_2\rangle_N$ does not have.
 
 **What this does and does not establish**
 
-It establishes an exact, parameter-free relation among the three shapes of a
+It establishes an exact, parameter-free relation among the three values of the shape parameter of a
 chiral hyperbolic knot — the analogue, for $5_2$, of the closures available for
 the amphichiral $4_1$.
 
@@ -116,6 +117,5 @@ Nothing about a metric, a manifold, or an asymptotic follows from it.
 It does **not** by itself supply a bar-odd action value, and no such value is
 claimed here. The sum rule is symmetric in the conjugate pair: $a$ and $\bar a$
 enter identically, so the quantity it pins is bar-**even**. Extracting a bar-odd
-datum requires the *difference* across the conjugate pair, which lands on the
-$\sqrt{-23}$ line of the trace field and is a separate question from this
-identity.
+datum requires the *difference* across the conjugate pair, which is purely
+imaginary and is a separate question from this identity.

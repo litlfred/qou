@@ -35,10 +35,6 @@ noncomputable def cayley (w : Γ →₀ ℝ) (h0 : ∀ s, 0 ≤ w s) (hs : ∀ s
   d_pos _ := one_pos
   eigen g := by simp [Finsupp.sum_equivMapDomain]
 
-/-- A group is amenable when it has a left-invariant mean. -/
-def GroupAmenable (Γ : Type*) [Group Γ] : Prop :=
-  ∃ μ : Mean Γ, ∀ (s : Γ) (f : Γ → ℝ), Bdd f → μ.toFun (fun g => f (s * g)) = μ.toFun f
-
 /-- The same mean seen through the inversion is right-invariant. -/
 theorem groupAmenable_iff_right : GroupAmenable Γ ↔
     ∃ μ : Mean Γ, ∀ (s : Γ) (f : Γ → ℝ), Bdd f → μ.toFun (fun g => f (g * s)) = μ.toFun f := by

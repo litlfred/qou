@@ -30,54 +30,56 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTraces QOU.BraidsAndKnots.NucleonWeigh
 
 universe u v
 
-variable {F : Type*} [CommRing F]
+variable {F : Type*} [Field F]
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
   [Preadditive C] [Linear F C] {fh : FrobeniusHopfData C}
 
 /-- The weighted Coulomb difference `q⁻¹·tr(Q V³_B) − q·tr(Q V³_A)`. -/
-theorem weighted_QAdj_diff_borromeanV3 (q : F) (hq : IsUnit q) :
-    Ring.inverse q * trace ((Q12n + Q23n) * borromeanV3B q) - q * trace ((Q12p + Q23p) * borromeanV3A q) =
+theorem weighted_QAdj_diff_borromeanV3 (q : F) (hq : q ≠ 0) :
+    q⁻¹ * trace ((Q12n + Q23n) * borromeanV3B q) - q * trace ((Q12p + Q23p) * borromeanV3A q) =
       (2 * q ^ 14 - 2 * q ^ 12 - 9 * q ^ 10 + 20 * q ^ 8 - 26 * q ^ 6 + 18 * q ^ 4
-        - 13 * q ^ 2 + 4) * Ring.inverse q ^ 7 := by
-  rw [trace_QAdjn_borromeanV3 q hq, trace_QAdjp_borromeanV3 q hq]
-  have hqq := Ring.mul_inverse_cancel q hq
-  grind
+        - 13 * q ^ 2 + 4) / q ^ 7 := by
+  rw [trace_QAdjn_borromeanV3 q hq.isUnit, trace_QAdjp_borromeanV3 q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
+  field_simp
+  ring
 
 /-- **The concrete bridge with Cartan-weighted matter traces.** -/
 theorem trace_lagrangian_diff_weighted_borromean
     (τ : (fh.obj ⟶ fh.obj) →ₗ[F] F)
     (L_n L_p : CategoricalLagrangian F C fh)
-    (q c : F) (hq : IsUnit q)
-    (hQn : L_n.dirac.qinv = Ring.inverse q)
-    (hQp : L_p.dirac.qinv = Ring.inverse q)
+    (q c : F) (hq : q ≠ 0)
+    (hQn : L_n.dirac.qinv = q⁻¹)
+    (hQp : L_p.dirac.qinv = q⁻¹)
     (hNabla : L_n.dirac.nablaEndo = L_p.dirac.nablaEndo)
     (hCross :
       τ (L_n.dirac.nablaEndo ≫ L_n.dirac.reeb + L_n.dirac.reeb ≫ L_n.dirac.nablaEndo) =
       τ (L_p.dirac.nablaEndo ≫ L_p.dirac.reeb + L_p.dirac.reeb ≫ L_p.dirac.nablaEndo))
-    (hReebN : τ (L_n.dirac.reeb ≫ L_n.dirac.reeb) = Ring.inverse q * trace (borromeanV3B q))
+    (hReebN : τ (L_n.dirac.reeb ≫ L_n.dirac.reeb) = q⁻¹ * trace (borromeanV3B q))
     (hReebP : τ (L_p.dirac.reeb ≫ L_p.dirac.reeb) = q * trace (borromeanV3A q))
     (hHorizP : τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.nablaEndo) = q * c)
-    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = Ring.inverse q * c)
+    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = q⁻¹ * c)
     (hMatReebN :
       τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.reeb) =
-      Ring.inverse q * trace ((Q12n + Q23n) * borromeanV3B q))
+      q⁻¹ * trace ((Q12n + Q23n) * borromeanV3B q))
     (hMatReebP :
       τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.reeb) =
       q * trace ((Q12p + Q23p) * borromeanV3A q)) :
     τ L_n.lagrangian - τ L_p.lagrangian =
-      (1 - Ring.inverse q) ^ 2 * (Ring.inverse q - q) *
-        (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) * Ring.inverse q ^ 6) +
-      (Ring.inverse q ^ 2 - 1) * c +
-      (1 - Ring.inverse q) *
+      (1 - q⁻¹) ^ 2 * (q⁻¹ - q) *
+        (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) +
+      (q⁻¹ ^ 2 - 1) * c +
+      (1 - q⁻¹) *
         ((2 * q ^ 14 - 2 * q ^ 12 - 9 * q ^ 10 + 20 * q ^ 8 - 26 * q ^ 6 + 18 * q ^ 4
-          - 13 * q ^ 2 + 4) * Ring.inverse q ^ 7) := by
+          - 13 * q ^ 2 + 4) / q ^ 7) := by
   have hQinv : L_n.dirac.qinv = L_p.dirac.qinv := hQn.trans hQp.symm
   rw [trace_lagrangian_diff_shared_spatial_closure τ L_n L_p hQinv hNabla hCross,
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHorizP, hHorizN, hReebN, hReebP, hMatReebN, hMatReebP,
-    trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+    trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   have hW := weighted_QAdj_diff_borromeanV3 q hq
-  have hqq := Ring.mul_inverse_cancel q hq
-  linear_combination (1 - Ring.inverse q) * hW + (-c) * hqq
+  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  linear_combination (1 - q⁻¹) * hW + (-c) * hqq
 
 end QOU.MassTheory.WeightedTwoTermBridge
