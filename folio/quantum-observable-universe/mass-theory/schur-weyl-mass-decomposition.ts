@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Schur–Weyl decomposition of the atomic mass trace",
   lean: {
-    ref: "qou:QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition",
     validation: "leanok",
   },
   uses: [
@@ -13,11 +13,6 @@ export default proposition({
     "prop:shell-schur-weyl-self-duality",
   ],
   cites: ["wenzl1988", "jimbo1986", "macdonald1995"],
-  provedIn: {
-    cite: "wenzl1988",
-    locator:
-      "§3, Thm. 3.4 and Cor. 3.6 at level r = 2 (quantum-trace / Schur–Weyl decomposition of the Temperley–Lieb Markov trace over ≤2-row partitions with Schur/hook-content weights s_λ(q,q⁻¹)/[2]_q^n; R-matrix duality in jimbo1986)",
-  },
   proofs: ["prf:schur-weyl-mass-decomposition"],
   tags: [
     "schur-weyl",
@@ -35,6 +30,11 @@ export default proposition({
     requires: ["mpmath"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` names one theorem for the whole statement, `schur_weyl_mass_decomposition`: the Markov trace exists, it is the weighted sum of the irreducible characters for every $n$ and every $x \\in H_n(q)$, the weights have the hook-content form, and they vanish when $\\lambda$ has a third row, over any commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units. $\\chi^\\lambda$ is the character of the irreducible module of shape $\\lambda$ in Hoefsmit's form. The first derivation in the proof uses no cited result, so `provedIn` is removed; the second derivation, through quantum Schur–Weyl duality, is extra.",
+    },
     {
       kind: "status",
       date: "2026-12-22",
