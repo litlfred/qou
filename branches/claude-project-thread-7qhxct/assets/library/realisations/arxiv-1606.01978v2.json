@@ -7,7 +7,7 @@
    "claim": "arxiv-1606.01978v2#lemma:2.16",
    "kind": "lemma",
    "number": "2.16",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
@@ -33,7 +33,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedPBWCrystal.moveA2_involutive",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
       "line": 50
@@ -43,7 +43,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive",
      "description": {
       "layer": "L2",
-      "text": "The `A₂` transition map is an involution (the two words play symmetric roles).\nthat the map relates the Lusztig data of the two words)"
+      "text": "The `A₂` transition map is an involution (the two words play symmetric roles).\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
      },
      "usedBy": []
     },
@@ -52,7 +52,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedPBWCrystal.moveA2_weight",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
       "line": 64
@@ -62,7 +62,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight",
      "description": {
       "layer": "L2",
-      "text": "The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.\nthat the map relates the Lusztig data of the two words)"
+      "text": "The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
      },
      "usedBy": []
     }
@@ -79,7 +79,7 @@
    "claim": "arxiv-1606.01978v2#lemma:2.17",
    "kind": "lemma",
    "number": "2.17",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
@@ -105,7 +105,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedPBWCrystal.moveB2_weight",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
       "line": 116
@@ -115,7 +115,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight",
      "description": {
       "layer": "L2",
-      "text": "The `B₂` transition map preserves the weight `x α₁ + y α₂`.\nthat the map relates the Lusztig data of the two words)"
+      "text": "The `B₂` transition map preserves the weight `x α₁ + y α₂`.\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
      },
      "usedBy": []
     }
@@ -309,7 +309,7 @@
    {
     "claim": "arxiv-1606.01978v2#lemma:2.17",
     "kind": "lemma",
-    "status": "proved",
+    "status": "stated",
     "number": "2.17",
     "pages": "5-9",
     "lean": [
@@ -320,7 +320,7 @@
      },
      {
       "name": "MathlibExt.CitedPBWCrystal.moveB2_weight",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight"
      }
     ]
@@ -408,7 +408,7 @@
    {
     "claim": "arxiv-1606.01978v2#lemma:2.16",
     "kind": "lemma",
-    "status": "proved",
+    "status": "stated",
     "number": "2.16",
     "pages": "16-19",
     "lean": [
@@ -419,12 +419,12 @@
      },
      {
       "name": "MathlibExt.CitedPBWCrystal.moveA2_involutive",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive"
      },
      {
       "name": "MathlibExt.CitedPBWCrystal.moveA2_weight",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight"
      }
     ]
@@ -457,7 +457,8 @@
    }
   ],
   "tally": {
-   "proved": 4,
+   "proved": 2,
+   "stated": 2,
    "none": 16
   },
   "notListed": {},
@@ -467,7 +468,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

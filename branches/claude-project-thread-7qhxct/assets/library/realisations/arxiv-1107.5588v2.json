@@ -264,7 +264,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedClusterDilog.spider_prod",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
       "line": 71
@@ -274,7 +274,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.spider_prod",
      "description": {
       "layer": "L2",
-      "text": "**GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit\n`W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`).\ninvariance of the partition function, and uniqueness)"
+      "text": "**GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit\n`W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`).\n\nProved in part. Missing: invariance of the partition function, and uniqueness."
      },
      "usedBy": []
     },
@@ -293,7 +293,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.Cluster.SpiderMovePartition/MathlibExt.Cluster.SpiderMove.modified_partition_eq",
      "description": {
       "layer": "L2",
-      "text": "**Goncharov–Kenyon, Theorem 4.7: the modified partition function is preserved.** If the face\nweights change by (39), then `P_Γ / M_α = P_Γ' / M'_α` for every outside graph (with white vertices\n`O`, black vertices `B'` and any edge weights `L`) and every position `ι` of the four external\nvertices. The factor of `M_α` from the outside graph is the same on both sides and is left out.\n`R` may be the group ring of `H₁(S, ℤ)`, so the identity holds in each homology class.\nRef: [goncharov-kenyon2013] Theorem 4.7, eq. (39), (41). Cited result:\narxiv-1107.5588v2#theorem:4.7"
+      "text": "**Goncharov–Kenyon, Theorem 4.7: the modified partition function is preserved.** If the face\nweights change by (39), then `P_Γ / M_α = P_Γ' / M'_α` for every outside graph (with white vertices\n`O`, black vertices `B'` and any edge weights `L`) and every position `ι` of the four external\nvertices. The factor of `M_α` from the outside graph is the same on both sides and is left out.\n`R` may be the group ring of `H₁(S, ℤ)`, so the identity holds in each homology class."
      },
      "usedBy": []
     },
@@ -518,7 +518,7 @@
      },
      {
       "name": "MathlibExt.CitedClusterDilog.spider_prod",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.spider_prod"
      },
      {
@@ -813,22 +813,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

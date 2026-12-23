@@ -14,7 +14,7 @@
      "form": "lean",
      "name": "QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranLemma21.lean",
       "line": 102
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranLemma21/QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
      "description": {
       "layer": "L2",
-      "text": "**Nguyen–Tran (2021), Lemma 2.1.** Assume Tran's Lemmas 3.2 and 3.3 (`Tran32`, `Tran33`). If\n`P J_K ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^k L^l (A′_K)^{2m}` with `m ≥ 1`, then\n`𝔭_K ⊂ √ε(𝒜^σ_K)`. The witness is `Q = P^{r-1} R^m P`, which corrects the order of the source's\n`R^m P^r`; see the module docstring.\nTran's Lemmas 3.2 and 3.3, assumed here)"
+      "text": "**Nguyen–Tran (2021), Lemma 2.1.** Assume Tran's Lemmas 3.2 and 3.3 (`Tran32`, `Tran33`). If\n`P J_K ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^k L^l (A′_K)^{2m}` with `m ≥ 1`, then\n`𝔭_K ⊂ √ε(𝒜^σ_K)`. The witness is `Q = P^{r-1} R^m P`, which corrects the order of the source's\n`R^m P^r`; see the module docstring.\n\nProved in part. Missing: Tran's Lemmas 3.2 and 3.3, assumed here."
      },
      "usedBy": []
     },
@@ -128,7 +128,7 @@
     "lean": [
      {
       "name": "QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranLemma21/QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1"
      },
      {
@@ -150,17 +150,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

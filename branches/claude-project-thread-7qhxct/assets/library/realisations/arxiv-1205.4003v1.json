@@ -149,42 +149,42 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw",
      "files": 20,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

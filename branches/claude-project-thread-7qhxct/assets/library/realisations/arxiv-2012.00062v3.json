@@ -14,7 +14,7 @@
      "form": "lean",
      "name": "QCalculus.GGMFigureEight.det_W",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
       "line": 424
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.det_W",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (52):** `det W_m(q) = 2`.\nthe symmetry in eq. 53, and negative indices)"
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (52):** `det W_m(q) = 2`.\n\nProved in part. Missing: the symmetry in eq. 53, and negative indices."
      },
      "usedBy": []
     },
@@ -33,7 +33,7 @@
      "form": "lean",
      "name": "QCalculus.GGMFigureEight.W_J_W_transpose",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
       "line": 429
@@ -43,7 +43,7 @@
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`.\nthe symmetry in eq. 53, and negative indices)"
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`.\n\nProved in part. Missing: the symmetry in eq. 53, and negative indices."
      },
      "usedBy": []
     },
@@ -52,7 +52,7 @@
      "form": "lean",
      "name": "QCalculus.GGMFigureEight.W_J_W_transpose_SL",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
       "line": 470
@@ -62,7 +62,7 @@
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose_SL",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a\npolynomial matrix `P ∈ SL(2, ℤ[q])`.\nthe symmetry in eq. 53, and negative indices)"
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a\npolynomial matrix `P ∈ SL(2, ℤ[q])`.\n\nProved in part. Missing: the symmetry in eq. 53, and negative indices."
      },
      "usedBy": []
     },
@@ -205,17 +205,17 @@
     "lean": [
      {
       "name": "QCalculus.GGMFigureEight.det_W",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.det_W"
      },
      {
       "name": "QCalculus.GGMFigureEight.W_J_W_transpose",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose"
      },
      {
       "name": "QCalculus.GGMFigureEight.W_J_W_transpose_SL",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose_SL"
      },
      {
@@ -290,37 +290,37 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

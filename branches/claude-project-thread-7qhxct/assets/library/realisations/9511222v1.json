@@ -7,14 +7,14 @@
    "claim": "9511222v1#theorem:2.4",
    "kind": "theorem",
    "number": "2.4",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
       "line": 260
@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
      "description": {
       "layer": "L2",
-      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple."
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple.\n\nProved in part. Missing: r-partitions with r > 1."
      },
      "usedBy": [
       {
@@ -42,7 +42,7 @@
      "form": "lean",
      "name": "QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
       "line": 268
@@ -52,7 +52,7 @@
      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
      "description": {
       "layer": "L2",
-      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`."
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`.\n\nProved in part. Missing: r-partitions with r > 1."
      },
      "usedBy": [
       {
@@ -70,7 +70,7 @@
      "form": "lean",
      "name": "QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
       "line": 278
@@ -80,7 +80,7 @@
      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
      "description": {
       "layer": "L2",
-      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple\n`H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`."
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple\n`H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`.\n\nProved in part. Missing: r-partitions with r > 1."
      },
      "usedBy": [
       {
@@ -110,24 +110,24 @@
    {
     "claim": "9511222v1#theorem:2.4",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "2.4",
     "pages": "4-4",
     "block": "thm-page-004-01",
     "lean": [
      {
       "name": "QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal"
      },
      {
       "name": "QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso"
      },
      {
       "name": "QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1"
      }
     ]
@@ -270,7 +270,7 @@
    }
   ],
   "tally": {
-   "proved": 1,
+   "stated": 1,
    "none": 17
   },
   "notListed": {
@@ -282,22 +282,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

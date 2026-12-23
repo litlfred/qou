@@ -52,7 +52,7 @@
      "form": "lean",
      "name": "MathlibExt.CitedLattice.a3_coordinator",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
       "line": 82
@@ -62,7 +62,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator",
      "description": {
       "layer": "L2",
-      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\ndimensions other than 3); arxiv-0809.5123v1#theorem:13"
+      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\n\nProved in part. Missing: dimensions other than 3."
      },
      "usedBy": []
     }
@@ -79,14 +79,14 @@
    "claim": "conway-sloane1997#theorem:2.4",
    "kind": "theorem",
    "number": "2.4",
-   "rung": "proved",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "MathlibExt.CitedLattice.fcc_reciprocity",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
       "line": 76
@@ -96,7 +96,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.fcc_reciprocity",
      "description": {
       "layer": "L2",
-      "text": "**FCC reciprocity `G(−n) = −G(n−1)`** (Conway–Sloane Thm. 2.4 for `d = 3`, with `i(n) = G(n−1)`\nbecause the FCC lattice is well-coordinated, Thm. 2.6).\nlattices other than the FCC lattice)"
+      "text": "**FCC reciprocity `G(−n) = −G(n−1)`** (Conway–Sloane Thm. 2.4 for `d = 3`, with `i(n) = G(n−1)`\nbecause the FCC lattice is well-coordinated, Thm. 2.6).\n\nProved in part. Missing: lattices other than the FCC lattice."
      },
      "usedBy": []
     }
@@ -217,14 +217,14 @@
    {
     "claim": "conway-sloane1997#theorem:2.4",
     "kind": "theorem",
-    "status": "proved",
+    "status": "stated",
     "number": "2.4",
     "pages": "2372-2373 (journal)",
     "block": "the-f12-2-4",
     "lean": [
      {
       "name": "MathlibExt.CitedLattice.fcc_reciprocity",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.fcc_reciprocity"
      }
     ]
@@ -299,14 +299,15 @@
      },
      {
       "name": "MathlibExt.CitedLattice.a3_coordinator",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator"
      }
     ]
    }
   ],
   "tally": {
-   "proved": 2,
+   "proved": 1,
+   "stated": 1,
    "ingest-linked": 2,
    "none": 11
   },
@@ -319,17 +320,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5199a75e75dfe8659e42bce9d267d970195ca362/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/d8a21ede7052068df06a1ca394531caf2e60e738/folio/quantum-observable-universe/observations"
     }
    ]
   }
