@@ -635,6 +635,146 @@ theorem near_points {z : Fin 3 → ℝ} (hz : z ∈ WS w b) (h0 : (w.length : �
 
 end Near
 
+/-! ## The last two cuts -/
+
+section LastCuts
+
+lemma Q0_coords (u : ℝ) :
+    (B1 w b).pt (qS w) (2 * w.length) u 0 = (w.length : ℝ) + u / 2 ∧
+    (B1 w b).pt (qS w) (2 * w.length) u 1 = -((k : ℝ) + 1) - u ∧
+    (B1 w b).pt (qS w) (2 * w.length) u 2 = 0 := by
+  have hA : 2 * w.length < KS w b := by rw [KS_eq]; omega
+  obtain ⟨c0, c1, c2⟩ := strip_coords w b (qS w) hA u
+  have h0 := stabPos_Q_tail0 w b 1 (qS_ne_nN w) (endOld_qS w)
+  have h1 := stabPos_Q_tail1 w b 1 (qS_ne_nN w) (endOld_qS w)
+  rw [c0, c1, c2, h0, h1]
+  refine ⟨by push_cast; ring, by ring, by ring⟩
+
+lemma Q1_coords (u : ℝ) :
+    (B1 w b).pt (qS w) (2 * w.length + 1) u 0 = (w.length : ℝ) + 1 / 2 + u / 2 ∧
+    (B1 w b).pt (qS w) (2 * w.length + 1) u 1 = -((k : ℝ) + 2) ∧
+    (B1 w b).pt (qS w) (2 * w.length + 1) u 2 = u * hgt w b := by
+  have hA : 2 * w.length + 1 < KS w b := by rw [KS_eq]; omega
+  obtain ⟨c0, c1, c2⟩ := strip_coords w b (qS w) hA u
+  have h1 := stabPos_Q_tail1 w b 1 (qS_ne_nN w) (endOld_qS w)
+  have h2 := stabPos_Q_tail2 w b 1 (qS_ne_nN w) (endOld_qS w)
+  rw [c0, c1, c2, h1, h2]
+  refine ⟨by push_cast; ring, by ring, by ring⟩
+
+lemma C0_coords :
+    (B1 w b).pt nN (KS w b) 0 0 = (w.length : ℝ) + 1 ∧
+    (B1 w b).pt nN (KS w b) 0 1 = -((k : ℝ) + 1) ∧ (B1 w b).pt nN (KS w b) 0 2 = 0 := by
+  have hA : ¬ KS w b < KS w b := lt_irrefl _
+  obtain ⟨c0, c1, c2⟩ := arc_coords w b nN hA 0
+  rw [c0, c1, c2, B1_perm_nN, lvl_nLo, Nat.sub_self, B1_ζ, if_neg nLo_ne_nN]
+  simp only [closureRect]
+  refine ⟨?_, ?_, ?_⟩ <;> first | trivial | ring | simp
+
+lemma A0_eq : (B1 w b).pt (qS w) (KS w b) 0 = (B1 w b).pt (qS w) (2 * w.length + 1) 1 := by
+  rw [(B1 w b).pt_one_succ (qS w) (k := 2 * w.length + 1) (by simp; omega)]
+  congr 1; rw [KS_eq]
+
+lemma Q1_zero : (B1 w b).pt (qS w) (2 * w.length + 1) 0 = (B1 w b).pt (qS w) (2 * w.length) 1 :=
+  ((B1 w b).pt_one_succ (qS w) (k := 2 * w.length) (by simp; omega)).symm
+
+lemma triPt_coord (y x c : Fin 3 → ℝ) (s u : ℝ) (i : Fin 3) :
+    triPt y x c (s, u) i = y i + s * (x i - y i) + u * (c i - y i) := by
+  simp [triPt]
+
+lemma triPt_mem_left (y x c : Fin 3 → ℝ) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
+    triPt y x c (0, u) ∈ segment ℝ y c := by
+  rw [segment_eq_image']
+  exact ⟨u, hu, by simp [triPt]⟩
+
+lemma triPt_apex (y x c : Fin 3 → ℝ) : triPt y x c ((1 : ℝ), (0 : ℝ)) ∈ segment ℝ c x := by
+  convert right_mem_segment ℝ c x using 1
+  simp [triPt]
+
+/-- **The climb of `Q`**: the triangle from the top of the climb to the apex. -/
+theorem tri1_subset {S : Set (Fin 3 → ℝ)} (hS : S ⊆ WS w b) :
+    convexHull ℝ {(B1 w b).pt (qS w) (2 * w.length + 1) 0, (B1 w b).pt nN (KS w b) 0,
+      (B1 w b).pt (qS w) (KS w b) 0} ∩ S ⊆
+      segment ℝ ((B1 w b).pt (qS w) (2 * w.length + 1) 0) ((B1 w b).pt (qS w) (KS w b) 0) ∪
+      segment ℝ ((B1 w b).pt (qS w) (KS w b) 0) ((B1 w b).pt nN (KS w b) 0) := by
+  obtain ⟨y0, y1, y2⟩ := Q1_coords w b 0
+  obtain ⟨x0, x1, x2⟩ := C0_coords w b
+  obtain ⟨c0, c1, c2⟩ := Q1_coords w b 1
+  rw [← A0_eq] at c0 c1 c2
+  set y := (B1 w b).pt (qS w) (2 * w.length + 1) 0
+  set x := (B1 w b).pt nN (KS w b) 0
+  set c := (B1 w b).pt (qS w) (KS w b) 0
+  rintro z ⟨hz, hzS⟩
+  obtain ⟨⟨s, u⟩, ⟨hs, hu, hsu⟩, rfl⟩ := convexHull_triple_subset_image (𝕜 := ℝ) y x c hz
+  simp only at hs hu hsu
+  have z0 := triPt_coord y x c s u 0
+  have z1 := triPt_coord y x c s u 1
+  have z2 := triPt_coord y x c s u 2
+  rw [y0, x0, c0] at z0; rw [y1, x1, c1] at z1; rw [y2, x2, c2] at z2
+  have hD := DS_pos w
+  have hH : hgt w b ≠ 0 := by
+    rcases hgt_cases w b with h | h <;> rw [h] <;> [exact hD.ne'; exact neg_ne_zero.2 hD.ne']
+  rcases near_points w b (hS hzS) (by rw [z0]; nlinarith) (by rw [z0]; nlinarith)
+    (by rw [z1]; nlinarith) with h | ⟨v, ⟨hv0, hv1⟩, h⟩ | ⟨v, ⟨hv0, hv1⟩, h⟩
+  · -- the apex
+    rw [h]; exact Or.inr (right_mem_segment ℝ c x)
+  · -- the half-slab before the climb: only its end, `y`
+    obtain ⟨v0, -, v2⟩ := Q0_coords w b v
+    rw [h] at z0 z2
+    rw [v2] at z2
+    rw [v0] at z0
+    have hu0 : u = 0 := by
+      have : u * hgt w b = 0 := by linear_combination -z2
+      rcases mul_eq_zero.mp this with h' | h'
+      · exact h'
+      · exact absurd h' hH
+    subst hu0
+    have hs0 : s = 0 := by linarith
+    subst hs0
+    exact Or.inl (triPt_mem_left y x c ⟨le_rfl, zero_le_one⟩)
+  · -- the climb itself: the edge `[y, c]`
+    obtain ⟨-, v1, -⟩ := Q1_coords w b v
+    rw [h, v1] at z1
+    have hs0 : s = 0 := by linarith
+    subst hs0
+    exact Or.inl (triPt_mem_left y x c ⟨hu, by linarith⟩)
+
+/-- **The last half-slab of `Q`**: the triangle from its start to the apex. -/
+theorem tri2_subset {S : Set (Fin 3 → ℝ)} (hS : S ⊆ WS w b) :
+    convexHull ℝ {(B1 w b).pt (qS w) (2 * w.length) 0, (B1 w b).pt nN (KS w b) 0,
+      (B1 w b).pt (qS w) (2 * w.length + 1) 0} ∩ S ⊆
+      segment ℝ ((B1 w b).pt (qS w) (2 * w.length) 0) ((B1 w b).pt (qS w) (2 * w.length + 1) 0) ∪
+      segment ℝ ((B1 w b).pt (qS w) (2 * w.length + 1) 0) ((B1 w b).pt nN (KS w b) 0) := by
+  obtain ⟨y0, y1, y2⟩ := Q0_coords w b 0
+  obtain ⟨x0, x1, x2⟩ := C0_coords w b
+  obtain ⟨c0, c1, c2⟩ := Q1_coords w b 0
+  set y := (B1 w b).pt (qS w) (2 * w.length) 0
+  set x := (B1 w b).pt nN (KS w b) 0
+  set c := (B1 w b).pt (qS w) (2 * w.length + 1) 0
+  rintro z ⟨hz, hzS⟩
+  obtain ⟨⟨s, u⟩, ⟨hs, hu, hsu⟩, rfl⟩ := convexHull_triple_subset_image (𝕜 := ℝ) y x c hz
+  simp only at hs hu hsu
+  have z0 := triPt_coord y x c s u 0
+  have z1 := triPt_coord y x c s u 1
+  rw [y0, x0, c0] at z0; rw [y1, x1, c1] at z1
+  rcases near_points w b (hS hzS) (by rw [z0]; nlinarith) (by rw [z0]; nlinarith)
+    (by rw [z1]; nlinarith) with h | ⟨v, ⟨hv0, hv1⟩, h⟩ | ⟨v, ⟨hv0, hv1⟩, h⟩
+  · rw [h]; exact Or.inr (right_mem_segment ℝ c x)
+  · obtain ⟨v0, v1, -⟩ := Q0_coords w b v
+    rw [h] at z0 z1
+    rw [v0] at z0
+    rw [v1] at z1
+    have hs0 : s = 0 := by linarith
+    subst hs0
+    exact Or.inl (triPt_mem_left y x c ⟨hu, by linarith⟩)
+  · obtain ⟨-, v1, -⟩ := Q1_coords w b v
+    rw [h, v1] at z1
+    have hu1 : u = 1 := by linarith
+    have hs0 : s = 0 := by linarith
+    subst hu1 hs0
+    exact Or.inl (triPt_mem_left y x c ⟨zero_le_one, le_rfl⟩)
+
+end LastCuts
+
 end GenBraid
 
 end QOU.MathlibExt.PL
