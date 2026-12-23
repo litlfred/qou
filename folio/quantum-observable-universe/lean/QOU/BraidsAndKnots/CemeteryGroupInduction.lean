@@ -13,7 +13,8 @@ Its **character** is the list of pairs `(i, d)`, one for each basis vector of `e
 The character of the induction product `M ∘ N` is the quantum shuffle of the characters
 (Khovanov–Lauda 2009, Prop. 2.16 and Lemma 2.20): a letter `y` of the second word that moves
 left past a letter `x` of the first contributes degree `-c(x, y)`. `shuffle` and `ind` define
-that character; that it *is* the character of `M ∘ N` is the cited basis theorem.
+that character; that it *is* the character of `M ∘ N` is proved in
+`QOU.BraidKnotOctonion.KLRInductionCharacter.hasCharacter_ind`.
 
 Results:
 * `cemetery_ind_left`, `cemetery_ind_right`: if `τᵢ(M) = 0` for every residue sequence `i`,

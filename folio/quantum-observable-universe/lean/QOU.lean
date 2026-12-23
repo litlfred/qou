@@ -170,6 +170,7 @@ import BraidKnotOctonion.TensorTowerLimit
 import BraidKnotOctonion.HookProductRatio
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.JucysMurphyMoments
+import BraidKnotOctonion.KLRInductionCharacter
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.TemperleyLiebCommutantSL2
@@ -770,6 +771,7 @@ import QOU.BraidsAndKnots.HeckeFourStrandBrunnian
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.CemeteryGroupInduction
+import QOU.BraidsAndKnots.ShuffleCharacter
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.HeckeTraceCommutator
