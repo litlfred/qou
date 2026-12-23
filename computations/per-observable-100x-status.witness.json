@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T21:39:31.623505+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:29:17.540068+00:00",
+  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 100,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "60b42527ad81",
-  "scriptCommitSha": "ab5376c290865d1245540feab2f9cb2e11dd79dd",
+  "scriptHash": "b24b24ad0ee1",
+  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -697,11 +694,11 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
-        "size_bytes": 12980,
-        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
-        "computedAt": "2026-12-07T21:08:38.519305+00:00"
+        "sha256": "7f1da3d5e77d84ff739650c67f6794ae95441a6c0f36d235c78ed8a466abb8a2",
+        "size_bytes": 12988,
+        "commitSha": "ea9b76a1343b539bae060ea985b4134a6b07c537",
+        "scriptCommitSha": "0369aab288f316e459bb02c84382d84e459142ce",
+        "computedAt": "2026-12-19T12:01:48.297771+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
@@ -713,11 +710,11 @@
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "a65ee97c3a62454a7d308d533dd2c611078a53d0a18da0190bf89201aee03dbb",
-        "size_bytes": 6577,
-        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "computedAt": "2026-12-16T08:02:04.137282+00:00"
+        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
+        "size_bytes": 6809,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
+        "computedAt": "2026-12-20T11:11:06.481445+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -737,19 +734,19 @@
       },
       {
         "path": "meson-kaon-pion-derivation.witness.json",
-        "sha256": "99e284e853253d9516c478ca9e5b3e5830d26da0d0ee98ba3ba5ba0586f5d58d",
-        "size_bytes": 5607,
-        "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
-        "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
-        "computedAt": "2026-12-15T20:57:05.094223+00:00"
+        "sha256": "56caa0a34d9959562ba557eae8153e199ba768fb76b3c1f51f09c7130582b0e9",
+        "size_bytes": 5819,
+        "commitSha": "ac44870bfce683d53167174a06428cf73eebaa1b",
+        "scriptCommitSha": "578f189a635ddae1b6593dfc8c31883153efeb9b",
+        "computedAt": "2026-12-19T12:00:34.401241+00:00"
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ef70c9e45dd84099c0227bb787cce3ef2733b5734e1ff24dcc72741f5789b5ad",
-        "size_bytes": 7223,
-        "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
-        "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
-        "computedAt": "2026-12-15T12:05:39.100914+00:00"
+        "sha256": "ef1209427b5e9f1b5830a03d1bfb7b1db1635b7a4952a7557f2ddb2aa868b2b2",
+        "size_bytes": 7234,
+        "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
+        "scriptCommitSha": "095439d2bd057b9f522173e9e8d7cbd9eef1ae1c",
+        "computedAt": "2026-12-22T12:52:09.903193+00:00"
       }
     ]
   },

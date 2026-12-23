@@ -277,17 +277,17 @@ def main() -> int:
         source="SL2(Z) / Verlinde modular relations (ST)^3 = p_+ S^2, S^2 = C, S_{0,a} = d_a / D",
     )
 
-    # Root-of-unity truncation ([k]_q = 0 at q = exp(2*pi*i/k)) vs real q > 1 ([k]_q >= k > 0)
-    truncation_comparison = []
-    root_trunc_ok = True
+    # Root-of-unity Verlinde cutoff ([k]_q = 0 at q = exp(2*pi*i/k)) vs real q > 1 ([k]_q >= k > 0)
+    verlinde_cutoff_comparison = []
+    root_cutoff_ok = True
     for k_val in range(2, 8):
         zeta_k = mp.expj(2 * mp.pi / k_val)
         q_int_root = sum(zeta_k ** j for j in range(k_val))
         if abs(q_int_root) > mp.mpf("1e-50"):
-            root_trunc_ok = False
+            root_cutoff_ok = False
         q_int_at_1 = k_val
         q_int_at_2 = (2 ** k_val) - 1
-        truncation_comparison.append(
+        verlinde_cutoff_comparison.append(
             {
                 "k": k_val,
                 "abs_q_integer_at_primitive_kth_root_50dps": fmt50(abs(q_int_root)),
@@ -298,7 +298,7 @@ def main() -> int:
 
     wb.add_assertion(
         "root_of_unity_truncation_vs_real_q_non_truncation",
-        computed=1 if root_trunc_ok else 0,
+        computed=1 if root_cutoff_ok else 0,
         expected=1,
         tolerance=0,
         source="one_sub_mul_qIntegerPoly & qIntegerPoly_at_one (BringLiftingObstructionRoutes.lean)",
@@ -323,7 +323,7 @@ def main() -> int:
     )
     wb.add_data("hecke_partition_content_sums", content_records)
     wb.add_data("su2_mtc_50dps_modular_verification", mtc_50dps_records)
-    wb.add_data("root_of_unity_vs_real_q_truncation", truncation_comparison)
+    wb.add_data("root_of_unity_vs_real_q_truncation", verlinde_cutoff_comparison)
 
     out_path = wb.save(
         {

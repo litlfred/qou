@@ -56,8 +56,7 @@ non-orientable surfaces (three cross-caps; one cross-cap with cones `5,5`).
 The two tables are computed by `computations/probes/bring_orbifold_signatures_probe.py`, which
 builds the `(2,4,5)` barycentric triangulation (240 triangles, on which `S₅ × C₂` acts simply
 transitively) and takes the quotient complex: orbits of cells, stabilisers, mirror edges,
-2-colouring for orientability. The `B/(H × c)` table is data checked here for consistency, not
-derived in Lean. For `B/H` the table is proved for every subgroup `H` in
+2-colouring for orientability. For `B/H` the table is proved for every subgroup `H` in
 `BringQuotientClassification.lean` (`quotient_signature`), including Burnside's lemma and the
 list of 19 classes; for `B/(H × c)` the orbifold Euler characteristic (Thurston) is cited.
 No empirical value enters.
@@ -92,7 +91,7 @@ def sigOrient : List (ℤ × Bool × ℕ × List ℕ × List ℕ) :=
     (2, true, 0, [2, 5, 5], []),  -- A5
     (2, true, 0, [2, 4, 5], [])]  -- S5
 
-/-- `B/(H × ⟨c⟩)` for the 19 classes, same format. From the probe. -/
+/-- `B/(H × ⟨c⟩)` for the 19 classes, same format. Proved in `BringReflectingQuotients.lean`. -/
 def sigRefl : List (ℤ × Bool × ℕ × List ℕ × List ℕ) :=
   [(-3, false, 0, [], []),  -- 1 × c
     (-1, false, 1, [2], []),  -- <(01)(23)> × c

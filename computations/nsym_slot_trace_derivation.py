@@ -85,22 +85,21 @@ print("qtr E(+,+,+) =", results[(True, True, True)], "= [3]_q^3")
 import mpmath as mp
 from qou_substrate.constants import q_at
 
-mp.mp.dps = 50
-q0 = q_at(50)
-print("proton q0 =", mp.nstr(q0, 30))
-
-
 def qn(n, x):
     return (x**n - x**(-n)) / (x - 1 / x)
 
 
-vals = {
-    "[3]^2 (derived, EW-sym x e_H)": qn(3, q0) ** 2,
-    "[3]^3 (E(+,+,+), all three slots)": qn(3, q0) ** 3,
-    "[3]^2/[2]^6 (normalised Markov, z_D)": qn(3, q0) ** 2 / qn(2, q0) ** 6,
-    "(a) [4]^2[6]": qn(4, q0) ** 2 * qn(6, q0),
-    "(b) 2[4]+[6]": 2 * qn(4, q0) + qn(6, q0),
-    "(c) [4][6]": qn(4, q0) * qn(6, q0),
-}
-for k, v in vals.items():
-    print(f"{k:42s} {mp.nstr(v, 15)}")
+with mp.workdps(max(50, mp.mp.dps)):
+    q0 = q_at(50)
+    print("proton q0 =", mp.nstr(q0, 30))
+
+    vals = {
+        "[3]^2 (derived, EW-sym x e_H)": qn(3, q0) ** 2,
+        "[3]^3 (E(+,+,+), all three slots)": qn(3, q0) ** 3,
+        "[3]^2/[2]^6 (normalised Markov, z_D)": qn(3, q0) ** 2 / qn(2, q0) ** 6,
+        "(a) [4]^2[6]": qn(4, q0) ** 2 * qn(6, q0),
+        "(b) 2[4]+[6]": 2 * qn(4, q0) + qn(6, q0),
+        "(c) [4][6]": qn(4, q0) * qn(6, q0),
+    }
+    for k, v in vals.items():
+        print(f"{k:42s} {mp.nstr(v, 15)}")

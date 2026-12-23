@@ -42,11 +42,9 @@ unit ball `B` instead of the unit sphere: every set used is a cone, so the two a
 ## Scope
 
 Proved: `κ(P) ≥ 2π μ(P)` for every closed polygon with distinct consecutive vertices, in any
-finite-dimensional real inner product space of positive dimension. Not proved, and cited
-(Milnor 1950): that the bridge number of a knot type equals the least crookedness of its
-representatives, the passage from polygons to smooth curves, and the upper bound
-`inf κ ≤ 2π b(L)`. A link is not covered: the same Crofton count applies
-verbatim to a disjoint union of closed polygons, but that is not formalised here.
+finite-dimensional real inner product space of positive dimension. The theorem for smooth links with
+several components, both bounds and the bridge number is `MilnorSmooth.milnor_bridge`
+(`QOU/Transcendental/Knot/MilnorSmooth/BridgeTheorem.lean`), which uses `luneVol_eq` from here.
 
 ## Base ring
 

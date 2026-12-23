@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:36:18.292626+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:12:08.379747+00:00",
+  "commitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "assertions": [
     {
       "name": "taylor_matches_numerical",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5811,
+  "durationMs": 12070,
   "computation": "habiro-product-taylor-algebraic",
   "scriptFile": "habiro_product_taylor_algebraic.py",
-  "scriptHash": "757c845bdb2a",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "2e795007c872",
+  "scriptCommitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -41,15 +39,15 @@
     ],
     "reproduce": "python3 -u computations/habiro/habiro_product_taylor_algebraic.py"
   },
-  "description": "Full Π(1+u^k) Taylor expansion to order 6. Verifies bridge = Plancherel × Vol/ℏ² × (1+ℏ²)(1−ℏ²/30) at 7.8 ppm with c₂=29/30, c₄=−1/30. c₆ ≈ 7.9308 at ℏ⁶ order.",
+  "description": "Full Π(1+u^k) Taylor expansion to order 6. Verifies bridge = Plancherel × Vol/ℏ² × (1+ℏ²)(1−ℏ²/30) at 7.8 ppm with c₂=29/30, c₄=−1/30. c₆ ≈ 7.5977 at ℏ⁶ order.",
   "auditOnly": "docs/audits/2026-05-28-habiro-product-correction-7ppm.md",
   "data": {
     "taylor_order": 6,
     "c2": "29/30",
     "c4": "-1/30",
-    "c6_approx": 7.9308141313306235,
+    "c6_approx": 7.597688457983905,
     "bridge_at_q0_from_series": 120.565461647225,
-    "bridge_exact": 127.729663744927,
+    "bridge_exact": 127.72962348641371,
     "residual_ppm": 7.8
   }
 }
