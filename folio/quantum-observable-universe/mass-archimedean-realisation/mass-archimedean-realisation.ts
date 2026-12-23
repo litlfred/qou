@@ -119,6 +119,8 @@ export default chapter({
         "straight-volume-fundamental-cycle-proof",
         "smearing-simplicial-volume",
         "smearing-simplicial-volume-proof",
+        "gromov-thurston-volume",
+        "gromov-thurston-volume-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
         "rivin-concavity-one-tetrahedron",
