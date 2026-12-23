@@ -5,7 +5,7 @@ title: 'vacuum-aether axiom audit red on main: 67 new or grown over-hypothesis f
 status: in-progress
 type: task
 created_at: 2026-12-22T17:20:28Z
-updated_at: 2026-12-23T17:24:00Z
+updated_at: 2026-12-23T18:15:00Z
 parent: qou-trd0
 ---
 
@@ -16,3 +16,7 @@ _2026-12-23T17:13:17Z_ — Claimed by aq30 — pushed to cat/cat-harness/beans s
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Claimed by thread 'Drain the open-conjectures backlog lane': FIRST HALF, C-locale sorted findings 1-181 of `python3 scripts/vacuum-aether-axiom-audit.py --check` on main 0581a9b2f1 (363 findings now, not 67; ends at QOU/MathlibExt/Plucker/Places.lean). Second half: thread 'Prove cited formal-group results in Lean'. Restated (local branch aq30, patch in /mnt/project-files/open-conjectures-lane/aq30/): ExactJetRemainders vertexTrace_exact/singletCorrection_exact, KestenFusionGap kesten_ratio_sq_add, BaryonPressureLadder h_sq_eq_pressure now on (k, δ, h) with h^2 = δ^2 - 4; DECNavierStokes viscosity section over CommRing with inverses of q and 2. Remaining 138 files: hand-reviewed reasons in vacuum-aether-exceptions-first-half.json, to land in docs/audits/vacuum-aether-exceptions.json once the other thread's PR adds that file. Owner card posted 2026-12-23.
+
+## 2026-12-23, second half (thread 'Prove cited formal-group results in Lean', https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o)
+
+Restated over a commutative ring, on branch claude/project-thread-6o5ijh: uniqueness of the Markov weights, characters of braids side by side, the trace identity with its weights, the splitting of the tensor powers, conjugation of the shell blocks, the three-strand Casimir, Jimbo's trace, the centre of H_n(q), the Plancherel weights, the spectral sequence and the symmetric point. The other 161 files are in `docs/audits/vacuum-aether-exceptions.json` with a reason each, and `scripts/vacuum-aether-axiom-audit.py` reads that file. After this lands, the first half adds its 138 entries and its restatements, and then `--check` is green.

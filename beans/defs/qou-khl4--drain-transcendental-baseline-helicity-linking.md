@@ -2,11 +2,11 @@
 # qou-khl4
 $schema: bean/1.0.0
 title: "Drain the 33 transcendental-per-theorem baseline entries of the helicity and linking proofs"
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T07:40:00Z
-updated_at: 2026-12-23T14:00:00Z
+updated_at: 2026-12-23T18:15:00Z
 parent: qou-khl1
 ---
 
@@ -21,3 +21,4 @@ The baseline entries of these 33 files are at the smallest count that the integr
 ## Progress
 
 - 2026-12-23: the identities of the stereographic chart (`MathlibExt/StereographicAlgebra.lean`) and of the monopole potential and the crossing function (`MathlibExt/MonopoleAlgebra.lean`) are proved over any commutative ring, and the analytic files use them. Baseline of the 33 files: 353 to 332. The 332 left are 314 statements beyond one per file that name a limit, an integral, a norm or a topology (many only through a definition), and 18 whose proofs or carriers are measure-theoretic. Pull request: https://github.com/litlfred/qou/pull/18454. The owner chose on a card (DR-2075, 2026-12-23) to keep the analytic files whole, so the 332 stay admitted.
+- 2026-12-23: merged. Closed: the 332 that remain are admitted by the owner's choice in DR-2075.
