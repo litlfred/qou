@@ -6730,6 +6730,7 @@ import QOU.Transcendental.Nuclear.N1FactorUniqueness.UncentredFails
 import QOU.Transcendental.Nuclear.N1FactorUniqueness.UncentredFailsOfPosOfLt
 import QOU.Transcendental.Nuclear.N1FactorUniqueness.CRuleIsVacuous
 import QOU.Transcendental.Nuclear.NewtonBallPotential
+import QOU.Transcendental.Nuclear.NewtonShell
 import QOU.Transcendental.Nuclear.NewtonRealityInvariance
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb.GibbsCoulombSplitLtCell
@@ -6912,6 +6913,7 @@ import QOU.Transcendental.Observations.EnergyScaleMap.TraceRatioTendsto
 import QOU.Transcendental.Observations.EnergyScaleMap.MuonCarrierNotTraceRatio
 import QOU.Transcendental.Observations.EnergyScaleMap.E0NotTraceRatio
 import QOU.Transcendental.Observations.EnergyScaleMap.ElectronWeightVanishes
+import QOU.Transcendental.Observations.HeliumHartree
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Transcendental.Observations.LambPrefactorFromLadder
 import QOU.Transcendental.Observations.LayeredRLComplete
