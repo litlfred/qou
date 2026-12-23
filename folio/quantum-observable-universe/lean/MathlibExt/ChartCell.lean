@@ -1,12 +1,12 @@
-import QOU.Transcendental.MathlibExt.StarConvexRadial
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Tactic.FunProp
 
 /-!
 # Cells in a chart
 
-For a chart `h : U ≃ₜ E` of a space `X` onto a real normed space and `S ⊆ E`, `cell h S` is the set
-of points of `U` that `h` sends into `S`. If `S` is bounded and star-convex about `h x`, the inclusion
-`U ∖ cell h S → U ∖ {x}` is a homotopy equivalence (`cellEquiv`): the chart carries it to
-`E ∖ S → E ∖ {h x}` (`MathlibExt.StarConvexRadial.complEquiv`).
+For a chart `h : U ≃ₜ E` of a space `X` and `S ⊆ E`, `cell h S` is the set of points of `U` that `h` sends
+into `S`. Cells intersect as the sets `S` do (`cell_inter`), and the chart carries `U ∖ cell h S` to
+`E ∖ S` (`complHomeo`).
 -/
 
 set_option autoImplicit false
@@ -47,24 +47,6 @@ theorem cell_singleton [TopologicalSpace E] (h : U ≃ₜ E) {x : X} (hx : x ∈
     cell h {h ⟨x, hx⟩} = {x} :=
   ext fun _ => ⟨fun ⟨_, hy⟩ => congrArg Subtype.val (h.injective hy), by
     rintro rfl; exact ⟨hx, rfl⟩⟩
-
-variable [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- **The complement of a cell in a chart is homotopy equivalent to the complement of its centre.** -/
-def cellEquiv (h : U ≃ₜ E) {S : Set E} {x : X} (hx : x ∈ U) {R : ℝ} (hR : 0 < R)
-    (hS : StarConvex ℝ (h ⟨x, hx⟩) S) (hxS : h ⟨x, hx⟩ ∈ S)
-    (hb : S ⊆ Metric.ball (h ⟨x, hx⟩) R) :
-    ContinuousMap.HomotopyEquiv ↥(U ∩ (cell h S)ᶜ) ↥(U ∩ {x}ᶜ) :=
-  ((complHomeo h S).toHomotopyEquiv.trans (StarConvexRadial.complEquiv hR hS hxS hb)).trans
-    ((complHomeo h {h ⟨x, hx⟩}).symm.trans
-      (Homeomorph.setCongr (by rw [cell_singleton h hx]))).toHomotopyEquiv
-
-theorem cellEquiv_apply (h : U ≃ₜ E) {S : Set E} {x : X} (hx : x ∈ U) {R : ℝ} (hR : 0 < R)
-    (hS : StarConvex ℝ (h ⟨x, hx⟩) S) (hxS : h ⟨x, hx⟩ ∈ S)
-    (hb : S ⊆ Metric.ball (h ⟨x, hx⟩) R) (y : ↥(U ∩ (cell h S)ᶜ)) :
-    ((cellEquiv h hx hR hS hxS hb).toFun y : X) = y := by
-  change ((h.symm (h ⟨y, y.2.1⟩) : U) : X) = y
-  rw [h.symm_apply_apply]
 
 end MathlibExt.ChartCell
 
