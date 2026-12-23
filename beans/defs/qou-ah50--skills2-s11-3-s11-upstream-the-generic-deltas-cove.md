@@ -10,7 +10,7 @@ tags:
     - skills2
     - upstream-fa
 created_at: 2026-10-04T16:35:51Z
-updated_at: 2026-12-23T15:29:18Z
+updated_at: 2026-12-23T15:39:27Z
 parent: qou-7vh1
 ---
 
@@ -39,3 +39,5 @@ About 60 files in skills/local/ still repeat a platform skill. Issue #18104. 11 
 2026-12-23: 28 of the repeated skills are now overlays (issue #18104, branch waits for PR #18096 to merge; 6,300 lines out, 880 in). Old texts are in the Recycle Bin under retired-skills/platform-overlays-2026-12-23 (54714b673e0). Seven more share a name with a platform skill but are 50 to 80 percent qou's own text (lean-witness-audit, witnessed-values, md-authoring, markdown-render-check, verify-local-substrate, critical-path-analysis, lean-proof-vacuity-audit), measured section by section: no whole block to drop, so they stay.
 
 2026-12-23: the overlays merged with #18277. Still open: three generic skills that the platform lacks (sandbox-egress, language-trap-agent-audit, paper-relevance-triage) and .agents/rules/lean-infra-rule.md are still only in qou. Next: move the generic part of each to its platform layer.
+
+2026-12-23: general versions written and committed locally (patches lane-R5-N4-pending/{sci,core}-general-skills.patch, on top of the build-tool commits; they wait for core #1013 and sci #356): paper-relevance-triage to core; language-trap-agent-audit to science, where its scanner is; the refused-host route table as a section of remote-data-access; the one rule of lean-infra-rule.md that lean-discipline lacked (write missing Mathlib support yourself). After the next re-pin the four qou files become short overlays with the qou-only parts (q0 pins, braid words, the PDG and NUMDAM cases, history).
