@@ -72,6 +72,28 @@ theorem modulus_limit_not_unique_of_not_archimedean {K : Type*} [Field K] [Linea
   · simp only [sub_self, abs_zero]; positivity
   · rw [zero_sub, abs_neg]; exact hL n
 
+/-- In an Archimedean ordered commutative ring a sequence has at most one limit with modulus
+`1/(n+1)`, the modulus being stated without division: if `(n+1)·|a n - L| ≤ 1` and
+`(n+1)·|a n - L'| ≤ 1` for every `n`, then `L = L'`.
+
+The converse needs inverses: `ℤ[x]` with `x` larger than every integer is not Archimedean, and
+there `(n+1)·|L| ≤ 1` for all `n` still forces `L = 0`. -/
+theorem modulus_limit_unique_of_archimedean_ring {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Archimedean K] {a : ℕ → K} {L L' : K}
+    (h : ∀ n : ℕ, ((n : K) + 1) * |a n - L| ≤ 1 ∧ ((n : K) + 1) * |a n - L'| ≤ 1) :
+    L = L' := by
+  by_contra hne
+  have hd : 0 < |L - L'| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨n, hn⟩ := Archimedean.arch 2 hd
+  rw [nsmul_eq_mul] at hn
+  obtain ⟨h1, h2⟩ := h n
+  have hn1 : (0 : K) ≤ (n : K) + 1 := by positivity
+  have htri : |L - L'| ≤ |a n - L'| + |a n - L| := by
+    have e : L - L' = (a n - L') - (a n - L) := by ring
+    rw [e]; exact abs_sub _ _
+  have := mul_le_mul_of_nonneg_left htri hn1
+  linarith
+
 /-- In an Archimedean field a sequence has at most one limit with modulus
 `1/(n+1)`: if `a n` is within `1/(n+1)` of both `L` and `L'` for every `n`, then
 `L = L'`. -/
@@ -79,20 +101,10 @@ theorem modulus_limit_unique_of_archimedean {K : Type*} [Field K] [LinearOrder K
     [IsStrictOrderedRing K] [Archimedean K] {a : ℕ → K} {L L' : K}
     (h : ∀ n : ℕ, |a n - L| ≤ 1 / ((n : K) + 1) ∧ |a n - L'| ≤ 1 / ((n : K) + 1)) :
     L = L' := by
-  by_contra hne
-  have hd : 0 < |L - L'| := abs_pos.mpr (sub_ne_zero.mpr hne)
-  obtain ⟨n, hn⟩ := exists_nat_gt (2 / |L - L'|)
+  refine modulus_limit_unique_of_archimedean_ring (a := a) fun n => ?_
   have hn1 : (0 : K) < (n : K) + 1 := by positivity
-  have htri : |L - L'| ≤ 2 / ((n : K) + 1) := by
-    obtain ⟨h1, h2⟩ := h n
-    calc |L - L'| = |(a n - L') - (a n - L)| := by congr 1; ring
-      _ ≤ |a n - L'| + |a n - L| := abs_sub _ _
-      _ ≤ 1 / ((n : K) + 1) + 1 / ((n : K) + 1) := add_le_add h2 h1
-      _ = 2 / ((n : K) + 1) := by ring
-  have : 2 / |L - L'| < (n : K) + 1 := by linarith
-  rw [div_lt_iff₀ hd] at this
-  rw [le_div_iff₀ hn1] at htri
-  linarith
+  rw [← le_div_iff₀' hn1, ← le_div_iff₀' hn1]
+  exact h n
 
 /-- **The squeeze pins a point exactly in Archimedean fields.** For a linearly ordered
 field `K`, the following are equivalent: `K` is Archimedean; every sequence has at

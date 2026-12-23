@@ -40,4 +40,9 @@ theorem ringInverse_lt_ringInverse {a b : R} (ha : 0 < a) (hab : a < b) (hua : I
   rw [e] at h
   exact sub_pos.mp h
 
+/-- Multiplying a strict inequality by a positive unit clears its inverse. -/
+theorem lt_mul_ringInverse_iff {a b d : R} (hd : 0 < d) (hu : IsUnit d) :
+    a < b * Ring.inverse d ↔ a * d < b := by
+  rw [← mul_lt_mul_iff_left₀ hd, mul_assoc, Ring.inverse_mul_cancel _ hu, mul_one]
+
 end MathlibExt.RingInversePos

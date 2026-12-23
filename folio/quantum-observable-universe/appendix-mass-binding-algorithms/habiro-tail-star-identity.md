@@ -74,8 +74,8 @@ $q^{n+1}$ transient factor of which those limits are taken.
 
 **Algebraic scope**
 
-The identity is proved at every order $n$, over a
-generic field with no archimedean construct (the statement is pre-wall).
+The identity is proved at every order $n$, over any
+commutative ring, with no archimedean construct (the statement is pre-wall).
 It was first established computationally as an exact integer-Laurent
 equality for $n \leq 32$ and numerically to $10^{-497}$ for $n \leq 64$;
 the proof discharges that computation for all $n$.
