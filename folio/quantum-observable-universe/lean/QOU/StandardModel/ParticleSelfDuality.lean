@@ -3,170 +3,199 @@ import QOU.StandardModel.PhotonElectronDuality
 set_option autoImplicit false
 
 /-!
-# Particle words against their mirror words on the `(2,1)` block
+# Particle words and their mirror words on the blocks of `H₃(q)`
 
-The antiparticle of a word is its mirror word, every crossing reversed, with dual strand weights
-(`def:antiparticle`). This file compares the two words as matrices on the `(2,1)` block of `H₃(q)`;
-the strand weights, which carry the charge, are not seen here.
+The antiparticle word is the mirror word: every crossing is reversed, `σᵢ ↦ σᵢ⁻¹ = σᵢ - h`,
+`h = q - q⁻¹`. The setting is `IsBlock`: an algebra with the relations and the trace of the `(2,1)`
+block, with no basis chosen.
 
-* `electron_eq_mirror`: the electron and its mirror are the same matrix.
-* `electron_one_dim`: on the two one-dimensional blocks they act by `q³` against `q⁻³` and by
-  `-q⁻³` against `-q³`.
-* `s1_pow_mirror`, `ladder_mirror`: if the mirror of `σ₀ⁿ` or of `σ₀ⁿσ₁⁻¹` is a scalar multiple
-  of the word, then `q^{4n} = 1`. Over an ordered ring with `h ≠ 0` this is impossible for `n ≥ 1`
-  (`others_ne_mirror`).
-* `s1_even_pow_conj`: `σ₀^{2k}` is conjugate on the block to its mirror; `ladder_trace_mirror`:
-  for even `n` the trace of `σ₀ⁿσ₁⁻¹` changes sign, so muon and tau are not (`muon_tau_not_conj`).
-* `det_word`, `word_neg`, `odd_word_at_zero`, `even_word_at_zero`: the parity of a word, which is the
-  parity of its writhe. The determinant is `(-1)^length`; the sign change `(q, q⁻¹) ↦ (-q, -q⁻¹)`,
-  that is `h ↦ -h`, multiplies the matrix by `(-1)^length`; at `h = 0` an odd word has trace `0`
-  and an even word has trace `2` or `-1`. So trace zero for all `h` forces odd parity. It is not
-  sufficient: `σ₀` is odd and has trace `h`, and electron and muon both have writhe `3`.
-* `generators_self_inverse_at_zero`: at `h = 0` each generator is its own inverse, so every word
-  equals its mirror.
+* `electron_eq_mirror`: the electron word and its mirror are the same element of the block.
+* `electron_one_dim`: on the one-dimensional blocks `σ₀, σ₁ ↦ q` and `σ₀, σ₁ ↦ -q⁻¹` they agree
+  exactly when `q⁶ = 1`.
+* `pow_mirror`, `ladder_mirror`: if the mirror of `σ₀ⁿ` is a multiple of `σ₀ⁿ`, then `q^{4n} = 1`; if
+  the mirror of `σ₀ⁿσ₁⁻¹`, `n` even, is a multiple of it, then `h(h² + 3) = 0`.
+* `even_pow_conj`: `σ₀^{2k}` is conjugate to its mirror when `h² + 3` is a unit.
+* `others_ne_mirror`, `muon_tau_not_conj`: over an ordered ring with `h ≠ 0` no other word treated is
+  a multiple of its mirror, and muon and tau are not conjugate to theirs.
+* `generators_self_inverse_at_zero`: at `h = 0` every generator is its own inverse, so every word is
+  its own mirror.
+* `writhe_parity`, `word_neg`, `odd_word_at_zero`, `even_word_at_zero`: the parity of the writhe. The
+  sign change `h ↦ -h` multiplies the element of a word by `(-1)^length`; at `h = 0` an odd word has
+  trace `0` and an even word has trace `2` or `-1`. So a trace that vanishes for all `h` forces odd
+  parity. That is not sufficient: `σ₀` is odd and has trace `h`, and electron and muon both have
+  writhe `3`.
 
--- Ref: [leitner2026] def:antiparticle, prop:electron-higgs-conjugation
+The assignment of words to particles is an ansatz of the corpus (`Particles/Words.lean`). The
+strand weights, which carry the charge, are not seen by the block.
+
+-- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §4.2
 -/
 
 namespace QOU.StandardModel.ParticleSelfDuality
 
-open Matrix QOU.MassTheory.PhotonCartanSplit QOU.StandardModel.PhotonElectronDuality
+open QOU.StandardModel.PhotonElectronDuality
 
-section Ring
+section Block
 
-variable {R : Type*} [CommRing R] {q u b : R}
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {h q u : R} {a b : A} {τ : A → R}
 
-theorem s1inv_eq : s1inv q u = !![u, 0; 0, -q] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [s1inv, s1] <;> ring
+/-- **The electron word equals its mirror on the block**, and it has square `1`. -/
+theorem electron_eq_mirror (H : IsBlock h a b τ) :
+    a * b * a = (a - h • (1 : A)) * (b - h • (1 : A)) * (a - h • (1 : A)) ∧
+      (a * b * a) * (a * b * a) = 1 := by
+  refine ⟨?_, H.electron_sq⟩
+  rw [mul_assoc a b a, H.electron_eq]
+  simp only [mul_sub, sub_mul, mul_add, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, mul_assoc,
+    H.aa, H.aab, H.ba]
+  module
 
-theorem s1inv_pow (n : ℕ) : s1inv q u ^ n = !![u ^ n, 0; 0, (-q) ^ n] := by
-  rw [s1inv_eq]
-  induction n with
-  | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
-  | succ n ih =>
-    rw [pow_succ, ih]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
-
-theorem mul_s1inv (hu : q * u = 1) : s1 q u * s1inv q u = 1 := mul_eq_one_comm.mp (s1inv_mul hu)
-
-/-- The electron word squares to `1` on the block. -/
-theorem electron_sq (hu : q * u = 1) (hb : (q + u) * b = 1) :
-    electron q u b * electron q u b = 1 := by
-  have ht := (electron_cartan_free (b := b) hu hb).1
-  have hd : (electron q u b).det = -1 := by
-    rw [electron, det_mul, det_mul, s2_det hu hb]
-    simp [s1, det_fin_two]; linear_combination (q * u + 1) * hu
-  rw [trace_fin_two] at ht
-  rw [det_fin_two] at hd
-  have h11 : electron q u b 1 1 = -electron q u b 0 0 := by linear_combination ht
-  rw [h11] at hd
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h11] <;>
-    first | ring1 | linear_combination (-1 : R) * hd
-
-/-- **On the block the electron is its own mirror.** -/
-theorem electron_eq_mirror (hu : q * u = 1) (hb : (q + u) * b = 1) :
-    s1inv q u * s2inv q u b * s1inv q u = electron q u b := by
-  have h1 : s1inv q u * s2inv q u b * s1inv q u * electron q u b = 1 := by
-    rw [electron]
-    calc s1inv q u * s2inv q u b * s1inv q u * (s1 q u * s2 q u b * s1 q u)
-        = s1inv q u * (s2inv q u b * (s1inv q u * s1 q u) * s2 q u b) * s1 q u := by
-          simp only [mul_assoc]
-      _ = 1 := by rw [s1inv_mul hu, mul_one, s2inv_mul hu hb, mul_one, s1inv_mul hu]
-  calc _ = s1inv q u * s2inv q u b * s1inv q u * (electron q u b * electron q u b) := by
-        rw [electron_sq hu hb, mul_one]
-    _ = electron q u b := by rw [← mul_assoc, h1, one_mul]
-
-/-- On the one-dimensional blocks `σᵢ ↦ q` and `σᵢ ↦ -q⁻¹` the electron and its mirror are mutually
-inverse scalars, equal exactly when `q⁶ = 1`. -/
+/-- On the one-dimensional blocks electron and mirror agree exactly when `q⁶ = 1`. -/
 theorem electron_one_dim (hu : q * u = 1) :
-    (q * q * q = u * u * u ↔ q ^ 6 = 1) ∧ ((-u) * (-u) * (-u) = (-q) * (-q) * (-q) ↔ q ^ 6 = 1) := by
+    (q * q * q = u * u * u ↔ q ^ 6 = 1) ∧
+      (-u * -u * -u = -q * -q * -q ↔ q ^ 6 = 1) := by
   have h3 : q ^ 3 * u ^ 3 = 1 := by rw [← mul_pow, hu, one_pow]
-  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · linear_combination q ^ 3 * h + h3
-  · linear_combination u ^ 3 * h - q ^ 3 * h3
-  · linear_combination q ^ 3 * h + h3
-  · linear_combination u ^ 3 * h - q ^ 3 * h3
+  constructor <;> constructor <;> intro e
+  · linear_combination q ^ 3 * e + h3
+  · linear_combination u ^ 3 * e - q ^ 3 * h3
+  · linear_combination q ^ 3 * e + h3
+  · linear_combination u ^ 3 * e - q ^ 3 * h3
 
-private theorem pow_four (hu : q * u = 1) {n : ℕ} {c : R} (h1 : u ^ n = c * q ^ n)
-    (h2 : q ^ n = c * u ^ n) : q ^ (4 * n) = 1 := by
-  have h : q ^ n * u ^ n = 1 := by rw [← mul_pow, hu, one_pow]
-  have e : q ^ (4 * n) = (q ^ n) ^ 4 := by rw [← pow_mul, mul_comm]
-  rw [e]
-  generalize q ^ n = x at *
-  generalize u ^ n = y at *
-  have c1 : c = y ^ 2 := by linear_combination (-c) * h - y * h1
-  have c2 : c = x ^ 2 := by linear_combination (-c) * h - x * h2
-  have : x ^ 2 = y ^ 2 := c2.symm.trans c1
-  linear_combination x ^ 2 * this + (x * y + 1) * h
+/-! ### The other words -/
+
+/-- `σ₀⁻ⁿσ₀ⁿ = 1`. -/
+theorem inv_pow_mul_pow (H : IsBlock h a b τ) (n : ℕ) : a ^ n * (a - h • (1 : A)) ^ n = 1 := by
+  have hc : Commute a (a - h • (1 : A)) := by
+    show a * (a - h • (1 : A)) = (a - h • (1 : A)) * a
+    simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul]
+  rw [← hc.mul_pow, hc.eq, H.a_inv, one_pow]
+
+/-- `σ₀` acts on `σ₀ + q⁻¹` by `q` and on `σ₀ - q` by `-q⁻¹`. -/
+theorem eigen (H : IsBlock (q - u) a b τ) (hu : q * u = 1) (n : ℕ) :
+    a ^ n * (a + u • (1 : A)) = q ^ n • (a + u • (1 : A)) ∧
+      a ^ n * (a - q • (1 : A)) = (-u) ^ n • (a - q • (1 : A)) := by
+  have h1 : a * (a + u • (1 : A)) = q • (a + u • (1 : A)) := by
+    rw [mul_add, H.aa, mul_smul_comm, mul_one, smul_add, smul_smul, hu]; module
+  have h2 : a * (a - q • (1 : A)) = (-u) • (a - q • (1 : A)) := by
+    rw [mul_sub, H.aa, mul_smul_comm, mul_one, smul_sub, smul_smul,
+      show -u * q = -1 by linear_combination -hu]; module
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    constructor
+    · rw [pow_succ, mul_assoc, h1, mul_smul_comm, ih.1, smul_smul, pow_succ']
+    · rw [pow_succ, mul_assoc, h2, mul_smul_comm, ih.2, smul_smul, pow_succ']
 
 /-- If the mirror of `σ₀ⁿ` is a multiple of `σ₀ⁿ`, then `q^{4n} = 1`. -/
-theorem s1_pow_mirror (hu : q * u = 1) {n : ℕ} {c : R} (h : s1inv q u ^ n = c • s1 q u ^ n) :
-    q ^ (4 * n) = 1 := by
-  rw [s1inv_pow, s1_pow] at h
-  have h0 : u ^ n = c * q ^ n := by simpa using congrFun (congrFun h 0) 0
-  have h1 : (-q) ^ n = c * (-u) ^ n := by simpa using congrFun (congrFun h 1) 1
-  refine pow_four hu h0 ?_
-  have hs : ((-1 : R) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; simp
-  rw [neg_pow q, neg_pow u] at h1
-  linear_combination (-1) ^ n * h1 - (q ^ n - c * u ^ n) * hs
+theorem pow_mirror (H : IsBlock (q - u) a b τ) (hu : q * u = 1) {d : R} (hd : (q + u) * d = 1)
+    {n : ℕ} {c : R} (e : (a - (q - u) • (1 : A)) ^ n = c • a ^ n) : q ^ (4 * n) = 1 := by
+  have h1 : (1 : A) = c • a ^ (2 * n) := by
+    rw [← inv_pow_mul_pow H n, e, mul_smul_comm, ← pow_add, two_mul]
+  obtain ⟨e1, e2⟩ := eigen H hu (2 * n)
+  have t1 : τ (a + u • (1 : A)) = q + u := by rw [H.add, H.smul, H.ta, H.one]; ring
+  have t2 : τ (a - q • (1 : A)) = -(q + u) := by rw [H.sub, H.smul, H.ta, H.one]; ring
+  have f1 : c * q ^ (2 * n) = 1 := by
+    have := congrArg (fun x => τ (x * (a + u • (1 : A)))) h1
+    simp only [one_mul, smul_mul_assoc, e1, H.smul, t1] at this
+    linear_combination -d * this + (1 - c * q ^ (2 * n)) * hd
+  have f2 : c * u ^ (2 * n) = 1 := by
+    have := congrArg (fun x => τ (x * (a - q • (1 : A)))) h1
+    simp only [one_mul, smul_mul_assoc, e2, H.smul, t2, (even_two_mul n).neg_pow] at this
+    linear_combination d * this + (1 - c * u ^ (2 * n)) * hd
+  have h3 : q ^ (2 * n) * u ^ (2 * n) = 1 := by rw [← mul_pow, hu, one_pow]
+  have h4 : q ^ (4 * n) = q ^ (2 * n) * q ^ (2 * n) := by rw [← pow_add]; congr 1; ring
+  rw [h4]
+  linear_combination f1 - (q ^ (2 * n)) ^ 2 * f2 + q ^ (2 * n) * c * h3
 
-/-- If the mirror of `σ₀ⁿσ₁⁻¹` is a multiple of `σ₀ⁿσ₁⁻¹` and `[3]` is not a zero divisor, then
-`q^{4n} = 1`. -/
-theorem ladder_mirror (hu : q * u = 1) (hb : (q + u) * b = 1)
-    (h3 : ∀ x : R, x * (q ^ 2 + 1 + u ^ 2) = 0 → x = 0) {n : ℕ} {c : R}
-    (h : s1inv q u ^ n * s2 q u b = c • ladder q u b n) : q ^ (4 * n) = 1 := by
-  rw [ladder, s1inv_pow, s1_pow] at h
-  have h0 : u ^ n * ((q ^ 2 + 1 + u ^ 2) * b) = c * (q ^ n * ((q ^ 2 + 1 + u ^ 2) * b)) := by
-    simpa [s2, s2inv, Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun h 0) 1
-  have h1 : (-q) ^ n * b = c * ((-u) ^ n * b) := by
-    simpa [s2, s2inv, Matrix.mul_apply, Fin.sum_univ_two] using congrFun (congrFun h 1) 0
-  refine pow_four (c := c) hu (sub_eq_zero.mp (h3 _ ?_)) ?_
-  · linear_combination (q + u) * h0 - (u ^ n - c * q ^ n) * (q ^ 2 + 1 + u ^ 2) * hb
-  · have h2 : (-q) ^ n = c * (-u) ^ n := by
-      linear_combination (q + u) * h1 - ((-q) ^ n - c * (-u) ^ n) * hb
-    have hs : ((-1 : R) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; simp
-    rw [neg_pow q, neg_pow u] at h2
-    linear_combination (-1) ^ n * h2 - (q ^ n - c * u ^ n) * hs
+/-- If the mirror of `σ₀ⁿσ₁⁻¹` is a multiple of it, then `h(h² + 3) = 0`. -/
+theorem ladder_mirror (H : IsBlock h a b τ) {n : ℕ} {c : R}
+    (e : (a - h • (1 : A)) ^ n * b = c • ladder h a b n) : h * (h ^ 2 + 3) = 0 := by
+  have h1 : b = c • (a ^ (2 * n) * (b - h • (1 : A))) := by
+    have := congrArg (a ^ n * ·) e
+    simp only [ladder, mul_smul_comm] at this
+    rwa [← mul_assoc, inv_pow_mul_pow H, one_mul, ← mul_assoc, ← pow_add, ← two_mul] at this
+  have hb : (b - h • (1 : A)) * b = 1 := by
+    rw [sub_mul, H.bb, smul_mul_assoc, one_mul, add_sub_cancel_left]
+  have h2 : h • b + 1 = c • a ^ (2 * n) := by
+    rw [← H.bb]; nth_rewrite 1 [h1]
+    rw [smul_mul_assoc, mul_assoc, hb, mul_one]
+  have h3 : a * (h • b + 1) = (h • b + 1) * a := by
+    rw [h2, mul_smul_comm, smul_mul_assoc, ← pow_succ, ← pow_succ']
+  have h4 := congrArg (fun x => τ (a * b * x)) h3
+  simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, mul_assoc, H.ba,
+    H.aa, H.bb, H.aab, H.bab, mul_sub] at h4
+  simp only [H.add, H.sub, H.smul, H.one, H.ta, H.tb, H.tab] at h4
+  linear_combination -h4
 
-/-- **Mesons and bosons:** `σ₀^{2k}` is conjugate on the block to its mirror, by the exchange of the
-two basis vectors. -/
-theorem s1_even_pow_conj (k : ℕ) :
-    !![(0 : R), 1; 1, 0] * !![(0 : R), 1; 1, 0] = 1 ∧
-      !![(0 : R), 1; 1, 0] * s1 q u ^ (2 * k) * !![(0 : R), 1; 1, 0] = s1inv q u ^ (2 * k) := by
-  rw [s1_pow, s1inv_pow, pow_mul (-u), pow_mul (-q), neg_sq, neg_sq, ← pow_mul, ← pow_mul]
-  constructor <;>
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-/-- For even `n` the trace of `σ₀ⁿσ₁⁻¹` and that of its mirror are opposite. -/
-theorem ladder_trace_mirror (hb : (q + u) * b = 1) (k : ℕ) :
-    (s1inv q u ^ (2 * k) * s2 q u b).trace = -(ladder q u b (2 * k)).trace := by
-  rw [ladder, s1inv_pow, s1_pow, pow_mul (-u), pow_mul (-q), neg_sq, neg_sq, ← pow_mul, ← pow_mul]
-  simp [s2, s2inv, trace_fin_two]
-  linear_combination (u ^ (2 * k) + q ^ (2 * k)) * (q - u) * hb
-
-/-- **At `h = 0` each generator is its own inverse**, so every word equals its mirror. -/
-theorem generators_self_inverse_at_zero (h0 : q - u = 0) :
-    s1inv q u = s1 q u ∧ s2inv q u b = s2 q u b := by
+/-- `P = σ₀σ₁ - σ₁σ₀` carries `σ₀^{2k}` to its mirror, and `P² = -(h² + 3)`. So the words of the pion,
+gluon, `W`, `Z` and Higgs boson are conjugate to their mirrors when `h² + 3` is a unit. -/
+theorem even_pow_conj (H : IsBlock h a b τ) (k : ℕ) :
+    (a * b - b * a) * a ^ (2 * k) = (a - h • (1 : A)) ^ (2 * k) * (a * b - b * a) ∧
+      (a * b - b * a) * (a * b - b * a) = -(h ^ 2 + 3) • (1 : A) := by
+  have h1 : (a * b - b * a) * a = -(a - h • (1 : A)) * (a * b - b * a) := by
+    simp only [neg_mul, mul_sub, sub_mul, smul_mul_assoc, one_mul, mul_assoc, H.aab, H.aa, H.ba,
+      mul_add, add_mul, mul_smul_comm, mul_one]
+    module
   constructor
-  · rw [s1inv, h0, zero_smul, sub_zero]
-  · rw [s2_eq, h0, zero_smul, add_zero]
+  · have h2 : ∀ n : ℕ, (a * b - b * a) * a ^ n = (-(a - h • (1 : A))) ^ n * (a * b - b * a) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih => rw [pow_succ, ← mul_assoc, ih, mul_assoc, h1, ← mul_assoc, ← pow_succ]
+    rw [h2, (even_two_mul k).neg_pow]
+  · simp only [mul_sub, sub_mul, mul_assoc, H.bab, H.aab, H.aa, H.bb, H.ba, mul_add,
+      add_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul]
+    module
+
+/-- The mirror of `σ₀ⁿσ₁⁻¹`, `n` even, has the opposite trace. -/
+theorem ladder_trace_mirror (H : IsBlock h a b τ) (k : ℕ) :
+    τ ((a - h • (1 : A)) ^ (2 * k) * b) = -τ (ladder h a b (2 * k)) := by
+  have hi : (a - h • (1 : A)) * (a - h • (1 : A)) = -h • (a - h • (1 : A)) + 1 := by
+    simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, H.aa]; module
+  have r : ∀ n, τ ((a - h • (1 : A)) ^ (n + 2) * b)
+      = -h * τ ((a - h • (1 : A)) ^ (n + 1) * b) + τ ((a - h • (1 : A)) ^ n * b) := by
+    intro n
+    rw [pow_succ', pow_succ', ← mul_assoc, hi, add_mul, add_mul, smul_mul_assoc, smul_mul_assoc,
+      one_mul, H.add, H.smul]
+  have s := fun n => H.trace_ladder_succ_succ n 1
+  simp only [mul_one] at s
+  obtain ⟨b0, b1, -, -⟩ := H.trace_ladder_base
+  have key : ∀ k : ℕ, τ ((a - h • (1 : A)) ^ (2 * k) * b) = -τ (ladder h a b (2 * k)) ∧
+      τ ((a - h • (1 : A)) ^ (2 * k + 1) * b) = τ (ladder h a b (2 * k + 1)) := by
+    intro k
+    induction k with
+    | zero =>
+      constructor
+      · simp [b0, H.tb]
+      · simp only [mul_zero, zero_add, pow_one, b1, sub_mul, smul_mul_assoc, one_mul, H.sub, H.smul,
+          H.tab, H.tb]
+        ring
+    | succ k ih =>
+      have e1 : τ ((a - h • (1 : A)) ^ (2 * (k + 1)) * b) = -τ (ladder h a b (2 * (k + 1))) := by
+        rw [show 2 * (k + 1) = 2 * k + 2 by ring, r, s, ih.1, ih.2]; ring
+      refine ⟨e1, ?_⟩
+      rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 2 by ring, r, s, ih.2,
+        show 2 * k + 1 + 1 = 2 * (k + 1) by ring, e1]
+      ring
+  exact (key k).1
+
+/-- At `h = 0` every generator is its own inverse. -/
+theorem generators_self_inverse_at_zero (h0 : h = 0) :
+    a - h • (1 : A) = a ∧ b - h • (1 : A) = b := by simp [h0]
 
 /-! ### Parity -/
 
-/-- The matrix of a word on the block. -/
-def word (q u b : R) (w : List (Fin 2 × Bool)) : Matrix (Fin 2) (Fin 2) R :=
+/-- The element of a word on the block. -/
+def word (h : R) (a b : A) (w : List (Fin 2 × Bool)) : A :=
   (w.map fun l => match l with
-    | (0, true) => s1 q u
-    | (0, false) => s1inv q u
-    | (1, true) => s2 q u b
-    | (1, false) => s2inv q u b).prod
+    | (0, true) => a
+    | (0, false) => a - h • (1 : A)
+    | (1, true) => b
+    | (1, false) => b - h • (1 : A)).prod
 
-theorem word_nil : word q u b [] = 1 := rfl
+theorem word_nil : word h a b [] = 1 := rfl
 
 theorem word_cons (l : Fin 2 × Bool) (w : List (Fin 2 × Bool)) :
-    word q u b (l :: w) = word q u b [l] * word q u b w := by simp [word]
+    word h a b (l :: w) = word h a b [l] * word h a b w := by simp [word]
 
 /-- The number of letters has the parity of the writhe. -/
 theorem writhe_parity (w : List (Fin 2 × Bool)) :
@@ -177,67 +206,54 @@ theorem writhe_parity (w : List (Fin 2 × Bool)) :
     obtain ⟨m, hm⟩ := ih
     obtain ⟨i, s⟩ := l
     cases s
-    · exact ⟨m - 1, by simp only [List.map_cons, List.sum_cons, List.length_cons]; push_cast; linarith⟩
-    · exact ⟨m, by simp only [List.map_cons, List.sum_cons, List.length_cons]; push_cast; linarith⟩
+    · exact ⟨m - 1, by
+        simp only [List.map_cons, List.sum_cons, List.length_cons]; push_cast; linarith⟩
+    · exact ⟨m, by
+        simp only [List.map_cons, List.sum_cons, List.length_cons]; push_cast; linarith⟩
 
-/-- The determinant of a word is the sign of its writhe parity. -/
-theorem det_word (hu : q * u = 1) (hb : (q + u) * b = 1) (w : List (Fin 2 × Bool)) :
-    (word q u b w).det = (-1) ^ w.length := by
-  induction w with
-  | nil => simp [word_nil]
-  | cons l w ih =>
-    rw [word_cons, det_mul, ih, List.length_cons, pow_succ']
-    congr 1
-    have h2 := s2_det (b := b) hu hb
-    have h1 : (s1 q u).det = -1 := by simp [s1, det_fin_two]; linear_combination hu
-    obtain ⟨i, s⟩ := l
-    fin_cases i <;> cases s <;> simp only [word, List.map_cons, List.map_nil, List.prod_cons,
-      List.prod_nil, mul_one, Fin.zero_eta, Fin.mk_one]
-    · simp [s1inv_eq, det_fin_two]; linear_combination hu
-    · exact h1
-    · have h := congrArg det (s2_mul_inv (b := b) hu hb)
-      rw [det_mul, h2, det_one] at h; linear_combination -h
-    · exact h2
+/-- `-σ₀`, `-σ₁` satisfy the relations of the block for `-h`, with the trace of `ab` unchanged. -/
+theorem isBlock_neg (H : IsBlock h a b τ) : IsBlock (-h) (-a) (-b) τ where
+  aa := by rw [neg_mul_neg, H.aa]; module
+  bb := by rw [neg_mul_neg, H.bb]; module
+  ba := by rw [neg_mul_neg, neg_mul_neg, H.ba]; module
+  add := H.add
+  smul := H.smul
+  comm := H.comm
+  one := H.one
+  ta := by have := H.smul (-1) a; rw [neg_one_smul] at this; rw [this, H.ta]; ring
+  tb := by have := H.smul (-1) b; rw [neg_one_smul] at this; rw [this, H.tb]; ring
+  tab := by rw [neg_mul_neg, H.tab]
 
 /-- **The sign `h ↦ -h` acts on a word by its parity.** -/
 theorem word_neg (w : List (Fin 2 × Bool)) :
-    word (-q) (-u) (-b) w = (-1 : R) ^ w.length • word q u b w := by
+    word (-h) (-a) (-b) w = (-1 : R) ^ w.length • word h a b w := by
   induction w with
   | nil => simp [word_nil]
   | cons l w ih =>
-    have hl : word (-q) (-u) (-b) [l] = (-1 : R) • word q u b [l] := by
+    have hl : word (-h) (-a) (-b) [l] = (-1 : R) • word h a b [l] := by
       obtain ⟨i, s⟩ := l
-      fin_cases i <;> cases s <;>
-        · ext i j
-          fin_cases i <;> fin_cases j <;> simp [word, s1, s1inv, s2, s2inv] <;> ring
+      fin_cases i <;> cases s <;> simp [word] <;> abel
     rw [word_cons, ih, hl, smul_mul_smul_comm, ← word_cons, List.length_cons, pow_succ']
 
-theorem word_at_zero (hu : q * u = 1) (hb : (q + u) * b = 1) (h0 : q - u = 0)
-    (w : List (Fin 2 × Bool)) :
-    (Even w.length → word q u b w = 1 ∨ word q u b w = s1 q u * s2 q u b ∨
-        word q u b w = s2 q u b * s1 q u) ∧
-      (Odd w.length → word q u b w = s1 q u ∨ word q u b w = s2 q u b ∨
-        word q u b w = s1 q u * s2 q u b * s1 q u) := by
-  have hA : s1 q u * s1 q u = 1 := by rw [s1_quad hu, h0, zero_smul, zero_add]
-  have hB : s2 q u b * s2 q u b = 1 := by rw [s2_quad hu hb, h0, zero_smul, zero_add]
-  have hbr := braid (b := b) hu hb
-  obtain ⟨iA, iB⟩ := generators_self_inverse_at_zero (b := b) h0
+theorem word_at_zero (H : IsBlock h a b τ) (h0 : h = 0) (w : List (Fin 2 × Bool)) :
+    (Even w.length → word h a b w = 1 ∨ word h a b w = a * b ∨ word h a b w = b * a) ∧
+      (Odd w.length → word h a b w = a ∨ word h a b w = b ∨ word h a b w = a * b * a) := by
+  have hA : a * a = 1 := by rw [H.aa, h0, zero_smul, zero_add]
+  have hB : b * b = 1 := by rw [H.bb, h0, zero_smul, zero_add]
+  have hbr := H.braid
   induction w with
   | nil => simp [word_nil]
   | cons l w ih =>
-    have hl : word q u b [l] = s1 q u ∨ word q u b [l] = s2 q u b := by
+    have hl : word h a b [l] = a ∨ word h a b [l] = b := by
       obtain ⟨i, s⟩ := l
-      fin_cases i <;> cases s <;> simp [word, iA, iB]
-    have c1 : ∀ X : Matrix (Fin 2) (Fin 2) R, s1 q u * (s1 q u * X) = X := fun X => by
-      rw [← mul_assoc, hA, one_mul]
-    have c2 : ∀ X : Matrix (Fin 2) (Fin 2) R, s2 q u b * (s2 q u b * X) = X := fun X => by
-      rw [← mul_assoc, hB, one_mul]
-    have c3 : s2 q u b * (s1 q u * s2 q u b * s1 q u) = s1 q u * s2 q u b := by
-      rw [hbr, mul_assoc, c2]
+      fin_cases i <;> cases s <;> simp [word, h0]
+    have c1 : ∀ X : A, a * (a * X) = X := fun X => by rw [← mul_assoc, hA, one_mul]
+    have c2 : ∀ X : A, b * (b * X) = X := fun X => by rw [← mul_assoc, hB, one_mul]
+    have c3 : b * (a * b * a) = a * b := by rw [hbr, mul_assoc, c2]
     rw [word_cons, List.length_cons]
     constructor
-    · intro h
-      rcases ih.2 (by rwa [Nat.even_add_one, Nat.not_even_iff_odd] at h) with e | e | e <;>
+    · intro hn
+      rcases ih.2 (by rwa [Nat.even_add_one, Nat.not_even_iff_odd] at hn) with e | e | e <;>
         rcases hl with f | f <;> rw [e, f]
       · exact Or.inl hA
       · exact Or.inr (Or.inr rfl)
@@ -245,8 +261,8 @@ theorem word_at_zero (hu : q * u = 1) (hb : (q + u) * b = 1) (h0 : q - u = 0)
       · exact Or.inl hB
       · right; right; rw [mul_assoc, c1]
       · right; left; exact c3
-    · intro h
-      rcases ih.1 (by rwa [Nat.odd_add_one, Nat.not_odd_iff_even] at h) with e | e | e <;>
+    · intro hn
+      rcases ih.1 (by rwa [Nat.odd_add_one, Nat.not_odd_iff_even] at hn) with e | e | e <;>
         rcases hl with f | f <;> rw [e, f]
       · left; rw [mul_one]
       · right; left; rw [mul_one]
@@ -256,58 +272,56 @@ theorem word_at_zero (hu : q * u = 1) (hb : (q + u) * b = 1) (h0 : q - u = 0)
       · left; exact c2 _
 
 /-- **At `h = 0` every word of odd writhe has trace `0`.** -/
-theorem odd_word_at_zero (hu : q * u = 1) (hb : (q + u) * b = 1) (h0 : q - u = 0)
-    {w : List (Fin 2 × Bool)} (hw : Odd w.length) : (word q u b w).trace = 0 := by
-  rcases (word_at_zero hu hb h0 w).2 hw with e | e | e <;> rw [e]
-  · rw [trace_s1, h0]
-  · rw [s2_trace hu hb, h0]
-  · exact (electron_cartan_free hu hb).1
+theorem odd_word_at_zero (H : IsBlock h a b τ) (h0 : h = 0) {w : List (Fin 2 × Bool)}
+    (hw : Odd w.length) : τ (word h a b w) = 0 := by
+  rcases (word_at_zero H h0 w).2 hw with e | e | e <;> rw [e]
+  · rw [H.ta, h0]
+  · rw [H.tb, h0]
+  · exact H.electron_cartan_free.1
 
 /-- **At `h = 0` every word of even writhe has trace `2` or `-1`.** -/
-theorem even_word_at_zero (hu : q * u = 1) (hb : (q + u) * b = 1) (h0 : q - u = 0)
-    {w : List (Fin 2 × Bool)} (hw : Even w.length) :
-    (word q u b w).trace = 2 ∨ (word q u b w).trace = -1 := by
-  rcases (word_at_zero hu hb h0 w).1 hw with e | e | e <;> rw [e]
-  · left; simp
-  · right; exact trace_s1_s2 hu hb
-  · right; rw [trace_mul_comm]; exact trace_s1_s2 hu hb
+theorem even_word_at_zero (H : IsBlock h a b τ) (h0 : h = 0) {w : List (Fin 2 × Bool)}
+    (hw : Even w.length) : τ (word h a b w) = 2 ∨ τ (word h a b w) = -1 := by
+  rcases (word_at_zero H h0 w).1 hw with e | e | e <;> rw [e]
+  · exact Or.inl H.one
+  · exact Or.inr H.tab
+  · right; rw [H.comm]; exact H.tab
 
-end Ring
+end Block
+
+/-! ### Over an ordered ring -/
 
 section Ordered
 
-variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {q u b : S}
+variable {S A : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] [Ring A] [Algebra S A]
+  {q u : S} {a b : A} {τ : A → S}
 
-/-- **Away from `h = 0` no other word is a multiple of its mirror**: not `σ₀ⁿ` (neutrino, pion,
-gluon, `W`, `Z`, Higgs boson), not `σ₀ⁿσ₁⁻¹` (muon, tau), for any `n ≥ 1`. -/
-theorem others_ne_mirror (hu : q * u = 1) (hb : (q + u) * b = 1) (hh : q - u ≠ 0) {n : ℕ}
-    (hn : n ≠ 0) (c : S) :
-    s1inv q u ^ n ≠ c • s1 q u ^ n ∧ s1inv q u ^ n * s2 q u b ≠ c • ladder q u b n := by
-  have key : q ^ (4 * n) ≠ 1 := by
-    intro h
-    rw [show 4 * n = 2 * (2 * n) by ring, pow_mul] at h
-    have h2 : q ^ 2 = 1 := (pow_eq_one_iff_of_nonneg (sq_nonneg q) (by omega)).mp h
-    exact hh (by linear_combination u * h2 - q * hu)
-  refine ⟨fun h => key (s1_pow_mirror hu h), fun h => key (ladder_mirror hu hb ?_ h)⟩
-  intro x hx
-  exact (mul_eq_zero.mp hx).resolve_right (by positivity)
+/-- **No other word is a multiple of its mirror when `h ≠ 0`**: not `σ₀ⁿ`, not `σ₀ⁿσ₁⁻¹`, `n ≥ 1`. -/
+theorem others_ne_mirror (H : IsBlock (q - u) a b τ) (hu : q * u = 1) {d : S}
+    (hd : (q + u) * d = 1) (hh : q - u ≠ 0) {n : ℕ} (hn : n ≠ 0) (c : S) :
+    (a - (q - u) • (1 : A)) ^ n ≠ c • a ^ n ∧
+      (a - (q - u) • (1 : A)) ^ n * b ≠ c • ladder (q - u) a b n := by
+  constructor
+  · intro e
+    have h1 := pow_mirror H hu hd e
+    have h2 : (q ^ 2) ^ (2 * n) = 1 := by rw [← pow_mul]; convert h1 using 2; ring
+    have h3 : q ^ 2 = 1 := (pow_eq_one_iff_of_nonneg (sq_nonneg q) (by omega)).mp h2
+    exact hh (by linear_combination u * h3 - q * hu)
+  · intro e
+    exact mul_ne_zero hh (by positivity) (ladder_mirror H e)
 
-/-- **Muon and tau are not conjugate to their mirrors** on the block. -/
-theorem muon_tau_not_conj (hu : q * u = 1) (hb : (q + u) * b = 1) (hh : q - u ≠ 0)
-    (P : (Matrix (Fin 2) (Fin 2) S)ˣ) :
-    (P : Matrix (Fin 2) (Fin 2) S) * ladder q u b 4 * (P⁻¹ : (Matrix (Fin 2) (Fin 2) S)ˣ)
-        ≠ s1inv q u ^ 4 * s2 q u b ∧
-      (P : Matrix (Fin 2) (Fin 2) S) * ladder q u b 6 * (P⁻¹ : (Matrix (Fin 2) (Fin 2) S)ˣ)
-        ≠ s1inv q u ^ 6 * s2 q u b := by
-  obtain ⟨-, -, h4, h6⟩ := other_words_trace_ne_zero hu hb hh
-  have go : ∀ k : ℕ, (ladder q u b (2 * k)).trace ≠ 0 →
-      (P : Matrix (Fin 2) (Fin 2) S) * ladder q u b (2 * k) * (P⁻¹ : (Matrix (Fin 2) (Fin 2) S)ˣ)
-        ≠ s1inv q u ^ (2 * k) * s2 q u b := by
-    intro k hk h
-    have ht := congrArg trace h
-    rw [trace_mul_comm, ← mul_assoc, Units.inv_mul, one_mul, ladder_trace_mirror hb] at ht
-    exact hk (by linarith)
-  exact ⟨go 2 h4, go 3 h6⟩
+/-- **Muon and tau are not conjugate to their mirrors on the block when `h ≠ 0`.** -/
+theorem muon_tau_not_conj (H : IsBlock (q - u) a b τ) (hu : q * u = 1) (hh : q - u ≠ 0) (P : Aˣ) :
+    ↑P * ladder (q - u) a b 4 * ↑P⁻¹ ≠ (a - (q - u) • (1 : A)) ^ 4 * b ∧
+      ↑P * ladder (q - u) a b 6 * ↑P⁻¹ ≠ (a - (q - u) • (1 : A)) ^ 6 * b := by
+  obtain ⟨-, -, h4, h6⟩ := other_words_trace_ne_zero H hu hh
+  have key : ∀ k : ℕ, τ (ladder (q - u) a b (2 * k)) ≠ 0 →
+      ↑P * ladder (q - u) a b (2 * k) * ↑P⁻¹ ≠ (a - (q - u) • (1 : A)) ^ (2 * k) * b := by
+    intro k h0 e
+    have h1 := congrArg τ e
+    rw [ladder_trace_mirror H, H.comm, ← mul_assoc, Units.inv_mul, one_mul] at h1
+    exact h0 (by linarith)
+  exact ⟨key 2 h4, key 3 h6⟩
 
 end Ordered
 

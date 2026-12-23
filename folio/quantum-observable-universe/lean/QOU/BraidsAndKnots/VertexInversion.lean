@@ -1,4 +1,5 @@
 import QOU.MassTheory.BraidThreeSL2ZKernel
+import QOU.BraidsAndKnots.BraidModFullTwist
 import QOU.StandardModel.PhotonElectronDuality
 
 set_option autoImplicit false
@@ -31,101 +32,17 @@ reciprocal classes of Sarnak (2007).
 namespace QOU.BraidsAndKnots.VertexInversion
 
 open QOU.MathlibExt.Braid QOU.Mass.BorromeanWordForcing
-open Matrix (SpecialLinearGroup det_fin_two adjugate_fin_two)
+open QOU.BraidsAndKnots.FreeProductWords QOU.BraidsAndKnots.BraidModFullTwist
 open QOU.StandardModel.PhotonElectronDuality
 
 /-- The photon vertex `σ₀σ₁⁻¹` as a braid. -/
 def vertex : BraidGroup 2 := σ 0 * (σ 1)⁻¹
 
-/-! ### The centraliser of `[[2,1],[1,1]]` in `SL(2, ℤ)` -/
+/-! ### The centraliser of the vertex -/
 
-/-- The image of the vertex. -/
-def A : SpecialLinearGroup (Fin 2) ℤ := ⟨!![2, 1; 1, 1], by simp [det_fin_two]⟩
-
-theorem burauNeg_vertex : burauNeg vertex = A := by
-  simp only [vertex, map_mul, map_inv, burauNeg_σ]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [A, burauGen, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply,
-      Fin.sum_univ_two, adjugate_fin_two]
-
-/-- Descent: a commuting matrix is `±Aⁿ`. -/
-theorem centraliser_A (N : ℕ) : ∀ M : SpecialLinearGroup (Fin 2) ℤ, Commute M A →
-    (M.1 0 1).natAbs ≤ N → ∃ n : ℤ, M = A ^ n ∨ M = -A ^ n := by
-  have shape : ∀ M : SpecialLinearGroup (Fin 2) ℤ, Commute M A →
-      M.1 1 0 = M.1 0 1 ∧ M.1 0 0 = M.1 1 1 + M.1 0 1 ∧
-        M.1 1 1 ^ 2 + M.1 0 1 * M.1 1 1 - M.1 0 1 ^ 2 = 1 := by
-    intro M hM
-    have h := congrArg Subtype.val hM.eq
-    have h00 := congrFun (congrFun h 0) 0
-    have h01 := congrFun (congrFun h 0) 1
-    have hd := M.2
-    simp [A, SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
-    rw [det_fin_two] at hd
-    have e1 : M.1 1 0 = M.1 0 1 := by linarith
-    have e2 : M.1 0 0 = M.1 1 1 + M.1 0 1 := by linarith
-    refine ⟨e1, e2, ?_⟩
-    rw [e1, e2] at hd; linear_combination hd
-  induction N with
-  | zero =>
-    intro M hM hN
-    obtain ⟨h1, h2, h3⟩ := shape M hM
-    have hb : M.1 0 1 = 0 := by omega
-    rw [hb] at h1 h2 h3
-    have hd : M.1 1 1 = 1 ∨ M.1 1 1 = -1 := mul_self_eq_one_iff.mp (by linear_combination h3)
-    refine ⟨0, ?_⟩
-    rcases hd with hd | hd
-    · left; ext i j; fin_cases i <;> fin_cases j <;> simp [h1, h2, hb, hd]
-    · right; ext i j; fin_cases i <;> fin_cases j <;> simp [h1, h2, hb, hd]
-  | succ N ih =>
-    intro M hM hN
-    obtain ⟨h1, h2, h3⟩ := shape M hM
-    set b := M.1 0 1 with hb
-    set d := M.1 1 1 with hd
-    by_cases hb0 : b = 0
-    · exact ih M hM (by rw [← hb, hb0]; simp)
-    have hAA : Commute A A := Commute.refl A
-    have e1 : (M * A⁻¹).1 0 1 = b - d := by
-      simp [A, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply,
-        Fin.sum_univ_two, adjugate_fin_two, h2, ← hb]; ring
-    have e2 : (M * A).1 0 1 = d + 2 * b := by
-      simp [A, SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, h2, ← hb]
-      ring
-    have hd0 : d ≠ 0 := by rintro h; rw [h] at h3; nlinarith [sq_nonneg b]
-    have hcase : (b - d).natAbs < b.natAbs ∨ (d + 2 * b).natAbs < b.natAbs := by
-      rcases lt_or_gt_of_ne hb0 with hb' | hb' <;> rcases lt_or_gt_of_ne hd0 with hd' | hd'
-      · left
-        have : b ≤ d := by by_contra hc; push_neg at hc; nlinarith
-        omega
-      · right
-        have l1 : -b < d := by by_contra hc; push_neg at hc; nlinarith
-        have l2 : d < -3 * b := by by_contra hc; push_neg at hc; nlinarith
-        omega
-      · right
-        have l1 : d < -b := by by_contra hc; push_neg at hc; nlinarith
-        have l2 : -3 * b < d := by by_contra hc; push_neg at hc; nlinarith
-        omega
-      · left
-        have : d ≤ b := by by_contra hc; push_neg at hc; nlinarith
-        omega
-    rcases hcase with hc | hc
-    · obtain ⟨n, hn⟩ := ih (M * A⁻¹) (hM.mul_left hAA.inv_left) (by rw [e1]; omega)
-      refine ⟨n + 1, ?_⟩
-      rw [zpow_add_one, ← neg_mul]
-      exact hn.imp mul_inv_eq_iff_eq_mul.mp mul_inv_eq_iff_eq_mul.mp
-    · obtain ⟨n, hn⟩ := ih (M * A) (hM.mul_left hAA) (by rw [e2]; omega)
-      refine ⟨n - 1, ?_⟩
-      rw [zpow_sub_one, ← neg_mul]
-      exact hn.imp eq_mul_inv_of_mul_eq eq_mul_inv_of_mul_eq
-
-/-! ### Lifting to `B₃` -/
-
-theorem burauNeg_delta_sq : burauNeg (delta ^ 2) = -1 := by
-  rw [map_pow, burauNeg_delta]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.S, sq, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
-      Matrix.mul_apply, Fin.sum_univ_two, adjugate_fin_two]
+theorem toFree_vertex : toFree vertex = ev vertexWord := by
+  simp only [vertex, map_mul, map_inv, toFree_σ0, toFree_σ1, vertexWord, ev_cons, ev_nil, mul_one,
+    of_U, of_C, of_C', mul_inv_rev, inv_inv, u_inv, mul_assoc]
 
 theorem delta_conj_vertex : delta * vertex * delta⁻¹ = vertex⁻¹ :=
   electron_conj_vertex braid_rel
@@ -145,19 +62,11 @@ theorem commutes_vertex_iff (x : BraidGroup 2) :
     Commute x vertex ↔ ∃ n k : ℤ, x = vertex ^ n * (delta ^ 2) ^ k := by
   constructor
   · intro h
-    have hM : Commute (burauNeg x) A := by rw [← burauNeg_vertex]; exact h.map burauNeg
-    obtain ⟨n, hn | hn⟩ := centraliser_A _ _ hM le_rfl
-    · obtain ⟨k, hk⟩ := kernelIsDeltaFour ((vertex ^ n)⁻¹ * x) (by
-        rw [map_mul, map_inv, map_zpow, burauNeg_vertex, hn, inv_mul_cancel])
-      refine ⟨n, 2 * k, ?_⟩
-      rw [inv_mul_eq_iff_eq_mul] at hk
-      rw [hk, zpow_mul]; norm_cast
-    · obtain ⟨k, hk⟩ := kernelIsDeltaFour ((vertex ^ n * delta ^ 2)⁻¹ * x) (by
-        rw [map_mul, map_inv, map_mul, map_zpow, burauNeg_vertex, hn, burauNeg_delta_sq,
-          mul_neg_one, inv_mul_cancel])
-      refine ⟨n, 1 + 2 * k, ?_⟩
-      rw [inv_mul_eq_iff_eq_mul] at hk
-      rw [hk, zpow_add, zpow_one, zpow_mul, mul_assoc]; norm_cast
+    obtain ⟨n, hn⟩ := commute_vertexWord (x := toFree x)
+      (by rw [← toFree_vertex]; exact h.map toFree)
+    obtain ⟨k, hk⟩ := eq_of_toFree_eq (x := x) (y := vertex ^ n)
+      (by rw [hn, map_zpow, toFree_vertex])
+    exact ⟨n, k, hk⟩
   · rintro ⟨n, k, rfl⟩
     exact ((Commute.refl vertex).zpow_left n).mul_left (commute_delta_sq_vertex.zpow_left k)
 
@@ -179,27 +88,6 @@ theorem inverts_vertex_iff (x : BraidGroup 2) :
   constructor
   · rintro ⟨n, k, h⟩; exact ⟨n, k, by rw [mul_assoc, ← h, mul_inv_cancel_left]⟩
   · rintro ⟨n, k, h⟩; exact ⟨n, k, by rw [h]; group⟩
-
-/-- The full twist is central. -/
-theorem delta_sq_central (g : BraidGroup 2) : Commute (delta ^ 2) g := by
-  have hx : Commute (delta ^ 2) delta := (Commute.refl delta).pow_left 2
-  have hy : Commute (delta ^ 2) KernelProof.yy := KernelProof.comm_y.symm
-  have h0 : Commute (delta ^ 2) (σ 0) := by
-    rw [KernelProof.σ0_eq]; exact hy.inv_right.mul_right hx
-  have h1 : Commute (delta ^ 2) (σ 1) := by
-    rw [KernelProof.σ1_eq]; exact hx.mul_right hy.inv_right
-  have hg : g ∈ Subgroup.closure (Set.range (PresentedGroup.of :
-      Fin 2 → PresentedGroup (braidRelators 2))) := by
-    rw [PresentedGroup.closure_range_of]; exact Subgroup.mem_top g
-  have hle : Subgroup.closure (Set.range (PresentedGroup.of :
-      Fin 2 → PresentedGroup (braidRelators 2))) ≤ Subgroup.centralizer {delta ^ 2} := by
-    rw [Subgroup.closure_le]
-    rintro _ ⟨i, rfl⟩
-    rw [SetLike.mem_coe, Subgroup.mem_centralizer_singleton_iff]
-    fin_cases i
-    · exact h0.eq.symm
-    · exact h1.eq.symm
-  exact (Subgroup.mem_centralizer_singleton_iff.mp (hle hg)).symm
 
 /-- **Up to conjugation and full twists the electron is the only braid that inverts the photon
 vertex**: every such braid is conjugate to an odd power of the half twist. -/

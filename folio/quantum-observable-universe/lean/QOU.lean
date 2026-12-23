@@ -1348,6 +1348,8 @@ import QOU.BraidsAndKnots.TorusKnotT35CrossingAndBraidIndex
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.UnknottingByCrossingChanges
+import QOU.BraidsAndKnots.FreeProductWords
+import QOU.BraidsAndKnots.BraidModFullTwist
 import QOU.BraidsAndKnots.SelfDualBraid
 import QOU.BraidsAndKnots.VertexInversion
 import QOU.BraidsAndKnots.WeakDoubletChannelRankConstant
