@@ -181,7 +181,8 @@ def IsMinimal (v : M) : Prop := v ≠ 0 ∧ ∀ x, x ≠ 0 → B v v ≤ B x x
 variable {B}
 
 /-- **Averaging over the corners**: some corner of the cell is at most as long as the mean. -/
-theorem exists_corner [DecidableEq M] (hB : ∀ x y, B x y = B y x) {N : ℤ} (hN : 0 < N) (s : Finset M) (a : M → ℤ)
+theorem exists_corner [DecidableEq M] (hB : ∀ x y, B x y = B y x) {N : ℤ} (hN : 0 < N)
+    (s : Finset M) (a : M → ℤ)
     (ha : ∀ v ∈ s, 0 ≤ a v ∧ a v ≤ N) (z : M) :
     ∃ e : M → ℤ, B (z + ∑ v ∈ s, (a v - N * e v) • v) (z + ∑ v ∈ s, (a v - N * e v) • v) ≤
       B z z + ∑ v ∈ s, ((a v * (N - a v) : ℤ) : R) * B v v := by
@@ -226,7 +227,8 @@ theorem exists_corner [DecidableEq M] (hB : ∀ x y, B x y = B y x) {N : ℤ} (h
 
 /-- Four vectors of norm `m` whose signed sums all have norm at least `4 m` have a sum of norm
 at most `4 m`. -/
-theorem sum_four_le (hB : ∀ x y, B x y = B y x) {m : R} (v : Fin 4 → M) (hv : ∀ i, B (v i) (v i) = m)
+theorem sum_four_le (hB : ∀ x y, B x y = B y x) {m : R} (v : Fin 4 → M)
+    (hv : ∀ i, B (v i) (v i) = m)
     (h : ∀ e : Fin 4 → ℤ, (∀ i, e i = 1 ∨ e i = -1) →
       4 * m ≤ B (∑ i, e i • v i) (∑ i, e i • v i)) :
     B (∑ i, v i) (∑ i, v i) ≤ 4 * m := by
@@ -394,7 +396,8 @@ theorem wellCoordinated_of_finrank_le [DecidableEq M] [Module.Finite ℤ M]
     (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x) (hd : Module.finrank ℤ M ≤ 4)
     {r : ℕ} {u : M} : InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u :=
   wellCoordinated hB hpos fun s hs => by
-    have h : LinearIndependent ℤ fun v : s => (v : M) := linearIndependent_iff'.2 fun t g hg v hv => by
+    have h : LinearIndependent ℤ fun v : s => (v : M) :=
+      linearIndependent_iff'.2 fun t g hg v hv => by
       have h1 := hs (fun x => if h : x ∈ s then if ⟨x, h⟩ ∈ t then g ⟨x, h⟩ else 0 else 0) (by
         rw [← sum_coe_sort s, ← hg, ← sum_subset (subset_univ t) fun x _ hx => by simp [hx]]
         exact sum_congr rfl fun x hx => by simp [hx]) v v.2

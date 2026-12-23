@@ -15,8 +15,8 @@ the least weight of such a combination, so the points of fractional height at mo
 lattice points of the `r`-fold dilate of the convex hull of `S`.
 
 `crystalBall_reciprocity` proves that the number `G'(r)` of points of fractional height at most `r`
-is a polynomial `g` of degree `d` in `r ≥ 1`, that `(-1) ^ d * g (-r)` is the number `I'(r)` of points
-of fractional height less than `r`, and that the number `S'(r)` of points of fractional height
+is a polynomial `g` of degree `d` in `r ≥ 1`, that `(-1) ^ d * g (-r)` is the number `I'(r)` of
+points of fractional height less than `r`, and that the number `S'(r)` of points of fractional height
 exactly `r` is a polynomial of degree `d - 1`. `contactPolytope_reciprocity` is the case of the
 minimal vectors of a lattice they span ([conway-sloane1997], Theorem 2.4).
 
@@ -379,7 +379,8 @@ theorem steps_span (hS : ∀ u, ∃ r, InDilate (S : Set M) r u) (y : Fin d → 
   have h2 : _ = (e (e.symm z) j : ℚ) := h1 j
   rw [e.apply_symm_apply, hz] at h2
   dsimp only
-  rw [sum_congr rfl fun i _ => div_mul_eq_mul_div _ _ _, ← sum_div, h2, mul_div_cancel_left₀ _ hDQ.ne']
+  rw [sum_congr rfl fun i _ => div_mul_eq_mul_div _ _ _, ← sum_div, h2,
+    mul_div_cancel_left₀ _ hDQ.ne']
 
 /-- When every lattice point has a height, the steps satisfy a positive relation. -/
 theorem exists_positive_relation (hS : ∀ u, ∃ r, InDilate (S : Set M) r u) :
@@ -656,8 +657,8 @@ theorem exists_inDilate_of_wellRounded
 
 /-- **Conway–Sloane, Theorem 2.4.** Let the lattice `M` of dimension `d + 1` be spanned over `ℚ` by
 its minimal vectors. The number of lattice points in the `r`-fold dilate of the contact polytope is
-a polynomial `g` of degree `d + 1` in `r ≥ 1`, the number in its interior is `(-1) ^ (d + 1) g (-r)`,
-and the number on its boundary is a polynomial of degree `d`. -/
+a polynomial `g` of degree `d + 1` in `r ≥ 1`, the number in its interior is
+`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`. -/
 theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
     (hd : Module.finrank ℤ M = d + 1) (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
     (hround : ∀ u : M, ∃ N : ℤ, N ≠ 0 ∧ N • u ∈ AddSubgroup.closure {v | IsMinimal B v}) :
@@ -673,8 +674,8 @@ theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d
     rw [hfin.coe_toFinset]; exact exists_inDilate_of_wellRounded hround)
   rwa [hfin.coe_toFinset] at h
 
-/-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a lattice
-of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r` steps of
+/-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a
+lattice of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r` steps of
 the origin is a polynomial of degree `d + 1` in `r ≥ 1`, and the reciprocity of Theorem 2.4 holds
 for it. -/
 theorem coordination_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
