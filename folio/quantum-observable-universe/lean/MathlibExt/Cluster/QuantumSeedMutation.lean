@@ -356,6 +356,24 @@ theorem IsCoord.mutate {u : ℤ → Aˣ} (hε : IsSkew m ε) (hx : IsCoord q m �
       _ = _ := by rw [c]; group
   rw [QC, e, e, hg, add_comm (-ε i k)]; group
 
+omit [DecidableEq I] in
+/-- The mutated coordinate and another one satisfy the opposite relation. -/
+theorem IsQMut.qc {u : ℤ → Aˣ} (h : IsQMut q m ε k u x x') {l : I} (hl : l ≠ k) {n : ℤ}
+    (hn : QC q n (x k) (x l)) : QC q (-n) (x' k) (x' l) := by
+  rw [h.centre, h.other l hl, factor]
+  have c : ∀ p, Commute (x k) (shift u p) := commute_shift fun i => h.factors.self_commute i
+  have := hn.mul_right ((qc_zero.2 (c (-ε l k))).mul_right ((qc_sc_right (q := q)
+    ((q ^ m k) ^ (-(max (ε l k) 0 * max (ε l k) 0)))).mul_right
+      (qc_zero.2 ((Commute.refl (x k)).zpow_right (max (ε l k) 0)))))
+  rw [add_zero, add_zero, add_zero] at this
+  exact this.inv_left
+
+omit [DecidableEq I] in
+/-- A quantum mutation at `k` depends only on the column `k` of the exchange matrix. -/
+theorem IsQMut.congr {ε' : I → I → ℤ} {u : ℤ → Aˣ} (h : IsQMut q m ε k u x x')
+    (e : ∀ l, ε l k = ε' l k) : IsQMut q m ε' k u x x' :=
+  ⟨h.factors, h.centre, fun l hl => by rw [← e]; exact h.other l hl⟩
+
 /-- **Lemma 3.7: a quantum mutation is an involution.** -/
 theorem IsQMut.symm {u : ℤ → Aˣ} (h : IsQMut q m ε k u x x') :
     IsQMut q m (mutE ε k) k (invFactors (q ^ m k) (x k) u) x' x := by

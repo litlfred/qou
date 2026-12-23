@@ -234,7 +234,8 @@ variable {q : Rˣ} {x : ℕ → I → Aˣ} {u : ℕ → ℤ → Aˣ}
 
 /-- **The coordinates return after `h + 2` alternating mutations**, for `0 ≤ ε i j`. -/
 theorem coord_periodic_of_nonneg (hε : IsSkew m ε) (hc : OfType c r) (hij : i ≠ j)
-    (h0 : r s = -ε j i) (h1 : r (s + 1) = ε i j) (hp : ∀ t, 0 ≤ r t) (hx : IsCoord q m ε (x 0))
+    (h0 : r s = -ε j i) (h1 : r (s + 1) = ε i j) (hp : ∀ t, 0 ≤ r t)
+    (hx : QC q (2 * (ε i j * m j)) (x 0 i) (x 0 j))
     (h : ∀ n, n < coxeterNumber c + 2 →
       IsQMut q m (matSeq ε i j n) (alt i j n) (u n) (x n) (x (n + 1))) {σ : I → I}
     (σi : σ i = alt i j (coxeterNumber c + 2)) (σj : σ j = alt i j (coxeterNumber c + 2 + 1))
@@ -301,18 +302,18 @@ theorem coord_periodic_of_nonneg (hε : IsSkew m ε) (hc : OfType c r) (hij : i 
     have e0 := hz 0
     have e1 := hz 1
     simp only [Nat.cast_zero, add_zero, Nat.cast_one] at e0 e1
-    have a := (hx.mutate hε (h 0 (by omega))) i j
+    have a := (h 0 (by omega)).qc hij.symm hx
     have b := (h 0 (by omega)).centre
     change x 1 i = (x 0 i)⁻¹ at b
+    change QC q _ (x 1 i) (x 1 j) at a
     rw [b] at a
     have := a.inv_left
-    rw [inv_inv] at this
+    rw [inv_inv, neg_neg] at this
     rw [e0, e1]
     change x 0 i * x 1 j = _ * (x 1 j * x 0 i)
     rw [this, ← zpow_mul]
     congr 3
-    change -(2 * (mutE ε i i j * m j)) = _
-    rw [mutE_left]; ring
+    ring
   obtain ⟨w1, w2⟩ := window_wrap hc hP hu hrel hcomm
   have t1 : s + (period c - 1) = s + ((coxeterNumber c + 1 : ℕ) : ℤ) := by
     push_cast [period]; ring
@@ -345,12 +346,20 @@ theorem coord_periodic_of_nonneg (hε : IsSkew m ε) (hc : OfType c r) (hij : i 
   dsimp only
   rw [(h n hn').other l (ne_alt li lj n), (hA n).1, hQ, hz, hv]
 
-theorem isCoord_seq (hε : IsSkew m ε) (hx : IsCoord q m ε (x 0)) {T : ℕ}
+/-- The commutation relation of the two coordinates at which one mutates. -/
+theorem qc_seq (hε : IsSkew m ε) (hij : i ≠ j) (hx : QC q (2 * (ε i j * m j)) (x 0 i) (x 0 j)) {T : ℕ}
     (h : ∀ n, n < T → IsQMut q m (matSeq ε i j n) (alt i j n) (u n) (x n) (x (n + 1))) (n : ℕ)
-    (hn : n ≤ T) : IsCoord q m (matSeq ε i j n) (x n) := by
+    (hn : n ≤ T) :
+    QC q (2 * (matSeq ε i j n (alt i j n) (alt i j (n + 1)) * m (alt i j (n + 1))))
+      (x n (alt i j n)) (x n (alt i j (n + 1))) := by
   induction n with
   | zero => exact hx
-  | succ n ih => exact (ih (by omega)).mutate (hε.matSeq i j n) (h n (by omega))
+  | succ n ih =>
+    have := ((h n (by omega)).qc (alt_ne hij n) (ih (by omega))).symm
+    rw [alt_add_two]
+    change QC q (2 * (mutE _ _ _ _ * _)) _ _
+    rw [mutE_right, neg_mul, (hε.matSeq i j n).skew (alt i j (n + 1)) (alt i j n)]
+    simpa only [neg_neg] using this
 
 omit [DecidableEq I] in
 /-- The sequence `i, j, i, …` read backwards. -/
@@ -502,10 +511,10 @@ theorem matSeq_closing (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3) (hcε 
 
 /-- **Fock and Goncharov, the relations of Proposition 3.8.** Let `ε i j * ε j i = -c` with
 `c ≤ 3`, and mutate a quantum seed alternately at `i` and `j`, `h + 2 = 4, 5, 6, 8` times. All the
-coordinates return, up to exchanging `i` and `j` for `c = 1`. For the exchange matrix see
-`matSeq_closing`. -/
+coordinates return, up to exchanging `i` and `j` for `c = 1`. Only the commutation relation of the
+coordinates `i` and `j` is used. For the exchange matrix see `matSeq_closing`. -/
 theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
-    (hcε : ε i j * ε j i = -c) (hx : IsCoord q m ε (x 0))
+    (hcε : ε i j * ε j i = -c) (hx : QC q (2 * (ε i j * m j)) (x 0 i) (x 0 j))
     (h : ∀ n, n < coxeterNumber c + 2 →
       IsQMut q m (matSeq ε i j n) (alt i j n) (u n) (x n) (x (n + 1))) (l : I) :
     x (coxeterNumber c + 2) (closing i j c l) = x 0 l := by
@@ -517,7 +526,8 @@ theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
   generalize hT : coxeterNumber c + 2 = T at h ⊢
   obtain ⟨hc', h0'⟩ := reverse_entries hε hcε h0 T
   have hε' := hε.matSeq i j T
-  have key := isCoord_seq hε hx h T le_rfl
+  have key := (qc_seq hε hij hx h T le_rfl).symm
+  rw [← mul_neg, ← hε'.skew] at key
   obtain ⟨r', s, hr, r0, r1, hp⟩ := exists_ofType hε' hc hc' h0'
   obtain ⟨σi, σj, σl⟩ := closing_spec (alt i j (T + 1)) (alt i j T) hc
   have X := coord_periodic_of_nonneg (q := q) (x := fun n => x (T - n))

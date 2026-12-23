@@ -37,9 +37,9 @@ theorem torusHom_injective (hY : IsTorus q ω Y) (h : LinearIndependent K Y) :
 
 end Independent
 
-variable {I : Type*} [DecidableEq I] {K : Type*} [Field K]
+variable {I : Type*} [DecidableEq I] {F : Set I} {K : Type*} [Field K]
 
-theorem gen_linearIndependent (q : Kˣ) (s : QSeed I) :
+theorem gen_linearIndependent (q : Kˣ) (s : QSeed F) :
     LinearIndependent K fun v => (gen q s.form v : SeedField q s) :=
   (QTorus.basis q s.form).linearIndependent.map' (incl q s.form).toLinearMap
     (LinearMap.ker_eq_bot.2 (incl_injective q s.form))
@@ -47,11 +47,12 @@ theorem gen_linearIndependent (q : Kˣ) (s : QSeed I) :
 /-! ### Isomorphisms of seeds -/
 
 /-- The permutation `σ` of the indices is an isomorphism from the seed `s` to the seed `t`. -/
-structure QSeed.IsIso (s t : QSeed I) (σ : Equiv.Perm I) : Prop where
-  ε : ∀ a b, t.ε (σ a) (σ b) = s.ε a b
+structure QSeed.IsIso (s t : QSeed F) (σ : Equiv.Perm I) : Prop where
+  mem : ∀ a, σ a ∈ F ↔ a ∈ F
+  ω : ∀ a b, t.ω (σ a) (σ b) = s.ω a b
   m : ∀ a, t.m (σ a) = s.m a
 
-variable (q : Kˣ) {s t : QSeed I} {σ : Equiv.Perm I}
+variable (q : Kˣ) {s t : QSeed F} {σ : Equiv.Perm I}
 
 /-- The relabelling of the lattice. -/
 noncomputable def relabel (σ : Equiv.Perm I) : (I →₀ ℤ) →+ (I →₀ ℤ) :=
@@ -62,7 +63,7 @@ theorem isoFamily (h : s.IsIso t σ) : UTorus q t.form fun v => gen q s.form (re
     refine Finsupp.addHom_ext fun i a => Finsupp.addHom_ext fun j b => ?_
     simp only [AddMonoidHom.flip_apply, AddMonoidHom.comp_apply, relabel,
       Finsupp.mapDomain.addMonoidHom_apply, Finsupp.mapDomain_single, QSeed.form_single]
-    rw [← h.ε, ← h.m, σ.apply_symm_apply, σ.apply_symm_apply]
+    rw [← h.ω, σ.apply_symm_apply, σ.apply_symm_apply]
   intro v w
   dsimp only
   rw [gen_uTorus q s.form, map_add, this]; rfl
@@ -113,7 +114,7 @@ theorem toOp_smul (a : K) (x : F) : toOp (a • x) = star a • (toOp x : OpTwis
 
 end
 
-theorem starFamily (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed I) :
+theorem starFamily (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F) :
     IsTorus q s.form fun v => toOp (gen q s.form v : SeedField q s) where
   zero := by rw [(gen_uTorus q s.form).zero]; rfl
   mul v w := by
@@ -125,7 +126,7 @@ theorem starFamily (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed I) :
     rw [toOp_smul, hz, s.form_swap w v, neg_neg, add_comm w v] at h'
     exact h'
 
-theorem starFamily_linearIndependent (q : Kˣ) (s : QSeed I) :
+theorem starFamily_linearIndependent (q : Kˣ) (s : QSeed F) :
     LinearIndependent K fun v => toOp (gen q s.form v : SeedField q s) := by
   rw [linearIndependent_iff']
   intro S c hc v hv
@@ -141,16 +142,16 @@ theorem starFamily_linearIndependent (q : Kˣ) (s : QSeed I) :
   exact star_eq_zero.1 h
 
 /-- The star structure as a homomorphism to the opposite ring. -/
-noncomputable def starHom (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed I) :
+noncomputable def starHom (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F) :
     SeedField q s →ₐ[K] OpTwist (SeedField q s) :=
   fieldHom (torusHom (starFamily hq s)) (torusHom_injective _ (starFamily_linearIndependent q s))
 
 /-- **The involution of the skew field of a seed**: the antiautomorphism over the involution of
 `K` that fixes all `X_v`. -/
-noncomputable def starMap (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed I) (x : SeedField q s) :
+noncomputable def starMap (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F) (x : SeedField q s) :
     SeedField q s := ofOp (starHom hq s x)
 
-variable (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed I)
+variable (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F)
 
 theorem starMap_gen (v : I →₀ ℤ) : starMap hq s (gen q s.form v) = gen q s.form v :=
   congrArg ofOp ((fieldHom_incl _ _ _).trans (torusHom_basis _ _))
@@ -174,7 +175,7 @@ theorem starMap_algebraMap (a : K) :
   congrArg ofOp ((starHom hq s).commutes a)
 
 /-- Two applications of the star around a homomorphism give a homomorphism. -/
-noncomputable def starConj {s t : QSeed I} (φ : SeedField q t →ₐ[K] SeedField q s) :
+noncomputable def starConj {s t : QSeed F} (φ : SeedField q t →ₐ[K] SeedField q s) :
     SeedField q t →ₐ[K] SeedField q s where
   toFun x := starMap hq s (φ (starMap hq t x))
   map_one' := by rw [starMap_one, map_one, starMap_one]
@@ -190,7 +191,7 @@ theorem starMap_starMap (x : SeedField q s) : starMap hq s (starMap hq s x) = x 
   exact DFunLike.congr_fun this x
 
 /-- A homomorphism that maps the coordinates to self-adjoint elements respects the star. -/
-theorem map_starMap {s t : QSeed I} (φ : SeedField q t →ₐ[K] SeedField q s)
+theorem map_starMap {s t : QSeed F} (φ : SeedField q t →ₐ[K] SeedField q s)
     (h : ∀ i, starMap hq s (φ (coord q t i)) = φ (coord q t i)) (x : SeedField q t) :
     φ (starMap hq t x) = starMap hq s (φ x) := by
   have : starConj hq φ = φ := hom_ext_coord fun i => by
@@ -236,7 +237,7 @@ theorem starMap_shift (k : I) (n : ℤ) :
   exact congrArg Units.val (key n)
 
 /-- **Lemma 3.3**: the mutation map respects the star. -/
-theorem mutHom_starMap (k : I) (x : SeedField q (s.mutate k)) :
+theorem mutHom_starMap [DecidablePred (· ∈ F)] (k : ↥Fᶜ) (x : SeedField q (s.mutate k)) :
     mutHom q s k (starMap hq (s.mutate k) x) = starMap hq s (mutHom q s k x) := by
   refine map_starMap hq _ (fun i => ?_) x
   have e := congrArg Units.val (mutHom_gen q s k (Finsupp.single i 1))
@@ -246,7 +247,7 @@ theorem mutHom_starMap (k : I) (x : SeedField q (s.mutate k)) :
   set v := Finsupp.single i (1 : ℤ)
   have h1 : QC (q ^ s.m k) (-(2 * -s.exponent k v)) (coord q s k)
       (gen q s.form (s.baseChange k v)) := by
-    have := (gen_uTorus q s.form).qc s.form_self (Finsupp.single k 1) (s.baseChange k v)
+    have := (gen_uTorus q s.form).qc s.form_self (Finsupp.single (k : I) 1) (s.baseChange k v)
     rw [QC] at this ⊢
     rw [coord, this, ← zpow_mul, ← s.exponent_spec]
     congr 3; ring
