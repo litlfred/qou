@@ -27,7 +27,7 @@ The hypothesis `2 ≠ 0` is needed: in characteristic 2 the identity matrix
 is traceless and central, so it is a nonzero invariant.
 
 Scope. This is the Lie-algebra (`q = 1`) statement. The statement over any commutative ring, the
-`U_q(𝔰𝔩₂)` statement and the type-1 classification are in `QOU.Core.SpinOneInvariants`. -/
+`U_q(𝔰𝔩₂)` statement and the simple type-1 modules are in `MathlibExt.UqSl2SpinOne`. -/
 theorem exists_axiom_2_observability {K : Type*} [CommRing K] [IsDomain K] (h2 : (2 : K) ≠ 0) :
     LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥ := by
   ext x

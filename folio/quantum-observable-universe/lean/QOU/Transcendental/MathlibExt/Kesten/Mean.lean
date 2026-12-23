@@ -72,24 +72,24 @@ theorem sum {ι : Type*} (s : Finset ι) {f : ι → I → ℝ} (h : ∀ i ∈ s
     rw [μ.add (h i (mem_cons_self i s)) (Bdd.sum s fun j hj => h j (mem_cons_of_mem hj)),
       ih fun j hj => h j (mem_cons_of_mem hj)]
 
-/-- The limit of averages along an ultrafilter. -/
-noncomputable def ofLimit (A : ℕ → (I → ℝ) → ℝ) (hadd : ∀ n f g, A n (fun a => f a + g a) = A n f + A n g)
+/-- Positive normalised functionals that converge along an ultrafilter have a mean as limit. -/
+theorem exists_of_tendsto (A : ℕ → (I → ℝ) → ℝ)
+    (hadd : ∀ n f g, A n (fun a => f a + g a) = A n f + A n g)
     (hsmul : ∀ n (r : ℝ) f, A n (fun a => r * f a) = r * A n f)
     (hnonneg : ∀ n f, (∀ a, 0 ≤ f a) → 0 ≤ A n f) (hone : ∀ n, A n (fun _ => 1) = 1)
-    (hbd : ∀ f, Bdd f → ∃ l, Tendsto (fun n => A n f) (hyperfilter ℕ) (𝓝 l)) : Mean I where
-  toFun f := limUnder (hyperfilter ℕ : Filter ℕ) fun n => A n f
-  add {f g} hf hg := by
-    refine Tendsto.limUnder_eq ?_
+    (hbd : ∀ f, Bdd f → ∃ l, Tendsto (fun n => A n f) (hyperfilter ℕ) (𝓝 l)) :
+    ∃ μ : Mean I, ∀ f, Bdd f → Tendsto (fun n => A n f) (hyperfilter ℕ) (𝓝 (μ.toFun f)) := by
+  choose! L hL using hbd
+  refine ⟨{ toFun := L, add := fun {f g} hf hg => ?_, smul := fun r f hf => ?_,
+            nonneg := fun {f} hf h0 => ge_of_tendsto' (hL f hf) fun n => hnonneg n f h0,
+            one := ?_ }, hL⟩
+  · refine tendsto_nhds_unique (hL _ (hf.add hg)) ?_
     simp only [hadd]
-    exact (tendsto_nhds_limUnder (hbd f hf)).add (tendsto_nhds_limUnder (hbd g hg))
-  smul r f hf := by
-    refine Tendsto.limUnder_eq ?_
+    exact (hL f hf).add (hL g hg)
+  · refine tendsto_nhds_unique (hL _ (hf.smul r)) ?_
     simp only [hsmul]
-    exact (tendsto_nhds_limUnder (hbd f hf)).const_mul r
-  nonneg {f} hf h0 :=
-    ge_of_tendsto' (tendsto_nhds_limUnder (hbd f hf)) fun n => hnonneg n f h0
-  one := by
-    refine Tendsto.limUnder_eq ?_
+    exact (hL f hf).const_mul r
+  · refine tendsto_nhds_unique (hL _ ⟨1, fun _ => by simp⟩) ?_
     simp only [hone]; exact tendsto_const_nhds
 
 end Mean
@@ -188,24 +188,24 @@ theorem Amenable.exists_mean (hA : G.Amenable) : ∃ μ : Mean I, G.Reversible �
   choose S hne hS using fun n : ℕ => hA (1 / ((n : ℝ) + 1)) (by positivity)
   have hbd : ∀ f, Bdd f → ∃ l, Tendsto (fun n => G.average (S n) f) (hyperfilter ℕ) (𝓝 l) :=
     fun f ⟨C, hC⟩ => exists_tendsto_hyperfilter fun n => abs_average_le (hne n) hC
-  refine ⟨Mean.ofLimit (fun n => G.average (S n)) (fun n f g => ?_) (fun n r f => ?_)
-    (fun n f h => ?_) (fun n => ?_) hbd, fun φ ⟨C, hC⟩ => ?_⟩
-  · simp only [average, mul_add, sum_add_distrib, add_div]
-  · simp only [average, mul_left_comm _ r, ← mul_sum, mul_div_assoc]
-  · exact div_nonneg (sum_nonneg fun a _ => mul_nonneg (sq_nonneg _) (h a))
-      (G.mass_pos (hne n)).le
-  · simp only [average, mul_one]; exact div_self (G.mass_pos (hne n)).ne'
-  · have h1 := tendsto_nhds_limUnder (hbd (G.flow φ) ⟨_, flow_bdd hC⟩)
-    have h2 := tendsto_nhds_limUnder (hbd (G.flow fun a b => φ b a) ⟨_, flow_bdd fun a b => hC b a⟩)
-    refine sub_eq_zero.1 (tendsto_nhds_unique (h1.sub h2) ?_)
-    refine squeeze_zero_norm (a := fun n : ℕ => 2 * C * (1 / ((n : ℝ) + 1))) (fun n => ?_) ?_
-    · refine (average_flow_sub (hne n) hC).trans (mul_le_mul_of_nonneg_left ?_ ?_)
-      · exact (div_le_iff₀ (G.mass_pos (hne n))).2 (hS n)
-      · obtain ⟨a, -⟩ := hne n
-        linarith [(abs_nonneg _).trans (hC a a)]
-    · have := tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (2 * C)
-      rw [mul_zero] at this
-      exact this.mono_left (Nat.hyperfilter_le_atTop)
+  obtain ⟨μ, hμ⟩ := Mean.exists_of_tendsto (fun n => G.average (S n))
+    (fun n f g => by simp only [average, mul_add, sum_add_distrib, add_div])
+    (fun n r f => by simp only [average, mul_left_comm _ r, ← mul_sum, mul_div_assoc])
+    (fun n f h => div_nonneg (sum_nonneg fun a _ => mul_nonneg (sq_nonneg _) (h a))
+      (G.mass_pos (hne n)).le)
+    (fun n => by simp only [average, mul_one]; exact div_self (G.mass_pos (hne n)).ne') hbd
+  refine ⟨μ, fun φ ⟨C, hC⟩ => ?_⟩
+  have h1 := hμ (G.flow φ) ⟨_, flow_bdd hC⟩
+  have h2 := hμ (G.flow fun a b => φ b a) ⟨_, flow_bdd fun a b => hC b a⟩
+  refine sub_eq_zero.1 (tendsto_nhds_unique (h1.sub h2) ?_)
+  refine squeeze_zero_norm (a := fun n : ℕ => 2 * C * (1 / ((n : ℝ) + 1))) (fun n => ?_) ?_
+  · refine (average_flow_sub (hne n) hC).trans (mul_le_mul_of_nonneg_left ?_ ?_)
+    · exact (div_le_iff₀ (G.mass_pos (hne n))).2 (hS n)
+    · obtain ⟨a, -⟩ := hne n
+      linarith [(abs_nonneg _).trans (hC a a)]
+  · have := tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (2 * C)
+    rw [mul_zero] at this
+    exact this.mono_left (Nat.hyperfilter_le_atTop)
 
 /-! ## From a mean to sets with small boundary -/
 

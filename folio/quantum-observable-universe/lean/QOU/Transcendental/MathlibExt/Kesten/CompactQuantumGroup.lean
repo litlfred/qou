@@ -4,7 +4,6 @@ import Mathlib.Algebra.Star.Module
 import Mathlib.Algebra.Star.BigOperators
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -263,24 +262,35 @@ theorem coord_comul (a : G.Irr) (k r s l : G.J a) (x : A) :
 /-- The multiplicity of an irreducible corepresentation in a corepresentation. -/
 theorem exists_multiplicity {ι : Type w} [Fintype ι] [DecidableEq ι] (v : Corep A ι) (a : G.Irr) :
     ∃ m : ℝ, 0 ≤ m ∧ ∀ k l, G.coord a k l v.character = if k = l then (m : ℂ) else 0 := by
-  let E : G.J a → G.J a → Matrix ι ι ℂ := fun k l => Matrix.of fun i j => G.coord a k l (v.mat i j)
+  let E : G.J a → G.J a → Module.End ℂ (ι → ℂ) := fun k l =>
+    LinearMap.pi fun i => ∑ j, G.coord a k l (v.mat i j) • LinearMap.proj j
+  have hEa : ∀ k l x i, E k l x i = ∑ j, G.coord a k l (v.mat i j) * x j := fun k l x i => by
+    simp [E, LinearMap.sum_apply]
   have hE : ∀ k r s l, E k r * E s l = if r = s then E k l else 0 := by
     intro k r s l
-    ext i j
-    have := G.coord_comul a k r s l (v.mat i j)
-    rw [v.comul_mat] at this
-    simp only [map_sum, TensorProduct.map_tmul, TensorProduct.lid_tmul, smul_eq_mul] at this
-    rw [Matrix.mul_apply]
-    refine this.trans ?_
-    split_ifs <;> rfl
-  have htr : ∀ k l, G.coord a k l v.character = (E k l).trace := fun k l => by
-    rw [Corep.character, map_sum]; rfl
+    refine LinearMap.ext fun x => funext fun i => ?_
+    have h1 : ∀ j, ∑ t, G.coord a k r (v.mat i t) * G.coord a s l (v.mat t j) =
+        if r = s then G.coord a k l (v.mat i j) else 0 := fun j => by
+      have := G.coord_comul a k r s l (v.mat i j)
+      rw [v.comul_mat] at this
+      simpa only [map_sum, TensorProduct.map_tmul, TensorProduct.lid_tmul, smul_eq_mul] using this
+    rw [Module.End.mul_apply, hEa]
+    simp only [hEa, mul_sum, ← mul_assoc]
+    rw [sum_comm]
+    simp only [← sum_mul, h1]
+    split_ifs
+    · rw [hEa]
+    · simp
+  have htr : ∀ k l, G.coord a k l v.character = LinearMap.trace ℂ (ι → ℂ) (E k l) := fun k l => by
+    rw [Corep.character, map_sum, LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ ι)]
+    refine sum_congr rfl fun i _ => ?_
+    change _ = LinearMap.toMatrix (Pi.basisFun ℂ ι) (Pi.basisFun ℂ ι) (E k l) i i
+    rw [LinearMap.toMatrix_apply, Pi.basisFun_repr, hEa]
+    simp [Pi.single_apply]
   obtain ⟨o⟩ := G.nonemptyJ a
-  have hidem : IsIdempotentElem (Matrix.toLin' (E o o)) := by
-    rw [IsIdempotentElem, Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hE, if_pos rfl]
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, (E o o).trace = n := by
-    rw [← Matrix.trace_toLin'_eq]
-    exact ⟨_, (LinearMap.IsProj.trace (LinearMap.IsIdempotentElem.isProj_range _ hidem))⟩
+  have hidem : IsIdempotentElem (E o o) := by rw [IsIdempotentElem, hE, if_pos rfl]
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, LinearMap.trace ℂ (ι → ℂ) (E o o) = n :=
+    ⟨_, (LinearMap.IsProj.trace (LinearMap.IsIdempotentElem.isProj_range _ hidem))⟩
   refine ⟨n, Nat.cast_nonneg n, fun k l => ?_⟩
   rw [htr]
   split_ifs with h
@@ -288,12 +298,12 @@ theorem exists_multiplicity {ι : Type w} [Fintype ι] [DecidableEq ι] (v : Cor
     have e1 := hE k o o k
     have e2 := hE o k k o
     rw [if_pos rfl] at e1 e2
-    rw [← e1, Matrix.trace_mul_comm, e2, hn]; simp
+    rw [← e1, LinearMap.trace_mul_comm, e2, hn]; simp
   · have e1 := hE k k k l
     have e2 := hE k l k k
     rw [if_pos rfl] at e1
     rw [if_neg (Ne.symm h)] at e2
-    rw [← e1, Matrix.trace_mul_comm, e2, Matrix.trace_zero]
+    rw [← e1, LinearMap.trace_mul_comm, e2, map_zero]
 
 /-- The multiplicity `⟨χ_a, χ_v⟩`. -/
 noncomputable def mult {ι : Type w} [Fintype ι] [DecidableEq ι] (v : Corep A ι) (a : G.Irr) : ℝ :=

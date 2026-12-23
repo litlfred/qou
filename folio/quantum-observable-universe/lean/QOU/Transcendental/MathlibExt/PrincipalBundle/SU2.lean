@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.LinearAlgebra.UnitaryGroup
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SmoothSection
+import QOU.Transcendental.Representations.SU2Group
 
 /-!
 # `SU(2)` is a Lie group and a 3-sphere
@@ -87,9 +87,8 @@ end Homeomorph
 
 namespace SU2Sphere
 
-open Matrix
+open QOU.SU2
 
-local notation "SU₂" => specialUnitaryGroup (Fin 2) ℂ
 local notation "ℂ²" => EuclideanSpace ℂ (Fin 2)
 
 theorem finrank_c2 : Module.finrank ℝ ℂ² = 3 + 1 := by
@@ -105,64 +104,43 @@ theorem mem_sphere_iff (z : ℂ²) :
     Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq,
     ← Complex.ofReal_add, ← Complex.ofReal_one, Complex.ofReal_inj]
 
-/-- The second row of an element of `SU(2)` is determined by the first. -/
-theorem row_two (u : SU₂) : u.1 1 0 = -star (u.1 0 1) ∧ u.1 1 1 = star (u.1 0 0) := by
-  have hu : u.1 * star u.1 = 1 := (mem_unitaryGroup_iff).1 (mem_specialUnitaryGroup_iff.1 u.2).1
-  have hd : u.1.det = 1 := (mem_specialUnitaryGroup_iff.1 u.2).2
-  rw [det_fin_two] at hd
-  have e00 := congrFun (congrFun hu 0) 0
-  have e10 := congrFun (congrFun hu 1) 0
-  simp only [mul_apply, Fin.sum_univ_two, star_apply, one_apply_eq] at e00
-  simp only [mul_apply, Fin.sum_univ_two, star_apply] at e10
-  rw [one_apply_ne (by decide)] at e10
-  constructor
-  · linear_combination (-u.1 1 0) * e00 + (u.1 0 0) * e10 - star (u.1 0 1) * hd
-  · linear_combination (-u.1 1 1) * e00 + (u.1 0 1) * e10 + star (u.1 0 0) * hd
+/-- The first row of an element of `SU(2)`. -/
+def row (u : SU₂) : sphere (0 : ℂ²) 1 := ⟨!₂[(toSL2 u).a, (toSL2 u).b], (mem_sphere_iff _).2 (by
+  have hd := (toSL2 u).det
+  rw [(toSL2_mem u).1, (toSL2_mem u).2] at hd
+  change (toSL2 u).a * star (toSL2 u).a + (toSL2 u).b * star (toSL2 u).b = 1
+  linear_combination hd)⟩
 
-/-- The matrix with first row `z`. -/
-def toSU (z : sphere (0 : ℂ²) 1) : SU₂ :=
-  ⟨!![z.1 0, z.1 1; -star (z.1 1), star (z.1 0)], by
-    have h := (mem_sphere_iff z.1).1 z.2
-    refine mem_specialUnitaryGroup_iff.2 ⟨mem_unitaryGroup_iff.2 ?_, ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [mul_apply, Fin.sum_univ_two, star_apply] <;> simp at h
-      · exact h
-      · ring
-      · ring
-      · linear_combination h
-    · rw [det_fin_two_of]; linear_combination h⟩
+theorem row_bijective : Function.Bijective row := by
+  constructor
+  · intro u v h
+    have ha : (toSL2 u).a = (toSL2 v).a := congrArg (fun z : sphere (0 : ℂ²) 1 => z.1 0) h
+    have hb : (toSL2 u).b = (toSL2 v).b := congrArg (fun z : sphere (0 : ℂ²) 1 => z.1 1) h
+    refine isSU2.inj (SL2.ext ha hb ?_ ?_)
+    · rw [(toSL2_mem u).2, (toSL2_mem v).2, hb]
+    · rw [(toSL2_mem u).1, (toSL2_mem v).1, ha]
+  · intro z
+    obtain ⟨u, hu⟩ := isSU2.surj ⟨z.1 0, z.1 1, -star (z.1 1), star (z.1 0), by
+      linear_combination (mem_sphere_iff z.1).1 z.2⟩ ⟨rfl, rfl⟩
+    refine ⟨u, Subtype.ext ?_⟩
+    ext i
+    fin_cases i
+    · exact congrArg SL2.a hu
+    · exact congrArg SL2.b hu
+
+theorem continuous_row : Continuous row := by
+  refine Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)) _
+  fin_cases i
+  · exact isSU2.cont_a
+  · exact isSU2.cont_b
 
 /-- **`SU(2)` is the unit sphere of `ℂ²`**, through the first row. -/
-def homeo : SU₂ ≃ₜ sphere (0 : ℂ²) 1 where
-  toFun u := ⟨!₂[u.1 0 0, u.1 0 1], (mem_sphere_iff _).2 (by
-    have hu : u.1 * star u.1 = 1 := (mem_unitaryGroup_iff).1 (mem_specialUnitaryGroup_iff.1 u.2).1
-    have e00 := congrFun (congrFun hu 0) 0
-    simpa [mul_apply, Fin.sum_univ_two, star_apply] using e00)⟩
-  invFun := toSU
-  left_inv u := by
-    obtain ⟨h1, h2⟩ := row_two u
-    refine Subtype.ext (Matrix.ext fun i j => ?_)
-    fin_cases i <;> fin_cases j <;> simp [toSU, h1, h2]
-  right_inv z := by
-    refine Subtype.ext ?_
-    ext i
-    fin_cases i <;> simp [toSU]
-  continuous_toFun := by
-    refine Continuous.subtype_mk ?_ _
-    refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-    fin_cases i
-    · exact continuous_subtype_val.matrix_elem 0 0
-    · exact continuous_subtype_val.matrix_elem 0 1
-  continuous_invFun := by
-    refine Continuous.subtype_mk (continuous_matrix fun i j => ?_) _
-    have c : ∀ k : Fin 2, Continuous fun z : sphere (0 : ℂ²) 1 => z.1 k := fun k =>
-      (EuclideanSpace.proj (𝕜 := ℂ) k).continuous.comp continuous_subtype_val
-    fin_cases i <;> fin_cases j
-    · exact c 0
-    · exact c 1
-    · exact (c 1).star.neg
-    · exact (c 0).star
+noncomputable def homeo : SU₂ ≃ₜ sphere (0 : ℂ²) 1 :=
+  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective row row_bijective) continuous_row
+
+theorem homeo_zero (u : SU₂) : (homeo u : ℂ²) 0 = (toSL2 u).a := rfl
+
+theorem homeo_one (u : SU₂) : (homeo u : ℂ²) 1 = (toSL2 u).b := rfl
 
 /-- The charts of the 3-sphere, read on `SU(2)`. -/
 noncomputable instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SU₂ := homeo.transportCharts
@@ -193,9 +171,15 @@ instance lieGroup : LieGroup (𝓡 3) ∞ SU₂ := by
         fun p : SU₂ × SU₂ => (homeo (p.1 * p.2) : ℂ²) := by
       refine (key.contMDiff.comp ((sc.comp contMDiff_fst).prodMk_space (sc.comp contMDiff_snd))).congr
         fun p => ?_
-      obtain ⟨h1, h2⟩ := row_two p.2
+      have hm := map_mul toSL2 p.1 p.2
       ext i
-      fin_cases i <;> simp [homeo, mul_apply, Fin.sum_univ_two, h1, h2, sub_eq_add_neg]
+      fin_cases i
+      · change (toSL2 (p.1 * p.2)).a = (toSL2 p.1).a * (toSL2 p.2).a -
+          (toSL2 p.1).b * star (toSL2 p.2).b
+        rw [hm, SL2.mul_a, (toSL2_mem p.2).2]; ring
+      · change (toSL2 (p.1 * p.2)).b = (toSL2 p.1).a * (toSL2 p.2).b +
+          (toSL2 p.1).b * star (toSL2 p.2).a
+        rw [hm, SL2.mul_b, (toSL2_mem p.2).1]
     refine (ss.comp (h1.codRestrict_sphere fun p => (homeo (p.1 * p.2)).2)).congr fun p => ?_
     exact (homeo.symm_apply_apply _).symm
   have hinv : ContMDiff (𝓡 3) (𝓡 3) ∞ fun u : SU₂ => u⁻¹ := by
@@ -206,10 +190,13 @@ instance lieGroup : LieGroup (𝓡 3) ∞ SU₂ := by
       · exact (hp 1).neg
     have h1 : ContMDiff (𝓡 3) 𝓘(ℝ, ℂ²) ∞ fun u : SU₂ => (homeo u⁻¹ : ℂ²) := by
       refine (key.contMDiff.comp sc).congr fun u => ?_
-      have hstar : (u⁻¹ : SU₂).1 = star u.1 := rfl
-      obtain ⟨h1, -⟩ := row_two u
+      have hm := map_inv toSL2 u
       ext i
-      fin_cases i <;> simp [homeo, hstar, star_apply, h1]
+      fin_cases i
+      · change (toSL2 u⁻¹).a = star (toSL2 u).a
+        rw [hm, SL2.inv_a, (toSL2_mem u).1]
+      · change (toSL2 u⁻¹).b = -(toSL2 u).b
+        rw [hm, SL2.inv_b]
     refine (ss.comp (h1.codRestrict_sphere fun u => (homeo u⁻¹).2)).congr fun p => ?_
     exact (homeo.symm_apply_apply _).symm
   exact { hm with contMDiff_mul := hmul, contMDiff_inv := hinv }
@@ -219,7 +206,6 @@ theorem trivial {P : Type*} [TopologicalSpace P] [MulAction SU₂ P] [Continuous
     {π : P → OnePoint ℂ} (hπ : PrincipalBundle.IsPrincipalBundle SU₂ π) :
     ∃ s : OnePoint ℂ → P, Continuous s ∧ (∀ x, π (s x) = x) ∧
       ∃ Φ : OnePoint ℂ × SU₂ ≃ₜ P, (∀ x g, Φ (x, g) = g • s x) ∧ ∀ z, π (Φ z) = z.1 := by
-  haveI : IsTopologicalGroup SU₂ := topologicalGroup_of_lieGroup (𝓡 3) ∞
   exact PrincipalBundle.trivial_of_group_sphere (by rw [finrank_c2]; norm_num) homeo hπ
 
 /-- **Every smooth principal `SU(2)`-bundle over a smooth surface homeomorphic to `ℙ¹(ℂ)` is
