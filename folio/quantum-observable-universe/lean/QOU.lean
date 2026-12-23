@@ -4569,6 +4569,7 @@ import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.BringsSurface.IsolatedFixedPoints
 import QOU.Transcendental.BringsSurface.LinearizingChart
 import QOU.Transcendental.BringsSurface.QuotientChart
+import QOU.Transcendental.BringsSurface.QuotientRiemannSurface
 import QOU.Transcendental.BringsSurface.RegularLocusCovering
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
