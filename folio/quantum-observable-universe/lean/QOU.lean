@@ -1910,6 +1910,7 @@ import QOU.Core.RowTable
 import QOU.Core.RowRespects
 import QOU.Core.RowEdges
 import QOU.Core.Band
+import QOU.Core.EndStrip
 import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SimplexGluing.Space
@@ -1960,6 +1961,7 @@ import QOU.Transcendental.SimplexGluing.CylinderChart
 import QOU.Transcendental.SimplexGluing.EndSurface
 import QOU.Transcendental.SimplexGluing.PasteMap
 import QOU.Transcendental.SimplexGluing.Paste
+import QOU.Transcendental.SimplexGluing.EndBand
 import QOU.Transcendental.SimplexGluing.EndCylinder
 import QOU.Transcendental.SimplexGluing.SigmaPieces
 import QOU.Transcendental.SimplexGluing.Zip

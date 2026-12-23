@@ -128,7 +128,8 @@ theorem exists_cone_chart : ∃ e : ℝ × ℝ ≃ ℝ × ℝ, Continuous e ∧ 
     refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_snd continuous_fst fun d h => ?_
     rw [h, w0, neg_zero]
   have cU : Continuous fun d : ℝ × ℝ => U d.1 d.2 := by fun_prop
-  refine ⟨⟨fun d => (g d.1 d.2, g d.1 (-d.2)), fun d => (U d.1 d.2, V d.1 d.2), ?_, ?_⟩, ?_, cU.prodMk cV, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨fun d => (g d.1 d.2, g d.1 (-d.2)), fun d => (U d.1 d.2, V d.1 d.2), ?_, ?_⟩, ?_, cU.prodMk cV,
+    ?_, ?_, ?_, ?_⟩
   · rintro ⟨u, v⟩
     refine Prod.ext ?_ ?_
     · change U (g u v) (g u (-v)) = u
