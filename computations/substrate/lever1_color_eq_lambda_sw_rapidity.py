@@ -30,8 +30,15 @@ d/dq f = (df/ds)/(2s).
 """
 import json
 import os
+import sys
+from pathlib import Path
 import sympy as sp
 import mpmath as mp
+
+_COMP_DIR = str(Path(__file__).resolve().parent.parent)
+if _COMP_DIR not in sys.path:
+    sys.path.insert(0, _COMP_DIR)
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. It was a hardcoded
@@ -72,10 +79,10 @@ def AB(qq):
     sv = mp.sqrt(qq); return f_a(sv), f_b(sv)
 
 def real_root(qq):
+    # For A = p(q) > 0, f'(x) = 3x^2 + A > 0 everywhere; unique real root in [-2, 0]
+    # isolated with certified sign change and nonzero derivative (exact_algebraic, sdx8).
     A, B = AB(qq)
-    rts = mp.polyroots([1, 0, A, B])
-    reals = [mp.re(r) for r in rts if abs(mp.im(r)) < mp.mpf("1e-20")]
-    return max(reals)
+    return certified_real_root([1, 0, A, B], -2, 0)
 
 def period(qq, kind):
     A, B = AB(qq); e1 = real_root(qq)
@@ -83,7 +90,7 @@ def period(qq, kind):
         g = lambda x: 1/mp.sqrt(x**3 + A*x + B)
     else:
         g = lambda x: x/mp.sqrt(x**3 + A*x + B)
-    return 2*mp.quad(g, [e1, mp.inf])
+    return mp.re(2*mp.quad(g, [e1, mp.inf]))
 
 # ---- validate N via the 2nd-order Picard-Fuchs ODE on the (convergent) first-kind
 # period omega=∮dx/y.  varpi=∮x dx/y is 2nd-kind (divergent naive integral), so we
@@ -189,6 +196,8 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 # Flat `assertions` payload → stamp (not wrap_legacy) preserves it.
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
+witness["q0Anchor"] = "proton"
+witness["q0Value"] = str(Q0)
 out = os.path.join(os.path.dirname(__file__), "lever1-color-eq-lambda-sw-rapidity.witness.json")
 with open(out, "w", encoding="utf-8") as f:
     json.dump(witness, f, indent=2, default=str)

@@ -352,11 +352,29 @@ def main() -> int:
     # ------------------------------------------------------------------
     # (a) Coupled-vs-Uncoupled Re-Pinning Theorem (80 dps)
     # ------------------------------------------------------------------
-    q_p_coupled = mp.findroot(  # measured-inverse: target is the proton-mass pin
-        lambda q: mp.mpf(2) * m_mu_bare(q, vol41) * (mp.mpf(1) - delta_req) * f_bor(q)
-        - mp.mpf(12)
-        - mp_me,
-        q_p,
+    from fractions import Fraction
+    from flint import arb, fmpq
+    from certified_roots import _fmpq, _frac, bracket_real_root
+
+    vol41_q = _fmpq(_frac(vol41))
+    dreq_q = _fmpq(_frac(delta_req))
+    mpme_q = _fmpq(_frac(mp_me))
+
+    def _f_bor_arb(q: arb) -> arb:
+        h = q - arb(1) / q
+        h2 = h * h
+        tr_abs = abs((4 + h2 - 3 * h2 * h2 - h2 * h2 * h2) / (h2 + 4))
+        qbal2 = q + arb(1) / q
+        qbal3 = q * q + 1 + arb(1) / (q * q)
+        return tr_abs * qbal3 * qbal2 / (q * q * q)
+
+    def _m_mu_arb(q: arb) -> arb:
+        hb = arb(1) - arb(1) / q
+        return arb(vol41_q) / (hb * hb)
+
+    q_p_coupled = bracket_real_root(
+        lambda q: 2 * _m_mu_arb(q) * (arb(1) - arb(dreq_q)) * _f_bor_arb(q) - 12 - arb(mpme_q),
+        Fraction(105, 100), Fraction(120, 100), dps=80,
     )
     shift_qp_coupled_ppb = (q_p_coupled - q_p) / q_p * PPB
     mmu_coupled = m_mu_bare(q_p_coupled, vol41) * (mp.mpf(1) - delta_req)
@@ -421,13 +439,22 @@ def main() -> int:
     ct3_qadj_unproj_kev = e0_kev * hbar_q(q_p) * tr3((q12p + q23p) * vp3)
     ct4_qadj_e21_kev = e0_kev * hbar_q(q_p) * tr3(e21p * (q12p + q23p) * vp3)
 
-    q_p_with_ct3 = mp.findroot(  # measured-inverse: target is the proton-mass pin
-        lambda q: m_p_one_term(q, vol41)
-        + (mp.mpf(1) / (q * (q - mp.mpf(1))))
-        * hbar_q(q)
-        * tr3((q12p + q23p) * ((a1_mat(q) * a2_inv_mat(q)) ** 3))
-        - mp_me,
-        q_p,
+    def _ct3_tr_arb(q: arb) -> arb:
+        h = q - arb(1) / q
+        iq = arb(1) / q
+        M = [[-q * h, q, arb(0)], [arb(0), arb(0), iq], [arb(1), arb(0), h * iq]]
+        mul = lambda A, B: [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+        M3 = mul(mul(M, M), M)
+        return arb(fmpq(2, 9)) * M3[0][0] + arb(fmpq(-4, 9)) * M3[1][1] + arb(fmpq(2, 9)) * M3[2][2]
+
+    q_p_with_ct3 = bracket_real_root(
+        lambda q: (
+            2 * _m_mu_arb(q) * _f_bor_arb(q)
+            - 12
+            + (arb(1) / (q * (q - 1))) * (arb(1) - arb(1) / q) * _ct3_tr_arb(q)
+            - arb(mpme_q)
+        ),
+        Fraction(105, 100), Fraction(120, 100), dps=80,
     )
     mup_with_ct3_ppb = (m_mu_bare(q_p_with_ct3, vol41) - mmu_me) / mmu_me * PPB
 

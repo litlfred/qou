@@ -85,8 +85,6 @@ from q_parameter import Q_MP  # noqa: E402
 from substrate.codata_constants import ame_binding_mev as B  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 65
-
 CHAIN = [(1, 1), (2, 2), (3, 3), (4, 4), (6, 6), (8, 8)]
 
 
@@ -95,6 +93,11 @@ def fmt(x):
 
 
 def main():
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     wb = WitnessBuilder("braid-crossing-count-is-extensive", engine="mpmath")
     wb.set_description(
         "Tests the prediction from the non-abelian Stokes audit that the "

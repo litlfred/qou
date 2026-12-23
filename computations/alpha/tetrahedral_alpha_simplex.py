@@ -63,7 +63,6 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 WORK_DPS: int = 95
 OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 # Exact rational PDG 2024 charged-pion mass (CAL-3, 139.57039 MeV) with zero float literal.
 M_PI_CHARGED_MEV_NUM: int = 13957039

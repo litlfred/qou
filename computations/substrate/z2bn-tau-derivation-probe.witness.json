@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:59:37.263175+00:00",
-  "commitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
-  "durationMs": 1254,
+  "computedAt": "2026-12-22T22:19:24.648494+00:00",
+  "commitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "durationMs": 1266,
   "computation": "z2bn-tau-derivation-probe",
   "scriptFile": "z2bn_tau_derivation_probe.py",
-  "scriptHash": "3289beb56a54",
-  "scriptCommitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
+  "scriptHash": "38f4e7293341",
+  "scriptCommitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

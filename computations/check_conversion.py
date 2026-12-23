@@ -20,8 +20,10 @@ dim_q = q0 + 1/q0
 hbar_q = (q0 - 1)/q0
 print(f"q0: {q0}, h: {h}, dim_q: {dim_q}, hbar_q: {hbar_q}")
 
-# L_pred for H2O
-L_pred = 40.20932898181625 # kJ/mol
+# L_pred for H2O (loaded live from hbond-categorical-action.witness.json)
+import json as _json
+_hb_w = _json.loads((_Path(__file__).resolve().parent / "hbond-categorical-action.witness.json").read_text(encoding="utf-8"))
+L_pred = float(_hb_w["data"]["H2O_L_pred_kJmol"])  # kJ/mol
 print(f"L_pred: {L_pred} kJ/mol")
 
 # Try to find 369 K
@@ -34,8 +36,8 @@ print(f"L_pred / hbar_q = {T_boil_2}")
 T_boil_3 = (L_pred * 1000 / _NI.R_GAS_J_PER_MOL_K_5DP) / (dim_q / hbar_q)
 print(f"(L_pred * 1000 / R) / (dim_q / hbar_q) = {T_boil_3} K")
 
-# Let's brute force the factor connecting 40.209 to 369
-factor = (40.20932898181625 * 1000) / 369
+# Let's brute force the factor connecting L_pred to 369
+factor = (L_pred * 1000) / 369
 print(f"Required Delta S_vap for 369 K: {factor} J/(mol K)")
 
 print(f"Is it R * dim_q / hbar_q? {_NI.R_GAS_J_PER_MOL_K_5DP * dim_q / hbar_q}")
