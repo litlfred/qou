@@ -1,3 +1,4 @@
+import MathlibExt.HomotopyGroupFunctor
 import QOU.Transcendental.MathlibExt.PathFibration
 import QOU.Transcendental.MathlibExt.SingularLoops
 
@@ -91,7 +92,7 @@ abbrev constCube {N : Type} {X : TopCat.{u}} {x : X} : cubeSpace N X x := GenLoo
 /-- The map of spaces of cubes of a based map. -/
 def cubeMap (N : Type) (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) :
     cubeSpace N X x ⟶ cubeSpace N Y y :=
-  ofHom ⟨HomotopyGroup.genLoopMap f.hom h, Continuous.subtype_mk
+  ofHom ⟨HomotopyGroupFunctor.genLoopMap f.hom h, Continuous.subtype_mk
     ((ContinuousMap.continuous_postcomp f.hom).comp continuous_subtype_val) _⟩
 
 theorem cubeMap_const {N : Type} (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) :
@@ -195,7 +196,7 @@ theorem arcHom_bijective (i : N) : letI : Nonempty N := ⟨i⟩
 
 theorem arcHom_naturality {Y : TopCat.{u}} (i : N) (f : X ⟶ Y) {y : Y} (h : f x = y) :
     letI : Nonempty N := ⟨i⟩
-    ∀ a : HomotopyGroup N X x, arcHom Y y i (HomotopyGroup.map f.hom h a) =
+    ∀ a : HomotopyGroup N X x, arcHom Y y i (HomotopyGroupFunctor.homotopyGroupMap f.hom h a) =
       kanMap (cubeMap _ f h) (cubeMap_const f h) 0 (arcHom X x i a) := by
   intro a
   induction a using Quotient.inductionOn with | _ p
@@ -207,7 +208,7 @@ theorem arcHom_naturality {Y : TopCat.{u}} (i : N) (f : X ⟶ Y) {y : Y} (h : f 
 theorem exists_piIso (n : ℕ) : ∃ e : ∀ (X : TopCat.{u}) (x : X),
     HomotopyGroup.Pi (n + 1) X x ≃* KanPi (singVertex x) n,
     ∀ (X Y : TopCat.{u}) (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) (a : HomotopyGroup.Pi (n + 1) X x),
-      e Y y (HomotopyGroup.map f.hom h a) = kanMap f h n (e X x a) := by
+      e Y y (HomotopyGroupFunctor.homotopyGroupMap f.hom h a) = kanMap f h n (e X x a) := by
   let i : Fin (n + 1) := 0
   have hM : Fintype.card { j // j ≠ i } = n := by
     rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq, Fintype.card_fin]; rfl
@@ -225,7 +226,7 @@ noncomputable def piIso (n : ℕ) (X : TopCat.{u}) (x : X) :
 
 theorem piIso_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y)
     (a : HomotopyGroup.Pi (n + 1) X x) :
-    piIso n Y y (HomotopyGroup.map f.hom h a) = kanMap f h n (piIso n X x a) :=
+    piIso n Y y (HomotopyGroupFunctor.homotopyGroupMap f.hom h a) = kanMap f h n (piIso n X x a) :=
   (exists_piIso n).choose_spec X Y f x y h a
 
 end TopCat

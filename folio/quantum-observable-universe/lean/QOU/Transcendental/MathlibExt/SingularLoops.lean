@@ -1,6 +1,5 @@
 import QOU.Transcendental.MathlibExt.EdgeLoops
 import QOU.Transcendental.MathlibExt.SingularKan
-import MathlibExt.PlusConstruction
 
 /-!
 # Loops and one-dimensional spheres of the singular simplicial set
