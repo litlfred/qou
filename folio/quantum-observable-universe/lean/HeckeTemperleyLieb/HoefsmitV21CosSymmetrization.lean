@@ -52,7 +52,10 @@ def hoefsmit_b_sq {R : Type*} [CommRing R] (q : R) : R :=
 def hoefsmit_sigma0 {R : Type*} [CommRing R] (q : R) : Matrix (Fin 2) (Fin 2) R :=
   !![q, 0; 0, -Ring.inverse q]
 
-/-- Generic `2 × 2` symmetric Hoefsmit matrix `!![d1, b; b, d2]`. -/
+/-- Generic `2 × 2` symmetric Hoefsmit matrix `!![d1, b; b, d2]`.
+The paper's seminormal `σ_1` has the diagonal in the order `d2, d1` (the order that
+satisfies the braid relation with `σ_0`); trace, determinant and the Hecke quadratic
+proved here are unchanged by swapping the two diagonal entries. -/
 def hoefsmit_sigma1_gen {R : Type*} [CommRing R]
     (d1 d2 b : R) : Matrix (Fin 2) (Fin 2) R :=
   !![d1, b; b, d2]

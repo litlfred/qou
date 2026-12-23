@@ -78,6 +78,16 @@ the binding series.
 > non-integral slope $d/r$, $\gcd(d,r)=1$, and rank $r$ is $E(r,d,b)$ in
 > Bugeaud's notation \cite{bugeaud2011}, and it is irreducible.
 >
+> **Scope of this exclusion.** Here $\sigma$ shifts the index $m$ and $x = q^m$
+> is the *sequence* variable, so the exclusion is about solutions of
+> $L_{\mathcal{K}}$ as functions of $q^m$. It is not a statement about the
+> generating function $G(x) = \sum_m b_m x^m$ of the proposition, whose $x$ is a
+> formal variable. That $G$ does satisfy a scalar relation of depth $2$: with
+> the Jackson integer $[m]_q = (q^m-1)/(q-1)$ one has
+> $G(qx) - G(x) = (q-1)\sum_m [m]_q\, b_m x^m$, and the recurrence together with
+> $b_0 = b_1 = 1$ turns the right side into $(q-1)(x + x^2)\,G(x)$, so
+> $$G(qx) = \bigl(1 + (q-1)x + (q-1)x^2\bigr)\,G(x).$$
+>
 > **What survives.** The recurrence and its confluent limit are unaffected and the depth-$2$
 > prediction stands — but *depth $2$ means rank $2$*: the kernel is a $2\times2$
 > matrix $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order

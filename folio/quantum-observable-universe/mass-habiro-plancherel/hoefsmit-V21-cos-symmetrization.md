@@ -3,10 +3,12 @@
 $$
   \rho_{(2,1)}(\sigma_0) \;=\; \begin{pmatrix} q & 0 \\ 0 & -q^{-1} \end{pmatrix},
   \quad
-  \rho_{(2,1)}(\sigma_1) \;=\; \begin{pmatrix} d_1 & b \\ b & d_2 \end{pmatrix},
+  \rho_{(2,1)}(\sigma_1) \;=\; \begin{pmatrix} d_2 & b \\ b & d_1 \end{pmatrix},
   \qquad
-  d_1 = \frac{q^3}{q^2 + 1}, \quad d_2 = -\frac{q^{-1}}{q^2 + 1}, \quad b^2 = d_1 d_2 + 1 .
+  d_1 = \frac{q^3}{q^2 + 1}, \quad d_2 = -\frac{q^{-1}}{q^2 + 1}, \quad b^2 = d_1 d_2 + 1 ,
 $$
+
+*where $b$ is a square root of $d_1 d_2 + 1$, in $R$ or in a quadratic extension of $R$ (enlarge $R$ to it if needed). The order $d_2, d_1$ on the diagonal is the one that makes the braid relation with $\rho_{(2,1)}(\sigma_0)$ hold; items 1 and 2 do not depend on that order.*
 
 *Then:*
 
