@@ -260,10 +260,12 @@ einbein Lagrangian's stationary value is `-(m t) r`. -/
 theorem einbein_value_of_scaled_cone {t r m : K} (ht : 0 < t) (hr : 0 < r) (hm : 0 < m) :
     -((t * t) * (r * r)) / (2 * ((t * r) / m)) - ((t * r) / m) * m ^ 2 / 2 = -(m * t) * r := by
   have he : m * ((t * r) / m) = t * r := mul_div_cancel₀ _ hm.ne'
-  have h := (QOU.Core.ReebWorldlineSignature.einbein_stationary_value he rfl).2
   have he0 : 0 < (t * r) / m := div_pos (mul_pos ht hr) hm
-  field_simp
-  ring
+  generalize (t * r) / m = e at he he0 ⊢
+  rw [show -((t * t) * (r * r)) = -(m ^ 2 * e / 2) * (2 * e) by
+      linear_combination (m * e + t * r) * he,
+    mul_div_cancel_right₀ _ (mul_pos two_pos he0).ne']
+  linear_combination (-m) * he
 
 /-- **M1, compact form.** For a real skew matrix `Z`, `tr(Z²) = -Σ Z_ij² ≤ 0`. -/
 theorem trace_sq_nonpos_of_skew {n : Type*} [Fintype n] {Z : Matrix n n K}
