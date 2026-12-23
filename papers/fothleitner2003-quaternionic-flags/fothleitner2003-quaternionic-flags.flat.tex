@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/ac7da6de7367f6ac153a2124073741bd35a12044}{\texttt{ac7da6de7}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/9d6d81c4fc3d8a0f6e5fc0a47ed0dfcce36354e3}{\texttt{9d6d81c4f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/ac7da6de7367f6ac153a2124073741bd35a12044}{\texttt{ac7da6de7}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/9d6d81c4fc3d8a0f6e5fc0a47ed0dfcce36354e3}{\texttt{9d6d81c4f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1013,9 +1013,51 @@ More explicitly, one can follow \cite{lu1999} to identify $L_w$ with the $\mathc
 The important point is that any tetraplectic leaf in $\mathrm{Sp}(n)$ under the quotient map $\mathrm{Sp}(n)\to\allowbreak{}\Sigma\backslash\mathrm{Sp}(n)$ maps tetraplectomorphically onto a Bruhat cell, as follows from the results in this section. $\square$
 
 \begin{quote}
-\textbf{Erratum E5.3} \emph{(settled by the author, 2026-12-19)}. The statement fails for $n=3$: at points $\Sigma f_{1,2}(A)$ of the $4$-dimensional cell of $(1\,2)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, the Bruhat $4$-vector field has rank $12$, so the leaf through them is open. The argument above rests on \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} and, through it, on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which is false (erratum E5.2). Formalised in \hyperref[rem:erratum-e5-3-lean]{erratum E5.3} as \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}.
+\textbf{Erratum E5.3} \emph{(settled by the author, 2026-12-19)}. The statement fails for $n=3$: at points $\Sigma f_{1,2}(A)$ of the $4$-dimensional cell of $(1\,2)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, the Bruhat $4$-vector field has rank $12$, so the leaf through them is open. The argument above rests on \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} and, through it, on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which is false (erratum E5.2). Formalised in \hyperref[rem:erratum-e5-3-lean]{erratum E5.3} as \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}. A true statement for every $n$ is the \hyperref[thm:fl-leaves-are-cells-corrected]{corrected theorem}.
 \end{quote}
 \end{proof}
+
+\begin{theorem}[{Theorem 5.7, corrected (a $4$-vector field whose leaves are the Bruhat cells)}]
+  \label{thm:fl-leaves-are-cells-corrected}
+  \blockannot[compiled]{thm:fl-leaves-are-cells-corrected}{FothLeitner2003.BruhatField.leaves_are_cells}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected.md}
+  \uses{fl-spheroid-and-flag, fl-matrix-subgroups, thm:fl-leaves-are-cells}
+\textbf{Theorem 5.7, corrected (this edition, erratum E5.3).} \emph{For $p<q$ let $\upsilon_{pq}=\allowbreak{}e_{pq}\wedge ie_{pq}\wedge je_{pq}\wedge ke_{pq}$ be the volume element of $\mathbb{H}e_{pq}\subset\mathfrak{u}=\allowbreak{}\mathrm{Lie}(\mathcal{U})$. Let $\Lambda^+\allowbreak{}=\sum_{p<q}t_{pq}\,\upsilon_{pq}$ with real $t_{pq}>0$, for instance $t_{pq}=1$, and let $\aleph^+$ be the image of $\Lambda^+$ under the infinitesimal right action of $\mathcal{U}$ on $F_n=\allowbreak{}\mathcal{B}\backslash\mathrm{GL}_n(\mathbb{H})$. Then at every point $x\in F_n$ the image of $(\aleph^+\allowbreak{})^\sharp\colon\bigwedge^3T_x^*\to\allowbreak{} T_x$ is the tangent space of the Bruhat cell through $x$. So $\aleph^+$ has rank $4\,\mathrm{len}(w)$ on the cell of $w$. Every cell is connected, and a connected subset of $F_n$ on which $\aleph^+$ has constant rank lies in one cell. So the leaves of $\aleph^+$, the maximal connected integral manifolds of the image, are the Bruhat cells.}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified): Proof of Theorem 5.7, corrected}]
+  \label{prf:fl-leaves-are-cells-corrected}
+  \blockannot[drafted]{prf:fl-leaves-are-cells-corrected}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected-proof.md}
+  \uses{thm:fl-leaves-are-cells-corrected, fl-spheroid-and-flag, fl-matrix-subgroups}
+The orbits of $\mathcal{U}$ are the cells, so the tangent space of the cell at $x=\mathcal{B}g$ is spanned by the vectors $X\cdot x$ with $X\in\mathfrak{u}$, and the image of $\aleph^+$ lies in it. For the converse, let $\xi$ be a covector at $x$ that vanishes on the image. We show that $\xi$ vanishes on the tangent space of the cell. The idea is to test $\aleph^+$ on $\xi$ and three well-chosen covectors, and to add up the resulting equations until they become a sum of squares.
+
+\textbf{Coordinates.} Write $g=MP_wV$ with $M$ and $V$ upper triangular. The tangent space at $x$ is $\mathfrak{gl}_n(\mathbb{H})/\mathfrak{b}$, and moving by $P_w^{-1}M^{-1}$ gives covectors a simple form: a covector is a family of quaternions $c_{pq}$, one for each pair with $w(q)<w(p)$. On the root space $\mathbb{H}e_{pq}$ of $b=(p,q)$, $p<q$, the covector $\xi$ is $h\mapsto\mathrm{Re}(T_bh)$ with
+
+$T_{pq}=\allowbreak{}\sum_{p',q'}y_{qq'}\,c_{p'q'}\,u_{p'p},\qquad u=\allowbreak{}V,\quad y=\allowbreak{}V^{-1}.$
+
+\textbf{The relations.} Contract $\aleph^+$ with $\xi$ and three more covectors, supported at the places $(r,q')$, $(r,s)$ and $(p',s)$. Here $w(s)<w(r)$, $w(q')<w(r)$ and $w(s)<w(p')$, so that all three places are allowed. The place $(p',q')$ itself need not be. Summing over the quaternion units at the three places gives, for every $d\in\mathbb{H}$,
+
+$\sum_{b=(p,q)}t_b\,\vert u_{rp}\vert ^2\,\vert y_{qs}\vert ^2\,\bigl\langle T_b,\;y_{qq'}\,d\,u_{p'p}\bigr\rangle=\allowbreak{}0.$
+
+\textbf{Claim.} If $w(s)<w(r)$, then $T_b=0$ for every $b=(p,q)$ with $u_{rp}\ne0$ and $y_{qs}\ne0$. The proof is by induction, starting with the largest $w(r)$ and the smallest $w(s)$. Put $d=c_{p'q'}$ in the relation and sum over all allowed $(p',q')$. Consider a $b$ with $T_b\ne0$ and nonzero weight. A pair $(p',q')$ with $c_{p'q'}\ne0$ that is not allowed has $w(q')<w(p')\le w(s)$ or $w(r)\le w(q')<w(p')$. In the first case the claim for $(r,q')$ shows $y_{qq'}=0$, in the second the claim for $(p',s)$ shows $u_{p'p}=0$. So the missing terms are zero, the sum of the $y_{qq'}c_{p'q'}u_{p'p}$ is $T_b$, and we get
+
+$\sum_b t_b\,\vert u_{rp}\vert ^2\,\vert y_{qs}\vert ^2\,\vert T_b\vert ^2=\allowbreak{}0.$
+
+The weights $t_b$ are positive, so all terms are nonnegative and each is zero. This proves the claim.
+
+\textbf{Conclusion.} If some $T_b$ were not zero, some term $y_{qs}c_{rs}u_{rp}$ of it would not be zero. Then $w(s)<w(r)$, and the claim gives $T_b=0$, a contradiction. So $\xi$ vanishes on every $X\cdot x$ with $X\in\mathfrak{u}$. The dimension of the cell is $4\,\mathrm{len}(w)$, which is the rank.
+
+\textbf{Leaves.} The cell of $w$ is the orbit of $\mathcal{B}P_w$ under $\mathcal{U}$, and $\mathcal{U}$ is an affine space, so the cell is connected. It is an integral manifold of the image, by what we have just shown.
+
+Now let $S\subseteq F_n$ be connected with $\aleph^+$ of constant rank on it. For $g=MP_wV$ look at the corner of $g$ with the rows $\ge a$ and the columns $<c$. Upper triangular factors do not change its rank, so the rank is $N_w(a,c)=\#\{q<c:\,w(q)\ge a\}$. The rank of a corner can only go up in a small neighbourhood. So near a point of the cell of $w$ we meet only cells of $u$ with $N_u\ge N_w$. The lengths of two such permutations can be compared through the number $m$ of pairs $p<q$ with $w(q)<u(p)$. Counted by $q$, it is $m=\allowbreak{}\sum_qN_u(w(q)+\allowbreak{}1,q)\ge\allowbreak{}\sum_qN_w(w(q)+\allowbreak{}1,q)=\allowbreak{}\mathrm{len}(w)$. Counted by $p$, it is $m=\allowbreak{}\sum_p\bigl(u(p)-\allowbreak{}p-\allowbreak{}1+\allowbreak{}N_w(u(p),p+\allowbreak{}1)\bigr)\le\allowbreak{}\sum_p\bigl(u(p)-\allowbreak{}p-\allowbreak{}1+\allowbreak{}N_u(u(p),p+\allowbreak{}1)\bigr)=\allowbreak{}\mathrm{len}(u)$. So $\mathrm{len}(w)\le\mathrm{len}(u)$. If the lengths are equal, then $N_w(u(p),p+1)=N_u(u(p),p+1)$ for all $p$. At the first $p$ with $u(p)\ne w(p)$ this says $w(p)>u(p)$, while $N_u(w(p),p+1)\ge N_w(w(p),p+1)$ says $u(p)>w(p)$. So $u=w$.
+
+On $S$ the length is constant, because the rank is $4\,\mathrm{len}$. Hence each cell meets $S$ in a relatively open set. These sets are disjoint and cover $S$, and $S$ is connected, so $S$ lies in one cell. A connected integral manifold of the image has constant rank, namely its dimension. So it lies in one cell, and the cells are the maximal ones. $\square$
+
+Constant rank cannot be left out: in $F_2=\mathbb{HP}^1$ take the coordinate $h\in\mathbb{H}$ in which the point cell is $h=0$. The curve $h=t^2$ has its velocity in the image of $\aleph^+$ at every time, and it passes through both cells.
+
+In Lean, for every $n$, every point and all positive weights: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Field.\allowbreak{}leaves\_\allowbreak{}are\_\allowbreak{}cells}. Its parts are \texttt{contr\allowbreak{}Span\_\allowbreak{}aleph\allowbreak{}U} (the image is the tangent space of the $\mathcal{U}$-orbit; the claim is \texttt{core}, the summation over units is \texttt{sum\_\allowbreak{}units}), \texttt{rank\_\allowbreak{}aleph\allowbreak{}U} (the rank), \texttt{cell\_\allowbreak{}eq\_\allowbreak{}range} (the cell is the orbit), \texttt{is\allowbreak{}Connected\_\allowbreak{}cell}, \texttt{eq\_\allowbreak{}of\_\allowbreak{}corner\_\allowbreak{}le} (the comparison of permutations) and \texttt{subset\_\allowbreak{}cell}. \texttt{aleph\allowbreak{}U\_\allowbreak{}mul} shows that the field is well defined on $F_n$.
+\end{proof}
+
+\phantomsection\label{rem:fl-leaves-are-cells-corrected-scope}%
  \clearpage
 \chapter{Quatrisson action and intrinsic derivative}
 \label{chap:fl-quatrisson-action}
@@ -1199,7 +1241,7 @@ E5.1. \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3} has no proof and \hyperr
 E5.2 \emph{(accepted by the author, 2026-12-18)}. \hyperref[prf:fl-embeddings-respect]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6} and Theorem 5.7 rely on the lemma; see E5.3 and E5.5. The lemma has a \hyperref[rem:erratum-e5-2-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}false} (proved for every $n\ge3$ and every pair of rows, at $c=3/5$, $s=4/5$).
 No change of $\Lambda$ repairs the lemma: for $n=3$ there is no $4$-vector $\Lambda\in\bigwedge^4\mathfrak{sp}_3$ for which both $f_{1,2}$ and $f_{2,3}$ respect $\kappa$ (the linear conditions have full rank and no solution).
 
-E5.3 \emph{(settled)}. \hyperref[prf:fl-leaves-are-cells]{Theorem 5.7}: false for $n=3$. At $\Sigma f_{1,2}(A)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, a point of the $4$-dimensional Bruhat cell of the transposition $(1\,2)$, the Bruhat $4$-vector field $\aleph$ on $\Sigma\backslash\mathrm{Sp}(3)$ has rank $12$ (the image of $\aleph^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ is the whole tangent space), while at the Weyl point of that cell it has rank $4$. So the tetraplectic leaf through such a point is open and is not the cell. In the Poisson case of \cite{lu1999} the same computation gives rank $2$, the cell dimension, on the corresponding cell of $\mathrm{SU}(3)$. \textbf{Settled 2026-12-19 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-3-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false} (proved, rank $12$ at $c=3/5$, $s=4/5$). The same failure holds for every $n\ge3$ and every pair of neighbouring rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}.
+E5.3 \emph{(settled)}. \hyperref[prf:fl-leaves-are-cells]{Theorem 5.7}: false for $n=3$. At $\Sigma f_{1,2}(A)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, a point of the $4$-dimensional Bruhat cell of the transposition $(1\,2)$, the Bruhat $4$-vector field $\aleph$ on $\Sigma\backslash\mathrm{Sp}(3)$ has rank $12$ (the image of $\aleph^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ is the whole tangent space), while at the Weyl point of that cell it has rank $4$. So the tetraplectic leaf through such a point is open and is not the cell. In the Poisson case of \cite{lu1999} the same computation gives rank $2$, the cell dimension, on the corresponding cell of $\mathrm{SU}(3)$. \textbf{Settled 2026-12-19 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-3-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false} (proved, rank $12$ at $c=3/5$, $s=4/5$). The same failure holds for every $n\ge3$ and every pair of neighbouring rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}. A \hyperref[thm:fl-leaves-are-cells-corrected]{corrected theorem}, with another $4$-vector field and proved in Lean for every $n$, was added on 2026-12-23.
 
 E5.4 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-flag]{Proposition 5.1}: $\kappa$ descends to $\Sigma\backslash\mathrm{Sp}(n)$ and $\aleph$ is $\Sigma$-invariant, but $[\aleph,\aleph]\ne0$ for every $n\ge3$, so $\aleph$ is a quatrisson structure only for $n\le2$. At the permutation matrix $w$ of $(1\,2)$ the bracket contains $-4[\omega_{12},\omega_{13}]$, where $\omega_{pq}$ is the term of $\Lambda$ that belongs to $p<q$. \textbf{Settled 2026-12-22 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-4-lean]{Lean pair} for every $n$: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}false} (proved); \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}corrected} proves the part that holds, for every $n$.
 
