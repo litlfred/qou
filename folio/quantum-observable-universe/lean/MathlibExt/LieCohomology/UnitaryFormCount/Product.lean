@@ -5,7 +5,8 @@ import MathlibExt.LieCohomology.UnitaryFormCount.HasCount
 
 The overview is in `MathlibExt.LieCohomology.UnitaryFormCount`.
 
-The product is the theorem `LieCohomology.HasCount.herm_pi`.
+The product is the theorem `LieCohomology.HasCount.herm_pi`. `LieCohomology.counts_sum` counts the real and
+the complex fields of a family given in two parts.
 -/
 
 set_option autoImplicit false
@@ -27,6 +28,17 @@ noncomputable def realCount : ℕ := (Finset.univ.filter fun i => Module.finrank
 /-- The number of the `𝕜 i` that are equal to `ℂ`. -/
 noncomputable def complexCount : ℕ :=
   (Finset.univ.filter fun i => ¬Module.finrank ℝ (𝕜 i) = 1).card
+
+/-- In a family indexed by two sets, with real fields on the first and complex fields on the second, the two
+counts are the sizes of the two sets. -/
+theorem counts_sum {α β : Type} [Fintype α] [Fintype β] (𝕜 : α ⊕ β → Type*) [∀ i, RCLike (𝕜 i)]
+    (h₁ : ∀ a, Module.finrank ℝ (𝕜 (Sum.inl a)) = 1) (h₂ : ∀ b, Module.finrank ℝ (𝕜 (Sum.inr b)) ≠ 1) :
+    realCount 𝕜 = Fintype.card α ∧ complexCount 𝕜 = Fintype.card β := by
+  constructor
+  · rw [realCount, Finset.card_filter, Fintype.sum_sum_type]
+    simp [h₁, h₂]
+  · rw [complexCount, Finset.card_filter, Fintype.sum_sum_type]
+    simp [h₁, h₂]
 
 variable {𝕜 V} in
 include e in
