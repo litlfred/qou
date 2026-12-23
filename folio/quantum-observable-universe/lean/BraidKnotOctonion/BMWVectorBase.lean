@@ -1,4 +1,4 @@
-import BraidKnotOctonion.BMWVectorFamily
+import BraidKnotOctonion.BMWVectorType
 import BraidKnotOctonion.BMWFormalKernel
 
 /-!

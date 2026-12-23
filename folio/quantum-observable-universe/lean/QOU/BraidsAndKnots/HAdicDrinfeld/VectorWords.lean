@@ -1,5 +1,5 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.WeightWords
-import BraidKnotOctonion.BMWVectorFamily
+import BraidKnotOctonion.BMWVectorType
 import BraidKnotOctonion.TruncatedPolynomials
 
 /-!
