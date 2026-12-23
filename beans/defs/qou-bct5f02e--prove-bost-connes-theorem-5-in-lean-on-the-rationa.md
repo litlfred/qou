@@ -1,12 +1,11 @@
 ---
 # qou-bct5f02e
-$schema: bean/1.0.0
 title: Prove Bost-Connes Theorem 5 in Lean on the rational Hecke algebra (named hypothesis bost-connes1995#theorem:5)
 status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T03:32:44Z
+updated_at: 2026-12-23T05:06:11Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -48,3 +47,8 @@ The factors for beta > 1 are proved to be of type I_infinity: `bostConnesThm5_ty
 ## 2026-12-23, backlog lane 2 (evening)
 
 Proposition 8 (a) for the Toeplitz C*-algebra is proved as well (`bostConnesProp8_toeplitz`: unique evolution, one KMS state, factor of type I_infinity, eigenvalues (1 - p^-b) p^-jb). With Theorem 5 (all but type III_1) it waits for the owner's card, issue 17946. Open: type III_1 for beta <= 1.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 05:10Z: the last part is proved in Lean on branch lane2-wave9 (commit 129a115a45, not pushed yet, waits for the owner's card cmsg_01H9cBvdoT3vcjHkS7QAyTqgE8XsjGtbF4SCQXpFNK3nbF): TypeThree.bostConnesThm5_typeThree, for 0 < beta <= 1 the von Neumann algebra of the KMS state is a factor whose modular flows all have Connes spectrum R (type III_1). Axioms: propext, Classical.choice, Quot.sound. Open: independent reading, merge. Counter drain: qou-bcdrlsnx.
