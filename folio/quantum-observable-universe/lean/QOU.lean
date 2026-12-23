@@ -3987,6 +3987,7 @@ import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
+import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
 import QOU.StandardModel.WeinbergExponentStep
