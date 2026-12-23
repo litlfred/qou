@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hwt1",
+  "dcterms:title": "Prove the Haar weights of SU_q(2) at spin 1/2 used in the Gibbs vertex state",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T13:55:00Z",
+  "dcterms:modified": "2026-12-23T13:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hwt1.md"
+  },
+  "dcterms:description": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18334. conj:gibbs-vertex-state cited h(b*b)(1+Q^2)=1 for the Haar state. Proved for every left-invariant functional over a commutative ring: CompactQuantumMetrics/OqSU2HaarSpinHalf (leftInvariant_weights), haar_weights. Same pull request as qou-tcs1 and qou-2ilf. Claimed by thread \"Prove all temporarily approved results\"."
+}
