@@ -5844,7 +5844,7 @@
   "QOUBlocks:MassArchimedeanRealisation.MacdonaldHookTelescope": {
    "library": "QOUBlocks",
    "module": "MassArchimedeanRealisation.MacdonaldHookTelescope",
-   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

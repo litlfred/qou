@@ -549,8 +549,6 @@ export default chapter({
         "graded-hecke-energy-truncation-bound-proof",
         "descent-rate-probe-sim",
         "multi-level-jet-sum-sim",
-        "macdonald-hook-telescope",
-        "macdonald-hook-telescope-proof",
         "dim-master-pentagon",
         "demazure-fiber-markov-trace",
         "demazure-fiber-markov-trace-proof",

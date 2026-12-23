@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

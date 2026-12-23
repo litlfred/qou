@@ -71,6 +71,8 @@ export default chapter({
         "y-lambda-closed-form-wenzl-bridge-table3-data",
         "two-row-stratum",
         "two-row-projection",
+        "macdonald-hook-telescope",
+        "macdonald-hook-telescope-proof",
         "he4-two-row-dominance",
         "he4-two-row-dominance-proof",
         "active-set-trace-concentration",
