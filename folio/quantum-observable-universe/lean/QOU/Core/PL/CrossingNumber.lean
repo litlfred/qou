@@ -134,12 +134,6 @@ theorem PolygonalLink.Crossing.xo_xu_eq {L : PolygonalLink 𝕜 (Fin 3 → 𝕜)
   · exfalso; have := d.lt; rw [e1, e2] at this; exact lt_asymm this c.lt
   · exact absurd (e1.trans e2.symm) (hne d)
 
-/-- The **crossing sign** at a double point of a regular projection. -/
-noncomputable def PolygonalLink.crossingSign (L : PolygonalLink 𝕜 (Fin 3 → 𝕜)) (y : 𝕜 × 𝕜) :
-    SignType := by
-  classical
-  exact if h : ∃ c : L.Crossing, c.pt = y then h.choose.sign else 0
-
 /-- The numbers of double points of the diagrams of links in the type `K`. -/
 def diagramCrossings (K : Quotient (deltaSetoid (𝕜 := 𝕜) (E := Fin 3 → 𝕜))) : Set ℕ :=
   {n | ∃ L : PolygonalLink 𝕜 (Fin 3 → 𝕜), ⟦L⟧ = K ∧ L.IsDiagram ∧ L.doublePoints.ncard = n}

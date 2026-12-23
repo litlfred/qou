@@ -253,6 +253,8 @@ import BraidKnotOctonion.Topology.PL.MoveVertexAt
 import BraidKnotOctonion.Topology.PL.RegularProjection
 import BraidKnotOctonion.Topology.PL.StrandPolygon
 import BraidKnotOctonion.Topology.PL.PolygonSample
+import BraidKnotOctonion.Topology.PL.IsSimpleOfLinear
+import BraidKnotOctonion.Topology.PL.CurveSample
 import BraidKnotOctonion.Topology.PL.ClosingEdge
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.TriangleParam
@@ -1514,7 +1516,6 @@ import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
 import QOU.Core.PLSampleTimes
 import QOU.Core.PL.CrossingNumber
-import QOU.Core.PL.IsSimpleOfLinear
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
@@ -5626,12 +5627,15 @@ import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.StdSimplexCompact
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
-import QOU.Transcendental.BraidKnotOctonion.ExistsDiagram
-import QOU.Transcendental.BraidKnotOctonion.CurveKnot.FineSample
-import QOU.Transcendental.BraidKnotOctonion.CurveKnot.AddSample
-import QOU.Transcendental.BraidKnotOctonion.CurveKnot.ExistsFineSample
-import QOU.Transcendental.BraidKnotOctonion.CurveKnot.KnotType
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoop
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.DeltaEquivOfFine
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.ExistsUniqueKnotType
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopLip
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopDerivLower
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopDerivClose
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopWindow
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopFar
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopKnotType
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
