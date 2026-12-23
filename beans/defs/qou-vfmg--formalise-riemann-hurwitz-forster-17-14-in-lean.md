@@ -1,7 +1,7 @@
 ---
 # qou-vfmg
 $schema: bean/1.0.0
-title: 'Formalise the Riemann–Hurwitz formula (Forster Thm. 17.14) in Lean (lem:riemann-hurwitz, provedIn)'
+title: Formalise the Riemann–Hurwitz formula (Forster Thm. 17.14) in Lean (lem:riemann-hurwitz, provedIn)
 status: in-progress
 type: task
 priority: normal
@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-22T15:11:57Z
+updated_at: 2026-12-23T01:17:28Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,8 @@ Claimed (round 5, lane R5-N2).
 ## 2026-12-22T15:58:04Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Done on a local branch for combinatorial branched covers: BranchedCover.Cover.riemann_hurwitz_of_connected. Not in Lean: triangulating a holomorphic map; that statement stays cited. Waiting for the owner's card to open the PR (not on main yet).
+
+
+
+## 2026-12-23T01:15Z claimed by thread "Prove the curve zeta function's rationality" (https://claude.ai/code/session_01Qmmkt6Zw27qmx77N15X63w)
+Lane 3 holds no version. Building the algebraic form for a finite separable extension E/F of function fields (same coordinate x), on the qou Riemann–Roch framework (branch claude/project-thread-dvvvf6): conorm of divisors and its degree [E:F]·deg, cotrace of Weil differentials with W_E = conorm W_F + Diff (Mathlib's traceDual/differentIdeal), then 2g_E − 2 = [E:F](2g_F − 2) + deg Diff, and deg Diff = Σ(e − 1)·deg in the tame case. For ReyesCaroccaThm2 (Hurwitz's bound).
