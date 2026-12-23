@@ -1,20 +1,17 @@
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ModuleMonodromy
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ClusterRMatrix
-import BraidKnotOctonion.Sl2ToWeightModule
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.WeightConj
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ConjMem
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsGBraidRep
+import BraidKnotOctonion.ClusterAssembly
+import BraidKnotOctonion.PowerCommute
 
 /-!
-# The Drinfeld–Kohno theorem for every finite-dimensional `𝔰𝔩₂`-module
+# The Drinfeld–Kohno theorem for an `𝔰𝔩₂`-module with its weight projections
 
-Let `ρ` be any `𝔰𝔩₂`-module on `V = ℂ^D`, with operators `e, f, h`, and let `q = e^{2πiκ}` be not a root of unity.
-
-**`drinfeld_kohno`**: there is one `U_q(𝔰𝔩₂)`-module `τ` on the same space `V`, with the same weight spaces, such
-that for every `m` the monodromy representation of the KZ equation
-
-  `dΦ = κ Σ_{a ≠ b} Ω_{ab} dz_a / (z_a − z_b) Φ`,  `Ω = ½ h ⊗ h + e ⊗ f + f ⊗ e`,
-
-on `V^{⊗(m+1)}` is conjugate to the representation `σ_j ↦ P_j R_{j,j+1}` given by the universal R-matrix of `U_q(𝔰𝔩₂)`
-on `τ`. No scalar factor is needed, and `V` need not be simple. `drinfeld_kohno_sl2` is the same for a module given with
-its weight projections; every module has them (`Sl2Mod.Rep.toQWt`), because `h` is diagonalisable with integer
-eigenvalues.
+Let `ρ` be an `𝔰𝔩₂`-module on `V = ℂ^D`, given with its weight projections, and let `q = e^{2πiκ}` be not a root of unity. There
+is a `U_q(𝔰𝔩₂)`-module `τ` on `V`, with the same weight spaces, such that on every `V^{⊗(m+1)}` the KZ monodromy with the
+residues `Ω = ½ h ⊗ h + e ⊗ f + f ⊗ e` is conjugate to the braiding `σ_j ↦ P_j R_{j,j+1}` of `τ`.
 
 *Proof.* `V` is a sum of pieces, each cut out of a tensor power `(ℂ²)^{⊗r}` by an element `y` of the group algebra of
 the symmetric group (`exists_pieces`). All these powers sit in one module `M = (V₁ ⊕ V₀)^{⊗(k+1)}`. One operator `U`
@@ -41,29 +38,9 @@ open QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.GhostStrands QOU.SchurWeyl.SiteRM
 open QOU.SchurWeyl.SymPowerModel QOU.SchurWeyl.ModulePieces QOU.SchurWeyl.WeightCorner QOU.SchurWeyl.CasimirSites
 open QOU.SchurWeyl.ClusterAssembly QOU.Mass.QuantumSl2 QOU.Mass.QuantumSl2.Alg QuantumWeight
 
+attribute [local instance] matNNormedRing matNNormedAlgebra
+
 variable {D m k p : ℕ}
-
-/-- **The braiding `P_j R_{j,j+1}` of a `U_q(𝔰𝔩₂)`-module `τ` on `V^{⊗(m+1)}`.** -/
-noncomputable def braidR {s si : ℂ} {hsi : s * si = 1} (τ : WtRep hsi (Module.End ℂ (Tensor ℂ D 1))) (N : ℕ) (j : Fin m) :
-    Module.End ℂ (Tensor ℂ D (m + 1)) :=
-  permE ℂ D (adjSwap j) * pairHom (one j.castSucc) (one j.succ) (disj_one (castSucc_ne_succ j)) (rmat τ τ N)
-
-theorem braidR_eq_of_le {s si : ℂ} {hsi : s * si = 1} {τ : WtRep hsi (Module.End ℂ (Tensor ℂ D 1))} {N N' : ℕ}
-    (h : τ.Nil N) (hN : N ≤ N') (j : Fin m) : braidR τ N' j = braidR τ N j := by
-  rw [braidR, braidR, rmat_eq_of_le _ _ hN (Or.inl h.1)]
-
-/-- The pieces of the quantum module in `M`: they are maps of `U_q(𝔰𝔩₂)`-modules, so they intertwine the braidings. -/
-theorem braidR_pt {κ : ℂ} {τ : WtRep (sC_mul κ) (Module.End ℂ (Tensor ℂ D 1))} (N : ℕ) (j : Fin m)
-    (I : Fin (m + 1) → (Tensor ℂ 3 (k + 1) →ₗ[ℂ] Tensor ℂ D 1))
-    (hI : ∀ a, IsWtHom (powWt (ghostWt (sC_mul κ)) k) τ (I a)) :
-    braidR τ N j ∘ₗ pt (blockSites m k) one I = pt (blockSites m k) one (fun a => I (adjSwap j a)) ∘ₗ
-      ((permE ℂ 3 (outerPerm (k := k) (adjSwap j)) : Module.End ℂ (Tensor ℂ 3 (len m k + 1))) *
-        clusterR κ N (castSucc_ne_succ j)) := by
-  refine comp_square (pt_pairR (isSplit_blockSites m k) (isSplit_one _) I _ _ hI N) ?_
-  refine (permE_pt (adjSwap j) (g' := adjSwap j) (fun a s => ?_) (fun a s => rfl) I).trans
-    (by rw [adjSwap, Equiv.symm_swap]; rfl)
-  change finProdFinEquiv (Equiv.prodCongr (adjSwap j) (Equiv.refl _) (finProdFinEquiv.symm (finProdFinEquiv (a, s)))) = _
-  rw [Equiv.symm_apply_apply]; rfl
 
 /-- The Drinfeld–Kohno theorem for a module of `𝔰𝔩₂` with its weight projections. -/
 theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ (Tensor ℂ D 1))) {κ : ℂ}
@@ -92,7 +69,7 @@ theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ
     (P s).I ∘ₗ w s ∘ₗ out ℂ (firstSites (hr s))
   let y : Fin p → Module.End ℂ (Tensor ℂ 3 (K + 1)) := fun s => cut (firstSites (hr s)) (P s).y
   let z : Fin p → Module.End ℂ (Tensor ℂ 3 (K + 1)) := fun s =>
-    cut (firstSites (hr s)) (endOf ℂ 2 ((P s).r + 1) (conj (V (P s).r) (x s)))
+    cut (firstSites (hr s)) (endOf ℂ 2 ((P s).r + 1) (conj ℂ (V (P s).r) (x s)))
   have hoi : ∀ s, out ℂ (firstSites (hr s)) ∘ₗ inn (d := 2) ℂ (firstSites (hr s)) = LinearMap.id :=
     fun s => LinearMap.ext fun φ => out_inn _ φ
   have hIJ : ∑ s, I s ∘ₗ J s = LinearMap.id := by
@@ -112,7 +89,7 @@ theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ
     rw [(P s).JI, ← hxy]
     change cut (firstSites (hr s)) (endOf ℂ 2 ((P s).r + 1) (V (P s).r) * (endOf ℂ 2 ((P s).r + 1) (x s) *
       endOf ℂ 2 ((P s).r + 1) (↑(V (P s).r)⁻¹ : MatN 2 (P s).r))) = _
-    rw [← map_mul, ← map_mul, ← mul_assoc, ← conj_apply]
+    rw [← map_mul, ← map_mul, ← mul_assoc, ← conj_apply (R := ℂ)]
   have hsplit : Splits J' I' := by
     refine ⟨horth', ?_⟩
     rw [← hsum]
@@ -124,9 +101,10 @@ theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ
   have hcom : ∀ s, Com (powWt (ghostWt (sC_mul κ)) K) (J' s ∘ₗ I' s) := fun s => by
     rw [hz]
     refine com_cut ?_ (isUnit_iff_ne_zero.2 (inv_ne_zero (show sC κ ≠ 0 from Complex.exp_ne_zero _))) _ (fun i => ?_) ?_
-    · rw [sC_sq, sC_inv_sq]; exact isUnit_sub_inv (qC_ne κ) hκ
+    · rw [inv_pow, sC_sq]
+      exact isUnit_sub_inv (mul_inv_cancel₀ (qC_ne_zero κ)) fun n hn => isUnit_iff_ne_zero.2 (sub_ne_zero.2 (hκ n hn))
     · exact ⟨Fin.castLE (hr s) i, rfl, rfl⟩
-    · rw [sC_sq, sC_inv_sq]; exact conj_mem hκ (hV _) (hx s)
+    · rw [inv_pow, sC_sq]; exact conj_mem hκ (hV _) (hx s)
   let τ := corner hsplit hcom
   obtain ⟨N, hN⟩ := τ.exists_nil
   refine ⟨τ, fun a => ?_, N, hN, fun m => ?_⟩
@@ -174,24 +152,5 @@ theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ
       inn_tot]
     rfl
   · rw [hU1 R hR j, map_blockCrossing hκ hR (by omega) hN' j]
-
-/-- The residues of `moduleKZ ρ.toQWt` are `½ h ⊗ h + e ⊗ f + f ⊗ e` for the operators `e, f, h` of `ρ`. -/
-theorem cartan_toQWt (ρ : Sl2Mod.Rep ℂ (Tensor ℂ D 1)) : cartan ρ.toQWt = ρ.h := ρ.ef
-
-/-- **The Drinfeld–Kohno theorem for every finite-dimensional `𝔰𝔩₂`-module.** If `q = e^{2πiκ}` is not a root of unity,
-there is a `U_q(𝔰𝔩₂)`-module `τ` on `V` with the weight spaces of `ρ`, such that on every `V^{⊗(m+1)}` the KZ monodromy
-is conjugate to the braiding `σ_j ↦ P_j R_{j,j+1}` of `τ`. -/
-theorem drinfeld_kohno (ρ : Sl2Mod.Rep ℂ (Tensor ℂ D 1)) {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) :
-    ∃ τ : WtRep (sC_mul κ) (Module.End ℂ (Tensor ℂ D 1)),
-      (∀ (a : ℤ) (x : Tensor ℂ D 1), τ.P a x = x ↔ ρ.h x = (a : ℂ) • x) ∧
-      ∃ N, τ.Nil N ∧ ∀ m : ℕ, ∃ Φ : (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ, ∀ j : Fin m,
-        (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) * endOf ℂ D (m + 1) (moduleKZ ρ.toQWt κ m (σ j) : (MatN D m)ˣ) =
-          braidR τ N j * Φ := by
-  obtain ⟨τ, hτ, h⟩ := drinfeld_kohno_sl2 ρ.toQWt hκ
-  refine ⟨τ, fun a x => ⟨fun hx => ?_, fun hx => ?_⟩, h⟩
-  · rw [← hx, hτ]
-    exact ρ.weightProj_mem _ _
-  · rw [hτ]
-    exact (ρ.weightProj_apply hx a).trans (if_pos rfl)
 
 end KZHolonomy.Cabling

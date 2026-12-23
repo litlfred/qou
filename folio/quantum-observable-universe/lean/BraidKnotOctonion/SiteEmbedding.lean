@@ -110,7 +110,6 @@ theorem siteHom_apply (X : (Fin k → Fin d) → (Fin k → Fin d) → R) (f g :
 theorem siteHom_strandBraid {k n : ℕ} (ι : Fin (k + 1) ↪ Fin (n + 1)) (q qi : R) {i : Fin k} {j : Fin n}
     (h0 : ι i.castSucc = j.castSucc) (h1 : ι i.succ = j.succ) :
     siteHom ι R d (strandBraid (d := d) q qi i) = strandBraid q qi j := by
-  classical
   funext f g
   rw [siteHom_apply, strandBraid, strandBraid, braidAt, braidAt, embedPair_apply, embedPair_apply]
   simp only [Function.comp_apply, h0, h1]
@@ -127,7 +126,6 @@ theorem siteHom_strandBraid {k n : ℕ} (ι : Fin (k + 1) ↪ Fin (n + 1)) (q qi
 theorem siteHom_perm {τ : Equiv.Perm (Fin k)} {σ : Equiv.Perm (Fin n)} (h : ∀ s, σ (ι s) = ι (τ s))
     (h' : ∀ x, (∀ s, ι s ≠ x) → σ x = x) :
     siteHom ι R d (permRepN τ) = permRepN σ := by
-  classical
   funext f g
   rw [siteHom_apply, permRepN_apply, permRepN_apply, ← ite_and]
   refine if_congr ⟨fun ⟨h1, h2⟩ => funext fun x => ?_, ?_⟩ rfl rfl

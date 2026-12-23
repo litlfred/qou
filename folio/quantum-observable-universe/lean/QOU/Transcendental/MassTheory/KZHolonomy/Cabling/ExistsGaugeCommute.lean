@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.AnalyticAtRadCoef
+import MathlibExt.KZHolonomy.NonResonantCentralizer
 
 /-!
 # The Fuchsian gauge commutes with what commutes with the residues
@@ -19,30 +20,6 @@ set_option autoImplicit false
 namespace KZHolonomy.Cabling
 
 open Set Filter Topology General QOU.KZ.FuchsianFormal
-
-section Algebra
-
-variable {R : Type*} [Ring R] [Algebra ℂ R]
-
-/-- Non-resonance passes to the operators that commute with a given set. -/
-theorem nonResonant_centralizer (T : Set R) (D : Subalgebra.centralizer ℂ T) (hD : NonResonant (D : R)) :
-    NonResonant D := fun k hk => by
-  refine ⟨fun X X' h => Subtype.ext ((hD k hk).1 (congrArg Subtype.val h)), fun Z => ?_⟩
-  obtain ⟨X, hX⟩ := (hD k hk).2 (Z : R)
-  refine ⟨⟨X, (Subalgebra.mem_centralizer_iff ℂ).2 fun Y hY => ?_⟩, Subtype.ext hX⟩
-  have h1 := (Subalgebra.mem_centralizer_iff ℂ).1 D.2 Y hY
-  have h2 := (Subalgebra.mem_centralizer_iff ℂ).1 Z.2 Y hY
-  have h0 : indicial (D : R) k (Y * X - X * Y) = indicial (D : R) k 0 := by
-    have e : indicial (D : R) k (Y * X - X * Y) = Y * indicial (D : R) k X - indicial (D : R) k X * Y +
-        ((Y * D - D * Y) * X - X * (Y * D - D * Y)) := by
-      have hk' : (k : R) * Y = Y * k := Nat.cast_commute k Y
-      simp only [indicial, ad, mul_sub, sub_mul, ← mul_assoc, hk']
-      abel
-    rw [e, hX, h2, h1, sub_self, sub_self]
-    simp [indicial, ad]
-  exact sub_eq_zero.1 ((hD k hk).1 h0)
-
-end Algebra
 
 variable {N n : ℕ} {b : Fin N → Fin n} {ζ : Fin N → ℝ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
   [CompleteSpace A] {Ω : Fin N → Fin N → A}

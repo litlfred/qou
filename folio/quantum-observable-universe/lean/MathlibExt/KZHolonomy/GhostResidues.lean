@@ -136,17 +136,35 @@ section Spectrum
 
 variable {K : Type*} [CommRing K] [Algebra K R] [Fintype ι] {β : Type*} [DecidableEq β]
 
+omit [Ring R] h [Fintype ι] in
+/-- A finite family of alternatives `A x ∨ B x` is decided by a finite set. -/
+theorem exists_side {A B : ι → Prop} (U : Finset ι) (h : ∀ x ∈ U, A x ∨ B x) :
+    ∃ S : Finset ι, ∀ x ∈ U, (x ∈ S → A x) ∧ (x ∉ S → B x) := by
+  induction U using Finset.induction_on with
+  | empty => exact ⟨∅, fun x hx => absurd hx (Finset.notMem_empty x)⟩
+  | insert u U hu ih =>
+    obtain ⟨S, hS⟩ := ih fun x hx => h x (Finset.mem_insert_of_mem hx)
+    have hne : ∀ x ∈ U, x ≠ u := fun x hx e => hu (e ▸ hx)
+    rcases h u (Finset.mem_insert_self u U) with hA | hB
+    · refine ⟨insert u S, fun x hx => ?_⟩
+      rcases Finset.mem_insert.1 hx with rfl | hx
+      · exact ⟨fun _ => hA, fun e => absurd (Finset.mem_insert_self _ _) e⟩
+      · exact ⟨fun e => (hS x hx).1 ((Finset.mem_insert.1 e).resolve_left (hne x hx)),
+          fun e => (hS x hx).2 fun e' => e (Finset.mem_insert_of_mem e')⟩
+    · refine ⟨S.erase u, fun x hx => ?_⟩
+      rcases Finset.mem_insert.1 hx with rfl | hx
+      · exact ⟨fun e => absurd e (Finset.notMem_erase _ _), fun _ => hB⟩
+      · exact ⟨fun e => (hS x hx).1 (Finset.mem_of_mem_erase e),
+          fun e => (hS x hx).2 fun e' => e (Finset.mem_erase.2 ⟨hne x hx, e'⟩)⟩
+
 /-- If every `p x` acts on `w` as `0` or `1`, off the strands `T`, the collision residue is killed on `w` by a polynomial
 with integer roots. -/
 theorem exists_roots (b : ι → β) (T : Finset ι) : ∀ w : R, (∀ x, x ∉ T → p x * w = w ∨ p x * w = 0) →
     ∃ s : Multiset ℤ, aeval (clusterSum b (gRes P p)) (s.map fun n : ℤ => (X - C (n : K))).prod * w = 0 := by
-  classical
   induction T using Finset.induction_on with
   | empty =>
     intro w hw
-    set S : Finset ι := univ.filter fun x => p x * w = w
-    have hS : ∀ x, x ∉ S → p x * w = 0 := fun x hx =>
-      (hw x (Finset.notMem_empty x)).resolve_left fun e => hx (by simp [S, e])
+    obtain ⟨S, hS⟩ := Sites.exists_side univ fun x _ => hw x (Finset.notMem_empty x)
     let b' : ι → β ⊕ ι := fun x => if x ∈ S then Sum.inl (b x) else Sum.inr x
     set D' : R := ∑ x, ∑ y, if b' x = b' y ∧ x ≠ y then P (Equiv.swap x y) else 0 with hD'
     let W : R → Prop := fun v => ∀ x, (x ∈ S → p x * v = v) ∧ (x ∉ S → p x * v = 0)
@@ -210,7 +228,7 @@ theorem exists_roots (b : ι → β) (T : Finset ι) : ∀ w : R, (∀ x, x ∉ 
         exact ⟨fun hx => by rw [((hpow n).2 x).1 hx], fun hx => by rw [((hpow n).2 x).2 hx, mul_zero]⟩
     obtain ⟨n, m, hm⟩ := SwapSum.exists_int_roots (R := K) P b'
     refine ⟨univ.val.map m, ?_⟩
-    rw [(h3 _ w fun x => ⟨fun hx => (Finset.mem_filter.1 hx).2, hS x⟩).1, Multiset.map_map]
+    rw [(h3 _ w fun x => hS x (Finset.mem_univ x)).1, Multiset.map_map]
     change aeval D' (∏ i, (X - C ((m i : ℤ) : K))) * w = 0
     rw [hm, zero_mul]
   | insert x T hx ih =>

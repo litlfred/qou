@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.IsUnitPsiAt
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.CornerKzFormOf
 import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.LinearEqOnOfHasDerivWithinAt
 
 /-!
@@ -26,23 +26,6 @@ open Set
 variable {N r : ℕ} {A B : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [NormedRing B] [NormedAlgebra ℂ B]
   [CompleteSpace B]
 
-theorem kzRegion_comp {ι : Fin r → Fin N} (hι : StrictMono ι) {z : Fin N → ℂ} (hz : z ∈ kzRegion N) :
-    z ∘ ι ∈ kzRegion r := fun a b hab => hz (ι a) (ι b) (hι hab)
-
-omit [CompleteSpace A] [CompleteSpace B] in
-theorem corner_kzFormOf (f : B →ₗ[ℂ] A) {ι : Fin r → Fin N} (hι : StrictMono ι) {Ω : Fin N → Fin N → A}
-    {Ω' : Fin r → Fin r → B} (h1 : ∀ s t, Ω (ι s) (ι t) * f 1 = f (Ω' s t))
-    (h0 : ∀ a b, (a ∉ range ι ∨ b ∉ range ι) → Ω a b * f 1 = 0) (κ : ℂ) (z u : Fin N → ℂ) :
-    kzFormOf Ω κ z u * f 1 = f (kzFormOf Ω' κ (z ∘ ι) (u ∘ ι)) := by
-  rw [kzFormOf_apply, kzFormOf_apply, map_smul, smul_mul_assoc]
-  refine congrArg (κ • ·) ?_
-  simp only [General.kzOpOf, map_sum, map_smul, Finset.sum_mul, smul_mul_assoc]
-  refine (Fintype.sum_of_injective ι hι.injective _ _ (fun a ha => ?_) fun s => ?_).symm
-  · exact Finset.sum_eq_zero fun b _ => by rw [h0 a b (Or.inl ha), smul_zero]
-  · refine Fintype.sum_of_injective ι hι.injective _ _ (fun b hb => ?_) fun t => ?_
-    · rw [h0 _ b (Or.inr hb), smul_zero]
-    · rw [h1]; rfl
-
 /-- **The KZ transport on a corner** is the transport on fewer points. -/
 theorem corner_radialTransport (f : B →ₗ[ℂ] A) (hf : Continuous f) (hmul : ∀ x y, f (x * y) = f x * f y)
     {ι : Fin r → Fin N} (hι : StrictMono ι) {Ω : Fin N → Fin N → A} (hΩ : General.FourT Ω)
@@ -51,6 +34,7 @@ theorem corner_radialTransport (f : B →ₗ[ℂ] A) (hf : Continuous f) (hmul :
     radialTransport (kzFormOf Ω κ) (kzCenter N) z *
         f (radialTransport (kzFormOf Ω' κ) (kzCenter r) (kzCenter N ∘ ι)) =
       f (radialTransport (kzFormOf Ω' κ) (kzCenter r) (z ∘ ι)) := by
+  have hcomp : ∀ {z : Fin N → ℂ}, z ∈ kzRegion N → z ∘ ι ∈ kzRegion r := fun hz a b hab => hz (ι a) (ι b) (hι hab)
   have hflat := (kzFormOf_isFlatOn hΩ κ).mono (kzRegion_subset_injective N)
   have hflat' := (kzFormOf_isFlatOn hΩ' κ).mono (kzRegion_subset_injective r)
   set c := kzCenter N with hc
@@ -65,12 +49,12 @@ theorem corner_radialTransport (f : B →ₗ[ℂ] A) (hf : Continuous f) (hmul :
     (hflat.hasFDerivAt _ (hmem t ht)).continuousAt
   have hX' : ContinuousOn (fun t => kzFormOf Ω' κ (γ t ∘ ι) ((z - c) ∘ ι)) (Icc 0 1) :=
     continuousOn_transportCoeff (γ' := fun _ => (z - c) ∘ ι)
-      (fun t ht => (hflat'.hasFDerivAt _ (kzRegion_comp hι (hmem t ht))).continuousAt)
+      (fun t ht => (hflat'.hasFDerivAt _ (hcomp (hmem t ht))).continuousAt)
       (fun t _ => (hd' t).continuousAt.continuousWithinAt) continuousOn_const
   obtain ⟨U, hU⟩ := exists_isFundSol hX
   obtain ⟨V, hV⟩ := exists_isFundSol hX'
   have key := flat_transport_eq (isOpen_kzRegion r) (starConvex_kzRegion r) hflat'
-    (fun t ht => kzRegion_comp hι (hmem t ht)) (fun t _ => (hd' t).hasDerivWithinAt) continuousOn_const hV
+    (fun t ht => hcomp (hmem t ht)) (fun t _ => (hd' t).hasDerivWithinAt) continuousOn_const hV
   have e0 : γ 0 = c := by simp [hγ]
   have e1 : γ 1 = z := by simp [hγ]
   simp only [e0, e1] at key

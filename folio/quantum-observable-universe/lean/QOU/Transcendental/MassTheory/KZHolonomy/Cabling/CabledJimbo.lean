@@ -4,6 +4,8 @@ import QOU.Transcendental.MassTheory.KohnoAssemblyGL
 import QOU.BraidsAndKnots.ClusterNonResonant
 import HeckeTemperleyLieb.BraidRepTwist
 import BraidKnotOctonion.JimboBraidRep
+import BraidKnotOctonion.BlockSites
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.IsUnitSubOfNotRoot
 
 /-!
 # Drinfeld–Kohno for tensor powers of the vector representation
@@ -46,57 +48,31 @@ variable {d m k : ℕ}
 
 attribute [local instance] matNNormedRing matNNormedAlgebra
 
-/-- The permutations of the strands in blocks, acting on `(ℂ^d)^{⊗(m+1)(k+1)}`. -/
-noncomputable abbrev blockPermRep (d m k : ℕ) :
-    Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* MatN d (len m k) :=
-  pairRep (m := m) (k := k) (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
-
-/-- If `e^{2πiκ}` is not a root of unity, `a - nκ` is invertible for `a > 0`: the collision residue is non-resonant. -/
-theorem isUnit_sub_of_notRoot {κ : ℂ} (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) (a : ℕ) (n : ℤ)
-    (ha : 0 < a) : IsUnit ((a : ℂ) - n * κ) := by
-  -- a rational coupling gives a root of unity
-  have hirr : ∀ r : ℚ, (r : ℂ) ≠ κ := by
-    rintro r rfl
-    refine hκ r.den r.den_pos ?_
-    have hd : (r.den : ℂ) ≠ 0 := Nat.cast_ne_zero.2 r.den_ne_zero
-    have hr : (r : ℂ) * r.den = r.num := by
-      rw [Rat.cast_def, div_mul_cancel₀ _ hd]
-    rw [qC, ← Complex.exp_nat_mul, show (r.den : ℂ) * (2 * (r : ℂ) * (Real.pi * Complex.I)) =
-      (r.num : ℂ) * (2 * Real.pi * Complex.I) by rw [← hr]; ring]
-    exact Complex.exp_int_mul_two_pi_mul_I _
-  refine isUnit_iff_ne_zero.2 fun h0 => ?_
-  have ha' : (a : ℂ) ≠ 0 := Nat.cast_ne_zero.2 ha.ne'
-  have hn : (n : ℂ) ≠ 0 := fun e => ha' (by simpa [e] using h0)
-  refine hirr ((a : ℚ) / n) ?_
-  push_cast
-  rw [div_eq_iff hn]
-  linear_combination h0
-
 /-- **Drinfeld–Kohno for `(ℂ^d)^{⊗(k+1)}` at every point.** -/
 theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) :
     ∃ U : (MatN d (len m k))ˣ,
       (∀ j : Fin m, (U : MatN d (len m k)) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) ^ ((k + 1) ^ 2) •
-            ((kzBraidRepBlock (blockPermRep d m k) c κ (σ j) : (MatN d (len m k))ˣ) :
+            ((kzBraidRepBlock (blockPermRep ℂ d m k) c κ (σ j) : (MatN d (len m k))ˣ) :
               MatN d (len m k))) =
         ((jimboBraid (d := d) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k) (blockCrossing k j) :
           (MatN d (len m k))ˣ) : MatN d (len m k)) * U) ∧
       ∀ (a : Fin (m + 1)) (i : Fin k), (U : MatN d (len m k)) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) •
-            ((kzBraidRepOf (innerRes_fourT (permResid_pairFourT (blockPermRep d m k) c) a) κ
-              (innerRes_equivariant (permResid_equivariant (blockPermRep d m k) c) a) (σ i) :
+            ((kzBraidRepOf (innerRes_fourT (permResid_pairFourT (blockPermRep ℂ d m k) c) a) κ
+              (innerRes_equivariant (permResid_equivariant (blockPermRep ℂ d m k) c) a) (σ i) :
               (MatN d (len m k))ˣ) : MatN d (len m k))) =
         strandBraid (d := d) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U := by
   have hunit := isUnit_sub_of_notRoot hκ
-  obtain ⟨C, hC1, hC2, -⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
-    (permResid_equivariant (blockPermRep d m k) c) κ
-    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hunit)
+  obtain ⟨C, hC1, hC2, -⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep ℂ d m k) c)
+    (permResid_equivariant (blockPermRep ℂ d m k) c) κ
+    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep ℂ d m k) Prod.fst c κ hunit)
   obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := len m k) c κ hκ
   set s : ℂˣ := Units.mk0 (Complex.exp (2 * κ * (Real.pi * Complex.I) * c)) (Complex.exp_ne_zero _)
     with hs
   set θ := kzBraidRepOf (m := len m k)
-    (strands_fourT (permResid_pairFourT (blockPermRep d m k) c)) κ
-    (strands_equivariant (permResid_equivariant (blockPermRep d m k) c)) with hθ
+    (strands_fourT (permResid_pairFourT (blockPermRep ℂ d m k) c)) κ
+    (strands_equivariant (permResid_equivariant (blockPermRep ℂ d m k) c)) with hθ
   have hkz : θ = kzBraidRep (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1))) κ c :=
     kzBraidRepOf_congr (n := len m k) (strandRep_pairRep _) (strands_pairRep _ _) _
       (kzResidue_fourT _ c) _ (permResid_equivariant _ c) κ
