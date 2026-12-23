@@ -15,6 +15,7 @@
   "title": "The triple linking number is defined exactly modulo the gcd of the linking numbers",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
     "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "proofs": [

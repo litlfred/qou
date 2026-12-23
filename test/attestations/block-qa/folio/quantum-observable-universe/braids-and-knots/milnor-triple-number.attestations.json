@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "45ae9d099709fd869bebfd1df2a9a1830950d71c",
         "evidence": "Items 1-5 match milnor_triple_number clause by clause; proof steps match exists_count_potential, exists_labelling_iff, exists_colouring_iff, longitude_eq, longitude_triple, longitude_independent_iff, triple_swap, triple_cyclic, transfer_of_markovEquiv, borromean_triple"
+      },
+      {
+        "field_hash": {
+          "md": "b68acde0e664",
+          "ts": "395d78180ac3",
+          "lean": "beede4904ffc",
+          "lean_statement": "170722f96fe9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c4786360deaf0ae06d08b3c98c54deb9b094000c",
+        "evidence": "Items 1-5 match milnor_triple_number conjunct by conjunct; independent reading of 2026-12-23 (issue 18332) plus its three clarifications."
       }
     ]
   }
