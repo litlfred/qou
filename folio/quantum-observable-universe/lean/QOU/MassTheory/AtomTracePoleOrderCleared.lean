@@ -35,9 +35,10 @@ The second law was recorded in `QOU/Nuclear/DFrameClosedFormExponents.lean` as
 `(1+u⁴)^(A+2Z−1)`, read off four atoms; `A + 2Z − 1 = 3Z + N − 1`, and it is proved
 here for every `Z, N ≥ 1`.
 
-Base ring: generic `[CommRing K]` with `q` a unit; no field, no division in the
-cleared identity. The link to the Markov trace (`tr_atomWord_cleared`) works in a
-field only because `NucleonWordTraceClosedForm` states `P_p`, `P_n` with division.
+Base ring: generic `[CommRing K]` with `q` a unit throughout; no field and no
+division. The two nucleon factors enter as the hypotheses `hp`, `hn`; over a field
+they are `NucleonWordTraceClosedForm.protonPoly_conventionD_cleared` and
+`neutronPoly_conventionD_cleared`.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [leitner2026] prop:per-nucleon-shift-additive-linearity; work items qou-vfy1, qou-p0l3.
@@ -238,35 +239,6 @@ theorem tr_atomWord_cleared (q : Rˣ) (wp wn : List (ℕ × R × R))
   exact atomTrace_cleared q a b hz hnn hpn hp hn
 
 end Trace
-
-section Instantiation
-
-open QOU.Mass.NucleonWordTraceClosedForm
-
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : K) ≠ 0)
-include hq hq2 h2
-
-/-- The proton closed form of `NucleonWordTraceClosedForm`, cleared. -/
-theorem protonPoly_cleared :
-    protonPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2)
-        * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) = (q ^ 4 + 1) * Gp q := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  rw [protonPoly_conventionD q hq hq2 h2, Gp]
-  field_simp
-
-/-- The neutron closed form of `NucleonWordTraceClosedForm`, cleared. -/
-theorem neutronPoly_cleared :
-    neutronPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9)
-      = (q ^ 4 + 1) * Gn q := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  rw [neutronPoly_conventionD q hq hq2 h2, Gn]
-  field_simp
-
-end Instantiation
 
 end QOU.Mass.AtomTracePoleOrderCleared
 
