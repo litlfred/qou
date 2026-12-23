@@ -22,6 +22,9 @@
     "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility",
+  "cites": [
+    "references/murasugi1996"
+  ],
   "tags": [
     "neutrino",
     "stability",

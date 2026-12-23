@@ -26,7 +26,7 @@ theorem ghostKZ_first {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ))
     endOf ℂ (d + 1) (k + 1) (ghostKZ d k c κ (σ (Fin.castLE h i)) : (MatN (d + 1) k)ˣ) (inn ℂ (firstSites h) φ) =
       inn ℂ (firstSites h) (endOf ℂ d (r + 1) (kzBraidRep permRepN κ c (σ i) : (MatN d r)ˣ) φ) := by
   choose V hV using fun r => exists_isKZJimbo hκ c d r
-  obtain ⟨W, hW, -, hW'⟩ := ghost_kz_conj V hV k
+  obtain ⟨W, hW, -, hW', -⟩ := ghost_kz_conj V hV k
   have hinj : Function.Injective (W : Module.End ℂ (Tensor ℂ (d + 1) (k + 1))) := fun x y hxy => by
     have := congrArg ((W⁻¹ : (Module.End ℂ (Tensor ℂ (d + 1) (k + 1)))ˣ) : Module.End ℂ (Tensor ℂ (d + 1) (k + 1))) hxy
     rwa [← Module.End.mul_apply, ← Module.End.mul_apply, Units.inv_mul] at this
