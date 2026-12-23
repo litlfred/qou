@@ -885,6 +885,8 @@ import QCalculus.QuantumDilogarithmInfinite
 import QCalculus.QuantumPlaneRing
 import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersSzegoInhabited
+import QCalculus.RogersPolynomialTransform
+import QCalculus.ClaspSumTransform
 import QCalculus.ThomaeJacksonCalculus
 import QCalculus.ThreeTermRecurrence
 import QOU.Algebra.BlockDetProd
@@ -946,6 +948,7 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
 import QOU.BraidsAndKnots.KZGroupLikeFormal
 import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 import QOU.BraidsAndKnots.FigureEightJones
@@ -1345,7 +1348,6 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
-import QOU.BraidsAndKnots.TorusKnotT35CrossingAndBraidIndex
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.UnknottingByCrossingChanges
@@ -2613,6 +2615,10 @@ import QOU.MassTheory.ColourWeightHullThreshold
 import QOU.MassTheory.ColouredJonesQHolonomic
 import QOU.MassTheory.ColouredJonesStateSumHolonomic
 import QOU.MassTheory.ColouredJonesIntegralHolonomic
+import BraidKnotOctonion.TwistKnotDiagram
+import BraidKnotOctonion.TwistKnotStrings
+import QOU.MassTheory.TwistKnotColouredJones
+import QOU.MassTheory.TwistKnotColouredJonesExamples
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume
