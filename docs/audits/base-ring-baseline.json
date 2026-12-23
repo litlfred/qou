@@ -675,9 +675,6 @@
   "HeckeTemperleyLieb/HabiroMagnitudeA3.lean": {
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/HeckeDim3Indep.lean": {
-   "field-tactic": 2
-  },
   "HeckeTemperleyLieb/HeckeGenericSemisimple.lean": {
    "field-class": 1
   },
@@ -690,13 +687,6 @@
   },
   "HeckeTemperleyLieb/HeckeLinearReduction.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/HoefsmitBBarParity.lean": {
-   "field-tactic": 3
-  },
-  "HeckeTemperleyLieb/HoefsmitRep.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": {
    "field-class": 1
@@ -729,9 +719,6 @@
   "HeckeTemperleyLieb/MarkovTraceClassicalLimit.lean": {
    "field-class": 3,
    "field-tactic": 2
-  },
-  "HeckeTemperleyLieb/MarkovWeightValueTransport.lean": {
-   "field-tactic": 1
   },
   "HeckeTemperleyLieb/MarkovZFullBarCondition.lean": {
    "field-class": 1
@@ -779,9 +766,6 @@
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "HeckeTemperleyLieb/Orbit3Braid.lean": {
-   "field-tactic": 5
   },
   "HeckeTemperleyLieb/Orbit6Braid.lean": {
    "field-tactic": 3
@@ -844,9 +828,6 @@
   },
   "HeckeTemperleyLieb/SeminormalParam.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/SeminormalParamAnchorReal.lean": {
-   "field-tactic": 2
   },
   "HeckeTemperleyLieb/SeminormalRep.lean": {
    "field-class": 1
@@ -1049,9 +1030,6 @@
   },
   "QCalculus/QHeatKernelHabiroExpansion.lean": {
    "field-class": 1
-  },
-  "QCalculus/QStandardRogersSzego.lean": {
-   "field-tactic": 1
   },
   "QCalculus/ThomaeJacksonCalculus.lean": {
    "field-class": 1
