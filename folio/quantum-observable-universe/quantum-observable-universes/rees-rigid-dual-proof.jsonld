@@ -15,7 +15,8 @@
   "title": "Proof that the rigid dual of the Rees algebra specialises to the rigid duals of its fibres",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-rees-rigid-dual",
-    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule"
+    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
   ],
   "text": "rees-rigid-dual-proof.md",
   "provenance": "authored"

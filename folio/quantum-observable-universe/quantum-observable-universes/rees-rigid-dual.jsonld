@@ -15,7 +15,8 @@
   "title": "The rigid dual of the Rees algebra of a filtered algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule"
+    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-rees-rigid-dual"
