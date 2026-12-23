@@ -28,7 +28,7 @@ blocks separate. The isomorphism onto the matrix blocks is
   `P₊ + P₋ = 1`, `q P₊ − q⁻¹ P₋ = z` and
   `P₊(aq + b) + P₋(−a q⁻¹ + b) = z a + b` (`two_point_inverse_fourier`).
 
-No division is taken: `1/d_λ` is carried by the relation `d_λ p_λ = P_λ`, and
+Over a ring no division is taken: `1/d_λ` is carried by the relation `d_λ p_λ = P_λ`, and
 `1/[2]_q` by the unit hypothesis `[2]_q · s = 1`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier.md
