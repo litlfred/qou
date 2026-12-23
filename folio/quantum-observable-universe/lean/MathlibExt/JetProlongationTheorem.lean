@@ -21,12 +21,12 @@ affine group, and `T(A) = Sym_A(Ω[A⁄R])` its tangent algebra. The clauses of 
 4. **No integral.** Over a field of characteristic zero, if `G` is of finite type and
    `dim G ≥ 1`, then `T(A)` has no nonzero left integral.
 
-`jet_prolongation` states the clauses together. The proofs are in `MathlibExt`.
+`jet_prolongation` states the clauses together.
 -/
 
 open TensorProduct Coalgebra MathlibExt.AffineGroupPoints JetModuleSplitting
 
-namespace QOU.LiftingDescent
+namespace MathlibExt.JetProlongation
 
 universe u v w
 
@@ -96,4 +96,4 @@ theorem jet_prolongation [HopfAlgebra R A] :
     fun B _ _ => jet_prolongation_semidirect R A B,
     fun hd I hI => jet_prolongation_no_integral R A hd I hI⟩
 
-end QOU.LiftingDescent
+end MathlibExt.JetProlongation

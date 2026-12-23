@@ -450,6 +450,7 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.JetProlongationTheorem
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -1902,7 +1903,6 @@ import QOU.LiftingDescent.EulerCharStabilityPivotal
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.HomologicalCondensation
-import QOU.LiftingDescent.JetProlongationTheorem
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
