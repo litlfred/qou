@@ -88,3 +88,72 @@ Nothing here derives it, and using it because it works would be a selection.
   (l, l+1/2) and (l+2, l+3/2), which are the pair (3, 7/2), (5, 9/2) in the proof of result 1. Same
   limit: a summary of most of the text.
 - Two searches found no statement of result 1. That is not evidence that it is new.
+
+# Second round: one deformation supplies the spacing, the orbital term and the ratio
+
+Probe: `round2_probe.py`, addenda 3 to 5 of the preregistration. Lean:
+`QOU/MassTheory/OneDeformationShellLadder.lean` (no `sorry`, standard axioms).
+
+## The family
+
+To first order in the deformation t, the u_q(3) oscillator of Raychev and coauthors has levels
+`ω N + t (N(N+1) - l(l+1))`. Add k whole double braidings of L with S in the same unit,
+`- k t (2 l.s)`. Then D = t and C = k t, so D/C = 1/k. The only free data are the integer k and t/ω.
+
+- **Growing spacing** (`oscShell_step`, `spacing_grows_iff`). The exact shell energy `[N] q^(N+1)`
+  has spacing `q^(2N+2)`, which grows exactly when q > 1.
+- **Ratio** (`magicGaps_iff`). For t > 0 the ladder holds if and only if k = 2 and
+  1/36 < t/ω < 1/28, or k = 3 and 1/44 < t/ω < 1/36. So the ratio D/C can only be 1/2 or 1/3.
+- **Cut-offs** (computed). With gaps counted up to 168 or 184, k = 3 keeps its whole interval and
+  k = 2 keeps 1/36 < t/ω < 1/32.
+
+## Filling order
+
+Imposing only the counts 2, 8, ..., 126 (computed exactly by z3, shells N <= 8, not in Lean):
+
+| Energy | Any filling order |
+|---|---|
+| the one-deformation family, any real C and any t > 0 | nothing new: C <= t and C >= 4t fail, and k = 2, 3 fail outside the closed intervals above |
+| double braiding alone, any growing w | fails |
+| f(j) nondecreasing, any growing w | fails |
+| twist on J (D = C), any growing w | possible in general; fails once 2, 8, 20 are whole shells |
+| f(j) nonincreasing, any growing w | possible, even when 2, 8, 20 are whole shells |
+
+So the filling order is not an input for the one-deformation family. It is one for the first-round
+theorem on a general f(j). For real C between t and 4t other than 2t and 3t nothing was tested.
+
+## Strength
+
+With ω = 1, t = ln q0 = 0.1043 is above both intervals, by a factor of 2.9 to 4.6. The unit of one
+twist at q0 therefore fails for every k.
+
+**A lead, found after the interval was known.** The Kauffman variable A has A^4 = q, and
+ln(q0)/4 = 0.02609 lies in the k = 3 interval (ω/t = 38.34, between 36 and 44). The exact q-number
+levels at deformation A with k = 3 give all seven magic numbers at every cut-off. Of the six points
+scored (q0, q0^(1/2), q0^(1/4), each with k = 2, 3) this is the only one that passes. It is not
+evidence: the point was put on the list because it had been seen to lie in the interval. In units
+of A one twist of l has exponent 4 l(l+1), so a derivation has to explain a quarter of a twist, and
+the number three. It has neither now.
+
+## Predictions against outcomes
+
+U1, U2, X2 and X3 as predicted. W1 wrong (both cases feasible). X1 half wrong: D = C fails as
+predicted, f(j) nonincreasing does not.
+
+## What is still assumed
+
+1. a nucleon level has the energy of this family, with a minus sign on the double braiding;
+2. the braiding term has the same unit as the orbital term;
+3. k = 3 (or 2), and the unit t/ω.
+
+## Proposal for `conj:magic-numbers-from-q` (owner's decision; nothing changed)
+
+"Some functional" cannot be proved or refuted. Two precise replacements:
+
+- **P1, the signal as defined.** "For K = 10 and q0, the strict local maxima of δ²Φ on even Z are
+  the magic numbers." The block's own table already refutes this (maxima at 4, 12, 16). It would
+  become a remark recording a negative.
+- **P2, the level energy.** "The one-nucleon level energy is that of the u_A(3) oscillator with
+  A^4 = q, minus three double braidings of orbit and spin in the same unit." Given this, the ladder
+  is a theorem to first order (`magicGaps_iff`, with ln q0 between ω/11 and ω/9). What is
+  conjectured is then only the energy itself.

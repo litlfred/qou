@@ -155,7 +155,7 @@ def exact_points(q0):
 
 for a in sys.argv[1:]:
     if a == "X3":
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "computations/substrate"))
         from q_parameter import Q_50_DIGIT_STR
         exact_points(Fraction(Q_50_DIGIT_STR))
     elif a == "U":
