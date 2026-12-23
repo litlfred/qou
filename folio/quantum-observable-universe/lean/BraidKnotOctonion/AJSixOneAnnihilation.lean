@@ -36,8 +36,8 @@ side: `sixOneH p n = q^n f_n(q) = (−1)^n p^{C(n+1,2)} u_n(p)` with `p = q⁻¹
 
 ## What this does *not* do
 
-It does not prove that no recursion of smaller order exists, nor that Masbaum's formula is the
-coloured Jones polynomial (cited).
+It does not prove that no recursion of smaller order exists. That the tower is the coloured Jones
+polynomial of the diagram of `6₁` is `eval_cj_sixOne` in `QOU/MassTheory/TwistKnotColouredJonesExamples`.
 
 ## Base ring (§7c)
 
