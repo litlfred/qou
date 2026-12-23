@@ -131,20 +131,20 @@ theorem tadSum_logId (M : ℕ) :
   -- compare `w` with the full logarithm
   have t0 : h.logId hF hF0 - w ∈ vanish F M := vanish_anti (Nat.le_succ M) (log_sub_mem hF _ M)
   have t1 : h.sig i (h.logId hF hF0) - h.sig i w ∈ vanish F M := by
-    have := series_comp_sub_mem hF (fun n => q k ((-1) ^ n / (n + 1)) • J ^ (n + 1))
+    have := series_comp_sub_mem hF (fun n => ((-1) ^ n * invSucc k n) • J ^ (n + 1))
       (fun n => Submodule.smul_mem _ _ (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hJ _)))
       (G := F) (m := M) (N := M) (r := 0) (twist χ 𝒜 i) (fun n => by
-        have := Submodule.smul_mem _ (q k ((-1) ^ n / (n + 1)))
+        have := Submodule.smul_mem _ (((-1) ^ n * invSucc k n))
           (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hsJ (n + 1)))
         rw [← map_pow] at this
         exact this) le_rfl
     convert this using 2
     rw [hw, logSum, map_sum]; rfl
   have t2 : der l (h.logId hF hF0) - der l w ∈ vanish F M := by
-    have := series_comp_sub_mem hF (fun n => q k ((-1) ^ n / (n + 1)) • J ^ (n + 1))
+    have := series_comp_sub_mem hF (fun n => ((-1) ^ n * invSucc k n) • J ^ (n + 1))
       (fun n => Submodule.smul_mem _ _ (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hJ _)))
       (G := F) (m := M) (N := M) (r := 0) (LinearMap.mulLeft k l) (fun n => 
-        Submodule.smul_mem _ (q k ((-1) ^ n / (n + 1)))
+        Submodule.smul_mem _ (((-1) ^ n * invSucc k n))
           (twisted_pow_mem hF (h.sig i) (der l) hd hJ hsJ (n + 1))) le_rfl
     convert this using 2
     rw [hw, logSum, map_sum]; rfl
@@ -371,10 +371,10 @@ theorem extend_mul {f : primitive k H →ₗ[k] A} (hf : IsColorLie h f) {i : ι
     have s2 : h.extend hF hF0 f - expSum k (M + 1) y ∈ vanish F M :=
       exp_sub_mem hF hy (Nat.le_succ M)
     have s3 : der (l : H) (h.extend hF hF0 f) - der (l : H) (expSum k (M + 1) y) ∈ vanish F M := by
-      have := series_comp_sub_mem hF (fun n => q k (1 / n.factorial) • y ^ n)
+      have := series_comp_sub_mem hF (fun n => dpOne k n • y ^ n)
         (fun n => Submodule.smul_mem _ _ (pow_mem_vanish hF hy n))
         (G := F) (m := M) (N := M + 1) (r := 1) (LinearMap.mulLeft k (l : H)) (fun n =>
-          Submodule.smul_mem _ (q k (1 / n.factorial))
+          Submodule.smul_mem _ (dpOne k n)
             (twisted_pow_mem hF (h.sig i) (der (l : H)) hd hy hs n)) le_rfl
       convert this using 2
       rw [expSum, map_sum]; rfl

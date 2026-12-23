@@ -359,8 +359,8 @@ theorem twisted_expSum_sub_mem (σ : Convolution k C A →+* Convolution k C A)
     d (expSum k (M + 1) y) - tadSum k M (σ y) y (d y) * expSum k (M + 1) y ∈ vanish F M := by
   rw [twisted_expSum σ d h1 hd]
   exact sum_mul_sum_sub_mem hF
-    (fun j => q k (1 / (j + 1).factorial) • (tad (k := k) (σ y) y ^ j) (d y))
-    (fun n => q k (1 / n.factorial) • y ^ n)
+    (fun j => dpOne k (j + 1) • (tad (k := k) (σ y) y ^ j) (d y))
+    (fun n => dpOne k n • y ^ n)
     (fun n => Submodule.smul_mem _ _ (tad_pow_mem hF hs hy _ n))
     (fun n => Submodule.smul_mem _ _ (pow_mem_vanish hF hy n)) M
 
@@ -411,30 +411,30 @@ theorem expSum_sub_mem {y y' : Convolution k C A} {M : ℕ} (hy : y - y' ∈ van
 
 /-- The convolution exponential of a map that vanishes on `F 0`. -/
 noncomputable def exp (y : Convolution k C A) (hy : y ∈ vanish F 1) : Convolution k C A :=
-  series hF (fun n => q k (1 / n.factorial) • y ^ n)
+  series hF (fun n => dpOne k n • y ^ n)
     fun n => Submodule.smul_mem _ _ (pow_mem_vanish hF hy n)
 
 /-- The convolution logarithm of `1 + y`, for a map `y` that vanishes on `F 0`. -/
 noncomputable def log (y : Convolution k C A) (hy : y ∈ vanish F 1) : Convolution k C A :=
-  series hF (fun n => q k ((-1) ^ n / (n + 1)) • y ^ (n + 1))
+  series hF (fun n => ((-1) ^ n * invSucc k n) • y ^ (n + 1))
     fun n => Submodule.smul_mem _ _ (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hy _))
 
 variable (k) in
 omit hF [Coalgebra k C] in
 /-- The first `M` terms of `log (1 + y)`. -/
 noncomputable def _root_.TruncExpLog.logSum {R : Type*} [Ring R] [Algebra k R] (M : ℕ) (y : R) : R :=
-  ∑ n ∈ range M, q k ((-1) ^ n / (n + 1)) • y ^ (n + 1)
+  ∑ n ∈ range M, ((-1) ^ n * invSucc k n) • y ^ (n + 1)
 
 theorem exp_sub_mem {y : Convolution k C A} (hy : y ∈ vanish F 1) {m N : ℕ} (h : m ≤ N) :
     exp hF y hy - expSum k N y ∈ vanish F m := series_sub_mem hF _ _ h
 
 theorem log_sub_mem {y : Convolution k C A} (hy : y ∈ vanish F 1) (N : ℕ) :
     log hF y hy - logSum k N y ∈ vanish F (N + 1) := by
-  have := series_sub_mem hF (fun n => q k ((-1) ^ n / (n + 1)) • y ^ (n + 1))
+  have := series_sub_mem hF (fun n => ((-1) ^ n * invSucc k n) • y ^ (n + 1))
     (fun n => Submodule.smul_mem _ _ (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hy _)))
     (le_refl (N + 1))
   rw [sum_range_succ, ← sub_sub] at this
-  have h2 := add_mem this (Submodule.smul_mem _ (q k ((-1) ^ N / (N + 1))) (pow_mem_vanish hF hy (N + 1)))
+  have h2 := add_mem this (Submodule.smul_mem _ (((-1) ^ N * invSucc k N)) (pow_mem_vanish hF hy (N + 1)))
   rwa [sub_add_cancel] at h2
 
 theorem log_mem {y : Convolution k C A} (hy : y ∈ vanish F 1) : log hF y hy ∈ vanish F 1 := by
@@ -448,23 +448,21 @@ section Poly
 open Polynomial
 
 omit [Coalgebra k C] in
-theorem aeval_map_q {R : Type*} [Ring R] [Algebra k R] (y : R) (N : ℕ) :
-    aeval y ((expP N).map (q k)) = expSum k (N + 1) y ∧
-      aeval y ((logP N).map (q k)) = logSum k N y := by
+theorem aeval_expP_logP {R : Type*} [Ring R] [Algebra k R] (y : R) (N : ℕ) :
+    aeval y (expP k N) = expSum k (N + 1) y ∧
+      aeval y (logP k N) = logSum k N y := by
   constructor
-  · simp [expP, expSum, Polynomial.map_sum, map_sum, Algebra.smul_def]
-  · simp [logP, logSum, Polynomial.map_sum, map_sum, Algebra.smul_def]
+  · simp [expP, expSum, map_sum, Algebra.smul_def]
+  · simp [logP, logSum, map_sum, Algebra.smul_def]
 
 /-- `exp (log (1 + y)) = 1 + y`, up to a multiple of `y ^ (N + 1)` commuting with `y`. -/
 theorem _root_.TruncExpLog.expSum_logSum {R : Type*} [Ring R] [Algebra k R] (y : R) (N : ℕ) :
     ∃ c : k[X], expSum k (N + 1) (logSum k N y) = 1 + y + y ^ (N + 1) * aeval y c := by
-  obtain ⟨c, hc⟩ := exp_log N
-  refine ⟨c.map (q k), ?_⟩
-  have h := congrArg (fun p => aeval y (p.map (q k))) (sub_eq_iff_eq_add'.1 hc)
-  simp only [Polynomial.map_comp, aeval_comp, Polynomial.map_add, Polynomial.map_mul,
-    Polynomial.map_pow, Polynomial.map_X, Polynomial.map_one, map_add, map_mul, map_pow, aeval_X,
-    map_one] at h
-  rw [(aeval_map_q y N).2, (aeval_map_q _ N).1] at h
+  obtain ⟨c, hc⟩ := TruncExpLog.exp_log (k := k) N
+  refine ⟨c, ?_⟩
+  have h := congrArg (aeval y) (sub_eq_iff_eq_add'.1 hc)
+  simp only [aeval_comp, map_add, map_mul, map_pow, aeval_X, map_one] at h
+  rw [(aeval_expP_logP y N).2, (aeval_expP_logP _ N).1] at h
   exact h
 
 end Poly
@@ -496,22 +494,21 @@ variable {k C A B : Type*} [CommRing k] [Algebra ℚ k] [AddCommGroup C] [Module
 
 omit [Coalgebra k C] in
 theorem _root_.TruncExpLog.logSum_eq_truncLog {R : Type*} [Ring R] [Algebra k R] (N : ℕ) (y : R) :
-    logSum k N y = q k (1 / N.factorial) • truncLog N.factorial N y := by
+    logSum k N y = dpOne k N • truncLog N.factorial N y := by
   rw [logSum, truncLog, smul_sum]
   refine sum_congr rfl fun n hn => ?_
   have hn := mem_range.1 hn
   obtain ⟨c, hc⟩ := Nat.dvd_factorial (Nat.succ_pos n) hn
   have e : N.factorial / (n + 1) = c := by
     rw [hc]; exact Nat.mul_div_cancel_left _ (Nat.succ_pos n)
-  rw [e, ← Int.cast_smul_eq_zsmul k, smul_smul, ← map_intCast (q k), ← map_mul]
-  congr 2
-  have hN := Nat.cast_ne_zero (R := ℚ).2 (Nat.factorial_ne_zero N)
-  have : (N.factorial : ℚ) = (n + 1) * c := by rw [hc]; push_cast; ring
-  rw [this] at hN ⊢
-  have h1 := left_ne_zero_of_mul hN
-  have h2 := right_ne_zero_of_mul hN
-  push_cast
-  field_simp
+  rw [e, ← Int.cast_smul_eq_zsmul k, smul_smul]
+  congr 1
+  have h1 := factorial_mul_dpOne (k := k) N
+  have h2 := succ_mul_invSucc (k := k) n
+  have h3 := congrArg (Nat.cast (R := k)) hc
+  push_cast at h3 ⊢
+  linear_combination (-1) ^ n * (-(invSucc k n) * h1 + invSucc k n * dpOne k N * h3 +
+    c * dpOne k N * h2)
 
 /-- The logarithm turns products of commuting maps into sums. -/
 theorem log_mul (hF : IsCoalgebraFiltration F) {a b c : Convolution k C A} (ha : a ∈ vanish F 1)
