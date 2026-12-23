@@ -35,16 +35,18 @@ variable [NormOneClass A] [CompleteSpace F] {Γ : Type} [Group Γ] {f : Γ →* 
 
 /-- **The growth of the invariant primitive on the cone.**  If an invariant form `η` is the
 derivative of a `Γ`-invariant form, then it is the derivative of a `Γ`-invariant form whose
-derivatives grow at most like powers of `‖g⁻¹‖` near `g g*`, for `g ∈ S`. -/
+derivatives grow at most like powers of a weight `H(g)` near `g g*`, for `g ∈ S`.  If the elements
+of `S` have norm at most `1`, then `H(g) = ‖g⁻¹‖` and `p = 0` are possible. -/
 theorem exists_primitive_growth (hA : ∀ r, 0 ≤ r → Convex ℝ (bounded A r))
     (hcone : Convex ℝ (squares A)) (c : Cutoff ((action A).comap f)) (S : Set Aˣ)
-    (hS : ∀ g ∈ S, ‖(g : A)‖ ≤ 1) (T : Finset Γ)
+    {H : Aˣ → ℝ} (hH : ∀ g ∈ S, 1 ≤ H g) (hS : ∀ g ∈ S, ‖((g⁻¹ : Aˣ) : A)‖ ≤ H g) (T : Finset Γ)
     (hT : ∀ g ∈ S, ∀ᶠ y in 𝓝 ((action A).act g 1), ∀ γ ∉ T,
       c.χ ((action A).act (f γ⁻¹) y) = 0)
     (hχ : ∀ γ ∈ T, ∀ j, ∃ C, 0 ≤ C ∧ ∀ g ∈ S,
       ‖iteratedFDeriv ℝ j (fun y => c.χ ((action A).act (f γ⁻¹) ((action A).act g y))) 1‖ ≤
-        C * ‖((g⁻¹ : Aˣ) : A)‖ ^ j)
-    (q : ℕ) {η : smoothForms F (cone A) (q + 1)}
+        C * H g ^ j)
+    (q : ℕ) {p : ℕ} (hp : ∀ g ∈ S, ∀ j, ‖(g : A)‖ ^ (2 * (q + 1 + j)) ≤ H g ^ (p + j))
+        {η : smoothForms F (cone A) (q + 1)}
     (hη : η ∈ ((action A).formsρ (1 : Aˣ →* (F →L[ℝ] F)) (q + 1)).invariants)
     {ζ : smoothForms F (cone A) q}
     (hζ : ζ ∈ (((action A).comap f).formsρ ((1 : Aˣ →* (F →L[ℝ] F)).comp f) q).invariants)
@@ -53,9 +55,9 @@ theorem exists_primitive_growth (hA : ∀ r, 0 ≤ r → Convex ℝ (bounded A r
       η = SmoothForms.d ξ ∧ ∀ j, ∃ C, 0 ≤ C ∧ ∀ g ∈ S,
         ‖iteratedFDeriv ℝ j (pull (sandwich (g : A) (star (g : A)))
           (ContinuousLinearMap.contDiff _).contDiffOn ((action A).mapsTo g) ξ).1 1‖ ≤
-            C * ‖((g⁻¹ : Aˣ) : A)‖ ^ (3 * q + 2 + j) := by
+            C * H g ^ (p + (3 * q + 2) + j) := by
   let y (γ : Γ) : cone A := ⟨(action A).act (f γ) 1, (action A).mapsTo _ one_mem_squares⟩
-  refine exists_primitive_growth_of_cochain hA hcone c S hS T hT hχ q hη
+  refine exists_primitive_growth_of_cochain hA hcone c S hH hS T hT hχ q hp hη
     (fun γ => simplexIntegral hcone q (fun i => y (γ i)) ζ) (fun g γ => ?_) fun γ => ?_
   · have h₁ : pull (sandwich (f g : A) (star (f g : A))) (ContinuousLinearMap.contDiff _).contDiffOn
         ((action A).mapsTo (f g)) ζ = ζ := by
