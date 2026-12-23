@@ -1902,6 +1902,7 @@ import QOU.Core.FigureEightTable
 import QOU.Core.TetrahedronLayer
 import QOU.Core.TriangleFlip
 import QOU.Core.SurfaceGluing
+import QOU.Core.SurfaceBlock
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering

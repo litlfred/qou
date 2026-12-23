@@ -1,0 +1,157 @@
+import QOU.Core.SurfaceGluing
+
+/-!
+# QOU.Core.SurfaceBlock — three flips that give back the same triangulated surface
+
+`chain` is a sphere made of four triangles `0, 1, 2, 3` in a row: `0` and `3` have two sides glued to each
+other, their third sides are glued to `1` and to `2`, and `1`, `2` have two sides in common.
+
+* `chain_isSurf`: this is a closed surface.
+* `chain_block`: flip the edge between `0` and `1`, then one between `2` and `0`, then one between `1` and `0`.
+  The result is `chain` again, up to the names of the vertices of the triangle `2`. The same holds from the
+  other end.
+
+For a 2-bridge word these are the three tetrahedra of one crossing, from one end or the other according to
+whether the letter changes.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.Core.SimplexGluing
+
+namespace Glue
+
+/-- The gluing in which the edge `k` of the triangle `s` is glued by `e s k`. -/
+def ofFun {S : Type*} (e : S → Fin 3 → S × Equiv.Perm (Fin 3)) : Glue S (Fin 3) :=
+  fun s k s' σ => e s k = (s', σ)
+
+/-- Closed surfaces that glue the same edges are equal. -/
+theorem IsSurf.eq_ofFun {S : Type*} {E : Glue S (Fin 3)} (h : IsSurf E)
+    {e : S → Fin 3 → S × Equiv.Perm (Fin 3)} (he : ∀ s k, E s k (e s k).1 (e s k).2) :
+    E = ofFun e := by
+  funext s k s' σ
+  refine propext ⟨fun h' => ?_, fun h' => ?_⟩
+  · obtain ⟨h1, h2⟩ := h.unique (he s k) h'
+    exact Prod.ext h1 h2
+  · have := he s k
+    rwa [show e s k = (s', σ) from h'] at this
+
+/-- Four triangles in a row. -/
+def chainFun (s : Fin 4) (k : Fin 3) : Fin 4 × Equiv.Perm (Fin 3) :=
+  if k = 2 then (![1, 0, 3, 2] s, 1) else (![0, 2, 1, 3] s, Equiv.swap 0 1)
+
+@[inherit_doc chainFun]
+def chain : Glue (Fin 4) (Fin 3) := ofFun chainFun
+
+/-- The sphere made of four triangles in a row is a closed surface. -/
+theorem chain_isSurf : IsSurf chain where
+  symm {s k s' σ} h := by
+    have key : ∀ s k, chainFun (chainFun s k).1 ((chainFun s k).2 k) = (s, (chainFun s k).2⁻¹) := by
+      decide
+    have := key s k
+    rwa [show chainFun s k = (s', σ) from h] at this
+  unique h h' := Prod.mk.inj ((h : chainFun _ _ = _).symm.trans h')
+  total s k := ⟨_, _, rfl⟩
+  ne {s k s' σ} h := by
+    have key : ∀ s k, ((chainFun s k).1, (chainFun s k).2 k) ≠ (s, k) := by decide
+    have := key s k
+    rwa [show chainFun s k = (s', σ) from h] at this
+
+/-- The names of the triangles from one end or from the other. -/
+def slot (b : Bool) (s : Fin 4) : Fin 4 := if b then Fin.rev s else s
+
+/-- The names of the vertices before the three flips, and after the last one. -/
+def blockρ (b : Bool) (j : Fin 4) (s : Fin 4) : Equiv.Perm (Fin 3) :=
+  if j = 1 then (if s = slot b 2 then finRotate 3 else if s = slot b 0 then Equiv.swap 0 2 else 1)
+  else if j = 2 then (if s = slot b 0 then finRotate 3 else 1)
+  else if j = 3 then (if s = slot b 2 then Equiv.swap 1 2 else 1)
+  else 1
+
+section Decide
+
+variable {S : Type*} [DecidableEq S]
+
+instance (e : S → Fin 3 → S × Equiv.Perm (Fin 3)) (s k s' σ) : Decidable (ofFun e s k s' σ) :=
+  inferInstanceAs (Decidable (e s k = (s', σ)))
+
+instance (E : Glue S (Fin 3)) [∀ s k s' σ, Decidable (E s k s' σ)] (ρ : S → Equiv.Perm (Fin 3))
+    (s k s' σ) : Decidable (E.relab ρ s k s' σ) :=
+  inferInstanceAs (Decidable (E _ _ _ _))
+
+instance (f g s : S) (k : Fin 3) : Decidable (Diag f g s k) :=
+  inferInstanceAs (Decidable ((s = f ∨ s = g) ∧ k = 2))
+
+instance (E : Glue S (Fin 3)) [∀ s k s' σ, Decidable (E s k s' σ)] (f g : S) (s k s' σ) :
+    Decidable (E.flip f g s k s' σ) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+end Decide
+
+/-- The surfaces after the first, the second and the third flip. -/
+def block₁ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
+  if b then
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, 1)],
+      ![(3, Equiv.swap 1 2), (2, (finRotate 3)⁻¹), (0, 1)], ![(1, finRotate 3), (3, 1), (3, 1)],
+      ![(1, Equiv.swap 1 2), (2, 1), (2, 1)]]
+  else
+    ![![(2, Equiv.swap 1 2), (1, 1), (1, 1)], ![(2, finRotate 3), (0, 1), (0, 1)],
+      ![(0, Equiv.swap 1 2), (1, (finRotate 3)⁻¹), (3, 1)],
+      ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, 1)]]
+
+@[inherit_doc block₁]
+def block₂ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
+  if b then
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, Equiv.swap 1 2)],
+      ![(2, Equiv.swap 0 1), (0, Equiv.swap 1 2), (3, 1)],
+      ![(3, finRotate 3), (1, Equiv.swap 0 1), (3, finRotate 3)],
+      ![(2, (finRotate 3)⁻¹), (2, (finRotate 3)⁻¹), (1, 1)]]
+  else
+    ![![(1, (finRotate 3)⁻¹), (1, (finRotate 3)⁻¹), (2, 1)],
+      ![(0, finRotate 3), (2, Equiv.swap 0 1), (0, finRotate 3)],
+      ![(1, Equiv.swap 0 1), (3, Equiv.swap 1 2), (0, 1)],
+      ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, Equiv.swap 1 2)]]
+
+@[inherit_doc block₁]
+def block₃ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
+  if b then
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, Equiv.swap 1 2)],
+      ![(2, finRotate 3), (0, Equiv.swap 1 2), (2, finRotate 3)],
+      ![(1, (finRotate 3)⁻¹), (1, (finRotate 3)⁻¹), (3, 1)],
+      ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, 1)]]
+  else
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, 1)],
+      ![(2, (finRotate 3)⁻¹), (2, (finRotate 3)⁻¹), (0, 1)],
+      ![(1, finRotate 3), (3, Equiv.swap 1 2), (1, finRotate 3)],
+      ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, Equiv.swap 1 2)]]
+
+/-- **Three flips give the same surface again.** `b` says from which end. -/
+theorem chain_block (b : Bool) :
+    (chain (slot b 0) 2 (slot b 1) 1 ∧ chain.flip (slot b 0) (slot b 1) = ofFun (block₁ b)) ∧
+    ((ofFun (block₁ b)).relab (blockρ b 1) (slot b 2) 2 (slot b 0) 1 ∧
+      ((ofFun (block₁ b)).relab (blockρ b 1)).flip (slot b 2) (slot b 0) = ofFun (block₂ b)) ∧
+    ((ofFun (block₂ b)).relab (blockρ b 2) (slot b 1) 2 (slot b 0) 1 ∧
+      ((ofFun (block₂ b)).relab (blockρ b 2)).flip (slot b 1) (slot b 0) = ofFun (block₃ b)) ∧
+    (ofFun (block₃ b)).relab (blockρ b 3) = chain := by
+  obtain ⟨n1, n2, n3⟩ := (by decide : ∀ b, slot b 0 ≠ slot b 1 ∧ slot b 2 ≠ slot b 0 ∧
+    slot b 1 ≠ slot b 0) b
+  have d1 : chain (slot b 0) 2 (slot b 1) 1 :=
+    (by decide : ∀ b, ofFun chainFun (slot b 0) 2 (slot b 1) 1) b
+  have e1 := (chain_isSurf.flip n1 d1).eq_ofFun ((by decide : ∀ b s k,
+    (ofFun chainFun).flip (slot b 0) (slot b 1) s k (block₁ b s k).1 (block₁ b s k).2) b)
+  have h1 : IsSurf (ofFun (block₁ b)) := e1 ▸ chain_isSurf.flip n1 d1
+  have d2 := (by decide : ∀ b, (ofFun (block₁ b)).relab (blockρ b 1) (slot b 2) 2 (slot b 0) 1) b
+  have e2 := ((h1.relab _).flip n2 d2).eq_ofFun ((by decide : ∀ b s k,
+    ((ofFun (block₁ b)).relab (blockρ b 1)).flip (slot b 2) (slot b 0) s k (block₂ b s k).1
+      (block₂ b s k).2) b)
+  have h2 : IsSurf (ofFun (block₂ b)) := e2 ▸ (h1.relab _).flip n2 d2
+  have d3 := (by decide : ∀ b, (ofFun (block₂ b)).relab (blockρ b 2) (slot b 1) 2 (slot b 0) 1) b
+  have e3 := ((h2.relab _).flip n3 d3).eq_ofFun ((by decide : ∀ b s k,
+    ((ofFun (block₂ b)).relab (blockρ b 2)).flip (slot b 1) (slot b 0) s k (block₃ b s k).1
+      (block₃ b s k).2) b)
+  have h3 : IsSurf (ofFun (block₃ b)) := e3 ▸ (h2.relab _).flip n3 d3
+  exact ⟨⟨d1, e1⟩, ⟨d2, e2⟩, ⟨d3, e3⟩, (h3.relab _).eq_ofFun ((by decide : ∀ b s k,
+    (ofFun (block₃ b)).relab (blockρ b 3) s k (chainFun s k).1 (chainFun s k).2) b)⟩
+
+end Glue
+
+end QOU.Core.SimplexGluing
